@@ -1,15 +1,35 @@
-
-### INI Example
-#
-#Define section XHC_WHB04B_6_CONFIG section HAL:
+#//////////////////////////////////////////////////////////////////////////
+### Example edit your ini and add :
 #
 #[HAL]
 #HALFILE = <your-machine-hal>.hal
 #HALFILE = xhc-whb04b-6.hal
 #
+## This section is for button mapping, you need to create for your own use.
+#[HALUI]
+#MDI_COMMAND=(debug,macro0)
+#MDI_COMMAND=(debug,macro1)
+#MDI_COMMAND=(debug,macro2)
+#MDI_COMMAND=(debug,macro3)
+#MDI_COMMAND=(debug,macro4)
+#MDI_COMMAND=(debug,macro5)
+#MDI_COMMAND=(debug,macro6)
+#MDI_COMMAND=(debug,macro7)
+#MDI_COMMAND=(debug,macro8)
+#MDI_COMMAND=(debug,macro9)
+#MDI_COMMAND=(debug,macro10)
+#MDI_COMMAND=(debug,macro11)
+#MDI_COMMAND=(debug,macro12)
+#MDI_COMMAND=(debug,macro13)
+#MDI_COMMAND=(debug,macro14)
+#MDI_COMMAND=(debug,macro15)
+#MDI_COMMAND=(debug,macro16)
 #
-### Hal File xhc_whb04b_6.hal Example
+#//////////////////////////////////////////////////////////////////////////
 #
+### Hal File xhc_whb04b_6.hal Example for 3 axis but i hope this is easy to add missing axis:
+#
+
 # ######################################################################
 # load pendant components
 # ######################################################################
@@ -60,9 +80,9 @@ net pdnt.axis.x.jog-counts                whb.axis.x.jog-counts                 
 net pdnt.axis.y.jog-counts                whb.axis.y.jog-counts                 axis.y.jog-counts
 net pdnt.axis.z.jog-counts                whb.axis.z.jog-counts                 axis.z.jog-counts
 
-net pdnt.axis.x.jog-enable                whb.axis.x.jog-enable                 axis.x.jog-enable
-net pdnt.axis.y.jog-enable                whb.axis.y.jog-enable                 axis.y.jog-enable
-net pdnt.axis.z.jog-enable                whb.axis.z.jog-enable                 axis.z.jog-enable
+net pdnt.axis.x.jog-enable                whb.axis.x.jog-enable                 axis.x.jog-enable          
+net pdnt.axis.y.jog-enable                whb.axis.y.jog-enable                 axis.y.jog-enable          
+net pdnt.axis.z.jog-enable                whb.axis.z.jog-enable                 axis.z.jog-enable          
 
 net pdnt.axis.x.jog-vel-mode              whb.axis.x.jog-vel-mode               axis.x.jog-vel-mode
 net pdnt.axis.y.jog-vel-mode              whb.axis.y.jog-vel-mode               axis.y.jog-vel-mode
@@ -70,17 +90,19 @@ net pdnt.axis.z.jog-vel-mode              whb.axis.z.jog-vel-mode               
 
 
 # macro buttons to MDI commands
-net pdnt.tool.change                      whb.button.macro-1                    halui.mdi-command-01             # use MDI command from main.ini
-net pdnt.G.92                             whb.button.macro-2                    halui.mdi-command-02             # use MDI command from main.ini
+net pdnt.macro-1                          whb.button.macro-1                    halui.mdi-command-01             # use MDI command from main.ini
+net pdnt.macro-2                          whb.button.macro-2                    halui.mdi-command-02             # use MDI command from main.ini or used for Hardcoded lube on/off
 net pdnt.reserved.for.spindle+            whb.button.macro-3                                                     # Harcoded for spindle+ whb.halui.spindle.increase
 net pdnt.reserved.for.spindle-            whb.button.macro-4                                                     # Harcoded for spindle- whb.halui.spindle.decrease
-net pdnt.G.92.1                           whb.button.macro-5                    halui.mdi-command-05             # use MDI command from main.ini
-net pdnt.G.92.2                           whb.button.macro-6                    halui.mdi-command-06             # use MDI command from main.ini
-net pdnt.G.92.3                           whb.button.macro-7                    halui.mdi-command-07             # use MDI command from main.ini
+net pdnt.macro-5                          whb.button.macro-5                    halui.mdi-command-05             # use MDI command from main.ini
+net pdnt.macro-6                          whb.button.macro-6                    halui.mdi-command-06             # use MDI command from main.ini
+net pdnt.macro-7                          whb.button.macro-7                    halui.mdi-command-07             # use MDI command from main.ini
 net pdnt.reserved.for.spindle.dir         whb.button.macro-8                                                     # Harcoded for spindle direction inside pendant
-net pdnt.autoprobe-actual                 whb.button.macro-9                    halui.mdi-command-09             # Auto probe Z ou Y MDI command from main.ini
-net pdnt.reserved.for.ABS-REL             whb.button.macro-10                                                    # reserved for hardcoded swap  Relative/Absolue
-net pdnt.button.brake                     whb.button.macro-14                   halui.mdi-command-14             # use MDI command from main.ini
+net pdnt.macro-9                          whb.button.macro-9                    halui.mdi-command-09             # use MDI command from main.ini
+net pdnt.reserved.for.ABS-REL             whb.button.macro-10                                                    # Hardcoded for swap Dro  Relative/Absolue
+net pdnt.macro-14                         whb.button.macro-14                   halui.mdi-command-14             # use MDI command from main.ini
+net pdnt.reserved.for.flood               whb.button.macro-15                                                    # Harcoded for halui.flood on/off
+net pdnt.reserved.for.mist                whb.button.macro-16                                                    # Harcoded for halui.mist on/off
 
 net pdnt.macro.11                         whb.button.macro-11                   halui.mdi-command-11             # use MDI command from main.ini
 net pdnt.macro.12                         whb.button.macro-12                   halui.mdi-command-12             # use MDI command from main.ini
@@ -101,11 +123,11 @@ net  pdnt.mist.on                         whb.halui.mist.on                     
 #net  pdnt.lube.on                         whb.halui.lube.on                     halui.lube.on                    #reserved whb.button.macro-2
 
 
-# special button signals
-net pdnt.button.m-home                    whb.button.m-home                     halui.home-all                   # Home all
-net pdnt.button.safe-z                    whb.button.safe-z                     halui.mdi-command-03             # Park
-net pdnt.button.w-home                    whb.button.w-home                     halui.mdi-command-04             # Unpark
-net pdnt.button.zero-actual               whb.button.probe-z                    halui.mdi-command-08             # Probe Z=0 ou Y=0 ou X=0
+# default function button signals
+net pdnt.button.m-home                    whb.button.m-home                     halui.home-all                   # Homeing use built-in halui home all
+net pdnt.button.safe-z                    whb.button.safe-z                     halui.mdi-command-03             # Safe-z  use MDI command from main.ini
+net pdnt.button.w-home                    whb.button.w-home                     halui.mdi-command-04             # Unpark  use MDI command from main.ini
+net pdnt.button.zero-selected-axis        whb.button.probe-z                    halui.mdi-command-08             # Probe-Z use MDI command from main.ini
 
 
 # unused, just exposes pendant internal status or as basic button
@@ -129,12 +151,12 @@ net pdnt.button.zero-actual               whb.button.probe-z                    
 
 # spindle related signals
 net pdnt.spindle.is-on                    whb.halui.spindle.is-on               spindle.0.on
-net pdnt.spindle.start                    whb.halui.spindle.start               halui.spindle.0.start            #  
-net pdnt.spindle.stop                     whb.halui.spindle.stop                halui.spindle.0.stop             #
-net pdnt.spindle.forward                  whb.halui.spindle.forward             halui.spindle.0.forward          #
-net pdnt.spindle.reverse                  whb.halui.spindle.reverse             halui.spindle.0.reverse          #
-net pdnt.spindle.increase                 whb.halui.spindle.increase            halui.spindle.0.increase         # reserved or whb.button.macro-3
-net pdnt.spindle.decrease                 whb.halui.spindle.decrease            halui.spindle.0.decrease         # reserved or whb.button.macro-4
+net pdnt.spindle.start                    whb.halui.spindle.start               halui.spindle.0.start              
+net pdnt.spindle.stop                     whb.halui.spindle.stop                halui.spindle.0.stop             
+net pdnt.spindle.forward                  whb.halui.spindle.forward             halui.spindle.0.forward          
+net pdnt.spindle.reverse                  whb.halui.spindle.reverse             halui.spindle.0.reverse          
+net pdnt.spindle.increase                 whb.halui.spindle.increase            halui.spindle.0.increase         # reserved whb.button.macro-3
+net pdnt.spindle.decrease                 whb.halui.spindle.decrease            halui.spindle.0.decrease         # reserved whb.button.macro-4
 
 
 # spindle speed override signals
@@ -144,12 +166,12 @@ net pdnt.spindle.override.increase        whb.halui.spindle-override.increase   
 net pdnt.spindle.override.decrease        whb.halui.spindle-override.decrease   halui.spindle.0.override.decrease
 
 
-# GUI feed rate related signals can be used when program is running and move GUI slider
+# GUI feed rate related signals can be used when program is running moving GUI slider
 net pdnt.feed-override.scale              whb.halui.feed-override.scale         halui.feed-override.scale        # needed for both FeedOverride+/- and rotary knob button
 net pdnt.max-velocity.value               whb.halui.max-velocity.value          halui.max-velocity.value         # needed for Mpg mode : button feed position% * max-velocity = Mpg feedrate
 
 
-# take feed override min/max values from the GUI
+# take feed override min/max values from/to the GUI
 net pdnt.feed-override.value              halui.feed-override.value             whb.halui.feed-override.value    # GUI feed rate related signals
 net pdnt.feed-override.increase           whb.halui.feed-override.increase      halui.feed-override.increase
 net pdnt.feed-override.decrease           whb.halui.feed-override.decrease      halui.feed-override.decrease

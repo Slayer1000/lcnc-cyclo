@@ -640,11 +640,12 @@ base Gtk classes.
 // .Buttons
 Check button:
 image:images/checkbutton.png[]
+
 Radio buttons:
 image:images/radiobutton.png[]
+
 Toggle button:
 image:images/button.png[]
-.
 
 [TIP]
 Defining radio button groups in Glade:
@@ -1398,7 +1399,7 @@ Text template for metric units::
 Text template for imperial units::
     You can use python formatting to display the position with different precision.
 Reference Type::
-    Absolute <<sec.machine-corrdinate-system,(machine origin)>>, Relative
+    Absolute <<sec.machine-coordinate-system,(machine origin)>>, Relative
     (to current user coordinate origin - G5x)
     or Distance-to-go (relative to current user coordinate origin)
 Joint Number::
@@ -1992,6 +1993,43 @@ Tooltip hovers provide a description.
 
 VCP Action widgets are one-shot type widgets. They implement a single action and
 are for use in simple buttons, menu entries or radio/check groups.
+
+=== VCP Action python
+
+This widget is used to execute small arbitrary python code. +
+The command string may use special keywords to access important functions.
+
+ * 'GSTAT' for access to the Gstat library that is used for linuxcnc status
+ * 'STAT' for access to linuxcnc's status via the linuxcnc python module
+ * 'CMD' for access to linuxcnc's commands via the linuxcnc python module
+ * 'EXT' for access to the handler file functions if available
+ * 'linuxcnc' for access to the linuxcnc python module
+ * 'self' for access to the widget instance
+
+There are options to select when the widget will be active. +
+There are options to set the mode before the command is executed. +
+example command to just print a message to the terminal: +
+[source,python]
+----
+print('action activated')
+----
+
+example command to set the machine to off state: +
+[source,python]
+----
+CMD.state(linuxcnc.STATE_OFF)
+----
+
+example command to call a handler function that passes data: +
+[source,python]
+----
+EXT.on_button_press(self, 100)
+----
+You can use a colon to separate multiple commands.
+[source,python]
+----
+print('Set Machine Off');CMD.state(linuxcnc.STATE_OFF)
+----
 
 === VCP ToggleAction widgets
 

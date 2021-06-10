@@ -137,11 +137,12 @@ static void update(void *arg, long period){
 
   // Check timers
   if(*(timer->in)){
-    *(timer->et) += period;
-
     // Update outputs
     if(*(timer->et) > *(timer->pt)){
       *(timer->q) = 1;
+    }
+    else{
+      *(timer->et) += period;
     }
   }
   else{

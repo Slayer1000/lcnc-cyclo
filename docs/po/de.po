@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-03 19:21+0000\n"
+"PO-Revision-Date: 2022-06-03 20:46+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -626,7 +626,7 @@ msgstr ""
 #: README.adoc:223
 #, no-wrap
 msgid "When the master document (english) changes"
-msgstr ""
+msgstr "Wenn sich das Masterdokument (englisch) ändert"
 
 #. type: Plain text
 #: README.adoc:227
@@ -634,6 +634,8 @@ msgid ""
 "When the master document (english) file has changed, use the po4a-updatepo "
 "to update the .po files:"
 msgstr ""
+"Wenn sich das Masterdokument (englisch) geändert hat, verwenden Sie po4a-"
+"updatepo, um die .po-Dateien zu aktualisieren:"
 
 #. type: Plain text
 #: README.adoc:233
@@ -645,12 +647,17 @@ msgid ""
 "  > -p file.fr.po\n"
 "```\n"
 msgstr ""
+"```\n"
+"po4a-updatepo -f text \\\n"
+"  > -m file.adoc \\\n"
+"  > -p file.fr.po\n"
+"```\n"
 
 #. type: Title ===
 #: README.adoc:234
 #, no-wrap
 msgid "How to add a new translation language"
-msgstr ""
+msgstr "Wie man eine neue Sprache hinzufügt"
 
 #. type: Plain text
 #: README.adoc:240
@@ -660,6 +667,10 @@ msgid ""
 "in the examples below.  There is a list of codes here: "
 "<https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes>"
 msgstr ""
+"Bestimmen Sie den ISO 639-1-Code für Ihre neue Sprache (z. B.: Englisch -> "
+"\"en\", Vietnamesisch -> \"vi\", usw.).  In den folgenden Beispielen wird "
+"daraus die Variable \"NEWLANG\".  Hier finden Sie eine Liste von Codes: "
+"<https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes>"
 
 #. type: Plain text
 #: README.adoc:244
@@ -668,6 +679,10 @@ msgid ""
 "means copying the language files from one of the existing languages, "
 "probably English since that's usually the most up-to-date."
 msgstr ""
+"Fügen Sie die asciidoc-Quelldateien mit Ihrer neuen Übersetzung hinzu. "
+"Normalerweise bedeutet das, dass Sie die Sprachdateien aus einer der "
+"vorhandenen Sprachen kopieren, wahrscheinlich Englisch, da dies "
+"normalerweise die aktuellste ist."
 
 #. type: Plain text
 #: README.adoc:249
@@ -677,6 +692,11 @@ msgid ""
 "code according to ISO 639-2 if no two letter code exist.  Add the new "
 "language code to the proper place in docs/po4a.conf."
 msgstr ""
+"Kopieren Sie docs/po/documentation.pot nach docs/po/documentation.$LANG.po, "
+"wobei $LANG ein zweistelliger Sprachcode nach ISO 639-1 ist, oder ein "
+"dreibuchstabiger Code nach ISO 639-2, wenn kein zweistelliger Code "
+"existiert.  Fügen Sie den neuen Sprachcode an der richtigen Stelle in docs/"
+"po4a.conf ein."
 
 #. type: Plain text
 #: README.adoc:252
@@ -684,6 +704,8 @@ msgid ""
 "Add the new files in the correct place in `docs/src/Submakefile` to ensure "
 "they will be built."
 msgstr ""
+"Fügen Sie die neuen Dateien an der richtigen Stelle in `docs/src/Submakefile`"
+" ein, um sicherzustellen, dass sie gebaut werden."
 
 #. type: Plain text
 #: README.adoc:256
@@ -692,6 +714,9 @@ msgid ""
 "the new doc package to the \"or\" list of the \"Recommends\" line of the "
 "linuxcnc main package."
 msgstr ""
+"Bearbeiten Sie debian/control.in, um das neue Paket linuxcnc-doc-$NEWLANG "
+"hinzuzufügen.  Fügen Sie das neue doc-Paket zur \"or\" Liste der \"Recommends"
+"\" Zeile des linuxcnc Hauptpakets hinzu."
 
 #. type: Plain text
 #: README.adoc:259
@@ -699,6 +724,8 @@ msgid ""
 "Add the new language to the list in the DOCS_PACKAGES variable in "
 "debian/configure."
 msgstr ""
+"Fügen Sie die neue Sprache zur Liste in der Variable DOCS_PACKAGES in debian/"
+"configure hinzu."
 
 #. type: Plain text
 #: README.adoc:262
@@ -706,6 +733,8 @@ msgid ""
 "If there is a texlive-lang-$NEWLANGUAGE package for your new language, add "
 "it to the DOC_DEPENDS variable in debian/configure."
 msgstr ""
+"Wenn es ein texlive-lang-$NEWLANGUAGE-Paket für Ihre neue Sprache gibt, "
+"fügen Sie es der DOC_DEPENDS-Variable in debian/configure hinzu."
 
 #. type: Plain text
 #: README.adoc:265
@@ -713,34 +742,38 @@ msgid ""
 "Add the appropriate `linuxcnc-doc-$NEWLANG.*` files for the new package, "
 "probably by copying and editing `debian/linuxcnc-doc-en.*`."
 msgstr ""
+"Fügen Sie die entsprechenden `linuxcnc-doc-$NEWLANG.*`-Dateien für das neue "
+"Paket hinzu, wahrscheinlich durch Kopieren und Bearbeiten von `debian/"
+"linuxcnc-doc-de.*`."
 
 #. type: Plain text
 #: README.adoc:267
 msgid "Test build the packages and verify!"
 msgstr ""
+"Bauen Sie die Pakete, führen Sie die Tests durch und überprüfen Sie sie!"
 
 #. type: Title =
 #: INSTALL.adoc:4
 #, no-wrap
 msgid "Build LinuxCNC for \"run in place\""
-msgstr ""
+msgstr "Bauen Sie LinuxCNC für eine Ausführung ohne Installation"
 
 #. type: Title ==
 #: INSTALL.adoc:6
 #, no-wrap
 msgid "Basic Instructions"
-msgstr ""
+msgstr "Grundlegende Anweisungen"
 
 #. type: Plain text
 #: INSTALL.adoc:9
 msgid "From the repository top level directory:"
-msgstr ""
+msgstr "Vom obersten Verzeichnis des Quellcode aus:"
 
 #. type: Plain text
 #: INSTALL.adoc:11
 #, no-wrap
 msgid "*Build LinuxCNC* +\n"
-msgstr ""
+msgstr "*LinuxCNC bauen* +\n"
 
 #. type: delimited block -
 #: INSTALL.adoc:19
@@ -753,16 +786,22 @@ msgid ""
 "make                                              <5>\n"
 "sudo make setuid                                  <6>\n"
 msgstr ""
+"cd src                                            <1>\n"
+"./autogen.sh                                      <2>\n"
+"./configure [--with-realtime=uspace|/usr/rtai...] <3>\n"
+"make clean                                        <4>\n"
+"make                                              <5>\n"
+"sudo make setuid                                  <6>\n"
 
 #. type: Plain text
 #: INSTALL.adoc:21
 msgid "Change to source directory"
-msgstr ""
+msgstr "Wechsel in das Quellverzeichnis"
 
 #. type: Plain text
 #: INSTALL.adoc:22
 msgid "Builds the configure script (uses `configure.in`)"
-msgstr ""
+msgstr "Erzeugt das configure-Skript (verwendet `configure.in`)"
 
 #. type: Plain text
 #: INSTALL.adoc:25
@@ -771,21 +810,26 @@ msgid ""
 "awhile. While running, it prints some messages telling which features it is "
 "checking for."
 msgstr ""
+"Konfigurieren Sie das Paket für Ihr System + Die Ausführung von `configure` "
+"dauert eine Weile. Während es läuft, gibt es einige Meldungen aus, die "
+"angeben, auf welche Funktionen es prüft."
 
 #. type: Plain text
 #: INSTALL.adoc:26
 msgid "Remove previous build(s) artifacts"
-msgstr ""
+msgstr "Entfernen früherer Build-Artefakte"
 
 #. type: Plain text
 #: INSTALL.adoc:27
 msgid "Build/compile the software package"
-msgstr ""
+msgstr "Erstellen/Kompilieren des Softwarepakets"
 
 #. type: Plain text
 #: INSTALL.adoc:28
 msgid "Set ownership and mode of built files"
 msgstr ""
+"Eigentümerschaft, Zugriffs- aud Ausführrechte der erstellten Dateien "
+"festlegen"
 
 #. type: Plain text
 #: INSTALL.adoc:32
@@ -795,12 +839,17 @@ msgid ""
 "      need to type `sh ./configure` instead to prevent `csh' from trying\n"
 "      to execute `configure' itself.\n"
 msgstr ""
+"Wenn Sie `csh` auf einer alten Version von System V verwenden, müssen Sie "
+"möglicherweise\n"
+"      stattdessen `sh ./configure` eingeben, um zu verhindern, dass `csh' "
+"versucht,\n"
+"      `configure' selbst auszuführen.\n"
 
 #. type: Plain text
 #: INSTALL.adoc:34
 #, no-wrap
 msgid "*Run LinuxCNC* +\n"
-msgstr ""
+msgstr "*LinuxCNC ausführen* +\n"
 
 #. type: delimited block -
 #: INSTALL.adoc:39
@@ -810,33 +859,37 @@ msgid ""
 "source scripts/rip-environment  <2>\n"
 "linuxcnc                        <3>\n"
 msgstr ""
+"cd ..                           <1>\n"
+"source scripts/rip-environment  <2>\n"
+"linuxcnc                        <3>\n"
 
 #. type: Plain text
 #: INSTALL.adoc:41
 msgid "Change back up to top level directory"
-msgstr ""
+msgstr "Wechseln Sie zurück in das oberste Verzeichnis"
 
 #. type: Plain text
 #: INSTALL.adoc:42
 msgid "Configure shell environment for LinuxCNC commands and Python modules"
 msgstr ""
+"Konfigurieren Sie die Shell-Umgebung für LinuxCNC-Befehle und Python-Module"
 
 #. type: Plain text
 #: INSTALL.adoc:43
 msgid "Run LinuxCNC"
-msgstr ""
+msgstr "Führen Sie LinuxCNC aus"
 
 #. type: Title ==
 #: INSTALL.adoc:44
 #, no-wrap
 msgid "Detailed description"
-msgstr ""
+msgstr "Detaillierte Beschreibung"
 
 #. type: Title ===
 #: INSTALL.adoc:46
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Run-time script"
-msgstr ""
+msgstr "Run-time Skript"
 
 #. type: Plain text
 #: INSTALL.adoc:50

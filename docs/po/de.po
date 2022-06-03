@@ -1,31 +1,33 @@
 # SOME DESCRIPTIVE TITLE
 # Copyright (C) YEAR Free Software Foundation, Inc.
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# Steffen Möller <steffen_moeller@gmx.de>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
+"PO-Revision-Date: 2022-06-05 15:54+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.13-dev\n"
 
 #. type: Title =
 #: README.adoc:4
 #, no-wrap
 msgid "README for Document Writers"
-msgstr ""
+msgstr "README zur Erstellung der Dokumentation"
 
 #. type: Title ==
 #: README.adoc:6
 #, no-wrap
 msgid "Adding files"
-msgstr ""
+msgstr "Dateien hinzufügen"
 
 #. type: Plain text
 #: README.adoc:10
@@ -33,6 +35,8 @@ msgid ""
 "The src/Submakefile, src/docs.xml and src/index.tmpl files must be updated "
 "to add a new document file."
 msgstr ""
+"Die Dateien src/Submakefile, src/docs.xml und src/index.tmpl müssen "
+"aktualisiert werden, um ein neues Dokument hinzuzufügen."
 
 #. type: Plain text
 #: README.adoc:14
@@ -41,6 +45,10 @@ msgid ""
 "documentation. e.g. if a new document belongs in the Master Documentation "
 "then an entry is required in src/Master_Documentation.adoc"
 msgstr ""
+"Die entsprechende pdf.adoc muss aktualisiert werden, um das neue Dokument in "
+"die pdf-Dokumentation aufzunehmen. Wenn z. B. ein neues Dokument in die "
+"Master-Dokumentation gehört, ist ein Eintrag in src/"
+"Master_Documentation.adoc erforderlich"
 
 #. type: Plain text
 #: README.adoc:18
@@ -49,12 +57,15 @@ msgid ""
 "of each individual HTML document. It should generally match the order of the "
 "index.tmpl"
 msgstr ""
+"docs.xml wird verwendet, um die Schaltflächen \"Zurück\" und \"Weiter\" oben "
+"in jedem einzelnen HTML-Dokument zu erstellen. Es sollte im Allgemeinen mit "
+"der Reihenfolge der index.tmpl übereinstimmen"
 
 #. type: Title ==
 #: README.adoc:19
 #, no-wrap
 msgid "Notes on LinuxCNC documentation"
-msgstr ""
+msgstr "Hinweise zur LinuxCNC-Dokumentation"
 
 #. type: Plain text
 #: README.adoc:24
@@ -63,12 +74,16 @@ msgid ""
 "files in this directory tree. Use \"--enable-build-documentation\" when "
 "invoking src/configure, and run \"make\" from src."
 msgstr ""
+"Das LinuxCNC-Haupt-Makefile kann optional die Dokumentation und andere "
+"Dateien in diesem Verzeichnisbaum erstellen. Verwenden Sie \"--enable-build-"
+"documentation\" beim Aufruf von src/configure, und führen Sie \"make\" von "
+"src aus."
 
 #. type: Title ==
 #: README.adoc:25
 #, no-wrap
 msgid "Notes about drawings"
-msgstr ""
+msgstr "Hinweise zu Zeichnungen"
 
 #. type: Plain text
 #: README.adoc:37
@@ -84,6 +99,18 @@ msgid ""
 "(https://repology.org/project/qcad/versions)[![Packaging "
 "status](https://repology.org/badge/tiny-repos/qcad.svg)]."
 msgstr ""
+"Viele der Dokumente enthalten Zeichnungen. Die meisten von ihnen wurden "
+"ursprünglich mit der unfreien Windows-Anwendung EasyCAD erstellt und dann in "
+".eps-Dateien exportiert und in die Dokumente aufgenommen. Die ursprünglichen "
+"'Quell' Dateien (EasyCad .FC7 Format) waren auf einem freien System nicht "
+"verwendbar.  Um dieses Problem zu beheben, wurden alle Quelldateien in .dxf-"
+"Dateien konvertiert und zu Git hinzugefügt. Die .dxf-Dateien können mit "
+"mehreren CAD-Paketen bearbeitet werden und dienen als 'Quell' Dateien für "
+"zukünftige Änderungen an den Zeichnungen.  Sie können von .dxf in Postscript "
+"(nicht .eps) mit QCAD konvertiert werden, das für viele Systeme verfügbar "
+"ist (https://repology.org/project/qcad/"
+"versions)[![Verpackungsstatus](https://repology.org/badge/tiny-repos/qcad."
+"svg)]."
 
 #. type: Plain text
 #: README.adoc:49
@@ -99,9 +126,22 @@ msgid ""
 "arrowheads to hollow before exporting them.  Hollow arrowheads don't look as "
 "nice as solid ones, but at least they are visible."
 msgstr ""
+"Leider unterstützt EasyCAD (und AutoCAD) eine Reihe von Elementen, die QCAD "
+"nicht richtig importiert. Dazu gehören einige, die in den LinuxCNC "
+"Zeichnungen verwendet wurden: gefüllte Kreise, gefüllte Pfeilspitzen, Linien "
+"mit einer Breite ungleich Null und gestrichelte Linien.  QCAD rendert "
+"gefüllte Kreise als hohl, es rendert alle Linien mit der gleichen Breite und "
+"es rendert gestrichelte Linien als solide, es sei denn, Sie sagen ihm, etwas "
+"anderes zu tun.  All diese Dinge machen die Zeichnungen weniger attraktiv, "
+"sind aber einigermaßen akzeptabel.  Allerdings importiert Qcad überhaupt "
+"keine gefüllten Pfeilspitzen, was die Zeichnungen erheblich beeinträchtigt.  "
+"Daher wurde EasyCad verwendet, um die Pfeilspitzen vor dem Exportieren in "
+"hohle Pfeilspitzen umzuwandeln.  Hohle Pfeilspitzen sehen zwar nicht so "
+"schön aus wie gefüllte, aber wenigstens sind sie sichtbar."
 
 #. type: Plain text
 #: README.adoc:55
+#, fuzzy
 msgid ""
 "Once exported, the arrowheads lose their relationship with the line they are "
 "on, and need to be moved and/or rotated manually if the line is moved.  I "
@@ -109,6 +149,12 @@ msgid ""
 "connection would remain broken. New lines with arrowheads can be created in "
 "Qcad with the 'leader' dimension tool."
 msgstr ""
+"Nach dem Exportieren verlieren die Pfeilspitzen ihre Beziehung zu der Linie, "
+"auf der sie sich befinden und müssen manuell verschoben und/oder gedreht "
+"werden, wenn die Linie verschoben wird.  Ich glaube, dass selbst wenn sie "
+"wieder in EasyCad importiert würden, die Verbindung zwischen Linie und Pfeil "
+"unterbrochen bleiben würde. Neue Linien mit Pfeilspitzen können in Qcad mit "
+"dem 'leader' dimension Werkzeug erstellt werden."
 
 #. type: Plain text
 #: README.adoc:62
@@ -119,6 +165,12 @@ msgid ""
 "because of changes in the software, we will have to edit the DXF files, "
 "generate PostScript, and use the less pretty, but factually correct images."
 msgstr ""
+"Da die ursprünglichen EPS-Dateien mit gefüllten Linien und Kreisen, breiten "
+"Linien und gestrichelten Linien so viel schöner aussehen, werden sie in Git "
+"verbleiben und sollten wahrscheinlich für die Dokumente verwendet werden. "
+"Wenn sie jedoch aufgrund von Änderungen in der Software ungenau werden, "
+"müssen wir die DXF-Dateien bearbeiten, PostScript erzeugen und die weniger "
+"schönen, aber sachlich korrekten Bilder verwenden."
 
 #. type: Plain text
 #: README.adoc:70
@@ -131,26 +183,35 @@ msgid ""
 "files. If/when the DXF files are edited, they have to be converted to "
 "PostScript manually as follows:"
 msgstr ""
+"Da QCAD selbst eine GUI-Anwendung ist, erfordert die DXF-zu-PostScript-"
+"Konvertierung ein \"clicky clicky\" und kann nicht automatisiert und in das "
+"Makefile integriert werden. Außerdem wird nicht jeder QCAD auf seinem System "
+"installiert haben.  Daher werden sowohl die DXF-Dateien als auch die "
+"resultierenden Postscript-Dateien in Git gespeichert, und der normale "
+"Dokumentationserstellungsprozess verwendet nur die PostScript-Dateien. Wenn "
+"die DXF-Dateien bearbeitet werden, müssen sie wie folgt manuell in "
+"PostScript konvertiert werden:"
 
 #. type: Plain text
 #: README.adoc:72
 msgid "Start QCAD"
-msgstr ""
+msgstr "QCAD starten"
 
 #. type: Plain text
 #: README.adoc:73
 msgid "File → Open → choose DXF file (the drawing appears in window)"
 msgstr ""
+"Datei → Öffnen → DXF-Datei auswählen (die Zeichnung erscheint im Fenster)"
 
 #. type: Plain text
 #: README.adoc:75
 msgid "Edit → Current Drawing Preferences → Paper + Set:"
-msgstr ""
+msgstr "Bearbeiten → Aktuelle Zeichnungsvorgaben → Papier + Einstellen:"
 
 #. type: Plain text
 #: README.adoc:76
 msgid "Paper size to \"Letter\","
-msgstr ""
+msgstr "Papierformat auf \"Letter\","
 
 #. type: Plain text
 #: README.adoc:78
@@ -158,6 +219,8 @@ msgid ""
 "Orientation to \"Landscape\" or Portrait\", depending on the aspect ratio of "
 "the drawing."
 msgstr ""
+"Ausrichtung auf \"Querformat\" oder Hochformat\", je nach Seitenverhältnis "
+"der Zeichnung."
 
 #. type: Plain text
 #: README.adoc:81
@@ -165,31 +228,37 @@ msgid ""
 "File → Print Preview + Click the \"Fit to page\" button on the toolbar (last "
 "button on the right - at least on version 2.0.4.0 of QCAD)"
 msgstr ""
+"Datei → Druckvorschau + Klicken Sie auf den \"An die Seite anpassen\" Knopf "
+"in der Werkzeugleiste (letzter Knopf auf der rechten Seite - zumindest in "
+"Version 2.0.4.0 von QCAD)"
 
 #. type: Plain text
 #: README.adoc:82
 msgid "File → Print"
-msgstr ""
+msgstr "Datei → Drucken"
 
 #. type: Plain text
 #: README.adoc:83
 msgid "Select \"Print to file\""
-msgstr ""
+msgstr "Wählen Sie \"In Datei drucken\""
 
 #. type: Plain text
 #: README.adoc:84
 msgid "Set the path to point to the same directory as the source .dxf file"
 msgstr ""
+"Legen Sie den Pfad so fest, dass er auf das gleiche Verzeichnis wie die .dxf-"
+"Quelldatei verweist"
 
 #. type: Plain text
 #: README.adoc:86
 msgid "Set the name to be the same as the source file, but .ps instead of .dxf"
 msgstr ""
+"Legen Sie den gleichen Namen wie die Quelldatei fest, aber .ps statt .dxf"
 
 #. type: Plain text
 #: README.adoc:87
 msgid "Click \"OK\""
-msgstr ""
+msgstr "\"OK\" klicken"
 
 #. type: Plain text
 #: README.adoc:92
@@ -199,6 +268,10 @@ msgid ""
 "available as a pre-compiled package, but available in source form from "
 "https://github.com/Seablade/vec2web"
 msgstr ""
+"Die Macher von QCAD haben auch einen GPL'ed Formatkonverter namens vec2web, "
+"der die Konvertierung von dxf nach Postscript über die Kommandozeile "
+"durchführen kann. Er ist nicht als vorkompiliertes Paket verfügbar, sondern "
+"im Quellcode unter https://github.com/Seablade/vec2web"
 
 #. type: Plain text
 #: README.adoc:97
@@ -208,6 +281,10 @@ msgid ""
 "it would be nice to automate conversion from DXF to PS for systems where "
 "vec2web is installed."
 msgstr ""
+"vec2web benötigt Qt 3 Entwicklungspakete zu kompilieren, so sollte es nicht "
+"eine Abhängigkeit für den Aufbau der LinuxCNC Docs sein. Aber wenn configure "
+"es erkennen kann, wäre es schön, die Konvertierung von DXF zu PS für solche "
+"Systeme zu automatisieren, auf denen vec2web installiert ist."
 
 #. type: Plain text
 #: README.adoc:101
@@ -216,27 +293,31 @@ msgid ""
 "contains a build script, but before you run it you must set $QTDIR to point "
 "at your Qt 3 installation — in my case it was:"
 msgstr ""
+"Um vec2web zu bauen, installieren Sie apt-get qt3-dev-tools.  Der vec2web-"
+"Tarball enthält ein Build-Skript, aber bevor Sie es ausführen, müssen Sie $"
+"QTDIR so einstellen, dass es auf Ihre Qt 3-Installation zeigt - in meinem "
+"Fall geschah dies durch:"
 
 #. type: Plain text
 #: README.adoc:105
 msgid "``` export QTDIR=/usr/share/qt3 ```"
-msgstr ""
+msgstr "``` export QTDIR=/usr/share/qt3 ```"
 
 #. type: Plain text
 #: README.adoc:107
 msgid "Then run the build script:"
-msgstr ""
+msgstr "Führen Sie dann das Build-Skript aus:"
 
 #. type: Plain text
 #: README.adoc:109 README.adoc:111
 msgid "```"
-msgstr ""
+msgstr "```"
 
 #. type: Block title
 #: README.adoc:109
 #, no-wrap
 msgid "/build_vec2web.sh"
-msgstr ""
+msgstr "/build_vec2web.sh"
 
 #. type: Plain text
 #: README.adoc:116
@@ -245,6 +326,9 @@ msgid ""
 "directory. + There is also no man page, but running it with no args prints "
 "the following usage instructions:"
 msgstr ""
+"Es gibt keinen Installationsschritt, die ausführbare Datei wird in das Build-"
+"Verzeichnis abgelegt. + Es gibt auch keine Manpage, aber wenn Sie sie ohne "
+"Argumente ausführen, werden die folgenden Verwendungsanweisungen ausgegeben:"
 
 #. type: Plain text
 #: README.adoc:123
@@ -257,18 +341,24 @@ msgid ""
 "        -y #      maximum y size for the output bitmap in pixel\n"
 "        -b        black/white instead of using colors\n"
 msgstr ""
+"```\n"
+"Verwendung: vec2web <input file> <output file> [options]\n"
+"Die Optionen sind:\n"
+"        -x #      maximale x-Größe für die Ausgabe-Bitmap in Pixel\n"
+"        -y #      maximale y-Größe für die Ausgabe-Bitmap in Pixel\n"
+"        -b        Schwarz/Weiß anstelle von Farben\n"
 
 #. type: Plain text
 #: README.adoc:124
 #, no-wrap
 msgid "[l|p]  orientation for PS output (landscape or portrait)\n"
-msgstr ""
+msgstr "[l|p] Ausrichtung für PS-Ausgabe (Quer- oder Hochformat)\n"
 
 #. type: Plain text
 #: README.adoc:125
 #, no-wrap
 msgid "-s ..     page size for PS output (A4, A5)\n"
-msgstr ""
+msgstr "-s ... Seitengröße für PS-Ausgabe (A4, A5)\n"
 
 #. type: Plain text
 #: README.adoc:129
@@ -278,6 +368,9 @@ msgid ""
 "        converts drawing.dxf to a portable network graphic\n"
 "```\n"
 msgstr ""
+"z.B. vec2web Zeichnung.dxf Zeichnung.png\n"
+"        wandelt drawing.dxf in eine portable Netzgrafik um\n"
+"```\n"
 
 #. type: Plain text
 #: README.adoc:135
@@ -288,38 +381,44 @@ msgid ""
 "library for reading DXF files, which might be worthwhile to the Linux CNC "
 "community."
 msgstr ""
+"Anfängliche Versuche, vec2web zu verwenden, führten dazu, dass die "
+"grafischen Teile der Zeichnung konvertiert wurden, aber der gesamte Text "
+"ging verloren. Ich weiß nicht, ob vec2web es wert ist, viel mehr Zeit darauf "
+"zu verwenden, aber es _ist_ GPLv2, und es enthält eine Bibliothek zum Lesen "
+"von DXF-Dateien, die für die Linux-CNC-Gemeinschaft von Interesse sein "
+"könnte."
 
 #. type: Title ===
 #: README.adoc:136
 #, no-wrap
 msgid "Drawings from QCAD"
-msgstr ""
+msgstr "Zeichnungen aus QCAD"
 
 #. type: Plain text
 #: README.adoc:139
 msgid "Save as .dxf to the same directory as the image"
-msgstr ""
+msgstr "Speichern als .dxf im gleichen Verzeichnis wie das Bild"
 
 #. type: Plain text
 #: README.adoc:140
 msgid "Set line thickness to 0.50mm"
-msgstr ""
+msgstr "Linienstärke auf 0,50 mm einstellen"
 
 #. type: Plain text
 #: README.adoc:141
 msgid "Export the image as 480 x 480 Resolution Auto .png"
-msgstr ""
+msgstr "Exportieren Sie das Bild als 480 x 480 Auflösung Auto .png"
 
 #. type: Title ==
 #: README.adoc:142
 #, no-wrap
 msgid "Dealing with translations"
-msgstr ""
+msgstr "Umgang mit Übersetzungen"
 
 #. type: Plain text
 #: README.adoc:145
 msgid "Translation of our documentation is in transition at the moment."
-msgstr ""
+msgstr "Die Übersetzung unserer Dokumentation wird derzeit überarbeitet."
 
 #. type: Plain text
 #: README.adoc:150
@@ -329,6 +428,10 @@ msgid ""
 "some point, and diverged from there over time.  This turned out not to be an "
 "ideal situation."
 msgstr ""
+"Wir haben einige Übersetzungen im alten Stil, die separate asciidoc .adoc-"
+"Dateien sind, die in Git eingecheckt wurden. Diese begannen irgendwann als "
+"Kopien der englischen Master-Dokumente und wichen mit der Zeit davon ab.  "
+"Das hat sich als nicht ideal herausgestellt."
 
 #. type: Plain text
 #: README.adoc:155
@@ -338,6 +441,10 @@ msgid ""
 "master document, and each paragraph is translated using gettext, just like "
 "the strings in our software."
 msgstr ""
+"Wir experimentieren mit einem neuen System, das https://po4a.alioth.debian."
+"org/[po4a] verwendet. Bei po4a ist der englische Text das Masterdokument, "
+"und jeder Absatz wird mit gettext übersetzt, genau wie die Strings in "
+"unserer Software."
 
 #. type: Plain text
 #: README.adoc:158
@@ -345,17 +452,20 @@ msgid ""
 "Some documentation of po4a is available in the "
 "https://po4a.alioth.debian.org/man/man7/po4a.7.php[po4a(7)] manpage."
 msgstr ""
+"Eine Dokumentation von po4a ist in der Manpage https://po4a.alioth.debian."
+"org/man/man7/po4a.7.php[po4a(7)] verfügbar."
 
 #. type: Plain text
 #: README.adoc:160
 msgid "We are using po4a version 0.62, available in Debian Bullseye."
 msgstr ""
+"Wir verwenden die po4a-Version 0.62, die in Debian Bullseye verfügbar ist."
 
 #. type: Title ===
 #: README.adoc:161
 #, no-wrap
 msgid "Transfer a translated file to po4a"
-msgstr ""
+msgstr "Übertragen einer übersetzten Datei in die po4a Umgebung"
 
 #. type: Plain text
 #: README.adoc:165
@@ -363,6 +473,9 @@ msgid ""
 "If there is a pre-existing translation of the file to your language, create "
 "a .po translation database seeded by the old translation."
 msgstr ""
+"Wenn es bereits eine Übersetzung der Datei in Ihre Sprache gibt, erstellen "
+"Sie eine .po-Übersetzungsdatenbank, die mit der alten Übersetzung gespeist "
+"wird."
 
 #. type: Plain text
 #: README.adoc:171
@@ -373,6 +486,11 @@ msgid ""
 "\"file.fr.po\". Creating PO file from adoc can be done by running this "
 "command:"
 msgstr ""
+"Wenn die englische Datei \"file.adoc\" heißt, dann heißt die alte bereits "
+"vorhandene übersetzte Datei wahrscheinlich \"file_fr.adoc\" (für die "
+"französische Übersetzung als Beispiel), und die Übersetzungsdatenbank sollte "
+"\"file.fr.po\" heißen. Das Erstellen einer PO-Datei aus der Adoc kann durch "
+"Ausführen des folgenden Befehls erfolgen:"
 
 #. type: Plain text
 #: README.adoc:179
@@ -386,11 +504,18 @@ msgid ""
 "  > -p ${f}.${l}.po)\n"
 "```\n"
 msgstr ""
+"```\n"
+"(f=getting-linuxcnc; l=cn; po4a-gettextize \\\n"
+"  > --format asciidoc \\\n"
+"  > -m ${f}.adoc -M utf8 \\\n"
+"  > -l ${f}_${l}.adoc -L utf8 \\\n"
+"  > -p ${f}.${l}.po)\n"
+"```\n"
 
 #. type: Plain text
 #: README.adoc:181
 msgid "Similarly, for translated manual pages:"
-msgstr ""
+msgstr "Ebenso für übersetzte Handbuchseiten:"
 
 #. type: Plain text
 #: README.adoc:189
@@ -404,6 +529,13 @@ msgid ""
 "  -p ${f}.${l}.po)\n"
 "```\n"
 msgstr ""
+"```\n"
+"(f=elbpcom.1; l=es; po4a-gettextize \\\n"
+"  > --format asciidoc \\\n"
+"  > -m man/man1/${f} -M utf8 \\\n"
+"  > -l man/${l}/man1/${f} -L utf8 \\\n"
+"  -p ${f}.${l}.po)\n"
+"```\n"
 
 #. type: Plain text
 #: README.adoc:192
@@ -411,6 +543,8 @@ msgid ""
 "To append the extracted translations to the combined PO file, do something "
 "like this:"
 msgstr ""
+"Um die extrahierten Übersetzungen an die kombinierte PO-Datei anzuhängen, "
+"gehen Sie folgendermaßen vor:"
 
 #. type: Plain text
 #: README.adoc:198
@@ -422,12 +556,18 @@ msgid ""
 "  > po/documentation.es.po\n"
 "```\n"
 msgstr ""
+"```\n"
+"msgcat --use-first po/documentation.es.po \\\n"
+"  > elbpcom.1.es.po \\\n"
+"  > po/documentation.es.po\n"
+"```\n"
 
 #. type: Title ===
 #: README.adoc:199
 #, no-wrap
 msgid "To create a new po4a translation of an untranslated file"
 msgstr ""
+"So erstellen Sie eine neue po4a-Übersetzung einer nicht übersetzten Datei"
 
 #. type: Plain text
 #: README.adoc:206
@@ -438,6 +578,11 @@ msgid ""
 "(for the swedish translation, as an example).  It is created by running this "
 "command:"
 msgstr ""
+"Wenn es keine bereits vorhandene Übersetzung der Datei in Ihre Sprache gibt, "
+"erstellen Sie zunächst eine leere .po-Datei.  Wenn die englische Datei \"file"
+".adoc\" heißt, sollte die Übersetzungsdatenbank \"file.se.po\" heißen (für "
+"die schwedische Übersetzung, als Beispiel).  Sie wird durch Ausführen dieses "
+"Befehls erstellt:"
 
 #. type: Plain text
 #: README.adoc:212
@@ -449,17 +594,22 @@ msgid ""
 "  > -p file.se.po\n"
 "```\n"
 msgstr ""
+"```\n"
+"po4a-gettextize --format text \\\n"
+"  > -m file.adoc -M utf8 \\\n"
+"  > -p file.se.po\n"
+"```\n"
 
 #. type: Title ===
 #: README.adoc:213
 #, no-wrap
 msgid "Improving the translation of a po4a-managed file"
-msgstr ""
+msgstr "Verbesserung der Übersetzung einer po4a-verwalteten Datei"
 
 #. type: Plain text
 #: README.adoc:216
 msgid "Translations are done paragraph by paragraph."
-msgstr ""
+msgstr "Übersetzungen erfolgen Absatz für Absatz."
 
 #. type: Plain text
 #: README.adoc:219
@@ -467,6 +617,8 @@ msgid ""
 "You can use a GUI tool like Poedit or Gtranslator or others, or you can "
 "(carefully!) edit the .po file by hand."
 msgstr ""
+"Sie können ein GUI-Tool wie Poedit oder Gtranslator oder andere verwenden, "
+"oder Sie können (sorgfältig!) die .po-Datei von Hand bearbeiten."
 
 #. type: Plain text
 #: README.adoc:222
@@ -474,12 +626,14 @@ msgid ""
 "The next time the translated document gets rebuilt, the updated translations "
 "will be used."
 msgstr ""
+"Wenn das übersetzte Dokument das nächste Mal neu erstellt wird, werden die "
+"aktualisierten Übersetzungen verwendet."
 
 #. type: Title ===
 #: README.adoc:223
 #, no-wrap
 msgid "When the master document (english) changes"
-msgstr ""
+msgstr "Wenn sich das Masterdokument (englisch) ändert"
 
 #. type: Plain text
 #: README.adoc:227
@@ -487,6 +641,8 @@ msgid ""
 "When the master document (english) file has changed, use the po4a-updatepo "
 "to update the .po files:"
 msgstr ""
+"Wenn sich das Masterdokument (englisch) geändert hat, verwenden Sie po4a-"
+"updatepo, um die .po-Dateien zu aktualisieren:"
 
 #. type: Plain text
 #: README.adoc:233
@@ -498,12 +654,17 @@ msgid ""
 "  > -p file.fr.po\n"
 "```\n"
 msgstr ""
+"```\n"
+"po4a-updatepo -f text \\\n"
+"  > -m file.adoc \\\n"
+"  > -p file.fr.po\n"
+"```\n"
 
 #. type: Title ===
 #: README.adoc:234
 #, no-wrap
 msgid "How to add a new translation language"
-msgstr ""
+msgstr "Wie man eine neue Sprache hinzufügt"
 
 #. type: Plain text
 #: README.adoc:240
@@ -513,6 +674,10 @@ msgid ""
 "in the examples below.  There is a list of codes here: "
 "<https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes>"
 msgstr ""
+"Bestimmen Sie den ISO 639-1-Code für Ihre neue Sprache (z. B.: Englisch -> "
+"\"en\", Vietnamesisch -> \"vi\", usw.).  In den folgenden Beispielen wird "
+"daraus die Variable \"NEWLANG\".  Hier finden Sie eine Liste von Codes: "
+"<https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes>"
 
 #. type: Plain text
 #: README.adoc:244
@@ -521,6 +686,10 @@ msgid ""
 "means copying the language files from one of the existing languages, "
 "probably English since that's usually the most up-to-date."
 msgstr ""
+"Fügen Sie die asciidoc-Quelldateien mit Ihrer neuen Übersetzung hinzu. "
+"Normalerweise bedeutet das, dass Sie die Sprachdateien aus einer der "
+"vorhandenen Sprachen kopieren, wahrscheinlich Englisch, da dies "
+"normalerweise die aktuellste ist."
 
 #. type: Plain text
 #: README.adoc:249
@@ -530,6 +699,11 @@ msgid ""
 "code according to ISO 639-2 if no two letter code exist.  Add the new "
 "language code to the proper place in docs/po4a.conf."
 msgstr ""
+"Kopieren Sie docs/po/documentation.pot nach docs/po/documentation.$LANG.po, "
+"wobei $LANG ein zweistelliger Sprachcode nach ISO 639-1 ist, oder ein "
+"dreibuchstabiger Code nach ISO 639-2, wenn kein zweistelliger Code "
+"existiert.  Fügen Sie den neuen Sprachcode an der richtigen Stelle in docs/"
+"po4a.conf ein."
 
 #. type: Plain text
 #: README.adoc:252
@@ -537,6 +711,8 @@ msgid ""
 "Add the new files in the correct place in `docs/src/Submakefile` to ensure "
 "they will be built."
 msgstr ""
+"Fügen Sie die neuen Dateien an der richtigen Stelle in `docs/src/Submakefile`"
+" ein, um sicherzustellen, dass sie gebaut werden."
 
 #. type: Plain text
 #: README.adoc:256
@@ -545,6 +721,9 @@ msgid ""
 "the new doc package to the \"or\" list of the \"Recommends\" line of the "
 "linuxcnc main package."
 msgstr ""
+"Bearbeiten Sie debian/control.in, um das neue Paket linuxcnc-doc-$NEWLANG "
+"hinzuzufügen.  Fügen Sie das neue doc-Paket zur \"or\" Liste der \"Recommends"
+"\" Zeile des linuxcnc Hauptpakets hinzu."
 
 #. type: Plain text
 #: README.adoc:259
@@ -552,6 +731,8 @@ msgid ""
 "Add the new language to the list in the DOCS_PACKAGES variable in "
 "debian/configure."
 msgstr ""
+"Fügen Sie die neue Sprache zur Liste in der Variable DOCS_PACKAGES in debian/"
+"configure hinzu."
 
 #. type: Plain text
 #: README.adoc:262
@@ -559,6 +740,8 @@ msgid ""
 "If there is a texlive-lang-$NEWLANGUAGE package for your new language, add "
 "it to the DOC_DEPENDS variable in debian/configure."
 msgstr ""
+"Wenn es ein texlive-lang-$NEWLANGUAGE-Paket für Ihre neue Sprache gibt, "
+"fügen Sie es der DOC_DEPENDS-Variable in debian/configure hinzu."
 
 #. type: Plain text
 #: README.adoc:265
@@ -566,34 +749,38 @@ msgid ""
 "Add the appropriate `linuxcnc-doc-$NEWLANG.*` files for the new package, "
 "probably by copying and editing `debian/linuxcnc-doc-en.*`."
 msgstr ""
+"Fügen Sie die entsprechenden `linuxcnc-doc-$NEWLANG.*`-Dateien für das neue "
+"Paket hinzu, wahrscheinlich durch Kopieren und Bearbeiten von `debian/"
+"linuxcnc-doc-de.*`."
 
 #. type: Plain text
 #: README.adoc:267
 msgid "Test build the packages and verify!"
 msgstr ""
+"Bauen Sie die Pakete, führen Sie die Tests durch und überprüfen Sie sie!"
 
 #. type: Title =
 #: INSTALL.adoc:4
 #, no-wrap
 msgid "Build LinuxCNC for \"run in place\""
-msgstr ""
+msgstr "Bauen Sie LinuxCNC für eine Ausführung ohne Installation"
 
 #. type: Title ==
 #: INSTALL.adoc:6
 #, no-wrap
 msgid "Basic Instructions"
-msgstr ""
+msgstr "Grundlegende Anweisungen"
 
 #. type: Plain text
 #: INSTALL.adoc:9
 msgid "From the repository top level directory:"
-msgstr ""
+msgstr "Vom obersten Verzeichnis des Quellcode aus:"
 
 #. type: Plain text
 #: INSTALL.adoc:11
 #, no-wrap
 msgid "*Build LinuxCNC* +\n"
-msgstr ""
+msgstr "*LinuxCNC bauen* +\n"
 
 #. type: delimited block -
 #: INSTALL.adoc:19
@@ -606,16 +793,22 @@ msgid ""
 "make                                              <5>\n"
 "sudo make setuid                                  <6>\n"
 msgstr ""
+"cd src                                            <1>\n"
+"./autogen.sh                                      <2>\n"
+"./configure [--with-realtime=uspace|/usr/rtai...] <3>\n"
+"make clean                                        <4>\n"
+"make                                              <5>\n"
+"sudo make setuid                                  <6>\n"
 
 #. type: Plain text
 #: INSTALL.adoc:21
 msgid "Change to source directory"
-msgstr ""
+msgstr "Wechsel in das Quellverzeichnis"
 
 #. type: Plain text
 #: INSTALL.adoc:22
 msgid "Builds the configure script (uses `configure.in`)"
-msgstr ""
+msgstr "Erzeugt das configure-Skript (verwendet `configure.in`)"
 
 #. type: Plain text
 #: INSTALL.adoc:25
@@ -624,21 +817,26 @@ msgid ""
 "awhile. While running, it prints some messages telling which features it is "
 "checking for."
 msgstr ""
+"Konfigurieren Sie das Paket für Ihr System + Die Ausführung von `configure` "
+"dauert eine Weile. Während es läuft, gibt es einige Meldungen aus, die "
+"angeben, auf welche Funktionen es prüft."
 
 #. type: Plain text
 #: INSTALL.adoc:26
 msgid "Remove previous build(s) artifacts"
-msgstr ""
+msgstr "Entfernen früherer Build-Artefakte"
 
 #. type: Plain text
 #: INSTALL.adoc:27
 msgid "Build/compile the software package"
-msgstr ""
+msgstr "Erstellen/Kompilieren des Softwarepakets"
 
 #. type: Plain text
 #: INSTALL.adoc:28
 msgid "Set ownership and mode of built files"
 msgstr ""
+"Eigentümerschaft, Zugriffs- aud Ausführrechte der erstellten Dateien "
+"festlegen"
 
 #. type: Plain text
 #: INSTALL.adoc:32
@@ -648,12 +846,17 @@ msgid ""
 "      need to type `sh ./configure` instead to prevent `csh' from trying\n"
 "      to execute `configure' itself.\n"
 msgstr ""
+"Wenn Sie `csh` auf einer alten Version von System V verwenden, müssen Sie "
+"möglicherweise\n"
+"      stattdessen `sh ./configure` eingeben, um zu verhindern, dass `csh' "
+"versucht,\n"
+"      `configure' selbst auszuführen.\n"
 
 #. type: Plain text
 #: INSTALL.adoc:34
 #, no-wrap
 msgid "*Run LinuxCNC* +\n"
-msgstr ""
+msgstr "*LinuxCNC ausführen* +\n"
 
 #. type: delimited block -
 #: INSTALL.adoc:39
@@ -663,33 +866,37 @@ msgid ""
 "source scripts/rip-environment  <2>\n"
 "linuxcnc                        <3>\n"
 msgstr ""
+"cd ..                           <1>\n"
+"source scripts/rip-environment  <2>\n"
+"linuxcnc                        <3>\n"
 
 #. type: Plain text
 #: INSTALL.adoc:41
 msgid "Change back up to top level directory"
-msgstr ""
+msgstr "Wechseln Sie zurück in das oberste Verzeichnis"
 
 #. type: Plain text
 #: INSTALL.adoc:42
 msgid "Configure shell environment for LinuxCNC commands and Python modules"
 msgstr ""
+"Konfigurieren Sie die Shell-Umgebung für LinuxCNC-Befehle und Python-Module"
 
 #. type: Plain text
 #: INSTALL.adoc:43
 msgid "Run LinuxCNC"
-msgstr ""
+msgstr "Führen Sie LinuxCNC aus"
 
 #. type: Title ==
 #: INSTALL.adoc:44
 #, no-wrap
 msgid "Detailed description"
-msgstr ""
+msgstr "Detaillierte Beschreibung"
 
 #. type: Title ===
 #: INSTALL.adoc:46
 #, no-wrap
 msgid "Run-time script"
-msgstr ""
+msgstr "Skript zum Programmstart"
 
 #. type: Plain text
 #: INSTALL.adoc:50
@@ -697,6 +904,9 @@ msgid ""
 "The runtime script is called *linuxcnc*, thus allowing you on an installed "
 "system to just type `linuxcnc` and get it running."
 msgstr ""
+"Das Skript zur Ausführung von LinuxCNC heißt *linuxcnc*, so dass Sie auf "
+"einem installierten System einfach `linuxcnc` eingeben und es mit allen "
+"passend gesetzten Umgebungsvariablen zum Laufen bringen können."
 
 #. type: Plain text
 #: INSTALL.adoc:58
@@ -708,12 +918,18 @@ msgid ""
 "`scripts/linuxcnc`. + `configure` will also replace some default values for "
 "your system (folders, paths, etc)."
 msgstr ""
+"Auf einem Run-in-Place-System (z. B. dem, das Sie gerade mit git anlegten), "
+"finden Sie das ausführbare Skript  `scripts/linuxcnc`. Nur hat eine frisch "
+"ausgecheckte lokale Instanz von LinuxCNC nocht nicht dieses scripts/linuxcnc`"
+" Datei, Sie finden nur `scripts/linuxcnc.in`. Durch Ausführen von `configure`"
+" wird dieses Template zu scripts/linuxcnc`. `configure` wird hierbei einige "
+"Standardwerte an Ihr System anpassen (Ordner, Pfade, etc.)."
 
 #. type: Title ===
 #: INSTALL.adoc:60
 #, no-wrap
 msgid "Configure script"
-msgstr ""
+msgstr "Configure Skript"
 
 #. type: Plain text
 #: INSTALL.adoc:65
@@ -722,45 +938,54 @@ msgid ""
 "system-dependent variables used during compilation. It uses those values to "
 "create:"
 msgstr ""
+"Das Shell-Skript *`configure`* versucht, die richtigen Werte für "
+"verschiedene systemabhängige Variablen zu ermitteln, die für die "
+"Kompilierung benötigt werden. Es verwendet diese Werte zum Erstellen:"
 
 #. type: Labeled list
 #: INSTALL.adoc:66
 #, no-wrap
 msgid "`Makefile.inc` file"
-msgstr ""
+msgstr "`Makefile.inc` Datei"
 
 #. type: Labeled list
 #: INSTALL.adoc:68
 #, no-wrap
 msgid "`config.status` shell script"
-msgstr ""
+msgstr "`config.status` shell Skript"
 
 #. type: Plain text
 #: INSTALL.adoc:70
 msgid "That you can run in the future to recreate the current configuration;"
 msgstr ""
+"Das Sie zukünftig ausführen können, um die aktuelle Konfiguration "
+"wiederherzustellen;"
 
 #. type: Labeled list
 #: INSTALL.adoc:71
 #, no-wrap
 msgid "`config.cache` file"
-msgstr ""
+msgstr "`config.cache` Datei"
 
 #. type: Plain text
 #: INSTALL.adoc:73
 msgid "That saves the results of its tests to speed up reconfiguring;"
 msgstr ""
+"Das speichert die Ergebnisse dessen Tests, um eine erneute Konfiguration zu "
+"beschleunigen;"
 
 #. type: Labeled list
 #: INSTALL.adoc:74
 #, no-wrap
 msgid "`config.log` file"
-msgstr ""
+msgstr "`config.log` Datei"
 
 #. type: Plain text
 #: INSTALL.adoc:76
 msgid "Containing compiler output (useful mainly for debugging `configure`)."
 msgstr ""
+"Enthält die Ausgabe des Compilers (nützlich vor allem zur Fehlersuche in "
+"`configure`)."
 
 #. type: Plain text
 #: INSTALL.adoc:81
@@ -770,12 +995,16 @@ msgid ""
 "`configure.in` if you want to change `configure`, or regenerate it using a "
 "newer version of `autoconf`."
 msgstr ""
+"Die Datei *`configure.ac`* wird von dem Skript `autogen.sh` aus dem Paket "
+"`autoconf` benutzt, um das Skript `configure` zu erstellen. Sie brauchen "
+"`configure.in` nur, wenn Sie `configure` ändern oder es mit einer neueren "
+"Version von `autoconf` neu erzeugen wollen."
 
 #. type: Title ====
 #: INSTALL.adoc:82
 #, no-wrap
 msgid "Optional Features"
-msgstr ""
+msgstr "Optionale Funktionen"
 
 #. type: Plain text
 #: INSTALL.adoc:89
@@ -786,6 +1015,11 @@ msgid ""
 "RT patches (refer to the documentation of the project on how to achieve "
 "that)."
 msgstr ""
+"LinuxCNC kann Hardware nur betreiben, wenn ein _Echtzeitsystem_ installiert "
+"wurde: entweder *RT-PREEMPT* oder *RTAI*. Wenn Sie keines hiervon "
+"installiert haben, können Sie nicht LinuxCNC nutzen, um Maschinen zu "
+"steuern. Bitte installieren Sie einen der RT-Patches (lesen Sie hier in der "
+"Dokumentation des Projekts nach)."
 
 #.  FIXME Add pointers for RT install
 #. type: Plain text
@@ -795,6 +1029,10 @@ msgid ""
 "possible using a _simulator mode_, which doesn't allow hardware control.  "
 "This is an alternate mode of *uspace* _realtime_."
 msgstr ""
+"Allerdings ist es möglich, LinuxCNC ohne ein Echtzeit-System zu testen. Dies "
+"ist möglich mit einem _simulator mode_, in dem die Hardware-Steuerung nicht "
+"gestatttet ist. Dies ist ein alternativer Modus der *uspace* "
+"_Echtzeit_-Umgebung."
 
 #. type: Plain text
 #: INSTALL.adoc:98
@@ -802,6 +1040,9 @@ msgid ""
 "To specify RT-PREEMPT or non-realtime, use `--with-realtime=uspace`.  "
 "Otherwise, use `--with-realtime=[location where rtai is installed]`."
 msgstr ""
+"Um RT-PREEMPT oder Nicht-Echtzeit anzugeben, verwenden Sie '--with-"
+"realtime=uspace'.  Andernfalls verwenden Sie '--with-realtime=[Ort, an dem "
+"rtai installiert ist]'."
 
 #. type: Plain text
 #: INSTALL.adoc:101
@@ -809,28 +1050,34 @@ msgid ""
 "If you don't want to generate the documentation from source use "
 "`--disable-build-documentation`"
 msgstr ""
+"Wenn Sie die Dokumentation nicht aus dem Quellcode erzeugen wollen, "
+"verwenden Sie `--disable-build-documentation`"
 
 #. type: Plain text
 #: INSTALL.adoc:103
 msgid "`configure` also accepts other arguments. Use `--help` to view the list."
 msgstr ""
+"`configure` nimmt auch andere Argumente entgegen. Benutzen Sie `--help` um "
+"diese Liste zu sehen."
 
 #. type: Title ====
 #: INSTALL.adoc:104
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Operation Controls"
-msgstr ""
+msgstr "Betriebssteuerung"
 
 #. type: Plain text
 #: INSTALL.adoc:107
 msgid "`configure` recognizes the following options to control how it operates:"
 msgstr ""
+"`configure` erkennt die folgenden Optionen, um dessen Arbeitsweise zu "
+"steuern:"
 
 #. type: Labeled list
 #: INSTALL.adoc:108
 #, no-wrap
 msgid "`--cache-file=FILE`"
-msgstr ""
+msgstr "`--cache-file=DATEI`"
 
 #. type: Plain text
 #: INSTALL.adoc:112
@@ -838,23 +1085,26 @@ msgid ""
 "Use and save the results of the tests in FILE instead of `./config.cache`. + "
 "Set FILE to `/dev/null` to disable caching, for debugging `configure`."
 msgstr ""
+"Verwenden und speichern Sie die Ergebnisse der Tests in DATEI anstelle von "
+"`./config.cache`. Setzen Sie DATEI auf `/dev/null`, um die "
+"Zwischenspeicherung zu deaktivieren und`configure` zu debuggen."
 
 #. type: Labeled list
 #: INSTALL.adoc:113
 #, no-wrap
 msgid "`--help`"
-msgstr ""
+msgstr "`--help`"
 
 #. type: Plain text
 #: INSTALL.adoc:115
 msgid "Print a summary of the options to `configure`, and exit."
-msgstr ""
+msgstr "Eine Zusammenfassung der Optionen für `configure` ausgeben und beenden."
 
 #. type: Labeled list
 #: INSTALL.adoc:116
 #, no-wrap
 msgid "`--quiet` | `--silent` | `-q`"
-msgstr ""
+msgstr "`--quiet` | `--silent` | `-q`"
 
 #. type: Plain text
 #: INSTALL.adoc:120
@@ -863,12 +1113,15 @@ msgid ""
 "normal output, redirect it to `/dev/null` (any error messages will still be "
 "shown)."
 msgstr ""
+"Geben Sie keine Meldungen darüber aus, welche Prüfungen durchgeführt werden. "
+"Um alle normalen Ausgaben zu unterdrücken, leiten Sie sie nach `/dev/null` "
+"um (Fehlermeldungen werden weiterhin angezeigt)."
 
 #. type: Labeled list
 #: INSTALL.adoc:121
 #, no-wrap
 msgid "`--srcdir=DIR`"
-msgstr ""
+msgstr "`--srcdir=DIR`"
 
 #. type: Plain text
 #: INSTALL.adoc:124
@@ -876,12 +1129,14 @@ msgid ""
 "Look for the package's source code in directory DIR. + Usually `configure' "
 "can determine that directory automatically."
 msgstr ""
+"Suchen Sie den Quellcode des Pakets im Verzeichnis DIR. + Normalerweise kann "
+"`configure' dieses Verzeichnis automatisch ermitteln."
 
 #. type: Labeled list
 #: INSTALL.adoc:125
 #, no-wrap
 msgid "`--version`"
-msgstr ""
+msgstr "`--version`"
 
 #. type: Plain text
 #: INSTALL.adoc:127
@@ -889,12 +1144,14 @@ msgid ""
 "Print the version of _Autoconf_ used to generate the `configure' script and "
 "exit."
 msgstr ""
+"Gibt die Version von _Autoconf_ aus, die zur Erzeugung des `configure' "
+"Skripts verwendet wurde, und beendet sich."
 
 #. type: Title =
 #: src/Master_Developer.adoc:7
 #, no-wrap
 msgid "Developer Manual V{lversion}, {date}"
-msgstr ""
+msgstr "Entwickler-Handbuch V{lversion}, {date}"
 
 #. type: Title ==
 #: src/Master_Developer.adoc:9 src/Master_Documentation.adoc:18
@@ -910,101 +1167,101 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:15 src/user/user-intro.adoc:7
 #, no-wrap
 msgid "Introduction"
-msgstr ""
+msgstr "Einführung"
 
 #. type: Target for macro image
 #: src/Master_Developer.adoc:11 src/Master_Documentation.adoc:20
 #: src/Master_Getting_Started.adoc:13
 #, no-wrap
 msgid "common/images/emc2-intro.png"
-msgstr ""
+msgstr "common/images/emc2-intro.png"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:8
 #, no-wrap
 msgid "LinuxCNC V{lversion}, {date}"
-msgstr ""
+msgstr "LinuxCNC V{lversion}, {date}"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:10
 #, no-wrap
 msgid "Contents"
-msgstr ""
+msgstr "Inhalt"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:14
 #, no-wrap
 msgid "About LinuxCNC"
-msgstr ""
+msgstr "Über LinuxCNC"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:24
 #, no-wrap
 msgid "LinuxCNC History"
-msgstr ""
+msgstr "LinuxCNC Geschichte"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:30
 #, no-wrap
 msgid "Using LinuxCNC"
-msgstr ""
+msgstr "LinuxCNC anwenden"
 
 #. type: Title ==
 #: src/Master_Documentation.adoc:34 src/Master_Documentation.adoc:120
 #: src/drivers/pluto-p.adoc:7
 #, no-wrap
 msgid "General Info"
-msgstr ""
+msgstr "Allgemeine Informationen"
 
 #. type: Title ==
 #: src/Master_Documentation.adoc:62 src/Master_Documentation.adoc:188
 #: src/code/code-notes.adoc:797
 #, no-wrap
 msgid "User Interfaces"
-msgstr ""
+msgstr "Benutzerschnittstellen"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:82
 #, no-wrap
 msgid "Programming"
-msgstr ""
+msgstr "Programmierung"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:106
 #, no-wrap
 msgid "Tool Compensation"
-msgstr ""
+msgstr "Werkzeugkompensation"
 
 #. type: Title ===
 #: src/Master_Documentation.adoc:116 src/Master_Documentation.adoc:134
 #: src/config/ini-homing.adoc:110 src/drivers/hostmot2.adoc:745
 #, no-wrap
 msgid "Configuration"
-msgstr ""
+msgstr "Konfiguration"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:158
 #, no-wrap
 msgid "Control Panels"
-msgstr ""
+msgstr "Bedienfelder"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:206
 #, no-wrap
 msgid "Drivers"
-msgstr ""
+msgstr "Treiber"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:240
 #, no-wrap
 msgid "Driver Examples"
-msgstr ""
+msgstr "Beispiele für Treiber"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:254
 #, no-wrap
 msgid "PLC"
-msgstr ""
+msgstr "PLC/SPS"
 
 #. type: TH
 #: src/Master_Documentation.adoc:266 src/common/glossary.adoc:184
@@ -1022,48 +1279,51 @@ msgstr ""
 #: man/man3/rtapi_get_time.3rtapi:1 man/man3/undocumented.3hal:1
 #, no-wrap
 msgid "HAL"
-msgstr ""
+msgstr "HAL"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:301
 #, no-wrap
 msgid "Advanced Topics"
-msgstr ""
+msgstr "Fortgeschrittene Themen"
 
 #. type: Title =
 #: src/Master_Getting_Started.adoc:7
 #, no-wrap
 msgid "Getting Started V{lversion}, {date}"
-msgstr ""
+msgstr "Erste Schritte V{lversion}, {datum}"
 
 #. type: Plain text
 #: src/Master_Getting_Started.adoc:10
 msgid "The LinuxCNC Team"
-msgstr ""
+msgstr "Das LinuxCNC-Team"
 
 #. type: Title =
 #: src/Master_Integrator.adoc:7
 #, no-wrap
 msgid "Integrator Information V{lversion}, {date}"
-msgstr ""
+msgstr "Integrator Information V{lversion}, {Datum}"
 
 #. type: Title =
 #: help/rtfaults.adoc:3
 #, no-wrap
 msgid "RT Faults"
-msgstr ""
+msgstr "RT-Fehler"
 
 #. type: Plain text
 #: help/rtfaults.adoc:6
 msgid "Finding line number information for faults in realtime components"
-msgstr ""
+msgstr "Suche nach Zeilennummern bei Fehlern in Echtzeitkomponenten"
 
 #. type: Plain text
 #: help/rtfaults.adoc:9
+#, fuzzy
 msgid ""
 "Get a version of LinuxCNC which prints the faulting instruction address "
 "(that includes this version of LinuxCNC)"
 msgstr ""
+"Holen Sie sich eine Version von LinuxCNC, die die fehlerhafte Anweisung "
+"Adresse druckt (die diese Version von LinuxCNC enthält)"
 
 #. type: Plain text
 #: help/rtfaults.adoc:13
@@ -1071,28 +1331,32 @@ msgid ""
 "Include debugging info in your modules. + For built-in modules, below the "
 "definition of EXTRA_CFLAGS in Makefile, add:"
 msgstr ""
+"Fügen Sie Debugging-Informationen in Ihre Module ein. Für eingebaute Module "
+"fügen Sie unterhalb der Definition von EXTRA_CFLAGS im Makefile hinzu:"
 
 #. type: Plain text
 #: help/rtfaults.adoc:15
 #, no-wrap
 msgid "EXTRA_CFLAGS += -g\n"
-msgstr ""
+msgstr "EXTRA_CFLAGS += -g\n"
 
 #. type: Plain text
 #: help/rtfaults.adoc:17
 msgid "For standalone modules, add the same line just above the line:"
 msgstr ""
+"Fügen Sie bei eigenständigen Modulen dieselbe Zeile direkt über dieser Zeile "
+"hinzu:"
 
 #. type: Plain text
 #: help/rtfaults.adoc:19
 #, no-wrap
 msgid "  ifeq ($(BUILDSYS),kbuild)\n"
-msgstr ""
+msgstr "  ifeq ($(BUILDSYS),kbuild)\n"
 
 #. type: Plain text
 #: help/rtfaults.adoc:21
 msgid "and (re)build the component"
-msgstr ""
+msgstr "und bauen (nochmals) die Komponente"
 
 #. type: Plain text
 #: help/rtfaults.adoc:25
@@ -1100,11 +1364,13 @@ msgid ""
 "Run hal until the fault occurs. + *DO NOT EXIT THE HAL SESSION YET*. + You "
 "must find the start of the module (step 5) first."
 msgstr ""
+"Führen Sie hal aus, bis der Fehler auftritt. * BEENDEN SIE DIE HAL-SESSION "
+"NOCH NICHT*. Sie müssen zuerst den Anfang des Moduls finden (Schritt 5)."
 
 #. type: Plain text
 #: help/rtfaults.adoc:28
 msgid "Note the ip (instruction pointer) address in dmesg. + e.g.:"
-msgstr ""
+msgstr "Beachten Sie die ip-Adresse (instruction pointer) in dmesg, z.B.:"
 
 #. type: Plain text
 #: help/rtfaults.adoc:31
@@ -1113,11 +1379,13 @@ msgid ""
 "RTAPI: Task 1[c2800000]: Fault with vec=14, signo=11 ip=c93dc01a.\n"
 "^^^^^^^^\n"
 msgstr ""
+"RTAPI: Task 1[c2800000]: Fault with vec=14, signo=11 ip=c93dc01a.\n"
+"^^^^^^^^\n"
 
 #. type: Plain text
 #: help/rtfaults.adoc:33
 msgid "Find the module which contains the offending IP."
-msgstr ""
+msgstr "Suchen Sie das Modul, das die beanstandete IP enthält."
 
 #. type: Plain text
 #: help/rtfaults.adoc:38
@@ -1128,11 +1396,15 @@ msgid ""
 "fault 1626 1 motmod, Live 0xc93dc000\n"
 "hal_lib 30517 2 motmod,fault, Live 0xc93d5000\n"
 msgstr ""
+"$ cat /proc/modules\n"
+"motmod 142230 0 - Live 0xc93df000\n"
+"fault 1626 1 motmod, Live 0xc93dc000\n"
+"hal_lib 30517 2 motmod,fault, Live 0xc93d5000\n"
 
 #. type: Plain text
 #: help/rtfaults.adoc:40
 msgid "Now you can exit hal/emc2."
-msgstr ""
+msgstr "Jetzt können Sie hal/emc2 beenden."
 
 #. type: Plain text
 #: help/rtfaults.adoc:44
@@ -1140,6 +1412,9 @@ msgid ""
 "Subtract the start of the module from the faulting ip (in this case, 0x1a) + "
 "Among other ways to do this, you can use the shell:"
 msgstr ""
+"Subtrahieren Sie den Anfang des Moduls von der fehlerhaften IP (in diesem "
+"Fall 0x1a). Neben anderen Möglichkeiten, dies zu tun, können Sie die Shell "
+"verwenden:"
 
 #. type: Plain text
 #: help/rtfaults.adoc:47
@@ -1148,11 +1423,14 @@ msgid ""
 "$ printf \"0x%x\\n\" $((0xc93dc01a-0xc93dc000))\n"
 "0x1a\n"
 msgstr ""
+"$ printf \"0x%x\\n"
+"\" $((0xc93dc01a-0xc93dc000))\n"
+"0x1a\n"
 
 #. type: Plain text
 #: help/rtfaults.adoc:49
 msgid "Use addr2line to find out the source code line:"
-msgstr ""
+msgstr "Verwenden Sie addr2line, um die Quellcodezeile zu ermitteln:"
 
 #. type: Plain text
 #: help/rtfaults.adoc:52
@@ -1161,6 +1439,8 @@ msgid ""
 "$ addr2line -e emc2-dev/src/fault.ko 0x1a\n"
 "/usr/src/linux-headers-2.6.32-122-rtai/hal/components/fault.comp:9\n"
 msgstr ""
+"$ addr2line -e emc2-dev/src/fault.ko 0x1a\n"
+"/usr/src/linux-headers-2.6.32-122-rtai/hal/components/fault.comp:9\n"
 
 #. type: Plain text
 #: help/rtfaults.adoc:55
@@ -1168,17 +1448,19 @@ msgid ""
 "Ignore how the directory name is wrong and see whether this has helped you "
 "localize the problem:"
 msgstr ""
+"Ignorieren Sie, dass der Verzeichnisname falsch ist, und sehen Sie nach, ob "
+"Sie das Problem dadurch lokalisieren konnten:"
 
 #. type: Plain text
 #: help/rtfaults.adoc:57
 #, no-wrap
 msgid "  fault.comp:9          *(int*)0 = 0;\n"
-msgstr ""
+msgstr "  fault.comp:9          *(int*)0 = 0;\n"
 
 #. type: Plain text
 #: help/rtfaults.adoc:59
 msgid "Yup! Looks like it has."
-msgstr ""
+msgstr "Yup! Sieht aus, als hätte es das."
 
 #. type: Plain text
 #: help/rtfaults.adoc:64
@@ -1187,25 +1469,30 @@ msgid ""
 "0x, it is taken to be a hex number, and you'll get the wrong line-number "
 "information.  Take care to always use hex addresses with addr2line."
 msgstr ""
+"Beachten Sie, dass selbst wenn Sie dem Adressargument von addr2line kein 0x "
+"voranstellen, dies als Hexadezimalzahl interpretiert wird. Entsprechend "
+"erhalten Sie die falschen Zeilennummerninformationen bei der Übergabe von "
+"Dezimalzahlen. Achten Sie daher darauf, mit addr2line immer hexadezimale "
+"Adressen zu verwenden."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:4 src/config/pncconf.adoc:168
 #: src/user/user-intro.adoc:137
 #, no-wrap
 msgid "TkLinuxCNC"
-msgstr ""
+msgstr "TkLinuxCNC"
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:6
 #, no-wrap
 msgid "Menus"
-msgstr ""
+msgstr "Menüs"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:8
 #, no-wrap
 msgid "*File -> Run...*"
-msgstr ""
+msgstr "*Datei -> Ausführen...*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:11
@@ -1213,12 +1500,14 @@ msgid ""
 "Prompts for an NC program to run. + You need to be in Auto mode, or you'll "
 "get an error."
 msgstr ""
+"Fordert Sie auf, ein NC-Programm auszuführen. Sie müssen sich im Auto-Modus "
+"befinden, sonst erhalten Sie eine Fehlermeldung."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:12
 #, no-wrap
 msgid "*File -> Reset*"
-msgstr ""
+msgstr "*Datei -> Reset*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:15
@@ -1226,23 +1515,27 @@ msgid ""
 "Resets the interpreter. + The modal G- and M-codes are set to their "
 "defaults."
 msgstr ""
+"Setzt den Interpreter zurück. Die modalen G- und M-Codes werden auf ihre "
+"Standardwerte gesetzt."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:16
 #, no-wrap
 msgid "*File -> Quit*"
-msgstr ""
+msgstr "*Datei -> Beenden*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:19
 msgid "Quits the Tkemc graphical application. + The controller will also shut down."
 msgstr ""
+"Beendet die grafische Anwendung Tkemc. Der Controller wird ebenfalls "
+"heruntergefahren."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:20
 #, no-wrap
 msgid "*View -> Tools*"
-msgstr ""
+msgstr "*Ansicht -> Werkzeuge*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:27
@@ -1252,12 +1545,17 @@ msgid ""
 "Tab and Return affect the text, so you have to click the 'Done' button with "
 "the mouse."
 msgstr ""
+"Zeigt die Werkzeugtabelle und biete Gelegenheit, diese Tabelle zu "
+"bearbeiten. Wenn Sie die Schaltfläche 'Fertig' anklicken, wird die Tabelle "
+"gespeichert und in die Steuerung geladen. Beachten Sie, dass Tab und Return "
+"den Text beeinflussen, so dass Sie die Schaltfläche 'Fertig' mit der Maus "
+"anklicken müssen."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:28
 #, no-wrap
 msgid "*View -> Offsets and Variables*"
-msgstr ""
+msgstr "*Ansicht -> Offsets/Korrekturen und Variablen*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:36
@@ -1267,12 +1565,18 @@ msgid ""
 "the file and reload it into the controller. + Note that Tab and Return "
 "affect the text, so you have to click the Done button with the mouse."
 msgstr ""
+"Zeigt die Interpreterparameter an, die Arbeitsoffsets und Benutzervariablen "
+"enthalten, und ermöglicht, diese Datei zu bearbeiten.\n"
+"Wenn Sie auf die Schaltfläche Fertig klicken, wird die Datei gespeichert und "
+"wieder in die Steuerung geladen.\n"
+"Tab und Return werden in den Text übertragen, so dass Sie die Schaltfläche "
+"Fertig mit der Maus anklicken müssen."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:37
 #, no-wrap
 msgid "*Settings -> Relative Display, Actual Display*"
-msgstr ""
+msgstr "*Einstellungen -> Relative Anzeige, Tatsächliche Anzeige*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:41
@@ -1281,12 +1585,15 @@ msgid ""
 "or in absolute machine coordinates. + In relative display mode, the work "
 "offsets are shown also."
 msgstr ""
+"Stellt die Anzeige so ein, dass die Positionen relativ zum aktuellen "
+"Arbeitsversatz oder in absoluten Maschinenkoordinaten angezeigt werden. Im "
+"relativen Anzeigemodus werden auch die Werksoffsets angezeigt."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:42
 #, no-wrap
 msgid "*Settings -> Actual Position, Commanded Position*"
-msgstr ""
+msgstr "*Einstellungen -> Aktuelle Position, befohlene Position*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:46
@@ -1295,34 +1602,37 @@ msgid ""
 "by their feedback, or the commanded position, which is where the controller "
 "is commanding them to go."
 msgstr ""
+"Stellt das Display so ein, dass es entweder die tatsächliche Position der "
+"Achsen anzeigt, wie sie von ihren Rückmeldungen gemeldet wird, oder die "
+"befohlene Position, d. h. die Position, die der Controller ihnen vorgibt."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:47
 #, no-wrap
 msgid "*Help -> Help...*"
-msgstr ""
+msgstr "*Hilfe -> Hilfe...*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:49
 msgid "Brings up this help window."
-msgstr ""
+msgstr "Zeigt dieses Hilfefenster an."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:50
 #, no-wrap
 msgid "*Help -> About...*"
-msgstr ""
+msgstr "*Hilfe -> Über...*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:52
 msgid "Brings up a credits window."
-msgstr ""
+msgstr "Zeigt ein Fenster mit den Credits an."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:53
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Status Command Buttons"
-msgstr ""
+msgstr "Status Befehlsschaltflächen"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:59
@@ -1331,12 +1641,16 @@ msgid ""
 "status. Click on them to pop up menus that send commands to the EMC. The "
 "labels on these buttons will change to reflect the new status."
 msgstr ""
+"Die Schaltflächen in den nächsten beiden Zeilen sind entsprechend dem "
+"aktuellen EMC-Status beschriftet. Klicken Sie auf sie, um Menüs aufzurufen, "
+"die Befehle an die EMC senden. Die Beschriftung dieser Schaltflächen ändert "
+"sich, um den neuen Status wiederzugeben."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:60
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "*ON/ESTOP - RESET/ESTOP*"
-msgstr ""
+msgstr "*ON/ESTOP - RESET/ESTOP*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:69
@@ -1349,6 +1663,14 @@ msgid ""
 "keys F1 and F2 will toggle the states of the estop and servo systems, "
 "respectively. The Function Keys are listed completely below."
 msgstr ""
+"Ändert den Betriebszustand des Geräts. Beim Einschalten befindet sich die "
+"Maschine im NOTAUS (ESTOP). Wenn Sie Notaus Reset wählen, wird die Notaus-"
+"Schaltung aktiviert, aber die Servos sind noch nicht aktiviert. Wenn Sie "
+"Maschine Ein wählen, werden die Servos aktiviert. Wenn Sie Maschine aus "
+"wählen, werden die Servos deaktiviert. Wenn Sie Notaus wählen, kehrt die "
+"Maschine jederzeit in den Ausgangszustand zurück, in dem sie gesperrt war. "
+"Die Funktionstasten F1 und F2 schalten die Zustände des Estop- bzw. "
+"Servosystems um. Die Funktionstasten sind unten vollständig aufgeführt."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:75
@@ -1359,23 +1681,27 @@ msgid ""
 "Always use the hardware estop to assure physical disabling of the\n"
 "machine.\n"
 msgstr ""
+"*SICHERHEITSHINWEIS:* ESTOP versetzt die Maschine in den Sperrzustand, aber\n"
+"sollte aber im Notfall nicht verwendet werden, um diese Aktion auszulösen.\n"
+"Verwenden Sie immer den Hardware-Estopp, um die physische Deaktivierung des\n"
+"Maschine sicherzustellen.\n"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:76
 #, no-wrap
 msgid "*MANUAL / AUTO / MDI*"
-msgstr ""
+msgstr "*MANUAL / AUTO / MDI*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:78
 msgid "Changes the execution mode of the machine. +"
-msgstr ""
+msgstr "Ändert den Ausführungsmodus der Maschine. +"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:78
 #, no-wrap
 msgid "*Manual mode*"
-msgstr ""
+msgstr "*Manueller Modus*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:82
@@ -1385,12 +1711,15 @@ msgid ""
 "the coolant and spindle. +\n"
 "Function key F3 puts the controller into manual mode.\n"
 msgstr ""
+"Ermöglicht dem Bediener, die Achsen zu verfahren und zu fixieren sowie die\n"
+"Kühlmittel und Spindel. +\n"
+"Die Funktionstaste F3 versetzt die Steuerung in den manuellen Modus.\n"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:82
 #, no-wrap
 msgid "*Auto mode*"
-msgstr ""
+msgstr "*Auto-Modus*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:86
@@ -1400,12 +1729,15 @@ msgid ""
 "them, and pause/step/resume them. +\n"
 "F4 puts the controller into Auto mode.\n"
 msgstr ""
+"Ermöglicht dem Bediener, Programme in die Maschine zu laden, auszuführen\n"
+"laufen zu lassen und sie anzuhalten/(auch schrittweise) fortzusetzen. +\n"
+"F4 versetzt die Steuerung in den Auto-Modus.\n"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:86
 #, no-wrap
 msgid "*Manual Data Input (MDI)*"
-msgstr ""
+msgstr "*Manuelle Dateneingabe (MDI)*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:89
@@ -1414,12 +1746,15 @@ msgid ""
 "Mode allows the operator to type in blocks of NC code interactively. +\n"
 "F5 puts the controller into MDI mode.\n"
 msgstr ""
+"Der Modus ermöglicht es dem Bediener, NC-Codeblöcke interaktiv einzugeben. +"
+"\n"
+"F5 versetzt den Controller in den MDI-Modus.\n"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:90
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "*MIST ON/OFF, FLOOD ON/OFF*"
-msgstr ""
+msgstr "*MIST/NEBEL EIN/AUS, FLUT EIN/AUS*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:95
@@ -1428,12 +1763,16 @@ msgid ""
 "of the mist coolant. + Function key F8 toggles the state of the coolant "
 "coolant. + These buttons and function keys only work in Manual mode."
 msgstr ""
+"Schaltet die Nebel- oder Flutkühlung ein oder aus. Funktionstaste F7 "
+"schaltet den Zustand des Nebelkühlmittels um. Funktionstaste F8 schaltet den "
+"Zustand des Flut-Kühlmittels um. Diese Tasten und Funktionstasten "
+"funktionieren nur im manuellen Modus."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:96
 #, no-wrap
 msgid "*SPINDLE FORWARD/REVERSE/OFF*"
-msgstr ""
+msgstr "*SPINDEL VORWÄRTS/RÜCKWÄRTS/AUS*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:102
@@ -1443,6 +1782,12 @@ msgid ""
 "on reverse if it's off, or off it it's on. + These buttons and function keys "
 "only work in Manual mode."
 msgstr ""
+"Lässt die Spindel vorwärts laufen oder rückwärts oder schaltet sie aus.  "
+"Funktionstaste F9 schaltet die Spindel auf vorwärts, wenn sie ausgeschaltet "
+"ist, oder auf aus, wenn sie eingeschaltet ist. F10 lässt die Spindel auf "
+"rückwärts laufen, wenn sie ausgeschaltet ist, oder schaltet sie aus, wenn "
+"sie eingeschaltet ist. Diese Tasten und Funktionstasten funktionieren nur im "
+"manuellen Modus."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:110
@@ -1454,12 +1799,18 @@ msgid ""
 "work in manual, auto, or MDI mode. + They are not active when the spindle is "
 "off."
 msgstr ""
+"Die Spindeldrehzahl kann mit den Tasten < und > links bzw. rechts neben der "
+"Spindelsteuerungstaste verringert bzw. erhöht werden. F11 und F12 verringern "
+"bzw. erhöhen die Spindeldrehzahl, solange sie gedrückt sind, bis sie "
+"losgelassen werden. Diese Tasten und Funktionstasten funktionieren im "
+"manuellen, automatischen oder im MDI-Modus. Sie sind nicht aktiv, wenn die "
+"Spindel ausgeschaltet ist."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:111
 #, no-wrap
 msgid "*BRAKE ON/OFF*"
-msgstr ""
+msgstr "*BREMSE AN/AUS*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:116
@@ -1468,12 +1819,15 @@ msgid ""
 "operate the spindle brake for maintenance or tramming operations. + The 'B' "
 "and 'b' key, in manual mode,"
 msgstr ""
+"Zieht die Spindelbremse an oder löst sie. Damit kann die Spindelbremse für "
+"Wartungs- oder Feststellarbeiten manuell betätigt werden. Die 'B' und 'b' "
+"Taste, im manuellen Modus,"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:117
 #, no-wrap
 msgid "*ABORT*"
-msgstr ""
+msgstr "*ABBRUCH*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:122
@@ -1482,17 +1836,20 @@ msgid ""
 "accomplishes the same result. + Use ABORT or the Escape key to stop machine "
 "motions while testing programs."
 msgstr ""
+"Stoppt alle Bewegungen und alle laufenden Programme. Die Escape-Taste führt "
+"zum gleichen Ergebnis. Verwenden Sie ABBRUCH oder die Escape-Taste, um die "
+"Bewegungen der Maschine zu stoppen, während Sie Programme testen."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:124
 msgid "ABORT will not affect the estop state of the machine."
-msgstr ""
+msgstr "ABORT hat keinen Einfluss auf den Notaus-Zustand der Maschine."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:125
 #, no-wrap
 msgid "Tool and Tool Offset"
-msgstr ""
+msgstr "Werkzeug- und Werkzeugversatz"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:131
@@ -1502,15 +1859,21 @@ msgid ""
 "tool is in the spindle. The offset is non-zero if a tool length offset is "
 "active."
 msgstr ""
+"Auf der linken Seite, unterhalb der Befehlsschaltflächen, wird das aktuell "
+"geladene Werkzeug und die Werkzeugkorrektur, falls vorhanden, angezeigt. Ein "
+"Wert von 0 für das Werkzeug bedeutet, dass sich kein Werkzeug in der Spindel "
+"befindet. Die Korrektur ist ungleich Null, wenn eine Werkzeuglängenkorrektur "
+"aktiv ist."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:132
 #, no-wrap
 msgid "Position Display Options and Work Offsets"
-msgstr ""
+msgstr "Optionen zur Anzeige von Postion und Arbeitsversatz"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:143
+#, fuzzy
 msgid ""
 "At the right, below the command buttons, is a display showing how to "
 "interpret the position numbers. There are two sources of position feedback, "
@@ -1521,6 +1884,16 @@ msgid ""
 "cases, for example running a program in simulation with the axes inhibited "
 "or disconnected, commanded numbers are what you want."
 msgstr ""
+"Rechts unter den Befehlstasten befindet sich eine Anzeige, die zeigt, wie "
+"die Positionsnummern zu interpretieren sind. Es gibt zwei Quellen für "
+"Positionsrückmeldungen, entweder befohlene oder tatsächliche. Die befohlenen "
+"Zahlen sind das, was das Achssteuerungssystem anfordert, und entsprechen "
+"nicht unbedingt den Positionen der Maschinenachsen (eine Servoverzögerung "
+"kann bedeuten, dass sie anders sind). Die Ist-Werte geben die aktuelle "
+"Position der Achsen wieder. Normalerweise sind die Ist-Zahlen das, was Sie "
+"wollen. In einigen Fällen, z. B. bei der Ausführung eines Programms in der "
+"Simulation, bei dem die Achsen gesperrt oder abgekoppelt sind, sind die "
+"befohlenen Zahlen diejenigen, die Sie interessieren."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:149
@@ -1530,6 +1903,11 @@ msgid ""
 "home position. Relative numbers include any work offset. If Relative numbers "
 "are selected, the applicable Work Offsets are shown."
 msgstr ""
+"Positionsnummern können auch absolut oder relativ sein. Absolute "
+"Positionsnummern werden nicht von einem Arbeitsversatz in einem Programm "
+"beeinflusst. Sie sind relativ zur Grundstellung der Maschine. Relative "
+"Zahlen beinhalten einen Arbeitsversatz. Wenn relative Nummern ausgewählt "
+"sind, werden die entsprechenden Arbeitsversätze angezeigt."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:153
@@ -1538,6 +1916,9 @@ msgid ""
 "key for Absolute/Relative. The default values can be set in the INI file, "
 "e.g.,"
 msgstr ""
+"Um diese Einstellungen zu ändern, verwenden Sie die Taste '@' für befohlen ("
+"engl. commanded)/IST (engl. actual), und die Taste '#' für absolut/relativ. "
+"Die Standardwerte können in der INI-Datei eingestellt werden, z.B.,"
 
 #. type: delimited block -
 #: help/tklinuxcnc.adoc:158
@@ -1547,13 +1928,16 @@ msgid ""
 "POSITION_OFFSET =   RELATIVE\n"
 "POSITION_FEEDBACK = ACTUAL\n"
 msgstr ""
+"[DISPLAY]\n"
+"POSITION_OFFSET =   RELATIVE\n"
+"POSITION_FEEDBACK = ACTUAL\n"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:161 src/common/linux-faq.adoc:185
 #: src/getting-started/getting-linuxcnc.adoc:87
 #: src/getting-started/getting-linuxcnc.adoc:110
 msgid "or"
-msgstr ""
+msgstr "oder"
 
 #. type: delimited block -
 #: help/tklinuxcnc.adoc:166
@@ -1563,12 +1947,15 @@ msgid ""
 "POSITION_OFFSET =   ABSOLUTE\n"
 "POSITION_FEEDBACK = COMMANDED\n"
 msgstr ""
+"[DISPLAY]\n"
+"POSITION_OFFSET =   ABSOLUTE\n"
+"POSITION_FEEDBACK = COMMANDED\n"
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:168
 #, no-wrap
 msgid "Axis Positions"
-msgstr ""
+msgstr "Achsenpositionen"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:173
@@ -1577,6 +1964,9 @@ msgid ""
 "display. The values are interpreted in units, commanded/actual, and "
 "absolute/relative, as described above."
 msgstr ""
+"Die Achsenpositionen werden in einer großen Schrift in der Mitte des "
+"Displays angezeigt. Die Werte werden in Einheiten, Soll/Ist und absolut/"
+"relativ wie oben beschrieben interpretiert."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:178
@@ -1585,12 +1975,17 @@ msgid ""
 "the axis has not yet been homed. Green numbers mean the axis has been homed "
 "and is within limits. Red numbers mean the axis is at a soft or hard limit."
 msgstr ""
+"Die Farbe der Zahlen zeigt den Zustand der einzelnen Achsen an. Gelbe Zahlen "
+"bedeuten, dass die Achse noch nicht referenziert wurde. Grüne Zahlen "
+"bedeuten, dass die Achse referenziert wurde und sich innerhalb der Grenzen "
+"befindet. Rote Zahlen bedeuten, dass sich die Achse an einer weichen oder "
+"harten Grenze befindet."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:179
 #, no-wrap
 msgid "Axis Command Buttons"
-msgstr ""
+msgstr "Achsen-Befehlsschaltflächen"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:185
@@ -1600,6 +1995,10 @@ msgid ""
 "clicking and holding the < or > buttons until the desired setting is "
 "reached."
 msgstr ""
+"Unterhalb der Achsenpositionsnummern befindet sich eine Reihe von Buttons "
+"zur Steuerung der Achsenbewegung. Die Einstellung der Achsengeschwindigkeit, "
+"die in Einheiten/Minute angezeigt wird, kann durch Anklicken und Halten der "
+"Tasten < oder > geändert werden bis die gewünschte Einstellung erreicht ist."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:190
@@ -1608,6 +2007,10 @@ msgid ""
 "\"continuous\" for continuous jogging. Clicking on this button brings up a "
 "menu that changes the jog increment or selects continuous jogging."
 msgstr ""
+"Die Schaltfläche Schrittweite zeigt den aktuellen Wert der Schrittweite an, "
+"oder \"kontinuierlich\" für kontinuierlichen Schnellauf. Wenn Sie auf diese "
+"Schaltfläche klicken, wird ein Menü zum Ändern der Schrittweite oder zum "
+"Auswählen des Schnellaufs angezeigt."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:194
@@ -1616,6 +2019,10 @@ msgid ""
 "\"-\" button, positive direction using the \"+\" button, or home the axis "
 "using the \"home\" button."
 msgstr ""
+"Die Schaltflächen für die Achsenbewegung bewegen eine Achse in negativer "
+"Richtung mit der Schaltfläche \"-\", in positiver Richtung mit der "
+"Schaltfläche \"+\" oder die Achse in die Ausgangsstellung mit der "
+"Schaltfläche \"home\"."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:198
@@ -1629,7 +2036,7 @@ msgstr ""
 #: help/tklinuxcnc.adoc:199
 #, no-wrap
 msgid "Manual Data Input (MDI) Box"
-msgstr ""
+msgstr "Box für manuelle Dateneingabe (MDI)"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:208
@@ -1642,9 +2049,19 @@ msgid ""
 "F1-F5 (estop state and manual/auto/mdi mode), and F11-F12 (spindle speed "
 "control) do work; others do not."
 msgstr ""
+"Unterhalb der Achsenbefehlsschaltflächen befindet sich ein Eingabefeld mit "
+"der Bezeichnung \"MDI:\", das aktiv ist, wenn sich die Maschine im Modus der "
+"manuellen Dateneingabe (MDI) befindet. Sie können NC-Code-Anweisungen in "
+"dieses Feld eingeben und die Eingabetaste drücken, um den Befehl zu senden. "
+"Beachten Sie, dass viele der Funktionstasten und alphanumerischen "
+"Tastenkombinationen nicht als Tastenkombinationen funktionieren, so dass sie "
+"zum Verfassen von MDI-Anweisungen verwendet werden können. Die Tasten F1-F5 "
+"(Notaus-Status und manueller/automatischer/MDI-Modus) und F11-F12 "
+"(Spindeldrehzahlsteuerung) funktionieren, andere nicht."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:215
+#, fuzzy
 msgid ""
 "Below the MDI box is a display of the current modal settings for G, M, F, "
 "and S codes. These are only valid when in MDI mode. In Auto mode, they hold "
@@ -1652,12 +2069,18 @@ msgid ""
 "ahead of the executing line in the program. They do, however, always show "
 "the modal groups that are applicable when you next enter an MDI line."
 msgstr ""
+"Unterhalb des MDI-Feldes werden die aktuellen Modus-Einstellungen für G-, M-"
+", F- und S-Codes angezeigt. Diese sind nur im MDI-Modus gültig. Im Auto-"
+"Modus halten sie die Werte bis zu dem Punkt, an dem der Interpreter gelesen "
+"hat, normalerweise weit vor der ausführenden Zeile im Programm. Sie zeigen "
+"jedoch immer die Modus-Gruppen an, die bei der nächsten Eingabe einer MDI-"
+"Zeile anwendbar sind."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:216
 #, no-wrap
 msgid "Program Display"
-msgstr ""
+msgstr "Programm-Anzeige"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:224
@@ -1669,6 +2092,13 @@ msgid ""
 "pause, resume, and step accelerators are 'r', 'p', 's', and 'a', "
 "respectively, lower or upper case."
 msgstr ""
+"Am unteren Rand des Hauptbildschirms befindet sich ein Label zur Anzeige des "
+"aktuellen Programms oder des zuletzt geladenen Programms. Darunter befindet "
+"sich eine Reihe von Befehlsschaltflächen zum Öffnen, Pausieren, Fortsetzen "
+"oder (auch schrittweise möglich) Auführen des Programms. Die Schaltfläche "
+"Öffnen ist identisch mit dem Menü Datei ->Öffnen... am oberen Rand, ebenso "
+"wie der 'o' oder 'O' Beschleuniger. Die Beschleuniger 'r', 'p', 's' und 'a' "
+"sind jeweils in Klein- oder Großbuchstaben."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:228
@@ -1677,16 +2107,19 @@ msgid ""
 "program. The display window is moved through the program so that the "
 "currently executing line is always at the top."
 msgstr ""
+"Das untere Fenster zeigt einige Textzeilen des aktuell geladenen Programms "
+"an. Das Anzeigefenster wird durch das Programm bewegt, so dass die aktuell "
+"ausgeführte Zeile immer oben steht."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:229
 #, no-wrap
 msgid "Function and Accelerator Keys"
-msgstr ""
+msgstr "Funktions- und Beschleunigungstasten"
 
 #. type: delimited block -
 #: help/tklinuxcnc.adoc:265
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "Escape  abort motion                        <-|\n"
 "F1      toggle estop/estop reset state        |\n"
@@ -1722,6 +2155,40 @@ msgid ""
 "b       take spindle brake off\n"
 "Alt-b   put spindle brake on\n"
 msgstr ""
+"Escape Abbruch der Bewegung <-|\n"
+"F1: Umschalten des Zustands \"estop/estop reset\" |\n"
+"F2 Maschine ausschalten/Maschine einschalten |- funktioniert auch im MDI-"
+"Modus\n"
+"F3 Manueller Modus |\n"
+"F4 Auto-Modus |\n"
+"F5 MDI-Modus <-|\n"
+"F6 Interpreter zurücksetzen\n"
+"F7 Nebel ein/Nebel ausschalten\n"
+"F8 Flut ein/aus schalten\n"
+"F9 Spindel vorwärts/aus schalten\n"
+"F10 Spindel rückwärts schalten/aus\n"
+"F11 Spindeldrehzahl verringern <-|- funktioniert auch im MDI-Modus\n"
+"F12 Spindeldrehzahl erhöhen <-|\n"
+"x wählt X-Achse\n"
+"y wählt Y-Achse\n"
+"z wählt Z-Achse\n"
+"Pfeil links, rechts: X-Achse tippen\n"
+"Pfeil nach oben, Pfeil nach unten joggen Y-Achse\n"
+"Pfeil nach oben, Pfeil nach unten Z-Achse joggen\n"
+"Home home ausgewählte Achse\n"
+"<, > Verringern oder Erhöhen der Achsengeschwindigkeit\n"
+"c/C wählt kontinuierliches Tippen\n"
+"i/I wählt inkrementelles Tippen und schaltet zwischen den Inkrementen um\n"
+"1-9,0 setzt den Vorschub-Override auf 10%-90%, 0 ist 100%\n"
+"@ Soll-/Ist-Positionsanzeige umschalten\n"
+"# Umschalten zwischen absoluter und relativer Positionsanzeige\n"
+"o/O ein Programm öffnen\n"
+"r/R Ausführen eines geöffneten Programms\n"
+"p/P pausiert ein laufendes Programm\n"
+"s/S ein angehaltenes Programm fortsetzen\n"
+"a/A in einem angehaltenen Programm eine Zeile weiterschalten\n"
+"b Spindelbremse ausschalten\n"
+"Alt-b Spindelbremse einschalten\n"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:270
@@ -1730,12 +2197,16 @@ msgid ""
 "that can be typed in. F1-F5 work in MDI, as do the spindle speed change keys "
 "F11 and F12."
 msgstr ""
+"Beachten Sie, dass im MDI-Modus die meisten Tasten deaktiviert sind, da es "
+"sich um gültige Symbole handelt, die eingetippt werden können. F1-F5 "
+"funktionieren im MDI-Modus, ebenso wie die Tasten F11 und F12 zur Änderung "
+"der Spindeldrehzahl."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:271
 #, no-wrap
 msgid "The RS-274-NGC Interpreter"
-msgstr ""
+msgstr "Der RS-274-NGC Interpreter"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:277
@@ -1745,12 +2216,16 @@ msgid ""
 "Manufacturing Sciences (NCMS) on the Next Generation Controller (NGC)  "
 "project. The dialect is similar to the Fanuc series of CNCs."
 msgstr ""
+"Die EMC arbeitet mit einem Dialekt von RS-274 \"G-Codes\", der von Allen-"
+"Bradley als Teil deren Arbeit für das National Center for Manufacturing "
+"Sciences (NCMS) am Projekt Next Generation Controller (NGC) entwickelt "
+"wurde. Der Dialekt ähnelt dem der Fanuc-CNC-Reihe."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:278 src/remap/remap.adoc:320
 #, no-wrap
 msgid "G-codes"
-msgstr ""
+msgstr "G-Codes"
 
 #. type: delimited block -
 #: help/tklinuxcnc.adoc:324
@@ -1806,11 +2281,11 @@ msgstr ""
 #: help/tklinuxcnc.adoc:326 src/remap/remap.adoc:324
 #, no-wrap
 msgid "M-codes"
-msgstr ""
+msgstr "M-Codes"
 
 #. type: delimited block -
 #: help/tklinuxcnc.adoc:348
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "M0   optional program stop\n"
 "M1   program stop\n"
@@ -1833,34 +2308,60 @@ msgid ""
 "M65  <|\n"
 "M100..M199  user defined commands\n"
 msgstr ""
+"M0 optionaler Programmstopp\n"
+"M1 Programmstopp\n"
+"M2 Programmende\n"
+"M3 Spindel im Uhrzeigersinn drehen, z.B. S1000 M3 für 1000 U/min\n"
+"M4 Spindel gegen den Uhrzeigersinn drehen\n"
+"M5 Spindel ausschalten\n"
+"M6 Werkzeugwechsel, z.B. T1 M6 für Werkzeug 1\n"
+"M7 Kühlmittel einnebeln\n"
+"M8 Kühlmittel fluten ein\n"
+"M9 alle Kühlmittel aus\n"
+"M48 Deaktivieren der Zwangssteuerung für M50-51 Schalter\n"
+"M49 Aktivierung der Übersteuerungssteuerung für die Schalter M50-51\n"
+"M50 Vorschub-Override aktivieren/deaktivieren\n"
+"M51 Spindeldrehzahl-Override aktivieren/deaktivieren\n"
+"M52 Aktivierung/Deaktivierung des adaptiven Vorschub-Overrides\n"
+"M53 Aktivieren/Deaktivieren der Vorschubfreigabe\n"
+"M62 <|\n"
+"..    |- digitale IO-Steuerung\n"
+"M65 <|\n"
+"M100..M199 benutzerdefinierte Befehle\n"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:351
 msgid "(check the user manual for details)."
-msgstr ""
+msgstr "(Einzelheiten finden Sie im Benutzerhandbuch)."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:352
 #, no-wrap
 msgid "Frequently Asked Questions (FAQ)"
-msgstr ""
+msgstr "Häufig gestellte Fragen (FAQ)"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:355
 #, no-wrap
 msgid "The axes don't move when I try to jog them"
 msgstr ""
+"Die Achsen bewegen sich nicht, wenn ich versuche, sie im Schnellgang zu "
+"verschieben"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:357
 msgid "Make sure you're out of estop, in manual mode."
 msgstr ""
+"Vergewissern Sie sich, dass Sie im manuellen Modus sind und nicht mehr der "
+"Notaus aktiviert ist."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:358
 #, no-wrap
 msgid "Software limits don't work. I can jog past a soft limit."
 msgstr ""
+"Software-Limits funktionieren nicht. Der Schnellauf reicht über eine weiche "
+"Grenze hinaus."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:361
@@ -1868,12 +2369,14 @@ msgid ""
 "Software limits only work when an axis has been homed, since otherwise the "
 "machine doesn't know where the limits really are."
 msgstr ""
+"Software-Grenzen funktionieren nur, wenn eine Achse referenziert wurde, da "
+"die Maschine sonst nicht weiß, wo die Grenzen tatsächlich liegen."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:362
 #, no-wrap
 msgid "Why doesn't the mouse or return key work?"
-msgstr ""
+msgstr "Warum funktioniert die Maus oder die Return-Taste nicht?"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:365
@@ -1881,25 +2384,32 @@ msgid ""
 "Sometimes the cursor needs to be in the part of the window with the text in "
 "it. Move the cursor to a different region and try it."
 msgstr ""
+"Manchmal muss sich der Cursor in dem Teil des Fensters befinden, in dem sich "
+"der Text befindet. Bewegen Sie den Cursor in einen anderen Bereich und "
+"versuchen Sie es."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:366
 #, no-wrap
 msgid "Why are the modal G- and M-codes not correct in Auto mode?"
-msgstr ""
+msgstr "Warum sind die modalen G- und M-Codes im Auto-Modus nicht korrekt?"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:369
+#, fuzzy
 msgid ""
 "The modes that will be active when you enter MDI mode are shown. These are "
 "read ahead of actual program execution."
 msgstr ""
+"Es werden die  aktiven Modi angezeigt, wenn Sie den MDI-Modus aufrufen. "
+"Diese werden vor der eigentlichen Programmausführung gelesen."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:370
 #, no-wrap
 msgid "How can I change the fonts/colors/sizes in the Tkemc display?"
 msgstr ""
+"Wie kann ich die Schriftarten/Farben/Größen in der Tkemc-Anzeige ändern?"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:374
@@ -1908,12 +2418,15 @@ msgid ""
 "the program. Almost nothing is hard coded in the program itself. You can "
 "change any of these values and see the effects."
 msgstr ""
+"Die Datei \"Tkemc\" im Verzeichnis emc/ enthält die vom Programm verwendeten "
+"X-Ressourcen. Im Programm selbst ist fast nichts fest kodiert. Sie können "
+"jeden dieser Werte ändern und die Auswirkungen sehen."
 
 #. type: Title =
 #: src/code/adding-configs.adoc:3
 #, no-wrap
 msgid "Adding Configuration Selection Items"
-msgstr ""
+msgstr "Hinzufügen von Konfigurationsauswahlelementen"
 
 #. type: Plain text
 #: src/code/adding-configs.adoc:7
@@ -1921,6 +2434,8 @@ msgid ""
 "Example Configurations can be added to the Configuration Selector by two "
 "methods:"
 msgstr ""
+"Beispielkonfigurationen können der Konfigurationsauswahl auf zwei Arten "
+"hinzugefügt werden:"
 
 #. type: Plain text
 #: src/code/adding-configs.adoc:12
@@ -1930,6 +2445,10 @@ msgid ""
 "directory.  The directory name is specified using the shell linuxcnc_var "
 "script:"
 msgstr ""
+"Hilfsanwendungen -- Anwendungen, die unabhängig mit einem deb-Paket "
+"installiert werden, können Konfigurationsunterverzeichnisse in einem "
+"bestimmten Systemverzeichnis ablegen.  Der Verzeichnisname wird mit dem "
+"Shell-Skript linuxcnc_var angegeben:"
 
 #. type: delimited block -
 #: src/code/adding-configs.adoc:16
@@ -1938,6 +2457,8 @@ msgid ""
 "$ linuxcnc_var LINUXCNC_AUX_EXAMPLES\n"
 "/usr/share/linuxcnc/aux_examples\n"
 msgstr ""
+"$ linuxcnc_var LINUXCNC_AUX_EXAMPLES\n"
+"/usr/share/linuxcnc/aux_examples\n"
 
 #. type: Plain text
 #: src/code/adding-configs.adoc:25
@@ -1949,18 +2470,25 @@ msgid ""
 "variable would be set in a shell starting linuxcnc or in a user's ~/.profile "
 "startup script.  Example:"
 msgstr ""
+"Laufzeiteinstellungen -- der Konfigurationsselektor kann auch "
+"Konfigurationsunterverzeichnisse anbieten, die zur Laufzeit mit einer "
+"exportierten Umgebungsvariablen (LINUXCNC_AUX_CONFIGS) angegeben werden.  "
+"Diese Variable sollte eine Pfadliste von einem oder mehreren "
+"Konfigurationsverzeichnissen sein, die durch ein (:) getrennt sind.  "
+"Typischerweise wird diese Variable in einer Shell gesetzt, die linuxcnc "
+"startet, oder in einem Startskript des Benutzers ~/.profile.  Beispiel:"
 
 #. type: delimited block -
 #: src/code/adding-configs.adoc:28
 #, no-wrap
 msgid "export LINUXCNC_AUX_CONFIGS=~/myconfigs:/opt/otherconfigs\n"
-msgstr ""
+msgstr "export LINUXCNC_AUX_CONFIGS=~/myconfigs:/opt/otherconfigs\n"
 
 #. type: Title =
 #: src/code/building-linuxcnc.adoc:4
 #, no-wrap
 msgid "Building LinuxCNC"
-msgstr ""
+msgstr "Kompilieren (\"bauen\") von LinuxCNC"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:14
@@ -1971,17 +2499,23 @@ msgid ""
 "developer branches, though then you also have the option of just installing "
 "Debian packages from the buildbot: http://buildbot.linuxcnc.org"
 msgstr ""
+"Dieses Dokument beschreibt, wie man die LinuxCNC Software und Dokumentation "
+"aus dem Quellcode erstellt.  Dies ist vor allem nützlich, wenn Sie ein "
+"Entwickler sind, der LinuxCNC modifiziert.  Es kann auch nützlich sein, wenn "
+"Sie ein Benutzer sind, der Entwickler-Zweige testet, obwohl Sie dann auch "
+"die Möglichkeit haben, einfach Debian-Pakete aus dem Buildbot zu "
+"installieren: http://buildbot.linuxcnc.org"
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:16
 #, no-wrap
 msgid "Quick Start"
-msgstr ""
+msgstr "Schnellstart"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:19
 msgid "For the impatient, try this:"
-msgstr ""
+msgstr "Wer ungeduldig ist, kann dies versuchen:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:26
@@ -1993,6 +2527,11 @@ msgid ""
 "> ./configure --with-realtime=uspace\n"
 "> make\n"
 msgstr ""
+"> git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-dev\n"
+"> cd linuxcnc-dev/src\n"
+"> ./autogen.sh\n"
+"> ./configure --with-realtime=uspace\n"
+"> make\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:32
@@ -2002,6 +2541,11 @@ msgid ""
 "Especially the section on <<Satisfying-Build-Dependencies, Satisfying Build "
 "Dependencies>>."
 msgstr ""
+"Das wird wahrscheinlich schiefgehen! Das macht Sie nicht zu einem schlechten "
+"Menschen, es bedeutet nur, dass Sie dieses ganze Dokument lesen sollten, um "
+"herauszufinden, wie Sie Ihre Probleme lösen können.  Insbesondere den "
+"Abschnitt über <Satisfying-Build-Dependencies, Bedienen von Build "
+"Abhängigkeiten (engl. dependencies)>>."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:36
@@ -2010,17 +2554,23 @@ msgid ""
 "LinuxCNC Live/Install Image, see the <<sub:realtime,Realtime>> section "
 "below), one extra build step is needed at this time:"
 msgstr ""
+"Wenn Sie auf einem Echtzeit-fähigen System arbeiten (wie z.B. eine "
+"Installation aus dem LinuxCNC Live/Install Image, siehe den <<sub:"
+"realtime,Echtzeit>> Abschnitt unten), ist ein zusätzlicher Build-Schritt zu "
+"diesem Zeitpunkt erforderlich:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:39 src/code/building-linuxcnc.adoc:90
 #, no-wrap
 msgid "> sudo make setuid\n"
-msgstr ""
+msgstr "> sudo make setuid\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:42
 msgid "After you've successfully built LinuxCNC it's time to run the tests:"
 msgstr ""
+"Nachdem Sie erfolgreich LinuxCNC gebaut haben, ist es nun Zeit, die Tests "
+"durchzuführen:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:46
@@ -2029,6 +2579,8 @@ msgid ""
 "> source ../scripts/rip-environment\n"
 "> runtests\n"
 msgstr ""
+"> source ../scripts/rip-environment\n"
+"> runtests\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:50
@@ -2036,12 +2588,15 @@ msgid ""
 "This might fail too! Read this whole document, but especially the section on "
 "<<Setting-up-the-environment,Setting up the test environment>>."
 msgstr ""
+"Auch das kann fehlschlagen! Lesen Sie das gesamte Dokument, insbesondere "
+"aber den Abschnitt <<Setting-up-the-environment,Einrichten der "
+"Testumgebung>>."
 
 #. type: Title ==
 #: src/code/building-linuxcnc.adoc:51
 #, no-wrap
 msgid "Supported Platforms"
-msgstr ""
+msgstr "Unterstützte Plattformen"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:55
@@ -2049,6 +2604,8 @@ msgid ""
 "The LinuxCNC project targets modern Debian-based distributions, including "
 "Debian, Ubuntu, and Mint."
 msgstr ""
+"Das LinuxCNC-Projekt orientiert sich an moderne Debian-basierte "
+"Distributionen, einschließlich Debian, Ubuntu und Mint."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:58
@@ -2056,6 +2613,8 @@ msgid ""
 "We continuously test on the platforms listed at "
 "http://buildbot.linuxcnc.org."
 msgstr ""
+"Wir testen kontinuierlich auf den unter http://buildbot.linuxcnc.org "
+"aufgeführten Plattformen."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:62
@@ -2064,12 +2623,16 @@ msgid ""
 "management will be more manual and less automatic. Patches to improve "
 "portability to new platforms are always welcome."
 msgstr ""
+"LinuxCNC baut auf die meisten anderen Linux-Distributionen, obwohl die "
+"Verwaltung von Abhängigkeiten mehr manuell und weniger automatisch sein "
+"wird. Patches zur Verbesserung der Portabilität auf neue Plattformen sind "
+"immer willkommen."
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:64
 #, no-wrap
 msgid "Realtime"
-msgstr ""
+msgstr "Echtzeit"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:68
@@ -2077,6 +2640,9 @@ msgid ""
 "LinuxCNC is a machine tool controller, and it requires a realtime platform "
 "to do this job. This version of LinuxCNC supports three realtime platforms"
 msgstr ""
+"LinuxCNC ist eine Werkzeugmaschinensteuerung, und es erfordert eine Echtzeit-"
+"Plattform, um diesen Anforderungen gerechtzuwerden. Diese Version von "
+"LinuxCNC unterstützt drei Echtzeit-Plattformen"
 
 #. type: Table
 #: src/code/building-linuxcnc.adoc:69 src/common/glossary.adoc:298
@@ -2086,7 +2652,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:277
 #, no-wrap
 msgid "RTAI"
-msgstr ""
+msgstr "RTAI"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:73
@@ -2095,12 +2661,15 @@ msgid ""
 "from the Debian archive at http://www.linuxcnc.org. See "
 "<<cha:getting-linuxcnc,Getting LinuxCNC>> for installation instructions."
 msgstr ""
+"Von https://www.rtai.org. Ein Linux-Kernel mit dem RTAI-Patch ist aus dem "
+"Debian-Archiv unter http://www.linuxcnc.org erhältlich. Siehe <<cha:getting-"
+"linuxcnc,Getting LinuxCNC>> für Installationsanweisungen."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:74
 #, no-wrap
 msgid "Xenomai"
-msgstr ""
+msgstr "Xenomai"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:77
@@ -2108,13 +2677,15 @@ msgid ""
 "From https://xenomai.org. You will have to compile or obtain a Xenomai "
 "kernel yourself."
 msgstr ""
+"Von https://xenomai.org. Sie müssen einen Xenomai-Kernel selbst kompilieren "
+"oder beziehen."
 
 #. type: Table
 #: src/code/building-linuxcnc.adoc:78
 #: src/getting-started/getting-linuxcnc.adoc:275
 #, no-wrap
 msgid "Preempt-RT"
-msgstr ""
+msgstr "Preempt-RT"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:83
@@ -2123,6 +2694,9 @@ msgid ""
 "occasionally available from the Debian archive at https://www.debian.org, "
 "and from the wayback machine at https://snapshot.debian.org."
 msgstr ""
+"Von https://rt.wiki.kernel.org. Ein Linux-Kernel mit dem Preempt-RT-Patch "
+"ist gelegentlich im Debian-Archiv unter https://www.debian.org und in der "
+"Wayback Machine unter https://snapshot.debian.org verfügbar."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:87
@@ -2131,12 +2705,16 @@ msgid ""
 "LinuxCNC need to run with root privileges.  To enable root for these parts, "
 "run this extra command after the `make` that builds LinuxCNC:"
 msgstr ""
+"Um die Echtzeit-Fähigkeiten von LinuxCNC zu nutzen, müssen bestimmte Teile "
+"von LinuxCNC mit root-Rechten laufen.  Um root für diese Teile zu "
+"aktivieren, führen Sie diesen zusätzlichen Befehl nach dem `make` aus, der "
+"LinuxCNC baut:"
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:92
 #, no-wrap
 msgid "Non-realtime"
-msgstr ""
+msgstr "Nicht in Echtzeit"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:96
@@ -2144,6 +2722,9 @@ msgid ""
 "LinuxCNC can also be built and run on non-realtime platforms, such as a "
 "regular install of Debian or Ubuntu without any special realtime kernel."
 msgstr ""
+"LinuxCNC kann auch auf Nicht-Echtzeit-Plattformen, wie z.B. einer normalen "
+"Installation von Debian oder Ubuntu ohne speziellen Echtzeit-Kernel, gebaut "
+"und ausgeführt werden."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:101
@@ -2189,7 +2770,7 @@ msgstr ""
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:116
 msgid "The LinuxCNC test suite runs only in a Run-In-Place build."
-msgstr ""
+msgstr "Die LinuxCNC Test-Suite läuft nur in einem Run-In-Place-Build."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:118
@@ -2203,12 +2784,15 @@ msgid ""
 "Start>> section at the top of this document, possibly with different "
 "arguments to `src/configure` and `make`."
 msgstr ""
+"Das Bauen für Run-In-Place folgt den Schritten im <<Quick-Start,Schneller "
+"Einstieg>> Abschnitt am Anfang dieses Dokuments, möglicherweise mit anderen "
+"Argumenten für `src/configure` und `make`."
 
 #. type: Title ====
 #: src/code/building-linuxcnc.adoc:124
 #, no-wrap
 msgid "`src/configure` arguments"
-msgstr ""
+msgstr "`src/configure` Argumente"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:128
@@ -2216,11 +2800,13 @@ msgid ""
 "The `src/configure` script configures how the source code will be compiled.  "
 "It takes many optional arguments."
 msgstr ""
+"Das Skript `src/configure` konfiguriert, wie der Quellcode kompiliert werden "
+"soll.  Es nimmt viele optionale Argumente entgegen."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:130
 msgid "List all arguments to `src/configure` by running this:"
-msgstr ""
+msgstr "Alle Argumente für `src/configure` auflisten, indem man dies ausführt:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:134
@@ -2229,17 +2815,19 @@ msgid ""
 "> cd linuxcnc-dev/src\n"
 "> ./configure --help\n"
 msgstr ""
+"> cd linuxcnc-dev/src\n"
+"> ./configure --help\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:137
 msgid "The most commonly used arguments are:"
-msgstr ""
+msgstr "Die am häufigsten verwendeten Argumente sind:"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:138
 #, no-wrap
 msgid "`--with-realtime=uspace`"
-msgstr ""
+msgstr "`--with-realtime=uspace`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:147
@@ -2257,7 +2845,7 @@ msgstr ""
 #: src/code/building-linuxcnc.adoc:148
 #, no-wrap
 msgid "`--with-realtime=/usr/realtime-$VERSION`"
-msgstr ""
+msgstr "`--with-realtime=/usr/realtime-$VERSION`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:155
@@ -2273,7 +2861,7 @@ msgstr ""
 #: src/code/building-linuxcnc.adoc:156
 #, no-wrap
 msgid "`--enable-build-documentation`"
-msgstr ""
+msgstr "`--enable-build-documentation`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:161
@@ -2283,23 +2871,27 @@ msgid ""
 "quite time consuming.  If you are not actively working on the documentation "
 "you may want to omit this argument."
 msgstr ""
+"Erstellt die Dokumentation zusätzlich zu den ausführbaren Dateien.  Diese "
+"Option erhöht den Zeitaufwand für die Kompilierung erheblich, da die "
+"Erstellung der Dokumentation recht zeitaufwendig ist.  Wenn Sie nicht aktiv "
+"an der Dokumentation arbeiten, sollten Sie dieses Argument weglassen."
 
 #. type: Title ====
 #: src/code/building-linuxcnc.adoc:163
 #, no-wrap
 msgid "`make` arguments"
-msgstr ""
+msgstr "`make` Argumente"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:166
 msgid "The `make` command takes two useful optional arguments."
-msgstr ""
+msgstr "Der Befehl 'make' akzeptiert zwei nützliche optionale Argumente."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:167
 #, no-wrap
 msgid "Parallel compilation"
-msgstr ""
+msgstr "Parallele Kompilierung"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:171
@@ -2308,6 +2900,9 @@ msgid ""
 "parallel compilation with N simultaneous processes, which can significantly "
 "speed up your build."
 msgstr ""
+"`make` nimmt ein optionales Argument `-jN` (wobei N eine Zahl ist).  Dies "
+"ermöglicht die parallele Kompilierung mit N gleichzeitigen Prozessen, was "
+"Ihre Erstellung erheblich beschleunigen kann."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:174
@@ -2315,12 +2910,14 @@ msgid ""
 "A useful value for N is the number of CPUs in your build system.  You can "
 "discover the number of CPUs by running `nproc`."
 msgstr ""
+"Ein nützlicher Wert für N ist die Anzahl der CPUs in Ihrem Build-System.  "
+"Sie können die Anzahl der CPUs ermitteln, indem Sie `nproc` ausführen."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:175
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Building just a specific target"
-msgstr ""
+msgstr "Bauen nur eines bestimmten Targets"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:180
@@ -2330,6 +2927,10 @@ msgid ""
 "working on a component named `froboz`, you can build its executable by "
 "running:"
 msgstr ""
+"Wenn Sie nur einen bestimmten Teil von LinuxCNC bauen wollen, können Sie "
+"das, was Sie bauen wollen, in der Kommandozeile `make` nennen.  Wenn Sie zum "
+"Beispiel an einer Komponente namens \"froboz\" arbeiten, können Sie seine "
+"ausführbare Datei zu bauen, indem Sie:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:184
@@ -2338,12 +2939,14 @@ msgid ""
 "> cd linuxcnc-dev/src\n"
 "> make ../bin/froboz\n"
 msgstr ""
+"> cd linuxcnc-dev/src\n"
+"> make ../bin/froboz\n"
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:186
 #, no-wrap
 msgid "Building Debian Packages"
-msgstr ""
+msgstr "Debian-Pakete erstellen"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:192
@@ -2353,6 +2956,11 @@ msgid ""
 "information.  This takes more time, and the programs can't be used until the "
 "Debian package is installed on a target machine."
 msgstr ""
+"Beim Erstellen von Debian-Paketen werden die LinuxCNC-Programme aus dem "
+"Quellcode kompiliert und dann in einem Debian-Paket gespeichert, komplett "
+"mit Abhängigkeitsinformationen.  Dies nimmt mehr Zeit in Anspruch, und die "
+"Programme können nicht verwendet werden, bis das Debian-Paket auf einer "
+"Zielmaschine installiert ist."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:197
@@ -3297,12 +3905,17 @@ msgid ""
 "initialized to the current location of the joint, but the planners are not "
 "enabled and the joints are stationary."
 msgstr ""
+"Wenn sich die Maschine bereits im freien Modus befindet, geschieht nichts. "
+"Andernfalls wird die Maschine in den freien Modus versetzt. Der "
+"Trajektorienplaner jedes Gelenks im freien Modus wird mit der aktuellen "
+"Position des Gelenks initialisiert, aber die Planer sind nicht aktiviert und "
+"die Gelenke sind stationär."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:307
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "TELEOP"
-msgstr ""
+msgstr "TELEOP"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:320
@@ -3342,9 +3955,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/code/code-notes.adoc:340
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "COORD"
-msgstr ""
+msgstr "COORD"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:348
@@ -3356,6 +3969,13 @@ msgid ""
 "and/or PROBE commands. Coord mode is the mode that is used when executing a "
 "G-code program."
 msgstr ""
+"Mit dem Befehl COORD wird die Maschine in den Koordinaten-Modus versetzt. Im "
+"Koordinaten-Modus basiert die Bewegung der Maschine auf kartesischen "
+"Koordinaten unter Verwendung der Kinematik und nicht auf einzelnen Gelenken "
+"wie im freien Modus. Außerdem wird der Haupt-Trajektorienplaner verwendet, "
+"um die Bewegung auf der Grundlage von LINE-, CIRCLE- und/oder PROBE-Befehlen "
+"in der Warteschlange zu erzeugen. Der Koordinatenmodus ist der Modus, der "
+"bei der Ausführung eines G-Code-Programms verwendet wird."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:360
@@ -3369,6 +3989,16 @@ msgid ""
 "silently ignored, instead the command handler should determine whether it "
 "can be executed and return an error if it cannot."
 msgstr ""
+"Der Command Handler weist den COORD-Befehl mit einer Fehlermeldung zurück, "
+"wenn die Kinematik nicht aktiviert werden kann, weil ein oder mehrere "
+"Gelenke nicht referenziert wurden. Auch wird der Befehl ignoriert (ohne "
+"Fehlermeldung), wenn sich ein Gelenk/Achse in Bewegung befindet "
+"(GET_MOTION_INPOS_FLAG() == FALSE). Dieses Verhalten wird durch Code "
+"gesteuert, der sich jetzt in der Funktion 'set_operating_mode()' in "
+"control.c befindet. Meiner Meinung nach sollte der Befehl nicht "
+"stillschweigend ignoriert werden, sondern es sollte festgestellt werden, ob "
+"er ausgeführt werden kann und ein Fehler zurückgeben werden, wenn dies nicht "
+"möglich ist."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:368
@@ -3378,17 +4008,23 @@ msgid ""
 "drained and flushed, and the trajectory planner queues are empty. The "
 "trajectory planner is active and awaiting a LINE, CIRCLE, or PROBE command."
 msgstr ""
+"Wenn sich die Maschine bereits im Koordinatenmodus befindet, geschieht "
+"nichts. Andernfalls wird die Maschine in den Koordinatenmodus versetzt. Der "
+"Kinematikcode wird aktiviert, die Interpolatoren werden entleert und "
+"geleert, und die Warteschlangen des Bahnplaners sind leer. Der "
+"Trajektorienplaner ist aktiv und wartet auf einen LINE-, CIRCLE- oder PROBE-"
+"Befehl."
 
 #. type: Table
 #: src/code/code-notes.adoc:369 src/plasma/qtplasmac.adoc:913
 #, no-wrap
 msgid "ENABLE"
-msgstr ""
+msgstr "ENABLE (AKTIVIEREN)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:372
 msgid "The ENABLE command enables the motion controller."
-msgstr ""
+msgstr "Der Befehl ENABLE aktiviert den Motion Controller."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:377 src/code/code-notes.adoc:394
@@ -3399,6 +4035,7 @@ msgstr ""
 #: src/code/code-notes.adoc:545 src/code/code-notes.adoc:563
 msgid "None. The command can be issued at any time, and will always be accepted."
 msgstr ""
+"Keine. Der Befehl kann jederzeit erteilt werden und wird immer akzeptiert."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:385
@@ -3409,17 +4046,23 @@ msgid ""
 "joints are turned on. If forward kinematics are not available, the machine "
 "is switched to free mode."
 msgstr ""
+"Wenn der Controller bereits aktiviert ist, passiert nichts. Ansonsten wird "
+"der Controller aktiviert. Warteschlangen und Interpolatoren werden geleert. "
+"Alle Bewegungs- oder Referenzfahrtvorgänge werden abgebrochen. Die mit "
+"aktiven Gelenken verbundenen Amp-Enable-Ausgänge werden eingeschaltet. Wenn "
+"keine Vorwärtskinematik verfügbar ist, wird die Maschine in den freien Modus "
+"geschaltet."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:386
 #, no-wrap
 msgid "DISABLE"
-msgstr ""
+msgstr "DISABLE (DEAKTIVIEREN)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:389
 msgid "The DISABLE command disables the motion controller."
-msgstr ""
+msgstr "Mit dem Befehl DISABLE wird der Motion Controller deaktiviert."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:402
@@ -3430,12 +4073,18 @@ msgid ""
 "joints are turned off. If forward kinematics are not available, the machine "
 "is switched to free mode."
 msgstr ""
+"Wenn der Controller bereits deaktiviert ist, passiert nichts. Andernfalls "
+"wird der Controller deaktiviert. Warteschlangen und Interpolatoren werden "
+"geleert. Alle Bewegungs- oder Referenzfahrtvorgänge werden beendet. Die mit "
+"aktiven Gelenken verbundenen Amp-Enable-Ausgänge werden ausgeschaltet. Wenn "
+"die Vorwärtskinematik nicht verfügbar ist, wird die Maschine in den freien "
+"Modus geschaltet."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:403
 #, no-wrap
 msgid "ENABLE_AMPLIFIER"
-msgstr ""
+msgstr "ENABLE_AMPLIFIER"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:408

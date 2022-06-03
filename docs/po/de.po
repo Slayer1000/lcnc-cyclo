@@ -1,31 +1,33 @@
 # SOME DESCRIPTIVE TITLE
 # Copyright (C) YEAR Free Software Foundation, Inc.
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# Steffen Möller <steffen_moeller@gmx.de>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
+"PO-Revision-Date: 2022-06-03 19:21+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.13-dev\n"
 
 #. type: Title =
 #: README.adoc:4
 #, no-wrap
 msgid "README for Document Writers"
-msgstr ""
+msgstr "README zur Erstellung der Dokumentation"
 
 #. type: Title ==
 #: README.adoc:6
 #, no-wrap
 msgid "Adding files"
-msgstr ""
+msgstr "Dateien hinzufügen"
 
 #. type: Plain text
 #: README.adoc:10
@@ -33,6 +35,8 @@ msgid ""
 "The src/Submakefile, src/docs.xml and src/index.tmpl files must be updated "
 "to add a new document file."
 msgstr ""
+"Die Dateien src/Submakefile, src/docs.xml und src/index.tmpl müssen "
+"aktualisiert werden, um ein neues Dokument hinzuzufügen."
 
 #. type: Plain text
 #: README.adoc:14
@@ -41,6 +45,10 @@ msgid ""
 "documentation. e.g. if a new document belongs in the Master Documentation "
 "then an entry is required in src/Master_Documentation.adoc"
 msgstr ""
+"Die entsprechende pdf.adoc muss aktualisiert werden, um das neue Dokument in "
+"die pdf-Dokumentation aufzunehmen. Wenn z. B. ein neues Dokument in die "
+"Master-Dokumentation gehört, ist ein Eintrag in src/"
+"Master_Documentation.adoc erforderlich"
 
 #. type: Plain text
 #: README.adoc:18
@@ -49,12 +57,15 @@ msgid ""
 "of each individual HTML document. It should generally match the order of the "
 "index.tmpl"
 msgstr ""
+"docs.xml wird verwendet, um die Schaltflächen \"Zurück\" und \"Weiter\" oben "
+"in jedem einzelnen HTML-Dokument zu erstellen. Es sollte im Allgemeinen mit "
+"der Reihenfolge der index.tmpl übereinstimmen"
 
 #. type: Title ==
 #: README.adoc:19
 #, no-wrap
 msgid "Notes on LinuxCNC documentation"
-msgstr ""
+msgstr "Hinweise zur LinuxCNC-Dokumentation"
 
 #. type: Plain text
 #: README.adoc:24
@@ -63,12 +74,16 @@ msgid ""
 "files in this directory tree. Use \"--enable-build-documentation\" when "
 "invoking src/configure, and run \"make\" from src."
 msgstr ""
+"Das LinuxCNC-Haupt-Makefile kann optional die Dokumentation und andere "
+"Dateien in diesem Verzeichnisbaum erstellen. Verwenden Sie \"--enable-build-"
+"documentation\" beim Aufruf von src/configure, und führen Sie \"make\" von "
+"src aus."
 
 #. type: Title ==
 #: README.adoc:25
 #, no-wrap
 msgid "Notes about drawings"
-msgstr ""
+msgstr "Hinweise zu Zeichnungen"
 
 #. type: Plain text
 #: README.adoc:37
@@ -84,6 +99,18 @@ msgid ""
 "(https://repology.org/project/qcad/versions)[![Packaging "
 "status](https://repology.org/badge/tiny-repos/qcad.svg)]."
 msgstr ""
+"Viele der Dokumente enthalten Zeichnungen. Die meisten von ihnen wurden "
+"ursprünglich mit der unfreien Windows-Anwendung EasyCAD erstellt und dann in "
+".eps-Dateien exportiert und in die Dokumente aufgenommen. Die ursprünglichen "
+"'Quell' Dateien (EasyCad .FC7 Format) waren auf einem freien System nicht "
+"verwendbar.  Um dieses Problem zu beheben, wurden alle Quelldateien in .dxf-"
+"Dateien konvertiert und zu Git hinzugefügt. Die .dxf-Dateien können mit "
+"mehreren CAD-Paketen bearbeitet werden und dienen als 'Quell' Dateien für "
+"zukünftige Änderungen an den Zeichnungen.  Sie können von .dxf in Postscript "
+"(nicht .eps) mit QCAD konvertiert werden, das für viele Systeme verfügbar "
+"ist (https://repology.org/project/qcad/"
+"versions)[![Verpackungsstatus](https://repology.org/badge/tiny-repos/qcad."
+"svg)]."
 
 #. type: Plain text
 #: README.adoc:49
@@ -99,6 +126,18 @@ msgid ""
 "arrowheads to hollow before exporting them.  Hollow arrowheads don't look as "
 "nice as solid ones, but at least they are visible."
 msgstr ""
+"Leider unterstützt EasyCAD (und AutoCAD) eine Reihe von Elementen, die QCAD "
+"nicht richtig importiert. Dazu gehören einige, die in den LinuxCNC "
+"Zeichnungen verwendet wurden: gefüllte Kreise, gefüllte Pfeilspitzen, Linien "
+"mit einer Breite ungleich Null und gestrichelte Linien.  QCAD rendert "
+"gefüllte Kreise als hohl, es rendert alle Linien mit der gleichen Breite und "
+"es rendert gestrichelte Linien als solide, es sei denn, Sie sagen ihm, etwas "
+"anderes zu tun.  All diese Dinge machen die Zeichnungen weniger attraktiv, "
+"sind aber einigermaßen akzeptabel.  Allerdings importiert Qcad überhaupt "
+"keine gefüllten Pfeilspitzen, was die Zeichnungen erheblich beeinträchtigt.  "
+"Daher wurde EasyCad verwendet, um die Pfeilspitzen vor dem Exportieren in "
+"hohle Pfeilspitzen umzuwandeln.  Hohle Pfeilspitzen sehen zwar nicht so "
+"schön aus wie gefüllte, aber wenigstens sind sie sichtbar."
 
 #. type: Plain text
 #: README.adoc:55
@@ -119,6 +158,12 @@ msgid ""
 "because of changes in the software, we will have to edit the DXF files, "
 "generate PostScript, and use the less pretty, but factually correct images."
 msgstr ""
+"Da die ursprünglichen EPS-Dateien mit gefüllten Linien und Kreisen, breiten "
+"Linien und gestrichelten Linien so viel schöner aussehen, werden sie in Git "
+"verbleiben und sollten wahrscheinlich für die Dokumente verwendet werden. "
+"Wenn sie jedoch aufgrund von Änderungen in der Software ungenau werden, "
+"müssen wir die DXF-Dateien bearbeiten, PostScript erzeugen und die weniger "
+"schönen, aber sachlich korrekten Bilder verwenden."
 
 #. type: Plain text
 #: README.adoc:70
@@ -131,26 +176,35 @@ msgid ""
 "files. If/when the DXF files are edited, they have to be converted to "
 "PostScript manually as follows:"
 msgstr ""
+"Da QCAD selbst eine GUI-Anwendung ist, erfordert die DXF-zu-PostScript-"
+"Konvertierung ein \"clicky clicky\" und kann nicht automatisiert und in das "
+"Makefile integriert werden. Außerdem wird nicht jeder QCAD auf seinem System "
+"installiert haben.  Daher werden sowohl die DXF-Dateien als auch die "
+"resultierenden Postscript-Dateien in Git gespeichert, und der normale "
+"Dokumentationserstellungsprozess verwendet nur die PostScript-Dateien. Wenn "
+"die DXF-Dateien bearbeitet werden, müssen sie wie folgt manuell in "
+"PostScript konvertiert werden:"
 
 #. type: Plain text
 #: README.adoc:72
 msgid "Start QCAD"
-msgstr ""
+msgstr "QCAD starten"
 
 #. type: Plain text
 #: README.adoc:73
 msgid "File → Open → choose DXF file (the drawing appears in window)"
 msgstr ""
+"Datei → Öffnen → DXF-Datei auswählen (die Zeichnung erscheint im Fenster)"
 
 #. type: Plain text
 #: README.adoc:75
 msgid "Edit → Current Drawing Preferences → Paper + Set:"
-msgstr ""
+msgstr "Bearbeiten → Aktuelle Zeichnungsvorgaben → Papier + Einstellen:"
 
 #. type: Plain text
 #: README.adoc:76
 msgid "Paper size to \"Letter\","
-msgstr ""
+msgstr "Papierformat auf \"Letter\","
 
 #. type: Plain text
 #: README.adoc:78
@@ -158,6 +212,8 @@ msgid ""
 "Orientation to \"Landscape\" or Portrait\", depending on the aspect ratio of "
 "the drawing."
 msgstr ""
+"Ausrichtung auf \"Querformat\" oder Hochformat\", je nach Seitenverhältnis "
+"der Zeichnung."
 
 #. type: Plain text
 #: README.adoc:81
@@ -165,31 +221,37 @@ msgid ""
 "File → Print Preview + Click the \"Fit to page\" button on the toolbar (last "
 "button on the right - at least on version 2.0.4.0 of QCAD)"
 msgstr ""
+"Datei → Druckvorschau + Klicken Sie auf den \"An die Seite anpassen\" Knopf "
+"in der Werkzeugleiste (letzter Knopf auf der rechten Seite - zumindest in "
+"Version 2.0.4.0 von QCAD)"
 
 #. type: Plain text
 #: README.adoc:82
 msgid "File → Print"
-msgstr ""
+msgstr "Datei → Drucken"
 
 #. type: Plain text
 #: README.adoc:83
 msgid "Select \"Print to file\""
-msgstr ""
+msgstr "Wählen Sie \"In Datei drucken\""
 
 #. type: Plain text
 #: README.adoc:84
 msgid "Set the path to point to the same directory as the source .dxf file"
 msgstr ""
+"Legen Sie den Pfad so fest, dass er auf das gleiche Verzeichnis wie die .dxf-"
+"Quelldatei verweist"
 
 #. type: Plain text
 #: README.adoc:86
 msgid "Set the name to be the same as the source file, but .ps instead of .dxf"
 msgstr ""
+"Legen Sie den gleichen Namen wie die Quelldatei fest, aber .ps statt .dxf"
 
 #. type: Plain text
 #: README.adoc:87
 msgid "Click \"OK\""
-msgstr ""
+msgstr "\"OK\" klicken"
 
 #. type: Plain text
 #: README.adoc:92
@@ -199,6 +261,10 @@ msgid ""
 "available as a pre-compiled package, but available in source form from "
 "https://github.com/Seablade/vec2web"
 msgstr ""
+"Die Macher von QCAD haben auch einen GPL'ed Formatkonverter namens vec2web, "
+"der die Konvertierung von dxf nach Postscript über die Kommandozeile "
+"durchführen kann. Er ist nicht als vorkompiliertes Paket verfügbar, sondern "
+"im Quellcode unter https://github.com/Seablade/vec2web"
 
 #. type: Plain text
 #: README.adoc:97
@@ -208,6 +274,10 @@ msgid ""
 "it would be nice to automate conversion from DXF to PS for systems where "
 "vec2web is installed."
 msgstr ""
+"vec2web benötigt Qt 3 Entwicklungspakete zu kompilieren, so sollte es nicht "
+"eine Abhängigkeit für den Aufbau der LinuxCNC Docs sein. Aber wenn configure "
+"es erkennen kann, wäre es schön, die Konvertierung von DXF zu PS für solche "
+"Systeme zu automatisieren, auf denen vec2web installiert ist."
 
 #. type: Plain text
 #: README.adoc:101
@@ -216,27 +286,31 @@ msgid ""
 "contains a build script, but before you run it you must set $QTDIR to point "
 "at your Qt 3 installation — in my case it was:"
 msgstr ""
+"Um vec2web zu bauen, installieren Sie apt-get qt3-dev-tools.  Der vec2web-"
+"Tarball enthält ein Build-Skript, aber bevor Sie es ausführen, müssen Sie $"
+"QTDIR so einstellen, dass es auf Ihre Qt 3-Installation zeigt - in meinem "
+"Fall geschah dies durch:"
 
 #. type: Plain text
 #: README.adoc:105
 msgid "``` export QTDIR=/usr/share/qt3 ```"
-msgstr ""
+msgstr "``` export QTDIR=/usr/share/qt3 ```"
 
 #. type: Plain text
 #: README.adoc:107
 msgid "Then run the build script:"
-msgstr ""
+msgstr "Führen Sie dann das Build-Skript aus:"
 
 #. type: Plain text
 #: README.adoc:109 README.adoc:111
 msgid "```"
-msgstr ""
+msgstr "```"
 
 #. type: Block title
 #: README.adoc:109
 #, no-wrap
 msgid "/build_vec2web.sh"
-msgstr ""
+msgstr "/build_vec2web.sh"
 
 #. type: Plain text
 #: README.adoc:116
@@ -245,6 +319,9 @@ msgid ""
 "directory. + There is also no man page, but running it with no args prints "
 "the following usage instructions:"
 msgstr ""
+"Es gibt keinen Installationsschritt, die ausführbare Datei wird in das Build-"
+"Verzeichnis abgelegt. + Es gibt auch keine Manpage, aber wenn Sie sie ohne "
+"Argumente ausführen, werden die folgenden Verwendungsanweisungen ausgegeben:"
 
 #. type: Plain text
 #: README.adoc:123
@@ -257,18 +334,24 @@ msgid ""
 "        -y #      maximum y size for the output bitmap in pixel\n"
 "        -b        black/white instead of using colors\n"
 msgstr ""
+"```\n"
+"Verwendung: vec2web <input file> <output file> [options]\n"
+"Die Optionen sind:\n"
+"        -x #      maximale x-Größe für die Ausgabe-Bitmap in Pixel\n"
+"        -y #      maximale y-Größe für die Ausgabe-Bitmap in Pixel\n"
+"        -b        Schwarz/Weiß anstelle von Farben\n"
 
 #. type: Plain text
 #: README.adoc:124
 #, no-wrap
 msgid "[l|p]  orientation for PS output (landscape or portrait)\n"
-msgstr ""
+msgstr "[l|p] Ausrichtung für PS-Ausgabe (Quer- oder Hochformat)\n"
 
 #. type: Plain text
 #: README.adoc:125
 #, no-wrap
 msgid "-s ..     page size for PS output (A4, A5)\n"
-msgstr ""
+msgstr "-s ... Seitengröße für PS-Ausgabe (A4, A5)\n"
 
 #. type: Plain text
 #: README.adoc:129
@@ -278,6 +361,9 @@ msgid ""
 "        converts drawing.dxf to a portable network graphic\n"
 "```\n"
 msgstr ""
+"z.B. vec2web Zeichnung.dxf Zeichnung.png\n"
+"        wandelt drawing.dxf in eine portable Netzgrafik um\n"
+"```\n"
 
 #. type: Plain text
 #: README.adoc:135
@@ -288,38 +374,44 @@ msgid ""
 "library for reading DXF files, which might be worthwhile to the Linux CNC "
 "community."
 msgstr ""
+"Anfängliche Versuche, vec2web zu verwenden, führten dazu, dass die "
+"grafischen Teile der Zeichnung konvertiert wurden, aber der gesamte Text "
+"ging verloren. Ich weiß nicht, ob vec2web es wert ist, viel mehr Zeit darauf "
+"zu verwenden, aber es _ist_ GPLv2, und es enthält eine Bibliothek zum Lesen "
+"von DXF-Dateien, die für die Linux-CNC-Gemeinschaft von Interesse sein "
+"könnte."
 
 #. type: Title ===
 #: README.adoc:136
 #, no-wrap
 msgid "Drawings from QCAD"
-msgstr ""
+msgstr "Zeichnungen aus QCAD"
 
 #. type: Plain text
 #: README.adoc:139
 msgid "Save as .dxf to the same directory as the image"
-msgstr ""
+msgstr "Speichern als .dxf im gleichen Verzeichnis wie das Bild"
 
 #. type: Plain text
 #: README.adoc:140
 msgid "Set line thickness to 0.50mm"
-msgstr ""
+msgstr "Linienstärke auf 0,50 mm einstellen"
 
 #. type: Plain text
 #: README.adoc:141
 msgid "Export the image as 480 x 480 Resolution Auto .png"
-msgstr ""
+msgstr "Exportieren Sie das Bild als 480 x 480 Auflösung Auto .png"
 
 #. type: Title ==
 #: README.adoc:142
 #, no-wrap
 msgid "Dealing with translations"
-msgstr ""
+msgstr "Umgang mit Übersetzungen"
 
 #. type: Plain text
 #: README.adoc:145
 msgid "Translation of our documentation is in transition at the moment."
-msgstr ""
+msgstr "Die Übersetzung unserer Dokumentation wird derzeit überarbeitet."
 
 #. type: Plain text
 #: README.adoc:150
@@ -329,6 +421,10 @@ msgid ""
 "some point, and diverged from there over time.  This turned out not to be an "
 "ideal situation."
 msgstr ""
+"Wir haben einige Übersetzungen im alten Stil, die separate asciidoc .adoc-"
+"Dateien sind, die in Git eingecheckt wurden. Diese begannen irgendwann als "
+"Kopien der englischen Master-Dokumente und wichen mit der Zeit davon ab.  "
+"Das hat sich als nicht ideal herausgestellt."
 
 #. type: Plain text
 #: README.adoc:155
@@ -338,6 +434,10 @@ msgid ""
 "master document, and each paragraph is translated using gettext, just like "
 "the strings in our software."
 msgstr ""
+"Wir experimentieren mit einem neuen System, das https://po4a.alioth.debian."
+"org/[po4a] verwendet. Bei po4a ist der englische Text das Masterdokument, "
+"und jeder Absatz wird mit gettext übersetzt, genau wie die Strings in "
+"unserer Software."
 
 #. type: Plain text
 #: README.adoc:158
@@ -345,17 +445,20 @@ msgid ""
 "Some documentation of po4a is available in the "
 "https://po4a.alioth.debian.org/man/man7/po4a.7.php[po4a(7)] manpage."
 msgstr ""
+"Eine Dokumentation von po4a ist in der Manpage https://po4a.alioth.debian."
+"org/man/man7/po4a.7.php[po4a(7)] verfügbar."
 
 #. type: Plain text
 #: README.adoc:160
 msgid "We are using po4a version 0.62, available in Debian Bullseye."
 msgstr ""
+"Wir verwenden die po4a-Version 0.62, die in Debian Bullseye verfügbar ist."
 
 #. type: Title ===
 #: README.adoc:161
 #, no-wrap
 msgid "Transfer a translated file to po4a"
-msgstr ""
+msgstr "Übertragen einer übersetzten Datei in die po4a Umgebung"
 
 #. type: Plain text
 #: README.adoc:165
@@ -363,6 +466,9 @@ msgid ""
 "If there is a pre-existing translation of the file to your language, create "
 "a .po translation database seeded by the old translation."
 msgstr ""
+"Wenn es bereits eine Übersetzung der Datei in Ihre Sprache gibt, erstellen "
+"Sie eine .po-Übersetzungsdatenbank, die mit der alten Übersetzung gespeist "
+"wird."
 
 #. type: Plain text
 #: README.adoc:171
@@ -373,6 +479,11 @@ msgid ""
 "\"file.fr.po\". Creating PO file from adoc can be done by running this "
 "command:"
 msgstr ""
+"Wenn die englische Datei \"file.adoc\" heißt, dann heißt die alte bereits "
+"vorhandene übersetzte Datei wahrscheinlich \"file_fr.adoc\" (für die "
+"französische Übersetzung als Beispiel), und die Übersetzungsdatenbank sollte "
+"\"file.fr.po\" heißen. Das Erstellen einer PO-Datei aus der Adoc kann durch "
+"Ausführen des folgenden Befehls erfolgen:"
 
 #. type: Plain text
 #: README.adoc:179
@@ -386,11 +497,18 @@ msgid ""
 "  > -p ${f}.${l}.po)\n"
 "```\n"
 msgstr ""
+"```\n"
+"(f=getting-linuxcnc; l=cn; po4a-gettextize \\\n"
+"  > --format asciidoc \\\n"
+"  > -m ${f}.adoc -M utf8 \\\n"
+"  > -l ${f}_${l}.adoc -L utf8 \\\n"
+"  > -p ${f}.${l}.po)\n"
+"```\n"
 
 #. type: Plain text
 #: README.adoc:181
 msgid "Similarly, for translated manual pages:"
-msgstr ""
+msgstr "Ebenso für übersetzte Handbuchseiten:"
 
 #. type: Plain text
 #: README.adoc:189
@@ -404,6 +522,13 @@ msgid ""
 "  -p ${f}.${l}.po)\n"
 "```\n"
 msgstr ""
+"```\n"
+"(f=elbpcom.1; l=es; po4a-gettextize \\\n"
+"  > --format asciidoc \\\n"
+"  > -m man/man1/${f} -M utf8 \\\n"
+"  > -l man/${l}/man1/${f} -L utf8 \\\n"
+"  -p ${f}.${l}.po)\n"
+"```\n"
 
 #. type: Plain text
 #: README.adoc:192
@@ -411,6 +536,8 @@ msgid ""
 "To append the extracted translations to the combined PO file, do something "
 "like this:"
 msgstr ""
+"Um die extrahierten Übersetzungen an die kombinierte PO-Datei anzuhängen, "
+"gehen Sie folgendermaßen vor:"
 
 #. type: Plain text
 #: README.adoc:198
@@ -422,12 +549,18 @@ msgid ""
 "  > po/documentation.es.po\n"
 "```\n"
 msgstr ""
+"```\n"
+"msgcat --use-first po/documentation.es.po \\\n"
+"  > elbpcom.1.es.po \\\n"
+"  > po/documentation.es.po\n"
+"```\n"
 
 #. type: Title ===
 #: README.adoc:199
 #, no-wrap
 msgid "To create a new po4a translation of an untranslated file"
 msgstr ""
+"So erstellen Sie eine neue po4a-Übersetzung einer nicht übersetzten Datei"
 
 #. type: Plain text
 #: README.adoc:206
@@ -438,6 +571,11 @@ msgid ""
 "(for the swedish translation, as an example).  It is created by running this "
 "command:"
 msgstr ""
+"Wenn es keine bereits vorhandene Übersetzung der Datei in Ihre Sprache gibt, "
+"erstellen Sie zunächst eine leere .po-Datei.  Wenn die englische Datei \"file"
+".adoc\" heißt, sollte die Übersetzungsdatenbank \"file.se.po\" heißen (für "
+"die schwedische Übersetzung, als Beispiel).  Sie wird durch Ausführen dieses "
+"Befehls erstellt:"
 
 #. type: Plain text
 #: README.adoc:212
@@ -449,17 +587,22 @@ msgid ""
 "  > -p file.se.po\n"
 "```\n"
 msgstr ""
+"```\n"
+"po4a-gettextize --format text \\\n"
+"  > -m file.adoc -M utf8 \\\n"
+"  > -p file.se.po\n"
+"```\n"
 
 #. type: Title ===
 #: README.adoc:213
 #, no-wrap
 msgid "Improving the translation of a po4a-managed file"
-msgstr ""
+msgstr "Verbesserung der Übersetzung einer po4a-verwalteten Datei"
 
 #. type: Plain text
 #: README.adoc:216
 msgid "Translations are done paragraph by paragraph."
-msgstr ""
+msgstr "Übersetzungen erfolgen Absatz für Absatz."
 
 #. type: Plain text
 #: README.adoc:219
@@ -467,6 +610,8 @@ msgid ""
 "You can use a GUI tool like Poedit or Gtranslator or others, or you can "
 "(carefully!) edit the .po file by hand."
 msgstr ""
+"Sie können ein GUI-Tool wie Poedit oder Gtranslator oder andere verwenden, "
+"oder Sie können (sorgfältig!) die .po-Datei von Hand bearbeiten."
 
 #. type: Plain text
 #: README.adoc:222
@@ -474,6 +619,8 @@ msgid ""
 "The next time the translated document gets rebuilt, the updated translations "
 "will be used."
 msgstr ""
+"Wenn das übersetzte Dokument das nächste Mal neu erstellt wird, werden die "
+"aktualisierten Übersetzungen verwendet."
 
 #. type: Title ===
 #: README.adoc:223

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-03 20:46+0000\n"
+"PO-Revision-Date: 2022-06-04 04:13+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -141,6 +141,7 @@ msgstr ""
 
 #. type: Plain text
 #: README.adoc:55
+#, fuzzy
 msgid ""
 "Once exported, the arrowheads lose their relationship with the line they are "
 "on, and need to be moved and/or rotated manually if the line is moved.  I "
@@ -148,6 +149,12 @@ msgid ""
 "connection would remain broken. New lines with arrowheads can be created in "
 "Qcad with the 'leader' dimension tool."
 msgstr ""
+"Nach dem Exportieren verlieren die Pfeilspitzen ihre Beziehung zu der Linie, "
+"auf der sie sich befinden und müssen manuell verschoben und/oder gedreht "
+"werden, wenn die Linie verschoben wird.  Ich glaube, dass selbst wenn sie "
+"wieder in EasyCad importiert würden, die Verbindung zwischen Linie und Pfeil "
+"unterbrochen bleiben würde. Neue Linien mit Pfeilspitzen können in Qcad mit "
+"dem 'leader' dimension Werkzeug erstellt werden."
 
 #. type: Plain text
 #: README.adoc:62
@@ -889,7 +896,7 @@ msgstr "Detaillierte Beschreibung"
 #: INSTALL.adoc:46
 #, fuzzy, no-wrap
 msgid "Run-time script"
-msgstr "Run-time Skript"
+msgstr "Skript zum Programmstart"
 
 #. type: Plain text
 #: INSTALL.adoc:50
@@ -897,6 +904,9 @@ msgid ""
 "The runtime script is called *linuxcnc*, thus allowing you on an installed "
 "system to just type `linuxcnc` and get it running."
 msgstr ""
+"Das Skript zur Ausführung von LinuxCNC heißt *linuxcnc*, so dass Sie auf "
+"einem installierten System einfach `linuxcnc` eingeben und es mit allen "
+"passend gesetzten Umgebungsvariablen zum Laufen bringen können."
 
 #. type: Plain text
 #: INSTALL.adoc:58
@@ -908,12 +918,18 @@ msgid ""
 "`scripts/linuxcnc`. + `configure` will also replace some default values for "
 "your system (folders, paths, etc)."
 msgstr ""
+"Auf einem Run-in-Place-System (z. B. dem, das Sie gerade mit git anlegten), "
+"finden Sie das ausführbare Skript  `scripts/linuxcnc`. Nur hat eine frisch "
+"ausgecheckte lokale Instanz von LinuxCNC nocht nicht dieses scripts/linuxcnc`"
+" Datei, Sie finden nur `scripts/linuxcnc.in`. Durch Ausführen von `configure`"
+" wird dieses Template zu scripts/linuxcnc`. `configure` wird hierbei einige "
+"Standardwerte an Ihr System anpassen (Ordner, Pfade, etc.)."
 
 #. type: Title ===
 #: INSTALL.adoc:60
 #, no-wrap
 msgid "Configure script"
-msgstr ""
+msgstr "Configure Skript"
 
 #. type: Plain text
 #: INSTALL.adoc:65
@@ -922,45 +938,54 @@ msgid ""
 "system-dependent variables used during compilation. It uses those values to "
 "create:"
 msgstr ""
+"Das Shell-Skript *`configure`* versucht, die richtigen Werte für "
+"verschiedene systemabhängige Variablen zu ermitteln, die für die "
+"Kompilierung benötigt werden. Es verwendet diese Werte zum Erstellen:"
 
 #. type: Labeled list
 #: INSTALL.adoc:66
 #, no-wrap
 msgid "`Makefile.inc` file"
-msgstr ""
+msgstr "`Makefile.inc` Datei"
 
 #. type: Labeled list
 #: INSTALL.adoc:68
 #, no-wrap
 msgid "`config.status` shell script"
-msgstr ""
+msgstr "`config.status` shell Skript"
 
 #. type: Plain text
 #: INSTALL.adoc:70
 msgid "That you can run in the future to recreate the current configuration;"
 msgstr ""
+"Das Sie zukünftig ausführen können, um die aktuelle Konfiguration "
+"wiederherzustellen;"
 
 #. type: Labeled list
 #: INSTALL.adoc:71
 #, no-wrap
 msgid "`config.cache` file"
-msgstr ""
+msgstr "`config.cache` Datei"
 
 #. type: Plain text
 #: INSTALL.adoc:73
 msgid "That saves the results of its tests to speed up reconfiguring;"
 msgstr ""
+"Das speichert die Ergebnisse dessen Tests, um eine erneute Konfiguration zu "
+"beschleunigen;"
 
 #. type: Labeled list
 #: INSTALL.adoc:74
 #, no-wrap
 msgid "`config.log` file"
-msgstr ""
+msgstr "`config.log` Datei"
 
 #. type: Plain text
 #: INSTALL.adoc:76
 msgid "Containing compiler output (useful mainly for debugging `configure`)."
 msgstr ""
+"Enthält die Ausgabe des Compilers (nützlich vor allem zur Fehlersuche in "
+"`configure`)."
 
 #. type: Plain text
 #: INSTALL.adoc:81
@@ -970,12 +995,16 @@ msgid ""
 "`configure.in` if you want to change `configure`, or regenerate it using a "
 "newer version of `autoconf`."
 msgstr ""
+"Die Datei *`configure.ac`* wird von dem Skript `autogen.sh` aus dem Paket "
+"`autoconf` benutzt, um das Skript `configure` zu erstellen. Sie brauchen "
+"`configure.in` nur, wenn Sie `configure` ändern oder es mit einer neueren "
+"Version von `autoconf` neu erzeugen wollen."
 
 #. type: Title ====
 #: INSTALL.adoc:82
 #, no-wrap
 msgid "Optional Features"
-msgstr ""
+msgstr "Optionale Funktionen"
 
 #. type: Plain text
 #: INSTALL.adoc:89
@@ -986,6 +1015,11 @@ msgid ""
 "RT patches (refer to the documentation of the project on how to achieve "
 "that)."
 msgstr ""
+"LinuxCNC kann Hardware nur betreiben, wenn ein _Echtzeitsystem_ installiert "
+"wurde: entweder *RT-PREEMPT* oder *RTAI*. Wenn Sie keines hiervon "
+"installiert haben, können Sie nicht LinuxCNC nutzen, um Maschinen zu "
+"steuern. Bitte installieren Sie einen der RT-Patches (lesen Sie hier in der "
+"Dokumentation des Projekts nach)."
 
 #.  FIXME Add pointers for RT install
 #. type: Plain text
@@ -995,6 +1029,10 @@ msgid ""
 "possible using a _simulator mode_, which doesn't allow hardware control.  "
 "This is an alternate mode of *uspace* _realtime_."
 msgstr ""
+"Allerdings ist es möglich, LinuxCNC ohne ein Echtzeit-System zu testen. Dies "
+"ist möglich mit einem _simulator mode_, in dem die Hardware-Steuerung nicht "
+"gestatttet ist. Dies ist ein alternativer Modus der *uspace* "
+"_Echtzeit_-Umgebung."
 
 #. type: Plain text
 #: INSTALL.adoc:98
@@ -1002,6 +1040,9 @@ msgid ""
 "To specify RT-PREEMPT or non-realtime, use `--with-realtime=uspace`.  "
 "Otherwise, use `--with-realtime=[location where rtai is installed]`."
 msgstr ""
+"Um RT-PREEMPT oder Nicht-Echtzeit anzugeben, verwenden Sie '--with-"
+"realtime=uspace'.  Andernfalls verwenden Sie '--with-realtime=[Ort, an dem "
+"rtai installiert ist]'."
 
 #. type: Plain text
 #: INSTALL.adoc:101
@@ -1009,28 +1050,34 @@ msgid ""
 "If you don't want to generate the documentation from source use "
 "`--disable-build-documentation`"
 msgstr ""
+"Wenn Sie die Dokumentation nicht aus dem Quellcode erzeugen wollen, "
+"verwenden Sie `--disable-build-documentation`"
 
 #. type: Plain text
 #: INSTALL.adoc:103
 msgid "`configure` also accepts other arguments. Use `--help` to view the list."
 msgstr ""
+"`configure` nimmt auch andere Argumente entgegen. Benutzen Sie `--help` um "
+"diese Liste zu sehen."
 
 #. type: Title ====
 #: INSTALL.adoc:104
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Operation Controls"
-msgstr ""
+msgstr "Betriebssteuerung"
 
 #. type: Plain text
 #: INSTALL.adoc:107
 msgid "`configure` recognizes the following options to control how it operates:"
 msgstr ""
+"`configure` erkennt die folgenden Optionen, um dessen Arbeitsweise zu "
+"steuern:"
 
 #. type: Labeled list
 #: INSTALL.adoc:108
 #, no-wrap
 msgid "`--cache-file=FILE`"
-msgstr ""
+msgstr "`--cache-file=DATEI`"
 
 #. type: Plain text
 #: INSTALL.adoc:112
@@ -1038,23 +1085,26 @@ msgid ""
 "Use and save the results of the tests in FILE instead of `./config.cache`. + "
 "Set FILE to `/dev/null` to disable caching, for debugging `configure`."
 msgstr ""
+"Verwenden und speichern Sie die Ergebnisse der Tests in DATEI anstelle von "
+"`./config.cache`. Setzen Sie DATEI auf `/dev/null`, um die "
+"Zwischenspeicherung zu deaktivieren und`configure` zu debuggen."
 
 #. type: Labeled list
 #: INSTALL.adoc:113
 #, no-wrap
 msgid "`--help`"
-msgstr ""
+msgstr "`--help`"
 
 #. type: Plain text
 #: INSTALL.adoc:115
 msgid "Print a summary of the options to `configure`, and exit."
-msgstr ""
+msgstr "Eine Zusammenfassung der Optionen für `configure` ausgeben und beenden."
 
 #. type: Labeled list
 #: INSTALL.adoc:116
 #, no-wrap
 msgid "`--quiet` | `--silent` | `-q`"
-msgstr ""
+msgstr "`--quiet` | `--silent` | `-q`"
 
 #. type: Plain text
 #: INSTALL.adoc:120
@@ -1063,12 +1113,15 @@ msgid ""
 "normal output, redirect it to `/dev/null` (any error messages will still be "
 "shown)."
 msgstr ""
+"Geben Sie keine Meldungen darüber aus, welche Prüfungen durchgeführt werden. "
+"Um alle normalen Ausgaben zu unterdrücken, leiten Sie sie nach `/dev/null` "
+"um (Fehlermeldungen werden weiterhin angezeigt)."
 
 #. type: Labeled list
 #: INSTALL.adoc:121
 #, no-wrap
 msgid "`--srcdir=DIR`"
-msgstr ""
+msgstr "`--srcdir=DIR`"
 
 #. type: Plain text
 #: INSTALL.adoc:124
@@ -1076,12 +1129,14 @@ msgid ""
 "Look for the package's source code in directory DIR. + Usually `configure' "
 "can determine that directory automatically."
 msgstr ""
+"Suchen Sie den Quellcode des Pakets im Verzeichnis DIR. + Normalerweise kann "
+"`configure' dieses Verzeichnis automatisch ermitteln."
 
 #. type: Labeled list
 #: INSTALL.adoc:125
 #, no-wrap
 msgid "`--version`"
-msgstr ""
+msgstr "`--version`"
 
 #. type: Plain text
 #: INSTALL.adoc:127
@@ -1089,12 +1144,14 @@ msgid ""
 "Print the version of _Autoconf_ used to generate the `configure' script and "
 "exit."
 msgstr ""
+"Gibt die Version von _Autoconf_ aus, die zur Erzeugung des `configure' "
+"Skripts verwendet wurde, und beendet sich."
 
 #. type: Title =
 #: src/Master_Developer.adoc:7
 #, no-wrap
 msgid "Developer Manual V{lversion}, {date}"
-msgstr ""
+msgstr "Entwickler-Handbuch V{lversion}, {date}"
 
 #. type: Title ==
 #: src/Master_Developer.adoc:9 src/Master_Documentation.adoc:18
@@ -1110,101 +1167,101 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:15 src/user/user-intro.adoc:7
 #, no-wrap
 msgid "Introduction"
-msgstr ""
+msgstr "Einführung"
 
 #. type: Target for macro image
 #: src/Master_Developer.adoc:11 src/Master_Documentation.adoc:20
 #: src/Master_Getting_Started.adoc:13
 #, no-wrap
 msgid "common/images/emc2-intro.png"
-msgstr ""
+msgstr "common/images/emc2-intro.png"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:8
 #, no-wrap
 msgid "LinuxCNC V{lversion}, {date}"
-msgstr ""
+msgstr "LinuxCNC V{lversion}, {date}"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:10
 #, no-wrap
 msgid "Contents"
-msgstr ""
+msgstr "Inhalt"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:14
 #, no-wrap
 msgid "About LinuxCNC"
-msgstr ""
+msgstr "Über LinuxCNC"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:24
 #, no-wrap
 msgid "LinuxCNC History"
-msgstr ""
+msgstr "LinuxCNC Geschichte"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:30
 #, no-wrap
 msgid "Using LinuxCNC"
-msgstr ""
+msgstr "LinuxCNC anwenden"
 
 #. type: Title ==
 #: src/Master_Documentation.adoc:34 src/Master_Documentation.adoc:120
 #: src/drivers/pluto-p.adoc:7
 #, no-wrap
 msgid "General Info"
-msgstr ""
+msgstr "Allgemeine Informationen"
 
 #. type: Title ==
 #: src/Master_Documentation.adoc:62 src/Master_Documentation.adoc:188
 #: src/code/code-notes.adoc:797
 #, no-wrap
 msgid "User Interfaces"
-msgstr ""
+msgstr "Benutzerschnittstellen"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:82
 #, no-wrap
 msgid "Programming"
-msgstr ""
+msgstr "Programmierung"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:106
 #, no-wrap
 msgid "Tool Compensation"
-msgstr ""
+msgstr "Werkzeugkompensation"
 
 #. type: Title ===
 #: src/Master_Documentation.adoc:116 src/Master_Documentation.adoc:134
 #: src/config/ini-homing.adoc:110 src/drivers/hostmot2.adoc:745
 #, no-wrap
 msgid "Configuration"
-msgstr ""
+msgstr "Konfiguration"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:158
 #, no-wrap
 msgid "Control Panels"
-msgstr ""
+msgstr "Bedienfelder"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:206
 #, no-wrap
 msgid "Drivers"
-msgstr ""
+msgstr "Treiber"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:240
 #, no-wrap
 msgid "Driver Examples"
-msgstr ""
+msgstr "Beispiele für Treiber"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:254
 #, no-wrap
 msgid "PLC"
-msgstr ""
+msgstr "PLC/SPS"
 
 #. type: TH
 #: src/Master_Documentation.adoc:266 src/common/glossary.adoc:184
@@ -1222,48 +1279,51 @@ msgstr ""
 #: man/man3/rtapi_get_time.3rtapi:1 man/man3/undocumented.3hal:1
 #, no-wrap
 msgid "HAL"
-msgstr ""
+msgstr "HAL"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:301
 #, no-wrap
 msgid "Advanced Topics"
-msgstr ""
+msgstr "Fortgeschrittene Themen"
 
 #. type: Title =
 #: src/Master_Getting_Started.adoc:7
 #, no-wrap
 msgid "Getting Started V{lversion}, {date}"
-msgstr ""
+msgstr "Erste Schritte V{lversion}, {datum}"
 
 #. type: Plain text
 #: src/Master_Getting_Started.adoc:10
 msgid "The LinuxCNC Team"
-msgstr ""
+msgstr "Das LinuxCNC-Team"
 
 #. type: Title =
 #: src/Master_Integrator.adoc:7
 #, no-wrap
 msgid "Integrator Information V{lversion}, {date}"
-msgstr ""
+msgstr "Integrator Information V{lversion}, {Datum}"
 
 #. type: Title =
 #: help/rtfaults.adoc:3
 #, no-wrap
 msgid "RT Faults"
-msgstr ""
+msgstr "RT-Fehler"
 
 #. type: Plain text
 #: help/rtfaults.adoc:6
 msgid "Finding line number information for faults in realtime components"
-msgstr ""
+msgstr "Suche nach Zeilennummern bei Fehlern in Echtzeitkomponenten"
 
 #. type: Plain text
 #: help/rtfaults.adoc:9
+#, fuzzy
 msgid ""
 "Get a version of LinuxCNC which prints the faulting instruction address "
 "(that includes this version of LinuxCNC)"
 msgstr ""
+"Holen Sie sich eine Version von LinuxCNC, die die fehlerhafte Anweisung "
+"Adresse druckt (die diese Version von LinuxCNC enthält)"
 
 #. type: Plain text
 #: help/rtfaults.adoc:13

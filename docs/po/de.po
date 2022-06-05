@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
 "PO-Revision-Date: 2022-06-06 01:23+0000\n"
-"Last-Translator: Matthias <roeckl.matthias@gmail.com>\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -2738,12 +2738,16 @@ msgid ""
 "non-realtime parts of the system (such as the user interfaces, and some "
 "kinds of components and device drivers)."
 msgstr ""
+"In diesem Modus ist LinuxCNC nicht nützlich für die Steuerung von "
+"Werkzeugmaschinen, aber es ist nützlich für die Simulation der Ausführung "
+"von G-Code und für die Prüfung der Nicht-Echtzeit-Teile des Systems (wie die "
+"Benutzeroberflächen, und einige Arten von Komponenten und Gerätetreiber)."
 
 #. type: Title ==
 #: src/code/building-linuxcnc.adoc:102
 #, no-wrap
 msgid "Build modes"
-msgstr ""
+msgstr "Build-Modi"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:106
@@ -2751,12 +2755,15 @@ msgid ""
 "There are two ways to build LinuxCNC: the developer-friendly \"run in "
 "place\" mode and the user-friendly Debian packaging mode."
 msgstr ""
+"Es gibt zwei Möglichkeiten, LinuxCNC zu bauen: den entwicklerfreundlichen "
+"\"run in place\" Modus und den benutzerfreundlichen Debian-Packaging-Modus."
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:107
 #, no-wrap
 msgid "Building for Run In Place"
 msgstr ""
+"Kompilieren (bauen) für eine Ausführung ohne Installation (\"run-in-place\")"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:112
@@ -2765,11 +2772,16 @@ msgid ""
 "then run directly from within the build directory.  Nothing is installed "
 "outside the build directory."
 msgstr ""
+"In einem Run-In-Place-Build werden die LinuxCNC-Programme aus den Quellen "
+"kompiliert und dann direkt aus dem Build-Verzeichnis ausgeführt.  Nichts "
+"wird außerhalb des Build-Verzeichnisses installiert."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:114
 msgid "This is quick and easy, and suitable for rapid iteration of changes."
 msgstr ""
+"Dies ist schnell und einfach und eignet sich für schnelle Iterationen von "
+"Änderungen."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:116
@@ -2779,7 +2791,7 @@ msgstr "Die LinuxCNC Test-Suite läuft nur in einem Run-In-Place-Build."
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:118
 msgid "Most LinuxCNC developers primarily build using this mode."
-msgstr ""
+msgstr "Die meisten LinuxCNC-Entwickler bauen hauptsächlich auf diese Weise."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:122
@@ -2844,6 +2856,15 @@ msgid ""
 "libxenomai-dev) or RTAI (typically from a package with a name starting "
 "\"rtai-modules\"), support for these real-time kernels will also be enabled."
 msgstr ""
+"Bauen für jede Echtzeit-Plattform, oder für Nicht-Echtzeit.  Die "
+"resultierenden ausführbaren Dateien von LinuxCNC laufen sowohl auf einem "
+"Linux-Kernel mit Preempt-RT-Patches (mit Echtzeit-Maschinenkontrolle) als "
+"auch auf einem reguälren (ungepatchten) Linux-Kernel (mit G-Code-Simulation, "
+"aber ohne Echtzeit-Maschinenkontrolle).  Wenn Entwicklungsdateien für "
+"Xenomai (typischerweise aus dem Paket libxenomai-dev) oder RTAI ("
+"typischerweise aus einem Paket, dessen Name mit \"rtai-modules\" beginnt) "
+"installiert sind, wird die Unterstützung für diese Echtzeit-Kernel ebenfalls "
+"aktiviert."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:148
@@ -2853,6 +2874,7 @@ msgstr "`--with-realtime=/usr/realtime-$VERSION`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:155
+#, fuzzy
 msgid ""
 "Build for the RTAI realtime platform using the older \"kernel realtime\" "
 "model.  This requires that you have an RTAI kernel and the RTAI modules "
@@ -2860,6 +2882,12 @@ msgid ""
 "will only run on the specified RTAI kernel. As of LinuxCNC 2.7, this "
 "produces the best realtime performance."
 msgstr ""
+"Bauen Sie für die RTAI-Echtzeitplattform unter Verwendung des älteren "
+"\"Kernel-Echtzeit\" Modells.  Dies erfordert, dass Sie einen RTAI-Kernel und "
+"die RTAI-Module in `/usr/realtime-$VERSION` installiert haben. Die "
+"resultierende LinuxCNC ausführbare Dateien werden nur auf dem angegebenen "
+"RTAI-Kernel laufen. Ab LinuxCNC 2.7, produziert dies die beste Echtzeit-"
+"Leistung."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:156
@@ -2973,6 +3001,10 @@ msgid ""
 "to end users, and when building the software for a machine that doesn't have "
 "the build environment installed, or that doesn't have internet access."
 msgstr ""
+"Diese Art des Bauens ist vor allem dann nützlich, wenn die Software für die "
+"Auslieferung an Endbenutzer verpackt werden soll und wenn die Software für "
+"einen Rechner erstellt werden soll, auf dem die Build-Umgebung nicht "
+"installiert ist oder der keinen Internetzugang hat."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:200
@@ -2980,20 +3012,26 @@ msgid ""
 "Building Debian packages requires the `dpkg-buildpackage` tool, from the "
 "`dpkg-dev` package:"
 msgstr ""
+"Das Erstellen von Debian-Paketen erfordert das Hilfsprogramm`dpkg-"
+"buildpackage` aus dem Paket `dpkg-dev`:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:203 src/code/building-linuxcnc.adoc:300
 #, no-wrap
 msgid "> sudo apt-get install dpkg-dev\n"
-msgstr ""
+msgstr "$ sudo apt-get install dpkg-dev\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:208
+#, fuzzy
 msgid ""
 "Building Debian packages also requires that all build dependencies are "
 "installed, as described in the section <<Satisfying-Build-Dependencies, "
 "Satisfying Build Dependencies>>."
 msgstr ""
+"Das Bauen von Debian-Paketen erfordert auch, dass alle Build-Abhängigkeiten "
+"installiert sind, wie im Abschnitt <<Satisfying-Build-Dependencies, "
+"Satisfying Build Dependencies>> beschrieben."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:211
@@ -3001,6 +3039,8 @@ msgid ""
 "Once those prerequisites are met, building the Debian packages consists of "
 "two steps."
 msgstr ""
+"Sobald diese Voraussetzungen erfüllt sind, besteht die Erstellung der Debian-"
+"Pakete aus zwei Schritten."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:214
@@ -3008,6 +3048,8 @@ msgid ""
 "The first step is generating the Debian package scripts and meta-data from "
 "the git repo by running this:"
 msgstr ""
+"Der erste Schritt ist die Generierung der Debian-Paket-Skripte und Metadaten "
+"aus dem Git-Repositorium, indem Sie dies ausführen:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:219 src/code/building-linuxcnc.adoc:309
@@ -3017,11 +3059,16 @@ msgid ""
 "> ./configure uspace\n"
 "> cd ..\n"
 msgstr ""
+"$ cd linuxcnc-dev/debian\n"
+"$ ./configure uspace\n"
+"$ cd ..\n"
 
 #. type: delimited block =
 #: src/code/building-linuxcnc.adoc:225
 msgid "The `debian/configure` script is different from the `src/configure` script!"
 msgstr ""
+"Das Skript `debian/configure` unterscheidet sich von dem Skript `src/"
+"configure`!"
 
 #. type: delimited block =
 #: src/code/building-linuxcnc.adoc:229
@@ -3030,6 +3077,9 @@ msgid ""
 "platform you're building on/for, see the <<debian-configure-arguments, "
 "`debian/configure` arguments>> section."
 msgstr ""
+"Das `debian/configure` Skript benötigt verschiedene Argumente, abhängig von "
+"der Plattform, auf der/für die Sie bauen, siehe den <<debian-configure-"
+"arguments, `debian/configure` Argumente>> Abschnitt."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:234
@@ -3038,18 +3088,22 @@ msgid ""
 "package by running `dpkg-buildpackage` (note that it needs to run from the "
 "`linuxcnc-dev` directory, *not* from `linuxcnc-dev/debian`):"
 msgstr ""
+"Sobald die Debian-Paket-Skripte und Meta-Daten konfiguriert sind, bauen Sie "
+"das Paket, indem Sie `dpkg-buildpackage` ausführen (beachten Sie, dass es in "
+"dem Verzeichnis `linuxcnc-dev` ausgeführt werden muss, *nicht* in `linuxcnc-"
+"dev/debian`):"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:237
 #, no-wrap
 msgid "> dpkg-buildpackage -b -uc\n"
-msgstr ""
+msgstr "$ dpkg-buildpackage -b -uc\n"
 
 #. type: Title ====
 #: src/code/building-linuxcnc.adoc:240
 #, no-wrap
 msgid "`debian/configure` arguments"
-msgstr ""
+msgstr "`debian/configure` Argumente"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:244
@@ -3057,6 +3111,9 @@ msgid ""
 "The `debian/configure` script configures the Debian packaging.  It must be "
 "run before `dpkg-checkbuilddeps` and `dpkg-buildpackage` can be run."
 msgstr ""
+"Das Skript `debian/configure` konfiguriert das Debian-Paket.  Es muss "
+"ausgeführt werden, bevor `dpkg-checkbuilddeps` und `dpkg-buildpackage` "
+"ausgeführt werden können."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:247
@@ -3064,12 +3121,15 @@ msgid ""
 "It takes a single argument which specifies the realtime or non-realtime "
 "platform to build for.  The normal values for this argument are:"
 msgstr ""
+"Es erwartet ein einziges Argument, das die Echtzeit- oder Nicht-Echtzeit-"
+"Plattform angibt, für die gebaut werden soll.  Die normalen Werte für dieses "
+"Argument sind:"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:248
 #, no-wrap
 msgid "`uspace`"
-msgstr ""
+msgstr "`uspace`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:251
@@ -3077,33 +3137,41 @@ msgid ""
 "Configure the Debian package for Preempt-RT realtime or for non-realtime "
 "(these two are compatible)."
 msgstr ""
+"Konfigurieren Sie das Debian-Paket für Preempt-RT-Echtzeit oder für Nicht-"
+"Echtzeit (diese beiden sind kompatibel)."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:252
 #, no-wrap
 msgid "`noauto`"
-msgstr ""
+msgstr "`noauto`"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:253
 #, no-wrap
 msgid "`rtai`"
-msgstr ""
+msgstr "`rtai`"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:254
 #, no-wrap
 msgid "`xenomai`"
-msgstr ""
+msgstr "`xenomai`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:259
+#, fuzzy
 msgid ""
 "Normally, the lists of RTOSes for uspace realtime to support is detected "
 "automatically.  However, if you wish, you may specify one or more of these "
 "after `uspace` to enable support for these RTOSes.  Or, to disable "
 "autodetection, specify `noauto`."
 msgstr ""
+"Normalerweise wird die Liste der RTOS, die uspace realtime unterstützen "
+"soll, automatisch erkannt.  Wenn Sie möchten, können Sie jedoch eine oder "
+"mehrere dieser Listen nach `uspace` angeben, um die Unterstützung für diese "
+"RTOS zu aktivieren.  Oder, um die automatische Erkennung zu deaktivieren, "
+"geben Sie `noauto` an."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:262
@@ -3111,12 +3179,14 @@ msgid ""
 "If you want just the traditional RTAI \"kernel module\" realtime, use `-r` "
 "or `$KERNEL_VERSION` instead."
 msgstr ""
+"Wenn Sie nur die traditionelle RTAI \"Kernel-Modul\" Echtzeit wollen, "
+"verwenden Sie stattdessen `-r` oder `$KERNEL_VERSION`."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:263
 #, no-wrap
 msgid "`rtai=<package name>`"
-msgstr ""
+msgstr "`rtai=<package name>`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:267
@@ -3125,12 +3195,15 @@ msgid ""
 "\"rtai-modules\", or if the first such package listed by apt-cache search is "
 "not the desired one, then explicitly specify the package name."
 msgstr ""
+"Wenn das Entwicklungspaket für rtai lxrt nicht mit \"rtai-modules\" beginnt, "
+"oder wenn das erste von apt-cache search aufgelistete Paket nicht das "
+"gewünschte ist, geben Sie den Paketnamen explizit an."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:268
 #, no-wrap
 msgid "`-r`"
-msgstr ""
+msgstr "`-r`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:272
@@ -3138,12 +3211,15 @@ msgid ""
 "Configure the Debian package for the currently running RTAI kernel.  You "
 "must be running an RTAI kernel on your build machine for this to work!"
 msgstr ""
+"Konfigurieren Sie das Debian-Paket für den aktuell laufenden RTAI-Kernel.  "
+"Sie müssen einen RTAI-Kernel auf Ihrer Build-Maschine laufen haben, damit "
+"dies funktioniert!"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:273
 #, no-wrap
 msgid "`$KERNEL_VERSION`"
-msgstr ""
+msgstr "`$KERNEL_VERSION`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:281
@@ -3155,12 +3231,19 @@ msgid ""
 "in this configuration, but if you are not running the matching RTAI kernel "
 "you will not be able to _run_ LinuxCNC, including the test suite."
 msgstr ""
+"Konfigurieren Sie das Debian-Paket für die angegebene RTAI-Kernel-Version ("
+"zum Beispiel \"3.4.9-rtai-686-pae\").  Das passende Kernel-Headers-Debian-"
+"Paket muss auf Ihrer Build-Maschine installiert sein (zum Beispiel \"linux"
+"-headers-3.4.9-rtai-686-pae\").  Beachten Sie, dass Sie LinuxCNC in dieser "
+"Konfiguration _erstellen_ können, aber wenn Ihr Rechner nicht auch mit dem "
+"passenden RTAI-Kernel läuft, können Sie LinuxCNC nicht _ausführen_, auch die "
+"Test-Suite nicht."
 
 #. type: Title ==
 #: src/code/building-linuxcnc.adoc:283
 #, no-wrap
 msgid "Satisfying Build Dependencies"
-msgstr ""
+msgstr "Erfüllen von Build-Abhängigkeiten"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:290
@@ -3171,6 +3254,11 @@ msgid ""
 "meta-data to easily list the required packages missing from your build "
 "system."
 msgstr ""
+"Auf Debian-basierenden Plattformen bieten wir Paketierungs-Metadaten, die "
+"wissen, welche externen Softwarepakete installiert werden müssen, um "
+"LinuxCNC zu bauen.  Dies wird Build-Abhängigkeiten von LinuxCNC genannt.  "
+"Sie können diese Metadaten verwenden, um die erforderlichen Pakete direkt "
+"einzusehen, die in Ihrem Build-System fehlen."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:295
@@ -3179,11 +3267,17 @@ msgid ""
 "the package meta-data and compares the packages listed as build dependencies "
 "against the list of installed packages, and tells you what's missing."
 msgstr ""
+"Debian-Systeme bieten ein Programm namens `dpkg-checkbuilddeps`, das die "
+"Paket-Metadaten analysiert und die als Build-Abhängigkeiten aufgelisteten "
+"Pakete mit der Liste der installierten Pakete vergleicht und Ihnen sagt, was "
+"fehlt."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:297
 msgid "First, install the `dpkg-checkbuilddeps` program by running:"
 msgstr ""
+"Installieren Sie zuerst das Programm `dpkg-checkbuilddeps`, indem Sie es "
+"ausführen:"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:304
@@ -3191,6 +3285,8 @@ msgid ""
 "Then ask your LinuxCNC git checkout to generate its Debian package "
 "meta-data:"
 msgstr ""
+"Dann bitten Sie Ihren LinuxCNC git checkout, seine Debian-Paket-Metadaten zu "
+"generieren:"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:313
@@ -3198,12 +3294,15 @@ msgid ""
 "Finally ask `dpkg-checkbuilddeps` to do its job (note that it needs to run "
 "from the `linuxcnc-dev` directory, *not* from `linuxcnc-dev/debian`):"
 msgstr ""
+"Schließlich bitten Sie `dpkg-checkbuilddeps`, seine Arbeit zu tun (beachten "
+"Sie, dass es aus dem Verzeichnis `linuxcnc-dev` ausgeführt werden muss, "
+"*nicht* aus `linuxcnc-dev/debian`):"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:316
 #, no-wrap
 msgid "> dpkg-checkbuilddeps\n"
-msgstr ""
+msgstr "$ dpkg-checkbuilddeps\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:321
@@ -3212,6 +3311,10 @@ msgid ""
 "system, but that are not installed yet.  Install them all with `sudo apt-get "
 "install`, followed by the package names."
 msgstr ""
+"Es wird eine Liste von Paketen ausgegeben, die erforderlich sind, um "
+"LinuxCNC auf Ihrem System zu bauen, die aber noch nicht installiert sind.  "
+"Installieren Sie sie alle mit `sudo apt-get install`, gefolgt von den "
+"Paketnamen."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:324
@@ -3219,12 +3322,14 @@ msgid ""
 "You can rerun `dpkg-checkbuilddeps` any time you want, to list any missing "
 "packages."
 msgstr ""
+"Sie können `dpkg-checkbuilddeps` jederzeit erneut ausführen, um alle "
+"fehlenden Pakete aufzulisten."
 
 #. type: Title ==
 #: src/code/building-linuxcnc.adoc:326
 #, no-wrap
 msgid "Setting up the environment"
-msgstr ""
+msgstr "Einrichten der Umgebung"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:330
@@ -3232,12 +3337,15 @@ msgid ""
 "This section describes the special steps needed to set up a machine to run "
 "the LinuxCNC programs, including the tests."
 msgstr ""
+"Dieser Abschnitt beschreibt die speziellen Schritte, die benötigt werden, um "
+"eine Maschine einzurichten, um die LinuxCNC-Programme auszuführen, "
+"einschließlich der Tests."
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:331
 #, no-wrap
 msgid "Increase the locked memory limit"
-msgstr ""
+msgstr "Erhöhen Sie das Limit für den gesperrten Speicher"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:336
@@ -3246,6 +3354,10 @@ msgid ""
 "into RAM.  It does this in order to prevent the operating system from "
 "swapping LinuxCNC out to disk, which would have bad effects on latency."
 msgstr ""
+"LinuxCNC versucht, seine Echtzeit-Latenz zu verbessern, indem es den "
+"Speicher, den es verwendet, im RAM sperrt.  Es tut dies, um zu verhindern, "
+"dass das Betriebssystem von Swapping LinuxCNC auf der Festplatte, die "
+"schlechte Auswirkungen auf die Latenz haben würde."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:339
@@ -3253,6 +3365,9 @@ msgid ""
 "Normally locking memory into RAM is frowned upon, and the operating system "
 "places a strict limit on how much memory a user is allowed to have locked."
 msgstr ""
+"Normalerweise ist es verpönt, Speicher in den Arbeitsspeicher zu sperren, "
+"und das Betriebssystem setzt eine strenge Grenze dafür, wie viel Speicher "
+"ein Benutzer sperren darf."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:344
@@ -3262,13 +3377,20 @@ msgid ""
 "realtime platform it does not have enough privilege, and the user must raise "
 "the memory lock limit."
 msgstr ""
+"Bei Verwendung der Preempt-RT-Echtzeitplattform läuft LinuxCNC mit genügend "
+"Privilegien, um seine Speichersperrgrenze selbst zu erhöhen.  Bei Verwendung "
+"der RTAI-Echtzeit-Plattform hat es nicht genug Privilegien, und der Benutzer "
+"muss die Speichersperre Grenze zu erhöhen."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:347
+#, fuzzy
 msgid ""
 "If LinuxCNC displays the following message on startup, the problem is your "
 "system's configured limit on locked memory:"
 msgstr ""
+"Wenn LinuxCNC bei die folgende Meldung beim Start zeigt, ist das Problem die "
+"für Ihre System konfigurierte Grenze des gesperrten Speichers:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:351
@@ -3277,6 +3399,8 @@ msgid ""
 "RTAPI: ERROR: failed to map shmem\n"
 "RTAPI: Locked memory limit is 32KiB, recommended at least 20480KiB.\n"
 msgstr ""
+"RTAPI: ERROR: failed to map shmem\n"
+"RTAPI: Locked memory limit is 32KiB, recommended at least 20480KiB.\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:357
@@ -3286,12 +3410,16 @@ msgid ""
 "/etc/security/limits.d/linuxcnc.conf`).  The file should contain the "
 "following line:"
 msgstr ""
+"Um dieses Problem zu beheben, fügen Sie eine Datei namens `/etc/security/"
+"limits.d/linuxcnc.conf` (als root) mit Ihrem bevorzugten Texteditor hinzu ("
+"z.B. `sudo gedit /etc/security/limits.d/linuxcnc.conf`).  Die Datei sollte "
+"die folgende Zeile enthalten:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:360
 #, no-wrap
 msgid "* - memlock 20480\n"
-msgstr ""
+msgstr "* - memlock 20480\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:364
@@ -3299,18 +3427,21 @@ msgid ""
 "Log out and log back in to make the changes take effect.  Verify that the "
 "memory lock limit is raised using the following command:"
 msgstr ""
+"Melden Sie sich ab und wieder an, damit die Änderungen wirksam werden.  "
+"Überprüfen Sie mit dem folgenden Befehl, ob die Speichersperrgrenze "
+"angehoben wurde:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:367
 #, no-wrap
 msgid "> ulimit -l\n"
-msgstr ""
+msgstr "$ ulimit -l\n"
 
 #. type: Title ==
 #: src/code/building-linuxcnc.adoc:369
 #, no-wrap
 msgid "Options for checking out the git repo"
-msgstr ""
+msgstr "Optionen zum Auschecken des Git-Repos"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:375
@@ -3320,12 +3451,16 @@ msgid ""
 "quickest, easiest way to get started.  However, there are other options to "
 "consider."
 msgstr ""
+"Die <<Quick-Start,Schnellstart>> Anleitung am Anfang dieses Dokuments klont "
+"unser Git-Repository auf https://github.com/LinuxCNC/linuxcnc.git.  Dies ist "
+"der schnellste und einfachste Weg um loszulegen.  Es gibt jedoch auch noch "
+"andere Optionen, die Sie in Betracht ziehen sollten."
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:376
 #, no-wrap
 msgid "Fork us on Github"
-msgstr ""
+msgstr "Forken Sie uns auf Github"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:382
@@ -3335,6 +3470,11 @@ msgid ""
 "easily (and for no cost) create a fork of our git repo at github, and use "
 "that to track and publish your changes."
 msgstr ""
+"Das LinuxCNC Projekt git repo ist auf http://github.com/LinuxCNC/linuxcnc. "
+"github ist ein beliebter git Hosting-Service und Code-Sharing-Website.  Sie "
+"können ganz einfach (und kostenlos) einen Fork unseres Git-Repos bei Github "
+"erstellen und diesen verwenden, um Ihre Änderungen zu verfolgen und zu "
+"veröffentlichen."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:385
@@ -3342,6 +3482,9 @@ msgid ""
 "After creating your own github fork of LinuxCNC, clone it to your "
 "development machine and proceed with your hacking as usual."
 msgstr ""
+"Nachdem Sie Ihren eigenen Github-Fork von LinuxCNC erstellt haben, klonen "
+"Sie ihn auf Ihren Entwicklungsrechner und fahren Sie wie gewohnt mit den von "
+"Ihnen gwünschten Änderungen (gerne auch \"hacking\" genannt) fort."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:390
@@ -3351,18 +3494,22 @@ msgid ""
 "very easy: after you polish your changes and push them to your github fork, "
 "send us a Pull Request."
 msgstr ""
+"Wir vom LinuxCNC-Projekt hoffen, dass Sie Ihre Änderungen mit uns teilen "
+"werden, damit die Gemeinschaft von Ihrer Arbeit profitieren kann.  Github "
+"macht dieses Teilen sehr einfach: Nachdem Sie Ihre Änderungen aufpoliert und "
+"in Ihren Github-Fork gepusht haben, schicken Sie uns einen Pull Request."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:5 src/motion/switchkins.adoc:357
 #, no-wrap
 msgid "Code Notes"
-msgstr ""
+msgstr "Code Anmerkungen"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:7
 #, no-wrap
 msgid "Intended audience"
-msgstr ""
+msgstr "Zielgruppe"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:14
@@ -3373,26 +3520,37 @@ msgid ""
 "curious about how LinuxCNC works. Much of this information is now outdated "
 "and has never been reviewed for accuracy."
 msgstr ""
+"Dieses Dokument ist eine Sammlung von Notizen über die Interna von LinuxCNC. "
+"Es ist in erster Linie von Interesse für Entwickler, aber viele der "
+"Informationen hier kann auch von Interesse für Systemintegratoren und "
+"andere, die einfach nur neugierig, wie LinuxCNC funktioniert sind. Viele "
+"dieser Informationen ist jetzt veraltet und wurde nie für die Richtigkeit "
+"überprüft."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:15
 #, no-wrap
 msgid "Organization"
-msgstr ""
+msgstr "Organisation"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:20
+#, fuzzy
 msgid ""
 "There will be a chapter for each of the major components of LinuxCNC, as "
 "well as chapter(s) covering how they work together. This document is very "
 "much a work in progress, and its layout may change in the future."
 msgstr ""
+"Es wird ein Kapitel für jede der wichtigsten Komponenten von LinuxCNC, sowie "
+"Kapitel, die eklären, wie sie zusammenarbeiten. Dieses Dokument wird derzeit "
+"noch stark überarbeitet. Entprechend mag sich sein Layout/Zusammenstellung "
+"in der Zukunft noch ändern."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:21
 #, no-wrap
 msgid "Terms and definitions"
-msgstr ""
+msgstr "Begriffe und Definitionen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:43
@@ -3416,6 +3574,26 @@ msgid ""
 "not always follow this distinction, but the internals of the motion "
 "controller do.)"
 msgstr ""
+"'ACHSE' (engl. 'AXIS') - Eine Achse ist einer der neun Freiheitsgrade, die "
+"eine Werkzeugposition im dreidimensionalen kartesischen Raum definieren. "
+"Diese neun Achsen werden als X, Y, Z, A, B, C, U, V und W bezeichnet. Die "
+"linearen orthogonalen Koordinaten X, Y und Z bestimmen, wo die "
+"Werkzeugspitze positioniert ist. Die Winkelkoordinaten A, B und C bestimmen "
+"die Ausrichtung des Werkzeugs. Ein zweiter Satz linearer orthogonaler "
+"Koordinaten U, V und W ermöglicht die Bewegung des Werkzeugs (in der Regel "
+"für Schneidvorgänge) relativ zu den zuvor versetzten und gedrehten Achsen.  "
+"Leider wird der Begriff \"Achse\" manchmal auch für einen Freiheitsgrad der "
+"Maschine selbst verwendet, z. B. für den Schlitten, den Tisch oder die "
+"Pinole einer Bridgeport-Fräsmaschine. Bei einer Bridgeport-Maschine führt "
+"dies nicht zu Verwirrung, da die Bewegung des Tisches direkt einer Bewegung "
+"entlang der X-Achse entspricht. Die Schulter- und Ellbogengelenke eines "
+"Roboterarms und die Linearantriebe eines Hexapods entsprechen jedoch keiner "
+"Bewegung entlang einer kartesischen Achse, und im Allgemeinen ist es "
+"wichtig, zwischen den kartesischen Achsen und den Freiheitsgraden der "
+"Maschine zu unterscheiden. In diesem Dokument werden letztere als 'Gelenke' "
+"und nicht als Achsen bezeichnet. Die grafischen Benutzeroberflächen und "
+"einige andere Teile des Codes folgen dieser Unterscheidung vielleicht nicht "
+"immer, aber die Interna des Motion Controllers schon."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:61
@@ -3438,6 +3616,25 @@ msgid ""
 "accurately be described as joint data, such as input and output scaling, "
 "etc."
 msgstr ""
+"'GELENK' (engl. 'JOINT')- Ein Gelenk ist eines der beweglichen Teile der "
+"Maschine. Gelenke unterscheiden sich von Achsen, obwohl die beiden Begriffe "
+"manchmal (fälschlicherweise) für dieselbe Sache verwendet werden. In "
+"LinuxCNC ist ein Gelenk einer physikalischen Sache, die bewegt werden kann, "
+"nicht eine Koordinate im Raum. Zum Beispiel sind die Pinole, das Knie, der "
+"Sattel und der Tisch einer Bridgeport-Fräse alles Gelenke. Die Schulter, der "
+"Ellbogen und das Handgelenk eines Roboterarms sind Gelenke, ebenso wie die "
+"Linearaktuatoren eines Hexapods. Jedem Gelenk ist ein Motor oder Aktuator "
+"zugeordnet. Gelenke entsprechen nicht unbedingt den X-, Y- und Z-Achsen, "
+"obwohl dies bei Maschinen mit trivialer Kinematik der Fall sein kann.  "
+"Selbst bei diesen Maschinen sind die Position des Gelenks und die Position "
+"der Achsen grundlegend verschieden. In diesem Dokument werden die Begriffe "
+"'Gelenk' und 'Achse' sorgfältig verwendet, um ihre unterschiedlichen "
+"Bedeutungen zu berücksichtigen.  Leider trifft das nicht unbedingt überall "
+"zu. Insbesondere GUIs für Maschinen mit trivialer Kinematik können die "
+"Unterscheidung zwischen Gelenken und Achsen beschönigen oder ganz "
+"ausblenden. Darüber hinaus wird in der .ini-Datei der Begriff 'Achse' für "
+"Daten verwendet, die eher als Gelenkdaten zu bezeichnen sind, wie z. B. "
+"Eingangs- und Ausgangsskalierung usw."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:68
@@ -3449,6 +3646,12 @@ msgid ""
 "update script has been provided to transform old .ini files to the new "
 "axes/joints configuration."
 msgstr ""
+"Diese Unterscheidung wird seit Version 2.8 von LinuxCNC vorgenommen.  Die ."
+"ini-Datei bekam einen neuen Abschnitt [JOINT_<num>]. Viele der Parameter, "
+"die zuvor ordnungsgemäß zu den [AXIS_<letter>] Abschnitt sind jetzt in den "
+"neuen Abschnitt. Andere Abschnitte, wie [KINS], erhalten ebenfalls neue "
+"Parameter.  Es wurde ein Update-Skript bereitgestellt, um alte .ini-Dateien "
+"in die neue Achsen/Gelenke-Konfiguration umzuwandeln."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:73
@@ -3458,6 +3661,10 @@ msgid ""
 "structure, containing six linear coordinates (X, Y, Z, U, V, and W) and "
 "three angular ones (A, B, and C)."
 msgstr ""
+"POSE' - Eine Pose ist eine vollständig spezifizierte Position im "
+"kartesischen 3D-Raum. In der LinuxCNC Motion Controller, wenn wir auf eine "
+"Pose beziehen wir eine EmcPose Struktur, die sechs linearen Koordinaten (X, "
+"Y, Z, U, V, und W) und drei winkligen (A, B, und C)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:79
@@ -80135,7 +80342,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:504
 #, no-wrap
 msgid "Checkbutton Code Example"
-msgstr ""
+msgstr "Checkbutton Code Beispiel"
 
 #. type: delimited block -
 #: src/gui/pyvcp.adoc:517
@@ -80157,13 +80364,13 @@ msgstr ""
 #: src/gui/pyvcp.adoc:521
 #, no-wrap
 msgid "Simple Checkbutton Example"
-msgstr ""
+msgstr "Einfaches Checkbutton-Beispiel"
 
 #. type: Target for macro image
 #: src/gui/pyvcp.adoc:522
 #, no-wrap
 msgid "images/pyvcp_checkbutton.png"
-msgstr ""
+msgstr "images/pyvcp_checkbutton.png"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:526
@@ -80171,12 +80378,14 @@ msgid ""
 "The coolant checkbutton is checked. + Notice the extra spaces in the "
 "\"Chips\" text to keep the checkbuttons aligned."
 msgstr ""
+"Die Schaltfläche \"Kühlmittel\" ist aktiviert. Beachten Sie die zusätzlichen "
+"Leerzeichen im Text \"Chips\", um die Kontrollkästchen auszurichten."
 
 #. type: Block title
 #: src/gui/pyvcp.adoc:527
 #, no-wrap
 msgid "Radiobutton"
-msgstr ""
+msgstr "Radiobutton"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:533
@@ -80186,6 +80395,11 @@ msgid ""
 "the panel displays. Only one radio button may be set to TRUE (1) or only the "
 "highest number pin set TRUE will have that value."
 msgstr ""
+"Ein Radiobutton setzt einen der Halbpins auf true. Die anderen Pins werden "
+"auf false gesetzt.  Das Feld initval kann eingestellt werden, um die "
+"Standardauswahl zu treffen, wenn das Panel angezeigt wird. Es darf nur ein "
+"Radiobutton auf TRUE (1) gesetzt werden, oder nur der Pin mit der höchsten "
+"Nummer, der auf TRUE gesetzt wurde, erhält diesen Wert."
 
 #. type: delimited block -
 #: src/gui/pyvcp.adoc:541

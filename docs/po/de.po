@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-06 01:23+0000\n"
+"PO-Revision-Date: 2022-06-07 03:24+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -1631,7 +1631,7 @@ msgstr "Zeigt ein Fenster mit den Credits an."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:53
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Status Command Buttons"
 msgstr "Status Befehlsschaltflächen"
 
@@ -1649,9 +1649,9 @@ msgstr ""
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:60
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "*ON/ESTOP - RESET/ESTOP*"
-msgstr "*ON/ESTOP - RESET/ESTOP*"
+msgstr "*ON/NOTAUS- RESET/NOTAUS* (engl. ESTOP)"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:69
@@ -2233,7 +2233,7 @@ msgstr "G-Codes"
 
 #. type: delimited block -
 #: help/tklinuxcnc.adoc:324
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "G00 X Y Z          rapid feed\n"
 "G01 X Y Z          linear feed, e.g., G01 X10 Y20 Z30 F60 for 60 ipm\n"
@@ -2280,6 +2280,52 @@ msgid ""
 "G94                feed per minute mode (the usual)\n"
 "G98,G99            set canned cycle return level\n"
 msgstr ""
+"G00 X Y Z Eilgang\n"
+"G01 X Y Z linearer Vorschub, z.B. G01 X10 Y20 Z30 F60 für 60 ipm\n"
+"G02 X Y Z I J Kreisvorschub im Uhrzeigersinn (schraubenförmig mit Z)\n"
+"G03 X Y Z I J Kreisvorschub gegen den Uhrzeigersinn (schraubenförmig mit Z)\n"
+"G04 P<#> Verweilzeit # von Sekunden\n"
+"G10 L2 P<#> X Y Z eingestellte Koordinaten für System #1-9, 1 = G54, 9 = G59."
+"3\n"
+"G17 Kreisinterpolation der XY-Ebene\n"
+"G18 ZX-Ebene Kreisinterpolation\n"
+"G19 YZ-Ebene Kreisinterpolation\n"
+"G20 Englische Einheiten (Zoll)\n"
+"G21 Metrische Einheiten (Millimeter)\n"
+"G40 Fräserausgleich abbrechen\n"
+"G41 D<#> Schneidekorrektur für Werkzeug <#>, Werkzeug auf links\n"
+"G42 D<#> Schneidekorrektur für Werkzeug <#>, Werkzeug rechts\n"
+"G43 H<#> Werkzeuglängenkorrektur für Werkzeug # verwenden, 0 = keine "
+"Korrektur\n"
+"G49 Werkzeuglängenkorrektur abbrechen\n"
+"G53 Koordinatenkorrekturen für diesen Satz ausschalten\n"
+"G54 Koordinatenkorrekturen für System #1 verwenden, ab G10 L2 P1\n"
+"G55 \"\" für System #2, ab G10 L2 P2\n"
+"G56 \"\" für System #3, ab G10 L2 P3\n"
+"G57 \"\" für System #4, ab G10 L2 P4\n"
+"G58 \"\" für System #5, ab G10 L2 P5\n"
+"G59 \"\" für System #6, ab G10 L2 P6\n"
+"G59.1 \"\" für System #7, G10 L2 P7\n"
+"G59.2 \"\" für System #8, G10 L2 P8\n"
+"G59.3 \"\" für System #9, G10 L2 P9\n"
+"G61 Exakter Stoppmodus\n"
+"G64 Schneidemodus\n"
+"G76 Einfädeln Festzyklus\n"
+"G80 fester Zyklus (Festzyklus) abbrechen\n"
+"G81 Bohrzyklus, keine Verweilzeit, Schnellauslauf\n"
+"G82 Bohrzyklus, Verweilzeit, Eilgang\n"
+"G83 Zyklus Tieflochbohren\n"
+"G84 Zyklus Gewindebohren\n"
+"G85 Ausbohrzyklus, keine Verweilzeit, Vorschub aus\n"
+"G86 Ausbohrzyklus, Spindelstopp, Eilgang\n"
+"G87 Rückwärtsbohren\n"
+"G88 Ausbohrzyklus, Spindelstopp, manuelles Ausfahren\n"
+"G89 Ausbohrzyklus, mit Verweilzeit, Vorschub auswärts\n"
+"G90 nicht-inkrementelle Programmierung (das Übliche)\n"
+"G91 inkrementale Programmierung\n"
+"G93 Inverser Zeitvorschub-Modus\n"
+"G94 Vorschub pro Minute (das Übliche)\n"
+"G98,G99 Festzyklus-Rücklaufniveau einstellen\n"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:326 src/remap/remap.adoc:324
@@ -3676,6 +3722,13 @@ msgid ""
 "the commands are translated by the kinematics to drive each joint into the "
 "joint space as needed."
 msgstr ""
+"'coord', oder koordinierter Modus, bedeutet, dass alle Gelenke "
+"synchronisiert sind und sich zusammen bewegen, wie vom übergeordneten Code "
+"angewiesen. Dies ist der normale Modus für die Bearbeitung.  Im "
+"koordinierten Modus wird davon ausgegangen, dass die Befehle im kartesischen "
+"Referenzrahmen gegeben werden. Wenn die Maschine nicht kartesisch ist, "
+"werden die Befehle von der Kinematik übersetzt, um jedes Gelenk wie "
+"erforderlich in den Gelenkraum zu bewegen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:85
@@ -3686,9 +3739,17 @@ msgid ""
 "mode; in fact, machines with non-trivial kinematics must be homed before "
 "they can go into coord or teleop mode."
 msgstr ""
+"'frei' bedeutet, dass die Befehle im Gelenkraum interpretiert werden.  "
+"Dieser wird verwendet, um einzelne Gelenke manuell zu bewegen (engl. "
+"Maschinisten-Slang: jogging), obwohl er nicht verhindert, dass mehrere "
+"Gelenke gleichzeitig bewegt werden (glaube ich).  Die Referenzfahrt wird "
+"ebenfalls im freien Modus durchgeführt; Maschinen mit nicht-trivialer "
+"Kinematik müssen erst referenziert werden, bevor sie in den Koordinaten- "
+"oder Teleop-Modus wechseln können."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:91
+#, fuzzy
 msgid ""
 "'teleop' is the mode you probably need if you are jogging with a hexapod.  "
 "The jog commands implemented by the motion controller are joint jogs, which "
@@ -3696,12 +3757,18 @@ msgid ""
 "along a cartesian axis in particular, you must operate more than one joint.  "
 "That's what 'teleop' is for."
 msgstr ""
+"'teleop' ist der Modus, den Sie wahrscheinlich brauchen, wenn Sie mit einem "
+"Hexapod joggen.  Die vom Motion Controller implementierten Jog-Befehle sind "
+"Gelenk-Jogs, die im freien Modus funktionieren. Aber wenn Sie einen Hexapod "
+"oder eine ähnliche Maschine insbesondere entlang einer kartesischen Achse "
+"bewegen wollen, müssen Sie mehr als ein Gelenk betätigen.  Dafür ist "
+"'teleop' gedacht."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:92
 #, no-wrap
 msgid "Architecture overview"
-msgstr ""
+msgstr "Architekturübersicht"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:101
@@ -3713,18 +3780,25 @@ msgid ""
 "from the design point of view and from the developers point of view (where "
 "to find needed data, how to easily extend/modify things, etc.)."
 msgstr ""
+"Die LinuxCNC-Architektur besteht aus vier Komponenten: einem Motion-"
+"Controller (EMCMOT), einem diskreten IO-Controller (EMCIO), einem Task-"
+"Executor, der diese koordiniert (EMCTASK) und mehreren textbasierten und "
+"grafischen Benutzerschnittstellen. Jede dieser Schnittstellen wird in diesem "
+"Dokument beschrieben, sowohl aus der Sicht des Designs als auch aus der "
+"Sicht der Entwickler (wo findet man benötigte Daten, wie kann man Dinge "
+"einfach erweitern/verändern, usw.)."
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:102
 #, no-wrap
 msgid "LinuxCNC-block-diagram-small.png"
-msgstr ""
+msgstr "LinuxCNC-block-diagram-small.png"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:104
 #, no-wrap
 msgid "LinuxCNC software architecture"
-msgstr ""
+msgstr "LinuxCNC-Softwarearchitektur"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:116
@@ -3739,12 +3813,23 @@ msgid ""
 "which are interpreted by the task controller into NML messages and sent to "
 "either the motion or discrete I/O controllers at the appropriate times."
 msgstr ""
+"Auf der gröbsten Ebene ist LinuxCNC eine Hierarchie von drei Controllern: "
+"der Task-Level-Befehlshandler und Programminterpreter, der Motion-Controller "
+"und der diskrete E/A-Controller (engl. I/O). Der diskrete E/A-Controller ist "
+"als eine Hierarchie von Controllern implementiert, in diesem Fall für "
+"Spindel-, Kühlmittel- und Hilfs-Subsysteme (z. B. Notaus, Schmierung). Der "
+"Task-Controller koordiniert die Aktionen der Bewegungssteuerung und der "
+"diskreten E/A-Steuerung. Deren Aktionen werden in konventionellen "
+"numerischen Steuerungs- \"G- und M-Code\" Programmen programmiert, die von "
+"der Aufgabensteuerung in NML-Nachrichten interpretiert und zu den "
+"entsprechenden Zeitpunkten entweder an die Bewegungssteuerung oder die "
+"diskreten E/A-Steuerungen gesendet werden."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:117
 #, no-wrap
 msgid "Motion Controller Introduction"
-msgstr ""
+msgstr "Motion Controller Einführung"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:130
@@ -3760,12 +3845,24 @@ msgid ""
 "document will eventually go into the internals of the HAL itself, but in "
 "this chapter, we only use the HAL API as defined in src/hal/hal.h."
 msgstr ""
+"Die Bewegungssteuerung (engl. motion controller) empfängt Befehle von "
+"Anwendermodulen über einen geteilten (engl. shared) Speicherbereich und "
+"führt diese Befehle in Echtzeit aus. Der Status des Controllers wird den "
+"User-Space-Modulen über denselben gemeinsamen Speicherbereich zur Verfügung "
+"gestellt. Der Motion Controller interagiert mit den Motoren und anderer "
+"Hardware über die HAL (Hardware Abstraction Layer). In diesem Dokument wird "
+"davon ausgegangen, dass der Leser über ein grundlegendes Verständnis des HAL "
+"verfügt, und es werden Begriffe wie HAL-Pins, HAL-Signale usw. verwendet, "
+"ohne sie zu erläutern. Weitere Informationen über den HAL finden Sie im HAL-"
+"Handbuch. Ein weiteres Kapitel dieses Dokuments wird sich mit den Interna "
+"des HAL selbst befassen, aber in diesem Kapitel verwenden wir nur die HAL-"
+"API wie sie in src/hal/hal.h definiert ist."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:131
 #, no-wrap
 msgid "Motion Controller Modules"
-msgstr ""
+msgstr "Bewegungssteuerungs- (engl. Motion-Controller-)Module"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:136
@@ -3774,21 +3871,24 @@ msgid ""
 "-- shared objects for rtpreempt systems or kernel modules for some "
 "implementations (RTAI):"
 msgstr ""
+"Die Echtzeitfunktionen der Bewegungssteuerung werden mit Modulen "
+"implementiert - gemeinsam genutzte Objekte für rtpreempt-Systeme oder "
+"Kernelmodule für einige Implementierungen (RTAI):"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:138
 msgid "'tpmod' - trajectory planning"
-msgstr ""
+msgstr "'tpmod' - Trajektorienplanung"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:139
 msgid "'homemod' - homing functions"
-msgstr ""
+msgstr "'homemod' - Referenzfahrtfunktionen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:140
 msgid "'motmod' - processes NML commands and controls hardware via hal"
-msgstr ""
+msgstr "'motmod' - verarbeitet NML-Befehle und steuert Hardware über hal"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:142
@@ -3796,6 +3896,10 @@ msgid ""
 "'kinematics module' - performs forward (joints-->coordinates) and inverse "
 "(coordinates->joints) kinematics calculations"
 msgstr ""
+"'Kinematikmodul' - führt Berechnungen der Vorwärtskinematik (bei bekannter "
+"Gelenk-Konstellation schließen auf Position der Spitze im Raum) und der "
+"Inversen Kinematik/Rückwärts-Transformation (um einem Bestimmten Punkt im "
+"Raum zu erreichen, wie müssen die Gelenke wie ausgelenkt sein) durch"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:149
@@ -3806,6 +3910,11 @@ msgid ""
 "kinematics and motion modules according to settings in halfiles specified by "
 "the ini file."
 msgstr ""
+"LinuxCNC wird durch das *linuxcnc* Skript gestartet, das eine Konfigurations"
+"-.ini-Datei liest und alle benötigten Prozesse startet.  Für die Echtzeit-"
+"Bewegungssteuerung lädt das Skript zunächst die Standard-Module tpmod und "
+"homemod und lädt dann die Kinematik- und Bewegungsmodule entsprechend den "
+"Einstellungen in halfiles, die in der .ini-Datei angegeben sind."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:155
@@ -3815,18 +3924,24 @@ msgid ""
 "Custom modules must implement all functions used by the default modules.  "
 "The halcompile utility can be used to create a custom module."
 msgstr ""
+"Benutzerdefinierte Referenzfahrt- oder Flugbahnplanungsmodule können "
+"anstelle der Standardmodule über .ini-Datei-Einstellungen oder "
+"Befehlszeilenoptionen verwendet werden.  Benutzerdefinierte Module müssen "
+"alle von den Standardmodulen verwendeten Funktionen implementieren.  Das "
+"Dienstprogramm halcompile kann verwendet werden, um ein benutzerdefiniertes "
+"Modul zu erstellen."
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:156
 #, no-wrap
 msgid "LinuxCNC-motion-controller-small.png"
-msgstr ""
+msgstr "LinuxCNC-motion-controller-small.png"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:158
 #, no-wrap
 msgid "Block diagrams and Data Flow"
-msgstr ""
+msgstr "Blockdiagramme und Datenfluss"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:167
@@ -3838,18 +3953,24 @@ msgid ""
 "structure are visible in the block diagram, such as coarse_pos, pos_cmd, and "
 "motor_pos_fb."
 msgstr ""
+"Die folgende Abbildung ist das Blockdiagramm einer Gelenksteuerung. Für "
+"jedes Gelenk gibt es genau eine Gelenksteuerung. Die Gelenksteuerungen "
+"arbeiten auf einer niedrigeren Ebene als die Kinematik, einer Ebene, auf der "
+"alle Gelenke völlig unabhängig sind. Alle Daten für ein Gelenk befinden sich "
+"in einer einzigen Gelenkstruktur. Einige Elemente dieser Struktur sind im "
+"Blockdiagramm sichtbar, z. B. coarse_pos, pos_cmd und motor_pos_fb."
 
 #. type: Block title
 #: src/code/code-notes.adoc:168
 #, no-wrap
 msgid "Joint Controller Block Diagram"
-msgstr ""
+msgstr "Blockdiagramm des Joint Controllers"
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:169
 #, no-wrap
 msgid "emc2-motion-joint-controller-block-diag.png"
-msgstr ""
+msgstr "emc2-motion-joint-controller-block-diag.png"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:174
@@ -3858,9 +3979,13 @@ msgid ""
 "form the main data flow through the motion controller. The seven forms of "
 "position data are as follows:"
 msgstr ""
+"Die obige Abbildung zeigt fünf der sieben Sätze von Positionsdaten, die den "
+"Hauptdatenfluss der Bewegungssteuerung darstellen. Die sieben Formen von "
+"Positionsdaten sind die folgenden:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:181
+#, fuzzy
 msgid ""
 "'emcmotStatus\\->carte_pos_cmd' - This is the desired position, in Cartesian "
 "coordinates. It is updated at the traj rate, not the servo rate. In coord "
@@ -3868,6 +3993,12 @@ msgid ""
 "by the traj planner? In free mode, it is either copied from actualPos, or "
 "generated by applying forward kins to (2) or (3)."
 msgstr ""
+"'emcmotStatus\\->carte_pos_cmd' - Dies ist die gewünschte Position, in "
+"kartesischen Koordinaten. Sie wird mit der traj rate aktualisiert, nicht mit "
+"der servo rate. Im koordinierten Modus wird sie durch den Traj-Planer "
+"bestimmt. Im Teleop-Modus wird sie durch den Traj-Planer bestimmt? Im freien "
+"Modus sie entweder von actualPos kopiert oder durch Anwendung von "
+"Vorwärtskinematik auf (2) oder (3) erzeugt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:186
@@ -3878,6 +4009,12 @@ msgid ""
 "to (1) In teleop mode, it is generated by applying inverse kins to (1) In "
 "free mode, it is copied from (3), I think."
 msgstr ""
+"'emcmotStatus\\->joints[n].coarse_pos' - Dies ist die gewünschte Position, "
+"in Gelenkkoordinaten, aber vor der Interpolation. Sie wird mit der traj rate "
+"aktualisiert, nicht mit der servo rate. Im Koordinatenmodus wird sie durch "
+"Anwendung von inversen Kinetiken auf (1) erzeugt. Im Teleop-Modus wird sie "
+"durch Anwendung von inversen Kinematiken auf (1) erzeugt. Im freien Modus "
+"wird sie von (3) kopiert, glaube ich."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:192
@@ -3888,6 +4025,12 @@ msgid ""
 "interpolator. In teleop mode, it is generated from (2) by the "
 "interpolator. In free mode, it is generated by the free mode traj planner."
 msgstr ""
+"'emcmotStatus\\->joints[n].pos_cmd - Dies ist die gewünschte Position, in "
+"Gelenkkoordinaten, nach der Interpolation. Ein neuer Satz dieser Koordinaten "
+"wird in jeder Servoperiode erzeugt. Im Koordinatenmodus wird sie vom "
+"Interpolator aus (2) generiert. Im Teleop-Modus wird er durch den "
+"Interpolator aus (2) generiert. Im freien Modus wird sie durch den traj "
+"planner im freien Modus generiert."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:197
@@ -3898,6 +4041,12 @@ msgid ""
 "generated the same way regardless of the mode, and is the output to the PID "
 "loop or other position loop."
 msgstr ""
+"'emcmotStatus\\->joints[n].motor_pos_cmd' - Dies ist die gewünschte "
+"Position, in Motorkoordinaten. Die Motorkoordinaten werden generiert, indem "
+"die Kompensation des Umkehrspiels, die Kompensation der Spindelabweichung "
+"und der Offset (für die Referenzfahrt) zu (3) addiert werden. Diese wird "
+"unabhängig vom Modus auf die gleiche Weise erzeugt und ist die Ausgabe für "
+"die PID-Schleife oder eine andere Positionsschleife."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:201
@@ -3907,6 +4056,11 @@ msgid ""
 "from virtual encoders on open loop machines). It is \"generated\" by reading "
 "the feedback device."
 msgstr ""
+"'emcmotStatus\\->joints[n].motor_pos_fb' - Dies ist die aktuelle Position, "
+"in Motorkoordinaten. Es handelt sich um die Eingabe von Encodern oder "
+"anderen Rückkopplungsgeräten (oder von virtuellen Encodern bei Maschinen mit "
+"offenem Regelkreis). Die Geräte haben jeweils spezielle Möglichkeiten, solch "
+"feedback durch den Controller auslesen zu lassen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:205
@@ -3916,6 +4070,10 @@ msgid ""
 "compensation, and backlash compensation from (5). It is generated the same "
 "way regardless of the operating mode."
 msgstr ""
+"'emcmotStatus\\->joints[n].pos_fb' - Dies ist die tatsächliche Position, in "
+"Gelenkkoordinaten. Sie wird durch Subtraktion von Offset, "
+"Spindelkompensation und Spielkompensation von (5) erzeugt. Sie wird "
+"unabhängig von der Betriebsart auf dieselbe Weise erzeugt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:218
@@ -3933,6 +4091,21 @@ msgid ""
 "in which case do (B). If no forward kins, do (A), since otherwise actualPos "
 "would _never_ get updated."
 msgstr ""
+"'emcmotStatus\\->carte_pos_fb' - Dies ist die aktuelle Position in "
+"kartesischen Koordinaten. Sie wird mit der Traj-Rate aktualisiert, nicht mit "
+"der Servo-Rate.  Idealerweise würde actualPos immer durch Anwendung der "
+"Vorwärtskinematik auf (6) berechnet werden. Es kann jedoch sein, dass die "
+"Vorwärtskinematik nicht verfügbar ist, oder dass sie unbrauchbar ist, weil "
+"eine oder mehrere Achsen nicht referenziert sind. In diesem Fall gibt es "
+"folgende Möglichkeiten: A) es durch Kopieren von (1) vorzutäuschen, oder B) "
+"zuzugeben, dass wir die kartesischen Koordinaten nicht wirklich kennen, und "
+"actualPos einfach nicht zu aktualisieren. Unabhängig davon, welcher Ansatz "
+"verwendet wird, sehe ich keinen Grund, es nicht auf die gleiche Weise zu "
+"tun, unabhängig von der Betriebsart. Ich würde das Folgende vorschlagen: "
+"Wenn es Vorwärts-Kins gibt, verwenden Sie sie, es sei denn, sie "
+"funktionieren nicht, weil die Achsen nicht beheimatet sind oder andere "
+"Probleme auftreten; in diesem Fall machen Sie (B). Wenn es keine Forward "
+"Kins gibt, dann mach (A), da sonst actualPos _nie_ aktualisiert werden würde."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:219 src/config/ini-config.adoc:1136
@@ -3941,37 +4114,37 @@ msgstr ""
 #: src/user/user-concepts.adoc:226
 #, no-wrap
 msgid "Homing"
-msgstr ""
+msgstr "Referenzfahrt (engl. homing)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:221
 #, no-wrap
 msgid "Homing state diagram"
-msgstr ""
+msgstr "Zustandsdiagramm der Referenzfahrt"
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:223
 #, no-wrap
 msgid "homing.svg"
-msgstr ""
+msgstr "homing.svg"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:225
 #, no-wrap
 msgid "Another homing diagram"
-msgstr ""
+msgstr "Ein weiteres Homing-Diagramm"
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:227
 #, no-wrap
 msgid "hss.svg"
-msgstr ""
+msgstr "hss.svg"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:229
 #, no-wrap
 msgid "Commands"
-msgstr ""
+msgstr "Befehle"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:236
@@ -3982,6 +4155,12 @@ msgid ""
 "called cmd_code_t. (Note that in the code, each command name starts with "
 "'EMCMOT_', which is omitted here.)"
 msgstr ""
+"In diesem Abschnitt werden einfach alle Befehle aufgelistet, die an das "
+"Bewegungsmodul gesendet werden können, zusammen mit ausführlichen "
+"Erklärungen zu ihrer Funktion. Die Befehlsnamen sind in einem großen typedef "
+"enum in {linuxcnc}/src/emc/motion/motion.h mit dem Namen cmd_code_t "
+"definiert. (Beachten Sie, dass im Code jeder Befehlsname mit 'EMCMOT_' "
+"beginnt, was hier weggelassen wird.)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:240
@@ -3990,11 +4169,14 @@ msgid ""
 "emcmotCommandHandler(), which is called at the servo rate.  More on that "
 "function later."
 msgstr ""
+"Die Befehle werden durch eine große Fallunterscheidung (Switch-Anweisung) in "
+"der Funktion emcmotCommandHandler() implementiert, die bei der Servo-Rate "
+"aufgerufen wird.  Mehr zu dieser Funktion später."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:243
 msgid "There are approximately 44 commands - this list is still under construction."
-msgstr ""
+msgstr "Es gibt ungefähr 44 Befehle - diese Liste ist noch im Aufbau."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:249
@@ -4005,12 +4187,18 @@ msgid ""
 "motion-logger.c. Maybe they are obsolete.  The SET_TELEOP_VECTOR command "
 "only appears in motion-logger.c, with no effect other than its own log."
 msgstr ""
+"Die Aufzählung cmd_code_t in motion.h enthält 73 Befehle, aber die switch-"
+"Anweisung in command.c berücksichtigt nur 70 Befehle (Stand: 6/5/2020).  Die "
+"Befehle ENABLE_WATCHDOG / DISABLE_WATCHDOG befinden sich in motion-logger.c. "
+"Vielleicht sind sie veraltet.  Der Befehl SET_TELEOP_VECTOR taucht nur in "
+"motion-logger.c auf und hat außer seinem eigenen Protokoll keine weiteren "
+"Auswirkungen."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:250
 #, no-wrap
 msgid "ABORT"
-msgstr ""
+msgstr "ABORT (engl. für Abbruch)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:263
@@ -4025,6 +4213,16 @@ msgid ""
 "go away. Thousands of them.... That means that the motion controller should "
 "avoid persistent faults. This needs to be looked into.]"
 msgstr ""
+"Der Befehl ABORT (engl. für Abbruch) stoppt einfach alle Bewegungen. Er kann "
+"jederzeit erteilt werden und wird immer akzeptiert. Er deaktiviert den "
+"Motion Controller nicht und ändert auch keine Zustandsinformationen, sondern "
+"bricht lediglich eine laufende Bewegung ab.footnote:[Es scheint, dass der "
+"Code auf höherer Ebene (TASK und höher) ABORT auch zum Löschen von Fehlern "
+"verwendet.  Wann immer ein anhaltender Fehler auftritt (z. B. wenn die "
+"Hardware-Endschalter überschritten werden), sendet der übergeordnete Code "
+"einen ständigen Strom von ABORTs an den Bewegungsregler, um den Fehler zu "
+"beheben. Tausende von ihnen.... Das bedeutet, dass die Bewegungssteuerung "
+"anhaltende Fehler vermeiden sollte. Dies muss untersucht werden.]"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:264 src/code/code-notes.adoc:289
@@ -4041,12 +4239,12 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:43
 #, no-wrap
 msgid "Requirements"
-msgstr ""
+msgstr "Anforderungen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:267
 msgid "None. The command is always accepted and acted on immediately."
-msgstr ""
+msgstr "Keine. Der Befehl wird immer angenommen und sofort ausgeführt."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:268 src/code/code-notes.adoc:300
@@ -4062,7 +4260,7 @@ msgstr ""
 #: src/code/code-notes.adoc:681
 #, no-wrap
 msgid "Results"
-msgstr ""
+msgstr "Ergebnisse"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:278
@@ -4076,12 +4274,22 @@ msgid ""
 "don't know the exact result of this, but will document it when I figure it "
 "out."
 msgstr ""
+"Im freien Modus sind die Trajektorienplaner für den freien Modus "
+"deaktiviert. Das führt dazu, dass jedes Gelenk so schnell anhält, wie es "
+"seine Beschleunigungs- (Verzögerungs-) Grenze ermöglicht. Das Anhalten wird "
+"nicht koordiniert. Im Teleop-Modus wird die befohlene kartesische "
+"Geschwindigkeit auf Null gesetzt. Ich weiß nicht genau, welche Art von Stopp "
+"daraus resultiert (koordiniert, unkoordiniert, etc.), werde es aber "
+"irgendwann herausfinden. Im Koordinatenmodus wird der Koordinatenmodus-"
+"Trajektorienplaner angewiesen, die aktuelle Bewegung abzubrechen. Auch hier "
+"kenne ich das genaue Ergebnis nicht, werde es aber dokumentieren, sobald ich "
+"es herausgefunden habe."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:279
 #, no-wrap
 msgid "FREE"
-msgstr ""
+msgstr "FREE"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:288
@@ -4094,9 +4302,19 @@ msgid ""
 "only work in free mode. Other commands, including anything that deals with "
 "Cartesian coordinates, do not work at all in free mode."
 msgstr ""
+"Der Befehl FREE versetzt den Motion Controller in den freien Modus. Freier "
+"Modus bedeutet, dass jedes Gelenk unabhängig von allen anderen Gelenken ist. "
+"Kartesische Koordinaten, Posen und Kinematik werden im freien Modus "
+"ignoriert. Im Wesentlichen hat jedes Gelenk seinen eigenen einfachen "
+"Trajektorienplaner, und jedes Gelenk ignoriert die anderen Gelenke "
+"vollständig. Einige Befehle (wie Joint JOG und HOME) funktionieren nur im "
+"freien Modus. Andere Befehle, einschließlich aller Befehle, die mit "
+"kartesischen Koordinaten arbeiten, funktionieren im freien Modus überhaupt "
+"nicht."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:299
+#, fuzzy
 msgid ""
 "The command handler applies no requirements to the FREE command, it will "
 "always be accepted. However, if any joint is in motion "
@@ -4107,6 +4325,15 @@ msgid ""
 "handler should determine whether it can be executed and return an error if "
 "it cannot."
 msgstr ""
+"Der Befehlshandler (engl. command handler) stellt keine Anforderungen an den "
+"FREE-Befehl, er wird immer akzeptiert. Wenn jedoch ein Gelenk in Bewegung "
+"ist (GET_MOTION_INPOS_FLAG() == FALSE), wird der Befehl ignoriert.  Dieses "
+"Verhalten wird durch Code gesteuert, der sich jetzt in der Funktion "
+"'set_operating_mode()' in control.c befindet; dieser Code muss bereinigt "
+"werden.  Meiner Meinung nach sollte der Befehl nicht stillschweigend "
+"ignoriert werden, sondern der Befehlshandler sollte feststellen, ob er "
+"ausgeführt werden kann und einen Fehler zurückgeben, wenn dies nicht möglich "
+"ist."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:306
@@ -4142,9 +4369,23 @@ msgid ""
 "non-trivial machines like robots and hexapods, teleop mode is used for most "
 "user commanded jog type movements."
 msgstr ""
+"Der Befehl TELEOP versetzt die Maschine in den Teleoperating-Modus. Im "
+"Teleop-Modus basiert die Bewegung der Maschine auf kartesischen Koordinaten "
+"unter Verwendung der Kinematik und nicht auf einzelnen Gelenken wie im "
+"freien Modus. Der Trajektorienplaner als solcher wird jedoch nicht "
+"verwendet, stattdessen wird die Bewegung durch einen Geschwindigkeitsvektor "
+"gesteuert. Die Bewegung im Teleop-Modus ähnelt dem Joggen, mit dem "
+"Unterschied, dass sie im kartesischen Raum und nicht im Gelenkraum erfolgt. "
+"Auf einer Maschine mit trivialer Kinematik gibt es kaum einen Unterschied "
+"zwischen dem Teleop-Modus und dem freien Modus, und die grafischen "
+"Benutzeroberflächen für diese Maschinen geben diesen Befehl möglicherweise "
+"nicht einmal aus. Bei nicht-trivialen Maschinen wie Robotern und Hexapoden "
+"wird der Teleop-Modus jedoch für die meisten vom Benutzer befohlenen Jog-"
+"Bewegungen verwendet."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:332
+#, fuzzy
 msgid ""
 "The command handler will reject the TELEOP command with an error message if "
 "the kinematics cannot be activated because the one or more joints have not "
@@ -4155,6 +4396,16 @@ msgid ""
 "silently ignored, instead the command handler should determine whether it "
 "can be executed and return an error if it cannot."
 msgstr ""
+"Der Command Handler weist den COORD-Befehl mit einer Fehlermeldung zurück, "
+"wenn die Kinematik nicht aktiviert werden kann, weil ein oder mehrere "
+"Gelenke nicht referenziert wurden. Auch wird der Befehl ignoriert (ohne "
+"Fehlermeldung), wenn sich ein Gelenk/Achse in Bewegung befindet "
+"(GET_MOTION_INPOS_FLAG() == FALSE). Dieses Verhalten wird durch Code "
+"gesteuert, der sich jetzt in der Funktion 'set_operating_mode()' in "
+"control.c befindet. Meiner Meinung nach sollte der Befehl nicht "
+"stillschweigend ignoriert werden, sondern es sollte festgestellt werden, ob "
+"er ausgeführt werden kann und ein Fehler zurückgeben werden, wenn dies nicht "
+"möglich ist."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:339
@@ -4163,6 +4414,11 @@ msgid ""
 "placed in teleop mode. The kinematics code is activated, interpolators are "
 "drained and flushed, and the Cartesian velocity commands are set to zero."
 msgstr ""
+"Wenn sich die Maschine bereits im Teleop-Modus befindet, geschieht nichts. "
+"Andernfalls wird die Maschine in den Teleop-Modus versetzt. Der "
+"Kinematikcode wird aktiviert, die Interpolatoren werden entleert und "
+"geleert, und die kartesischen Geschwindigkeitsbefehle werden auf Null "
+"gesetzt."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:340
@@ -4299,11 +4555,16 @@ msgstr "ENABLE_AMPLIFIER"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:408
+#, fuzzy
 msgid ""
 "The ENABLE_AMPLIFIER command turns on the amp enable output for a single "
 "output amplifier, without changing anything else. Can be used to enable a "
 "spindle speed controller."
 msgstr ""
+"Der Befehl ENABLE_AMPLIFIER schaltet den Verstärkerfreigabe-Ausgang (engl. "
+"amp enable output) für einen einzelnen Ausgangsverstärker ein, ohne etwas "
+"anderes zu ändern. Kann verwendet werden, um einen Spindeldrehzahlregler zu "
+"aktivieren."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:419
@@ -4311,20 +4572,26 @@ msgid ""
 "Currently, nothing. (A call to the old extAmpEnable function is currently "
 "commented out.) Eventually it will set the amp enable HAL pin true."
 msgstr ""
+"Derzeit nichts. (Ein Aufruf der alten extAmpEnable-Funktion ist derzeit "
+"auskommentiert.) Eventuell wird der Amp-Enable-HAL-Pin auf true gesetzt."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:420
 #, no-wrap
 msgid "DISABLE_AMPLIFIER"
-msgstr ""
+msgstr "DISABLE_AMPLIFIER"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:425
+#, fuzzy
 msgid ""
 "The DISABLE_AMPLIFIER command turns off the amp enable output for a single "
 "amplifier, without changing anything else. Again, useful for spindle speed "
 "controllers."
 msgstr ""
+"Der Befehl DISABLE_AMPLIFIER schaltet den Amp-Enable-Ausgang für einen "
+"einzelnen Verstärker aus, ohne etwas anderes zu ändern. Auch dies ist "
+"nützlich für Spindeldrehzahlregler."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:436
@@ -4332,12 +4599,14 @@ msgid ""
 "Currently, nothing. (A call to the old extAmpEnable function is currently "
 "commented out.) Eventually it will set the amp enable HAL pin false."
 msgstr ""
+"Derzeit nichts. (Ein Aufruf der alten extAmpEnable Funktion ist derzeit "
+"auskommentiert.) Eventuell wird der Amp Enable HAL Pin auf false gesetzt."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:437
 #, no-wrap
 msgid "ACTIVATE_JOINT"
-msgstr ""
+msgstr "ACTIVATE_JOINT"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:442
@@ -4345,20 +4614,28 @@ msgid ""
 "The ACTIVATE_JOINT command turns on all the calculations associated with a "
 "single joint, but does not change the joint's amp enable output pin."
 msgstr ""
+"Der Befehl ACTIVATE_JOINT schaltet alle Berechnungen ein, die mit einem "
+"einzelnen Gelenk verbunden sind, ändert aber nicht den Amp-Enable-"
+"Ausgangsstift des Gelenks."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:453
+#, fuzzy
 msgid ""
 "Calculations for the specified joint are enabled. The amp enable pin is not "
 "changed, however, any subsequent ENABLE or DISABLE commands will modify the "
 "joint's amp enable pin."
 msgstr ""
+"Die Berechnungen für das angegebene Gelenk werden aktiviert. Der Verstärker-"
+"Freigabe-Pin (amp enable pin) wird nicht verändert, jedoch werden alle "
+"nachfolgenden ENABLE- oder DISABLE-Befehle den Verstärker-Freigabe-Pin des "
+"Gelenks verändern."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:454
 #, no-wrap
 msgid "DEACTIVATE_JOINT"
-msgstr ""
+msgstr "DEACTIVATE_JOINT"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:459
@@ -4366,25 +4643,34 @@ msgid ""
 "The DEACTIVATE_JOINT command turns off all the calculations associated with "
 "a single joint, but does not change the joint's amp enable output pin."
 msgstr ""
+"Der Befehl DEACTIVATE_JOINT schaltet alle Berechnungen aus, die mit einem "
+"einzelnen Gelenk verbunden sind, ändert aber nicht dem amp enable output Pin "
+"des Gelenks."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:470
+#, fuzzy
 msgid ""
 "Calculations for the specified joint are enabled. The amp enable pin is not "
 "changed, and subsequent ENABLE or DISABLE commands will not modify the "
 "joint's amp enable pin."
 msgstr ""
+"Die Berechnungen für das angegebene Gelenk werden aktiviert. Der amp enable-"
+"Pin wird nicht verändert, und nachfolgende ENABLE- oder DISABLE-Befehle "
+"ändern den amp-enable-Pin des Gelenks nicht."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:471
 #, no-wrap
 msgid "ENABLE_WATCHDOG"
-msgstr ""
+msgstr "ENABLE_WATCHDOG"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:475
 msgid "The ENABLE_WATCHDOG command enables a hardware based watchdog (if present)."
 msgstr ""
+"Der Befehl ENABLE_WATCHDOG aktiviert einen hardwarebasierten Watchdog (falls "
+"vorhanden)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:486 src/code/code-notes.adoc:502
@@ -4392,12 +4678,15 @@ msgid ""
 "Currently nothing. The old watchdog was a strange thing that used a specific "
 "sound card. A new watchdog interface may be designed in the future."
 msgstr ""
+"Derzeit nichts. Der alte Watchdog war ein seltsames Ding, das eine bestimmte "
+"Soundkarte verwendete. Möglicherweise wird in Zukunft eine neue Watchdog-"
+"Schnittstelle entwickelt."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:487
 #, no-wrap
 msgid "DISABLE_WATCHDOG"
-msgstr ""
+msgstr "DISABLE_WATCHDOG"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:491
@@ -4405,12 +4694,14 @@ msgid ""
 "The DISABLE_WATCHDOG command disables a hardware based watchdog (if "
 "present)."
 msgstr ""
+"Der Befehl DISABLE_WATCHDOG deaktiviert einen hardwarebasierten Watchdog ("
+"falls vorhanden)."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:503
 #, no-wrap
 msgid "PAUSE"
-msgstr ""
+msgstr "PAUSE"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:509
@@ -4420,17 +4711,22 @@ msgid ""
 "or if it completes the current move and then pauses before pulling another "
 "move from the queue."
 msgstr ""
+"Der Befehl PAUSE hält den Trajektorien-Planer an. Er hat keinen Effekt im "
+"freien oder Teleop-Modus. Ich weiß ich nicht, ob alle Bewegungen sofort "
+"angehalten werden, oder ob der aktuelle Bewegung abgeschlossen und dann "
+"angehalten wird, bevor ein anderer Bewegung aus der Warteschlange gezogen "
+"wird."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:518
 msgid "The trajectory planner pauses."
-msgstr ""
+msgstr "Der Trajektorienplaner pausiert."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:519
 #, no-wrap
 msgid "RESUME"
-msgstr ""
+msgstr "RESUME"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:523
@@ -4438,17 +4734,20 @@ msgid ""
 "The RESUME command restarts the trajectory planner if it is paused. It has "
 "no effect in free or teleop mode, or if the planner is not paused."
 msgstr ""
+"Der Befehl RESUME startet den Trajektorienplaner neu, wenn er angehalten "
+"wurde. Er hat keine Auswirkung im freien oder Teleop-Modus, oder wenn der "
+"Planer nicht angehalten ist."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:532
 msgid "The trajectory planner resumes."
-msgstr ""
+msgstr "Der Trajektorienplaner arbeitet weiter."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:533
 #, no-wrap
 msgid "STEP"
-msgstr ""
+msgstr "STEP"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:540
@@ -4459,6 +4758,12 @@ msgid ""
 "works. I'll add more documentation here when I dig deeper into the "
 "trajectory planner."
 msgstr ""
+"Der STEP-Befehl (engl. für Schritt) startet den Trajektorienplaner neu, wenn "
+"er angehalten wurde, und weist ihn an, wieder anzuhalten, wenn er einen "
+"bestimmten Punkt erreicht. Er hat keine Wirkung im freien oder Teleop-Modus. "
+"Zu diesem Zeitpunkt weiß ich nicht genau, wie das funktioniert. Ich werde "
+"hier mehr Dokumentation hinzufügen, wenn ich mich näher mit dem "
+"Trajektorienplaner beschäftige."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:550
@@ -4466,12 +4771,14 @@ msgid ""
 "The trajectory planner resumes, and later pauses when it reaches a specific "
 "point."
 msgstr ""
+"Der Trajektorienplaner wird fortgesetzt und hält wieder an, sobald er einen "
+"bestimmten Punkt erreicht."
 
 #. type: TH
 #: src/code/code-notes.adoc:551 man/man9/scale.9:9
 #, no-wrap
 msgid "SCALE"
-msgstr ""
+msgstr "SCALE"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:558
@@ -4482,17 +4789,24 @@ msgid ""
 "everything, including homing velocities, etc. However, individual joint "
 "velocity limits are unaffected."
 msgstr ""
+"Der Befehl SCALE skaliert alle Geschwindigkeitsgrenzen und Befehle um einen "
+"bestimmten Betrag. Er wird verwendet, um die Vorschubgeschwindigkeit zu "
+"überschreiben und andere ähnliche Funktionen zu implementieren. Die "
+"Skalierung funktioniert in den Modi Free, Teleop und Coord und wirkt sich "
+"auf alles aus, einschließlich Referenzfahrtgeschwindigkeiten usw. Die "
+"Geschwindigkeitsgrenzen der einzelnen Gelenke sind jedoch nicht betroffen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:567
 msgid "All velocity commands are scaled by the specified constant."
 msgstr ""
+"Alle Geschwindigkeitsbefehle werden um die angegebene Konstante skaliert."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:568
 #, no-wrap
 msgid "OVERRIDE_LIMITS"
-msgstr ""
+msgstr "OVERRIDE_LIMITS"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:574
@@ -4502,6 +4816,11 @@ msgid ""
 "off of a limit switch after tripping. (The command can actually be used to "
 "override limits, or to cancel a previous override.)"
 msgstr ""
+"Der Befehl OVERRIDE_LIMITS verhindert das Auslösen der Endschalter bis zum "
+"Ende des nächsten JOG-Befehls. Er wird normalerweise verwendet, um eine "
+"Maschine nach dem Auslösen von einem Endschalter zu verfahren. (Der Befehl "
+"kann auch verwendet werden, um Grenzwerte zu überschreiben oder eine "
+"vorherige Überschreibung aufzuheben.)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:579
@@ -4509,6 +4828,8 @@ msgid ""
 "None. The command can be issued at any time, and will always be accepted. (I "
 "think it should only work in free mode.)"
 msgstr ""
+"Keine. Der Befehl kann jederzeit erteilt werden und wird immer akzeptiert. ("
+"Ich denke, es sollte nur im freien Modus funktionieren.)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:586
@@ -4518,12 +4839,16 @@ msgid ""
 "received, limits are ignored until another OVERRIDE_LIMITS command "
 "re-enables them.)"
 msgstr ""
+"Die Begrenzungen für alle Gelenke werden bis zum Ende des nächsten JOG-"
+"Befehls außer Kraft gesetzt. (Dies ist derzeit nicht möglich... sobald ein "
+"OVERRIDE_LIMITS-Befehl empfangen wird, werden die Begrenzungen ignoriert, "
+"bis ein weiterer OVERRIDE_LIMITS-Befehl sie wieder aktiviert.)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:587
 #, no-wrap
 msgid "HOME"
-msgstr ""
+msgstr "HOME"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:595
@@ -4535,25 +4860,37 @@ msgid ""
 "move to an arbitrary home location. For more information about the homing "
 "sequence, see the homing section of the Integrator Manual."
 msgstr ""
+"Der HOME-Befehl leitet eine Referenzfahrt an einem bestimmten Gelenk ein. "
+"Die tatsächliche Referenzierungssequenz wird durch eine Reihe von "
+"Konfigurationsparametern bestimmt und kann vom einfachen Setzen der "
+"aktuellen Position auf Null bis hin zu einer mehrstufigen Suche nach einem "
+"Referenzschalter und einem Indeximpuls, gefolgt von einer Bewegung zu einer "
+"beliebigen Referenzposition, reichen. Weitere Informationen über die "
+"Referenzfahrt-Sequenz finden Sie im Abschnitt Referenzfahrt des Integrator-"
+"Handbuchs."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:599
 msgid "The command will be ignored silently unless the machine is in free mode."
 msgstr ""
+"Der Befehl wird stillschweigend ignoriert, es sei denn, die Maschine "
+"befindet sich im freien Modus."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:604
 msgid "Any jog or other joint motion is aborted, and the homing sequence starts."
 msgstr ""
+"Jede Bewegung von Gelenken wird abgebrochen, und die Referenzfahrt beginnt."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:605
 #, no-wrap
 msgid "JOG_CONT"
-msgstr ""
+msgstr "JOG_CONT"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:614
+#, fuzzy
 msgid ""
 "The JOG_CONT command initiates a continuous jog on a single joint. A "
 "continuous jog is generated by setting the free mode trajectory planner's "
@@ -4563,6 +4900,14 @@ msgid ""
 "sends a JOG_CONT command when the user presses a jog button, and ABORT when "
 "the button is released."
 msgstr ""
+"Der Befehl JOG_CONT initiiert eine kontinuierliche Bewegung an einem "
+"einzelnen Gelenk. Eine kontinuierliche Bewegung wird erzeugt, indem die "
+"Zielposition des Free Mode Trajektorienplaners auf einen Punkt hinter dem "
+"Ende des Bewegungsbereichs des Gelenks gesetzt wird. Dadurch wird "
+"sichergestellt, dass der Planer sich ständig bewegt, bis er entweder durch "
+"die Gelenkgrenzen oder einen ABORT-Befehl gestoppt wird.  Normalerweise "
+"sendet eine GUI einen JOG_CONT-Befehl, wenn der Benutzer eine Jog-Taste "
+"drückt, und ABORT, wenn die Taste losgelassen wird."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:622
@@ -4573,6 +4918,12 @@ msgid ""
 "also silently ignore the command if the joint is already at or beyond its "
 "limit and the commanded jog would make it worse."
 msgstr ""
+"Der Befehlshandler weist den JOG_CONT-Befehl mit einer Fehlermeldung zurück, "
+"wenn sich die Maschine nicht im freien Modus befindet, wenn ein Gelenk in "
+"Bewegung ist (GET_MOTION_INPOS_FLAG() == FALSE) oder wenn die Bewegung nicht "
+"aktiviert ist. Außerdem wird der Befehl ignoriert, wenn sich das Gelenk "
+"bereits an oder über seinem Limit befindet und der befohlene Jog die "
+"Situation verschlimmern würde."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:632
@@ -4585,12 +4936,20 @@ msgid ""
 "limit at the beginning of the move, and will decelerate at the joint accel "
 "limit when it stops."
 msgstr ""
+"Der Free-Mode-Trajektorienplaner für das durch emcmotCommand\\->axis "
+"identifizierte Gelenk wird aktiviert, mit einer Zielposition jenseits des "
+"Endes der Gelenkbewegung und einem Geschwindigkeitslimit von emcmotCommand\\-"
+">vel. Damit wird die Bewegung des Gelenks eingeleitet, und die Bewegung wird "
+"fortgesetzt, bis sie durch einen ABORT-Befehl oder durch das Erreichen eines "
+"Limits gestoppt wird. Der Planer im freien Modus beschleunigt zu Beginn der "
+"Bewegung mit der Gelenkbeschleunigungsgrenze und bremst mit der "
+"Gelenkbeschleunigungsgrenze ab, wenn er anhält."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:633
 #, no-wrap
 msgid "JOG_INCR"
-msgstr ""
+msgstr "JOG_INCR"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:642
@@ -4603,6 +4962,14 @@ msgid ""
 "distance, however they also stop when they hit a limit, or on an ABORT "
 "command."
 msgstr ""
+"Der JOG_INCR-Befehl initiiert einen inkrementellen Tippbetrieb für ein "
+"einzelnes Gelenk.  Inkrementelle Verfahrbewegungen sind kumulativ, d.h. wenn "
+"Sie zwei JOG_INCR-Befehle geben, die jeweils eine Bewegung von 0,100 Zoll "
+"erfordern, ergibt dies eine Bewegung von 0,200 Zoll, auch wenn der zweite "
+"Befehl gegeben wird, bevor der erste beendet ist. Normalerweise stoppen "
+"Inkremental-Jogs, wenn sie die gewünschte Strecke zurückgelegt haben, aber "
+"sie stoppen auch, wenn sie an eine Grenze stoßen, oder bei einem ABORT-"
+"Befehl."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:650
@@ -4613,6 +4980,11 @@ msgid ""
 "command if the joint is already at or beyond its limit and the commanded jog "
 "would make it worse."
 msgstr ""
+"Der Befehlshandler lehnt den JOG_INCR-Befehl stillschweigend ab, wenn sich "
+"die Maschine nicht im freien Modus befindet, wenn ein Gelenk in Bewegung ist "
+"(GET_MOTION_INPOS_FLAG() == FALSE) oder wenn die Bewegung nicht aktiviert "
+"ist. Der Befehl wird auch ignoriert, wenn das Gelenk bereits an oder über "
+"seinem Limit ist und der Jog-Befehl die Situation verschlimmern würde."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:664
@@ -4628,12 +5000,23 @@ msgid ""
 "joint accel limit at the beginning of the move, and will decelerate at the "
 "joint accel limit to stop at the target position."
 msgstr ""
+"Der Free-Mode-Trajektorienplaner für das durch emcmotCommand\\->axis "
+"identifizierte Gelenk wird aktiviert, die Zielposition wird um "
+"emcmotCommand\\->offset inkrementiert/dekrementiert, und die "
+"Geschwindigkeitsgrenze wird auf emcmotCommand\\->vel gesetzt. Der "
+"Trajektorienplaner im freien Modus wird eine glatte trapezförmige Bewegung "
+"von der aktuellen Position zur Zielposition erzeugen. Der Planer kann "
+"Änderungen der Zielposition, die während der Bewegung auftreten, korrekt "
+"verarbeiten, so dass mehrere JOG_INCR-Befehle in schneller Folge ausgegeben "
+"werden können. Der Planer im freien Modus beschleunigt zu Beginn der "
+"Bewegung mit der Gelenkbeschleunigungsgrenze und bremst mit der "
+"Gelenkbeschleunigungsgrenze ab, um an der Zielposition anzuhalten."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:665
 #, no-wrap
 msgid "JOG_ABS"
-msgstr ""
+msgstr "JOG_ABS"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:672
@@ -4643,6 +5026,11 @@ msgid ""
 "absolute jogs stop when they reach the desired location, however they also "
 "stop when they hit a limit, or on an ABORT command."
 msgstr ""
+"Der Befehl JOG_ABS initiiert eine absolute Bewegung an einem einzelnen "
+"Gelenk. Eine absolute Bewegung ist eine einfache Bewegung zu einer "
+"bestimmten Position in Gelenkkoordinaten. Normalerweise stoppen absolute "
+"Bewegungsabläufe, wenn sie die gewünschte Position erreichen, aber sie "
+"stoppen auch, wenn sie eine Grenze erreichen, oder bei einem ABORT-Befehl."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:680
@@ -4653,9 +5041,16 @@ msgid ""
 "command if the joint is already at or beyond its limit and the commanded jog "
 "would make it worse."
 msgstr ""
+"Der Befehlshandler (engl. command handler) lehnt den JOG_ABS-Befehl "
+"stillschweigend ab, wenn sich die Maschine nicht im freien Modus befindet, "
+"wenn ein Gelenk in Bewegung ist (GET_MOTION_INPOS_FLAG() == FALSE) oder wenn "
+"Bewegungen (engl. motion) nicht aktiviert sind. Der Befehl wird auch dann "
+"stillschweigend ignoriert, wenn das Gelenk bereits an oder über seinem Limit "
+"ist und der Jog-Befehl die Situation verschlimmern würde."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:695
+#, fuzzy
 msgid ""
 "The free mode trajectory planner for the joint identified by "
 "emcmotCommand\\->axis is activated, the target position is set to "
@@ -4669,41 +5064,57 @@ msgid ""
 "accelerates at the joint accel limit at the beginning of the move, and will "
 "decelerate at the joint accel limit to stop at the target position."
 msgstr ""
+"Der Free-Mode-Trajektorienplaner für das durch emcmotCommand\\->axis "
+"identifizierte Gelenk wird aktiviert, die Zielposition wird auf "
+"emcmotCommand\\->offset gesetzt, und die Geschwindigkeitsgrenze wird auf "
+"emcmotCommand\\->vel gesetzt. Der Trajektorienplaner im freien Modus erzeugt "
+"eine gleichmäßige trapezförmige Bewegung von der aktuellen Position zur "
+"Zielposition. Der Planer kann Änderungen an der Zielposition, die während "
+"der Bewegung auftreten, korrekt verarbeiten. Wenn mehrere JOG_ABS-Befehle "
+"kurz hintereinander ausgegeben werden, ändert jeder neue Befehl die "
+"Zielposition, und die Maschine fährt zur befohlenen Endposition.  Der Planer "
+"im freien Modus beschleunigt zu Beginn der Bewegung mit der "
+"Gelenkbeschleunigungsgrenze und bremst mit der Gelenkbeschleunigungsgrenze "
+"ab, um an der Zielposition anzuhalten."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:696
 #, no-wrap
 msgid "SET_LINE"
-msgstr ""
+msgstr "SET_LINE"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:700
 msgid "The SET_LINE command adds a straight line to the trajectory planner queue."
 msgstr ""
+"Der Befehl SET_LINE fügt eine gerade Linie in die Warteschlange des "
+"Trajektorienplaners ein."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:702 src/code/code-notes.adoc:709
 #: src/code/code-notes.adoc:716 src/code/code-notes.adoc:724
 #: src/code/code-notes.adoc:732
 msgid "(More later)"
-msgstr ""
+msgstr "(Mehr dazu später)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:703
 #, no-wrap
 msgid "SET_CIRCLE"
-msgstr ""
+msgstr "SET_CIRCLE"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:707
 msgid "The SET_CIRCLE command adds a circular move to the trajectory planner queue."
 msgstr ""
+"Der Befehl SET_CIRCLE fügt eine kreisförmige Bewegung in die Warteschlange "
+"des Trajektorienplaners ein."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:710
 #, no-wrap
 msgid "SET_TELEOP_VECTOR"
-msgstr ""
+msgstr "SET_TELEOP_VECTOR"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:714
@@ -4711,12 +5122,14 @@ msgid ""
 "The SET_TELEOP_VECTOR command instructs the motion controller to move along "
 "a specific vector in Cartesian space."
 msgstr ""
+"Der Befehl SET_TELEOP_VECTOR weist den Motion Controller an, sich entlang "
+"eines bestimmten Vektors im kartesischen Raum zu bewegen."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:717
 #, no-wrap
 msgid "PROBE"
-msgstr ""
+msgstr "PROBE"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:722
@@ -4725,12 +5138,15 @@ msgid ""
 "point in Cartesian space, stopping and recording its position if the probe "
 "input is triggered."
 msgstr ""
+"Der PROBE-Befehl weist den Motion Controller an, sich zu einem bestimmten "
+"Punkt im kartesischen Raum zu bewegen und seine Position zu stoppen und "
+"aufzuzeichnen, wenn der Probe-Eingang ausgelöst wird."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:725
 #, no-wrap
 msgid "CLEAR_PROBE_FLAG"
-msgstr ""
+msgstr "CLEAR_PROBE_FLAG"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:730
@@ -4739,12 +5155,15 @@ msgid ""
 "for a PROBE command. (Question: why shouldn't the PROBE command "
 "automatically reset the input?)"
 msgstr ""
+"Der Befehl CLEAR_PROBE_FLAG wird verwendet, um den Sondeneingang in "
+"Vorbereitung auf einen PROBE-Befehl zurückzusetzen. (Frage: warum sollte der "
+"PROBE-Befehl den Eingang nicht automatisch zurücksetzen?)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:733
 #, no-wrap
 msgid "SET_xix"
-msgstr ""
+msgstr "SET_xix"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:742
@@ -4757,29 +5176,37 @@ msgid ""
 "parameter is added. Much of that code is identical or nearly identical for "
 "every parameter."
 msgstr ""
+"Es gibt etwa 15 SET_xxx-Befehle, wobei xxx der Name eines "
+"Konfigurationsparameters ist. Es ist davon auszugehen, dass es noch einige "
+"weitere SET-Befehle geben wird, wenn weitere Parameter hinzugefügt werden. "
+"Ich würde gerne eine sauberere Methode zum Setzen und Lesen von "
+"Konfigurationsparametern finden. Bei den vorhandenen Methoden müssen jedes "
+"Mal, wenn ein Parameter hinzugefügt wird, viele Codezeilen zu mehreren "
+"Dateien hinzugefügt werden. Ein großer Teil dieses Codes ist für jeden "
+"Parameter identisch oder fast identisch."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:743
 #, no-wrap
 msgid "Backlash and Screw Error Compensation"
-msgstr ""
+msgstr "Umkehrspiel- und Schrauben-/Schneckenfehlerkompensation"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:746
 msgid "FIXME Backlash and Screw Error Compensation"
-msgstr ""
+msgstr "Umkehrspiel- und Schraubenfehlerkompensation"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:747
 #, no-wrap
 msgid "Task controller (EMCTASK)"
-msgstr ""
+msgstr "Task-Controller (EMCTASK)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:749
 #, no-wrap
 msgid "State"
-msgstr ""
+msgstr "Zustand"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:753
@@ -4787,18 +5214,20 @@ msgid ""
 "Task has three possible internal states: *E-stop*, *E-stop Reset*, and "
 "*Machine On*."
 msgstr ""
+"Die Aufgabe hat drei mögliche interne Zustände: *Notaus* (E-Stop), *Notaus-"
+"Reset* (E-Stop Reset) und *Maschine Ein* (Machine On)."
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:754
 #, no-wrap
 msgid "task-state-transitions.svg"
-msgstr ""
+msgstr "task-state-transitions.svg"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:756
 #, no-wrap
 msgid "IO controller (EMCIO)"
-msgstr ""
+msgstr "IO-Controller (EMCIO)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:762
@@ -4808,6 +5237,11 @@ msgid ""
 "the linuxcnc script before TASK is.  There are currently two versions of "
 "iocontrol. The second version handles toolchange hardware errors."
 msgstr ""
+"Die E/A-Steuerung (engl. I/O controller) ist ein separates Modul, das NML-"
+"Befehle von TASK annimmt.  Es interagiert mit externen E/A über HAL-Pins. "
+"iocontrol.cc wird über das linuxcnc-Skript vor TASK geladen.  Derzeit gibt "
+"es zwei Versionen von iocontrol. Die zweite Version behandelt Hardware-"
+"Fehler beim Werkzeugwechsel."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:765
@@ -4816,6 +5250,10 @@ msgid ""
 "iocontrol. These are relatively low speed events, high speed coordinated I/O "
 "is handled in motion."
 msgstr ""
+"Derzeit werden NOTAUS (ESTOP)/Enable, Kühlmittel, Schmiermittel und "
+"Werkzeugwechsel von iocontrol abgewickelt. Dies sind Ereignisse mit relativ "
+"geringer Geschwindigkeit, koordinierte Hochgeschwindigkeits-E/A werden in "
+"der Bewegung (motion) abgewickelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:770
@@ -4825,21 +5263,26 @@ msgid ""
 "defined in c++ in it's file or, if defined, runs python based commands "
 "defined in files provided by the user."
 msgstr ""
+"emctaskmain.cc sendet E/A-Befehle (engl. I/O commands) über taskclass.cc. "
+"Die Funktionen von taskclass senden NML-Nachrichten an iocontrol.cc. "
+"taskclass verwendet entweder die in C++ definierten Befehle in seiner Datei "
+"oder führt, falls definiert, Python-basierte Befehle aus, die in vom "
+"Benutzer bereitgestellten Dateien definiert sind."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:772
 msgid "iocontrol main loop process:"
-msgstr ""
+msgstr "Prozess der iocontrol-Hauptschleife:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:774
 msgid "registers for SIGTERM and SIGINT signals from the OS."
-msgstr ""
+msgstr "Register für SIGTERM- und SIGINT-Signale des Betriebssystems."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:775
 msgid "checks to see it HAL inputs have changed"
-msgstr ""
+msgstr "prüft, ob sich die HAL-Eingänge geändert haben"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:776
@@ -4847,16 +5290,18 @@ msgid ""
 "checks if read_tool_inputs() indicates the tool change is finished and set "
 "emcioStatus.status"
 msgstr ""
+"prüft, ob read_tool_inputs() anzeigt, dass der Werkzeugwechsel abgeschlossen "
+"ist und setzt emcioStatus.status"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:777
 msgid "checks for I/O related NML messages"
-msgstr ""
+msgstr "prüft auf E/A-bezogene NML-Nachrichten"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:779
 msgid "nml message numbers: from emc.hh:"
-msgstr ""
+msgstr "nml-Nachrichtennummern: von emc.hh:"
 
 #. type: delimited block -
 #: src/code/code-notes.adoc:795
@@ -4877,18 +5322,32 @@ msgid ""
 "// even before emccanon issues the move to toolchange position\n"
 "#define EMC_TOOL_START_CHANGE_TYPE                   ((NMLTYPE) 1110)\n"
 msgstr ""
+"#define EMC_IO_INIT_TYPE ((NMLTYPE) 1601)\n"
+"#define EMC_TOOL_STAT_TYPE ((NMLTYPE) 1199)\n"
+"#define EMC_TOOL_INIT_TYPE ((NMLTYPE) 1101)\n"
+"#define EMC_TOOL_HALT_TYPE ((NMLTYPE) 1102)\n"
+"#define EMC_TOOL_ABORT_TYPE ((NMLTYPE) 1103)\n"
+"#define EMC_TOOL_PREPARE_TYPE ((NMLTYPE) 1104)\n"
+"#define EMC_TOOL_LOAD_TYPE ((NMLTYPE) 1105)\n"
+"#define EMC_TOOL_UNLOAD_TYPE ((NMLTYPE) 1106)\n"
+"#define EMC_TOOL_LOAD_TOOL_TABLE_TYPE ((NMLTYPE) 1107)\n"
+"#define EMC_TOOL_SET_OFFSET_TYPE ((NMLTYPE) 1108)\n"
+"#define EMC_TOOL_SET_NUMBER_TYPE ((NMLTYPE) 1109)\n"
+"// die folgende Nachricht wird gleich zu Beginn eines M6 an io gesendet\n"
+"// noch bevor emccanon die Bewegung zur Werkzeugwechselposition ausgibt\n"
+"#define EMC_TOOL_START_CHANGE_TYPE ((NMLTYPE) 1110)\n"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:800
 #, no-wrap
 msgid "  FIXME User Interfaces\n"
-msgstr ""
+msgstr "Benutzerschnittstellen\n"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:801
 #, no-wrap
 msgid "libnml Introduction"
-msgstr ""
+msgstr "libnml Einführung"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:809
@@ -4900,6 +5359,13 @@ msgid ""
 "be implemented on non-Linux platforms and still be able to communicate with "
 "LinuxCNC."
 msgstr ""
+"libnml ist von der NIST rcslib abgeleitet, ohne die ganze Multiplattform-"
+"Unterstützung. Viele der Wrapper um plattformspezifischen Code wurde "
+"entfernt, zusammen mit einem Großteil des Codes, der nicht für LinuxCNC "
+"erforderlich ist. Es ist zu hoffen, dass ausreichende Kompatibilität mit "
+"rcslib bleibt, so dass Anwendungen auf Nicht-Linux-Plattformen implementiert "
+"werden können und dies weiterhin in der Lage sind, mit LinuxCNC zu "
+"kommunizieren."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:814
@@ -4909,12 +5375,17 @@ msgid ""
 "and their member functions. Initially, most of these notes will be random "
 "comments added as the code scrutinized and modified."
 msgstr ""
+"Dieses Kapitel ist nicht als endgültiger Leitfaden für die Verwendung von "
+"libnml (oder rcslib) gedacht. Stattdessen soll es einen Überblick über jede "
+"C++-Klasse und ihre Mitgliedsfunktionen geben. Anfänglich werden die meisten "
+"dieser Anmerkungen zufällige Kommentare sein, die bei der Überprüfung und "
+"Änderung des Codes hinzugefügt werden."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:815
 #, no-wrap
 msgid "LinkedList"
-msgstr ""
+msgstr "LinkedList"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:820
@@ -4922,12 +5393,15 @@ msgid ""
 "Base class to maintain a linked list. This is one of the core building "
 "blocks used in passing NML messages and assorted internal data structures."
 msgstr ""
+"Basisklasse zur Verwaltung einer verknüpften Liste. Dies ist einer der "
+"wichtigsten Bausteine für die Weitergabe von NML-Nachrichten und "
+"verschiedenen internen Datenstrukturen."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:821
 #, no-wrap
 msgid "LinkedListNode"
-msgstr ""
+msgstr "LinkedListNode"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:826
@@ -4935,17 +5409,20 @@ msgid ""
 "Base class for producing a linked list - Purpose, to hold pointers to the "
 "previous and next nodes, pointer to the data, and the size of the data."
 msgstr ""
+"Basisklasse für die Erstellung einer verknüpften Liste - Zweck, Zeiger auf "
+"den vorherigen und den nächsten Knoten, Zeiger auf die Daten und die Größe "
+"der Daten zu halten."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:828
 msgid "No memory for data storage is allocated."
-msgstr ""
+msgstr "Es ist kein Speicher für die Datenspeicherung zugewiesen."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:829
 #, no-wrap
 msgid "SharedMemory"
-msgstr ""
+msgstr "SharedMemory"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:834
@@ -4954,12 +5431,15 @@ msgid ""
 "Semaphore class). Creation and destruction of the semaphore is handled by "
 "the SharedMemory constructor and destructor."
 msgstr ""
+"Stellt einen Block von gemeinsamem Speicher zusammen mit einer Semaphore ("
+"geerbt von der Klasse Semaphore) bereit. Die Erstellung und Zerstörung der "
+"Semaphore wird durch den SharedMemory-Konstruktor und -Destruktor gehandhabt."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:835
 #, no-wrap
 msgid "ShmBuffer"
-msgstr ""
+msgstr "ShmBuffer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:840

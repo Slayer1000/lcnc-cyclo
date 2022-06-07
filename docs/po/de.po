@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-07 03:24+0000\n"
+"PO-Revision-Date: 2022-06-07 21:35+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -5447,12 +5447,15 @@ msgid ""
 "Class for passing NML messages between local processes using a shared memory "
 "buffer. Much of internal workings are inherited from the CMS class."
 msgstr ""
+"Klasse zur Weitergabe von NML-Nachrichten zwischen lokalen Prozessen unter "
+"Verwendung eines gemeinsamen Speicherpuffers. Ein Großteil der internen "
+"Arbeitsweise wird von der CMS-Klasse geerbt."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:841
 #, no-wrap
 msgid "Timer"
-msgstr ""
+msgstr "Timer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:847
@@ -5462,6 +5465,11 @@ msgid ""
 "regardless of the time taken to run the process, the following code snippet "
 "demonstrates how :"
 msgstr ""
+"Die Klasse Timer bietet einen periodischen Timer, der nur durch die "
+"Auflösung der Systemuhr begrenzt ist. Wenn zum Beispiel ein Prozess alle 5 "
+"Sekunden ausgeführt werden muss, unabhängig von der Zeit, die für die "
+"Ausführung des Prozesses benötigt wird. Der folgende Codeschnipsel zeigt wie "
+":"
 
 #. type: delimited block -
 #: src/code/code-notes.adoc:859
@@ -5478,12 +5486,22 @@ msgid ""
 "    delete timer;\n"
 "}\n"
 msgstr ""
+"main()\n"
+"{\n"
+"    timer = new Timer(5.0);    /* Initialize a timer mit einer 5 Sekunden-"
+"Schleife (engl. loop) */\n"
+"    while(0) {\n"
+"        /* hier wird irgendein beliebiger Prozess ausgeführt */\n"
+"        timer.wait();    /* Warte bis zum nächsten 5 Sekunden Interval */\n"
+"    }\n"
+"    delete timer;\n"
+"}\n"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:861
 #, no-wrap
 msgid "Semaphore"
-msgstr ""
+msgstr "Semaphore"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:869
@@ -5494,17 +5512,25 @@ msgid ""
 "without gaining the semaphore. The constructor will create a semaphore or "
 "attach to an existing one if the ID is already in use."
 msgstr ""
+"Die Klasse Semaphore bietet eine Methode des gegenseitigen Ausschlusses für "
+"den Zugriff auf eine gemeinsam genutzte Ressource. Die Funktion zum Abrufen "
+"einer Semaphore kann entweder blockieren bis der Zugriff möglich ist, nach "
+"einer Zeitüberschreitung zurückkehren oder sofort mit oder ohne Abrufen der "
+"Semaphore zurückkehren. Der Konstruktor erstellt eine Semaphore oder hängt "
+"an eine bestehende an, wenn die ID bereits in Gebrauch ist."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:871
 msgid "The Semaphore::destroy() must be called by the last process only."
 msgstr ""
+"Die Funktion Semaphore::destroy() darf nur vom letzten Prozess aufgerufen "
+"werden."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:872
 #, no-wrap
 msgid "CMS"
-msgstr ""
+msgstr "CMS"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:882
@@ -5518,6 +5544,15 @@ msgid ""
 "local and private buffer for data being transferred by network or serial "
 "interfaces."
 msgstr ""
+"Das Herzstück von libnml ist die CMS-Klasse. Sie enthält die meisten der von "
+"libnml und letztlich von NML verwendeten Funktionen enthält. Viele der "
+"internen Funktionen sind überladen, um spezifische hardwareabhängige "
+"Methoden der Datenübergabe zu ermöglichen. Letztlich dreht sich alles um "
+"einen zentralen Speicherblock (der als 'Nachrichtenpuffer' oder einfach "
+"'Puffer' bezeichnet wird). Dieser Puffer kann ein gemeinsam genutzter "
+"Speicherblock sein, auf den andere CMS/NML-Prozesse zugreifen, oder ein "
+"lokaler und privater Puffer für Daten, die über Netzwerk- oder serielle "
+"Schnittstellen übertragen werden."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:889
@@ -5529,18 +5564,24 @@ msgid ""
 "will be covered later). The following figure is an internal view of the "
 "buffer space."
 msgstr ""
+"Der Puffer wird zur Laufzeit dynamisch zugewiesen, um eine größere "
+"Flexibilität des CMS/NML-Subsystems zu ermöglichen. Die Puffergröße muss "
+"groß genug sein, um die größte Nachricht aufzunehmen, eine kleine Menge für "
+"den internen Gebrauch und die Möglichkeit, die Nachricht zu kodieren, wenn "
+"diese Option gewählt wird (auf kodierte Daten wird später eingegangen). Die "
+"folgende Abbildung zeigt eine interne Ansicht des Pufferspeichers."
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:890
 #, no-wrap
 msgid "CMS_buffer.png"
-msgstr ""
+msgstr "CMS_buffer.png"
 
 #. type: Block title
 #: src/code/code-notes.adoc:892
 #, no-wrap
 msgid "CMS buffer"
-msgstr ""
+msgstr "CMS-Puffer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:895
@@ -5548,6 +5589,8 @@ msgid ""
 "The CMS base class is primarily responsible for creating the communications "
 "pathways and interfacing to the O.S."
 msgstr ""
+"Die CMS-Basisklasse ist in erster Linie für die Erstellung der "
+"Kommunikationswege und der Schnittstellen zum Betriebssystem verantwortlich."
 
 #
 #
@@ -5560,7 +5603,7 @@ msgstr ""
 #: src/code/code-notes.adoc:906
 #, no-wrap
 msgid "Configuration file format"
-msgstr ""
+msgstr "Format der Konfigurationsdatei"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:910
@@ -5568,17 +5611,19 @@ msgid ""
 "NML configuration consists of two types of line formats. One for Buffers, "
 "and a second for Processes that connect to the buffers."
 msgstr ""
+"Die NML-Konfiguration besteht aus zwei Arten von Zeilenformaten. Eines für "
+"Puffer und ein zweites für Prozesse, die mit den Puffern verbunden sind."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:911
 #, no-wrap
 msgid "Buffer line"
-msgstr ""
+msgstr "Pufferzeile"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:914
 msgid "The original NIST format of the buffer line is:"
-msgstr ""
+msgstr "Das ursprüngliche NIST-Format der Pufferzeile ist:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:916
@@ -5586,16 +5631,18 @@ msgid ""
 "'B name type host size neut RPC# buffer# max_procs key [type specific "
 "configs]'"
 msgstr ""
+"'B name type host size neut RPC# buffer# max_procs key [typspezifische "
+"configs]'"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:917
 msgid "'B' - identifies this line as a Buffer configuration."
-msgstr ""
+msgstr "'B' - kennzeichnet diese Zeile als eine Pufferkonfiguration."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:918
 msgid "'name' - is the identifier of the buffer."
-msgstr ""
+msgstr "'name' - ist die Kennung des Puffers."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:919
@@ -5603,16 +5650,19 @@ msgid ""
 "'type' - describes the buffer type - SHMEM, LOCMEM, FILEMEM, PHANTOM, or "
 "GLOBMEM."
 msgstr ""
+"'type' - beschreibt den Puffertyp - SHMEM, LOCMEM, FILEMEM, PHANTOM oder "
+"GLOBMEM."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:920
 msgid "'host' - is either an IP address or host name for the NML server"
 msgstr ""
+"'host' - ist entweder eine IP-Adresse oder ein Hostname für den NML-Server"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:921
 msgid "'size' - is the size of the buffer"
-msgstr ""
+msgstr "'size' - ist die Größe des Puffers"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:923
@@ -5620,32 +5670,41 @@ msgid ""
 "'neut' - a boolean to indicate if the data in the buffer is encoded in a "
 "machine independent format, or raw."
 msgstr ""
+"'neut' - ein boolescher Wert, der angibt, ob die Daten im Puffer in einem "
+"maschinenunabhängigen Format oder im Rohformat kodiert sind."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:924
 msgid "'RPC#' - Obsolete - Place holder retained for backward compatibility only."
 msgstr ""
+"'RPC#' - Obsolet - Platzhalter nur noch aus Gründen der "
+"Abwärtskompatibilität."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:925
 msgid "'buffer#' - A unique ID number used if a server controls multiple buffers."
 msgstr ""
+"'buffer#' - Eine eindeutige ID-Nummer, die verwendet wird, wenn ein Server "
+"mehrere Puffer kontrolliert."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:926
 msgid "'max_procs' - is the maximum processes allowed to connect to this buffer."
 msgstr ""
+"'max_procs' - ist die maximale Anzahl von Prozessen, die sich mit diesem "
+"Puffer verbinden dürfen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:927
 msgid "'key' - is a numerical identifier for a shared memory buffer"
 msgstr ""
+"'key' - ist ein numerischer Bezeichner für einen gemeinsamen Speicherpuffer"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:928
 #, no-wrap
 msgid "Type specific configs"
-msgstr ""
+msgstr "Typspezifische Konfigurationen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:934
@@ -5655,6 +5714,10 @@ msgid ""
 "published documentation in to a coherent format, only the *SHMEM* buffer "
 "type will be covered."
 msgstr ""
+"Der Puffertyp impliziert zusätzliche Konfigurationsoptionen, während das "
+"Host-Betriebssystem bestimmte Kombinationen ausschließt. In dem Bemühen, die "
+"veröffentlichte Dokumentation in ein kohärentes Format zu bringen, wird nur "
+"der Puffertyp *SHMEM* behandelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:936
@@ -5662,21 +5725,23 @@ msgid ""
 "'mutex=os_sem' - default mode for providing semaphore locking of the buffer "
 "memory."
 msgstr ""
+"'mutex=os_sem' - Standardmodus für die Bereitstellung von Semaphore-Sperren "
+"des Pufferspeichers."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:937
 msgid "'mutex=none' - Not used"
-msgstr ""
+msgstr "'mutex=none' - Nicht verwendet"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:938
 msgid "'mutex=no_interrupts' - not applicable on a Linux system"
-msgstr ""
+msgstr "'mutex=no_interrupts' - nicht anwendbar auf einem Linux-System"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:939
 msgid "'mutex=no_switching' - not applicable on a Linux system"
-msgstr ""
+msgstr "'mutex=no_switching' - nicht anwendbar auf einem Linux-System"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:942
@@ -5685,26 +5750,30 @@ msgid ""
 "process to access part of the buffer whilst a second process is writing to "
 "another part."
 msgstr ""
+"'mutex=mao split' - Teilt den Puffer in zwei Hälften (oder mehr) und erlaubt "
+"einem Prozess, auf einen Teil des Puffers zuzugreifen, während ein zweiter "
+"Prozess in einen anderen Teil schreibt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:943
 msgid "'TCP=(port number)' - Specifies which network port to use."
 msgstr ""
+"'TCP=(Portnummer)' - Gibt an, welcher Netzwerkport verwendet werden soll."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:944
 msgid "'UDP=(port number)' - ditto"
-msgstr ""
+msgstr "'UDP=(Portnummer)' - dito"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:945
 msgid "'STCP=(port number)' - ditto"
-msgstr ""
+msgstr "'STCP=(Portnummer)' - dito"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:946
 msgid "'serialPortDevName=(serial port)' - Undocumented."
-msgstr ""
+msgstr "'serialPortDevName=(serielle Schnittstelle)' - Undokumentiert."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:948
@@ -5712,6 +5781,8 @@ msgid ""
 "'passwd=file_name.pwd' - Adds a layer of security to the buffer by requiring "
 "each process to provide a password."
 msgstr ""
+"'passwd=file_name.pwd' - Fügt dem Puffer eine Sicherheitsebene hinzu, indem "
+"jeder Prozess ein Passwort angeben muss."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:950
@@ -5719,21 +5790,26 @@ msgid ""
 "'bsem' - NIST documentation implies a key for a blocking semaphore, and if "
 "bsem=-1, blocking reads are prevented."
 msgstr ""
+"'bsem' - Die NIST-Dokumentation impliziert einen Schlüssel für einen "
+"blockierenden Semaphor, und wenn bsem=-1, werden blockierende Lesevorgänge "
+"verhindert."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:951
 msgid "'queue' - Enables queued message passing."
-msgstr ""
+msgstr "'queue' - Aktiviert die Weitergabe von Nachrichten in Warteschlangen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:952
 msgid "'ascii' - Encode messages in a plain text format"
-msgstr ""
+msgstr "'ascii' - Nachrichten in einem einfachen Textformat kodieren"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:953
 msgid "'disp' - Encode messages in a format suitable for display (???)"
 msgstr ""
+"'disp' - Nachrichten in einem für die Anzeige geeigneten Format kodieren "
+"(???)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:954
@@ -5741,6 +5817,8 @@ msgid ""
 "'xdr' - Encode messages in External Data Representation. (see rpc/xdr.h for "
 "details)."
 msgstr ""
+"'xdr' - Kodierung von Nachrichten in External Data Representation. (siehe "
+"rpc/xdr.h für Details)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:955
@@ -5748,17 +5826,19 @@ msgid ""
 "'diag' - Enables diagnostics stored in the buffer (timings and byte counts "
 "?)"
 msgstr ""
+"'diag' - Aktiviert die im Puffer gespeicherten Diagnosen (Timings und "
+"Bytezahlen ?)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:956
 #, no-wrap
 msgid "Process line"
-msgstr ""
+msgstr "Prozesslinie"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:959
 msgid "The original NIST format of the process line is:"
-msgstr ""
+msgstr "Das ursprüngliche NIST-Format der Prozesslinie ist:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:961
@@ -5767,21 +5847,25 @@ msgid ""
 "*P name buffer type host ops server timeout master c_num [type specific "
 "configs]*\n"
 msgstr ""
+"*P name buffer type host ops server timeout master c_num [typspecifische "
+"configs]*\n"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:963
 msgid "'P' - identifies this line as a Process configuration."
-msgstr ""
+msgstr "'P' - kennzeichnet diese Zeile als eine Prozesskonfiguration."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:964
 msgid "'name' - is the identifier of the process."
-msgstr ""
+msgstr "'name' - ist der Bezeichner des Prozesses."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:965
 msgid "'buffer' - is one of the buffers defined elsewhere in the config file."
 msgstr ""
+"'buffer' - ist einer der an anderer Stelle in der Konfigurationsdatei "
+"definierten Puffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:966
@@ -5789,11 +5873,13 @@ msgid ""
 "'type' - defines whether this process is local or remote relative to the "
 "buffer."
 msgstr ""
+"'type' - legt fest, ob dieser Prozess relativ zum Puffer lokal oder entfernt "
+"ist."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:967
 msgid "'host' - specifies where on the network this process is running."
-msgstr ""
+msgstr "'host' - gibt an, wo im Netzwerk dieser Prozess ausgeführt wird."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:968
@@ -5801,16 +5887,21 @@ msgid ""
 "'ops' - gives the process read only, write only, or read/write access to the "
 "buffer."
 msgstr ""
+"'ops' - gibt dem Prozess nur Lese-, nur Schreib- oder Lese-/Schreibzugriff "
+"auf den Puffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:969
 msgid "'server' - specifies if this process will running a server for this buffer."
 msgstr ""
+"'server' - gibt an, ob dieser Prozess einen Server für diesen Puffer "
+"betreiben wird."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:970
 msgid "'timeout' - sets the timeout characteristics for accesses to the buffer."
 msgstr ""
+"'timeout' - legt die Timeout-Eigenschaften für Zugriffe auf den Puffer fest."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:971
@@ -5818,17 +5909,19 @@ msgid ""
 "'master' - indicates if this process is responsible for creating and "
 "destroying the buffer."
 msgstr ""
+"'master' - gibt an, ob dieser Prozess für die Erstellung und Löschung des "
+"Puffers verantwortlich ist."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:972
 msgid "'c_num' - an integer between zero and (max_procs -1)"
-msgstr ""
+msgstr "'c_num' - eine Ganzzahl zwischen Null und (max_procs -1)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:973
 #, no-wrap
 msgid "Configuration Comments"
-msgstr ""
+msgstr "Kommentare zur Konfiguration"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:982
@@ -5840,6 +5933,13 @@ msgid ""
 "offers limited performance advantages over SHMEM. This leaves SHMEM as the "
 "only buffer type to use with LinuxCNC."
 msgstr ""
+"Einige der Konfigurationskombinationen sind ungültig, während andere "
+"bestimmte Beschränkungen mit sich bringen. Auf einem Linux-System ist "
+"GLOBMEM überflüssig, während PHANTOM nur in der Testphase einer Anwendung "
+"wirklich nützlich ist, gleiches gilt für FILEMEM. LOCMEM ist für eine "
+"Multiprozess-Anwendung kaum von Nutzen und bietet nur begrenzte "
+"Leistungsvorteile gegenüber SHMEM. Damit bleibt SHMEM der einzige Puffertyp, "
+"der mit LinuxCNC verwendet werden kann."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:988
@@ -5849,6 +5949,11 @@ msgid ""
 "likelihood of seeing a system of this type outside of a museum or research "
 "establishment is remote and is only relevant to GLOBMEM buffers."
 msgstr ""
+"Die Option neut ist nur in einem Multiprozessorsystem von Nutzen, in dem "
+"sich verschiedene (und inkompatible) Architekturen einen Speicherblock "
+"teilen. Die Wahrscheinlichkeit, ein solches System außerhalb eines Museums "
+"oder einer Forschungseinrichtung zu sehen, ist gering und nur für GLOBMEM-"
+"Puffer relevant."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:991
@@ -5856,6 +5961,8 @@ msgid ""
 "The RPC number is documented as being obsolete and is retained only for "
 "compatibility reasons."
 msgstr ""
+"Die RPC-Nummer ist als veraltet dokumentiert und wird nur aus "
+"Kompatibilitätsgründen beibehalten."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:996
@@ -5865,6 +5972,10 @@ msgid ""
 "field at first appears to be redundant, and it could be derived from the "
 "buffer name."
 msgstr ""
+"Mit einem eindeutigen Puffernamen scheint eine numerische Identität sinnlos "
+"zu sein. Ich muss den Code überprüfen, um die Logik zu erkennen. Auch das "
+"Schlüsselfeld scheint zunächst redundant zu sein und könnte vom Puffernamen "
+"abgeleitet werden."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1001
@@ -5874,6 +5985,11 @@ msgid ""
 "source code. Allowing unspecified multiple processes to connect to a buffer "
 "is no more difficult to implement."
 msgstr ""
+"Der Zweck der Begrenzung der Anzahl von Prozessen, die sich mit einem Puffer "
+"verbinden können, ist aus der vorhandenen Dokumentation und dem "
+"ursprünglichen Quellcode nicht ersichtlich. Es ist nicht schwieriger zu "
+"implementieren, wenn mehrere nicht spezifizierte Prozesse eine Verbindung zu "
+"einem Puffer herstellen können."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1006
@@ -5882,6 +5998,10 @@ msgid ""
 "split\". Most of the NML messages are relatively short and can be copied to "
 "or from the buffer with minimal delays, so split reads are not essential."
 msgstr ""
+"Die Mutex-Typen beschränken sich auf einen von zwei, den Standard \"os_sem\" "
+"oder \"mao split\". Die meisten NML-Nachrichten sind relativ kurz und können "
+"mit minimalen Verzögerungen in oder aus dem Puffer kopiert werden, so dass "
+"Split-Reads nicht unbedingt erforderlich sind."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1011
@@ -5891,6 +6011,11 @@ msgid ""
 "diagnostics or for passing data to an embedded system that does not "
 "implement NML."
 msgstr ""
+"Die Datenkodierung ist nur relevant, wenn sie an einen entfernten Prozess "
+"übertragen wird - die Verwendung von TCP oder UDP impliziert XDR-Kodierung. "
+"Während die ASCII-Kodierung bei Diagnosen oder bei der Übermittlung von "
+"Daten an ein eingebettetes System, das NML nicht implementiert, von Nutzen "
+"sein kann."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1014
@@ -5898,6 +6023,9 @@ msgid ""
 "UDP protocols have fewer checks on data and allows a percentage of packets "
 "to be dropped. TCP is more reliable, but is marginally slower."
 msgstr ""
+"Bei UDP-Protokollen werden weniger Daten überprüft und ein bestimmter "
+"Prozentsatz der Pakete kann verworfen werden. TCP ist zuverlässiger, aber "
+"geringfügig langsamer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1020
@@ -5907,6 +6035,11 @@ msgid ""
 "the Internet would be for remote diagnostics - This can be achieved far more "
 "securely using other means, perhaps by a web interface."
 msgstr ""
+"Wenn LinuxCNC an ein Netzwerk angeschlossen werden soll, würde man hoffen, "
+"dass es lokal und hinter einer Firewall ist. Über den einzigen Grund, den "
+"Zugriff auf LinuxCNC über das Internet zu ermöglichen, wäre für die "
+"Ferndiagnose - Dies kann viel sicherer mit anderen Mitteln erreicht werden, "
+"vielleicht durch eine Web-Schnittstelle."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1025
@@ -5916,6 +6049,10 @@ msgid ""
 "mentioned. However, buried in the source code of rcslib, it is apparent that "
 "the following applies:"
 msgstr ""
+"Das genaue Verhalten, wenn die Zeitüberschreitung auf Null oder einen "
+"negativen Wert gesetzt wird, geht aus den NIST-Dokumenten nicht hervor. Es "
+"werden nur INF und positive Werte erwähnt. Im Quellcode von rcslib ist "
+"jedoch ersichtlich, dass Folgendes gilt:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1028
@@ -5923,6 +6060,8 @@ msgid ""
 "timeout > 0 Blocking access until the timeout interval is reached or access "
 "to the buffer is available."
 msgstr ""
+"timeout > 0 Sperrung des Zugriffs, bis das Timeout-Intervall erreicht ist "
+"oder der Zugriff auf den Puffer möglich ist."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1031
@@ -5930,30 +6069,37 @@ msgid ""
 "timeout = 0 Access to the buffer is only possible if no other process is "
 "reading or writing at the time."
 msgstr ""
+"timeout = 0 Der Zugriff auf den Puffer ist nur möglich, wenn kein anderer "
+"Prozess gerade liest oder schreibt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1033
 msgid "timeout < 0 or INF Access is blocked until the buffer is available."
 msgstr ""
+"timeout < 0 oder INF Der Zugriff wird blockiert, bis der Puffer verfügbar "
+"ist."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:1034
 #, no-wrap
 msgid "NML base class"
-msgstr ""
+msgstr "NML-Basisklasse"
 
 #.  FIXME
 #. type: Plain text
 #: src/code/code-notes.adoc:1040
+#, fuzzy
 msgid ""
 "Expand on the lists and the relationship between NML, NMLmsg, and the lower "
 "level cms classes."
 msgstr ""
+"Mehr zu Listen und die Beziehung zwischen NML, NMLmsg und den "
+"untergeordneten cms-Klassen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1042
 msgid "Not to be confused with NMLmsg, RCS_STAT_MSG, or RCS_CMD_MSG."
-msgstr ""
+msgstr "Nicht zu verwechseln mit NMLmsg, RCS_STAT_MSG, oder RCS_CMD_MSG."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1046
@@ -5962,21 +6108,24 @@ msgid ""
 "and is the mechanism for routing messages to the correct buffer(s). To do "
 "this, NML creates several lists for:"
 msgstr ""
+"NML ist verantwortlich für das Parsen der Konfigurationsdatei, die "
+"Konfiguration der cms-Puffer und die Weiterleitung von Nachrichten an die "
+"richtigen Puffer. Zu diesem Zweck erstellt NML mehrere Listen für:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1048
 msgid "cms buffers created or connected to."
-msgstr ""
+msgstr "cms-Puffer, die erstellt oder die verbunden wurden."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1049
 msgid "processes and the buffers they connect to"
-msgstr ""
+msgstr "Prozesse und die Puffer, mit denen sie verbunden sind"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1050
 msgid "a long list of format functions for each message type"
-msgstr ""
+msgstr "eine lange Liste von Formatfunktionen für jeden Nachrichtentyp"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1062
@@ -5993,18 +6142,31 @@ msgid ""
 "good reasons for messing with the code. The question is, which set of "
 "reasons are overriding?"
 msgstr ""
+"Dieser letzte Punkt ist wahrscheinlich der Kern eines Großteils der "
+"schlechten Bewertung von libnml/rcslib und NML im Allgemeinen. Jede "
+"Nachricht, die über NML weitergegeben wird, erfordert neben den eigentlichen "
+"Daten auch eine gewisse Menge an Informationen, die angehängt werden müssen. "
+"Zu diesem Zweck werden nacheinander mehrere Formatierungsfunktionen "
+"aufgerufen, um Fragmente der Gesamtnachricht zusammenzusetzen. Die "
+"Formatierungsfunktionen umfassen NML_TYPE, MSG_TYPE sowie die in "
+"abgeleiteten NMLmsg-Klassen deklarierten Daten. Änderungen an der "
+"Reihenfolge, in der die Formatierungsfunktionen aufgerufen werden, und auch "
+"an den übergebenen Variablen führen zu einem Bruch der Kompatibilität mit "
+"rcslib, wenn daran herumgepfuscht wird. Es gibt Gründe für ein Beibehalten "
+"der Kompatiblität mit rcslib, aber auch für das Herumdoktoren an dem Code "
+"für eigene Anpassungen Die Frage ist, welche dieser Gründe überwiegen?"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1063
 #, no-wrap
 msgid "NML internals"
-msgstr ""
+msgstr "NML-Interna"
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1065
 #, no-wrap
 msgid "NML constructor"
-msgstr ""
+msgstr "NML-Konstruktor"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1072
@@ -6015,6 +6177,11 @@ msgid ""
 "maintain a list of the cms objects and the processes associated with each "
 "buffer."
 msgstr ""
+"NML::NML() parst die Konfigurationsdatei und speichert sie in einer "
+"verknüpften Liste, die in einzelnen Zeilen an cms-Konstruktoren übergeben "
+"wird. Es ist die Aufgabe des NML-Konstruktors, den entsprechenden cms-"
+"Konstruktor für jeden Puffer aufzurufen und eine Liste der cms-Objekte und "
+"der mit jedem Puffer verbundenen Prozesse zu führen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1075
@@ -6022,9 +6189,13 @@ msgid ""
 "It is from the pointers stored in the lists that NML can interact with cms "
 "and why Doxygen fails to show the real relationships involved."
 msgstr ""
+"Die in den Listen gespeicherten Zeiger sind die Grundlage auf der NML mit "
+"cms interagiert und warum Doxygen die tatsächlichen Beziehungen nicht "
+"aufzeigt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1083
+#, fuzzy
 msgid ""
 "The config is stored in memory before passing a pointer to a specific line "
 "to the cms constructor. The cms constructor then parses the line again to "
@@ -6033,12 +6204,19 @@ msgid ""
 "constructor - This would eliminate string handling and reduce duplicate code "
 "in cms..."
 msgstr ""
+"Die Konfiguration wird im Speicher abgelegt, bevor ein Zeiger auf eine "
+"bestimmte Zeile an den cms-Konstruktor übergeben wird. Der cms-Konstruktor "
+"analysiert dann die Zeile erneut, um einige Variablen zu extrahieren... Es "
+"wäre sinnvoller, das gesamte Parsing vorzunehmen und die Variablen in einer "
+"Struktur zu speichern, die an den CMS-Konstruktor weitergegeben wird - dies "
+"würde die Handhabung von Zeichenketten eliminieren und duplizierten Code im "
+"CMS reduzieren."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1084
 #, no-wrap
 msgid "NML read/write"
-msgstr ""
+msgstr "NML lesen/schreiben"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1089
@@ -6047,6 +6225,9 @@ msgid ""
 "processing the message - The only real variation is in the direction of data "
 "flow."
 msgstr ""
+"Die Aufrufe von NML::read und NML::write führen beide ähnliche Aufgaben aus, "
+"nämlich die Verarbeitung der Nachricht - der einzige wirkliche Unterschied "
+"liegt in der Richtung des Datenflusses."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1098
@@ -6059,12 +6240,20 @@ msgid ""
 "to be confused with the cms header) in the right order - The last function "
 "called is emcFormat() in emc.cc."
 msgstr ""
+"Ein Aufruf der Lesefunktion holt zunächst Daten aus dem Puffer und ruft dann "
+"format_output() auf, während eine Schreibfunktion format_input() aufrufen "
+"würde, bevor sie die Daten an den Puffer übergibt. In format_xxx() findet "
+"die Arbeit des Aufbaus oder Abbaus der Nachricht statt. Eine Liste "
+"verschiedener Funktionen wird nacheinander aufgerufen, um verschiedene Teile "
+"des NML-Headers (nicht zu verwechseln mit dem cms-Header) in die richtige "
+"Reihenfolge zu bringen - die letzte aufgerufene Funktion ist emcFormat() in "
+"emc.cc."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1099
 #, no-wrap
 msgid "NMLmsg and NML relationships"
-msgstr ""
+msgstr "NMLmsg und NML-Beziehungen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1109
@@ -6077,12 +6266,20 @@ msgid ""
 "virtue of the linked lists NML creates, it is able to select cms pointer "
 "that is passed to the formatter and therefor which buffer is to be used."
 msgstr ""
+"NMLmsg ist die Basisklasse, von der alle Nachrichtenklassen abgeleitet "
+"sind.  Für jede Nachrichtenklasse muss eine eindeutige ID definiert (und an "
+"den Konstruktor übergeben) werden sowie eine update(*cms)-Funktion. Die "
+"update()-Funktion wird von den NML-Lese-/Schreibfunktionen aufgerufen, wenn "
+"der NML-Formatierer aufgerufen wird - der Zeiger auf den Formatierer wird "
+"irgendwann im NML-Konstruktor deklariert worden sein. Durch die von NML "
+"erstellten verknüpften Listen ist es möglich, den cms-Zeiger auszuwählen, "
+"der an den Formatierer übergeben wird, und damit den zu verwendenden Puffer."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:1110
 #, no-wrap
 msgid "Adding custom NML commands"
-msgstr ""
+msgstr "Hinzufügen von benutzerdefinierten NML-Befehlen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1119
@@ -6094,6 +6291,14 @@ msgid ""
 "steps to add a new one. (The Message I added in the example is called "
 "EMC_IO_GENERIC (inherits EMC_IO_CMD_MSG (inherits RCS_CMD_MSG)))"
 msgstr ""
+"LinuxCNC ist ziemlich genial, aber einige Teile brauchen ein wenig manuelle "
+"Anpassung. Wie Sie wissen, erfolgt die Kommunikation über NML-Kanäle, die "
+"Daten werden durch einen Kanal gesendet, der in einer der Klassen in emc.hh "
+"definiert ist (und in emc.cc implementiert). Wenn jemand einen "
+"Nachrichtentyp benötigt, der nicht existiert, sollte er diese Schritte "
+"befolgen, um einen neuen hinzuzufügen. (Die Nachricht, die ich im Beispiel "
+"hinzugefügt habe, heißt EMC_IO_GENERIC (erbt von EMC_IO_CMD_MSG (erbt von "
+"RCS_CMD_MSG))"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1121
@@ -6101,21 +6306,28 @@ msgid ""
 "add the definition of the EMC_IO_GENERIC class to "
 "emc2/src/emc/nml_intf/emc.hh"
 msgstr ""
+"Hinzufügen der Definition der Klasse EMC_IO_GENERIC zu emc2/src/emc/nml_intf/"
+"emc.hh"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1122
 msgid "add the type define: #define EMC_IO_GENERIC_TYPE ((NMLTYPE) 1605) +"
 msgstr ""
+"Hinzufügen der Typdefinition: #define EMC_IO_GENERIC_TYPE ((NMLTYPE) 1605) +"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1123
 msgid "(I chose 1605, because it was available) to emc2/src/emc/nml_intf/emc.hh"
 msgstr ""
+"(ich habe 1605 gewählt, weil es verfügbar war) nach emc2/src/emc/nml_intf/emc"
+".hh"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1124
 msgid "add case EMC_IO_GENERIC_TYPE to emcFormat in emc2/src/emc/nml_intf/emc.cc"
 msgstr ""
+"Fall EMC_IO_GENERIC_TYPE zu emcFormat in emc2/src/emc/nml_intf/emc.cc "
+"hinzufügen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1125
@@ -6123,11 +6335,14 @@ msgid ""
 "add case EMC_IO_GENERIC_TYPE to emc_symbol_lookup in "
 "emc2/src/emc/nml_intf/emc.cc"
 msgstr ""
+"Fall EMC_IO_GENERIC_TYPE zu emc_symbol_lookup in emc2/src/emc/nml_intf/"
+"emc.cc hinzufügen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1126
 msgid "add EMC_IO_GENERIC::update function to emc2/src/emc/nml_intf/emc.cc"
 msgstr ""
+"EMC_IO_GENERIC::update-Funktion in emc2/src/emc/nml_intf/emc.cc hinzufügen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1130
@@ -6136,12 +6351,15 @@ msgid ""
 "such messages from somewhere, and receive them in another place, and do some "
 "stuff with it."
 msgstr ""
+"Neu kompilieren, und dieser neue Nachrichten-Typ sollte da sein. Der nächste "
+"Teil besteht darin, solche Nachrichten von irgendwoher zu senden und sie an "
+"einem anderen Ort zu empfangen und etwas damit anzufangen."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:1131
 #, no-wrap
 msgid "The Tool Table and Toolchanger"
-msgstr ""
+msgstr "Tool Table and Toolchangeer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1136
@@ -6150,12 +6368,15 @@ msgid ""
 "toolchanger abstraction.  LinuxCNC manages tool information in a tool table "
 "file."
 msgstr ""
+"LinuxCNC Schnittstellen mit Werkzeugwechsler-Hardware, und hat eine interne "
+"Werkzeugwechsler Abstraktion.  LinuxCNC verwaltet Werkzeuginformationen in "
+"einer Werkzeugtabelle."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1137
 #, no-wrap
 msgid "Toolchanger abstraction in LinuxCNC"
-msgstr ""
+msgstr "Werkzeugwechsler Abstraktion in LinuxCNC"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1143
@@ -6164,12 +6385,16 @@ msgid ""
 "_random_.  The ini setting <<sub:ini:sec:emcio,[EMCIO]RANDOM_TOOLCHANGER>> "
 "controls which of these kinds of hardware LinuxCNC thinks it's connected to."
 msgstr ""
+"LinuxCNC unterstützt zwei Arten von Werkzeugwechsler Hardware, genannt "
+"_nonrandom_ und _random_.  Die INI-Einstellung <<sub:ini:sec:emcio,[EMCIO]"
+"RANDOM_TOOLCHANGER>> steuert, mit welche dieser Arten von Hardware LinuxCNC "
+"denkt verbunden zu sein."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1144
 #, no-wrap
 msgid "Nonrandom Toolchangers"
-msgstr ""
+msgstr "Nicht-zufällige Werkzeugwechsler"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1148
@@ -6177,6 +6402,8 @@ msgid ""
 "Nonrandom toolchanger hardware puts each tool back in the pocket it was "
 "originally loaded from."
 msgstr ""
+"Die Hardware des nicht-zufälligen Werkzeugwechslers legt jedes Werkzeug in "
+"exakt die Tasche zurück, aus der es ursprünglich entnommen wurde."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1151
@@ -6184,6 +6411,8 @@ msgid ""
 "Examples of nonrandom toolchanger hardware are the \"manual\" toolchanger, "
 "lathe tool turrents, and rack toolchangers."
 msgstr ""
+"Beispiele für nicht-zufällige Werkzeugwechsler sind der \"manuelle\" "
+"Werkzeugwechsler, Drehautomaten und Regalwechsler."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1157
@@ -6194,6 +6423,13 @@ msgid ""
 "the tool table's source pocket to pocket 0 (which represents the spindle), "
 "replacing whatever tool information was previously there."
 msgstr ""
+"Wenn für einen nicht-zufälligen Werkzeugwechsler konfiguriert, ändert "
+"LinuxCNC die Platznummer in der Werkzeugtabellen-Datei nicht wenn Werkzeuge "
+"geladen bzw. entladen werden.  LinuxCNC-intern werden bei einem "
+"Werkzeugwechsel die Werkzeug-Informationen von der Werkzeugtabelle *kopiert* "
+"von der jeweiligen Taschennummer der Quelle (der Ablage) zur Tasche mit der "
+"Nummer 0 (welche die Spindel darstellt). Dies ersetzt die vorherigen dort "
+"abgelegten Werkzeuginformationen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1162
@@ -6202,12 +6438,16 @@ msgid ""
 "meaning: \"no tool\".  T0 may not appear in the tool table file, and "
 "changing to T0 will result in LinuxCNC thinking it's got an empty spindle."
 msgstr ""
+"In einem für nicht-zufällige Werkzeugwechsler konfigurierten LinuxCNC hat "
+"Werkzeug 0 (T0) eine besondere Bedeutung: \"kein Werkzeug\".  T0 kann nicht "
+"in der Werkzeugtabelle Datei erscheinen, und der Wechsel zu T0 wird in "
+"LinuxCNC verstehen, dass die Spindel kein Werkzeug führt."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1163
 #, no-wrap
 msgid "Random Toolchangers"
-msgstr ""
+msgstr "Zufällige Werkzeugwechsler"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1168
@@ -6216,11 +6456,17 @@ msgid ""
 "requested tool on tool change.  Thus the pocket that a tool resides in "
 "changes as it is swapped in and out of the spindle."
 msgstr ""
+"Die Hardware des Zufallswerkzeugwechslers tauscht das Werkzeug in der "
+"Spindel (falls vorhanden) mit dem angeforderten Werkzeug beim "
+"Werkzeugwechsel aus.  Somit ändert sich der Platz, in dem sich ein Werkzeug "
+"befindet, wenn es in die Spindel ein- und ausgewechselt wird."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1170
 msgid "An example of random toolchanger hardware is a carousel toolchanger."
 msgstr ""
+"Ein Beispiel für einen zufälligen Werkzeugwechsler ist ein Karussell-"
+"Werkzeugwechsler."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1179
@@ -6234,6 +6480,16 @@ msgid ""
 "the tool information for the old tool (the tool that was in the spindle "
 "before the tool change), if any."
 msgstr ""
+"Wenn für ein zufälligen Werkzeugwechsler konfiguriert, tauscht LinuxCNC die "
+"Platznummer des alten und des neuen Werkzeugs in der Werkzeugtabellen-Datei, "
+"sobald Werkzeuge geladen werden.   LinuxCNC-intern, werden bei einem "
+"Werkzeugwechsel die Werkzeug-Informationen zwischen der Werkzeugtabellen "
+"Tasche mit dem Werkzeug und Tasche 0 (welche die Spindel darstellt) "
+"ausgetauscht.  Nach einem Werkzeugwechsel hat so Tasche 0 in der "
+"Werkzeugtabelle die Informationen zu einem neue Werkzeug und die Tasche, die "
+"das neue Werkzeug zuvor beherbergte, erhielt die Informationen für das alte "
+"Werkzeug (das Werkzeug, das in der Spindel vor dem Werkzeugwechsel war), "
+"wenn die Spindel überhaupt bestückt war."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1185
@@ -6243,25 +6499,34 @@ msgid ""
 "table.  It is customary to use T0 to represent \"no tool\" (ie, a tool with "
 "zero TLO), so that the spindle can be conveniently emptied when needed."
 msgstr ""
+"Wenn LinuxCNC für zufällige Werkzeugwechsler konfiguriert ist, hat Werkzeug "
+"0 (T0) *keine* besondere Bedeutung.  Es wird genau wie jedes andere Werkzeug "
+"in der Werkzeugtabelle behandelt.  Es ist üblich, T0 zu verwenden, um \"kein "
+"Werkzeug\" (dh, ein Werkzeug mit Null TLO), so dass die Spindel bequem "
+"geleert werden kann."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1186
 #, no-wrap
 msgid "The Tool Table"
-msgstr ""
+msgstr "Die Werkzeugtabelle"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1190
+#, fuzzy
 msgid ""
 "LinuxCNC keeps track of tools in a file called the <<sec:tool-table,tool "
 "table>>.  The tool table records the following information for each tool:"
 msgstr ""
+"LinuxCNC verfolgt die Nutzung der Werkzeuge in einer Datei namens <<sec:tool-"
+"table,tool table>>.  Die Werkzeug-Tabelle zeichnet die folgenden "
+"Informationen für jedes Werkzeug:"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1191
 #, no-wrap
 msgid "tool number"
-msgstr ""
+msgstr "Werkzeugnummer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1195
@@ -6270,6 +6535,9 @@ msgid ""
 "differently by LinuxCNC when configured for random and nonrandom "
 "toolchangers:"
 msgstr ""
+"Eine ganze Zahl, die dieses Werkzeug eindeutig identifiziert.  "
+"Werkzeugnummern werden von LinuxCNC unterschiedlich behandelt, wenn sie für "
+"zufällige und nicht zufällige Werkzeugwechsler konfiguriert sind:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1199
@@ -6278,6 +6546,9 @@ msgid ""
 "positive.  T0 gets special handling and is not allowed to appear in the tool "
 "table."
 msgstr ""
+"Wenn LinuxCNC für einen nicht-zufälligen Werkzeugwechsler konfiguriert ist, "
+"muss diese Zahl positiv sein.  T0 bekommt eine Sonderbehandlung und darf "
+"nicht in der Werkzeugtabelle erscheinen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1202
@@ -6286,12 +6557,16 @@ msgid ""
 "non-negative.  T0 is allowed in the tool table, and is usually used to "
 "represent \"no tool\", ie the empty pocket."
 msgstr ""
+"Wenn LinuxCNC für einen zufälligen Werkzeugwechsler konfiguriert ist, muss "
+"diese Zahl nicht-negativ sein.  T0 ist in der Werkzeugtabelle erlaubt, und "
+"wird in der Regel verwendet, um \"kein Werkzeug\", d.h. die leere Tasche "
+"darstellen."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1203
 #, no-wrap
 msgid "pocket number"
-msgstr ""
+msgstr "Taschennummer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1208
@@ -6300,9 +6575,14 @@ msgid ""
 "where the tool resides.  Pocket numbers are handled differently by LinuxCNC "
 "when configured for random and nonrandom toolchangers:"
 msgstr ""
+"Eine ganze Zahl zur Identifikation der Tasche oder des Steckplatz in der "
+"Werkzeugwechsler-Hardware, in der sich das Werkzeug befindet.  Pocket-"
+"Nummern werden unterschiedlich von LinuxCNC behandelt, abhängig davon ob für "
+"zufällige und nicht-zufällige Werkzeugwechsler konfiguriert:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1215
+#, fuzzy
 msgid ""
 "When LinuxCNC is configured for a nonrandom toolchanger, the pocket number "
 "in the tool file can be any positive integer (pocket 0 is not allowed).  "
@@ -6311,6 +6591,12 @@ msgid ""
 "file and the internal pocket numbers used by "
 "LinuxCNC-with-nonrandom-toolchanger."
 msgstr ""
+"Wenn LinuxCNC für einen nicht-zufälligen Werkzeugwechsler konfiguriert ist, "
+"kann die Platznummer in der Werkzeugdatei jede positive ganze Zahl (Tasche 0 "
+"ist nicht erlaubt) sein.  LinuxCNC verdichtet die Platznummern "
+"stillschweigend, wenn es die Werkzeugdatei lädt, so kann es einen "
+"Unterschied zwischen den Platznummern in der Werkzeugdatei und den internen "
+"Platznummern von LinuxCNC geben."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1218
@@ -6319,23 +6605,26 @@ msgid ""
 "the tool file must be between 0 and 1000, inclusive.  Pockets 1-1000 are in "
 "the toolchanger, pocket 0 is the spindle."
 msgstr ""
+"Wenn LinuxCNC für einen zufälligen Werkzeugwechsler konfiguriert ist, müssen "
+"die Platznummern in der Werkzeugdatei zwischen 0 und 1000, einschließlich "
+"sein.  Pockets 1-1000 sind im Werkzeugwechsler, Tasche 0 ist die Spindel."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1219 src/gui/gladevcp.adoc:1568
 #, no-wrap
 msgid "diameter"
-msgstr ""
+msgstr "Durchmesser"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1221
 msgid "Diameter of the tool, in machine units."
-msgstr ""
+msgstr "Durchmesser des Werkzeugs in Maschineneinheiten."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1222
 #, no-wrap
 msgid "tool length offset"
-msgstr ""
+msgstr "Werkzeuglängenkorrektur"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1225
@@ -6343,23 +6632,27 @@ msgid ""
 "Tool length offset (also called TLO), in up to 9 axes, in machine units.  "
 "Axes that don't have a specified TLO get 0."
 msgstr ""
+"Werkzeuglängenkorrektur (auch TLO genannt für engl. tool length offset) für "
+"bis zu 9 Achsen, in Maschineneinheiten.  Achsen, die kein TLO haben, "
+"erhalten 0."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1226
 #, no-wrap
 msgid "G-codes affecting tools"
-msgstr ""
+msgstr "G-Codes mit Auswirkungen auf Werkzeuge"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1229
 msgid "The G-codes that use or affect tool information are:"
 msgstr ""
+"Die G-Codes, die Werkzeuginformationen verwenden oder beeinflussen, sind:"
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1230
 #, no-wrap
 msgid "Txxx"
-msgstr ""
+msgstr "Txxx"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1234
@@ -6367,11 +6660,13 @@ msgid ""
 "Tells the toolchanger hardware to prepare to switch to a specified tool "
 "+xxx+."
 msgstr ""
+"Weist die Hardware des Werkzeugwechslers an, sich auf den Wechsel zu einem "
+"bestimmten Werkzeug +xxx+ vorzubereiten."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1236
 msgid "Handled by +Interp::convert_tool_select()+."
-msgstr ""
+msgstr "Behandelt von +Interp::convert_tool_select()+."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1240
@@ -6380,14 +6675,19 @@ msgid ""
 "the Canon function +SELECT_TOOL()+ with the tool number of the requested "
 "tool."
 msgstr ""
+"Die Maschine wird aufgefordert, den Wechsel zum gewählten Werkzeug "
+"vorzubereiten, indem sie die Canon-Funktion +SELECT_TOOL()+ mit der "
+"Werkzeugnummer des gewünschten Werkzeugs aufruft."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1241
+#, fuzzy
 msgid "(saicanon) No-op."
-msgstr ""
+msgstr "(saicanon) ohne Funktion (no-op)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1251
+#, fuzzy
 msgid ""
 "(emccanon) Builds an +EMC_TOOL_PREPARE+ message with the requested pocket "
 "number and sends it to Task, which sends it on to IO.  IO gets the message "
@@ -6399,13 +6699,26 @@ msgid ""
 "complete.  When that pin goes True, IO sets +emcioStatus.tool.pocketPrepped+ "
 "to the requested tool's pocket number."
 msgstr ""
+"(emccanon) Erstellt eine +EMC_TOOL_PREPARE+ Nachricht mit der angeforderten "
+"Taschennummer und sendet sie an Task, die sie an IO (E/A für Ein- und "
+"Ausgabe) weiterleitet.  IO erhält die Nachricht und bittet HAL, die Tasche "
+"vorzubereiten, indem es +iocontrol.0.tool-prep-pocket+, +iocontrol.0.tool-"
+"prep-number+ und +iocontrol.0.tool-prepare+ setzt.  IO ruft dann wiederholt "
+"+read_tool_inputs()+ auf, um den HAL-Pin +iocontrol.0.tool-prepared+ "
+"abzufragen, der von der Hardware des Werkzeugwechslers über HAL an IO "
+"signalisiert, dass die angeforderte Werkzeugvorbereitung abgeschlossen ist.  "
+"Wenn dieser Pin auf True gesetzt wird, setzt IO +emcioStatus.tool."
+"pocketPrepped+ auf die angeforderte Werkzeugplatz-/taschennummer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1253
+#, fuzzy
 msgid ""
 "Back in interp, +settings->selected_pocket+ is assigned the tooldata index "
 "of the requested tool _xxx_."
 msgstr ""
+"Zurück in interp, wird +settings->selected_pocket+ dem tooldata-Index (engl. "
+"für Werkzeugdaten-Index) des angeforderten Werkzeugs _xxx_ zugewiesen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1258
@@ -6414,12 +6727,16 @@ msgid ""
 "sequential tooldata index for tool items loaded from a tool table "
 "([EMCIO]TOOL_TABLE) or via a tooldata database ([EMCIO]DB_PROGRAM)."
 msgstr ""
+"Die inzwischen nicht mehr verwendeten Namen *selected_pocket* und "
+"*current_pocket* verweisen auf einen sequentiellen Werkzeugdatenindex für "
+"Werkzeugelemente, die aus einer Werkzeugtabelle ([EMCIO]TOOL_TABLE) oder "
+"über eine Werkzeugdatenbank ([EMCIO]DB_PROGRAM) geladen werden."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1259
 #, no-wrap
 msgid "M6"
-msgstr ""
+msgstr "M6"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1263
@@ -6427,11 +6744,14 @@ msgid ""
 "Tells the toolchanger to switch to the currently selected tool (selected by "
 "the previous Txxx command)."
 msgstr ""
+"Weist den Werkzeugwechsler an, zum aktuell ausgewählten Werkzeug zu wechseln "
+"(ausgewählt durch den vorherigen Befehl Txxx)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1265 src/code/code-notes.adoc:1379
+#, fuzzy
 msgid "Handled by +Interp::convert_tool_change()+."
-msgstr ""
+msgstr "Wird von +Interp::convert_tool_change()+ behandelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1269
@@ -6440,6 +6760,9 @@ msgid ""
 "function +CHANGE_TOOL()+ with +settings->selected_pocket+ (a tooldata "
 "index)."
 msgstr ""
+"Die Maschine wird aufgefordert, zum ausgewählten Werkzeug zu wechseln, indem "
+"die Canon-Funktion +CHANGE_TOOL()+ mit +settings->selected_pocket+ (einem "
+"Werkzeugdatenindex) aufgerufen wird."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1273
@@ -6448,6 +6771,10 @@ msgid ""
 "information is copied from the selected pocket of of the tool table (ie, "
 "from sai's +_tools[_active_slot]+)  to the spindle (aka sai's +_tools[0]+)."
 msgstr ""
+"(saicanon) Setzt sai's +_active_slot+ auf die angegebene Platznummer.  Die "
+"Werkzeuginformationen werden von der ausgewählten Tasche der Werkzeugtabelle "
+"(d.h. von sai's +_tools[_active_slot]+) zur Spindel (aka sai's +_tools[0]+) "
+"kopiert."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1284

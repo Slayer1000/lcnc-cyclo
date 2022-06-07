@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-07 23:51+0000\n"
+"PO-Revision-Date: 2022-06-08 07:05+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -6863,6 +6863,7 @@ msgstr "Wird in +Interp::convert_tool_length_offset()+ behandelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1309
+#, fuzzy
 msgid ""
 "It starts by building an +EmcPose+ containing the 9-axis offsets to use.  "
 "For +G43.1+, these tool offsets come from axis words in the current block.  "
@@ -6870,19 +6871,27 @@ msgid ""
 "or from the tool specified by the H-word in the block.  For G49, the offsets "
 "are all 0."
 msgstr ""
+"Es beginnt mit der Erstellung einer +EmcPose+, die die zu verwendenden 9"
+"-Achsen-Versätze enthält.  Bei +G43.1+ stammen diese Werkzeugkorrekturen von "
+"den Achsenwörtern im aktuellen Satz.  Bei +G43+ stammen diese Versätze vom "
+"aktuellen Werkzeug (dem Werkzeug auf Platz 0) oder von dem durch das H-Wort "
+"im Satz angegebenen Werkzeug.  Für G49 sind die Versätze alle 0."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1310
 msgid "The offsets are passed to Canon's +USE_TOOL_LENGTH_OFFSET()+ function."
 msgstr ""
+"Die Offsets werden an Canons Funktion +USE_TOOL_LENGTH_OFFSET()+ übergeben."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1311
+#, fuzzy
 msgid "(saicanon) Records the TLO in +_tool_offset+."
-msgstr ""
+msgstr "(saicanon) Zeichnet das TLO in +_tool_offset+ auf."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1317
+#, fuzzy
 msgid ""
 "(emccanon) Builds an +EMC_TRAJ_SET_OFFSET+ message containing the offsets "
 "and sends it to Task.  Task copies the offsets to "
@@ -6890,6 +6899,12 @@ msgid ""
 "+EMCMOT_SET_OFFSET+ command.  Motion copies the offsets to "
 "+emcmotStatus->tool_offset+, where it gets used to offset future motions."
 msgstr ""
+"(emccanon) Erstellt eine Nachricht +EMC_TRAJ_SET_OFFSET+ mit den Angaben zum "
+"Versatz (engl. offset) und sendet sie an Task.  Task kopiert diese Offsets "
+"nach +emcStatus->task.toolOffset+ und sendet sie weiter über einen "
+"+EMCMOT_SET_OFFSET+-Befehl an Motion.  Motion kopiert die Offsets nach "
+"+emcmotStatus->tool_offset+, wo sie zum Offset für zukünftige Bewegungen "
+"verwendet werden."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1320
@@ -6898,22 +6913,26 @@ msgid ""
 "effective pocket is recorded in +settings->tool_offset_index+, though this "
 "value is never used."
 msgstr ""
+"Zurück in interp werden die Offsets in +settings->tool_offset+ "
+"aufgezeichnet.  Die effektive Tasche wird in +settings->tool_offset_index+ "
+"aufgezeichnet, obwohl dieser Wert nie verwendet wird."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1321
 #, no-wrap
 msgid "G10 L1/L10/L11"
-msgstr ""
+msgstr "G10 L1/L10/L11"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1324
 msgid "Modifies the tool table."
-msgstr ""
+msgstr "Ändert die Werkzeugtabelle."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1326
+#, fuzzy
 msgid "Handled by +Interp::convert_setup_tool()+."
-msgstr ""
+msgstr "Wird von +Interp::convert_setup_tool()+ behandelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1329
@@ -6921,6 +6940,8 @@ msgid ""
 "Picks the tool number out of the P-word in the block and finds the pocket "
 "for that tool:"
 msgstr ""
+"Wählt die Werkzeugnummer aus dem P-Wort im Block aus und findet die Tasche "
+"für dieses Werkzeug:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1332
@@ -6928,6 +6949,9 @@ msgid ""
 "With a nonrandom toolchanger config this is always the pocket number in the "
 "toolchanger (even when the tool is in the spindle)."
 msgstr ""
+"Bei einer nicht-zufälligen Werkzeugwechsler-Konfiguration ist dies immer die "
+"Platznummer im Werkzeugwechsler (auch wenn sich das Werkzeug in der Spindel "
+"befindet)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1336
@@ -6936,11 +6960,15 @@ msgid ""
 "pocket 0 (pocket 0 means \"the spindle\"), and if the tool is not loaded it "
 "uses the pocket number in the tool changer.  (This difference is important.)"
 msgstr ""
+"Bei einer zufälligen Werkzeugwechslerkonfiguration wird, wenn das Werkzeug "
+"gerade geladen ist, Platz 0 verwendet (Platz 0 bedeutet \"die Spindel\"), "
+"und wenn das Werkzeug nicht geladen ist, wird die Platznummer im "
+"Werkzeugwechsler verwendet.  (Dieser Unterschied ist wichtig.)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1337
 msgid "Figures out what the new offsets should be."
-msgstr ""
+msgstr "Ermittelt, wie die neuen Versätze aussehen sollen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1340
@@ -6949,13 +6977,20 @@ msgid ""
 "with the tool number and pocket number, are passed to the Canon call "
 "SET_TOOL_TABLE_ENTRY()."
 msgstr ""
+"Die neuen Werkzeuginformationen (Durchmesser (engl. diameter), Versatz ("
+"engl. offset), Winkel (engl. angle) und Ausrichtung (engl. orientation)) "
+"werden zusammen mit der Werkzeugnummer und der Platznummer an den Canon-"
+"Aufruf SET_TOOL_TABLE_ENTRY() übergeben."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1342
+#, fuzzy
 msgid ""
 "(saicanon)  Copy the new tool information to the specified pocket (in sai's "
 "internal tool table, +_tools+)."
 msgstr ""
+"(saicanon) Kopiert die neuen Werkzeuginformationen in die angegebene Tasche ("
+"in sai's interne Werkzeugtabelle, +_tools+)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1351
@@ -6969,6 +7004,15 @@ msgid ""
 "that's a buglet, should only be copied on nonrandom machines.)  Finally IO "
 "saves the new tool table."
 msgstr ""
+"(emccanon) Erstellt eine +EMC_TOOL_SET_OFFSET+ Nachricht mit den neuen "
+"Werkzeuginformationen und sendet sie an Task, die sie an IO weitergibt.  IO "
+"aktualisiert den angegebenen Platz in seiner internen Kopie der "
+"Werkzeugtabelle (+emcioStatus.tool.toolTable+), und wenn das angegebene "
+"Werkzeug gerade geladen ist (es wird mit +emcioStatus.tool.toolInSpindle+ "
+"verglichen), werden die neuen Werkzeuginformationen auch in den Platz 0 (die "
+"Spindel) kopiert.  (FIXME: das ist ein Buglet, sollte nur auf nicht-"
+"zufälligen Maschinen kopiert werden.) Schließlich speichert IO die neue "
+"Werkzeugtabelle."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1358

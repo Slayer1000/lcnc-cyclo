@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-07 21:35+0000\n"
+"PO-Revision-Date: 2022-06-07 23:51+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -6789,6 +6789,16 @@ msgid ""
 "has completed the tool change.  When this happens, it calls +load_tool()+ to "
 "update the machine state."
 msgstr ""
+"(emccanon) Sendet eine +EMC_TOOL_LOAD+ Nachricht an Task, die diese an IO "
+"sendet.  IO setzt +emcioStatus.tool.toolInSpindle+ auf die Werkzeugnummer "
+"des Werkzeugs in der Tasche, die durch +emcioStatus.tool.pocketPrepped+ "
+"identifiziert wurde (gesetzt durch +Txxx+ alias +SELECT_TOOL()+).  Dann "
+"fordert es die Hardware des Werkzeugwechslers auf, einen Werkzeugwechsel "
+"durchzuführen, indem es den HAL-Pin +iocontrol.0.tool-change+ auf True "
+"setzt.  Später erkennt IO's +read_tool_inputs()+, dass der HAL-Pin +iocontrol"
+".0.tool_changed+ auf True gesetzt wurde, was anzeigt, dass der "
+"Werkzeugwechsler den Werkzeugwechsel abgeschlossen hat.  Wenn dies der Fall "
+"ist, wird +load_tool()+ aufgerufen, um den Maschinenzustand zu aktualisieren."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1287
@@ -6796,6 +6806,9 @@ msgid ""
 "+load_tool()+ with a nonrandom toolchanger config copies the tool "
 "information from the selected pocket to the spindle (pocket 0)."
 msgstr ""
+"+load_tool()+ mit einer nicht-zufälligen Werkzeugwechsler-Konfiguration "
+"kopiert die Werkzeuginformationen von der ausgewählten Tasche auf die "
+"Spindel (Tasche 0)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1290
@@ -6804,6 +6817,9 @@ msgid ""
 "between pocket 0 (the spindle) and the selected pocket, then saves the tool "
 "table."
 msgstr ""
+"+load_tool()+ mit einer zufälligen Werkzeugwechsler-Konfiguration tauscht "
+"die Werkzeuginformationen zwischen Platz 0 (der Spindel) und dem "
+"ausgewählten Platz aus und speichert dann die Werkzeugtabelle."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1294
@@ -6813,26 +6829,37 @@ msgid ""
 "numbered parameters (<<sub:numbered-parameters,#5400-#5413>>) are updated "
 "with the new tool information from pocket 0 (spindle)."
 msgstr ""
+"Zurück in interp wird +settings->current_pocket+ der neue Werkzeugdatenindex "
+"von +settings->selected_pocket+ (gesetzt durch +Txxx+) zugewiesen.  Die "
+"entsprechenden nummerierten Parameter (<sub:numbered-"
+"parameters,#5400-#5413>>) werden mit den neuen Werkzeuginformationen aus "
+"Tasche 0 (Spindel) aktualisiert."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1295
 #, no-wrap
 msgid "G43/G43.1/G49"
-msgstr ""
+msgstr "G43/G43.1/G49"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1301
+#, fuzzy
 msgid ""
 "Apply tool length offset.  G43 uses the TLO of the currently loaded tool, or "
 "of a specified tool if the H-word is given in the block.  G43.1 gets TLO "
 "from axis-words in the block.  G49 cancels the TLO (it uses 0 for the offset "
 "for all axes)."
 msgstr ""
+"Werkzeuglängenkorrektur anwenden.  G43 verwendet die TLO (engl. Abkürzung "
+"der Werkzeuglängenkorrektur) des aktuell geladenen Werkzeugs oder eines "
+"angegebenen Werkzeugs, wenn das H-Wort im Satz angegeben ist.  G43.1 erhält "
+"die TLO von den Achsenwörtern im Satz.  G49 hebt die TLO auf (es verwendet 0 "
+"für den Offset für alle Achsen)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1303
 msgid "Handled by +Interp::convert_tool_length_offset()+."
-msgstr ""
+msgstr "Wird in +Interp::convert_tool_length_offset()+ behandelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1309

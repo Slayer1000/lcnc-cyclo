@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-08 07:05+0000\n"
+"PO-Revision-Date: 2022-06-08 19:42+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -7024,6 +7024,13 @@ msgid ""
 "random tool changer machines because there, tools don't have a home pocket "
 "and instead we just updated the tool in pocket 0 directly.)"
 msgstr ""
+"Zurück in interp, wenn das geänderte Werkzeug gerade in der Spindel geladen "
+"ist und wenn die Maschine ein nicht-zufälliger Werkzeugwechsler ist, dann "
+"wird die neue Werkzeuginformation vom Stammplatz des Werkzeugs in den Platz "
+"0 (die Spindel) in interp's Kopie der Werkzeugtabelle, +settings->tool_table+"
+" kopiert.  (Diese Kopie wird auf Maschinen mit Zufallswerkzeugwechsler nicht "
+"benötigt, da die Werkzeuge dort keinen Stammplatz haben und wir stattdessen "
+"das Werkzeug in Platz 0 direkt aktualisieren.)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1364
@@ -7034,6 +7041,12 @@ msgid ""
 "+settings->parameters+).  (FIXME: this is a buglet, the params should only "
 "be updated if it was the current tool that was modified)."
 msgstr ""
+"Die entsprechenden nummerierten Parameter (<sub:numbered-"
+"parameters,#5400-#5413>>) werden aus den Werkzeuginformationen in der "
+"Spindel aktualisiert (durch Kopieren der Informationen aus interp's "
+"+settings->tool_table+ nach +settings->parameters+) (FIXME: dies ist ein "
+"Buglet, die Parameter sollten nur aktualisiert werden, wenn das aktuelle "
+"Werkzeug geändert wurde)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1371
@@ -7045,12 +7058,20 @@ msgid ""
 "random toolchanger machines because there, tools don't have a home pocket "
 "and instead we just updated the tool in pocket 0 directly.)"
 msgstr ""
+"Wenn das geänderte Werkzeug gerade in der Spindel geladen ist und für einen "
+"nicht zufälligen Werkzeugwechsler konfiguriert wurde, dann wird die neue "
+"Werkzeuginformation auch in den Platz 0 der Werkzeugtabelle geschrieben "
+"durch einen zweiten Aufruf von SET_TOOL_TABLE_ENTRY().  (Diese zweite "
+"Aktualisierung der Werkzeugtabelle wird bei Maschinen mit "
+"Zufallswerkzeugwechsler nicht benötigt, da die Werkzeuge dort keinen "
+"Stammplatz haben und wir stattdessen nur das Werkzeug in Platz 0 direkt "
+"aktualisieren.)"
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1372
 #, no-wrap
 msgid "M61"
-msgstr ""
+msgstr "M61"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1377
@@ -7059,11 +7080,14 @@ msgid ""
 "of which tool is in the spindle, without actually moving the toolchanger or "
 "swapping any tools."
 msgstr ""
+"Setze aktuelle Werkzeugnummer.  Dies wechselt LinuxCNC's interne "
+"Darstellung, welches Werkzeug in der Spindel ist, ohne tatsächlich bewegen "
+"den Werkzeugwechsler oder Austausch von Werkzeugen."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1381
 msgid "Canon: +CHANGE_TOOL_NUMBER()+"
-msgstr ""
+msgstr "Canon: +CHANGE_TOOL_NUMBER()+"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1384
@@ -7071,48 +7095,57 @@ msgid ""
 "settings->current_pocket is assigned the tooldata index currently holding "
 "the tool specified by the Q-word argument."
 msgstr ""
+"settings->current_pocket wird dem Werkzeugdaten-Index zugewiesen, der das "
+"durch das Q-Wort-Argument angegebene Werkzeug enthält."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1385
 #, no-wrap
 msgid "G41/G41.1/G42/G42.1"
-msgstr ""
+msgstr "G41/G41.1/G42/G42.1"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1388
 msgid "Enable cutter radius compensation (usually called _cutter comp_)."
 msgstr ""
+"Aktiviert die Fräserradiuskompensation (engl. kurz _cutter comp_ genannt)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1390
 msgid "Handled by +Interp::convert_cutter_compensation_on()+."
-msgstr ""
+msgstr "Wird von +Interp::convert_cutter_compensation_on()+ behandelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1395
+#, fuzzy
 msgid ""
 "No Canon call, cutter comp happens in the interpreter.  Uses the tool table "
 "in the expected way: if a D-word tool number is supplied it looks up the "
 "pocket number of the specified tool number in the table, and if no D-word is "
 "supplied it uses pocket 0 (the spindle)."
 msgstr ""
+"Kein Canon-Aufruf, die Fräser Kompensation erfolgt im Interpreter.  "
+"Verwendet die Werkzeugtabelle in der erwarteten Weise: Wenn ein D-Wort als "
+"Werkzeugnummer angegeben wird, so wird die Platznummer der angegebenen "
+"Werkzeugnummer in der Tabelle nachgeschlagen, und wenn kein D-Wort angegeben "
+"wird, wird Platz 0 (die Spindel) verwendet."
 
 #. type: Table
 #: src/code/code-notes.adoc:1396 src/gcode/overview.adoc:489
 #: src/remap/remap.adoc:2164 src/remap/remap.adoc:2173
 #, no-wrap
 msgid "G40"
-msgstr ""
+msgstr "G40"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1399
 msgid "Cancel cutter radius compensation."
-msgstr ""
+msgstr "Fräserradiuskompensation aufheben."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1401
 msgid "Handled by +Interp::convert_cutter_compensation_off()+."
-msgstr ""
+msgstr "Wird von +Interp::convert_cutter_compensation_off()+ behandelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1404
@@ -7120,12 +7153,14 @@ msgid ""
 "No Canon call, cutter comp happens in the interpreter.  Does not use the "
 "tool table."
 msgstr ""
+"Kein Canon-Aufruf, die Fräser Kompensation erfolgt im Interpreter.  "
+"Verwendet nicht die Werkzeugtabelle."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1405
 #, no-wrap
 msgid "Internal state variables"
-msgstr ""
+msgstr "Interne Zustandsvariablen"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1409
@@ -7133,23 +7168,25 @@ msgid ""
 "This is not an exhaustive list! Tool information is spread through out "
 "LinuxCNC."
 msgstr ""
+"Dies ist keine erschöpfende Liste! Werkzeug-Informationen sind in LinuxCNC "
+"verteilt abgelegt."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1410
 #, no-wrap
 msgid "IO"
-msgstr ""
+msgstr "E/A (engl. I/O)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1413
 msgid "+emcioStatus+ is of type +EMC_IO_STAT+"
-msgstr ""
+msgstr "+emcioStatus+ ist vom Typ +EMC_IO_STAT+"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1414
 #, no-wrap
 msgid "emcioStatus.tool.pocketPrepped"
-msgstr ""
+msgstr "emcioStatus.tool.pocketPrepped"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1420
@@ -7159,12 +7196,17 @@ msgid ""
 "requested tool.  When IO gets the signal from HAL that the tool change "
 "itself is complete (after an +M6+ command), this variable gets reset to -1."
 msgstr ""
+"Wenn IO das Signal von HAL erhält, dass die Vorbereitung des "
+"Werkzeugwechslers abgeschlossen ist (nach einem +Txxx+ Befehl), wird diese "
+"Variable auf den Platz des angeforderten Werkzeugs gesetzt.  Wenn IO das "
+"Signal von HAL erhält, dass der Werkzeugwechsel selbst abgeschlossen ist ("
+"nach einem +M6+ Befehl), wird diese Variable auf -1 zurückgesetzt."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1421
 #, no-wrap
 msgid "emcioStatus.tool.toolInSpindle"
-msgstr ""
+msgstr "emcioStatus.tool.toolInSpindle"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1424
@@ -7172,12 +7214,14 @@ msgid ""
 "Tool number of the tool currently installed in the spindle.  Exported on the "
 "HAL pin +iocontrol.0.tool-number+ (s32)."
 msgstr ""
+"Werkzeugnummer des aktuell in der Spindel installierten Werkzeugs.  Wird "
+"über den HAL-Pin +iocontrol.0.tool-number+ (s32) exportiert."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1425
 #, no-wrap
 msgid "emcioStatus.tool.toolTable[]"
-msgstr ""
+msgstr "emcioStatus.tool.toolTable[]"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1432
@@ -7188,12 +7232,18 @@ msgid ""
 "toolchanger.  This is a complete copy of the tool information, maintained "
 "separately from Interp's +settings.tool_table+."
 msgstr ""
+"Ein Array von +CANON_TOOL_TABLE+ Strukturen, +CANON_POCKETS_MAX+ lang.  Wird "
+"beim Starten aus der Werkzeugtabellendatei geladen und danach beibehalten.  "
+"Index 0 ist die Spindel, die Indizes 1-(CANON_POCKETS_MAX-1) sind die Plätze "
+"im Werkzeugwechsler.  Dies ist eine vollständige Kopie der "
+"Werkzeuginformationen, die getrennt von Interp's +settings.tool_table+ "
+"gepflegt wird."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1433
 #, no-wrap
 msgid "interp"
-msgstr ""
+msgstr "interp"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1437
@@ -7201,23 +7251,25 @@ msgid ""
 "+settings+ is of type +settings+, which is +struct setup_struct+.  Defined "
 "in +src/emc/rs274ngc/interp_internal.hh+."
 msgstr ""
+"+settings+ ist vom Typ +settings+, definiert als +struct setup_struct+ ist "
+"in +src/emc/rs274ngc/interp_internal.hh+."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1438
 #, no-wrap
 msgid "settings.selected_pocket"
-msgstr ""
+msgstr "settings.selected_pocket"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1440
 msgid "Tooldata index of the tool most recently selected by +Txxx+."
-msgstr ""
+msgstr "Tooldatenindex des zuletzt mit +Txxx+ ausgewählten Werkzeugs."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1441
 #, no-wrap
 msgid "settings.current_pocket"
-msgstr ""
+msgstr "settings.current_pocket"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1445
@@ -7226,12 +7278,15 @@ msgid ""
 "words: which tooldata index the tool that's currently in the spindle was "
 "loaded from."
 msgstr ""
+"Ursprünglicher Werkzeugdatenindex des Werkzeugs, das sich gerade in der "
+"Spindel befindet.  Mit anderen Worten: Von welchem Werkzeugdatenindex das "
+"Werkzeug geladen wurde, das sich gerade in der Spindel befindet."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1446
 #, no-wrap
 msgid "settings.tool_table[]"
-msgstr ""
+msgstr "settings.tool_table[]"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1450
@@ -7240,23 +7295,26 @@ msgid ""
 "number\" (aka \"slot number\").  Pocket 0 is the spindle, pockets 1 through "
 "(CANON_POCKETS_MAX-1) are the pockets of the toolchanger."
 msgstr ""
+"Ein Array mit Werkzeuginformationen.  Der Index im Array ist die "
+"\"Platznummer\" (auch \"Slotnummer\" genannt).  Platz 0 ist die Spindel, die "
+"Plätze 1 bis (CANON_POCKETS_MAX-1) sind die Plätze des Werkzeugwechslers."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1451
 #, no-wrap
 msgid "settings.tool_offset_index"
-msgstr ""
+msgstr "settings.tool_offset_index"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1453
 msgid "Unused.  FIXME: Should probably be removed."
-msgstr ""
+msgstr "Unbenutzt.  FIXME: Sollte wahrscheinlich entfernt werden."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1454
 #, no-wrap
 msgid "settings.toolchange_flag"
-msgstr ""
+msgstr "settings.toolchange_flag"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1460
@@ -7267,12 +7325,18 @@ msgid ""
 "if the tool change is still in progress, tooldata index 0 (the spindle) if "
 "the tool change is complete."
 msgstr ""
+"Interp setzt dies auf true, wenn die Funktion CHANGE_TOOL() von "
+"Canon'aufgerufen wird.  Er wird in +Interp::convert_tool_length_offset()+ "
+"überprüft, um zu entscheiden, welcher Werkzeugdatenindex für G43 (ohne "
+"H-Wort) zu verwenden ist: +settings->current_pocket+ wenn der "
+"Werkzeugwechsel noch im Gange ist, Werkzeugdaten-Index 0 (die Spindel), wenn "
+"der Werkzeugwechsel abgeschlossen ist."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1461
 #, no-wrap
 msgid "settings.random_toolchanger"
-msgstr ""
+msgstr "settings.random_toolchanger"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1468
@@ -7283,22 +7347,29 @@ msgid ""
 "random toolchanger save the tool in the spindle (pocket 0), but non-random "
 "toolchanger save each tool in its \"home pocket\".)"
 msgstr ""
+"Wird beim Starten über die Ini-Variable +[EMCIO]RANDOM_TOOLCHANGER+ "
+"gesetzt.  Steuert verschiedene Logiken zur Handhabung von Werkzeugtabellen.  "
+"(IO liest auch diese INI-Variable und ändert sein Verhalten auf der "
+"Grundlage dieser Variable.  Wenn beispielsweise die Werkzeugtabelle "
+"gespeichert wird, so speichert der Zufallswerkzeugwechsler das Werkzeug in "
+"der Spindel (Platz 0), während der Nicht-Zufallswerkzeugwechsler jedes "
+"Werkzeug in seinem Stammplatz speichert.)"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1469
 #, no-wrap
 msgid "settings.tool_offset"
-msgstr ""
+msgstr "settings.tool_offset"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1471
 msgid "This is an +EmcPose+ variable."
-msgstr ""
+msgstr "Dies ist eine +EmcPose+ Variable."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1473
 msgid "Used to compute position in various places."
-msgstr ""
+msgstr "Dient zur Berechnung der Position an verschiedenen Orten."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1478
@@ -7309,12 +7380,17 @@ msgid ""
 "closer to the tool table (io or interp, probably)  and remove the "
 "EMCMOT_SET_OFFSET message."
 msgstr ""
+"Wird über die Nachricht +EMCMOT_SET_OFFSET+ an Motion gesendet.  Alles, was "
+"Motion mit den Offsets macht, ist, sie in die HAL-Pins +motion.0."
+"tooloffset.[xyzabcuvw]+ zu exportieren.  FIXME: die Offsets von einem Ort "
+"exportieren, der näher an der Werkzeugtabelle liegt (wahrscheinlich io oder "
+"interp) und entfernen der EMCMOT_SET_OFFSET-Nachricht."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1479
 #, no-wrap
 msgid "settings.pockets_max"
-msgstr ""
+msgstr "Einstellungen. pockets_max"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1483
@@ -7323,6 +7399,10 @@ msgid ""
 "1000 as of April 2020).  FIXME: This settings variable is not currently "
 "useful and should probably be removed."
 msgstr ""
+"Wird austauschbar mit +CANON_POCKETS_MAX+ verwendet (eine #definierte "
+"Konstante, ab April 2020 auf 1000 gesetzt).  FIXME: Diese "
+"Einstellungsvariable ist derzeit nicht nützlich und sollte wahrscheinlich "
+"entfernt werden."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1484

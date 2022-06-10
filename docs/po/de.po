@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-10 11:22+0000\n"
+"PO-Revision-Date: 2022-06-10 16:57+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -7751,9 +7751,13 @@ msgid ""
 "If you are a developer with push access, then follow github's instructions "
 "for setting up a repository that you can push from."
 msgstr ""
+"Wenn Sie ein Entwickler mit Schreibrechten (genannt \"push\" in Anlehnung an "
+"das git-Kommando) sind, folgen Sie den Anweisungen in github, um ein "
+"Repository einzurichten, von dem aus Sie pushen können."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:51
+#, fuzzy
 msgid ""
 "Note that the clone command put the local LinuxCNC repo in a directory "
 "called `linuxcnc-dev`, instead of the default `linuxcnc`.  This is because "
@@ -7761,6 +7765,12 @@ msgid ""
 "directory called `$HOME/linuxcnc`, and having the git repo there too is "
 "confusing."
 msgstr ""
+"Beachten Sie, dass der Clone-Befehl das lokale LinuxCNC Repo in ein "
+"Verzeichnis namens `linuxcnc-dev` legt, anstatt des Standardverzeichnisses "
+"`linuxcnc`.  Dies wurde so gewählt, da die LinuxCNC-Software standardmäßig "
+"die Configurations-Dateien (.ini) und G-Code-Programme in einem Verzeichnis "
+"in dem Pfad `$HOME/linuxcnc` erwartet. Dies soll Verwirrungen zwischen der "
+"Entwickung im Git Repository und der Ausführung helfen zu vermeiden."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:55
@@ -7769,24 +7779,31 @@ msgid ""
 "https://github.com/LinuxCNC/linuxcnc/issues "
 "https://github.com/LinuxCNC/linuxcnc/pulls"
 msgstr ""
+"Problem-Meldungen (engl. \"Issues\") und Anforderungen zur Integration "
+"eigener Änderungen (genannt \"Pull Requests\", kurz: PR) sind auf GitHub "
+"willkommen: https://github.com/LinuxCNC/linuxcnc/issues https://github.com/"
+"LinuxCNC/linuxcnc/pulls"
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:56
 #, no-wrap
 msgid "Use of Git in the LinuxCNC project"
-msgstr ""
+msgstr "Verwendung von Git im LinuxCNC-Projekt"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:60
+#, fuzzy
 msgid ""
 "We use the \"merging upwards\" and \"topic branches\" git workflows "
 "described here:"
 msgstr ""
+"Wir verwenden die hier beschriebenen Git-Workflows \"merging upwards\" und "
+"\"topic branches\":"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:62
 msgid "https://www.kernel.org/pub/software/scm/git/docs/gitworkflows.html"
-msgstr ""
+msgstr "https://www.kernel.org/pub/software/scm/git/docs/gitworkflows.html"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:66
@@ -7795,6 +7812,10 @@ msgid ""
 "branches with names like `2.6` and `2.7` indicating the version number of "
 "the releases we make from it."
 msgstr ""
+"Wir haben einen Entwicklungszweig namens `master` und einen oder mehrere "
+"stabile Entwicklungszweige (engl. branches) mit Namen wie `2.6` und `2.7`, "
+"welche die Versionsnummer der daraus jeweils hervorgehenden Veröffentlichung "
+"angeben."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:71
@@ -7804,6 +7825,10 @@ msgid ""
 "committer of the bugfix may do the merges themselves, or they may leave the "
 "merges for someone else."
 msgstr ""
+"Fehlerbehebungen gehen in den ältesten anwendbaren stabilen branch, und "
+"dieser branch wird in den nächst neueren stabilen branch zusammengeführt, "
+"und so weiter bis zu `master`.  Der Committer des Bugfixes kann die "
+"Zusammenführung selbst durchführen, oder sie jemand anderem überlassen."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:76
@@ -7813,17 +7838,22 @@ msgid ""
 "discretion of the stable branch release managers) go into a stable branch "
 "and get merged up just like bugfixes do."
 msgstr ""
+"Neue Funktionen gehen im Allgemeinen in den \"Master\"-branch, aber einige "
+"Arten von Funktionen (insbesondere gut isolierte Gerätetreiber und "
+"Dokumentationen) können (nach dem Ermessen der Verantwortlichen für den "
+"stabilen branch) in den stabilen branch wandern und dort zusammengeführt "
+"werden, genau wie Bugfixes."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:77
 #, no-wrap
 msgid "git tutorials"
-msgstr ""
+msgstr "Git-Tutorials"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:80
 msgid "There are many excellent, free git tutorials on the internet."
-msgstr ""
+msgstr "Es gibt viele ausgezeichnete, kostenlose Git-Tutorials im Internet."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:85
@@ -7833,6 +7863,11 @@ msgid ""
 "have the git manpages installed).  The gittutorial and its follow-on "
 "documentation are also available online here:"
 msgstr ""
+"Die erste Anlaufstelle ist wahrscheinlich die Manpage \"gittutorial\".  Auf "
+"diese Manpage kann man zugreifen, bspw. durch die Ausführung von \"man "
+"gittutorial\" in einem Terminal (wenn man die git-Manpages installiert hat, "
+"bei Debian im Paket \"git-man\").  Das gittutorial und die dazugehörige "
+"Dokumentation sind auch hier online verfügbar:"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:88
@@ -7840,6 +7875,8 @@ msgid ""
 "git tutorial: "
 "https://www.kernel.org/pub/software/scm/git/docs/gittutorial.html"
 msgstr ""
+"git tutorial: https://www.kernel.org/pub/software/scm/git/docs/gittutorial."
+"html"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:90
@@ -7847,6 +7884,8 @@ msgid ""
 "git tutorial 2: "
 "https://www.kernel.org/pub/software/scm/git/docs/gittutorial-2.html"
 msgstr ""
+"git tutorial 2: https://www.kernel.org/pub/software/scm/git/docs/"
+"gittutorial-2.html"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:92
@@ -7854,6 +7893,8 @@ msgid ""
 "Everyday git with 20 commands or so: "
 "https://www.kernel.org/pub/software/scm/git/docs/giteveryday.html"
 msgstr ""
+"Alltägliches Git mit 20 Befehlen oder so: https://www.kernel.org/pub/"
+"software/scm/git/docs/giteveryday.html"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:94
@@ -7861,6 +7902,8 @@ msgid ""
 "Git User's Manual: "
 "https://www.kernel.org/pub/software/scm/git/docs/user-manual.html"
 msgstr ""
+"Git-Benutzerhandbuch: https://www.kernel.org/pub/software/scm/git/docs/user-"
+"manual.html"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:97
@@ -7868,6 +7911,8 @@ msgid ""
 "For a more thorough documentation of git see the \"Pro Git\" book: "
 "http://git-scm.com/book"
 msgstr ""
+"Eine ausführlichere Dokumentation von Git finden Sie in dem Buch \"Pro Git\":"
+" http://git-scm.com/book"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:100
@@ -7875,12 +7920,14 @@ msgid ""
 "Another online tutorial that has been recommended is \"Git for the Lazy\": "
 "https://wiki.spheredev.org/index.php/Git_for_the_lazy"
 msgstr ""
+"Ein weiteres Online-Tutorial, das empfohlen wurde, ist \"Git for the Lazy\": "
+"https://wiki.spheredev.org/index.php/Git_for_the_lazy"
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:101
 #, no-wrap
 msgid "Overview of the process"
-msgstr ""
+msgstr "Überblick über den Prozess"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:105
@@ -7888,6 +7935,8 @@ msgid ""
 "The high-level overview of how to contribute changes to the source goes like "
 "this:"
 msgstr ""
+"Ein Überblick darüber, wie man Änderungen am Quelltext vornimmt, sieht "
+"folgendermaßen aus:"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:108
@@ -7895,11 +7944,13 @@ msgid ""
 "Communicate with the project developers and let us know what you're hacking "
 "on"
 msgstr ""
+"Kommunizieren Sie mit den Projektentwicklern und lassen Sie uns wissen, "
+"woran Sie hacken"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:109
 msgid "Clone the git repo"
-msgstr ""
+msgstr "Klonen des Git-Repositories"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:111
@@ -7907,6 +7958,9 @@ msgid ""
 "Make your changes in a local branch, making sure you \"sign off\" your "
 "commits according to our signed-off-by policy (see below)."
 msgstr ""
+"Führen Sie Ihre Änderungen in einem lokalen Zweig durch und stellen Sie "
+"sicher, dass Sie Ihre Commits gemäß unserer \"signed-off-by\"-Richtlinie "
+"abzeichnen (siehe unten)."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:114
@@ -7915,11 +7969,17 @@ msgid ""
 "feature.  Otherwise, others won't know how to use your feature, and if other "
 "changes break your feature it can go unnoticed without a test."
 msgstr ""
+"Das Hinzufügen von Dokumentationen und Tests ist ein wichtiger Teil des "
+"Hinzufügens einer neuen Funktion.  Andernfalls werden andere nicht wissen, "
+"wie sie Ihre Funktion nutzen können, und wenn andere Änderungen Ihre "
+"Funktion zerstören, kann dies ohne Test unbemerkt bleiben."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:115
 msgid "Share your changes with the other project developers in one of these ways:"
 msgstr ""
+"Kommunizieren Sie Ihre Änderungen mit den anderen Projektentwicklern auf "
+"eine der folgenden Arten:"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:117
@@ -7927,14 +7987,22 @@ msgid ""
 "Push your branch to github and create a github pull request to "
 "https://github.com/linuxcnc/linuxcnc (this requires a github account)"
 msgstr ""
+"Pushen Sie Ihren Entwicklungszweig (engl. branch) auf Github und erstellen "
+"Sie einen Github-Pull-Request auf https://github.com/linuxcnc/linuxcnc (dies "
+"erfordert einen Github-Account)"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:120
+#, fuzzy
 msgid ""
 "Push your branch to a publicly visible git repo (such as github, bitbucket, "
 "your own publicly-accessible server, etc) and share that location on the "
 "emc-developers mailing list, or"
 msgstr ""
+"Verschieben Sie Ihren Entwicklungszweig in ein öffentlich sichtbares Git-"
+"Repository (z. B. Github, Bitbucket, Ihren eigenen öffentlich zugänglichen "
+"Server usw.) und teilen Sie diesen Ort auf der emc-developers-Mailingliste "
+"mit, oder"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:123
@@ -7943,21 +8011,27 @@ msgid ""
 "(emc-developers@lists.sourceforge.net) (use `git format-patch` to create the "
 "patches)"
 msgstr ""
+"Senden Sie Ihre Übertragungen an die LinuxCNC-Entwickler-Mailingliste (emc-"
+"developers@lists.sourceforge.net) (verwenden Sie `git format-patch`, um die "
+"Patches zu erstellen)"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:124
 msgid "Advocate for your patch"
-msgstr ""
+msgstr "Setzen Sie sich für Ihren Änderungswunsch (engl. Patch) ein"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:126
 msgid "Explain what problem it addresses and why it should be included in LinuxCNC"
 msgstr ""
+"Erläutern Sie, welches Problem gelöst wird und warum dies in LinuxCNC "
+"enthalten sein sollte"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:127
 msgid "Be receptive to questions and feedback from the developer community."
 msgstr ""
+"Seien Sie offen für Fragen und Rückmeldungen aus der Entwicklergemeinschaft."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:129
@@ -7965,12 +8039,14 @@ msgid ""
 "It is not uncommon for a patch to go through several revisions before it is "
 "accepted."
 msgstr ""
+"Es ist nicht ungewöhnlich, dass ein Patch mehrere Überarbeitungen "
+"durchläuft, bevor er angenommen wird."
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:130
 #, no-wrap
 msgid "git configuration"
-msgstr ""
+msgstr "Git-Konfiguration"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:135
@@ -7979,6 +8055,10 @@ msgid ""
 "have correct Author fields identifying the author of the commit.  A good way "
 "to ensure this is to set your global git config:"
 msgstr ""
+"Um für die Aufnahme in den LinuxCNC-Quellcode in Betracht gezogen zu werden, "
+"müssen Commits korrekte Author-Felder haben, die den Autor des Commits "
+"identifizieren.  Eine gute Möglichkeit, dies sicherzustellen, ist die "
+"Einstellung der globalen Git-Konfiguration:"
 
 #. type: delimited block -
 #: src/code/contributing-to-linuxcnc.adoc:139
@@ -7987,36 +8067,42 @@ msgid ""
 "git config --global user.name \"Your full name\"\n"
 "git config --global user.email \"you@example.com\"\n"
 msgstr ""
+"git config --global user.name \"Your full name\"\n"
+"git config --global user.email \"you@example.com\"\n"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:142
 msgid "Use your real name (not a handle), and use an unobfuscated e-mail address."
 msgstr ""
+"Benutzen Sie Ihren richtigen Namen und eine direkt nutzbare E-Mail Adresse."
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:143
 #, no-wrap
 msgid "Effective use of git"
-msgstr ""
+msgstr "Effektive Nutzung von Git"
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:145
 #, no-wrap
 msgid "Commit contents"
-msgstr ""
+msgstr "Commit-Inhalte"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:149
+#, fuzzy
 msgid ""
 "Keep your commits small and to the point.  Each commit should accomplish one "
 "logical change to the repo."
 msgstr ""
+"Halten Sie Ihre Commits klein und auf den Punkt.  Jeder Commit sollte eine "
+"logische Änderung am Projektarchiv bewirken."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:150
 #, no-wrap
 msgid "Write good commit messages"
-msgstr ""
+msgstr "Schreiben Sie gute Commit-Nachrichten"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:154
@@ -8024,6 +8110,9 @@ msgid ""
 "Keep commit messages around 72 columns wide (so that in a default-size "
 "terminal window, they don't wrap when shown by `git log`)."
 msgstr ""
+"Halten Sie die Commit-Meldungen etwa 72 Spalten breit (damit sie in einem "
+"Terminalfenster mit Standardgröße nicht umbrechen, wenn sie von `git log` "
+"angezeigt werden)."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:158
@@ -8032,12 +8121,15 @@ msgid ""
 "subject line of an e-mail). Follow it with a blank line, then a longer "
 "message explaining the change. Example:"
 msgstr ""
+"Verwenden Sie die erste Zeile als Zusammenfassung der Absicht der Änderung ("
+"fast wie die Betreffzeile einer E-Mail). Danach folgt eine Leerzeile und "
+"dann eine längere Nachricht, in der die Änderung erläutert wird. Beispiel:"
 
 #. type: delimited block -
 #: src/code/contributing-to-linuxcnc.adoc:161
 #, no-wrap
 msgid "Get rid of RTAPI_SUCCESS, use 0 instead\n"
-msgstr ""
+msgstr "Werden Sie RTAPI_SUCCESS los, verwenden Sie stattdessen 0\n"
 
 #. type: delimited block -
 #: src/code/contributing-to-linuxcnc.adoc:165
@@ -8047,12 +8139,16 @@ msgid ""
 "test you use in userspace (returns -1 for error) and in kernel space\n"
 "(returns -ERRNO for error)\n"
 msgstr ""
+"Der Test \"retval < 0\" sollte Ihnen bekannt vorkommen; es'ist die gleiche "
+"Art von\n"
+"Test, den Sie im Userspace (gibt -1 für Fehler zurück) und im Kernelspace\n"
+"(gibt -ERRNO für Fehler zurück)\n"
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:167
 #, no-wrap
 msgid "Commit to the proper branch"
-msgstr ""
+msgstr "Ein git commit muss im richtigen Entwicklungszweit ausgeführt werden"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:172
@@ -8061,12 +8157,16 @@ msgid ""
 "in the master branch.  If you're not sure where a change belongs, ask on irc "
 "or on the mailing list."
 msgstr ""
+"Fehlerbehebungen sollten im ältesten anwendbaren branch durchgeführt "
+"werden.  Neue Funktionalität sollte in den Master-Zweig kommen.  Wenn Sie "
+"sich nicht sicher sind, wo eine Änderung hingehört, fragen Sie im IRC oder "
+"auf der Mailingliste."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:173
 #, no-wrap
 msgid "Use multiple commits to organize changes"
-msgstr ""
+msgstr "Verwenden Sie mehrere Commits, um Änderungen zu organisieren"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:181
@@ -8078,6 +8178,14 @@ msgid ""
 "which is made easier by the refactoring and which would not have worked "
 "without fixing that bug."
 msgstr ""
+"Organisieren Sie Ihre Änderungen gegebenenfalls in einem Zweig (engl. "
+"branch, eine zusammengehörige Folge von Commits), wobei jeder Commit ein "
+"logischer Schritt auf dem Weg zum endgültigen Ziel ist. Beispielsweise "
+"sollten Sie zunächst einen komplexen Code in eine neue Funktion umwandeln. "
+"Beheben Sie dann in einem zweiten Commit einen zugrunde liegenden Fehler. "
+"Dann, im dritten Commit, fügen Sie eine neue Funktion hinzu, die durch das "
+"Refactoring einfacher geworden ist und die ohne die Behebung des Fehlers "
+"nicht funktioniert hätte."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:186
@@ -8087,12 +8195,17 @@ msgid ""
 "mixed in; it's easier to see that the bug is fixed when the change that "
 "fixes it is separate from the new feature; and so on."
 msgstr ""
+"Das ist hilfreich für die Prüfer, denn es ist einfacher zu sehen, dass der "
+"Schritt \"Code in eine neue Funktion umwandeln\" richtig war, wenn keine "
+"anderen Änderungen darin enthalten sind; es ist einfacher zu sehen, dass der "
+"Fehler behoben ist, wenn die Änderung, die ihn behebt, getrennt von der "
+"neuen Funktion ist; und so weiter."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:187
 #, no-wrap
 msgid "Follow the style of the surrounding code"
-msgstr ""
+msgstr "Folgen Sie den Stil des umgebenden Codes"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:193
@@ -8102,12 +8215,19 @@ msgid ""
 "developers to track changes over time. When reformatting code must be done, "
 "do it as a commit separate from any semantic changes."
 msgstr ""
+"Bemühen Sie sich, dem vorherrschenden Einrückungsstil des umgebenden Codes "
+"zu folgen. Insbesondere Änderungen an Leerzeichen erschweren es anderen "
+"Entwicklern, Änderungen im Laufe der Zeit zu verfolgen. Wenn eine "
+"Neuformatierung des Codes erforderlich ist, sollten Sie diese getrennt von "
+"semantischen Änderungen vornehmen."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:194
 #, no-wrap
 msgid "Simplify complicated history before sharing with fellow developers"
 msgstr ""
+"Vereinfachen Sie den komplizierten Verlauf, bevor Sie ihn mit anderen "
+"Entwicklern teilen"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:200
@@ -8117,6 +8237,10 @@ msgid ""
 "development, but often you don't want to share these false starts with "
 "others."
 msgstr ""
+"Mit Git ist es möglich, jede Bearbeitung und jeden Fehlstart als separaten "
+"Commit aufzuzeichnen. Dies ist sehr praktisch, um während der Entwicklung "
+"Kontrollpunkte zu setzen, aber oft möchte man diese Fehlstarts nicht mit "
+"anderen teilen."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:203
@@ -8124,6 +8248,8 @@ msgid ""
 "Git provides two main ways to clean history, both of which can be done "
 "freely before you share the change:"
 msgstr ""
+"Git bietet zwei Möglichkeiten, die Historie zu bereinigen, die beide frei "
+"durchgeführt werden können, bevor Sie die Änderung freigeben:"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:208
@@ -8133,6 +8259,10 @@ msgid ""
 "realized right away that you left something out of the commit, or if you "
 "typo'd the commit message."
 msgstr ""
+"Mit `git commit --amend` können Sie zusätzliche Änderungen an dem letzten "
+"Commit vornehmen und optional auch die Commit-Nachricht ändern. Benutzen Sie "
+"dies, wenn Sie sofort merken, dass Sie etwas in der Commit-Nachricht "
+"vergessen haben, oder wenn Sie sich in der Commit-Nachricht vertippt haben."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:214
@@ -8143,12 +8273,18 @@ msgid ""
 "commits with others. Rebase can also be used to split individual commits "
 "into multiple new commits."
 msgstr ""
+"Mit `git rebase --interactive` upstream-branch können Sie jeden Commit, den "
+"Sie seit dem Abzweig (engl. fork) Ihres Entwicklungszweigs vom Upstream-"
+"Branch (der Zweig im repository von dem Sie abgezweigt sind) gemacht haben, "
+"zurückgehen und dabei möglicherweise Commits bearbeiten, Commits verwerfen "
+"oder mit anderen Commits zusammenlegen (Squash). Rebase kann auch verwendet "
+"werden, um einzelne Commits in mehrere neue Commits aufzuteilen."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:215
 #, no-wrap
 msgid "Make sure every commit builds"
-msgstr ""
+msgstr "Stellen Sie sicher, dass jeder commit auch kompiliert werden kann"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:223
@@ -8160,15 +8296,27 @@ msgid ""
 "variable, and the declaration of that variable only follows in a later "
 "patch."
 msgstr ""
+"Wenn Ihre Änderung aus mehreren Patches besteht, kann `git rebase -i` "
+"verwendet werden, um diese Patches in eine Folge von Commits umzuordnen, die "
+"Schritte Ihrer Arbeit klarer darstellt.  Eine mögliche Folge des Umordnens "
+"solcher Patches ist, dass man Abhängigkeiten falsch einordnen kann - zum "
+"Beispiel, wenn man die Verwendung einer Variable einführt und die "
+"Deklaration dieser Variable erst in einem späteren Patch folgt."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:229
+#, fuzzy
 msgid ""
 "While the branch HEAD will build, not every commit might build in such a "
 "case.  That breaks `git bisect` - something somebody else might use later on "
 "to find the commit which introduced a bug.  So beyond making sure your "
 "branch builds, it is important to assure every single commit builds as well."
 msgstr ""
+"Während der branch HEAD gebaut wird, wird in einem solchen Fall nicht jeder "
+"Commit gebaut.  Das macht `git bisect` kaputt - etwas, das jemand anderes "
+"später benutzen könnte, um den Commit zu finden, der einen Fehler "
+"eingeführte.  Es ist also nicht nur wichtig, sicherzustellen, dass Ihr Zweig "
+"gebaut wird, sondern auch, dass jeder einzelne Commit erfolgreich kompiliert."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:235
@@ -8179,6 +8327,12 @@ msgid ""
 "as follows (in this case testing every commit from origin/master to HEAD, "
 "including running regression tests):"
 msgstr ""
+"Es gibt einen automatischen Weg, einen Zweig darauf zu prüfen, ob jeder "
+"Commit baubar ist - siehe http://dustin.sallings.org/2010/03/28/git-test-"
+"sequence.html und den Code unter https://github.com/dustin/bindir/blob/"
+"master/git-test-sequence.  Verwenden Sie wie folgt (in diesem Fall testen "
+"Sie jeden Commit von origin/master bis HEAD, einschließlich der Durchführung "
+"von Regressionstests):"
 
 #. type: delimited block -
 #: src/code/contributing-to-linuxcnc.adoc:239
@@ -8188,17 +8342,22 @@ msgid ""
 "git-test-sequence origin/master..  '(cd src && make && "
 "../scripts/runtests)'\n"
 msgstr ""
+"cd linuxcnc-dev\n"
+"git-test-sequence origin/master..  '(cd src && make && ../scripts/runtests)'"
+"\n"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:242
 msgid "This will either report 'All is well' or 'Broke on <commit>'"
 msgstr ""
+"Dies meldet entweder 'All is well' (engl. für 'Alles in Ordnung') oder "
+"'Broke on <commit>' (engl. für 'Fehler bei <commit>')"
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:243
 #, no-wrap
 msgid "Renaming files"
-msgstr ""
+msgstr "Umbenennen von Dateien"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:249
@@ -8208,12 +8367,17 @@ msgid ""
 "time. At a minimum, you should seek consensus on irc or the mailing list "
 "that the rename is an improvement."
 msgstr ""
+"Bitte verwenden Sie die Möglichkeit Dateien umzubenennen mit Bedacht. Wie "
+"bei der Einrückung einzelner Dateien erschweren auch Umbenennungen die "
+"Verfolgung von Änderungen im Laufe der Zeit. Zumindest sollten Sie im IRC "
+"oder auf der Mailingliste einen Konsens darüber finden, dass die Umbenennung "
+"eine Verbesserung darstellt."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:250
 #, no-wrap
 msgid "Prefer \"rebase\""
-msgstr ""
+msgstr "\"Rebase\" bevorzugen"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:257
@@ -8224,12 +8388,17 @@ msgid ""
 "format-patch` them to share with others without pushing to the central "
 "repository."
 msgstr ""
+"Verwenden Sie `git pull --rebase` anstelle von `git pull`, um eine schöne "
+"lineare Historie zu erhalten. Wenn Sie rebasen, behalten Sie Ihre Arbeit "
+"immer als Revisionen, die vor origin/master liegen, so dass Sie Dinge wie `"
+"git format-patch` ausführen können, um Entwicklungen mit anderen zu teilen, "
+"ohne sie in das zentrale Repository zu pushen."
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:258
 #, no-wrap
 msgid "Translations"
-msgstr ""
+msgstr "Übersetzungen"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:265
@@ -8240,6 +8409,11 @@ msgid ""
 "and you don't need to install any special translation programs or other "
 "software."
 msgstr ""
+"Das LinuxCNC-Projekt verwendet `gettext`, um die Software in viele Sprachen "
+"zu übersetzen. Wir begrüßen Beiträge und Hilfe in diesem Bereich! Das "
+"Verbessern und Erweitern der Übersetzungen ist einfach: Sie müssen keine "
+"Programmierkenntnisse haben und Sie müssen keine speziellen "
+"Übersetzungsprogramme oder andere Software installieren."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:269
@@ -8248,6 +8422,9 @@ msgid ""
 "web service.  Our translation project is here: "
 "https://hosted.weblate.org/projects/linuxcnc/"
 msgstr ""
+"Der einfachste Weg, bei Übersetzungen zu helfen, ist die Nutzung von "
+"Weblate, einem Open-Source-Webdienst.  Unser Übersetzungsprojekt finden Sie "
+"hier: https://hosted.weblate.org/projects/linuxcnc/"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:272
@@ -8255,6 +8432,8 @@ msgid ""
 "Documentation on how to use Weblate is here: "
 "https://docs.weblate.org/en/latest/user/basic.html"
 msgstr ""
+"Die Dokumentation zur Verwendung von Weblate finden Sie hier: https://docs."
+"weblate.org/en/latest/user/basic.html"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:276
@@ -8263,12 +8442,15 @@ msgid ""
 "a variety of local gettext translator apps including gtranslator, poedit, "
 "and many more."
 msgstr ""
+"Wenn Webdienste nicht Ihr Ding sind, können Sie auch mit einer Reihe lokaler "
+"Gettext-Übersetzer-Apps wie gtranslator, poedit und vielen anderen an "
+"Übersetzungen arbeiten."
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:277
 #, no-wrap
 msgid "Other ways to contribute"
-msgstr ""
+msgstr "Andere Möglichkeiten, einen Beitrag zu leisten"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:281
@@ -8276,38 +8458,42 @@ msgid ""
 "There are many ways to contribute to LinuxCNC, that are not addressed by "
 "this document. These ways include:"
 msgstr ""
+"Es gibt viele Möglichkeiten, zu LinuxCNC beizutragen, die in diesem Dokument "
+"nicht behandelt werden. Diese Wege umfassen:"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:283
 msgid "Answering questions on the forum, mailing lists, and in IRC"
-msgstr ""
+msgstr "Beantwortung von Fragen im Forum, auf Mailinglisten und im IRC"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:284
 msgid "Reporting bugs on the bug tracker, forum, mailing lists, or in IRC"
 msgstr ""
+"Melden von Fehlern im Bug-Tracker, im Forum, auf Mailinglisten oder im IRC"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:285
 msgid "Helping test experimental features"
-msgstr ""
+msgstr "Hilfe beim Testen experimenteller Funktionen"
 
 #. type: Title =
 #: src/code/nml-messages.adoc:5
 #, no-wrap
 msgid "NML Messages"
-msgstr ""
+msgstr "NML-Nachrichten"
 
 #. type: Plain text
 #: src/code/nml-messages.adoc:9
 msgid "List of NML messages. + For details see `src/emc/nml_intf/emc.hh`"
 msgstr ""
+"Liste der NML-Nachrichten. + Für Details siehe 'src/emc/nml_intf/emc.hh'"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:11
 #, no-wrap
 msgid "OPERATOR"
-msgstr ""
+msgstr "OPERATOR (engl. für Bediener)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:17
@@ -8317,12 +8503,15 @@ msgid ""
 "EMC_OPERATOR_TEXT_TYPE\n"
 "EMC_OPERATOR_DISPLAY_TYPE\n"
 msgstr ""
+"EMC_OPERATOR_ERROR_TYPE\n"
+"EMC_OPERATOR_TEXT_TYPE\n"
+"EMC_OPERATOR_DISPLAY_TYPE\n"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:20
 #, no-wrap
 msgid "JOINT"
-msgstr ""
+msgstr "JOINT (engl. für Gelenk)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:44
@@ -8350,6 +8539,27 @@ msgid ""
 "EMC_JOINT_UNHOME_TYPE\n"
 "EMC_JOINT_STAT_TYPE\n"
 msgstr ""
+"EMC_JOINT_SET_JOINT_TYPE\n"
+"EMC_JOINT_SET_UNITS_TYPE\n"
+"EMC_JOINT_SET_MIN_POSITION_LIMIT_TYPE\n"
+"EMC_JOINT_SET_MAX_POSITION_LIMIT_TYPE\n"
+"EMC_JOINT_SET_FERROR_TYPE\n"
+"EMC_JOINT_SET_HOMING_PARAMS_TYPE\n"
+"EMC_JOINT_SET_MIN_FERROR_TYPE\n"
+"EMC_JOINT_SET_MAX_VELOCITY_TYPE\n"
+"EMC_JOINT_INIT_TYPE\n"
+"EMC_JOINT_HALT_TYPE\n"
+"EMC_JOINT_ABORT_TYPE\n"
+"EMC_JOINT_ENABLE_TYPE\n"
+"EMC_JOINT_DISABLE_TYPE\n"
+"EMC_JOINT_HOME_TYPE\n"
+"EMC_JOINT_ACTIVATE_TYPE\n"
+"EMC_JOINT_DEACTIVATE_TYPE\n"
+"EMC_JOINT_OVERRIDE_LIMITS_TYPE\n"
+"EMC_JOINT_LOAD_COMP_TYPE\n"
+"EMC_JOINT_SET_BACKLASH_TYPE\n"
+"EMC_JOINT_UNHOME_TYPE\n"
+"EMC_JOINT_STAT_TYPE\n"
 
 #. type: TH
 #: src/code/nml-messages.adoc:47 src/config/pncconf.adoc:159
@@ -8357,19 +8567,19 @@ msgstr ""
 #: man/man1/axis.1:26
 #, no-wrap
 msgid "AXIS"
-msgstr ""
+msgstr "AXIS (engl. für Achse)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:51
 #, no-wrap
 msgid "EMC_AXIS_STAT_TYPE\n"
-msgstr ""
+msgstr "EMC_AXIS_STAT_TYPE\n"
 
 #. type: Table
 #: src/code/nml-messages.adoc:54 src/plasma/qtplasmac.adoc:821
 #, no-wrap
 msgid "JOG"
-msgstr ""
+msgstr "JOG"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:61
@@ -8380,12 +8590,16 @@ msgid ""
 "EMC_JOG_ABS_TYPE\n"
 "EMC_JOG_STOP_TYPE\n"
 msgstr ""
+"EMC_JOG_CONT_TYPE\n"
+"EMC_JOG_INCR_TYPE\n"
+"EMC_JOG_ABS_TYPE\n"
+"EMC_JOG_STOP_TYPE\n"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:64
 #, no-wrap
 msgid "TRAJ"
-msgstr ""
+msgstr "TRAJ (engl. Kurzform für Trajektorie)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:105
@@ -8430,12 +8644,50 @@ msgid ""
 "EMC_TRAJ_RIGID_TAP_TYPE\n"
 "EMC_TRAJ_STAT_TYPE\n"
 msgstr ""
+"EMC_TRAJ_SET_AXES_TYPE\n"
+"EMC_TRAJ_SET_UNITS_TYPE\n"
+"EMC_TRAJ_SET_CYCLE_TIME_TYPE\n"
+"EMC_TRAJ_SET_MODE_TYPE\n"
+"EMC_TRAJ_SET_VELOCITY_TYPE\n"
+"EMC_TRAJ_SET_ACCELERATION_TYPE\n"
+"EMC_TRAJ_SET_MAX_VELOCITY_TYPE\n"
+"EMC_TRAJ_SET_MAX_ACCELERATION_TYPE\n"
+"EMC_TRAJ_SET_SCALE_TYPE\n"
+"EMC_TRAJ_SET_RAPID_SCALE_TYPE\n"
+"EMC_TRAJ_SET_MOTION_ID_TYPE\n"
+"EMC_TRAJ_INIT_TYPE\n"
+"EMC_TRAJ_HALT_TYPE\n"
+"EMC_TRAJ_ENABLE_TYPE\n"
+"EMC_TRAJ_DISABLE_TYPE\n"
+"EMC_TRAJ_ABORT_TYPE\n"
+"EMC_TRAJ_PAUSE_TYPE\n"
+"EMC_TRAJ_STEP_TYPE\n"
+"EMC_TRAJ_RESUME_TYPE\n"
+"EMC_TRAJ_DELAY_TYPE\n"
+"EMC_TRAJ_LINEAR_MOVE_TYPE\n"
+"EMC_TRAJ_CIRCULAR_MOVE_TYPE\n"
+"EMC_TRAJ_SET_TERM_COND_TYPE\n"
+"EMC_TRAJ_SET_OFFSET_TYPE\n"
+"EMC_TRAJ_SET_G5X_TYPE\n"
+"EMC_TRAJ_SET_HOME_TYPE\n"
+"EMC_TRAJ_SET_ROTATION_TYPE\n"
+"EMC_TRAJ_SET_G92_TYPE\n"
+"EMC_TRAJ_CLEAR_PROBE_TRIPPED_FLAG_TYPE\n"
+"EMC_TRAJ_PROBE_TYPE\n"
+"EMC_TRAJ_SET_TELEOP_ENABLE_TYPE\n"
+"EMC_TRAJ_SET_SPINDLESYNC_TYPE\n"
+"EMC_TRAJ_SET_SPINDLE_SCALE_TYPE\n"
+"EMC_TRAJ_SET_FO_ENABLE_TYPE\n"
+"EMC_TRAJ_SET_SO_ENABLE_TYPE\n"
+"EMC_TRAJ_SET_FH_ENABLE_TYPE\n"
+"EMC_TRAJ_RIGID_TAP_TYPE\n"
+"EMC_TRAJ_STAT_TYPE\n"
 
 #. type: TH
 #: src/code/nml-messages.adoc:108 man/man9/motion.9:1
 #, no-wrap
 msgid "MOTION"
-msgstr ""
+msgstr "MOTION (engl. für Bewegung)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:118
@@ -8449,12 +8701,19 @@ msgid ""
 "EMC_MOTION_ADAPTIVE_TYPE\n"
 "EMC_MOTION_STAT_TYPE\n"
 msgstr ""
+"EMC_MOTION_INIT_TYPE\n"
+"EMC_MOTION_HALT_TYPE\n"
+"EMC_MOTION_ABORT_TYPE\n"
+"EMC_MOTION_SET_AOUT_TYPE\n"
+"EMC_MOTION_SET_DOUT_TYPE\n"
+"EMC_MOTION_ADAPTIVE_TYPE\n"
+"EMC_MOTION_STAT_TYPE\n"
 
 #. type: Labeled list
 #: src/code/nml-messages.adoc:121 src/common/glossary.adoc:355
 #, no-wrap
 msgid "TASK"
-msgstr ""
+msgstr "TASK (engl. für Aufgabe, auch Name des entsprechenden LinuxCNC Moduls)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:144
@@ -8481,12 +8740,32 @@ msgid ""
 "EMC_TASK_PLAN_OPTIONAL_STOP_TYPE\n"
 "EMC_TASK_STAT_TYPE\n"
 msgstr ""
+"EMC_TASK_INIT_TYPE\n"
+"EMC_TASK_HALT_TYPE\n"
+"EMC_TASK_ABORT_TYPE\n"
+"EMC_TASK_SET_MODE_TYPE\n"
+"EMC_TASK_SET_STATE_TYPE\n"
+"EMC_TASK_PLAN_OPEN_TYPE\n"
+"EMC_TASK_PLAN_RUN_TYPE\n"
+"EMC_TASK_PLAN_READ_TYPE\n"
+"EMC_TASK_PLAN_EXECUTE_TYPE\n"
+"EMC_TASK_PLAN_PAUSE_TYPE\n"
+"EMC_TASK_PLAN_STEP_TYPE\n"
+"EMC_TASK_PLAN_RESUME_TYPE\n"
+"EMC_TASK_PLAN_END_TYPE\n"
+"EMC_TASK_PLAN_CLOSE_TYPE\n"
+"EMC_TASK_PLAN_INIT_TYPE\n"
+"EMC_TASK_PLAN_SYNCH_TYPE\n"
+"EMC_TASK_PLAN_SET_OPTIONAL_STOP_TYPE\n"
+"EMC_TASK_PLAN_SET_BLOCK_DELETE_TYPE\n"
+"EMC_TASK_PLAN_OPTIONAL_STOP_TYPE\n"
+"EMC_TASK_STAT_TYPE\n"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:147 src/gui/qtvcp-libraries.adoc:349
 #, no-wrap
 msgid "TOOL"
-msgstr ""
+msgstr "TOOL (engl. für Werkzeug)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:161
@@ -8504,12 +8783,23 @@ msgid ""
 "EMC_TOOL_START_CHANGE_TYPE\n"
 "EMC_TOOL_STAT_TYPE\n"
 msgstr ""
+"EMC_TOOL_INIT_TYPE\n"
+"EMC_TOOL_HALT_TYPE\n"
+"EMC_TOOL_ABORT_TYPE\n"
+"EMC_TOOL_PREPARE_TYPE\n"
+"EMC_TOOL_LOAD_TYPE\n"
+"EMC_TOOL_UNLOAD_TYPE\n"
+"EMC_TOOL_LOAD_TOOL_TABLE_TYPE\n"
+"EMC_TOOL_SET_OFFSET_TYPE\n"
+"EMC_TOOL_SET_NUMBER_TYPE\n"
+"EMC_TOOL_START_CHANGE_TYPE\n"
+"EMC_TOOL_STAT_TYPE\n"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:164
 #, no-wrap
 msgid "AUX"
-msgstr ""
+msgstr "AUX (engl. Kurzform für \"andere Hilfsfunktionen\")"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:172
@@ -8521,13 +8811,18 @@ msgid ""
 "EMC_AUX_INPUT_WAIT_TYPE\n"
 "EMC_AUX_STAT_TYPE\n"
 msgstr ""
+"EMC_AUX_ESTOP_ON_TYPE\n"
+"EMC_AUX_ESTOP_OFF_TYPE\n"
+"EMC_AUX_ESTOP_RESET_TYPE\n"
+"EMC_AUX_INPUT_WAIT_TYPE\n"
+"EMC_AUX_STAT_TYPE\n"
 
 #. type: TH
 #: src/code/nml-messages.adoc:175 src/gui/gmoccapy.adoc:685
 #: man/man9/spindle.9:9
 #, no-wrap
 msgid "SPINDLE"
-msgstr ""
+msgstr "SPINDLE (engl. für Spindel)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:189
@@ -8545,12 +8840,23 @@ msgid ""
 "EMC_SPINDLE_WAIT_ORIENT_COMPLETE_TYPE\n"
 "EMC_SPINDLE_STAT_TYPE\n"
 msgstr ""
+"EMC_SPINDLE_ON_TYPE\n"
+"EMC_SPINDLE_OFF_TYPE\n"
+"EMC_SPINDLE_INCREASE_TYPE\n"
+"EMC_SPINDLE_DECREASE_TYPE\n"
+"EMC_SPINDLE_CONSTANT_TYPE\n"
+"EMC_SPINDLE_BRAKE_RELEASE_TYPE\n"
+"EMC_SPINDLE_BRAKE_ENGAGE_TYPE\n"
+"EMC_SPINDLE_SPEED_TYPE\n"
+"EMC_SPINDLE_ORIENT_TYPE\n"
+"EMC_SPINDLE_WAIT_ORIENT_COMPLETE_TYPE\n"
+"EMC_SPINDLE_STAT_TYPE\n"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:192
 #, no-wrap
 msgid "COOLANT"
-msgstr ""
+msgstr "COOLANT (engl. für Kühlflüssigkeit)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:200
@@ -8562,12 +8868,17 @@ msgid ""
 "EMC_COOLANT_FLOOD_OFF_TYPE\n"
 "EMC_COOLANT_STAT_TYPE\n"
 msgstr ""
+"EMC_COOLANT_MIST_ON_TYPE\n"
+"EMC_COOLANT_MIST_OFF_TYPE\n"
+"EMC_COOLANT_FLOOD_ON_TYPE\n"
+"EMC_COOLANT_FLOOD_OFF_TYPE\n"
+"EMC_COOLANT_STAT_TYPE\n"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:203
 #, no-wrap
 msgid "LUBE"
-msgstr ""
+msgstr "LUBE (engl. für Schmiermittel)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:209
@@ -8577,12 +8888,17 @@ msgid ""
 "EMC_LUBE_OFF_TYPE\n"
 "EMC_LUBE_STAT_TYPE\n"
 msgstr ""
+"EMC_LUBE_ON_TYPE\n"
+"EMC_LUBE_OFF_TYPE\n"
+"EMC_LUBE_STAT_TYPE\n"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:212
 #, no-wrap
 msgid "IO (Input/Output)"
 msgstr ""
+"IO (engl. kurz für Eingabe/Ausgabe - Input/Output, auch Name eines LinuxCNC "
+"Moduls)"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:221
@@ -8595,12 +8911,18 @@ msgid ""
 "EMC_IO_STAT_TYPE\n"
 "EMC_IO_PLUGIN_CALL_TYPE\n"
 msgstr ""
+"EMC_IO_INIT_TYPE\n"
+"EMC_IO_HALT_TYPE\n"
+"EMC_IO_ABORT_TYPE\n"
+"EMC_IO_SET_CYCLE_TIME_TYPE\n"
+"EMC_IO_STAT_TYPE\n"
+"EMC_IO_PLUGIN_CALL_TYPE\n"
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:224
 #, no-wrap
 msgid "Others"
-msgstr ""
+msgstr "Andere"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:235
@@ -8615,17 +8937,27 @@ msgid ""
 "EMC_STAT_TYPE\n"
 "EMC_EXEC_PLUGIN_CALL_TYPE\n"
 msgstr ""
+"EMC_NULL_TYPE\n"
+"EMC_SET_DEBUG_TYPE\n"
+"EMC_SYSTEM_CMD_TYPE\n"
+"EMC_INIT_TYPE\n"
+"EMC_HALT_TYPE\n"
+"EMC_ABORT_TYPE\n"
+"EMC_STAT_TYPE\n"
+"EMC_EXEC_PLUGIN_CALL_TYPE\n"
 
 #. type: Title =
 #: src/code/rs274.adoc:5
 #, no-wrap
 msgid "Stand Alone Interpreter"
-msgstr ""
+msgstr "Eigenständiger Interpreter"
 
 #. type: Plain text
 #: src/code/rs274.adoc:8
 msgid "The rs274 stand alone interpreter is available for use via the command line."
 msgstr ""
+"Der eigenständige Interpreter rs274 kann über die Kommandozeile verwendet "
+"werden."
 
 #. type: Title ===
 #: src/code/rs274.adoc:9 src/config/iov2.adoc:46 src/drivers/mb2hal.adoc:39
@@ -8633,7 +8965,7 @@ msgstr ""
 #: src/tooldatabase/tooldatabase.adoc:106
 #, no-wrap
 msgid "Usage"
-msgstr ""
+msgstr "Nutzung"
 
 #. type: Plain text
 #: src/code/rs274.adoc:14 man/man1/rs274.1:37
@@ -8642,6 +8974,8 @@ msgid ""
 "Usage: rs274 [-p interp.so] [-t tool.tbl] [-v var-file.var] [-n 0|1|2]\n"
 "          [-b] [-s] [-g] [input file [output file]]\n"
 msgstr ""
+"Usage: rs274 [-p interp.so] [-t tool.tbl] [-v var-file.var] [-n 0|1|2]\n"
+"          [-b] [-s] [-g] [input file [output file]]\n"
 
 #. type: Plain text
 #: src/code/rs274.adoc:28 man/man1/rs274.1:51
@@ -8661,6 +8995,19 @@ msgid ""
 "    -T: call task_init()\n"
 "    -l: specify the log_level (default: -1)\n"
 msgstr ""
+"    -p: Specify the pluggable interpreter to use\n"
+"    -t: Specify the .tbl (tool table) file to use\n"
+"    -v: Specify the .var (parameter) file to use\n"
+"    -n: Specify the continue mode:\n"
+"           0: continue\n"
+"           1: enter MDI mode\n"
+"           2: stop (default)\n"
+"    -b: Toggle the 'block delete' flag (default: OFF)\n"
+"    -s: Toggle the 'print stack' flag (default: OFF)\n"
+"    -g: Toggle the 'go (batch mode)' flag (default: OFF)\n"
+"    -i: specify the .ini file (default: no ini file)\n"
+"    -T: call task_init()\n"
+"    -l: specify the log_level (default: -1)\n"
 
 #. type: SH
 #: src/code/rs274.adoc:30 src/examples/gs2-example.adoc:7
@@ -8671,7 +9018,7 @@ msgstr ""
 #: src/ladder/ladder-intro.adoc:75 man/man1/rs274.1:52
 #, no-wrap
 msgid "Example"
-msgstr ""
+msgstr "Beispiel"
 
 #. type: Plain text
 #: src/code/rs274.adoc:35 man/man1/rs274.1:57
@@ -8680,18 +9027,22 @@ msgid ""
 "file and see that the loop never ends. To break out of the loop use Ctrl "
 "Z. The following two files are needed to run the example."
 msgstr ""
+"Um die Ausgabe einer Schleife zu sehen, können wir zum Beispiel rs274 in der "
+"folgenden Datei ausführen und sehen, dass die Schleife nie endet. Um die "
+"Schleife zu verlassen, drücken Sie Strg-Z. Die folgenden zwei Dateien werden "
+"benötigt, um dieses Beispiel auszuführen."
 
 #. type: Block title
 #: src/code/rs274.adoc:36
 #, no-wrap
 msgid "test.ngc"
-msgstr ""
+msgstr "test.ngc"
 
 #. type: delimited block -
 #: src/code/rs274.adoc:39
 #, no-wrap
 msgid "#<test> = 123.352\n"
-msgstr ""
+msgstr "#<test> = 123.352\n"
 
 #. type: delimited block -
 #: src/code/rs274.adoc:44
@@ -8702,18 +9053,22 @@ msgid ""
 "    #<test> = [#<test> + 1]\n"
 "o101 endwhile\n"
 msgstr ""
+"o101 while [[#<test> MOD 60 ] NE 0]\n"
+"(debug,#<test>)\n"
+"    #<test> = [#<test> + 1]\n"
+"o101 endwhile\n"
 
 #. type: delimited block -
 #: src/code/rs274.adoc:46 src/gcode/coordinates.adoc:455
 #, no-wrap
 msgid "M2\n"
-msgstr ""
+msgstr "M2\n"
 
 #. type: Block title
 #: src/code/rs274.adoc:48
 #, no-wrap
 msgid "test.tbl"
-msgstr ""
+msgstr "test.tbl"
 
 #. type: delimited block -
 #: src/code/rs274.adoc:53
@@ -8723,35 +9078,39 @@ msgid ""
 "T2 P2 Z0.1 D0.0625 ;1/16 end mill\n"
 "T3 P3 Z1.273 D0.201 ;#7 tap drill\n"
 msgstr ""
+"T1 P1 Z0.511 D0.125 ;1/8 end mill\n"
+"T2 P2 Z0.1 D0.0625 ;1/16 end mill\n"
+"T3 P3 Z1.273 D0.201 ;#7 tap drill\n"
 
 #. type: Block title
 #: src/code/rs274.adoc:55
 #, no-wrap
 msgid "command"
-msgstr ""
+msgstr "Befehl"
 
 #. type: delimited block -
 #: src/code/rs274.adoc:58
 #, no-wrap
 msgid "rs274 -g test.ngc -t test.tbl\n"
-msgstr ""
+msgstr "rs274 -g test.ngc -t test.tbl\n"
 
 #. type: Title =
 #: src/code/style-guide.adoc:4
 #, no-wrap
 msgid "Coding Style"
-msgstr ""
+msgstr "Quellcode-Stil"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:7
 msgid "This chapter describes the source code style preferred by the LinuxCNC team."
 msgstr ""
+"Dieses Kapitel beschreibt den vom LinuxCNC-Team bevorzugten Quellcode-Stil."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:8
 #, no-wrap
 msgid "Do no harm"
-msgstr ""
+msgstr "Keinen Schaden anrichten"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:13
@@ -8760,6 +9119,10 @@ msgid ""
 "below, observe the local coding style. Rapid changes from one coding style "
 "to another decrease code readability."
 msgstr ""
+"Wenn Sie kleine Änderungen am Code in einem anderen als dem unten "
+"beschriebenen Stil vornehmen, beachten Sie den lokalen Kodierungsstil. "
+"Schnelle Wechsel von einem Kodierungsstil zum anderen beeinträchtigen die "
+"Lesbarkeit des Codes."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:17
@@ -8768,6 +9131,10 @@ msgid ""
 "introduced by indent make it more difficult to follow the revision history "
 "of the file."
 msgstr ""
+"Checken Sie niemals Code ein, nachdem Sie ihn mit einem Hilfsprogramm wie "
+"\"indent\" bearbeitet haben. Die durch die Einrückung verursachten "
+"Änderungen an Leerzeichen erschweren es, den Revisionsverlauf der Datei zu "
+"verfolgen."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:21
@@ -8776,12 +9143,15 @@ msgid ""
 "replaces 8 spaces with a tabstop on a line not otherwise modified, or "
 "word-wraps lines not otherwise modified)."
 msgstr ""
+"Verwenden Sie keinen Editor, der unnötige Änderungen am Leerraum vornimmt ("
+"z. B. 8 Leerzeichen durch einen Tabstopp in einer ansonsten nicht geänderten "
+"Zeile ersetzt oder Zeilen umbricht, die ansonsten nicht geändert werden)."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:22
 #, no-wrap
 msgid "Tab Stops"
-msgstr ""
+msgstr "Tabstopps"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:26
@@ -8789,12 +9159,14 @@ msgid ""
 "A tab stop always corresponds to 8 spaces. Do not write code that displays "
 "correctly only with a differing tab stop setting."
 msgstr ""
+"Ein Tabstopp entspricht immer 8 Leerzeichen. Schreiben Sie keinen Code, der "
+"nur bei einer abweichenden Einstellung des Tabstopps korrekt angezeigt wird."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:27
 #, no-wrap
 msgid "Indentation"
-msgstr ""
+msgstr "Einrückung"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:31
@@ -8802,17 +9174,21 @@ msgid ""
 "Use 4 spaces per level of indentation. Combining 8 spaces into one tab is "
 "acceptable but not required."
 msgstr ""
+"Verwenden Sie 4 Leerzeichen pro Einrückungsebene. Die Kombination von 8 "
+"Leerzeichen in einem Tabulator ist zulässig, aber nicht erforderlich."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:32
 #, no-wrap
 msgid "Placing Braces"
-msgstr ""
+msgstr "Setzen von Klammern"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:35
 msgid "Put the opening brace last on the line, and put the closing brace first:"
 msgstr ""
+"Setzen Sie die öffnende Klammer zuletzt auf die Linie, und setzen Sie die "
+"schließende Klammer zuerst:"
 
 #. type: delimited block -
 #: src/code/style-guide.adoc:41
@@ -8822,6 +9198,9 @@ msgid ""
 "    // do something appropriate\n"
 "}\n"
 msgstr ""
+"if (x) {\n"
+"    // macht irgendetwas der Situation Angepasstes\n"
+"}\n"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:46
@@ -8830,6 +9209,9 @@ msgid ""
 "followed by a continuation of the same statement, i.e. a 'while' in a "
 "do-statement or an 'else' in an if-statement, like this:"
 msgstr ""
+"Die schließende Klammer steht in einer eigenen Zeile, es sei denn, es folgt "
+"eine Fortsetzung derselben Anweisung, z. B. ein 'while' in einer do-"
+"Anweisung oder ein 'else' in einer if-Anweisung, wie hier:"
 
 #. type: delimited block -
 #: src/code/style-guide.adoc:52
@@ -8839,11 +9221,14 @@ msgid ""
 "    // something important\n"
 "} while (x > 0);\n"
 msgstr ""
+"do {\n"
+"    // etwas Wichtiges\n"
+"} while (x > 0);\n"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:55 src/gui/pyvcp.adoc:257
 msgid "and"
-msgstr ""
+msgstr "und"
 
 #. type: delimited block -
 #: src/code/style-guide.adoc:65
@@ -8857,6 +9242,13 @@ msgid ""
 "    // do a third thing\n"
 "}\n"
 msgstr ""
+"if (x == y) {\n"
+"    // tue das eine\n"
+"} else if (x < y) {\n"
+"    // tue das andere\n"
+"} else {\n"
+"    // tue ein Drittes\n"
+"}\n"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:70
@@ -8865,12 +9257,15 @@ msgid ""
 "lines, which allows a greater amount of code or comments to be visible at "
 "once in a terminal of a fixed size."
 msgstr ""
+"Durch diese Klammerung wird auch die Anzahl der leeren (oder fast leeren) "
+"Zeilen minimiert, wodurch eine größere Menge an Code oder Kommentaren auf "
+"einmal in einem Terminal mit fester Größe sichtbar ist."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:71
 #, no-wrap
 msgid "Naming"
-msgstr ""
+msgstr "Benennung"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:78
@@ -8881,6 +9276,11 @@ msgid ""
 "'tmp', which is much easier to write, and not the least more difficult to "
 "understand."
 msgstr ""
+"C ist eine spartanische Sprache, und so sollte auch Ihre Namensgebung sein. "
+"Anders als Modula-2- und Pascal-Programmierer verwenden C-Programmierer "
+"keine niedlichen Namen wie DiesIstEineTemporaereZaehlvariable. Ein C-"
+"Programmierer würde diese Variable 'tmp' nennen, was viel einfacher zu "
+"schreiben und nicht im Geringsten schwieriger zu verstehen ist."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:81
@@ -8888,6 +9288,8 @@ msgid ""
 "However, descriptive names for global variables are a must. To call a global "
 "function 'foo' is a shooting offense."
 msgstr ""
+"Beschreibende Namen für globale Variablen sind jedoch ein Muss. Eine globale "
+"Funktion 'foo' zu nennen, wäre ein offensichtliches, schweres Vergehen."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:87
@@ -8899,6 +9301,13 @@ msgid ""
 " call that 'count_active_users()' or similar, you should *not* call it\n"
 "'cntusr()'.\n"
 msgstr ""
+"GLOBALE Variablen (die nur verwendet werden, wenn man sie *wirklich* braucht)"
+" müssen\n"
+"beschreibende Namen haben, ebenso wie globale Funktionen. Wenn\n"
+"Sie eine Funktion haben, um die Anzahl der aktiven Benutzer zu zählen, so "
+"sollte sie\n"
+" 'count_active_users()' oder ähnlich heißen, *nicht*\n"
+" 'cntusr()'.\n"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:92
@@ -8908,6 +9317,10 @@ msgid ""
 "and it only confuses the programmer. No wonder Microsoft makes buggy "
 "programs."
 msgstr ""
+"Den Typ einer Funktion in den Namen zu kodieren (so genannte ungarische "
+"Notation) ist hirnrissig - der Compiler kennt die Typen ohnehin und kann sie "
+"überprüfen, und es verwirrt den Programmierer nur. Kein Wunder, dass "
+"Microsoft fehlerhafte Programme macht."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:98

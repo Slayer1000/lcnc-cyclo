@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-10 22:36+0000\n"
-"Last-Translator: Hans U. <hansunzner@gmail.com>\n"
+"PO-Revision-Date: 2022-06-11 05:31+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -9332,6 +9332,11 @@ msgid ""
 "misunderstood. Similarly, 'tmp' can be just about any type of variable that "
 "is used to hold a temporary value."
 msgstr ""
+"LOCAL-Variablennamen sollten kurz und prägnant sein. Wenn Sie einen "
+"zufälligen ganzzahligen Schleifenzähler haben, sollte er wahrscheinlich 'i' "
+"heißen.  Der Name 'loop_counter' ist unproduktiv, wenn keine Gefahr besteht, "
+"dass er missverstanden wird. In ähnlicher Weise kann 'tmp' so gut wie jede "
+"Art von Variable sein, die für einen temporären Wert verwendet wird."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:102
@@ -9340,6 +9345,9 @@ msgid ""
 "problem, which is called the function-growth-hormone-imbalance syndrome. See "
 "next chapter."
 msgstr ""
+"Wenn Sie befürchten, Ihre lokalen Variablennamen zu verwechseln, dann haben "
+"Sie ein anderes Problem, das als Funktions-Wachstums-Hormon-Gleichgewichts-"
+"Syndrom bezeichnet wird. Siehe nächstes Kapitel."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:103 src/config/core-components.adoc:168
@@ -9349,7 +9357,7 @@ msgstr ""
 #: src/hal/parallel-port.adoc:245
 #, no-wrap
 msgid "Functions"
-msgstr ""
+msgstr "Funktionen"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:108
@@ -9358,6 +9366,10 @@ msgid ""
 "on one or two screenfuls of text (the ISO/ANSI screen size is 80x24, as we "
 "all know), and do one thing and do that well."
 msgstr ""
+"Funktionen sollten kurz und knapp sein und nur einen Zweck erfüllen. Sie "
+"sollten auf einen oder zwei Bildschirme voller Text passen (die ISO/ANSI-"
+"Bildschirmgröße beträgt 80x24, wie wir alle wissen) und nur eine Aufgabe "
+"erfüllen, und diese gut."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:114
@@ -9368,9 +9380,16 @@ msgid ""
 "you have to do lots of small things for a lot of different cases, it's OK to "
 "have a longer function."
 msgstr ""
+"Die maximale Länge einer Funktion ist umgekehrt proportional zur Komplexität "
+"und zum Grad der Einrückung dieser Funktion. Wenn Sie also eine "
+"konzeptionell einfache Funktion haben, die nur aus einer einzigen langen ("
+"aber einfachen) Fallanweisung besteht, bei der Sie viele kleine Dinge für "
+"viele verschiedene Fälle tun müssen, ist es in Ordnung, eine längere "
+"Funktion zu haben."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:122
+#, fuzzy
 msgid ""
 "However, if you have a complex function, and you suspect that a "
 "less-than-gifted first-year high-school student might not even understand "
@@ -9379,6 +9398,13 @@ msgid ""
 "the compiler to in-line them if you think it's performance-critical, and it "
 "will probably do a better job of it that you would have done)."
 msgstr ""
+"Wenn Sie jedoch eine komplexe Funktion haben und Sie vermuten, dass ein "
+"weniger begabter Erstklässler nicht einmal versteht, worum es in der "
+"Funktion geht, sollten Sie sich umso genauer an die Höchstgrenzen halten. "
+"Verwenden Sie Hilfsfunktionen mit aussagekräftigen Namen (Sie können den "
+"Compiler bitten, die Funktion inline einzubinden, wenn Sie es für "
+"leistungsrelevant halten, und er wird es wahrscheinlich besser machen, als "
+"Sie es getan hätten)."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:129
@@ -9390,12 +9416,19 @@ msgid ""
 "confused. You know you're brilliant, but maybe you'd like to understand what "
 "you did 2 weeks from now."
 msgstr ""
+"Ein weiteres Maß für die Funktion ist die Anzahl der lokalen Variablen. Sie "
+"sollte 5-10 nicht überschreiten, oder Sie machen etwas falsch. Überdenken "
+"Sie die Funktion, und teilen Sie sie in kleinere Teile auf. Ein menschliches "
+"Gehirn kann in der Regel problemlos 7 verschiedene Dinge im Auge behalten, "
+"alles darüber hinaus verwirrt es. Sie wissen, dass Sie brillant sind, aber "
+"vielleicht würden Sie in zwei Wochen gerne auch noch verstehen, was Sie "
+"getan haben."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:130
 #, no-wrap
 msgid "Commenting"
-msgstr ""
+msgstr "Kommentieren"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:136
@@ -9405,6 +9438,11 @@ msgid ""
 "code so that the *working* is obvious, and it's a waste of time to explain "
 "badly written code."
 msgstr ""
+"Kommentare sind gut, aber es besteht auch die Gefahr, dass man zu viel "
+"kommentiert.  Versuchen Sie NIEMALS, in einem Kommentar zu erklären, WIE Ihr "
+"Code funktioniert: es ist viel besser, den Code so zu schreiben, dass die "
+"*Arbeitsweise* offensichtlich ist, und es ist Zeitverschwendung, schlecht "
+"geschriebenen Code zu erklären."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:146
@@ -9419,6 +9457,16 @@ msgid ""
 "comments at the head of the function, telling people what it does, and "
 "possibly WHY it does it."
 msgstr ""
+"Im Allgemeinen sollen Ihre Kommentare sagen, WAS Ihr Code tut, nicht WIE. "
+"Ein umrahmter Kommentar, der die Funktion, den Rückgabewert und den Aufrufer "
+"beschreibt und über dem Hauptteil steht, ist gut. Versuchen Sie auch, "
+"Kommentare innerhalb eines Funktionskörpers zu vermeiden: Wenn die Funktion "
+"derart komplex ist, dass Sie Teile davon gesondert kommentieren müssen, "
+"sollten Sie vielleicht den Abschnitt Funktionen noch einmal lesen. Sie "
+"können kleine Kommentare machen, um auf etwas besonders Kluges (oder "
+"Hässliches) hinzuweisen oder zu warnen, aber versuchen Sie, Übertreibungen "
+"zu vermeiden.  Stellen Sie die Kommentare stattdessen an den Anfang der "
+"Funktion und sagen Sie, was sie tut und möglicherweise WARUM sie es tut."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:151
@@ -9428,12 +9476,18 @@ msgid ""
 "portion of code, either remove the comment, or amend it to indicate a change "
 "has been made and needs testing."
 msgstr ""
+"Wenn Kommentare in der Art von /* Fix me */ (engl. für \"Reparier mich\") "
+"verwendet werden, dann beschreiben Sie bitte auch, warum etwas repariert "
+"werden muss. Wenn eine Änderung an dem betroffenen Teil des Codes "
+"vorgenommen wurde, entfernen Sie entweder den Kommentar oder ergänzen Sie "
+"ihn, um anzugeben, dass eine Änderung vorgenommen wurde und getestet werden "
+"muss."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:152
 #, no-wrap
 msgid "Shell Scripts & Makefiles"
-msgstr ""
+msgstr "Shell-Skripte & Makefiles"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:158
@@ -9443,6 +9497,10 @@ msgid ""
 "a lightweight text editor such as nano or the one built in to Midnight "
 "Commander."
 msgstr ""
+"Nicht jeder hat die gleichen Werkzeuge und Pakete installiert. Einige Leute "
+"benutzen vi, andere emacs - Einige wenige vermeiden es sogar, eines der "
+"beiden Pakete zu installieren und bevorzugen einen leichtgewichtigen "
+"Texteditor wie nano oder den in Midnight Commander integrierten."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:165
@@ -9453,12 +9511,18 @@ msgid ""
 "than the script will break for some users. The same would apply to mawk. In "
 "short, use the generic awk invocation in preference to gawk or mawk."
 msgstr ""
+"gawk versus mawk - Auch hier wird nicht jeder gawk installiert haben, mawk "
+"ist fast ein Zehntel so groß und entspricht dennoch dem POSIX AWK Standard. "
+"Wenn ein obskurer gawk-spezifischer Befehl benötigt wird, den mawk nicht zur "
+"Verfügung stellt, wird das Skript für einige Benutzer nicht funktionieren. "
+"Das Gleiche würde für mawk gelten. Kurz gesagt, verwenden Sie lieber den "
+"allgemeinen awk-Aufruf als gawk oder mawk."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:166
 #, no-wrap
 msgid "C++ Conventions"
-msgstr ""
+msgstr "C++-Konventionen"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:172
@@ -9467,6 +9531,10 @@ msgid ""
 "the emacs versus vi arguments). One thing is certain however, a common style "
 "used by everyone working on a project leads to uniform and readable code."
 msgstr ""
+"C++-Codierungsstile sind wiederholt Anlass für hitzige Debatten (ähnlich wie "
+"der Streit zwischen emacs und vi). Eines ist jedoch sicher: Ein gemeinsamer "
+"Stil, der von allen an einem Projekt Beteiligten verwendet wird, führt zu "
+"einheitlichem und lesbarem Code."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:176
@@ -9475,14 +9543,22 @@ msgid ""
 "in upper case through out. Rationale: Makes it easier to spot compile time "
 "constants in the source code. e.g. EMC_MESSAGE_TYPE"
 msgstr ""
+"Namenskonventionen: Konstanten entweder aus #defines oder aus Enumerationen "
+"sollten durchgehend in Großbuchstaben geschrieben werden. Begründung: "
+"Erleichtert das Erkennen von durch den Präprozessor substituierten Ausdrücke "
+"im Quellcode. z.B. EMC_MESSAGE_TYPE"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:180
+#, fuzzy
 msgid ""
 "Classes and Namespaces should capitalize the first letter of each word and "
 "avoid underscores. Rationale: Identifies classes, constructors and "
 "destructors. e.g. GtkWidget"
 msgstr ""
+"Klassen und Namensräume (engl. namespace) sollten den ersten Buchstaben "
+"eines jeden Wortes groß schreiben und Unterstriche vermeiden. Begründung: "
+"Identifiziert Klassen, Konstruktoren und Destruktoren. z.B. GtkWidget"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:184
@@ -9491,6 +9567,9 @@ msgid ""
 "should not include the class name. Rationale: Maintains a common style "
 "across C and C++ sources. e.g. get_foo_bar()"
 msgstr ""
+"Methoden (oder Funktionsnamen) sollten den obigen C-Empfehlungen folgen und "
+"nicht den Klassennamen enthalten. Begründung: Beibehaltung eines gemeinsamen "
+"Stils für C- und C++-Quellen. z.B. get_foo_bar()"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:189
@@ -9500,6 +9579,10 @@ msgid ""
 "boolean). Rationale: Identifies the return value as TRUE or FALSE and "
 "nothing else. e.g. isOpen, isHomed"
 msgstr ""
+"Hingegen sind Boolesche Methoden leichter zu lesen, wenn sie keine "
+"Unterstriche und ein 'is' Präfix verwenden (nicht zu verwechseln mit "
+"Methoden, die einen Booleschen Wert manipulieren). Begründung: Kennzeichnet "
+"den Rückgabewert als TRUE oder FALSE und nichts anderes. z.B. isOpen, isHomed"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:192
@@ -9507,6 +9590,9 @@ msgid ""
 "Do NOT use 'Not' in a boolean name, it leads only leads to confusion when "
 "doing logical tests. e.g. isNotOnLimit or is_not_on_limit are BAD."
 msgstr ""
+"Verwenden Sie NICHT 'Not' in einem booleschen Namen, es führt nur zu "
+"Verwirrung, wenn Sie logische Tests durchführen. z.B. isNotOnLimit oder "
+"is_not_on_limit sind BÖSE."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:198
@@ -9516,11 +9602,16 @@ msgid ""
 "much as possible. Rationale: Clarifies which are variables and which are "
 "methods. Public: e.g. axislimit Private: e.g.  maxvelocity_"
 msgstr ""
+"Bei Variablennamen sollte die Verwendung von Großbuchstaben und "
+"Unterstrichen vermieden werden, außer bei lokalen oder privaten Namen. Die "
+"Verwendung von globalen Variablen sollte so weit wie möglich vermieden "
+"werden. Begründung: Stellt klar, was Variablen und was Methoden sind. "
+"Öffentlich (engl. public): z.B. axislimit Privat: z.B. maxvelocity_"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:200
 msgid "Specific method naming conventions"
-msgstr ""
+msgstr "Spezifische Namenskonventionen für Methoden"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:204
@@ -9529,6 +9620,9 @@ msgid ""
 "directly. Rationale: Indicates the purpose of the function or method.  "
 "e.g. get_foo set_bar"
 msgstr ""
+"Die Begriffe get und set sollten verwendet werden, wenn direkt auf ein "
+"Attribut zugegriffen wird. Begründung: Gibt den Zweck der Funktion oder "
+"Methode an, z. B. get_foo set_bar"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:207
@@ -9536,6 +9630,8 @@ msgid ""
 "For methods involving boolean attributes, set & reset is preferred.  "
 "Rationale: As above. e.g. set_amp_enable reset_amp_fault"
 msgstr ""
+"Für Methoden, die boolesche Attribute beinhalten, ist set & reset "
+"vorzuziehen.  Begründung: Wie oben. z. B. set_amp_enable reset_amp_fault"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:211
@@ -9543,6 +9639,9 @@ msgid ""
 "Math intensive methods should use compute as a prefix. Rationale: Shows that "
 "it is computationally intensive and will hog the CPU. e.g.  compute_PID"
 msgstr ""
+"Bei rechenintensiven Methoden sollte \"compute\" als Präfix verwendet "
+"werden. Begründung: Zeigt an, dass die Methode rechenintensiv ist und die "
+"CPU beansprucht. z.B. compute_PID"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:216
@@ -9552,6 +9651,10 @@ msgid ""
 "preferred over ptr compute is preferred over cmp compare is again preferred "
 "over cmp."
 msgstr ""
+"Abkürzungen in Namen sollten nach Möglichkeit vermieden werden - eine "
+"Ausnahme bilden die Namen lokaler Variablen. Begründung: Klarheit des Codes. "
+"z.B. Pointer wird gegenüber ptr bevorzugt compute wird gegenüber cmp "
+"bevorzugt und genauso wird compare wiederum gegenüber cmp vorgezogen."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:219
@@ -9559,6 +9662,8 @@ msgid ""
 "Enumerates and other constants can be prefixed by a common type name "
 "e.g. enum COLOR { COLOR_RED, COLOR_BLUE };"
 msgstr ""
+"Aufzählungen und anderen Konstanten kann ein gemeinsamer Typname "
+"vorangestellt werden, z. B. enum COLOR { COLOR_RED, COLOR_BLUE };"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:223
@@ -9566,6 +9671,9 @@ msgid ""
 "Excessive use of macros and defines should be avoided - Using simple methods "
 "or functions is preferred. Rationale: Improves the debugging process."
 msgstr ""
+"Übermäßiger Gebrauch von Makros und Defines sollte vermieden werden - Die "
+"Verwendung einfacher Methoden oder Funktionen ist vorzuziehen. Begründung: "
+"Verbessert den Debugging-Prozess."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:230
@@ -9577,6 +9685,14 @@ msgid ""
 "compiler -I flag instead. Rationale: Headers may not be in the same place on "
 "all systems."
 msgstr ""
+"Include-Anweisungen Header-Dateien müssen am Anfang einer Quelldatei "
+"eingefügt werden und dürfen nicht über den gesamten Textkörper verstreut "
+"sein. Sie sollten nach ihrer hierarchischen Position innerhalb des Systems "
+"sortiert und gruppiert werden, wobei die Dateien der unteren Ebene zuerst "
+"eingebunden werden sollten. Include-Dateipfade sollten NIEMALS absolut sein -"
+" verwenden Sie stattdessen das Compiler-Flag -I zur Erweiterung des "
+"Suchpfades. Begründung: Header befinden sich nicht auf allen Systemen an der "
+"gleichen Stelle."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:234
@@ -9585,25 +9701,34 @@ msgid ""
 "variable name rather than the type name. Rationale: Reduces confusion.  "
 "e.g. float *x or int &i"
 msgstr ""
+"Bei Zeigern und Referenzen sollte das Referenzsymbol neben dem "
+"Variablennamen und nicht neben dem Typnamen stehen. Begründung: Verringert "
+"die Verwirrung. z.B. float *x oder int &i"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:237
+#, fuzzy
 msgid ""
 "Implicit tests for zero should not be used except for boolean "
 "variables. e.g. if (spindle_speed != 0) NOT if (spindle_speed)"
 msgstr ""
+"Implizite Tests für Null sollten mit Ausnahme von booleschen Variablen nicht "
+"verwendet werden. z.B. wenn (spindle_speed != 0) NICHT, wenn (spindle_speed)"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:240
+#, fuzzy
 msgid ""
 "Only loop control statements must be included in a for() construct.  "
 "e.g. sum = 0; for (i = 0; i < 10; i++) { sum += value[i]; }"
 msgstr ""
+"In einem for()-Konstrukt dürfen nur Anweisungen zur Schleifenkontrolle "
+"enthalten sein. z.B. sum = 0; for (i = 0; i < 10; i++) { sum += value[i]; }"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:242
 msgid "NOT for (i = 0, sum =0; i < 10; i++) sum += value[i];"
-msgstr ""
+msgstr "NICHT for (i = 0, sum =0; i < 10; i++) sum += value[i];"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:245
@@ -9611,6 +9736,8 @@ msgid ""
 "Likewise, executable statements in conditionals must be avoided. e.g.  if "
 "(fd = open(file_name) is bad."
 msgstr ""
+"Ebenso müssen ausführbare Anweisungen in Konditionalen vermieden werden. "
+"z.B. if (fd = open(file_name) ist böse."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:248
@@ -9618,6 +9745,8 @@ msgid ""
 "Complex conditional statements should be avoided - Introduce temporary "
 "boolean variables instead."
 msgstr ""
+"Komplexe bedingte Anweisungen sollten vermieden werden - führen Sie "
+"stattdessen temporäre boolesche Variablen ein."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:252
@@ -9625,6 +9754,9 @@ msgid ""
 "Parentheses should be used in plenty in mathematical expressions - Do not "
 "rely on operator precedence when an extra parentheses would clarify things."
 msgstr ""
+"Klammern sollten in mathematischen Ausdrücken reichlich verwendet werden - "
+"Verlassen Sie sich nicht auf den Vorrang von Operatoren, wenn eine "
+"zusätzliche Klammer die Dinge klarer darstellen würde."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:257
@@ -9633,12 +9765,16 @@ msgid ""
 "and .h are reserved for plain C. Headers are for class, method, and "
 "structure declarations, not code (unless the functions are declared inline)."
 msgstr ""
+"Dateinamen: C++-Quelltexte und -Header verwenden die Erweiterungen .cc und ."
+"hh. Die Verwendung von .c und .h ist für einfaches C reserviert. Header sind "
+"für Klassen-, Methoden- und Strukturdeklarationen, nicht für Code (es sei "
+"denn, die Funktionen sind inline deklariert)."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:258
 #, no-wrap
 msgid "Python coding standards"
-msgstr ""
+msgstr "Python-Codierungsstandards"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:262
@@ -9646,12 +9782,14 @@ msgid ""
 "Use the http://www.python.org/dev/peps/pep-0008/[PEP 8] style for Python "
 "code."
 msgstr ""
+"Verwenden Sie den http://www.python.org/dev/peps/pep-0008/[PEP 8]-Stil für "
+"Python-Code."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:263
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Comp coding standards"
-msgstr ""
+msgstr "Comp-Codierungsstandards"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:268
@@ -9659,17 +9797,21 @@ msgid ""
 "In the declaration portion of a .comp file, begin each declaration at the "
 "first column. Insert extra blank lines when they help group related items."
 msgstr ""
+"Im Deklarationsteil einer .comp-Datei beginnen Sie jede Deklaration mit der "
+"ersten Spalte. Fügen Sie zusätzliche Leerzeilen ein, wenn sie zur "
+"Gruppierung verwandter Elemente beitragen."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:270
 msgid "In the code portion of a .comp file, follow normal C coding style."
 msgstr ""
+"Im Code-Teil einer .comp-Datei ist der normale C-Codierungsstil zu beachten."
 
 #. type: Title =
 #: src/common/emc-history.adoc:5
 #, no-wrap
 msgid "Origin(((History)))"
-msgstr ""
+msgstr "Ursprung(((Geschichte)))"
 
 #. type: Plain text
 #: src/common/emc-history.adoc:11
@@ -9679,6 +9821,9 @@ msgid ""
 "and Technology, which is an agency of the Commerce Department of the United "
 "States government."
 msgstr ""
+"EMC (der Enhanced Machine Controller) wurde von http://www.nist.gov/index."
+"html[NIST] , dem National Institute of Standards and Technology, einer "
+"Behörde des Handelsministeriums der Vereinigten Staaten, entwickelt."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:17
@@ -9689,6 +9834,12 @@ msgid ""
 "intelligent control boards running under a \"real time\" version of Windows "
 "NT and controlling a large milling machine."
 msgstr ""
+"Das NIST interessierte sich zunächst für die Entwicklung eines "
+"Bewegungssteuerungspakets als Testplattform für Konzepte und Normen. Die "
+"frühe Förderung durch General Motors führte zu einer Anpassung der noch "
+"jungen Version von EMC unter Verwendung intelligenter PMAC-Steuerungskarten, "
+"die unter einer \"Echtzeit\"version von Windows NT liefen und eine große "
+"Fräsmaschine steuerten."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:28
@@ -9704,6 +9855,17 @@ msgid ""
 "launch a cooperative effort, a formal agreement was created which guaranteed "
 "that the resulting code and design would remain in the public domain."
 msgstr ""
+"Wie bei allen 'Arbeitsprodukten' von Mitarbeitern der US-Bundesregierung "
+"vorgeschrieben, müssen die resultierende Software und der Bericht darüber "
+"öffentlich zugänglich sein, und ein Bericht darüber wurde ordnungsgemäß "
+"veröffentlicht, auch im Internet. Dort entdeckte Matt Shaver EMC. Er setzte "
+"sich mit dem NIST in Verbindung und diskutierte mit Fred Proctor über die "
+"Anpassung des Codes für die Steuerung preiswerterer Hardware, die für die "
+"Aufrüstung und den Ersatz veralteter oder schlichtweg toter CNC-Steuerungen "
+"verwendet werden sollte. Das NIST war fasziniert, denn auch sie wollten "
+"etwas Günstigeres. Um eine Zusammenarbeit in die Wege zu leiten, wurde eine "
+"formelle Vereinbarung getroffen, die garantierte, dass der resultierende "
+"Code und das Design public domain bleiben würden."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:45
@@ -9725,6 +9887,23 @@ msgid ""
 "like http://pico-systems.com/motion.html[Jon Elson] building systems to take "
 "advantage of EMC."
 msgstr ""
+"Die ersten Überlegungen konzentrierten sich auf den Ersatz des teuren und "
+"temperamentvollen Windows-NT-Systems (Echtzeit). Es wurde vorgeschlagen, "
+"eine (damals) relativ neue Echtzeit-Erweiterung des Linux-Betriebssystems zu "
+"testen. Diese Idee wurde mit Erfolg weiterverfolgt. Als Nächstes stand die "
+"Frage der teuren intelligenten Bewegungssteuerungskarten an. Zu diesem "
+"Zeitpunkt wurde die Rechenleistung eines PCs als groß genug angesehen, um "
+"die Kontrolle über die Bewegungsroutinen direkt zu übernehmen.  Eine "
+"schnelle Suche nach verfügbarer Hardware führte zur Auswahl einer http://www."
+"servotogo.com/[Servo-To-Go]-Schnittstellenkarte als erste Plattform, mit der "
+"PC die Motoren direkt steuern konnte. Die vorhandene Benutzeroberfläche und "
+"der RS274-Interpreter wurden um Software für die Bahnplanung und PID-"
+"Regelung ergänzt. Matt setzte diese Version erfolgreich ein, um einige "
+"Maschinen mit toten Steuerungen aufzurüsten, und dies wurde das EMC-System, "
+"das die Aufmerksamkeit der Außenwelt auf sich zog. Die Erwähnung von EMC in "
+"der USENET-Newsgroup rec.crafts.metalworking führte dazu, dass frühe "
+"Anwender wie http://pico-systems.com/motion.html[Jon Elson] Systeme bauten, "
+"um die Vorteile von EMC zu nutzen."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:55
@@ -9739,6 +9918,16 @@ msgid ""
 "communications of EMC. With this tool Ray went on to write a Tcl/Tk program "
 "that became the predominant user interface for EMC at the time."
 msgstr ""
+"Das NIST richtete eine Mailingliste für Personen ein, die sich für EMC "
+"interessierten. Im Laufe der Zeit interessierten sich auch andere außerhalb "
+"des NIST für die Verbesserung von EMC. Viele Leute baten um kleine "
+"Verbesserungen des Codes oder programmierten sie. Ray Henry wollte die "
+"Benutzeroberfläche verfeinern. Da Ray sich nicht traute, den C-Code, in dem "
+"die Benutzeroberfläche geschrieben war, zu verändern, wurde eine einfachere "
+"Methode gesucht. Fred Proctor vom NIST schlug eine Skriptsprache vor und "
+"schrieb einen Code, um die Skriptsprache Tcl/Tk mit der internen NML-"
+"Kommunikation von EMC zu verbinden. Mit diesem Tool schrieb Ray dann ein Tcl/"
+"Tk-Programm, das zur damals vorherrschenden Benutzeroberfläche für EMC wurde."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:60
@@ -9748,6 +9937,10 @@ msgid ""
 "written by William Shackleford and Frederick Proctor, describing the history "
 "of EMC and its transition to open source."
 msgstr ""
+"Die Perspektive des NIST finden Sie in diesem http://web.archive.org/web/"
+"20120417094958/http://www.isd.mel.nist.gov/documents/shackleford/4191_05."
+"pdf[paper] von William Shackleford und Frederick Proctor, das die Geschichte "
+"von EMC und den Übergang zu Open Source beschreibt."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:74
@@ -9766,6 +9959,19 @@ msgid ""
 "http://www.sourceforge.net/projects/emc/[SourceForge] and the LinuxCNC web "
 "site was established."
 msgstr ""
+"Zu dieser Zeit begann das Interesse an EMC erheblich zuzunehmen. Als immer "
+"mehr Leute versuchten, EMC zu installieren, wurde die Schwierigkeit, einen "
+"Linux-Kernel mit den Echtzeit-Erweiterungen zu patchen und den EMC-Code zu "
+"kompilieren, überdeutlich. Viele Versuche, den Prozess zu dokumentieren und "
+"Skripte zu schreiben, wurden unternommen, einige mit mäßigem Erfolg. Immer "
+"wieder tauchte das Problem auf, die richtige Version der Patches und "
+"Compiler mit der ausgewählten Linux-Version abzugleichen. Paul Corner kam "
+"zur Rettung mit der BDI (brain dead install), einer CD, von der ein "
+"komplettes funktionierendes System (Linux, Patches und EMC) installiert "
+"werden konnte.  Der BDI-Ansatz öffnete die Welt der EMC für eine viel "
+"größere Benutzergemeinschaft. Als diese Gemeinschaft weiter wuchs, wurden "
+"die EMC-Mailingliste und die Code-Archive nach http://www.sourceforge.net/"
+"projects/emc/[SourceForge] verschoben und die LinuxCNC-Website eingerichtet."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:84
@@ -9780,12 +9986,22 @@ msgid ""
 "was born and the movement to restructure the code for ease of development "
 "(EMC2) was proposed."
 msgstr ""
+"Durch die Teilnahme einer größeren Gemeinschaft von Anwendern wurde EMC zu "
+"einem wichtigen Interessenschwerpunkt bei den laufenden CNC-Ausstellungen "
+"auf der NAMES, und die NAMES wurde zur jährlichen Veranstaltung für EMC. In "
+"den ersten Jahren fanden die Treffen nur deshalb statt, weil die "
+"interessierten Parteien auf der NAMES waren. Im Jahr 2003 fand das erste "
+"angekündigte öffentliche Treffen der EMC-Anwendergemeinschaft statt. Es fand "
+"am Montag nach der NAMES in der Lobby der Arena statt, in der auch die NAMES-"
+"Messe abgehalten wurde.  Die Organisation war locker, aber die Idee einer "
+"Hardware-Abstraktionsschicht (HAL) wurde geboren und die Umstrukturierung "
+"des Codes zur Vereinfachung der Entwicklung (EMC2) wurde vorgeschlagen."
 
 #. type: Title ==
 #: src/common/emc-history.adoc:85
 #, no-wrap
 msgid "Name Change"
-msgstr ""
+msgstr "Namensänderung"
 
 #. type: Plain text
 #: src/common/emc-history.adoc:92
@@ -9796,9 +10012,15 @@ msgid ""
 "Corporation has registered various trademarks relating to EMC and EMC² (EMC "
 "with superscripted numeral two)."
 msgstr ""
+"Im Frühjahr 2011 wurde der LinuxCNC-Vorstand von einer Anwaltskanzlei in "
+"Vertretung der EMC Corporation (www.emc.com) wegen der Verwendung von \"EMC\""
+" und \"EMC2\" zur Kennzeichnung der auf linuxcnc.org angebotenen Software "
+"kontaktiert. Die EMC Corporation hat verschiedene Marken im Zusammenhang mit "
+"EMC und EMC² (EMC mit hochgestellter Zahl zwei) eingetragen."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:99
+#, fuzzy
 msgid ""
 "After a number of conversations with the representative of EMC Corporation, "
 "the final result is that, starting with the next major release of the "
@@ -9807,6 +10029,13 @@ msgid ""
 "Board of Directors controls the names used to identify the software offered "
 "on linuxcnc.org, the board has agreed to this."
 msgstr ""
+"Nach einer Reihe von Gesprächen mit dem Vertreter der EMC Corporation, das "
+"Endergebnis ist, dass, beginnend mit dem nächsten großen Release der "
+"Software, linuxcnc.org aufhören wird, die Identifizierung der Software mit "
+"\"emc\" oder \"EMC\", oder diese Begriffe von Ziffern gefolgt zu nutzen. In "
+"dem Maße, dass die LinuxCNC Board of Directors steuert die Namen verwendet "
+"werden, um die Software auf linuxcnc.org angeboten zu identifizieren, hat "
+"der Vorstand zu diesem zugestimmt."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:103
@@ -9815,6 +10044,10 @@ msgid ""
 "options the board considered, there was consensus that \"LinuxCNC\" is the "
 "best option, as this has been our website's name for years."
 msgstr ""
+"Infolgedessen war es notwendig, einen neuen Namen für die Software zu "
+"wählen. Von den Optionen, die der Vorstand in Betracht zog, gab es einen "
+"Konsens, dass \"LinuxCNC\" die beste Option ist, da dies seit Jahren der "
+"Name unserer Website ist'."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:108
@@ -9824,6 +10057,10 @@ msgid ""
 "protecting our use of the LinuxCNC name. (LINUX® is the registered trademark "
 "of Linus Torvalds in the U.S. and other countries.)"
 msgstr ""
+"In Vorbereitung auf den neuen Namen haben wir eine Unterlizenz für die Marke "
+"LINUX® von der Linux Foundation (www.linuxfoundation.org) erhalten, die "
+"unsere Verwendung des Namens LinuxCNC schützt. (LINUX® ist die eingetragene "
+"Marke von Linus Torvalds in den USA und anderen Ländern.)"
 
 #. type: Plain text
 #: src/common/emc-history.adoc:112
@@ -9831,12 +10068,14 @@ msgid ""
 "The rebranding effort included the linuxcnc.org website, the IRC channels, "
 "and versions of the software and documentation since version 2.5.0."
 msgstr ""
+"Die Umbenennung umfasste die Website linuxcnc.org, die IRC-Kanäle und die "
+"Versionen der Software und der Dokumentation seit Version 2.5.0."
 
 #. type: Title ==
 #: src/common/emc-history.adoc:113
 #, no-wrap
 msgid "Additional Info"
-msgstr ""
+msgstr "Zusätzliche Informationen"
 
 #. type: Plain text
 #: src/common/emc-history.adoc:119
@@ -9846,6 +10085,11 @@ msgid ""
 "machining center it controls, as well as an early implementation of EMC.  "
 "The paper is also available at http://linuxcnc.org/files/RS274NGCv3.pdf ."
 msgstr ""
+"Das NIST hat ein Papier veröffentlicht, in dem die Sprache https://www.nist."
+"gov/node/704046[RS274NGC] und das von ihr gesteuerte abstrakte "
+"Bearbeitungszentrum sowie eine frühe Implementierung von EMC beschrieben "
+"werden.  Das Papier ist auch unter http://linuxcnc.org/files/RS274NGCv3.pdf "
+"verfügbar."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:123
@@ -9855,12 +10099,16 @@ msgid ""
 "at "
 "http://linuxcnc.org/files/Use-of-Open-Source-Distribution-for-a-Machine-Tool-Controller.pdf"
 msgstr ""
+"Das NIST hat auch ein Papier über die Geschichte der EMC und ihren Übergang "
+"zu https://www.nist.gov/node/702276[open source] veröffentlicht. Das Papier "
+"ist auch unter http://linuxcnc.org/files/Use-of-Open-Source-Distribution-"
+"for-a-Machine-Tool-Controller.pdf verfügbar"
 
 #. type: Title =
 #: src/common/glossary.adoc:3
 #, no-wrap
 msgid "Glossary"
-msgstr ""
+msgstr "Glossar"
 
 #. type: Plain text
 #: src/common/glossary.adoc:8
@@ -9868,12 +10116,15 @@ msgid ""
 "A listing of terms and what they mean. Some terms have a general meaning and "
 "several additional meanings for users, installers, and developers."
 msgstr ""
+"Eine Auflistung von Begriffen und deren Bedeutung. Einige Begriffe haben "
+"eine allgemeine Bedeutung und mehrere zusätzliche Bedeutungen für Benutzer, "
+"Installateure und Entwickler."
 
 #. type: Labeled list
 #: src/common/glossary.adoc:9
 #, no-wrap
 msgid "Acme Screw"
-msgstr ""
+msgstr "Acme-Schraube"
 
 #. type: Plain text
 #: src/common/glossary.adoc:14
@@ -9883,14 +10134,19 @@ msgid ""
 "threads, but ball-screws are lower yet. Most manual machine tools use acme "
 "lead-screws."
 msgstr ""
+"(((Acme-Schraube))) Eine Art von Gewindespindel, die ein Acme-Gewinde hat. "
+"Acme-Gewinde haben eine etwas geringere Reibung und einen geringeren "
+"Verschleiß als einfache Dreiecksgewinde, aber Kugelgewindetriebe sind noch "
+"günstiger. Die meisten manuellen Werkzeugmaschinen verwenden "
+"Trapezgewindespindeln."
 
 #. type: Plain text
 #: src/common/glossary.adoc:15 src/config/stepper-quickstart.adoc:46
 #: src/config/stepper-quickstart.adoc:85 src/gcode/coordinates.adoc:95
 #: src/gui/gladevcp.adoc:27
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Axis"
-msgstr ""
+msgstr "Achse"
 
 #. type: Plain text
 #: src/common/glossary.adoc:22

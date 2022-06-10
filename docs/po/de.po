@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-08 19:42+0000\n"
+"PO-Revision-Date: 2022-06-10 11:22+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -7408,7 +7408,7 @@ msgstr ""
 #: src/code/code-notes.adoc:1484
 #, no-wrap
 msgid "settings.tool_table"
-msgstr ""
+msgstr "settings.tool_table"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1493
@@ -7421,24 +7421,33 @@ msgid ""
 "pockets are meaningless; the pocket numbers in the tool table file are "
 "ignored and tools are assigned to +tool_table+ slots sequentially."
 msgstr ""
+"Dies ist ein Array von +CANON_TOOL_TABLE+ Strukturen (definiert in +src/emc/"
+"nml_intf/emctool.h+), mit +CANON_POCKETS_MAX+ Einträgen.  Indiziert durch "
+"\"Taschen-Nummer\", auch bekannt als \"Slot-Nummer\".  Index 0 ist die "
+"Spindel, die Indizes 1 bis (CANON_POCKETS_MAX-1) sind die Plätze im "
+"Werkzeugwechsler.  Bei einem Zufallswerkzeugwechsler sind die Platznummern "
+"sinnvoll.  Bei einem nicht-zufälligen Werkzeugwechsler sind die Platznummern "
+"bedeutungslos; die Platznummern in der Werkzeugtabellendatei werden "
+"ignoriert und die Werkzeuge werden den +tool_table+ Plätzen nacheinander "
+"zugewiesen."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1494
 #, no-wrap
 msgid "settings.tool_change_at_g30"
-msgstr ""
+msgstr "settings.tool_change_at_g30"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1495
 #, no-wrap
 msgid "settings.tool_change_quill_up"
-msgstr ""
+msgstr "settings.tool_change_quill_up"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1496
 #, no-wrap
 msgid "settings.tool_change_with_spindle_on"
-msgstr ""
+msgstr "settings.tool_change_with_spindle_on"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1499
@@ -7446,34 +7455,39 @@ msgid ""
 "These are set from ini variables in the +[EMCIO]+ section, and control how "
 "tool changes are performed."
 msgstr ""
+"Diese werden über INI-Variablen im Abschnitt +[EMCIO]+ gesetzt und "
+"bestimmen, wie Werkzeugwechsel durchgeführt werden."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:1500
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Reckoning of joints and axes"
-msgstr ""
+msgstr "Parameter-Bestimmung von Gelenken und Achsen"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1502
 #, no-wrap
 msgid "In the status buffer"
-msgstr ""
+msgstr "Im Statuspuffer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1505
+#, fuzzy
 msgid "The status buffer is used by Task and the UIs."
 msgstr ""
+"Der Statuspuffer wird vom Task-Modul und den Benutzeroberflächen verwendet."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1507
+#, fuzzy
 msgid "FIXME: `axis_mask` and `axes` overspecify the number of axes"
-msgstr ""
+msgstr "FIXME: `axis_mask` und `axes` überspezifizieren die Anzahl der Achsen"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1508
 #, no-wrap
 msgid "`status.motion.traj.axis_mask`"
-msgstr ""
+msgstr "`status.motion.traj.axis_mask`"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1514
@@ -7483,12 +7497,18 @@ msgid ""
 "machine with X and Z axes would have an `axis_mask` of 0x5, an XYZ machine "
 "would have 0x7, and an XYZB machine would have an `axis_mask` of 0x17."
 msgstr ""
+"Eine Bitmaske mit einem \"1\" für die Achsen, die vorhanden sind, und einem "
+"\"0\" für die Achsen, die nicht vorhanden sind. X ist das niederwertigste "
+"Bit 0 mit Wert 1, Y ist Bit 1 mit Wert 2 wenn gesetzt, Z ist Bit 2 mit Wert "
+"4 usw.  Eine Maschine mit X- und Z-Achsen hätte zum Beispiel eine `axis_mask`"
+" von 0x5, eine XYZ-Maschine hätte 0x7 und eine XYZB-Maschine hätte eine "
+"`axis_mask` von 0x17."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1515
 #, no-wrap
 msgid "`status.motion.traj.axes` (deprecated)"
-msgstr ""
+msgstr "`status.motion.traj.axes` (deprecated)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1522
@@ -7499,12 +7519,18 @@ msgid ""
 "an XYZ machine.  An XYZW machine has `axes` value 9.  This variable is not "
 "terribly helpful, and its use is deprecated.  Use `axis_mask` instead."
 msgstr ""
+"Der Wert dieser Variablen ist um eins höher als der Index der höchsten auf "
+"der Maschine vorhandenen Achse. Wie bei der `axis_mask` ist der Index von X "
+"0, Y ist 1 usw.  Eine XZ-Maschine hat den \"Achsen\"-Wert 3, ebenso eine XYZ-"
+"Maschine.  Eine XYZW-Maschine hat den \"Achsen\"-Wert 9.  Diese Variable ist "
+"nicht sonderlich hilfreich und ihre Verwendung ist veraltet.  Verwenden Sie "
+"stattdessen `axis_mask`."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1523
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "`status.motion.traj.joints`"
-msgstr ""
+msgstr "`status.motion.traj.joints`"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1529
@@ -7514,12 +7540,17 @@ msgid ""
 "mill has 4 joints; one driving X, one driving one side of the Y, one driving "
 "the other side of the Y, and one driving Z.  An XYZA mill also has 4 joints."
 msgstr ""
+"Zählt die Anzahl der Gelenke einer Maschine. Eine normale Drehmaschine hat 2 "
+"Gelenke; eines treibt die X-Achse und eines die Z-Achse an.  Eine XYYZ-"
+"Portalfräse hat 4 Gelenke: eines für die X-Achse, eines für eine Seite der Y-"
+"Achse, eines für die andere Seite der Y-Achse und eines für die Z-Achse. "
+"Eine XYZA-Fräse hat ebenfalls 4 Gelenke."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1530
 #, no-wrap
 msgid "`status.motion.axis[EMCMOT_MAX_AXIS]`"
-msgstr ""
+msgstr "`status.motion.axis[EMCMOT_MAX_AXIS]`"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1535
@@ -7528,12 +7559,15 @@ msgid ""
 "`(axis_mask & (1 << n))` is True. If `(axis_mask & (1 << n))` is False, then "
 "`axis[n]` does not exist on this machine and must be ignored."
 msgstr ""
+"Eine Reihe von `EMCMOT_MAX_AXIS`-Achsenstrukturen. axis[n]` ist gültig, wenn "
+"`(axis_mask & (1 << n))` Wahr ist. Wenn `(axis_mask & (1 << n))` False ist, "
+"dann existiert `axis[n]` nicht auf dieser Maschine und muss ignoriert werden."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1536
 #, no-wrap
 msgid "`status.motion.joint[EMCMOT_MAX_JOINTS]`"
-msgstr ""
+msgstr "`status.motion.joint[EMCMOT_MAX_JOINTS]`"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1540
@@ -7542,29 +7576,42 @@ msgid ""
 "`joint[joints-1]` are valid, the others do not exist on this machine and "
 "must be ignored."
 msgstr ""
+"Ein Array von `EMCMOT_MAX_JOINTS` Gelenkstrukturen. Gelenk[0]` bis "
+"`Gelenk[Gelenke-1]` sind gültig, die anderen existieren auf diesem Rechner "
+"nicht und müssen ignoriert werden."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1546
+#, fuzzy
 msgid ""
 "Things are not this way currently in the joints-axes branch, but deviations "
 "from this design are considered bugs. For an example of such a bug, see the "
 "treatment of axes in src/emc/ini/initraj.cc:loadTraj().  There are "
 "undoubtedly more, and I need your help to find them and fix them."
 msgstr ""
+"Im Joints-Axes-Entwicklungszweig sind die Dinge derzeit nicht so, aber "
+"Abweichungen von diesem Design werden als Fehler betrachtet. Ein Beispiel "
+"für einen solchen Fehler ist die Behandlung von Achsen in src/emc/ini/initraj"
+".cc:loadTraj().  Es gibt zweifellos noch mehr, und ich brauche Ihre Hilfe, "
+"um sie zu finden und zu beheben."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1547
 #, no-wrap
 msgid "In Motion"
-msgstr ""
+msgstr "In Bewegung"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1552
+#, fuzzy
 msgid ""
 "The Motion controller realtime component first gets the number of joints "
 "from the `num_joints` load-time parameter.  This determines how many joints "
 "worth of HAL pins are created at startup."
 msgstr ""
+"Die Echtzeitkomponente des Motion Controllers erhält zunächst die Anzahl der "
+"Joints aus dem Load-Time-Parameter `num_joints`.  Dieser bestimmt, wie viele "
+"Gelenke mit HAL-Pins beim Start erzeugt werden."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1555
@@ -7572,6 +7619,8 @@ msgid ""
 "Motion's number of joints can be changed at runtime using the "
 "`EMCMOT_SET_NUM_JOINTS` command from Task."
 msgstr ""
+"Die Anzahl der Gelenke einer Bewegung kann zur Laufzeit mit dem Befehl "
+"`EMCMOT_SET_NUM_JOINTS` aus dem Task heraus geändert werden."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1558
@@ -7579,12 +7628,14 @@ msgid ""
 "The Motion controller always operates on `EMCMOT_MAX_AXIS` axes.  It always "
 "creates nine sets of `axis.*.*` pins."
 msgstr ""
+"Der Motion Controller arbeitet immer mit `EMCMOT_MAX_AXIS`-Achsen.  Er "
+"erstellt immer neun Sätze von \"Achsen.*.*\"-Pins."
 
 #. type: Title =
 #: src/code/contributing-to-linuxcnc.adoc:4
 #, no-wrap
 msgid "Contributing to LinuxCNC"
-msgstr ""
+msgstr "Mitwirkung an LinuxCNC"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:11
@@ -7593,6 +7644,9 @@ msgid ""
 "infrastructure, and describes the best practices for contributing code and "
 "documentation updates to the LinuxCNC project."
 msgstr ""
+"Dieses Dokument enthält Informationen für Entwickler über die LinuxCNC-"
+"Infrastruktur und beschreibt die besten Praktiken für das Einbringen von "
+"Code- und Dokumentations-Updates in das LinuxCNC-Projekt."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:14
@@ -7600,17 +7654,20 @@ msgid ""
 "Throughout this document, \"source\" means both the source code to the "
 "programs and libraries, and the source text for the documentation."
 msgstr ""
+"In diesem Dokument bedeutet \"Quelle\" sowohl den Quellcode der Programme "
+"und Bibliotheken als auch den Quelltext der Dokumentation."
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:15
 #, no-wrap
 msgid "Communication among LinuxCNC developers"
-msgstr ""
+msgstr "Kommunikation unter LinuxCNC-Entwicklern"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:18
 msgid "The two main ways that project developers communicate with each other are:"
 msgstr ""
+"Die Projektentwickler kommunizieren hauptsächlich auf zwei Arten miteinander:"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:21
@@ -7618,20 +7675,25 @@ msgid ""
 "Via IRC, at irc://irc.libera.chat/%23linuxcnc-devel[#linuxcnc-devel] on "
 "https://libera.chat/[Libera.chat]."
 msgstr ""
+"Über IRC, unter irc://irc.libera.chat/%23linuxcnc-devel[#linuxcnc-devel] auf "
+"https://libera.chat/[Libera.chat]."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:22
+#, fuzzy
 msgid ""
 "Via email, on the "
 "https://lists.sourceforge.net/lists/listinfo/emc-developers[developers' "
 "mailing list]"
 msgstr ""
+"Per E-Mail, auf der https://lists.sourceforge.net/lists/listinfo/emc-"
+"developers[developers' Mailingliste]"
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:23
 #, no-wrap
 msgid "The LinuxCNC Source Forge project"
-msgstr ""
+msgstr "Das LinuxCNC Source Forge-Projekt"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:27
@@ -7639,12 +7701,14 @@ msgid ""
 "We use Source Forge for http://sourceforge.net/p/emc/mailman/[mailing "
 "lists]."
 msgstr ""
+"Wir verwenden Source Forge für http://sourceforge.net/p/emc/mailman/"
+"[Mailinglisten]."
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:28
 #, no-wrap
 msgid "The Git Revision Control System"
-msgstr ""
+msgstr "Das Git Revisionskontrollsystem"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:32
@@ -7652,28 +7716,34 @@ msgid ""
 "All of the LinuxCNC source is maintained in the http://git-scm.com/[Git "
 "revision control system]."
 msgstr ""
+"Der gesamte Quellcode von LinuxCNC wird im http://git-scm.com/[Git "
+"Revisionskontrollsystem] verwaltet."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:33
 #, no-wrap
 msgid "LinuxCNC official Git repo"
-msgstr ""
+msgstr "LinuxCNC offizielles Git Repository"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:36
 msgid "The official LinuxCNC git repo is at http://github.com/linuxcnc/linuxcnc/"
 msgstr ""
+"Das offizielle LinuxCNC git repo ist zugänglich über http://github.com/"
+"linuxcnc/linuxcnc/"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:38
 msgid "Anyone can get a read-only copy of the LinuxCNC source tree via git:"
 msgstr ""
+"Jeder kann eine schreibgeschützte Kopie des LinuxCNC-Quellbaums über git "
+"erhalten:"
 
 #. type: delimited block -
 #: src/code/contributing-to-linuxcnc.adoc:41
 #, no-wrap
 msgid "git clone https://github.com/linuxcnc/linuxcnc linuxcnc-dev\n"
-msgstr ""
+msgstr "git clone https://github.com/linuxcnc/linuxcnc linuxcnc-dev\n"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:45

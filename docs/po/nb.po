@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-04-03 23:35+0200\n"
-"PO-Revision-Date: 2022-06-08 19:42+0000\n"
+"PO-Revision-Date: 2022-06-11 12:50+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -7907,12 +7907,14 @@ msgid ""
 "(((EMCIO))) The module within LinuxCNC that handles general purpose I/O, "
 "unrelated to the actual motion of the axes."
 msgstr ""
+"(((EMCIO))) Modulen i LinuxCNC som hånderer generell I/O, ikke relatert til "
+"selve bevegelsen til aksene."
 
 #. type: Labeled list
 #: src/common/glossary.adoc:134
 #, no-wrap
 msgid "EMCMOT"
-msgstr ""
+msgstr "EMCMOT"
 
 #. type: Plain text
 #: src/common/glossary.adoc:138
@@ -7921,6 +7923,9 @@ msgid ""
 "the cutting tool. It runs as a real-time program and directly controls the "
 "motors."
 msgstr ""
+"(((EMCMOT))) Modulen i LinuxCNC som hånterer selve bevegelsen til "
+"skjæreverktøyet. Den kjører som et sanntidsprogram og kontrollerer motorene "
+"direkte."
 
 #. type: Title ==
 #: src/common/glossary.adoc:139 src/drivers/gm.adoc:154
@@ -8001,13 +8006,13 @@ msgstr ""
 #: src/common/glossary.adoc:164
 #, no-wrap
 msgid "Floating Point Number"
-msgstr ""
+msgstr "Flyttall"
 
 #. type: Plain text
 #: src/common/glossary.adoc:166
 msgid ""
 "A number that has a decimal point. (12.300) In HAL it is known as float."
-msgstr ""
+msgstr "Et tall som har et desimalkomma. (12,300) Kjent som float i HAL."
 
 #. This section has been commented out until latexmath is working again.
 #. To keep up the feed rate, the move must be longer than the distance it
@@ -8027,7 +8032,7 @@ msgstr ""
 #: src/common/glossary.adoc:167 src/user/user-concepts.adoc:190
 #, no-wrap
 msgid "G-Code"
-msgstr ""
+msgstr "G-kode"
 
 #. type: Plain text
 #: src/common/glossary.adoc:171
@@ -8036,6 +8041,9 @@ msgid ""
 "programming language. There are several dialects of G-code, LinuxCNC uses "
 "RS274/NGC."
 msgstr ""
+"(((G-kode))) Det generelle uttrykket som brukes for å referere til det "
+"vanligste programmeringsspråket for deler. Det er flere G-kodedialekter. "
+"LinuxCNC bruker RS274/NGC."
 
 #. type: Labeled list
 #: src/common/glossary.adoc:172
@@ -70934,6 +70942,14 @@ msgid ""
 "time. + GladeVCP, Gscreen, Gmoccapy and QtVCP use GStat extensively. + GStat "
 "is in the hal_glib module"
 msgstr ""
+"GStat er en python-klasse som brukes til å sende meldinger fra LinuxCNC til "
+"andre python-programmer +\n"
+"Den bruker GObject for å levere meldinger, hvilket gjør det enkelt å lytte "
+"etter spesifikk informasjon. +\n"
+"Dette omtales som hendelsesstyrt programmering, hvilket er mer effektivt enn "
+"om hvert program på kontakte LinuxCNC samtidig. +\n"
+"GladeVCP, Gscreen, Gmoccapy og QtVCP bruker GStat mye. +\n"
+"GStat er i modulen hal_glib."
 
 #. type: Plain text
 #: src/gui/GStat.adoc:24
@@ -143340,6 +143356,10 @@ msgid ""
 "predicates may be defined this way. For a slightly more advanced example, "
 "see `tests/remap/predefined-named-params`."
 msgstr ""
+"Selv om eksemplet over ikke er veldig nyttig, så er det verdt å merke seg at "
+"det meste av kommandotolkerens interne tilstand er tilgjengelig fra Python, "
+"hvilket gjør at vilkårlige predikater kan defineres på denne måten. For et "
+"litt mer avansert eksempel, se `tests/remap/predefined-named-params`."
 
 #. type: Title ==
 #: src/remap/remap.adoc:1743
@@ -143360,12 +143380,12 @@ msgstr ""
 #: src/remap/remap.adoc:1751
 #, no-wrap
 msgid "T: +prepare_prolog+ and +prepare_epilog+"
-msgstr ""
+msgstr "T: +prepare_prolog+ and +prepare_epilog+"
 
 #. type: Plain text
 #: src/remap/remap.adoc:1754
 msgid "These wrap a NGC procedure for Tx Tool Prepare."
-msgstr ""
+msgstr "Disse pakker inn en NGC-prosedyre for Tx Tool Prepare."
 
 #. type: Block title
 #: src/remap/remap.adoc:1755
@@ -143376,12 +143396,12 @@ msgstr ""
 #. type: Plain text
 #: src/remap/remap.adoc:1758
 msgid "The following parameters are made visible to the NGC procedure:"
-msgstr ""
+msgstr "Følgende parameter er synlige for NGC-prosedyren:"
 
 #. type: Plain text
 #: src/remap/remap.adoc:1760
 msgid "`#<tool>` - the parameter of the `T` word"
-msgstr ""
+msgstr "`#<verktøy>` - parameteret til T-ordet"
 
 #. type: Plain text
 #: src/remap/remap.adoc:1761
@@ -143398,12 +143418,12 @@ msgstr ""
 #. type: Plain text
 #: src/remap/remap.adoc:1768
 msgid "no tool number is given as T parameter"
-msgstr ""
+msgstr "intet verktøynummer er oppgitt som T-parameter"
 
 #. type: Plain text
 #: src/remap/remap.adoc:1769
 msgid "the tool cannot be found in the tool table."
-msgstr ""
+msgstr "verktøyet finnes ikke i verktøytabellen."
 
 #. type: Plain text
 #: src/remap/remap.adoc:1773
@@ -143426,6 +143446,8 @@ msgid ""
 "error message containing the return value is given and the interpreter "
 "aborts."
 msgstr ""
+"NGC-prosedyren forventes å returnere en positiv verdi. I motsatt tilfelle "
+"vises en feilmelding med returnverdien og kommandotolkeren avbryter."
 
 #. type: Plain text
 #: src/remap/remap.adoc:1783

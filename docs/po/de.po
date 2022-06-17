@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-17 11:44+0000\n"
+"PO-Revision-Date: 2022-06-17 22:10+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -13412,7 +13412,7 @@ msgstr ""
 #. type: Plain text
 #: src/config/core-components.adoc:122
 msgid "'motion.motion-enabled' - (bit, out) TRUE when in 'machine on' state."
-msgstr ""
+msgstr "'motion.motion-enabled' - (bit, out) TRUE wenn im 'machine on' Zustand."
 
 #. type: Plain text
 #: src/config/core-components.adoc:123
@@ -13420,49 +13420,54 @@ msgid ""
 "'motion.motion-type' - (s32, out) These values are from "
 "src/emc/nml_intf/motion_types.h"
 msgstr ""
+"'motion.motion-type' - (s32, out) Diese Werte sind aus src/emc/nml_intf/"
+"motion_types.h"
 
 #. type: TP
 #: src/config/core-components.adoc:124 man/man9/motion.9:241
 #, no-wrap
 msgid "0: Idle (no motion)"
-msgstr ""
+msgstr "0: Leerlauf (engl. \"idle\", d.h. keine Bewegung)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:125 man/man9/motion.9:245
 msgid "1: Traverse"
-msgstr ""
+msgstr "1: Traverse (direkte Bewegung)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:126 man/man9/motion.9:247
 msgid "2: Linear feed"
-msgstr ""
+msgstr "2: Linearer Vorschub"
 
 #. type: Plain text
 #: src/config/core-components.adoc:127 man/man9/motion.9:249
 msgid "3: Arc feed"
-msgstr ""
+msgstr "3: Lichtbogeneinspeisung"
 
 #. type: Plain text
 #: src/config/core-components.adoc:128 man/man9/motion.9:251
 msgid "4: Tool change"
-msgstr ""
+msgstr "4: Werkzeugwechsel"
 
 #. type: Plain text
 #: src/config/core-components.adoc:129 man/man9/motion.9:253
 msgid "5: Probing"
-msgstr ""
+msgstr "5: Sondieren"
 
 #. type: Plain text
 #: src/config/core-components.adoc:130
 msgid "6: Rotary axis indexing"
-msgstr ""
+msgstr "6: Indexierung der Drehachse"
 
 #. type: Plain text
 #: src/config/core-components.adoc:131
+#, fuzzy
 msgid ""
 "'motion.on-soft-limit' - (bit, out) TRUE when the machine is on a soft "
 "limit."
 msgstr ""
+"'motion.on-soft-limit' - (bit, out) TRUE, wenn sich die Maschine an einem "
+"Softlimit (buchstäblich auch: einer weichen Grenze) befindet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:134
@@ -13471,6 +13476,9 @@ msgid ""
 "determine when the probe has made contact.  TRUE for probe contact closed "
 "(touching), FALSE for probe contact open."
 msgstr ""
+"'motion.probe-input' - (bit, in) 'G38.n' verwendet den Wert an diesem Pin, "
+"um den Moment zu bestimmen, in dem der Taster Kontakt hergestellt hat.  TRUE "
+"für Tasterkontakt geschlossen (berührend), FALSE für Tasterkontakt offen."
 
 #. type: Plain text
 #: src/config/core-components.adoc:136
@@ -13478,6 +13486,9 @@ msgid ""
 "'motion.program-line' - (s32, out) The current program line while "
 "executing.  Zero if not running or between lines while single stepping."
 msgstr ""
+"'motion.program-line' - (s32, out) Die aktuelle Programmzeile während der "
+"Ausführung.  Null, wenn das Programm nicht läuft oder zwischen den Zeilen "
+"bei Einzelschritten."
 
 #. type: Plain text
 #: src/config/core-components.adoc:140
@@ -13488,6 +13499,11 @@ msgid ""
 "limits.  The value on this pin does not reflect the feed override or any "
 "other adjustments."
 msgstr ""
+"'motion.requested-vel' - (float, out) Die aktuell geforderte Geschwindigkeit "
+"in Benutzereinheiten pro Sekunde.  Dieser Wert ist die F-Wort-Einstellung "
+"aus der G-Code-Datei, möglicherweise reduziert, um die Geschwindigkeits- und "
+"Beschleunigungsgrenzen der Maschine zu berücksichtigen.  Der Wert an diesem "
+"Pin spiegelt nicht den Vorschub-Override oder andere Anpassungen wider."
 
 #. type: Plain text
 #: src/config/core-components.adoc:141
@@ -13495,6 +13511,9 @@ msgid ""
 "'motion.teleop-mode' - (bit, out) TRUE when motion is in 'teleop mode', as "
 "opposed to 'coordinated mode'"
 msgstr ""
+"'motion.teleop-mode' - (bit, out) TRUE wenn die Bewegung im 'teleop mode' "
+"(Fernsteuerungs-Modus) ist, im Gegensatz zum 'coordinated mode' (Koordinaten-"
+"Modus)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:144
@@ -13503,6 +13522,9 @@ msgid ""
 "shows the tool offset in effect; it could come from the tool table ('G43' "
 "active), or it could come from the G-code ('G43.1' active)"
 msgstr ""
+"'motion.tooloffset.x ... motion.tooloffset.w' - (float, out, einer pro Achse)"
+" zeigt den aktuellen Werkzeugversatz an; er kann aus der Werkzeugtabelle ("
+"'G43' aktiv) oder aus dem G-Code ('G43.1' aktiv) stammen"
 
 #. type: Title ==
 #: src/config/core-components.adoc:145 src/config/iov2.adoc:152
@@ -13518,7 +13540,7 @@ msgstr ""
 #: src/drivers/vfs11.adoc:139 src/hal/parallel-port.adoc:229
 #, no-wrap
 msgid "Parameters"
-msgstr ""
+msgstr "Parameter"
 
 #. type: Plain text
 #: src/config/core-components.adoc:149
@@ -13526,66 +13548,72 @@ msgid ""
 "Many of these parameters serve as debugging aids, and are subject to change "
 "or removal at any time."
 msgstr ""
+"Viele dieser Parameter dienen als Hilfsmittel zur Fehlersuche und können "
+"jederzeit geändert oder entfernt werden."
 
 #. type: Plain text
 #: src/config/core-components.adoc:151
 msgid "'motion-command-handler.time' - (s32, RO)"
-msgstr ""
+msgstr "'motion-command-handler.time' - (s32, RO)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:152
 msgid "'motion-command-handler.tmax' - (s32, RW)"
-msgstr ""
+msgstr "'motion-command-handler.tmax' - (s32, RW)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:153
 msgid "'motion-controller.time' - (s32, RO)"
-msgstr ""
+msgstr "'motion-controller.time' - (s32, RO)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:154
 msgid "'motion-controller.tmax' - (s32, RW)"
-msgstr ""
+msgstr "'motion-controller.tmax' - (s32, RW)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:155
 msgid "'motion.debug-bit-0' - (bit, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-bit-0' - (bit, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:156
 msgid "'motion.debug-bit-1' - (bit, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-bit-1' - (bit, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:157
 msgid "'motion.debug-float-0' - (float, RO) This is used for debugging purposes."
 msgstr ""
+"'motion.debug-float-0' - (float, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:158
 msgid "'motion.debug-float-1' - (float, RO) This is used for debugging purposes."
 msgstr ""
+"'motion.debug-float-1' - (float, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:159
 msgid "'motion.debug-float-2' - (float, RO) This is used for debugging purposes."
 msgstr ""
+"'motion.debug-float-2' - (float, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:160
 msgid "'motion.debug-float-3' - (float, RO) This is used for debugging purposes."
 msgstr ""
+"'motion.debug-float-3' - (float, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:161
 msgid "'motion.debug-s32-0' - (s32, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-s32-0' - (s32, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:162
 msgid "'motion.debug-s32-1' - (s32, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-s32-1' - (s32, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:166
@@ -13595,11 +13623,16 @@ msgid ""
 "speed gives the time in seconds, and can be used to determine whether the "
 "realtime motion controller is meeting its timing constraints"
 msgstr ""
+"'motion.servo.last-period' - (u32, RO) Die Anzahl der CPU-Zyklen zwischen "
+"den Aufrufen des Servo-Threads. Normalerweise ergibt diese Zahl geteilt "
+"durch die CPU-Geschwindigkeit die Zeit in Sekunden und kann verwendet "
+"werden, um festzustellen, ob der Echtzeit-Bewegungsregler seine Zeitvorgaben "
+"einhält"
 
 #. type: Plain text
 #: src/config/core-components.adoc:167
 msgid "'motion.servo.last-period-ns' - (float, RO)"
-msgstr ""
+msgstr "'motion.servo.last-period-ns' - (float, RO)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:172 man/man9/motion.9:700
@@ -13607,16 +13640,21 @@ msgid ""
 "Generally, these functions are both added to the servo-thread in the order "
 "shown."
 msgstr ""
+"Im Allgemeinen werden diese beiden Funktionen in der angegebenen Reihenfolge "
+"zum Servo-Thread hinzugefügt."
 
 #. type: Plain text
 #: src/config/core-components.adoc:174
+#, fuzzy
 msgid "'motion-command-handler' - Processes motion commands coming from user space"
 msgstr ""
+"'motion-command-handler' - Verarbeitet Bewegungsbefehle aus dem "
+"Benutzerbereich"
 
 #. type: Plain text
 #: src/config/core-components.adoc:175
 msgid "'motion-controller' - Runs the LinuxCNC motion controller"
-msgstr ""
+msgstr "'motion-controller' - Führt die LinuxCNC Bewegungssteuerung aus"
 
 #. type: Plain text
 #: src/config/core-components.adoc:181
@@ -13624,12 +13662,14 @@ msgid ""
 "LinuxCNC can control upto eight spindles.  Motion will produce the following "
 "pins: The 'N' will be the integer of the spindle number. (0-7)"
 msgstr ""
+"LinuxCNC kann bis zu acht Spindeln steuern.  Motion wird die folgenden Pins "
+"anlegen: Das 'N' (ganze Zahl zwischen 0 und 7) entspricht der Spindel-Nummer."
 
 #. type: Title ===
 #: src/config/core-components.adoc:183
 #, no-wrap
 msgid "Pins(((spindle (HAL pins))))"
-msgstr ""
+msgstr "Pins(((Spindel (HAL-Pins))))"
 
 #. type: Plain text
 #: src/config/core-components.adoc:187
@@ -13637,16 +13677,19 @@ msgid ""
 "'spindle.N.at-speed' - (bit, in)  Motion will pause until this pin is TRUE, "
 "under the following conditions:"
 msgstr ""
+"'spindle.N.at-speed' - (bit, in) Die Bewegung wird unter den folgenden "
+"Bedingungen angehalten, bis dieser Pin TRUE ist:"
 
 #. type: Plain text
 #: src/config/core-components.adoc:188
 msgid "before the first feed move after each spindle start or speed change;"
 msgstr ""
+"vor der ersten Vorschubbewegung nach jedem Spindelstart oder Drehzahlwechsel;"
 
 #. type: Plain text
 #: src/config/core-components.adoc:189
 msgid "before the start of every chain of spindle-synchronized moves;"
-msgstr ""
+msgstr "vor dem Beginn jeder Kette von spindelsynchronisierten Bewegungen;"
 
 #. type: Plain text
 #: src/config/core-components.adoc:197
@@ -13659,6 +13702,15 @@ msgid ""
 "with the 'HAL near' component, by comparing requested and actual spindle "
 "speeds."
 msgstr ""
+"und im CSS-Modus bei jedem Übergang von Eilgang zu Vorschub.  Dieser Eingang "
+"kann verwendet werden, um sicherzustellen, dass die Spindel vor dem Beginn "
+"eines Schnittes die volle Drehzahl erreicht hat oder dass eine "
+"Drehmaschinenspindel im CSS-Modus nach einem Durchgang vom großen zum "
+"kleinen Plandurchmesser abgebremst hat, bevor der nächste Durchgang am "
+"großen Durchmesser beginnt.  Viele VFDs haben einen 'bei Drehzahl' Ausgang.  "
+"Andernfalls ist es einfach, dieses Signal mit der Komponente 'HAL near' zu "
+"erzeugen, indem man die gewünschte und die tatsächliche Spindeldrehzahl "
+"vergleicht."
 
 #. type: Plain text
 #: src/config/core-components.adoc:198
@@ -13666,6 +13718,8 @@ msgid ""
 "'spindle.N.brake' - (bit, out) TRUE when the spindle brake should be "
 "applied."
 msgstr ""
+"'spindle.N.brake' - (bit, out) TRUE, wenn die Spindelbremse aktiviert werden "
+"soll."
 
 #. type: Plain text
 #: src/config/core-components.adoc:199
@@ -13673,6 +13727,8 @@ msgid ""
 "'spindle.N.forward' - (bit, out) TRUE when the spindle should rotate "
 "forward."
 msgstr ""
+"'spindle.N.forward' - (bit, out) TRUE wenn sich die Spindel vorwärts drehen "
+"soll."
 
 #. type: Plain text
 #: src/config/core-components.adoc:201
@@ -13681,6 +13737,9 @@ msgid ""
 "synchronized moves, this pin must be hooked to the index-enable pin of the "
 "spindle encoder."
 msgstr ""
+"'spindle.N.index-enable' - (Bit, I/O) Für den korrekten Betrieb von "
+"spindelsynchronisierten Bewegungen muss dieser Pin mit dem Index-Enable-Pin "
+"des Spindelgebers verbunden werden."
 
 #. type: Plain text
 #: src/config/core-components.adoc:202
@@ -13688,11 +13747,13 @@ msgid ""
 "'spindle.N.inhibit' - (bit, in) When this bit is TRUE, the spindle speed is "
 "set to 0."
 msgstr ""
+"'spindle.N.inhibit' - (bit, in) Wenn dieses Bit TRUE ist, wird die "
+"Spindeldrehzahl auf 0 gesetzt."
 
 #. type: Plain text
 #: src/config/core-components.adoc:203
 msgid "'spindle.N.on' - (bit, out) TRUE when spindle should rotate."
-msgstr ""
+msgstr "'spindle.N.on' - (bit, out) TRUE wenn sich die Spindel drehen soll."
 
 #. type: Plain text
 #: src/config/core-components.adoc:204
@@ -13700,6 +13761,8 @@ msgid ""
 "'spindle.N.reverse' - (bit, out) TRUE when the spindle should rotate "
 "backward"
 msgstr ""
+"'spindle.N.reverse' - (bit, out) TRUE wenn sich die Spindel rückwärts drehen "
+"soll"
 
 #. type: Plain text
 #: src/config/core-components.adoc:208
@@ -13710,6 +13773,11 @@ msgid ""
 "spindle-revs increases by 1.0 for each rotation of the spindle in the "
 "clockwise ('M3') direction."
 msgstr ""
+"'spindle.N.revs' - (float, in) Für den korrekten Betrieb von "
+"spindelsynchronisierten Bewegungen muss dieses Signal mit dem Positionspin "
+"des Spindelgebers verbunden werden. Die Position des Spindelgebers sollte so "
+"skaliert werden, dass die Spindelumdrehungen bei jeder Umdrehung der Spindel "
+"im Uhrzeigersinn ('M3') um 1,0 zunehmen."
 
 #. type: Plain text
 #: src/config/core-components.adoc:213
@@ -13721,6 +13789,13 @@ msgid ""
 "component.  If you do not have a spindle encoder, you can loop back "
 "'spindle.N.speed-out-rps'."
 msgstr ""
+"'spindle.N.speed-in' - (float, in) Rückmeldung der tatsächlichen "
+"Spindeldrehzahl in Umdrehungen pro Sekunde.  Dies wird von der Bewegung mit "
+"Vorschub pro Umdrehung ('G95') verwendet.  Wenn Ihr Spindelgeber-Treiber "
+"nicht über einen Geschwindigkeitsausgang verfügt, können Sie einen "
+"geeigneten Ausgang erzeugen, indem Sie die Spindelposition durch eine 'ddt' "
+"Komponente senden.  Wenn Sie keinen Spindelgeber haben, können Sie 'spindle.N"
+".speed-out-rps' durchschleifen."
 
 #. type: Plain text
 #: src/config/core-components.adoc:215
@@ -13729,6 +13804,9 @@ msgid ""
 "per minute. Positive for spindle forward ('M3'), negative for spindle "
 "reverse ('M4')."
 msgstr ""
+"'spindle.N.speed-out' - (float, out) Befohlene Spindeldrehzahl in "
+"Umdrehungen pro Minute. Positiv für Spindel vorwärts ('M3'), negativ für "
+"Spindel rückwärts ('M4')."
 
 #. type: Plain text
 #: src/config/core-components.adoc:217
@@ -13736,6 +13814,8 @@ msgid ""
 "'spindle.N.speed-out-abs' - (float, out) Commanded spindle speed in "
 "rotations per minute. This will always be a positive number."
 msgstr ""
+"'spindle.N.speed-out-abs' - (Float, out) Geforderte Spindeldrehzahl in "
+"Umdrehungen pro Minute. Dies ist immer eine positive Zahl."
 
 #. type: Plain text
 #: src/config/core-components.adoc:219
@@ -13744,6 +13824,9 @@ msgid ""
 "rotations per second. Positive for spindle forward ('M3'), negative for "
 "spindle reverse ('M4')."
 msgstr ""
+"'spindle.N.speed-out-rps' - (float, out) Geforderte Spindeldrehzahl in "
+"Umdrehungen pro Sekunde. Positiv für Spindel vorwärts ('M3'), negativ für "
+"Spindel rückwärts ('M4')."
 
 #. type: Plain text
 #: src/config/core-components.adoc:221
@@ -13751,6 +13834,8 @@ msgid ""
 "'spindle.N.speed-out-rps-abs' - (float, out) Commanded spindle speed in "
 "rotations per second. This will always be a positive number."
 msgstr ""
+"'spindle.N.speed-out-rps-abs' - (float, out) Befohlene Spindeldrehzahl in "
+"Umdrehungen pro Sekunde. Dies ist immer eine positive Zahl."
 
 #. type: Plain text
 #: src/config/core-components.adoc:223
@@ -13759,6 +13844,9 @@ msgid ""
 "M19. Value of the M19 R word parameter plus the value of the "
 "[RS274NGC]ORIENT_OFFSET ini parameter."
 msgstr ""
+"'spindle.N.orient-angle' - (float,out) Gewünschte Spindelausrichtung für "
+"M19. Wert des M19 R-Wort-Parameters plus dem Wert des [RS274NGC]"
+"ORIENT_OFFSET ini-Parameters."
 
 #. type: Plain text
 #: src/config/core-components.adoc:224
@@ -13766,6 +13854,8 @@ msgid ""
 "'spindle.N.orient-mode' - (s32,out) Desired spindle rotation mode "
 "M19. Default 0."
 msgstr ""
+"'spindle.N.orient-mode' - (s32,out) Gewünschter Rotationsmodus der Spindel "
+"M19. Voreinstellung 0."
 
 #. type: Plain text
 #: src/config/core-components.adoc:228
@@ -13774,15 +13864,25 @@ msgid ""
 "by M19. Cleared by any of M3,M4,M5.  If spindle-orient-fault is not zero "
 "during spindle-orient true, the M19 command fails with an error message."
 msgstr ""
+"'spindle.N.orient' - (out,bit) Zeigt den Beginn des "
+"Spindelorientierungszyklus an. Wird von M19 gesetzt. Wird gelöscht durch M3, "
+"M4 oder M5.  Wenn spindle-orient-fault während spindle-orient true nicht "
+"Null ist, schlägt der Befehl M19 mit einer Fehlermeldung fehl."
 
 #. type: Plain text
 #: src/config/core-components.adoc:231
+#, fuzzy
 msgid ""
 "'spindle.N.is-oriented' - (in, bit) Acknowledge pin for "
 "spindle-orient. Completes orient cycle.  If spindle-orient was true when "
 "spindle-is-oriented was asserted, the spindle-orient pin is cleared and the "
 "spindle-locked pin is asserted. Also, the spindle-brake pin is asserted."
 msgstr ""
+"'spindel.N.is-oriented' - (in, bit) Bestätigungs-(engl. acknowledge)-Pin für "
+"\"spindel-orient\". Schließt den Orientierungszyklus ab.  Wenn \"spindle-"
+"orient\" wahr war, als \"spindle-is-oriented\" bestätigt wurde, wird der Pin "
+"\"spindle-orient\" gelöscht und der Pin \"spindle-locked\" bestätigt. "
+"Außerdem wird der Pin \"spindle-brake\" aktiviert."
 
 #. type: Plain text
 #: src/config/core-components.adoc:233
@@ -13790,39 +13890,45 @@ msgid ""
 "'spindle.N.orient-fault' - (s32, in) Fault code input for orient cycle. Any "
 "value other than zero will cause the orient cycle to abort."
 msgstr ""
+"'spindle.N.orient-fault' - (s32, in) Fehlercodeeingabe für den "
+"Orientierungszyklus. Jeder Wert ungleich Null führt zum Abbruch des "
+"Orientierungszyklus."
 
 #. type: Plain text
 #: src/config/core-components.adoc:234
+#, fuzzy
 msgid ""
 "'spindle.N.lock' - (bit, out) Spindle orient complete pin. Cleared by any of "
 "M3,M4,M5."
 msgstr ""
+"'spindle.N.lock' - (bit, out) Spindel-Orientierung-durchgeführt-Pin. "
+"Zurückgesetzt durch M3, M4 oder M5."
 
 #. type: Block title
 #: src/config/core-components.adoc:235
 #, no-wrap
 msgid "HAL pin usage for M19 orient spindle"
-msgstr ""
+msgstr "Verwendung des HAL-Pins für die M19-Spindel-Orientierung"
 
 #. type: Plain text
 #: src/config/core-components.adoc:237
 msgid "Conceptually the spindle is in one of the following modes:"
-msgstr ""
+msgstr "Konzeptionell befindet sich die Spindel in einem der folgenden Modi:"
 
 #. type: Plain text
 #: src/config/core-components.adoc:239
 msgid "rotation mode (the default)"
-msgstr ""
+msgstr "Rotationsmodus (die Standardeinstellung)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:240
 msgid "searching for desired orientation mode"
-msgstr ""
+msgstr "Suchend nach der gewünschten Orientierung"
 
 #. type: Plain text
 #: src/config/core-components.adoc:241
 msgid "orientation complete mode."
-msgstr ""
+msgstr "Orientierung-durchgeführt-Modus."
 
 #. type: Plain text
 #: src/config/core-components.adoc:246
@@ -13832,6 +13938,11 @@ msgid ""
 "target position is specified by the `spindle.N.orient-angle` and "
 "`spindle.N.orient-fwd` pins and driven by the M19 R and P parameters."
 msgstr ""
+"Wenn ein M19 ausgeführt wird, wechselt die Spindel in den Modus 'Suche nach "
+"gewünschter Orientierung', und der HAL-Pin `spindle.N.orient` wird "
+"aktiviert.  Die gewünschte Zielposition wird durch die Pins \"spindle.N."
+"orient-angle\" und \"spindle.N.orient-fwd\" festgelegt und durch die M19-"
+"Parameter R und P gesteuert."
 
 #. type: Plain text
 #: src/config/core-components.adoc:250
@@ -13840,6 +13951,10 @@ msgid ""
 "the spindle to the desired position. When this is complete, the HAL logic is "
 "expected to acknowledge this by asserting the `spindle.N.is-oriented` pin."
 msgstr ""
+"Es wird erwartet, dass die HAL-Unterstützungslogik auf `spindle.N.orient` "
+"reagiert, indem sie die Spindel in die gewünschte Position bewegt. Wenn dies "
+"abgeschlossen ist, wird erwartet, dass die HAL-Logik dies durch die "
+"Bestätigung des Pins \"Spindle.N.is-oriented\" ."
 
 #. type: Plain text
 #: src/config/core-components.adoc:254
@@ -13849,6 +13964,11 @@ msgid ""
 "It also raises the `spindle.N.brake` pin. The spindle now is in 'orientation "
 "complete' mode."
 msgstr ""
+"Motion quittiert dies durch Deaktivierung des Pins \"Spindle.N.orient\" und "
+"aktiviert den Pin \"Spindle.N.locked\", um den Modus \"Orientierung "
+"abgeschlossen\" anzuzeigen.  Außerdem wird der Pin \"spindle.N.brake\" "
+"angehoben. Die Spindel befindet sich nun im Modus 'Orientierung "
+"abgeschlossen'."
 
 #. type: Plain text
 #: src/config/core-components.adoc:260
@@ -13858,6 +13978,11 @@ msgid ""
 "the M19 command is aborted, a message including the fault code is displayed, "
 "and the motion queue is flushed.  The spindle reverts to rotation mode."
 msgstr ""
+"Wenn der Pin \"spindle.N.orient-fault\" einen Wert ungleich Null hat, "
+"während \"spindle.N.orient\" wahr ist und \"spindle.N.is oriented\" noch "
+"nicht aktiviert ist, wird der M19-Befehl abgebrochen, eine Meldung mit dem "
+"Fehlercode angezeigt und die Bewegungswarteschlange geleert.  Die Spindel "
+"kehrt in den Rotationsmodus zurück."
 
 #. type: Plain text
 #: src/config/core-components.adoc:264
@@ -13866,6 +13991,10 @@ msgid ""
 "orientation' or 'orientation complete' mode.  This is indicated by "
 "deasserting both the `spindle-orient` and `spindle-locked` pins."
 msgstr ""
+"Außerdem kann jeder der Befehle M3, M4 oder M5 entweder den Modus 'Suche "
+"nach gewünschter Orientierung' oder 'Orientierung abgeschlossen' abbrechen.  "
+"Dies wird durch das Deassertieren der Pins \"spindle-orient\" und \"spindle-"
+"locked\" angezeigt."
 
 #. type: Plain text
 #: src/config/core-components.adoc:267
@@ -13873,21 +14002,23 @@ msgid ""
 "The `spindle-orient-mode` pin reflects the M19 P word and shall be "
 "interpreted as follows:"
 msgstr ""
+"Der Pin \"spindle-orient-mode\" spiegelt das M19 P-Wort wider und ist wie "
+"folgt zu interpretieren:"
 
 #. type: Plain text
 #: src/config/core-components.adoc:269
 msgid "0: rotate clockwise or counterclockwise for smallest angular movement"
-msgstr ""
+msgstr "0: Drehen im oder gegen den Uhrzeigersinn für kleinste Winkelbewegung"
 
 #. type: Plain text
 #: src/config/core-components.adoc:270
 msgid "1: always rotate clockwise"
-msgstr ""
+msgstr "1: immer rot"
 
 #. type: Plain text
 #: src/config/core-components.adoc:271
 msgid "2: always rotate counterclockwise"
-msgstr ""
+msgstr "2: immer gegen den Uhrzeigersinn drehen"
 
 #. type: Plain text
 #: src/config/core-components.adoc:275
@@ -13896,12 +14027,16 @@ msgid ""
 "value based on spindle encoder position, `spindle-orient-angle` and "
 "`spindle-orient-mode`."
 msgstr ""
+"Sie kann mit der HAL-Komponente \"orient\" verwendet werden, die einen PID-"
+"Befehlswert auf der Grundlage der Spindelgeberposition, des `spindle-orient-"
+"angle` (\"Spindelorientierungswinkel\") and `spindle-orient-mode` ("
+"\"Spindelorientierungsmodus\") liefert."
 
 #. type: Title ==
 #: src/config/core-components.adoc:276
 #, no-wrap
 msgid "Axis and Joint Pins and Parameters"
-msgstr ""
+msgstr "Achs- und Gelenkpins und Parameter"
 
 #. type: Plain text
 #: src/config/core-components.adoc:282
@@ -13911,22 +14046,29 @@ msgid ""
 "joints and axes.] They are read and updated by the 'motion-controller' "
 "function."
 msgstr ""
+"Diese Pins und Parameter werden durch das Echtzeitmodul 'motmod' angelegt.  ["
+"In 'trivial kinematics' Maschinen gibt es eine Eins-zu-Eins-Entsprechung "
+"zwischen Gelenken und Achsen.] Sie werden von der Funktion 'motion-"
+"controller' gelesen und aktualisiert."
 
 #. type: Plain text
 #: src/config/core-components.adoc:284
 msgid "See the motion man page 'motion(9)' for details on the pins and parameters."
 msgstr ""
+"Einzelheiten zu den Pins und Parametern finden Sie in der Motion-Manpage "
+"'motion(9)'."
 
 #. type: Labeled list
 #: src/config/core-components.adoc:285 src/hal/components.adoc:32
 #, no-wrap
 msgid "iocontrol"
-msgstr ""
+msgstr "iocontrol"
 
 #. type: Plain text
 #: src/config/core-components.adoc:288
 msgid "iocontrol - accepts NML I/O commands, interacts with HAL in userspace."
 msgstr ""
+"iocontrol - nimmt NML-E/A-Befehle entgegen, interagiert mit HAL im Userspace."
 
 #. type: Plain text
 #: src/config/core-components.adoc:292
@@ -13935,12 +14077,16 @@ msgid ""
 "requirements or simply need more i/o, consider using the realtime "
 "synchronized i/o provided by <<sec:motion,motion>> instead."
 msgstr ""
+"Die Signale werden im Userspace ein- und ausgeschaltet - wenn Sie strenge "
+"Timing-Anforderungen haben oder einfach mehr E/A benötigen, sollten Sie "
+"stattdessen die von <<sec:motion,Motion>> bereitgestellte "
+"echtzeitsynchronisierte E/A verwenden."
 
 #. type: Title ===
 #: src/config/core-components.adoc:293
 #, no-wrap
 msgid "Pins (((iocontrol (HAL pins))))"
-msgstr ""
+msgstr "Pins (((iocontrol (HAL-Pins))))"
 
 #. type: Plain text
 #: src/config/core-components.adoc:296
@@ -13948,11 +14094,15 @@ msgid ""
 "'iocontrol.0.coolant-flood' - (bit, out) TRUE when flood coolant is "
 "requested."
 msgstr ""
+"'iocontrol.0.coolant-flood' - (bit, out) TRUE wenn Kühlmittelflut "
+"angefordert wird."
 
 #. type: Plain text
 #: src/config/core-components.adoc:297
 msgid "'iocontrol.0.coolant-mist' - (bit, out) TRUE when mist coolant is requested."
 msgstr ""
+"'iocontrol.0.coolant-mist' - (bit, out) TRUE wenn Kühlmittelnebel "
+"angefordert wird."
 
 #. type: Plain text
 #: src/config/core-components.adoc:298
@@ -13960,11 +14110,13 @@ msgid ""
 "'iocontrol.0.emc-enable-in' - (bit, in) Should be driven FALSE when an "
 "external E-Stop condition exists."
 msgstr ""
+"'iocontrol.0.emc-enable-in' - (Bit, in) Sollte FALSE sein, wenn eine externe "
+"Not-Aus-Bedingung vorliegt."
 
 #. type: Plain text
 #: src/config/core-components.adoc:299
 msgid "'iocontrol.0.lube' - (bit, out) TRUE when lube is commanded."
-msgstr ""
+msgstr "'iocontrol.0.lube' - (bit, out) TRUE wenn lube befohlen wird."
 
 #. type: Plain text
 #: src/config/core-components.adoc:300
@@ -13972,11 +14124,15 @@ msgid ""
 "'iocontrol.0.lube_level' - (bit, in) Should be driven TRUE when lube level "
 "is high enough."
 msgstr ""
+"'iocontrol.0.lube_level' - (bit, in) Sollte auf TRUE gesetzt werden, wenn "
+"der Schmiermittelstand hoch genug ist."
 
 #. type: Plain text
 #: src/config/core-components.adoc:301
 msgid "'iocontrol.0.tool-change' - (bit, out) TRUE when a tool change is requested."
 msgstr ""
+"'iocontrol.0.tool-change' - (bit, out) TRUE wenn ein Werkzeugwechsel "
+"angefordert wird."
 
 #. type: Plain text
 #: src/config/core-components.adoc:302
@@ -13984,11 +14140,13 @@ msgid ""
 "'iocontrol.0.tool-changed' - (bit, in) Should be driven TRUE when a tool "
 "change is completed."
 msgstr ""
+"'iocontrol.0.tool-changed' - (bit, in) Sollte TRUE sein, wenn ein "
+"Werkzeugwechsel abgeschlossen ist."
 
 #. type: Plain text
 #: src/config/core-components.adoc:303
 msgid "'iocontrol.0.tool-number' - (s32, out) The current tool number."
-msgstr ""
+msgstr "'iocontrol.0.tool-number' - (s32, out) Die aktuelle Werkzeugnummer."
 
 #. type: Plain text
 #: src/config/core-components.adoc:304
@@ -13996,6 +14154,8 @@ msgid ""
 "'iocontrol.0.tool-prep-number' - (s32, out) The number of the next tool, "
 "from the RS274NGC T-word."
 msgstr ""
+"'iocontrol.0.tool-prep-number' - (s32, out) Die Nummer des nächsten "
+"Werkzeugs, aus dem RS274NGC T-Wort."
 
 #. type: Plain text
 #: src/config/core-components.adoc:305
@@ -14003,6 +14163,8 @@ msgid ""
 "'iocontrol.0.tool-prepare' - (bit, out) TRUE when a tool prepare is "
 "requested."
 msgstr ""
+"'iocontrol.0.tool-prepare' - (bit, out) TRUE wenn eine Werkzeugvorbereitung "
+"angefordert wird."
 
 #. type: Plain text
 #: src/config/core-components.adoc:306
@@ -14010,6 +14172,8 @@ msgid ""
 "'iocontrol.0.tool-prepared' - (bit, in) Should be driven TRUE when a tool "
 "prepare is completed."
 msgstr ""
+"'iocontrol.0.tool-prepared' - (bit, in) Sollte auf TRUE gesetzt werden, wenn "
+"eine Werkzeugvorbereitung abgeschlossen ist."
 
 #. type: Plain text
 #: src/config/core-components.adoc:307
@@ -14017,6 +14181,8 @@ msgid ""
 "'iocontrol.0.user-enable-out' - (bit, out) FALSE when an internal E-Stop "
 "condition exists."
 msgstr ""
+"'iocontrol.0.user-enable-out' - (bit, out) FALSE, wenn eine interne Not-Aus-"
+"Bedingung vorliegt."
 
 #. type: Plain text
 #: src/config/core-components.adoc:308
@@ -14024,98 +14190,102 @@ msgid ""
 "'iocontrol.0.user-request-enable' - (bit, out) TRUE when the user has "
 "requested that E-Stop be cleared."
 msgstr ""
+"'iocontrol.0.user-request-enable' - (bit, out) TRUE, wenn der Benutzer die "
+"Freigabe des Notausschalters angefordert hat."
 
 #. type: Title ==
 #: src/config/core-components.adoc:309
 #, no-wrap
 msgid "ini settings"
-msgstr ""
+msgstr "INI-Einstellungen"
 
 #. type: Plain text
 #: src/config/core-components.adoc:312
 msgid "A number of ini settings are made available as hal input pins."
 msgstr ""
+"Eine Reihe von INI-Einstellungen werden als halbe Eingangspins zur Verfügung "
+"gestellt."
 
 #. type: Title ===
 #: src/config/core-components.adoc:313
 #, no-wrap
 msgid "Pins (((ini settings (HAL pins))))"
-msgstr ""
+msgstr "Pins (((INI-Einstellungen (HAL-Pins))))"
 
 #. type: Plain text
 #: src/config/core-components.adoc:316
 msgid "N refers to a joint number, L refers to an axis letter"
-msgstr ""
+msgstr "N bezieht sich auf eine Gelenknummer, L auf einen Achsenbuchstaben"
 
 #. type: Plain text
 #: src/config/core-components.adoc:318
 msgid "'ini.N.ferror' - (float, in) [JOINT_N]FERROR"
-msgstr ""
+msgstr "\"Ini. N.ferror' - (float, in) [JOINT_N]FERROR"
 
 #. type: Plain text
 #: src/config/core-components.adoc:319
 msgid "'ini.N.min_ferror' - (float, in) [JOINT_N]MIN_FERROR"
-msgstr ""
+msgstr "'ini.N.min_ferror' - (float, in) [JOINT_N]MIN_FERROR"
 
 #. type: Plain text
 #: src/config/core-components.adoc:320
 msgid "'ini.N.backlash' - (float, in) [JOINT_N]BACKLASH"
-msgstr ""
+msgstr "'ini.N.backlash' - (float, in) [JOINT_N]BACKLASH"
 
 #. type: Plain text
 #: src/config/core-components.adoc:321
 msgid "'ini.N.min_limit' - (float, in) [JOINT_N]MIN_LIMIT"
-msgstr ""
+msgstr "'ini.N.min_limit' - (float, in) [JOINT_N]MIN_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:322
 msgid "'ini.N.max_limit' - (float, in) [JOINT_N]MAX_LIMIT"
-msgstr ""
+msgstr "'ini.N.max_limit' - (float, in) [JOINT_N]MAX_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:323
 msgid "'ini.N.max_velocity' - (float, in) [JOINT_N]MAX_VELOCITY"
-msgstr ""
+msgstr "'ini.N.max_velocity' - (float, in) [JOINT_N]MAX_VELOCITY"
 
 #. type: Plain text
 #: src/config/core-components.adoc:324
 msgid "'ini.N.max_acceleration' - (float, in) [JOINT_N]MAX_ACCELERATION"
-msgstr ""
+msgstr "'ini.N.max_acceleration' - (float, in) [JOINT_N]MAX_ACCELERATION"
 
 #. type: Plain text
 #: src/config/core-components.adoc:325
 msgid "'ini.N.home' - (float, in) [JOINT_N]HOME"
-msgstr ""
+msgstr "'ini.N.home' - (float, in) [JOINT_N]HOME"
 
 #. type: Plain text
 #: src/config/core-components.adoc:326
 msgid "'ini.N.home_offset' - (float, in) [JOINT_N]HOME_OFFSET"
-msgstr ""
+msgstr "'ini.N.home_offset' - (float, in) [JOINT_N]HOME_OFFSET"
 
 #. type: Plain text
 #: src/config/core-components.adoc:327
 msgid "'ini.N.home_offset' - (s32, in) [JOINT_N]HOME_SEQUENCE"
-msgstr ""
+msgstr "'ini.N.home_offset' - (s32, in) [JOINT_N]HOME_SEQUENCE"
 
 #. type: Plain text
 #: src/config/core-components.adoc:328
 msgid "'ini.L.min_limit' - (float, in) [AXIS_L]MIN_LIMIT"
-msgstr ""
+msgstr "'ini.L.min_limit' - (float, in) [AXIS_L]MIN_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:329
 msgid "'ini.L.max_limit' - (float, in) [AXIS_L]MAX_LIMIT"
-msgstr ""
+msgstr "'ini.L.max_limit' - (float, in) [AXIS_L]MAX_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:330
 msgid "'ini.L.max_velocity' - (float, in) [AXIS_L]MAX_VELOCITY"
-msgstr ""
+msgstr "'ini.L.max_velocity' - (float, in) [AXIS_L]MAX_VELOCITY"
 
 #. type: Plain text
 #: src/config/core-components.adoc:331
 msgid "'ini.L.max_acceleration' - (float, in) [AXIS_L]MAX_ACCELERATION"
-msgstr ""
+msgstr "'ini.L.max_acceleration' - (float, in) [AXIS_L]MAX_ACCELERATION"
 
 #. type: Plain text
 #: src/config/core-components.adoc:341
@@ -14129,11 +14299,21 @@ msgid ""
 "pin values when a program is running will not have effect until the program "
 "is stopped and the motion_state is again free."
 msgstr ""
+"Die achsspezifischen Pins min_limit und max_limit werden nach der "
+"Referenzfahrt kontinuierlich berücksichtigt.  Die achsspezifischen Pins "
+"ferror und min_ferror werden berücksichtigt, wenn die Maschine eingeschaltet "
+"ist und sich nicht in Position befindet.  Die achsspezifischen Pins "
+"max_velocity und max_acceleration werden abgetastet, wenn die Maschine "
+"eingeschaltet und der motion_state frei ist (Referenzfahrt oder Jogging), "
+"aber nicht, wenn ein Programm läuft (Auto-Modus) oder im MDI-Modus.  "
+"Folglich hat eine Änderung der Pin-Werte bei laufendem Programm erst dann "
+"Auswirkungen, wenn das Programm gestoppt wird und der motion_state wieder "
+"frei ist."
 
 #. type: Plain text
 #: src/config/core-components.adoc:343
 msgid "'ini.traj_arc_blend_enable' - (bit, in) [TRAJ]ARC_BLEND_ENABLE"
-msgstr ""
+msgstr "'ini.traj_arc_blend_enable' - (bit, in) [TRAJ]ARC_BLEND_ENABLE"
 
 #. type: Plain text
 #: src/config/core-components.adoc:344
@@ -14141,11 +14321,14 @@ msgid ""
 "'ini.traj_arc_blend_fallback_enable' - (bit, in) "
 "[TRAJ]ARC_BLEND_FALLBACK_ENABLE"
 msgstr ""
+"'ini.traj_arc_blend_fallback_enable' - (bit, in) "
+"[TRAJ]ARC_BLEND_FALLBACK_ENABLE"
 
 #. type: Plain text
 #: src/config/core-components.adoc:345
 msgid "'ini.traj_arc_blend_gap_cycles' - (float, in) [TRAJ]ARC_BLEND_GAP_CYCLES"
 msgstr ""
+"'ini.traj_arc_blend_gap_cycles' - (float, in) [TRAJ]ARC_BLEND_GAP_CYCLES"
 
 #. type: Plain text
 #: src/config/core-components.adoc:346
@@ -14153,11 +14336,13 @@ msgid ""
 "'ini.traj_arc_blend_optimization_depth' - (float, in) "
 "[TRAJ]ARC_BLEND_OPTIMIZATION_DEPTH"
 msgstr ""
+"'ini.traj_arc_blend_optimization_depth' - (float, in) "
+"[TRAJ]ARC_BLEND_OPTIMIZATION_DEPTH"
 
 #. type: Plain text
 #: src/config/core-components.adoc:347
 msgid "'ini.traj_arc_blend_ramp_freq' - (float, in) [TRAJ]ARC_BLEND_RAMP_FREQ"
-msgstr ""
+msgstr "'ini.traj_arc_blend_ramp_freq' - (float, in) [TRAJ]ARC_BLEND_RAMP_FREQ"
 
 #. type: Plain text
 #: src/config/core-components.adoc:352
@@ -14166,53 +14351,59 @@ msgid ""
 "while a program is running may not have immediate effect due to queueing of "
 "commands."
 msgstr ""
+"The traj_arc_blend pins are sampled continuously but changing pin values "
+"while a program is running may not have immediate effect due to queueing of "
+"commands."
 
 #. type: Plain text
 #: src/config/core-components.adoc:354
 msgid "'ini.traj_default_acceleration' - (float, in) [TRAJ]DEFAULT_ACCELERATION"
 msgstr ""
+"'ini.traj_default_acceleration' - (float, in) [TRAJ]DEFAULT_ACCELERATION"
 
 #. type: Plain text
 #: src/config/core-components.adoc:355
 msgid "'ini.traj_default_velocity' - (float, in) [TRAJ]DEFAULT_VELOCITY"
-msgstr ""
+msgstr "'ini.traj_default_velocity' - (float, in) [TRAJ]DEFAULT_VELOCITY"
 
 #. type: Plain text
 #: src/config/core-components.adoc:356
 msgid "'ini.traj_max_acceleration' - (float, in) [TRAJ]MAX_ACCELERATION"
-msgstr ""
+msgstr "'ini.traj_max_acceleration' - (float, in) [TRAJ]MAX_ACCELERATION"
 
 #. type: Title =
 #: src/config/ini-config.adoc:5
 #, no-wrap
 msgid "INI Configuration(((INI Configuration)))"
-msgstr ""
+msgstr "INI Konfiguration(((INI Konfiguration)))"
 
 #. type: Title ==
 #: src/config/ini-config.adoc:13
 #, no-wrap
 msgid "The INI File Components(((INI File,Components)))"
-msgstr ""
+msgstr "Die INI-Datei Komponenten(((INI-Datei,Komponenten)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:16
 msgid "A typical INI file follows a rather simple layout that includes;"
 msgstr ""
+"Eine typische INI-Datei hat ein recht einfaches Layout, das Folgendes "
+"umfasst;"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:18
 msgid "comments"
-msgstr ""
+msgstr "Kommentare"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:19
 msgid "sections"
-msgstr ""
+msgstr "Abschnitte"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:20
 msgid "variables"
-msgstr ""
+msgstr "Variablen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:23
@@ -14220,12 +14411,14 @@ msgid ""
 "Each of these elements is separated on single lines. Each end of line or "
 "newline character creates a new element."
 msgstr ""
+"Jedes dieser Elemente wird in einzelnen Zeilen getrennt. Jedes Zeilenende "
+"oder Zeilenumbruchzeichen erzeugt ein neues Element."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:24
 #, no-wrap
 msgid "Comments(((INI File,Components,Comments)))"
-msgstr ""
+msgstr "Kommentare(((INI-Datei,Komponenten,Kommentare)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:30
@@ -14235,6 +14428,10 @@ msgid ""
 "by the software. Comments can be used to describe what an INI element will "
 "do."
 msgstr ""
+"Eine Kommentarzeile wird mit einem ; oder einem # eingeleitet. Wenn der INI-"
+"Leser eines dieser Zeichen am Anfang einer Zeile sieht, wird der Rest der "
+"Zeile von der Software ignoriert. Kommentare können verwendet werden, um zu "
+"beschreiben, was ein INI-Element tun wird."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:34
@@ -14243,6 +14440,8 @@ msgid ""
 "; This is my mill configuration file.\n"
 "# I set it up on January 12, 2012\n"
 msgstr ""
+"; Dies ist die Konfigurationsdatei meiner Fräsmaschine\n"
+"# Ich habe sie am 12. Januar 2012 eingerichtet.\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:38
@@ -14250,6 +14449,8 @@ msgid ""
 "Comments can also be used to 'turn off' a variable. This makes it easier to "
 "pick between different variables."
 msgstr ""
+"Kommentare können auch zum 'Ausschalten' einer Variable verwendet werden. "
+"Das macht es einfacher, zwischen verschiedenen Variablen zu wählen."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:42
@@ -14258,6 +14459,8 @@ msgid ""
 "DISPLAY = axis\n"
 "# DISPLAY = touchy\n"
 msgstr ""
+"DISPLAY = axis\n"
+"# DISPLAY = touchy\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:48
@@ -14266,6 +14469,10 @@ msgid ""
 "is commented out. If someone carelessly edits a list like this and leaves "
 "two of the lines uncommented, the first one encountered will be used."
 msgstr ""
+"In dieser Liste wird die Variable DISPLAY auf axis gesetzt, weil die andere "
+"auskommentiert ist. Wenn jemand unvorsichtigerweise eine Liste wie diese "
+"bearbeitet und zwei der Zeilen unkommentiert lässt, wird die zuerst "
+"gefundene Zeile verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:51
@@ -14273,12 +14480,14 @@ msgid ""
 "Note that inside a variable, the \"#\" and \";\" characters do not denote "
 "comments:"
 msgstr ""
+"Beachten Sie, dass die Zeichen \"#\" und \";\" innerhalb einer Variablen "
+"nicht für Kommentare stehen:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:54
 #, no-wrap
 msgid "INCORRECT = value     # and a comment\n"
-msgstr ""
+msgstr "FALSCH = Wert # und ein Kommentar\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:57
@@ -14287,12 +14496,14 @@ msgid ""
 "# Correct Comment\n"
 "CORRECT = value\n"
 msgstr ""
+"# Korrekter Kommentar\n"
+"CORRECT = Wert\n"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:60
 #, no-wrap
 msgid "Sections(((INI File,Components,Sections)))"
-msgstr ""
+msgstr "Abschnitte(((INI-Datei,Komponenten,Abschnitte)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:66
@@ -14302,16 +14513,20 @@ msgid ""
 "unimportant. Sections begin at the section name and end at the next section "
 "name."
 msgstr ""
+"Zusammenhängende Teile einer INI-Datei sind in Abschnitte unterteilt.  Der "
+"Name eines Abschnitts ist in Klammern eingeschlossen, etwa so '[DIESER "
+"ABSCHNITT]'. Die Reihenfolge der Abschnitte ist unerheblich. Die Abschnitte "
+"beginnen mit dem Abschnittsnamen und enden mit dem nächsten Abschnittsnamen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:68
 msgid "The following sections are used by LinuxCNC:"
-msgstr ""
+msgstr "Die folgenden Abschnitte werden von LinuxCNC verwendet:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:70
 msgid "`<<sub:ini:sec:emc,[EMC]>>` general information"
-msgstr ""
+msgstr "`<<sub:ini:sec:emc,[EMC]>>` allgemeine Informationen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:71
@@ -14319,11 +14534,14 @@ msgid ""
 "`<<sub:ini:sec:display,[DISPLAY]>>` settings related to the graphical user "
 "interface"
 msgstr ""
+"`<<sub:ini:sec:display,[DISPLAY]>>` Einstellungen im Zusammenhang mit der "
+"grafischen Benutzeroberfläche"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:72
 msgid "`<<sub:ini:sec:filter,[FILTER]>>` settings input filter programs"
 msgstr ""
+"`<<sub:ini:sec:filter,[FILTER]>>` Einstellungen für Eingaben-Filterprogramme"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:73
@@ -14331,6 +14549,8 @@ msgid ""
 "`<<sub:ini:sec:rs274ngc,[RS274NGC]>>` settings used by the G-code "
 "interpreter"
 msgstr ""
+"`<<sub:ini:sec:rs274ngc,[RS274NGC]>>` vom G-Code-Interpreter verwendete "
+"Einstellungen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:74
@@ -14338,21 +14558,24 @@ msgid ""
 "`<<sub:ini:sec:emcmot,[EMCMOT]>>` settings used by the real time motion "
 "controller"
 msgstr ""
+"`<<sub:ini:sec:emcmot,[EMCMOT]>>` Einstellungen, die von der Echtzeit-"
+"Bewegungssteuerung verwendet werden"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:75
 msgid "`<<sub:ini:sec:task,[TASK]>>` settings used by the task controller"
 msgstr ""
+"`<<sub:ini:sec:task,[TASK]>>` vom Taskcontroller verwendete Einstellungen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:76
 msgid "`<<sub:ini:sec:hal,[HAL]>>` specifies .hal files"
-msgstr ""
+msgstr "'<<sub:ini:sec:hal,[HAL]>>' gibt HAL-Dateien an"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:77
 msgid "`<<sub:ini:sec:halui,[HALUI]>>` MDI commands used by HALUI"
-msgstr ""
+msgstr "`<<sub:ini:sec:halui,[HALUI]>>` Von HALUI verwendete MDI-Befehle"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:78
@@ -14360,6 +14583,8 @@ msgid ""
 "`<<sub:ini:sec:applications,[APPLICATIONS]>>` Other applications to be "
 "started by LinuxCNC"
 msgstr ""
+"`<<sub:ini:sec:applications,[APPLICATIONS]>>` Andere Anwendungen, die von "
+"LinuxCNC gestartet werden sollen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:79
@@ -14367,32 +14592,35 @@ msgid ""
 "`<<sub:ini:sec:traj,[TRAJ]>>` additional settings used by the real time "
 "motion controller"
 msgstr ""
+"`<<sub:ini:sec:traj,[TRAJ]>>` zusätzliche Einstellungen, die von der "
+"Echtzeit-Bewegungssteuerung verwendet werden"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:80
 msgid "`<<sub:ini:sec:joint-num,[JOINT_n]>>` individual joint variables"
-msgstr ""
+msgstr "`<<sub:ini:sec:joint-num,[JOINT_n]>>` einzelne Gelenkvariablen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:81
 msgid "`<<sub:ini:sec:axis-letter,[AXIS_l]>>` individual axis variables"
-msgstr ""
+msgstr "`<<sub:ini:sec:axis-letter,[AXIS_l]>>` einzelne Achsenvariablen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:82
 msgid "`<<sub:ini:sec:kins,[KINS]>>` kinematics variables"
-msgstr ""
+msgstr "`<<sub:ini:sec:kins,[KINS]>>` Variablen für die Kinematik"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:83
 msgid "`<<sub:ini:sec:emcio,[EMCIO]>>` settings used by the I/O Controller"
 msgstr ""
+"`<<sub:ini:sec:emcio,[EMCIO]>>` vom E/A-Controller verwendete Einstellungen"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:85
 #, no-wrap
 msgid "Variables(((INI File,Components,Variables)))"
-msgstr ""
+msgstr "Variablen(((INI-Datei,Komponenten,Variablen)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:92
@@ -14403,18 +14631,23 @@ msgid ""
 "string symbols if you want to or need to. A variable name is often called a "
 "keyword."
 msgstr ""
+"Eine Variablenzeile besteht aus einem Variablennamen, einem "
+"Gleichheitszeichen (=) und einem Wert. Als Wert wird alles vom ersten nicht-"
+"weißen Leerzeichen nach dem = bis zum Ende der Zeile übergeben, so dass Sie "
+"Leerzeichen in Stringsymbole einbetten können, wenn Sie dies wollen oder "
+"müssen. Ein Variablenname wird oft auch als Schlüsselwort bezeichnet."
 
 #. type: Block title
 #: src/config/ini-config.adoc:93
 #, no-wrap
 msgid "Variable Example"
-msgstr ""
+msgstr "Beispiel für eine Variable"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:96
 #, no-wrap
 msgid "MACHINE = My Machine\n"
-msgstr ""
+msgstr "MACHINE = My Machine\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:101
@@ -14423,17 +14656,21 @@ msgid ""
 "(\\)  character.  A maximum of MAX_EXTEND_LINES (==20) are allowed.  There "
 "must be no whitespace following the trailing backslash character."
 msgstr ""
+"Eine variable Zeile kann mit einem terminalen Backslash (\\) auf mehrere "
+"Zeilen erweitert werden.  Es sind maximal MAX_EXTEND_LINES (==20) zulässig.  "
+"Nach dem abschließenden Backslash-Zeichen darf kein Leerzeichen stehen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:103
 msgid "Section identifiers may not be extended to multiple lines."
 msgstr ""
+"Abschnittsbezeichnungen dürfen nicht auf mehrere Zeilen ausgedehnt werden."
 
 #. type: Block title
 #: src/config/ini-config.adoc:104
 #, no-wrap
 msgid "Variable with Line extends Example"
-msgstr ""
+msgstr "Beispiel für Variable mit Zeilenerweiterung"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:113
@@ -14447,6 +14684,13 @@ msgid ""
 "ini.1.max_velocity \\\n"
 "ini.2.max_velocity\n"
 msgstr ""
+"APP = sim_pin \\\n"
+"ini.0.max_acceleration \\\n"
+"ini.1.max_acceleration \\\n"
+"ini.2.max_acceleration \\\n"
+"ini.0.max_velocity \\\n"
+"ini.1.max_velocity \\\n"
+"ini.2.max_velocity\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:117
@@ -14454,6 +14698,8 @@ msgid ""
 "The following sections detail each section of the configuration file, using "
 "sample values for the configuration lines."
 msgstr ""
+"In den folgenden Abschnitten wird jeder Abschnitt der Konfigurationsdatei "
+"anhand von Beispielwerten für die Konfigurationszeilen erläutert."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:121
@@ -14462,6 +14708,9 @@ msgid ""
 "variable names as shown. In the following example the variable 'MACHINE' is "
 "assigned the value 'My Machine'."
 msgstr ""
+"Variablen, die von LinuxCNC verwendet werden, müssen immer die Sektionsnamen "
+"und Variablennamen wie gezeigt verwenden. Im folgenden Beispiel wird die "
+"Variable 'MACHINE' mit dem Wert 'My Machine' belegt."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:123
@@ -14470,6 +14719,8 @@ msgid ""
 "Custom Sections and Variables(((INI File,Components,Custom sections and "
 "variables)))"
 msgstr ""
+"Benutzerdefinierte Abschnitte und Variablen(((INI-"
+"Datei,Komponenten,Benutzerdefinierte Abschnitte und Variablen)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:127
@@ -14477,6 +14728,8 @@ msgid ""
 "Most sample configurations use custom sections and variables to put all of "
 "the settings into one location for convenience."
 msgstr ""
+"Die meisten Beispielkonfigurationen verwenden benutzerdefinierte Abschnitte "
+"und Variablen, um alle Einstellungen an einem Ort zu bündeln."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:130
@@ -14484,12 +14737,14 @@ msgid ""
 "To add a custom variable to an existing LinuxCNC section, simply include the "
 "variable in that section."
 msgstr ""
+"Um eine benutzerdefinierte Variable zu einem bestehenden LinuxCNC-Abschnitt "
+"hinzuzufügen, fügen Sie die Variable einfach in diesen Abschnitt ein."
 
 #. type: Block title
 #: src/config/ini-config.adoc:131
 #, no-wrap
 msgid "Custom Variable Example"
-msgstr ""
+msgstr "Beispiel für eine benutzerdefinierte Variable"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:137
@@ -14500,6 +14755,10 @@ msgid ""
 "...\n"
 "SCALE = 16000\n"
 msgstr ""
+"[JOINT_0]\n"
+"TYPE = LINEAR\n"
+"...\n"
+"SCALE = 16000\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:141
@@ -14507,12 +14766,14 @@ msgid ""
 "To introduce a custom section with its own variables, add the section and "
 "variables to the INI file."
 msgstr ""
+"Um einen benutzerdefinierten Abschnitt mit eigenen Variablen einzuführen, "
+"fügen Sie den Abschnitt und die Variablen in die INI-Datei ein."
 
 #. type: Block title
 #: src/config/ini-config.adoc:142
 #, no-wrap
 msgid "Custom Section Example"
-msgstr ""
+msgstr "Beispiel für einen benutzerdefinierten Abschnitt"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:148
@@ -14523,6 +14784,10 @@ msgid ""
 "Z_OFFSET = 12\n"
 "Z_SAFE_DISTANCE = -10\n"
 msgstr ""
+"[PROBE]\n"
+"Z_FEEDRATE = 50\n"
+"Z_OFFSET = 12\n"
+"Z_SAFE_DISTANCE = -10\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:152
@@ -14530,12 +14795,14 @@ msgid ""
 "To use the custom variables in your HAL file, put the section and variable "
 "name in place of the value."
 msgstr ""
+"Um die benutzerdefinierten Variablen in Ihrer HAL-Datei zu verwenden, setzen "
+"Sie den Abschnitt und den Variablennamen an die Stelle des Wertes."
 
 #. type: Block title
 #: src/config/ini-config.adoc:153
 #, no-wrap
 msgid "HAL Example"
-msgstr ""
+msgstr "HAL Beispiel"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:157
@@ -14544,6 +14811,8 @@ msgid ""
 "setp offset.1.offset [PROBE]Z_OFFSET\n"
 "setp stepgen.0.position-scale [JOINT_0]SCALE\n"
 msgstr ""
+"setp offset.1.offset [PROBE]Z_OFFSET\n"
+"setp stepgen.0.position-scale [JOINT_0]SCALE\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:162
@@ -14551,6 +14820,8 @@ msgid ""
 "The value stored in the variable must match the type specified by the "
 "component pin."
 msgstr ""
+"Der in der Variablen gespeicherte Wert muss mit dem vom Komponentenpin "
+"angegebenen Typ übereinstimmen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:166
@@ -14559,12 +14830,16 @@ msgid ""
 "`#<_ini[section]variable>`. The following example shows a simple Z-axis "
 "touch-off routine for a router or mill using a probe plate."
 msgstr ""
+"Für benutzerdefinierten Variablen im G-Code verwenden Sie die globale "
+"Variablensyntax `#<_ini[section]variable>`. Das folgende Beispiel zeigt eine "
+"einfache Z-Achsen-Antastroutine für eine Oberfräse oder ein Fräswerk unter "
+"Verwendung einer Tastplatte."
 
 #. type: Block title
 #: src/config/ini-config.adoc:167
 #, no-wrap
 msgid "G-code Example"
-msgstr ""
+msgstr "G-Code Beispiel"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:175
@@ -14576,12 +14851,17 @@ msgid ""
 "G1 Z#5063\n"
 "G10 L20 P0 Z#<_ini[probe]z_offset>\n"
 msgstr ""
+"G91\n"
+"G38.2 Z#<_ini[probe]z_safe_distance> F#<_ini[probe]z_feedrate>\n"
+"G90\n"
+"G1 Z#5063\n"
+"G10 L20 P0 Z#<_ini[probe]z_offset>\n"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:178
 #, no-wrap
 msgid "Include Files(((INI File,Components,Include)))"
-msgstr ""
+msgstr "Include-Dateien(((INI-Datei,Komponenten,Include)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:181
@@ -14589,54 +14869,59 @@ msgid ""
 "An INI file may include the contents of another file by using a #INCLUDE "
 "directive."
 msgstr ""
+"Durch die Angabe einer #INCLUDE-Anweisung in einer INI-Datei kann der "
+"Computer dazu angehalten werden, an dieser Stelle zunächst den Inhalt der "
+"angegebenen Datei zu berücksichtigen."
 
 #. type: Block title
 #: src/config/ini-config.adoc:182
 #, no-wrap
 msgid "#INCLUDE Format"
-msgstr ""
+msgstr "#INCLUDE Format"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:185
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "#INCLUDE filename\n"
-msgstr ""
+msgstr "#INCLUDE filename\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:188
 msgid "The filename can be specified as:"
-msgstr ""
+msgstr "Der Dateiname kann wie folgt angegeben werden:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:190
 msgid "a file in the same directory as the INI file"
-msgstr ""
+msgstr "eine Datei in demselben Verzeichnis wie die INI-Datei"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:191
 msgid "a file located relative to the working directory"
-msgstr ""
+msgstr "eine Datei, die sich relativ zum Arbeitsverzeichnis befindet"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:192
 msgid "an absolute file name (starts with a /)"
-msgstr ""
+msgstr "ein absoluter Dateiname (beginnt mit einem /)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:193
 msgid "a user-home-relative file name (starts with a ~)"
 msgstr ""
+"einen Dateinamen, der sich auf den Wohnort des Benutzers bezieht (beginnt "
+"mit ~)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:195
 msgid "Multiple #INCLUDE directives are supported."
-msgstr ""
+msgstr "Mehrere #INCLUDE-Direktiven werden unterstützt."
 
 #. type: Block title
 #: src/config/ini-config.adoc:196
 #, no-wrap
 msgid "#INCLUDE Examples"
-msgstr ""
+msgstr "#INCLUDE Beispiele"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:203
@@ -14648,6 +14933,11 @@ msgid ""
 "#INCLUDE /home/myusername/myincludes/display.inc\n"
 "#INCLUDE ~/linuxcnc/myincludes/rs274ngc.inc\n"
 msgstr ""
+"#INCLUDE joint_0.inc\n"
+"#INCLUDE ../parallel/joint_1.inc\n"
+"#INCLUDE below/joint_2.inc\n"
+"#INCLUDE /home/myusername/myincludes/display.inc\n"
+"#INCLUDE ~/linuxcnc/myincludes/rs274ngc.inc\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:208
@@ -14656,18 +14946,22 @@ msgid ""
 "included file may not include additional files.  The recommended file "
 "extension is .inc.  Do not use a file extension of .ini for included files."
 msgstr ""
+"Die #INCLUDE-Direktiven werden nur für eine Erweiterungsebene unterstützt - "
+"eine bereits inkludierte Datei darf keine weiteren Dateien einschließen.  "
+"Die empfohlene Dateierweiterung ist .inc.  Verwenden Sie nicht die "
+"Dateierweiterung .ini für eingeschlossene Dateien."
 
 #. type: Title ==
 #: src/config/ini-config.adoc:210
 #, no-wrap
 msgid "INI File Sections(((INI File,Sections)))"
-msgstr ""
+msgstr "INI-Datei Abschnitte(((INI-Datei,Abschnitte)))"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:213
 #, no-wrap
 msgid "[EMC] Section(((INI File,Sections,[EMC] Section)))"
-msgstr ""
+msgstr "[EMC] Abschnitt(((INI-Datei,Abschnitte,[EMC] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:218
@@ -14676,6 +14970,10 @@ msgid ""
 "than 1.1 will cause the configuration checker to run and try to update the "
 "configuration to the new style joint axes type of configuration."
 msgstr ""
+"'VERSION = 1.1' - Die Versionsnummer für die Konfiguration. Jeder andere "
+"Wert als 1.1 führt dazu, dass die Konfigurationsprüfung ausgeführt wird und "
+"versucht, die Konfiguration auf den neuen Typ der Gelenkachsen-Konfiguration "
+"zu aktualisieren."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:221

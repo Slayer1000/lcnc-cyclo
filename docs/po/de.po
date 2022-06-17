@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-16 21:14+0000\n"
+"PO-Revision-Date: 2022-06-17 11:44+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -13263,13 +13263,13 @@ msgstr ""
 #: src/config/core-components.adoc:86
 #, no-wrap
 msgid "unlock_joints_mask=0x38 selects joints 3,4,5\n"
-msgstr ""
+msgstr "unlock_joints_mask=0x38 wählt die Gelenke 3,4,5 aus\n"
 
 #. type: Title ===
 #: src/config/core-components.adoc:89
 #, no-wrap
 msgid "Pins(((motion (HAL pins))))"
-msgstr ""
+msgstr "Pins(((Bewegung (HAL-Pins))))"
 
 #. type: Plain text
 #: src/config/core-components.adoc:93
@@ -13277,6 +13277,8 @@ msgid ""
 "These pins, parameters, and functions are created by the realtime 'motmod' "
 "module."
 msgstr ""
+"Diese Pins, Parameter und Funktionen werden durch das Echtzeitmodul 'motmod' "
+"angelegt."
 
 #. type: Plain text
 #: src/config/core-components.adoc:99
@@ -13287,6 +13289,12 @@ msgid ""
 "'motion.feed-hold'. As of version 2.9 of LinuxCNC it is possible to use a "
 "negative adaptive feed value to run the G-code path in reverse."
 msgstr ""
+"'motion.adaptive-feed' - (float, in) Wenn der adaptive Vorschub mit 'M52 P1' "
+"aktiviert ist, wird die befohlene Geschwindigkeit mit diesem Wert "
+"multipliziert. Dieser Effekt ist multiplikativ mit dem Vorschub-Override-"
+"Wert auf NML-Ebene und 'motion.feed-hold'. Ab der Version 2.9 von LinuxCNC "
+"ist es möglich, einen negativen adaptiven Vorschubwert zu verwenden, für "
+"eine G-Code-Bahn in umgekehrter Richtung."
 
 #. type: Plain text
 #: src/config/core-components.adoc:101
@@ -13294,6 +13302,8 @@ msgid ""
 "'motion.analog-in-00' - (float, in) These pins (00, 01, 02, 03 or more if "
 "configured) are controlled by M66."
 msgstr ""
+"'motion.analog-in-00' - (float, in) Diese Pins (00, 01, 02, 03 oder mehr, "
+"falls konfiguriert) werden von M66 gesteuert."
 
 #. type: Plain text
 #: src/config/core-components.adoc:103
@@ -13301,13 +13311,19 @@ msgid ""
 "'motion.analog-out-00' - (float, out) These pins (00, 01, 02, 03 or more if "
 "configured) are controlled by M67 or M68."
 msgstr ""
+"'motion.analog-out-00' - (float, out) Diese Pins (00, 01, 02, 03 oder mehr, "
+"falls konfiguriert) werden von M67 oder M68 gesteuert."
 
 #. type: Plain text
 #: src/config/core-components.adoc:105
+#, fuzzy
 msgid ""
 "'motion.coord-error' - (bit, out) TRUE when motion has encountered an error, "
 "such as exceeding a soft limit"
 msgstr ""
+"'motion.coord-error' - (bit, out) TRUE, wenn bei der Bewegung ein Fehler "
+"aufgetreten ist, z. B. das Überschreiten eines Softlimit (einer \"weichen "
+"Grenze\")"
 
 #. type: Plain text
 #: src/config/core-components.adoc:107
@@ -13315,6 +13331,8 @@ msgid ""
 "'motion.coord-mode' - (bit, out) TRUE when motion is in 'coordinated mode', "
 "as opposed to 'teleop mode'"
 msgstr ""
+"'motion.coord-mode' - (bit, out) TRUE, wenn die Bewegung im 'koordinierten "
+"Modus' ist, im Gegensatz zum 'Teleop-Modus'"
 
 #. type: Plain text
 #: src/config/core-components.adoc:108
@@ -13322,6 +13340,8 @@ msgid ""
 "'motion.current-vel' - (float, out) The current tool velocity in user units "
 "per second."
 msgstr ""
+"'motion.current-vel' – (float, out) Die aktuelle Werkzeuggeschwindigkeit in "
+"Benutzereinheiten pro Sekunde."
 
 #. type: Plain text
 #: src/config/core-components.adoc:110
@@ -13329,6 +13349,8 @@ msgid ""
 "'motion.digital-in-00' - (bit, in) These pins (00, 01, 02, 03 or more if "
 "configured) are controlled by M62-65."
 msgstr ""
+"'motion.digital-in-00' - (bit, in) Diese Pins (00, 01, 02, 03 oder mehr, "
+"falls konfiguriert) werden von M62-65 gesteuert."
 
 #. type: Plain text
 #: src/config/core-components.adoc:112
@@ -13336,6 +13358,8 @@ msgid ""
 "'motion.digital-out-00' - (bit, out) These pins (00, 01, 02, 03 or more if "
 "configured) are controlled by the 'M62-65'."
 msgstr ""
+"'motion.digital-out-00' - (bit, out) Diese Pins (00, 01, 02, 03 oder mehr, "
+"falls konfiguriert) werden von der 'M62-65' gesteuert."
 
 #. type: Plain text
 #: src/config/core-components.adoc:113
@@ -13343,6 +13367,8 @@ msgid ""
 "'motion.distance-to-go' - (float,out) The distance remaining in the current "
 "move."
 msgstr ""
+"'motion.distance-to-go' - (float,out) Die verbleibende Distanz der aktuellen "
+"Bewegung."
 
 #. type: Plain text
 #: src/config/core-components.adoc:116
@@ -13351,6 +13377,10 @@ msgid ""
 "machine is placed in the 'machine off' state, and a message is displayed for "
 "the operator. For normal motion, drive this bit TRUE."
 msgstr ""
+"'motion.enable' - (bit, in) Wenn dieses Bit auf FALSE gesetzt wird, stoppt "
+"die Bewegung, die Maschine wird in den 'machine off' Zustand versetzt und "
+"eine Meldung für den Bediener wird angezeigt. Für eine normale Bewegung muss "
+"dieses Bit auf TRUE gesetzt werden."
 
 #. type: Plain text
 #: src/config/core-components.adoc:118
@@ -13358,6 +13388,9 @@ msgid ""
 "'motion.feed-hold' - (bit, in) When Feed Stop Control is enabled with 'M53 "
 "P1', and this bit is TRUE, the feed rate is set to 0."
 msgstr ""
+"'motion.feed-hold' - (Bit, in) Wenn die Vorschub-Stopp-Steuerung mit 'M53 "
+"P1' aktiviert ist und dieses Bit TRUE ist, wird die Vorschubgeschwindigkeit "
+"auf 0 gesetzt."
 
 #. type: Plain text
 #: src/config/core-components.adoc:120
@@ -13366,11 +13399,15 @@ msgid ""
 "set to 0.  This will be delayed during spindle synch moves till the end of "
 "the move."
 msgstr ""
+"'motion.feed-inhibit' - (bit, in) Wenn dieses Bit TRUE ist, wird der "
+"Vorschub auf 0 gesetzt. Dies wird bei Spindelsynchronisationsbewegungen bis "
+"zum Ende der Bewegung verzögert."
 
 #. type: Plain text
 #: src/config/core-components.adoc:121
 msgid "'motion.in-position' - (bit, out) TRUE if the machine is in position."
 msgstr ""
+"'motion.in-position' - (bit, out) TRUE wenn die Maschine in Position ist."
 
 #. type: Plain text
 #: src/config/core-components.adoc:122

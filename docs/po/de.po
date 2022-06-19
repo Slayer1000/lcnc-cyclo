@@ -10,7 +10,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
 "PO-Revision-Date: 2022-06-19 20:25+0000\n"
-"Last-Translator: Hans U. <hansunzner@gmail.com>\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -14982,6 +14982,9 @@ msgid ""
 "printed out at the top of most graphical interfaces. You can put whatever "
 "you want here as long as you make it a single line long."
 msgstr ""
+"'MACHINE = My Controller' - Dies ist der Name des Controllers, der in den "
+"meisten grafischen Oberflächen oben angezeigt wird. Sie können hier einfügen "
+"was Sie wollen, solange es nur eine Zeile lang ist."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:224
@@ -14990,12 +14993,17 @@ msgid ""
 "is run from a <<faq:terminal,terminal>>. Debug flags are usually only useful "
 "to developers. See src/emc/nml_intf/debugflags.h for other settings."
 msgstr ""
+"'DEBUG = 0' - Debug-Level 0 bedeutet, dass keine Meldungen ausgegeben "
+"werden, wenn LinuxCNC von einem <<faq:terminal,Terminal>> ausgeführt wird. "
+"Debug-Flags sind normalerweise nur für Entwickler nützlich. Siehe src/emc/"
+"nml_intf/debugflags.h für andere Einstellungen."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:226
 #, no-wrap
 msgid "[DISPLAY] Section(((INI File,Sections,[DISPLAY] Section)))"
 msgstr ""
+"[DISPLAY] Abschnitt(((INI-Datei,Sektionen,Abschnitte,[DISPLAY] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:236
@@ -15008,13 +15016,26 @@ msgid ""
 "connections for hardware controls.  Descriptions of the interfaces are in "
 "the Interfaces section of the User Manual."
 msgstr ""
+"Verschiedene Benutzeroberflächenprogramme verwenden unterschiedliche "
+"Optionen, und nicht jede Option wird von jeder Benutzeroberfläche "
+"unterstützt. Es gibt verschiedene Schnittstellen, wie Axis, Gmoccapy, "
+"Touchy, QtVCP's QtDragon und Gscreen.  Axis ist eine Schnittstelle für die "
+"Verwendung mit normalen Computern und Monitoren, Touchy ist für die "
+"Verwendung mit Touchscreens. Gmoccapy kann in beide Arten verwendet werden "
+"und bietet auch viele Anschlüsse für Hardware-Steuerungen.  Beschreibungen "
+"der Schnittstellen finden Sie im Abschnitt Schnittstellen (engl. Interfaces) "
+"des Benutzerhandbuchs."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:239
+#, fuzzy
 msgid ""
 "'DISPLAY = axis' - The name of the user interface to use. Valid options may "
 "include: 'axis', 'touchy', 'gmoccapy', 'gscreen', 'tklinuxcnc', 'qtvcp'"
 msgstr ""
+"'DISPLAY = axis' - Der Name der zu verwendenden Benutzeroberfläche. Gültige "
+"Optionen können sein: 'axis', 'touchy', 'gmoccapy', 'gscreen', 'tklinuxcnc', "
+"'qtvcp'"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:242
@@ -15023,6 +15044,10 @@ msgid ""
 "to show on the DRO when the user interface starts. The RELATIVE coordinate "
 "system reflects the G92 and G5x coordinate offsets currently in effect."
 msgstr ""
+"'POSITION_OFFSET = RELATIVE' - Das Koordinatensystem (RELATIVE oder MACHINE)"
+", das beim Start der Benutzeroberfläche auf dem DRO angezeigt wird. Das "
+"RELATIVE Koordinatensystem spiegelt die derzeit gültigen G92- und G5x-"
+"Koordinatenoffsets wider."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:247
@@ -15034,6 +15059,13 @@ msgid ""
 "they have feedback like most servo systems. Typically the COMMANDED value is "
 "used."
 msgstr ""
+"'POSITION_FEEDBACK = COMMANDED' - Der Koordinatenwert (COMMANDED oder ACTUAL)"
+", der auf der externen Digitalanzeige (DRO) angezeigt werden soll, wenn die "
+"Benutzeroberfläche startet. In Axis kann dies über das Menü View geändert "
+"werden. Die COMMANDED-Position ist die von LinuxCNC angeforderte Position. "
+"Die IST-Position ist die von den Motoren zurückgemeldete Position (engl. "
+"feedback position), wenn sie wie die meisten Servosysteme solche Funktion "
+"haben. Normalerweise wird der COMMANDED-Wert verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:253
@@ -15046,6 +15078,13 @@ msgid ""
 "https://docs.python.org/2/library/string.html#format-specification-mini-language "
 "an error will be raised if the format can not accept a floating-point value."
 msgstr ""
+"'DRO_FORMAT_MM = %+08.6f' - Setzt die Standard-DRO-Formatierung im "
+"metrischen Modus außer Kraft (normalerweise 3 Dezimalstellen, aufgefüllt mit "
+"Leerzeichen auf 6 Ziffern nach links). Das obige Beispiel füllt mit Nullen "
+"auf, zeigt 6 Dezimalstellen an und erzwingt die Anzeige eines +-Zeichens für "
+"positive Zahlen. Die Formatierung folgt der Python-Praxis. https://docs."
+"python.org/2/library/string.html#format-specification-mini-language gibt "
+"einen Fehler aus, wenn das Format keine Fließkommazahlen akzeptieren kann."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:259
@@ -15057,6 +15096,12 @@ msgid ""
 "https://docs.python.org/2/library/string.html#format-specification-mini-language "
 "An error will be raised if the format can not accept a floating-point value."
 msgstr ""
+"'DRO_FORMAT_IN = % 4.1f' - Überschreibt die Standard-DRO-Formatierung im "
+"imperialen Modus (normalerweise 4 Dezimalstellen, aufgefüllt mit Leerzeichen "
+"auf 6 Ziffern nach links) - das obige Beispiel zeigt nur eine Dezimalstelle "
+"an. Die Formatierung folgt der Python-Praxis. https://docs.python.org/2/"
+"library/string.html#format-specification-mini-language Ein Fehler wird "
+"ausgelöst, wenn das Format keine Fließkommazahlen akzeptieren kann."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:261
@@ -15064,6 +15109,8 @@ msgid ""
 "'CONE_BASESIZE = .25' - Over-ride the default cone/tool base size of .5 in "
 "the graphics display"
 msgstr ""
+"'CONE_BASESIZE = .25' - Überschreibt die Standardkegel-/Werkzeugbasisgröße "
+"von .5 in der Grafikanzeige"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:263
@@ -15071,6 +15118,9 @@ msgid ""
 "'MAX_FEED_OVERRIDE = 1.2' - The maximum feed override the user may select.  "
 "1.2 means 120% of the programmed feed rate."
 msgstr ""
+"'MAX_FEED_OVERRIDE = 1.2' - Der maximale Vorschub-Override, den der Benutzer "
+"auswählen kann.  Der Wert 1.2 (bitte mit Dezimalpunkt, nicht Komma) bedeutet "
+"120% des programmierten Vorschubs."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:266
@@ -15079,6 +15129,10 @@ msgid ""
 "select.  0.5 means 50% of the programmed spindle speed. (This is used to set "
 "the minimum spindle speed)."
 msgstr ""
+"'MIN_SPINDLE_OVERRIDE = 0.5' - Der minimale Spindel-Override, den der "
+"Benutzer auswählen kann.  0.5 (immer mit Dezimalpunkt, nicht Komma) bedeutet "
+"50% der programmierten Spindeldrehzahl. (Dies wird verwendet, um die "
+"minimale Spindeldrehzahl einzustellen)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:270
@@ -15088,6 +15142,11 @@ msgid ""
 "set the minimum spindle speed).  On multi spindle machine there will be "
 "entries for each spindle number. Qtvcp only."
 msgstr ""
+"'MIN_SPINDLE_0_OVERRIDE = 0.5' - Der minimale Spindel-Override, den der "
+"Benutzer auswählen kann.  0.5 (mit Dezimalpunkt, nicht Komma) bedeutet 50% "
+"der programmierten Spindeldrehzahl.  (Dies wird verwendet, um die minimale "
+"Spindeldrehzahl einzustellen).  Bei Mehrspindelmaschinen gibt es Einträge "
+"für jede Spindelnummer. Nur für QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:272
@@ -15095,6 +15154,9 @@ msgid ""
 "'MAX_SPINDLE_OVERRIDE = 1.0' - The maximum spindle override the user may "
 "select. 1.0 means 100% of the programmed spindle speed."
 msgstr ""
+"'MAX_SPINDLE_OVERRIDE = 1.0' - Der maximale Spindel-Override, den der "
+"Benutzer auswählen kann. 1.0 bedeutet 100% der programmierten "
+"Spindeldrehzahl."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:275
@@ -15103,6 +15165,10 @@ msgid ""
 "select.  1.2 means 120% of the programmed feed rate.  On multi spindle "
 "machine there will be entries for each spindle number. Qtvcp only"
 msgstr ""
+"'MAX_SPINDLE_0_OVERRIDE = 1.0' - Der maximale Vorschub-Override, den der "
+"Benutzer auswählen kann.  1.2 bedeutet 120% der programmierten "
+"Vorschubgeschwindigkeit.  Bei Mehrspindelmaschinen gibt es Einträge für jede "
+"Spindelnummer. Nur für QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:278
@@ -15111,13 +15177,18 @@ msgid ""
 "started in manual mode. if this setting is not present, this defaults to 1 "
 "RPM for AXIS and 300 RPM for gmoccapy."
 msgstr ""
+"'DEFAULT_SPINDLE_SPEED = 100' - Die Standardspindeldrehzahl, wenn die "
+"Spindel im manuellen Modus gestartet wird. Wenn diese Einstellung nicht "
+"vorhanden ist, wird sie standardmäßig auf 1 U/min für AXIS und 300 U/min für "
+"gmoccapy gesetzt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:279 src/config/ini-config.adoc:282
 #: src/config/ini-config.adoc:284 src/config/ini-config.adoc:287
 #: src/config/ini-config.adoc:290
+#, fuzzy
 msgid "_deprecated_ - use the [SPINDLE_n] section instead"
-msgstr ""
+msgstr "_deprecated_ - stattdessen den Abschnitt [SPINDLE_n] verwenden"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:281
@@ -15126,6 +15197,9 @@ msgid ""
 "is started in manual mode. On multi spindle machine there will be entries "
 "for each spindle number. Qtvcp only"
 msgstr ""
+"'DEFAULT_SPINDLE_0_SPEED = 100' - Die Standardspindeldrehzahl, wenn die "
+"Spindel im manuellen Modus gestartet wird. Bei Mehrspindelmaschinen gibt es "
+"Einträge für jede Spindelnummer. Nur für QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:283
@@ -15133,6 +15207,8 @@ msgid ""
 "'SPINDLE_INCREMENT = 200' - The increment used when clicking "
 "increase/decrease buttons Qtvcp only"
 msgstr ""
+"'SPINDLE_INCREMENT = 200' - Die Schrittweite, die verwendet wird, wenn man "
+"auf die Schaltflächen zum Erhöhen/Verringern klickt. Nur für QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:286
@@ -15141,6 +15217,9 @@ msgid ""
 "selected.  On multi spindle machine there will be entries for each spindle "
 "number. Qtvcp only."
 msgstr ""
+"'MIN_SPINDLE_0_SPEED = 1000' - Die Mindestdrehzahl, die manuell ausgewählt "
+"werden kann.  Bei Mehrspindelmaschinen gibt es Einträge für jede "
+"Spindelnummer. Nur für QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:289
@@ -15149,6 +15228,9 @@ msgid ""
 "selected.  On multi spindle machine there will be entries for each spindle "
 "number. Qtvcp only."
 msgstr ""
+"'MAX_SPINDLE_0_SPEED = 20000' - Die maximale Drehzahl, die manuell "
+"ausgewählt werden kann.  Bei Mehrspindelmaschinen gibt es Einträge für jede "
+"Spindelnummer. Nur für QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:294
@@ -15158,16 +15240,24 @@ msgid ""
 "for the file name before the subroutine path and user M path if specified in "
 "the [RS274NGC] section."
 msgstr ""
+"'PROGRAM_PREFIX = ~/linuxcnc/nc_files' - Der Standardspeicherort für G-Code-"
+"Dateien und der Speicherort für benutzerdefinierte M-Codes. Dieser "
+"Speicherort wird nach dem Dateinamen vor dem Unterprogramm-Pfad und dem "
+"Benutzer-M-Pfad durchsucht, wenn er im Abschnitt [RS274NGC] angegeben wurde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:295
 msgid "'INTRO_GRAPHIC = emc2.gif' - The image shown on the splash screen."
 msgstr ""
+"'INTRO_GRAPHIC = emc2.gif' - Das Bild, das auf dem Begrüßungsbildschirm "
+"angezeigt wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:296
 msgid "'INTRO_TIME = 5' - The maximum time to show the splash screen, in seconds."
 msgstr ""
+"'INTRO_TIME = 5' - Die maximale Zeit zur Anzeiges des Startbildschirms, in "
+"Sekunden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:302
@@ -15180,6 +15270,15 @@ msgid ""
 ".2 seconds) may be useable.  An under powered CPU may see improvement with a "
 "longer setting. Usually the default is fine."
 msgstr ""
+"'CYCLE_TIME = 100' - Zykluszeit der Anzeige-GUI.  Je nach Bildschirm kann "
+"dies in Sekunden oder ms (bevorzugt ms) angegeben werden.  Dies ist oft die "
+"Aktualisierungsrate und nicht die Ruhezeit zwischen den Aktualisierungen.  "
+"Wenn die Aktualisierungszeit nicht richtig eingestellt ist, kann der "
+"Bildschirm nicht mehr reagieren oder sehr ruckartig werden.  Ein Wert von "
+"100 ms (0,1 Sekunden) ist eine übliche Einstellung, obwohl auch ein Bereich "
+"von 50 bis 200 ms (0,05 bis 0,2 Sekunden) sinnvoll sein kann.  Bei einer "
+"leistungsschwachen CPU kann eine längere Einstellung eine Verbesserung "
+"bewirken. Normalerweise ist die Standardeinstellung in Ordnung."
 
 #. <<gladevcp:embeding-tab,embedding a tab>> section of the GladeVCP Chapter. FIXME once gladevcp_es.adoc will be there
 #. type: Plain text
@@ -15188,11 +15287,14 @@ msgid ""
 "The following [DISPLAY] items are used by GladeVCP, see the "
 "gladevcp:embeding-tab,embedding a tab section of the GladeVCP Chapter."
 msgstr ""
+"Die folgenden [DISPLAY]-Elemente werden von GladeVCP verwendet, siehe den "
+"Abschnitt <<gladevcp:embeding-tab,Einbinden eines Fenster-Reiters>> des "
+"GladeVCP Kapitels."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:309
 msgid "'EMBED_TAB_NAME=GladeVCP demo'"
-msgstr ""
+msgstr "'EMBED_TAB_NAME=GladeVCP Demo'"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:310
@@ -15200,6 +15302,8 @@ msgid ""
 "'EMBED_TAB_COMMAND=halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x {XID} "
 "-u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui'"
 msgstr ""
+"'EMBED_TAB_COMMAND=halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x {XID} "
+"-u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui'"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:316
@@ -15209,6 +15313,10 @@ msgid ""
 "document for AXIS details.  See <<cha:gmoccapy,gmoccapy>> document for "
 "Gmoccapy details."
 msgstr ""
+"Verschiedene Benutzerschnittstellenprogramme verwenden unterschiedliche "
+"Optionen, und nicht jede Option wird von jeder Benutzerschnittstelle "
+"unterstützt.  Siehe <<cha:axis-gui,AXIS GUI>> Dokument für AXIS Details.  "
+"Siehe <<cha:gmoccapy,gmoccapy>> Dokument für Einzelheiten zu Gmoccapy."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:318
@@ -15216,11 +15324,13 @@ msgid ""
 "'DEFAULT_LINEAR_VELOCITY = .25' - The default velocity for linear jogs, in "
 "<<sub:ini:sec:traj,machine units>> per second."
 msgstr ""
+"'DEFAULT_LINEAR_VELOCITY = .25' - Die Standardgeschwindigkeit für lineares "
+"Joggen, in <sub:ini:sec:traj,machine units>> pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:319
 msgid "'MIN_VELOCITY = .01' - The approximate lowest value the jog slider."
-msgstr ""
+msgstr "'MIN_VELOCITY = .01' - Der ungefähre niedrigste Wert des Jog-Sliders."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:320
@@ -15228,11 +15338,14 @@ msgid ""
 "'MAX_LINEAR_VELOCITY = 1.0' - The maximum velocity for linear jogs, in "
 "machine units per second."
 msgstr ""
+"'MAX_LINEAR_VELOCITY = 1.0' - Die maximale Geschwindigkeit für lineare Jogs, "
+"in Maschineneinheiten pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:321
 msgid "'MIN_LINEAR_VELOCITY = .01' - The approximate lowest value the jog slider."
 msgstr ""
+"'MIN_LINEAR_VELOCITY = .01' - Der annähernd niedrigste Wert des Jog-Sliders."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:322
@@ -15240,6 +15353,8 @@ msgid ""
 "'DEFAULT_ANGULAR_VELOCITY = .25' - The default velocity for angular jogs, in "
 "machine units per second."
 msgstr ""
+"'DEFAULT_ANGULAR_VELOCITY = .25' - Die Standard-Geschwindigkeit für "
+"Winkelbewegungen, in Maschineneinheiten pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:323
@@ -15247,6 +15362,8 @@ msgid ""
 "'MIN_ANGULAR_VELOCITY = .01' - The approximate lowest value the angular jog "
 "slider."
 msgstr ""
+"'MIN_ANGULAR_VELOCITY = .01' - Der ungefähre niedrigste Wert des "
+"Winkelschiebereglers."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:324
@@ -15254,6 +15371,8 @@ msgid ""
 "'MAX_ANGULAR_VELOCITY = 1.0' - The maximum velocity for angular jogs, in "
 "machine units per second."
 msgstr ""
+"'MAX_ANGULAR_VELOCITY = 1.0' - Die maximale Geschwindigkeit für "
+"Winkelbewegungen, in Maschineneinheiten pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:331
@@ -15266,6 +15385,14 @@ msgid ""
 "distances may be mixed: INCREMENTS = 1 inch, 1 mil, 1 cm, 1 mm, 1 um is a "
 "valid entry."
 msgstr ""
+"'INCREMENTS = 1 mm, .5 in, ...' - Definiert die verfügbaren Inkremente für "
+"inkrementelles Joggen.  Die INCREMENTS können verwendet werden, um die "
+"Standardeinstellung zu überschreiben.  Die Werte können Dezimalzahlen (z. B. "
+"0.1000 - mit Dezimalpunkt) oder Bruchzahlen (z. B. 1/16) sein, optional "
+"gefolgt von einer Einheit (cm, mm, um, inch, in oder mil).  Ohne Angabe "
+"einer Einheit wird die Maschineneinheit angenommen.  Metrische und imperiale "
+"Abstände können gemischt werden: INCREMENTS = 1 inch, 1 mil, 1 cm, 1 mm, 1 "
+"um ist eine gültige Eingabe."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:333
@@ -15273,6 +15400,9 @@ msgid ""
 "'GRIDS = 10 mm, 1 in, ...' - Defines the preset values for grid lines.  The "
 "value is interpreted the same way as 'INCREMENTS'."
 msgstr ""
+"'GRIDS = 10 mm, 1 in, ...' - Definiert die voreingestellten Werte für "
+"Gitterlinien.  Der Wert wird auf die gleiche Weise interpretiert wie "
+"'INCREMENTS'."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:336
@@ -15282,6 +15412,11 @@ msgid ""
 "start up.  gmoccapy will not use this setting, as it offers a corresponding "
 "entry on its settings page."
 msgstr ""
+"'OPEN_FILE = /full/path/to/file.ngc' - Die Datei, die beim Start von AXIS in "
+"der Vorschau angezeigt wird.  Verwenden Sie eine leere Zeichenkette \"\", "
+"wird beim Start keine Datei geladen. gmoccapy verwendet diese Einstellung "
+"nicht, da es einen entsprechenden Eintrag auf seiner Einstellungsseite "
+"anbietet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:340
@@ -15291,6 +15426,11 @@ msgid ""
 "work.  Another valid entry is gnome-terminal -e vim.  This entry does not "
 "apply to gmoccapy, as gmoccapy has an integrated editor."
 msgstr ""
+"'EDITOR = gedit' - Der Editor, der verwendet werden soll, wenn Sie Datei > "
+"Bearbeiten wählen, um den G-Code im Menü AXIS zu bearbeiten.  Dieser muss "
+"konfiguriert werden, damit dieser Menüpunkt funktioniert.  Ein anderer "
+"gültiger Eintrag ist gnome-terminal -e vim.  Dieser Eintrag gilt nicht für "
+"gmoccapy, da gmoccapy einen integrierten Editor hat."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:344
@@ -15300,6 +15440,11 @@ msgid ""
 "valid entries are \"gedit\", \"gnome-terminal -e vim\", and \"gvim\".  This "
 "entry does not apply to gmoccapy, as gmoccapy has an integrated editor."
 msgstr ""
+"'TOOL_EDITOR = tooledit' - Der Editor, der bei der Bearbeitung der "
+"Werkzeugtabelle verwendet wird (zum Beispiel durch Auswahl von \"Datei > "
+"Werkzeugtabelle bearbeiten...\" in Axis).  Andere gültige Einträge sind "
+"\"gedit\", \"gnome-terminal -e vim\", und \"gvim\".  Dieser Eintrag gilt "
+"nicht für gmoccapy, da gmoccapy einen integrierten Editor hat."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:346
@@ -15307,15 +15452,23 @@ msgid ""
 "'PYVCP = /filename.xml' - The PyVCP panel description file.  See the PyVCP "
 "Chapter for more information.  //<<cha:pyvcp,Capítulo PyVCP>>PyVCP Chapter"
 msgstr ""
+"'PYVCP = /filename.xml' - Die PyVCP-Panel-Beschreibungsdatei.  Siehe das  "
+"<<cha:pyvcp,PyVCP-Kapitel>> für weitere Informationen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:349
+#, fuzzy
 msgid ""
 "'PYVCP_POSITION = BOTTOM' - The placement of the PyVCP panel in the AXIS "
 "user interface.  If this variable is omitted the panel will default to the "
 "right side. The only valid alternative is BOTTOM. See the PyVCP Chapter for "
 "more information.  //<<cha:pyvcp,Capítulo PyVCP>>PyVCP Chapter"
 msgstr ""
+"'PYVCP_POSITION = BOTTOM' - Die Position des PyVCP-Panels in der AXIS-"
+"Benutzeroberfläche.  Wenn diese Variable weggelassen wird, wird das Panel "
+"standardmäßig auf der rechten Seite platziert. Die einzige gültige "
+"Alternative ist BOTTOM (engl. für unten). Weitere Informationen finden Sie "
+"im <<cha:pyvcp,PyVCP-Kapitel>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:350
@@ -15323,6 +15476,9 @@ msgid ""
 "'LATHE = 1' - Any non-empty value (including \"0\") causes axis to use "
 "\"lathe mode\" with a top view and with Radius and Diameter on the DRO."
 msgstr ""
+"'LATHE = 1' - Jeder nicht leere Wert (einschließlich \"0\") bewirkt, dass "
+"die Achse den Drehmaschinenmodus mit Draufsicht und mit Radius und "
+"Durchmesser auf dem DRO anzeigt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:351
@@ -15330,6 +15486,9 @@ msgid ""
 "'BACK_TOOL_LATHE = 1' - Any non-empty value (including \"0\") causes axis to "
 "use \"back tool lathe mode\" with inverted X axis."
 msgstr ""
+"'BACK_TOOL_LATHE = 1' - Jeder nicht leere Wert (einschließlich \"0\") "
+"bewirkt, dass die Achse den \"Back Tool Lathe Modus\" mit invertierter X-"
+"Achse verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:352
@@ -15337,6 +15496,8 @@ msgid ""
 "'FOAM = 1' - Any non-empty value (including \"0\") causes axis to change the "
 "display for foam-cutter mode."
 msgstr ""
+"'FOAM = 1' - Jeder nicht leere Wert (einschließlich \"0\") veranlasst die "
+"Achse, die Anzeige für den Schaumstoffschneidermodus zu ändern."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:354
@@ -15345,6 +15506,9 @@ msgid ""
 "This item consists of a sequence of axis letters and control characters, "
 "optionally preceeded with a \"-\" sign:"
 msgstr ""
+"'GEOMETRIE = XYZABCUVW' - Steuert die *Vorschau* und *Hintergrunddarstellung*"
+" der Bewegung.  Dieses Element besteht aus einer Folge von Achsenbuchstaben "
+"und Steuerzeichen, denen optional ein \"-\" Zeichen vorangestellt ist:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:356

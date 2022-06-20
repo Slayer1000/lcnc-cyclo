@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-20 12:17+0000\n"
+"PO-Revision-Date: 2022-06-20 23:38+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -15631,6 +15631,11 @@ msgid ""
 "future version may define what \";\" means, but if it does \"XY;UV\" will "
 "mean the same as the current foam default."
 msgstr ""
+"Schaumstoff-(engl. foam-)schneidemaschinen (FOAM = 1) sollten \"XY;UV\" "
+"angeben oder den Wert leer lassen, auch wenn dieser Wert derzeit im "
+"Schaumstoffschneidemodus ignoriert wird.  In einer zukünftigen Version kann "
+"definiert werden, was \";\" bedeutet, aber wenn dies der Fall ist, wird \"XY;"
+"UV\" dasselbe bedeuten wie die aktuelle Voreinstellung."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:390
@@ -15638,6 +15643,9 @@ msgid ""
 "If no [DISPLAY]GEOMETRY is included in the inifile, a default is provided by "
 "the [DISPLAY]DISPLAY gui program (typically \"XYZABCUVW\")"
 msgstr ""
+"Ist keine [DISPLAY]GEOMETRY in der INI-Datei beschrieben, wird ein "
+"Standardwert durch das [DISPLAY]DISPLAY-GUI-Programm bereitgestellt ("
+"normalerweise \"XYZABCUVW\")"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:396
@@ -15650,6 +15658,15 @@ msgid ""
 "faster display.  The default value of 64 means a circle of up to 3 inches "
 "will be displayed to within 1 mil (.03%)."
 msgstr ""
+"'ARCDIVISION = 64' - Legt die Qualität der Vorschau von Bögen fest.  Bögen "
+"werden in der Vorschau in eine Anzahl von geraden Linien unterteilt; ein "
+"Halbkreis wird in *ARCDIVISION*-viele Teile unterteilt.  Größere Werte "
+"führen zu einer genaueren Vorschau, aber auch zu längeren Ladezeiten und "
+"einer trägeren Darstellung.  Kleinere Werte ergeben eine weniger genaue "
+"Vorschau, benötigen aber weniger Zeit zum Laden und können zu einer "
+"schnelleren Darstellung führen.  Der Standardwert von 64 bedeutet, dass ein "
+"Kreis von bis zu 3 Zoll mit einer Genauigkeit von 1 mil (.03%) angezeigt "
+"wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:399
@@ -15659,6 +15676,10 @@ msgid ""
 "user's home directory.  This is useful if you have multiple configurations "
 "on one computer."
 msgstr ""
+"'MDI_HISTORY_FILE =' - Der Name einer lokalen MDI-Verlauf-Datei.  Wenn dies "
+"nicht angegeben wird, speichert Axis den MDI-Verlauf in *.axis_mdi_history* "
+"im Home-Verzeichnis des Benutzers.  Dies ist nützlich, wenn Sie mehrere "
+"Konfigurationen auf einem Computer haben."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:403
@@ -15669,6 +15690,12 @@ msgid ""
 "the fourth.  If unspecified, the default is determined from the "
 "[TRAJ]COORDINATES, [DISPLAY]LATHE and [DISPLAY]FOAM values."
 msgstr ""
+"'JOG_AXES =' - Die Reihenfolge, in der die JOG-Tasten den Achsenbuchstaben "
+"zugewiesen werden.  Der linke und der rechte Pfeil werden dem ersten "
+"Achsenbuchstaben zugewiesen, Auf und Ab dem zweiten, Seite auf/Seite ab dem "
+"dritten und linke und rechte Klammer dem vierten.  Wenn keine Angaben "
+"gemacht werden, wird die Vorgabe von den Angaben zu [TRAJ]COORDINATES, "
+"[DISPLAY]LATHE und [DISPLAY]FOAM bestimmt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:405
@@ -15676,6 +15703,8 @@ msgid ""
 "'JOG_INVERT =' - For each axis letter, the jog direction is inverted.  The "
 "default is \"X\" for lathes and blank otherwise."
 msgstr ""
+"'JOG_INVERT =' - Für jeden Achsenbuchstaben wird die Schrittrichtung "
+"invertiert.  Die Voreinstellung ist \"X\" für Drehmaschinen und sonst leer."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:412
@@ -15686,6 +15715,12 @@ msgid ""
 "jog keys are assigned in a fixed sequence: left/right: joint0, up/down: "
 "joint1, page up/page down: joint2, left/right bracket: joint3"
 msgstr ""
+"Die Einstellungen für 'JOG_AXES' und 'JOG_INVERT' gelten für das Joggen im "
+"Weltmodus nach Achsenkoordinatenbuchstaben und sind nach erfolgreicher "
+"Referenzfahrt im Weltmodus wirksam.  Beim Betrieb im Gelenkmodus vor der "
+"Referenzfahrt sind die Tastatur-Jog-Tasten in einer festen Reihenfolge "
+"zugewiesen: links/rechts: Gelenk0, auf/ab: Gelenk1, Seite auf/Seite ab: "
+"Gelenk2, linke/rechte Klammer: Gelenk3"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:415
@@ -15694,22 +15729,28 @@ msgid ""
 "configuration-specific python file sourced by the axis gui instead of the "
 "user-specific file `~/.axisrc`."
 msgstr ""
+"'USER_COMMAND_FILE = mycommands.py' - Der Name einer optionalen, "
+"konfigurationsspezifischen Python-Datei, die von der Achsen-GUI anstelle der "
+"benutzerspezifischen Datei `~/.axisrc` bezogen wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:418
 msgid "The following [DISPLAY] item is used by the TKLinuxCNC interface only."
 msgstr ""
+"Der folgende Abschnitt [DISPLAY] (engl. für Anzeige) wird nur von der "
+"TKLinuxCNC-Schnittstelle verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:420
 msgid "'HELP_FILE = tklinucnc.txt' - Path to help file."
-msgstr ""
+msgstr "'HELP_FILE = tklinucnc.txt' - Pfad zur Hilfedatei."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:422
 #, no-wrap
 msgid "[FILTER] Section(((INI File,Sections,[FILTER] Section)))"
 msgstr ""
+"[FILTER] Abschnitt(((INI-Datei,Sections,Abschnitte,[FILTER] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:435
@@ -15725,11 +15766,24 @@ msgid ""
 "code to standard output. This output is what will be displayed in the text "
 "area, previewed in the display area, and executed by LinuxCNC when Run."
 msgstr ""
+"AXIS und gmoccapy haben die Möglichkeit, geladene Dateien durch ein "
+"Filterprogramm zu schicken.  Dieser Filter kann jede gewünschte Aufgabe "
+"erfüllen: Etwas so Einfaches wie sicherzustellen, dass die Datei mit M2 "
+"endet, oder etwas so Kompliziertes wie die Erkennung, ob es sich bei der "
+"Eingabe um ein Tiefenbild handelt, und die Erzeugung von G-Code zum Fräsen "
+"der definierten Form. Der Abschnitt [FILTER] der INI-Datei steuert, wie die "
+"Filter funktionieren. Schreiben Sie zunächst für jeden Dateityp eine "
+"PROGRAM_EXTENSION-Zeile.  Dann geben Sie das Programm an, das für jeden "
+"Dateityp ausgeführt werden soll. Dieses Programm erhält den Namen der "
+"Eingabedatei als erstes Argument und muss RS274NGC-Code in die "
+"Standardausgabe schreiben. Diese Ausgabe ist das, was im Textbereich "
+"angezeigt wird, in der Vorschau im Anzeigebereich, und dann auch von "
+"LinuxCNC ausgeführt wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:437
 msgid "`PROGRAM_EXTENSION = .extension Description`"
-msgstr ""
+msgstr "`PROGRAM_EXTENSION = .extension Beschreibung`"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:440

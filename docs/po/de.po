@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-19 20:25+0000\n"
+"PO-Revision-Date: 2022-06-20 12:17+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -15514,21 +15514,29 @@ msgstr ""
 #: src/config/ini-config.adoc:356
 msgid "The letters X,Y,Z specify translation along the named coordinate."
 msgstr ""
+"Die Buchstaben X, Y, Z geben die Verschiebung entlang der genannten "
+"Koordinate an."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:357
 msgid "The letters A,B,C specify rotation about the corresponding axes X,Y,Z."
 msgstr ""
+"Die Buchstaben A, B, C bezeichnen die Drehung um die entsprechenden Achsen "
+"X, Y, Z."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:358
 msgid "The letters U,V,W specify translation along the related axes X,Y,Z."
 msgstr ""
+"Die Buchstaben U, V, W geben die Verschiebung entlang der entsprechenden "
+"Achsen X, Y, Z an."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:359
 msgid "Each letter specified must occur in [TRAJ]COORDINATES to have an effect."
 msgstr ""
+"Jeder angegebene Buchstabe muss in [TRAJ]COORDINATES vorkommen, um eine "
+"Wirkung zu haben."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:360
@@ -15536,6 +15544,8 @@ msgid ""
 "A \"*-*\" character preceding any letter inverts the direction of the "
 "operation."
 msgstr ""
+"Ein \"*-*\" Zeichen vor einem beliebigen Buchstaben kehrt die Richtung der "
+"Operation um."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:364
@@ -15545,6 +15555,11 @@ msgid ""
 "followed by Z,Y,X translations.  (The ordering of consecutive translation "
 "letters is immaterial.)"
 msgstr ""
+"Die Translations- und Rotationsoperationen werden *von rechts nach links* "
+"ausgewertet.  Die Verwendung von GEOMETRY=XYZBC gibt also eine C-Drehung "
+"gefolgt von einer B-Drehung gefolgt von einem Versatz von Z, Y, X an.  (Die "
+"Reihenfolge der aufeinanderfolgenden Versatz-Buchstaben hat keine "
+"Auswirkung.)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:366
@@ -15552,6 +15567,9 @@ msgid ""
 "If the \"*!*\" special character appears anywhere in the sequence, rotations "
 "for the A,B,C axis letters respect the offsets (G5x, G92) applied to X,Y,Z."
 msgstr ""
+"Wenn das Sonderzeichen \"*!*\" irgendwo in der Sequenz auftaucht, werden die "
+"Drehungen für die Buchstaben der A-, B- und C-Achse unter Berücksichtigung "
+"der auf X, Y und Z angewandten Offsets (G5x, G92) durchgeführt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:370
@@ -15561,6 +15579,10 @@ msgid ""
 "example, rotating around C then B is different than rotating around B then "
 "C."
 msgstr ""
+"Die richtige GEOMETRY-Zeichenkette hängt von der Maschinenkonfiguration und "
+"der zur Steuerung verwendeten Kinematik ab. Die Reihenfolge der Buchstaben "
+"ist wichtig.  Zum Beispiel ist eine Drehung um C und dann B etwas anderes "
+"als eine Drehung um B gefolgt von einer um C."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:373
@@ -15569,6 +15591,10 @@ msgid ""
 "Example: GEOMETRY=CXYZ first translates the control point to X,Y,Z and then "
 "performs a C rotation about the Z axis centered at the machine origin."
 msgstr ""
+"Drehungen werden standardmäßig in Bezug auf den Maschinenursprung "
+"angewendet.  Beispiel: GEOMETRIE=CXYZ verschiebt den Kontrollpunkt zunächst "
+"nach X,Y,Z und führt dann eine C-Drehung um die Z-Achse aus, die auf den "
+"Maschinenursprung zentriert ist."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:378
@@ -15579,6 +15605,12 @@ msgid ""
 "rotation about the machine origin displaced by the current G5x,G92 X,Y,Z "
 "offsets.  (Changing offsets may require a program reload)."
 msgstr ""
+"Bei Drehungen, die nach einem Versatz angewendet werden, kann die Bestimmung "
+"\"*!*\" verwendet werden, um in Bezug auf den aktuellen Maschinenversatz zu "
+"wirken. Beispiel: GEOMETRY=!CXYZ übersetzt den Kontrollpunkt in die X,Y,Z-"
+"Position und führt dann eine C-Drehung um den Maschinenursprung aus, der um "
+"die aktuellen G5x,G92 X,Y,Z-Offsets verschoben ist.  (Das Ändern von Offsets "
+"kann ein Neuladen des Programms erfordern)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:381
@@ -15587,6 +15619,9 @@ msgid ""
 "coordinate system of the tool and XYZ to move in the coordinate system of "
 "the material."
 msgstr ""
+"Beispiel für UVW-Verschiebung: GEOMETRY=XYZUVW bewirkt, dass UVW im "
+"Koordinatensystem des Werkzeugs und XYZ im Koordinatensystem des Materials "
+"verschoben wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:386

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-20 23:38+0000\n"
+"PO-Revision-Date: 2022-06-21 05:50+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -15791,12 +15791,14 @@ msgid ""
 "If your post processor outputs files in all caps you might want to add the "
 "following line:"
 msgstr ""
+"Wenn Ihr Postprozessor Dateien in Großbuchstaben ausgibt, sollten Sie die "
+"folgende Zeile hinzufügen:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:443
 #, no-wrap
 msgid "PROGRAM_EXTENSION = .NGC XYZ Post Processor\n"
-msgstr ""
+msgstr "PROGRAM_EXTENSION = .NGC XYZ Post Processor\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:447
@@ -15804,6 +15806,8 @@ msgid ""
 "The following lines add support for the image-to-G-code converter included "
 "with LinuxCNC."
 msgstr ""
+"Die folgenden Zeilen fügen Unterstützung für die Bild-zu-G-Code-Konverter "
+"mit LinuxCNC enthalten."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:453
@@ -15814,11 +15818,17 @@ msgid ""
 "  gif = image-to-gcode\n"
 "  jpg = image-to-gcode\n"
 msgstr ""
+"PROGRAM_EXTENSION = .png,.gif,.jpg # Greyscale Depth Image\n"
+"  png = image-to-gcode\n"
+"  gif = image-to-gcode\n"
+"  jpg = image-to-gcode\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:456
 msgid "An example of a custom G-code converter located in the linuxcnc directory."
 msgstr ""
+"Ein Beispiel für einen benutzerdefinierten G-Code-Konverter, der sich im "
+"Verzeichnis linuxcnc befindet."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:460
@@ -15827,6 +15837,8 @@ msgid ""
 "PROGRAM_EXTENSION = .gcode 3D Printer\n"
 "  gcode = /home/mill/linuxcnc/convert.py\n"
 msgstr ""
+"PROGRAM_EXTENSION = .gcode 3D Printer\n"
+"  gcode = /home/mill/linuxcnc/convert.py\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:464
@@ -15834,12 +15846,15 @@ msgid ""
 "The program file associated with an extension must have either the full path "
 "to the program or be located in a directory that is on the system path."
 msgstr ""
+"Die Programmdatei, die mit einer Erweiterung verknüpft ist, muss entweder "
+"den vollständigen Pfad zum Programm enthalten oder sich in einem Verzeichnis "
+"befinden, das sich im Systempfad befindet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:466 src/gui/axis.adoc:815
 #: src/gui/filter-programs.adoc:33
 msgid "It is also possible to specify an interpreter:"
-msgstr ""
+msgstr "Es ist auch möglich, einen Interpreter anzugeben:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:470
@@ -15848,6 +15863,8 @@ msgid ""
 "PROGRAM_EXTENSION = .py Python Script\n"
 "  py = python\n"
 msgstr ""
+"PROGRAM_EXTENSION = .py Python Script\n"
+"  py = python\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:478
@@ -15858,11 +15875,19 @@ msgid ""
 "of a circle. Many more G-code generators are on the LinuxCNC Wiki site "
 "http://wiki.linuxcnc.org/[http://wiki.linuxcnc.org/]."
 msgstr ""
+"Auf diese Weise kann jedes Python-Skript geöffnet werden, und seine Ausgabe "
+"wird als G-Code behandelt. Ein solches Beispielskript ist unter nc_files/"
+"holecircle.py verfügbar. Dieses Skript erzeugt G-Code für das Bohren einer "
+"Reihe von Löchern entlang des Umfangs eines Kreises. Viele weitere G-Code "
+"Generatoren sind auf der LinuxCNC Wiki Seite http://wiki.linuxcnc.org/"
+"[http://wiki.linuxcnc.org/]."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:480
 msgid "Python filters should use the print function to output the result to Axis."
 msgstr ""
+"Python-Filter sollten die Funktion print verwenden, um das Ergebnis an Axis "
+"auszugeben."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:483
@@ -15870,6 +15895,9 @@ msgid ""
 "This example program filters a file and adds a W axis to match the Z axis.  "
 "It depends on there being a space between each axis word to work."
 msgstr ""
+"Dieses Beispielprogramm filtert eine Datei und fügt eine W-Achse hinzu, die "
+"der Z-Achse entspricht.  Damit es funktioniert, muss zwischen jedem "
+"Achsenwort ein Leerzeichen stehen."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:486 src/gui/filter-programs.adoc:94
@@ -15880,19 +15908,19 @@ msgstr ""
 #: src/gui/vismach.adoc:41
 #, no-wrap
 msgid "#!/usr/bin/env python3\n"
-msgstr ""
+msgstr "#!/usr/bin/env python3\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:488
 #, no-wrap
 msgid "import sys\n"
-msgstr ""
+msgstr "import sys\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:490
 #, no-wrap
 msgid "def main(argv):\n"
-msgstr ""
+msgstr "def main(argv):\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:494
@@ -15902,6 +15930,9 @@ msgid ""
 "  file_in = openfile.readlines()\n"
 "  openfile.close()\n"
 msgstr ""
+"  openfile = open(argv[0], 'r')\n"
+"  file_in = openfile.readlines()\n"
+"  openfile.close()\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:513
@@ -15926,6 +15957,25 @@ msgid ""
 "  for item in file_out:\n"
 "    print(\"%s\" % item)\n"
 msgstr ""
+"  file_out = []\n"
+"  for line in file_in:\n"
+"    # print(line)\n"
+"    if line.find('Z') != -1:\n"
+"      words = line.rstrip('\\n"
+"')\n"
+"      words = words.split(' ')\n"
+"      newword = ''\n"
+"      for i in words:\n"
+"        if i[0] == 'Z':\n"
+"          newword = 'W'+ i[1:]\n"
+"      if len(newword) > 0:\n"
+"        words.append(newword)\n"
+"        newline = ' '.join(words)\n"
+"        file_out.append(newline)\n"
+"    else:\n"
+"      file_out.append(line)\n"
+"  for item in file_out:\n"
+"    print(\"%s\" % item)\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:516
@@ -15934,6 +15984,8 @@ msgid ""
 "if __name__ == \"__main__\":\n"
 "  main(sys.argv[1:])\n"
 msgstr ""
+"if __name__ == \"__main__\":\n"
+"  main(sys.argv[1:])\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:522
@@ -15943,12 +15995,16 @@ msgid ""
 "the given percentage. This feature should be used by any filter that runs "
 "for a long time."
 msgstr ""
+"`FILTER_PROGRESS=%d` + If the environment variable AXIS_PROGRESS_BAR is set, "
+"then lines written to stderr of the form above sets the AXIS progress bar to "
+"the given percentage. This feature should be used by any filter that runs "
+"for a long time."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:524
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "[RS274NGC] Section(((INI File,Sections,[RS274NGC] Section)))"
-msgstr ""
+msgstr "[RS274NGC] Abschnitt(((INI-Datei, Abschnitte, [RS274NGC] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:529
@@ -15957,6 +16013,9 @@ msgid ""
 "the same directory as the ini file which contains the parameters used by the "
 "interpreter (saved between runs)."
 msgstr ""
+"'PARAMETER_FILE = myfile.var' - (((PARAMETER FILE)))  Die Datei, die sich im "
+"gleichen Verzeichnis wie die INI-Datei befindet und die vom Interpreter "
+"verwendeten Parameter enthält (zwischen den Läufen gespeichert)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:532
@@ -15965,9 +16024,14 @@ msgid ""
 "parameter of an <<mcode:m19,M19 Orient Spindle>> operation.  Used to define "
 "an arbitrary zero position regardless of encoder mount orientation."
 msgstr ""
+"'ORIENT_OFFSET = 0' - (((ORIENT OFFSET)))  Eine Gleitkommazahl, die zum R"
+"-Wort-Parameter einer <<mcode:m19,M19 Orient Spindle>> Operation hinzugefügt "
+"wird.  Wird verwendet, um eine beliebige Nullposition zu definieren, "
+"unabhängig von der Ausrichtung der Encoder."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:538
+#, fuzzy
 msgid ""
 "'RS274NGC_STARTUP_CODE = G17 G20 G40 G49 G64 P0.001 G80 G90 G92 G94 G97 G98' "
 "- (((RS274NGC STARTUP CODE)))  A string of NC codes that the interpreter is "
@@ -15975,6 +16039,12 @@ msgid ""
 "the top of each ngc file, because the modal codes of machines differ, and "
 "may be changed by G-code interpreted earlier in the session."
 msgstr ""
+"'RS274NGC_STARTUP_CODE = G17 G20 G40 G49 G64 P0.001 G80 G90 G92 G94 G97 G98' "
+"- (((RS274NGC STARTUP CODE)))  Eine Folge von NC-Codes, mit denen der "
+"Interpreter initialisiert wird. Dies ist kein Ersatz für die Angabe von "
+"modalen G-Codes am Anfang jeder ngc-Datei, da die modalen Codes der "
+"Maschinen unterschiedlich sind und durch einen früher in der Sitzung "
+"interpretierten G-Code geändert werden können."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:548
@@ -15990,16 +16060,27 @@ msgid ""
 "ini file or as absolute paths. The list must contain no intervening "
 "whitespace."
 msgstr ""
+"'SUBROUTINE_PATH = ncsubroutines:/tmp/testsubs:lathesubs:millsubs' - ((("
+"SUBROUTINE PATH)))  Gibt eine durch Doppelpunkt (:) getrennte Liste von bis "
+"zu 10 Verzeichnissen an, die durchsucht werden sollen, wenn Unterprogramme "
+"in einer einzigen Datei im G-Code angegeben werden. Diese Verzeichnisse "
+"werden nach der Suche in [DISPLAY]PROGRAM_PREFIX (falls angegeben) und vor "
+"der Suche in [WIZARD]WIZARD_ROOT (falls angegeben) durchsucht. Die Pfade "
+"werden in der Reihenfolge durchsucht, in der sie aufgelistet sind. Die als "
+"erste bei der Suche gefundene passende Unterprogrammdatei wird verwendet. "
+"Die Verzeichnisse werden relativ zum aktuellen Verzeichnis für die INI-Datei "
+"oder als absolute Pfade angegeben. Die Liste darf keine Leerzeichen "
+"dazwischen enthalten."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:549
 msgid "'CENTER_ARC_RADIUS_TOLERANCE_INCH = n' Default 0.00005"
-msgstr ""
+msgstr "'CENTER_ARC_RADIUS_TOLERANCE_INCH = n' Voreinstellung 0.00005"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:550
 msgid "'CENTER_ARC_RADIUS_TOLERANCE_MM = n' Default 0.00127"
-msgstr ""
+msgstr "'CENTER_ARC_RADIUS_TOLERANCE_MM = n' Voreinstellung 0.00127"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:554
@@ -16010,6 +16091,11 @@ msgid ""
 "the ini file or as absolute paths.  The list must contain no intervening "
 "whitespace."
 msgstr ""
+"'USER_M_PATH = myfuncs:/tmp/mcodes:experimentalmcodes' - (((USER M PATH)))  "
+"Gibt eine Liste von durch Doppelpunkt (:) getrennten Verzeichnissen für "
+"benutzerdefinierte Funktionen an.  Die Verzeichnisse werden relativ zum "
+"aktuellen Verzeichnis für die INI-Datei oder als absolute Pfade angegeben.  "
+"Die Liste darf keine Leerzeichen dazwischen enthalten."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:557

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-21 05:50+0000\n"
+"PO-Revision-Date: 2022-06-21 15:20+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -15806,8 +15806,8 @@ msgid ""
 "The following lines add support for the image-to-G-code converter included "
 "with LinuxCNC."
 msgstr ""
-"Die folgenden Zeilen fügen Unterstützung für die Bild-zu-G-Code-Konverter "
-"mit LinuxCNC enthalten."
+"Die folgenden Zeilen fügen Unterstützung hinzu für die Bild-zu-G-Code-"
+"Konverterung mit LinuxCNC."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:453
@@ -16103,11 +16103,13 @@ msgid ""
 "A search is made for each possible user defined function, typically "
 "(M100-M199). The search order is:"
 msgstr ""
+"Es wird nach jeder möglichen benutzerdefinierten Funktion gesucht, "
+"typischerweise (M100-M199). Die Reihenfolge der Suche ist:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:559
 msgid "[DISPLAY]PROGRAM_PREFIX (if specified)"
-msgstr ""
+msgstr "[ANZEIGE]PROGRAM_PREFIX (falls angegeben)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:560
@@ -16115,16 +16117,22 @@ msgid ""
 "If [DISPLAY]PROGRAM_PREFIX is not specified, search the default location: "
 "nc_files"
 msgstr ""
+"Wenn [DISPLAY]PROGRAM_PREFIX nicht angegeben ist, wird der "
+"Standardspeicherort gesucht: nc_files"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:561
 msgid "Then search each directory in the list [RS274NGC]USER_M_PATH"
 msgstr ""
+"Dann wird jedes Verzeichnis in der Liste [RS274NGC]USER_M_PATH durchsucht"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:563
+#, fuzzy
 msgid "The first executable M1xx found in the search is used for each M1xx."
 msgstr ""
+"De erste durch M1xx gefundene ausführbare Datei wird ausgeführt - für jeden "
+"Aufruf von M1xx."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:566
@@ -16132,6 +16140,8 @@ msgid ""
 "The maximum number of USER_M_PATH directories is defined at compile time "
 "(typ: 'USER_DEFINED_FUNCTION_MAX_DIRS == 5')."
 msgstr ""
+"Die maximale Anzahl der USER_M_PATH-Verzeichnisse wird zur Kompilierzeit "
+"festgelegt (typ: 'USER_DEFINED_FUNCTION_MAX_DIRS == 5')."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:570
@@ -16140,6 +16150,9 @@ msgid ""
 "INI file using the format #<_ini[section]name>.  See "
 "<<sec:overview-parameters,G-code Parameters>>."
 msgstr ""
+"'INI_VARS = 1' Standardwert 1 +\n"
+"Erlaubt G-Code-Programmen, Werte aus der INI-Datei im Format #<_ini[section]"
+"name> zu lesen.  Siehe <<sec:overview-parameters,G-code Parameter>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:574
@@ -16149,6 +16162,11 @@ msgid ""
 "See <<sec:overview-parameters,G-code Parameters>> for more details and an "
 "important caveat."
 msgstr ""
+"'HAL_PIN_VARS = 1' Voreinstellung 1 +\n"
+"Erlaubt G-Code-Programmen das Lesen der Werte von HAL-Pins unter Verwendung "
+"des Formats #<_hal[HAL item]>.  Der Zugriff auf die Variablen ist "
+"schreibgeschützt.  Siehe <<sec:overview-parameters,G-code Parameter>> für "
+"weitere Details und eine wichtige Warnung."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:577
@@ -16157,6 +16175,11 @@ msgid ""
 "first tool, and then not worry about it through the program.  When you "
 "finally unload the last tool, G43 mode is canceled."
 msgstr ""
+"'RETAIN_G43 = 0' Voreinstellung 0 +\n"
+"Wenn diese Option eingestellt ist, können Sie G43 nach dem Laden des ersten "
+"Werkzeugs einschalten und müssen sich dann nicht mehr um das Programm "
+"kümmern.  Wenn Sie schließlich das letzte Werkzeug entladen, wird der G43-"
+"Modus deaktiviert."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:580
@@ -16165,6 +16188,10 @@ msgid ""
 "subroutine can determine the number of actual positional parameters passed "
 "by inspecting the +#<n_args>+ parameter."
 msgstr ""
+"'OWORD_NARGS = 0' Voreinstellung 0 +\n"
+"Wenn diese Funktion aktiviert ist, kann ein aufgerufenes Unterprogramm die "
+"Anzahl der tatsächlich übergebenen Positionsparameter ermitteln, indem es "
+"den +#<n_args>+ Parameter untersucht."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:583
@@ -16173,6 +16200,11 @@ msgid ""
 "comments if set, enables reading of mixed-case HAL items in structured "
 "comments like '(debug, #<_hal[MixedCaseItem])'."
 msgstr ""
+"'NO_DOWNCASE_OWORD = 0' Standardwert 0 +\n"
+"Groß- und Kleinschreibung in O-Wort-Namen innerhalb von Kommentaren "
+"beibehalten, falls gesetzt, ermöglicht das Lesen von HAL-Elementen mit "
+"gemischter Groß- und Kleinschreibung in strukturierten Kommentaren wie '("
+"debug, #<_hal[MixedCaseItem])'."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:585
@@ -16180,6 +16212,8 @@ msgid ""
 "'OWORD_WARNONLY = 0' Default 0 + Warn rather than error in case of errors in "
 "O-word subroutines."
 msgstr ""
+"'OWORD_WARNONLY = 0' Voreinstellung 0 +\n"
+"Warnung statt Fehler bei Fehlern in O-Wort-Unterprogrammen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:589
@@ -16187,6 +16221,9 @@ msgid ""
 "The above six options were controlled by the 'FEATURES' bitmask in versions "
 "of LinuxCNC prior to 2.8. This INI tag will no longer work."
 msgstr ""
+"Die oben genannten sechs Optionen wurden durch die 'FEATURES' Bitmaske in "
+"Versionen von LinuxCNC vor 2.8 gesteuert. Diese INI-Tag wird nicht mehr "
+"funktionieren."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:593
@@ -16194,6 +16231,9 @@ msgid ""
 "[WIZARD]WIZARD_ROOT is a valid search path but the Wizard has not been fully "
 "implemented and the results of using it are unpredictable."
 msgstr ""
+"[WIZARD]WIZARD_ROOT ist ein gültiger Suchpfad, aber der Assistent ist noch "
+"nicht vollständig implementiert und die Ergebnisse seiner Verwendung sind "
+"unvorhersehbar."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:596
@@ -16201,6 +16241,8 @@ msgid ""
 "'REMAP=M400 modalgroup=10 argspec=Pq ngc=myprocedure' See <<cha:remap,Remap "
 "Extending G-Code>> chapter for details."
 msgstr ""
+"'REMAP=M400 modalgroup=10 argspec=Pq ngc=myprocedure' Siehe <<cha:"
+"remap,Remap Erweiterung von G-Code>> Kapitel für Details."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:598
@@ -16208,12 +16250,15 @@ msgid ""
 "'ON_ABORT_COMMAND=O <on_abort> call' See <<cha:remap,Remap Extending "
 "G-Code>> chapter for details."
 msgstr ""
+"'ON_ABORT_COMMAND=O <on_abort> call' Siehe <<cha:remap,Remap Erweiterung von "
+"G-Code>> Kapitel für Details."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:600
 #, no-wrap
 msgid "[EMCMOT] Section(((INI File,Sections,[EMCMOT] Section)))"
 msgstr ""
+"[EMCMOT] Abschnitt(((INI-Datei,Sections,Abschnitte,[EMCMOT] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:606
@@ -16223,21 +16268,31 @@ msgid ""
 "controller. For more information on the motion controller see the "
 "<<sec:motion,Motion>> Section."
 msgstr ""
+"Dieser Abschnitt ist ein benutzerdefinierter Abschnitt und wird nicht von "
+"LinuxCNC direkt verwendet. Die meisten Konfigurationen verwenden Werte aus "
+"diesem Abschnitt, um den Motion-Controller zu laden. Für weitere "
+"Informationen über die Motion-Controller siehe die <<sec:motion,Motion>> "
+"Abschnitt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:608
 msgid "'EMCMOT = motmod' - the motion controller name is typically used here."
 msgstr ""
+"'EMCMOT = motmod' - hier wird in der Regel der Name des Motion Controllers "
+"verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:609
 msgid "'BASE_PERIOD = 50000' - the 'Base' task period in nanoseconds."
 msgstr ""
+"'BASE_PERIOD = 50000' - die 'Basis' (engl. base) Taskdauer in Nanosekunden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:610
 msgid "'SERVO_PERIOD = 1000000' - This is the \"Servo\" task period in nanoseconds."
 msgstr ""
+"'SERVO_PERIOD = 1000000' - Dies ist die \"Servo\" Task Periode in "
+"Nanosekunden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:612
@@ -16245,6 +16300,8 @@ msgid ""
 "'TRAJ_PERIOD = 100000' - This is the 'Trajectory Planner' task period in "
 "nanoseconds."
 msgstr ""
+"'TRAJ_PERIOD = 100000' - Dies ist die Aufgabenperiode (engl. 'task period') "
+"des Trajektorienplaners (engl. 'trajectory planner') in Nanosekunden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:615
@@ -16253,6 +16310,9 @@ msgid ""
 "part of the motion controller) to acknowledge receipt of messages from Task "
 "(the non-realtime part of the motion controller)."
 msgstr ""
+"'COMM_TIMEOUT = 1.0' - Anzahl der Sekunden, die gewartet wird, bis Motion ("
+"der Echtzeitteil des Bewegungssteuerungssystems) den Empfang von Nachrichten "
+"von Task (dem Nicht-Echtzeitteil des Bewegungssteuerungssystems) bestätigt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:620
@@ -16263,12 +16323,18 @@ msgid ""
 "supported by the named module.  The setting may be overridden from the "
 "command line using the -m option ($linuxcnc -h)"
 msgstr ""
+"HOMEMOD = alternate_homing_module [home_parms=value] Die Variable HOMEMOD "
+"ist optional.  Wenn sie angegeben ist, wird ein bestimmtes (vom Benutzer "
+"erstelltes) Modul anstelle des Standardmoduls (homemod) verwendet.  "
+"Modulparameter (home_parms) können einbezogen werden, wenn sie von dem "
+"angegebenen Modul unterstützt werden.  Die Einstellung kann von der "
+"Befehlszeile aus mit der Option -m überschrieben werden ($ linuxcnc -h)"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:622
 #, no-wrap
 msgid "[TASK] Section(((INI File,Sections,[TASK] Section)))"
-msgstr ""
+msgstr "[TASK] Abschnitt(((INI-Datei,Sections,Abschnitte,[TASK] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:630
@@ -16279,6 +16345,12 @@ msgid ""
 "interpret G-code.  Currently there is only one task executable that makes "
 "sense for 99.9% of users, milltask."
 msgstr ""
+"'TASK = milltask' - Gibt den Namen der 'Task' ausführbaren Datei an. Die "
+"ausführbare Datei 'task' erledigt verschiedene Aufgaben, wie z.B. die "
+"Kommunikation mit den Benutzeroberflächen über NML, die Kommunikation mit "
+"dem Echtzeit-Bewegungsplaner über nicht-HAL Shared Memory und die "
+"Interpretation von G-Code.  Derzeit gibt es nur eine ausführbare Aufgabe, "
+"die für 99,9 % der Benutzer sinnvoll ist: milltask."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:635
@@ -16288,15 +16360,21 @@ msgid ""
 "when executing a pause instruction, and when accepting a command from a user "
 "interface. There is usually no need to change this number."
 msgstr ""
+"'CYCLE_TIME = 0.010' - Der Zeitraum in Sekunden, in dem TASK ausgeführt "
+"wird. Dieser Parameter wirkt sich auf das Abfrageintervall aus, wenn auf den "
+"Abschluss einer Bewegung gewartet wird, wenn ein Pausenbefehl ausgeführt "
+"wird und wenn ein Befehl von einer Benutzeroberfläche angenommen wird. In "
+"der Regel ist es nicht erforderlich, diese Zahl zu ändern."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:637
 #, no-wrap
 msgid "[HAL] section(((INI File,Sections,[HAL] Section)))"
-msgstr ""
+msgstr "[HAL] Abschnitt(((INI-Datei,Sections,Abschnitte,[HAL] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:645
+#, fuzzy
 msgid ""
 "'HALFILE = example.hal' - Execute the file 'example.hal' at start up.  If "
 "'HALFILE' is specified multiple times, the files are executed in the order "
@@ -16305,6 +16383,13 @@ msgid ""
 "specifies the generic stepper configuration ('core_stepper.hal') and one "
 "which specifies the machine pin out ('xxx_pinout.hal')."
 msgstr ""
+"'HALFILE = example.hal' - Führt die Datei 'example.hal' beim Starten aus.  "
+"Wenn 'HALFILE' mehrfach angegeben wird, werden die Dateien in der "
+"Reihenfolge ausgeführt, in der sie in der INI-Datei stehen.  Fast alle "
+"Konfigurationen haben mindestens eine 'HALFILE', und Steppersysteme haben "
+"typischerweise zwei solcher Dateien, eine, die die allgemeine "
+"Stepperkonfiguration spezifiziert ('core_stepper.hal') und eine für die "
+"Spezifikation der Pinbelegung der Maschine ('xxx_pinout.hal')."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:649
@@ -16316,6 +16401,11 @@ msgid ""
 "If the named file is not found in this ini file directory, a search is made "
 "using a system library of halfiles.\n"
 msgstr ""
+"HALFILES werden mit Hilfe einer Suche gefunden.\n"
+"Wenn die benannte Datei in dem Verzeichnis gefunden wird, das die INI-Datei "
+"enthält, wird sie verwendet.\n"
+"Wird die benannte Datei nicht in diesem INI-Verzeichnis gefunden, wird eine "
+"Suche mit einer Systembibliothek von HAL-Dateien durchgeführt.\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:654
@@ -16325,6 +16415,11 @@ msgid ""
 "that \"dirname\" is searched first.  The \"-H dirname\" option may be "
 "specified more than once, directories are prepended in order."
 msgstr ""
+"Wird LinuxCNC mit dem Skript linuxcnc mit der Option \"-H dirname\" "
+"gestartet, so wird der angegebene Verzeichnisname der oben beschriebenen "
+"Suche vorangestellt, so dass \"dirname\" zuerst durchsucht wird.  Die Option "
+"\"-H dirname\" kann mehr als einmal angegeben werden, die Verzeichnisse "
+"werden der Reihe nach vorangestellt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:658
@@ -16333,15 +16428,24 @@ msgid ""
 "with a '/' character).  Absolute paths are not recommended as their use may "
 "limit relocation of configurations."
 msgstr ""
+"Eine HALFILE kann auch als absoluter Pfad angegeben werden (wenn der Name "
+"mit einem '/' Zeichen beginnt).  Absolute Pfade werden nicht empfohlen, da "
+"ihre Verwendung das Verschieben von Konfigurationen einschränken kann."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:663
+#, fuzzy
 msgid ""
 "'HALFILE = texample.tcl [arg1 [arg2] ...]' - Execute the tcl file "
 "'texample.tcl' at start up with arg1, arg2, etc as ::argv list.  Files with "
 "a .tcl suffix are processed as above but use haltcl for processing See the "
 "<<cha:haltcl,HALTCL Chapter>> for more information."
 msgstr ""
+"'HALFILE = texample.tcl [arg1 [arg2] ...]' - Führt die tcl Datei "
+"'texample.tcl' beim Start mit arg1, arg2, etc als ::argv Liste aus.  Dateien "
+"mit dem Suffix .tcl werden wie oben beschrieben verarbeitet, verwenden aber "
+"haltcl zur Verarbeitung. Weitere Informationen finden Sie im Kapitel "
+"<cha:haltcl,HALTCL>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:665
@@ -16350,6 +16454,10 @@ msgid ""
 "'sys_example.hal' at start up.  Explicit use of the LIB: prefix causes use "
 "of the system library HALFILE without searching the ini file directory."
 msgstr ""
+"'HALFILE = LIB:sys_example.hal' - Führt die Systembibliotheksdatei "
+"'sys_example.hal' beim Starten aus.  Die explizite Verwendung des Präfixes "
+"LIB: bewirkt, dass die Systembibliothek HALFILE verwendet wird, ohne das "
+"Verzeichnis der INI-Datei zu durchsuchen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:667
@@ -16359,6 +16467,10 @@ msgid ""
 "prefix causes use of the system library HALFILE without searching the ini "
 "file directory."
 msgstr ""
+"'HALFILE = LIB:sys_texample.tcl [arg1 [arg2 ...]]' - Führt die "
+"Systembibliotheksdatei 'sys_texample.tcl' beim Starten aus.  Die explizite "
+"Verwendung des Präfixes LIB: bewirkt, dass die Systembibliothek HALFILE "
+"verwendet wird, ohne dass das Verzeichnis der INI-Datei durchsucht wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:676
@@ -16372,12 +16484,22 @@ msgid ""
 "system library file is provided to make checks for these conditions and "
 "report to stdout and in a popup gui:"
 msgstr ""
+"HALFILE-Elemente spezifizieren Dateien, die HAL-Komponenten laden und "
+"Signalverbindungen zwischen Komponentenpins herstellen.  Häufige Fehler sind "
+"1) das Fehlen der addf-Anweisung, die benötigt wird, um die Funktion(en) "
+"einer Komponente zu einem Thread hinzuzufügen, 2) unvollständige "
+"Signal-(Netz-)Spezifizierungen.  Das Weglassen der erforderlichen addf-"
+"Anweisungen ist fast immer ein Fehler.  Signale umfassen in der Regel eine "
+"oder mehrere Eingangsverbindungen und einen einzelnen Ausgang (beides ist "
+"jedoch nicht unbedingt erforderlich).  Eine Systembibliotheksdatei wird "
+"bereitgestellt, um diese Bedingungen zu prüfen und auf stdout und in einer "
+"Popup-GUI zu melden:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:679
 #, no-wrap
 msgid "HALFILE = LIB:halcheck.tcl [nopopup]\n"
-msgstr ""
+msgstr "HALFILE = LIB:halcheck.tcl [nopopup]\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:685
@@ -16386,6 +16508,10 @@ msgid ""
 "'nopopup' option to suppress the popup message and allow immediate "
 "starting.  Connections made using a POSTGUI_HALFILE are not checked."
 msgstr ""
+"Die Zeile LIB:halcheck.tcl sollte die letzte [HAL]HALFILE sein.  Geben Sie "
+"die Option 'nopopup' an, um die Popup-Meldung zu unterdrücken und einen "
+"sofortigen Start zu ermöglichen.  Die über eine POSTGUI_HALFILE hergestellen "
+"Verbindungen werden nicht geprüft."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:692
@@ -16400,6 +16526,16 @@ msgid ""
 "reread and all commands except the previously executed load commands are "
 "executed."
 msgstr ""
+"'TWOPASS = ON' - Verwenden Sie die Verarbeitung in zwei Durchgängen für das "
+"Laden von HAL-Komponenten.  Bei der TWOPASS-Verarbeitung werden die "
+"[HAL]HALFILE=-Zeilen in zwei Durchgängen verarbeitet.  Im ersten Durchlauf "
+"(pass0) werden alle HALFILES gelesen und mehrfache Auftritte von loadrt- und "
+"loadusr-Befehlen kumuliert.  Diese kumulierten Ladebefehle werden am Ende "
+"von pass0 ausgeführt.  Durch diese Akkumulation können Ladezeilen für ein "
+"bestimmtes Bauteil mehr als einmal angegeben werden (vorausgesetzt, die "
+"verwendeten names= Namen sind bei jeder Verwendung eindeutig).  Im zweiten "
+"Durchlauf (pass1) werden die HALFILES erneut eingelesen und alle Befehle "
+"außer den zuvor ausgeführten Ladebefehlen ausgeführt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:695
@@ -16409,11 +16545,17 @@ msgid ""
 "keyword causes printing of details to stdout.  The nodelete keyword "
 "preserves temporary files in /tmp."
 msgstr ""
+"'TWOPASS = nodelete verbose' - Die TWOPASS-Funktion kann mit jeder "
+"Zeichenkette, die nicht Null ist, aktiviert werden, einschließlich der "
+"Schlüsselwörter verbose und nodelete.  Das Schlüsselwort verbose bewirkt die "
+"Ausgabe von Details auf stdout.  Das Schlüsselwort nodelete bewahrt "
+"temporäre Dateien in /tmp."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:697
 msgid "For more information see the <<cha:hal-twopass,HAL TWOPASS>> chapter."
 msgstr ""
+"Weitere Informationen finden Sie im Kapitel <<cha:hal-twopass,HAL TWOPASS>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:702
@@ -16423,6 +16565,10 @@ msgid ""
 "appear in the ini file.  'HALCMD' lines are executed after all 'HALFILE' "
 "lines."
 msgstr ""
+"'HALCMD = command' - Führt 'command' als einzelnen HAL-Befehl aus.  Wenn "
+"'HALCMD' mehrfach angegeben wird, werden die Befehle in der Reihenfolge "
+"ausgeführt, in der sie in der INI-Datei erscheinen. 'HALCMD' Zeilen werden "
+"nach allen 'HALFILE' Zeilen ausgeführt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:708
@@ -16434,6 +16580,13 @@ msgid ""
 "the case of a computer crash) it is not a replacement for a proper physical "
 "e-stop chain or other protections against software failure."
 msgstr ""
+"'SHUTDOWN = shutdown.hal' - Führt die Datei 'shutdown.hal' aus, wenn "
+"LinuxCNC beendet wird.  Abhängig von den verwendeten Hardware-Treibern, kann "
+"dies es möglich machen, Ausgänge auf definierte Werte zu setzen, wenn "
+"LinuxCNC normal beendet wird. Da es jedoch keine Garantie dafür gibt, dass "
+"diese Datei ausgeführt wird (z.B. im Falle eines Computerabsturzes), ist sie "
+"kein Ersatz für eine korrekte physische E-Stop-Kette oder andere "
+"Schutzmaßnahmen gegen Softwarefehler."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:712
@@ -16444,6 +16597,12 @@ msgid ""
 "Touchy, Axis, Gscreen, and gmoccapy. + See section "
 "<<sec:pyvcp-with-axis,pyVCP with Axis>> for more information."
 msgstr ""
+"'POSTGUI_HALFILE = example2.hal' - Führen Sie 'example2.hal' aus, nachdem "
+"die GUI ihre HAL-Pins erstellt hat.  Einige GUIs erzeugen Hal-Pins und "
+"unterstützen die Verwendung einer Postgui-Half-Datei, um sie zu nutzen.  Zu "
+"den GUIs, die postgui halffiles unterstützen, gehören Touchy, Axis, Gscreen "
+"und gmoccapy. + Siehe Abschnitt <<sec:pyvcp-with-axis,pyVCP with Axis>> für "
+"weitere Informationen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:714
@@ -16451,26 +16610,35 @@ msgid ""
 "'HALUI = halui' - adds the HAL user interface pins. + For more information "
 "see the <<cha:hal-user-interface,HAL User Interface>> chapter."
 msgstr ""
+"'HALUI = halui' - fügt die HAL-Benutzerschnittstellen-Pins hinzu. +\n"
+"Für weitere Informationen siehe das Kapitel <<cha:hal-user-interface,HAL "
+"Benutzerschnittstelle>> (engl. HAL user interface)."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:716
 #, no-wrap
 msgid "[HALUI] section(((INI File,Sections,[HALUI] Section)))"
-msgstr ""
+msgstr "[HALUI] Abschnitt(((INI-Datei,Sections,Abschnitte,[HALUI] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:721
+#, fuzzy
 msgid ""
 "'MDI_COMMAND = G53 G0 X0 Y0 Z0' - An MDI command can be executed by using "
 "halui.mdi-command-00. Increment the number for each command listed in the "
 "[HALUI] section."
 msgstr ""
+"'MDI_COMMAND = G53 G0 X0 Y0 Z0' - Ein MDI-Befehl kann mit halui.mdi-command-"
+"00 ausgeführt werden. Erhöhen Sie die Zahl für jeden im Abschnitt [HALUI] "
+"aufgeführten Befehl."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:723
 #, no-wrap
 msgid "[APPLICATIONS] Section(((INI File,Sections,[APPLICATIONS] Section)))"
 msgstr ""
+"[APPLICATIONS] Abschnitt(((INI-Datei,Sections,Abschnitte, Abschnitt "
+"[APPLICATIONS])))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:728
@@ -16479,6 +16647,10 @@ msgid ""
 "The applications can be started after a specified delay to allow for "
 "gui-dependent actions (like creating gui-specific hal pins)."
 msgstr ""
+"LinuxCNC kann andere Anwendungen starten, bevor die angegebene "
+"Benutzeroberfläche gestartet wird.  Die Anwendungen können nach einer "
+"bestimmten Verzögerung gestartet werden, um GUI-abhängige Aktionen zu "
+"ermöglichen (wie das Erstellen von GUI-spezifischen HAL-Pins)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:732
@@ -16487,6 +16659,10 @@ msgid ""
 "delay may be needed if an application has dependencies on "
 "[HAL]POSTGUI_HALFILE actions or gui-created hal pins (default DELAY=0)."
 msgstr ""
+"'DELAY = value' - Sekunden, die vor dem Start anderer Anwendungen gewartet "
+"werden.  Eine Verzögerung kann erforderlich sein, wenn eine Anwendung "
+"Abhängigkeiten von [HAL]POSTGUI_HALFILE-Aktionen oder von durch das GUI "
+"erstellten HAL Pins hat (Standard DELAY=0)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:738
@@ -16498,6 +16674,14 @@ msgid ""
 "in the inifile directory.  If no executable file is found using these names, "
 "then the user search PATH is used to find the application. + Examples:"
 msgstr ""
+"'APP = appname [arg1 [arg2 ...]]' - Zu startende Anwendung.  Diese Angabe "
+"kann mehrfach enthalten sein.  Der Anwendungsname kann explizit als "
+"absoluter oder mit Tilde angegebener Dateiname (erstes Zeichen ist / oder ~)"
+", als relativer Dateiname (erste Zeichen des Dateinamens sind ./) oder als "
+"Datei im Verzeichnis inifile angegeben werden.  Wird keine ausführbare Datei "
+"mit diesen Namen gefunden, wird die Anwendung über die Benutzersuche PATH "
+"gefunden. +\n"
+"Beispiele:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:740
@@ -16505,12 +16689,15 @@ msgid ""
 "Simulate inputs to hal pins for testing (using sim_pin -- a simple gui to "
 "set inputs to parameters, unconnected pins, or signals with no writers):"
 msgstr ""
+"Simulation von Eingängen an HAL-Pins zum Testen (unter Verwendung von "
+"sim_pin -- einer einfachen Benutzeroberfläche zum Setzen von Eingängen an "
+"Parameter, nicht angeschlossene Pins oder Signale ohne Schreiber):"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:743
 #, no-wrap
 msgid "APP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n"
-msgstr ""
+msgstr "APP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:747
@@ -16519,12 +16706,16 @@ msgid ""
 "working directory to the directory for the inifile, you can refer to files "
 "in that directory (example: my.halshow):"
 msgstr ""
+"Rufen Sie halshow mit einer zuvor gespeicherten Beobachtungsliste auf.  Da "
+"linuxcnc das Arbeitsverzeichnis auf das Verzeichnis für die INI-Datei setzt, "
+"können Sie auf Dateien in diesem Verzeichnis verweisen (Beispiel: my."
+"halshow):"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:750
 #, no-wrap
 msgid "APP = halshow my.halshow\n"
-msgstr ""
+msgstr "APP = halshow my.halshow\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:752
@@ -16532,29 +16723,32 @@ msgid ""
 "Alternatively, a watchlist file identified with a full pathname could be "
 "specified:"
 msgstr ""
+"Alternativ kann auch eine Watchlist-Datei mit einem vollständigen Pfadnamen "
+"angegeben werden:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:755
 #, no-wrap
 msgid "APP = halshow ~/saved_shows/spindle.halshow\n"
-msgstr ""
+msgstr "APP = halshow ~/saved_shows/spindle.halshow\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:757
 msgid "Open halscope using a previously saved configuration:"
-msgstr ""
+msgstr "Öffnen Sie halscope mit einer zuvor gespeicherten Konfiguration:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:760
 #, no-wrap
 msgid "APP = halscope -i my.halscope\n"
-msgstr ""
+msgstr "APP = halscope -i my.halscope\n"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:763
 #, no-wrap
 msgid "[TRAJ] Section(((INI File,Sections,[TRAJ] Section)))"
 msgstr ""
+"Abschnitt [TRAJ] (((INI-Datei, Sections, Abschnitte, Abschnitt [TRAJ])))"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:774
@@ -16564,6 +16758,14 @@ msgid ""
 "1 + ARC_BLEND_FALLBACK_ENABLE = 0 + ARC_BLEND_OPTIMIZATION_DEPTH = 50 + "
 "ARC_BLEND_GAP_CYCLES = 4 + ARC_BLEND_RAMP_FREQ = 100"
 msgstr ""
+"Die neue Trajectorien Planer (TP) (engl. trajectory planner) ist "
+"standardmäßig aktiv.  Wenn Sie keine TP-Einstellungen in Ihrem [TRAJ]-"
+"Abschnitt haben - LinuxCNC standardmäßig auf: +\n"
+"ARC_BLEND_ENABLE = 1 +\n"
+"ARC_BLEND_FALLBACK_ENABLE = 0 +\n"
+"ARC_BLEND_OPTIMIZATION_DEPTH = 50 +\n"
+"ARC_BLEND_GAP_CYCLES = 4 +\n"
+"ARC_BLEND_RAMP_FREQ = 100"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:778
@@ -16571,6 +16773,8 @@ msgid ""
 "The [TRAJ] section contains general parameters for the trajectory planning "
 "module in 'motion'."
 msgstr ""
+"Der Abschnitt [TRAJ] enthält allgemeine Parameter für das "
+"Trajektorienplanungsmodul in 'motion'."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:782
@@ -16578,6 +16782,9 @@ msgid ""
 "'ARC_BLEND_ENABLE = 1' - Turn on new TP.  If set to 0 TP uses parabolic "
 "blending (1 segment look ahead).  Default value 1."
 msgstr ""
+"'ARC_BLEND_ENABLE = 1' - Neuen TP einschalten.  Wenn auf 0 gesetzt, "
+"verwendet TP parabolisches Blending (1 Segment vorausschauend).  "
+"Standardwert 1."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:785
@@ -16586,6 +16793,10 @@ msgid ""
 "if the estimated speed is faster.  However, this estimate is rough, and it "
 "seems that just disabling it gives better performance.  Default value 0."
 msgstr ""
+"'ARC_BLEND_FALLBACK_ENABLE = 0' - Optionaler Rückgriff auf parabolische "
+"Blends, wenn die geschätzte Geschwindigkeit höher ist.  Diese Schätzung ist "
+"jedoch grob, und es scheint, dass die Deaktivierung eine bessere Leistung "
+"erzielt.  Standardwert 0."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:786
@@ -16593,6 +16804,8 @@ msgid ""
 "'ARC_BLEND_OPTIMIZATION_DEPTH = 50' - Look ahead depth in number of "
 "segments."
 msgstr ""
+"'ARC_BLEND_OPTIMIZATION_DEPTH = 50' - Vorausschauende Tiefe in Anzahl der "
+"Segmente."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:790
@@ -16601,6 +16814,9 @@ msgid ""
 "Here's a formula to estimate how much 'depth' you need for a particular "
 "config:"
 msgstr ""
+"Um dies ein wenig zu erweitern, können Sie diesen Wert einigermaßen "
+"willkürlich wählen.  Hier's eine Formel, um zu schätzen, wie viel 'Tiefe' "
+"Sie für eine bestimmte Konfiguration benötigen:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:798
@@ -16613,6 +16829,12 @@ msgid ""
 "# a_max = max axis acceleration (UU / sec)\n"
 "# t_c = servo period (seconds)\n"
 msgstr ""
+"# n = v_max / (2.0 * a_max * t_c)\n"
+"# wobei:\n"
+"# n = Optimierungstiefe\n"
+"# v_max = maximale Achsengeschwindigkeit (UU / sec)\n"
+"# a_max = maximale Achsenbeschleunigung (UU / sec)\n"
+"# t_c = Servo-Periode (Sekunden)\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:802
@@ -16620,6 +16842,9 @@ msgid ""
 "So, a machine with a maximum axis velocity of 10 IPS, a max acceleration of "
 "100 IPS^2, and a servo period of 0.001 sec would need:"
 msgstr ""
+"Eine Maschine mit einer maximalen Achsengeschwindigkeit von 10 IPS, einer "
+"maximalen Beschleunigung von 100 IPS^2 und einer Servoperiode von 0,001 "
+"Sekunden würde also benötigen:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:805
@@ -16627,6 +16852,8 @@ msgid ""
 "10 / (2.0 * 100 * 0.001) = 50 segments to always reach maximum velocity "
 "along the fastest axis."
 msgstr ""
+"10 / (2,0 * 100 * 0,001) = 50 Segmente, um immer die maximale "
+"Geschwindigkeit entlang der schnellsten Achse zu erreichen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:811
@@ -16636,6 +16863,11 @@ msgid ""
 "during testing, you notice strange slowdowns and can't figure out where they "
 "come from, first try increasing this depth using the formula above."
 msgstr ""
+"In der Praxis ist die Einstellung dieser Zahl nicht so wichtig, da die "
+"Vorausschau selten die volle Tiefe benötigt, es sei denn, Sie haben viele "
+"sehr kurze Segmente. Wenn Sie beim Testen merkwürdige Verlangsamungen "
+"bemerken und nicht herausfinden können, woher sie kommen, versuchen Sie "
+"zunächst, diese Tiefe mit Hilfe der obigen Formel zu erhöhen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:815
@@ -16644,6 +16876,10 @@ msgid ""
 "segments in the program. If this is the case, try adding a small tolerance "
 "for Naive CAM detection. A good rule of thumb is this:"
 msgstr ""
+"Wenn Sie immer noch seltsame Verlangsamungen feststellen, kann das daran "
+"liegen, dass Sie kurze Segmente im Programm haben. Wenn dies der Fall ist, "
+"versuchen Sie, eine kleine Toleranz für die naive CAM-Erkennung "
+"hinzuzufügen. Eine gute Faustregel ist diese:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:821
@@ -16654,6 +16890,10 @@ msgid ""
 "# v_req = desired velocity in UU / sec\n"
 "# t_c = servo period (seconds)\n"
 msgstr ""
+"# min_length ~= v_req * t_c\n"
+"# wobei:\n"
+"# v_req = gewünschte Geschwindigkeit in UU / sec\n"
+"# t_c = Servoperiode (Sekunden)\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:830
@@ -16666,6 +16906,14 @@ msgid ""
 "play with it a bit to find a good value. I'd start at 1/2 of the min_length, "
 "then work up as needed."
 msgstr ""
+"Wenn Sie eine Bahn mit 1 IPS = 60 IPM fahren wollen und Ihre Servoperiode "
+"0,001 Sekunden beträgt, dann verlangsamen alle Segmente, die kürzer als "
+"min_length sind, die Bahn. Wenn Sie die Naive CAM-Toleranz auf etwa diese "
+"Mindestlänge einstellen, werden zu kurze Segmente zusammengefasst, um diesen "
+"Engpass zu beseitigen. Wenn Sie die Toleranz zu hoch einstellen, bedeutet "
+"das natürlich große Pfadabweichungen, so dass Sie ein wenig damit spielen "
+"müssen, um einen guten Wert zu finden. Ich würde mit 1/2 der Mindestlänge "
+"beginnen und dann nach Bedarf erhöhen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:831
@@ -16673,9 +16921,12 @@ msgid ""
 "'ARC_BLEND_GAP_CYCLES = 4' How short the previous segment must be before the "
 "trajectory planner 'consumes' it."
 msgstr ""
+"'ARC_BLEND_GAP_CYCLES = 4' Wie kurz das vorherige Segment sein muss, bevor "
+"es vom Trajektorienplaner 'verbraucht' wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:840
+#, fuzzy
 msgid ""
 "Often, a circular arc blend will leave short line segments in between the "
 "blends. Since the geometry has to be circular, we can't blend over all of a "
@@ -16686,13 +16937,26 @@ msgid ""
 "segment, we don't have to slow down to hit the very short segment. Likely, "
 "you won't need to touch this setting."
 msgstr ""
+"Bei einer Kreisbogenüberblendung bleiben oft kurze Liniensegmente zwischen "
+"den Überblendungen übrig. Da die Geometrie kreisförmig sein muss, können wir "
+"nicht eine ganze Linie überblenden, wenn die nächste etwas kürzer ist. Da "
+"der Trajektorienplaner jedes Segment mindestens einmal berühren muss, "
+"bedeutet dies, dass sehr kleine Segmente die Dinge erheblich verlangsamen. "
+"Meine Lösung für dieses Problem besteht darin, das kurze Segment zu "
+"\"verbrauchen\", indem ich es zu einem Teil des Überblendungsbogens mache. "
+"Da die Linie und die Überblendung ein einziges Segment sind, müssen wir "
+"nicht langsamer werden, um das sehr kurze Segment zu treffen. Wahrscheinlich "
+"brauchen Sie diese Einstellung nicht zu ändern."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:841
+#, fuzzy
 msgid ""
 "'ARC_BLEND_RAMP_FREQ = 20' - This is a 'cutoff' frequency for using ramped "
 "velocity."
 msgstr ""
+"'ARC_BLEND_RAMP_FREQ = 20' - Dies ist eine 'Cutoff' Frequenz für die "
+"Verwendung von rampenförmigen Geschwindigkeiten."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:850
@@ -16710,6 +16974,20 @@ msgid ""
 "performance gain.  This setting is a way to eliminate this jerk for short "
 "segments."
 msgstr ""
+"Ramped velocity' bedeutet in diesem Fall eine konstante Beschleunigung über "
+"das gesamte Segment.  Dies ist weniger optimal als ein trapezförmiges "
+"Geschwindigkeitsprofil, da die Beschleunigung nicht maximiert wird.  Wenn "
+"das Segment jedoch kurz genug ist, bleibt nicht genug Zeit, um viel zu "
+"beschleunigen, bevor wir das nächste Segment erreichen.  Erinnern Sie sich "
+"an die kurzen Streckenabschnitte aus dem vorherigen Beispiel.  Da es sich um "
+"Linien handelt, gibt es keine Kurvenbeschleunigung, wir können also bis zur "
+"gewünschten Geschwindigkeit beschleunigen.  Wenn sich diese Linie jedoch "
+"zwischen zwei Bögen befindet, muss sie schnell wieder abbremsen, um "
+"innerhalb der Höchstgeschwindigkeit des nächsten Segments zu liegen.  Das "
+"bedeutet, dass wir eine Beschleunigungsspitze und dann eine Abbremsspitze "
+"haben, was zu einem großen Ruck führt und nur einen geringen Leistungsgewinn "
+"bringt.  Mit dieser Einstellung lässt sich dieses Ruckeln bei kurzen "
+"Segmenten vermeiden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:856
@@ -16720,6 +16998,12 @@ msgid ""
 "1000 is equivalent to always using trapezoidal acceleration, if the servo "
 "loop is 1kHz)."
 msgstr ""
+"Grundsätzlich gilt: Wird ein Segment in weniger als 1 / ARC_BLEND_RAMP_FREQ "
+"abgeschlossen, dann wird kein trapezförmiges Geschwindigkeitsprofil für "
+"dieses Segment verwendet, sondern eine konstante Beschleunigung. (Die "
+"Einstellung ARC_BLEND_RAMP_FREQ = 1000 ist gleichbedeutend mit der "
+"Verwendung einer trapezförmigen Beschleunigung, wenn die Servoschleife 1kHz "
+"hat)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:859
@@ -16727,6 +17011,9 @@ msgid ""
 "You can characterize the worst-case loss of performance by comparing the "
 "velocity that a trapezoidal profile reaches vs. the ramp:"
 msgstr ""
+"Sie können den schlimmsten Leistungsverlust charakterisieren, indem Sie die "
+"maximale Geschwindigkeit eines trapezförmiges Profils vergleichen mit der "
+"durch eine Rampe zu erreichenden:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:866
@@ -16738,6 +17025,12 @@ msgid ""
 "# a_max = max axis acceleration\n"
 "# f = cutoff frequency from INI\n"
 msgstr ""
+"# v_ripple = a_max / (4.0 * f)\n"
+"# wobei:\n"
+"# v_ripple = durchschnittliche Geschwindigkeit \"Verlust\" aufgrund von "
+"Rampen\n"
+"# a_max = maximale Achsenbeschleunigung\n"
+"# f = Grenzfrequenz aus INI\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:877
@@ -16751,6 +17044,15 @@ msgid ""
 "rougher due to acceleration discontinuities. A value in the range 20Hz to "
 "200Hz should be reasonable to start."
 msgstr ""
+"Für die oben genannte Maschine beträgt die Restwelligkeit bei einer "
+"Grenzfrequenz von 20 Hz 100 / (4 * 20) = 1,25 IPS. Dies erscheint hoch, aber "
+"bedenken Sie, dass es sich nur um eine Worst-Case-Schätzung handelt. In "
+"Wirklichkeit wird das trapezförmige Bewegungsprofil durch andere Faktoren "
+"wie die normale Beschleunigung oder die gewünschte Geschwindigkeit begrenzt, "
+"so dass der tatsächliche Leistungsverlust viel geringer sein dürfte. Eine "
+"Erhöhung der Grenzfrequenz kann mehr Leistung herausholen, macht aber die "
+"Bewegung aufgrund von Beschleunigungssprüngen unruhiger. Ein Wert im Bereich "
+"von 20 Hz bis 200 Hz sollte für den Anfang angemessen sein."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:880
@@ -16758,6 +17060,9 @@ msgid ""
 "Finally, no amount of tweaking will speed up a toolpath with lots of small, "
 "tight corners, since you're limited by cornering acceleration."
 msgstr ""
+"Und schließlich können Sie einen Werkzeugweg mit vielen kleinen, engen "
+"Kurven nicht beschleunigen, da Sie durch die Kurvenbeschleunigung "
+"eingeschränkt sind."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:883
@@ -16766,6 +17071,9 @@ msgid ""
 "this number matches the \"num_spindles\" parameter passed to the motion "
 "module."
 msgstr ""
+"'SPINDLES = 3' - Die Anzahl der zu unterstützenden Spindeln. Diese Zahl muss "
+"unbedingt mit dem Parameter \"num_spindles\" übereinstimmen, der an das "
+"Bewegungsmodul übergeben wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:892
@@ -16779,6 +17087,15 @@ msgid ""
 "and joint1 corresponds to Z.  See the kinematics man page ('$ man kins') for "
 "information on trivkins and other kinematics modules."
 msgstr ""
+"'COORDINATES = X Y Z' - Die Namen der gesteuerten Achsen.  Nur X, Y, Z, A, "
+"B, C, U, V, W sind gültig. Nur die in 'COORDINATES' genannten Achsen werden "
+"im G-Code akzeptiert.  Es ist erlaubt, einen Achsennamen mehr als einmal zu "
+"schreiben (z.B. X Y Y Z für eine Gantry-Maschine).  Bei der üblichen "
+"'trivkins-Kinematik' werden die Gelenknummern der Reihe nach gemäß dem "
+"trivkins-Parameter 'coordinates=' vergeben.  Für trivkins 'coordinates=xz' "
+"entspricht joint0 also X und joint1 entspricht Z. Informationen zu trivkins "
+"und anderen Kinematikmodulen finden Sie in der Manpage Kinematics ('$ man "
+"kins')."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:895
@@ -16787,6 +17104,10 @@ msgid ""
 "for linear axes.  Possible choices are mm or inch.  This does not affect the "
 "linear units in NC code (the G20 and G21 words do this)."
 msgstr ""
+"'LINEAR_UNITS = <units>' - (((LINEAR UNITS))) Gibt die 'Maschineneinheiten' "
+"für lineare Achsen an.  Mögliche Auswahlen sind mm oder inch (engl. für Zoll)"
+".  Dies hat keinen Einfluss auf die linearen Einheiten im NC-Code (die "
+"Wörter G20 und G21 tun dies)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:899
@@ -16797,6 +17118,12 @@ msgid ""
 "circle).  This does not affect the angular units of NC code. In RS274NGC, "
 "A-, B- and C- words are always expressed in degrees."
 msgstr ""
+"'ANGULAR_UNITS = <units>' - (((ANGULAR UNITS))) Gibt die "
+"'Maschineneinheiten' für Rotationsachsen an.  Mögliche Auswahlen sind 'deg', "
+"'degree' (360 pro Kreis), 'rad', 'radian' (2*&pi; pro Kreis), 'grad', oder "
+"'gon' (400 pro Kreis).  Dies hat keinen Einfluss auf die Winkeleinheiten des "
+"NC-Codes. In RS274NGC werden die A-, B- und C-Wörter immer in Grad "
+"ausgedrückt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:901
@@ -16805,6 +17132,9 @@ msgid ""
 "axes, in machine units per second. The value shown in 'Axis' equals machine "
 "units per minute."
 msgstr ""
+"'DEFAULT_LINEAR_VELOCITY = 0.0167' - Die anfängliche Geschwindigkeit für "
+"Jogs von Linearachsen, in Maschineneinheiten pro Sekunde. Der in 'Axis' "
+"angezeigte Wert entspricht den Maschineneinheiten pro Minute."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:903
@@ -16813,6 +17143,9 @@ msgid ""
 "kinematics, the acceleration used for \"teleop\" (Cartesian space) jogs, in "
 "'machine units' per second per second."
 msgstr ""
+"'DEFAULT_LINEAR_ACCELERATION = 2.0' - In Maschinen mit nicht trivialer "
+"Kinematik, die Beschleunigung für \"teleop\" (kartesischer Raum) Jogging, in "
+"'Maschineneinheiten' pro Sekunde pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:906
@@ -16821,6 +17154,10 @@ msgid ""
 "any axis or coordinated move, in 'machine units' per second.  The value "
 "shown equals 300 units per minute."
 msgstr ""
+"'MAX_LINEAR_VELOCITY = 5.0' - (((MAX VELOCITY))) Die maximale "
+"Geschwindigkeit für eine beliebige Achse oder koordinierte Bewegung, in "
+"'Maschineneinheiten' pro Sekunde.  Der angezeigte Wert entspricht 300 "
+"Einheiten pro Minute."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:908
@@ -16829,6 +17166,9 @@ msgid ""
 "acceleration for any axis or coordinated axis move, in 'machine units' per "
 "second per second."
 msgstr ""
+"'MAX_LINEAR_ACCELERATION = 20.0' - (((MAX ACCELERATION))) Die maximale "
+"Beschleunigung für jede Achse oder koordinierte Achsenbewegung, in "
+"'Maschineneinheiten' pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:917
@@ -16843,6 +17183,17 @@ msgid ""
 "the need for homing (with no loss of accuracy).  See the hostmot2 manpage "
 "for more details."
 msgstr ""
+"'POSITION_FILE = position.txt' - Wenn auf einen nicht leeren Wert gesetzt, "
+"werden die Gelenkpositionen zwischen den Läufen in dieser Datei "
+"gespeichert.  Dadurch kann die Maschine mit denselben Koordinaten starten, "
+"die sie beim Herunterfahren hatte.  Dabei wird davon ausgegangen, dass die "
+"Maschine im ausgeschalteten Zustand nicht bewegt wurde.  Wenn nicht gesetzt, "
+"sind gemeinsame Positionen nicht gespeichert und wird bei 0 beginnen jedes "
+"Mal, wenn LinuxCNC gestartet wird.  Dies kann auf kleineren Maschinen ohne "
+"Home-Schalter helfen.  Bei Verwendung der Mesa Resolver-Schnittstelle kann "
+"diese Datei verwendet werden, um absolute Encoder zu emulieren und die "
+"Notwendigkeit für die Referenzfahrt (ohne Verlust der Genauigkeit) zu "
+"beseitigen.  Siehe die hostmot2 Manpage für weitere Details."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:924
@@ -16855,6 +17206,14 @@ msgid ""
 "identity kinematics without homing ability will need to have this option set "
 "to 1."
 msgstr ""
+"'NO_FORCE_HOMING = 1' - Das Standardverhalten ist für LinuxCNC, um den "
+"Benutzer zu zwingen, eine Referenzfahrt durchzuführen, bevor ein MDI-Befehl "
+"oder ein Programm ausgeführt wird.  Normalerweise ist nur Jogging vor der "
+"Referenzfahrt erlaubt.  Bei Konfigurationen, die Identitätskinematiken "
+"verwenden, erlaubt die Einstellung NO_FORCE_HOMING = 1 dem Benutzer, MDI-"
+"Bewegungen auszuführen und Programme zu starten, ohne die Maschine zuerst zu "
+"referenzieren. Bei Schnittstellen, die Identitätskinematiken ohne "
+"Referenzfahrtmöglichkeit verwenden, muss diese Option auf 1 gesetzt werden."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:928
@@ -16862,6 +17221,8 @@ msgid ""
 "LinuxCNC will not know your joint travel limits when using 'NO_FORCE_HOMING "
 "= 1'."
 msgstr ""
+"LinuxCNC kennt die Grenzen (engl. limits) der Gelenke nicht, wenn "
+"'NO_FORCE_HOMING = 1' gesetzt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:937
@@ -16874,6 +17235,15 @@ msgid ""
 "trivial kinematics (mill, lathe, gantry types) this value is ignored.  Note: "
 "the sim hexapod config requires a non-zero value for the Z coordinate."
 msgstr ""
+"'HOME = 0 0 0 0 0 0 0 0' - Welt-Referenzpunkt-(engl. home)-Position, die für "
+"Kinematik-Module benötigt wird, um die Weltkoordinaten mit "
+"kinematicsForward() berechnen, wenn sie vom Joint- in den Teleop-Modus "
+"wechseln.  Es können bis zu neun Koordinatenwerte (X, Y, Z, A, B, C, U, V, W)"
+" angegeben werden, unbenutzte Nachkommastellen können weggelassen werden. "
+"Dieser Wert wird nur für Maschinen mit nicht trivialer Kinematik verwendet. "
+"Bei Maschinen mit trivialer Kinematik (Fräsmaschinen, Drehmaschinen, Gantry-"
+"Typen) wird dieser Wert ignoriert.  Hinweis: Die Hexapod-Konfiguration von "
+"sim erfordert einen Wert ungleich Null für die Z-Koordinate."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:942
@@ -16884,12 +17254,18 @@ msgid ""
 "included if supported by the named module.  The setting may be overridden "
 "from the command line using the -t option ($linuxcnc -h)"
 msgstr ""
+"TPMOD = alternate_trajectory_planning module [tp_parms=value] +\n"
+"Die Variable TPMOD ist optional.  Wenn sie angegeben ist, wird ein "
+"bestimmtes (vom Benutzer erstelltes) Modul anstelle des Standardmoduls "
+"(tpmod) verwendet.  Modulparameter (tp_parms) können einbezogen werden, wenn "
+"sie von dem genannten Modul unterstützt werden.  Die Einstellung kann von "
+"der Befehlszeile aus mit der Option -t überschrieben werden ($linuxcnc -h)"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:944
 #, no-wrap
 msgid "[KINS] Section(((INI File,Sections,KINS Section)))"
-msgstr ""
+msgstr "[KINS] Abschnitt(((INI-Datei,Sections, Abschnitte,KINS-Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:950
@@ -16901,6 +17277,13 @@ msgid ""
 "by a gui to set the number of joints (num_joints) specified to the motion "
 "module (motmod))."
 msgstr ""
+"'JOINTS = 3' - Gibt die Anzahl der Gelenke (Motoren) im System an.  Eine "
+"Trivkins XYZ-Maschine mit einem Motor pro Achse hat beispielsweise 3 "
+"Gelenke.  Eine Gantry-Maschine mit je einem Motor auf zwei Achsen und zwei "
+"Motoren auf der dritten Achse hat 4 Gelenke.  (Diese Konfigurationsvariable "
+"kann von einer Benutzeroberfläche verwendet werden, um die Anzahl der "
+"Gelenke (num_joints) zu setzen, die dem Bewegungsmodul (motmod) angegeben "
+"wurde)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:953
@@ -16910,17 +17293,25 @@ msgid ""
 "for the motmod module.  For more information on kinematics modules see the "
 "manpage: '$ man kins'"
 msgstr ""
+"'KINEMATICS = trivkins' - Geben Sie ein Kinematikmodul für das "
+"Bewegungsmodul an.  Guis können diese Variable verwenden, um die loadrt-"
+"Zeile in hal-Dateien für das motmod-Modul anzugeben.  Weitere Informationen "
+"zu Kinematikmodulen finden Sie in der Manpage: '$ man kins'"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:955
 #, no-wrap
 msgid "[AXIS_<letter>] Section(((INI File,Sections,[AXIS_<letter>] Sections)))"
 msgstr ""
+"[AXIS_<letter>] Abschnitt(((INI-Datei,Sections,Abschnitte,[AXIS_<letter>] "
+"Abschnitte)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:958
 msgid "The <letter> specifies one of: X Y Z A B C U V W"
 msgstr ""
+"Der <letter> (engl. Buchstabe) gibt einen der folgenden Buchstaben an: X Y Z "
+"A B C U V W"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:960
@@ -16928,6 +17319,8 @@ msgid ""
 "'MAX_VELOCITY = 1.2' - Maximum velocity for this axis in "
 "<<sub:ini:sec:traj,machine units>> per second."
 msgstr ""
+"'MAX_VELOCITY = 1.2' - Maximale Geschwindigkeit für diese Achse in "
+"<sub:ini:sec:traj,Maschineneinheiten>> pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:961
@@ -16935,6 +17328,8 @@ msgid ""
 "'MAX_ACCELERATION = 20.0' - Maximum acceleration for this axis in machine "
 "units per second squared."
 msgstr ""
+"'MAX_ACCELERATION = 20.0' - Maximale Beschleunigung für diese Achse in "
+"Maschineneinheiten pro Sekunde zum Quadrat."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:966
@@ -16945,6 +17340,13 @@ msgid ""
 "For a rotary axis (A,B,C typ)  with unlimited rotation having no MIN_LIMIT "
 "for that axis in the [AXIS_<letter>] section a value of -1e99 is used."
 msgstr ""
+"'MIN_LIMIT = -1000' - (((MIN LIMIT))) Der minimale Grenzwert (Softlimit) für "
+"die Achsenbewegung, in Maschineneinheiten.  Wenn dieser Grenzwert "
+"überschritten wird, bricht die Steuerung die Achsenbewegung ab.  Die Achse "
+"muss referenziert werden, bevor MIN_LIMIT in Kraft tritt.  Für eine "
+"Rundachse (Typ A,B,C) mit unbegrenzter Drehung, für die im Abschnitt "
+"[AXIS_<letter>] kein MIN_LIMIT angegeben ist, wird ein Wert von -1e99 "
+"verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:971
@@ -16955,6 +17357,13 @@ msgid ""
 "For a rotary axis (A,B,C typ) with unlimited rotation having no MAX_LIMIT "
 "for that axis in the [AXIS_<letter>] section a value of 1e99 is used."
 msgstr ""
+"'MAX_LIMIT = 1000' - (((MAX LIMIT))) Der maximale Grenzwert (Softlimit) für "
+"die Achsenbewegung in Maschineneinheiten.  Wenn dieser Grenzwert "
+"überschritten wird, bricht die Steuerung die Achsenbewegung ab.  Die Achse "
+"muss referenziert werden, bevor MAX_LIMIT in Kraft tritt.  Für eine "
+"Rundachse (Typ A,B,C) mit unbegrenzter Drehung, für die im Abschnitt "
+"[AXIS_<letter>] kein MAX_LIMIT angegeben ist, wird ein Wert von 1e99 "
+"verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:973
@@ -16964,6 +17373,10 @@ msgid ""
 "positive direction and negative numbers will move the axis in the negative "
 "direction."
 msgstr ""
+"'WRAPPED_ROTARY = 1' - Wenn dies für eine ANGULAR-Achse auf 1 gesetzt wird, "
+"bewegt sich die Achse um 0-359,999 Grad.  Positive Zahlen bewegen die Achse "
+"in eine positive Richtung und negative Zahlen bewegen die Achse in eine "
+"negative Richtung."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:980
@@ -16978,17 +17391,29 @@ msgid ""
 "go false.  Moving with other joints is not allowed when moving a locked "
 "rotary joint.  To create the unlock pins, use the motmod parameter:"
 msgstr ""
+"'LOCKING_INDEXER_JOINT = 4' - Dieser Wert wählt ein Gelenk aus, das für "
+"einen verriegelnden Indexer für die angegebene Achse <Buchstabe> verwendet "
+"wird.  In diesem Beispiel ist das Gelenk 4, was der B-Achse für ein XYZAB-"
+"System mit Trivkins-Kinematik (Identität) entsprechen würde.  Bei einer G0-"
+"Bewegung für diese Achse wird eine Entriegelung mit dem joint.4.unlock-Pin "
+"eingeleitet, dann wird auf den joint.4.is-unlocked-Pin gewartet und dann das "
+"Gelenk mit der für dieses Gelenk vorgesehenen Eilgeschwindigkeit bewegt.  "
+"Nach der Bewegung wird der joint.4.unlock auf false gesetzt und die Bewegung "
+"wartet, bis joint.4.is-unlocked auf false gesetzt wird.  Die Bewegung mit "
+"anderen Gelenken ist nicht erlaubt, wenn ein gesperrtes Drehgelenk bewegt "
+"wird.  Um die Entriegelungsstifte zu erstellen, verwenden Sie den Parameter "
+"motmod:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:983
 #, no-wrap
 msgid "unlock_joints_mask=jointmask\n"
-msgstr ""
+msgstr "unlock_joints_mask=jointmask\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:986
 msgid "The jointmask bits are: (LSB)0:joint0, 1:joint1, 2:joint2, ..."
-msgstr ""
+msgstr "Die Bits der Jointmaske sind: (LSB)0:joint0, 1:joint1, 2:joint2, ..."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:989
@@ -16996,6 +17421,8 @@ msgid ""
 "Example: `loadrt motmod ... unlock_joints_mask=0x38` creates unlock pins for "
 "joints 3,4,5"
 msgstr ""
+"Beispiel: \"loadrt motmod ... unlock_joints_mask=0x38\" erzeugt "
+"Entsperrstifte für die Gelenke 3,4,5"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:990
@@ -17003,6 +17430,8 @@ msgid ""
 "'OFFSET_AV_RATIO = 0.1' - If nonzero, this item enables the use of hal input "
 "pins for external axis offsets:"
 msgstr ""
+"'OFFSET_AV_RATIO = 0.1' - Wenn ungleich Null, aktiviert dieses Element die "
+"Verwendung von HAL-Eingangsstiften für externe Achsen-Offsets:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:995
@@ -17012,6 +17441,9 @@ msgid ""
 "axis.<letter>.eoffset-count\n"
 "axis.<letter>.eoffset-scale\n"
 msgstr ""
+"axis.<letter>.eoffset-enable\n"
+"axis.<letter>.eoffset-count\n"
+"axis.<letter>.eoffset-scale\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:999
@@ -17019,12 +17451,16 @@ msgid ""
 "See the chapter: <<cha:external-offsets,'External Axis Offsets'>> for usage "
 "information."
 msgstr ""
+"Siehe das Kapitel: 'cha:external-offsets,'External Axis Offsets'>> für "
+"Informationen zur Verwendung."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:1001
 #, no-wrap
 msgid "[JOINT_<num>] Sections(((INI File,Sections,[JOINT_<num>] Sections)))"
 msgstr ""
+"[JOINT_<num>] Abschnitte(((INI-Datei,Sections,Abschnitte,[JOINT_<num>] "
+"Abschnitte)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1005
@@ -17032,6 +17468,8 @@ msgid ""
 "The <num> specifies the joint number 0 ... (num_joints-1)  The value of "
 "'num_joints' is set by [KINS]JOINTS="
 msgstr ""
+"Die <num> gibt die Gelenknummer 0 ... (num_joints-1) an. Der Wert von "
+"'num_joints' wird festgelegt durch [KINS]JOINTS="
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1010
@@ -17041,6 +17479,10 @@ msgid ""
 "begin numbering at 0, and run through the number of joints specified in the "
 "[KINS]JOINTS entry minus 1."
 msgstr ""
+"Die Abschnitte [JOINT_0], [JOINT_1], usw. enthalten allgemeine Parameter für "
+"die einzelnen Komponenten im Gelenksteuerungsmodul. Die Namen der "
+"Gelenkabschnitte beginnen bei 0 und reichen bis zur Anzahl der im Eintrag "
+"[KINS]JOINTS angegebenen Gelenke minus 1."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1013
@@ -17048,51 +17490,54 @@ msgid ""
 "Typically (for systems using 'trivkins kinematics', there is a 1:1 "
 "correspondence between a joint and an axis coordinate letter):"
 msgstr ""
+"Typischerweise (bei Systemen, die 'trivkins kinematics' verwenden, besteht "
+"eine 1:1-Entsprechung zwischen einem Gelenk und einem "
+"Achsenkoordinatenbuchstaben):"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1015 src/config/ini-config.adoc:1029
 msgid "JOINT_0 = X"
-msgstr ""
+msgstr "JOINT_0 = X"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1016
 msgid "JOINT_1 = Y"
-msgstr ""
+msgstr "JOINT_1 = Y"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1017
 msgid "JOINT_2 = Z"
-msgstr ""
+msgstr "JOINT_2 = Z"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1018
 msgid "JOINT_3 = A"
-msgstr ""
+msgstr "JOINT_3 = A"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1019
 msgid "JOINT_4 = B"
-msgstr ""
+msgstr "JOINT_4 = B"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1020
 msgid "JOINT_5 = C"
-msgstr ""
+msgstr "JOINT_5 = C"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1021
 msgid "JOINT_6 = U"
-msgstr ""
+msgstr "JOINT_6 = U"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1022
 msgid "JOINT_7 = V"
-msgstr ""
+msgstr "JOINT_7 = V"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1023
 msgid "JOINT_8 = W"
-msgstr ""
+msgstr "JOINT_8 = W"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1027
@@ -17101,21 +17546,29 @@ msgid ""
 "configurations with partial sets of axes.  For example, using trivkins with "
 "coordinates=XZ, the joint-axes relationships are:"
 msgstr ""
+"Andere Kinematikmodule mit Identitätskinematik sind verfügbar, um "
+"Konfigurationen mit partiellen Achsensätzen zu unterstützen.  Bei der "
+"Verwendung von trivkins mit Koordinaten=XZ sind die Beziehungen zwischen den "
+"Gelenkachsen beispielsweise wie folgt:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1030
 msgid "JOINT_1 = Z"
-msgstr ""
+msgstr "JOINT_1 = Z"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1032
 msgid "For more information on kinematics modules see the manpage: '$ man kins'"
 msgstr ""
+"Weitere Informationen über Kinematikmodule finden Sie in der Manpage: '$ man "
+"kins'"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1034
 msgid "'TYPE = LINEAR' - The type of joint, either LINEAR or ANGULAR."
 msgstr ""
+"'TYPE = LINEAR' - Die Art der Verbindung, entweder LINEAR oder ANGULAR ("
+"engl. für Winkel-bestimmt)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1038
@@ -17124,6 +17577,10 @@ msgid ""
 "related [TRAJ] UNITS setting.  (e.g., [TRAJ]LINEAR_UNITS if the TYPE of this "
 "joint is LINEAR, [TRAJ]ANGULAR_UNITS if the TYPE of this joint is ANGULAR)"
 msgstr ""
+"'UNITS = INCH' - (((UNITS)))  Falls angegeben, hat diese Einstellung Vorrang "
+"vor der zugehörigen [TRAJ]-Einheit-Einstellung.  (z.B. [TRAJ]LINEAR_UNITS "
+"wenn der TYP dieses Gelenks LINEAR ist, [TRAJ]ANGULAR_UNITS wenn der TYP "
+"dieses Gelenks ANGULAR ist)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1039
@@ -17131,6 +17588,8 @@ msgid ""
 "'MAX_VELOCITY = 1.2' - Maximum velocity for this joint in "
 "<<sub:ini:sec:traj,machine units>> per second."
 msgstr ""
+"'MAX_VELOCITY = 1.2' - Maximale Geschwindigkeit für dieses Gelenk in "
+"<<sub:ini:sec:traj,Maschineneinheiten>> pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1041
@@ -17138,6 +17597,8 @@ msgid ""
 "'MAX_ACCELERATION = 20.0' - Maximum acceleration for this joint in machine "
 "units per second squared."
 msgstr ""
+"'MAX_ACCELERATION = 20.0' - Maximale Beschleunigung für diese Achse in "
+"Maschineneinheiten pro Sekunde zum Quadrat."
 
 #.  add a link to machine units
 #. type: Plain text
@@ -17151,6 +17612,15 @@ msgid ""
 "cause an joint to jerk as it changes direction.  If a COMP_FILE is specified "
 "for a joint BACKLASH is not used."
 msgstr ""
+"'BACKLASH = 0.0000' - (((Backlash))) Umkehrspiel in Maschineneinheiten.  Der "
+"Kompensationswert für das Spiel kann verwendet werden, um kleine "
+"Unzulänglichkeiten in der zum Antrieb eines Gelenks verwendeten Hardware "
+"auszugleichen.  Wenn das Spiel zu einem Gelenk hinzugefügt wird und Sie "
+"Schrittmotoren verwenden, muss STEPGEN_MAXACCEL auf das 1,5- bis 2-fache der "
+"MAX_ACCELERATION für das Gelenk erhöht werden.  Ein übermäßiger "
+"Spielausgleich kann dazu führen, dass ein Gelenk bei Richtungsänderungen "
+"ruckelt.  Wenn ein COMP_FILE für ein Gelenk angegeben ist, wird BACKLASH "
+"nicht verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1057
@@ -17166,11 +17636,25 @@ msgid ""
 "case sensitive and can contain letters and/or numbers.  Currently the limit "
 "inside LinuxCNC is for 256 triplets per joint."
 msgstr ""
+"'COMP_FILE = file.extension' - (((Kompensation)))  Die Kompensationsdatei "
+"besteht aus einer Abbildung der Positionsinformationen für das Gelenk.  Die "
+"Werte der Kompensationsdatei sind in Maschineneinheiten angegeben.  Jeder "
+"Satz von Werten steht in einer Zeile, getrennt durch ein Leerzeichen.  Der "
+"erste Wert ist der Nennwert (die befohlene Position).  Der zweite und dritte "
+"Wert hängt von der Einstellung von COMP_FILE_TYPE ab.  Punkte, die zwischen "
+"den Nennwerten liegen, werden zwischen den beiden Nennwerten interpoliert.  "
+"Die Kompensationsdateien müssen mit dem kleinsten Sollwert beginnen und in "
+"aufsteigender Reihenfolge bis zum größten Wert der Sollwerte geführt "
+"werden.  Dateinamen sind Groß-und Kleinschreibung und können Buchstaben und /"
+" oder Zahlen enthalten.  Derzeit ist die Grenze innerhalb LinuxCNC für 256 "
+"Triplets pro Gelenk."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1059
 msgid "If COMP_FILE is specified for a joint, BACKLASH is not used."
 msgstr ""
+"Wenn COMP_FILE für eine Verbindung angegeben ist, wird BACKLASH nicht "
+"verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1063
@@ -17179,6 +17663,9 @@ msgid ""
 "first value is the nominal (commanded) position for both types. + A "
 "'COMP_FILE_TYPE' must be specified for each 'COMP_FILE'."
 msgstr ""
+"'COMP_FILE_TYPE = 0 oder 1' - Bestimmt den Typ der Kompensationsdatei.  Der "
+"erste Wert ist die nominale (befohlene) Position für beide Typen. +\n"
+"Ein 'COMP_FILE_TYPE' muss für jede 'COMP_FILE' angegeben werden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1067
@@ -17188,12 +17675,15 @@ msgid ""
 "specifies the actual position as the joint is moving in the negative "
 "direction (decreasing value)."
 msgstr ""
+"'Typ 0:' Der zweite Wert gibt die Ist-Position bei Bewegung des Gelenks in "
+"positiver Richtung an (steigender Wert) und der dritte Wert gibt die Ist-"
+"Position bei Bewegung des Gelenks in negativer Richtung an (fallender Wert)."
 
 #. type: Block title
 #: src/config/ini-config.adoc:1068
 #, no-wrap
 msgid "Type 0 Example"
-msgstr ""
+msgstr "Typ 0 Beispiel"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:1073
@@ -17203,6 +17693,9 @@ msgid ""
 "0.000 0.002 -0.003\n"
 "1.000 1.003 0.998\n"
 msgstr ""
+"-1.000 -1.005 -0.995\n"
+"0.000 0.002 -0.003\n"
+"1.000 1.003 0.998\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1078
@@ -17211,12 +17704,15 @@ msgid ""
 "traveling in the positive direction. The third value specifies the negative "
 "offset from nominal while traveling in a negative direction."
 msgstr ""
+"'Typ 1:' Der zweite Wert gibt die positive Abweichung vom Sollwert bei Fahrt "
+"in positiver Richtung an. Der dritte Wert gibt die negative Abweichung vom "
+"Sollwert an, während die Fahrt in negativer Richtung erfolgt."
 
 #. type: Block title
 #: src/config/ini-config.adoc:1079
 #, no-wrap
 msgid "Type 1 Example"
-msgstr ""
+msgstr "Typ 1 Beispiel"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:1084
@@ -17226,6 +17722,9 @@ msgid ""
 "0.000 0.002 -0.003\n"
 "1.000 0.003 -0.004\n"
 msgstr ""
+"-1.000 0.005 -0.005\n"
+"0.000 0.002 -0.003\n"
+"1.000 0.003 -0.004\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1090
@@ -17235,6 +17734,11 @@ msgid ""
 "motion.  For a rotary joint with unlimited rotation having no MIN_LIMIT for "
 "that joint in the [JOINT_N] section a the value -1e99 is used."
 msgstr ""
+"'MIN_LIMIT = -1000' - (((MIN LIMIT)))  Die Mindestgrenze für die "
+"Gelenkbewegung in Maschineneinheiten.  Wenn diese Grenze erreicht ist, "
+"bricht die Steuerung die Gelenkbewegung ab.  Für ein Drehgelenk mit "
+"unbegrenzter Drehung, für das kein MIN_LIMIT im Abschnitt [JOINT_N] "
+"angegeben ist, wird der Wert -1e99 verwendet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1094
@@ -17244,6 +17748,11 @@ msgid ""
 "motion.  For a rotary joint with unlimited rotation having no MAX_LIMIT for "
 "that joint in the [JOINT_N] section a the value 1e99 is used."
 msgstr ""
+"'MAX_LIMIT = 1000' - (((MAX LIMIT)))  Die maximale Grenze für die "
+"Gelenkbewegung in Maschineneinheiten.  Wenn diese Grenze erreicht ist, "
+"bricht die Steuerung die Bewegung des Gelenks ab.  Für ein Drehgelenk mit "
+"unbegrenzter Drehung, für das im Abschnitt [JOINT_N] kein MAX_LIMIT "
+"angegeben ist, wird der Wert 1e99 verwendet."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:1101
@@ -17253,6 +17762,11 @@ msgid ""
 "These settings are verified at startup when the trivkins kinematics modules "
 "is specified."
 msgstr ""
+"Für *Identitäts*-Kinematiken müssen die Einstellungen [JOINT_N]"
+"MIN_LIMIT,MAX_LIMIT den entsprechenden (eins-zu-eins-identischen) [AXIS_L]-"
+"Grenzwerten entsprechen oder diese überschreiten.  Diese Einstellungen "
+"werden beim Starten überprüft, wenn die trivkins-Kinematikmodule angegeben "
+"werden."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:1116
@@ -17269,6 +17783,20 @@ msgid ""
 "violations and faults if they occur during the execution of G-code "
 "commands.  See also related github issue #97."
 msgstr ""
+"Die Einstellungen [JOINT_N]MIN_LIMIT, MAX_LIMIT werden beim Joggen im "
+"Gelenkmodus vor der Ausführung der Referenzfahrt erzwungen.  Nach der "
+"Referenzfahrt werden die [AXIS_L]MIN_LIMIT,MAX_LIMIT-Koordinatengrenzen als "
+"Beschränkungen für die Achsenbewegung (Koordinatenbuchstaben) und für die "
+"Bahnplanung bei G-Code-Bewegungen (Programme und MDI-Befehle) verwendet.  "
+"Der Trajektorienplaner arbeitet im kartesischen Raum (XYZABCUVW) und hat "
+"keine Informationen über die Bewegung von Gelenken, die von *jedem* "
+"Kinematikmodul implementiert werden.  Es ist möglich, dass bei G-Code, der "
+"die Positionsgrenzen der Trajektorienplanung einhält, Verletzungen der "
+"Gelenkgrenzen auftreten, wenn nicht identische Kinematiken verwendet "
+"werden.  Das Bewegungsmodul erkennt immer Verletzungen der "
+"Gelenkpositionsgrenzen und Fehler, wenn sie während der Ausführung von G"
+"-Code-Befehlen auftreten.  Siehe auch die zugehörige Github-Fehlermeldung ("
+"engl. issue) #97."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1123
@@ -17280,6 +17808,14 @@ msgid ""
 "is speed and the other is permitted following error.  As speed increases the "
 "amount of following error also increases toward the FERROR value."
 msgstr ""
+"'MIN_FERROR = 0.010' - (((MIN FERROR)))  Dies ist der Wert in "
+"Maschineneinheiten, um den das Gelenk bei sehr niedrigen Geschwindigkeiten "
+"von der befohlenen Position abweichen darf.  Wenn MIN_FERROR kleiner als "
+"FERROR ist, erzeugen die beiden eine Rampe von Fehlerauslösepunkten.  Man "
+"kann sich dies wie ein Diagramm vorstellen, bei dem eine Dimension die "
+"Geschwindigkeit und die andere die zulässige Schleppabweichung ist.  Mit "
+"zunehmender Geschwindigkeit steigt auch der Betrag des Schleppfehlers in "
+"Richtung des FERROR-Wertes."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1134
@@ -17297,11 +17833,27 @@ msgid ""
 "aborting motion. Small following errors will always be present due to "
 "vibration, etc."
 msgstr ""
+"'FERROR = 1.0' - (((FERROR))) FERROR ist der maximal zulässige Schleppfehler "
+"in Maschineneinheiten. Übersteigt die Differenz zwischen Soll- und Ist-"
+"Position diesen Wert, deaktiviert der Regler die Servoberechnungen, setzt "
+"alle Ausgänge auf 0.0 und schaltet die Verstärker ab. Wenn MIN_FERROR in der "
+".ini-Datei vorhanden ist, werden geschwindigkeitsproportionale Schleppfehler "
+"verwendet. In diesem Fall ist der maximal zulässige Schleppfehler "
+"proportional zur Geschwindigkeit, wobei FERROR für die mit [TRAJ]"
+"MAX_VELOCITY eingestellte Geschwindigkeit gilt und die Schleppfehler für "
+"langsamere Geschwindigkeiten proportional kleiner sind. Der maximal "
+"zulässige Schleppfehler wird immer größer sein als MIN_FERROR. Dadurch wird "
+"verhindert, dass kleine Schleppfehler bei stillstehenden Achsen die Bewegung "
+"ungewollt abbrechen. Kleine Schleppfehler werden aufgrund von Vibrationen "
+"usw. immer vorhanden sein."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1135
+#, fuzzy
 msgid "'LOCKING_INDEXER = 1' - Indicates the joint is used as a locking indexer."
 msgstr ""
+"'LOCKING_INDEXER = 1' - Gibt an, dass das Gelenk als verriegelnder Indexer "
+"verwendet wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1140
@@ -17309,6 +17861,9 @@ msgid ""
 "These parameters are Homing related, for a better explanation read the "
 "<<cha:homing-configuration,Homing Configuration>> Chapter."
 msgstr ""
+"Diese Parameter beziehen sich auf die Ausführung der Referenzfahrt (engl. "
+"homing), für eine bessere Erklärung lesen Sie das <<cha:homing-configuration"
+",Referenzfahrt-Konfiguration>> Kapitel."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1143
@@ -17316,6 +17871,8 @@ msgid ""
 "'HOME = 0.0' - The position that the joint will go to upon completion of the "
 "homing sequence."
 msgstr ""
+"'HOME = 0.0' - Die Position, die das Gelenk nach Abschluss der Referenzfahrt "
+"anfahren wird."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1149
@@ -17328,6 +17885,15 @@ msgid ""
 "define the home switch position to be other than 0 if your HOME position is "
 "desired to be 0."
 msgstr ""
+"'HOME_OFFSET = 0.0' - Die gemeinsame Position des Referenzschalters oder "
+"Indeximpulses, in <sub:ini:sec:traj,Maschineneinheiten>>.  Wenn der "
+"Referenzpunkt während der Referenzfahrt gefunden wird, ist dies die "
+"Position, die diesem Punkt zugewiesen wird.  Bei gemeinsamer Nutzung von "
+"Referenzfahrt- und Endschaltern und bei Verwendung einer Referenzfahrt-"
+"Sequenz, die den Referenzfahrt-/Endschalter im umgeschalteten Zustand "
+"belässt, kann der Referenzfahrt-Offset verwendet werden, um die Position des "
+"Referenzfahrtschalters auf einen anderen Wert als 0 festzulegen, wenn die "
+"Referenzfahrtposition 0 sein soll."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1153
@@ -17338,13 +17904,23 @@ msgid ""
 "machine.  If your machine has no home switches you will want to leave this "
 "value at zero."
 msgstr ""
+"'HOME_SEARCH_VEL = 0.0' - (((HOME SEARCH VEL))) Anfängliche "
+"Referenzfahrtgeschwindigkeit in Maschineneinheiten pro Sekunde.  Das "
+"Vorzeichen gibt die Fahrtrichtung an.  Ein Wert von Null bedeutet, dass die "
+"aktuelle Position als Ausgangsposition für die Maschine angenommen wird.  "
+"Wenn Ihre Maschine keine Home-Schalter hat, sollten Sie diesen Wert auf Null "
+"belassen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1156
+#, fuzzy
 msgid ""
 "'HOME_LATCH_VEL = 0.0' - Homing velocity in machine units per second to the "
 "home switch latch position.  Sign denotes direction of travel."
 msgstr ""
+"'HOME_LATCH_VEL = 0.0' - Referenzfahrtgeschwindigkeit in Maschineneinheiten "
+"pro Sekunde zur Endschalter-Auslöse-Position.  Das Vorzeichen gibt die "
+"Fahrtrichtung an."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1160
@@ -17372,6 +17948,10 @@ msgid ""
 "assertion of the joint index_enable hal pin.  Applicable only for "
 "HOME_USE_INDEX = YES."
 msgstr ""
+"'HOME_INDEX_NO_ENCODER_RESET = NO' - Verwenden Sie YES, wenn der Encoder, "
+"der für dieses Gelenk verwendet wird, seinen Zähler nicht zurücksetzt, wenn "
+"ein Indeximpuls nach der Aktivierung des Gelenkindex_enable HAL-Pins erkannt "
+"wird.  Gilt nur für HOME_USE_INDEX = YES."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1174
@@ -17382,6 +17962,14 @@ msgid ""
 "homing so that at the end of your home move the home/limit switch is not in "
 "the toggled state you will get a limit switch error after the home move."
 msgstr ""
+"'HOME_IGNORE_LIMITS = NO' - Wenn Sie den Endschalter als "
+"Referenzfahrtschalter und den Endschalter verwenden, sollte dies auf YES "
+"gesetzt werden.  Wenn diese Einstellung auf YES gesetzt ist, wird der "
+"Endschalter für dieses Gelenk bei der Referenzfahrt ignoriert.  Sie müssen "
+"Ihre Referenzfahrt so konfigurieren, dass sich der Referenzfahrt-/"
+"Endschalter am Ende der Referenzfahrt nicht im umgeschalteten Zustand "
+"befindet, da Sie sonst nach der Referenzfahrt einen Endschalterfehler "
+"erhalten."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1178
@@ -17391,6 +17979,11 @@ msgid ""
 "switches is already closed.  Set <n> to 0 to permit homing if a switch is "
 "closed."
 msgstr ""
+"'HOME_IS_SHARED = <n>' - Wenn der Home-Eingang von mehr als einem Gelenk "
+"geteilt wird, setzen Sie <n> auf 1, um zu verhindern, dass die Referenzfahrt "
+"gestartet wird, wenn einer der geteilten Schalter bereits geschlossen ist.  "
+"Setzen Sie <n> auf 0, um eine Referenzfahrt zu ermöglichen, wenn ein "
+"Schalter geschlossen ist."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1182
@@ -17401,6 +17994,13 @@ msgid ""
 "the machine makes the usual final move to the 'HOME' value.  If the "
 "'HOME_ABSOLUTE_ENCODER' setting is 2, no final move is made."
 msgstr ""
+"'HOME_ABSOLUTE_ENCODER = 0 | 1 | 2' - Wird verwendet, um anzuzeigen, dass "
+"das Gelenk einen Absolutwertgeber verwendet.  Bei einer Anforderung zur "
+"Referenzfahrt wird der aktuelle Gelenkwert auf den 'HOME_OFFSET' Wert "
+"gesetzt.  Wenn die 'HOME_ABSOLUTE_ENCODER' Einstellung 1 ist, macht die "
+"Maschine die übliche Endbewegung zum 'HOME' Wert.  Wenn die "
+"'HOME_ABSOLUTE_ENCODER' Einstellung 2 ist, wird keine solche abschließende "
+"Bewegung ausgeführt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1190
@@ -17415,6 +18015,17 @@ msgid ""
 "(negative or positive) sequence number.  For additional info, see: "
 "<<sec:homing-section,HOME SEQUENCE>>."
 msgstr ""
+"'HOME_SEQUENCE = <n>' - Definiert die \"Home All\" Sequenz, d.h. die Fahrt "
+"zum Referenzpunkt für alle Achsen. <n> muss bei 0 oder 1 oder -1 beginnen.  "
+"Zusätzliche Sequenzen können mit um 1 aufsteigenden Zahlen (in absoluten "
+"Werten) angegeben werden.  Das Überspringen von Sequenznummern ist nicht "
+"erlaubt.  Bei Weglassen einer HOME_SEQUENCE wird das Gelenk von der Funktion "
+"\"Home All\" nicht referenziert.  Mehrere Gelenke können gleichzeitig "
+"referenziert werden, indem man die gleiche Sequenznummer für mehrere Gelenke "
+"angibt.  Eine negative Sequenznummer wird verwendet, um die letzte Bewegung "
+"für alle Gelenke mit dieser (negativen oder positiven) Sequenznummer zu "
+"verschieben.  Für weitere Informationen siehe: <<sec:homing-section,HOME "
+"SEQUENCE>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1193
@@ -17424,17 +18035,23 @@ msgid ""
 "has home switches and does not have position feedback such as a step and "
 "direction driven machine."
 msgstr ""
+"'VOLATILE_HOME = 0' - Wenn aktiviert (auf 1 gesetzt), wird das Gelenk bei "
+"ausgeschalteter Maschinenstromversorgung oder bei eingeschaltetem Not-Halt "
+"nicht geortet.  Dies ist nützlich, wenn Ihre Maschine über Home-Schalter "
+"verfügt und keine Positionsrückmeldung hat, wie z. B. bei einer schritt- und "
+"richtungsgesteuerten Maschine."
 
 #. type: Title ====
 #: src/config/ini-config.adoc:1194
 #, no-wrap
 msgid "Servos"
-msgstr ""
+msgstr "Servos"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1197
 msgid "These parameters are relevant to joints controlled by servos."
 msgstr ""
+"Diese Parameter sind relevant für Gelenke, die von Servos gesteuert werden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1203
@@ -17445,6 +18062,12 @@ msgid ""
 "more information on custom INI file entries see the <<sub:ini:custom,Custom "
 "Sections and Variables>> subsection."
 msgstr ""
+"Das Folgende sind benutzerdefinierte INI-Datei-Einträge, die Sie in einer "
+"Beispiel-INI-Datei oder einer vom Assistenten generierten Datei finden "
+"können.  Diese werden nicht von der LinuxCNC-Software verwendet.  Sie sind "
+"nur dazu da, alle Einstellungen an einem Ort zu speichern.  Für weitere "
+"Informationen über benutzerdefinierte INI-Datei-Einträge siehe den "
+"Unterabschnitt <sub:ini:custom,Benutzerdefiniert Abschnitte und Variablen>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1206
@@ -17452,6 +18075,8 @@ msgid ""
 "The following items might be used by a PID component and the assumption is "
 "that the output is volts."
 msgstr ""
+"Die folgenden Elemente können von einer PID-Komponente verwendet werden, "
+"wobei davon ausgegangen wird, dass die Ausgabe in Volt erfolgt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1213
@@ -17465,9 +18090,19 @@ msgid ""
 "if it's also more uncertain? As a general rule, it's good to avoid, or at "
 "least limit, servo 'hunting' if you can."
 msgstr ""
+"'DEADBAND = 0.000015' - Wie nah ist nah genug, um den Motor als in Position "
+"zu betrachten, in <sub:ini:sec:traj,machine units>>.  Dies wird oft auf "
+"einen Abstand eingestellt, der 1, 1,5, 2 oder 3 Encoderzählungen entspricht, "
+"aber es gibt keine strengen Regeln.  Lockere (größere) Einstellungen "
+"ermöglichen ein geringeres Hunting' des Servos auf Kosten einer geringeren "
+"Genauigkeit.  Engere (kleinere) Einstellungen versuchen eine höhere "
+"Genauigkeit auf Kosten von mehr Servo 'Hunting'.  Ist es wirklich genauer, "
+"wenn es auch unsicherer ist? Generell ist es gut, das Hunting' der Servos zu "
+"vermeiden oder zumindest zu begrenzen, wenn Sie können."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1219
+#, fuzzy
 msgid ""
 "Be careful about going below 1 encoder count, since you may create a "
 "condition where there is no place that your servo is happy. This can go "
@@ -17476,6 +18111,13 @@ msgid ""
 "a count or two loose here at first, until you've been through 'gross tuning' "
 "at least."
 msgstr ""
+"Seien Sie vorsichtig, wenn Sie unter 1 Geberzahl gehen, da Sie einen Zustand "
+"schaffen können, in dem Ihr Servo an keiner Stelle zufrieden ist. Dies kann "
+"über 'Hunting' (langsam) bis hin zu 'Nervös' (schnell) und sogar zu "
+"'Quietschen' gehen, was leicht mit Oszillation, verursacht durch "
+"unsachgemäße Abstimmung, verwechselt werden kann. Es ist besser, anfangs ein "
+"oder zwei Zählzeiten weniger zu spielen, zumindest bis man die erste "
+"'Grobabstimmung' hinter sich hat."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1221
@@ -17483,6 +18125,8 @@ msgid ""
 "Example of calculating machine units per encoder pulse to use in deciding "
 "DEADBAND value:"
 msgstr ""
+"Beispiel für die Berechnung von Maschineneinheiten pro Encoderimpuls zur "
+"Bestimmung des DEADBAND-Wertes:"
 
 #. latexmath:[ \frac{X\, inches}{1\, encoder\, count} =
 #. \frac{1\, revolution}{1000\, encoder\, lines} \times
@@ -17494,7 +18138,7 @@ msgstr ""
 #: src/config/ini-config.adoc:1231
 #, no-wrap
 msgid "images/encoder-counts-math.png"
-msgstr ""
+msgstr "images/encoder-zählt-math.png"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1239

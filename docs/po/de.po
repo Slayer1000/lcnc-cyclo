@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-21 15:20+0000\n"
+"PO-Revision-Date: 2022-06-23 03:39+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -18142,6 +18142,7 @@ msgstr "images/encoder-zählt-math.png"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1239
+#, fuzzy
 msgid ""
 "'BIAS = 0.000' - This is used by hm2-servo and some others.  Bias is a "
 "constant amount that is added to the output.  In most cases it should be "
@@ -18150,6 +18151,13 @@ msgid ""
 "vertically.  Bias is turned off when the PID loop is disabled, just like all "
 "other components of the output."
 msgstr ""
+"'BIAS = 0.000' - Dies wird von hm2-servo und einigen anderen verwendet.  "
+"Bias ist ein konstanter Betrag, der zum Ausgang addiert wird.  In den "
+"meisten Fällen sollte er auf Null belassen werden.  Er kann jedoch manchmal "
+"nützlich sein, um Offsets in Servoverstärkern zu kompensieren oder das "
+"Gewicht eines Objekts auszugleichen, das sich vertikal bewegt.  Der Bias ("
+"auch Vorspannung) wird ausgeschaltet, wenn die PID-Schleife deaktiviert ist, "
+"genau wie alle anderen Komponenten des Ausgangs."
 
 #. latexmath:[$\frac{volt}{mu}$].
 #. type: Plain text
@@ -18161,6 +18169,11 @@ msgid ""
 "units on the P gain are volts per machine unit, e.g., "
 "image:images/p-term.png[height=25]"
 msgstr ""
+"P = 50' - Die proportionale Verstärkung für das Gelenkservo.  Dieser Wert "
+"multipliziert den Fehler zwischen befohlener und tatsächlicher Position in "
+"Maschineneinheiten, was zu einem Beitrag zur berechneten Spannung für den "
+"Motorverstärker führt.  Die Einheiten für die P-Verstärkung sind Volt pro "
+"Maschineneinheit, z. B. image:images/p-term.png[height=25]"
 
 #. latexmath:[$\frac{volt}{mu\, s}$].
 #. type: Plain text
@@ -18172,6 +18185,12 @@ msgid ""
 "amplifier.  The units on the I gain are volts per machine unit second, e.g., "
 "image:images/i-term.png[height=25]"
 msgstr ""
+"I = 0' - Die integrale Verstärkung für das Gelenkservo.  Der Wert "
+"multipliziert den kumulativen Fehler zwischen befohlener und tatsächlicher "
+"Position in Maschineneinheiten, was zu einem Beitrag zur berechneten "
+"Spannung für den Motorverstärker führt.  Die Einheiten für die I-Verstärkung "
+"sind Volt pro Maschineneinheit pro Sekunde, z. B. image:images/i-term."
+"png[height=25]"
 
 #.  latexmath:[$\frac{volt}{mu/s}$].
 #. type: Plain text
@@ -18183,6 +18202,11 @@ msgid ""
 "the D gain are volts per machine unit per second, e.g., "
 "image:images/i-term.png[height=25]"
 msgstr ""
+"'D = 0' - Die Ableitungsverstärkung für das Gelenkservo.  Der Wert "
+"multipliziert die Differenz zwischen dem aktuellen und dem vorherigen "
+"Fehler, was zu einem Beitrag zur berechneten Spannung für den "
+"Motorverstärker führt.  Die Einheiten für die D-Verstärkung sind Volt pro "
+"Maschineneinheit pro Sekunde, z. B. image:images/i-term.png[height=25]"
 
 #.  latexmath:[$\frac{volt}{mu}$].
 #. type: Plain text
@@ -18218,10 +18242,11 @@ msgstr ""
 #. type: Plain text
 #: src/config/ini-config.adoc:1269
 msgid "'OUTPUT_SCALE = 1.000'"
-msgstr ""
+msgstr "'OUTPUT_SCALE = 1.000'"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1277
+#, fuzzy
 msgid ""
 "'OUTPUT_OFFSET = 0.000' - These two values are the scale and offset factors "
 "for the joint output to the motor amplifiers.  The second value (offset) is "
@@ -18233,6 +18258,17 @@ msgid ""
 "output in quasi-SI units to raw actuator values, e.g., volts for an "
 "amplifier DAC.  This scaling looks like: image:images/output-offset.png[]"
 msgstr ""
+"'OUTPUT_OFFSET = 0.000' - Diese beiden Werte sind die Skalierungs- und "
+"Offsetfaktoren für die gemeinsame Ausgabe an die Motorverstärker.  Der "
+"zweite Wert (Offset) wird vom berechneten Ausgang (in Volt) subtrahiert und "
+"durch den ersten Wert (Skalierungsfaktor) geteilt, bevor er in die D/A-"
+"Wandler geschrieben wird.  Die Einheiten für den Skalenwert sind in echten "
+"Volt pro DAC-Ausgangsspannung.  Die Einheiten für den Offset-Wert sind in "
+"Volt.  Diese können zur Linearisierung eines DAC verwendet werden.  "
+"Insbesondere beim Schreiben von Ausgängen, die LinuxCNC erste wandelt die "
+"gewünschte Ausgabe in Quasi-SI-Einheiten zu rohen Aktor/Stellglied Werten, "
+"z. B. Volt für einen Verstärker DAC.  Diese Skalierung sieht wie folgt aus: "
+"image:images/output-offset.png[]"
 
 #.  latexmath:[raw=\frac{output-offset}{scale}]
 #. type: Plain text
@@ -18243,12 +18279,17 @@ msgid ""
 "machine with a velocity mode amplifier such that 1 volt results in 250 "
 "mm/sec velocity."
 msgstr ""
+"Der Wert für die Skalierung kann analytisch ermittelt werden, indem eine "
+"Einheitenanalyse durchgeführt wird, d. h. die Einheiten sind [Ausgangs-SI-"
+"Einheiten]/[Aktuatoreinheiten]. Beispiel: Bei einer Maschine mit einem "
+"Verstärker im Geschwindigkeitsmodus ergibt 1 Volt eine Geschwindigkeit von "
+"250 mm/s."
 
 #. type: Target for macro image
 #: src/config/ini-config.adoc:1285
 #, no-wrap
 msgid "images/scale-math.png"
-msgstr ""
+msgstr "images/scale-math.png"
 
 #.  latexmath:[$ amplifier [volts] = (output [\frac{mm}{sec}]
 #.  - offset [\frac{mm}{sec}]) / 250 \frac{mm}{sec\, volt} ] $]
@@ -18260,6 +18301,11 @@ msgid ""
 "is obtained by finding the value of your output which yields 0.0 for the "
 "actuator output. If the DAC is linearized, this offset is normally 0.0."
 msgstr ""
+"Beachten Sie, dass die Einheiten des Offsets in Maschineneinheiten angegeben "
+"sind, z. B. mm/sec, und dass sie von den Sensormesswerten abgezogen werden. "
+"Den Wert für diesen Offset erhalten Sie, indem Sie den Wert Ihres Ausgangs "
+"finden, der 0,0 für den Aktor-/Stellgliedausgang ergibt. Bei einem "
+"linearisierten DAC ist dieser Offset normalerweise 0,0."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1299
@@ -18268,11 +18314,14 @@ msgid ""
 "values that reflect the combined effects of amplifier gain, DAC "
 "non-linearity, DAC units, etc."
 msgstr ""
+"Skalierung und Offset können auch zur Linearisierung des DAC verwendet "
+"werden. Diese Werte spigeln dann die kombinierten Auswirkungen von "
+"Verstärkung, Nicht-Linearität des DAC, DAC-Einheiten usw. wider."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1301
 msgid "To do this, follow this procedure."
-msgstr ""
+msgstr "Gehen Sie dazu folgendermaßen vor."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1304
@@ -18280,6 +18329,8 @@ msgid ""
 "Build a calibration table for the output, driving the DAC with a desired "
 "voltage and measuring the result."
 msgstr ""
+"Erstellen Sie eine Kalibrierungstabelle für den Ausgang, indem Sie den DAC "
+"mit einer gewünschten Spannung betreiben und das Ergebnis messen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1305
@@ -18287,6 +18338,9 @@ msgid ""
 "Do a least-squares linear fit to get coefficients a, b such that "
 "image:images/calibration-1.png[]"
 msgstr ""
+"Führen Sie eine lineare Anpassung nach dem Prinzip der kleinsten Quadrate "
+"durch, um die Koeffizienten a und b so zu ermitteln, dass image:images/"
+"calibration-1.png[]"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1306 src/config/pncconf.adoc:515
@@ -18294,16 +18348,18 @@ msgid ""
 "Note that we want raw output such that our measured result is identical to "
 "the commanded output. This means"
 msgstr ""
+"Beachten Sie, dass wir eine Rohausgabe wünschen, bei der das gemessene "
+"Ergebnis mit der befohlenen Ausgabe identisch ist. Das bedeutet"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1307
 msgid "image:images/calibration-2.png[]"
-msgstr ""
+msgstr "image:images/calibration-2.png[]"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1308
 msgid "image:images/calibration-3.png[]"
-msgstr ""
+msgstr "image:images/calibration-3.png[]"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1309 src/config/pncconf.adoc:519
@@ -18311,53 +18367,56 @@ msgid ""
 "As a result, the a and b coefficients from the linear fit can be used as the "
 "scale and offset for the controller directly."
 msgstr ""
+"Folglich können die Koeffizienten a und b aus der linearen Anpassung direkt "
+"als Skala und Offset für den Regler verwendet werden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1311
 msgid "See the following table for an example of voltage measurements."
 msgstr ""
+"In der folgenden Tabelle finden Sie ein Beispiel für Spannungsmessungen."
 
 #. type: Block title
 #: src/config/ini-config.adoc:1316 src/config/pncconf.adoc:500
 #, no-wrap
 msgid "Output Voltage Measurements"
-msgstr ""
+msgstr "Messungen der Ausgangsspannung"
 
 #. type: Table
 #: src/config/ini-config.adoc:1319 src/config/pncconf.adoc:503
 #, no-wrap
 msgid "Raw"
-msgstr ""
+msgstr "Roh"
 
 #. type: Table
 #: src/config/ini-config.adoc:1320 src/config/pncconf.adoc:504
 #, no-wrap
 msgid "Measured"
-msgstr ""
+msgstr "Gemessen"
 
 #. type: Table
 #: src/config/ini-config.adoc:1320 src/config/pncconf.adoc:504
 #, no-wrap
 msgid "-10"
-msgstr ""
+msgstr "-10"
 
 #. type: Table
 #: src/config/ini-config.adoc:1321
 #, no-wrap
 msgid "-9.93"
-msgstr ""
+msgstr "-9.93"
 
 #. type: Table
 #: src/config/ini-config.adoc:1321 src/config/pncconf.adoc:505
 #, no-wrap
 msgid "-9"
-msgstr ""
+msgstr "-9"
 
 #. type: Table
 #: src/config/ini-config.adoc:1322
 #, no-wrap
 msgid "-8.83"
-msgstr ""
+msgstr "-8.83"
 
 #. type: Table
 #: src/config/ini-config.adoc:1322 src/config/ini-homing.adoc:118
@@ -18400,13 +18459,13 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:2353 src/plasma/qtplasmac.adoc:3429
 #, no-wrap
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #. type: Table
 #: src/config/ini-config.adoc:1323
 #, no-wrap
 msgid "-0.03"
-msgstr ""
+msgstr "-0.03"
 
 #. type: Table
 #: src/config/ini-config.adoc:1323 src/config/pncconf.adoc:507
@@ -18431,13 +18490,13 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3430
 #, no-wrap
 msgid "1"
-msgstr ""
+msgstr "1"
 
 #. type: Table
 #: src/config/ini-config.adoc:1324
 #, no-wrap
 msgid "0.96"
-msgstr ""
+msgstr "0.96"
 
 #. type: Table
 #: src/config/ini-config.adoc:1324 src/config/pncconf.adoc:508
@@ -18447,7 +18506,7 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3438
 #, no-wrap
 msgid "9"
-msgstr ""
+msgstr "9"
 
 #. type: Table
 #: src/config/ini-config.adoc:1325

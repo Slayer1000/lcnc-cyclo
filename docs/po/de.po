@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-23 14:19+0000\n"
+"PO-Revision-Date: 2022-06-23 15:03+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -19503,15 +19503,30 @@ msgid ""
 "crash into the end of travel.  On the other hand, if HOME_SEARCH_VEL is too "
 "low, homing can take a long time."
 msgstr ""
+"Wenn HOME_SEARCH_VEL ungleich Null ist, dann nimmt LinuxCNC an, dass es "
+"einen Referenzschalter (engl. home switch) gibt. Es beginnt mit der "
+"Überprüfung, ob der Referenzschalter bereits ausgelöst hat. Wenn dies der "
+"Fall ist, wird der Schalter bei HOME_SEARCH_VEL zurückgesetzt. Die Richtung "
+"des Zurückfahrens ist entgegengesetzt dem Vorzeichen von HOME_SEARCH_VEL. "
+"Anschließend wird der Schalter in der durch das Vorzeichen von "
+"HOME_SEARCH_VEL festgelegten Richtung mit einer durch den Absolutwert "
+"bestimmten Geschwindigkeit gesucht. Wenn der Referenzschalter erkannt wird, "
+"hält das Gelenk so schnell wie möglich an, wobei jedoch immer ein gewisses "
+"Überschwingen auftritt. Das Ausmaß des Überschwingens hängt von der "
+"Geschwindigkeit ab. Ist sie zu hoch, kann das Gelenk so weit überschwingen, "
+"dass es gegen einen Endschalter stößt oder gegen das Ende des Verfahrwegs "
+"prallt.  Ist HOME_SEARCH_VEL hingegen zu niedrig, kann die Referenzfahrt "
+"sehr lange dauern."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:147
 #, no-wrap
 msgid "HOME_LATCH_VEL(((HOME LATCH VEL)))"
-msgstr ""
+msgstr "HOME_LATCH_VEL(((HOME LATCH VEL)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:166
+#, fuzzy
 msgid ""
 "Specifies the speed and direction that LinuxCNC uses when it makes its final "
 "accurate determination of the home switch (if present) and index pulse "
@@ -19528,12 +19543,29 @@ msgid ""
 "non-zero and this parameter is zero, it is an error and the homing operation "
 "will fail. The default value is zero."
 msgstr ""
+"Legt die Geschwindigkeit und Richtung, die LinuxCNC verwendet, wenn es seine "
+"endgültige genaue Bestimmung der Home-Schalter (falls vorhanden) und Index-"
+"Impuls Lage (falls vorhanden) macht. Es wird in der Regel langsamer als die "
+"Suchgeschwindigkeit sein, um die Genauigkeit zu maximieren. Wenn "
+"HOME_SEARCH_VEL und HOME_LATCH_VEL das gleiche Vorzeichen haben, dann wird "
+"die Latch-Phase durchgeführt, während man sich in die gleiche Richtung wie "
+"die Suchphase bewegt. (In diesem Fall fährt LinuxCNC zunächst vom Schalter "
+"zurück, bevor es sich mit der Verriegelungsgeschwindigkeit wieder auf ihn "
+"zubewegt). Wenn HOME_SEARCH_VEL und HOME_LATCH_VEL entgegengesetzte "
+"Vorzeichen haben, wird die Latch-Phase durchgeführt, während man sich in die "
+"entgegengesetzte Richtung der Suchphase bewegt.  Das bedeutet, dass LinuxCNC "
+"den ersten Impuls einrastet, nachdem es den Schalter verlassen hat. Wenn "
+"HOME_SEARCH_VEL gleich Null ist (d.h. es gibt keinen Home-Schalter), und "
+"dieser Parameter ungleich Null ist, geht LinuxCNC zur Index-Impuls-Suche "
+"über. Wenn HOME_SEARCH_VEL nicht Null ist und dieser Parameter ist auf Null "
+"gesetzt, so ist es ein Fehler und die Referenzfahrt wird entsprechend "
+"fehlschlagen. Der Standardwert ist Null."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:167
 #, no-wrap
 msgid "HOME_FINAL_VEL"
-msgstr ""
+msgstr "HOME_FINAL_VEL"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:175
@@ -19543,15 +19575,21 @@ msgid ""
 "ini file, then the maximum joint speed is used to make this move.  The value "
 "must be a positive number."
 msgstr ""
+"Sie gibt die Geschwindigkeit an, die LinuxCNC verwendet, wenn es seine "
+"Bewegung von HOME_OFFSET zur HOME-Position durchführt. Wenn die "
+"HOME_FINAL_VEL in der INI-Datei fehlt, dann wird die maximale "
+"Gelenkgeschwindigkeit verwendet, um diese Bewegung zu machen.  Der Wert muss "
+"eine positive Zahl sein."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:176
 #, no-wrap
 msgid "HOME_IGNORE_LIMITS(((HOME IGNORE LIMITS)))"
-msgstr ""
+msgstr "HOME_IGNORE_LIMITS(((HOME IGNORE LIMITS)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:186
+#, fuzzy
 msgid ""
 "Can hold the values YES / NO. The default value for this parameter is NO.  "
 "This flag determines whether LinuxCNC will ignore the limit switch input for "
@@ -19563,12 +19601,23 @@ msgid ""
 "block the limit signals of the joints not homing in HAL and home one joint "
 "at a time."
 msgstr ""
+"Kann die Werte YES / NO annehmen. Der Standardwert für diesen Parameter ist "
+"NO.  Dieses Flag bestimmt, ob LinuxCNC die Endschaltereingabe für dieses "
+"Gelenk während der Referenzfahrt ignoriert. Diese Einstellung wird nicht "
+"ignorieren Endschalter Eingänge für andere Gelenke. Wenn Sie keinen "
+"separaten Refrenzschalter haben, setzen Sie diesen Parameter auf YES und "
+"verbinden Sie das Endschaltersignal mit dem gemeinsamen Referenz-(engl. Home"
+"-)schalter-Eingang in HAL. LinuxCNC wird den Endschaltereingang für dieses "
+"Gelenk während der Referenzfahrt ignorieren. Um nur einen Eingang für alle "
+"Referenzfahrten und Endschalter zu verwenden, müssen Sie die "
+"Endschaltersignale der Gelenke, die nicht in HAL referenzieren, blockieren "
+"und ein Gelenk nach dem anderen referenzieren."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:187
 #, no-wrap
 msgid "HOME_USE_INDEX(((HOME USE INDEX)))"
-msgstr ""
+msgstr "HOME_USE_INDEX(((HOME USE INDEX)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:194
@@ -19579,6 +19628,11 @@ msgid ""
 "the home switch (depending on the signs of HOME_SEARCH_VEL and "
 "HOME_LATCH_VEL). The default value is NO."
 msgstr ""
+"Gibt an, ob es einen Indeximpuls gibt oder nicht. Wenn das Flag wahr ist ("
+"HOME_USE_INDEX = YES), wird LinuxCNC auf die steigende Flanke des Index-"
+"Impulses einrasten. Wenn falsch, wird LinuxCNC entweder auf die steigende "
+"oder die fallende Flanke des Home-Schalters einrasten (abhängig von den "
+"Vorzeichen von HOME_SEARCH_VEL und HOME_LATCH_VEL). Der Standardwert ist NO."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:198
@@ -19586,28 +19640,35 @@ msgid ""
 "HOME_USE_INDEX requires connections in your hal file to joint.n.index-enable "
 "from the encoder.n.index-enable."
 msgstr ""
+"HOME_USE_INDEX erfordert Verbindungen in Ihrer hal-Datei zu joint.n.index-"
+"enable vom encoder.n.index-enable."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:199
 #, no-wrap
 msgid "HOME_INDEX_NO_ENCODER_RESET(((HOME INDEX NO ENCODER RESET)))"
-msgstr ""
+msgstr "HOME_INDEX_NO_ENCODER_RESET(((HOME INDEX NO ENCODER RESET)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:205
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "Default is NO.   Use YES if the encoder used for this joint does not\n"
 "reset its counter when an index pulse is detected after assertion\n"
 "of the joint index_enable hal pin.\n"
 "Applicable only for HOME_USE_INDEX = YES.\n"
 msgstr ""
+"Voreinstellung ist NO.   Verwenden Sie YES, wenn der für diese Verbindung "
+"verwendete Encoder seinen Zähler nicht\n"
+"seinen Zähler nicht zurücksetzt, wenn ein Indeximpuls nach Aktivierung des\n"
+"des HAL-Pins joint index_enable erkannt wurde.\n"
+"Gilt nur für HOME_USE_INDEX = YES.\n"
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:206
 #, no-wrap
 msgid "HOME_OFFSET(((HOME OFFSET)))"
-msgstr ""
+msgstr "HOME_OFFSET(((HOME OFFSET)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:214
@@ -19619,6 +19680,13 @@ msgid ""
 "coordinate position to HOME_OFFSET, thus defining the origin, which the soft "
 "limits references from.  The default value is zero."
 msgstr ""
+"Definiert die Lage des Ursprungsnullpunkts des G53-"
+"Maschinenkoordinatensystems.  Es ist der Abstand (Offset), in gemeinsamen "
+"Einheiten, von der Maschine Ursprung auf die Referenzsschalter Auslösepunkt "
+"oder Index-Impuls.  Nach der Erkennung der Schalter Auslösepunkt / Index-"
+"Impuls, setzt LinuxCNC die gemeinsame Koordinatenposition zu HOME_OFFSET, "
+"und damit die Definition der Ursprungs, von dem sich die weichen Grenzen "
+"ableiten.  Der Standardwert ist Null."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:218
@@ -19627,12 +19695,15 @@ msgid ""
 "inside or outside the soft limits. They will be shared with or inside the "
 "hard limit switches."
 msgstr ""
+"Die Position des Referenzschalters, die durch die Variable HOME_OFFSET "
+"angegeben wird, kann innerhalb oder außerhalb der Soft Limits liegen. Sie "
+"werden gemeinsam mit oder innerhalb der harten Endschalter verwendet."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:219
 #, no-wrap
 msgid "HOME(((HOME)))"
-msgstr ""
+msgstr "Referenzpunkt (engl. Home)(((HOME)))(((Referenzpunkt)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:231
@@ -19648,6 +19719,17 @@ msgid ""
 "skipped). This final move will be made at the joint's maximum velocity "
 "unless HOME_FINAL_VEL has been set."
 msgstr ""
+"Die Position, die das Gelenk nach Abschluss der Referenzierungsfahrt "
+"annehmen soll. Nach der Erkennung der Referenzschalter oder erst des "
+"Referenzschalters gefolgt vom Index-Impuls (je nach Konfiguration), und die "
+"Einstellung der Koordinate dieses Punktes zu HOME_OFFSET, führt LinuxCNC zu "
+"HOME als Abschluss Referenzfahrt durch. Der Standardwert ist Null. Beachten "
+"Sie, dass, selbst wenn dieser Parameter der gleiche wie HOME_OFFSET ist, das "
+"Gelenk vermutlich leicht über die verriegelte Position hinaus bewegt worden. "
+"Daher wird es zu diesem Zeitpunkt immer eine kleine Bewegung geben (es sei "
+"denn, HOME_SEARCH_VEL ist Null und die gesamte Such-/Speicherphase wurde "
+"übersprungen). Diese letzte Bewegung wird mit der maximalen Geschwindigkeit "
+"des Gelenks ausgeführt, es sei denn, HOME_FINAL_VEL wurde eingestellt."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:237
@@ -19657,12 +19739,17 @@ msgid ""
 "'HOME_OFFSET' value to the location where home was found, and then 'HOME' "
 "says where the joint should move to on that scale."
 msgstr ""
+"Der Unterschied zwischen 'HOME_OFFSET' und 'HOME' besteht darin, dass "
+"'HOME_OFFSET' zunächst die Ursprungsposition und den Maßstab auf der "
+"Maschine festlegt, indem der 'HOME_OFFSET' -Wert auf die Position angewendet "
+"wird, an der die Ausgangsposition gefunden wurde, und dann 'HOME' angibt, "
+"wohin sich das Gelenk auf diesem Maßstab bewegen soll."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:238
 #, no-wrap
 msgid "HOME_IS_SHARED(((HOME IS SHARED)))"
-msgstr ""
+msgstr "HOME_IS_SHARED(((HOME IS SHARED)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:245
@@ -19672,12 +19759,18 @@ msgid ""
 "homing from starting if one of the shared switches is already closed. Set "
 "this value to 0 to permit homing even if the switch is already closed."
 msgstr ""
+"Wenn es keinen separaten Referenzschaltereingang für diese Gelenk gibt, "
+"sondern mehrere Taster an denselben Pin angeschlossen sind, setzen Sie "
+"diesen Wert auf 1, um zu verhindern, dass die Referenzfahrt beginnt, wenn "
+"einer der gemeinsamen Schalter bereits geschlossen ist. Setzen Sie diesen "
+"Wert auf 0, um die Referenzfahrt zu ermöglichen, auch wenn der Schalter "
+"bereits geschlossen ist."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:246
 #, no-wrap
 msgid "HOME_ABSOLUTE_ENCODER(((HOME ABSOLUTE ENCODER)))"
-msgstr ""
+msgstr "HOME_ABSOLUTE_ENCODER(((HOME ABSOLUTE ENCODER)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:250
@@ -19685,6 +19778,9 @@ msgid ""
 "Use for absolute encoders.  When a request is made to home the joint, the "
 "current joint position is set to the '[JOINT_n]HOME_OFFSET' value."
 msgstr ""
+"Verwendung für absolute Encoder.  In Reaktion auf eine Anforderung zur "
+"Referenzfahrt des Gelenks  wird die aktuelle Gelenkposition auf den "
+"'[JOINT_n]HOME_OFFSET' Wert gesetzt."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:253

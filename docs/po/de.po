@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-23 15:03+0000\n"
+"PO-Revision-Date: 2022-06-23 19:47+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -19788,6 +19788,8 @@ msgid ""
 "The final move to the '[JOINT_n]HOME' position is optional according to the "
 "'HOME_ABSOLUTE_ENCODER' setting:"
 msgstr ""
+"Die abschließende Bewegung zur '[JOINT_n]HOME' Position ist entsprechend der "
+"'HOME_ABSOLUTE_ENCODER' Einstellung optional:"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:258
@@ -19797,22 +19799,30 @@ msgid ""
 "HOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\n"
 "HOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME\n"
 msgstr ""
+"HOME_ABSOLUTE_ENCODER = 0 (Standard) Gelenk verwendet keinen "
+"Absolutwertgeber\n"
+"HOME_ABSOLUTE_ENCODER = 1 Absolutwertgeber, endgültige Bewegung zu [JOINT_n]"
+"HOME\n"
+"HOME_ABSOLUTE_ENCODER = 2 Absolutwertgeber, KEINE endgültige Bewegung zu "
+"[JOINT_n]HOME\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:262
 msgid "A HOME_IS_SHARED setting is silently ignored."
-msgstr ""
+msgstr "Eine HOME_IS_SHARED-Einstellung wird stillschweigend ignoriert."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:265
 msgid "A request to rehome the joint is silently ignored."
 msgstr ""
+"Eine Aufforderung, für ein Gelenk die Referenzfahrt zu wiederholen, wird "
+"stillschweigend ignoriert."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:267
 #, no-wrap
 msgid "HOME_SEQUENCE(((HOME SEQUENCE)))"
-msgstr ""
+msgstr "HOME_SEQUENCE(((HOME SEQUENCE)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:275
@@ -19823,6 +19833,13 @@ msgid ""
 "been homed and are at the HOME_OFFSET. If two joints have the same "
 "HOME_SEQUENCE, they may be homed at the same time."
 msgstr ""
+"Wird verwendet, um eine Multigelenk-Referenzierungssequenz *HOME ALL* zu "
+"definieren und die Referenzierungsreihenfolge zu erzwingen (z.B. darf Z "
+"nicht referenziert werden, wenn X noch nicht referenziert ist). Ein Gelenk "
+"kann erst dann referenziert werden, wenn alle Gelenke mit einer niedrigeren "
+"(absoluten) HOME_SEQUENCE bereits referenziert wurden und sich am "
+"HOME_OFFSET befinden. Wenn zwei Gelenke die gleiche HOME_SEQUENCE haben, "
+"können sie gleichzeitig referenziert werden."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:280
@@ -19831,6 +19848,9 @@ msgid ""
 "*HOME ALL* sequence (but may be homed by individual joint-specific homing "
 "commands)."
 msgstr ""
+"Wenn HOME_SEQUENCE nicht angegeben ist, wird das Gelenk nicht durch die *"
+"HOME ALL*-Sequenz referenziert (sondern kann durch einzelne "
+"gelenkspezifische Referenzierungsbefehle referenziert werden)."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:286
@@ -19840,6 +19860,11 @@ msgid ""
 "supported.  If a sequence number is omitted, *HOME ALL* homing will stop "
 "upon completion of the last valid sequence number."
 msgstr ""
+"Die anfängliche HOME_SEQUENCE-Nummer kann 0, 1 (oder -1) sein.  Der absolute "
+"Wert der Sequenznummern muss um eins erhöht werden - das Überspringen von "
+"Sequenznummern wird nicht unterstützt.  Wenn eine Sequenznummer weggelassen "
+"wird, stoppt *HOME ALL* die Referenzfahrt nach Abschluss der letzten "
+"gültigen Sequenznummer."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:293
@@ -19852,6 +19877,15 @@ msgid ""
 "(positive or negative) of the HOME_SEQUENCE item value will synchronize\n"
 "the final move.\n"
 msgstr ""
+"*Negative* HOME_SEQUENCE-Werte zeigen an, dass die Gelenke in der Sequenz\n"
+"die letzte Bewegung zu [JOINT_n]HOME *synchronisieren* sollen, indem sie "
+"warten, bis alle\n"
+"Gelenke in der Sequenz hierzu bereit sind.  Wenn ein Gelenk einen *negativen*"
+"\n"
+"HOME_SEQUENCE-Wert hat, dann müssen alle Gelenke mit demselben absoluten "
+"Wert\n"
+"(positiv oder negativ) des HOME_SEQUENCE-Wertes die letzte Bewegung "
+"synchronisieren.\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:300
@@ -19862,6 +19896,12 @@ msgid ""
 "synchronized final move*.  If the HOME_SEQUENCE value is zero or positive, a "
 "command to home the joint will home only the specified joint."
 msgstr ""
+"Eine *negative* HOME_SEQUENCE gilt auch für das Ausführen einer "
+"Referenzfahrt eines einzelnen Gelenks.  Wenn der HOME_SEQUENCE-Wert *negativ*"
+" ist, werden alle Gelenke, die den gleichen absoluten Wert dieser "
+"HOME_SEQUENCE haben, *gemeinsam mit einer synchronisierten Endbewegung* "
+"freigesetzt.  Wenn der HOME_SEQUENCE-Wert Null oder positiv ist, wird nur "
+"das angegebene Gelenk in die Ausgangsstellung gebracht."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:305
@@ -19871,16 +19911,21 @@ msgid ""
 "(racking).  Note that conventional jogging in world coordinates is always "
 "available once a machine is homed."
 msgstr ""
+"Das manualle Bewegen im \"joint mode\" von Gelenken mit einer negativen "
+"HOME_SEQUENCE ist nicht zulässig.  Bei üblichen Portalanwendungen kann ein "
+"solches Verfahren zu einer Fehlausrichtung führen (Racking).  Beachten Sie, "
+"dass das konventionelle Jogging in Weltkoordinaten immer verfügbar ist, "
+"sobald eine Maschine referenziert ist."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:307
 msgid "Examples for a 3 joint system"
-msgstr ""
+msgstr "Beispiele für ein 3-Gelenk-System"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:309
 msgid "Two sequences (0,1), no synchronization"
-msgstr ""
+msgstr "Zwei Sequenzen (0,1), keine Synchronisation"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:314
@@ -19890,11 +19935,14 @@ msgid ""
 "[JOINT_1]HOME_SEQUENCE = 1\n"
 "[JOINT_2]HOME_SEQUENCE = 1\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE = 0\n"
+"[JOINT_1]HOME_SEQUENCE = 1\n"
+"[JOINT_2]HOME_SEQUENCE = 1\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:317
 msgid "Two sequences, joints 1 and 2 synchronized"
-msgstr ""
+msgstr "Zwei Sequenzen, Gelenke 1 und 2 synchronisiert"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:322
@@ -19904,11 +19952,16 @@ msgid ""
 "[JOINT_1]HOME_SEQUENCE = -1\n"
 "[JOINT_2]HOME_SEQUENCE = -1\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE =  0\n"
+"[JOINT_1]HOME_SEQUENCE = -1\n"
+"[JOINT_2]HOME_SEQUENCE = -1\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:325
 msgid "With mixed positive and negative values, joints 1 and 2 synchronized"
 msgstr ""
+"Bei gemischten positiven und negativen Werten synchronisierten die Gelenke 1 "
+"und 2"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:330
@@ -19918,11 +19971,14 @@ msgid ""
 "[JOINT_1]HOME_SEQUENCE = -1\n"
 "[JOINT_2]HOME_SEQUENCE =  1\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE =  0\n"
+"[JOINT_1]HOME_SEQUENCE = -1\n"
+"[JOINT_2]HOME_SEQUENCE =  1\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:333
 msgid "One sequence, no synchronization"
-msgstr ""
+msgstr "Eine Sequenz, keine Synchronisation"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:338
@@ -19932,11 +19988,14 @@ msgid ""
 "[JOINT_1]HOME_SEQUENCE =  0\n"
 "[JOINT_2]HOME_SEQUENCE =  0\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE =  0\n"
+"[JOINT_1]HOME_SEQUENCE =  0\n"
+"[JOINT_2]HOME_SEQUENCE =  0\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:341
 msgid "One sequence, all joints synchronized"
-msgstr ""
+msgstr "Eine Sequenz, alle Gelenke synchronisiert"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:346
@@ -19946,12 +20005,15 @@ msgid ""
 "[JOINT_1]HOME_SEQUENCE = -1\n"
 "[JOINT_2]HOME_SEQUENCE = -1\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE = -1\n"
+"[JOINT_1]HOME_SEQUENCE = -1\n"
+"[JOINT_2]HOME_SEQUENCE = -1\n"
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:348
 #, no-wrap
 msgid "VOLATILE_HOME(((VOLATILE HOME)))"
-msgstr ""
+msgstr "VOLATILE_HOME(((VOLATILE HOME)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:355
@@ -19961,12 +20023,17 @@ msgid ""
 "not maintain position when the joint drive is off.  Some stepper drives, "
 "especially microstep drives, may need this."
 msgstr ""
+"Wenn diese Einstellung aus TRUE gesetzt ist, geht für dieses Gelenk die "
+"Referenzeinstellung nicht verloren, wenn die Maschine in den AUS-Zustand "
+"übergeht. Dies ist für jedes Gelenk geeignet, das seine Position nicht "
+"beibehält, wenn der Gelenkantrieb ausgeschaltet ist.  Einige "
+"Schrittantriebe, insbesondere Mikroschrittantriebe, können dies benötigen."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:356
 #, no-wrap
 msgid "LOCKING_INDEXER(((LOCKING INDEXER)))"
-msgstr ""
+msgstr "LOCKING_INDEXER(((LOCKING INDEXER)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:360
@@ -19974,12 +20041,16 @@ msgid ""
 "If this joint is a locking rotary indexer, it will unlock before homing, and "
 "lock afterward."
 msgstr ""
+"Handelt es sich bei diesem Gelenk um einen verriegelnden Drehindexer, wird "
+"es vor der Referenzfahrt entriegelt und danach verriegelt."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:361
 #, no-wrap
 msgid "Immediate Homing(((Immediate Homing)))"
 msgstr ""
+"Unmittelbare Referenzfahrt (engl. immediate homing)(((Unmittelbares "
+"Referenzfahrt)))(((immediate homing)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:367
@@ -19989,31 +20060,36 @@ msgid ""
 "position when the \"Home All\" button is pressed in the Axis gui, then the "
 "following ini entries for that joint are needed."
 msgstr ""
+"Wenn ein Gelenk keine Home-Schalter oder keine logische Home-Position wie "
+"ein Drehgelenk hat und Sie möchten, dass dieses Gelenk an der aktuellen "
+"Position startet, wenn die Schaltfläche \"Home All\" in der Achsen-GUI "
+"gedrückt wird, dann sind die folgenden INI-Einträge für dieses Gelenk "
+"erforderlich."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:369
 msgid "HOME_SEARCH_VEL = 0"
-msgstr ""
+msgstr "HOME_SEARCH_VEL = 0"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:370
 msgid "HOME_LATCH_VEL = 0"
-msgstr ""
+msgstr "HOME_LATCH_VEL = 0"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:371
 msgid "HOME_USE_INDEX = NO"
-msgstr ""
+msgstr "HOME_USE_INDEX = NO"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:372
 msgid "HOME equals to HOME_OFFSET"
-msgstr ""
+msgstr "HOME ist gleich HOME_OFFSET"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:373
 msgid "HOME_SEQUENCE = 0 (or other valid sequence number)"
-msgstr ""
+msgstr "HOME_SEQUENCE = 0 (oder andere gültige Sequenznummer)"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:380
@@ -20024,12 +20100,18 @@ msgid ""
 "usually be included since omitting a HOME_SEQUENCE eliminates the joint from "
 "*HOME ALL* behavior as noted above."
 msgstr ""
+"Die Standardwerte für nicht spezifizierte HOME_SEARCH_VEL, HOME_LATCH_VEL, "
+"HOME_USE_INDEX, HOME und HOME_OFFSET sind *Null*, so dass sie weggelassen "
+"werden können, wenn eine sofortige Referenzfahrt angefordert wird.  Eine "
+"gültige HOME_SEQUENCE-Nummer sollte in der Regel angegeben werden, da das "
+"Weglassen einer HOME_SEQUENCE die Verbindung vom *HOME ALL*-Verhalten "
+"ausschließt (siehe oben)."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:381
 #, no-wrap
 msgid "Inhibiting Homing(((Inhibiting Homing)))"
-msgstr ""
+msgstr "Vermeiden einer Referenzfahrt(((Vermeiden einer Referenzfahrt)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:386
@@ -20037,6 +20119,9 @@ msgid ""
 "A hal pin (motion.homing-inhibit) is provided to disallow homing initiation "
 "for both \"Home All\" and individual joint homing."
 msgstr ""
+"Ein HAL -Pin (motion.homing-inhibit) ist vorgesehen, um die Einleitung der "
+"Referenzfahrt sowohl für \"alle Achsen gleichzeitig (engl. \"Home All\") als "
+"auch für die Referenzfahrt einzelner Gelenke zu unterbinden."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:393
@@ -20047,15 +20132,27 @@ msgid ""
 "prior to homing in order to prevent *joint* jogs that could misalign the "
 "machine (gantry racking for example)."
 msgstr ""
+"Einige Systeme nutzen die Bestimmungen für die Synchronisierung der "
+"endgültigen Gelenkbewegungen, die werden durch negative "
+"[JOINT_N]HOME_SEQUENCE=INI-Dateielemente.  Standardmäßig verbieten die "
+"Synchronisierungsbestimmungen ein *Gelenk*-Jogging vor der Referenzfahrt, um "
+"ein *Gelenk*-Jogging zu verhindern, das die Maschine falsch ausrichten "
+"könnte (z. B. Portalkreuzung)."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:399
+#, fuzzy
 msgid ""
 "System integrator can allow *joint* jogging prior to homing with hal logic "
 "that switches the [JOINT_N]HOME_SEQUENCE items.  This logic should also "
 "assert the *motion.homing-inhibit* pin to ensure that homing is not "
 "inadvertently initiated when *joint* jogging is enabled."
 msgstr ""
+"Der Systemintegrator kann das *Gelenk*-Jogging vor der Referenzfahrt mit "
+"einer HAL-Logik erlauben, die die [JOINT_N]HOME_SEQUENCE-Elemente "
+"umschaltet.  Diese Logik sollte auch den Pin *motion.homing-inhibit* "
+"aktivieren, um sicherzustellen, dass die Referenzfahrt nicht versehentlich "
+"eingeleitet wird, wenn der *Joint*-Jogging-Modus aktiviert ist."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:404
@@ -20064,6 +20161,10 @@ msgid ""
 "homing with a switch (allow_jjog) that selects a positive sequence (1) for "
 "individual *joint* jogging prior to homing (partial hal code):"
 msgstr ""
+"Beispiel: Synchronisierte Gelenke 0,1 mit negativer Sequenz (-1) für "
+"synchronisierte Referenzfahrt mit einem Schalter (allow_jjog), der eine "
+"positive Sequenz (1) für individuelles *Gelenk*-Jogging vor der "
+"Referenzfahrt wählt (partieller HAL-Code):"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:423
@@ -20087,6 +20188,24 @@ msgid ""
 "net hsequence_select => home_sequence_mux.sel\n"
 "net hsequence_select => motion.homing-inhibit\n"
 msgstr ""
+"loadrt mux2 names=home_sequence_mux\n"
+"loadrt conv_float_s32 names=heimat_sequenz_s32\n"
+"setp home_sequenz_mux.in0 -1\n"
+"setp home_sequenz_mux.in1 1\n"
+"addf home_sequence_mux servo-thread\n"
+"addf home_sequence_s32 servo-thread\n"
+"...\n"
+"net home_seq_float <= home_sequence_mux.out\n"
+"net home_seq_float => home_sequence_s32.in\n"
+"net home_seq_s32 <= home_sequence_s32.out\n"
+"net home_seq_s32 => ini.0.home_sequence\n"
+"net home_seq_s32 => ini.1.home_sequence\n"
+"...\n"
+"# allow_jjog: von einem virtuellen Bedienfeld oder Hardware-Schalter "
+"erzeugter Pin\n"
+"net hsequence_select <= allow_jog\n"
+"net hsequence_select => home_sequence_mux.sel\n"
+"net hsequence_select => motion.homing-inhibit\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:430
@@ -20095,6 +20214,10 @@ msgid ""
 "starts so execution of the above hal commands should be deferred using a "
 "postgui halfile or a delayed [APPLICATION]APP= script."
 msgstr ""
+"INI HAL-Pins (wie ini.N.home_sequence) sind nicht verfügbar, bis milltask "
+"startet, so dass die Ausführung der oben genannten HAL-Befehle mit Hilfe "
+"einer postgui HAL-Datei oder eines verzögerten [APPLICATION]APP=-Skripts "
+"verschoben werden sollte."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:435
@@ -20103,6 +20226,9 @@ msgid ""
 "additional hal connections for the Manual-Pulse-Generator (MPG) type jog "
 "pins (joint.N.enable, joint.N.scale, joint.N.counts)."
 msgstr ""
+"Für die Echtzeitsynchronisation des Gelenk-Joggings für mehrere Gelenke sind "
+"zusätzliche HAL-Verbindungen für die Jog-Pins vom Typ Manual-Pulse-Generator "
+"(MPG) erforderlich (joint.N.enable, joint.N.scale, joint.N.counts)."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:439
@@ -20111,18 +20237,21 @@ msgid ""
 "jogging when using negative home sequences is located in the: "
 "configs/sim/axis/gantry/ directory."
 msgstr ""
+"Eine Beispielsimulationskonfiguration (gantry_jjog.ini), die das Joggen der "
+"Gelenke bei Verwendung negativer Nullpunktsequenzen demonstriert, befindet "
+"sich im Verzeichnis: configs/sim/axis/gantry/."
 
 #. type: Title =
 #: src/config/integrator-concepts.adoc:5
 #, no-wrap
 msgid "Integrator Concepts"
-msgstr ""
+msgstr "Integrator-Konzepte"
 
 #. type: Title ==
 #: src/config/integrator-concepts.adoc:7
 #, no-wrap
 msgid "File Locations"
-msgstr ""
+msgstr "Dateispeicherorte"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:11
@@ -20130,12 +20259,14 @@ msgid ""
 "LinuxCNC looks for the configuration and G-code files in a specific "
 "place. The location depends on how you run LinuxCNC."
 msgstr ""
+"LinuxCNC sucht nach den Konfigurations- und G-Code-Dateien an einem "
+"bestimmten Ort. Der Ort hängt davon ab, wie Sie LinuxCNC ausführen."
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:12
 #, no-wrap
 msgid "Installed"
-msgstr ""
+msgstr "Installiert"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:17
@@ -20144,11 +20275,15 @@ msgid ""
 "the configuration picker 'LinuxCNC' from the menu LinuxCNC looks in the "
 "following directories:"
 msgstr ""
+"Wenn Ihr LinuxCNC von der LiveCD oder Sie über eine .deb installiert haben, "
+"und verwenden Sie die Konfiguration Picker 'LinuxCNC' aus dem Menü LinuxCNC, "
+"so schaut LinuxCNC in die folgenden Verzeichnisse:"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:19
 msgid "The LinuxCNC directory is located at '/home/user-name/linuxcnc'."
 msgstr ""
+"Das LinuxCNC-Verzeichnis befindet sich unter ‚/home/benutzername/linuxcnc‘."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:20
@@ -20156,6 +20291,8 @@ msgid ""
 "The Configuration directories are located at "
 "'/home/user-name/linuxcnc/configs'."
 msgstr ""
+"Die Konfigurationsverzeichnisse befinden sich unter '/home/benutzername/"
+"linuxcnc/configs'."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:21
@@ -20163,11 +20300,14 @@ msgid ""
 "Configuration files are located at "
 "'/home/user-name/linuxcnc/configs/name-of-config'."
 msgstr ""
+"Die Konfigurationsdateien befinden sich unter '/home/benutzername/linuxcnc/"
+"configs/name-of-config'."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:22
 msgid "G-code files are located at /home/user-name/linuxcnc/nc_files'."
 msgstr ""
+"Die G-Code-Dateien befinden sich unter /home/benutzername/linuxcnc/nc_files'."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:25
@@ -20175,47 +20315,49 @@ msgid ""
 "For example for a configuration called Mill and a user name Fred the "
 "directory and file structure would look like this."
 msgstr ""
+"Bei einer Konfiguration mit dem Namen Mill und dem Benutzernamen Fred würde "
+"die Verzeichnis- und Dateistruktur zum Beispiel wie folgt aussehen."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:27
 msgid "'/home/fred/linuxcnc'"
-msgstr ""
+msgstr "'/home/fred/linuxcnc'"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:28
 msgid "'/home/fred/linuxcnc/nc_files'"
-msgstr ""
+msgstr "'/home/fred/linuxcnc/nc_files'"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:29
 msgid "'/home/fred/linuxcnc/configs/mill'"
-msgstr ""
+msgstr "'/home/fred/linuxcnc/configs/mill'"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:30
 msgid "'/home/fred/linuxcnc/configs/mill/mill.ini'"
-msgstr ""
+msgstr "'/home/fred/linuxcnc/configs/mill/mill.ini'"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:31
 msgid "'/home/fred/linuxcnc/configs/mill/mill.hal'"
-msgstr ""
+msgstr "'/home/fred/linuxcnc/configs/mill/mill.hal'"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:32
 msgid "'/home/fred/linuxcnc/configs/mill/mill.var'"
-msgstr ""
+msgstr "'/home/fred/linuxcnc/configs/mill/mill.var'"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:33
 msgid "'/home/fred/linuxcnc/configs/mill/tool.tbl'"
-msgstr ""
+msgstr "'/home/fred/linuxcnc/configs/mill/tool.tbl'"
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:34
 #, no-wrap
 msgid "Command Line"
-msgstr ""
+msgstr "Befehlszeile"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:39
@@ -20224,30 +20366,39 @@ msgid ""
 "of the INI file the file locations can be in a different place. To view the "
 "options for running LinuxCNC from the command line run 'linuxcnc -h'."
 msgstr ""
+"Wenn Sie LinuxCNC von der Kommandozeile aus und geben Sie den Namen und den "
+"Speicherort der INI-Datei können die Dateispeicherorte in einem anderen Ort "
+"sein. Um die Optionen für die Ausführung von LinuxCNC von der Kommandozeile "
+"laufen 'linuxcnc -h'."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:44
+#, fuzzy
 msgid ""
 "Optional locations for some files can be configured in the INI file. See the "
 "`<<sub:ini:sec:display,[DISPLAY]>>` section and the "
 "`<<sub:ini:sec:rs274ngc,[RS274NGC]>>` section."
 msgstr ""
+"Optionale Speicherorte für einige Dateien können in der INI-Datei "
+"konfiguriert werden. Siehe den Abschnitt `<<sub:ini:sec:display,[DISPLAY]>>` "
+"und den Abschnitt `<<sub:ini:sec:rs274ngc,[RS274NGC]>>`."
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:45 src/ladder/classic-ladder.adoc:48
 #, no-wrap
 msgid "Files"
-msgstr ""
+msgstr "Dateien"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:48
 msgid "Each configuration directory requires at least the following files:"
 msgstr ""
+"Jedes Konfigurationsverzeichnis benötigt mindestens die folgenden Dateien:"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:50
 msgid "An INI file .ini"
-msgstr ""
+msgstr "Eine INI-Datei .ini"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:52
@@ -20255,21 +20406,23 @@ msgid ""
 "A HAL file .hal or HALTCL file .tcl specified in the <<sub:ini:sec:hal,HAL>> "
 "section of the INI file."
 msgstr ""
+"Eine HAL-Datei .hal oder HALTCL-Datei .tcl, die im Abschnitt <<sub:ini:sec:"
+"hal,HAL>> der INI-Datei angegeben ist."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:55
 msgid "Other files may be required for some GUI's."
-msgstr ""
+msgstr "Für einige GUIs können andere Dateien erforderlich sein."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:57
 msgid "Optionally you can also have:"
-msgstr ""
+msgstr "Optional können Sie auch haben:"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:59
 msgid "A Variables file .var"
-msgstr ""
+msgstr "Eine Variablendatei .var"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:62
@@ -20278,6 +20431,9 @@ msgid ""
 "`<<sub:ini:sec:rs274ngc,[RS274NGC]>>` PARAMETER_FILE=somefilename.var, the "
 "file will be created for you when LinuxCNC starts."
 msgstr ""
+"Wenn Sie eine .var-Datei in einem Verzeichnis weglassen, aber "
+"`<<sub:ini:sec:rs274ngc,[RS274NGC]>>` PARAMETER_FILE=somefilename.var, wird "
+"die Datei für Sie erstellt werden, wenn LinuxCNC startet."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:65
@@ -20286,6 +20442,10 @@ msgid ""
 "file named rs274ngc.var will be created when LinuxCNC starts. There may be "
 "some confusing messages if [RS274NGC]PARAMETER_FILE is omitted."
 msgstr ""
+"Wenn Sie eine .var-Datei weglassen und den Punkt [RS274NGC] PARAMETER_FILE "
+"weglassen, wird eine var-Datei mit dem Namen rs274ngc.var erstellt, wenn "
+"LinuxCNC startet. Es kann einige verwirrende Meldungen geben, wenn [RS274NGC]"
+"PARAMETER_FILE weggelassen wird."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:67
@@ -20294,18 +20454,21 @@ msgid ""
 "been specified in the INI file. Some configurations do not need a tool "
 "table."
 msgstr ""
+"Eine Werkzeugtabellendatei .tbl, wenn `<<sub:ini:sec:emcmot,[EMCMOT]>>` "
+"TOOL_TABLE in der INI-Datei angegeben wurde. Einige Konfigurationen "
+"benötigen keine Werkzeugtabelle."
 
 #. type: Title ==
 #: src/config/integrator-concepts.adoc:68
 #, no-wrap
 msgid "Stepper Systems"
-msgstr ""
+msgstr "Schrittmotor-Systeme (engl. stepper systems)"
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:70
 #, no-wrap
 msgid "Base Period"
-msgstr ""
+msgstr "Basiszeitraum (engl. base period)"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:83
@@ -20321,6 +20484,19 @@ msgid ""
 "even lock up. Latency and stepper drive requirements affect the shortest "
 "period you can use."
 msgstr ""
+"BASE_PERIOD ist der 'Herzschlag' von Ihrem LinuxCNC Computer.footnote:["
+"Dieser Abschnitt bezieht sich auf die Verwendung *stepgen*, LinuxCNCs "
+"eingebauten Schritt-Generator. Einige Hardware-Geräte haben ihre eigenen "
+"Schritt-Generator und nicht mit LinuxCNC ' s built-in ein. In diesem Fall, "
+"verweisen wir auf Ihr Hardware-Handbuch]. In jeder Periode entscheidet der "
+"Software-Schrittgenerator, ob es Zeit für einen weiteren Schrittimpuls ist.  "
+"Eine kürzere Periode ermöglicht es Ihnen, mehr Impulse pro Sekunde zu "
+"erzeugen, innerhalb von Grenzen. Wenn Sie jedoch eine zu kurze Periode "
+"wählen, verbringt Ihr Computer so viel Zeit mit der Erzeugung von "
+"Schrittimpulsen, dass alles andere langsamer wird oder vielleicht sogar zum "
+"Stillstand kommt. Die Latenzzeit und die Anforderungen an die "
+"Schrittmotorsteuerung beeinflussen die kürzeste Zeitspanne, die Sie "
+"verwenden können."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:88

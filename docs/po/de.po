@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-23 03:39+0000\n"
+"PO-Revision-Date: 2022-06-23 14:19+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -17932,6 +17932,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1165
+#, fuzzy
 msgid ""
 "'HOME_USE_INDEX = NO' - If the encoder used for this joint has an index "
 "pulse, and the motion card has provision for this signal you may set it to "
@@ -17939,6 +17940,13 @@ msgid ""
 "Currently, you can't home to index with steppers unless you're using stepgen "
 "in velocity mode and PID."
 msgstr ""
+"'HOME_USE_INDEX = NO' - Wenn der für dieses Gelenk verwendete Encoder einen "
+"Indeximpuls hat und die Bewegungskarte (engl. motion card) dieses Signal "
+"vorsieht, können Sie diese Option auf ja setzen.  Wenn dies der Fall ist, "
+"hat dies Auswirkungen auf die Art des verwendeten Referenzfahrtmusters.  "
+"Gegenwärtig können Sie mit Schrittmotoren keine Referenzfahrt mit Index "
+"durchführen, es sei denn, Sie verwenden Stepgen im Geschwindigkeitsmodus und "
+"PID."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1169
@@ -18512,7 +18520,7 @@ msgstr "9"
 #: src/config/ini-config.adoc:1325
 #, no-wrap
 msgid "9.87"
-msgstr ""
+msgstr "9.87"
 
 #. type: Table
 #: src/config/ini-config.adoc:1325 src/config/pncconf.adoc:509
@@ -18526,16 +18534,17 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3439 src/remap/remap.adoc:2116
 #, no-wrap
 msgid "10"
-msgstr ""
+msgstr "10"
 
 #. type: Table
 #: src/config/ini-config.adoc:1326
 #, no-wrap
 msgid "10.87"
-msgstr ""
+msgstr "10.87"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1332
+#, fuzzy
 msgid ""
 "'MAX_OUTPUT = 10' - The maximum value for the output of the PID compensation "
 "that is written to the motor amplifier, in volts.  The computed output value "
@@ -18543,16 +18552,21 @@ msgid ""
 "units.  The value is applied symmetrically to both the plus and the minus "
 "side."
 msgstr ""
+"'MAX_OUTPUT = 10' - Der maximale Wert für den Ausgang der PID-Kompensation, "
+"der in den Motorverstärker geschrieben wird, in Volt.  Der berechnete "
+"Ausgangswert wird auf diesen Grenzwert geklemmt.  Der Grenzwert wird vor der "
+"Skalierung auf rohe Ausgabeeinheiten angewendet.  Der Wert wird symmetrisch "
+"sowohl auf die Plus- als auch auf die Minusseite angewandt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1333
 msgid "'INPUT_SCALE = 20000' - in Sample configs"
-msgstr ""
+msgstr "'INPUT_SCALE = 20000' - in Beispielkonfigurationen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1334
 msgid "'ENCODER_SCALE = 20000' - in PNCconf built configs"
-msgstr ""
+msgstr "'ENCODER_SCALE = 20000' - in PNCconf erstellten Konfigurationen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1340
@@ -18564,12 +18578,19 @@ msgid ""
 "ignored.  For example, on a 2000 counts per rev encoder, and 10 revs/inch "
 "gearing, and desired units of inch, we have:"
 msgstr ""
+"Gibt die Anzahl der Impulse an, die einer Bewegung um eine Maschineneinheit "
+"entspricht, wie im Abschnitt [TRAJ] eingestellt.  Bei einem linearen Gelenk "
+"entspricht eine Maschineneinheit der Einstellung von LINEAR_UNITS.  Für ein "
+"Winkelgelenk entspricht eine Einheit der Einstellung in ANGULAR_UNITS.  Eine "
+"zweite Zahl, falls angegeben, wird ignoriert.  Bei einem Drehgeber mit 2000 "
+"Umdrehungen pro Minute, einem Getriebe mit 10 Umdrehungen pro Zoll und den "
+"gewünschten Einheiten in Zoll ergibt sich zum Beispiel Folgendes:"
 
 #. type: Target for macro image
 #: src/config/ini-config.adoc:1341 src/config/ini-config.adoc:1391
 #, no-wrap
 msgid "images/encoder-scale.png"
-msgstr ""
+msgstr "images/encoder-scale.png"
 
 #. latexmath:[ INPUT\_SCALE =
 #. \frac{2000\, counts}{rev} \times \frac{10\, rev}{inch} =
@@ -18578,12 +18599,14 @@ msgstr ""
 #: src/config/ini-config.adoc:1347
 #, no-wrap
 msgid "Stepper"
-msgstr ""
+msgstr "Schrittmotoren"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1350
 msgid "These parameters are relevant to joints controlled by steppers."
 msgstr ""
+"Diese Parameter sind relevant für Gelenke, die von Schrittmotoren gesteuert "
+"werden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1356
@@ -18594,21 +18617,29 @@ msgid ""
 "information on custom INI file entries see the <<sub:ini:custom,Custom "
 "Sections and Variables>> subsection."
 msgstr ""
+"Das Folgende sind benutzerdefinierte INI-Datei-Einträge, die Sie in einer "
+"Beispiel-INI-Datei oder einer vom Assistenten generierten Datei finden "
+"können.  Diese werden nicht von der LinuxCNC-Software verwendet. Sie sind "
+"nur dazu da, alle Einstellungen an einem Ort zu speichern.  Für weitere "
+"Informationen über benutzerdefinierte INI-Datei-Einträge siehe den "
+"Unterabschnitt <sub:ini:custom,Benutzerdefiniert Abschnitte und Variablen>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1358
 msgid "The following items might be used by a stepgen component."
 msgstr ""
+"Die folgenden Elemente können von einer Schrittgenerator (engl. Stepgen)-"
+"Komponente verwendet werden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1360
 msgid "'SCALE = 4000' - in Sample configs"
-msgstr ""
+msgstr "'SCALE = 4000' - in Beispielkonfigurationen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1361
 msgid "'STEP_SCALE = 4000' - in PNCconf built configs"
-msgstr ""
+msgstr "'STEP_SCALE = 4000' - in PNCconf erstellten Konfigurationen"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1368
@@ -18621,6 +18652,14 @@ msgid ""
 "number of feedback pulses per machine unit.  A second number, if specified, "
 "is ignored."
 msgstr ""
+"Gibt die Anzahl der Impulse an, die einer Bewegung einer Maschineneinheit "
+"entspricht, wie im Abschnitt [TRAJ] eingestellt.  Bei Schrittmotor-(engl. "
+"Stepper)-systemen ist dies die Anzahl der Schrittimpulse, die pro "
+"Maschineneinheit ausgegeben werden.  Bei einem Lineargelenk entspricht eine "
+"Maschineneinheit der Einstellung von LINEAR_UNITS.  Für ein Winkelgelenk "
+"entspricht eine Einheit der Einstellung in ANGULAR_UNITS.  Bei Servosystemen "
+"ist dies die Anzahl der Rückmeldeimpulse pro Maschineneinheit.  Eine zweite "
+"Zahl, falls angegeben, wird ignoriert."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1372
@@ -18629,12 +18668,16 @@ msgid ""
 "revs/inch gearing, and desired <<sub:ini:sec:traj,machine units>> of inch, "
 "we have:"
 msgstr ""
+"Bei einem 1,8-Grad-Schrittmotor, der mit halben Schritten bewegt (engl. half-"
+"stepping) wird, und einem Getriebe mit 10 Umdrehungen pro Zoll und "
+"gewünschten <<sub:ini:sec:traj,Maschineneinheiten>> in Zoll ergibt sich "
+"beispielsweise Folgendes:"
 
 #. type: Target for macro image
 #: src/config/ini-config.adoc:1373
 #, no-wrap
 msgid "images/stepper-scale.png"
-msgstr ""
+msgstr "images/stepper-scale.png"
 
 #. latexmath:[ scale =
 #. \frac{2\, steps}{1.8\, degree} \times \frac{360\, degree}{rev} \times \frac{10\, rev}{inch} =
@@ -18642,7 +18685,7 @@ msgstr ""
 #. type: Plain text
 #: src/config/ini-config.adoc:1381
 msgid "Old .ini et .hal files used `INPUT_SCALE` for this value."
-msgstr ""
+msgstr "Alte .ini und .hal Dateien verwendeten `INPUT_SCALE` für diesen Wert."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1390
@@ -18655,6 +18698,15 @@ msgid ""
 "ignored.  For example, on a 2000 counts per rev encoder, and 10 revs/inch "
 "gearing, and desired units of inch, we have:"
 msgstr ""
+"'ENCODER_SCALE = 20000' (wird optional in PNCconf-Konfigurationen verwendet) "
+"- Gibt die Anzahl der Impulse an, die einer Bewegung um eine "
+"Maschineneinheit entspricht, wie im Abschnitt [TRAJ] festgelegt.  Bei einem "
+"linearen Gelenk entspricht eine Maschineneinheit der Einstellung von "
+"LINEAR_UNITS.  Für ein Winkelgelenk entspricht eine Einheit der Einstellung "
+"in ANGULAR_UNITS.  Eine zweite Zahl, falls angegeben, wird ignoriert.  Bei "
+"einem Drehgeber mit 2000 Umdrehungen pro Minute, einem Getriebe mit 10 "
+"Umdrehungen pro Zoll und den gewünschten Einheiten in Zoll ergibt sich zum "
+"Beispiel Folgendes:"
 
 #. latexmath:[ ENCODER\_SCALE =
 #. \frac{2000\, counts}{rev} \times \frac{10\, rev}{inch} =
@@ -18668,6 +18720,12 @@ msgid ""
 "backlash compensation to an joint then this should be 1.5 to 2 times greater "
 "than MAX_ACCELERATION."
 msgstr ""
+"'STEPGEN_MAXACCEL = 21.0' - Beschleunigungsgrenze für den Schrittgenerator.  "
+"Dieser Wert sollte 1% bis 10% größer sein als die gemeinsame "
+"MAX_ACCELERATION. Dieser Wert verbessert die Abstimmung des Stepgen's "
+"\"Positionsschleife\". Wenn Sie einem Gelenk eine Spielkompensation "
+"hinzugefügt haben, sollte dieser Wert 1,5 bis 2 Mal größer als "
+"MAX_ACCELERATION sein."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1408
@@ -18677,12 +18735,19 @@ msgid ""
 "than the joint MAX_VELOCITY. Subsequent testing has shown that use of "
 "STEPGEN_MAXVEL does not improve the tuning of stepgen's position loop."
 msgstr ""
+"'STEPGEN_MAXVEL = 1.4' - Ältere Konfigurationsdateien haben auch eine "
+"Geschwindigkeitsgrenze für den Schrittgenerator. Falls angegeben, sollte sie "
+"ebenfalls 1 % bis 10 % größer sein als die gemeinsame MAX_VELOCITY. "
+"Nachfolgende Tests haben gezeigt, dass die Verwendung von STEPGEN_MAXVEL die "
+"Abstimmung der Positionsschleife von stepgen nicht verbessert."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:1410
 #, no-wrap
 msgid "[SPINDLE_<num>] Section(s)(((INI File,Sections,[SPINDLE_<num>] Section(s))))"
 msgstr ""
+"[SPINDLE_<num>] Abschnitt(e)(((INI-Datei,Sections,Abschnitte,[SPINDLE_<num>] "
+"Abschnitt(e))))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1414
@@ -18690,6 +18755,8 @@ msgid ""
 "The <num> specifies the spindle number 0 ... (num_spindles-1)  The value of "
 "'num_spindles' is set by [TRAJ]SPINDLES="
 msgstr ""
+"Die <num> gibt die Spindelnummer 0 ... (num_spindles-1) an. Der Wert von "
+"'num_spindles' wird gesetzt durch [TRAJ]SPINDLES="
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1417
@@ -18697,6 +18764,8 @@ msgid ""
 "'MAX_VELOCITY = 20000' The maximum spindle speed (in rpm) for the specified "
 "spindle. Optional."
 msgstr ""
+"'MAX_VELOCITY = 20000' Die maximale Spindeldrehzahl (in U/min) für die "
+"angegebene Spindel. Optional."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1422
@@ -18706,6 +18775,10 @@ msgid ""
 "should not be run.  Any spindle speed command below this limit will be "
 "/increased/ to this limit."
 msgstr ""
+"'MIN_VELOCITY = 3000' Die minimale Spindeldrehzahl (in U/min) für die "
+"angegebene Spindel. Optional.  Viele Spindeln haben eine Mindestdrehzahl, "
+"unter der sie nicht betrieben werden sollten.  Jeder Spindeldrehzahlbefehl, "
+"der unter diesem Grenzwert liegt, wird auf diesen Grenzwert /erhöht/."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1428
@@ -18715,6 +18788,12 @@ msgid ""
 "reverse. Set to zero for spindles which must not be run in reverse.  In this "
 "context \"max\" refers to the absolute magnitude of the spindle speed."
 msgstr ""
+"'MAX_REVERSE_VELOCITY = 20000' Diese Einstellung wird standardmäßig auf "
+"MAX_VELOCITY gesetzt, wenn sie weggelassen wird. Sie kann in Fällen "
+"verwendet werden, in denen die Spindeldrehzahl im Rückwärtsgang begrenzt "
+"ist. Für Spindeln, die nicht im Rückwärtsgang laufen dürfen, wird sie auf "
+"Null gesetzt.  In diesem Zusammenhang bezieht sich \"max\" auf die absolute "
+"Größe der Spindeldrehzahl."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1431
@@ -18723,6 +18802,9 @@ msgid ""
 "for reverse spindle rotation. It will default to the MIN_VELOCITY if "
 "omitted."
 msgstr ""
+"'MIN_REVERSE_VELOCITY = 3000' Diese Einstellung entspricht MIN_VELOCITY, "
+"jedoch für die umgekehrte Spindeldrehung. Ist dieser Wert nicht angegeben, "
+"wird sie standardmäßig auf MIN_VELOCITY gesetzt."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1436
@@ -18732,6 +18814,11 @@ msgid ""
 "is effective with Axis and Touchy but note that some GUIs may handle things "
 "differently."
 msgstr ""
+"'INCREMENT = 200' Legt die Schrittweite für Befehle zum Erhöhen und "
+"Verringern der Spindeldrehzahl fest.  Dies kann für jede Spindel einen "
+"anderen Wert haben.  Diese Einstellung ist bei Axis und Touchy wirksam, aber "
+"beachten Sie, dass einige grafische Benutzeroberflächen die Dinge anders "
+"handhaben können."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1442
@@ -18743,6 +18830,13 @@ msgid ""
 "sense for the spindle home position to be any value other than zero, and so "
 "there is no provision to do so."
 msgstr ""
+"'HOME_SEARCH_VELOCITY = 100' - FIXME: Spindel-Referenzfahrt funktioniert "
+"noch nicht Setzt die Referenzfahrtgeschwindigkeit (U/min) für die Spindel. "
+"Die Spindel dreht sich während der Referenzfahrt mit dieser Geschwindigkeit, "
+"bis der Spindelindex gefunden ist. Dann wird die Spindelposition auf Null "
+"gesetzt.  Beachten Sie, dass es keinen Sinn macht, wenn die Spindel-"
+"Ausgangsposition einen anderen Wert als Null hat, daher ist dies auch nicht "
+"vorgesehen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1446
@@ -18752,17 +18846,21 @@ msgid ""
 "HOME_SEARCH_VELOCITY to zero to avoid spindle rotation during the homing "
 "sequence"
 msgstr ""
+"'HOME_SEQUENCE = 0' - FIXME: Spindel-Referenzfahrt funktioniert noch nicht "
+"Steuert, wo in der allgemeinen Referenzfahrt-Sequenz die Spindel-"
+"Referenzfahrt-Drehungen stattfinden. Setzen Sie HOME_SEARCH_VELOCITY auf "
+"Null, um Spindeldrehungen während der Referenzfahrt zu vermeiden."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:1448
 #, no-wrap
 msgid "[EMCIO] Section(((INI File,Sections,[EMCIO] Section)))"
-msgstr ""
+msgstr "[EMCIO] Abschnitt(((INI-Datei,Sections,Abschnitte,[EMCIO] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1451
 msgid "'EMCIO = io' - Name of IO controller program."
-msgstr ""
+msgstr "'EMCIO = io' - Name des E/A (engl. I/O)-Controller-Programms."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1454
@@ -18771,6 +18869,10 @@ msgid ""
 "Making it 0.0 or a negative number will tell EMCIO not to sleep at all.  "
 "There is usually no need to change this number."
 msgstr ""
+"'CYCLE_TIME = 0.100' - Die Zeitspanne in Sekunden, in der EMCIO läuft.  Ein "
+"Wert von 0,0 oder eine negative Zahl bedeutet, dass EMCIO überhaupt nicht "
+"schlafen soll.  Normalerweise besteht keine Notwendigkeit, diese Zahl zu "
+"ändern."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1455
@@ -18778,6 +18880,8 @@ msgid ""
 "'TOOL_TABLE = tool.tbl' - The file which contains tool information, "
 "described in the User Manual."
 msgstr ""
+"'TOOL_TABLE = tool.tbl' - Die Datei mit den Werkzeuginformationen, die im "
+"Benutzerhandbuch beschrieben sind."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1457
@@ -18785,6 +18889,9 @@ msgid ""
 "'DB_PROGRAM = db_program' - Path to an executable program that manages tool "
 "data.  (When a DB_PROGRAM is specified, a TOOL_TABLE entry is ignored)"
 msgstr ""
+"'DB_PROGRAM = db_program' - Pfad zu einem ausführbaren Programm, das "
+"Werkzeugdaten verwaltet.  (Wenn ein DB_PROGRAM angegeben ist, wird ein "
+"TOOL_TABLE-Eintrag ignoriert)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1463
@@ -18795,6 +18902,13 @@ msgid ""
 "digits are used.  Tool Changes can be combined.  For example if you combine "
 "the quill up with change position you can move the Z first then the X and Y."
 msgstr ""
+"'TOOL_CHANGE_POSITION = 0 0 2' - Gibt die XYZ-Position an, die bei einem "
+"Werkzeugwechsel angefahren wird, wenn drei Ziffern verwendet werden.  Gibt "
+"die XYZABC-Position an, wenn 6 Ziffern verwendet werden.  Gibt die XYZABCUVW-"
+"Position an, wenn 9 Ziffern verwendet werden.  Werkzeugwechsel können "
+"kombiniert werden.  Wenn Sie z. B. die Pinole nach oben mit der "
+"Wechselposition kombinieren, können Sie zuerst die Z-Position und dann die X-"
+" und Y-Position verschieben."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1466
@@ -18803,6 +18917,10 @@ msgid ""
 "tool change when the value is 1.  Useful for lathes or machines where the "
 "material is in the spindle, not the tool."
 msgstr ""
+"'TOOL_CHANGE_WITH_SPINDLE_ON = 1' - Die Spindel bleibt während des "
+"Werkzeugwechsels eingeschaltet, wenn der Wert 1 ist. Nützlich für "
+"Drehmaschinen oder Maschinen, bei denen sich das Material in der Spindel und "
+"nicht im Werkzeug befindet."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1469
@@ -18811,6 +18929,9 @@ msgid ""
 "to the tool change when the value is 1. This is the same as issuing a G0 G53 "
 "Z0."
 msgstr ""
+"'TOOL_CHANGE_QUILL_UP = 1' - Die Z-Achse wird vor dem Werkzeugwechsel auf "
+"den Maschinennullpunkt gefahren, wenn der Wert 1 ist. Dies ist dasselbe wie "
+"die Ausführung eines G0 G53 Z0."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1472
@@ -18820,6 +18941,10 @@ msgid ""
 "<<sec:overview-parameters,G-Code Parameters>> and <<gcode:g30-g30.1,G-Code "
 "G30-G30.1>>."
 msgstr ""
+"'TOOL_CHANGE_AT_G30 = 1' - Die Maschine wird auf den durch die Parameter "
+"5181-5186 für G30 definierten Referenzpunkt gefahren, wenn der Wert 1 ist. "
+"Weitere Informationen finden Sie unter <<sec:overview-parameters,G-Code "
+"Parameter>> und <<gcode:g30-g30.1,G-Code G30-G30.1>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1475
@@ -18828,12 +18953,16 @@ msgid ""
 "back into the pocket it came from.  For example, machines that exchange the "
 "tool in the active pocket with the tool in the spindle."
 msgstr ""
+"'RANDOM_TOOLCHANGER = 1' - Dies ist für Maschinen, die das Werkzeug nicht in "
+"die Tasche zurücklegen können, aus der es stammt.  Zum Beispiel Maschinen, "
+"die das Werkzeug in der aktiven Tasche mit dem Werkzeug in der Spindel "
+"austauschen."
 
 #. type: Title =
 #: src/config/ini-homing.adoc:5
 #, no-wrap
 msgid "Homing Configuration"
-msgstr ""
+msgstr "Konfiguration der Referenzfahrt (engl. homing)"
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:7 src/config/stepper.adoc:161
@@ -18844,7 +18973,7 @@ msgstr ""
 #: src/gui/tooledit.adoc:7 src/remap/remap.adoc:692
 #, no-wrap
 msgid "Overview"
-msgstr ""
+msgstr "Übersicht"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:19
@@ -18861,6 +18990,17 @@ msgid ""
 "different machines have different requirements, and homing is actually quite "
 "complicated."
 msgstr ""
+"Die Referenzfahrt legt den Nullpunkt der G53-Maschinenkoordinaten fest.  "
+"Softlimits werden relativ zum Maschinenursprung definiert.  Eine korrekt "
+"konfigurierte und funktionierende Maschine bewegt sich nicht über die "
+"Soft(ware)-Grenzen hinaus und der Maschinenursprung ist so wiederholbar "
+"eingestellt wie der Referenzschalter/Indexmechanismus.  Linuxcnc kann mit "
+"dem Auge (Ausrichtungsmarken), mit Schaltern, mit Schaltern und einem "
+"Encoder-Index oder mit Absolut-Encodern ausgerichtet werden.  Homing scheint "
+"einfach genug - bewegen Sie einfach jedes Gelenk zu einer bekannten "
+"Position, und stellen Sie LinuxCNC's interne Variablen entsprechend.  "
+"Allerdings haben verschiedene Maschinen unterschiedliche Anforderungen, und "
+"Homing ist eigentlich ziemlich kompliziert."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:23
@@ -18868,17 +19008,22 @@ msgid ""
 "While it is possible to use linuxcnc without homing switches/home procedures "
 "or limit switches, It defeats the extra security of the soft limits."
 msgstr ""
+"Es ist zwar möglich, LinuxCNC ohne Referenzschalter/Referenzfahrt oder "
+"Endschalter zu verwenden, aber die zusätzliche Sicherheit der Softlimits "
+"wird dadurch zunichte gemacht."
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:24
 #, no-wrap
 msgid "Prerequisite"
-msgstr ""
+msgstr "Voraussetzung"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:27
 msgid "Homing relies on some fundamental machine assumptions."
 msgstr ""
+"Die Durchführung der Referenzfahrt (engl. homing) beruht auf einigen "
+"grundlegenden Annahmen zur Maschine."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:30
@@ -18888,6 +19033,10 @@ msgid ""
 "actual machine movement. ie on a mill typically the table moves rather then "
 "the tool."
 msgstr ""
+"Die negativen und positiven Richtungen basieren auf <<sec:machine-"
+"configurations,Tool Movement>>, die sich von der tatsächlichen "
+"Maschinenbewegung unterscheiden können. z.B. bewegt sich bei einer "
+"Fräsmaschine typischerweise der Tisch und nicht das Werkzeug."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:31
@@ -18895,6 +19044,8 @@ msgid ""
 "Everything is referenced from the G53 machine zero origin, the origin can be "
 "anywhere (even outside where you can move)"
 msgstr ""
+"Alles wird vom Nullpunkt der G53-Maschine aus referenziert, der Ursprung "
+"kann überall liegen (auch außerhalb, wo man sich bewegen kann)"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:32
@@ -18902,6 +19053,8 @@ msgid ""
 "The G53 machine zero origin is typically inside the soft limits area but not "
 "necessarily."
 msgstr ""
+"Der Nullpunkt der G53-Maschine liegt in der Regel innerhalb des Bereichs der "
+"weichen Grenzen, aber nicht zwingend."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:33
@@ -18909,6 +19062,8 @@ msgid ""
 "The homing switch offset sets where the origin is, but even it is referenced "
 "from the origin."
 msgstr ""
+"Der Offset des Referenzschalters legt fest, wo sich der Ursprung befindet, "
+"aber auch er wird vom Ursprung aus referenziert."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:34
@@ -18916,6 +19071,9 @@ msgid ""
 "When using encoder index homing, the home switch offset is calculated from "
 "the encoder reference position, after the home switch has been tripped."
 msgstr ""
+"Bei der Referenzfahrt mit Encoder-Index wird der Offset des "
+"Referenzschalters aus der Encoder-Referenzposition berechnet, nachdem der "
+"Referenzschalter ausgelöst wurde."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:36
@@ -18924,6 +19082,9 @@ msgid ""
 "direction after homing.  (but they might not be negative in the absolute "
 "sense)"
 msgstr ""
+"Die negativen Soft(ware)-Grenzen sind das Maximum, das Sie nach der "
+"Referenzfahrt in negativer Richtung bewegen können.  (aber sie sind nicht "
+"unbedingt negativ im absoluten Sinne)"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:38
@@ -18932,16 +19093,22 @@ msgid ""
 "direction after homing.  (but they might not be positive in the absolute "
 "sense, though it is usual to set it as a positive number)"
 msgstr ""
+"Die positiven Soft(ware)-Grenzen sind die maximale Bewegung, die Sie nach "
+"der Referenzfahrt in positiver Richtung ausführen können.  (Sie sind jedoch "
+"nicht unbedingt positiv im absoluten Sinne, obwohl es üblich ist, sie als "
+"positive Zahl festzulegen)"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:39
 msgid "Soft(ware) limits are inside the limit switch area."
-msgstr ""
+msgstr "Soft(ware)-Grenzwerte befinden sich innerhalb des Endschalterbereichs."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:40
 msgid "(Final) Homed Position is inside the soft limit area"
 msgstr ""
+"(Endgültige) Referenzpunktposition liegt innerhalb des weichen (engl. soft) "
+"Grenzbereichs"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:42
@@ -18950,9 +19117,14 @@ msgid ""
 "limit switches (shared home / limit switch), or when using a separate home "
 "switch, are inside the limit switch area."
 msgstr ""
+"(Bei Verwendung einer schalterbasierten Referenzfahrt nutzen die "
+"Referenzschalter entweder die Endschalter (gemeinsame Referenzfahrt-/"
+"Endschalter) oder befinden sich bei Verwendung eines separaten "
+"Referenzschalters im Bereich der Endschalter."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:48
+#, fuzzy
 msgid ""
 "If using a separate homing switch, it's possible to start homing on the "
 "wrong side of the home switch, which combined with HOME_IGNORE_LIMITS option "
@@ -18963,6 +19135,16 @@ msgid ""
 "_after_ the switch), and must stay that way even if the dog coasts past the "
 "switch in the same direction."
 msgstr ""
+"Bei Verwendung eines separaten Referenzschalters ist es möglich, die "
+"Referenzfahrt auf der falschen Seite des Referenzschalters zu starten, was "
+"in Verbindung mit der Option HOME_IGNORE_LIMITS zu einem harten Absturz "
+"führen kann.  Sie können dies vermeiden, indem Sie den Home-Schalter so "
+"einstellen, dass er seinen Zustand umschaltet, wenn sich die auslösende "
+"Antriebsklaue auf einer bestimmten Seite befindet, bis sie den Auslöse-Punkt "
+"wieder passiert hat.  Anders ausgedrückt: Der Zustand des Home-Schalters "
+"muss die Position der Antriebsklaue relativ zum Schalter repräsentieren ("
+"d.h. _vor_ oder _nach_ dem Schalter), und er muss so bleiben, auch wenn die "
+"Klaue in der gleichen Richtung am Schalter vorbeiläuft."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:52
@@ -18972,12 +19154,16 @@ msgid ""
 "goes to the origin by default. This would trip the limit switches before "
 "getting to position."
 msgstr ""
+"Es ist zwar möglich, linuxcnc mit dem G53-Maschinenursprung außerhalb der "
+"weichen Maschinengrenzen zu verwenden, aber wenn Sie G28 oder G30 verwenden, "
+"ohne die Parameter einzustellen, geht es standardmäßig zum Ursprung. Dadurch "
+"würden die Endschalter ausgelöst, bevor die Position erreicht wird."
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:53
 #, no-wrap
 msgid "Separate Home Switch Example Layout"
-msgstr ""
+msgstr "Separater Home-Schalter Beispiel-Layout"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:56
@@ -18985,74 +19171,76 @@ msgid ""
 "This example shows minimum and maximum limit switches with a separate home "
 "switch."
 msgstr ""
+"Dieses Beispiel zeigt minimale und maximale Endschalter mit einem separaten "
+"Home-Schalter."
 
 #. type: Block title
 #: src/config/ini-homing.adoc:57
 #, no-wrap
 msgid "Demonstrative Separate Switch Layout"
-msgstr ""
+msgstr "Demonstratives separates Schalterlayout"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/ini-homing.adoc:58
 #, no-wrap
 msgid "Example Homing Switch layout"
-msgstr ""
+msgstr "Beispiel Layout für einen Referenzschalter"
 
 #. type: Target for macro image
 #: src/config/ini-homing.adoc:58
 #, no-wrap
 msgid "images/HomeAxisTravel_V2.png"
-msgstr ""
+msgstr "Bilder/HomeAxisTravel_V2.png"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:61 src/config/ini-homing.adoc:86
 msgid "A is the negative soft limit"
-msgstr ""
+msgstr "A ist die negative weiche Grenze"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:62 src/config/ini-homing.adoc:87
 msgid "B is the G53 machine coordinate Origin"
-msgstr ""
+msgstr "B ist die Koordinate der G53-Maschinen-Ursprung"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:63
 msgid "C is the home switch trip point"
-msgstr ""
+msgstr "C ist der Auslösepunkt des Referenzschalters"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:64 src/config/ini-homing.adoc:89
 msgid "D is the positive soft limit"
-msgstr ""
+msgstr "D ist die positive weiche Grenze"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:65
 msgid "H is the final home position (HOME) = 0 units"
-msgstr ""
+msgstr "H ist die finale Ausgangsposition (HOME) = 0 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:66
 msgid "The -L and +L are the limit switches trip points"
-msgstr ""
+msgstr "Die -L und +L sind die Auslösepunkte der Endschalter"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:67
 msgid "A<->B is the negative soft limits (MIN_LIMITS) = -3 units"
-msgstr ""
+msgstr "A<->B ist die negative weiche Grenze (MIN_LIMITS) = -3 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:68
 msgid "B<->C is the home_offset (HOME_OFFSET) = -2.3 units"
-msgstr ""
+msgstr "B<->C ist der Home_Offset (HOME_OFFSET) = -2,3 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:69
 msgid "B<->D is the positive soft limits (MAX_LIMITS) = 7 units"
-msgstr ""
+msgstr "B<->D ist die positive weiche Grenze (MAX_LIMITS) = 7 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:70 src/config/ini-homing.adoc:95
 msgid "A<->D is the total travel = 10 units"
-msgstr ""
+msgstr "A<->D ist der gesamte Weg = 10 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:71
@@ -19060,6 +19248,8 @@ msgid ""
 "The distance between the limit switches and soft limits (-L<->A and D<-+L) "
 "is magnified in this example"
 msgstr ""
+"Der Abstand zwischen den Endschaltern und Soft Limits (-L<->A und D<-+L) "
+"wird in diesem Beispiel vergrößert"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:72 src/config/ini-homing.adoc:97
@@ -19067,6 +19257,9 @@ msgid ""
 "Note that there is distance between the limit switches and actual physical "
 "hard contact for coasting after the amplifier is disabled."
 msgstr ""
+"Beachten Sie, dass zwischen den Endschaltern und dem tatsächlichen harten "
+"Kontakt für den Auslauf nach der Deaktivierung des Verstärkers ein Abstand "
+"besteht."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:77
@@ -19076,12 +19269,17 @@ msgid ""
 "G53 coordinates positive, which is probably easiest to remember. Do this by "
 "setting MIN_LIMIT = 0 and make sure MAX_LIMIT is positive."
 msgstr ""
+"Die Referenzfahrt legt das G53-Koordinatensystem fest. Der Maschinenursprung "
+"(Nullpunkt) kann an einer beliebigen Stelle liegen, aber wenn Sie den "
+"Nullpunkt auf die negative weiche Grenze setzen, werden alle G53-Koordinaten "
+"positiv, was wahrscheinlich am einfachsten zu merken ist. Dazu setzen Sie "
+"MIN_LIMIT = 0 und stellen sicher, dass MAX_LIMIT positiv ist."
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:78
 #, no-wrap
 msgid "Shared Limit/Home Switch Example Layout"
-msgstr ""
+msgstr "Gemeinsamer End-/Hauptschalter Beispiel-Layout"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:81
@@ -19089,54 +19287,58 @@ msgid ""
 "This example shows a maximum limit switch and a combined minimum limit/home "
 "switch."
 msgstr ""
+"Dieses Beispiel zeigt einen maximalen Endschalter und einen kombinierten "
+"minimalen End-/Referenzschalter."
 
 #. type: Block title
 #: src/config/ini-homing.adoc:82
 #, no-wrap
 msgid "Demonstrative Shared Switch Layout"
-msgstr ""
+msgstr "Beispiel für ein Layout mit geteilten Schaltern"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/ini-homing.adoc:83
 #, no-wrap
 msgid "Example shared Home Limit Switch layout"
-msgstr ""
+msgstr "Beispiel für ein gemeinsames Layout des Home- und Endschalters"
 
 #. type: Target for macro image
 #: src/config/ini-homing.adoc:83
 #, no-wrap
 msgid "images/HomeAxisTravel_V3.png"
-msgstr ""
+msgstr "images/HomeAxisTravel_V3.png"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:88
 msgid "C is the home switch trip point shared with (-L) minimum limit trip"
 msgstr ""
+"C ist der Auslösepunkt des Referenzschalters, der gemeinsam mit dem (-L) "
+"minimalen Grenzwertauslöser verwendet wird."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:90
 msgid "H is the final home position (HOME) = 3 units"
-msgstr ""
+msgstr "H ist die endgültige Ausgangsposition (HOME) = 3 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:91
 msgid "The -L and +L are the limit switch trip points"
-msgstr ""
+msgstr "Die -L und +L sind die Auslösepunkte der Endschalter"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:92
 msgid "A<->B is the negative soft limits (MIN_LIMITS) = 0 units"
-msgstr ""
+msgstr "A<->B ist die negative weiche Grenze (MIN_LIMITS) = 0 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:93
 msgid "B<->C is the home_offset (HOME_OFFSET) = -0.7 units"
-msgstr ""
+msgstr "B<->C ist der Home_Offset (HOME_OFFSET) = -0,7 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:94
 msgid "B<->D is the positive soft limits (MAX_LIMITS) 10 units"
-msgstr ""
+msgstr "B<->D ist die positive weiche Grenze (MAX_LIMITS) 10 Einheiten"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:96
@@ -19144,12 +19346,14 @@ msgid ""
 "The distance between the limits switches and soft limits (-L<->A and D<->+L) "
 "is magnified in this example"
 msgstr ""
+"Der Abstand zwischen den Endschaltern und den Soft Limits (-L<->A und D<->+L)"
+" wird in diesem Beispiel vergrößert"
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:98
 #, no-wrap
 msgid "Homing Sequence"
-msgstr ""
+msgstr "Referenzfahrt Abfolge"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:106
@@ -19161,18 +19365,25 @@ msgid ""
 "signs. For a more detailed description of what each configuration parameter "
 "does, see the following section."
 msgstr ""
+"Es gibt vier mögliche Referenzfahrt-Abfolgen, die durch das Vorzeichen von "
+"HOME_SEARCH_VEL und HOME_LATCH_VEL sowie die zugehörigen "
+"Konfigurationsparameter definiert sind, wie in der folgenden Tabelle "
+"dargestellt. Es gibt zwei wesentliche Varianten: HOME_SEARCH_VEL und "
+"HOME_LATCH_VEL haben das gleiche Vorzeichen oder sie haben entgegengesetzte "
+"Vorzeichen. Eine genauere Beschreibung der Funktionen der einzelnen "
+"Konfigurationsparameter finden Sie im folgenden Abschnitt."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/ini-homing.adoc:107 src/config/ini-homing.adoc:108
 #, no-wrap
 msgid "Homing Sequences"
-msgstr ""
+msgstr "Referenzfahrt-Abläufe"
 
 #. type: Target for macro image
 #: src/config/ini-homing.adoc:108
 #, no-wrap
 msgid "images/emc2-motion-homing-diag.png"
-msgstr ""
+msgstr "images/emc2-motion-homing-diag.png"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:114
@@ -19180,90 +19391,92 @@ msgid ""
 "The following determines exactly how the home sequence behaves.  They are "
 "defined in an [JOINT_n] section of the inifile."
 msgstr ""
+"Im Folgenden wird genau festgelegt, wie sich die Stammfolge verhält.  Sie "
+"werden in einem [JOINT_n]-Abschnitt der INI-Datei definiert."
 
 #. type: Table
 #: src/config/ini-homing.adoc:117
 #, no-wrap
 msgid "Homing Type"
-msgstr ""
+msgstr "Referenzfahrt Typ"
 
 #. type: Table
 #: src/config/ini-homing.adoc:117
 #, no-wrap
 msgid "HOME_SEARCH_VEL"
-msgstr ""
+msgstr "HOME_SEARCH_VEL"
 
 #. type: Table
 #: src/config/ini-homing.adoc:117
 #, no-wrap
 msgid "HOME_LATCH_VEL"
-msgstr ""
+msgstr "HOME_LATCH_VEL"
 
 #. type: Table
 #: src/config/ini-homing.adoc:118
 #, no-wrap
 msgid "HOME_USE_INDEX"
-msgstr ""
+msgstr "HOME_USE_INDEX"
 
 #. type: Table
 #: src/config/ini-homing.adoc:118
 #, no-wrap
 msgid "Immediate"
-msgstr ""
+msgstr "Unmittelbar"
 
 #. type: Table
 #: src/config/ini-homing.adoc:119 src/config/ini-homing.adoc:121
 #, no-wrap
 msgid "NO"
-msgstr ""
+msgstr "NO"
 
 #. type: Table
 #: src/config/ini-homing.adoc:119
 #, no-wrap
 msgid "Index-only"
-msgstr ""
+msgstr "Nur-Index"
 
 #. type: Table
 #: src/config/ini-homing.adoc:119 src/config/ini-homing.adoc:120
 #: src/config/ini-homing.adoc:121
 #, no-wrap
 msgid "nonzero"
-msgstr ""
+msgstr "ungleich Null"
 
 #. type: Table
 #: src/config/ini-homing.adoc:120 src/config/ini-homing.adoc:122
 #, no-wrap
 msgid "YES"
-msgstr ""
+msgstr "YES"
 
 #. type: Table
 #: src/config/ini-homing.adoc:120
 #, no-wrap
 msgid "Switch-only"
-msgstr ""
+msgstr "Nur Schalter"
 
 #. type: Table
 #: src/config/ini-homing.adoc:121
 #, no-wrap
 msgid "Switch and Index"
-msgstr ""
+msgstr "Schalter und Index"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:126
 msgid "Any other combinations may result in an error."
-msgstr ""
+msgstr "Alle anderen Kombinationen können zu einem Fehler führen."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:127
 #, no-wrap
 msgid "HOME_SEARCH_VEL(((HOME SEARCH VEL)))"
-msgstr ""
+msgstr "HOME_SEARCH_VEL(((HOME SUCHE VEL)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:130 src/config/ini-homing.adoc:150
 #: src/config/ini-homing.adoc:170
 msgid "This variable has units of machine-units per second."
-msgstr ""
+msgstr "Diese Variable hat die Einheit von Maschineneinheiten pro Sekunde."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:133
@@ -19271,6 +19484,9 @@ msgid ""
 "The default value is zero. A value of zero causes LinuxCNC to assume that "
 "there is no home switch; the search stage of homing is skipped."
 msgstr ""
+"Der Standardwert ist Null. Ein Wert von Null bewirkt, dass LinuxCNC davon "
+"ausgeht, dass es keine Home-Schalter gibt; die Suche Phase der Referenzfahrt "
+"wird übersprungen."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:146

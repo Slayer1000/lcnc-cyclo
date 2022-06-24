@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-24 12:03+0000\n"
+"PO-Revision-Date: 2022-06-24 20:20+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -20579,18 +20579,33 @@ msgid ""
 "don't have to worry about the drive stepping the wrong direction because of "
 "latency."
 msgstr ""
+"Wenn wir 'dirhold' verwenden können, um die Anforderung von 20 us Haltezeit "
+"zu erfüllen, dann ist die nächstlängere Zeit die 4,5 us hohe Zeit. Addiert "
+"man die Latenzzeit von 11 us zu der hohen Zeit von 4,5 us, so erhält man "
+"eine Mindestzeit von 15,5 us. Wenn Sie 15,5 us ausprobieren, stellen Sie "
+"fest, dass der Computer zu träge ist, also entscheiden Sie sich für 16 us.  "
+"Wenn wir 'dirhold' auf 1 belassen (die Standardeinstellung), dann ist die "
+"Mindestzeit zwischen Schritt und Richtung die 16-us-Periode minus die 11-us-"
+"Latenzzeit = 5-us, was nicht genug ist. Wir brauchen weitere 15 us. Da die "
+"Periode 16 us beträgt, brauchen wir eine weitere Periode. Also ändern wir "
+"'dirhold' von 1 auf 2. Jetzt beträgt die Mindestzeit zwischen dem Ende des "
+"Schrittimpulses und dem Richtungswechsel-Pin 5+16=21 us, und wir müssen uns "
+"keine Sorgen mehr machen, dass der Antrieb wegen der Latenzzeit in die "
+"falsche Richtung schaltet."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:124
 msgid "For more information on stepgen see the <<sec:stepgen,stepgen section>>."
 msgstr ""
+"Weitere Informationen zu stepgen finden Sie im Abschnitt "
+"<<sec:stepgen,stepgen>>."
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:125
 #: src/config/stepper-diagnostics.adoc:98
 #, no-wrap
 msgid "Step Timing"
-msgstr ""
+msgstr "Schritt-Timing"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:130
@@ -21036,6 +21051,8 @@ msgid ""
 "iocontrol.0.emc-enable-in (Bit, In) Should be driven FALSE when an external "
 "estop condition exists."
 msgstr ""
+"'iocontrol.0.emc-enable-in' - (Bit, in) Sollte FALSE sein, wenn eine externe "
+"Not-Aus-Bedingung vorliegt."
 
 #. type: Plain text
 #: src/config/iov2.adoc:86
@@ -21046,6 +21063,11 @@ msgid ""
 "controller goes into E-stop, and when the \"Lube Off\" command gets sent to "
 "the controller."
 msgstr ""
+"iocontrol.0.lube (Bit, Out) TRUE wenn Schmiermittel angefordert wird. Dieser "
+"Pin wird mit TRUE angesteuert, wenn die Steuerung aus dem Not-Aus-Zustand "
+"kommt und der Befehl \"Lube On\" an die Steuerung gesendet wird. Er wird mit "
+"FALSE angesteuert, wenn der Regler in den Not-Aus-Zustand geht und wenn der "
+"Befehl \"Lube Off\" an den Regler gesendet wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:89
@@ -21053,11 +21075,15 @@ msgid ""
 "iocontrol.0.lube_level (Bit, In) Should be driven FALSE when lubrication "
 "tank is empty."
 msgstr ""
+"iocontrol.0.lube_level (Bit, In) Sollte auf FALSE gesetzt werden, wenn der "
+"Schmierstofftank leer ist."
 
 #. type: Plain text
 #: src/config/iov2.adoc:91
 msgid "iocontrol.0.tool-change (Bit, Out) TRUE when a tool change is requested"
 msgstr ""
+"iocontrol.0.tool-change (Bit, Out) TRUE wenn ein Werkzeugwechsel angefordert "
+"wird"
 
 #. type: Plain text
 #: src/config/iov2.adoc:94
@@ -21065,11 +21091,13 @@ msgid ""
 "iocontrol.0.tool-changed (Bit, In) Should be driven TRUE when a tool change "
 "is completed."
 msgstr ""
+"iocontrol.0.tool-changed (Bit, In) Sollte auf TRUE gesetzt werden, wenn ein "
+"Werkzeugwechsel abgeschlossen ist."
 
 #. type: Plain text
 #: src/config/iov2.adoc:96
 msgid "iocontrol.0.tool-number (s32, Out) Current tool number"
-msgstr ""
+msgstr "iocontrol.0.tool-number (s32, Out) Aktuelle Werkzeugnummer"
 
 #. type: Plain text
 #: src/config/iov2.adoc:99
@@ -21077,6 +21105,8 @@ msgid ""
 "iocontrol.0.tool-prep-number (s32, Out) The number of the next tool, from "
 "the RS274NGC T-word"
 msgstr ""
+"iocontrol.0.tool-prep-number (s32, Out) Die Nummer des nächsten Werkzeugs, "
+"aus dem RS274NGC T-Wort"
 
 #. type: Plain text
 #: src/config/iov2.adoc:102
@@ -21085,11 +21115,16 @@ msgid ""
 "in the tool storage mechanism) of the tool requested by the most recent "
 "T-word."
 msgstr ""
+"iocontrol.0.tool-prep-pocket (s32, Out) Dies ist die Platznummer ("
+"Speicherplatz im Werkzeugspeicher) des Werkzeugs, das durch das letzte T-"
+"Wort angefordert wurde."
 
 #. type: Plain text
 #: src/config/iov2.adoc:104
 msgid "iocontrol.0.tool-prepare (Bit, Out) TRUE when a Tn tool prepare is requested"
 msgstr ""
+"iocontrol.0.tool-prepare (Bit, Out) TRUE, wenn eine Tn-Werkzeugvorbereitung "
+"angefordert wird"
 
 #. type: Plain text
 #: src/config/iov2.adoc:107
@@ -21097,6 +21132,8 @@ msgid ""
 "iocontrol.0.tool-prepared (Bit, In) Should be driven TRUE when a tool "
 "prepare is completed."
 msgstr ""
+"iocontrol.0.tool-prepared (Bit, In) Sollte auf TRUE gesetzt werden, wenn "
+"eine Werkzeugvorbereitung abgeschlossen ist."
 
 #. type: Plain text
 #: src/config/iov2.adoc:110
@@ -21104,6 +21141,8 @@ msgid ""
 "iocontrol.0.user-enable-out (Bit, Out) FALSE when an internal estop "
 "condition exists"
 msgstr ""
+"iocontrol.0.user-enable-out (Bit, Out) FALSE, wenn eine interne Estop-"
+"Bedingung vorliegt"
 
 #. type: Plain text
 #: src/config/iov2.adoc:113
@@ -21111,16 +21150,20 @@ msgid ""
 "iocontrol.0.user-request-enable (Bit, Out) TRUE when the user has requested "
 "that estop be cleared"
 msgstr ""
+"iocontrol.0.user-request-enable (Bit, Out) TRUE, wenn der Benutzer die "
+"Aufhebung der Sperre beantragt hat"
 
 #. type: Plain text
 #: src/config/iov2.adoc:115
 msgid "Additional pins added by I/O Control V2"
-msgstr ""
+msgstr "Zusätzliche Pins hinzugefügt durch I/O Control V2"
 
 #. type: Plain text
 #: src/config/iov2.adoc:117
 msgid "emc-abort: (Bit, Out) signals emc-originated abort to toolchanger."
 msgstr ""
+"emc-abort: (Bit, Out) signalisiert emc-verursachten Abbruch an "
+"Werkzeugwechsler."
 
 #. type: Plain text
 #: src/config/iov2.adoc:121
@@ -21129,6 +21172,10 @@ msgid ""
 "signal, or jumpered to abort-tool-change if not used in toolchanger. NB: "
 "after signaling an emc-abort, iov2 will block until emc-abort-ack is raised."
 msgstr ""
+"emc-abort-ack: (Bit, In) Bestätigung vom Werkzeugwechsler für das vorherige "
+"Signal, oder gejumpert auf abort-tool-change, wenn nicht im Werkzeugwechsler "
+"verwendet. Hinweis: Nach der Signalisierung eines emc-abort blockiert iov2 "
+"bis emc-abort-ack ausgelöst wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:124
@@ -21136,6 +21183,9 @@ msgid ""
 "emc-reason: (S32, Out) convey cause for EMC-originated abort to "
 "toolchanger.  Usage: UI informational. Valid during emc-abort True."
 msgstr ""
+"emc-reason: (S32, Out) Übermittelt die Ursache für den EMC-verursachten "
+"Abbruch an den Werkzeugwechsler.  Verwendung: UI informational. Gültig "
+"während emc-abort TRUE."
 
 #. type: Plain text
 #: src/config/iov2.adoc:128
@@ -21144,11 +21194,16 @@ msgid ""
 "before any spindle-off, quill-up, or move-to-toolchange-position oeprations "
 "are executed."
 msgstr ""
+"start-change: (Bit, Out) wird zu Beginn einer M6-Operation ausgelöst, bevor "
+"eine Spindel-Aus-, Quill-Up- oder Move-to-toolchange-Position-Operation "
+"ausgeführt wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:130
 msgid "start-change-ack: (Bit, In) acknowledgment line for start-change."
 msgstr ""
+"start-change-ack: (Bit, In) Quittungsleitung (engl. acknowledgement line) "
+"für start-change."
 
 #. type: Plain text
 #: src/config/iov2.adoc:134
@@ -21157,6 +21212,9 @@ msgid ""
 "contionuously monitored. A fault toggles a flag in iocontrol which is "
 "reflected in the toolchanger-faulted pin."
 msgstr ""
+"Werkzeugwechsler-Störung: (Bit, In) Werkzeugwechsler meldet Störung. Diese "
+"Leitung wird laufend überwacht. Ein Fehler schaltet ein Flag in iocontrol "
+"um, das sich in dem fehlerhaften Pin des Werkzeugwechslers widerspiegelt."
 
 #. type: Plain text
 #: src/config/iov2.adoc:139
@@ -21166,6 +21224,11 @@ msgid ""
 "toolchanger-fault drops. Toolchanger is free to interpret the ack; reading "
 "the -ack lines assures fault has been received and acted upon."
 msgstr ""
+"toolchanger-fault-ack: (Bit, Out) Handshake-Leitung für obiges Signal. wird "
+"von iov2 gesetzt, nachdem die obige Fehlerleitung TRUE erkannt wurde und "
+"deassert, wenn toolchanger-fault fällt. Es steht dem Werkzeugwechsler frei, "
+"das Ack zu interpretieren; das Lesen der -ack-Leitungen stellt sicher, dass "
+"der Fehler empfangen wurde und darauf reagiert wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:144
@@ -21176,6 +21239,12 @@ msgid ""
 "values will cause an Axis operator operator message or error message, see "
 "below."
 msgstr ""
+"toolchanger-reason: (S32, In) Übermittlung des Grundcodes für den vom "
+"Toolchanger verursachten Fehler an iov2. Verwendung: Signal, ob das Programm "
+"fortgesetzt oder abgebrochen werden soll, plus UI-Informationen, falls "
+"negativ. Wird während des Werkzeugwechsler-Fehlers gelesen TRUE. Werte "
+"ungleich Null führen zu einer Meldung des Achsenbedieners oder einer "
+"Fehlermeldung, siehe unten."
 
 #. type: Plain text
 #: src/config/iov2.adoc:147
@@ -21183,6 +21252,9 @@ msgid ""
 "toolchanger-faulted: (Bit, Out) signals toolchanger-notify line has toggled "
 "and toolchanger-reason-code was in the fault range. Next M6 will abort."
 msgstr ""
+"toolchanger-faulted: (Bit, Out) signalisiert, dass die toolchanger-notify-"
+"Leitung umgeschaltet hat und der toolchanger-reason-code im Fehlerbereich "
+"lag. Der nächste M6 bricht ab."
 
 #. type: Plain text
 #: src/config/iov2.adoc:151
@@ -21191,6 +21263,9 @@ msgid ""
 "toolchanger-faulted if toolchanger-notify is line False. Usage: UI - e.g.  "
 "clear fault condition button."
 msgstr ""
+"toolchanger-clear-fault: (Bit, In) setzt TC-Fehlerzustand zurück. Setzt "
+"toolchanger-faulted zurück, wenn toolchanger-notify auf FALSE steht. "
+"Verwendung: UI - z.B. Schaltfläche Fehlerzustand löschen."
 
 #. type: Plain text
 #: src/config/iov2.adoc:160
@@ -21203,12 +21278,20 @@ msgid ""
 "representation of the tool table. This parameter returns to 0 after a "
 "successful tool change M6."
 msgstr ""
+"iocontrol.0.tool-prep-index (s32, RO) IO's interner Array-Index des "
+"vorbereiteten Werkzeugs, das durch das letzte T-Wort angefordert wurde. 0, "
+"wenn kein Werkzeug vorgerüstet ist. Bei Maschinen mit "
+"Zufallswerkzeugwechsler ist dies die Platznummer des Werkzeugs (d.h. "
+"dieselbe wie der Tool-Prep-Pocket-Pin), bei Maschinen ohne "
+"Zufallswerkzeugwechsler ist dies eine kleine Ganzzahl, die der Position des "
+"Werkzeugs in der internen Darstellung der Werkzeugtabelle entspricht. Dieser "
+"Parameter kehrt nach einem erfolgreichen Werkzeugwechsel M6 auf 0 zurück."
 
 #. type: Title ==
 #: src/config/iov2.adoc:161
 #, no-wrap
 msgid "Communications"
-msgstr ""
+msgstr "Kommunikation"
 
 #. type: Plain text
 #: src/config/iov2.adoc:167
@@ -21219,17 +21302,22 @@ msgid ""
 "this is done. If you do not need the abort handshake feature, jumper them as "
 "follows:"
 msgstr ""
+"Wenn LinuxCNC signalisiert einen Abbruch aus irgendeinem Grund, wird dies in "
+"der emc-abort und emc-reason Pins reflektiert. Es wird erwartet, dass der "
+"Werkzeugwechsler den emc-abort-Pin bestätigt, indem er den emc-abort-ack-Pin "
+"anhebt - iov2 wird blockieren, bis dies geschehen ist. Wenn Sie die Abort-"
+"Handshake-Funktion nicht benötigen, jumpen Sie sie wie folgt:"
 
 #. type: delimited block -
 #: src/config/iov2.adoc:170
 #, no-wrap
 msgid " net emc-abort-ack iocontrol.0.emc-abort iocontrol.0.emc-abort-ack \n"
-msgstr ""
+msgstr " net emc-abort-ack iocontrol.0.emc-abort iocontrol.0.emc-abort-ack\n"
 
 #. type: Plain text
 #: src/config/iov2.adoc:173
 msgid "The emc-reason pin is considered valid during emc-abort being true."
-msgstr ""
+msgstr "Der emc-reason-Pin wird als gültig angesehen, wenn emc-abort TRUE ist."
 
 #. type: Plain text
 #: src/config/iov2.adoc:176
@@ -21237,51 +21325,53 @@ msgid ""
 "The reason codes are as follows for LinuxCNC internally generated aborts "
 "(see emc.hh ca line 321):"
 msgstr ""
+"Die Auslöser-Codes sind wie folgt für LinuxCNC intern generiert Abbrüche ("
+"siehe emc.hh ca Zeile 321):"
 
 #. type: Plain text
 #: src/config/iov2.adoc:178
 msgid "EMC_ABORT_TASK_EXEC_ERROR = 1,"
-msgstr ""
+msgstr "EMC_ABORT_TASK_EXEC_ERROR = 1,"
 
 #. type: Plain text
 #: src/config/iov2.adoc:179
 msgid "EMC_ABORT_AUX_ESTOP = 2,"
-msgstr ""
+msgstr "EMC_ABORT_AUX_ESTOP = 2,"
 
 #. type: Plain text
 #: src/config/iov2.adoc:180
 msgid "EMC_ABORT_MOTION_OR_IO_RCS_ERROR = 3,"
-msgstr ""
+msgstr "EMC_ABORT_MOTION_OR_IO_RCS_ERROR = 3,"
 
 #. type: Plain text
 #: src/config/iov2.adoc:181
 msgid "EMC_ABORT_TASK_STATE_OFF = 4,"
-msgstr ""
+msgstr "EMC_ABORT_TASK_STATE_OFF = 4,"
 
 #. type: Plain text
 #: src/config/iov2.adoc:182
 msgid "EMC_ABORT_TASK_STATE_ESTOP_RESET = 5,"
-msgstr ""
+msgstr "EMC_ABORT_TASK_STATE_ESTOP_RESET = 5,"
 
 #. type: Plain text
 #: src/config/iov2.adoc:183
 msgid "EMC_ABORT_TASK_STATE_ESTOP = 6,"
-msgstr ""
+msgstr "EMC_ABORT_TASK_STATE_ESTOP = 6,"
 
 #. type: Plain text
 #: src/config/iov2.adoc:184
 msgid "EMC_ABORT_TASK_STATE_NOT_ON = 7,"
-msgstr ""
+msgstr "EMC_ABORT_TASK_STATE_NOT_ON = 7,"
 
 #. type: Plain text
 #: src/config/iov2.adoc:185
 msgid "EMC_ABORT_TASK_ABORT = 8,"
-msgstr ""
+msgstr "EMC_ABORT_TASK_ABORT = 8,"
 
 #. type: Plain text
 #: src/config/iov2.adoc:186
 msgid "EMC_ABORT_USER = 100"
-msgstr ""
+msgstr "EMC_ABORT_USER = 100"
 
 #. type: Plain text
 #: src/config/iov2.adoc:189
@@ -21289,6 +21379,9 @@ msgid ""
 "iov2 adds one more code, namely EMC_ABORT_BY_TOOLCHANGER_FAULT = 101 which "
 "is signaled when an M6 aborts due to the toolchanger-faulted pin being true."
 msgstr ""
+"iov2 fügt einen weiteren Code hinzu, nämlich EMC_ABORT_BY_TOOLCHANGER_FAULT "
+"= 101, der signalisiert wird, wenn ein M6 abbricht, weil der Pin "
+"\"toolchanger-faulted\" TRUE ist."
 
 #. type: Plain text
 #: src/config/iov2.adoc:192
@@ -21296,6 +21389,9 @@ msgid ""
 "To signal toolchanger faults to LinuxCNC, wire the toolchanger-fault pin, "
 "and optionally the toolchanger-reason and toolchanger-ack pins."
 msgstr ""
+"Um Werkzeugwechsler-Fehler an LinuxCNC zu signalisieren, verdrahten Sie den "
+"Toolchanger-Fault-Pin und optional die Toolchanger-Reason- und Toolchanger-"
+"Ack-Pins."
 
 #. type: Plain text
 #: src/config/iov2.adoc:196
@@ -21304,11 +21400,15 @@ msgid ""
 "the toolchanger-faulted pin. This condition can be cleared by asserting the "
 "toolchanger-clear-fault pin, provided the toolchanger-fault pin is false."
 msgstr ""
+"Der Toolchanger-Fault löst den Fehlerzustand aus, der sich im Toolchanger-"
+"Faulted-Pin widerspiegelt. Dieser Zustand kann durch Aktivierung des Pins "
+"\"toolchanger-clear-fault\" gelöscht werden, sofern der Pin \"toolchanger-"
+"fault\" FALSE ist."
 
 #. type: Plain text
 #: src/config/iov2.adoc:198
 msgid "The value of the toolchanger-reason pin is used as follows:"
-msgstr ""
+msgstr "Der Wert des toolchanger-reason Pins wird wie folgt verwendet:"
 
 #. type: Plain text
 #: src/config/iov2.adoc:202
@@ -21317,21 +21417,26 @@ msgid ""
 "program continues, however parameter #5060 is set to 1.0 to indicate the "
 "fault.  Parameter #5601 contains the value of the toolchanger-reason pin."
 msgstr ""
+"toolchanger-reason > 0 : Der Werkzeugwechsel wird nicht abgeschlossen und "
+"das Programm wird fortgesetzt, jedoch wird der Parameter #5060 auf 1,0 "
+"gesetzt, um den Fehler anzuzeigen.  Der Parameter #5601 enthält den Wert des "
+"Werkzeugwechslergrundes."
 
 #. type: Plain text
 #: src/config/iov2.adoc:203
 msgid "toolchanger-reason = 0 : the program is aborted"
-msgstr ""
+msgstr "toolchanger-reason = 0 : das Programm wird abgebrochen"
 
 #. type: Plain text
 #: src/config/iov2.adoc:204
 msgid "toolchanger-reason < 0 : the program is aborted and an operator error"
 msgstr ""
+"toolchanger-reason < 0 : das Programm wird abgebrochen und ein Bedienerfehler"
 
 #. type: Plain text
 #: src/config/iov2.adoc:205
 msgid "message is displayed by using the IO_ERROR template."
-msgstr ""
+msgstr "Meldung wird durch Verwendung der Vorlage IO_ERROR angezeigt."
 
 #. type: Plain text
 #: src/config/iov2.adoc:208
@@ -21340,18 +21445,21 @@ msgid ""
 "when toolchanger-fault is raised and the toolchanger-reason pin has been "
 "read by iov2."
 msgstr ""
+"Die Verwendung des Pins \"toolchanger-fault-ack\" ist optional. Er wird "
+"TRUE, wenn toolchanger-fault ausgelöst wird und der toolchanger-reason-Pin "
+"von iov2 gelesen wurde."
 
 #. type: Title =
 #: src/config/lathe-config.adoc:5
 #, no-wrap
 msgid "Lathe Configuration"
-msgstr ""
+msgstr "Konfiguration der Drehmaschine"
 
 #. type: Title ==
 #: src/config/lathe-config.adoc:7
 #, no-wrap
 msgid "Default Plane"
-msgstr ""
+msgstr "Standard-Ebene"
 
 #. type: Plain text
 #: src/config/lathe-config.adoc:13
@@ -21361,12 +21469,17 @@ msgid ""
 "plane (G18). To change the default plane place the following line in the "
 ".ini file in the RS274NGC section."
 msgstr ""
+"Wenn LinuxCNC's Interpreter wurde zuerst geschrieben, war es für Mühlen "
+"konzipiert.  Das ist, warum die Standard-Ebene ist XY (G17). Eine normale "
+"Drehmaschine verwendet nur die XZ-Ebene (G18). Um die Standardebene zu "
+"ändern, fügen Sie die folgende Zeile in die .ini-Datei im Abschnitt RS274NGC "
+"ein."
 
 #. type: delimited block -
 #: src/config/lathe-config.adoc:16
 #, no-wrap
 msgid "RS274NGC_STARTUP_CODE = G18\n"
-msgstr ""
+msgstr "RS274NGC_STARTUP_CODE = G18\n"
 
 #. type: Plain text
 #: src/config/lathe-config.adoc:20
@@ -21374,13 +21487,16 @@ msgid ""
 "The above can be overwritten in a g code program so always set important "
 "things in the preamble of the g code file."
 msgstr ""
+"Die obigen Angaben können in einem G-Code-Programm überschrieben werden, "
+"daher sollten Sie wichtige Dinge immer in der Präambel der G-Code-Datei "
+"festlegen."
 
 #. type: Title ===
 #: src/config/lathe-config.adoc:21 src/gui/gscreen.adoc:477
 #: src/gui/qtvcp.adoc:68
 #, no-wrap
 msgid "INI Settings"
-msgstr ""
+msgstr "INI-Einstellungen"
 
 #. type: Plain text
 #: src/config/lathe-config.adoc:31
@@ -205412,6 +205528,21 @@ msgid ""
 "// --E<gt>E<lt>/SCRIPTE<gt>\n"
 "E<lt>/BODYE<gt>\n"
 msgstr ""
+"// In the LinuxCNC package, gcode/g-code.html is (probably) not included.  "
+"In this\n"
+"// case, fix up the links to point at the online version instead of a local\n"
+"// version\n"
+"if(document.location.protocol == \"file:\") {\n"
+"    try {\n"
+"        var x = document.implementation.createDocument(\"\", \"\", null);\n"
+"        x.load(\"gcode/g-code.html\");\n"
+"        x.onerror = fixup_urls;\n"
+"    } catch(err) {\n"
+"        fixup_urls();\n"
+"    }\n"
+"}\n"
+"// --E<gt>E<lt>/SCRIPTE<gt>\n"
+"E<lt>/BODYE<gt>\n"
 
 #. type: Plain text
 #: src/index.tmpl:14
@@ -205434,6 +205565,22 @@ msgid ""
 "'sec15'],\n"
 "   ['man_1', 'man_9','man_3hal', 'man_3rtapi', 'man_3hm2', 'man_3']];\n"
 msgstr ""
+"E<lt>!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\"\n"
+"    \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\"E<gt>\n"
+"E<lt>html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\"E<gt>\n"
+"E<lt>headE<gt>\n"
+"E<lt>meta http-equiv=\"Content-Type\" content=\"text/html;charset=utf-8\" "
+"/E<gt>\n"
+"E<lt>meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" "
+"/E<gt>\n"
+"E<lt>titleE<gt>LinuxCNCE<lt>/titleE<gt>\n"
+"E<lt>link rel=\"stylesheet\" type=\"text/css\" href=\"index.css\" /E<gt>\n"
+"E<lt>script type=\"text/javascript\"E<gt>\n"
+"//E<lt>![CDATA[\n"
+"var sections = [['sec0', 'sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6',\n"
+"   'sec7', 'sec8', 'sec9', 'sec10','sec11','sec12','sec13', 'sec14', "
+"'sec15'],\n"
+"   ['man_1', 'man_9','man_3hal', 'man_3rtapi', 'man_3hm2', 'man_3']];\n"
 
 #. type: Plain text
 #: src/index.tmpl:22
@@ -205447,6 +205594,13 @@ msgid ""
 "  }\n"
 "}\n"
 msgstr ""
+"function storeOK() { // Check for HTML5 Local Storage\n"
+"  try {\n"
+"    return 'localStorage' in window && window['localStorage'] !== null;\n"
+"  } catch (e) {\n"
+"    return false;\n"
+"  }\n"
+"}\n"
 
 #. type: Plain text
 #: src/index.tmpl:39
@@ -205469,6 +205623,22 @@ msgid ""
 "  return false;\n"
 "}\n"
 msgstr ""
+"function toggle(sec){\n"
+"  var e = document.getElementById(sec);\n"
+"  var i = document.getElementById(sec + '_image');\n"
+"  if(!e)return true;\n"
+"  if(e.style.display==\"none\"){\n"
+"    e.style.display=\"block\"\n"
+"    i.src = 'minus.png';\n"
+"    if (storeOK()){localStorage.setItem(sec, \"block\");}\n"
+"  }\n"
+"  else {\n"
+"    e.style.display=\"none\"\n"
+"    i.src = 'plus.png';\n"
+"    if (storeOK()){localStorage.setItem(sec, \"none\");}\n"
+"  }\n"
+"  return false;\n"
+"}\n"
 
 #. type: Plain text
 #: src/index.tmpl:58
@@ -205494,6 +205664,24 @@ msgid ""
 "  }\n"
 "}\n"
 msgstr ""
+"function toggle_section(a){\n"
+"  if (a.id.substring(0,3) === \"doc\"){var s = 0;}\n"
+"  if (a.id.substring(0,3) === \"man\"){var s = 1;}\n"
+"  if (a.value.substring(0,6) === \"Expand\"){\n"
+"    for (var i in sections[s]){\n"
+"      document.getElementById(sections[s][i]).style.display = 'block';\n"
+"      document.getElementById(sections[s][i] + '_image').src = 'minus.png';\n"
+"      if (storeOK()){localStorage.setItem(sections[s][i], \"block\");}\n"
+"    }\n"
+"  }\n"
+"  else{\n"
+"    for (var i in sections[s]){\n"
+"      document.getElementById(sections[s][i]).style.display = 'none';\n"
+"      document.getElementById(sections[s][i] + '_image').src = 'plus.png';\n"
+"      if (storeOK()){localStorage.setItem(sections[s][i], \"none\");}\n"
+"    }\n"
+"  }\n"
+"}\n"
 
 #. type: Plain text
 #: src/index.tmpl:83
@@ -205527,6 +205715,33 @@ msgid ""
 "E<lt>/headE<gt>\n"
 "E<lt>body onload=\"return setup_page()\"E<gt>\n"
 msgstr ""
+"function setup_page(){\n"
+"  for (var s in sections){\n"
+"    for (var i in sections[s]){\n"
+"      if (localStorage.getItem(sections[s][i]) != null){\n"
+"        if (localStorage.getItem(sections[s][i]) === \"block\"){\n"
+"          document.getElementById(sections[s][i]).style.display = 'block';\n"
+"          document.getElementById(sections[s][i] + '_image').src = 'minus."
+"png';\n"
+"        }\n"
+"        else{\n"
+"          document.getElementById(sections[s][i]).style.display = 'none';\n"
+"          document.getElementById(sections[s][i] + '_image').src = 'plus."
+"png';\n"
+"        }\n"
+"      }\n"
+"      else{\n"
+"        document.getElementById(sections[s][i]).style.display = 'none';\n"
+"        document.getElementById(sections[s][i] + '_image').src = 'plus.png';"
+"\n"
+"      }\n"
+"    }\n"
+"  }\n"
+"}\n"
+"//]]E<gt>\n"
+"E<lt>/scriptE<gt>\n"
+"E<lt>/headE<gt>\n"
+"E<lt>body onload=\"return setup_page()\"E<gt>\n"
 
 #. type: Plain text
 #: src/index.tmpl:90

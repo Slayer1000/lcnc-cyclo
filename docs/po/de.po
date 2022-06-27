@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-24 20:20+0000\n"
-"Last-Translator: Hans U. <hansunzner@gmail.com>\n"
+"PO-Revision-Date: 2022-06-27 11:30+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -17924,11 +17924,16 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1160
+#, fuzzy
 msgid ""
 "'HOME_FINAL_VEL = 0.0' - Velocity in machine units per second from home "
 "latch position to home position.  If left at 0 or not included in the joint "
 "rapid velocity is used.  Must be a positive number."
 msgstr ""
+"'HOME_FINAL_VEL = 0.0' - Geschwindigkeit in Maschineneinheiten pro Sekunde "
+"von der Home-Latch-Position zur Home-Position.  Wird der Wert 0 belassen "
+"oder ist er nicht im Gelenk enthalten, wird die Eilgeschwindigkeit "
+"verwendet.  Muss eine positive Zahl sein."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1165
@@ -20619,13 +20624,13 @@ msgstr ""
 #: src/config/integrator-concepts.adoc:131
 #, no-wrap
 msgid "Servo Systems"
-msgstr ""
+msgstr "Servosysteme"
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:133
 #, no-wrap
 msgid "Basic Operation"
-msgstr ""
+msgstr "Grundbetrieb"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:144
@@ -20639,18 +20644,28 @@ msgid ""
 "loop'. What does 'closed loop' mean? Let's look at a simplified diagram of "
 "how a servomotor system is connected."
 msgstr ""
+"Servosysteme sind in der Lage, eine höhere Geschwindigkeit und Genauigkeit "
+"zu erreichen als entsprechende Schrittmachersysteme, sind aber teurer und "
+"komplexer.  Im Gegensatz zu Schrittmotorensystemen benötigen Servosysteme "
+"eine Art von Positionsrückmeldung und müssen eingestellt oder getunt werden, "
+"da sie nicht wie Schrittmotorensysteme direkt nach dem Auspacken "
+"funktionieren. Diese Unterschiede bestehen, weil Servos ein 'geschlossener "
+"Regelkreis' sind, im Gegensatz zu Schrittmotoren, die im Allgemeinen "
+"'offener Regelkreis' betrieben werden. Was bedeutet 'geschlossener "
+"Regelkreis'? Schauen wir uns ein vereinfachtes Diagramm an, wie ein "
+"Servomotorensystem angeschlossen ist."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/integrator-concepts.adoc:146
 #, no-wrap
 msgid "simplified diagram of how a servomotor system is connected"
-msgstr ""
+msgstr "Vereinfachtes Schema für den Anschluss eines Servomotorsystems"
 
 #. type: Target for macro image
 #: src/config/integrator-concepts.adoc:146
 #, no-wrap
 msgid "images/servo-feedback.png"
-msgstr ""
+msgstr "images/servo-feedback.png"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:154
@@ -20662,6 +20677,13 @@ msgid ""
 "motor.  This looks very much like a circle (a closed loop) where A controls "
 "B, B controls C, C controls D, and D controls A."
 msgstr ""
+"Dieses Diagramm zeigt, dass das Eingangssignal (und das Rückkopplungssignal) "
+"den Summierverstärker antreibt, der Summierverstärker den "
+"Leistungsverstärker antreibt, der Leistungsverstärker den Motor antreibt, "
+"der Motor die Last (und das Rückkopplungsgerät) antreibt und das "
+"Rückkopplungsgerät (und das Eingangssignal) den Motor antreibt.  Dies sieht "
+"aus wie ein Kreis (eine geschlossene Schleife), in dem A B, B C, C D und D A "
+"steuert."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:167
@@ -20678,6 +20700,19 @@ msgid ""
 "choosing one of several control methods.  The control method that LinuxCNC "
 "uses, one of the simplest and best, is called PID."
 msgstr ""
+"Wenn Sie bisher noch nicht mit Servosystemen gearbeitet haben, wird Ihnen "
+"das zweifellos zunächst sehr seltsam vorkommen, vor allem im Vergleich zu "
+"normalen elektronischen Schaltungen, bei denen die Eingänge nahtlos zu den "
+"Ausgängen führen und nicht zurück.Fußnote:[Falls es hilft, das "
+"nächstliegende Äquivalent in der digitalen Welt sind 'Zustandsmaschinen', "
+"'sequentielle Maschinen' und so weiter, wo das, was die Ausgänge 'jetzt' "
+"tun, davon abhängt, was die Eingänge (und die Ausgänge) 'vorher' getan "
+"haben. Wenn das nicht hilft, dann ist es eben so]. Wenn 'alles' steuert "
+"'alles andere', wie kann das jemals funktionieren, wer ist verantwortlich? "
+"Die Antwort ist, dass LinuxCNC 'kann dieses System steuern, aber es muss es "
+"durch die Wahl einer von mehreren Kontrollmethoden zu tun.  Die "
+"Steuerungsmethode, die LinuxCNC verwendet, eine der einfachsten und besten, "
+"wird PID genannt."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:176
@@ -20691,24 +20726,33 @@ msgid ""
 "point. In the case of LinuxCNC the process we want to control is actual axis "
 "position and the set point is the commanded axis position."
 msgstr ""
+"PID steht für Proportional, Integral und Derivativ. Der Proportionalwert "
+"bestimmt die Reaktion auf den aktuellen Fehler, der Integralwert bestimmt "
+"die Reaktion auf der Grundlage der Summe der letzten Fehler und der "
+"Derivativwert bestimmt die Reaktion auf der Grundlage der Rate, mit der sich "
+"der Fehler geändert hat. Sie sind drei gemeinsame mathematische Techniken, "
+"die auf die Aufgabe, einen Arbeitsprozess, um einen Sollwert zu folgen "
+"angewendet werden. Im Fall von LinuxCNC ist der Prozess, den wir steuern "
+"wollen, die tatsächliche Achsenposition und der Sollwert ist die befohlene "
+"Achsenposition."
 
 #. type: Block title
 #: src/config/integrator-concepts.adoc:177
 #, no-wrap
 msgid "PID Loop"
-msgstr ""
+msgstr "PID-Schleife"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/integrator-concepts.adoc:178
 #, no-wrap
 msgid "PID Loop, PID stands for Proportional, Integral, and Derivative"
-msgstr ""
+msgstr "PID-Schleife, PID steht für Proportional, Integral und Derivativ"
 
 #. type: Target for macro image
 #: src/config/integrator-concepts.adoc:178
 #, no-wrap
 msgid "images/pid-feedback.png"
-msgstr ""
+msgstr "images/pid-feedback.png"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:186
@@ -20752,7 +20796,7 @@ msgstr ""
 #: src/config/integrator-concepts.adoc:205
 #, no-wrap
 msgid "Integral term"
-msgstr ""
+msgstr "Integraler Begriff"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:213
@@ -20764,6 +20808,12 @@ msgid ""
 "accumulated error is then multiplied by the integral gain and added to the "
 "controller output."
 msgstr ""
+"Der Beitrag des Integral-Anteils (manchmal im Englischen auch Reset genannt, "
+"oder kurz I-Anteil) ist proportional zur Größe des Fehlers und zur Dauer des "
+"Fehlers. Die Summierung des momentanen Fehlers über die Zeit (Integration "
+"des Fehlers) ergibt die akkumulierte Abweichung, die zuvor hätte korrigiert "
+"werden müssen. Der kumulierte Fehler wird dann mit der Integralverstärkung "
+"multipliziert und zum Reglerausgang addiert."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:221
@@ -20775,12 +20825,19 @@ msgid ""
 "it can cause the present value to overshoot the set point value (cross over "
 "the set point and then create a deviation in the other direction)."
 msgstr ""
+"Der Integral-Anteil (wenn er zum Proportional-Anteil (kurz P-Anteil) "
+"hinzugefügt wird) beschleunigt die Bewegung des Prozesses in Richtung "
+"Sollwert und beseitigt den verbleibenden stationären Fehler, der bei einem "
+"reinen Proportionalregler auftritt. Da der Integral-Anteil jedoch auf "
+"akkumulierte Fehler aus der Vergangenheit reagiert, kann er dazu führen, "
+"dass der aktuelle Wert über den Sollwert hinausschießt (den Sollwert "
+"überschreitet und dann eine Abweichung in die andere Richtung erzeugt)."
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:222
 #, no-wrap
 msgid "Derivative term"
-msgstr ""
+msgstr "Differenzierender-Anteil (D-Anteil)"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:228
@@ -20789,6 +20846,9 @@ msgid ""
 "slope of the error over time (i.e. its first derivative with respect to "
 "time) and multiplying this rate of change by the derivative gain."
 msgstr ""
+"Die Änderungsrate des Prozessfehlers wird berechnet, indem die Steigung des "
+"Fehlers nach der Zeit (d. h. seine erste Ableitung nach der Zeit) bestimmt "
+"und diese Änderungsrate mit der Ableitungsverstärkung multipliziert wird."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:234
@@ -20799,12 +20859,17 @@ msgid ""
 "by the integral component and improve the combined controller-process "
 "stability."
 msgstr ""
+"Der Derivationsanteil verlangsamt die Änderungsrate des Reglerausgangs, und "
+"dieser Effekt ist in der Nähe des Reglersollwerts am deutlichsten.  Daher "
+"wird die Ableitungsregelung eingesetzt, um das Ausmaß des durch den "
+"Integralanteil verursachten Überschwingens zu verringern und die kombinierte "
+"Regler-Prozess-Stabilität zu verbessern."
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:235
 #, no-wrap
 msgid "Loop tuning"
-msgstr ""
+msgstr "Schleifenabstimmung"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:244
@@ -20817,12 +20882,20 @@ msgid ""
 "integral gain/reset, derivative gain/rate) to the optimum values for the "
 "desired control response."
 msgstr ""
+"Wenn die Parameter des PID-Reglers (die Verstärkungen des Proportional-, "
+"Integral- und Differentialanteils) falsch gewählt werden, kann der geregelte "
+"Prozesseingang instabil sein, d. h. sein Ausgang divergiert, mit oder ohne "
+"Schwingung, und wird nur durch Sättigung oder mechanischen Bruch begrenzt. "
+"Die Abstimmung eines Regelkreises ist die Anpassung seiner Regelparameter "
+"(Verstärkung/Proportionalbereich, Integralverstärkung/Rückstellung, "
+"Ableitungsverstärkung/Rate) an die optimalen Werte für das gewünschte "
+"Regelverhalten."
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:245
 #, no-wrap
 msgid "Manual tuning"
-msgstr ""
+msgstr "Manuelle Abstimmung"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:260
@@ -20840,6 +20913,20 @@ msgid ""
 "require a P setting significantly less than half that of the P setting "
 "causing oscillation."
 msgstr ""
+"Eine einfache Abstimmungsmethode besteht darin, zunächst die Werte I und D "
+"auf Null zu setzen.  Erhöhen Sie den P-Wert, bis das Ausgangssignal der "
+"Schleife oszilliert, dann sollte der P-Wert auf etwa die Hälfte dieses "
+"Wertes eingestellt werden, um eine Reaktion vom Typ "
+"'Viertelamplitudenabfall' zu erzielen. Erhöhen Sie dann I, bis der Offset in "
+"ausreichender Zeit für den Prozess korrigiert ist. Ein zu großer I-Wert "
+"führt jedoch zu Instabilität. Erhöhen Sie schließlich D, falls erforderlich, "
+"bis die Schleife nach einer Laststörung akzeptabel schnell ihren Sollwert "
+"erreicht.  Ein zu großes D führt jedoch zu übermäßigem Ansprechen und "
+"Überschwingen. Eine schnelle PID-Schleifenabstimmung schwingt in der Regel "
+"leicht über, um den Sollwert schneller zu erreichen; einige Systeme können "
+"jedoch kein Überschwingen akzeptieren, in diesem Fall ist ein 'überdämpftes' "
+"Regelsystem erforderlich, das eine P-Einstellung erfordert, die deutlich "
+"unter der Hälfte der P-Einstellung liegt, die eine Schwingung verursacht."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:268
@@ -20849,12 +20936,17 @@ msgid ""
 "with strict timing constraints. RTAI gives you the ability to have things "
 "like software step generation which require precise timing."
 msgstr ""
+"Die Echtzeit-Anwendungsschnittstelle (Real Time Application Interface, RTAI) "
+"wird verwendet, um die beste Echtzeitleistung (RT) zu erzielen. Mit dem "
+"gepatchten RTAI-Kernel können Sie Anwendungen mit strengen Zeitvorgaben "
+"schreiben. RTAI gibt Ihnen die Möglichkeit, Dinge wie die Software-"
+"Schritterzeugung durchzuführen, die ein präzises Timing erfordern."
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:269
 #, no-wrap
 msgid "ACPI"
-msgstr ""
+msgstr "ACPI"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:280
@@ -20868,12 +20960,21 @@ msgid ""
 "off your computer. The RTAI group has been improving this in recent "
 "releases, so your LinuxCNC system may shut off by itself after all."
 msgstr ""
+"Das Advanced Configuration and Power Interface (ACPI) hat viele verschiedene "
+"Funktionen, von denen die meisten die RT-Leistung beeinträchtigen (z. B.: "
+"Energieverwaltung, CPU-Abschaltung, CPU-Frequenzskalierung usw.).  Der "
+"LinuxCNC-Kernel (und wahrscheinlich alle RTAI-gepatchten Kernel) hat ACPI "
+"deaktiviert. ACPI kümmert sich auch um das Herunterfahren des Systems, "
+"nachdem ein Shutdown gestartet wurde, und deshalb müssen Sie möglicherweise "
+"den Netzschalter drücken, um Ihren Computer vollständig auszuschalten. Die "
+"RTAI-Gruppe hat dies in den letzten Versionen verbessert, so dass sich Ihr "
+"LinuxCNC-System vielleicht doch von selbst ausschaltet."
 
 #. type: Title =
 #: src/config/iov2.adoc:5
 #, no-wrap
 msgid "I/O Control V2"
-msgstr ""
+msgstr "I/O Control V2"
 
 #. type: Table
 #: src/config/iov2.adoc:7 src/drivers/mb2hal.adoc:60 src/drivers/mb2hal.adoc:90
@@ -20881,7 +20982,7 @@ msgstr ""
 #: src/gcode/g-code.adoc:61 src/gcode/m-code.adoc:16
 #, no-wrap
 msgid "Description"
-msgstr ""
+msgstr "Beschreibung"
 
 #. type: Plain text
 #: src/config/iov2.adoc:12
@@ -20890,6 +20991,9 @@ msgid ""
 "signals are turned on and off in userspace with G-code or in the case of "
 "e-stop in hal."
 msgstr ""
+"Die E/A-Steuerung übernimmt E/A-Aufgaben wie Kühlmittel, Werkzeugwechsel, "
+"Not-Aus und Schmiermittel. Die Signale werden im Userspace mit G-Code ein- "
+"und ausgeschaltet oder im Falle von E-Stop in HAL."
 
 #. type: Plain text
 #: src/config/iov2.adoc:15
@@ -20897,6 +21001,8 @@ msgid ""
 "I/O Control V2 adds more toolchanger support for communication with the "
 "toolchanger."
 msgstr ""
+"I/O Control V2 bietet mehr Unterstützung für die Kommunikation mit dem "
+"Werkzeugwechsler."
 
 #. type: Plain text
 #: src/config/iov2.adoc:22
@@ -20908,6 +21014,13 @@ msgid ""
 "able to signal a fault to iocontrol, and iocontrol act appropriately when "
 "the M6 change operation is executed."
 msgstr ""
+"Von LinuxCNC verursachter Abbruch und Werkzeugwechslerfehler: iocontrol "
+"bricht eine laufende Wechseloperation zuverlässig ab (Werkzeugwechsel "
+"bestätigt). Ein Werkzeugwechsler kann jederzeit einen Fehler melden, der zum "
+"Abbruch des nächsten M6 führt. Wenn beispielsweise ein Werkzeugwechsler "
+"während eines Vorbereitungsvorgangs eine leere Tasche vorfindet, sollte er "
+"iocontrol einen Fehler melden können, und iocontrol sollte entsprechend "
+"reagieren, wenn der M6-Wechselvorgang ausgeführt wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:26
@@ -20916,6 +21029,10 @@ msgid ""
 "fault, and why iocontrol aborted. This is for UI purposes. It would be a "
 "candidate for a #5xxx parameter, and selective display in the UI."
 msgstr ""
+"Abbruch-/Fehlerursache kommunizieren: Lassen Sie iocontrol wissen, warum der "
+"Werkzeugwechsler einen Fehler verursacht hat und warum iocontrol abgebrochen "
+"hat. Dies ist für UI-Zwecke. Es wäre ein Kandidat für einen #5xxx Parameter "
+"und eine selektive Anzeige in der Benutzeroberfläche."
 
 #. type: Plain text
 #: src/config/iov2.adoc:30
@@ -20924,6 +21041,10 @@ msgid ""
 "iocontrol and toolchanger must be unambiguous with respect to which "
 "operation is signalled, and if a change operation is aborted or complete."
 msgstr ""
+"Keine Race Conditions zwischen iocontrol und Werkzeugwechsler: Das Protokoll "
+"zwischen iocontrol und Werkzeugwechsler muss eindeutig sein, welche "
+"Operation signalisiert wird und ob eine Änderungsoperation abgebrochen oder "
+"abgeschlossen wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:34
@@ -20932,15 +21053,26 @@ msgid ""
 "state at any point in time with respect to aborted versus completed, and "
 "tool number and pocket"
 msgstr ""
+"Konsistente Ansicht des Status: Beide Parteien müssen zu jedem Zeitpunkt "
+"eine einheitliche Sicht auf den Stand der Dinge in Bezug auf abgebrochene "
+"und abgeschlossene Vorgänge sowie auf die Anzahl der Werkzeuge und deren "
+"Platz haben."
 
 #. type: Plain text
 #: src/config/iov2.adoc:39
+#, fuzzy
 msgid ""
 "Handshaked signaling an abort/fault: an abort signaled by LinuxCNC to the "
 "toolchanger, and a fault indicated from the toolchanger is handshaked to "
 "assure reliable signaling, and optionally force lock-step behaviour.  "
 "Handshaking is optional and can be jumpered in HAL if not needed."
 msgstr ""
+"Handshaked Signalisierung eines Abbruchs/Fehlers: Nach der Signalisierung "
+"eines Abbruchs von LinuxCNC an den Werkzeugwechsler, oder bei einem Fehler "
+"den der Werkzeugwechsler angezeigt,  wird ein Handshake erwartet, um "
+"zuverlässige Signalisierung zu gewährleisten, und optional lock-step "
+"Verhalten zu erzwingen.  Handshaking ist optional und kann in HAL überbrückt "
+"werden, wenn es nicht benötigt wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:42
@@ -20949,6 +21081,9 @@ msgid ""
 "and sticking to old handling will \"continue to work\" (subject to race "
 "condition)"
 msgstr ""
+"Rückwärtskompatibilität: Ein Werkzeugwechsler, der die iocontrol emc-abort-"
+"Zeile ignoriert und an der alten Handhabung festhält, wird \"weiterhin "
+"funktionieren\" (vorbehaltlich einer Race Condition)"
 
 #. type: Plain text
 #: src/config/iov2.adoc:45
@@ -20957,16 +21092,19 @@ msgid ""
 "using the realtime I/O provided by link:../man/man9/motion.9.html[motion] "
 "instead."
 msgstr ""
+"Wenn Sie strenge Zeitvorgaben haben oder einfach mehr E/A benötigen, sollten "
+"Sie stattdessen die Echtzeit-E/A verwenden, die von link:../man/man9/motion.9"
+".html[motion] bereitgestellt wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:49
 msgid "INI file options:"
-msgstr ""
+msgstr "INI-Datei Optionen:"
 
 #. type: Plain text
 #: src/config/iov2.adoc:51
 msgid "[EMCIO] Section"
-msgstr ""
+msgstr "[EMCIO] Abschnitt"
 
 #. type: Plain text
 #: src/config/iov2.adoc:54
@@ -20974,6 +21112,8 @@ msgid ""
 "PROTOCOL_VERSION = 2 Defaults to 2. Setting to 1 will emulate old iocontrol "
 "behaviour."
 msgstr ""
+"PROTOCOL_VERSION = 2 Standardwert ist 2. Die Einstellung 1 emuliert das alte "
+"iocontrol-Verhalten."
 
 #. type: Plain text
 #: src/config/iov2.adoc:60
@@ -20985,11 +21125,18 @@ msgid ""
 "low and   start-change-ack is ignored. The reason for this is better\n"
 "backwards compatibility. \n"
 msgstr ""
+"EMCIO = iov2 -support-start-change\n"
+"Sie müssen das Start-Change-Protokoll explizit aktivieren, indem Sie die\n"
+"Option -support-start-change aktivieren; andernfalls bleibt der Start-Change-"
+"Pin\n"
+"niedrig und start-change-ack wird ignoriert. Der Grund dafür ist eine "
+"bessere\n"
+"Rückwärtskompatibilität.\n"
 
 #. type: Plain text
 #: src/config/iov2.adoc:62
 msgid "[TASK] Section"
-msgstr ""
+msgstr "[TASK] Abschnitt"
 
 #. type: Plain text
 #: src/config/iov2.adoc:66
@@ -20998,11 +21145,15 @@ msgid ""
 "toolchanger fault codes) . No quoting needed. Example: IO_ERROR = "
 "Toolchanger fault %d . Default: toolchanger error %d."
 msgstr ""
+"IO_ERROR : printf-ähnliche Vorlage für die Anzeige von Bedienerfehlern ("
+"negative Werkzeugwechsler-Fehlercodes). Keine Anführungszeichen "
+"erforderlich. Beispiel: IO_ERROR = Wechslerfehler %d . Voreinstellung: "
+"Wechslerfehler %d."
 
 #. type: Plain text
 #: src/config/iov2.adoc:68
 msgid "[EMC] Section"
-msgstr ""
+msgstr "[EMV] Abschnitt"
 
 #. type: Plain text
 #: src/config/iov2.adoc:72
@@ -21011,6 +21162,10 @@ msgid ""
 "(0x00000200) to turn on RCS debugging messages all over LinuxCNC or use the "
 "new iocontrol debugging bit (0x00001000) only for iov2 messages."
 msgstr ""
+"DEBUG : Um eine (ziemlich detaillierte) Verfolgung zu erhalten, setzen Sie "
+"entweder das RCS-Debugging-Flag (0x00000200), um RCS-Debugging-Meldungen in "
+"ganz LinuxCNC einzuschalten, oder verwenden Sie das neue iocontrol-Debugging-"
+"Bit (0x00001000) nur für iov2-Meldungen."
 
 #. type: Title ==
 #: src/config/iov2.adoc:73 src/drivers/ax5214h.adoc:33 src/drivers/gm.adoc:91
@@ -21033,17 +21188,21 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1334 src/hal/parallel-port.adoc:210
 #, no-wrap
 msgid "Pins"
-msgstr ""
+msgstr "Pins"
 
 #. type: Plain text
 #: src/config/iov2.adoc:76
 msgid "iocontrol.0.coolant-flood (Bit, Out) TRUE when flood coolant is requested"
 msgstr ""
+"iocontrol.0.coolant-flood (Bit, Out) TRUE wenn Kühlmittelflut angefordert "
+"wird"
 
 #. type: Plain text
 #: src/config/iov2.adoc:78
 msgid "iocontrol.0.coolant-mist (Bit, Out) TRUE when mist coolant is requested"
 msgstr ""
+"iocontrol.0.coolant-mist (Bit, Out) TRUE wenn Kühlmittelnebel angefordert "
+"wird"
 
 #. type: Plain text
 #: src/config/iov2.adoc:81
@@ -21510,6 +21669,16 @@ msgid ""
 "does offer additional settings, check the <<cha:gmoccapy,gmoccapy>> Section "
 "for details."
 msgstr ""
+"Die folgenden INI-Einstellungen werden für den Drehmaschinenmodus in Axis "
+"zusätzlich zu den normalen Einstellungen in der INI-Datei benötigt oder "
+"ersetzen diese. Diese historischen Einstellungen verwenden die "
+"Identitätskinematik (trivkins) und 'drei' Gelenke (0,1,2) entsprechend den "
+"Koordinaten x, y, z.  Das Gelenk 1 für die unbenutzte y-Achse ist "
+"erforderlich, wird aber in diesen historischen Konfigurationen nicht "
+"verwendet.  Simulierte Drehmaschinen-Konfigurationen können diese "
+"historischen Einstellungen verwenden.  Gmoccapy verwendet ebenfalls die "
+"erwähnten Einstellungen, bietet aber zusätzliche Einstellungen, siehe den "
+"Abschnitt <cha:gmoccapy,gmoccapy>> für Details."
 
 #. type: delimited block -
 #: src/config/lathe-config.adoc:37 src/config/lathe-config.adoc:65
@@ -21520,6 +21689,10 @@ msgid ""
 "LATHE = 1\n"
 "...\n"
 msgstr ""
+"[DISPLAY]\n"
+"DISPLAY = axis\n"
+"LATHE = 1\n"
+"...\n"
 
 #. type: delimited block -
 #: src/config/lathe-config.adoc:41
@@ -21529,6 +21702,9 @@ msgid ""
 "KINEMATICS = trivkins\n"
 "JOINTS = 3\n"
 msgstr ""
+"[KINS]\n"
+"KINEMATICS = trivkins\n"
+"JOINTS = 3\n"
 
 #. type: delimited block -
 #: src/config/lathe-config.adoc:45 src/config/lathe-config.adoc:73
@@ -21538,6 +21714,9 @@ msgid ""
 "COORDINATES = X Z\n"
 "...\n"
 msgstr ""
+"[TRAJ]\n"
+"COORDINATES = X Z\n"
+"...\n"
 
 #. type: delimited block -
 #: src/config/lathe-config.adoc:54
@@ -21552,6 +21731,14 @@ msgid ""
 "[AXIS_Z]\n"
 "...\n"
 msgstr ""
+"[JOINT_0]\n"
+"...\n"
+"[JOINT_2]\n"
+"...\n"
+"[AXIS_X]\n"
+"...\n"
+"[AXIS_Z]\n"
+"...\n"
 
 #. type: Plain text
 #: src/config/lathe-config.adoc:59
@@ -21560,6 +21747,9 @@ msgid ""
 "just the two required joints by specifying trivkins with the 'coordinates=' "
 "parameter:"
 msgstr ""
+"Mit der Einbindung von joints_axes kann eine einfachere Konfiguration mit "
+"nur den beiden benötigten Gelenken vorgenommen werden, indem trivkins mit "
+"dem Parameter 'coordinates=' angegeben wird:"
 
 #. type: delimited block -
 #: src/config/lathe-config.adoc:69
@@ -21570,6 +21760,9 @@ msgid ""
 "KINEMATICS = trivkins coordinates=xz\n"
 "JOINTS = 2\n"
 msgstr ""
+"[KINS]\n"
+"KINEMATICS = trivkins coordinates=xz\n"
+"JOINTS = 2\n"
 
 #. type: delimited block -
 #: src/config/lathe-config.adoc:82
@@ -21584,12 +21777,20 @@ msgid ""
 "[AXIS_Z]\n"
 "...\n"
 msgstr ""
+"[JOINT_0]\n"
+"...\n"
+"[JOINT_1]\n"
+"...\n"
+"[AXIS_X]\n"
+"...\n"
+"[AXIS_Z]\n"
+"...\n"
 
 #. type: Title =
 #: src/config/moveoff.adoc:5
 #, no-wrap
 msgid "Moveoff Component(((Moveoff)))"
-msgstr ""
+msgstr "Moveoff-Komponente(((Moveoff)))"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:10
@@ -21598,6 +21799,9 @@ msgid ""
 "See the manpage ('$ man moveoff')  for the IMPORTANT limitations and "
 "warnings."
 msgstr ""
+"Die Hal-Komponente moveoff ist eine reine Hal-Methode zur Implementierung "
+"von Offsets.  Siehe die Manpage ('$ man moveoff') für die WICHTIGEN "
+"Einschränkungen und Warnungen."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:15 man/man9/moveoff.9:23
@@ -21620,6 +21824,15 @@ msgid ""
 "pin remains TRUE until the offsets are removed or the apply-offsets pin is "
 "set."
 msgstr ""
+"Die Werte der Achsen-Offset-Pins (offset-in-M) werden kontinuierlich (unter "
+"Beachtung der Grenzwerte für Wert, Geschwindigkeit und Beschleunigung) an "
+"die Ausgangs-Pins (offset-current-M, pos-plusoffset-M, fb-minusoffset-M) "
+"angelegt, wenn beide Freigabe-Eingangs-Pins (apply-offsets und move-enable) "
+"TRUE sind.  Die beiden Freigabeeingänge sind intern verknüpft. Ein 'Warn-"
+"Pin' wird gesetzt und eine Meldung ausgegeben, wenn der apply-offsets-Pin "
+"während der Anwendung von Offsets deassertiert wird.  Der Warn-Pin bleibt "
+"TRUE, bis die Offsets entfernt werden oder der apply-offsets-Pin gesetzt "
+"wird."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:27 man/man9/moveoff.9:35
@@ -21628,6 +21841,10 @@ msgid ""
 "apply-offsets pin is connected to halui.program.is-paused (for offsets only "
 "while paused) or set to TRUE (for continuously applied offsets)."
 msgstr ""
+"Normalerweise ist der move-enable Pin mit externen Steuerelementen verbunden "
+"und der apply-offsets Pin ist mit halui.program.is-paused verbunden (für "
+"Offsets nur während der Pause) oder auf TRUE gesetzt (für kontinuierlich "
+"angewandte Offsets)."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:31
@@ -21636,6 +21853,10 @@ msgid ""
 "when either of the enabling inputs is deactivated.  The zero value tolerance "
 "is specified by the epsilon input pin value."
 msgstr ""
+"Angewandte Offsets werden 'automatisch' auf Null zurückgesetzt (unter "
+"Beachtung der Grenzwerte), wenn einer der Freigabeeingänge deaktiviert "
+"wird.  Die Nullwerttoleranz wird durch den Wert des Epsilon-Eingangspins "
+"festgelegt."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:39 man/man9/moveoff.9:47
@@ -21648,6 +21869,15 @@ msgid ""
 "regardless of the state of the backtrack-enable pin.  An enabling pin must "
 "be deasserted to allow a return to the original (non-offset position)."
 msgstr ""
+"Wegpunkte werden aufgezeichnet, wenn die Komponente \"moveoff\" aktiviert "
+"ist.  Wegpunkte werden mit den Pins waypoint-sample-secs und waypoint-"
+"threshold verwaltet.  Wenn der Pin für die Rückverfolgungsaktivierung TRUE "
+"ist, folgt der automatische Rückweg den aufgezeichneten Wegpunkten.  Wenn "
+"der für die Wegpunkte verfügbare Speicher erschöpft ist, werden die Offsets "
+"eingefroren und der waypoint-limit-Pin wird aktiviert.  Diese Einschränkung "
+"gilt unabhängig vom Zustand des Backtrack-Enable-Pins.  Ein Freigabe-Pin "
+"muss deaktiviert werden, um eine Rückkehr zur ursprünglichen (nicht "
+"versetzten) Position zu ermöglichen."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:44
@@ -21657,6 +21887,11 @@ msgid ""
 "velocity and acceleration limit pins can be managed dynamically to control "
 "offsets at all times."
 msgstr ""
+"Backtracking durch Wegpunkte führt zu 'langsameren' Bewegungsraten, da die "
+"Bewegungen Punkt-zu-Punkt unter Berücksichtigung der Geschwindigkeits- und "
+"Beschleunigungseinstellungen erfolgen.  Die Geschwindigkeits- und "
+"Beschleunigungsgrenzwerte können dynamisch verwaltet werden, um Versätze "
+"jederzeit zu kontrollieren."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:49
@@ -21666,6 +21901,11 @@ msgid ""
 "in this condition, each axis should be manually returned to zero before "
 "deasserting an enabling pin."
 msgstr ""
+"Wenn backtrack-enable FALSE ist, wird die automatische Rücklaufbewegung "
+"*NICHT* koordiniert, jede Achse kehrt mit ihrer eigenen Geschwindigkeit auf "
+"Null zurück.  Wenn in diesem Zustand ein kontrollierter Weg gewünscht wird, "
+"sollte jede Achse manuell auf Null zurückgeführt werden, bevor ein Freigabe-"
+"Pin deaktiviert wird."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:52 man/man9/moveoff.9:60
@@ -24745,51 +24985,56 @@ msgstr ""
 #: src/config/python-interface.adoc:180
 #, no-wrap
 msgid "*feedrate*"
-msgstr ""
+msgstr "*Vorschubrate*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:182
 msgid "'(returns float)' - current feedrate override, 1.0 = 100%."
 msgstr ""
+"'(returns float)' - aktuelle Überschreibung der Vorschubrate, 1,0 = 100 %."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:183
 #, no-wrap
 msgid "*file*"
-msgstr ""
+msgstr "*Datei*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:185
 msgid "'(returns string)' - currently loaded G-code filename with path."
-msgstr ""
+msgstr "'(returns string)' - aktuell geladener G-Code-Dateiname mit Pfad."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:186
 #, no-wrap
 msgid "*flood*"
-msgstr ""
+msgstr "*Flut*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:188
 msgid "'(returns integer)' - Flood status, either FLOOD_OFF or FLOOD_ON."
 msgstr ""
+"'(gibt ganze Zahl zurück)' - Flutungsstatus, entweder FLOOD_OFF oder "
+"FLOOD_ON."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:189
 #, no-wrap
 msgid "*g5x_index*"
-msgstr ""
+msgstr "*g5x_index*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:191
 msgid "'(returns integer)' - currently active coordinate system, G54=1, G55=2 etc."
 msgstr ""
+"'(gibt eine ganze Zahl zurück)' - derzeit aktives Koordinatensystem, G54=1, "
+"G55=2 usw."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:192
 #, no-wrap
 msgid "*g5x_offset*"
-msgstr ""
+msgstr "*g5x_offset*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:194
@@ -24797,23 +25042,24 @@ msgid ""
 "'(returns tuple of floats)' - offset of the currently active coordinate "
 "system."
 msgstr ""
+"'(gibt ein Tupel von Floats zurück)' - Offset des aktiven Koordinatensystems."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:195
 #, no-wrap
 msgid "*g92_offset*"
-msgstr ""
+msgstr "*g92_offset*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:197
 msgid "'(returns tuple of floats)' - pose of the current g92 offset."
-msgstr ""
+msgstr "'(returns tuple of floats)' - Pose des aktuellen g92-Offsets."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:198
 #, no-wrap
 msgid "*gcodes*"
-msgstr ""
+msgstr "*gcodes*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:208
@@ -24828,13 +25074,22 @@ msgid ""
 "G_90, G_90_1, G_91, G_91_1, G_92, G_92_1, G_92_2, G_92_3, G_93, G_94, G_95, "
 "G_96, G_97, G_98, G_99"
 msgstr ""
+"'(gibt Tupel von ganzen Zahlen zurück)' - Aktive G-Codes für jede modale "
+"Gruppe.  G-Code-Konstanten G_0, G_1, G_2, G_3, G_4, G_5, G_5_1, G_5_2, "
+"G_5_3, G_7, G_8, G_100, G_17, G_17_1, G_18, G_18_1, G_19, G_19_1, G_20, "
+"G_21, G_28, G_28_1, G_30, G_30_1, G_33, G_33_1, G_38_2, G_38_3, G_38_4, "
+"G_38_5, G_40, G_41, G_41_1, G_42, G_42_1, G_43, G_43_1, G_43_2, G_49, G_50, "
+"G_51, G_53, G_54, G_55, G_56, G_57, G_58, G_59, G_59_1, G_59_2, G_59_3, "
+"G_61, G_61_1, G_64, G_73, G_76, G_80, G_81, G_82, G_83, G_84, G_85, G_86, "
+"G_87, G_88, G_89, G_90, G_90_1, G_91, G_91_1, G_92, G_92_1, G_92_2, G_92_3, "
+"G_93, G_94, G_95, G_96, G_97, G_98, G_99"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:209 src/config/python-interface.adoc:451
 #: src/config/python-interface.adoc:521
 #, no-wrap
 msgid "*homed*"
-msgstr ""
+msgstr "*homed*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:211
@@ -24842,56 +25097,59 @@ msgid ""
 "'(returns tuple of integers)' - currently homed joints, 0 = not homed, 1 = "
 "homed."
 msgstr ""
+"'(gibt ein Tupel von ganzen Zahlen zurück)' - aktuell referenzierte Gelenke, "
+"0 = nicht referenziert, 1 = referenziert."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:212
 #, no-wrap
 msgid "*id*"
-msgstr ""
+msgstr "*id*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:214
 msgid "'(returns integer)' - currently executing motion id."
-msgstr ""
+msgstr "'(gibt ganze Zahl zurück)' - aktuell ausgeführte Bewegungskennung."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:215
 #, no-wrap
 msgid "*ini_filename*"
-msgstr ""
+msgstr "*ini_filename*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:217
 msgid "'(returns string)' - path to the INI file passed to linuxcnc."
 msgstr ""
+"'(returns string)' - Pfad zur INI-Datei, die an linuxcnc übergeben wird."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:218 src/config/python-interface.adoc:457
 #, no-wrap
 msgid "*inpos*"
-msgstr ""
+msgstr "*inpos*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:220
 msgid "'(returns boolean)' - machine-in-position flag."
-msgstr ""
+msgstr "'(gibt einen booleschen Wert zurück)' - Maschine-in-Position-Flag."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:221
 #, no-wrap
 msgid "*input_timeout*"
-msgstr ""
+msgstr "*input_timeout*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:223
 msgid "'(returns boolean)' - flag for M66 timer in progress."
-msgstr ""
+msgstr "'(returns boolean)' - Flag für M66-Timer läuft."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:224
 #, no-wrap
 msgid "*interp_state*"
-msgstr ""
+msgstr "*interp_state*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:227
@@ -24899,12 +25157,14 @@ msgid ""
 "'(returns integer)' - current state of RS274NGC interpreter. One of "
 "INTERP_IDLE, INTERP_READING, INTERP_PAUSED, INTERP_WAITING."
 msgstr ""
+"'(gibt ganze Zahl zurück)' - aktueller Zustand des RS274NGC-Interpreters. "
+"Einer von INTERP_IDLE, INTERP_READING, INTERP_PAUSED, INTERP_WAITING."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:228
 #, no-wrap
 msgid "*interpreter_errcode*"
-msgstr ""
+msgstr "*interpreter_errcode*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:233
@@ -24913,12 +25173,15 @@ msgid ""
 "INTERP_OK, INTERP_EXIT, INTERP_EXECUTE_FINISH, INTERP_ENDFILE, "
 "INTERP_FILE_NOT_OPEN, INTERP_ERROR.  see src/emc/nml_intf/interp_return.hh"
 msgstr ""
+"'(gibt ganze Zahl zurück)' - aktueller RS274NGC-Interpreter-Rückgabecode. "
+"Einer von INTERP_OK, INTERP_EXIT, INTERP_EXECUTE_FINISH, INTERP_ENDFILE, "
+"INTERP_FILE_NOT_OPEN, INTERP_ERROR. siehe src/emc/nml_intf/interp_return.hh"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:234
 #, no-wrap
 msgid "*joint*"
-msgstr ""
+msgstr "*joint*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:237
@@ -24926,76 +25189,79 @@ msgid ""
 "'(returns tuple of dicts)' - reflecting current joint values. See "
 "<<sec:the-joint-dictionary,The joint dictionary>>."
 msgstr ""
+"'(gibt ein Tupel von dicts zurück)' - spiegelt die aktuellen Gelenkwerte "
+"wider. Siehe <<sec:the-joint-dictionary,Das gemeinsame Wörterbuch>>."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:238
 #, no-wrap
 msgid "*joint_actual_position*"
-msgstr ""
+msgstr "*joint_actual_position*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:240
 msgid "'(returns tuple of floats)' - actual joint positions."
-msgstr ""
+msgstr "'(gibt ein Tupel von Floats zurück)' - tatsächliche Gelenkpositionen."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:241
 #, no-wrap
 msgid "*joint_position*"
-msgstr ""
+msgstr "*joint_position*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:243
 msgid "'(returns tuple of floats)' - Desired joint positions."
-msgstr ""
+msgstr "'(gibt Tupel von Floats zurück)' - Gewünschte gemeinsame Positionen."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:244
 #, no-wrap
 msgid "*joints*"
-msgstr ""
+msgstr "*joints*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:246
 msgid "'(returns integer)' - number of joints. Reflects [KINS]JOINTS ini value."
 msgstr ""
+"'(returns integer)' - Anzahl der Joints. Reflektiert [KINS]JOINTS ini-Wert."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:247
 #, no-wrap
 msgid "*kinematics_type*"
-msgstr ""
+msgstr "*kinematics_type*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:249
 msgid "'(returns integer)' - The type of kinematics. One of:"
-msgstr ""
+msgstr "'(returns integer)' - Der Typ der Kinematik. Einer von:"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:250
 msgid "KINEMATICS_IDENTITY"
-msgstr ""
+msgstr "KINEMATICS_IDENTITY"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:251
 msgid "KINEMATICS_FORWARD_ONLY"
-msgstr ""
+msgstr "KINEMATIKEN_FORWARD_ONLY"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:252
 msgid "KINEMATICS_INVERSE_ONLY"
-msgstr ""
+msgstr "KINEMATICS_INVERSE_ONLY"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:253
 msgid "KINEMATICS_BOTH"
-msgstr ""
+msgstr "KINEMATICS_BOTH"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:254
 #, no-wrap
 msgid "*limit*"
-msgstr ""
+msgstr "*limit*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:257
@@ -25003,12 +25269,14 @@ msgid ""
 "'(returns tuple of integers)' - axis limit masks. minHardLimit=1, "
 "maxHardLimit=2, minSoftLimit=4, maxSoftLimit=8."
 msgstr ""
+"'(gibt Tupel von ganzen Zahlen zurück)' - Achsengrenzwertmasken. "
+"minHardLimit=1, maxHardLimit=2, minSoftLimit=4, maxSoftLimit=8."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:258
 #, no-wrap
 msgid "*linear_units*"
-msgstr ""
+msgstr "*linear_units*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:260
@@ -25016,45 +25284,50 @@ msgid ""
 "'(returns float)' - machine linear units per mm, reflects [TRAJ]LINEAR_UNITS "
 "ini value."
 msgstr ""
+"'(returns float)' - Maschine lineare Einheiten pro mm, spiegelt [TRAJ]"
+"LINEAR_UNITS INI-Wert wider."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:261
 #, no-wrap
 msgid "*lube*"
-msgstr ""
+msgstr "*lube*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:263
 msgid "'(returns integer)' - 'lube on' flag."
-msgstr ""
+msgstr "'(gibt ganze Zahl zurück)' - Flag 'Schmiermittel ein'."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:264
 #, no-wrap
 msgid "*lube_level*"
-msgstr ""
+msgstr "*lube_level*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:266
 msgid "'(returns integer)' - reflects 'iocontrol.0.lube_level'."
 msgstr ""
+"'(gibt ganze Zahlen zurück)' - spiegelt \"iocontrol.0.lube_level\" wider."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:267
 #, no-wrap
 msgid "*max_acceleration*"
-msgstr ""
+msgstr "*max_acceleration*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:269
 msgid "'(returns float)' - maximum acceleration. Reflects [TRAJ]MAX_ACCELERATION."
 msgstr ""
+"'(returns float)' - maximale Beschleunigung. Reflektiert "
+"[TRAJ]MAX_ACCELERATION."
 
 #. type: Block title
 #: src/config/python-interface.adoc:270 src/gui/panelui.adoc:312
 #, no-wrap
 msgid "*max_velocity*"
-msgstr ""
+msgstr "*max_velocity*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:272
@@ -25063,34 +25336,39 @@ msgid ""
 "velocity. If not modified by halui.max-velocity or similar it should reflect "
 "[TRAJ]MAX_VELOCITY."
 msgstr ""
+"'(returns float)' - maximale Geschwindigkeit. Gibt die aktuelle maximale "
+"Geschwindigkeit wieder. Wenn es nicht durch halui.max-velocity oder "
+"ähnliches modifiziert wird, sollte es [TRAJ]MAX_VELOCITY widerspiegeln."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:273
 #, no-wrap
 msgid "*mcodes*"
-msgstr ""
+msgstr "*mcodes*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:275
 msgid "'(returns tuple of 10 integers)' - currently active M-codes."
 msgstr ""
+"'(gibt ein Tupel von 10 ganzen Zahlen zurück)' - derzeit aktive M-Codes."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:276
 #, no-wrap
 msgid "*mist*"
-msgstr ""
+msgstr "*mist*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:278
 msgid "'(returns integer)' - Mist status, either MIST_OFF or MIST_ON"
 msgstr ""
+"'(gibt ganze Zahl zurück)' - Nebelzustand, entweder MIST_OFF oder MIST_ON"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:279
 #, no-wrap
 msgid "*motion_line*"
-msgstr ""
+msgstr "*motion_line*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:282
@@ -25098,12 +25376,14 @@ msgid ""
 "'(returns integer)' - source line number motion is currently "
 "executing. Relation to `id` unclear."
 msgstr ""
+"'(gibt die ganze Zahl zurück)' - Die Quellzeilennummernbewegung wird derzeit "
+"ausgeführt. Zusammenhang mit 'id' unklar."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:283
 #, no-wrap
 msgid "*motion_mode*"
-msgstr ""
+msgstr "*motion_mode*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:286
@@ -25111,80 +25391,83 @@ msgid ""
 "'(returns integer)' - This is the mode of the Motion controller.  One of "
 "TRAJ_MODE_COORD, TRAJ_MODE_FREE, TRAJ_MODE_TELEOP."
 msgstr ""
+"'(returns integer)' - Dies ist der Modus des Motion Controllers. Einer von "
+"TRAJ_MODE_COORD, TRAJ_MODE_FREE, TRAJ_MODE_TELEOP."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:287
 #, no-wrap
 msgid "*motion_type*"
-msgstr ""
+msgstr "*motion_type*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:289
 msgid "'(returns integer)' - The type of the currently executing motion.  One of:"
 msgstr ""
+"'(returns integer)' - Der Typ der aktuell ausgeführten Bewegung. Einer von:"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:290
 msgid "MOTION_TYPE_TRAVERSE"
-msgstr ""
+msgstr "MOTION_TYPE_TRAVERSE"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:291
 msgid "MOTION_TYPE_FEED"
-msgstr ""
+msgstr "MOTION_TYPE_FEED"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:292
 msgid "MOTION_TYPE_ARC"
-msgstr ""
+msgstr "MOTION_TYPE_ARC"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:293
 msgid "MOTION_TYPE_TOOLCHANGE"
-msgstr ""
+msgstr "MOTION_TYPE_TOOLCHANGE"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:294
 msgid "MOTION_TYPE_PROBING"
-msgstr ""
+msgstr "MOTION_TYPE_PROBING"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:295
 msgid "MOTION_TYPE_INDEXROTARY"
-msgstr ""
+msgstr "MOTION_TYPE_INDEXROTARY"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:296
 msgid "Or 0 if no motion is currently taking place."
-msgstr ""
+msgstr "Oder 0, wenn gerade keine Bewegung stattfindet."
 
 #. type: Block title
 #: src/config/python-interface.adoc:297 src/gui/panelui.adoc:317
 #, no-wrap
 msgid "*optional_stop*"
-msgstr ""
+msgstr "*optional_stop*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:299
 msgid "'(returns integer)' - option stop flag."
-msgstr ""
+msgstr "'(gibt die ganze Zahl zurück)' - Option Stopp-Flag."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:300
 #, no-wrap
 msgid "*paused*"
-msgstr ""
+msgstr "*paused*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:302
 msgid "'(returns boolean)' - `motion paused` flag."
-msgstr ""
+msgstr "'(gibt einen booleschen Wert zurück)' - 'Bewegung pausiert'-Flag."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:303
 #, no-wrap
 msgid "*pocket_prepped*"
-msgstr ""
+msgstr "*pocket_prepped*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:306
@@ -25192,78 +25475,86 @@ msgid ""
 "'(returns integer)' - A Tx command completed, and this pocket is "
 "prepared. -1 if no prepared pocket."
 msgstr ""
+"'(gibt eine ganze Zahl zurück)' - Ein Tx-Befehl wurde ausgeführt, und diese "
+"Tasche ist vorbereitet. -1 wenn keine vorbereitete Tasche."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:307
 #, no-wrap
 msgid "*poll()*"
-msgstr ""
+msgstr "*poll()*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:309
 msgid "-'(built-in function)' method to update current status attributes."
 msgstr ""
+"-'(eingebaute Funktion)' Methode zur Aktualisierung der aktuellen "
+"Statusattribute."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:310
 #, no-wrap
 msgid "*position*"
-msgstr ""
+msgstr "*position*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:312
 msgid "'(returns tuple of floats)' - trajectory position."
-msgstr ""
+msgstr "'(gibt das Tupel von Floats zurück)' - Trajektorienposition."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:313
 #, no-wrap
 msgid "*probe_tripped*"
-msgstr ""
+msgstr "*probe_tripped*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:315
 msgid "'(returns boolean)' - flag, True if probe has tripped (latch)"
-msgstr ""
+msgstr "'(returns boolean)' - Flag, wahr, wenn die Sonde ausgelöst hat (Latch)"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:316
 #, no-wrap
 msgid "*probe_val*"
-msgstr ""
+msgstr "*probe_val*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:318
 msgid "'(returns integer)' - reflects value of the `motion.probe-input` pin."
 msgstr ""
+"'(returns integer)' - spiegelt den Wert des Pins 'motion.probe-input' wider."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:319
 #, no-wrap
 msgid "*probed_position*"
-msgstr ""
+msgstr "*probed_position*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:321
 msgid "'(returns tuple of floats)' - position where probe tripped."
 msgstr ""
+"'(gibt ein Tupel von Floats zurück)' - Position, an der die Sonde ausgelöst "
+"wurde."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:322
 #, no-wrap
 msgid "*probing*"
-msgstr ""
+msgstr "*probiert*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:324
 msgid "'(returns boolean)' - flag, True if a probe operation is in progress."
 msgstr ""
+"'(returns boolean)' - flag, true, wenn ein Prüfpunktvorgang ausgeführt wird."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:325
 #, no-wrap
 msgid "*program_units*"
-msgstr ""
+msgstr "*program_units*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:327
@@ -25271,34 +25562,38 @@ msgid ""
 "'(returns integer)' - one of CANON_UNITS_INCHES=1, CANON_UNITS_MM=2, "
 "CANON_UNITS_CM=3"
 msgstr ""
+"'(gibt ganze Zahl zurück)' - eine von CANON_UNITS_INCHES=1, "
+"CANON_UNITS_MM=2, CANON_UNITS_CM=3"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:328
 #, no-wrap
 msgid "*queue*"
-msgstr ""
+msgstr "*queue*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:330
 msgid "'(returns integer)' - current size of the trajectory planner queue."
 msgstr ""
+"'(gibt ganze Zahl zurück)' - aktuelle Größe der Warteschlange des "
+"Trajektorienplaners."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:331
 #, no-wrap
 msgid "*queue_full*"
-msgstr ""
+msgstr "*queue_full*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:333
 msgid "'(returns boolean)' - the trajectory planner queue is full."
-msgstr ""
+msgstr "'(returns boolean)' - Die Trajektorienplaner-Warteschlange ist voll."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:334
 #, no-wrap
 msgid "*rapidrate*"
-msgstr ""
+msgstr "*rapidrate*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:336
@@ -25309,29 +25604,29 @@ msgstr ""
 #: src/config/python-interface.adoc:337
 #, no-wrap
 msgid "*read_line*"
-msgstr ""
+msgstr "*read_line*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:339
 msgid "'(returns integer)' - line the RS274NGC interpreter is currently reading."
-msgstr ""
+msgstr "'(returns integer)' - Zeile, die der RS274NGC-Interpreter gerade liest."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:340
 #, no-wrap
 msgid "*rotation_xy*"
-msgstr ""
+msgstr "*rotation_xy*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:342
 msgid "'(returns float)' - current XY rotation angle around Z axis."
-msgstr ""
+msgstr "'(returns float)' - aktueller XY-Rotationswinkel um die Z-Achse."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:343
 #, no-wrap
 msgid "*settings*"
-msgstr ""
+msgstr "*settings*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:348
@@ -25340,12 +25635,16 @@ msgid ""
 "sequence number, settings[1] = feed rate, settings[2] = speed, settings[3] = "
 "`G64 P` blend tolerance, settings[4] = `G64 Q` naive CAM tolerance."
 msgstr ""
+"'(gibt ein Tupel von Floats zurück)' - aktuelle Interpretereinstellungen. "
+"settings[0] = Sequenznummer, settings[1] = Vorschubgeschwindigkeit, "
+"settings[2] = Geschwindigkeit, settings[3] = `G64 P` Blendtoleranz, "
+"settings[4] = `G64 Q` naive CAM Toleranz."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:349
 #, no-wrap
 msgid "*spindle*"
-msgstr ""
+msgstr "*spindle*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:352
@@ -25353,23 +25652,27 @@ msgid ""
 "' (returns tuple of dicts) ' - returns the current spindle status see "
 "<<sec:the-spindle-dictionary, The spindle dictionary>>"
 msgstr ""
+"' (gibt Tupel von Dicts zurück) ' - gibt den aktuellen Spindelstatus zurück, "
+"siehe <sec:the-spindle-dictionary, Das Spindel-Wörterbuch>>"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:353
 #, no-wrap
 msgid "*spindles*"
-msgstr ""
+msgstr "*spindles*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:355
 msgid "'(returns integer)' - number of spindles. Reflects [TRAJ]SPINDLES ini value."
 msgstr ""
+"'(returns integer)' - Anzahl der Spindeln. Reflektiert den INI-Wert von "
+"[TRAJ]SPINDLES."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:356
 #, no-wrap
 msgid "*state*"
-msgstr ""
+msgstr "*state*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:359
@@ -25377,12 +25680,14 @@ msgid ""
 "'(returns integer)' - current command execution status. One of RCS_DONE, "
 "RCS_EXEC, RCS_ERROR."
 msgstr ""
+"'(returns integer)' - aktueller Status der Befehlsausführung. Einer von "
+"RCS_DONE, RCS_EXEC, RCS_ERROR."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:360
 #, no-wrap
 msgid "*task_mode*"
-msgstr ""
+msgstr "*task_mode*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:363
@@ -25390,23 +25695,25 @@ msgid ""
 "'(returns integer)' - current task mode. one of MODE_MDI, MODE_AUTO, "
 "MODE_MANUAL."
 msgstr ""
+"'(returns integer)' - aktueller Aufgabenmodus. einer von MODE_MDI, "
+"MODE_AUTO, MODE_MANUAL."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:364
 #, no-wrap
 msgid "*task_paused*"
-msgstr ""
+msgstr "*task_paused*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:366
 msgid "'(returns integer)' - task paused flag."
-msgstr ""
+msgstr "'(gibt die ganze Zahl zurück)' - Flag \"Aufgabe angehalten\"."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:367
 #, no-wrap
 msgid "*task_state*"
-msgstr ""
+msgstr "*task_state*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:370
@@ -25414,34 +25721,36 @@ msgid ""
 "'(returns integer)' - current task state. one of STATE_ESTOP, "
 "STATE_ESTOP_RESET, STATE_ON, STATE_OFF."
 msgstr ""
+"'(returns integer)' - aktueller Aufgabenzustand. einer von STATE_ESTOP, "
+"STATE_ESTOP_RESET, STATE_ON, STATE_OFF."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:371
 #, no-wrap
 msgid "*tool_in_spindle*"
-msgstr ""
+msgstr "*tool_in_spindle*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:373
 msgid "'(returns integer)' - current tool number."
-msgstr ""
+msgstr "'(gibt ganze Zahl zurück)' - aktuelle Werkzeugnummer."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:374
 #, no-wrap
 msgid "*tool_offset*"
-msgstr ""
+msgstr "*tool_offset*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:376
 msgid "'(returns tuple of floats)' - offset values of the current tool."
-msgstr ""
+msgstr "'(returns tuple of floats)' - Versatzwerte des aktuellen Werkzeugs."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:377
 #, no-wrap
 msgid "*tool_table*"
-msgstr ""
+msgstr "*tool_table*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:382
@@ -25452,6 +25761,11 @@ msgid ""
 "backangle, orientation. The id and orientation are integers and the rest are "
 "floats."
 msgstr ""
+"'(gibt ein Tupel von tool_results zurück)' - Liste der Werkzeugeinträge. "
+"Jeder Eintrag ist eine Folge der folgenden Felder: id, xoffset, yoffset, "
+"zoffset, aoffset, boffset, coffset, uoffset, voffset, woffset, Durchmesser, "
+"Vorderwinkel, Rückwinkel, Orientierung. Bei id und orientation handelt es "
+"sich um Ganzzahlen, bei den übrigen um Fließkommazahlen."
 
 #. type: delimited block -
 #: src/config/python-interface.adoc:395
@@ -25468,13 +25782,23 @@ msgid ""
 "else:\n"
 "    print(\"no tool loaded\")\n"
 msgstr ""
+"#!/usr/bin/env python3\n"
+"# -*- coding:  utf-8 -*-\n"
+"import linuxcnc\n"
+"s = linuxcnc.stat()\n"
+"s.poll()\n"
+"# das geladene Werkzeug befindet es sich in der Werkzeugtabelle an Index 0\n"
+"if s.tool_table[0].id != 0: # ein Werkzeug ist geladen\n"
+"    print(s.werkzeug_tabelle[0].zoffset)\n"
+"else:\n"
+"    print(\"Kein Werkzeug geladen\")\n"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:397 src/config/python-interface.adoc:418
 #: src/config/python-interface.adoc:506
 #, no-wrap
 msgid "*velocity*"
-msgstr ""
+msgstr "*velocity*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:399
@@ -25482,12 +25806,14 @@ msgid ""
 "'(returns float)' - This property is defined, but it does not have a useful "
 "interpretation."
 msgstr ""
+"'(returns float)' - Diese Eigenschaft ist definiert, hat aber keine "
+"sinnvolle Interpretation."
 
 #. type: Title ===
 #: src/config/python-interface.adoc:401
 #, no-wrap
 msgid "The `axis` dictionary"
-msgstr ""
+msgstr "Das \"Achsen\"-Wörterbuch"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:409
@@ -25499,12 +25825,19 @@ msgid ""
 "kinematics machines these items (such as backlash) are not the properties of "
 "an axis."
 msgstr ""
+"Die Achsenkonfiguration und die Statuswerte sind über eine Liste von "
+"Wörterbüchern pro Achse verfügbar. Hier ein Beispiel, wie man auf ein "
+"Attribut einer bestimmten Achse zugreifen kann: Beachten Sie, dass viele "
+"Eigenschaften, die früher im \"Achsen\"-Wörterbuch standen, jetzt im \"Gelenk"
+"\"-Wörterbuch zu finden sind, da diese Elemente (wie z. B. das Spiel) auf "
+"nichttrivialen Kinematikmaschinen nicht zu den Eigenschaften einer Achse "
+"gehören."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:410 src/config/python-interface.adoc:475
 #, no-wrap
 msgid "*max_position_limit*"
-msgstr ""
+msgstr "*max_position_limit*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:413
@@ -28033,12 +28366,17 @@ msgid ""
 "pause and prompt you to change the tool when 'M6' is encountered. This "
 "feature is usually only useful if you have presettable tools."
 msgstr ""
+"'Bildschirm-Aufforderung zu Werkzeugwechsel' - Wenn dieses Feld markiert "
+"ist, wird LinuxCNC Pause und fordern Sie auf, das Werkzeug zu wechseln, wenn "
+"'M6' angetroffen wird. Diese Funktion ist in der Regel nur sinnvoll, wenn "
+"Sie voreinstellbaren Werkzeugen haben."
 
 #. type: Title ==
 #: src/config/stepconf.adoc:401
 #, no-wrap
 msgid "Complete Machine Configuration(((Complete Machine Configuration)))"
 msgstr ""
+"Vollständige Maschinenkonfiguration(((Vollständige Maschinenkonfiguration)))"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:405
@@ -28046,31 +28384,37 @@ msgid ""
 "Click 'Apply' to write the configuration files.  Later, you can re-run this "
 "program and tweak the settings you entered before."
 msgstr ""
+"Klicken Sie auf 'Übernehmen', um die Konfigurationsdateien zu schreiben.  "
+"Später können Sie dieses Programm erneut ausführen und die zuvor "
+"eingegebenen Einstellungen ändern."
 
 #. type: Title ==
 #: src/config/stepconf.adoc:406
 #, no-wrap
 msgid "Axis Travels and Homes"
-msgstr ""
+msgstr "Achsen Verfahrwege und Referenzpunkte"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/stepconf.adoc:408 src/config/stepconf.adoc:409
 #, no-wrap
 msgid "Axis Travel and Home"
-msgstr ""
+msgstr "Achsen Verfahrwege und Referenzpunkt"
 
 #. type: Target for macro image
 #: src/config/stepconf.adoc:409
 #, no-wrap
 msgid "images/HomeAxisTravel.png"
-msgstr ""
+msgstr "images/HomeAxisTravel.png"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:413
+#, fuzzy
 msgid ""
 "For each axis, there is a limited range of travel.  The physical end of "
 "travel is called the 'hard stop'."
 msgstr ""
+"Für jede Achse gibt es einen begrenzten Verfahrbereich.  Das physikalische "
+"Ende des Verfahrwegs wird als 'Festanschlag' bezeichnet."
 
 #. type: Plain text
 #: src/config/stepconf.adoc:417
@@ -28078,6 +28422,8 @@ msgid ""
 "[red]#If a mechanical hard stop were to be exceeded, the screw or the "
 "machine frame would be damaged!#"
 msgstr ""
+"[red]#[Bei Überschreitung eines mechanischen Festanschlags würde die "
+"Schnecke oder der Maschinenrahmen beschädigt werden!#"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:423
@@ -28087,6 +28433,11 @@ msgid ""
 "amplifier.  The distance between the 'hard stop' and 'limit switch' must be "
 "long enough to allow an unpowered motor to coast to a stop."
 msgstr ""
+"Vor dem 'hard stop' gibt es einen 'Endschalter'.  Wenn der Endschalter "
+"während des normalen Betriebs angetroffen wird, schaltet LinuxCNC den "
+"Motorverstärker ab.  Der Abstand zwischen dem 'harten Anschlag' und "
+"'Endschalter' muss lang genug sein, um einen unbestromten Motor zum "
+"Stillstand zu bringen."
 
 #. type: Plain text
 #: src/config/stepconf.adoc:428
@@ -28096,6 +28447,11 @@ msgid ""
 "soft limit, it is not executed.  If a jog would pass the soft limit, it is "
 "terminated at the soft limit."
 msgstr ""
+"Vor dem 'Endschalter' gibt es ein 'soft limit'.  Dabei handelt es sich um "
+"eine Grenze, die nach der Referenzfahrt in der Software durchgesetzt wird.  "
+"Wenn ein MDI-Befehl oder ein G-Code-Programm die weiche Grenze überschreiten "
+"würde, wird es nicht ausgeführt.  Wenn eine manuelle Steuerung die "
+"Softgrenze überschreiten würde, wird diese an der Softgrenze beendet."
 
 #. type: Plain text
 #: src/config/stepconf.adoc:433
@@ -28105,6 +28461,11 @@ msgid ""
 "amplifiers when the limit switch is reached, one of the limit switches can "
 "be used as a home switch."
 msgstr ""
+"Der 'Referenzschalter' (engl. home switch) kann an einer beliebigen Stelle "
+"innerhalb des Verfahrwegs (zwischen harten Anschlägen) platziert werden.  "
+"Solange die externe Hardware die Motorverstärker nicht deaktiviert, wenn der "
+"Endschalter erreicht wird, kann einer der Endschalter als Referenzschalter "
+"verwendet werden."
 
 #. type: Plain text
 #: src/config/stepconf.adoc:439
@@ -28115,6 +28476,11 @@ msgid ""
 "correspond to the center of spindle rotation when no tool offset is in "
 "effect."
 msgstr ""
+"Die 'Nullposition' ist die Stelle auf der Achse, die im "
+"Maschinenkoordinatensystem 0 ist.  Normalerweise liegt die 'Nullposition' "
+"innerhalb der 'weichen Grenzen'.  Bei Drehmaschinen erfordert der Modus "
+"Konstante Schnittgeschwindigkeit, dass 'X=0' dem Zentrum der Spindeldrehung "
+"entspricht, wenn keine Werkzeugkorrektur wirksam ist."
 
 #. type: Plain text
 #: src/config/stepconf.adoc:445
@@ -28124,12 +28490,16 @@ msgid ""
 "'soft limits'.  In particular, the 'home position' should never be exactly "
 "equal to a 'soft limit'."
 msgstr ""
+"Die 'Referenzpunktposition' (engl. home position) ist die Position innerhalb "
+"des Verfahrwegs, zu der die Achse am Ende der Referenzfahrt bewegt wird.  "
+"Dieser Wert muss innerhalb der 'weichen Grenzen' liegen.  Insbesondere "
+"sollte die 'Home Position' nie genau gleich einem 'Soft Limit' sein."
 
 #. type: Title ===
 #: src/config/stepconf.adoc:446
 #, no-wrap
 msgid "Operating without Limit Switches"
-msgstr ""
+msgstr "Betrieb ohne Endschalter"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:451
@@ -28138,12 +28508,17 @@ msgid ""
 "soft limits stop the machine from reaching the hard stop.  Soft limits only "
 "operate after the machine has been homed."
 msgstr ""
+"Eine Maschine kann auch ohne Endschalter betrieben werden. In diesem Fall "
+"verhindern nur die Softlimits, dass die Maschine den Hardstop erreicht.  Die "
+"Softlimits wirken erst, nachdem die Maschine referenziert worden ist."
 
 #. type: Title ===
 #: src/config/stepconf.adoc:452
 #, no-wrap
 msgid "Operating without Home Switches(((Operating without Home Switches)))"
 msgstr ""
+"Betrieb ohne Referenzschalter (engl. home switches)(((Betrieb ohne "
+"Referenzschalter)))"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:463
@@ -28156,12 +28531,21 @@ msgid ""
 "using match marks. Homing by eye is not as repeatable as homing to switches, "
 "but it still allows the soft limits to be useful."
 msgstr ""
+"Eine Maschine kann auch ohne Referenzschalter betrieben werden.  Wenn die "
+"Maschine Endschalter, aber keine Referenzschalter hat, ist es am besten, "
+"einen Endschalter als Referenzschalter zu verwenden (z.B. wählen Sie "
+"'Minimum Limit + Home X' in der Pinbelegung).  Wenn die Maschine überhaupt "
+"keine Schalter hat oder die Endschalter aus einem anderen Grund nicht als "
+"Referenzschalter verwendet werden können, muss die Maschine nach Augenmaß "
+"oder mit Hilfe von Streichhölzern referenziert werden. Die Referenzfahrt "
+"nach Augenmaß ist nicht so wiederholbar wie die Referenzfahrt mit Schaltern, "
+"aber die Softlimits sind trotzdem nützlich."
 
 #. type: Title ===
 #: src/config/stepconf.adoc:464
 #, no-wrap
 msgid "Home and Limit Switch wiring options"
-msgstr ""
+msgstr "Verdrahtungsoptionen für Referenz- und Endschalter"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:471
@@ -28172,6 +28556,11 @@ msgid ""
 "are wired together in various ways so that a smaller number of inputs are "
 "required."
 msgstr ""
+"Die ideale Verdrahtung für externe Schalter wäre ein Eingang pro Schalter.  "
+"Der PC-Parallelport bietet jedoch nur insgesamt 5 Eingänge, während es bei "
+"einer 3-Achsen-Maschine bis zu 9 Schalter gibt.  Stattdessen werden mehrere "
+"Schalter auf verschiedene Weise miteinander verdrahtet, so dass eine "
+"geringere Anzahl von Eingängen erforderlich ist."
 
 #. type: Plain text
 #: src/config/stepconf.adoc:483
@@ -28185,85 +28574,102 @@ msgid ""
 "then the input goes low.  Otherwise the input might float between on and off "
 "when the circuit is open.  Typically for a parallel port you might use 47k."
 msgstr ""
+"Die folgenden Abbildungen zeigen die allgemeine Idee der Verdrahtung "
+"mehrerer Schalter mit einem einzigen Eingangsstift.  In jedem Fall, wenn ein "
+"Schalter betätigt wird, geht der Wert an INPUT von logisch HIGH auf LOW.  "
+"LinuxCNC erwartet jedoch einen TRUE-Wert, wenn ein Schalter geschlossen ist, "
+"so dass das entsprechende 'Invert' Kästchen auf der Pinout-"
+"Konfigurationsseite aktiviert werden muss.  Der in den Diagrammen gezeigte "
+"Pull-Up-Widerstand zieht den Eingang auf HIGH, bis die Verbindung zur Masse "
+"hergestellt ist und dann geht der Eingang auf LOW.  Andernfalls könnte der "
+"Eingang zwischen ein und aus schwanken, wenn der Schaltkreis offen ist.  Für "
+"eine parallele Schnittstelle werden typischerweise 47k verwendet."
 
 #. type: Block title
 #: src/config/stepconf.adoc:484
 #, no-wrap
 msgid "Normally Closed Switches (N/C) wiring in series (simplified diagram)"
 msgstr ""
+"Normalerweise geschlossene Schalter (engl. normally closed, N/C) in Reihe "
+"verdrahtet (vereinfachtes Diagramm)"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/stepconf.adoc:485
 #, no-wrap
 msgid "Normally Closed Switches"
-msgstr ""
+msgstr "Normalerweise geschlossene Schalter"
 
 #. type: Target for macro image
 #: src/config/stepconf.adoc:485
 #, no-wrap
 msgid "images/switch-nc-series_en.svg"
-msgstr ""
+msgstr "images/switch-nc-series_en.svg"
 
 #. type: Block title
 #: src/config/stepconf.adoc:487
 #, no-wrap
 msgid "Normally Open Switches (N/O) wiring in parallel (simplified diagram)"
 msgstr ""
+"Normalerweise offene Schalter (engl. normally open switches, N/O) parallel "
+"verdrahtet (vereinfachte Darstellung)"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/stepconf.adoc:488
 #, no-wrap
 msgid "Normally Open Switches"
-msgstr ""
+msgstr "Normalerweise offene Schalter"
 
 #. type: Target for macro image
 #: src/config/stepconf.adoc:488
 #, no-wrap
 msgid "images/switch-no-parallel_en.svg"
-msgstr ""
+msgstr "images/switch-no-parallel_en.svg"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:491
 msgid "The following combinations of switches are permitted in Stepconf:"
-msgstr ""
+msgstr "Die folgenden Kombinationen von Schaltern sind in Stepconf zulässig:"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:493
 msgid "Combine home switches for all axes"
-msgstr ""
+msgstr "Kombinierte Referenzschalter für alle Achsen"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:494
 msgid "Combine limit switches for all axes"
-msgstr ""
+msgstr "Kombinierte Endschalter für alle Achsen"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:495
 msgid "Combine both limit switches for one axis"
-msgstr ""
+msgstr "Kombinieren beider Endschalter für eine Achse"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:496
 msgid "Combine both limit switches and the home switch for one axis"
-msgstr ""
+msgstr "Kombinieren beider Endschalter und des Referenzschalters für eine Achse"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:497
 msgid "Combine one limit switch and the home switch for one axis"
-msgstr ""
+msgstr "Kombinieren eines Endschalters und des Referenzschalters für eine Achse"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:500
+#, fuzzy
 msgid ""
 "The last two combinations are also appropriate when the type contact + home "
 "is used."
 msgstr ""
+"Die letzten beiden Kombinationen sind auch geeignet, wenn der Typ Kontakt + "
+"Referenz verwendet wird."
 
 #. type: Title =
 #: src/config/stepper.adoc:5
 #, no-wrap
 msgid "Stepper Configuration(((Stepper Configuration)))"
-msgstr ""
+msgstr "Schrittmotor Konfiguration(((Schrittmotor Konfiguration)))"
 
 #. type: Plain text
 #: src/config/stepper.adoc:12
@@ -28272,6 +28678,10 @@ msgid ""
 "Configuration Wizard. See the <<cha:stepconf-wizard,Stepper Configuration "
 "Wizard>> Chapter."
 msgstr ""
+"Die bevorzugte Methode zum Einrichten einer Standard-Maschine mit "
+"Schrittmotoren (engl. stepper machine) ist der Stepper-Konfigurations-"
+"Assistent (engl. stepper configuration wizard). Siehe das Kapitel <<cha"
+":stepconf-wizard,Stepper-Konfigurations-Assistenz>>."
 
 #. type: Plain text
 #: src/config/stepper.adoc:16
@@ -28280,6 +28690,10 @@ msgid ""
 "up a stepper based system. These systems are using stepper motors with "
 "drives that accept step & direction signals."
 msgstr ""
+"In diesem Kapitel werden einige der gängigsten Einstellungen für die "
+"manuelle Einrichtung eines schrittmotorbasierten Systems beschrieben. Diese "
+"Systeme verwenden Schrittmotoren mit Antrieben, die Schritt- und "
+"Richtungssignale akzeptieren."
 
 #. type: Plain text
 #: src/config/stepper.adoc:20
@@ -28288,6 +28702,10 @@ msgid ""
 "feedback comes back from the motors), yet the system needs to be configured "
 "properly so the motors don't stall or lose steps."
 msgstr ""
+"Es ist eines der einfacheren Systeme, da die Motoren im offenen Regelkreis "
+"laufen (keine Rückmeldung von den Motoren), aber das System muss richtig "
+"konfiguriert werden, damit die Motoren nicht abgewürgt werden oder Schritte "
+"verlieren."
 
 #. type: Plain text
 #: src/config/stepper.adoc:24
@@ -28296,12 +28714,16 @@ msgid ""
 "LinuxCNC. The config is called stepper_inch, and can be found by running the "
 "<<cha:running-emc,Configuration Picker>>."
 msgstr ""
+"Der größte Teil dieses Kapitels basiert auf einer Beispielkonfiguration, die "
+"zusammen mit LinuxCNC veröffentlicht wurde. Die Konfiguration heißt "
+"stepper_inch, und kann durch Ausführen der <<cha:running-emc,Konfigurations-"
+"Auswahl>> (engl. configuration picker) gefunden werden."
 
 #. type: Title ==
 #: src/config/stepper.adoc:25
 #, no-wrap
 msgid "Maximum step rate"
-msgstr ""
+msgstr "Maximale Schrittgeschwindigkeit"
 
 #. type: Plain text
 #: src/config/stepper.adoc:32
@@ -28312,6 +28734,12 @@ msgid ""
 "requested step rate is not attainable, following errors will occur, "
 "particularly during fast jogs and G0 moves."
 msgstr ""
+"Bei der Software-Schrittgenerierung beträgt die maximale Schrittrate einen "
+"Schritt pro zwei BASE_PERIODs für die Schritt- und Richtungsausgabe. Die "
+"maximal geforderte Schrittgeschwindigkeit ist das Produkt aus MAX_VELOCITY "
+"und INPUT_SCALE einer Achse.  Wenn die geforderte Schrittgeschwindigkeit "
+"nicht erreicht werden kann, kommt es zu folgenden Fehlern, insbesondere bei "
+"Eilgängen und G0-Bewegungen."
 
 #. type: Plain text
 #: src/config/stepper.adoc:36
@@ -28320,6 +28748,9 @@ msgid ""
 "quadrature signal, one step is possible for each BASE_PERIOD, doubling the "
 "maximum step rate."
 msgstr ""
+"Wenn Ihr Stepper-Treiber Quadratur-Eingänge akzeptieren kann, verwenden Sie "
+"diesen Modus.  Mit einem Quadratursignal ist ein Schritt pro BASE_PERIOD "
+"möglich, wodurch sich die maximale Schrittrate verdoppelt."
 
 #. type: Plain text
 #: src/config/stepper.adoc:42
@@ -28330,6 +28761,12 @@ msgid ""
 "driver, change pulley ratios, or leadscrew pitch), or the MAX_VELOCITY and "
 "STEPGEN_MAXVEL."
 msgstr ""
+"Andere Abhilfemaßnahmen sind die Verringerung einer oder mehrerer der "
+"folgenden Einstellungen: BASE_PERIOD (eine zu niedrige Einstellung führt "
+"dazu, dass die Maschine nicht mehr reagiert oder sogar blockiert), "
+"INPUT_SCALE (wenn Sie verschiedene Schrittgrößen auf Ihrem Stepper-Treiber "
+"auswählen können, das Verhältnis der Riemenscheiben oder die Spindelsteigung "
+"ändern) oder MAX_VELOCITY und STEPGEN_MAXVEL."
 
 #. type: Plain text
 #: src/config/stepper.adoc:47
@@ -28338,13 +28775,17 @@ msgid ""
 "acceptable, then consider using hardware step generation (such as with the "
 "LinuxCNC-supported Universal Stepper Controller, Mesa cards, and others.)"
 msgstr ""
+"Wenn keine gültige Kombination von BASE_PERIOD, INPUT_SCALE und MAX_VELOCITY "
+"akzeptabel ist, dann sollten Sie die Hardware-Schritterzeugung in Betracht "
+"ziehen (z. B. mit den von LinuxCNC unterstützten Universal Stepper "
+"Controller, Mesa-Karten und anderen)."
 
 #. type: Title ===
 #: src/config/stepper.adoc:48 src/drivers/pluto-p.adoc:136
 #: src/drivers/pluto-p.adoc:235
 #, no-wrap
 msgid "Pinout"
-msgstr ""
+msgstr "Pinbelegung"
 
 #. type: Plain text
 #: src/config/stepper.adoc:55
@@ -28355,6 +28796,11 @@ msgid ""
 "signal goes where. See the <<cha:basic-hal-reference,HAL Basics>> for more "
 "information on HAL."
 msgstr ""
+"Einer der größten Mängel in LinuxCNC war, dass man die Pinbelegung ohne "
+"Neukompilierung des Quellcodes angeben konnte't. LinuxCNC ist viel "
+"flexibler, und jetzt (dank der Hardware Abstraction Layer) können Sie leicht "
+"angeben, welches Signal geht wo. Siehe die <cha:basic-hal-reference,HAL "
+"Grundlagen>> für weitere Informationen über HAL."
 
 #. type: Plain text
 #: src/config/stepper.adoc:58
@@ -28362,16 +28808,20 @@ msgid ""
 "As it is described in the HAL Introduction and tutorial, we have signals, "
 "pins and parameters inside the HAL."
 msgstr ""
+"Wie in der HAL-Einführung und im Tutorial beschrieben, haben wir Signale, "
+"Pins und Parameter innerhalb des HAL."
 
 #. type: Plain text
 #: src/config/stepper.adoc:61
 msgid "We are presenting one axis to keep it short, all others are similar."
 msgstr ""
+"Wir stellen nur eine Achse vor, um sie kurz zu halten, alle anderen sind "
+"ähnlich."
 
 #. type: Plain text
 #: src/config/stepper.adoc:63
 msgid "The ones relevant for our pinout are:"
-msgstr ""
+msgstr "Die für unsere Pinbelegung relevanten sind:"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:67
@@ -28380,6 +28830,8 @@ msgid ""
 "signals: Xstep, Xdir & Xen\n"
 "pins: parport.0.pin-XX-out & parport.0.pin-XX-in\n"
 msgstr ""
+"Signale: Xstep, Xdir & Xen\n"
+"Pins: parport.0.pin-XX-out & parport.0.pin-XX-in\n"
 
 #. type: Plain text
 #: src/config/stepper.adoc:73
@@ -28389,17 +28841,24 @@ msgid ""
 "the HAL how to link the various signals & pins. Further on we'll investigate "
 "the standard_pinout.hal."
 msgstr ""
+"Je nachdem, was Sie in Ihrer INI-Datei ausgewählt haben, verwenden Sie "
+"entweder standard_pinout.hal oder xylotex_pinout.hal. Dies sind zwei "
+"Dateien, die den HAL anweisen, wie die verschiedenen Signale & Pins zu "
+"verbinden sind. Weiter unten werden wir uns mit der standard_pinout.hal "
+"beschäftigen."
 
 #. type: Title ===
 #: src/config/stepper.adoc:74
 #, no-wrap
 msgid "Standard Pinout HAL"
-msgstr ""
+msgstr "Standard-Pinbelegung HAL"
 
 #. type: Plain text
 #: src/config/stepper.adoc:77
 msgid "This file contains several HAL commands, and usually looks like this:"
 msgstr ""
+"Diese Datei enthält mehrere HAL-Befehle und sieht normalerweise wie folgt "
+"aus:"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:98
@@ -28425,6 +28884,25 @@ msgid ""
 "net Zstep => parport.0.pin-07-out\n"
 "net Zdir  => parport.0.pin-06-out\n"
 msgstr ""
+"# Standard-Pinout-Konfigurationsdatei für 3-Achsen-Stepper\n"
+"# Verwendung eines Parports für E/A\n"
+"#\n"
+"# zuerst den Parport-Treiber laden \n"
+"loadrt hal_parport cfg=\"0x0378\"\n"
+"#\n"
+"# als nächstes die Parport-Funktionen mit den Threads verbinden\n"
+"# lese zuerst die Eingänge\n"
+"addf parport.0.read base-thread 1\n"
+"# Ausgaben zuletzt schreiben\n"
+"addf parport.0.write base-thread -1\n"
+"#\n"
+"#  schließlich physische Pins mit den Signalen verbinden Netz\n"
+"net Xstep => parport.0.pin-03-out\n"
+"net Xdir  => parport.0.pin-02-out\n"
+"net Ystep => parport.0.pin-05-out\n"
+"net Ydir  => parport.0.pin-04-out\n"
+"net Zstep => parport.0.pin-07-out\n"
+"net Zdir  => parport.0.pin-06-out\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:101
@@ -28433,6 +28911,8 @@ msgid ""
 "# create a signal for the estop loopback\n"
 "net estop-loop iocontrol.0.user-enable-out iocontrol.0.emc-enable-in\n"
 msgstr ""
+"# Signal für den Estop-Loopback erzeugen\n"
+"net estop-loop iocontrol.0.user-enable-out iocontrol.0.emc-enable-in\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:105
@@ -28442,6 +28922,9 @@ msgid ""
 "net tool-prep-loop iocontrol.0.tool-prepare iocontrol.0.tool-prepared\n"
 "net tool-change-loop iocontrol.0.tool-change iocontrol.0.tool-changed\n"
 msgstr ""
+"# Signale für die Werkzeugladeschleife erzeugen\n"
+"net tool-prep-loop iocontrol.0.tool-prepare iocontrol.0.tool-prepared\n"
+"net tool-change-loop iocontrol.0.tool-change iocontrol.0.tool-changed\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:108
@@ -28450,6 +28933,8 @@ msgid ""
 "# connect \"spindle on\" motion controller pin to a physical pin\n"
 "net spindle-on spindle.0.on => parport.0.pin-09-out\n"
 msgstr ""
+"# \"spindle on\" Bewegungssteuerungs-Pin mit einem physischen Pin verbinden\n"
+"net spindle-on spindle.0.on => parport.0.pin-09-out\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:113
@@ -28461,12 +28946,17 @@ msgid ""
 "### the Xen signal is defined in core_stepper.hal\n"
 "###\n"
 msgstr ""
+"###\n"
+"### Sie könnten etwas wie das folgende verwenden, um Chopper-Antriebe zu "
+"aktivieren, wenn die Maschine eingeschaltet ist\n"
+"### Das Xen-Signal wird in core_stepper.hal definiert.\n"
+"###\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:115
 #, no-wrap
 msgid "# net Xen => parport.0.pin-01-out\n"
-msgstr ""
+msgstr "# net Xen => parport.0.pin-01-out\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:119
@@ -28476,12 +28966,16 @@ msgid ""
 "### If you want active low for this pin, invert it like this:\n"
 "###\n"
 msgstr ""
+"###\n"
+"### Wenn Sie für diesen Pin einen aktiven low-Wert wünschen, invertieren Sie "
+"ihn wie folgt:\n"
+"###\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:121
 #, no-wrap
 msgid "# setp parport.0.pin-01-out-invert 1\n"
-msgstr ""
+msgstr "# setp parport.0.pin-01-out-invert 1\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:127
@@ -28493,12 +28987,19 @@ msgid ""
 "### to LinuxCNC's axis 0 home switch input pin\n"
 "###\n"
 msgstr ""
+"###\n"
+"### Ein Beispiel für einen Referenzschalter (engl. home switch) an der X-"
+"Achse (Achse 0). Erzeugen Sie ein Signal,\n"
+"### verbinden Sie den eingehenden Parport-Pin mit dem Signal, dann verbinden "
+"Sie das Signal\n"
+"### mit dem LinuxCNC's Achse 0 Referenzschalter Eingabe-Pin\n"
+"###\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:129
 #, no-wrap
 msgid "# net Xhome parport.0.pin-10-in => joint.0.home-sw-in\n"
-msgstr ""
+msgstr "# net Xhome parport.0.pin-10-in => joint.0.home-sw-in\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:135
@@ -28510,6 +29011,13 @@ msgid ""
 "### set HOME_IS_SHARED and HOME_SEQUENCE in the ini file.\n"
 "###\n"
 msgstr ""
+"###\n"
+"### Geteilte Referenzschalter alle zu einem einzelnen parallel port Pin "
+"führen?\n"
+"### Das ist ok, nutzen Sie das gleiche Signal an allen Achsen, aber stellen "
+"Sie sicher, dass Sie\n"
+"### HOME_IS_SHARED und HOME_SEQUENCE in der INI-Datei. setzen.\n"
+"###\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:140
@@ -28520,6 +29028,10 @@ msgid ""
 "# net homeswitches => joint.1.home-sw-in\n"
 "# net homeswitches => joint.2.home-sw-in\n"
 msgstr ""
+"# net homeswitches <= parport.0.pin-10-in\n"
+"# net homeswitches => joint.0.home-sw-in\n"
+"# net homeswitches => joint.1.home-sw-in\n"
+"# net homeswitches => joint.2.home-sw-in\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:144
@@ -28529,6 +29041,9 @@ msgid ""
 "### Sample separate limit switches on the X axis (axis 0)\n"
 "###\n"
 msgstr ""
+"###\n"
+"### Beispiel für separate Endschalter auf der X-Achse (Achse 0)\n"
+"###\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:147
@@ -28537,6 +29052,8 @@ msgid ""
 "# net X-neg-limit parport.0.pin-11-in => joint.0.neg-lim-sw-in\n"
 "# net X-pos-limit parport.0.pin-12-in => joint.0.pos-lim-sw-in\n"
 msgstr ""
+"# net X-neg-limit parport.0.pin-11-in => joint.0.neg-lim-sw-in\n"
+"# net X-pos-limit parport.0.pin-12-in => joint.0.pos-lim-sw-in\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:153
@@ -28550,6 +29067,16 @@ msgid ""
 "this.\n"
 "###\n"
 msgstr ""
+"###\n"
+"### Genau wie beim Beispiel der gemeinsamen Referenzschalter können Sie "
+"auch\n"
+"### Endschalter miteinander verbinden.  Achten Sie darauf, wenn Sie einen "
+"auslösen, wird LinuxCNC stoppen,\n"
+"### kann Ihnen aber nicht sagen,\n"
+"###.welche Schalter/Achse verantwortlich ist.  Seien Sie vorsichtig, wenn "
+"die den Betrieb\n"
+"### von dieser Extremposition wieder aufnehmen.\n"
+"###\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:155
@@ -28558,6 +29085,8 @@ msgid ""
 "# net Xlimits parport.0.pin-13-in => joint.0.neg-lim-sw-in "
 "joint.0.pos-lim-sw-in\n"
 msgstr ""
+"# net Xlimits parport.0.pin-13-in => joint.0.neg-lim-sw-in joint.0.pos-lim-"
+"sw-in\n"
 
 #. type: Plain text
 #: src/config/stepper.adoc:160
@@ -28565,6 +29094,8 @@ msgid ""
 "The lines starting with '#' are comments, and their only purpose is to guide "
 "the reader through the file."
 msgstr ""
+"Die Zeilen, die mit '#' beginnen, sind Kommentare, die lediglich dazu "
+"dienen, den Leser durch die Datei zu führen."
 
 #. type: Plain text
 #: src/config/stepper.adoc:165
@@ -28572,6 +29103,8 @@ msgid ""
 "There are a couple of operations that get executed when the "
 "standard_pinout.hal gets executed/interpreted:"
 msgstr ""
+"Es gibt eine Reihe von Operationen, die ausgeführt werden, wenn die Datei "
+"standard_pinout.hal ausgeführt/interpretiert wird:"
 
 #. type: Plain text
 #: src/config/stepper.adoc:167
@@ -28579,6 +29112,8 @@ msgid ""
 "The Parport driver gets loaded (see the <<cha:parport,Parport Chapter>> for "
 "details)"
 msgstr ""
+"Der Parallel-Port (kurz Parport)-Treiber wird geladen (siehe das <<cha:"
+"parport,Parport Kapitel>> für Details)"
 
 #. type: Plain text
 #: src/config/stepper.adoc:170
@@ -28587,6 +29122,9 @@ msgid ""
 "thread footnote:[the fastest thread in the LinuxCNC setup, usually ther code "
 "gets executed every few tens of microseconds]"
 msgstr ""
+"Die Lese- und Schreibfunktionen des Parport-Treibers werden dem Basis-Thread "
+"zugewiesen Fußnote:[der schnellste Thread im LinuxCNC-Setup, normalerweise "
+"wird der Code alle paar zehn Mikrosekunden ausgeführt]"
 
 #. type: Plain text
 #: src/config/stepper.adoc:172
@@ -28594,22 +29132,27 @@ msgid ""
 "The step & direction signals for axes X,Y,Z get linked to pins on the "
 "parport"
 msgstr ""
+"Die Schritt & Richtungssignale für die Achsen X, Y, Z werden mit Pins auf "
+"dem Parport verbunden."
 
 #. type: Plain text
 #: src/config/stepper.adoc:173
 msgid "Further I/O signals get connected (estop loopback, toolchanger loopback)"
 msgstr ""
+"Weitere I/O-Signale werden angeschlossen (Notaus Loopback, Werkzeugwechsler "
+"Loopback)"
 
 #. type: Plain text
 #: src/config/stepper.adoc:174
 msgid "A spindle-on signal gets defined and linked to a parport pin"
 msgstr ""
+"Ein Spindel-Ein-Signal wird definiert und mit einem Parport-Pin verbunden"
 
 #. type: Title ===
 #: src/config/stepper.adoc:175
 #, no-wrap
 msgid "Changing the standard_pinout.hal"
-msgstr ""
+msgstr "Ändern der Datei standard_pinout.hal"
 
 #. type: Plain text
 #: src/config/stepper.adoc:179
@@ -28617,6 +29160,9 @@ msgid ""
 "If you want to change the standard_pinout.hal file, all you need is a text "
 "editor. Open the file and locate the parts you want to change."
 msgstr ""
+"Wenn Sie die Datei standard_pinout.hal ändern möchten, benötigen Sie "
+"lediglich einen Texteditor. Öffnen Sie die Datei und suchen Sie die Teile, "
+"die Sie ändern möchten."
 
 #. type: Plain text
 #: src/config/stepper.adoc:183
@@ -28625,6 +29171,9 @@ msgid ""
 "signals, all you need to do is to change the number in the "
 "'parport.0.pin-XX-out' name:"
 msgstr ""
+"Wenn Sie z.B. den Pin für die X-Achse Step & Directions (engl. für Schritt & "
+"Richtung) Signale ändern wollen, müssen Sie nur die Nummer im 'parport.0.pin-"
+"XX-out' Namen ändern:"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:187
@@ -28633,11 +29182,13 @@ msgid ""
 "net Xstep parport.0.pin-03-out\n"
 "net Xdir  parport.0.pin-02-out\n"
 msgstr ""
+"net Xstep parport.0.pin-03-out\n"
+"net Xdir  parport.0.pin-02-out\n"
 
 #. type: Plain text
 #: src/config/stepper.adoc:190
 msgid "can be changed to:"
-msgstr ""
+msgstr "kann geändert werden in:"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:194
@@ -28646,11 +29197,13 @@ msgid ""
 "net Xstep parport.0.pin-02-out\n"
 "net Xdir  parport.0.pin-03-out\n"
 msgstr ""
+"net Xstep parport.0.pin-02-out\n"
+"net Xdir  parport.0.pin-03-out\n"
 
 #. type: Plain text
 #: src/config/stepper.adoc:197
 msgid "or basically any other 'out' pin you like."
-msgstr ""
+msgstr "oder grundsätzlich jeden andere 'out' Pin, die Sie mögen."
 
 #. type: Plain text
 #: src/config/stepper.adoc:200
@@ -28658,12 +29211,14 @@ msgid ""
 "Hint: make sure you don't have more than one signal connected to the same "
 "pin."
 msgstr ""
+"Tipp: Achten Sie darauf, dass Sie nicht mehr als ein Signal an denselben Pin "
+"anschließen."
 
 #. type: Title ===
 #: src/config/stepper.adoc:201
 #, no-wrap
 msgid "Changing polarity of a signal"
-msgstr ""
+msgstr "Ändern der Polarität eines Signals"
 
 #. type: Plain text
 #: src/config/stepper.adoc:206
@@ -28671,18 +29226,21 @@ msgid ""
 "If external hardware expects an \"active low\" signal, set the corresponding "
 "'-invert' parameter. For instance, to invert the spindle control signal:"
 msgstr ""
+"Wenn externe Hardware ein \"active low\" Signal erwartet, setzen Sie den "
+"entsprechenden '-invert' Parameter. Zum Beispiel, um das Spindelsteuersignal "
+"zu invertieren:"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:209
 #, no-wrap
 msgid "setp parport.0.pin-09-invert TRUE\n"
-msgstr ""
+msgstr "setp parport.0.pin-09-invert TRUE\n"
 
 #. type: Title ===
 #: src/config/stepper.adoc:211
 #, no-wrap
 msgid "Adding PWM Spindle Speed Control"
-msgstr ""
+msgstr "Hinzufügen einer PWM-Spindeldrehzahlregelung"
 
 #. type: Plain text
 #: src/config/stepper.adoc:215
@@ -28690,6 +29248,8 @@ msgid ""
 "If your spindle can be controlled by a PWM signal, use the 'pwmgen' "
 "component to create the signal:"
 msgstr ""
+"Wenn Ihre Spindel durch ein PWM-Signal gesteuert werden kann, verwenden Sie "
+"die Komponente „pwmgen“, um das Signal zu erzeugen:"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:224
@@ -28703,6 +29263,13 @@ msgid ""
 "net spindle-pwm pwmgen.0.pwm => parport.0.pin-09-out\n"
 "setp pwmgen.0.scale 1800 # Change to your spindle's top speed in RPM\n"
 msgstr ""
+"loadrt pwmgen output_type=0\n"
+"addf pwmgen.update servo-thread\n"
+"addf pwmgen.make-pulses base-thread\n"
+"net spindle-speed-cmd spindle.0.speed-out => pwmgen.0.value\n"
+"net spindle-on spindle.0.on => pwmgen.0.enable\n"
+"net spindle-pwm pwmgen.0.pwm => parport.0.pin-09-out\n"
+"setp pwmgen.0.scale 1800 # Change to your spindle's top speed in RPM\n"
 
 #. type: Plain text
 #: src/config/stepper.adoc:230
@@ -28712,12 +29279,17 @@ msgid ""
 "to get the spindle to turn, follow the example in the 'nist-lathe' sample "
 "configuration to use a 'scale' component."
 msgstr ""
+"Dies setzt voraus, dass die Spindelsteuerung einfach auf PWM reagiert: 0 % "
+"PWM ergibt 0 U/min, 10 % PWM ergibt 180 U/min, usw. Wenn eine Mindest-PWM "
+"erforderlich ist, um die Spindel zum Drehen zu bringen, folgen Sie dem "
+"Beispiel in der Beispielkonfiguration 'nist-lathe' und verwenden Sie eine "
+"'scale' Komponente."
 
 #. type: Title ===
 #: src/config/stepper.adoc:231
 #, no-wrap
 msgid "Adding an enable signal"
-msgstr ""
+msgstr "Hinzufügen eines Aktivierungssignals (engl. enable)"
 
 #. type: Plain text
 #: src/config/stepper.adoc:236
@@ -28726,17 +29298,20 @@ msgid ""
 "command movement of the motors. For this reason there are already defined "
 "signals called 'Xen', 'Yen', 'Zen'."
 msgstr ""
+"Einige Verstärker (Antriebe) benötigen ein Freigabesignal, bevor sie die "
+"Bewegung der Motoren akzeptieren und befehlen. Aus diesem Grund gibt es "
+"bereits definierte Signale namens 'Xen', 'Yen', 'Zen'."
 
 #. type: Plain text
 #: src/config/stepper.adoc:238
 msgid "To connect them use the following example:"
-msgstr ""
+msgstr "Um sie zu verbinden, verwenden Sie das folgende Beispiel:"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:241
 #, no-wrap
 msgid "net Xen parport.0.pin-08-out\n"
-msgstr ""
+msgstr "net Xen parport.0.pin-08-out\n"
 
 #. type: Plain text
 #: src/config/stepper.adoc:248
@@ -28746,12 +29321,17 @@ msgid ""
 "faults, all the other drives will be disabled as well, so having only one "
 "enable signal / pin for all drives is a common practice."
 msgstr ""
+"Sie können entweder einen einzigen Pin haben, der alle Antriebe aktiviert, "
+"oder mehrere, je nach Ihrer Konfiguration. Beachten Sie jedoch, dass bei "
+"einer Störung einer Achse in der Regel auch alle anderen Antriebe "
+"deaktiviert werden, so dass nur ein Freigabesignal / Pin für alle Antriebe "
+"eine gängige Praxis ist."
 
 #. type: Title ===
 #: src/config/stepper.adoc:249
 #, no-wrap
 msgid "External ESTOP button"
-msgstr ""
+msgstr "Externe NOTAUS (engl, ESTOP)-Taste"
 
 #. type: Plain text
 #: src/config/stepper.adoc:253
@@ -28759,12 +29339,15 @@ msgid ""
 "The standard_pinout.hal file assumes no external ESTOP button. For more "
 "information on an external E-Stop see the estop_latch man page."
 msgstr ""
+"Die Datei standard_pinout.hal geht davon aus, dass keine externe ESTOP-Taste "
+"vorhanden ist. Weitere Informationen über einen externen Not-Aus-Schalter "
+"finden Sie in der Manpage estop_latch."
 
 #. type: Title =
 #: src/config/stepper-diagnostics.adoc:5
 #, no-wrap
 msgid "Stepper Diagnostics(((Stepper Diagnostics)))"
-msgstr ""
+msgstr "Stepper-Diagnose(((Stepper-Diagnose)))"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:19
@@ -28776,18 +29359,25 @@ msgid ""
 "will find the problem the fastest. In the real world this is not always the "
 "case, but it's usually a good place to start."
 msgstr ""
+"Wenn das, was Sie bekommen, nicht das ist, was Sie erwarten, haben Sie oft "
+"nur eine Erfahrung gemacht. Wenn man aus den Erfahrungen lernt, versteht man "
+"das Ganze besser. Die Diagnose von Problemen erfolgt am besten durch \"Teilen"
+" und Herrschen\".  Damit ist gemeint, dass sich das Problem am schnellsten "
+"finden lässt, wenn man jedes Mal 1/2 der Variablen aus der Gleichung "
+"entfernen kann. In der realen Welt ist dies nicht immer der Fall, aber es "
+"ist normalerweise ein guter Ausgangspunkt."
 
 #. type: Title ==
 #: src/config/stepper-diagnostics.adoc:20
 #, no-wrap
 msgid "Common Problems"
-msgstr ""
+msgstr "Häufige Probleme"
 
 #. type: Title ===
 #: src/config/stepper-diagnostics.adoc:22
 #, no-wrap
 msgid "Stepper Moves One Step"
-msgstr ""
+msgstr "Stepper bewegt sich einen Schritt"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:28
@@ -28797,23 +29387,30 @@ msgid ""
 "forward and jog backward keys, alternately , and the stepper moves one step "
 "each time, and in the same direction, there is your clue."
 msgstr ""
+"Der häufigste Grund, warum sich ein Schrittmotor bei einer Neuinstallation "
+"nicht bewegt, ist, dass die Schritt- und Richtungssignale vertauscht sind. "
+"Wenn Sie die Tasten \"Tippen vorwärts\" und \"Tippen rückwärts\" abwechselnd "
+"drücken und der Schrittmotor sich jedes Mal um einen Schritt und in dieselbe "
+"Richtung bewegt, haben Sie einen Anhaltspunkt."
 
 #. type: Title ===
 #: src/config/stepper-diagnostics.adoc:29
 #, no-wrap
 msgid "No Steppers Move"
-msgstr ""
+msgstr "Keine Stepper bewegen sich"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:33
 msgid "Many drives have an enable pin or need a charge pump to enable the output."
 msgstr ""
+"Viele Laufwerke haben einen Freigabe-Pin oder benötigen eine Ladungspumpe, "
+"um den Ausgang zu aktivieren."
 
 #. type: Title ===
 #: src/config/stepper-diagnostics.adoc:34
 #, no-wrap
 msgid "Distance Not Correct"
-msgstr ""
+msgstr "Abstand nicht korrekt"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:38
@@ -28821,18 +29418,21 @@ msgid ""
 "If you command the axis to move a specific distance and it does not move "
 "that distance, then your scale setting is wrong."
 msgstr ""
+"Wenn Sie der Achse befehlen, sich um eine bestimmte Strecke zu bewegen, und "
+"sie sich nicht um diese Strecke bewegt, dann ist Ihre Maßstabseinstellung "
+"falsch."
 
 #. type: Title ==
 #: src/config/stepper-diagnostics.adoc:39 src/plasma/qtplasmac.adoc:2599
 #, no-wrap
 msgid "Error Messages"
-msgstr ""
+msgstr "Fehlermeldungen"
 
 #. type: Title ===
 #: src/config/stepper-diagnostics.adoc:41
 #, no-wrap
 msgid "Following Error"
-msgstr ""
+msgstr "Folgender Fehler"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:49
@@ -28844,36 +29444,43 @@ msgid ""
 "error. Following errors usually are the result of one of the following on "
 "stepper systems."
 msgstr ""
+"Das Konzept des Schleppfehlers ist seltsam, wenn es um Schrittmotoren geht. "
+"Da sie ein Open-Loop-System sind, gibt es keine Positionsrückmeldung, um Sie "
+"wissen zu lassen, wenn Sie tatsächlich außerhalb des Bereichs sind. LinuxCNC "
+"berechnet, ob es mit der Bewegung mithalten kann, und wenn nicht, dann gibt "
+"es einen der folgenden Fehler. Folgende Fehler sind in der Regel das "
+"Ergebnis einer der folgenden auf Stepper-Systeme."
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:51
 msgid "FERROR too small"
-msgstr ""
+msgstr "FERROR zu klein (engl. FERROR too small)"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:52
 msgid "MIN_FERROR too small"
-msgstr ""
+msgstr "MIN_FERROR zu klein (engl. MIN_FERROR too small)"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:53
 msgid "MAX_VELOCITY too fast"
-msgstr ""
+msgstr "MAX_VELOCITY zu schnell (engl. MAX_VELOCITY too fast)"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:54
 msgid "MAX_ACCELERATION too fast"
-msgstr ""
+msgstr "MAX_ACCELERATION zu schnell (engl. MAX_ACCELERATION too fast)"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:55
 msgid "BASE_PERIOD set too long"
-msgstr ""
+msgstr "BASE_PERIOD zu lang eingestellt (engl. BASE_PERIOD set too long)"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:56
 msgid "Backlash added to an axis"
 msgstr ""
+"Zu einer Achse hinzugefügtes Umkehrspiel (engl. Backlash added to an axis)"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:61
@@ -28883,6 +29490,12 @@ msgid ""
 "long enough to get a good number to plug into the Stepconf Wizard, or if you "
 "set the Maximum Velocity or Maximum Acceleration too high."
 msgstr ""
+"Jeder der oben genannten Punkte kann dazu führen, dass das Echtzeit-Pulsing "
+"nicht in der Lage ist, die geforderte Schrittrate einzuhalten. Dies kann "
+"passieren, wenn Sie den Latenztest nicht lange genug durchgeführt haben, um "
+"einen guten Wert für den Stepconf Wizard zu erhalten, oder wenn Sie die "
+"maximale Geschwindigkeit oder die maximale Beschleunigung zu hoch "
+"eingestellt haben."
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:68
@@ -28894,23 +29507,32 @@ msgid ""
 "acceleration can be just a few percent above the motion planner "
 "acceleration."
 msgstr ""
+"Wenn Sie Umkehrspiel hinzufügten, müssen Sie die STEPGEN_MAXACCEL bis zu "
+"doppelt so hoch wie die MAX_ACCELERATION in dem AXIS Abschnitt der INI-Datei "
+"setzen für jede Achse, für die Sie ein Umkehrspiel erhöhten. LinuxCNC "
+"verwendet \"zusätzliche Beschleunigung\" bei Richtungswechsel, um das "
+"Umkehrspiel zu kompensieren. Ohne die Spiel-Korrektur kann die "
+"Beschleunigung des Schritt-Generators nur ein paar Prozent über der des "
+"Bewegungsplaners liegen."
 
 #. type: Title ===
 #: src/config/stepper-diagnostics.adoc:69
 #, no-wrap
 msgid "RTAPI Error"
-msgstr ""
+msgstr "RTAPI-Fehler"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:72
 msgid "When you get this error:"
-msgstr ""
+msgstr "Wenn Sie diese Fehlermeldung erhalten:"
 
 #. type: delimited block -
 #: src/config/stepper-diagnostics.adoc:75
 #, no-wrap
 msgid "RTAPI: ERROR: Unexpected realtime delay on task n\n"
 msgstr ""
+"RTAPI: ERROR: Unerwartete Echtzeitverzögerung bei Aufgabe n (engl. "
+"Unexpected realtime delay on task n)\n"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:86
@@ -28925,6 +29547,17 @@ msgid ""
 "for an extended period of time to find out if some hardware causes "
 "intermittent problems."
 msgstr ""
+"Dieser Fehler wird von rtapi auf der Grundlage eines Hinweises von RTAI "
+"erzeugt, dass eine Frist verpasst wurde. Dies ist in der Regel ein Hinweis "
+"darauf, dass die BASE_PERIOD im Abschnitt [EMCMOT] der ini-Datei zu niedrig "
+"eingestellt ist. Sie sollten den Latenztest über einen längeren Zeitraum "
+"durchführen, um festzustellen, ob bei Ihnen Verzögerungen auftreten, die "
+"dieses Problem verursachen könnten. Wenn Sie den Stepconf-Assistenten "
+"verwendet haben, führen Sie ihn erneut aus, testen Sie den Basisperioden-"
+"Jitter erneut und passen Sie den maximalen Basisperioden-Jitter auf der "
+"Seite mit den grundlegenden Maschineninformationen an. Möglicherweise müssen "
+"Sie den Test über einen längeren Zeitraum laufen lassen, um herauszufinden, "
+"ob eine bestimmte Hardware intermittierende Probleme verursacht."
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:90
@@ -28933,6 +29566,10 @@ msgid ""
 "real-time thread. If some element of your hardware is causing delays or your "
 "realtime threads are set too fast you will get this error."
 msgstr ""
+"LinuxCNC verfolgt die Anzahl der CPU-Zyklen zwischen den Aufrufen des "
+"Echtzeit-Threads. Wenn ein Element Ihrer Hardware verursacht Verzögerungen "
+"oder Ihre Echtzeit-Threads zu schnell eingestellt sind, werden Sie diesen "
+"Fehler erhalten."
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:95
@@ -28941,12 +29578,15 @@ msgid ""
 "too low you could get hundreds of thousands of error messages per second if "
 "more than one was displayed."
 msgstr ""
+"Dieser Fehler wird nur einmal pro Sitzung angezeigt. Wenn Sie Ihre "
+"BASE_PERIOD zu niedrig angesetzt haben, könnten Sie Hunderttausende von "
+"Fehlermeldungen pro Sekunde erhalten, wenn mehr als eine angezeigt würde."
 
 #. type: Title ==
 #: src/config/stepper-diagnostics.adoc:96 src/motion/external-offsets.adoc:197
 #, no-wrap
 msgid "Testing"
-msgstr ""
+msgstr "Testen"
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:106
@@ -28957,6 +29597,13 @@ msgid ""
 "step or more. If the motors are stalling, it is also possible you have "
 "either the MAX_ACCELERATION or MAX_VELOCITY set too high for that axis."
 msgstr ""
+"Wenn Sie feststellen, dass eine Achse über mehrere Bewegungen hinweg an der "
+"falschen Stelle landet, ist es wahrscheinlich, dass Sie die "
+"Richtungshaltezeiten oder das Schritt-Timing für Ihre Stepper-Treiber nicht "
+"korrekt eingestellt haben. Bei jedem Richtungswechsel kann ein Schritt oder "
+"mehr verloren gehen. Wenn die Motoren blockieren, ist es auch möglich, dass "
+"Sie entweder die MAX_ACCELERATION oder MAX_VELOCITY für diese Achse zu hoch "
+"eingestellt haben."
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:115
@@ -28969,6 +29616,15 @@ msgid ""
 "position will not end up 0.500\" that the axis window is showing. To test "
 "another axis just replace the Z with your axis in the G0 lines."
 msgstr ""
+"Mit dem folgenden Programm wird die Konfiguration der Z-Achse auf ihre "
+"korrekte Einstellung geprüft. Kopieren Sie das Programm in Ihr Verzeichnis \\"
+"~/emc2/nc_files und nennen Sie es TestZ.ngc oder ähnlich. Nullen Sie Ihre "
+"Maschine mit Z = 0,000 auf der Tischplatte. Laden Sie das Programm und "
+"führen Sie es aus. Es wird 200 Bewegungen von 0,5 bis 1\" machen. Wenn Sie "
+"ein Konfigurationsproblem haben, werden Sie feststellen, dass die "
+"Endposition nicht bei 0,500\" endet, wie es das Achsenfenster anzeigt. Um "
+"eine andere Achse zu testen, ersetzen Sie einfach die Z-Achse durch die "
+"gewünschte Achse in den G0-Zeilen."
 
 #. type: delimited block -
 #: src/config/stepper-diagnostics.adoc:142
@@ -28999,12 +29655,37 @@ msgid ""
 "( msg, Done...Z should be exactly .5\" above table )\n"
 "M2\n"
 msgstr ""
+"( Testprogramm, um zu sehen, ob die Z-Achse ihre Position verliert )\n"
+"( msg, Test 1 der Z-Achsenkonfiguration )\n"
+"G20 #1000=100 ( iteriere 100 mal )\n"
+"( diese Schleife hat Verzögerungen nach den Bewegungen )\n"
+"( testet Beschleunigungs- und Geschwindigkeitseinstellungen )\n"
+"o100 while [#1000]\n"
+"   G0 Z1.000\n"
+"   G4 P0.250\n"
+"   G0 Z0.500\n"
+"   G4 P0.250\n"
+"   #1000 = [#1000 - 1]\n"
+"o100 endwhile\n"
+"( msg, Test 2 der Z-Achsenkonfiguration S zum Fortfahren)\n"
+"M1 (hier anhalten)\n"
+"#1000=100 ( Schleife 100 mal )\n"
+"( die nächste Schleife hat keine Verzögerungen nach den Bewegungen )\n"
+"( testet die Richtungshaltezeiten in der Treiberkonfiguration und auch die "
+"maximale Beschleunigungseinstellung )\n"
+"o101 while [#1000]\n"
+"   G0 Z1.000\n"
+"   G0 Z0.500\n"
+"   #1000 = [#1000 - 1]\n"
+"o101 endwhile\n"
+"( msg, Done...Z sollte genau .5\" über dem Tisch liegen )\n"
+"M2\n"
 
 #. type: Title =
 #: src/config/stepper-quickstart.adoc:5
 #, no-wrap
 msgid "Stepper Quickstart"
-msgstr ""
+msgstr "Stepper Schnellstart"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:11
@@ -29014,6 +29695,11 @@ msgid ""
 "the Internet and wait for the update manager to pop up and get the latest "
 "updates for LinuxCNC and Ubuntu before continuing."
 msgstr ""
+"Dieser Abschnitt geht davon aus, dass Sie eine Standardinstallation von der "
+"Live-CD durchgeführt haben. Nach der Installation wird empfohlen, den "
+"Computer mit dem Internet zu verbinden und darauf zu warten, dass der Update-"
+"Manager erscheint, um die neuesten Updates für LinuxCNC und Ubuntu zu "
+"erhalten, bevor Sie fortfahren."
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:19
@@ -29024,12 +29710,17 @@ msgid ""
 "thing you need to do.  Follow the instructions <<sec:latency-test,here>> to "
 "run the latency test."
 msgstr ""
+"Der Latenztest bestimmt, wie spät Ihr Computerprozessor auf eine Anfrage "
+"reagiert. Manche Hardware kann die Verarbeitung unterbrechen, was beim "
+"Betrieb einer CNC-Maschine zu verpassten Schritten führen kann.  Dies ist "
+"der erste Schritt, den Sie tun müssen.  Folgen Sie den Anweisungen <sec"
+":latency-test,hier>>, um den Latenztest durchzuführen."
 
 #. type: Title ==
 #: src/config/stepper-quickstart.adoc:21
 #, no-wrap
 msgid "Sherline(((Sherline)))"
-msgstr ""
+msgstr "Sherline(((Sherline)))"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:26
@@ -29038,12 +29729,15 @@ msgid ""
 "is on the main menu CNC/EMC then pick the Sherline configuration that "
 "matches yours and save a copy."
 msgstr ""
+"Wenn Sie eine Sherline haben, sind mehrere vordefinierte Konfigurationen "
+"vorhanden.  Diese finden Sie im Hauptmenü CNC/EMC. Wählen Sie dann die "
+"Sherline-Konfiguration, die Ihrer entspricht, und speichern Sie eine Kopie."
 
 #. type: Title ==
 #: src/config/stepper-quickstart.adoc:28
 #, no-wrap
 msgid "Xylotex(((Xylotex)))"
-msgstr ""
+msgstr "Xylotex(((Xylotex)))"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:33
@@ -29052,17 +29746,21 @@ msgid ""
 "the <<cha:stepconf-wizard,Stepper Config Wizard>>.  LinuxCNC has provided "
 "quick setup for the Xylotex machines."
 msgstr ""
+"Wenn Sie eine Xylotex haben, können Sie die folgenden Abschnitte "
+"überspringen und gehen Sie direkt auf die <<cha:stepconf-wizard,Schrittmotor "
+"Konfigurations-Assistenz>> (engl. Stepper Config Wizard).  LinuxCNC hat "
+"schnelle Einrichtung für die Xylotex Maschinen zur Verfügung gestellt."
 
 #. type: Title ==
 #: src/config/stepper-quickstart.adoc:34
 #, no-wrap
 msgid "Machine Information"
-msgstr ""
+msgstr "Maschineninformationen"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:37
 msgid "Gather the information about each axis of your machine."
-msgstr ""
+msgstr "Sammeln Sie die Informationen über jede Achse Ihrer Maschine."
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:43
@@ -29073,24 +29771,30 @@ msgid ""
 "http://wiki.linuxcnc.org/[list] is also on the user maintained LinuxCNC wiki "
 "site of more drives."
 msgstr ""
+"Das Timing des Antriebs ist in Nanosekunden angegeben. Wenn Sie sich über "
+"das Timing unsicher sind, so sind viele gängige Antriebe bereits durch den "
+"Stepper-Konfigurationsassistenten beschrieben.  Beachten Sie einige neuere "
+"Gecko-Antriebe ein anderes Timing haben als das Original. Ein http://wiki."
+"linuxcnc.org/[Liste] ist auch auf der Benutzer gepflegt LinuxCNC Wiki-Site "
+"von mehr Laufwerke."
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:46
 #, no-wrap
 msgid "Drive Type"
-msgstr ""
+msgstr "Treiber-Typ"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:46
 #, no-wrap
 msgid "Step Time ns"
-msgstr ""
+msgstr "Schrittzeit ns"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:46
 #, no-wrap
 msgid "Step Space ns"
-msgstr ""
+msgstr "Schwittweite ns"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:46
@@ -29111,7 +29815,7 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:932
 #, no-wrap
 msgid "X"
-msgstr ""
+msgstr "X"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:48 src/config/stepper-quickstart.adoc:87
@@ -29120,7 +29824,7 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:930
 #, no-wrap
 msgid "Y"
-msgstr ""
+msgstr "Y"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:49 src/config/stepper-quickstart.adoc:88
@@ -29129,13 +29833,13 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:783 src/plasma/qtplasmac.adoc:934
 #, no-wrap
 msgid "Z"
-msgstr ""
+msgstr "Z"
 
 #. type: Title ==
 #: src/config/stepper-quickstart.adoc:53
 #, no-wrap
 msgid "Pinout Information"
-msgstr ""
+msgstr "Informationen zur Pinbelegung"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:57
@@ -29143,42 +29847,44 @@ msgid ""
 "Gather the information about the connections from your machine to the PC "
 "parallel port."
 msgstr ""
+"Sammeln Sie die Informationen über die Verbindungen zwischen Ihrem Rechner "
+"und dem parallelen PC-Anschluss."
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:60
 #, no-wrap
 msgid "Output Pin"
-msgstr ""
+msgstr "Ausgangs-Pin"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:60
 #, no-wrap
 msgid "Typ. Function"
-msgstr ""
+msgstr "Typ. Funktion"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:60 src/config/stepper-quickstart.adoc:61
 #, no-wrap
 msgid "If Different"
-msgstr ""
+msgstr "Wenn Unterschiedlich"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:60
 #, no-wrap
 msgid "Input Pin"
-msgstr ""
+msgstr "Input Pin"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:61
 #, no-wrap
 msgid "E-Stop Out"
-msgstr ""
+msgstr "E-Stop Out"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:61
 #, no-wrap
 msgid "X Limit/Home"
-msgstr ""
+msgstr "X End-/Referenzschalter"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:62 src/drivers/gm.adoc:66
@@ -29195,26 +29901,26 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3431
 #, no-wrap
 msgid "2"
-msgstr ""
+msgstr "2"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:62
 #, no-wrap
 msgid "X Step"
-msgstr ""
+msgstr "X Schritt"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:62 src/hal/parallel-port.adoc:129
 #: src/plasma/qtplasmac.adoc:3440 src/remap/remap.adoc:2117
 #, no-wrap
 msgid "11"
-msgstr ""
+msgstr "11"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:62
 #, no-wrap
 msgid "Y Limit/Home"
-msgstr ""
+msgstr "Y End-/Referenzschalter"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:63 src/drivers/gm.adoc:59
@@ -29223,13 +29929,13 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:2346 src/plasma/qtplasmac.adoc:3432
 #, no-wrap
 msgid "3"
-msgstr ""
+msgstr "3"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:63
 #, no-wrap
 msgid "X Direction"
-msgstr ""
+msgstr "X Richtung"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:63 src/drivers/hostmot2.adoc:306
@@ -29243,13 +29949,13 @@ msgstr ""
 #: src/remap/remap.adoc:2118
 #, no-wrap
 msgid "12"
-msgstr ""
+msgstr "12"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:63
 #, no-wrap
 msgid "Z Limit/Home"
-msgstr ""
+msgstr "Z End-/Referenzschalter"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:64 src/drivers/gm.adoc:65
@@ -29269,26 +29975,26 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3433
 #, no-wrap
 msgid "4"
-msgstr ""
+msgstr "4"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:64
 #, no-wrap
 msgid "Y Step"
-msgstr ""
+msgstr "Y-Schritt"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:64 src/hal/parallel-port.adoc:131
 #: src/plasma/qtplasmac.adoc:3442 src/remap/remap.adoc:2119
 #, no-wrap
 msgid "13"
-msgstr ""
+msgstr "13"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:64
 #, no-wrap
 msgid "A Limit/Home"
-msgstr ""
+msgstr "A End-/Referenzschalter"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:65 src/drivers/gm.adoc:59
@@ -29297,13 +30003,13 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3434
 #, no-wrap
 msgid "5"
-msgstr ""
+msgstr "5"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:65
 #, no-wrap
 msgid "Y Direction"
-msgstr ""
+msgstr "Y-Richtung"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:65 src/hal/parallel-port.adoc:133
@@ -29311,13 +30017,13 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3444 src/remap/remap.adoc:2121
 #, no-wrap
 msgid "15"
-msgstr ""
+msgstr "15"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:65
 #, no-wrap
 msgid "Probe In"
-msgstr ""
+msgstr "Sonde In"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:66 src/drivers/gm.adoc:65
@@ -29327,13 +30033,13 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3435
 #, no-wrap
 msgid "6"
-msgstr ""
+msgstr "6"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:66
 #, no-wrap
 msgid "Z Step"
-msgstr ""
+msgstr "Z Schritt"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:67 src/drivers/gm.adoc:59
@@ -29342,13 +30048,13 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:3436
 #, no-wrap
 msgid "7"
-msgstr ""
+msgstr "7"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:67
 #, no-wrap
 msgid "Z Direction"
-msgstr ""
+msgstr "Z Richtung"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:68 src/drivers/gm.adoc:65
@@ -29366,32 +30072,32 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:2351 src/plasma/qtplasmac.adoc:3437
 #, no-wrap
 msgid "8"
-msgstr ""
+msgstr "8"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:68
 #, no-wrap
 msgid "A Step"
-msgstr ""
+msgstr "A Schritt"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:69
 #, no-wrap
 msgid "A Direction"
-msgstr ""
+msgstr "A Richtung"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:70 src/hal/parallel-port.adoc:132
 #: src/plasma/qtplasmac.adoc:3443 src/remap/remap.adoc:2120
 #, no-wrap
 msgid "14"
-msgstr ""
+msgstr "14"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:70
 #, no-wrap
 msgid "Spindle CW"
-msgstr ""
+msgstr "Spindel Uhrzeigersinn"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:71 src/drivers/hostmot2.adoc:285
@@ -29400,26 +30106,26 @@ msgstr ""
 #: src/remap/remap.adoc:2122
 #, no-wrap
 msgid "16"
-msgstr ""
+msgstr "16"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:71
 #, no-wrap
 msgid "Spindle PWM"
-msgstr ""
+msgstr "Spindel PWM"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:72 src/hal/parallel-port.adoc:135
 #: src/plasma/qtplasmac.adoc:3446 src/remap/remap.adoc:2123
 #, no-wrap
 msgid "17"
-msgstr ""
+msgstr "17"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:72
 #, no-wrap
 msgid "Amplifier Enable"
-msgstr ""
+msgstr "Verstärker Aktivieren"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:77
@@ -29427,12 +30133,15 @@ msgid ""
 "Note any pins not used should be set to Unused in the drop down box.  These "
 "can always be changed later by running Stepconf again."
 msgstr ""
+"Beachten Sie, dass alle nicht verwendeten Pins in der Dropdown-Box auf "
+"Unused gesetzt werden sollten.  Diese können später jederzeit geändert "
+"werden, indem Stepconf erneut ausgeführt wird."
 
 #. type: Title ==
 #: src/config/stepper-quickstart.adoc:78
 #, no-wrap
 msgid "Mechanical Information"
-msgstr ""
+msgstr "Mechanische Informationen"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:82
@@ -29440,36 +30149,39 @@ msgid ""
 "Gather information on steps and gearing. The result of this is steps per "
 "user unit which is used for SCALE in the .ini file."
 msgstr ""
+"Sammeln Sie Informationen über Schritte und Getriebe. Das Ergebnis sind "
+"Schritte pro Benutzereinheit, die für SCALE in der .ini-Datei verwendet "
+"werden."
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:85
 #, no-wrap
 msgid "Steps/Rev."
-msgstr ""
+msgstr "Schritte/Umdr."
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:85
 #, no-wrap
 msgid "Micro Steps"
-msgstr ""
+msgstr "Mikro-Schritte"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:85
 #, no-wrap
 msgid "Motor Teeth"
-msgstr ""
+msgstr "Motor Verzahnung"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:85
 #, no-wrap
 msgid "Leadscrew Teeth"
-msgstr ""
+msgstr "Leitspindel Zähne"
 
 #. type: Table
 #: src/config/stepper-quickstart.adoc:86
 #, no-wrap
 msgid "Leadscrew Pitch"
-msgstr ""
+msgstr "Steigung der Leitspindel"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:95
@@ -29477,6 +30189,8 @@ msgid ""
 "'Steps per revolution' - is how many stepper-motor-steps it takes to turn "
 "the stepper motor one revolution.  Typical is 200."
 msgstr ""
+"'Schritte pro Umdrehung' - gibt an, wie viele Schritte der Schrittmotor für "
+"eine Umdrehung benötigt.  Typisch sind 200."
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:101
@@ -29485,6 +30199,10 @@ msgid ""
 "one full step.  If microstepping is not used, this number will be 1.  If "
 "microstepping is used the value will depend on the stepper drive hardware."
 msgstr ""
+"Micro Steps' - gibt an, wie viele Schritte der Antrieb benötigt, um den "
+"Schrittmotor einen vollen Schritt zu bewegen.  Wenn kein Microstepping "
+"verwendet wird, ist diese Zahl 1.  Wenn Microstepping verwendet wird, hängt "
+"der Wert von der Hardware des Schrittmotors ab."
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:105
@@ -29501,6 +30219,10 @@ msgid ""
 "leadscrew turn.  If you're setting up in inches then it is inches per turn.  "
 "If you're setting up in millimeters then it is millimeters per turn."
 msgstr ""
+"Leitspindelsteigung' - gibt an, wie viel Bewegung (in Benutzereinheiten) in "
+"einer Leitspindelumdrehung stattfindet.  Wenn Sie auf Zoll eingestellt sind, "
+"ist es Zoll pro Umdrehung.  Wenn Sie in Millimetern einstellen, sind es "
+"Millimeter pro Umdrehung."
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:113
@@ -29508,12 +30230,15 @@ msgid ""
 "The net result you're looking for is how many CNC-output-steps it takes to "
 "move one user unit (inches or mm)."
 msgstr ""
+"Das Nettoergebnis, nach dem Sie suchen, ist die Anzahl der CNC-"
+"Ausgabeschritte, die erforderlich sind, um eine Benutzereinheit (Zoll oder "
+"mm) zu bewegen."
 
 #. type: Block title
 #: src/config/stepper-quickstart.adoc:114
 #, no-wrap
 msgid "Units inches"
-msgstr ""
+msgstr "Einheiten Zoll"
 
 #. type: delimited block .
 #: src/config/stepper-quickstart.adoc:122
@@ -29525,38 +30250,49 @@ msgid ""
 "Leadscrew Teeth =  40\n"
 "Leadscrew Pitch =   0.2000 inches per turn\n"
 msgstr ""
+"Stepper = 200 Schritte pro Umdrehung\n"
+"Antrieb = 10 Mikroschritte pro Schritt\n"
+"Motorverzahnung = 20\n"
+"Leitspindelzähne = 40\n"
+"Steigung der Leitspindel = 0,2000 Zoll pro Umdrehung\n"
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:126
 msgid "From the above information, the leadscrew moves 0.200 inches per turn."
 msgstr ""
+"Aus den obigen Angaben geht hervor, dass sich die Leitspindel um 0,200 Zoll "
+"pro Umdrehung bewegt."
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:127
 msgid "The motor turns 2.000 times per 1 leadscrew turn."
-msgstr ""
+msgstr "Der Motor dreht sich 2.000 Mal pro 1 Spindeldrehung."
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:128
 msgid "The drive takes 10 microstep inputs to make the stepper step once."
 msgstr ""
+"Der Antrieb benötigt 10 Mikroschritt-Eingänge, um den Schrittmotor einen "
+"vollen Schritt zu bewegen."
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:129
 msgid "The drive needs 2000 steps to turn the stepper one revolution."
 msgstr ""
+"Der Antrieb benötigt 2000 Schritte für den Stepper für eine vollständige "
+"Umdrehung."
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:131
 #: src/config/stepper-quickstart.adoc:161
 msgid "So the scale needed is:"
-msgstr ""
+msgstr "Die erforderliche Skala lautet also:"
 
 #. type: Target for macro image
 #: src/config/stepper-quickstart.adoc:132
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "images/step-calc-inch-math.png"
-msgstr ""
+msgstr "images/step-calc-inch-math.png"
 
 #. latexmath:[
 #. \frac{200 motor steps}{1 motor rev} \times
@@ -29568,7 +30304,7 @@ msgstr ""
 #: src/config/stepper-quickstart.adoc:143
 #, no-wrap
 msgid "Units mm"
-msgstr ""
+msgstr "Einheiten mm"
 
 #. type: delimited block .
 #: src/config/stepper-quickstart.adoc:151
@@ -29580,43 +30316,51 @@ msgid ""
 "    Leadscrew Teeth =  90\n"
 "    Leadscrew Pitch =   5.00 mm per turn\n"
 msgstr ""
+"    Stepper = 200 Schritte pro Umdrehung\n"
+"    Antrieb = 8 Mikroschritte pro Schritt\n"
+"    Motorverzahnung = 30\n"
+"    Leitspindelzähne = 90\n"
+"    Gewindespindelsteigung = 5,00 mm pro Umdrehung\n"
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:155
 msgid "From the above information:"
-msgstr ""
+msgstr "Aus den oben genannten Informationen:"
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:156
 msgid "The leadscrew moves 5.00 mm per turn."
-msgstr ""
+msgstr "Die Leitspindel bewegt sich 5,00 mm pro Umdrehung."
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:157
 msgid "The motor turns 3.000 times per 1 leadscrew turn."
-msgstr ""
+msgstr "Der Motor dreht sich 3.000 Mal pro 1 Umdrehung der Leitspindel."
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:158
 msgid "The drive takes 8 microstep inputs to make the stepper step once."
 msgstr ""
+"Der Antrieb benötigt 8 Mikroschritt-Eingänge, um den Schrittmotor einmal zu "
+"bewegen."
 
 #. type: delimited block =
 #: src/config/stepper-quickstart.adoc:159
 msgid "The drive needs 1600 steps to turn the stepper one revolution."
 msgstr ""
+"Der Antrieb benötigt 1600 Schritte, um den Stepper eine Umdrehung zu drehen."
 
 #. type: Target for macro image
 #: src/config/stepper-quickstart.adoc:162
 #, no-wrap
 msgid "images/step-calc-mm-math.png"
-msgstr ""
+msgstr "images/step-calc-mm-math.png"
 
 #. type: Title =
 #: src/drivers/ax5214h.adoc:5
 #, no-wrap
 msgid "AX5214H Driver"
-msgstr ""
+msgstr "AX5214H Driver"
 
 #. type: Plain text
 #: src/drivers/ax5214h.adoc:12
@@ -204922,137 +205666,137 @@ msgstr ""
 #: man/man9/xhc_hb04_util.9:79
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.out1> s32 out "
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.out1> s32 out "
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:83
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.out2> s32 out "
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.out2> s32 out"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:87
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.out3> s32 out "
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.out3> s32 out"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:91
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.scale0> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.scale0> float in (Standard: I<1.0>)"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:95
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.scale1> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.scale1> float in (Standard: I<1.0>)"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:99
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.scale2> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I B<.<N>scale2> float in (Standard: I<1.0>)"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:103
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.scale3> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.scale3> float in (Standard: I<1.0>)"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:107
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.coef0> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.coef0> float in (Standard: I<1.0>)"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:111
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.coef1> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I B<.<N>coef1> float in (Standard: I<1.0>)"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:115
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.coef2> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I B<.<N>coef2> float in (Standard: I<1.0>)"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:119
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.coef3> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.coef3> float in (Standard: I<1.0>)"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:123
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.divide-by-k-in> float in "
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.divide-by-k-in> float in "
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:127
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.divide-by-k-out> float out "
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.divide-by-k-out> float out"
 
 #. type: TP
 #: man/man9/xhc_hb04_util.9:131
 #, no-wrap
 msgid "B<xhc-hb04-util.>I<N>B<.k> float in (default: I<1.0>)"
-msgstr ""
+msgstr "B<xhc-hb04-util.>I<N>B<.k> float in (Standard: I<1.0>)"
 
 #. type: TH
 #: man/man9/xor2.9:9
 #, no-wrap
 msgid "XOR2"
-msgstr ""
+msgstr "XOR2"
 
 #. type: Plain text
 #: man/man9/xor2.9:13
 msgid "xor2 - Two-input XOR (exclusive OR) gate"
-msgstr ""
+msgstr "xor2 - XOR-Gatter mit zwei Eingängen (Exklusiv-ODER)"
 
 #. type: Plain text
 #: man/man9/xor2.9:16
 msgid "B<loadrt xor2 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt xor2 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 
 #. type: TP
 #: man/man9/xor2.9:17
 #, no-wrap
 msgid "B<xor2.>I<N>"
-msgstr ""
+msgstr "B<xoder2.>I<N>"
 
 #. type: TP
 #: man/man9/xor2.9:21
 #, no-wrap
 msgid "B<xor2.>I<N>B<.in0> bit in "
-msgstr ""
+msgstr "B<xor2.>I<N>B<.in0> bit in"
 
 #. type: TP
 #: man/man9/xor2.9:25
 #, no-wrap
 msgid "B<xor2.>I<N>B<.in1> bit in "
-msgstr ""
+msgstr "B<xor2.>I<N>B<.in1> bit in"
 
 #. type: TP
 #: man/man9/xor2.9:29
 #, no-wrap
 msgid "B<xor2.>I<N>B<.out> bit out "
-msgstr ""
+msgstr "B<xor2.>I<N>B<.out> bit out"
 
 #. type: TP
 #: man/man9/xor2.9:34
 #, no-wrap
 msgid "B<in0=TRUE in1=FALSE>"
-msgstr ""
+msgstr "B<in0=TRUE in1=FALSE>"
 
 #. type: TQ
 #: man/man9/xor2.9:36
 #, no-wrap
 msgid "B<in0=FALSE in1=TRUE>"
-msgstr ""
+msgstr "B<in0=FALSE in1=TRUE>"
 
 #. type: Plain text
 #: html/gcode.html:5
@@ -205063,6 +205807,10 @@ msgid ""
 "E<lt>!-- \n"
 "Copyright (C) 2006, 2007 Jeff Epler\n"
 msgstr ""
+"E<lt>!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\"\n"
+"   \"http://www.w3.org/TR/html4/strict.dtd\"E<gt>\n"
+"E<lt>!-- \n"
+"Copyright (C) 2006, 2007 Jeff Epler\n"
 
 #. type: Plain text
 #: html/gcode.html:10
@@ -205073,6 +205821,10 @@ msgid ""
 "    the Free Software Foundation; either version 2 of the License, or\n"
 "    (at your option) any later version.\n"
 msgstr ""
+"    This program is free software; you can redistribute it and/or modify\n"
+"    it under the terms of the GNU General Public License as published by\n"
+"    the Free Software Foundation; either version 2 of the License, or\n"
+"    (at your option) any later version.\n"
 
 #. type: Plain text
 #: html/gcode.html:15
@@ -205083,6 +205835,10 @@ msgid ""
 "    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n"
 "    GNU General Public License for more details.\n"
 msgstr ""
+"    This program is distributed in the hope that it will be useful,\n"
+"    but WITHOUT ANY WARRANTY; without even the implied warranty of\n"
+"    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n"
+"    GNU General Public License for more details.\n"
 
 #. type: Plain text
 #: html/gcode.html:44
@@ -205123,9 +205879,44 @@ msgid ""
 "E<lt>TITLEE<gt>LinuxCNC \"G-Code\" Quick ReferenceE<lt>/TITLEE<gt>\n"
 "E<lt>/HEADE<gt>\n"
 msgstr ""
+"    You should have received a copy of the GNU General Public License\n"
+"    along with this program; if not, write to the Free Software\n"
+"    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 "
+"USA.\n"
+"--E<gt>\n"
+"E<lt>HTMLE<gt>\n"
+"E<lt>HEADE<gt>\n"
+"E<lt>meta http-equiv=\"Content-Type\" content=\"text/html;charset=utf-8\"E"
+"<gt>\n"
+"E<lt>STYLE type=\"text/css\"E<gt>E<lt>!--\n"
+"table { border: 1px solid black; border-collapse: collapse; }\n"
+"table #titlerow th { border-bottom: 2px solid black; border-left: 2px solid "
+"black; text-align: center; }\n"
+"table #titlerow th:first-child { border-bottom: 2px solid black; border-left:"
+" 0px; text-align: center; }\n"
+"table td:first-child { border-left: 0px; }\n"
+"table td { border-left: 1px solid black; padding-left: .25em; padding-right: "
+".25em; }\n"
+"table th { text-align: left; border-bottom: 1px solid black; border-top: 1px "
+"solid black; }\n"
+"@media print {\n"
+"@page { margin: .150in; }\n"
+"html { padding: 0; margin: 0; }\n"
+"body { padding: 3px; margin: 3px; }\n"
+"* { font-size: 8pt }\n"
+"a { text-decoration: none; color: black; }\n"
+"table { width: 100%; }\n"
+"}\n"
+"td { background: white; color: black; }\n"
+"tr.odd td { background: #d9d9d9; }\n"
+"tr.head td, tr.head th { background: black; color: white; }\n"
+"--E<gt>E<lt>/STYLEE<gt>\n"
+"E<lt>TITLEE<gt>LinuxCNC \"G-Code\" Quick ReferenceE<lt>/TITLEE<gt>\n"
+"E<lt>/HEADE<gt>\n"
 
 #. type: Plain text
 #: html/gcode.html:62
+#, fuzzy
 msgid ""
 "E<lt>BODYE<gt> E<lt>TABLE ID=ref1E<gt> E<lt>CAPTIONE<gt> LinuxCNC \"G-Code\" "
 "Quick Reference E<lt>/CAPTIONE<gt> E<lt>COL id=\"group\"E<gt> E<lt>COL "
@@ -205160,9 +205951,41 @@ msgid ""
 "HREF=\"gcode/g-code.html#gcode:g80\"E<gt>G80E<lt>/AE<gt> "
 "E<lt>TDE<gt>E<lt>TDE<gt>Cancel Canned CycleE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>BODYE<gt> E<lt>TABLE ID=ref1E<gt> E<lt>CAPTIONE<gt> LinuxCNC \"G-Code\" "
+"Quick Reference E<lt>/CAPTIONE<gt> E<lt>COL id=\"group\"E<gt> E<lt>COL id="
+"\"code\"E<gt> E<lt>COL id=\"params\"E<gt> E<lt>COL id=\"description\"E<gt> "
+"E<lt>TR id=\"titlerow\"E<gt> E<lt>THE<gt>Code E<lt>THE<gt>Parameter "
+"E<lt>THE<gt>Beschreibung E<lt>/TRE<gt> E<lt>TRE<gt>E<lt>THE<gt>MotionE<lt>TD "
+"COLSPAN=2 STYLE=\"border-bottom: 1px solid black\"E<gt>(X Y Z A B C U V W "
+"apply to all motions)E<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF="
+"\"gcode/g-code.html#gcode:g0\"E<gt>G0E<lt>/"
+"AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Rapid MoveE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g1\"E"
+"<gt>G1E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Lineare BewegzngE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g2-g3\"E"
+"<gt>G2, G3E<lt>/AE<gt>E<lt>TDE<gt>I J K or R, "
+"PE<lt>TDE<gt>BogenbewegungE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF="
+"\"gcode/g-code.html#gcode:g4\"E"
+"<gt>G4E<lt>/AE<gt>E<lt>TDE<gt>PE<lt>TDE<gt>DwellE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g5\"E"
+"<gt>G5E<lt>/AE<gt>E<lt>TDE<gt>I J P QE<lt>TDE<gt>Kubischer SplineE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g5.1\"E"
+"<gt>G5.1E<lt>/AE<gt>E<lt>TDE<gt>I JE<lt>TDE<gt>Quadratischer SplineE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g5.2-g5"
+".3\"E<gt>G5.2E<lt>/AE<gt>E<lt>TDE<gt>P LE<lt>TDE<gt>NURBSE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g38\"E"
+"<gt>G38.2 - G38.5E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Straight ProbeE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g33\"E"
+"<gt>G33E<lt>/AE<gt>E<lt>TDE<gt>K ($)E<lt>TDE<gt>Spindel Synchronisierte "
+"BewegungE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code."
+"html#gcode:g33.1\"E<gt>G33.1E<lt>/AE<gt>E<lt>TDE<gt>K ($)E<lt>TDE<gt>Rigid "
+"TappingE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code."
+"html#gcode:g80\"E<gt>G80E<lt>/AE<gt> E<lt>TDE<gt>E<lt>TDE<gt>Cancel Canned "
+"CycleE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:73
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>THE<gt>Canned cyclesE<lt>TD COLSPAN=2E<gt>(X Y Z or U V W "
 "apply to canned cycles, depending on active plane)E<lt>/TRE<gt> "
@@ -205193,9 +206016,32 @@ msgid ""
 "HREF=\"gcode/g-code.html#gcode:g76\"E<gt>G76E<lt>/AE<gt>E<lt>TDE<gt>P Z I J "
 "R K Q H L E ($)E<lt>TDE<gt>Threading CycleE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>THE<gt>Canned cyclesE<lt>TD COLSPAN=2E<gt>(X Y Z or U V W "
+"apply to canned cycles, depending on active plane)E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g81\"E"
+"<gt>G81E<lt>/AE<gt>E<lt>TDE<gt>R L (P)E<lt>TDE<gt>Drilling CycleE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g82\"E"
+"<gt>G82E<lt>/AE<gt>E<lt>TDE<gt>R L (P)E<lt>TDE<gt>Drilling Cycle, DwellE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g83\"E"
+"<gt>G83E<lt>/AE<gt>E<lt>TDE<gt>R L QE<lt>TDE<gt>Drilling Cycle, PeckE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g84\"E"
+"<gt>G84E<lt>/AE<gt>E<lt>TDE<gt>R L (P) ($)E<lt>TDE<gt>Right-hand Tapping "
+"Cycle, DwellE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code."
+"html#gcode:g73\"E<gt>G73E<lt>/AE<gt>E<lt>TDE<gt>R L QE<lt>TDE<gt>Drilling "
+"Cycle, Chip BreakingE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode"
+"/g-code.html#gcode:g74\"E<gt>G74E<lt>/AE<gt>E<lt>TDE<gt>R L (P) "
+"($)E<lt>TDE<gt>Left-hand Tapping Cycle, DwellE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g85\"E"
+"<gt>G85E<lt>/AE<gt>E<lt>TDE<gt>R L (P)E<lt>TDE<gt>Boring Cycle, Feed "
+"OutE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code."
+"html#gcode:g89\"E<gt>G89E<lt>/AE<gt>E<lt>TDE<gt>R L (P)E<lt>TDE<gt>Boring "
+"Cycle, Dwell, Feed OutE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF="
+"\"gcode/g-code.html#gcode:g76\"E<gt>G76E<lt>/AE<gt>E<lt>TDE<gt>P Z I J R K Q "
+"H L E ($)E<lt>TDE<gt>Threading CycleE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:79
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Distance ModeE<lt>/TRE<gt> "
 "E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A "
@@ -205210,18 +206056,33 @@ msgid ""
 "HREF=\"gcode/g-code.html#gcode:g8\"E<gt>G8E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Lathe "
 "Radius ModeE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Distance ModeE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g90-g91\"E"
+"<gt>G90, G91E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Distance ModeE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g90.1-g91.1\"E"
+"<gt>G90.1, G91.1E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Arc Distance ModeE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g7\"E"
+"<gt>G7E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Lathe Diameter ModeE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g8\"E"
+"<gt>G8E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Lathe Radius ModeE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:82
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Feed Rate Mode E<lt>/TRE<gt> "
 "E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A "
 "HREF=\"gcode/g-code.html#gcode:g93-g94-g95\"E<gt>G93, G94, "
 "G95E<lt>/AE<gt>E<lt>TDE<gt>S ($)E<lt>TDE<gt>Feed Rate ModeE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Feed Rate Mode E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g93-g94-g95\"E"
+"<gt>G93, G94, G95E<lt>/AE<gt>E<lt>TDE<gt>S ($)E<lt>TDE<gt>Feed Rate "
+"ModeE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:87
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Spindle Control E<lt>/TRE<gt> "
 "E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A "
@@ -205234,18 +206095,32 @@ msgid ""
 "G97E<lt>/AE<gt>E<lt>TDE<gt> S D ($)E<lt>TDE<gt>Spindle Control "
 "ModeE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Spindle Control E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/m-code.html#mcode:m3-m4-m5\"E"
+"<gt>M3, M4, M5E<lt>/AE<gt>E<lt>TDE<gt>S ($)E<lt>TDE<gt>Spindle ControlE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/m-code.html#mcode:m19\"E"
+"<gt>M19E<lt>/AE<gt>E<lt>TDE<gt>R Q (P) ($)E<lt>TDE<gt>Orient SpindleE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g96-"
+"g97\"E<gt>G96, G97E<lt>/AE<gt>E<lt>TDE<gt> S D ($)E<lt>TDE<gt>Spindle "
+"Control ModeE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:90
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Coolant E<lt>/TRE<gt> "
 "E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A "
 "HREF=\"gcode/m-code.html#mcode:m7-m8-m9\"E<gt>M7, M8, "
 "M9E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Coolant ControlE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Coolant E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/m-code.html#mcode:m7-m8-m9\"E"
+"<gt>M7, M8, M9E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Coolant "
+"ControlE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:96
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Tool Length Offset E<lt>/TRE<gt> "
 "E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A "
@@ -205260,9 +206135,20 @@ msgid ""
 "HREF=\"gcode/g-code.html#gcode:g49\"E<gt>G49E<lt>/AE<gt> E<lt>TDE<gt> "
 "E<lt>TDE<gt>Cancel Tool Length CompensationE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Tool Length Offset E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g43\"E"
+"<gt>G43E<lt>/AE<gt> E<lt>TDE<gt> H E<lt>TDE<gt>Tool Length OffsetE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g43."
+"1\"E<gt>G43.1E<lt>/AE<gt> E<lt>TDE<gt> E<lt>TDE<gt>Dynamic Tool Length "
+"OffsetE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code."
+"html#gcode:g43.2\"E<gt>G43.2E<lt>/AE<gt> E<lt>TDE<gt> H E<lt>TDE<gt>Apply "
+"additional Tool Length OffsetE<lt>/TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A "
+"HREF=\"gcode/g-code.html#gcode:g49\"E<gt>G49E<lt>/AE<gt> E<lt>TDE<gt> "
+"E<lt>TDE<gt>Cancel Tool Length CompensationE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:101
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Stopping E<lt>/TRE<gt> "
 "E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A "
@@ -205274,6 +206160,13 @@ msgid ""
 "HREF=\"gcode/m-code.html#mcode:m60\"E<gt>M60E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Pallet "
 "Change PauseE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Stopping E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/m-code.html#mcode:m0-m1\"E"
+"<gt>M0, M1E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Program PauseE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/m-code.html#mcode:m2-m30\"E"
+"<gt>M2, M30E<lt>/AE<gt>E<lt>TDE<gt> E<lt>TDE<gt>Program EndE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/m-code.html#mcode:m60\"E"
+"<gt>M60E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Pallet Change PauseE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:104
@@ -205283,9 +206176,14 @@ msgid ""
 "HREF=\"gcode/g-code.html#gcode:g20-g21\"E<gt>G20, "
 "G21E<lt>/AE<gt>E<lt>TDE<gt> E<lt>TDE<gt>Units (inch, mm)E<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Einheiten E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g20-g21\"E"
+"<gt>G20, G21E<lt>/AE<gt>E<lt>TDE<gt> E<lt>TDE<gt>Einheiten (Zoll, "
+"mm)E<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:107
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>THE<gt>Plane Selection E<lt>TD COLSPAN=2E<gt>(affects G2, "
 "G3, G81&hellip;G89, G40&hellip;G42) E<lt>/TRE<gt> "
@@ -205293,6 +206191,11 @@ msgid ""
 "HREF=\"gcode/g-code.html#gcode:g17-g19.1\"E<gt>G17 - "
 "G19.1E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Plane SelectE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>THE<gt>Ebenen-Auswahl E<lt>TD COLSPAN=2E<gt>(affects G2, "
+"G3, G81&hellip;G89, G40&hellip;G42) E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g17-g19.1\"E"
+"<gt>G17 - G19.1E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Ebenen-"
+"AuswahlE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:112
@@ -205307,9 +206210,18 @@ msgid ""
 "G42.1E<lt>/AE<gt>E<lt>TDE<gt>D LE<lt>TDE<gt>Dynamic Cutter "
 "CompensationE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Cutter Radius Kompensation E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g40\"E"
+"<gt>G40E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Kompensation OffE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g41-g42\"E"
+"<gt>G41,G42E<lt>/AE<gt>E<lt>TDE<gt>DE<lt>TDE<gt>Cutter KompensationE<lt>/"
+"TRE<gt> E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g41."
+"1-g42.1\"E<gt>G41.1, G42.1E<lt>/AE<gt>E<lt>TDE<gt>D LE<lt>TDE<gt>Dynamische "
+"Cutter KompensationE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:117
+#, fuzzy
 msgid ""
 "E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Path Control Mode E<lt>/TRE<gt> "
 "E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g61\"E<gt>G61 "
@@ -205320,6 +206232,13 @@ msgid ""
 "HREF=\"gcode/g-code.html#gcode:g64\"E<gt>G64E<lt>/AE<gt>E<lt>TDE<gt>P "
 "QE<lt>TDE<gt>Path BlendingE<lt>/TRE<gt>"
 msgstr ""
+"E<lt>TRE<gt>E<lt>TH COLSPAN=3E<gt>Path Control Mode E<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g61\"E<gt>G61 "
+"G61.1E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Exact Path ModeE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g61.1\"E<gt>G61"
+".1E<lt>/AE<gt>E<lt>TDE<gt>E<lt>TDE<gt>Exact Stop ModeE<lt>/TRE<gt> "
+"E<lt>TRE<gt>E<lt>TDE<gt>E<lt>A HREF=\"gcode/g-code.html#gcode:g64\"E"
+"<gt>G64E<lt>/AE<gt>E<lt>TDE<gt>P QE<lt>TDE<gt>Path BlendingE<lt>/TRE<gt>"
 
 #. type: Plain text
 #: html/gcode.html:120
@@ -206171,3 +207090,14 @@ msgid ""
 "   E<lt>input type=\"button\" id=\"manCollapse\" value=\"Collapse Man "
 "Pages\" onclick=\"return toggle_section(this);\"/E<gt>E<lt>/pE<gt>\n"
 msgstr ""
+"E<lt>h3E<gt>Man PagesE<lt>/h3E<gt>\n"
+"E<lt>div style=\"margin-top: 0em; margin-bottom: 1em; line-height: 150%\"E"
+"<gt>\n"
+"E<lt>pE<gt>Für weitere Informationen zu man pages siehe dasE<lt>a href="
+"\"common/linux-faq.html#faq:man-pages\"E<gt>Linux FAQE<lt>/aE<gt>E<lt>/pE<gt>"
+"\n"
+"E<lt>/divE<gt>\n"
+"E<lt>pE<gt>E<lt>input type=\"button\" id=\"manExpand\" value=\"Expand Man "
+"Pages\" onclick=\"return toggle_section(this);\"/E<gt>\n"
+"   E<lt>input type=\"button\" id=\"manCollapse\" value=\"Collapse Man Pages\""
+" onclick=\"return toggle_section(this);\"/E<gt>E<lt>/pE<gt>\n"

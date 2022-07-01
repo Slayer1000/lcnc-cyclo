@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-05-09 22:33+0200\n"
-"PO-Revision-Date: 2022-06-27 11:30+0000\n"
+"PO-Revision-Date: 2022-06-27 16:04+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -20791,6 +20791,12 @@ msgid ""
 "both tuning theory and industrial practice indicate that it is the "
 "proportional term that should contribute the bulk of the output change."
 msgstr ""
+"Bei Abwesenheit von Störungen pendelt sich eine reine Proportionalregelung "
+"nicht auf ihren Zielwert ein, sondern behält einen stationären Fehler bei, "
+"der eine Funktion der Proportionalverstärkung und der Prozessverstärkung "
+"ist. Trotz des stationären Offsets zeigen sowohl die Abstimmungstheorie als "
+"auch die industrielle Praxis, dass der Proportionalanteil den größten Teil "
+"der Ausgangsänderung ausmachen sollte."
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:205
@@ -21811,6 +21817,11 @@ msgid ""
 "is supported with appropriate connections for the input pins.  Nine joints "
 "are supported."
 msgstr ""
+"Die moveoff-Komponente wird zum Versetzen von Gelenkpositionen unter "
+"Verwendung benutzerdefinierter HAL-Verbindungen verwendet.  Die "
+"Implementierung einer Offset-while-program-is-paused-Funktionalität wird mit "
+"entsprechenden Verbindungen für die Eingangspins unterstützt.  Neun Gelenke "
+"werden unterstützt."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:23
@@ -21913,6 +21924,8 @@ msgid ""
 "The waypoint-sample-secs, waypoint-threshold, and epsilon pins are evaluated "
 "only when the component is idle."
 msgstr ""
+"Die Pins waypoint-sample-secs, waypoint-threshold und epsilon werden nur "
+"ausgewertet, wenn sich die Komponente im Leerlauf befindet."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:58
@@ -21923,6 +21936,12 @@ msgid ""
 "a program when offsetting during a pause), offsets are returned to zero "
 "(respecting limits) and an 'Error' message is issued."
 msgstr ""
+"Der Offset-Applied-Ausgangs-Pin dient zur Anzeige des aktuellen Zustands auf "
+"einer grafischen Benutzeroberfläche, so dass die Wiederaufnahme des "
+"Programms verwaltet werden kann.  Wenn die Offsets nicht Null sind, wenn der "
+"apply-offsets-Pin deassertiert wird (z.B. bei der Wiederaufnahme eines "
+"Programms während einer Pause), werden die Offsets auf Null zurückgesetzt ("
+"unter Beachtung der Grenzwerte) und eine 'Fehlermeldung' wird ausgegeben."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:64
@@ -21932,6 +21951,10 @@ msgid ""
 "offset-in-M inputs is responsible for their state when the machine is "
 "subsequently turned on again."
 msgstr ""
+"Wenn Offsets aktiviert und angewendet werden und die Maschine aus "
+"irgendeinem Grund ausgeschaltet wird, ist jede 'externe' HAL-Logik, die "
+"Aktivierungspins und Offset-in-M-Eingänge verwaltet, für deren Zustand "
+"verantwortlich, wenn die Maschine anschließend wieder eingeschaltet wird."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:72
@@ -21944,6 +21967,14 @@ msgid ""
 "travel is recommended. Triggering a hard limit will turn off the machine -- "
 "see *Caution* above."
 msgstr ""
+"Diese HAL-only Methode für Offset ist LinuxCNC in der Regel nicht bekannt "
+"und nicht in der GUI-Vorschau zeigt. *Keine Schutzmaßnahmen verfügbar* für "
+"Offset-Bewegungen, wenn sie die von LinuxCNC verwalteten weichen Grenzen "
+"überschreiten. Da weiche Grenzen nicht beachtet werden, kann eine Offset-"
+"Bewegung auf harte Grenzen stoßen (oder *CRASH*, wenn es keine Endschalter "
+"gibt). Die Verwendung der Eingänge offset-min-M und offset-max-M zur "
+"Begrenzung des Verfahrwegs wird empfohlen. Das Auslösen einer harten Grenze "
+"wird die Maschine ausschalten - siehe *Caution* oben."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:80 man/man9/moveoff.9:87
@@ -21956,6 +21987,16 @@ msgid ""
 "set, increment, decrement, and accumulate offset values for each axis and "
 "may set offset-in-M values to zero before deasserting an enabling pin."
 msgstr ""
+"Die Offset-in-M-Werte können mit INI-Datei-Einstellungen festgelegt, über "
+"eine grafische Benutzeroberfläche gesteuert oder durch andere Hal-"
+"Komponenten und Verbindungen verwaltet werden.  Feste Werte können in "
+"einfachen Fällen geeignet sein, in denen die Richtung und der Betrag des "
+"Offsets genau definiert sind, aber eine Kontrollmethode erforderlich ist, um "
+"einen Aktivierungs-Pin zu deaktivieren, und so die Offsets auf Null "
+"zurückzusetzen.  Die grafischen Benutzeroberflächen können dem Benutzer die "
+"Möglichkeit bieten, Offset-Werte für jede Achse einzustellen, zu erhöhen, zu "
+"verringern und zu akkumulieren, und sie können Offset-in-M-Werte auf Null "
+"setzen, bevor ein Freigabe-Pin deaktiviert wird."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:86
@@ -21966,6 +22007,12 @@ msgid ""
 "Users should test usage in a simulator application and understand all "
 "hazards before use on hardware."
 msgstr ""
+"Die Standardwerte für accel, vel, min, max, epsilon, waypoint-sample-secs "
+"und waypoint-threshold sind möglicherweise nicht für jede Anwendung "
+"geeignet.  Diese HAL-Komponente kennt keine Grenzen, die an anderer Stelle "
+"von LinuxCNC erzwungen werden.  Benutzer sollten die Verwendung in einem "
+"Simulator-Anwendung zu testen und alle Gefahren vor der Verwendung auf "
+"Hardware verstehen."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:89
@@ -21973,22 +22020,24 @@ msgid ""
 "Sim configurations that demonstrate the component and a gui (moveoff_gui) "
 "are located in:"
 msgstr ""
+"Sim-Konfigurationen zur Demonstration einer Komponenten und eine "
+"Benutzeroberfläche (moveoff_gui) befinden sich in:"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:91
 msgid "configs/sim/axis/moveoff (axis-ui)"
-msgstr ""
+msgstr "configs/sim/axis/moveoff (axis-ui)"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:92
 msgid "configs/sim/touchy/ngcgui (touchy-ui)"
-msgstr ""
+msgstr "configs/sim/touchy/ngcgui (touchy-ui)"
 
 #. type: Title ==
 #: src/config/moveoff.adoc:93
 #, no-wrap
 msgid "Modifying an existing configuration"
-msgstr ""
+msgstr "Ändern einer bestehenden Konfiguration"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:98
@@ -21998,6 +22047,11 @@ msgid ""
 "settings support the use of a simple gui (moveoff_gui) for controlling "
 "offsets."
 msgstr ""
+"Eine vom System bereitgestellte HAL-Datei (LIB:hookup_moveoff.tcl) kann "
+"verwendet werden, um eine bestehende Konfiguration für die Verwendung der "
+"moveoff-Komponente anzupassen.  Zusätzliche Einstellungen in der INI-Datei "
+"unterstützen die Verwendung einer einfachen Benutzeroberfläche (moveoff_gui) "
+"zur Steuerung von Offsets."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:101
@@ -22005,6 +22059,8 @@ msgid ""
 "When the system halfile (LIB:hookup_moveoff.tcl) is properly specified in a "
 "configuration ini file, it will:"
 msgstr ""
+"Wenn die System-HAL-Datei (LIB:hookup_moveoff.tcl) ordnungsgemäß in einer "
+"Konfigurations-Ini-Datei angegeben ist, wird sie:"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:104
@@ -22012,6 +22068,8 @@ msgid ""
 "Disconnect the original joint.N.motor-pos-cmd and joint.N.motor-pos-fb pin "
 "connections"
 msgstr ""
+"die ursprünglichen Pinverbindungen joint.N.motor-pos-cmd und joint.N.motor-"
+"pos-fb trennen"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:106
@@ -22019,11 +22077,16 @@ msgid ""
 "Load (loadrt) the moveoff component (using the name mv) with a personality "
 "set to accommodate all axes identified in the ini file"
 msgstr ""
+"die moveoff-Komponente (unter dem Namen mv) mit einem Profil (engl. "
+"personality) laden (loadrt), die alle in der INI-Datei angegebenen Achsen "
+"aufnehmen kann"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:107
 msgid "Add (addf) the moveoff component functions in the required sequence"
 msgstr ""
+"Funktionen der Auszugskomponenten in der gewünschten Reihenfolge hinzufügen "
+"(addf)"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:109
@@ -22031,6 +22094,8 @@ msgid ""
 "Reconnect the joint.N.motor-pos-cmd and joint.N.motor-pos-fb pins to use the "
 "moveoff component"
 msgstr ""
+"Pins joint.N.motor-pos-cmd und joint.N.motor-pos-fb erneut verbinden, um die "
+"moveoff-Komponente zu verwenden"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:111
@@ -22038,6 +22103,8 @@ msgid ""
 "Set the moveoff component operating parameters and limits for each axis in "
 "accordance with additional ini file settings"
 msgstr ""
+"Betriebsparameter und Grenzwerte der moveoff-Komponenten für jede Achse "
+"gemäß den zusätzlichen Einstellungen in der INI-Datei festlegen"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:117
@@ -22048,11 +22115,16 @@ msgid ""
 "axis name specified with the command line parameter '-axes axisnames' to the "
 "corresponding joint."
 msgstr ""
+"Note: Die Anwendung moveoff_gui unterstützt Konfigurationen, die bekannte "
+"Kinematikmodule mit KINEMATICS_TYPE=KINEMATICS_IDENTITY verwenden.  Zu den "
+"unterstützten Modulen gehören: trivkins.  Bei Identitätskinematiken weist "
+"moveoff_gui jeden Achsennamen, der mit dem Kommandozeilenparameter '-axes "
+"axisnames' angegeben wird, dem entsprechenden Gelenk zu."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:119
 msgid "Modify an existing configuration as follows:"
-msgstr ""
+msgstr "Ändern Sie eine bestehende Konfiguration wie folgt:"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:126
@@ -22064,6 +22136,12 @@ msgid ""
 "components connected to these pins (pid and encoder components in a servo "
 "system for instance)."
 msgstr ""
+"Vergewissern Sie sich, dass es einen INI-Datei-Eintrag für [HAL]HALUI gibt "
+"und erstellen Sie einen neuen [HAL]HALFILE-Eintrag für LIB:"
+"hookup_moveoff.tcl.  Der Eintrag für LIB:hookup_moveoff.tcl sollte allen "
+"HALFILE=-Einträgen für HAL-Dateien folgen, die Pins für joint.N.motor-pos-"
+"cmd, joint.N.motor-pos-fb und alle an diese Pins angeschlossenen Komponenten "
+"(z. B. PID- und Encoder-Komponenten in einem Servosystem) verbinden."
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:134
@@ -22076,6 +22154,12 @@ msgid ""
 "HALFILE = existing_configuration_halfile_n\n"
 "HALFILE = LIB:hookup_moveoff.tcl\n"
 msgstr ""
+"[HAL]\n"
+"HALUI   = halui\n"
+"HALFILE = existing_configuration_halfile_1\n"
+"...\n"
+"HALFILE = existing_configuration_halfile_n\n"
+"HALFILE = LIB:hookup_moveoff.tcl\n"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:139
@@ -22085,6 +22169,11 @@ msgid ""
 "be used, if no entry is found, then the moveoff component default will be "
 "used)."
 msgstr ""
+"Fügen Sie INI-Datei-Einträge für die Einstellungen pro Achse für jede "
+"verwendete Achse hinzu (wenn ein Eintrag nicht definiert ist, wird der "
+"entsprechende Eintrag aus dem Abschnitt [AXIS_n] verwendet, wird kein "
+"Eintrag gefunden, so wird die Standardeinstellung der moveoff-Komponente "
+"verwendet)."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:143
@@ -22092,6 +22181,9 @@ msgid ""
 "Using component defaults or [AXIS_n] section values for per-axis offset "
 "settings is NOT recommended."
 msgstr ""
+"Es wird NICHT empfohlen, die Komponentenvorgaben oder die Werte des "
+"Abschnitts [AXIS_n] für die Offset-Einstellungen der einzelnen Achsen zu "
+"verwenden."
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:150
@@ -22103,6 +22195,11 @@ msgid ""
 "MAX_VELOCITY =\n"
 "MAX_ACCELERATION =\n"
 msgstr ""
+"[MOVEOFF_n]\n"
+"MAX_LIMIT =\n"
+"MIN_LIMIT =\n"
+"MAX_VELOCITY =\n"
+"MAX_ACCELERATION =\n"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:153
@@ -22110,6 +22207,8 @@ msgid ""
 "Add ini file entries for moveoff component settings (omit to use moveoff "
 "defaults):"
 msgstr ""
+"Fügen Sie INI-Datei-Einträge für die Einstellungen der moveoff-Komponent "
+"hinzu (um Standardeinstellungen für moveoff zu vermeiden):"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:159
@@ -22120,6 +22219,10 @@ msgid ""
 "WAYPOINT_SAMPLE_SECS =\n"
 "WAYPOINT_THRESHOLD =\n"
 msgstr ""
+"[MOVEOFF]\n"
+"EPSILON =\n"
+"WAYPOINT_SAMPLE_SECS =\n"
+"WAYPOINT_THRESHOLD =\n"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:163
@@ -22127,31 +22230,40 @@ msgid ""
 "The moveoff_gui is used to make additional required connections and provide "
 "a popup gui to:"
 msgstr ""
+"Das moveoff_gui wird verwendet, um zusätzliche erforderliche Verbindungen "
+"herzustellen und eine Popup-GUI zu erstellen:"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:165
 msgid "Provide a control togglebutton to Enable/Disable offsets"
 msgstr ""
+"Aktivieren/Deaktivieren von Offsets über eine Umschalttaste (engl. "
+"togglebutton)."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:166
 msgid "Provide a control togglebutton to Enable/Disable backtracking"
 msgstr ""
+"Bereitstellung einer Schaltfläche zum Aktivieren/Deaktivieren des "
+"Backtrackings"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:167
 msgid "Provide control pushbuttons to Increment/Decrement/Zero each axis offset"
 msgstr ""
+"Steuertasten zum Inkrementieren/Dekrementieren/Nullstellen jeder "
+"Achsenverschiebung"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:168
 msgid "Display each axis offset current value"
-msgstr ""
+msgstr "Anzeige des aktuellen Wertes jeder Achsenverschiebung"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:169
 msgid "Display current offset status (disabled, active, removing, etc)"
 msgstr ""
+"Anzeige des aktuellen Offset-Status (deaktiviert, aktiv, entfernt, etc.)"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:177
@@ -22163,6 +22275,13 @@ msgid ""
 "component move-enable pin (named mv.move-enable) as well as the offsets "
 "(mv.move-offset-in-M)  and the backtracking enable (mv.backtrack-enable)"
 msgstr ""
+"Die bereitgestellten Schaltflächen sind optional und hängen vom Zustand des "
+"moveoff-Komponenten-Pins move-enable ab.  Wenn der Pin mv.move-enable beim "
+"Start des moveoff_gui NICHT angeschlossen ist, werden sowohl eine Anzeige "
+"als auch Steuerelemente zur Aktivierung des Offsets bereitgestellt.  In "
+"diesem Fall verwaltet der moveoff_gui den moveoff component move-enable pin "
+"(mv.move-enable) sowie die Offsets (mv.move-offset-in-M) und die "
+"Backtracking-Freigabe (mv.backtrack-enable)"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:183
@@ -22173,6 +22292,11 @@ msgid ""
 "offset inputs and the enable pins (mv.offset-in-M, mv.move-enable, "
 "mv.backtrack-enable)."
 msgstr ""
+"Wenn der mv.move-enable-Pin beim Starten des moveoff_gui angeschlossen ist, "
+"bietet die moveoff_gui eine Anzeige, aber KEINE Steuerung.  Dieser Modus "
+"unterstützt Konfigurationen, die ein Jogwheel oder andere Methoden zur "
+"Steuerung der Offset-Eingänge und der Enable-Pins verwenden (mv.offset-in-M, "
+"mv.move-enable, mv.backtrack-enable)."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:190
@@ -22184,6 +22308,13 @@ msgid ""
 "set to 1 depending upon the command line option -mode [ onpause | always ].  "
 "A new signal is automatically created if necessary."
 msgstr ""
+"Der moveoff_gui stellt die erforderlichen Verbindungen für die Pins der "
+"moveoff-Komponente her: mv.power_on und mv.apply-offsets.  Der mv.power_on-"
+"Pin wird mit dem motion.motion-enabled-Pin verbunden (ein neues Signal wird "
+"automatisch erstellt, falls erforderlich).  Der mv.apply-offsets ist mit "
+"halui.program.is-paused verbunden oder auf 1 gesetzt, je nach der "
+"Kommandozeilenoption -mode [ onpause | always ].  Bei Bedarf wird "
+"automatisch ein neues Signal erzeugt."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:193
@@ -22191,6 +22322,8 @@ msgid ""
 "To use the moveoff_gui, add an entry in the ini file [APPLICATIONS] section "
 "as follows:"
 msgstr ""
+"Um das moveoff_gui zu verwenden, fügen Sie in der INI-Datei [APPLICATIONS] "
+"einen Eintrag wie folgt hinzu:"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:200
@@ -22202,6 +22335,12 @@ msgid ""
 "DELAY = 0\n"
 "APP = moveoff_gui option1 option2 ...\n"
 msgstr ""
+"[APPLICATIONS]\n"
+"# Hinweis: eine Verzögerung (in Sekunden) kann erforderlich sein, wenn "
+"Verbindungen\n"
+"# über Postgui-Halbdateien ([HAL]POSTGUI_HALFILE=) hergestellt werden.\n"
+"DELAY = 0\n"
+"APP = moveoff_gui option1 option2 ...\n"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:207
@@ -22212,6 +22351,12 @@ msgid ""
 "method to test or demonstrate the moveoff component when modifying an "
 "existing ini configuration."
 msgstr ""
+"Wird die HAL-Datei LIB:hookup_moveoff.tcl zum Laden und Anschließen der "
+"moveoff-Komponente verwendet, so wird der mv.move-enable-Pin nicht "
+"angeschlossen und die vom moveoff_gui bereitgestellten lokalen Steuerungen "
+"werden verwendet.  Dies ist die einfachste Methode, um die moveoff-"
+"Komponente zu testen oder zu demonstrieren, wenn eine bestehende INI-"
+"Konfiguration geändert wird."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:214
@@ -22223,6 +22368,13 @@ msgid ""
 "LIB:moveoff_external.hal) to connect the mv.move-enable,mv.offset-in-M, and "
 "mv.bactrack-enable pins to signals:"
 msgstr ""
+"Um externe Steuerungen zu aktivieren und gleichzeitig die moveoff_gui-"
+"Anzeige für Offset-Werte und Status zu verwenden, müssen HAL-Dateien, die "
+"auf LIB:hookup_moveoff.tcl folgen, zusätzliche Verbindungen herstellen.  Die "
+"mitgelieferten Demonstrationskonfigurationen (configs/sim/axis/moveoff/*.ini)"
+" verwenden beispielsweise eine einfache System-HAL-Datei (namens "
+"LIB:moveoff_external.hal), um die Pins mv.move-enable,mv.offset-in-M und mv."
+"bactrack-enable mit Signalen zu verbinden:"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:221
@@ -22234,6 +22386,11 @@ msgid ""
 "HALFILE = LIB:hookup_moveoff.tcl\n"
 "HALFILE = LIB:moveoff_external.hal\n"
 msgstr ""
+"[HAL]\n"
+"HALUI = halui\n"
+"...\n"
+"HALFILE = LIB:hookup_moveoff.tcl\n"
+"HALFILE = LIB:moveoff_external.hal\n"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:225
@@ -22241,12 +22398,14 @@ msgid ""
 "The connections made by LIB:moveoff_external.hal (for a three axis "
 "configuration) are:"
 msgstr ""
+"Die von LIB:moveoff_external.hal hergestellten Verbindungen (für eine "
+"dreiachsige Konfiguration) sind:"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:228
 #, no-wrap
 msgid "net external_enable mv.move-enable\n"
-msgstr ""
+msgstr "net external_enable mv.move-enable\n"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:232
@@ -22256,12 +22415,15 @@ msgid ""
 "net external_offset_1 mv.offset-in-1\n"
 "net external_offset_2 mv.offset-in-2\n"
 msgstr ""
+"net external_offset_0 mv.offset-in-0\n"
+"net external_offset_1 mv.offset-in-1\n"
+"net external_offset_2 mv.offset-in-2\n"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:234
 #, no-wrap
 msgid "net external_backtrack_en mv.backtrack-enable\n"
-msgstr ""
+msgstr "net external_backtrack_en mv.backtrack-enable\n"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:240
@@ -22271,6 +22433,11 @@ msgid ""
 "provide customized control of the component while using the moveoff_gui "
 "display for current offset values and offset status."
 msgstr ""
+"Diese Signale (external_enable, external_offset_M, external_backtrack_en) "
+"können von nachfolgenden HALFILES (einschließlich POSTGUI_HALFILEs) "
+"verwaltet werden, um eine angepasste Steuerung der Komponente zu "
+"ermöglichen, während die moveoff_gui-Anzeige für aktuelle Offset-Werte und "
+"den Offset-Status verwendet wird."
 
 #. type: Plain text
 #: src/config/moveoff.adoc:243
@@ -22278,12 +22445,14 @@ msgid ""
 "The moveoff_gui is configured with command line options.  For details on the "
 "operation of moveoff_gui, see the man page:"
 msgstr ""
+"Der moveoff_gui wird mit Kommandozeilenoptionen konfiguriert.  Einzelheiten "
+"zur Funktionsweise von moveoff_gui finden Sie in der Manpage:"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:246
 #, no-wrap
 msgid "$ man moveoff_gui\n"
-msgstr ""
+msgstr "$ man moveoff_gui\n"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:249
@@ -22291,12 +22460,14 @@ msgid ""
 "For a brief listing of command line options for moveoff_gui, use the command "
 "line help option:"
 msgstr ""
+"Eine kurze Auflistung der Kommandozeilenoptionen für moveoff_gui finden Sie "
+"in der Kommandozeilenoption help:"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:252
 #, no-wrap
 msgid "$ moveoff_gui --help\n"
-msgstr ""
+msgstr "$ moveoff_gui --help\n"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:255
@@ -22305,6 +22476,8 @@ msgid ""
 "Usage:\n"
 "moveoff_gui [Options]\n"
 msgstr ""
+"Usage:\n"
+"moveoff_gui [Optionen]\n"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:258
@@ -22313,6 +22486,8 @@ msgid ""
 "Options:\n"
 "    [--help | -? | -- -h ]  (This text)\n"
 msgstr ""
+"Optionen:\n"
+"    [--help | -? | -- -h ] (Dieser Hilfe-Text)\n"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:262
@@ -22322,6 +22497,11 @@ msgid ""
 "                                  (onpause: show gui when program paused)\n"
 "                                  (always:  show gui always)\n"
 msgstr ""
+"    [-mode [onpause | always]] (Standard: onpause)\n"
+"                                  (onpause: zeigt die Benutzeroberfläche, "
+"wenn das Programm pausiert)\n"
+"                                  (always: Benutzeroberfläche immer anzeigen)"
+"\n"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:278
@@ -22344,6 +22524,24 @@ msgid ""
 "                              (resume program when move-enable deasserted)\n"
 "    [-delay delay_secs]     (default: 5 (resume delay))\n"
 msgstr ""
+"    [-axes axisnames] (Standard: xyz (ohne Leerzeichen))\n"
+"                              (Buchstaben aus der Menge von: x y z a b c u v "
+"w)\n"
+"                              (Beispiel: -axes z)\n"
+"                              (Beispiel: -axes xz)\n"
+"                              (Beispiel: -axes xyz)\n"
+"    [-inc Inkrementwert] (Voreinstellung: 0.001 0.01 0.10 1.0 )\n"
+"                              (geben Sie einen pro -inc an (bis zu 4) )\n"
+"                              (Beispiel: -inc 0.001 -inc 0.01 -inc 0.1 )\n"
+"    [-size ganze Zahl] (Voreinstellung: 14)\n"
+"                              (Die Gesamtgröße des Popup-Fensters der "
+"Benutzeroberfläche basiert auf der Schriftgröße)\n"
+"    [-loc center|+x+y] (Voreinstellung: center)\n"
+"                              (Beispiel: -loc +10+200)\n"
+"    [-autoresume] (Voreinstellung: nicht verwendet)\n"
+"                              (Programm fortsetzen, wenn move-enable "
+"deaktiviert wird)\n"
+"    [-delay delay_secs] (Voreinstellung: 5 (Wiederaufnahmeverzögerung))\n"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:292
@@ -22364,6 +22562,21 @@ msgid ""
 "displays)\n"
 "                             (are in use (see Note))\n"
 msgstr ""
+"Optionen für Sonderfälle:\n"
+"    [-noentry] (Standard: nicht verwendet)\n"
+"                             (keine Eintrags-Widgets erstellen)\n"
+"    [-no_resume_inhibit] (Voreinstellung: nicht verwendet)\n"
+"                             (keinen resume-inhibit-pin verwenden)\n"
+"    [-no_pause_requirement] (Voreinstellung: nicht verwendet)\n"
+"                             (keine Prüfung auf halui.program.is-paused)\n"
+"    [-no_cancel_autoresume] (Voreinstellung: nicht verwendet)\n"
+"                             (nützlich für die Rücknahme von Offsets mit "
+"einfachen)\n"
+"                             (externe Steuerung)\n"
+"    [-no_display] (Voreinstellung: nicht verwendet)\n"
+"                             (Verwendung, wenn sowohl externe Steuerungen "
+"als auch Anzeigen)\n"
+"                             (verwendet werden (siehe Hinweis))\n"
 
 #. type: delimited block -
 #: src/config/moveoff.adoc:296
@@ -22373,12 +22586,17 @@ msgid ""
 "      moveoff_gui is started, external controls are required and only\n"
 "      displays are provided.\n"
 msgstr ""
+"Hinweis: Wenn der moveoff move-enable Pin (mv.move-enable) angeschlossen ist "
+"während\n"
+"      moveoff_gui gestartet wird, sind externe Steuerungen erforderlich und "
+"nur\n"
+"      die Bildschirm-Anzeigen sind verfügbar.\n"
 
 #. type: Title =
 #: src/config/pncconf.adoc:5
 #, no-wrap
 msgid "Mesa Configuration Wizard"
-msgstr ""
+msgstr "Mesa-Konfigurationsassistent"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:9
@@ -22386,6 +22604,8 @@ msgid ""
 "PNCconf is made to help build configurations that utilize specific Mesa "
 "'Anything I/O' products."
 msgstr ""
+"PNCconf wurde entwickelt, um Konfigurationen zu erstellen, die bestimmte "
+"Mesa 'Anything I/O' Produkte verwenden."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:13
@@ -22394,6 +22614,10 @@ msgid ""
 "uses a similar 'wizard' approach as Stepconf (used for software stepping, "
 "parallel port driven systems)."
 msgstr ""
+"Es kann Servo-Systeme mit geschlossenem Regelkreis oder Hardware-"
+"Schrittmachersysteme konfigurieren.  Es verwendet einen ähnlichen "
+"'Assistenten' Ansatz wie Stepconf (verwendet für Software-Stepping, parallel "
+"portgesteuerte Systeme)."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:17
@@ -22402,11 +22626,14 @@ msgid ""
 "lacking features.  Please report bugs and suggestions to the LinuxCNC forum "
 "page or mail-list."
 msgstr ""
+"PNCconf befindet sich noch im Entwicklungsstadium (Beta), daher gibt es noch "
+"einige Bugs und fehlende Funktionen.  Bitte melden Sie Fehler und Vorschläge "
+"auf der LinuxCNC Forumsseite oder in der Mail-Liste."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:19
 msgid "There are two trains of thought when using PNCconf:"
-msgstr ""
+msgstr "Bei der Verwendung von PNCconf gibt es zwei Denkansätze:"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:24
@@ -22417,6 +22644,11 @@ msgid ""
 "use custom files to add non standard features. PNCconf tries to work with "
 "you in this regard."
 msgstr ""
+"Wenn Sie sich entscheiden, Optionen zu ändern, laden Sie PNCconf neu und "
+"lassen Sie es die neuen Optionen konfigurieren. Dies funktioniert gut, wenn "
+"Ihr Rechner ziemlich standardmäßig ist und Sie benutzerdefinierte Dateien "
+"verwenden können, um nicht standardmäßige Funktionen hinzuzufügen. PNCconf "
+"versucht, Sie in dieser Hinsicht zu unterstützen."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:29
@@ -22426,6 +22658,11 @@ msgid ""
 "choice if you need extensive modifications beyond PNCconf's scope or just "
 "want to tinker with / learn about LinuxCNC."
 msgstr ""
+"Die andere Möglichkeit ist, PNCconf zu verwenden, um eine Konfiguration zu "
+"erstellen, die dem entspricht, was Sie wollen, und dann alles von Hand zu "
+"bearbeiten, um es an Ihre Bedürfnisse anzupassen. Dies wäre die Wahl, wenn "
+"Sie umfangreiche Änderungen über PNCconf's Umfang oder wollen einfach nur "
+"mit / lernen über LinuxCNC basteln müssen."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:33
@@ -22434,6 +22671,10 @@ msgid ""
 "there is also a help button that gives some help information about the "
 "pages, diagrams and an output page."
 msgstr ""
+"Mit den Schaltflächen \"Vor\", \"Zurück\" und \"Abbrechen\" können Sie durch "
+"die Seiten des Assistenten navigieren. Außerdem gibt es eine "
+"Hilfeschaltfläche, die einige Informationen zu den Seiten, Diagrammen und "
+"einer Ausgabeseite enthält."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:36
@@ -22441,36 +22682,38 @@ msgid ""
 "PNCconf's help page should have the most up to date info and has additional "
 "details."
 msgstr ""
+"Die Hilfeseite von PNCconf'sollte die aktuellsten Informationen und "
+"zusätzliche Details enthalten."
 
 #. type: Title ==
 #: src/config/pncconf.adoc:37
 #, no-wrap
 msgid "Step by Step Instructions"
-msgstr ""
+msgstr "Schritt für Schritt Anleitung"
 
 #. type: Block title
 #: src/config/pncconf.adoc:39
 #, no-wrap
 msgid "PnCConf Splash"
-msgstr ""
+msgstr "PnCConf Splash"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/pncconf.adoc:40
 #, no-wrap
 msgid "PnCConf Configuration Wizard"
-msgstr ""
+msgstr "PnCConf Konfigurations-Assistent"
 
 #. type: Target for macro image
 #: src/config/pncconf.adoc:40
 #, no-wrap
 msgid "images/pncconf-splash.png"
-msgstr ""
+msgstr "images/pncconf-splash.png"
 
 #. type: Title ==
 #: src/config/pncconf.adoc:42
 #, no-wrap
 msgid "Create or Edit"
-msgstr ""
+msgstr "Erstellen oder bearbeiten"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:53
@@ -22486,6 +22729,18 @@ msgid ""
 "new configuration files.  Otherwise you would have to look in your home "
 "folder under linuxcnc/configs."
 msgstr ""
+"Hier können Sie eine zuvor gespeicherte Konfiguration auswählen oder eine "
+"neue Konfiguration erstellen.  Wenn Sie 'Ändern einer Konfiguration' wählen "
+"und dann 'Weiter' drücken, wird eine Dateiauswahlbox angezeigt. PnCConf "
+"wählt Ihre zuletzt gespeicherte Datei vor. Wählen Sie die Konfiguration, die "
+"Sie bearbeiten möchten. Wenn Sie Änderungen an der Haupt-HAL oder den ini-"
+"Dateien vorgenommen haben, überschreibt *PnCConf* diese Dateien und die "
+"Änderungen gehen verloren. Einige Dateien werden nicht überschrieben und "
+"PnCConf fügt einen Hinweis in diese Dateien ein. Außerdem können Sie Desktop-"
+"Verknüpfungen und Startoptionen auswählen. Eine Desktop-Verknüpfung legt ein "
+"Ordnersymbol auf dem Desktop ab, das auf Ihre neuen Konfigurationsdateien "
+"verweist.  Andernfalls müssten Sie in Ihrem Home-Ordner unter linuxcnc/"
+"configs suchen."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:57
@@ -22495,36 +22750,40 @@ msgid ""
 "Configuration Selector 'LinuxCNC' found in CNC menu and selecting your "
 "config name."
 msgstr ""
+"Ein Desktop Launcher fügt ein Symbol auf dem Desktop hinzu, um Ihre "
+"Konfiguration direkt zu starten. Sie können sie auch vom Hauptmenü aus "
+"starten, indem Sie den Configuration Selector 'LinuxCNC' im CNC-Menü "
+"verwenden und den Namen Ihrer Konfiguration auswählen."
 
 #. type: Title ==
 #: src/config/pncconf.adoc:58
 #, no-wrap
 msgid "Basic Machine Information"
-msgstr ""
+msgstr "Grundlegende Informationen zur Maschine"
 
 #. type: Block title
 #: src/config/pncconf.adoc:60
 #, no-wrap
 msgid "PnCConf Basic"
-msgstr ""
+msgstr "PnCConf Basic"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/pncconf.adoc:61
 #, no-wrap
 msgid "PnCConf Basic machine information"
-msgstr ""
+msgstr "PnCConf grundlegende Maschineninformationen"
 
 #. type: Target for macro image
 #: src/config/pncconf.adoc:61
 #, no-wrap
 msgid "images/pncconf-basic.png"
-msgstr ""
+msgstr "images/pncconf-basic.png"
 
 #. type: Labeled list
 #: src/config/pncconf.adoc:63
 #, no-wrap
 msgid "Machine Basics"
-msgstr ""
+msgstr "Maschinengrundlagen"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:69
@@ -24266,12 +24525,14 @@ msgid ""
 "Meaning if you need 2 and pncconf needs 1 pncconf will load 3 instances and "
 "use the last one."
 msgstr ""
+"Das heißt, wenn Sie 2 benötigen und PnCconf 1 benötigt, wird PnCconf 3 "
+"Instanzen laden und die letzte verwenden."
 
 #. type: Labeled list
 #: src/config/pncconf.adoc:833
 #, no-wrap
 msgid "Custom Component Commands"
-msgstr ""
+msgstr "Benutzerdefinierte Komponenten-Befehle"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:840
@@ -24282,12 +24543,18 @@ msgid ""
 "will be added to the thread between reading of inputs and writing of "
 "outputs, in the order you write them in the 'thread command'."
 msgstr ""
+"Mit dieser Auswahl können Sie HAL-Komponenten laden, die PnCconf nicht "
+"verwendet.  Fügen Sie den Befehl loadrt oder loadusr unter der Überschrift "
+"'loading command' hinzu. Fügen Sie den Befehl addf unter der Überschrift "
+"'Thread-Befehl' hinzu.  Die Komponenten werden dem Thread zwischen dem Lesen "
+"von Eingaben und dem Schreiben von Ausgaben in der Reihenfolge hinzugefügt, "
+"in der Sie sie im Befehl \"thread\" schreiben."
 
 #. type: Title ==
 #: src/config/pncconf.adoc:841
 #, no-wrap
 msgid "Advanced Usage Of PNCconf"
-msgstr ""
+msgstr "PnCconf für Fortgeschrittene"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:846
@@ -24296,6 +24563,10 @@ msgid ""
 "has support for custom signal names, custom loading of components, custom "
 "HAL files and custom firmware."
 msgstr ""
+"PNCconf ist bestrebt, flexible Anpassungen durch den Benutzer zu "
+"ermöglichen.  PNCconf unterstützt benutzerdefinierte Signalnamen, "
+"benutzerdefiniertes Laden von Komponenten, benutzerdefinierte HAL-Dateien "
+"und benutzerdefinierte Firmware."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:851
@@ -24305,6 +24576,10 @@ msgid ""
 "customizations should work regardless if you later select different options "
 "in PNCconf."
 msgstr ""
+"Es gibt auch Signalnamen, die PnCconf immer bereitstellt, unabhängig von den "
+"gewählten Optionen für benutzerdefinierte HAL-Dateien. Mit etwas Überlegung "
+"sollten die meisten Anpassungen funktionieren, auch wenn Sie später andere "
+"Optionen in PNCconf wählen."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:855
@@ -24313,12 +24588,16 @@ msgid ""
 "work you can use PNCconf to build a base config or use one of LinuxCNC's "
 "sample configurations and just hand edit it to what ever you want."
 msgstr ""
+"Wenn die Anpassungen den Rahmen von PNCconf's Rahmenwerk sprengen, können "
+"Sie PnCconf verwenden, um eine Basiskonfiguration zu erstellen, oder Sie "
+"verwenden eine der LinuxCNC's Beispielkonfigurationen und editieren sie von "
+"Hand zu dem, was Sie wollen."
 
 #. type: Labeled list
 #: src/config/pncconf.adoc:856 src/config/pncconf.adoc:888
 #, no-wrap
 msgid "Custom Signal Names"
-msgstr ""
+msgstr "Benutzerdefinierte Signalnamen"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:861

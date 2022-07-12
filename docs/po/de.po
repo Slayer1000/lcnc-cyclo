@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-07-11 22:46+0000\n"
+"PO-Revision-Date: 2022-07-12 22:31+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -112728,6 +112728,7 @@ msgstr "x.MM"
 
 #. type: Plain text
 #: src/hal/comp.adoc:182
+#, fuzzy
 msgid ""
 "'if CONDITION' - An expression involving the variable 'personality' which is "
 "nonzero when the pin or parameter should be created"
@@ -112747,6 +112748,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/comp.adoc:190
+#, fuzzy
 msgid ""
 "'MAXSIZE : CONDSIZE' - A number that gives the maximum size of the array "
 "followed by an expression involving the variable 'personality' and which "
@@ -113421,6 +113423,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/comp.adoc:455
+#, fuzzy
 msgid ""
 "When the item is a conditional item, it is only legal to refer to it when "
 "its 'condition' evaluated to a nonzero value."
@@ -114040,6 +114043,8 @@ msgstr "arraydemo"
 #: src/hal/comp.adoc:715
 msgid "This realtime component illustrates use of fixed-size arrays:"
 msgstr ""
+"Diese Echtzeitkomponente veranschaulicht die Verwendung von Arrays fester "
+"Größe:"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:727
@@ -114055,12 +114060,21 @@ msgid ""
 "for(i=3; i>0; i--) out(i) = out(i-1);\n"
 "out(0) = in;\n"
 msgstr ""
+"component arraydemo \"4-Bit-Schieberegister\";\n"
+"pin in bit in;\n"
+"pin out bit out-# [4];\n"
+"funktion _ nofp;\n"
+"licencse \"GPL\"; // bedeutet GPL v2 oder höher\n"
+";;\n"
+"int i;\n"
+"for(i=3; i>0; i--) out(i) = out(i-1);\n"
+"out(0) = in;\n"
 
 #. type: Title ===
 #: src/hal/comp.adoc:729
 #, no-wrap
 msgid "rand"
-msgstr ""
+msgstr "rand"
 
 #. type: Plain text
 #: src/hal/comp.adoc:733
@@ -114068,6 +114082,8 @@ msgid ""
 "This userspace component changes the value on its output pin to a new random "
 "value in the range (0,1) about once every 1ms."
 msgstr ""
+"Diese Userspace-Komponente ändert den Wert an ihrem Ausgangspin etwa alle 1 "
+"ms auf einen neuen Zufallswert im Bereich (0,1)."
 
 #. type: delimited block -
 #: src/hal/comp.adoc:738
@@ -114076,6 +114092,8 @@ msgid ""
 "component rand;\n"
 "option userspace;\n"
 msgstr ""
+"component rand;\n"
+"option userspace;\n"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:743
@@ -114086,6 +114104,10 @@ msgid ""
 ";;\n"
 "#include <unistd.h>\n"
 msgstr ""
+"pin out float out;\n"
+"license \"GPL\"; // bedeutet GPL v2 oder höher\n"
+";;\n"
+"#include <unistd.h>\n"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:750
@@ -114098,12 +114120,18 @@ msgid ""
 "    }\n"
 "}\n"
 msgstr ""
+"void user_mainloop(void) {\n"
+"    while(1) {\n"
+"        usleep(1000);\n"
+"        FOR_ALL_INSTS() out = drand48();\n"
+"    }\n"
+"}\n"
 
 #. type: Labeled list
 #: src/hal/comp.adoc:752 src/hal/components.adoc:93
 #, no-wrap
 msgid "logic"
-msgstr ""
+msgstr "logic"
 
 #. type: Plain text
 #: src/hal/comp.adoc:756
@@ -114111,6 +114139,8 @@ msgid ""
 "This realtime component shows how to use \"personality\" to create variable-"
 "size arrays and optional pins."
 msgstr ""
+"Diese Echtzeitkomponente zeigt, wie man \"Persönlichkeit\" verwendet, um "
+"Arrays variabler Größe und optionale Pins zu erstellen."
 
 #. type: delimited block -
 #: src/hal/comp.adoc:789
@@ -114147,27 +114177,55 @@ msgid ""
 "    if(personality & 0x400) xor = x;\n"
 "}\n"
 msgstr ""
+"component logic \"LinuxCNC HAL Komponente mit experimentellen "
+"Logikfunktionen\";\n"
+"pin in bit in-##[16 : personality & 0xff];\n"
+"pin out bit and if personality & 0x100;\n"
+"pin out bit or if personality & 0x200;\n"
+"pin out bit xor if personality & 0x400;\n"
+"function _ nofp;\n"
+"description \"\"\"\n"
+"Experimentelle allgemeine 'Logikfunktion' Komponente. Kann 'und', 'oder' und "
+"'xor' von bis zu 16 Eingängen durchführen. Bestimmen Sie den richtigen Wert "
+"für 'Persönlichkeit' durch Hinzufügen:\n"
+".IP \\\\(bu 4 Die Anzahl der Eingangsstifte, in der Regel von 2 bis 16\n"
+".IP \\\\(bu 256 (0x100), wenn der 'und'-Ausgang gewünscht ist\n"
+".IP \\\\(bu 512 (0x200), wenn der 'oder'-Ausgang erwünscht ist \n"
+"IP \\\\(bu 1024 (0x400), wenn die 'xor'-Ausgabe (exklusives oder) gewünscht "
+"ist\"\"\";\n"
+"license \"GPL\"; // bedeutet GPL v2 or höher\n"
+";;\n"
+"FUNCTION(_) {\n"
+"    int i, a=1, o=0, x=0;\n"
+"    for(i=0; i < (personality & 0xff); i++) {\n"
+"        if(in(i)) { o = 1; x = !x; }\n"
+"        else { a = 0; }\n"
+"    }\n"
+"    if(personality & 0x100) and = a;\n"
+"    if(personality & 0x200) or = o;\n"
+"    if(personality & 0x400) xor = x;\n"
+"}\n"
 
 #. type: Plain text
 #: src/hal/comp.adoc:792
 msgid "A typical load line for this component might be"
-msgstr ""
+msgstr "Eine typische Zeile zur Belegung dieses Bauteil könnte lauten"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:796
 #, no-wrap
 msgid "loadrt logic count=3 personality=0x102,0x305,0x503\n"
-msgstr ""
+msgstr "loadrt logic count=3 personality=0x102,0x305,0x503\n"
 
 #. type: Plain text
 #: src/hal/comp.adoc:799
 msgid "which creates the following pins:"
-msgstr ""
+msgstr "wodurch die folgenden Pins erstellt werden:"
 
 #. type: Plain text
 #: src/hal/comp.adoc:801
 msgid "A 2-input AND gate: logic.0.and, logic.0.in-00, logic.0.in-01"
-msgstr ""
+msgstr "A 2-input AND gate: logic.0.and, logic.0.in-00, logic.0.in-01"
 
 #. type: Plain text
 #: src/hal/comp.adoc:803
@@ -114175,6 +114233,8 @@ msgid ""
 "5-input AND and OR gates: logic.1.and, logic.1.or, logic.1.in-00, logic.1."
 "in-01, logic.1.in-02, logic.1.in-03, logic.1.in-04,"
 msgstr ""
+"5-input AND and OR gates: logic.1.and, logic.1.or, logic.1.in-00, logic.1.in-"
+"01, logic.1.in-02, logic.1.in-03, logic.1.in-04,"
 
 #. type: Plain text
 #: src/hal/comp.adoc:805
@@ -114182,12 +114242,14 @@ msgid ""
 "3-input AND and XOR gates: logic.2.and, logic.2.xor, logic.2.in-00, logic.2."
 "in-01, logic.2.in-02"
 msgstr ""
+"3-input AND and XOR gates: logic.2.and, logic.2.xor, logic.2.in-00, logic.2."
+"in-01, logic.2.in-02"
 
 #. type: Title ===
 #: src/hal/comp.adoc:806
 #, no-wrap
 msgid "general functions"
-msgstr ""
+msgstr "Allgemeine Funktionen"
 
 #. type: Plain text
 #: src/hal/comp.adoc:810
@@ -114195,6 +114257,10 @@ msgid ""
 "This example shows how to call functions from the main function. + it also "
 "shows how to pass reference of HAL pins to those functions. +"
 msgstr ""
+"Dieses Beispiel zeigt, wie man Funktionen von der Hauptfunktion aus aufruft."
+"\n"
+"Es zeigt auch, wie man eine Referenz von HAL-Pins an diese Funktionen "
+"übergibt."
 
 #. type: delimited block -
 #: src/hal/comp.adoc:817
@@ -114205,6 +114271,10 @@ msgid ""
 "pin out bit out1;\n"
 "pin out bit out2;\n"
 msgstr ""
+"component example;\n"
+"pin in s32 in;\n"
+"pin out bit out1;\n"
+"pin out bit out2;\n"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:821
@@ -114214,6 +114284,9 @@ msgid ""
 "license \"GPL\";\n"
 ";;\n"
 msgstr ""
+"function _;\n"
+"license \"GPL\";\n"
+";;\n"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:826
@@ -114224,6 +114297,10 @@ msgid ""
 "    *p = 1;\n"
 "}\n"
 msgstr ""
+"// allgemeine Pin Set True Funktion\n"
+"void set(hal_bit_t *p){\n"
+"    *p = 1;\n"
+"}\n"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:831
@@ -114234,6 +114311,10 @@ msgid ""
 "    *p = 0;\n"
 "}\n"
 msgstr ""
+"// allgemeine Pin Set False Funktion\n"
+"void unset(hal_bit_t *p){\n"
+"    *p = 0;\n"
+"}\n"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:845
@@ -114253,6 +114334,19 @@ msgid ""
 "    }\n"
 "}\n"
 msgstr ""
+"//Haupt-Funktion (engl. main)\n"
+"FUNCTION(_) {\n"
+"    if (in < 0){\n"
+"        set(&out1);\n"
+"        unset(&out2);\n"
+"    }else if (in >0){\n"
+"        unset(&out2);\n"
+"        set(&out2);\n"
+"    }else{\n"
+"        unset(&out1);\n"
+"        unset(&out2);\n"
+"    }\n"
+"}\n"
 
 #. type: Plain text
 #: src/hal/comp.adoc:848
@@ -114260,46 +114354,49 @@ msgid ""
 "This component uses two general function to manipulate a HAL bit pin "
 "referenced to it. +"
 msgstr ""
+"Diese Komponente verwendet zwei allgemeine Funktionen, um einen HAL-Bit-Pin "
+"zu manipulieren, auf den sie referenziert ist."
 
 #. type: Title ==
 #: src/hal/comp.adoc:849
 #, no-wrap
 msgid "Command Line Usage"
-msgstr ""
+msgstr "Verwendung der Kommandozeile"
 
 #. type: Plain text
 #: src/hal/comp.adoc:852
 msgid "The halcompile man page gives details for invoking halcompile."
-msgstr ""
+msgstr "Die Manpage halcompile enthält Details zum Aufruf von halcompile."
 
 #. type: delimited block -
 #: src/hal/comp.adoc:855
 #, no-wrap
 msgid "$ man halcompile\n"
-msgstr ""
+msgstr "$ man halcompile\n"
 
 #. type: Plain text
 #: src/hal/comp.adoc:858
 msgid "A brief summary of halcompile usage is given by:"
 msgstr ""
+"Eine kurze Zusammenfassung der Verwendung von halcompile finden Sie hier:"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:861
 #, no-wrap
 msgid "$ halcompile --help\n"
-msgstr ""
+msgstr "$ halcompile --help\n"
 
 #. type: Title =
 #: src/hal/components.adoc:5
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "HAL Component List(((\"HAL Component List\")))"
-msgstr ""
+msgstr "HAL-Komponentenliste (((\"HAL-Komponentenliste\")))"
 
 #. type: Title ==
 #: src/hal/components.adoc:7
 #, no-wrap
 msgid "Commands and Userspace Components"
-msgstr ""
+msgstr "Befehle und Userspace-Komponenten"
 
 #. type: Plain text
 #: src/hal/components.adoc:14
@@ -118170,6 +118267,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/halmodule.adoc:453
+#, fuzzy
 msgid ""
 "And have a function to be called.  This shows ways to get the pin value and "
 "information."
@@ -118233,6 +118331,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/halmodule.adoc:480
+#, fuzzy
 msgid ""
 "Attach a http://lcdproc.omnipotent.net/[LCDProc]-compatible LCD module and "
 "use it to display a digital readout with information of your choice (Ubuntu "
@@ -120175,24 +120274,24 @@ msgstr ""
 #: src/hal/parallel-port.adoc:80
 #, no-wrap
 msgid "Basic configuration"
-msgstr ""
+msgstr "Grundkonfiguration"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:83 man/man1/hal_parport.1:135
 msgid "This will use the first parallel port Linux detects:"
-msgstr ""
+msgstr "Dies wird den ersten parallelen Port verwenden, den Linux erkennt:"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:87
 #, no-wrap
 msgid "loadrt hal_parport cfg=\"0\"\n"
-msgstr ""
+msgstr "loadrt hal_parport cfg=\"0\"\n"
 
 #. type: Block title
 #: src/hal/parallel-port.adoc:89
 #, no-wrap
 msgid "Using the Port Address"
-msgstr ""
+msgstr "Verwenden der Portadresse"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:93
@@ -120200,6 +120299,8 @@ msgid ""
 "Instead, the port address may be specified using the hex notation with the "
 "'0x' prefix."
 msgstr ""
+"Stattdessen kann die Anschlussadresse in Hexadezimalschreibweise mit dem "
+"Präfix \"0x\" angegeben werden."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:99
@@ -120210,12 +120311,18 @@ msgid ""
 "of the D-Sub 25 connector. If the direction is not specified, the data group "
 "will by default be configured as outputs. For example:"
 msgstr ""
+"Die Konfigurationszeichenfolge stellt die hexadezimale Adresse des "
+"Anschlusses dar, optional gefolgt von einer Richtung, die für jeden "
+"Anschluss wiederholt wird.  Die Richtungen sind _in_, _out_ oder _x_ und "
+"bestimmen die Richtung der physischen Pins 2 bis 9 des D-Sub 25-Anschlusses. "
+"Ist die Richtung nicht angegeben, so wird die Datengruppe standardmäßig als "
+"Ausgang konfiguriert. Zum Beispiel:"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:103
 #, no-wrap
 msgid "loadrt hal_parport cfg=\"0x278 0x378 in 0x20A0 out\"\n"
-msgstr ""
+msgstr "loadrt hal_parport cfg=\"0x278 0x378 in 0x20A0 out\"\n"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:114
@@ -120232,24 +120339,36 @@ msgid ""
 "parport_pc`.  There is no default address, so if `<config-string>` does not "
 "contain at least one address, it is an error."
 msgstr ""
+"Dieses Beispiel installiert die Treiber für einen Anschluss 0x0278, mit den "
+"Pins 2 bis 9 als Ausgänge (standardmäßig, da weder _in_ noch _out_ angegeben "
+"ist), einen Anschluss 0x0378, mit den Pins 2 bis 9 als Eingänge und einen "
+"Anschluss 0x20A0, mit den Pins 2 bis 9 explizit als Ausgänge angegeben. "
+"Beachten Sie, dass Sie die Basisadresse der parallelen Ports kennen müssen, "
+"um die Treiber korrekt zu konfigurieren. Bei ISA-Bus-Ports ist dies in der "
+"Regel kein Problem, da die Ports fast immer eine bekannte Adresse haben, wie "
+"z. B. 0x278 oder 0x378, die normalerweise im BIOS konfiguriert werden. Die "
+"Adressen von PCI-Bus-Karten werden normalerweise mit `lspci -v` in einer _I/"
+"O-Ports_-Zeile oder in einer Kernel-Meldung nach der Ausführung von `sudo "
+"modprobe -a parport_pc` gefunden.  Es gibt keine Standardadresse, wenn also "
+"`<config-string>` nicht mindestens eine Adresse enthält, ist das ein Fehler."
 
 #. type: Block title
 #: src/hal/parallel-port.adoc:116
 #, no-wrap
 msgid "Parport block diagram(((Parport block diag)))"
-msgstr ""
+msgstr "Parport-Blockdiagramm (((Parport-Blockdiagramm)))"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/hal/parallel-port.adoc:117
 #, no-wrap
 msgid "Parport block diagram"
-msgstr ""
+msgstr "Parport-Blockdiagramm"
 
 #. type: Target for macro image
 #: src/hal/parallel-port.adoc:117
 #, no-wrap
 msgid "images/parport-block-diag.png"
-msgstr ""
+msgstr "images/parport-block-diag.png"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:123
@@ -120257,29 +120376,32 @@ msgid ""
 "For each parallel port handled by the hal_parport driver, a 'type' can "
 "optionally be specified.  The type is one of 'in', 'out', 'epp', or 'x'."
 msgstr ""
+"Für jede parallele Schnittstelle, die vom hal_parport Treiber verwaltet "
+"wird, kann optional ein 'Typ' angegeben werden.  Der Typ ist einer von 'in', "
+"'out', 'epp' oder 'x'."
 
 #. type: Block title
 #: src/hal/parallel-port.adoc:124
 #, no-wrap
 msgid "Parallel Port Direction"
-msgstr ""
+msgstr "Parallele Port-Richtung"
 
 #. type: Table
 #: src/hal/parallel-port.adoc:127
 #, no-wrap
 msgid "out/epp"
-msgstr ""
+msgstr "out/epp"
 
 #. type: Table
 #: src/hal/parallel-port.adoc:128
 #, no-wrap
 msgid "x"
-msgstr ""
+msgstr "x"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:148
 msgid "If the type is not specified, the default is 'out'."
-msgstr ""
+msgstr "Wenn der Typ nicht angegeben wird, ist der Standardwert \"out\"."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:155
@@ -120291,17 +120413,24 @@ msgid ""
 "work better.  The Gecko G540's charge pump is known to require this on some "
 "parallel ports."
 msgstr ""
+"Ein Typ 'epp' ist derselbe wie 'out', aber der hal_parport Treiber fordert "
+"den Port auf, in den EPP-Modus zu wechseln.  Der hal_parport-Treiber benutzt "
+"*nicht* das EPP-Busprotokoll, aber auf einigen Systemen ändert der EPP-Modus "
+"die elektrischen Eigenschaften des Ports auf eine Weise, die einige "
+"marginale Hardware besser funktionieren lässt.  Es ist bekannt, dass die "
+"Ladungspumpe des Gecko G540 dies bei einigen parallelen Anschlüssen "
+"erfordert."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:157
 msgid "See the Note above about mode 'x'."
-msgstr ""
+msgstr "Siehe den obigen Hinweis zum Modus 'x'."
 
 #. type: Block title
 #: src/hal/parallel-port.adoc:158
 #, no-wrap
 msgid "Example with two parallel ports"
-msgstr ""
+msgstr "Beispiel mit zwei parallelen Anschlüssen"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:162 man/man1/hal_parport.1:157
@@ -120309,23 +120438,27 @@ msgid ""
 "This will enable two system-detected parallel ports, the first in output "
 "mode and the second in input mode:"
 msgstr ""
+"Dadurch werden zwei vom System erkannte parallele Schnittstellen aktiviert, "
+"die erste im Ausgabemodus und die zweite im Eingabemodus:"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:166
 #, no-wrap
 msgid "loadrt hal_parport cfg=\"0 out 1 in\"\n"
-msgstr ""
+msgstr "loadrt hal_parport cfg=\"0 out 1 in\"\n"
 
 #. type: Block title
 #: src/hal/parallel-port.adoc:168
 #, no-wrap
 msgid "Parport R/W Functions"
-msgstr ""
+msgstr "Parallelport Lesen und Schreiben (engl. R/W-Functions)"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:171
 msgid "You must also direct LinuxCNC to run the 'read' and 'write' functions."
 msgstr ""
+"Sie müssen LinuxCNC auch anweisen, die Funktionen 'Lesen' und 'Schreiben' "
+"auszuführen."
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:176
@@ -120334,12 +120467,14 @@ msgid ""
 "addf parport.0.read base-thread\n"
 "addf parport.0.write base-thread\n"
 msgstr ""
+"addf parport.0.read base-thread\n"
+"addf parport.0.write base-thread\n"
 
 #. type: Title ==
 #: src/hal/parallel-port.adoc:178
 #, no-wrap
 msgid "PCI Port Address"
-msgstr ""
+msgstr "PCI-Port-Adresse"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:182
@@ -120347,6 +120482,9 @@ msgid ""
 "One good PCI parport card is made with the Netmos 9815 chipset.  It has good "
 "+5V signals, and can come in a single or dual ports."
 msgstr ""
+"Eine gute PCI-Parport-Karte wird mit dem Netmos 9815-Chipsatz hergestellt.  "
+"Sie hat gute +5V-Signale und kann mit einem oder zwei Anschlüssen geliefert "
+"werden."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:185
@@ -120354,11 +120492,14 @@ msgid ""
 "To find the I/O addresses for PCI cards open a terminal window and use the "
 "list pci command:"
 msgstr ""
+"Um die E/A-Adressen für PCI-Karten zu finden, öffnen Sie ein Terminalfenster "
+"und verwenden Sie den Befehl list pci:"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:191
 msgid "Look for the entry with \"Netmos\" in it. Example of a 2-port card:"
 msgstr ""
+"Suchen Sie nach dem Eintrag mit \"Netmos\". Beispiel einer 2-Port-Karte:"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:203
@@ -120375,6 +120516,16 @@ msgid ""
 "I/O ports at c800 [size=8]\n"
 "I/O ports at cc00 [size=16]\n"
 msgstr ""
+"0000:01:0a.0 Communication controller: \\\n"
+"      Netmos Technology PCI 9815 Multi-I/O Controller (rev 01)\n"
+"Subsystem: LSI Logic / Symbios Logic 2POS (2 port parallel adapter)\n"
+"Flags: medium devsel, IRQ 5\n"
+"I/O ports at b800 [size=8]\n"
+"I/O ports at bc00 [size=8]\n"
+"I/O ports at c000 [size=8]\n"
+"I/O ports at c400 [size=8]\n"
+"I/O ports at c800 [size=8]\n"
+"I/O ports at cc00 [size=16]\n"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:210
@@ -120385,12 +120536,18 @@ msgid ""
 "shows the onboard parallel port and a PCI parallel port using the default "
 "out direction."
 msgstr ""
+"Beim Experimentieren habe ich festgestellt, dass der erste Anschluss (der "
+"Anschluss auf der Karte) die dritte Adresse (c000) und der zweite Anschluss ("
+"derjenige, der mit einem Flachbandkabel angeschlossen wird) die erste "
+"Adresse (b800) verwendet. Das folgende Beispiel zeigt den Onboard-"
+"Parallelport und einen PCI-Parallelport, der die Standard-Ausgangsrichtung "
+"verwendet."
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:214
 #, no-wrap
 msgid "loadrt hal_parport cfg=\"0x378 0xc000\"\n"
-msgstr ""
+msgstr "loadrt hal_parport cfg=\"0x378 0xc000\"\n"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:221
@@ -120400,22 +120557,30 @@ msgid ""
 "so if you like to \\'get under the hood' and re-arrange things, be sure to "
 "check these values before you start LinuxCNC."
 msgstr ""
+"Bitte beachten Sie, dass Ihre Werte abweichen können. Die Netmos-Karten sind "
+"Plug-N-Play, und könnte ihre Einstellungen ändern, je nachdem, welchen "
+"Steckplatz Sie sie in, so dass, wenn Sie \\ \"unter die Haube zu bekommen\" "
+"und neu anordnen Dinge mögen, achten Sie darauf, diese Werte zu überprüfen, "
+"bevor Sie LinuxCNC starten."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:225
 msgid "'parport.<p>.pin-<n>-out' (bit) Drives a physical output pin."
-msgstr ""
+msgstr "'parport.<p>.pin-<n>-out' (bit) Drives a physical output pin."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:226
 msgid "'parport.<p>.pin-<n>-in' (bit) Tracks a physical input pin."
 msgstr ""
+"parport.<p>.pin-<n>-in' (Bit) Verfolgt einen physikalischen Eingangs-Pin."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:227
 msgid ""
 "'parport.<p>.pin-<n>-in-not' (bit) Tracks a physical input pin, but inverted."
 msgstr ""
+"parport.<p>.pin-<n>-in-not' (Bit) Verfolgt einen physischen Eingangs-Pin, "
+"aber invertiert."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:230
@@ -120423,6 +120588,8 @@ msgid ""
 "For each pin, '<p>' is the port number, and '<n>' is the physical pin number "
 "in the 25 pin D-shell connector."
 msgstr ""
+"Für jeden Pin ist '<p>' die Anschlussnummer und '<n>' die physische Pin-"
+"Nummer im 25-poligen D-Shell-Stecker."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:233
@@ -120430,6 +120597,8 @@ msgid ""
 "For each physical output pin, the driver creates a single HAL pin, for "
 "example: 'parport.0.pin-14-out'."
 msgstr ""
+"Für jeden physischen Ausgangspin legt der Treiber einen einzelnen HAL-Pin "
+"an, z. B.: 'parport.0.pin-14-out'."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:236
@@ -120437,6 +120606,8 @@ msgid ""
 "For each physical input pin, the driver creates two HAL pins, for example: "
 "'parport.0.pin-12-in' and 'parport.0.pin-12-in-not'."
 msgstr ""
+"Für jeden physischen Eingangspin erstellt der Treiber zwei HAL-Pins, zum "
+"Beispiel: „parport.0.pin-12-in“ und „parport.0.pin-12-in-not“."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:240
@@ -120445,11 +120616,14 @@ msgid ""
 "physical pin is low. The '-in-not' HAL pin is inverted and is FALSE if the "
 "physical pin is high."
 msgstr ""
+"Der HAL-Pin '-in' ist TRUE, wenn der physikalische Pin high ist, und FALSE, "
+"wenn der physikalische Pin low ist. Der '-in-not'-HAL-Pin ist invertiert und "
+"ist FALSE, wenn der physikalische Pin high ist."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:244
 msgid "'parport.<p>.pin-<n>-out-invert' (bit) Inverts an output pin."
-msgstr ""
+msgstr "'parport.<p>.pin-<n>-out-invert' (Bit) Invertiert einen Ausgangspin."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:246
@@ -120457,6 +120631,8 @@ msgid ""
 "'parport.<p>.pin-<n>-out-reset' (bit) (only for 'out' pins) TRUE if this pin "
 "should be reset when the '-reset' function is executed."
 msgstr ""
+"'parport.<p>.pin-<n>-out-reset' (Bit) (nur für 'out'-Pins) TRUE, wenn dieser "
+"Pin zurückgesetzt werden soll, wenn die '-reset'-Funktion ausgeführt wird."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:249
@@ -120464,6 +120640,9 @@ msgid ""
 "parport.<p>.reset-time' (U32) The time (in nanoseconds)  between a pin is "
 "set by 'write' and reset by the 'reset' function if it is enabled."
 msgstr ""
+"parport.<p>.reset-time' (U32) Die Zeit (in Nanosekunden) zwischen dem Setzen "
+"eines Pins durch 'write' und dem Zurücksetzen durch die Funktion 'reset', "
+"wenn diese aktiviert ist."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:255
@@ -120473,6 +120652,11 @@ msgid ""
 "the physical pin high, and FALSE drives it low. If '-invert' is TRUE, then "
 "setting the HAL '-out' pin TRUE will drive the physical pin low."
 msgstr ""
+"Der Parameter '-invert' bestimmt, ob ein Ausgangspin aktiv high oder aktiv "
+"low ist. Wenn '-invert' FALSE ist, wird der physikalische Pin durch das "
+"Setzen des HAL '-out'-Pins auf TRUE aktiviert und durch FALSE deaktiviert. "
+"Wenn '-invert' TRUE ist, wird der physikalische Pin durch das Setzen des HAL "
+"'-out'-Pins TRUE auf low gesetzt."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:261
@@ -120480,6 +120664,8 @@ msgid ""
 "'parport.<p>.read' (funct) Reads physical input pins of port '<portnum>' and "
 "updates HAL '-in' and '-in-not' pins."
 msgstr ""
+"'parport.<p>.read' (funct) Liest die physikalischen Eingangspins von Port "
+"'<portnum>' und aktualisiert die HAL '-in' und '-in-not' Pins."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:263
@@ -120487,6 +120673,8 @@ msgid ""
 "'parport.read-all' (funct) Reads physical input pins of all ports and "
 "updates HAL '-in' and '-in-not' pins."
 msgstr ""
+"'parport.read-all' (funct) Liest die physischen Eingangspins aller Ports und "
+"aktualisiert die HAL '-in' und '-in-not' Pins."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:265
@@ -120494,6 +120682,8 @@ msgid ""
 "'parport.<p>.write' (funct) Reads HAL '-out' pins of port '<p>' and updates "
 "that port's physical output pins."
 msgstr ""
+"'parport.<p>.write' (funct) Liest die HAL '-out' Pins des Ports '<p>' und "
+"aktualisiert die physikalischen Ausgangspins dieses Ports."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:267
@@ -120501,6 +120691,8 @@ msgid ""
 "'parport.write-all' (funct) Reads HAL '-out' pins of all ports and updates "
 "all physical output pins."
 msgstr ""
+"parport.write-all' (funct) Liest die HAL-'-out'-Pins aller Ports und "
+"aktualisiert alle physischen Ausgangspins."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:275
@@ -120513,6 +120705,14 @@ msgid ""
 "'doublefreq' to produce one step per period. The <<sec:stepgen,stepgen "
 "stepspace>> for that pin must be set to 0 to enable doublefreq."
 msgstr ""
+"'parport.<p>.reset' (funct) Wartet, bis 'reset-time' seit dem zugehörigen "
+"'write' verstrichen ist, und setzt dann die Pins auf die durch '-out-invert' "
+"und '-out-invert' angegebenen Werte zurück. Wenn '-reset' TRUE ist, dann "
+"setzt die 'reset'-Funktion den Pin auf den Wert von '-out-invert'. Dies kann "
+"in Verbindung mit 'doublefreq' von stepgen verwendet werden, um einen "
+"Schritt pro Periode zu erzeugen. Der <<sec:stepgen,Schrittgenerator "
+"StepSpace>> für diesen Pin muss auf 0 gesetzt werden, um doublefreq zu "
+"aktivieren."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:281
@@ -120522,17 +120722,22 @@ msgid ""
 "thread to save CPU time. It is probably not a good idea to use both an '-"
 "all' function and an individual function at the same time."
 msgstr ""
+"Die einzelnen Funktionen sind für Situationen vorgesehen, in denen ein "
+"Anschluss in einem sehr schnellen Thread aktualisiert werden muss, während "
+"andere Anschlüsse in einem langsameren Thread aktualisiert werden können, um "
+"CPU-Zeit zu sparen. Es ist wahrscheinlich keine gute Idee, gleichzeitig eine "
+"'-all'-Funktion und eine individuelle Funktion zu verwenden."
 
 #. type: Title ==
 #: src/hal/parallel-port.adoc:282
 #, no-wrap
 msgid "Common problems"
-msgstr ""
+msgstr "Häufige Probleme"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:285
 msgid "If loading the module reports"
-msgstr ""
+msgstr "Wenn das Laden des Moduls berichtet"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:289
@@ -120541,6 +120746,8 @@ msgid ""
 "insmod: error inserting '/home/jepler/emc2/rtlib/hal_parport.ko':\n"
 "-1 Device or resource busy\n"
 msgstr ""
+"insmod: error inserting '/home/jepler/emc2/rtlib/hal_parport.ko':\n"
+"-1 Device or resource busy\n"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:296
@@ -120550,6 +120757,10 @@ msgid ""
 "generally prevents 'parport_pc' from being automatically loaded.] and that "
 "no other device in the system has claimed the I/O ports."
 msgstr ""
+"dann stellen Sie sicher, dass das Standard-Kernelmodul 'parport_pc' nicht "
+"geladen ist Fußnote:[In den LinuxCNC-Paketen für Ubuntu verhindert die Datei "
+"/etc/modprobe.d/emc2 im Allgemeinen, dass 'parport_pc' automatisch geladen "
+"wird.] und dass kein anderes Gerät im System die I/O-Ports beansprucht hat."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:299
@@ -120557,12 +120768,14 @@ msgid ""
 "If the module loads but does not appear to function, then the port address "
 "is incorrect."
 msgstr ""
+"Wenn das Modul geladen wird, aber nicht zu funktionieren scheint, ist die "
+"Anschlussadresse falsch."
 
 #. type: Title ==
 #: src/hal/parallel-port.adoc:300
 #, no-wrap
 msgid "Using DoubleStep"
-msgstr ""
+msgstr "DoubleStep verwenden"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:307
@@ -120573,12 +120786,18 @@ msgid ""
 "off by parport after being asserted for time specified by parport.n.reset-"
 "time."
 msgstr ""
+"Um DoubleStep an der parallelen Schnittstelle einzurichten, müssen Sie die "
+"Funktion parport.n.reset nach parport.n.write hinzufügen und den "
+"Schrittabstand auf 0 und die gewünschte Rücksetzzeit einstellen. So kann der "
+"Schritt in jeder Periode im HAL aktiviert und dann von parport ausgeschaltet "
+"werden, nachdem er für die durch parport.n.reset-time festgelegte Zeit "
+"aktiviert wurde."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:309 src/hal/rtcomps.adoc:42
 #: src/plasma/qtplasmac.adoc:463
 msgid "For example:"
-msgstr ""
+msgstr "Zum Beispiel:"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:323
@@ -120596,6 +120815,17 @@ msgid ""
 "setp stepgen.0.steplen 1\n"
 "setp stepgen.0.stepspace 0\n"
 msgstr ""
+"loadrt hal_parport cfg=\"0x378 out\"\n"
+"setp parport.0.reset-time 5000\n"
+"loadrt stepgen step_type=0,0,0\n"
+"addf parport.0.read base-thread\n"
+"addf stepgen.make-pulses base-thread\n"
+"addf parport.0.write base-thread\n"
+"addf parport.0.reset base-thread\n"
+"addf stepgen.capture-position servo-thread\n"
+"...\n"
+"setp stepgen.0.steplen 1\n"
+"setp stepgen.0.stepspace 0\n"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:327
@@ -120603,12 +120833,14 @@ msgid ""
 "More information on DoubleStep can be found on the http://wiki.linuxcnc.org/"
 "cgi-bin/wiki.pl?TweakingSoftwareStepGeneration[wiki]."
 msgstr ""
+"Weitere Informationen zu DoubleStep finden Sie im http://wiki.linuxcnc.org/"
+"cgi-bin/wiki.pl?TweakingSoftwareStepGeneration[wiki]."
 
 #. type: Title ==
 #: src/hal/parallel-port.adoc:329
 #, no-wrap
 msgid "probe_parport"
-msgstr ""
+msgstr "probe_parport"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:335
@@ -120618,64 +120850,71 @@ msgid ""
 "configures all PNP ports present. It must be loaded before _hal_parport_. On "
 "machines without a PNP port, it can be loaded but will have no effect."
 msgstr ""
+"In heutigen PCs erfordern parallele Schnittstellen möglicherweise eine Plug-"
+"and-Play-Konfiguration (PNP), bevor sie verwendet werden können. Das "
+"Kernelmodul _probe_parport_ konfiguriert alle vorhandenen PNP-Ports. Es muss "
+"vor _hal_parport_ geladen werden. Auf Rechnern ohne PNP-Port kann es geladen "
+"werden, hat aber keine Wirkung."
 
 #. type: Title ===
 #: src/hal/parallel-port.adoc:336
 #, no-wrap
 msgid "Installing probe_parport"
-msgstr ""
+msgstr "Installation von probe_parport"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:339
 msgid "If, when `parport_pc` kernel module is loaded with command:"
-msgstr ""
+msgstr "Wenn das Kernelmodul `parport_pc` mit dem Befehl geladen wird:"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:342
 #, no-wrap
 msgid "sudo modprobe -a parport_pc; sudo rmmod parport_pc\n"
-msgstr ""
+msgstr "sudo modprobe -a parport_pc; sudo rmmod parport_pc\n"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:345
 msgid "Linux kernel outputs a message similar to:"
-msgstr ""
+msgstr "Der Linux-Kernel gibt eine Meldung ähnlich der folgenden aus:"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:348
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "parport: PnPBIOS parport detected.\n"
-msgstr ""
+msgstr "parport: PnPBIOS parport detected.\n"
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:351
 msgid "Then use of this module will probably be necessary."
-msgstr ""
+msgstr "Dann wird die Verwendung dieses Moduls wahrscheinlich notwendig sein."
 
 #. type: Plain text
 #: src/hal/parallel-port.adoc:353
 msgid "Finally, HAL parport components should be loaded:"
-msgstr ""
+msgstr "Schließlich sollten die HAL-Parport-Komponenten geladen werden:"
 
 #. type: delimited block -
 #: src/hal/parallel-port.adoc:358
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "loadrt probe_parport\n"
 "loadrt hal_parport ...\n"
 msgstr ""
+"loadrt probe_parport\n"
+"loadrt hal_parport ...\n"
 
 #. type: Title =
 #: src/hal/rtcomps.adoc:5
 #, no-wrap
 msgid "HAL Component Descriptions"
-msgstr ""
+msgstr "Beschreibungen der HAL-Komponenten"
 
 #. type: Title ==
 #: src/hal/rtcomps.adoc:8
 #, no-wrap
 msgid "Stepgen(((stepgen)))"
-msgstr ""
+msgstr "Stepgen(((stepgen)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:23
@@ -120694,36 +120933,56 @@ msgid ""
 "velocity mode. Control mode and step type are set independently, and any "
 "combination can be selected."
 msgstr ""
+"Diese Komponente ermöglicht die softwarebasierte Erzeugung von "
+"Schrittimpulsen als Reaktion auf Positions- oder Geschwindigkeitsbefehle. Im "
+"Positionsmodus verfügt sie über eine integrierte, voreingestellte "
+"Positionsschleife, so dass eine PID-Einstellung nicht erforderlich ist. Im "
+"Geschwindigkeitsmodus treibt sie einen Motor mit der befohlenen "
+"Geschwindigkeit an, wobei Geschwindigkeits- und Beschleunigungsgrenzen "
+"eingehalten werden. Es handelt sich um eine reine Echtzeitkomponente, die je "
+"nach CPU-Geschwindigkeit usw. maximale Schrittfrequenzen von 10kHz bis "
+"vielleicht 50kHz erreichen kann. Das Blockdiagramm des "
+"Schrittimpulsgenerators zeigt drei Blockdiagramme, jedes davon ist ein "
+"einzelner Schrittimpulsgenerator. Das erste Diagramm ist für den Schritttyp "
+"'0' (Schritt und Richtung). Das zweite ist für den Schritttyp '1' (auf/ab "
+"oder Pseudo-PWM), und das dritte für die Schritttypen 2 bis 14 (verschiedene "
+"Schrittmuster). Die ersten beiden Diagramme zeigen den Positionsmodus, das "
+"dritte den Geschwindigkeitsmodus. Steuermodus und Schrittart werden "
+"unabhängig voneinander eingestellt, und es kann jede beliebige Kombination "
+"gewählt werden."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:25
 #, no-wrap
 msgid "Step Pulse Generator Block Diagram position mode(((Stepgen Block Diagram)))"
 msgstr ""
+"Schrittimpulsgenerator-Blockdiagramm Positionsmodus(((Stepgen-"
+"Blockdiagramm)))"
 
 #. type: Target for macro image
 #: src/hal/rtcomps.adoc:26
 #, no-wrap
 msgid "images/stepgen-block-diag.png"
-msgstr ""
+msgstr "images/stepgen-block-diag.png"
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:28
 #, no-wrap
 msgid "Loading `stepgen` component"
-msgstr ""
+msgstr "Laden der Komponente `stepgen`"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:31
 #, no-wrap
 msgid "halcmd: loadrt stepgen step_type=<type-array> [ctrl_type=<ctrl_array>]\n"
 msgstr ""
+"halcmd: loadrt stepgen step_type=<type-array> [ctrl_type=<ctrl_array>]\n"
 
 #. type: Labeled list
 #: src/hal/rtcomps.adoc:33
 #, no-wrap
 msgid "<type-array>"
-msgstr ""
+msgstr "<type-array>"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:36
@@ -120732,12 +120991,15 @@ msgid ""
 "step pulse generator to be loaded, the value of the number determines the "
 "stepping type."
 msgstr ""
+"ist eine Reihe von durch Kommata getrennten Dezimalzahlen. Jede Zahl "
+"bewirkt, dass ein Einzelschritt-Impulsgenerator geladen wird; der Wert der "
+"Zahl bestimmt die Schrittart."
 
 #. type: Labeled list
 #: src/hal/rtcomps.adoc:36
 #, no-wrap
 msgid "<ctrl_array>"
-msgstr ""
+msgstr "<ctrl_array>"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:38
@@ -120745,24 +121007,28 @@ msgid ""
 "is a comma separated series of 'p' or 'v' characters, to specify position or "
 "velocity mode."
 msgstr ""
+"ist eine durch Komma getrennte Folge von 'p'- oder 'v'-Zeichen, um den "
+"Positions- oder Geschwindigkeitsmodus anzugeben."
 
 #. type: Labeled list
 #: src/hal/rtcomps.adoc:38
 #, no-wrap
 msgid "ctrl_type"
-msgstr ""
+msgstr "ctrl_type"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:40
 msgid ""
 "is optional, if omitted, all of the step generators will be position mode."
 msgstr ""
+"ist optional, wenn sie weggelassen wird, werden alle Schrittgeneratoren im "
+"Positionsmodus arbeiten."
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:45
 #, no-wrap
 msgid "halcmd: loadrt stepgen step_type=0,0,2 ctrl_type=p,p,v\n"
-msgstr ""
+msgstr "halcmd: loadrt stepgen step_type=0,0,2 ctrl_type=p,p,v\n"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:56
@@ -120776,29 +121042,39 @@ msgid ""
 "function(s) at the same time. In the following descriptions, '<chan>' is the "
 "number of a specific generator. The first generator is number 0."
 msgstr ""
+"Es werden drei Schrittgeneratoren installiert. Die ersten beiden verwenden "
+"den Schritttyp '0' (Schritt und Richtung) und laufen im Positionsmodus. Der "
+"letzte verwendet den Schritttyp '2' (Quadratur) und läuft im "
+"Geschwindigkeitsmodus. Der Standardwert für '<config-array>' ist '0,0,0', "
+"wodurch drei Generatoren vom Typ '0' (Schritt/Richtung) installiert werden. "
+"Die maximale Anzahl von Schrittgeneratoren ist 8 (wie durch MAX_CHAN in "
+"stepgen.c definiert).  Jeder Generator ist unabhängig, aber alle werden "
+"durch dieselbe(n) Funktion(en) zur gleichen Zeit aktualisiert. In den "
+"folgenden Beschreibungen steht '<chan>' für die Nummer eines bestimmten "
+"Generators. Der erste Generator hat die Nummer 0."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:57
 #, no-wrap
 msgid "Unloading `stepgen` component"
-msgstr ""
+msgstr "Komponente \"stepgen\" entfernen (engl. unload)"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:60
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "halcmd: unloadrt stepgen\n"
-msgstr ""
+msgstr "halcmd: unloadrt stepgen\n"
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:63
 #, no-wrap
 msgid "Pins(((HAL stepgen pins)))"
-msgstr ""
+msgstr "Pins(((HAL stepgen Pins)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:66
 msgid "On the step type and control type selected."
-msgstr ""
+msgstr "Zur gewählten Schrift- und Steuerungsart."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:69
@@ -120806,6 +121082,8 @@ msgid ""
 "'(float) stepgen.<chan>.position-cmd' - Desired motor position, in position "
 "units (position mode only)."
 msgstr ""
+"'(float) stepgen.<chan>.position-cmd' - Gewünschte Motorposition, in "
+"Positionseinheiten (nur Positionsmodus)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:71
@@ -120813,6 +121091,8 @@ msgid ""
 "'(float) stepgen.<chan>.velocity-cmd' - Desired motor velocity, in position "
 "units per second (velocity mode only)."
 msgstr ""
+"'(float) stepgen.<chan>.velocity-cmd' - Gewünschte Motorgeschwindigkeit, in "
+"Positionseinheiten pro Sekunde (nur im Geschwindigkeitsmodus)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:73
@@ -120820,6 +121100,8 @@ msgid ""
 "'(s32) stepgen.<chan>.counts' - Feedback position in counts, updated by "
 "'capture_position()'."
 msgstr ""
+"'(s32) stepgen.<chan>.counts' - Rückmeldeposition in Zählungen, aktualisiert "
+"durch 'capture_position()'."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:75
@@ -120827,6 +121109,8 @@ msgid ""
 "'(float) stepgen.<chan>.position-fb' - Feedback position in position units, "
 "updated by 'capture_position()'."
 msgstr ""
+"'(float) stepgen. <chan>.position-fb' - Feedback-Position in "
+"Positionseinheiten, aktualisiert durch 'capture_position()'."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:77
@@ -120834,59 +121118,67 @@ msgid ""
 "'(bit) stepgen.<chan>.enable' - Enables output steps - when false, no steps "
 "are generated."
 msgstr ""
+"'(bit) stepgen.<chan>.enable' - Aktiviert Ausgabeschritte - wenn false, "
+"werden keine Schritte erzeugt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:78
 msgid "'(bit) stepgen.<chan>.step' - Step pulse output (step type 0 only)."
-msgstr ""
+msgstr "'(bit) stepgen.<chan>.step' - Schrittimpulsausgang (nur Schritttyp 0)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:79
 msgid "'(bit) stepgen.<chan>.dir' - Direction output (step type 0 only)."
-msgstr ""
+msgstr "'(bit) stepgen.<chan>.dir' - Richtungsausgabe (nur Schritttyp 0)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:80
 msgid "'(bit) stepgen.<chan>.up' - UP pseudo-PWM output (step type 1 only)."
-msgstr ""
+msgstr "'(bit) stepgen.<chan>.up' - UP Pseudo-PWM Ausgang (nur Schritttyp 1)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:81
 msgid ""
 "'(bit) stepgen.<chan>.down' - DOWN pseudo-PWM output (step type 1 only)."
 msgstr ""
+"'(bit) stepgen.<chan>.down' - DOWN Pseudo-PWM-Ausgang (nur Schritttyp 1)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:82
 msgid "'(bit) stepgen.<chan>.phase-A' - Phase A output (step types 2-14 only)."
 msgstr ""
+"'(bit) stepgen.<chan>.phase-A' - Ausgang Phase A (nur Schritttypen 2-14)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:83
 msgid "'(bit) stepgen.<chan>.phase-B' - Phase B output (step types 2-14 only)."
 msgstr ""
+"'(bit) stepgen.<chan>.phase-B' - Ausgang Phase B (nur Schritttypen 2-14)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:84
 msgid "'(bit) stepgen.<chan>.phase-C' - Phase C output (step types 3-14 only)."
 msgstr ""
+"'(bit) stepgen.<chan>.phase-C' - Phase-C-Ausgang (nur Schritttypen 3-14)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:85
 msgid "'(bit) stepgen.<chan>.phase-D' - Phase D output (step types 5-14 only)."
 msgstr ""
+"'(bit) stepgen.<chan>.phase-D' - Phase-D-Ausgang (nur Schritttypen 5-14)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:86
 msgid ""
 "'(bit) stepgen.<chan>.phase-E' - Phase E output (step types 11-14 only)."
 msgstr ""
+"'(bit) stepgen.<chan>.phase-E' - Phase-E-Ausgang (nur Schritttypen 11-14)."
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:88
 #, no-wrap
 msgid "Parameters(((HAL stepgen parameters)))"
-msgstr ""
+msgstr "Parameter(((HAL stepgen Parameter)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:92
@@ -120894,6 +121186,9 @@ msgid ""
 "'(float) stepgen.<chan>.position-scale' - Steps per position unit.  This "
 "parameter is used for both output and feedback."
 msgstr ""
+"'(float) stepgen.<chan>.position-scale' - Schritte pro Positionseinheit.  "
+"Dieser Parameter wird sowohl für die Ausgabe als auch für die Rückmeldung "
+"verwendet."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:94
@@ -120901,6 +121196,8 @@ msgid ""
 "'(float) stepgen.<chan>.maxvel' - Maximum velocity, in position units per "
 "second. If 0.0, has no effect."
 msgstr ""
+"'(float) stepgen.<chan>.maxvel' - Maximale Geschwindigkeit, in "
+"Positionseinheiten pro Sekunde. Wenn 0.0, hat keine Wirkung."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:97
@@ -120908,6 +121205,9 @@ msgid ""
 "'(float) stepgen.<chan>.maxaccel' - Maximum accel/decel rate, in positions "
 "units per second squared.  If 0.0, has no effect."
 msgstr ""
+"'(float) stepgen.<chan>.maxaccel' - Maximale Beschleunigungs-/"
+"Verzögerungsrate, in Positionseinheiten pro Sekunde zum Quadrat.  Wenn 0.0, "
+"hat keine Auswirkung."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:99
@@ -120915,6 +121215,8 @@ msgid ""
 "'(float) stepgen.<chan>.frequency' - The current step rate, in steps per "
 "second."
 msgstr ""
+"'(float) stepgen.<chan>.frequency' - Die aktuelle Schrittfrequenz in "
+"Schritten pro Sekunde."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:102
@@ -120922,15 +121224,24 @@ msgid ""
 "'(float) stepgen.<chan>.steplen' - Length of a step pulse (step type 0 and "
 "1) or minimum time in a given state (step types 2-14), in nano-seconds."
 msgstr ""
+"'(float) stepgen.<chan>.steplen' - Länge eines Schrittimpulses (Schritttyp 0 "
+"und 1) oder Mindestzeit in einem bestimmten Zustand (Schritttypen 2-14), in "
+"Nanosekunden."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:106
+#, fuzzy
 msgid ""
 "'(float) stepgen.<chan>.stepspace' - Minimum spacing between two step pulses "
 "(step types 0 and 1 only), in nano-seconds. Set to 0 to enable the stepgen "
 "'doublefreq' function. To use 'doublefreq' the <<sub:parport-functions,"
 "parport reset function>> must be enabled."
 msgstr ""
+"'(float) stepgen.<chan>.stepspace' - Mindestabstand zwischen zwei "
+"Schrittimpulsen (nur Schritttypen 0 und 1), in Nanosekunden. Wird auf 0 "
+"gesetzt, um die stepgen-Funktion 'doublefreq' zu aktivieren. Um 'doublefreq' "
+"zu verwenden, muss die <<sub:parport-functions,parport reset function>> "
+"aktiviert sein."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:109
@@ -120938,6 +121249,9 @@ msgid ""
 "'(float) stepgen.<chan>.dirsetup' - Minimum time from a direction change to "
 "the beginning of the next step pulse (step type 0 only), in nanoseconds."
 msgstr ""
+"'(float) stepgen.<chan>.dirsetup' - Mindestzeit zwischen einem "
+"Richtungswechsel und dem Beginn des nächsten Schrittimpulses (nur Schritttyp "
+"0), in Nanosekunden."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:112
@@ -120945,6 +121259,9 @@ msgid ""
 "'(float) stepgen.<chan>.dirhold' - Minimum time from the end of a step pulse "
 "to a direction change (step type 0 only), in nanoseconds."
 msgstr ""
+"'(float) stepgen.<chan>.dirhold' - Mindestzeit vom Ende eines "
+"Schrittimpulses bis zu einem Richtungswechsel (nur Schritttyp 0), in "
+"Nanosekunden."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:115
@@ -120952,6 +121269,9 @@ msgid ""
 "'(float) stepgen.<chan>.dirdelay' - Minimum time any step to a step in the "
 "opposite direction (step types 1-14 only), in nano-seconds."
 msgstr ""
+"'(float) stepgen.<chan>.dirdelay' - Mindestzeit zwischen einem Schritt und "
+"einem Schritt in die entgegengesetzte Richtung (nur Schritttypen 1-14), in "
+"Nanosekunden."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:117
@@ -120959,6 +121279,8 @@ msgid ""
 "'(s32) stepgen.<chan>.rawcounts' - The raw feedback count, updated by "
 "'make_pulses()'."
 msgstr ""
+"'(s32) stepgen.<chan>.rawcounts' - Die rohe Anzahl der Rückmeldungen, "
+"aktualisiert durch 'make_pulses()'."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:127
@@ -120972,6 +121294,16 @@ msgid ""
 "attempts to reduce both to zero at the same time. For more details, "
 "including the contents of the 'control equation' box, consult the code."
 msgstr ""
+"Im Positionsmodus werden die Werte von maxvel und maxaccel von der internen "
+"Positionsschleife verwendet, um Schrittimpulsfolgen zu vermeiden, denen der "
+"Motor nicht folgen kann. Wenn sie auf Werte eingestellt sind, die für den "
+"Motor geeignet sind, führt selbst eine große momentane Änderung der "
+"befohlenen Position zu einer sanften trapezförmigen Bewegung zur neuen "
+"Position. Der Algorithmus misst sowohl den Positions- als auch den "
+"Geschwindigkeitsfehler und berechnet eine Beschleunigung, die versucht, "
+"beide gleichzeitig auf Null zu reduzieren. Weitere Einzelheiten, "
+"einschließlich des Inhalts des Feldes \"Kontrollgleichung\" (engl. control "
+"equation), finden Sie im Code."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:133
@@ -120981,23 +121313,28 @@ msgid ""
 "velocity changes abruptly. As in position mode, proper values for these "
 "parameters ensure that the motor can follow the generated pulse train."
 msgstr ""
+"Im Geschwindigkeitsmodus ist maxvel ein einfacher Grenzwert, der auf die "
+"befohlene Geschwindigkeit angewendet wird, und maxaccel wird verwendet, um "
+"die tatsächliche Frequenz zu rampen, wenn sich die befohlene Geschwindigkeit "
+"abrupt ändert. Wie im Positionsmodus sorgen die richtigen Werte für diese "
+"Parameter dafür, dass der Motor der erzeugten Impulsfolge folgen kann."
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:135
 #, no-wrap
 msgid "Step Types(((HAL stepgen Step Types)))"
-msgstr ""
+msgstr "Schritttypen(((HAL stepgen Schritttypen)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:138
 msgid "Step generator supports 15 different _step sequences_:"
-msgstr ""
+msgstr "Der Schrittgenerator unterstützt 15 verschiedene _Schrittfolgen_:"
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:139
 #, no-wrap
 msgid "Step Type 0"
-msgstr ""
+msgstr "Schritttyp 0 (engl. step type 0)"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:157
@@ -121016,6 +121353,21 @@ msgid ""
 "than that limit, it will be lowered automatically. If maxfreq is zero, it "
 "will remain zero, but the output frequency will still be limited."
 msgstr ""
+"Schritttyp 0 ist der Standard-Schritt- und Richtungstyp. Bei der "
+"Konfiguration für den Schritttyp 0 gibt es vier zusätzliche Parameter, die "
+"das genaue Timing der Schritt- und Richtungssignale bestimmen. In der "
+"folgenden Abbildung ist die Bedeutung dieser Parameter dargestellt. Die "
+"Parameter sind in Nanosekunden angegeben, werden aber auf ein ganzzahliges "
+"Vielfaches der Thread-Periode für den Thread aufgerundet, der 'make_pulses()"
+"' aufruft. Wenn zum Beispiel 'make_pulses()' alle 16 us aufgerufen wird und "
+"steplen 20000 ist, dann sind die Schrittimpulse 2 x 16 = 32 us lang. Der "
+"Standardwert für alle vier Parameter ist 1ns, aber die automatische Rundung "
+"wird bei der ersten Ausführung des Codes wirksam. Da für einen Schritt "
+"'steplen' ns high und 'stepspace' ns low benötigt werden, ist die maximale "
+"Frequenz 1.000.000.000 geteilt durch '(steplen+stepspace)'. Wird 'maxfreq' "
+"höher als dieser Grenzwert eingestellt, wird er automatisch gesenkt. Ist "
+"'maxfreq' gleich Null, bleibt er Null, aber die Ausgangsfrequenz wird "
+"trotzdem begrenzt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:161
@@ -121024,24 +121376,27 @@ msgid ""
 "the <<sub:parport-functions,parport reset>> function together with stepgen's "
 "'doublefreq' setting."
 msgstr ""
+"Bei Verwendung des Parallelport-Treibers kann die Schrittfrequenz mit der "
+"Funktion <<sub:parport-functions,parport reset>> in Verbindung mit der "
+"Einstellung 'doublefreq' von stepgen verdoppelt werden."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:163
 #, no-wrap
 msgid "Step and Direction Timing"
-msgstr ""
+msgstr "Schritt- und Richtungs-Timing (engl. step and direction timing)"
 
 #. type: Target for macro image
 #: src/hal/rtcomps.adoc:164
 #, no-wrap
 msgid "images/stepgen-type0.png"
-msgstr ""
+msgstr "images/stepgen-type0.png"
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:166
 #, no-wrap
 msgid "Step Type 1"
-msgstr ""
+msgstr "Schritt Typ 1 (step type 1)"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:175
@@ -121053,6 +121408,13 @@ msgid ""
 "will be lowered. If 'maxfreq' is zero, it will remain zero but the output "
 "frequency will still be limited."
 msgstr ""
+"Der Schritttyp 1 hat zwei Ausgänge, aufwärts und abwärts. Die Impulse "
+"erscheinen je nach Fahrtrichtung an dem einen oder dem anderen Ausgang. "
+"Jeder Impuls ist 'steplen' ns lang, und die Impulse sind durch mindestens "
+"'stepspace' ns getrennt. Die maximale Frequenz ist die gleiche wie bei "
+"Schritttyp 0. Wenn 'maxfreq' höher als der Grenzwert eingestellt ist, wird "
+"dieser gesenkt. Ist 'maxfreq' gleich Null, bleibt er Null, aber die "
+"Ausgangsfrequenz wird trotzdem begrenzt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:179
@@ -121060,12 +121422,14 @@ msgid ""
 "Do not use the parport reset function with step types 2 - 14. Unexpected "
 "results can happen."
 msgstr ""
+"Verwenden Sie die Parport-Reset-Funktion nicht mit den Schritttypen 2 - 14. "
+"Unerwartete Ergebnisse können auftreten."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:180
 #, no-wrap
 msgid "Step Type 2 - 14"
-msgstr ""
+msgstr "Schritt Typen 2 - 14 (engl. step type 2-14)"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:188
@@ -121077,66 +121441,72 @@ msgid ""
 "divided by 'steplen', and as in the other modes, 'maxfreq' will be lowered "
 "if it is above the limit."
 msgstr ""
+"Die Schritttypen 2 bis 14 sind zustandsabhängig und haben zwei bis fünf "
+"Ausgänge. Bei jedem Schritt wird ein Zustandszähler inkrementiert oder "
+"dekrementiert.  Die Zwei-und-Drei-Phasen-, Vier-Phasen- und Fünf-Phasen-"
+"Schritte zeigen die Ausgangsmuster als Funktion des Zustandszählers. Die "
+"maximale Frequenz ist 1.000.000.000 geteilt durch 'steplen', und wie in den "
+"anderen Modi wird 'maxfreq' gesenkt, wenn es über dem Grenzwert liegt."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:189
 #, no-wrap
 msgid "Two-and-Three-Phase Step Types(((Two and Three Phase)))"
-msgstr ""
+msgstr "Zwei- und dreiphasige Schritttypen(((Zwei- und Dreiphasen)))"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/hal/rtcomps.adoc:190
 #, no-wrap
 msgid "Step Types: Two-and-Three-Phase"
-msgstr ""
+msgstr "Schritttypen: Zwei-und-Drei-Phase"
 
 #. type: Target for macro image
 #: src/hal/rtcomps.adoc:190
 #, no-wrap
 msgid "images/stepgen-type2-4.png"
-msgstr ""
+msgstr "images/stepgen-type2-4.png"
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:192
 #, no-wrap
 msgid "Four-Phase Step Types(((Four Phase)))"
-msgstr ""
+msgstr "Vierphasige Schritttypen(((Vierphasig)))"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/hal/rtcomps.adoc:193
 #, no-wrap
 msgid "Step Types: Four-Phase"
-msgstr ""
+msgstr "Schritttypen: Vierphasig"
 
 #. type: Target for macro image
 #: src/hal/rtcomps.adoc:193
 #, no-wrap
 msgid "images/stepgen-type5-10.png"
-msgstr ""
+msgstr "images/stepgen-type5-10.png"
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:195
 #, no-wrap
 msgid "Five-Phase Step Types(((Five Phase)))"
-msgstr ""
+msgstr "Fünf-Phasen-Schritttypen(((Fünf-Phasen)))"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/hal/rtcomps.adoc:196
 #, no-wrap
 msgid "Step Types: Five-Phase"
-msgstr ""
+msgstr "Schritttypen: Fünfphasig"
 
 #. type: Target for macro image
 #: src/hal/rtcomps.adoc:196
 #, no-wrap
 msgid "images/stepgen-type11-14.png"
-msgstr ""
+msgstr "images/stepgen-type11-14.png"
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:199
 #, no-wrap
 msgid "Functions(((Hal stepgen Functions)))"
-msgstr ""
+msgstr "Funktionen(((Hal stepgen Funktionen)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:204
@@ -121145,6 +121515,9 @@ msgid ""
 "pulse generators - running different generators in different threads is not "
 "supported."
 msgstr ""
+"Die Komponente exportiert drei Funktionen. Jede Funktion wirkt auf alle "
+"Schrittimpulsgeneratoren - die Ausführung verschiedener Generatoren in "
+"verschiedenen Threads wird nicht unterstützt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:207
@@ -121152,6 +121525,8 @@ msgid ""
 "'(funct) stepgen.make-pulses' - High speed function to generate and count "
 "pulses (no floating point)."
 msgstr ""
+"'(funct) stepgen.make-pulses' - Hochgeschwindigkeitsfunktion zum Erzeugen "
+"und Zählen von Impulsen (kein Fließkomma)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:209
@@ -121159,6 +121534,8 @@ msgid ""
 "'(funct) stepgen.update-freq' - Low speed function does position to velocity "
 "conversion, scaling and limiting."
 msgstr ""
+"'(funct) stepgen.update-freq' - Die Funktion für niedrige Geschwindigkeiten "
+"wandelt Position in Geschwindigkeit um, skaliert und begrenzt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:211
@@ -121166,6 +121543,9 @@ msgid ""
 "'(funct) stepgen.capture-position' - Low speed function for feedback, "
 "updates latches and scales position."
 msgstr ""
+"'(funct) stepgen.capture-position' - Funktion mit niedriger Geschwindigkeit "
+"für die Rückmeldung, aktualisiert die Zwischenspeicher und skaliert die "
+"Position."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:220
@@ -121177,12 +121557,19 @@ msgid ""
 "integer multiple of the thread periond in nanoseconds. The other two "
 "functions can be called at a much lower rate."
 msgstr ""
+"Die Hochgeschwindigkeitsfunktion 'stepgen.make-pulses' sollte in einem sehr "
+"schnellen Thread ausgeführt werden, je nach den Fähigkeiten des Computers "
+"zwischen 10 und 50 us. Die Periode dieses Threads bestimmt die maximale "
+"Schrittfrequenz, da 'steplen', 'stepspace', 'dirsetup', 'dirhold' und "
+"'dirdelay' alle auf ein ganzzahliges Vielfaches der Thread-Periode in "
+"Nanosekunden aufgerundet werden. Die beiden anderen Funktionen können mit "
+"einer viel geringeren Rate aufgerufen werden."
 
 #. type: Title ==
 #: src/hal/rtcomps.adoc:222
 #, no-wrap
 msgid "PWMgen(((PWMgen)))"
-msgstr ""
+msgstr "PWMgen(((PWMgen)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:229
@@ -121193,18 +121580,24 @@ msgid ""
 "frequencies from a few hundred Hertz at pretty good resolution, to perhaps "
 "10KHz with limited resolution."
 msgstr ""
+"Diese Komponente ermöglicht die softwarebasierte Erzeugung von PWM- (Pulse "
+"Width Modulation) und PDM- (Pulse Density Modulation) Wellenformen. Es "
+"handelt sich um eine reine Echtzeitkomponente, die je nach CPU-"
+"Geschwindigkeit usw. PWM-Frequenzen von einigen hundert Hertz bei ziemlich "
+"guter Auflösung bis zu vielleicht 10 KHz mit begrenzter Auflösung erzeugen "
+"kann."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:230
 #, no-wrap
 msgid "Loading PWMgen"
-msgstr ""
+msgstr "Laden von PWMgen"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:233
 #, no-wrap
 msgid "loadrt pwmgen output_type=<config-array>\n"
-msgstr ""
+msgstr "loadrt pwmgen output_type=<config-array>\n"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:244
@@ -121219,18 +121612,28 @@ msgid ""
 "In the following descriptions, '<chan>' is the number of a specific "
 "generator. The first generator is number 0."
 msgstr ""
+"Das '<config-array>' ist eine Reihe von durch Komma getrennten "
+"Dezimalzahlen. Jede Zahl bewirkt, dass ein einzelner PWM-Generator geladen "
+"wird; der Wert der Zahl bestimmt den Ausgangstyp. Im folgenden Beispiel "
+"werden drei PWM-Generatoren installiert. Es gibt keinen Standardwert, wenn "
+"'<config-array>' nicht angegeben wird, werden keine PWM-Generatoren "
+"installiert. Die maximale Anzahl von Frequenzgeneratoren ist 8 (wie durch "
+"MAX_CHAN in pwmgen.c definiert). Jeder Generator ist unabhängig, aber alle "
+"werden durch dieselbe(n) Funktion(en) zur gleichen Zeit aktualisiert. In den "
+"folgenden Beschreibungen steht '<chan>' für die Nummer eines bestimmten "
+"Generators. Der erste Generator hat die Nummer 0."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:245
 #, no-wrap
 msgid "Loading PWMgen Example"
-msgstr ""
+msgstr "Beispiel für das Laden von PWMgen"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:248
 #, no-wrap
 msgid "loadrt pwmgen output_type=0,1,2\n"
-msgstr ""
+msgstr "loadrt pwmgen output_type=0,1,2\n"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:259
@@ -121245,29 +121648,39 @@ msgid ""
 "_<chan>_ is the number of specific generators. The numbering of PWM "
 "generators starts at 0."
 msgstr ""
+"Es werden drei PWM-Generatoren installiert. Der erste wird einen Ausgang des "
+"Typs _0_ (nur PWM) verwenden, der nächste einen Ausgang des Typs 1 (PWM und "
+"Richtung) und der dritte einen Ausgang des Typs 2 (AUF und AB). Es gibt "
+"keinen Standardwert, wenn _<config-array>_ nicht angegeben wird, wird kein "
+"PWM-Generator installiert. Die maximale Anzahl von Frequenzgeneratoren ist 8 "
+"(wie durch MAX_CHAN in pwmgen.c definiert). Jeder Generator ist unabhängig, "
+"aber alle werden durch dieselbe(n) Funktion(en) zur gleichen Zeit "
+"aktualisiert. In den folgenden Beschreibungen steht _<chan>_ für die Anzahl "
+"der einzelnen Generatoren. Die Nummerierung der PWM-Generatoren beginnt bei "
+"0."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:260
 #, no-wrap
 msgid "Unloading PWMgen"
-msgstr ""
+msgstr "Entfernen (engl. hier unloading) von PWMgen"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:263
 #, no-wrap
 msgid "unloadrt pwmgen\n"
-msgstr ""
+msgstr "unloadrt pwmgen\n"
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:265
 #, no-wrap
 msgid "PWMgen Output Types"
-msgstr ""
+msgstr "PWMgen Ausgangstypen (engl. output types)"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:268
 msgid "The PWM generator supports three different 'output types'."
-msgstr ""
+msgstr "Der PWM-Generator unterstützt drei verschiedene \"Ausgangstypen\"."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:272
@@ -121276,6 +121689,9 @@ msgid ""
 "negative values are treated as zero (and will be affected by the parameter "
 "'min-dc' if it is non-zero)."
 msgstr ""
+"'Ausgangstyp 0' - Nur PWM-Ausgangspin. Nur positive Befehle werden "
+"akzeptiert, negative Werte werden als Null behandelt (und werden durch den "
+"Parameter 'min-dc' beeinflusst, wenn er ungleich Null ist)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:277
@@ -121287,6 +121703,12 @@ msgid ""
 "component to convert your PWM signal to positive value when a negative input "
 "is input."
 msgstr ""
+"'Ausgangstyp 1' - PWM/PDM und Richtungspins. Positive und negative Inputs "
+"werden als positive und negative PWM ausgegeben. Der Richtungspin ist false "
+"für positive Befehle und true für negative Befehle. Wenn Ihre Steuerung "
+"positive PWM sowohl für CW als auch für CCW benötigt, verwenden Sie den Link:"
+".. /man/man9/abs.9.html[abs]-Komponente, um Ihr PWM-Signal in einen "
+"positiven Wert umzuwandeln, wenn ein negativer Eingang eingegeben wird."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:281
@@ -121296,17 +121718,22 @@ msgid ""
 "commands, the PWM signal appears on the down output, and the up output "
 "remains false. Output type 2 is suitable for driving most H-bridges."
 msgstr ""
+"'Ausgabetyp 2' - UP- und DOWN-Pins. Bei positiven Befehlen wird das PWM-"
+"Signal am Up-Ausgang angezeigt, und der Down-Ausgang bleibt false. Bei "
+"negativen Befehlen wird das PWM-Signal am Down-Ausgang angezeigt, und der Up-"
+"Ausgang bleibt false. Der Ausgangstyp 2 eignet sich für den Antrieb der "
+"meisten H-Brücken."
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:282
 #, no-wrap
 msgid "PWMgen Pins"
-msgstr ""
+msgstr "PWMgen Pins"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:285
 msgid "Each PWM generator will have the following pins:"
-msgstr ""
+msgstr "Jeder PWM-Generator hat die folgenden Pins:"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:288
@@ -121314,12 +121741,16 @@ msgid ""
 "'(float) pwmgen.<chan>.value' - Command value, in arbitrary units.  Will be "
 "scaled by the 'scale' parameter (see below)."
 msgstr ""
+"'(float) pwmgen.<chan>.value' - Befehlswert, in beliebigen Einheiten.  Wird "
+"durch den Parameter 'scale' skaliert (siehe unten)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:290
 msgid ""
 "'(bit) pwmgen.<chan>.enable' - Enables or disables the PWM generator outputs."
 msgstr ""
+"'(bit) pwmgen.<chan>.enable' - Aktiviert oder deaktiviert die PWM-"
+"Generatorausgänge."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:293
@@ -121327,17 +121758,21 @@ msgid ""
 "Each PWM generator will also have some of these pins, depending on the "
 "output type selected:"
 msgstr ""
+"Jeder PWM-Generator verfügt über einige dieser Pins, je nach gewähltem "
+"Ausgangstyp:"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:296
 msgid ""
 "'(bit) pwmgen.<chan>.pwm' - PWM (or PDM) output, (output types 0 and 1 only)."
 msgstr ""
+"'(bit) pwmgen.<chan>.pwm' - PWM- (oder PDM-) Ausgang, (nur Ausgangstyp 0 und "
+"1)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:297
 msgid "'(bit) pwmgen.<chan>.dir' - Direction output (output type 1 only)."
-msgstr ""
+msgstr "'(bit) pwmgen.<chan>.dir' - Richtungsausgabe (nur Ausgabetyp 1)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:299
@@ -121345,6 +121780,8 @@ msgid ""
 "'(bit) pwmgen.<chan>.up' - PWM/PDM output for positive input value (output "
 "type 2 only)."
 msgstr ""
+"'(bit) pwmgen.<chan>.up' - PWM/PDM-Ausgang für positiven Eingangswert (nur "
+"Ausgangstyp 2)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:301
@@ -121352,15 +121789,18 @@ msgid ""
 "'(bit) pwmgen.<chan>.down' - PWM/PDM output for negative input value (output "
 "type 2 only)."
 msgstr ""
+"'(bit) pwmgen.<chan>.down' - PWM/PDM-Ausgang für negativen Eingangswert (nur "
+"Ausgangstyp 2)."
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:302
 #, no-wrap
 msgid "PWMgen Parameters"
-msgstr ""
+msgstr "PWMgen-Parameter"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:309
+#, fuzzy
 msgid ""
 "'(float) pwmgen.<chan>.scale' - Scaling factor to convert 'value' from "
 "arbitrary units to duty cycle. For example if scale is set to 4000 and the "
@@ -121368,6 +121808,11 @@ msgid ""
 "duty-cycle (always on). If the value is 2000 then it will be a 50% 25Hz "
 "square wave."
 msgstr ""
+"'(float) pwmgen.<chan>.scale' - Skalierungsfaktor zur Konvertierung von "
+"'value' von beliebigen Einheiten in Duty Cycle. Wenn z.B. scale auf 4000 "
+"gesetzt ist und der Eingangswert, der an pwmgen.<chan>.value übergeben wird, "
+"4000 ist, dann wird es 100% Duty-Cycle (immer an) sein. Beträgt der Wert "
+"2000, so handelt es sich um eine 50%ige 25Hz-Rechteckwelle."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:314
@@ -121378,6 +121823,12 @@ msgid ""
 "'dither' is false, next call of 'update_freq()' will set it to the nearest "
 "integer multiple of the 'make_pulses()' function period."
 msgstr ""
+"'(float) pwmgen.<chan>.pwm-freq' - Gewünschte PWM-Frequenz, in Hz.  Wenn "
+"0.0, wird PDM statt PWM erzeugt. Ist die Frequenz höher als die internen "
+"Grenzwerte, wird sie beim nächsten Aufruf von 'update_freq()' auf den "
+"internen Grenzwert gesetzt. Falls ungleich Null und 'dither' falsch, wird "
+"der nächste Aufruf von 'update_freq()' auf das nächste ganzzahlige Vielfache "
+"der Periode der Funktion 'make_pulses()' gesetzt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:319
@@ -121387,6 +121838,10 @@ msgid ""
 "If false, both the PWM frequency and the duty cycle will be rounded to "
 "values that can be achieved exactly."
 msgstr ""
+"'(bit) pwmgen.<chan>.dither-pwm' - Bei true wird Dithering aktiviert, um "
+"durchschnittliche PWM-Frequenzen oder Tastverhältnisse zu erreichen, die mit "
+"reiner PWM nicht möglich sind. Bei false werden sowohl die PWM-Frequenz als "
+"auch das Tastverhältnis auf Werte gerundet, die genau erreicht werden können."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:322
@@ -121394,12 +121849,17 @@ msgid ""
 "'(float) pwmgen.<chan>.min-dc' - Minimum duty cycle, between 0.0 and 1.0 "
 "(duty cycle will go to zero when disabled, regardless of this setting)."
 msgstr ""
+"'(float) pwmgen.<chan>.min-dc' - Minimales Tastverhältnis, zwischen 0,0 und "
+"1,0 (das Tastverhältnis geht unabhängig von dieser Einstellung auf Null, "
+"wenn es deaktiviert wird)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:324
 msgid ""
 "'(float) pwmgen.<chan>.max-dc' - Maximum duty cycle, between 0.0 and 1.0."
 msgstr ""
+"'(float) pwmgen.<chan>.max-dc' - Maximales Tastverhältnis, zwischen 0,0 und "
+"1,0."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:326
@@ -121407,12 +121867,14 @@ msgid ""
 "'(float) pwmgen.<chan>.curr-dc' - Current duty cycle - after all limiting "
 "and rounding (read only)."
 msgstr ""
+"'(float) pwmgen.<chan>.curr-dc' - Aktuelles Tastverhältnis - nach allen "
+"Begrenzungen und Rundungen (nur Lesen)."
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:327
 #, no-wrap
 msgid "PWMgen Functions"
-msgstr ""
+msgstr "PWMgen-Funktionen"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:332
@@ -121421,6 +121883,9 @@ msgid ""
 "generators - running different generators in different threads is not "
 "supported."
 msgstr ""
+"Die Komponente exportiert zwei Funktionen. Jede Funktion wirkt auf alle PWM-"
+"Generatoren - die Ausführung verschiedener Generatoren in verschiedenen "
+"Threads wird nicht unterstützt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:343
@@ -121439,18 +121904,24 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:347
+#, fuzzy
 msgid ""
 "'(funct) pwmgen.update' - Low speed function to scale and limit value and "
 "handle other parameters. This is the function of the module that does the "
 "more complicated mathematics to work out how many base-periods the output "
 "should be high for, and how many it should be low for."
 msgstr ""
+"'(funct) pwmgen.update' - Funktion mit geringer Geschwindigkeit zur "
+"Skalierung und Begrenzung des Werts und zur Handhabung anderer Parameter. "
+"Dies ist die Funktion des Moduls, die die komplizierteren mathematischen "
+"Berechnungen durchführt, um herauszufinden, für wie viele Basisperioden der "
+"Ausgang hoch und für wie viele er niedrig sein sollte."
 
 #. type: Title ==
 #: src/hal/rtcomps.adoc:349
 #, no-wrap
 msgid "Encoder(((encoder)))"
-msgstr ""
+msgstr "Encoder(((Encoder)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:355
@@ -121460,6 +121931,10 @@ msgid ""
 "on CPU speed, latency, etc, is capable of maximum count rates of 10kHz to "
 "perhaps up to 50kHz."
 msgstr ""
+"Diese Komponente ermöglicht die softwarebasierte Zählung von Signalen aus "
+"Quadratur- (oder Einzelimpuls-) Encodern. Es handelt sich um eine reine "
+"Echtzeitkomponente, die je nach CPU-Geschwindigkeit, Latenzzeit usw. "
+"maximale Zählraten von 10kHz bis vielleicht 50kHz erreichen kann."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:362
@@ -121471,6 +121946,13 @@ msgid ""
 "speed of 3000 RPM = 50 RPS (revolutions per second). 400 * 50 = 20,000 "
 "counts per second or 50 us between counts."
 msgstr ""
+"Das Basisgewinde sollte 1/2 Zählgeschwindigkeit betragen, um Geräusche und "
+"Zeitschwankungen zu berücksichtigen. Wenn Sie z. B. einen Drehgeber mit 100 "
+"Impulsen pro Umdrehung an der Spindel haben und Ihre maximale Drehzahl 3000 "
+"beträgt, sollte das maximale Basisgewinde 25 us betragen.  Ein Drehgeber mit "
+"100 Impulsen pro Umdrehung hat 400 Zählungen. Die Spindeldrehzahl von 3000 U/"
+"min (engl. RPM) = 50 U/s (engl. RPS, Umdrehungen pro Sekunde). 400 * 50 = "
+"20.000 Zählungen pro Sekunde oder 50 us zwischen den Zählungen."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:365
@@ -121478,30 +121960,32 @@ msgid ""
 "The Encoder Counter Block Diagram is a block diagram of one channel of an "
 "encoder counter."
 msgstr ""
+"Das Blockdiagramm des Encoderzählers ist ein Blockdiagramm eines Kanals "
+"eines Encoderzählers."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:367
 #, no-wrap
 msgid "Encoder Counter Block Diagram(((Encoder Block Diagram)))"
-msgstr ""
+msgstr "Encoderzähler-Blockdiagramm(((Encoder-Blockdiagramm)))"
 
 #. type: Target for macro image
 #: src/hal/rtcomps.adoc:368
 #, no-wrap
 msgid "images/encoder-block-diag.png"
-msgstr ""
+msgstr "images/encoder-block-diag.png"
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:370
 #, no-wrap
 msgid "Loading Encoder"
-msgstr ""
+msgstr "Laden des Encoders"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:373
 #, no-wrap
 msgid "halcmd: loadrt encoder [num_chan=<counters>]\n"
-msgstr ""
+msgstr "halcmd: loadrt encoder [num_chan=<counters>]\n"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:382
@@ -121513,24 +121997,31 @@ msgid ""
 "time. In the following descriptions, '<chan>' is the number of a specific "
 "counter. The first counter is number 0."
 msgstr ""
+"'<counters>' ist die Anzahl der Encoderzähler, die Sie installieren möchten. "
+"Wenn 'numchan' nicht angegeben ist, werden drei Zähler installiert. Die "
+"maximale Anzahl von Leistungsindikatoren beträgt 8 (wie durch MAX_CHAN in "
+"encoder.c definiert). Jeder Leistungsindikator ist unabhängig, aber alle "
+"werden gleichzeitig von den gleichen Funktionen aktualisiert. In den "
+"folgenden Beschreibungen ist '<chan>' die Nummer eines bestimmten Zählers. "
+"Der erste Zähler ist die Nummer 0."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:383
 #, no-wrap
 msgid "Unloading Encoder"
-msgstr ""
+msgstr "Encoder entfernen (engl. unload)"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:386
 #, no-wrap
 msgid "halcmd: unloadrt encoder\n"
-msgstr ""
+msgstr "halcmd: unloadrt encoder\n"
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:388
 #, no-wrap
 msgid "Encoder Pins"
-msgstr ""
+msgstr "Encoder-Pins"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:396
@@ -121541,9 +122032,15 @@ msgid ""
 "single channel (non-quadrature) sensor. When false, it counts in quadrature "
 "mode."
 msgstr ""
+"'encoder.<chan>.counter-mode' (Bit, I/O) (Voreinstellung: FALSE) - Aktiviert "
+"den Zählermodus. Bei true zählt der Zähler jede steigende Flanke des Phase-A-"
+"Eingangs und ignoriert den Wert an Phase-B. Dies ist nützlich, um den "
+"Ausgang eines einkanaligen (nicht-Quadratur-) Sensors zu zählen. Bei false "
+"zählt er im Quadraturmodus."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:404
+#, fuzzy
 msgid ""
 "'encoder.<chan>.missing-teeth' (s32, In) (default: 0) - Enables the use of "
 "missing-tooth index. This allows a single IO pin to provide both position "
@@ -121553,16 +122050,25 @@ msgid ""
 "counter-mode should be set true. This mode will work for lathe threading but "
 "not for rigid tapping."
 msgstr ""
+"'encoder.<chan>.missing-teeth' (s32, In) (Voreinstellung: 0) - Aktiviert die "
+"Verwendung des Fehlzahnindex. Dadurch kann ein einzelner IO-Pin sowohl "
+"Positions- als auch Indexinformationen liefern. Wenn das Geberrad 58 Zähne "
+"hat, von denen zwei fehlen, die so angeordnet sind, als wären es 60 (wie bei "
+"Kurbelwellensensoren in der Automobilindustrie üblich), dann sollte die "
+"Positionsskala auf 60 und die fehlenden Zähne auf 2 gesetzt werden. Um "
+"diesen Modus zu verwenden, sollte counter-mode auf true gesetzt werden. "
+"Dieser Modus eignet sich zum Gewindedrehen, aber nicht zum Gewindeschneiden."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:405
+#, fuzzy
 msgid "'encoder.<chan>.counts' (s32, Out) - Position in encoder counts."
-msgstr ""
+msgstr "'encoder.<chan>.counts' (s32, Out) - Position in encoder counts."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:406
 msgid "'encoder.<chan>.counts-latched' (s32, Out) - Not used at this time."
-msgstr ""
+msgstr "'encoder.<chan>.counts-latched' (s32, Out) - Zur Zeit nicht verwendet."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:415
@@ -121575,6 +122081,14 @@ msgid ""
 "will count normally. The encoder driver will never set 'index-enable' True. "
 "However, some other component may do so."
 msgstr ""
+"'encoder.<chan>.index-enable' (Bit, I/O) - Wenn True, werden 'counts' und "
+"'position' bei der nächsten steigenden Flanke von Phase Z auf Null "
+"zurückgesetzt. + Gleichzeitig wird 'index-enable' auf Null zurückgesetzt, um "
+"anzuzeigen, dass die steigende Flanke stattgefunden hat. Der 'index-enable'-"
+"Pin ist bidirektional. Wenn 'index-enable' falsch ist, wird der Phase Z-"
+"Kanal des Encoders ignoriert und der Zähler zählt normal weiter. Der "
+"Encodertreiber wird 'index-enable' niemals auf True setzen. Eine andere "
+"Komponente kann dies jedoch tun."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:417
@@ -121582,6 +122096,8 @@ msgid ""
 "'encoder.<chan>.latch-falling' (bit, In) (default: TRUE) - Not used at this "
 "time."
 msgstr ""
+"'encoder.<chan>.latch-falling' (bit, In) (Standard: TRUE) - Derzeit nicht "
+"verwendet."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:419
@@ -121589,11 +122105,13 @@ msgid ""
 "'encoder.<chan>.latch-input' (bit, In) (default: TRUE) - Not used at this "
 "time."
 msgstr ""
+"'encoder.<chan>.latch-input' (bit, In) (Voreinstellung: TRUE) - Zur Zeit "
+"nicht verwendet."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:420
 msgid "'encoder.<chan>.latch-rising' (bit, In) - Not used at this time."
-msgstr ""
+msgstr "'encoder.<chan>.latch-rising' (bit, In) - Derzeit nicht verwendet."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:428
@@ -121605,6 +122123,13 @@ msgid ""
 "per length unit. Setting this parameter too low will cause it to take a long "
 "time for velocity to go to 0 after encoder pulses have stopped arriving."
 msgstr ""
+"'encoder.<chan>.min-speed-estimate' (float, in) - Bestimmt die minimale "
+"wahre Geschwindigkeitsgröße, bei der die Geschwindigkeit als ungleich Null "
+"geschätzt und die Position interpoliert wird. Die Einheiten von 'min-speed-"
+"estimate' sind die gleichen wie die Einheiten von 'velocity' . "
+"Skalierungsfaktor, in Zählungen pro Längeneinheit. Wird dieser Parameter zu "
+"niedrig eingestellt, dauert es sehr lange, bis die Geschwindigkeit auf 0 "
+"zurückgeht, nachdem keine Geberimpulse mehr ankommen."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:429
@@ -121612,6 +122137,8 @@ msgid ""
 "'encoder.<chan>.phase-A' (bit, In) - Phase A of the quadrature encoder "
 "signal."
 msgstr ""
+"'encoder.<chan>.phase-A' (bit, In) - Phase A of the quadrature encoder "
+"signal."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:430
@@ -121619,6 +122146,8 @@ msgid ""
 "'encoder.<chan>.phase-B' (bit, In) - Phase B of the quadrature encoder "
 "signal."
 msgstr ""
+"'encoder.<chan>.phase-B' (bit, In) - Phase B of the quadrature encoder "
+"signal."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:431
@@ -121626,6 +122155,8 @@ msgid ""
 "'encoder.<chan>.phase-Z' (bit, In) - Phase Z (index pulse) of the quadrature "
 "encoder signal."
 msgstr ""
+"encoder.<chan>.phase-Z' (Bit, In) - Phase Z (Indeximpuls) des Quadratur-"
+"Encodersignals."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:432
@@ -121633,6 +122164,8 @@ msgid ""
 "'encoder.<chan>.position' (float, Out) - Position in scaled units (see "
 "'position-scale')."
 msgstr ""
+"'encoder.<chan>.position' (float, Out) - Position in skalierten Einheiten ("
+"siehe 'position-scale')."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:443
@@ -187729,119 +188262,120 @@ msgstr ""
 
 #. type: TP
 #: man/man9/axistest.9:55
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "B<axistest.>I<N>B<.run-start> float out "
-msgstr ""
+msgstr "B<axistest.>I<N>B<.run-start> float out"
 
 #. type: TP
 #: man/man9/axistest.9:59
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "B<axistest.>I<N>B<.run-low> float out "
-msgstr ""
+msgstr "B<axistest.>I<N>B<.run-low> float out "
 
 #. type: TP
 #: man/man9/axistest.9:63
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "B<axistest.>I<N>B<.run-high> float out "
-msgstr ""
+msgstr "B<axistest.>I<N>B<.run-high> float out "
 
 #. type: TP
 #: man/man9/axistest.9:67
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "B<axistest.>I<N>B<.pause> s32 in (default: I<0>)"
-msgstr ""
+msgstr "B<axistest.>I<N>B<.pause> s32 in (default: I<0>)"
 
 #. type: Plain text
 #: man/man9/axistest.9:70 man/man9/steptest.9:73
 msgid "pause time for each end of run in seconds"
-msgstr ""
+msgstr "Dauer einer Pause nach dem Ende eines Laufs in Sekunden"
 
 #. type: TP
 #: man/man9/axistest.9:71
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "B<axistest.>I<N>B<.epsilon> float rw (default: I<.001>)"
-msgstr ""
+msgstr "B<axistest.>I<N>B<.epsilon> float rw (Standard: I<.001>)"
 
 #. type: TP
 #: man/man9/axistest.9:75
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "B<axistest.>I<N>B<.elapsed> float r "
-msgstr ""
+msgstr "B<axistest.>I<N>B<.elapsed> float r"
 
 #. type: Plain text
 #: man/man9/axistest.9:78 man/man9/steptest.9:81 man/man9/timedelay.9:40
 msgid "Current value of the internal timer"
-msgstr ""
+msgstr "Aktueller Wert des internen Timers"
 
 #. type: TH
 #: man/man9/bin2gray.9:9
 #, no-wrap
 msgid "BIN2GRAY"
-msgstr ""
+msgstr "BIN2GRAY"
 
 #. type: Plain text
 #: man/man9/bin2gray.9:13
 msgid "bin2gray - convert a number to the gray-code representation"
-msgstr ""
+msgstr "bin2gray - Konvertierung einer Zahl in die Gray-Code Repräsentation"
 
 #. type: Plain text
 #: man/man9/bin2gray.9:16
+#, fuzzy
 msgid "B<loadrt bin2gray [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt bin2gray [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 
 #. type: Plain text
 #: man/man9/bin2gray.9:19
 msgid "Converts a number into gray-code"
-msgstr ""
+msgstr "Konvertiert eine Zahl in Gray-Code"
 
 #. type: TP
 #: man/man9/bin2gray.9:20
 #, no-wrap
 msgid "B<bin2gray.>I<N>"
-msgstr ""
+msgstr "B<bin2gray.>I<N>"
 
 #. type: TP
 #: man/man9/bin2gray.9:24
 #, no-wrap
 msgid "B<bin2gray.>I<N>B<.in> u32 in "
-msgstr ""
+msgstr "B<bin2gray.>I<N>B<.in> u32 in "
 
 #. type: Plain text
 #: man/man9/bin2gray.9:27
 msgid "binary code in"
-msgstr ""
+msgstr "Binärcode in"
 
 #. type: TP
 #: man/man9/bin2gray.9:27
 #, no-wrap
 msgid "B<bin2gray.>I<N>B<.out> u32 out "
-msgstr ""
+msgstr "B<bin2gray.>I<N>B<.out> u32 out "
 
 #. type: Plain text
 #: man/man9/bin2gray.9:30
 msgid "gray code out"
-msgstr ""
+msgstr "Gray-Code out"
 
 #. type: Plain text
 #: man/man9/bin2gray.9:33 man/man9/carousel.9:220 man/man9/gray2bin.9:33
 msgid "andy pugh"
-msgstr ""
+msgstr "Andy Pugh"
 
 #. type: TH
 #: man/man9/biquad.9:9
 #, no-wrap
 msgid "BIQUAD"
-msgstr ""
+msgstr "BIQUAD"
 
 #. type: Plain text
 #: man/man9/biquad.9:13
 msgid "biquad - Biquad IIR filter"
-msgstr ""
+msgstr "biquad - Biquad IIR-Filter"
 
 #. type: Plain text
 #: man/man9/biquad.9:16
 msgid "B<loadrt biquad [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt biquad [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 
 #. type: Plain text
 #: man/man9/biquad.9:20
@@ -187849,40 +188383,42 @@ msgid ""
 "Biquad IIR filter. Implements the following transfer function: H(z) = (n0 + "
 "n1z-1 + n2z-2) / (1+ d1z-1 + d2z-2)"
 msgstr ""
+"Biquad IIR-Filter. Implementiert die folgende Übertragungsfunktion: H(z) = ("
+"n0 + n1z-1 + n2z-2) / (1+ d1z-1 + d2z-2)"
 
 #. type: TP
 #: man/man9/biquad.9:21
 #, no-wrap
 msgid "B<biquad.>I<N> (requires a floating-point thread)"
-msgstr ""
+msgstr "B<biquad.>I<N> (erfordert einen Gleitkomma-Thread)"
 
 #. type: TP
 #: man/man9/biquad.9:25
 #, no-wrap
 msgid "B<biquad.>I<N>B<.in> float in "
-msgstr ""
+msgstr "B<biquad.>I<N>B<.in> float in "
 
 #. type: Plain text
 #: man/man9/biquad.9:28
 msgid "Filter input."
-msgstr ""
+msgstr "Filter-Eingang."
 
 #. type: TP
 #: man/man9/biquad.9:28
 #, no-wrap
 msgid "B<biquad.>I<N>B<.out> float out "
-msgstr ""
+msgstr "B<biquad.>I<N>B<.out> float out "
 
 #. type: Plain text
 #: man/man9/biquad.9:31
 msgid "Filter output."
-msgstr ""
+msgstr "Filterausgang."
 
 #. type: TP
 #: man/man9/biquad.9:31
 #, no-wrap
 msgid "B<biquad.>I<N>B<.enable> bit in (default: I<0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.enable> bit in (Standard: I<0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:34
@@ -187892,12 +188428,16 @@ msgid ""
 "coefficients to be calculated according to the current B<type> and the "
 "describing pin and parameter settings"
 msgstr ""
+"Filter aktivieren. Bei false wird der B<in>-Pin ohne jegliche Filterung an "
+"den B<out>-Pin weitergegeben.  Ein B<Übergang von false zu true> bewirkt, "
+"dass die Filterkoeffizienten entsprechend dem aktuellen B<Typ> und den "
+"beschreibenden Pin- und Parametereinstellungen berechnet werden"
 
 #. type: TP
 #: man/man9/biquad.9:34
 #, no-wrap
 msgid "B<biquad.>I<N>B<.valid> bit out (default: I<0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.valid> bit out (Standard: I<0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:37
@@ -187905,12 +188445,15 @@ msgid ""
 "When false, indicates an error occurred when calculating filter coefficients "
 "(require 2E<gt>B<Q>E<gt>0.5 and B<f0>E<gt>sampleRate/2)"
 msgstr ""
+"Wenn false, bedeutet dies, dass bei der Berechnung der Filterkoeffizienten "
+"ein Fehler aufgetreten ist (erfordert 2E<gt>B<Q>E<gt>0,5 und B<f0>E<gt>"
+"sampleRate/2)"
 
 #. type: TP
 #: man/man9/biquad.9:37
 #, no-wrap
 msgid "B<biquad.>I<N>B<.type> u32 in (default: I<0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.type> u32 in (Standard: I<0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:40
@@ -187920,56 +188463,61 @@ msgid ""
 "1, a low pass filter is created specified by the B<f0,Q> pins.  When 2, a "
 "notch filter is created specified by the B<f0,Q> pins."
 msgstr ""
+"Filtertyp bestimmt die Art der berechneten Filterkoeffizienten.  Bei 0 "
+"müssen die Koeffizienten direkt von den B<n0,n1,n2,d1>-Parametern geladen "
+"werden.  Bei 1 wird ein Tiefpassfilter erstellt, der durch die Pins B<f0,Q> "
+"festgelegt wird.  Bei 2 wird ein Notch-Filter erzeugt, der durch die B<f0,Q>-"
+"Pins spezifiziert wird."
 
 #. type: TP
 #: man/man9/biquad.9:40
 #, no-wrap
 msgid "B<biquad.>I<N>B<.f0> float in (default: I<250.0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.f0> float in (Standard: I<250.0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:43
 msgid "The corner frequency of the filter."
-msgstr ""
+msgstr "Die Eckfrequenz des Filters."
 
 #. type: TP
 #: man/man9/biquad.9:43
 #, no-wrap
 msgid "B<biquad.>I<N>B<.Q> float in (default: I<0.7071>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.Q> float in (Standard: I<0.7071>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:46
 msgid "The Q of the filter."
-msgstr ""
+msgstr "Die Güte (Q) des Filters."
 
 #. type: TP
 #: man/man9/biquad.9:46
 #, no-wrap
 msgid "B<biquad.>I<N>B<.s1> float out (default: I<0.0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.s1> float out (Voreinstellung: I<0.0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:49
 msgid "1st-delayed internal state (for debug only)"
-msgstr ""
+msgstr "1. verzögerter interner Zustand (nur zur Fehlersuche)"
 
 #. type: TP
 #: man/man9/biquad.9:49
 #, no-wrap
 msgid "B<biquad.>I<N>B<.s2> float out (default: I<0.0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.s2> float out (Standard: I<0.0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:52
 msgid "2nd-delayed internal state (for debug only)"
-msgstr ""
+msgstr "2. verzögerter interner Zustand (nur zur Fehlersuche)"
 
 #. type: TP
 #: man/man9/biquad.9:53
 #, no-wrap
 msgid "B<biquad.>I<N>B<.d1> float rw (default: I<0.0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.d1> float rw (Standard: I<0.0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:56
@@ -187980,56 +188528,60 @@ msgstr ""
 #: man/man9/biquad.9:56
 #, no-wrap
 msgid "B<biquad.>I<N>B<.d2> float rw (default: I<0.0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.d2> float rw (Standard: I<0.0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:59
+#, fuzzy
 msgid "2nd-delayed denominator coef"
-msgstr ""
+msgstr " 2. verzögerter Nenner Koeffizient"
 
 #. type: TP
 #: man/man9/biquad.9:59
 #, no-wrap
 msgid "B<biquad.>I<N>B<.n0> float rw (default: I<1.0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.n0> float rw (Standard: I<1.0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:62
+#, fuzzy
 msgid "non-delayed numerator coef"
-msgstr ""
+msgstr "unverzögerter Zähler-Koeffizient"
 
 #. type: TP
 #: man/man9/biquad.9:62
 #, no-wrap
 msgid "B<biquad.>I<N>B<.n1> float rw (default: I<0.0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.n1> float rw (Standard: I<0.0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:65
+#, fuzzy
 msgid "1st-delayed numerator coef"
-msgstr ""
+msgstr "1. verzögerter Zähler-Koeffizient"
 
 #. type: TP
 #: man/man9/biquad.9:65
 #, no-wrap
 msgid "B<biquad.>I<N>B<.n2> float rw (default: I<0.0>)"
-msgstr ""
+msgstr "B<biquad.>I<N>B<.n2> float rw (Standard: I<0.0>)"
 
 #. type: Plain text
 #: man/man9/biquad.9:68
+#, fuzzy
 msgid "2nd-delayed numerator coef"
-msgstr ""
+msgstr "2. verzögerter Zähler-Koeffizient"
 
 #. type: TH
 #: man/man9/bitslice.9:9
 #, no-wrap
 msgid "BITSLICE"
-msgstr ""
+msgstr "BITSLICE"
 
 #. type: Plain text
 #: man/man9/bitslice.9:13
 msgid "bitslice - Converts an unsigned-32 input into individual bits"
-msgstr ""
+msgstr "bitslice - Konvertiert eine vorzeichenlose 32-Eingabe in einzelne Bits"
 
 #. type: Plain text
 #: man/man9/bitslice.9:16
@@ -188037,6 +188589,8 @@ msgid ""
 "B<loadrt bitslice [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
 "[personality=>I<P,P,...>B<]>"
 msgstr ""
+"B<loadrt bitslice [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
+"[personality=>I<P,P,...>B<]>"
 
 #. type: Plain text
 #: man/man9/bitslice.9:22
@@ -188045,205 +188599,213 @@ msgid ""
 "input. The number of bits can be limited by the \"personality\" modparam.  "
 "The inverse process can be performed by the weighted_sum HAL component."
 msgstr ""
+"Diese Komponente erzeugt individuelle Bit-Ausgänge für jedes Bit einer "
+"vorzeichenlosen 32-Eingabe. Die Anzahl der Bits kann durch den Modparam "
+"\"personality\" begrenzt werden.  Der umgekehrte Prozess kann von der HAL-"
+"Komponente weighted_sum durchgeführt werden."
 
 #. type: TP
 #: man/man9/bitslice.9:23
 #, no-wrap
 msgid "B<bitslice.>I<N>"
-msgstr ""
+msgstr "B<bitslice.>I<N>"
 
 #. type: TP
 #: man/man9/bitslice.9:27
 #, no-wrap
 msgid "B<bitslice.>I<N>B<.in> u32 in "
-msgstr ""
+msgstr "B<Bitslice.>I<N>B<.in> u32 Zoll"
 
 #. type: Plain text
 #: man/man9/bitslice.9:30 man/man9/lincurve.9:49 man/man9/offset.9:30
 msgid "The input value"
-msgstr ""
+msgstr "Der Eingabewert"
 
 #. type: TP
 #: man/man9/bitslice.9:30
 #, no-wrap
 msgid "B<bitslice.>I<N>B<.out->I<MM> bit out (MM=00..personality) "
-msgstr ""
+msgstr "B<bitslice.>I<N>B<.out->I<MM> bit out (MM=00..personality) "
 
 #. type: Plain text
 #: man/man9/bitslice.9:35 man/man9/bitwise.9:48 man/man9/lcd.9:165
 #: man/man9/lincurve.9:65 man/man9/mux_generic.9:90
 msgid "Andy Pugh"
-msgstr ""
+msgstr "Andy Pugh"
 
 #. type: Plain text
 #: man/man9/bitslice.9:37
 msgid "GPL2+"
-msgstr ""
+msgstr "GPL2+"
 
 #. type: TH
 #: man/man9/bitwise.9:9
 #, no-wrap
 msgid "BITWISE"
-msgstr ""
+msgstr "BITWISE"
 
 #. type: Plain text
 #: man/man9/bitwise.9:13
 msgid "bitwise - Computes various bitwise operations on the two input values"
 msgstr ""
+"bitwise - Berechnet verschiedene bitweise Operationen an den beiden "
+"Eingabewerten"
 
 #. type: Plain text
 #: man/man9/bitwise.9:16
 msgid "B<loadrt bitwise [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt bitweise [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 
 #. type: TP
 #: man/man9/bitwise.9:17
 #, no-wrap
 msgid "B<bitwise.>I<N>"
-msgstr ""
+msgstr "B<bitwise.>I<N>"
 
 #. type: TP
 #: man/man9/bitwise.9:21
 #, no-wrap
 msgid "B<bitwise.>I<N>B<.in0> u32 in "
-msgstr ""
+msgstr "B<bitwise.>I<N>B<.in0> u32 in "
 
 #. type: Plain text
 #: man/man9/bitwise.9:24
 msgid "First input value"
-msgstr ""
+msgstr "Erster Eingabewert"
 
 #. type: TP
 #: man/man9/bitwise.9:24
 #, no-wrap
 msgid "B<bitwise.>I<N>B<.in1> u32 in "
-msgstr ""
+msgstr "B<bitwise.>I<N>B<.in1> u32 in "
 
 #. type: Plain text
 #: man/man9/bitwise.9:27
 msgid "Second input value"
-msgstr ""
+msgstr "Zweiter Eingabewert"
 
 #. type: TP
 #: man/man9/bitwise.9:27
 #, no-wrap
 msgid "B<bitwise.>I<N>B<.out-and> u32 out "
-msgstr ""
+msgstr "B<bitwise.>I<N>B<.out-and> u32 out "
 
 #. type: Plain text
 #: man/man9/bitwise.9:30
 msgid "The bitwise AND of the two inputs"
-msgstr ""
+msgstr "Die bitweise Verundung der beiden Eingänge"
 
 #. type: TP
 #: man/man9/bitwise.9:30
 #, no-wrap
 msgid "B<bitwise.>I<N>B<.out-or> u32 out "
-msgstr ""
+msgstr "B<bitwise.>I<N>B<.out-or> u32 out "
 
 #. type: Plain text
 #: man/man9/bitwise.9:33
 msgid "The bitwise OR of the two inputs"
-msgstr ""
+msgstr "Die bitweise Veroderung der beiden Eingänge"
 
 #. type: TP
 #: man/man9/bitwise.9:33
 #, no-wrap
 msgid "B<bitwise.>I<N>B<.out-xor> u32 out "
-msgstr ""
+msgstr "B<bitwise.>I<N>B<.out-xor> u32 out "
 
 #. type: Plain text
 #: man/man9/bitwise.9:36
 msgid "The bitwise XOR of the two inputs"
-msgstr ""
+msgstr "Das bitweise Entweder-Oder der beiden Eingänge"
 
 #. type: TP
 #: man/man9/bitwise.9:36
 #, no-wrap
 msgid "B<bitwise.>I<N>B<.out-nand> u32 out "
-msgstr ""
+msgstr "B<bitwise.>I<N>B<.out-nand> u32 out "
 
 #. type: Plain text
 #: man/man9/bitwise.9:39
 msgid "The inverse of the bitwise AND"
-msgstr ""
+msgstr "Die Umkehrung des bitweisen AND"
 
 #. type: TP
 #: man/man9/bitwise.9:39
 #, no-wrap
 msgid "B<bitwise.>I<N>B<.out-nor> u32 out "
-msgstr ""
+msgstr "B<bitwise.>I<N>B<.out-nor> u32 out "
 
 #. type: Plain text
 #: man/man9/bitwise.9:42
 msgid "The inverse of the bitwise OR"
-msgstr ""
+msgstr "Die Umkehrung des bitweisen OR"
 
 #. type: TP
 #: man/man9/bitwise.9:42
 #, no-wrap
 msgid "B<bitwise.>I<N>B<.out-xnor> u32 out "
-msgstr ""
+msgstr "B<bitwise.>I<N>B<.out-xnor> u32 out "
 
 #. type: Plain text
 #: man/man9/bitwise.9:45
 msgid "The inverse of the bitwise XOR"
-msgstr ""
+msgstr "Die Umkehrung des bitweisen XOR (Entweder-Oder)"
 
 #. type: Plain text
 #: man/man9/bitwise.9:50 man/man9/demux.9:49
 msgid "GPL 2+"
-msgstr ""
+msgstr "GPL 2+"
 
 #. type: TH
 #: man/man9/blend.9:9
 #, no-wrap
 msgid "BLEND"
-msgstr ""
+msgstr "BLEND"
 
 #. type: Plain text
 #: man/man9/blend.9:13
 msgid "blend - Perform linear interpolation between two values"
-msgstr ""
+msgstr "blend - Lineare Interpolation zwischen zwei Werten durchführen"
 
 #. type: Plain text
 #: man/man9/blend.9:16
 msgid "B<loadrt blend [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt blend [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 
 #. type: TP
 #: man/man9/blend.9:17
 #, no-wrap
 msgid "B<blend.>I<N> (requires a floating-point thread)"
-msgstr ""
+msgstr "B<blend.>I<N> (requires a floating-point thread)"
 
 #. type: TP
 #: man/man9/blend.9:21
 #, no-wrap
 msgid "B<blend.>I<N>B<.in1> float in "
-msgstr ""
+msgstr "B<blend.>I<N>B<.in1> float in "
 
 #. type: Plain text
 #: man/man9/blend.9:24
 msgid "First input.  If select is equal to 1.0, the output is equal to in1"
 msgstr ""
+"Erste Eingabe.  Wenn select gleich 1.0 ist, dann ist der Ausgang gleich in1"
 
 #. type: TP
 #: man/man9/blend.9:24
 #, no-wrap
 msgid "B<blend.>I<N>B<.in2> float in "
-msgstr ""
+msgstr "B<blend.>I<N>B<.in2> float in "
 
 #. type: Plain text
 #: man/man9/blend.9:27
 msgid "Second input.  If select is equal to 0.0, the output is equal to in2"
 msgstr ""
+"Zweite Eingabe.  Wenn select gleich 0,0 ist, dann ist der Ausgang gleich in2"
 
 #. type: TP
 #: man/man9/blend.9:27
 #, no-wrap
 msgid "B<blend.>I<N>B<.select> float in "
-msgstr ""
+msgstr "B<blend.>I<N>B<.select> float in "
 
 #. type: Plain text
 #: man/man9/blend.9:30
@@ -188251,23 +188813,25 @@ msgid ""
 "Select input.  For values between 0.0 and 1.0, the output changes linearly "
 "from in2 to in1"
 msgstr ""
+"Eingang wählen.  Bei Werten zwischen 0,0 und 1,0 wechselt der Ausgang linear "
+"von in2 zu in1"
 
 #. type: TP
 #: man/man9/blend.9:30
 #, no-wrap
 msgid "B<blend.>I<N>B<.out> float out "
-msgstr ""
+msgstr "B<blend.>I<N>B<.out> float out "
 
 #. type: Plain text
 #: man/man9/blend.9:33
 msgid "Output value."
-msgstr ""
+msgstr "Ausgangswert."
 
 #. type: TP
 #: man/man9/blend.9:34
 #, no-wrap
 msgid "B<blend.>I<N>B<.open> bit rw "
-msgstr ""
+msgstr "B<blend.>I<N>B<.open> bit rw "
 
 #. type: Plain text
 #: man/man9/blend.9:37
@@ -188275,17 +188839,22 @@ msgid ""
 "If true, select values outside the range 0.0 to 1.0 give values outside the "
 "range in2 to in1.  If false, outputs are clamped to the the range in2 to in1"
 msgstr ""
+"Wenn true, werden Werte außerhalb des Bereichs 0,0 bis 1,0 ausgewählt und "
+"Werte außerhalb des Bereichs in2 bis in1 ausgegeben.  Wenn false, werden die "
+"Ausgaben auf den Bereich in2 bis in1 begrenzt."
 
 #. type: TH
 #: man/man9/carousel.9:9
 #, no-wrap
 msgid "CAROUSEL"
-msgstr ""
+msgstr "CAROUSEL"
 
 #. type: Plain text
 #: man/man9/carousel.9:13
 msgid "carousel - Orient a toolchanger carousel using various encoding schemes"
 msgstr ""
+"carousel - Orientieren Sie sich an einem Werkzeugwechsler-Karussell mit "
+"verschiedenen Kodierungsschemata"
 
 #. type: Plain text
 #: man/man9/carousel.9:19
@@ -188293,12 +188862,14 @@ msgid ""
 "B<loadrt carousel pockets=>I<N>[,I<N>] B<encoding=>I<ssss>[,I<sss>] "
 "B<num_sense=>I<N>[,I<N>] B<dir=>I<N>[,I<N]>"
 msgstr ""
+"B<loadrt carousel pockets=>I<N>[,I<N>] B<encoding=>I<ssss>[,I<sss>] "
+"B<num_sense=>I<N>[,I<N>] B<dir=>I<N>[,I<N]>"
 
 #. type: TP
 #: man/man9/carousel.9:21
 #, no-wrap
 msgid "B<pockets> The number of pockets in each toolchanger."
-msgstr ""
+msgstr "B<pockets> Die Anzahl der Plätze in jedem Werkzeugwechsler."
 
 #. type: Plain text
 #: man/man9/carousel.9:24
@@ -188306,50 +188877,56 @@ msgid ""
 "Use up to 8 numbers separated by commas to create multiple carousel "
 "components."
 msgstr ""
+"Verwenden Sie bis zu 8 durch Kommata getrennte Zahlen, um mehrere "
+"Karussellkomponenten zu erstellen."
 
 #. type: TP
 #: man/man9/carousel.9:24
 #, no-wrap
 msgid "B<encoding> The position encoding."
-msgstr ""
+msgstr "B<Encoding> Die Positionskodierung."
 
 #. type: Plain text
 #: man/man9/carousel.9:27
 msgid "gray, binary, bcd, index, edge, counts or single. Default = 'gray'"
 msgstr ""
+"gray, binary, bcd, index, edge, counts oder single. Voreinstellung = 'gray'"
 
 #. type: TP
 #: man/man9/carousel.9:27
 #, no-wrap
 msgid "B<num_sense> The number of position sense pins."
-msgstr ""
+msgstr "B<num_sense> Die Anzahl der Positionssensor-Pins."
 
 #. type: Plain text
 #: man/man9/carousel.9:30
 msgid "Default = 4."
-msgstr ""
+msgstr "Voreinstellung = 4."
 
 #. type: TP
 #: man/man9/carousel.9:30
 #, no-wrap
 msgid "B<dir> Set to 1 for unidirectional or  2 for bidirectional operation."
 msgstr ""
+"B<dir> Einstellung auf 1 für unidirektionalen oder 2 für bidirektionalen "
+"Betrieb."
 
 #. type: Plain text
 #: man/man9/carousel.9:33
 msgid "Default = bidirectional"
-msgstr ""
+msgstr "Standard = bidirektional"
 
 #. type: TP
 #: man/man9/carousel.9:33
 #, no-wrap
 msgid "B<parity> Set to 1 for odd parity, 0 for even parity checking."
 msgstr ""
+"B<parity> Setzen Sie den Wert 1 für ungerade Parität, 0 für gerade Parität."
 
 #. type: Plain text
 #: man/man9/carousel.9:36
 msgid "Default = 0 (even)"
-msgstr ""
+msgstr "Standardwert = 0 (gerade)"
 
 #. type: Plain text
 #: man/man9/carousel.9:41
@@ -188357,6 +188934,8 @@ msgid ""
 "This component is intended to help operate various types of carousel-type "
 "toolchangers."
 msgstr ""
+"Diese Komponente ist für den Betrieb verschiedener Arten von Karussell-"
+"Werkzeugwechslern bestimmt."
 
 #. type: Plain text
 #: man/man9/carousel.9:51
@@ -188370,6 +188949,16 @@ msgid ""
 "changers with pockets on both the rising and falling edges of the position "
 "sensor.  (Seen on at least one Denford Orac.)"
 msgstr ""
+"Die Komponente kann so konfiguriert werden, dass sie mit binärer, binär-"
+"codierter dezimaler (BCD) oder gray-kodierter Positionsrückmeldung arbeitet ("
+"Modi \"binary\", \"bcd\" und \"gray\"). Sie kann alternativ mit einem "
+"einzelnen Sensor für jede Werkzeugposition (Modus \"single\") oder mit einem "
+"Sensor an jeder Werkzeugposition und einem separaten Index (Modus \"index\") "
+"arbeiten. Systeme, die einen Schrittmotor oder einen Quadratur-Encoder "
+"verwenden, werden ebenfalls unterstützt (Modus \"counts\").  B<edge> ist ein "
+"Sonderfall des Indexmodus für Werkzeugwechsler mit Taschen sowohl an der "
+"steigenden als auch an der fallenden Flanke des Positionssensors.  ("
+"Zumindest bei einem Denford Orac.)"
 
 #. type: Plain text
 #: man/man9/carousel.9:54
@@ -188377,6 +188966,8 @@ msgid ""
 "Both unidirectional and bidirectional systems are supported and those that "
 "reverse against a stop when in position."
 msgstr ""
+"Unterstützt werden sowohl unidirektionale als auch bidirektionale Systeme "
+"und solche, die in ihrer Position gegen einen Anschlag fahren."
 
 #. type: Plain text
 #: man/man9/carousel.9:57
@@ -188384,11 +188975,13 @@ msgid ""
 "The number of carousel component instances created depends on the number of "
 "entries in the 'pockets' modparam. For example"
 msgstr ""
+"Die Anzahl der erstellten Karussellkomponenten hängt von der Anzahl der "
+"Einträge im Modparam \"pockets\" ab. Zum Beispiel"
 
 #. type: Plain text
 #: man/man9/carousel.9:59
 msgid "B<loadrt carousel pockets=10,10,8>"
-msgstr ""
+msgstr "B<loadrt carousel pockets=10,10,8>"
 
 #. type: Plain text
 #: man/man9/carousel.9:63
@@ -188397,6 +188990,9 @@ msgid ""
 "parameters are optional. If absent then defaults will be used. Any missing "
 "entry will assume the previous value."
 msgstr ""
+"Würde 3 Karussell-Instanzen mit 10, 10 und 8 Taschen erstellen. Die anderen "
+"Parameter sind optional. Fehlen sie, werden die Standardwerte verwendet. "
+"Jede fehlende Angabe nimmt den vorherigen Wert an."
 
 #. type: Plain text
 #: man/man9/carousel.9:70
@@ -188408,6 +189004,13 @@ msgid ""
 "are provided as well as a three-state velocity output for driving a DC motor "
 "PWM or a velocity-mode stepgen."
 msgstr ""
+"Wenn der Freigabe-Pin auf \"true\" gesetzt wird, setzt die Komponente sofort "
+"den \"aktiven\" Pin auf \"true\" und berechnet dann (bei einer "
+"bidirektionalen Instanz) den kürzesten Weg zur gewünschten Taschen-Nummer. "
+"Die entsprechenden Motorrichtungs-Ausgangsstifte werden dann gesetzt. Es "
+"gibt Bitausgänge für Vorwärts- und Rückwärtsfahrt sowie einen dreistufigen "
+"Geschwindigkeitsausgang zur Ansteuerung eines Gleichstrommotors mit PWM oder "
+"eines Stepgen mit Geschwindigkeitsmodus."
 
 #. type: Plain text
 #: man/man9/carousel.9:74
@@ -188416,6 +189019,9 @@ msgid ""
 "position is reached, set the motor-control pins to 0, set \"active\" to 0 "
 "and set \"ready\" to 1."
 msgstr ""
+"Der Baustein überwacht die Karussellposition und setzt bei Erreichen der "
+"richtigen Position die Motorsteuerungspins auf 0, setzt \"aktiv\" auf 0 und "
+"\"bereit\" auf 1."
 
 #. type: Plain text
 #: man/man9/carousel.9:82
@@ -188428,6 +189034,14 @@ msgid ""
 "in 'counts' mode the usual index-enable logic of the encoder counters is "
 "supported."
 msgstr ""
+"Im \"Index\"-, \"Edge\"- oder \"Counts\"-Modus muss die Ausgangsposition des "
+"Karussells ermittelt werden.  Das erste Mal, wenn der \"Freigabe\"-Pin "
+"gesetzt wird, dreht sich das Karussell vorwärts und sucht nach einem "
+"Referenzsignal. Im \"Index\"- und \"Flanken\"-Modus ist dies der Fall, wenn "
+"sowohl der Index- als auch der Impulseingang wahr sind. Im \"Count\"-Modus "
+"muss nur der Index-Eingang gesetzt werden, um die Referenzfahrt zu starten. "
+"Zusätzlich wird im \"counts\"-Modus die übliche Index-Freigabelogik der "
+"Encoder-Zähler unterstützt."
 
 #. type: Plain text
 #: man/man9/carousel.9:92
@@ -188443,6 +189057,19 @@ msgid ""
 "probably won't have the desired behaviour.  Some tuning will be needed of "
 "align-dc and decel-time to achieve reliable operation."
 msgstr ""
+"Bei einigen Karusselldesigns wird das Karussell nicht sofort anhalten. Um "
+"dies zu berücksichtigen, stellen Sie den Pin B<lign-dc> auf eine niedrige "
+"Geschwindigkeit ein, die für eine abschließende Rastbewegung verwendet "
+"werden soll, und setzen Sie dieB<decel-time> auf einen geeigneten Wert.  "
+"Nach Ablauf der Verzögerungszeit fährt das Karussell, wenn es sich vorwärts "
+"bewegte, rückwärts auf den Positionsmarker zu, verlässt den Anker und fährt "
+"dann zurück auf die FWD-Kante. Wenn es sich rückwärts bewegt, fährt es von "
+"der Markierung weg und dann langsam rückwärts auf die FWD-Kante.  Dieses "
+"Algnment ist nur mit einem motorisch gesteuerten bidirektionalen Karussell "
+"möglich. Andere Kombinationen sind zwar möglich, werden aber wahrscheinlich "
+"nicht das gewünschte Verhalten zeigen.  Um einen zuverlässigen Betrieb zu "
+"erreichen, ist eine gewisse Abstimmung von align-dc und decel-time "
+"erforderlich."
 
 #. type: Plain text
 #: man/man9/carousel.9:95
@@ -188450,6 +189077,9 @@ msgid ""
 "In the unusual case that the index and pulse signals do not align it is "
 "possible to use HAL logic to achieve the desired pin switching during homing."
 msgstr ""
+"Für den ungewöhnlichen Fall, dass die Index- und Impulssignale nicht "
+"übereinstimmen, ist es möglich, die HAL-Logik zu verwenden, um die "
+"gewünschte Pin-Umschaltung während der Referenzfahrt zu erreichen."
 
 #. type: Plain text
 #: man/man9/carousel.9:100
@@ -188459,6 +189089,12 @@ msgid ""
 "homing pin or a script and the homing process will continue even if that "
 "driving signal resets during the carousel homing move."
 msgstr ""
+"Das Setzen von „enable“ auf „low“ stoppt die Referenzfahrt nicht. Wenn also "
+"die Referenzfahrt beim ersten Werkzeugwechsel nicht erforderlich ist, kann "
+"der Aktivierungsstift durch einen Achsen-Referenzstift oder ein Skript "
+"umgeschaltet werden, und der Referenziervorgang wird fortgesetzt, selbst "
+"wenn dieses Antriebssignal währenddessen zurückgesetzt wird die Karussell-"
+"Homing-Bewegung."
 
 #. type: Plain text
 #: man/man9/carousel.9:105
@@ -188468,6 +189104,11 @@ msgid ""
 "centres. The B<width> pin can be used to stop the motor some distance before "
 "the centre of the pocket to allow the motor time to decelerate."
 msgstr ""
+"Um die Komponente mit einem Encoder oder Stepgen zu betreiben, verwenden Sie "
+"den Modus \"C\". Der Pin B<Scale> sollte die Anzahl der Schritte oder "
+"Encoderzählungen zwischen den Taschenmitten sein. Der Pin B<Breite> kann "
+"verwendet werden, um den Motor einige Schritte vor der Taschenmitte "
+"anzuhalten, damit der Motor Zeit hat, abzubremsen."
 
 #. type: Plain text
 #: man/man9/carousel.9:110
@@ -188477,18 +189118,23 @@ msgid ""
 "this many seconds at the completion of the tool search and at the same time "
 "the reverse duty/cycle velocity value will be sent to the motor-vel pin."
 msgstr ""
+"Bei Werkzeugwechslern, die das Karussell gegen einen Anschlag verriegeln, "
+"kann der B<rev-pulse>-Pin auf einen Wert ungleich Null gesetzt werden. Der "
+"Motor-Drehzahl-Pin wird dann nach Abschluss der Werkzeugsuche für so viele "
+"Sekunden gesetzt und gleichzeitig wird der Wert der Rückwärtsdrehzahl an den "
+"Motor-Drehzahl-Pin gesendet."
 
 #. type: TP
 #: man/man9/carousel.9:112
 #, no-wrap
 msgid "B<carousel.>I<N> (requires a floating-point thread)"
-msgstr ""
+msgstr "B<Karussell.>I<N> (erfordert einen Gleitkomma-Thread)"
 
 #. type: TP
 #: man/man9/carousel.9:116
 #, no-wrap
 msgid "B<carousel.>I<N>B<.pocket-number> s32 in "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.pocket-number> s32 in "
 
 #. type: Plain text
 #: man/man9/carousel.9:122
@@ -188498,45 +189144,52 @@ msgid ""
 "modulo arithmetic is used. This is intended to allow the use of multiple "
 "tools in the same holder, as is sometimes useful with lathes."
 msgstr ""
+"Die Tasche, zu der gewechselt wird, wenn der .enable-Pin auf High geht. Wenn "
+"der übergebene Wert höher ist als die im Modparameter \"pockets\" angegebene "
+"Anzahl von Taschen, wird Modulo-Arithmetik verwendet. Dies soll die "
+"Verwendung mehrerer Werkzeuge im selben Halter ermöglichen, wie es manchmal "
+"bei Drehmaschinen nützlich ist."
 
 #. type: TP
 #: man/man9/carousel.9:122
 #, no-wrap
 msgid "B<carousel.>I<N>B<.enable> bit in "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.enable> bit in "
 
 #. type: Plain text
 #: man/man9/carousel.9:125
 msgid "Set this pin high to start movement. Setting it low will stop movement"
 msgstr ""
+"Setzen Sie diesen Pin auf high, um die Bewegung zu starten. Ein niedriger "
+"Wert stoppt die Bewegung."
 
 #. type: TP
 #: man/man9/carousel.9:125
 #, no-wrap
 msgid "B<carousel.>I<N>B<.active> bit out "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.active> bit out "
 
 #. type: Plain text
 #: man/man9/carousel.9:128
 msgid "indicates that the component is active"
-msgstr ""
+msgstr "zeigt an, dass die Komponente aktiv ist"
 
 #. type: TP
 #: man/man9/carousel.9:128
 #, no-wrap
 msgid "B<carousel.>I<N>B<.ready> bit out "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.ready> bit out "
 
 #. type: Plain text
 #: man/man9/carousel.9:131
 msgid "This pin goes high when the carousel is in-position"
-msgstr ""
+msgstr "Dieser Pin ist High, wenn das Karussell in Position ist."
 
 #. type: TP
 #: man/man9/carousel.9:131
 #, no-wrap
 msgid "B<carousel.>I<N>B<.strobe> bit in (default: I<1>)"
-msgstr ""
+msgstr "B<carousel.>I<N>B<.strobe> bit in (default: I<1>)"
 
 #. type: Plain text
 #: man/man9/carousel.9:135
@@ -188544,12 +189197,14 @@ msgid ""
 "Use this pin to indicate that the position feedback is valid. Often provided "
 "by binary encoders"
 msgstr ""
+"Verwenden Sie diesen Pin, um anzuzeigen, dass die Positionsrückmeldung "
+"gültig ist. Wird oft von binären Encodern bereitgestellt"
 
 #. type: TP
 #: man/man9/carousel.9:135
 #, no-wrap
 msgid "B<carousel.>I<N>B<.parity> bit in "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.parity> bit in "
 
 #. type: Plain text
 #: man/man9/carousel.9:139
@@ -188557,12 +189212,14 @@ msgid ""
 "Some encoders supply a parity bit, if this is connected then the parity-"
 "error output bit will indicate parity errors"
 msgstr ""
+"Einige Encoder liefern ein Paritätsbit, wenn dieses verbunden ist, zeigt das "
+"Paritätsfehler-Ausgabebit Paritätsfehler an"
 
 #. type: TP
 #: man/man9/carousel.9:139
 #, no-wrap
 msgid "B<carousel.>I<N>B<.sense->I<M> bit in (M=0..personality) "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.sense->I<M> bit in (M=0..personality) "
 
 #. type: Plain text
 #: man/man9/carousel.9:143
@@ -188570,12 +189227,14 @@ msgid ""
 "Carousel position feedback pins. In 'index' mode there will be only 2 pins. "
 "sense-0 is the index and sense-1 is the pocket sensor."
 msgstr ""
+"Stifte zur Rückmeldung der Karussellposition. Im \"Index\"-Modus gibt es nur "
+"2 Stifte. sense-0 ist der Index und sense-1 ist der Taschensensor."
 
 #. type: TP
 #: man/man9/carousel.9:143
 #, no-wrap
 msgid "B<carousel.>I<N>B<.rev-pulse> float in "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.rev-pulse> float in "
 
 #. type: Plain text
 #: man/man9/carousel.9:147
@@ -188583,39 +189242,42 @@ msgid ""
 "The duration in seconds for which a ratchet changer (Boxford, Emco)  should "
 "pulse the reverse pin to lock the holder"
 msgstr ""
+"Die Dauer in Sekunden, für die ein Ratschenwechsler (Boxford, Emco) den "
+"Umkehrstift zum Verriegeln des Halters betätigen sollte"
 
 #. type: TP
 #: man/man9/carousel.9:147
 #, no-wrap
 msgid "B<carousel.>I<N>B<.fwd-dc> float in "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.fwd-dc> float in "
 
 #. type: Plain text
 #: man/man9/carousel.9:150
 msgid "Velocity or duty cycle when forwards rotation is desired"
-msgstr ""
+msgstr "Geschwindigkeit oder Einschaltdauer, wenn Vorwärtsdrehung gewünscht ist"
 
 #. type: TP
 #: man/man9/carousel.9:150
 #, no-wrap
 msgid "B<carousel.>I<N>B<.rev-dc> float in "
-msgstr ""
+msgstr "B<Karussell.>I<N>B<.rev-dc> float in "
 
 #. type: Plain text
 #: man/man9/carousel.9:153
 msgid "Velocity or duty cycle when reverse rotation is desired"
-msgstr ""
+msgstr "Geschwindigkeit oder Arbeitszyklus bei gewünschter Rückwärtsdrehung"
 
 #. type: TP
 #: man/man9/carousel.9:153
 #, no-wrap
 msgid "B<carousel.>I<N>B<.hold-dc> float in "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.hold-dc> float in "
 
 #. type: Plain text
 #: man/man9/carousel.9:156
 msgid "Duty cycle when carousel is in-position (to hold against stop)"
 msgstr ""
+"Einschaltdauer, wenn das Karussell in Position ist (zum Halten am Anschlag)"
 
 #. type: TP
 #: man/man9/carousel.9:156
@@ -188630,6 +189292,10 @@ msgid ""
 "Use this pin to set the speed of a slower alignment move once the changer is "
 "in position. Such a system almost certainly needs decel-time setting too"
 msgstr ""
+"Verwenden Sie diesen Pin, um die Geschwindigkeit einer langsameren "
+"Ausrichtungsbewegung einzustellen, sobald sich der Wechsler in Position "
+"befindet. Ein solches System benötigt mit ziemlicher Sicherheit auch eine "
+"Verzögerungszeiteinstellung"
 
 #. type: TP
 #: man/man9/carousel.9:160
@@ -188641,7 +189307,7 @@ msgstr "B<xor2.>I<N>B<.in0> bit in"
 #. type: Plain text
 #: man/man9/carousel.9:163
 msgid "Time to wait for carousel to stop before final alignment"
-msgstr ""
+msgstr "Zeit bis zum Anhalten des Karussells vor der endgültigen Ausrichtung"
 
 #. type: TP
 #: man/man9/carousel.9:163
@@ -188654,6 +189320,8 @@ msgstr "B<xhc-hb04-util.>I<N>B<.out1> s32 out "
 #: man/man9/carousel.9:166
 msgid "Connect to the rawcounts of an encoder or a stepgen in 'counts' mode"
 msgstr ""
+"Verbindung zu den Rohdaten eines Encoders oder eines Stepgen im Modus "
+"'counts'"
 
 #. type: TP
 #: man/man9/carousel.9:166
@@ -188666,6 +189334,8 @@ msgstr "B<xhc-hb04-util.>I<N>B<.scale0> float in (Standard: I<1.0>)"
 #: man/man9/carousel.9:169
 msgid "The number of stepgen or encoder counts between successive pockets"
 msgstr ""
+"Die Anzahl der Stepgen- oder Encoderzählungen zwischen aufeinanderfolgenden "
+"Taschen"
 
 #. type: TP
 #: man/man9/carousel.9:169
@@ -188678,6 +189348,7 @@ msgstr "B<xhc-hb04-util.>I<N>B<.k> float in (Standard: I<1.0>)"
 #: man/man9/carousel.9:172
 msgid "How far each side of the exact scale to signal a new pocket"
 msgstr ""
+"Wie weit jede Seite der genauen Skala, um eine neue Tasche zu signalisieren"
 
 #. type: TP
 #: man/man9/carousel.9:172
@@ -188689,7 +189360,7 @@ msgstr "B<xhc-hb04-util.>I<N>B<.coef0> float in (Standard: I<1.0>)"
 #. type: Plain text
 #: man/man9/carousel.9:175
 msgid "The offset (in counts) between the index and pocket 1"
-msgstr ""
+msgstr "Die Verschiebung (in Zählungen) zwischen dem Index und Tasche 1"
 
 #. type: TP
 #: man/man9/carousel.9:175
@@ -188701,13 +189372,13 @@ msgstr "B<xor2.>I<N>B<.in0> bit in"
 #. type: Plain text
 #: man/man9/carousel.9:178
 msgid "Used to home to an encoder index"
-msgstr ""
+msgstr "Wird verwendet, um einen Encoder-Index zu referenzieren"
 
 #. type: TP
 #: man/man9/carousel.9:178
 #, no-wrap
 msgid "B<carousel.>I<N>B<.jog-fwd> bit in "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.jog-fwd> bit in "
 
 #. type: Plain text
 #: man/man9/carousel.9:181
@@ -188718,7 +189389,7 @@ msgstr ""
 #: man/man9/carousel.9:181
 #, no-wrap
 msgid "B<carousel.>I<N>B<.jog-rev> bit in "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.jog-rev> bit in "
 
 #. type: Plain text
 #: man/man9/carousel.9:186
@@ -188732,51 +189403,51 @@ msgstr ""
 #: man/man9/carousel.9:186
 #, no-wrap
 msgid "B<carousel.>I<N>B<.motor-fwd> bit out "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.motor-fwd> bit out "
 
 #. type: Plain text
 #: man/man9/carousel.9:189
 msgid "Indicates the motor should run forwards (bigger numbers)"
-msgstr ""
+msgstr "Zeigt an, dass der Motor vorwärts laufen soll (größere Zahlen)"
 
 #. type: TP
 #: man/man9/carousel.9:189
 #, no-wrap
 msgid "B<carousel.>I<N>B<.motor-rev> bit out "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.motor-rev> bit out "
 
 #. type: Plain text
 #: man/man9/carousel.9:192
 msgid "Indicates the motor should run reverse."
-msgstr ""
+msgstr "Zeigt an, dass der Motor rückwärts laufen soll."
 
 #. type: TP
 #: man/man9/carousel.9:192
 #, no-wrap
 msgid "B<carousel.>I<N>B<.parity-error> bit out "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.parity-error> bit out "
 
 #. type: Plain text
 #: man/man9/carousel.9:195
 msgid "Indicates a parity error"
-msgstr ""
+msgstr "Zeigt einen Paritätsfehler an"
 
 #. type: TP
 #: man/man9/carousel.9:195
 #, no-wrap
 msgid "B<carousel.>I<N>B<.current-position> s32 out "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.current-position> s32 out "
 
 #. type: Plain text
 #: man/man9/carousel.9:198
 msgid "This pin indicates the current position feedback"
-msgstr ""
+msgstr "Dieser Pin zeigt die aktuelle Positionsrückmeldung an"
 
 #. type: TP
 #: man/man9/carousel.9:198
 #, no-wrap
 msgid "B<carousel.>I<N>B<.motor-vel> float out "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.motor-vel> float out "
 
 #. type: Plain text
 #: man/man9/carousel.9:201
@@ -188787,23 +189458,25 @@ msgstr ""
 #: man/man9/carousel.9:202
 #, no-wrap
 msgid "B<carousel.>I<N>B<.state> s32 r (default: I<0>)"
-msgstr ""
+msgstr "B<carousel.>I<N>B<.state> s32 r (default: I<0>)"
 
 #. type: Plain text
 #: man/man9/carousel.9:205
 msgid "Current component state"
-msgstr ""
+msgstr "Aktueller Zustand der Komponente"
 
 #. type: TP
 #: man/man9/carousel.9:205
 #, no-wrap
 msgid "B<carousel.>I<N>B<.homing> bit r (default: I<0>)"
-msgstr ""
+msgstr "B<carousel.>I<N>B<.homing> bit r (default: I<0>)"
 
 #. type: Plain text
 #: man/man9/carousel.9:208
 msgid "Shows that homing is in progress. Only used for index mode"
 msgstr ""
+"Zeigt an, dass eine Referenzfahrt durchgeführt wird. Nur für den Indexmodus "
+"verwendet"
 
 #. type: TP
 #: man/man9/carousel.9:208
@@ -188816,17 +189489,19 @@ msgstr "B<xhc-hb04-util.>I<N>B<.coef0> float in (Standard: I<1.0>)"
 #: man/man9/carousel.9:211
 msgid "Shows that homing is complete. Only used in index and edge modes"
 msgstr ""
+"Zeigt an, dass die Referenzfahrt abgeschlossen ist. Wird nur im Index- und "
+"Kantenmodus verwendet.https://hosted.weblate.org/js/ignore-check/14790899/"
 
 #. type: TP
 #: man/man9/carousel.9:211
 #, no-wrap
 msgid "B<carousel.>I<N>B<.timer> float r "
-msgstr ""
+msgstr "B<carousel.>I<N>B<.timer> float r "
 
 #. type: Plain text
 #: man/man9/carousel.9:214
 msgid "Shows the value of the internal timer"
-msgstr ""
+msgstr "Zeigt den Wert des internen Timers an"
 
 #. type: TP
 #: man/man9/carousel.9:214
@@ -188838,13 +189513,13 @@ msgstr "B<xhc-hb04-util.>I<N>B<.out1> s32 out "
 #. type: Plain text
 #: man/man9/carousel.9:217
 msgid "Internal tag for search direction"
-msgstr ""
+msgstr "Interne Markierung für die Suchrichtung"
 
 #. type: TH
 #: man/man9/charge_pump.9:9
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "CHARGE_PUMP"
-msgstr ""
+msgstr "CHARGE_PUMP"
 
 #. type: Plain text
 #: man/man9/charge_pump.9:13
@@ -188852,11 +189527,13 @@ msgid ""
 "charge_pump - Create a square-wave for the 'charge pump' input of some "
 "controller boards"
 msgstr ""
+"charge_pump - Erzeugt eine Rechteckwelle für den 'charge pump'-Eingang "
+"einiger Controller-Karten"
 
 #. type: Plain text
 #: man/man9/charge_pump.9:16
 msgid "B<loadrt charge_pump>"
-msgstr ""
+msgstr "B<loadrt charge_pump>"
 
 #. type: Plain text
 #: man/man9/charge_pump.9:25

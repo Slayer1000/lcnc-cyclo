@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-07-12 22:15+0000\n"
+"PO-Revision-Date: 2022-07-19 00:30+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -4043,21 +4043,21 @@ msgstr ""
 #: src/getting-started/updating-linuxcnc.adoc:1335
 #: src/getting-started/updating-linuxcnc.adoc:1394 src/gui/halui.adoc:133
 #: src/user/user-concepts.adoc:233
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Homing"
-msgstr ""
+msgstr "Start syklus "
 
 #. type: Title ===
 #: src/code/code-notes.adoc:227
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Homing state diagram"
-msgstr ""
+msgstr "Tilstandsdiagram for syklusstart"
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:229
 #, no-wrap
 msgid "homing.svg"
-msgstr ""
+msgstr "homing.svg"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:231
@@ -7377,6 +7377,27 @@ msgid ""
 "EMC_JOINT_UNHOME_TYPE\n"
 "EMC_JOINT_STAT_TYPE\n"
 msgstr ""
+"EMC_JOINT_SET_JOINT_TYPE\n"
+"EMC_JOINT_SET_UNITS_TYPE\n"
+"EMC_JOINT_SET_MIN_POSITION_LIMIT_TYPE\n"
+"EMC_JOINT_SET_MAX_POSITION_LIMIT_TYPE\n"
+"EMC_JOINT_SET_FERROR_TYPE\n"
+"EMC_JOINT_SET_HOMING_PARAMS_TYPE\n"
+"EMC_JOINT_SET_MIN_FERROR_TYPE\n"
+"EMC_JOINT_SET_MAX_VELOCITY_TYPE\n"
+"EMC_JOINT_INIT_TYPE\n"
+"EMC_JOINT_HALT_TYPE\n"
+"EMC_JOINT_ABORT_TYPE\n"
+"EMC_JOINT_ENABLE_TYPE\n"
+"EMC_JOINT_DISABLE_TYPE\n"
+"EMC_JOINT_HOME_TYPE\n"
+"EMC_JOINT_ACTIVATE_TYPE\n"
+"EMC_JOINT_DEACTIVATE_TYPE\n"
+"EMC_JOINT_OVERRIDE_LIMITS_TYPE\n"
+"EMC_JOINT_LOAD_COMP_TYPE\n"
+"EMC_JOINT_SET_BACKLASH_TYPE\n"
+"EMC_JOINT_UNHOME_TYPE\n"
+"EMC_JOINT_STAT_TYPE\n"
 
 #. type: TH
 #: src/code/nml-messages.adoc:47 src/config/pncconf.adoc:159
@@ -12226,6 +12247,8 @@ msgid ""
 "setp offset.1.offset [PROBE]Z_OFFSET\n"
 "setp stepgen.0.position-scale [JOINT_0]SCALE\n"
 msgstr ""
+"setp offset.1.offset [PROBE]Z_OFFSET\n"
+"setp stepgen.0.position-scale [JOINT_0]SCALE\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:168
@@ -16183,6 +16206,23 @@ msgid ""
 "net hsequence_select => home_sequence_mux.sel\n"
 "net hsequence_select => motion.homing-inhibit\n"
 msgstr ""
+"loadrt mux2           names=home_sequence_mux\n"
+"loadrt conv_float_s32 names=home_sequence_s32\n"
+"setp home_sequence_mux.in0 -1\n"
+"setp home_sequence_mux.in1  1\n"
+"addf home_sequence_mux servo-thread\n"
+"addf home_sequence_s32 servo-thread\n"
+"...\n"
+"net home_seq_float <= home_sequence_mux.out\n"
+"net home_seq_float => home_sequence_s32.in\n"
+"net home_seq_s32   <= home_sequence_s32.out\n"
+"net home_seq_s32   => ini.0.home_sequence\n"
+"net home_seq_s32   => ini.1.home_sequence\n"
+"...\n"
+"# allow_jjog: pinne opprettet av et virtuelt panel eller fysisk bryter\n"
+"net hsequence_select <= allow_jjog\n"
+"net hsequence_select => home_sequence_mux.sel\n"
+"net hsequence_select => motion.homing-inhibit\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:442
@@ -24276,7 +24316,7 @@ msgstr ""
 #: src/config/stepper.adoc:128
 #, no-wrap
 msgid "# setp parport.0.pin-01-out-invert 1\n"
-msgstr ""
+msgstr "# setp parport.0.pin-01-out-invert 1\n"
 
 #. type: delimited block -
 #: src/config/stepper.adoc:134
@@ -24469,7 +24509,7 @@ msgstr ""
 #: src/config/stepper.adoc:220
 #, no-wrap
 msgid "setp parport.0.pin-09-invert TRUE\n"
-msgstr ""
+msgstr "setp parport.0.pin-09-invert TRUE\n"
 
 #. type: Title ===
 #: src/config/stepper.adoc:222
@@ -24496,6 +24536,13 @@ msgid ""
 "net spindle-pwm pwmgen.0.pwm => parport.0.pin-09-out\n"
 "setp pwmgen.0.scale 1800 # Change to your spindle's top speed in RPM\n"
 msgstr ""
+"loadrt pwmgen output_type=0\n"
+"addf pwmgen.update servo-thread\n"
+"addf pwmgen.make-pulses base-thread\n"
+"net spindle-speed-cmd spindle.0.speed-out => pwmgen.0.value\n"
+"net spindle-on spindle.0.on => pwmgen.0.enable\n"
+"net spindle-pwm pwmgen.0.pwm => parport.0.pin-09-out\n"
+"setp pwmgen.0.scale 1800 # Change to your spindle's top speed in RPM\n"
 
 #. type: Plain text
 #: src/config/stepper.adoc:242
@@ -34274,6 +34321,8 @@ msgid ""
 "# take precedence over control panel\n"
 "setp spindle-vfd.enable 1\n"
 msgstr ""
+"# har forrang over kontrollpanelet\n"
+"setp spindle-vfd.enable 1\n"
 
 #. type: Title ==
 #: src/drivers/vfs11.adoc:267
@@ -34985,6 +35034,8 @@ msgid ""
 "setp ilowpass.0.scale 1000\n"
 "setp ilowpass.0.gain 0.01\n"
 msgstr ""
+"setp ilowpass.0.scale 1000\n"
+"setp ilowpass.0.gain 0.01\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:117
@@ -35170,6 +35221,11 @@ msgid ""
 "net spindle-speed-scale spindle.0.speed-out => scale.0.in\n"
 "net spindle-speed-DAC scale.0.out => <your DAC pin name>\n"
 msgstr ""
+"loadrt scale count=1\n"
+"addf scale.0 servo-thread\n"
+"setp scale.0.gain 0.002\n"
+"net spindle-speed-scale spindle.0.speed-out => scale.0.in\n"
+"net spindle-speed-DAC scale.0.out => <ditt DAC-pinnenavn>\n"
 
 #. type: Title ==
 #: src/examples/spindle.adoc:44
@@ -35197,6 +35253,14 @@ msgid ""
 "# Set the spindle's top speed in RPM\n"
 "setp pwmgen.0.scale 1800\n"
 msgstr ""
+"loadrt pwmgen output_type=0\n"
+"addf pwmgen.update servo-thread\n"
+"addf pwmgen.make-pulses base-thread\n"
+"net spindle-speed-cmd spindle.0.speed-out => pwmgen.0.value\n"
+"net spindle-on spindle.0.on => pwmgen.0.enable\n"
+"net spindle-pwm pwmgen.0.pwm => parport.0.pin-09-out\n"
+"# Sett spindelenes makshastighet i RPM\n"
+"setp pwmgen.0.scale 1800\n"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:65
@@ -37567,7 +37631,7 @@ msgstr ""
 #: src/gcode/g-code.adoc:227
 #, no-wrap
 msgid "G2, G3 Arc Move(((G2, G3 Arc Move)))"
-msgstr ""
+msgstr "G2, G3 Sirkulær bevegelse (((G2, G3 Sirkulær bevegelse)))"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:234
@@ -39580,7 +39644,7 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/g-code.adoc:1302
 msgid "A G2/G3 arc move is programmed next after a G40."
-msgstr ""
+msgstr "En G2/G3 sirkulær bevegelse er programmert rett etter en G40."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1304
@@ -45387,6 +45451,12 @@ msgid ""
 "halcmd setp thc.feedrate $feedrate\n"
 "exit 0\n"
 msgstr ""
+"#!/bin/bash\n"
+"voltage=$1\n"
+"feedrate=$2\n"
+"halcmd setp thc.voltage $voltage\n"
+"halcmd setp thc.feedrate $feedrate\n"
+"exit 0\n"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:763
@@ -64970,7 +65040,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2003
 #, no-wrap
 msgid "images/offsetpage.png"
-msgstr ""
+msgstr "images/offsetpage.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2006
@@ -82465,6 +82535,12 @@ msgid ""
 "net cypher_speed mult2.0.in0 <= spindle-vfd.frequency-out\n"
 "net speed_out pyvcp.spindle_rpm <= mult2.0.out\n"
 msgstr ""
+"# vis rotasjonshastigeten basert på frekvens * rpm per hz\n"
+"loadrt mult2\n"
+"addf mult2.0 servo-thread\n"
+"setp mult2.0.in1 28.75\n"
+"net cypher_speed mult2.0.in0 <= spindle-vfd.frequency-out\n"
+"net speed_out pyvcp.spindle_rpm <= mult2.0.out\n"
 
 #. type: delimited block -
 #: src/gui/pyvcp-examples.adoc:465
@@ -83385,6 +83461,8 @@ msgid ""
 "setp axis.z.eoffset-enable 1\n"
 "setp axis.z.eoffset-scale 1.0\n"
 msgstr ""
+"setp axis.z.eoffset-enable 1\n"
+"setp axis.z.eoffset-scale 1.0\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:475
@@ -86949,6 +87027,12 @@ msgid ""
 "    self.w.led.setProperty('color',QColor(0,255,0,255))\n"
 "    self.w.led.hal_init(HAL_NAME = 'spindle_is_at_speed')\n"
 msgstr ""
+"def make_corner_widgets(self):\n"
+"    # lag en grønn LED for spindle-at-speed\n"
+"    self.w.led = LED()\n"
+"    self.w.led.setProperty('is_spindle_at_speed_status',True)\n"
+"    self.w.led.setProperty('color',QColor(0,255,0,255))\n"
+"    self.w.led.hal_init(HAL_NAME = 'spindle_is_at_speed')\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:619
@@ -88652,6 +88736,11 @@ msgid ""
 "              QtCore.QVariant(self.c_estop.isChecked()))\n"
 "      self.accept()\n"
 msgstr ""
+"      formWindow = QDesignerFormWindowInterface.findFormWindow(self.widget)\n"
+"      if formWindow:\n"
+"          formWindow.cursor().setProperty(\"estop_action\",\n"
+"              QtCore.QVariant(self.c_estop.isChecked()))\n"
+"      self.accept()\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:788
@@ -93039,6 +93128,10 @@ msgid ""
 "font-weight:600; color:#f40c11;\">%0.4f</span></p></body></html>\n"
 "\"\"\")\n"
 msgstr ""
+"self.w.my_hal_label.setProperty(textTemplate,\"\"\"\n"
+"<html><head/><body><p><span style=\" font-size:12pt;\n"
+"font-weight:600; color:#f40c11;\">%0.4f</span></p></body></html>\n"
+"\"\"\")\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:445
@@ -93064,7 +93157,7 @@ msgstr ""
 msgid ""
 "[HALLabelName].setProperty(textTemplate,\"%d\") - set the template of the "
 "display."
-msgstr ""
+msgstr "[HALLabelName].setProperty(textTemplate,\"%d\") - sett skjermens mal."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:454 src/gui/qtvcp-widgets.adoc:890
@@ -95418,6 +95511,10 @@ msgid ""
 "self.w.screen_options.setProperty('close_overlay_color', color)\n"
 "self.w.screen_options.setProperty('play_sounds_option',False)\n"
 msgstr ""
+"# rød, grønn, blå, alfa 0-255\n"
+"color = QtGui.QColor(0, 255, 0, 191)\n"
+"self.w.screen_options.setProperty('close_overlay_color', color)\n"
+"self.w.screen_options.setProperty('play_sounds_option',False)\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1560
@@ -95821,6 +95918,9 @@ msgid ""
 "self.w.status_slider.setProperty('alertUnder',35)\n"
 "self.w.status_slider.setProperty('alertOver',100)\n"
 msgstr ""
+"self.w.status_slider.setProperty('spindle_rate',True)\n"
+"self.w.status_slider.setProperty('alertUnder',35)\n"
+"self.w.status_slider.setProperty('alertOver',100)\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1712 src/gui/qtvcp-widgets.adoc:2062
@@ -96282,7 +96382,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1906
 msgid "__Example__: `setp plasmac.resolution 100`"
-msgstr ""
+msgstr "__Eksempel__: `setp plasmac.resolution 100`"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1910
@@ -96584,6 +96684,8 @@ msgid ""
 "self.w.originoffsetview.setProperty('dialog_code','CALCULATOR')\n"
 "self.w.originoffsetview.setProperty('metric_template','%10.3f')\n"
 msgstr ""
+"self.w.originoffsetview.setProperty('dialog_code','CALCULATOR')\n"
+"self.w.originoffsetview.setProperty('metric_template','%10.3f')\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:2067
@@ -96812,6 +96914,8 @@ msgid ""
 "self.w.tooloffsetview.setProperty('dialog_code','CALCULATOR')\n"
 "self.w.tooloffsetview.setProperty('metric_template','%10.3f')\n"
 msgstr ""
+"self.w.tooloffsetview.setProperty('dialog_code','CALCULATOR')\n"
+"self.w.tooloffsetview.setProperty('metric_template','%10.3f')\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:2188
@@ -97167,7 +97271,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2357
 #, no-wrap
 msgid "images/qtvcp_offsetpage.png"
-msgstr ""
+msgstr "images/qtvcp_offsetpage.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2365
@@ -97670,6 +97774,8 @@ msgid ""
 "self.w.joypadename.setProperty('true_color','green')\n"
 "self.w.joypadename.setProperty('false_color','red')\n"
 msgstr ""
+"self.w.joypadename.setProperty('true_color','green')\n"
+"self.w.joypadename.setProperty('false_color','red')\n"
 
 #. type: Title ==
 #: src/gui/qtvcp-widgets.adoc:2622
@@ -99535,7 +99641,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:204
 #, no-wrap
 msgid "setp(((HAL setp,setp)))"
-msgstr ""
+msgstr "setp(((HAL setp,setp)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:209
@@ -102000,6 +102106,13 @@ msgid ""
 ";;\n"
 "FUNCTION(_) { out = value; }\n"
 msgstr ""
+"component constant;\n"
+"pin out float out;\n"
+"param r float value = 1.0;\n"
+"function _;\n"
+"license \"GPL\"; // indikerer GPL v2 eller senere\n"
+";;\n"
+"FUNCTION(_) { out = value; }\n"
 
 #. type: Title ===
 #: src/hal/comp.adoc:612
@@ -165151,10 +165264,9 @@ msgstr ""
 #: man/man9/timedelta.9:9 man/man9/tristate_bit.9:9 man/man9/tristate_float.9:9
 #: man/man9/updown.9:9 man/man9/wcomp.9:9 man/man9/xhc_hb04_util.9:9
 #: man/man9/xor2.9:9
-#, fuzzy, no-wrap
-#| msgid "2022-06-26"
+#, no-wrap
 msgid "2022-07-09"
-msgstr "2022-06-26"
+msgstr "2022-07-09"
 
 #. type: Plain text
 #: man/man1/pi500_vfd.1:13
@@ -172987,7 +173099,7 @@ msgstr ""
 #. type: Plain text
 #: man/man3/rtapi_module_param.3rtapi:46
 msgid "The license of the module, for instance \"GPL\""
-msgstr ""
+msgstr "Bruksvilkår for modulen, for eksempel \"GPL\""
 
 #. type: IP
 #: man/man3/rtapi_module_param.3rtapi:46
@@ -193514,10 +193626,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/plasmac.9:25
-#, fuzzy
-#| msgid "1.225"
 msgid "1.227"
-msgstr "1.225"
+msgstr "1.227"
 
 #. type: Plain text
 #: man/man9/plasmac.9:27
@@ -202452,7 +202562,7 @@ msgstr "I J K eller R, P"
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:59
 msgid "Arc Move"
-msgstr "Buebevegelse"
+msgstr "Sirkulær bevegelse"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:60
@@ -202836,8 +202946,6 @@ msgstr "D L"
 
 #. type: Content of: <html><body><table><tbody><tr><th>
 #: html/gcode.html:119
-#, fuzzy
-#| msgid "Control point"
 msgid "Path Control Mode"
 msgstr "Stikontrollmodus"
 
@@ -203733,8 +203841,9 @@ msgstr ""
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:172
+#, fuzzy
 msgid "<a href=\"config/ini-homing.html\">Homing Configuration</a>"
-msgstr ""
+msgstr "<a href=\"config/ini-homing.html\">Syklusstartoppsett</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:173
@@ -204004,10 +204113,8 @@ msgstr ""
 
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:244
-#, fuzzy
-#| msgid "G-Code Examples"
 msgid "Hardware Examples</a>"
-msgstr "G-kode-eksempler"
+msgstr "Maskinvareeksempler</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:247
@@ -204254,7 +204361,7 @@ msgstr ""
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:315
 msgid "<a href=\"common/emc-history.html\">LinuxCNC History</a>"
-msgstr ""
+msgstr "<a href=\"common/emc-history.html\">LinuxCNC-historie</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:316

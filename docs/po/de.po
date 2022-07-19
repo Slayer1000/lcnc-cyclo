@@ -5,12 +5,13 @@
 # Matthias <roeckl.matthias@gmail.com>, 2022.
 # Hans U. <hansunzner@gmail.com>, 2022.
 # Michael Stellmacher <michaelst78@gmail.com>, 2022.
+# Steffen Möller <smoesmoesmoe@gmail.com>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-07-12 22:31+0000\n"
+"PO-Revision-Date: 2022-07-19 00:30+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -26818,10 +26819,13 @@ msgstr "Encoder-Index für Referenzpunkt verwenden"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:729
+#, fuzzy
 msgid ""
 "LinuxCNC will search for an encoder index pulse while in the latch stage of "
 "homing."
 msgstr ""
+"LinuxCNC sucht während der Latch-Phase der Referenzfahrt nach einem Encoder-"
+"Indeximpuls."
 
 #. type: Labeled list
 #: src/config/pncconf.adoc:730
@@ -29372,8 +29376,9 @@ msgstr "*override*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:532
+#, fuzzy
 msgid "'(returns float)' - spindle speed override scale."
-msgstr ""
+msgstr "'(returns float)' - Spindel Geschwindigkeits-Neufestsetzungs-Skala."
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:533
@@ -30174,6 +30179,8 @@ msgstr ""
 #, no-wrap
 msgid "`spindle(direction: int, speed: float=0, spindle: int=0, wait_for_speed: int=0)`"
 msgstr ""
+"`spindle(direction: int, speed: float=0, spindle: int=0, wait_for_speed: "
+"int=0)`"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:753
@@ -30191,13 +30198,13 @@ msgstr ""
 #: src/config/python-interface.adoc:755
 #, no-wrap
 msgid "Speed: Speed in RPM, defaults to 0\n"
-msgstr ""
+msgstr "Speed: Drehzahl in U/min (engl. RPM), Standardwert ist 0\n"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:756
 #, no-wrap
 msgid "Spindle: Spindle number to command defaults to 0\n"
-msgstr ""
+msgstr "Spindle: Spindelnummer für den Befehl ist standardmäßig 0\n"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:757
@@ -35908,7 +35915,7 @@ msgstr ""
 #: src/drivers/gm.adoc:426
 #, no-wrap
 msgid ".high-limit"
-msgstr ""
+msgstr ".high-limit"
 
 #. type: Table
 #: src/drivers/gm.adoc:428
@@ -35995,6 +36002,9 @@ msgid ""
 "baud rate is 1 Mbit.  The position command IDs for axis 0..5 are "
 "0x10..0x15.  The position feedback IDs for axis 0..5 are 0x20..0x25."
 msgstr ""
+"Die Frames sind Standard-ID-Frames (11 Bit) mit einer Datenlänge von 4 "
+"Byte.  Die Baudrate beträgt 1 Mbit.  Die Positionsbefehls-IDs für Achse 0..5 "
+"sind 0x10..0x15.  Die Positionsrückmelde-IDs für Achse 0..5 sind 0x20..0x25."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:457
@@ -36002,111 +36012,116 @@ msgid ""
 "These configuration can be changed with the modification of hal_gm.c and "
 "recompiling LinuxCNC."
 msgstr ""
+"Diese Konfiguration kann mit der Änderung der hal_gm.c und Neukompilierung "
+"LinuxCNC geändert werden."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:459
 msgid "Every CAN pin and parameter name begins as follows:"
-msgstr ""
+msgstr "Jeder CAN-Pin- und Parametername beginnt wie folgt:"
 
 #. type: delimited block -
 #: src/drivers/gm.adoc:462
 #, no-wrap
 msgid "gm.<nr of card>.can-gm.<nr of axis>\n"
-msgstr ""
+msgstr "gm.<Nummer der Karte>.can-gm.<Nummer der Achse>\n"
 
 #. type: delimited block -
 #: src/drivers/gm.adoc:468
 #, no-wrap
 msgid "gm.0.can-gm.0.position\n"
-msgstr ""
+msgstr "gm.0.can-gm.0.position\n"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:471
 msgid "refers to the output position of axis 0 in position units."
 msgstr ""
+"bezieht sich auf die Ausgangsposition von Achse 0 in Positionseinheiten."
 
 #. type: Block title
 #: src/drivers/gm.adoc:480
 #, no-wrap
 msgid "CAN module pins"
-msgstr ""
+msgstr "CAN-Modul-Pins"
 
 #. type: Table
 #: src/drivers/gm.adoc:485
 #, no-wrap
 msgid "Enable sending position references."
-msgstr ""
+msgstr "Aktivieren das Senden von Positionsreferenzen."
 
 #. type: Table
 #: src/drivers/gm.adoc:486
 #, no-wrap
 msgid "Commanded position in position units."
-msgstr ""
+msgstr "Befohlene Position in Positionseinheiten."
 
 #. type: Table
 #: src/drivers/gm.adoc:487
 #, no-wrap
 msgid "Feed back position in position units."
-msgstr ""
+msgstr "Rückmeldung der Position in Positionseinheiten."
 
 #. type: Block title
 #: src/drivers/gm.adoc:491
 #, no-wrap
 msgid "CAN module parameters"
-msgstr ""
+msgstr "CAN-Modul-Parameter"
 
 #. type: Table
 #: src/drivers/gm.adoc:496 src/drivers/gm.adoc:866
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Scale in per length unit."
-msgstr ""
+msgstr "Maßstab pro Längeneinheit."
 
 #. type: Title ==
 #: src/drivers/gm.adoc:498
 #, no-wrap
 msgid "Watchdog timer"
-msgstr ""
+msgstr "Watchdog-Timer"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:501
 msgid "Watchdog timer resets at function:"
-msgstr ""
+msgstr "Watchdog-Timer wird zurückgesetzt bei Funktion:"
 
 #. type: Block title
 #: src/drivers/gm.adoc:508
 #, no-wrap
 msgid "Watchdog pins"
-msgstr ""
+msgstr "Watchdog-Pins"
 
 #. type: Table
 #: src/drivers/gm.adoc:512
 #, no-wrap
 msgid "gm.<nr of card>.watchdog-expired"
-msgstr ""
+msgstr "gm.<Nummer der Karte>.watchdog-expired"
 
 #. type: Table
 #: src/drivers/gm.adoc:513
 #, no-wrap
 msgid "Indicates that watchdog timer is expired."
-msgstr ""
+msgstr "Gibt an, dass der Watchdog-Zeitgeber abgelaufen ist."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:516
 msgid ""
 "Watchdog timer overrun causes the set of power-enable to low in hardware."
 msgstr ""
+"Das Überschreiten des Watchdog-Timers führt dazu, dass das Power-Enable in "
+"der Hardware auf Low gesetzt wird."
 
 #. type: Block title
 #: src/drivers/gm.adoc:519
 #, no-wrap
 msgid "Watchdog parameters"
-msgstr ""
+msgstr "Watchdog-Parameter"
 
 #. type: Table
 #: src/drivers/gm.adoc:523
 #, no-wrap
 msgid "gm.<nr of card>.watchdog-enable"
-msgstr ""
+msgstr "gm.<Nummer der Karte>.watchdog-enable"
 
 #. type: Table
 #: src/drivers/gm.adoc:529
@@ -36124,7 +36139,7 @@ msgstr ""
 #: src/drivers/gm.adoc:529
 #, no-wrap
 msgid "gm.<nr of card>.watchdog-timeout-ns"
-msgstr ""
+msgstr "gm.<Nummer der Karte>.watchdog-timeout-ns"
 
 #. type: Table
 #: src/drivers/gm.adoc:535
@@ -36142,121 +36157,123 @@ msgstr ""
 #: src/drivers/gm.adoc:537
 #, no-wrap
 msgid "End-, homing- and E-stop switches"
-msgstr ""
+msgstr "End-, Referenzpunkt- und Notaus-Schalter"
 
 #. type: Block title
 #: src/drivers/gm.adoc:539
 #, no-wrap
 msgid "Pin numbering of homing & end switch connector(((pin-numbering-endsw)))"
 msgstr ""
+"Pin-Nummerierung des Anschlusses für Referenzfahrt und Endschalter(((pin-"
+"numbering-endsw)))"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/drivers/gm.adoc:540
 #, no-wrap
 msgid "Pin numbering of homing and end switch connector"
-msgstr ""
+msgstr "Pin-Nummerierung des Anschlusses für Referenzfahrt und Endschalter"
 
 #. type: Target for macro image
 #: src/drivers/gm.adoc:540
 #, no-wrap
 msgid "images/GM_ENDSWpinout.png"
-msgstr ""
+msgstr "images/GM_ENDSWpinout.png"
 
 #. type: Block title
 #: src/drivers/gm.adoc:542
 #, no-wrap
 msgid "End- and homing switch connector pinout"
-msgstr ""
+msgstr "Pinbelegung des End- und Referenzschalteranschlusses"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*25*"
-msgstr ""
+msgstr "*25*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*23*"
-msgstr ""
+msgstr "*23*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*21*"
-msgstr ""
+msgstr "*21*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*19*"
-msgstr ""
+msgstr "*19*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*17*"
-msgstr ""
+msgstr "*17*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*15*"
-msgstr ""
+msgstr "*15*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*13*"
-msgstr ""
+msgstr "*13*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*11*"
-msgstr ""
+msgstr "*11*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*9*"
-msgstr ""
+msgstr "*9*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*7*"
-msgstr ""
+msgstr "*7*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*5*"
-msgstr ""
+msgstr "*5*"
 
 #. type: Table
 #: src/drivers/gm.adoc:545
 #, no-wrap
 msgid "*3*"
-msgstr ""
+msgstr "*3*"
 
 #. type: Table
 #: src/drivers/gm.adoc:546
 #, no-wrap
 msgid "*1*"
-msgstr ""
+msgstr "*1*"
 
 #. type: Table
 #: src/drivers/gm.adoc:546
 #, no-wrap
 msgid "1/End-"
-msgstr ""
+msgstr "1/End-"
 
 #. type: Table
 #: src/drivers/gm.adoc:546
 #, no-wrap
 msgid "2/End+"
-msgstr ""
+msgstr "2/End+"
 
 #. type: Table
 #: src/drivers/gm.adoc:546
@@ -36464,267 +36481,271 @@ msgstr ""
 #: src/drivers/gm.adoc:559
 #, no-wrap
 msgid "gm.<nr of card>.joint.<nr of axis>\n"
-msgstr ""
+msgstr "gm.<Nummer der Karte>.joint.<Nummer der Achse>\n"
 
 #. type: delimited block -
 #: src/drivers/gm.adoc:565
 #, no-wrap
 msgid "gm.0.joint.0.home-sw-in\n"
-msgstr ""
+msgstr "gm.0.joint.0.home-sw-in\n"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:568
 msgid "indicates the state of the axis 0 home switch."
-msgstr ""
+msgstr "zeigt den Zustand des Referenzschalters der Achse 0 an."
 
 #. type: Block title
 #: src/drivers/gm.adoc:577
 #, no-wrap
 msgid "End- and homing switch pins"
-msgstr ""
+msgstr "End- und Referenzschalter-Pins"
 
 #. type: Table
 #: src/drivers/gm.adoc:581
 #, no-wrap
 msgid ".home-sw-in"
-msgstr ""
+msgstr ".home-sw-in"
 
 #. type: Table
 #: src/drivers/gm.adoc:582
 #, no-wrap
 msgid "Home switch input"
-msgstr ""
+msgstr "Eingang des Referenzschalters"
 
 #. type: Table
 #: src/drivers/gm.adoc:582
 #, no-wrap
 msgid ".home-sw-in-not"
-msgstr ""
+msgstr ".home-sw-in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:583
 #, no-wrap
 msgid "Negated home switch input"
-msgstr ""
+msgstr "Negierter Referenzschaltereingang"
 
 #. type: Table
 #: src/drivers/gm.adoc:583
 #, no-wrap
 msgid ".neg-lim-sw-in"
-msgstr ""
+msgstr ".neg-lim-sw-in"
 
 #. type: Table
 #: src/drivers/gm.adoc:584
 #, no-wrap
 msgid "Negative limit switch input"
-msgstr ""
+msgstr "Negativer Endschaltereingang"
 
 #. type: Table
 #: src/drivers/gm.adoc:584
 #, no-wrap
 msgid ".neg-lim-sw-in-not"
-msgstr ""
+msgstr ".neg-lim-sw-in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:585
 #, no-wrap
 msgid "Negated negative limit switch input"
-msgstr ""
+msgstr "Negierter negativer Endschaltereingang"
 
 #. type: Table
 #: src/drivers/gm.adoc:585
 #, no-wrap
 msgid ".pos-lim-sw-in"
-msgstr ""
+msgstr ".pos-lim-sw-in"
 
 #. type: Table
 #: src/drivers/gm.adoc:586
 #, no-wrap
 msgid "Positive limit switch input"
-msgstr ""
+msgstr "Positiver Endschaltereingang"
 
 #. type: Table
 #: src/drivers/gm.adoc:586
 #, no-wrap
 msgid ".pos-lim-sw-in-not"
-msgstr ""
+msgstr ".pos-lim-sw-in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:587
 #, no-wrap
 msgid "Negated positive limit switch input"
-msgstr ""
+msgstr "Negierter positiver Endschaltereingang"
 
 #. type: Block title
 #: src/drivers/gm.adoc:591
 #, no-wrap
 msgid "E-stop switch parameters"
-msgstr ""
+msgstr "Parameter des Notaus-Schalters"
 
 #. type: Table
 #: src/drivers/gm.adoc:595
 #, no-wrap
 msgid "gm.0.estop.0.in"
-msgstr ""
+msgstr "gm.0.estop.0.in"
 
 #. type: Table
 #: src/drivers/gm.adoc:596
 #, no-wrap
 msgid "Estop 0 input"
-msgstr ""
+msgstr "Notaus0 Eingang"
 
 #. type: Table
 #: src/drivers/gm.adoc:596
 #, no-wrap
 msgid "gm.0.estop.0.in-not"
-msgstr ""
+msgstr "gm.0.estop.0.in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:597
 #, no-wrap
 msgid "Negated Estop 0 input"
-msgstr ""
+msgstr "Negierter Notaus 0-Eingang"
 
 #. type: Table
 #: src/drivers/gm.adoc:597
 #, no-wrap
 msgid "gm.0.estop.1.in"
-msgstr ""
+msgstr "gm.0.estop.1.in"
 
 #. type: Table
 #: src/drivers/gm.adoc:598
 #, no-wrap
 msgid "Estop 1 input"
-msgstr ""
+msgstr "Notaus 1 Eingang"
 
 #. type: Table
 #: src/drivers/gm.adoc:598
 #, no-wrap
 msgid "gm.0.estop.1.in-not"
-msgstr ""
+msgstr "gm.0.estop.1.in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:599
 #, no-wrap
 msgid "Negated Estop 1 input"
-msgstr ""
+msgstr "Negierter Notaus 1-Eingang"
 
 #. type: Title ==
 #: src/drivers/gm.adoc:601
 #, no-wrap
 msgid "Status LEDs"
-msgstr ""
+msgstr "Status-LEDs"
 
 #. type: Title ===
 #: src/drivers/gm.adoc:603
 #, no-wrap
 msgid "CAN"
-msgstr ""
+msgstr "CAN"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:606 src/drivers/gm.adoc:614
 msgid "Color: Orange"
-msgstr ""
+msgstr "Farbe: Orange"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:608
 msgid "Blink, during data communication."
-msgstr ""
+msgstr "Blinken während der Datenkommunikation."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:609
 msgid "On, when any of the buffers are full - communication error."
-msgstr ""
+msgstr "Ein, wenn einer der Puffer voll ist - Kommunikationsfehler."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:610
 msgid "Off, when no data communication."
-msgstr ""
+msgstr "Aus, wenn keine Datenkommunikation stattfindet."
 
 #. type: Table
 #: src/drivers/gm.adoc:611 src/plasma/qtplasmac.adoc:923
 #, no-wrap
 msgid "RS485"
-msgstr ""
+msgstr "RS485"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:616
 msgid "Blink, during initialization of modules on the bus"
-msgstr ""
+msgstr "Blinken während der Initialisierung von Modulen auf dem Bus"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:617
 msgid "On, when the data communication is up between all initialized modules."
 msgstr ""
+"Ein, wenn die Datenkommunikation zwischen allen initialisierten Modulen "
+"hergestellt ist."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:618
 msgid ""
 "Off, when any of the initialized modules dropped off because of an error."
 msgstr ""
+"Aus, wenn eines der initialisierten Module aufgrund eines Fehlers "
+"ausgefallen ist."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:622
 msgid "Color: White"
-msgstr ""
+msgstr "Farbe: Weiß"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:624
 msgid "Blink, when LinuxCNC is running."
-msgstr ""
+msgstr "Blinken, wenn LinuxCNC läuft."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:625 src/drivers/gm.adoc:632
 msgid "Otherwise off."
-msgstr ""
+msgstr "Sonst aus."
 
 #. type: Title ===
 #: src/drivers/gm.adoc:626
 #, no-wrap
 msgid "Boot"
-msgstr ""
+msgstr "Booten"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:629
 msgid "Color: Green"
-msgstr ""
+msgstr "Farbe: Grün"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:631
 msgid "On, when system booted successfully."
-msgstr ""
+msgstr "Ein, wenn das System erfolgreich gebootet wurde."
 
 #. type: Title ===
 #: src/drivers/gm.adoc:633
 #, no-wrap
 msgid "Error"
-msgstr ""
+msgstr "Fehler"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:636
 msgid "Color: Red"
-msgstr ""
+msgstr "Farbe: Rot"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:638
 msgid "Off, when there is no fault in the system."
-msgstr ""
+msgstr "Aus, wenn keine Störung im System vorliegt."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:639
 msgid "Blink, when PCI communication error."
-msgstr ""
+msgstr "Blinkt, wenn ein PCI-Kommunikationsfehler vorliegt."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:640
 msgid "On, when watchdog timer overflowed."
-msgstr ""
+msgstr "Ein, wenn der Watchdog-Timer übergelaufen ist."
 
 #. type: Title ==
 #: src/drivers/gm.adoc:641
 #, no-wrap
 msgid "RS485 I/O expander modules"
-msgstr ""
+msgstr "RS485 E/A-Erweiterungsmodule"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:645
@@ -36732,11 +36753,13 @@ msgid ""
 "These modules were developed for expanding the I/O and function capability "
 "along an RS485 line of the GM6-PCI motion control card."
 msgstr ""
+"Diese Module wurden für die Erweiterung der E/A- und Funktionsfähigkeit "
+"entlang einer RS485-Linie der GM6-PCI Motion Control Karte entwickelt."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:647
 msgid "Available module types:"
-msgstr ""
+msgstr "Verfügbare Modultypen:"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:650
@@ -36744,6 +36767,8 @@ msgid ""
 "8-channel relay output module - gives eight NO-NC relay output on a three "
 "pole terminal connector for each channel."
 msgstr ""
+"8-Kanal-Relaisausgangsmodul - bietet acht NO-NC-Relaisausgänge an einem "
+"dreipoligen Klemmenanschluss für jeden Kanal."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:652
@@ -36751,6 +36776,8 @@ msgid ""
 "8-channel digital input module - gives eight optical isolated digital input "
 "pins."
 msgstr ""
+"8-Kanal-Digitaleingangsmodul - bietet acht optisch isolierte digitale "
+"Eingangsstifte."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:655
@@ -36759,12 +36786,15 @@ msgid ""
 "converter outputs and eight analogue-to-digital inputs.  This module is also "
 "optically isolated from the GM6-PCI card."
 msgstr ""
+"8-Kanal-ADC- und 4-Kanal-DAC-Modul - bietet vier Digital-Analog-Wandler-"
+"Ausgänge und acht Analog-Digital-Eingänge.  Auch dieses Modul ist von der GM6"
+"-PCI-Karte optisch isoliert."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:657
 #, no-wrap
 msgid "*Automatic node recognizing:*\n"
-msgstr ""
+msgstr "*Automatische Knotenerkennung:*\n"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:661
@@ -36773,12 +36803,15 @@ msgid ""
 "automatically.  During starting LinuxCNC, the driver export pins and "
 "parameters of all available modules automatically."
 msgstr ""
+"Jeder an den Bus angeschlossene Knoten wurde von der GM6-PCI-Karte "
+"automatisch erkannt.  Beim Start von LinuxCNC exportiert der Treiber "
+"automatisch Pins und Parameter aller verfügbaren Module."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:663
 #, no-wrap
 msgid "*Fault handling:*\n"
-msgstr ""
+msgstr "*Fehlerbehandlung:*\n"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:668
@@ -43568,16 +43601,20 @@ msgid ""
 "address and board model, it installs 8 axes by default along with a standard "
 "I/O setup: Port A & B configured as Input, Port C & D configured as Output."
 msgstr ""
+"Dieses Beispiel installiert den Treiber und versucht, die Kartenadresse und "
+"das Kartenmodell automatisch zu erkennen. Es installiert standardmäßig 8 "
+"Achsen zusammen mit einer Standard-E/A-Einstellung: Port A und B sind als "
+"Eingang, Port C und D als Ausgang konfiguriert."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:77
 msgid "'stg.<channel>.counts' - (s32) Tracks the counted encoder ticks."
-msgstr ""
+msgstr "'stg.<channel>.counts' - (s32) Folgt den gezählten Encoder-Ticks."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:78
 msgid "'stg.<channel>.position' - (float) Outputs a converted position."
-msgstr ""
+msgstr "'stg.<channel>.position' - (float) Gibt eine konvertierte Position aus."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:80
@@ -43585,6 +43622,8 @@ msgid ""
 "'stg.<channel>.dac-value' - (float) Drives the voltage for the corresponding "
 "DAC."
 msgstr ""
+"'stg.<channel>.dac-value' - (float) Steuert die Spannung für den "
+"entsprechenden DAC."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:82
@@ -43592,22 +43631,26 @@ msgid ""
 "'stg.<channel>.adc-value' - (float) Tracks the measured voltage from the "
 "corresponding ADC."
 msgstr ""
+"'stg.<channel>.adc-value' - (float) Folgt die gemessene Spannung vom "
+"entsprechenden ADC."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:83
 msgid "'stg.in-<pinnum>' - (bit) Tracks a physical input pin."
-msgstr ""
+msgstr "'stg.in-<pinnum>' - (bit) Folgt einen physischen Eingangspin."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:85
 msgid ""
 "'stg.in-<pinnum>-not' - (bit) Tracks a physical input pin, but inverted."
 msgstr ""
+"'stg.in-<pinnum>-not' - (bit) Folgt einem physischen Eingangspin, aber "
+"invertiert."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:86
 msgid "'stg.out-<pinnum>' - (bit) Drives a physical output pin"
-msgstr ""
+msgstr "'stg.out-<pinnum>' - (Bit) Treibt einen physischen Ausgangspin an"
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:91
@@ -43617,6 +43660,10 @@ msgid ""
 "in-15) and 16 output pins (out-00 .. out-15), and they correspond to PORTs "
 "ABCD (in-00 is PORTA.0, out-15 is PORTD.7)."
 msgstr ""
+"Für jeden Pin ist <Kanal> die Achsennummer und <Pinnum> die logische Pin-"
+"Nummer des STG, wenn \"IIOO\" definiert ist. Es gibt 16 Eingangs-Pins (in-00 "
+".. in-15) und 16 Ausgangs-Pins (out-00 .. out-15), und sie entsprechen den "
+"PORTs ABCD (in-00 ist PORTA.0, out-15 ist PORTD.7)."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:96
@@ -43626,6 +43673,11 @@ msgid ""
 "FALSE if the physical pin is high. By connecting a signal to one or the "
 "other, the user can determine the state of the input."
 msgstr ""
+"Der in-<pinnum>-HAL-Pin ist TRUE, wenn der physikalische Pin high ist, und "
+"FALSE, wenn der physikalische Pin low ist. Der in-<pinnum>-not HAL-Pin ist "
+"invertiert - er ist FALSE, wenn der physikalische Pin high ist. Durch "
+"Anschließen eines Signals an den einen oder anderen Pin kann der Benutzer "
+"den Zustand des Eingangs bestimmen."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:101
@@ -43633,6 +43685,8 @@ msgid ""
 "'stg.<channel>.position-scale' - (float) The number of counts / user unit "
 "(to convert from counts to units)."
 msgstr ""
+"'stg.<channel>.position-scale' - (float) Die Anzahl der Zählungen / "
+"Benutzereinheiten (zur Umrechnung von Zählungen in Einheiten)."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:103
@@ -43640,12 +43694,16 @@ msgid ""
 "'stg.<channel>.dac-offset' - (float) Sets the offset for the corresponding "
 "DAC."
 msgstr ""
+"'stg.<channel>.dac-offset' - (float) Legt den Offset für den entsprechenden "
+"DAC fest."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:105
 msgid ""
 "'stg.<channel>.dac-gain' - (float) Sets the gain of the corresponding DAC."
 msgstr ""
+"'stg.<channel>.dac-gain' - (float) Legt die Verstärkung des entsprechenden "
+"DAC fest."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:107
@@ -43653,42 +43711,53 @@ msgid ""
 "'stg.<channel>.adc-offset' - (float) Sets the offset of the corresponding "
 "ADC."
 msgstr ""
+"'stg.<channel>.adc-offset' - (float) Legt den Offset des entsprechenden ADC "
+"fest."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:109
 msgid ""
 "'stg.<channel>.adc-gain' - (float) Sets the gain of the corresponding ADC."
 msgstr ""
+"'stg.<channel>.adc-gain' - (float) Legt die Verstärkung des entsprechenden "
+"ADC fest."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:110
 msgid "'stg.out-<pinnum>-invert' - (bit) Inverts an output pin."
-msgstr ""
+msgstr "'stg.out-<pinnum>-invert' - (bit) Invertiert einen Ausgangspin."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:116
+#, fuzzy
 msgid ""
 "The -invert parameter determines whether an output pin is active high or "
 "active low. If -invert is FALSE, setting the HAL out- pin TRUE drives the "
 "physical pin high, and FALSE drives it low. If -invert is TRUE, then setting "
 "the HAL out- pin TRUE will drive the physical pin low."
 msgstr ""
+"Der Parameter '-invert' bestimmt, ob ein Ausgangspin aktiv high oder aktiv "
+"low ist. Wenn '-invert' FALSE ist, wird der physikalische Pin durch das "
+"Setzen des HAL '-out'-Pins auf TRUE aktiviert und durch FALSE deaktiviert. "
+"Wenn '-invert' TRUE ist, wird der physikalische Pin durch das Setzen des HAL "
+"'-out'-Pins TRUE auf low gesetzt."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:121
 msgid ""
 "'stg.capture-position' - Reads the encoder counters from the axis <channel>."
 msgstr ""
+"'stg.capture-position' - Liest die Encoder-Zähler von der Achse <channel>."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:122
 msgid "'stg.write-dacs' - Writes the voltages to the DACs."
-msgstr ""
+msgstr "'stg.write-dacs' - Schreibt die Spannungen in die DACs."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:123
 msgid "'stg.read-adcs' - Reads the voltages from the ADCs."
-msgstr ""
+msgstr "'stg.read-adcs' - Liest die Spannungen von den ADCs."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:125
@@ -43696,6 +43765,8 @@ msgid ""
 "'stg.di-read' - Reads physical in- pins of all ports and updates all HAL in-"
 "<pinnum> and in-<pinnum>-not pins."
 msgstr ""
+"'stg.di-read' - Liest physische In-Pins aller Ports und aktualisiert alle "
+"HAL In-<pinnum> und In- nicht <pinnum>Pins."
 
 #. type: Plain text
 #: src/drivers/servo-to-go.adoc:127
@@ -43703,12 +43774,14 @@ msgid ""
 "'stg.do-write' - Reads all HAL out-<pinnum> pins and updates all physical "
 "output pins."
 msgstr ""
+"'stg.do-write' - Liest alle HAL out-<pinnum> Pins und aktualisiert alle "
+"physischen Ausgangspins."
 
 #. type: Title =
 #: src/drivers/shuttle.adoc:5
 #, no-wrap
 msgid "Shuttle"
-msgstr ""
+msgstr "Shuttle"
 
 #. type: Plain text
 #: src/drivers/shuttle.adoc:11
@@ -43716,6 +43789,9 @@ msgid ""
 "Shuttle is a non-realtime HAL component that interfaces Contour Design's "
 "ShuttleXpress, ShuttlePRO, and ShuttlePRO2 devices with LinuxCNC's HAL."
 msgstr ""
+"Shuttle ist eine Nicht-Echtzeit-HAL-Komponente, die Schnittstellen Contour "
+"Design's ShuttleXpress, ShuttlePRO, und ShuttlePRO2 Geräte mit LinuxCNC's "
+"HAL."
 
 #. type: Plain text
 #: src/drivers/shuttle.adoc:16
@@ -43725,6 +43801,10 @@ msgid ""
 "it is started with command-line arguments, it will only probe the devices "
 "specified."
 msgstr ""
+"Wenn der Treiber ohne Befehlszeilenargumente gestartet wird, sucht er in "
+"allen /dev/hidraw*-Gerätedateien nach Shuttle-Geräten und verwendet alle "
+"gefundenen Geräte. Wenn er mit Befehlszeilenargumenten gestartet wird, prüft "
+"er nur die angegebenen Geräte."
 
 #. type: Plain text
 #: src/drivers/shuttle.adoc:20 man/man1/shuttle.1:20
@@ -43733,6 +43813,9 @@ msgid ""
 "wheel with detents, and a 15-position spring-loaded outer wheel that returns "
 "to center when released."
 msgstr ""
+"Das ShuttleXpress verfügt über fünf Taster, ein Jogwheel mit 10 Zählern/"
+"Umdrehung und ein federbelastetes Außenrad mit 15 Positionen, das beim "
+"Loslassen in die Mitte zurückkehrt."
 
 #. type: Plain text
 #: src/drivers/shuttle.adoc:24 man/man1/shuttle.1:25
@@ -43741,6 +43824,9 @@ msgid ""
 "with detents, and a 15-position spring-loaded outer wheel that returns to "
 "center when released."
 msgstr ""
+"Das ShuttlePRO verfügt über 13 Tasten, ein Jogwheel mit 10 Zählern/Umdrehung "
+"und ein federbelastetes Außenrad mit 15 Positionen, das beim Loslassen in "
+"die Mitte zurückkehrt."
 
 #. type: Plain text
 #: src/drivers/shuttle.adoc:28 man/man1/shuttle.1:30
@@ -45404,6 +45490,8 @@ msgid ""
 "See the <<sub:ini:sec:hal,HAL Ini Section>> of the manual for more "
 "information on adding a hal file."
 msgstr ""
+"Weitere Informationen zum Hinzufügen einer HAL-Datei finden Sie im Abschnitt "
+"<sub:ini:sec:hal,HAL INI>> des Handbuchs."
 
 #. type: Plain text
 #: src/examples/mpg.adoc:25
@@ -45413,12 +45501,17 @@ msgid ""
 "with non-identity kinematics may need use additional connections for jogging "
 "in joint mode."
 msgstr ""
+"Für jedes Gelenk und alle Koordinatenbuchstaben gibt es Jog-Management-"
+"Stifte.  In diesem Beispiel werden die Achsen-Jogging-Stifte für das Jogging "
+"im Weltmodus verwendet.  Bei Maschinen mit nicht-identischen Kinematiken "
+"müssen möglicherweise zusätzliche Verbindungen für den Tippbetrieb im "
+"Gelenkmodus verwendet werden."
 
 #. type: Block title
 #: src/examples/mpg.adoc:26
 #, no-wrap
 msgid "jog.hal"
-msgstr ""
+msgstr "jog.hal"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:34
@@ -45431,6 +45524,12 @@ msgid ""
 "addf encoder.update-counters base-thread\n"
 "addf mux4.0 servo-thread\n"
 msgstr ""
+"# Jog Pendant\n"
+"loadrt encoder num_chan=1\n"
+"loadrt mux4 count=1\n"
+"addf encoder.capture-position servo-thread\n"
+"addf encoder.update-counters base-thread\n"
+"addf mux4.0 servo-thread\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:38 src/examples/mpg.adoc:101
@@ -45440,6 +45539,9 @@ msgid ""
 "# If your MPG puts out 1 pulse per click set x4 to 0\n"
 "setp encoder.0.x4-mode 0\n"
 msgstr ""
+"# Wenn Ihr MPG ein Quadratursignal pro Klick ausgibt, setzen Sie x4 auf 1.\n"
+"# Wenn Ihr MPG 1 Impuls pro Klick ausgibt, setzen Sie x4 auf 0\n"
+"setp encoder.0.x4-mode 0\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:48 src/examples/mpg.adoc:111
@@ -45455,6 +45557,19 @@ msgid ""
 "setp axis.y.jog-vel-mode 0\n"
 "setp axis.z.jog-vel-mode 0\n"
 msgstr ""
+"# Für den Geschwindigkeitsmodus, auf 1 setzen.\n"
+"# Im Geschwindigkeitsmodus hält die Achse an, wenn der Drehknopf gestoppt "
+"wird.\n"
+"# auch wenn das bedeutet, dass die befohlene Bewegung nicht abgeschlossen "
+"ist,\n"
+"# Für den Positionsmodus (die Voreinstellung), setzen Sie auf 0.\n"
+"# Im Positionsmodus bewegt sich die Achse bei jeder Zählung genau jog-scale "
+"viele\n"
+"# Einheiten für jede Zählung, unabhängig davon, wie lange das dauern könnte,"
+"\n"
+"setp axis.x.jog-vel-mode 0\n"
+"setp axis.y.jog-vel-mode 0\n"
+"setp axis.z.jog-vel-mode 0\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:53
@@ -45465,6 +45580,11 @@ msgid ""
 "setp mux4.0.in1 0.01\n"
 "setp mux4.0.in2 0.001\n"
 msgstr ""
+"# Hier wird die Skala festgelegt, die auf der Grundlage des Eingangs am mux4 "
+"verwendet wird.\n"
+"setp mux4.0.in0 0.1\n"
+"setp mux4.0.in1 0.01\n"
+"setp mux4.0.in2 0.001\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:57 src/examples/mpg.adoc:121
@@ -45474,6 +45594,9 @@ msgid ""
 "net scale1 mux4.0.sel0 <= parport.1.pin-09-in\n"
 "net scale2 mux4.0.sel1 <= parport.1.pin-10-in\n"
 msgstr ""
+"# Die Eingänge der Komponente mux4\n"
+"net scale1 mux4.0.sel0 <= parport.1.pin-09-in\n"
+"net scale2 mux4.0.sel1 <= parport.1.pin-10-in\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:63 src/examples/mpg.adoc:130
@@ -45485,6 +45608,11 @@ msgid ""
 "net mpg-scale => axis.y.jog-scale\n"
 "net mpg-scale => axis.z.jog-scale\n"
 msgstr ""
+"# Die Ausgabe des mux4 wird an jede Achsen-Jog-Skala gesendet\n"
+"net mpg-scale <= mux4.0.out\n"
+"net mpg-scale => axis.x.jog-scale\n"
+"net mpg-scale => axis.y.jog-scale\n"
+"net mpg-scale => axis.z.jog-scale\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:67 src/examples/mpg.adoc:134
@@ -45494,6 +45622,9 @@ msgid ""
 "net mpg-a encoder.0.phase-A <= parport.1.pin-02-in\n"
 "net mpg-b encoder.0.phase-B <= parport.1.pin-03-in\n"
 msgstr ""
+"# Die MPG Eingänge\n"
+"net mpg-a encoder.0.phase-A <= parport.1.pin-02-in\n"
+"net mpg-b encoder.0.phase-B <= parport.1.pin-03-in\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:72 src/examples/mpg.adoc:139
@@ -45504,6 +45635,10 @@ msgid ""
 "net mpg-y axis.y.jog-enable <= parport.1.pin-05-in\n"
 "net mpg-z axis.z.jog-enable <= parport.1.pin-06-in\n"
 msgstr ""
+"# The Achsen-Auswahl Eingänge\n"
+"net mpg-x axis.x.jog-enable <= parport.1.pin-04-in\n"
+"net mpg-y axis.y.jog-enable <= parport.1.pin-05-in\n"
+"net mpg-z axis.z.jog-enable <= parport.1.pin-06-in\n"
 
 #. type: delimited block -
 #: src/examples/mpg.adoc:78
@@ -45515,6 +45650,12 @@ msgid ""
 "net encoder-counts => axis.y.jog-counts\n"
 "net encoder-counts => axis.z.jog-counts\n"
 msgstr ""
+"# Der Encoder-Ausgang zählt für die Achse. Nur die ausgewählte Achse wird "
+"sich bewegen.\n"
+"net encoder-counts  <= encoder.0.counts\n"
+"net encoder-counts => axis.x.jog-counts\n"
+"net encoder-counts => axis.y.jog-counts\n"
+"net encoder-counts => axis.z.jog-counts\n"
 
 #. type: Plain text
 #: src/examples/mpg.adoc:83
@@ -94263,12 +94404,16 @@ msgid ""
 "MAX_LINEAR_VELOCITY     = 60.00\n"
 "DEFAULT_LINEAR_VELOCITY = 50.0\n"
 msgstr ""
+"[DISPLAY]\n"
+"MIN_LINEAR_VELOCITY     = 0\n"
+"MAX_LINEAR_VELOCITY     = 60.00\n"
+"DEFAULT_LINEAR_VELOCITY = 50.0\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:148
 #, no-wrap
 msgid "User message dialog system"
-msgstr ""
+msgstr "Dialogsystem für Benutzermeldungen"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:152
@@ -94276,6 +94421,8 @@ msgid ""
 "Popup Message dialogs, controlled by HAL pins.  MESSAGE_TYPE can be "
 "'okdialog' or 'yesnodialog'."
 msgstr ""
+"Popup-Meldungsdialoge, gesteuert durch HAL-Pins.  MESSAGE_TYPE kann "
+"'okdialog' oder 'yesnodialog' sein."
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:161
@@ -94288,12 +94435,19 @@ msgid ""
 "MESSAGE_TYPE = okdialog\n"
 "MESSAGE_PINNAME = oktest\n"
 msgstr ""
+"[DISPLAY]\n"
+"MESSAGE_BOLDTEXT = This is the short text\n"
+"MESSAGE_TEXT = This is the longer text of the both type test. It can be "
+"longerthen the status bar text\n"
+"MESSAGE_DETAILS = BOTH DETAILS\n"
+"MESSAGE_TYPE = okdialog\n"
+"MESSAGE_PINNAME = oktest\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:163
 #, no-wrap
 msgid "Embed Custom VCP Panels"
-msgstr ""
+msgstr "Benutzerdefinierte VCP-Panels einbetten"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:169
@@ -94304,6 +94458,13 @@ msgid ""
 "new tab. + Tab TAB_LOCATION options include: 'tabWidget_utilities' and "
 "'tabWidget_setup' +"
 msgstr ""
+"Sie können QtVCP Virtual Control Panels in den QtDragon oder QtDragon_hd "
+"Bildschirm einbetten. +\n"
+"Diese Panels können entweder vom Benutzer erstellt oder eingebaut werden "
+"<<cha:qtvcp-vcp-panels,QtVCP Panels>>. +\n"
+"Der Eintrag TAB_NAME wird als Titel für den neuen Tab verwendet. +\n"
+"Die TAB_LOCATION Optionen beinhalten: 'tabWidget_utilities' und "
+"'tabWidget_setup' +"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:171
@@ -94311,6 +94472,8 @@ msgid ""
 "This sample adds a builtin panel; a graphical animated machine using the "
 "vismach library."
 msgstr ""
+"Dieses Beispiel fügt ein eingebautes Panel hinzu; eine grafisch animierte "
+"Maschine, die Vismach-Bibliothek nutzend."
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:177
@@ -94321,12 +94484,16 @@ msgid ""
 "EMBED_TAB_COMMAND = qtvcp vismach_mill_xyz\n"
 "EMBED_TAB_LOCATION = tabWidget_utilities\n"
 msgstr ""
+"[DISPLAY]\n"
+"EMBED_TAB_NAME = Vismach demo\n"
+"EMBED_TAB_COMMAND = qtvcp vismach_mill_xyz\n"
+"EMBED_TAB_LOCATION = tabWidget_utilities\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:179
 #, no-wrap
 msgid "Program Extensions/Filters"
-msgstr ""
+msgstr "Programmerweiterungen/Filter"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:186
@@ -94344,6 +94511,8 @@ msgid ""
 "[FILTER]\n"
 "PROGRAM_EXTENSION = .ngc,.nc,.tap G-Code File (*.ngc,*.nc,*.tap)\n"
 msgstr ""
+"[FILTER]\n"
+"PROGRAM_EXTENSION = .ngc,.nc,.tap G-Code File (*.ngc,*.nc,*.tap)\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:197
@@ -94353,6 +94522,10 @@ msgid ""
 "file ends with 'M2', or something as complicated as generating G-Code from "
 "an image."
 msgstr ""
+"QtDragon hat die Möglichkeit, geladene Dateien durch ein \"Filterprogramm\" "
+"zu schicken.  Dieser Filter kann jede gewünschte Aufgabe erfüllen: Etwas so "
+"Einfaches wie sicherzustellen, dass die Datei mit \"M2\" endet, oder etwas "
+"so Kompliziertes wie die Erzeugung von G-Code aus einem Bild."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:207
@@ -102188,6 +102361,8 @@ msgid ""
 "specify the width in X and Y, and the height in Z the box is centered on the "
 "origin"
 msgstr ""
+"Geben Sie die Länge und Breite für X und Y an und die Höhe bei Z. Der Rahmen "
+"wird auf den Ursprung zentriert."
 
 #. type: Title ====
 #: src/gui/qtvcp-libraries.adoc:999
@@ -102209,7 +102384,7 @@ msgstr ""
 #: src/gui/qtvcp-libraries.adoc:1005
 #, no-wrap
 msgid "Capture"
-msgstr ""
+msgstr "Einfassung (engl. capture)"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1009
@@ -102235,6 +102410,11 @@ msgid ""
 "things that must be updated constantly, + and HUD.show(\"stuff\") for one-"
 "shot things like error messages"
 msgstr ""
+"heads up display +\n"
+"zeichnet ein halbtransparentes Textfeld. +\n"
+"Nutzen Sie HUD.strs für Dinge verwenden, die ständig aktualisiert werden "
+"müssen, +\n"
+"und HUD.show(\"krims\") für einmalige Dinge wie Fehlermeldungen."
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1020
@@ -109028,6 +109208,18 @@ msgid ""
 "joy_b_pressed = QtCore.pyqtSignal(bool)\n"
 "joy_b_released = QtCore.pyqtSignal(bool)\n"
 msgstr ""
+"joy_btn_pressed = QtCore.pyqtSignal(str)\n"
+"joy_btn_released = QtCore.pyqtSignal(str)\n"
+"joy_l_pressed = QtCore.pyqtSignal(bool)\n"
+"joy_l_released = QtCore.pyqtSignal(bool)\n"
+"joy_r_pressed = QtCore.pyqtSignal(bool)\n"
+"joy_r_released = QtCore.pyqtSignal(bool)\n"
+"joy_c_pressed = QtCore.pyqtSignal(bool)\n"
+"joy_c_released = QtCore.pyqtSignal(bool)\n"
+"joy_t_pressed = QtCore.pyqtSignal(bool)\n"
+"joy_t_released = QtCore.pyqtSignal(bool)\n"
+"joy_b_pressed = QtCore.pyqtSignal(bool)\n"
+"joy_b_released = QtCore.pyqtSignal(bool)\n"
 
 #. type: Title ====
 #: src/gui/qtvcp-widgets.adoc:2551
@@ -109217,6 +109409,9 @@ msgid ""
 "tklinuxcnc/tklinuxcnc.ini' is already configured to use TkLinuxCNC as its "
 "front-end."
 msgstr ""
+"Dann starten Sie LinuxCNC und wählen Sie diese ini-Datei. Die "
+"Beispielkonfiguration 'sim/tklinuxcnc/tklinuxcnc.ini' ist bereits "
+"konfiguriert, um TkLinuxCNC als Front-End zu verwenden."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:42
@@ -109224,17 +109419,19 @@ msgid ""
 "When LinuxCNC is launched the <<cap:tklinuxcnc-display,TKLinuxCNC window>> "
 "is opened."
 msgstr ""
+"Nach dem Start von LinuxCNC wird das Fenster <<cap:tklinuxcnc-"
+"display,TKLinuxCNC>> geöffnet."
 
 #. type: Title ===
 #: src/gui/tklinuxcnc.adoc:43
 #, no-wrap
 msgid "A typical session with TkLinuxCNC"
-msgstr ""
+msgstr "Eine typische Sitzung mit TkLinuxCNC"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:46
 msgid "Start LinuxCNC and select a configuration file."
-msgstr ""
+msgstr "Starten Sie LinuxCNC und wählen Sie eine Konfigurationsdatei."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:48
@@ -109242,21 +109439,23 @@ msgid ""
 "Clear the 'E-STOP' condition and turn the machine on (by pressing F1 then "
 "F2)."
 msgstr ""
+"Beheben Sie den Notaus (engl. 'E-STOP')-Zustand und schalten Sie die "
+"Maschine ein (indem Sie F1 und dann F2 drücken)."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:49
 msgid "'Home' each axis."
-msgstr ""
+msgstr "'Referenzfahrt' jeder Achse."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:50
 msgid "Load the file to be milled."
-msgstr ""
+msgstr "Laden Sie die zu fräsende Datei."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:51
 msgid "Put the stock to be milled on the table."
-msgstr ""
+msgstr "Legen Sie das zu fräsende Material auf den Tisch."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:55
@@ -109266,6 +109465,11 @@ msgid ""
 "some of these actions it might be necessary to change the mode LinuxCNC is "
 "currently running in.]"
 msgstr ""
+"Stellen Sie die richtigen Versätze für jede Achse ein, indem Sie joggen und "
+"entweder erneut referenzieren oder mit der rechten Maustaste auf einen "
+"Achsennamen klicken und einen Versatzwert eingeben. Fußnote:[Für einige "
+"dieser Aktionen kann es notwendig sein, den Modus zu ändern, in dem LinuxCNC "
+"gerade läuft.]"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:58
@@ -109273,22 +109477,25 @@ msgid ""
 "To mill the same file again, return to step 6. To mill a different file, "
 "return to step 4. When you're done, exit LinuxCNC."
 msgstr ""
+"Um dieselbe Feile erneut zu fräsen, kehren Sie zu Schritt 6 zurück. Um eine "
+"andere Datei zu fräsen, kehren Sie zu Schritt 4 zurück. Wenn Sie fertig "
+"sind, beenden Sie LinuxCNC."
 
 #. type: Title ==
 #: src/gui/tklinuxcnc.adoc:59
 #, no-wrap
 msgid "Elements of the TkLinuxCNC window"
-msgstr ""
+msgstr "Elemente des TkLinuxCNC-Fensters"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:62
 msgid "The TkLinuxCNC window contains the following elements:"
-msgstr ""
+msgstr "Das TkLinuxCNC-Fenster enthält die folgenden Elemente:"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:64
 msgid "A menubar that allows you to perform various actions"
-msgstr ""
+msgstr "Eine Menüleiste, über die Sie verschiedene Aktionen ausführen können."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:66
@@ -109296,11 +109503,13 @@ msgid ""
 "A set of buttons that allow you to change the current working mode, start/"
 "stop spindle and other relevant I/O"
 msgstr ""
+"Eine Reihe von Tasten, mit denen Sie den aktuellen Arbeitsmodus, die Start-/"
+"Stoppspindel und andere relevante E / A ändern können"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:67
 msgid "Status bar for various offset related displays"
-msgstr ""
+msgstr "Statusleiste für verschiedene Offset-bezogene Anzeigen"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:68
@@ -109430,6 +109639,13 @@ msgid ""
 "TkLinuxCNC will use red letter to show that. (for example if an hardware "
 "limit switch is tripped)."
 msgstr ""
+"Der Hauptteil der Anzeige zeigt die aktuelle Position des Werkzeugs an.  Die "
+"Farbe der Positionsanzeige hängt vom Zustand der Achse ab. Wenn die Achse "
+"nicht referenziert ist, wird die Achse in gelber Schrift angezeigt. Sobald "
+"sie referenziert ist, wird sie in grüner Schrift angezeigt. Wenn es einen "
+"Fehler mit der aktuellen Achse TkLinuxCNC werden rote Buchstaben verwendet, "
+"um anzuzeigen, dass. (zum Beispiel, wenn eine Hardware-Endschalter ausgelöst "
+"wird)."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:120
@@ -109446,6 +109662,19 @@ msgid ""
 "motor is 0.00125, then the 'Commanded' position will be 0.0033 but the "
 "'Actual' position will be 0.0025 (2 steps) or 0.00375 (3 steps)."
 msgstr ""
+"Um diese Zahlen richtig zu interpretieren, beachten Sie die Optionsfelder "
+"auf der rechten Seite. Ist die Position \"Maschine\", dann ist die "
+"angezeigte Zahl im Maschinenkoordinatensystem. Bei der Option \"Relativ\" "
+"wird die Zahl im Offset-Koordinatensystem angezeigt. Weiter unten können Sie "
+"zwischen \"actual\" und \"commanded\" wählen. Ist\" bezieht sich auf die "
+"Rückmeldung von den Messgeräten (wenn Sie eine Servomaschine haben), und "
+"\"Soll\" bezieht sich auf den Positionsbefehl, der an die Motoren gesendet "
+"wird. Diese Werte können sich aus verschiedenen Gründen unterscheiden: "
+"Schleppfehler, Totzone, Encoderauflösung oder Schrittweite. Wenn Sie "
+"beispielsweise eine Bewegung mit X 0,0033 auf Ihrer Fräsmaschine befehlen, "
+"aber ein Schritt Ihres Schrittmotors 0,00125 beträgt, dann ist die "
+"'befohlene' Position 0,0033, aber die 'tatsächliche' Position ist 0,0025 (2 "
+"Schritte) oder 0,00375 (3 Schritte)."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:126
@@ -109463,30 +109692,35 @@ msgid ""
 "When the machine moves, it leaves a trail called the backplot. You can start "
 "the backplot window by selecting View→Backplot."
 msgstr ""
+"Wenn sich die Maschine bewegt, hinterlässt sie eine Spur, den so genannten "
+"Backplot. Sie können das Backplot-Fenster starten, indem Sie Ansicht→"
+"Backplot wählen."
 
 #. type: Title ===
 #: src/gui/tklinuxcnc.adoc:132
 #, no-wrap
 msgid "TkLinuxCNC Interpreter / Automatic Program Control(((TkLinuxCNC Interpreter)))"
 msgstr ""
+"TkLinuxCNC Interpreter / Automatische Programmsteuerung (((TkLinuxCNC "
+"Interpreter)))"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/tklinuxcnc.adoc:134
 #, no-wrap
 msgid "TkLinuxCNC Interpreter / program control"
-msgstr ""
+msgstr "TkLinuxCNC Interpreter / Programmsteuerung"
 
 #. type: Target for macro image
 #: src/gui/tklinuxcnc.adoc:134
 #, no-wrap
 msgid "images/tkemc-interp.png"
-msgstr ""
+msgstr "images/tkemc-interp.png"
 
 #. type: Block title
 #: src/gui/tklinuxcnc.adoc:136
 #, no-wrap
 msgid "Control Buttons"
-msgstr ""
+msgstr "Bedientasten"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:139
@@ -109494,49 +109728,58 @@ msgid ""
 "The buttons in the lower part of TkLinuxCNC are used to control the "
 "execution of a program:"
 msgstr ""
+"Die Buttons im unteren Teil von TkLinuxCNC werden verwendet, um die "
+"Ausführung eines Programms zu steuern:"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:141
 msgid "'Open' to load a program,"
-msgstr ""
+msgstr "'Öffnen' (engl. open), um ein Programm zu laden,"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:142
 msgid "'Verify' to check it for errors,"
-msgstr ""
+msgstr "'Überprüfen' (engl. verify) um es auf Fehler zu überprüfen,"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:143
 msgid "'Run' to start the actual cutting,"
 msgstr ""
+"'Ausführen' (engl. run), um den eigentlichen Schneidevorgang zu starten,"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:144
 msgid "'Pause' to stop it while running,"
-msgstr ""
+msgstr "'Pause', um es während des Laufens anzuhalten,"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:145
 msgid "'Resume' to resume an already paused program,"
 msgstr ""
+"'Fortsetzen' (engl. resume), um ein bereits angehaltenes Programm wieder "
+"aufzunehmen,"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:146
 msgid "'Step' to advance one line in the program and"
-msgstr ""
+msgstr "'Schritt' (engl. step), um eine Zeile im Programm voranzubringen und"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:148
+#, fuzzy
 msgid ""
 "'Optional Stop' to toggle the optional stop switch (if the button is green "
 "the program execution will be stopped on any M1 encountered)."
 msgstr ""
+"'Optional Stop' zum Umschalten des optionalen Stop-Schalters (wenn die "
+"Schaltfläche grün ist, wird die Programmausführung bei jedem M1-Ereignis "
+"angehalten)."
 
 #. type: Block title
 #: src/gui/tklinuxcnc.adoc:149
 #, no-wrap
 msgid "Text Program Display Area"
-msgstr ""
+msgstr "Anzeigebereich des Textprogramms"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:153
@@ -109545,12 +109788,15 @@ msgid ""
 "highlighted in white. The text display will automatically scroll to show the "
 "current line."
 msgstr ""
+"Wenn das Programm läuft, wird die Zeile, die gerade ausgeführt wird, weiß "
+"hervorgehoben. Die Textanzeige scrollt automatisch, um die aktuelle Zeile "
+"anzuzeigen."
 
 #. type: Block title
 #: src/gui/tklinuxcnc.adoc:156
 #, no-wrap
 msgid "Implicit keys"
-msgstr ""
+msgstr "Steuerung mit der Tastatur"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:162
@@ -109561,6 +109807,13 @@ msgid ""
 "The first four axes can also be moved by the keyboard arrow keys (X and Y), "
 "the PAGE UP and PAGE DOWN keys (Z) and the '[' and ']' keys (A/4th)."
 msgstr ""
+"TkLinuxCNC ermöglicht es Ihnen, die Maschine manuell zu bewegen. Diese "
+"Aktion wird als \"Jogging\" bekannt. Wählen Sie zunächst die zu bewegende "
+"Achse aus, indem Sie sie anklicken. Klicken Sie dann auf die Schaltfläche \"+"
+"\" oder \"-\" und halten Sie sie gedrückt, je nach der gewünschten "
+"Bewegungsrichtung. Die ersten vier Achsen können auch mit den Pfeiltasten "
+"der Tastatur (X und Y), den Tasten PAGE UP und PAGE DOWN (Z) und den Tasten "
+"'[' und ']' (A/4) bewegt werden."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:167
@@ -109570,12 +109823,17 @@ msgid ""
 "exactly the displayed distance each time the button is clicked or the key is "
 "pressed. The available values are:"
 msgstr ""
+"Wenn Sie 'Kontinuierlich' (kontinuierlich) auswählen, wird die Bewegung so "
+"lange fortgesetzt, wie die Schaltfläche oder Taste gedrückt wird. Wird ein "
+"anderer Wert gewählt, bewegt sich die Maschine jedes Mal, wenn die "
+"Schaltfläche angeklickt oder die Taste gedrückt wird, genau um die "
+"angezeigte Strecke. Die verfügbaren Werte sind:"
 
 #. type: delimited block -
 #: src/gui/tklinuxcnc.adoc:170
 #, no-wrap
 msgid "1.0000, 0.1000, 0.0100, 0.0010, 0.0001\n"
-msgstr ""
+msgstr "1.0000, 0.1000, 0.0100, 0.0010, 0.0001\n"
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:177
@@ -109586,6 +109844,12 @@ msgid ""
 "location through use of 'home switches'. See the <<cha:homing-configuration,"
 "Homing Chapter>> for more information."
 msgstr ""
+"Durch Drücken von \"Home\" oder der HOME-Taste wird die gewählte Achse in "
+"die Grundstellung gebracht.  Abhängig von Ihrer Konfiguration kann dies nur "
+"den Achsenwert auf die absolute Position 0.0 setzen, oder die Maschine durch "
+"Verwendung von 'Home-Schaltern' zu einer bestimmten Home-Position fahren "
+"lassen. Siehe das Kapitel zur <<cha:homing-configuration,Referenzfahrt>> für "
+"weitere Informationen."
 
 #. type: Plain text
 #: src/gui/tklinuxcnc.adoc:182
@@ -110524,6 +110788,9 @@ msgid ""
 "`part = Capture()` + I have no idea what this does ! But it seems to be "
 "important for tool tip visualization..."
 msgstr ""
+"`part = Capture()` +\n"
+"Ich habe keine Ahnung, was das bewirkt! Aber es scheint wichtig für die "
+"Tooltip-Visualisierung zu sein ..."
 
 #. type: Plain text
 #: src/gui/vismach.adoc:262
@@ -110532,11 +110799,14 @@ msgid ""
 "lon=0)` + This is the command that makes it all happen, creates the display "
 "etc."
 msgstr ""
+"`main(model, tooltip, work, size=10, hud=0, rotation_vectors=None, lat=0, "
+"lon=0)` +\n"
+"Dies ist der Befehl, der alles möglich macht, die Anzeige aufbaut usw."
 
 #. type: Plain text
 #: src/gui/vismach.adoc:263
 msgid "_model_ should be a collection that contains all the machine parts."
-msgstr ""
+msgstr "_model_ sollte eine Sammlung sein, die alle Maschinenteile enthält."
 
 #. type: Plain text
 #: src/gui/vismach.adoc:267
@@ -110545,22 +110815,28 @@ msgid ""
 "motion in the back plot. + See `scaragui.py` for an example of how to "
 "connect the tool tip to a tool and the tool to the model."
 msgstr ""
+"_tooltip_ und _work_ müssen durch `Capture()` erstellt werden, um ihre "
+"Bewegung im Backplot zu visualisieren. +\n"
+"Siehe `scaragui.py` für ein Beispiel, wie man die Werkzeugspitze mit einem "
+"Werkzeug und das Werkzeug mit dem Modell verbindet."
 
 #. type: Plain text
 #: src/gui/vismach.adoc:271
 msgid "_size_ sets the extent of the volume visualized in the initial view."
 msgstr ""
+"_size_ legt die Ausdehnung des in der Ausgangsansicht dargestellten Volumens "
+"fest."
 
 #. type: Plain text
 #: src/gui/vismach.adoc:272
 msgid "_hud_ refers to a head-up display of axis positions."
-msgstr ""
+msgstr "_hud_ bezieht sich auf eine Head-up-Anzeige der Achsenpositionen."
 
 #. type: Title ==
 #: src/gui/vismach.adoc:273
 #, no-wrap
 msgid "Basic structure of a Vismach script."
-msgstr ""
+msgstr "Grundstruktur eines Vismach-Skripts."
 
 #. type: delimited block -
 #: src/gui/vismach.adoc:299
@@ -110589,23 +110865,45 @@ msgid ""
 "#Start the visualization\n"
 "main(model, tooltip, work, 100, lat=-75, lon=215)\n"
 msgstr ""
+"#imports\n"
+"from vismach import *\n"
+"import hal\n"
+"# Erstellen der HAL Komponenten and Pins\n"
+"comp = hal.component(\"compname\")\n"
+"comp.newpin(\"pin_name\", hal.HAL_FLOAT, hal.HAL_IN)\n"
+"...\n"
+"# Erstellen von floor, tool and work\n"
+"floor = Box(-50, -50, -3, 50, 50, 0)\n"
+"work = Capture()\n"
+"tooltip = Capture()\n"
+"...\n"
+"# Build and assemble the model\n"
+"part1 = Collection([Box(-6,-3,94,6,3,100)])\n"
+"part1 = Color([1,1,1,1],[part1])\n"
+"part1 = HalRotate([part1],comp,\"pin_name\",360,0,0,1)\n"
+"part1 = Translate([dogs],-1,49,0)\n"
+"...\n"
+"# Erstellen des übergeordneten (engl. top-level) Modells\n"
+"model = Collection([base, saddle, head, carousel])\n"
+"# Start der Visualisierung\n"
+"main(model, tooltip, work, 100, lat=-75, lon=215)\n"
 
 #. type: Title =
 #: src/hal/basic-hal.adoc:5
 #, no-wrap
 msgid "HAL Basics(((HAL Basics)))"
-msgstr ""
+msgstr "HAL-Grundlagen(((HAL-Grundlagen)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:14
 msgid "This document provides a reference to the basics of HAL."
-msgstr ""
+msgstr "Dieses Dokument bietet einen Überblick über die Grundlagen von HAL."
 
 #. type: Title ==
 #: src/hal/basic-hal.adoc:16
 #, no-wrap
 msgid "HAL Commands(((HAL Commands)))"
-msgstr ""
+msgstr "HAL-Befehle(((HAL-Befehle)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:20
@@ -110613,6 +110911,8 @@ msgid ""
 "More detailed information can be found in the man page for halcmd: run 'man "
 "halcmd' in a terminal window."
 msgstr ""
+"Ausführlichere Informationen finden Sie in der Manpage für halcmd: führen "
+"Sie 'man halcmd' in einem Terminalfenster aus."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:25
@@ -110622,30 +110922,35 @@ msgid ""
 "status open the Watch tab and click on each pin you wish to watch and it "
 "will be added to the watch window."
 msgstr ""
+"Um die HAL-Konfiguration zu sehen und den Status von Pins und Parametern zu "
+"überprüfen, verwenden Sie das Fenster HAL-Konfiguration im Menü Maschine in "
+"AXIS. Um den Status eines Pins zu überwachen, öffnen Sie die Registerkarte "
+"\"Überwachen\" und klicken Sie auf jeden Pin, den Sie überwachen möchten; er "
+"wird dann zum Überwachungsfenster hinzugefügt."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:26
 #, no-wrap
 msgid "HAL Configuration Window"
-msgstr ""
+msgstr "HAL-Konfigurationsfenster"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/hal/basic-hal.adoc:27
 #, no-wrap
 msgid "The HAL Configuration Window"
-msgstr ""
+msgstr "Das HAL-Konfigurationsfenster"
 
 #. type: Target for macro image
 #: src/hal/basic-hal.adoc:27
 #, no-wrap
 msgid "images/HAL_Configuration.png"
-msgstr ""
+msgstr "images/HAL_Configuration.png"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:30
 #, no-wrap
 msgid "loadrt(((HAL loadrt,loadrt)))"
-msgstr ""
+msgstr "loadrt(((HAL loadrt,loadrt)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:36
@@ -110654,30 +110959,34 @@ msgid ""
 "functions need to be added to a thread to be updated at the rate of the "
 "thread. You cannot load a user space component into the real time space."
 msgstr ""
+"Mit dem Befehl 'loadrt' wird eine Echtzeit-HAL-Komponente geladen. Echtzeit-"
+"Komponentenfunktionen müssen einem Thread hinzugefügt werden, um mit der "
+"Rate des Threads aktualisiert zu werden. Sie können keine Userspace-"
+"Komponente in den Echtzeitbereich laden."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:37
 #, no-wrap
 msgid "loadrt Syntax and Example"
-msgstr ""
+msgstr "loadrt Syntax und Beispiel"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:40
 #, no-wrap
 msgid "loadrt <component> <options>\n"
-msgstr ""
+msgstr "loadrt <component> <options>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:42
 #, no-wrap
 msgid "loadrt mux4 count=1\n"
-msgstr ""
+msgstr "loadrt mux4 count=1\n"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:45
 #, no-wrap
 msgid "addf(((HAL addf,addf)))"
-msgstr ""
+msgstr "addf(((HAL addf,addf)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:50
@@ -110686,6 +110995,9 @@ msgid ""
 "wizard was used to create the configuration, two threads have been created "
 "(``base-thread`` and ``servo-thread``)."
 msgstr ""
+"Der Befehl `addf` fügt eine Funktion zu einem Echtzeit-Thread hinzu. Wenn "
+"der StepConf-Assistent zur Erstellung der Konfiguration verwendet wurde, "
+"wurden zwei Threads erstellt (``base-thread`` und ``servo-thread``)."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:56
@@ -110696,6 +111008,12 @@ msgid ""
 "position with respect to the end of the thread. For example '1' is start of "
 "thread, '-1' is the end of the thread, '-3' is third from the end."
 msgstr ""
+"`addf` fügt Funktion 'functname' zum Thread 'threadname' hinzu. "
+"Standardmäßig wird die Funktion in der Reihenfolge hinzugefügt, in der sie "
+"in der Datei steht. Wenn 'position' angegeben ist, wird die Funktion an "
+"dieser Stelle des Threads hinzugefügt. Eine negative 'position' bedeutet "
+"Position in Bezug auf das Ende des Threads. Beispiel: '1' ist der Anfang des "
+"Fadens, '-1' ist das Ende des Fadens, '-3' ist die drittletzte Position."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:61
@@ -110705,6 +111023,11 @@ msgid ""
 "name plus a number. In the following example the component 'or2' is loaded "
 "and 'show function' shows the name of the or2 function"
 msgstr ""
+"Bei einigen Funktionen ist es wichtig, dass sie in einer bestimmten "
+"Reihenfolge geladen werden, wie z. B. die Parport-Lese- und "
+"Schreibfunktionen. Der Funktionsname ist normalerweise der Komponentenname "
+"plus eine Zahl. Im folgenden Beispiel wird die Komponente \"or2\" geladen "
+"und \"show function\" zeigt den Namen der or2-Funktion an"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:69
@@ -110717,6 +111040,12 @@ msgid ""
 "Owner   CodeAddr  Arg       FP   Users  Name\n"
 " 00004  f8bc5000  f8f950c8  NO       0   or2.0\n"
 msgstr ""
+"$ halrun\n"
+"halcmd: loadrt or2\n"
+"halcmd: show function\n"
+"Exported Functions:\n"
+"Owner   CodeAddr  Arg       FP   Users  Name\n"
+" 00004  f8bc5000  f8f950c8  NO       0   or2.0\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:73
@@ -110724,6 +111053,8 @@ msgid ""
 "You have to add a function from a HAL real time component to a thread to get "
 "the function to update at the rate of the thread."
 msgstr ""
+"Sie müssen eine Funktion aus einer HAL-Echtzeitkomponente zu einem Thread "
+"hinzufügen, damit die Funktion mit der Rate des Threads aktualisiert wird."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:77
@@ -110733,6 +111064,10 @@ msgid ""
 "point math. The 'FP' indicates if floating point math is supported in that "
 "thread."
 msgstr ""
+"Normalerweise gibt es zwei Threads, wie in diesem Beispiel gezeigt. Einige "
+"Komponenten verwenden Fließkomma-Mathematik und müssen zu einem Thread "
+"hinzugefügt werden, der Fließkomma-Mathematik unterstützt. Das 'FP' zeigt "
+"an, ob die Fließkomma-Mathematik in diesem Thread unterstützt wird."
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:86
@@ -110746,6 +111081,14 @@ msgid ""
 "     995976  YES          servo-thread (        0,        0 )\n"
 "      55332  NO            base-thread (        0,        0 )\n"
 msgstr ""
+"$ halrun\n"
+"halcmd: loadrt motmod base_period_nsec=55555 servo_period_nsec=1000000 "
+"num_joints=3\n"
+"halcmd: show thread\n"
+"Realtime Threads:\n"
+"     Period  FP     Name               (     Time, Max-Time )\n"
+"     995976  YES          servo-thread (        0,        0 )\n"
+"      55332  NO            base-thread (        0,        0 )\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:91
@@ -110754,6 +111097,10 @@ msgid ""
 "fast response, like making step pulses, and reading and writing the parallel "
 "port. Does not support floating point math."
 msgstr ""
+"Basis-Thread (der Hochgeschwindigkeits-Thread): Dieser Thread bearbeitet "
+"Aufgaben, die eine schnelle Reaktion erfordern, wie z. B. die Erzeugung von "
+"Schrittimpulsen und das Lesen und Schreiben der parallelen Schnittstelle. Er "
+"unterstützt keine Fließkomma-Mathematik."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:94
@@ -110762,24 +111109,28 @@ msgid ""
 "tolerate a slower response, like the motion controller, ClassicLadder, and "
 "the motion command handler and supports floating point math."
 msgstr ""
+"Servo-Thread (der Slow-Speed-Thread): Dieser Thread verarbeitet Elemente, "
+"die eine langsamere Reaktion tolerieren können, wie den Motion-Controller, "
+"ClassicLadder und den Motion-Command-Handler, und unterstützt Fließkomma-"
+"Mathematik."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:95
 #, no-wrap
 msgid "addf Syntax and Example"
-msgstr ""
+msgstr "addf Syntax und Beispiel"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:98
 #, no-wrap
 msgid "addf <function> <thread>\n"
-msgstr ""
+msgstr "addf <function> <thread>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:100
 #, no-wrap
 msgid "addf mux4.0 servo-thread\n"
-msgstr ""
+msgstr "addf mux4.0 servo-thread\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:105
@@ -110787,12 +111138,14 @@ msgid ""
 "If the component requires a floating point thread that is usually the slower "
 "servo-thread."
 msgstr ""
+"Wenn die Komponente einen Fließkomma-Thread benötigt, ist dies normalerweise "
+"der langsamere Servo-Thread."
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:107
 #, no-wrap
 msgid "loadusr(((HAL loadusr,loadusr)))"
-msgstr ""
+msgstr "loadusr(((HAL loadusr,loadusr)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:113
@@ -110802,17 +111155,21 @@ msgid ""
 "components via pins and parameters. You cannot load real time components "
 "into user space."
 msgstr ""
+"Mit dem Befehl 'loadusr' wird eine User-Space-HAL-Komponente geladen. "
+"Userspace-Programme sind eigene Prozesse, die optional über Pins und "
+"Parameter mit anderen HAL-Komponenten kommunizieren. Sie können keine "
+"Echtzeitkomponenten in den Benutzerraum laden."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:115
 msgid "Flags may be one or more of the following:"
-msgstr ""
+msgstr "Flags können eine oder mehrere der folgenden sein:"
 
 #. type: Labeled list
 #: src/hal/basic-hal.adoc:117
 #, no-wrap
 msgid "-W"
-msgstr ""
+msgstr "-W"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:119
@@ -110820,12 +111177,14 @@ msgid ""
 "to wait for the component to become ready. The component is assumed to have "
 "the same name as the first argument of the command."
 msgstr ""
+"um auf die Bereitschaft der Komponente zu warten. Es wird davon ausgegangen, "
+"dass die Komponente denselben Namen hat wie das erste Argument des Befehls."
 
 #. type: Labeled list
 #: src/hal/basic-hal.adoc:120
 #, no-wrap
 msgid "-Wn <name>"
-msgstr ""
+msgstr "-Wn <Name>"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:122
@@ -110833,63 +111192,67 @@ msgid ""
 "to wait for the component, which will have the given <name>.  This only "
 "applies if the component has a name option."
 msgstr ""
+"um auf die Komponente zu warten, die den angegebenen <Name> haben wird.  "
+"Dies gilt nur, wenn die Komponente eine Namensoption hat."
 
 #. type: Labeled list
 #: src/hal/basic-hal.adoc:123
 #, no-wrap
 msgid "-w"
-msgstr ""
+msgstr "-w"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:124
 msgid "to wait for the program to exit"
-msgstr ""
+msgstr "um zu warten, bis das Programm beendet wird"
 
 #. type: Labeled list
 #: src/hal/basic-hal.adoc:125
 #, no-wrap
 msgid "-i"
-msgstr ""
+msgstr "-i"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:126
 msgid "to ignore the program return value (with -w)"
-msgstr ""
+msgstr "um den Rückgabewert des Programms zu ignorieren (mit -w)"
 
 #. type: Labeled list
 #: src/hal/basic-hal.adoc:127
 #, no-wrap
 msgid "-n"
-msgstr ""
+msgstr "-n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:128
 msgid "name a component when it is a valid option for that component."
 msgstr ""
+"Benennt eine Komponente, sofern dies eine zulässige Option für diese "
+"Komponente ist."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:129
 #, no-wrap
 msgid "loadusr Syntax and Examples"
-msgstr ""
+msgstr "loadusr Syntax und Beispiele"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:132
 #, no-wrap
 msgid "loadusr <component> <options>\n"
-msgstr ""
+msgstr "loadusr <Komponente> <Optionen>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:134
 #, no-wrap
 msgid "loadusr halui\n"
-msgstr ""
+msgstr "loadusr halui\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:136
 #, no-wrap
 msgid "loadusr -Wn spindle gs2_vfd -n spindle\n"
-msgstr ""
+msgstr "loadusr -Wn spindle gs2_vfd -n spindle\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:139
@@ -110902,7 +111265,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:141
 #, no-wrap
 msgid "net(((HAL net,net)))"
-msgstr ""
+msgstr "net(((HAL net,net)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:149
@@ -110914,24 +111277,32 @@ msgid ""
 "command line and are not used by the net command. The direction arrows must "
 "be separated by a space from the pin names."
 msgstr ""
+"Der Befehl 'net' erstellt eine 'Verbindung' zwischen einem Signal und einem "
+"oder mehreren Pins. Wenn das Signal nicht existiert, erzeugt net das neue "
+"Signal.  Dies ersetzt die Verwendung des Befehls newsig. Die optionalen "
+"Richtungspfeile '<=', '=>' und '<=>' erleichtern das Verfolgen der Logik "
+"beim Lesen einer 'net'-Befehlszeile und werden vom Befehl 'net' nicht "
+"verwendet. Die Richtungspfeile müssen durch ein Leerzeichen von den Pin-"
+"Namen getrennt werden."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:150
 #, no-wrap
 msgid "net Syntax and Example"
-msgstr ""
+msgstr "net Syntax und Beispiel"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:153
 #, no-wrap
 msgid "net signal-name pin-name <optional arrow> <optional second pin-name>\n"
 msgstr ""
+"net signal-name Pin-Name <optionaler Pfeil> <optionaler zweiter Pin-Name>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:155
 #, no-wrap
 msgid "net home-x joint.0.home-sw-in <= parport.0.pin-11-in\n"
-msgstr ""
+msgstr "net home-x joint.0.home-sw-in <= parport.0.pin-11-in\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:162
@@ -110942,21 +111313,31 @@ msgid ""
 "out labels for a parallel port pin indicates the physical way the pin works "
 "not how it is handled in HAL."
 msgstr ""
+"Im obigen Beispiel ist 'home-x' der Signalname, 'joint.0.home-sw-in' ist ein "
+"'Direction IN'-Pin, '<=' ist der optionale Richtungspfeil, und 'parport.0."
+"pin-11-in' ist ein 'Direction OUT'-Pin. Dies mag verwirrend erscheinen, aber "
+"die Bezeichnungen \"in\" und \"out\" für einen Parallelport-Pin geben die "
+"physikalische Funktionsweise des Pins an, nicht wie er in HAL gehandhabt "
+"wird."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:164
 msgid "A pin can be connected to a signal if it obeys the following rules:"
 msgstr ""
+"Ein Pin kann mit einem Signal verbunden werden, wenn er die folgenden Regeln "
+"beachtet:"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:166
 msgid "An IN pin can always be connected to a signal"
-msgstr ""
+msgstr "Ein IN-Pin kann immer mit einem Signal verbunden werden"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:167
 msgid "An IO pin can be connected unless there's an OUT pin on the signal"
 msgstr ""
+"Ein IO-Pin kann angeschlossen werden, sofern kein ein OUT-Pin am Signal "
+"anliegt."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:169
@@ -110964,6 +111345,8 @@ msgid ""
 "An OUT pin can be connected only if there are no other OUT or IO pins on the "
 "signal"
 msgstr ""
+"Ein OUT-Pin kann nur angeschlossen werden, wenn es keine anderen OUT- oder "
+"IO-Pins am Signal gibt."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:172
@@ -110971,18 +111354,20 @@ msgid ""
 "The same 'signal-name' can be used in multiple net commands to connect "
 "additional pins, as long as the rules above are obeyed."
 msgstr ""
+"Derselbe 'Signal-Name' kann in mehreren Netzbefehlen verwendet werden, um "
+"zusätzliche Pins zu verbinden, solange die obigen Regeln beachtet werden."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/hal/basic-hal.adoc:174 src/hal/basic-hal.adoc:175
 #, no-wrap
 msgid "Signal Direction"
-msgstr ""
+msgstr "Signalrichtung (engl. signal direction)"
 
 #. type: Target for macro image
 #: src/hal/basic-hal.adoc:175
 #, no-wrap
 msgid "images/signal-direction.png"
-msgstr ""
+msgstr "images/signal-direction.png"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:182
@@ -110992,6 +111377,11 @@ msgid ""
 "the value of stepgen.0.out is sent to the signal xStep and that value is "
 "then sent to parport.0.pin-02-out and parport.0.pin-08-out."
 msgstr ""
+"Dieses Beispiel zeigt das Signal xStep mit der Quelle stepgen.0.out und mit "
+"zwei Lesern, parport.0.pin-02-out und parport.0.pin-08-out. Im Grunde "
+"genommen wird der Wert von stepgen.0.out an das Signal xStep gesendet und "
+"dieser Wert wird dann an parport.0.pin-02-out und parport.0.pin-08-out "
+"gesendet."
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:187
@@ -111000,6 +111390,8 @@ msgid ""
 "#   signal    source            destination          destination\n"
 "net xStep stepgen.0.out => parport.0.pin-02-out parport.0.pin-08-out\n"
 msgstr ""
+"#   Signal    Ursprung           Destination          Destination\n"
+"net xStep stepgen.0.out => parport.0.pin-02-out parport.0.pin-08-out\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:193
@@ -111008,6 +111400,10 @@ msgid ""
 "can use the same signal again to send the value to another reader. To do "
 "this just use the signal with the readers on another line."
 msgstr ""
+"Da das Signal xStep den Wert von stepgen.0.out (die Quelle/Ursprung (engl. "
+"source) ) enthält, können Sie dasselbe Signal erneut verwenden, um den Wert "
+"an einen anderen Leser zu senden. Verwenden Sie dazu einfach das Signal mit "
+"den Lesern in einer anderen Zeile."
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:198
@@ -111016,12 +111412,14 @@ msgid ""
 "#   signal       destination2\n"
 "net xStep => parport.0.pin-06-out\n"
 msgstr ""
+"#   Signal       Destination2\n"
+"net xStep => parport.0.pin-06-out\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:200
 #, no-wrap
 msgid "I/O pins"
-msgstr ""
+msgstr "E/A-Pins (engl. I/O Pins)"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:202
@@ -111029,12 +111427,14 @@ msgid ""
 "An I/O pin like encoder.N.index-enable can be read or set as allowed by the "
 "component."
 msgstr ""
+"Ein E/A-Pin wie ein Encoder. N.index-enable kann gelesen oder so eingestellt "
+"werden, wie es die Komponente zulässt."
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:204
 #, no-wrap
 msgid "setp(((HAL setp,setp)))"
-msgstr ""
+msgstr "setp(((HAL setp,setp)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:209
@@ -111043,6 +111443,9 @@ msgid ""
 "will depend on the type of the pin or parameter. It is an error if the data "
 "types do not match."
 msgstr ""
+"Der Befehl 'setp' setzt den Wert eines Pins oder Parameters. Die gültigen "
+"Werte hängen vom Typ des Pins oder Parameters ab. Es ist ein Fehler, wenn "
+"die Datentypen nicht übereinstimmen."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:213
@@ -111051,80 +111454,84 @@ msgid ""
 "can be set before use or while running as needed. You cannot use setp on a "
 "pin that is connected to a signal."
 msgstr ""
+"Einige Komponenten haben Parameter, die vor der Verwendung eingestellt "
+"werden müssen.  Die Parameter können je nach Bedarf vor der Verwendung oder "
+"während der Ausführung gesetzt werden. Sie können setp nicht auf einen Pin "
+"anwenden, der mit einem Signal verbunden ist."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:214
 #, no-wrap
 msgid "setp Syntax and Example"
-msgstr ""
+msgstr "setp Syntax und Beispiel"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:217
 #, no-wrap
 msgid "setp <pin/parameter-name> <value>\n"
-msgstr ""
+msgstr "setp <Pin/Parameter-Name> <Wert>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:219
 #, no-wrap
 msgid "setp parport.0.pin-08-out TRUE\n"
-msgstr ""
+msgstr "setp parport.0.pin-08-out TRUE\n"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:222
 #, no-wrap
 msgid "sets(((HAL sets,sets)))"
-msgstr ""
+msgstr "sets(((HAL sets,sets)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:225
 msgid "The command 'sets' sets the value of a signal."
-msgstr ""
+msgstr "Der Befehl 'sets' setzt den Wert eines Signals."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:226
 #, no-wrap
 msgid "sets Syntax and Example:"
-msgstr ""
+msgstr "setzt Syntax und Beispiel:"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:229
 #, no-wrap
 msgid "sets <signal-name> <value>\n"
-msgstr ""
+msgstr "sets <Signal-Name> <Wert>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:231
 #, no-wrap
 msgid "net mysignal and2.0.in0 pyvcp.my-led\n"
-msgstr ""
+msgstr "net mysignal and2.0.in0 pyvcp.my-led\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:233
 #, no-wrap
 msgid "sets mysignal 1\n"
-msgstr ""
+msgstr "sets mysignal 1\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:238
 msgid "The signal-name does not exist"
-msgstr ""
+msgstr "Der Signal-Name existiert nicht"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:239
 msgid "If the signal already has a writer"
-msgstr ""
+msgstr "Wenn das Signal bereits einen Schreiber (engl. writer) hat"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:240
 msgid "If value is not the correct type for the signal"
-msgstr ""
+msgstr "Wenn Wert nicht der richtige Typ für das Signal ist"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:242
 #, no-wrap
 msgid "unlinkp(((HAL unlinkp,unlinkp)))"
-msgstr ""
+msgstr "unlinkp(((HAL unlinkp,unlinkp)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:247
@@ -111133,30 +111540,34 @@ msgid ""
 "was connected to the pin prior running the command, nothing happens. The "
 "'unlinkp' command is useful for trouble shooting."
 msgstr ""
+"Der Befehl 'unlinkp' löst die Verknüpfung eines Pins vom angeschlossenen "
+"Signal. Wenn vor dem Ausführen des Befehls kein Signal mit dem Pin verbunden "
+"war, passiert nichts. Der Befehl 'unlinkp' ist nützlich für die "
+"Fehlerbehebung."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:248
 #, no-wrap
 msgid "unlinkp syntax and Example"
-msgstr ""
+msgstr "unlinkp Syntax und Beispiel"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:251
 #, no-wrap
 msgid "unlinkp <pin-name>\n"
-msgstr ""
+msgstr "unlinkp <Pin-Name>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:253
 #, no-wrap
 msgid "unlinkp parport.0.pin-02-out\n"
-msgstr ""
+msgstr "unlinkp parport.0.pin-02-out\n"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:255
 #, no-wrap
 msgid "Obsolete Commands"
-msgstr ""
+msgstr "Veraltete Befehle"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:260
@@ -111166,47 +111577,53 @@ msgid ""
 "command.  These commands are included so older configurations will still "
 "work."
 msgstr ""
+"Die folgenden Befehle sind veraltet und werden möglicherweise aus "
+"zukünftigen Versionen entfernt. Jede neue Konfiguration sollte den Befehl "
+"<<sub:hal-net,'net'>> verwenden.  Diese Befehle sind enthalten, damit ältere "
+"Konfigurationen noch funktionieren."
 
 #. type: Title ====
 #: src/hal/basic-hal.adoc:261
 #, no-wrap
 msgid "linksp"
-msgstr ""
+msgstr "linksp"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:265
 msgid ""
 "The command 'linksp' creates a 'connection' between a signal and one pin."
 msgstr ""
+"Der Befehl 'linksp' stellt eine 'Verbindung' (engl. connection) zwischen "
+"einem Signal und einem Pin her."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:266
 #, no-wrap
 msgid "linksp Syntax and Example"
-msgstr ""
+msgstr "linksp Syntax und Beispiel"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:269
 #, no-wrap
 msgid "linksp <signal-name> <pin-name>\n"
-msgstr ""
+msgstr "linksp <signal-name> <pin-name>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:271
 #, no-wrap
 msgid "linksp X-step parport.0.pin-02-out\n"
-msgstr ""
+msgstr "linksp X-step parport.0.pin-02-out\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:274
 msgid "The 'linksp' command has been superseded by the 'net' command."
-msgstr ""
+msgstr "Der Befehl 'linksp' wurde durch den Befehl 'net' abgelöst."
 
 #. type: Title ====
 #: src/hal/basic-hal.adoc:275
 #, no-wrap
 msgid "linkps"
-msgstr ""
+msgstr "linkps"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:279
@@ -111214,35 +111631,38 @@ msgid ""
 "The command 'linkps' creates a 'connection' between one pin and one signal. "
 "It is the same as linksp but the arguments are reversed."
 msgstr ""
+"Der Befehl 'linkps' stellt eine 'Verbindung' zwischen einem Pin und einem "
+"Signal her. Er ist der gleiche wie linksp, aber die Argumente sind "
+"vertauscht."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:280
 #, no-wrap
 msgid "linkps Syntax and Example"
-msgstr ""
+msgstr "linkps Syntax und Beispiel"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:283
 #, no-wrap
 msgid "linkps <pin-name> <signal-name>\n"
-msgstr ""
+msgstr "linkps <Pin-Name> <Signal-Name>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:285
 #, no-wrap
 msgid "linkps parport.0.pin-02-out X-Step\n"
-msgstr ""
+msgstr "linkps parport.0.pin-02-out X-Step\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:288
 msgid "The 'linkps' command has been superseded by the 'net' command."
-msgstr ""
+msgstr "Der Befehl 'linkps' wurde durch den Befehl 'net' abgelöst."
 
 #. type: Title ====
 #: src/hal/basic-hal.adoc:289
 #, no-wrap
 msgid "newsig"
-msgstr ""
+msgstr "newsig"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:294
@@ -111251,24 +111671,27 @@ msgid ""
 "data type of <type>. Type must be 'bit', 's32', 'u32' or 'float'. Error if "
 "<signame> all ready exists."
 msgstr ""
+"der Befehl 'newsig' erzeugt ein neues HAL-Signal mit dem Namen <signame> und "
+"dem Datentyp <type>. Der Typ muss 'bit', 's32', 'u32' oder 'float' sein. "
+"Fehler, wenn <signame> bereits existiert."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:295
 #, no-wrap
 msgid "newsig Syntax and Example"
-msgstr ""
+msgstr "newsig Syntax und Beispiel"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:298
 #, no-wrap
 msgid "newsig <signame> <type>\n"
-msgstr ""
+msgstr "newsig <signame> <type>\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:300
 #, no-wrap
 msgid "newsig Xstep bit\n"
-msgstr ""
+msgstr "newsig Xstep bit\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:304
@@ -111276,34 +111699,38 @@ msgid ""
 "More information can be found in the HAL manual or the man pages for "
 "`halrun`."
 msgstr ""
+"Weitere Informationen finden Sie im HAL-Handbuch oder in den Man Pages für "
+"`halrun`."
 
 #. type: Title ==
 #: src/hal/basic-hal.adoc:306
 #, no-wrap
 msgid "HAL Data(((HAL Data)))"
-msgstr ""
+msgstr "HAL Data(((HAL Data)))"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:309
 #, no-wrap
 msgid "Bit(((HAL Bit,bit)))"
-msgstr ""
+msgstr "Bit(((HAL Bit,bit)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:312
 msgid "A bit value is an on or off."
-msgstr ""
+msgstr "Ein Bitwert ist ein Ein oder Aus."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:314
 msgid "bit values = true or 1 and false or 0 (True, TRUE, true are all valid)"
 msgstr ""
+"bit values = true oder 1 und false oder 0 (True, TRUE, oder true sind alles "
+"gültige Werte)"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:316
 #, no-wrap
 msgid "Float(((HAL Float,float)))"
-msgstr ""
+msgstr "Float(((HAL Float,float)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:320
@@ -111311,6 +111738,8 @@ msgid ""
 "A 'float' is a floating point number. In other words the decimal point can "
 "move as needed."
 msgstr ""
+"Ein \"Float\" ist eine Gleitkommazahl. Das heißt, der Dezimalpunkt kann nach "
+"Bedarf verschoben werden."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:323
@@ -111318,11 +111747,13 @@ msgid ""
 "float values = a 64 bit floating point value, with approximately 53 bits of "
 "resolution and over 1000 bits of dynamic range."
 msgstr ""
+"Float-Werte = ein 64-Bit-Fließkommawert mit einer Auflösung von etwa 53 Bit "
+"und einem Dynamikbereich von über 2^10 (etwa 1000) Bit."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:325
 msgid "For more information on floating point numbers see:"
-msgstr ""
+msgstr "Weitere Informationen über Gleitkommazahlen finden Sie unter:"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:327
@@ -111330,45 +111761,49 @@ msgid ""
 "http://en.wikipedia.org/wiki/Floating_point[http://en.wikipedia.org/wiki/"
 "Floating_point]"
 msgstr ""
+"http://en.wikipedia.org/wiki/Floating_point[http://en.wikipedia.org/wiki/"
+"Floating_point]"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:329
 #, no-wrap
 msgid "s32(((HAL s32,s32)))"
-msgstr ""
+msgstr "s32(((HAL s32,s32)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:333
 msgid ""
 "An 's32' number is a whole number that can have a negative or positive value."
 msgstr ""
+"Eine 's32'-Zahl ist eine ganze Zahl, die einen negativen oder positiven Wert "
+"haben kann."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:335
 msgid "s32 values = integer numbers -2147483648 to 2147483647"
-msgstr ""
+msgstr "s32-Werte = ganzzahlige Werte von -2147483648 bis 2147483647"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:337
 #, no-wrap
 msgid "u32(((HAL u32,u32)))"
-msgstr ""
+msgstr "u32(((HAL u32,u32)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:340
 msgid "A 'u32' number is a whole number that is positive only."
-msgstr ""
+msgstr "Eine \"u32\"-Zahl ist eine ganze Zahl, die nur positiv ist."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:342
 msgid "u32 values = integer numbers 0 to 4294967295"
-msgstr ""
+msgstr "u32-Werte = Ganzzahlige Zahlen von 0 bis 4294967295"
 
 #. type: Title ==
 #: src/hal/basic-hal.adoc:344
 #, no-wrap
 msgid "HAL Files(((HAL Files)))"
-msgstr ""
+msgstr "HAL Files(((HAL Files)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:348
@@ -111376,6 +111811,9 @@ msgid ""
 "If you used the Stepper Config Wizard to generate your config you will have "
 "up to three HAL files in your config directory."
 msgstr ""
+"Wenn Sie den Stepper Config Wizard verwendet haben, um Ihre Konfiguration zu "
+"erstellen, werden Sie bis zu drei HAL-Dateien in Ihrem "
+"Konfigurationsverzeichnis haben."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:351
@@ -111383,6 +111821,9 @@ msgid ""
 "'my-mill.hal' (if your config is named 'my-mill') This file is loaded first "
 "and should not be changed if you used the Stepper Config Wizard."
 msgstr ""
+"'my-mill.hal' (wenn Ihre Konfiguration 'my-mill' heißt) Diese Datei wird "
+"zuerst geladen und sollte nicht geändert werden, wenn Sie den Stepper-"
+"Konfigurationsassistenten verwendet haben."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:354
@@ -111391,6 +111832,10 @@ msgid ""
 "where you put your custom HAL commands that you want loaded before the GUI "
 "is loaded."
 msgstr ""
+"'custom.hal' Diese Datei wird als nächstes und vor dem Laden der grafischen "
+"Benutzeroberfläche geladen. Hier legen Sie Ihre benutzerdefinierten HAL-"
+"Befehle ab, die vor dem Laden der grafischen Benutzeroberfläche geladen "
+"werden sollen."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:358
@@ -111399,12 +111844,17 @@ msgid ""
 "you put your custom HAL commands that you want loaded after the GUI is "
 "loaded. Any HAL commands that use pyVCP widgets need to be placed here."
 msgstr ""
+"'custom_postgui.hal' Diese Datei wird geladen, nachdem die grafische "
+"Benutzeroberfläche geladen wurde. Hier werden die benutzerdefinierten HAL-"
+"Befehle abgelegt, die nach dem Laden der grafischen Benutzeroberfläche "
+"geladen werden sollen. Alle HAL-Befehle, die PyVCP-Widgets verwenden, müssen "
+"hier abgelegt werden."
 
 #. type: Title ==
 #: src/hal/basic-hal.adoc:360
 #, no-wrap
 msgid "HAL Parameter(((HAL Parameters)))"
-msgstr ""
+msgstr "HAL Parameter(((HAL Parameters)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:365
@@ -111413,29 +111863,36 @@ msgid ""
 "created. These parameters allow you to scope the execution time of a "
 "component."
 msgstr ""
+"Zwei Parameter werden automatisch zu jeder HAL-Komponente hinzugefügt, wenn "
+"sie erstellt wird. Mit diesen Parametern können Sie die Ausführungszeit "
+"einer Komponente festlegen."
 
 #. type: Labeled list
 #: src/hal/basic-hal.adoc:367
 #, no-wrap
 msgid "`.time`(((HAL time)))"
-msgstr ""
+msgstr "`.time`(((HAL time)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:368
 msgid "Time is the number of CPU cycles it took to execute the function."
 msgstr ""
+"Zeit ist die Anzahl der CPU-Zyklen, die für die Ausführung der Funktion "
+"benötigt wurden."
 
 #. type: Labeled list
 #: src/hal/basic-hal.adoc:368
 #, no-wrap
 msgid "`.tmax`(((HAL tmax)))"
-msgstr ""
+msgstr "`.tmax`(((HAL tmax)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:370
 msgid ""
 "Tmax is the maximum number of CPU cycles it took to execute the function."
 msgstr ""
+"Tmax ist die maximale Anzahl von CPU-Zyklen, die zur Ausführung der Funktion "
+"benötigt wurden."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:374
@@ -111443,12 +111900,15 @@ msgid ""
 "`tmax` is a read/write parameter so the user can set it to 0 to get rid of "
 "the first time initialization on the function's execution time."
 msgstr ""
+"tmax\" ist ein Lese-/Schreibparameter, so dass der Benutzer ihn auf 0 setzen "
+"kann, um die erste Initialisierung der Ausführungszeit der Funktion "
+"loszuwerden."
 
 #. type: Title ==
 #: src/hal/basic-hal.adoc:376
 #, no-wrap
 msgid "Basic Logic Components(((HAL Logic Components)))"
-msgstr ""
+msgstr "Grundlegende logische Komponenten(((HAL Logic Components)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:382
@@ -111457,6 +111917,10 @@ msgid ""
 "'Truth Table' that states what the output is for any given input. Typically "
 "these are bit manipulators and follow electrical logic gate truth tables."
 msgstr ""
+"HAL enthält mehrere Echtzeit-Logikkomponenten. Logikkomponenten folgen einer "
+"\"Wahrheitstabelle\", die angibt, was die Ausgabe für eine bestimmte Eingabe "
+"ist. In der Regel handelt es sich dabei um Bitmanipulatoren, die "
+"elektrischen Logikgatter-Wahrheitstabellen folgen."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:385
@@ -111464,12 +111928,14 @@ msgid ""
 "For further components see <<sec:realtime-components,Realtime Components "
 "List>> or the man pages."
 msgstr ""
+"Für weitere Komponenten siehe <<sec:realtime-components,Echtzeit komponenten-"
+"Liste>> oder die man pages."
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:387
 #, no-wrap
 msgid "and2(((HAL and2,and2)))"
-msgstr ""
+msgstr "and2(((HAL and2,and2)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:391
@@ -111477,36 +111943,39 @@ msgid ""
 "The 'and2' component is a two input 'and' gate. The truth table below shows "
 "the output based on each combination of input."
 msgstr ""
+"Die Komponente \"and2\" ist ein \"und\"-Gatter mit zwei Eingängen. Die "
+"folgende Wahrheitstabelle zeigt die Ausgabe für jede Kombination von "
+"Eingängen."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:392
 #, no-wrap
 msgid "and2 Syntax"
-msgstr ""
+msgstr "and2 Syntax"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:395
 #, no-wrap
 msgid "and2 [count=N] | [names=name1[,name2...]]\n"
-msgstr ""
+msgstr "and2 [count=N] | [names=name1[,name2...]]\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:397
 #, no-wrap
 msgid "and2 Functions"
-msgstr ""
+msgstr "und2 Funktionen"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:400
 #, no-wrap
 msgid "and2.n\n"
-msgstr ""
+msgstr "and2.n\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:402
 #, no-wrap
 msgid "and2 Pins"
-msgstr ""
+msgstr "and2 Pins"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:407
@@ -111516,26 +111985,29 @@ msgid ""
 "and2.N.in1 (bit, in)\n"
 "and2.N.out (bit, out)\n"
 msgstr ""
+"and2.N.in0 (bit, in)\n"
+"and2.N.in1 (bit, in)\n"
+"and2.N.out (bit, out)\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:409
 #, no-wrap
 msgid "and2 Truth Table"
-msgstr ""
+msgstr "und2 Wahrheitstabelle"
 
 #. type: Table
 #: src/hal/basic-hal.adoc:412 src/hal/basic-hal.adoc:474
 #: src/hal/basic-hal.adoc:506
 #, no-wrap
 msgid "in0"
-msgstr ""
+msgstr "in0"
 
 #. type: Table
 #: src/hal/basic-hal.adoc:412 src/hal/basic-hal.adoc:474
 #: src/hal/basic-hal.adoc:506
 #, no-wrap
 msgid "in1"
-msgstr ""
+msgstr "in1"
 
 #. type: Table
 #: src/hal/basic-hal.adoc:413 src/hal/basic-hal.adoc:445
@@ -111549,36 +112021,36 @@ msgstr ""
 #: src/hal/parallel-port.adoc:144
 #, no-wrap
 msgid "out"
-msgstr ""
+msgstr "out"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:420
 #, no-wrap
 msgid "not(((HAL not,not)))"
-msgstr ""
+msgstr "not(((HAL not,not)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:423
 msgid "The 'not' component is a bit inverter."
-msgstr ""
+msgstr "Die Komponente \"not\" ist ein Bit-Inverter."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:424
 #, no-wrap
 msgid "not Syntax"
-msgstr ""
+msgstr "not Syntax"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:427
 #, no-wrap
 msgid "not [count=n] | [names=name1[,name2...]]\n"
-msgstr ""
+msgstr "not [count=n] | [names=name1[,name2...]]\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:429
 #, no-wrap
 msgid "not Functions"
-msgstr ""
+msgstr "not Funktionen"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:433
@@ -111587,12 +112059,14 @@ msgid ""
 "not.all\n"
 "not.n\n"
 msgstr ""
+"not.all\n"
+"not.n\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:435
 #, no-wrap
 msgid "not Pins"
-msgstr ""
+msgstr "not Pins"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:439
@@ -111601,12 +112075,14 @@ msgid ""
 "not.n.in (bit, in)\n"
 "not.n.out (bit, out)\n"
 msgstr ""
+"not.n.in (bit, in)\n"
+"not.n.out (bit, out)\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:441
 #, no-wrap
 msgid "not Truth Table"
-msgstr ""
+msgstr "not Wahrheitstabelle"
 
 #. type: Table
 #: src/hal/basic-hal.adoc:444 src/hal/parallel-port.adoc:127
@@ -111621,48 +112097,48 @@ msgstr ""
 #: src/hal/parallel-port.adoc:145
 #, no-wrap
 msgid "in"
-msgstr ""
+msgstr "in"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:450
 #, no-wrap
 msgid "or2(((HAL or2,or2)))"
-msgstr ""
+msgstr "or2(((HAL or2,or2)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:453
 msgid "The 'or2' component is a two input OR gate."
-msgstr ""
+msgstr "Die 'or2'-Komponente ist ein ODER-Gatter mit zwei Eingängen."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:454
 #, no-wrap
 msgid "or2 Syntax"
-msgstr ""
+msgstr "or2 Syntax"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:457
 #, no-wrap
 msgid "or2[count=n] | [names=name1[,name2...]]\n"
-msgstr ""
+msgstr "or2[count=n] | [names=name1[,name2...]]\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:459
 #, no-wrap
 msgid "or2 Functions"
-msgstr ""
+msgstr "or2 Funktionen"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:462
 #, no-wrap
 msgid "or2.n\n"
-msgstr ""
+msgstr "or2.n\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:464
 #, no-wrap
 msgid "or2 Pins"
-msgstr ""
+msgstr "or2 Pins"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:469
@@ -111672,53 +112148,58 @@ msgid ""
 "or2.n.in1 (bit, in)\n"
 "or2.n.out (bit, out)\n"
 msgstr ""
+"or2.n.in0 (bit, in)\n"
+"or2.n.in1 (bit, in)\n"
+"or2.n.out (bit, out)\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:471
 #, no-wrap
 msgid "or2 Truth Table"
-msgstr ""
+msgstr "or2 Wahrheitstabelle"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:482
 #, no-wrap
 msgid "xor2(((HAL xor2,xor2)))"
-msgstr ""
+msgstr "xor2(((HAL xor2,xor2)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:485
 msgid "The 'xor2' component is a two input XOR (exclusive OR) gate."
 msgstr ""
+"Die 'xor2'-Komponente ist ein XOR-Gatter (exklusives ODER) mit zwei "
+"Eingängen."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:486
 #, no-wrap
 msgid "xor2 Syntax"
-msgstr ""
+msgstr "xor2 Syntax"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:489
 #, no-wrap
 msgid "xor2[count=n] | [names=name1[,name2...]]\n"
-msgstr ""
+msgstr "xor2[count=n] | [names=name1[,name2...]]\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:491
 #, no-wrap
 msgid "xor2 Functions"
-msgstr ""
+msgstr "xor2-Funktionen"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:494
 #, no-wrap
 msgid "xor2.n\n"
-msgstr ""
+msgstr "xor2.n\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:496
 #, no-wrap
 msgid "xor2 Pins"
-msgstr ""
+msgstr "xor2 Pins"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:501
@@ -111728,54 +112209,57 @@ msgid ""
 "xor2.n.in1 (bit, in)\n"
 "xor2.n.out (bit, out)\n"
 msgstr ""
+"xor2.n.in0 (bit, in)\n"
+"xor2.n.in1 (bit, in)\n"
+"xor2.n.out (bit, out)\n"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:503
 #, no-wrap
 msgid "xor2 Truth Table"
-msgstr ""
+msgstr "xor2-Wahrheitstabelle"
 
 #. type: Title ==
 #: src/hal/basic-hal.adoc:514
 #, no-wrap
 msgid "Logic Examples(((HAL Logic Examples)))"
-msgstr ""
+msgstr "Logikbeispiele(((HAL-Logikbeispiele)))"
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:516
 #, no-wrap
 msgid "`and2` example connecting two inputs to one output"
-msgstr ""
+msgstr "'and2'-Beispiel für das Anschließen von zwei Eingängen an einen Ausgang"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:519
 #, no-wrap
 msgid "loadrt and2 count=1\n"
-msgstr ""
+msgstr "loadrt and2 count=1\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:521
 #, no-wrap
 msgid "addf and2.0 servo-thread\n"
-msgstr ""
+msgstr "addf and2.0 servo-thread\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:523
 #, no-wrap
 msgid "net my-sigin1 and2.0.in0 <= parport.0.pin-11-in\n"
-msgstr ""
+msgstr "net my-sigin1 and2.0.in0 <= parport.0.pin-11-in\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:525
 #, no-wrap
 msgid "net my-sigin2 and2.0.in1 <= parport.0.pin-12-in\n"
-msgstr ""
+msgstr "net my-sigin2 and2.0.in1 <= parport.0.pin-12-in\n"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:527
 #, no-wrap
 msgid "net both-on parport.0.pin-14-out <= and2.0.out\n"
-msgstr ""
+msgstr "net both-on parport.0.pin-14-out <= and2.0.out\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:535
@@ -111787,18 +112271,25 @@ msgid ""
 "`pin-14`. So following the truth table for `and2` if pin 11 and pin 12 are "
 "on then the output pin 14 will be on."
 msgstr ""
+"In dem obigen Beispiel wird eine Kopie von \"and2\" in den Echtzeitbereich "
+"geladen und dem Servo-Thread hinzugefügt. Als nächstes wird `Pin-11` des "
+"parallelen Anschlusses mit dem `in0`-Bit des and-Gatters verbunden. Als "
+"nächstes wird `Pin-12` mit dem `in1`-Bit des and-Gatters verbunden. Zuletzt "
+"verbinden wir das Ausgangsbit \"and2\" mit dem parallelen Anschluss \"Pin-"
+"14\". Wenn also nach der Wahrheitstabelle für \"and2\" Pin 11 und Pin 12 "
+"eingeschaltet sind, dann ist der Ausgangs-Pin 14 eingeschaltet."
 
 #. type: Title ==
 #: src/hal/basic-hal.adoc:537
 #, no-wrap
 msgid "Conversion Components(((HAL Conversion Components)))"
-msgstr ""
+msgstr "Konvertierungskomponenten(((HAL-Konvertierungskomponenten)))"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:540
 #, no-wrap
 msgid "weighted_sum(((HAL weighted_sum,weighted_sum)))"
-msgstr ""
+msgstr "weighted_sum(((HAL weighted_sum,weighted_sum)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:546
@@ -111808,18 +112299,24 @@ msgid ""
 "to 'binary coded decimal' but with more options. The 'hold' bit interrupts "
 "the input processing, so that the 'sum' value no longer changes."
 msgstr ""
+"Die weighted_sum (engl. für gewichtete Summe) wandelt eine Gruppe von Bits "
+"in eine ganze Zahl um. Die Umwandlung ist die Summe der \"Gewichte\" der "
+"vorhandenen Bits plus eines eventuellen Offsets. Sie ähnelt der 'binär "
+"kodierten Dezimalzahl', hat aber mehr Möglichkeiten. Das 'Hold'-Bit "
+"unterbricht die Eingabeverarbeitung, so dass sich der 'Summen'-Wert nicht "
+"mehr ändert."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:547
 #, no-wrap
 msgid "weighted_sum component loading syntax"
-msgstr ""
+msgstr "Syntax für das Laden der Komponente weighted_sum"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:550
 #, no-wrap
 msgid "loadrt weighted_sum wsum_sizes=size[,size,...]\n"
-msgstr ""
+msgstr "loadrt weighted_sum wsum_sizes=size[,size,...]\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:553
@@ -111827,6 +112324,8 @@ msgid ""
 "Creates groups of `weighted_sum`s, each with the given number of input bits "
 "(size)."
 msgstr ""
+"Erzeugt Gruppen von `weighted_sum`s, jede mit der angegebenen Anzahl von "
+"Eingabebits (Größe)."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:555
@@ -111834,23 +112333,25 @@ msgid ""
 "To update the `weighted_sum`, the `process_wsums` must be attached to a "
 "thread."
 msgstr ""
+"Um die \"weighted_sum\" zu aktualisieren, muss der \"process_wsums\" an "
+"einen Thread angehängt werden."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:556
 #, no-wrap
 msgid "add `process_wsums` function"
-msgstr ""
+msgstr "add `process_wsums` function"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:559
 #, no-wrap
 msgid "addf process_wsums servo-thread\n"
-msgstr ""
+msgstr "addf process_wsums servo-thread\n"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:562
 msgid "Which updates the `weighted_sum` component."
-msgstr ""
+msgstr "Which updates the `weighted_sum` component."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:566
@@ -111859,12 +112360,15 @@ msgid ""
 "'0' and '2' are TRUE, they have no offset. The weight ('weight') of bit 0 is "
 "1, that of bit 2 is 4, so the sum is 5."
 msgstr ""
+"Im folgenden Beispiel, einer Kopie des AXIS HAL Konfigurationsfensters, sind "
+"die Bits '0' und '2' TRUE, sie haben keinen Offset. Das Gewicht (\"weight\") "
+"von Bit 0 ist 1, das von Bit 2 ist 4, die Summe ist also 5."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:567
 #, no-wrap
 msgid "`weighted_sum` Example"
-msgstr ""
+msgstr "Beispiel zu `weighted_sum`"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:582
@@ -111884,12 +112388,27 @@ msgid ""
 "    10  s32   I/O             0  wsum.0.offset\n"
 "    10  s32   Out             5  wsum.0.sum\n"
 msgstr ""
+"Komonenten-Pins:\n"
+"Owner   Typ   Richtung  Wert   Name\n"
+"    10  bit   In           TRUE  wsum.0.bit.0.in\n"
+"    10  s32   I/O             1  wsum.0.bit.0.weight\n"
+"    10  bit   In          FALSE  wsum.0.bit.1.in\n"
+"    10  s32   I/O             2  wsum.0.bit.1.weight\n"
+"    10  bit   In           TRUE  wsum.0.bit.2.in\n"
+"    10  s32   I/O             4  wsum.0.bit.2.weight\n"
+"    10  bit   In          FALSE  wsum.0.bit.3.in\n"
+"    10  s32   I/O             8  wsum.0.bit.3.weight\n"
+"    10  bit   In          FALSE  wsum.0.hold\n"
+"    10  s32   I/O             0  wsum.0.offset\n"
+"    10  s32   Out             5  wsum.0.sum\n"
 
 #. type: Title =
 #: src/hal/canonical-devices.adoc:5
 #, no-wrap
 msgid "Canonical Device Interfaces(((HAL Canonical Device Interfaces)))"
 msgstr ""
+"Kanonische Geräteschnittstellen (engl. canonical device interfaces)(((HAL "
+"Canonical Device Interfaces, HAL Kanonische Geräteschnittstellen)))"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:12
@@ -111898,6 +112417,10 @@ msgid ""
 "supplied by \"canonical devices\". All HAL device drivers should supply the "
 "same pins and parameters, and implement the same behavior."
 msgstr ""
+"Die folgenden Abschnitte zeigen die Pins, Parameter und Funktionen, die von "
+"\"kanonischen Geräten\" bereitgestellt werden. Alle HAL-Gerätetreiber "
+"sollten die gleichen Pins und Parameter bereitstellen und das gleiche "
+"Verhalten implementieren."
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:17
@@ -111906,51 +112429,56 @@ msgid ""
 "a canonical device. The `<device-name>`, `<device-num>`, and `<chan-num>` "
 "fields are set based on the characteristics of the real device."
 msgstr ""
+"Beachten Sie, dass nur die Felder `<io-type>` und `<specific-name>` für ein "
+"kanonisches Gerät definiert sind. Die Felder `<device-name>`, `<device-num>` "
+"und `<chan-num>` werden auf der Grundlage der Eigenschaften des realen "
+"Geräts festgelegt."
 
 #. type: Title ==
 #: src/hal/canonical-devices.adoc:19
 #, no-wrap
 msgid "Digital Input(((HAL Digital Input)))"
-msgstr ""
+msgstr "Digitaler Eingang(((HAL Digitaler Eingang)))"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:22
 msgid "The canonical digital input (I/O type field: `digin`) is quite simple."
 msgstr ""
+"Der kanonische Digitaleingang (E/A-Typfeld: \"digin\") ist recht einfach."
 
 #. type: Title ===
 #: src/hal/canonical-devices.adoc:24
 #, no-wrap
 msgid "Pins(((HAL Digital Input Pins)))"
-msgstr ""
+msgstr "Pins(((HAL Digital Input Pins)))"
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:26
 #, no-wrap
 msgid "(bit) *in*"
-msgstr ""
+msgstr "(bit) *in*"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:27
 msgid "State of the hardware input."
-msgstr ""
+msgstr "Zustand des Hardware-Eingangs."
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:27
 #, no-wrap
 msgid "(bit) *in-not*"
-msgstr ""
+msgstr "(bit) *in-not*"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:28
 msgid "Inverted state of the input."
-msgstr ""
+msgstr "Invertierter Zustand des Eingangs."
 
 #. type: Title ===
 #: src/hal/canonical-devices.adoc:30
 #, no-wrap
 msgid "Parameters(((HAL Digital Input Parameters)))"
-msgstr ""
+msgstr "Parameter(((HAL Digital Input Parameter)))"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:33 man/man3/rtapi_app_exit.3rtapi:14
@@ -111960,93 +112488,99 @@ msgstr ""
 #: man/man9/threads.9:43
 #, no-wrap
 msgid "None"
-msgstr ""
+msgstr "Keine"
 
 #. type: Title ===
 #: src/hal/canonical-devices.adoc:35
 #, no-wrap
 msgid "Functions(((HAL Digital Input Functions)))"
-msgstr ""
+msgstr "Funktionen(((HAL Digital Input Functionen)))"
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:37 src/hal/canonical-devices.adoc:89
 #, no-wrap
 msgid "(funct) *read*"
-msgstr ""
+msgstr "(funct) *read*"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:38
 msgid "Read hardware and set `in` and `in-not` HAL pins."
-msgstr ""
+msgstr "Lesen der Hardware und Setzen der HAL-Pins \"in\" und \"in-not\"."
 
 #. type: Title ==
 #: src/hal/canonical-devices.adoc:40
 #, no-wrap
 msgid "Digital Output(((HAL Digital Output)))"
-msgstr ""
+msgstr "Digitaler Ausgang(((HAL Digital Output)))"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:44
 msgid ""
 "The canonical digital output (I/O type field: `digout`) is also very simple."
 msgstr ""
+"Der kanonische digitale Ausgang (engl. output) (E/A-Typfeld: `digout`) ist "
+"ebenfalls sehr einfach."
 
 #. type: Title ===
 #: src/hal/canonical-devices.adoc:46
 #, no-wrap
 msgid "Pins(((HAL Digital Output Pins)))"
-msgstr ""
+msgstr "Pins(((HAL Digital Output Pins)))"
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:48
 #, no-wrap
 msgid "(bit) *out*"
-msgstr ""
+msgstr "(bit) *out*"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:49
 msgid "Value to be written (possibly inverted) to the hardware output."
 msgstr ""
+"Wert, der (eventuell invertiert) an den Hardware-Ausgang geschrieben werden "
+"soll."
 
 #. type: Title ===
 #: src/hal/canonical-devices.adoc:51
 #, no-wrap
 msgid "Parameters(((HAL Digital Output Parameters)))"
-msgstr ""
+msgstr "Parameter(((HAL Digital Output Parameter))"
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:53
 #, no-wrap
 msgid "(bit) *invert*"
-msgstr ""
+msgstr "(bit) *invert*"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:54
 msgid "If TRUE, *out* is inverted before writing to the hardware."
-msgstr ""
+msgstr "Wenn TRUE, wird *out* vor dem Schreiben in die Hardware invertiert."
 
 #. type: Title ===
 #: src/hal/canonical-devices.adoc:56
 #, no-wrap
 msgid "Functions(((HAL Digital Output Functions)))"
-msgstr ""
+msgstr "Funktionen(((HAL Digital Output Funktionen)))"
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:58 src/hal/canonical-devices.adoc:128
 #, no-wrap
 msgid "(funct) *write*"
-msgstr ""
+msgstr "(funct) *write*"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:59
 msgid "Read *out* and *invert*, and set hardware output accordingly."
 msgstr ""
+"Lesen Sie *out* und *invert* und stellen Sie die Hardwareausgabe "
+"entsprechend ein."
 
 #. type: Title ==
 #: src/hal/canonical-devices.adoc:61
 #, no-wrap
 msgid "Analog Input(((HAL Analog Input)))"
-msgstr ""
+msgstr "Analoger Eingang(((HAL-Analogeingang)))"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:66
@@ -112055,6 +112589,9 @@ msgid ""
 "for analog to digital converters, which convert e.g. voltage to a continuous "
 "range of values."
 msgstr ""
+"Der kanonische Analogeingang (E/A-Typ: \"adcin\"). Dieser wird "
+"voraussichtlich für Analog-Digital-Wandler verwendet, die z. B. Spannung in "
+"einen kontinuierlichen Wertebereich umwandeln."
 
 #. type: Title ===
 #: src/hal/canonical-devices.adoc:68
@@ -112188,12 +112725,14 @@ msgstr ""
 #: src/hal/canonical-devices.adoc:108
 #, no-wrap
 msgid "Parameters(((HAL Analog Output Parameters)))"
-msgstr ""
+msgstr "Parameter(HAL Analog Output-Parameter)"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:112
 msgid "This will be added to the *value* before the hardware is updated"
 msgstr ""
+"Dies wird zu dem *Wert* (engl. value) hinzugefügt, bevor die Hardware "
+"aktualisiert wird."
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:114
@@ -112201,12 +112740,14 @@ msgid ""
 "This should be set so that an input of 1 on the *value* pin will cause the "
 "analog output pin to read 1 volt."
 msgstr ""
+"Dies sollte so eingestellt werden, dass eine Eingabe von 1 am *value*-Pin "
+"dazu führt, dass der Analogausgangspin 1 Volt anzeigt."
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:114
 #, no-wrap
 msgid "(float) *high_limit* (optional)"
-msgstr ""
+msgstr "(float) *high_limit* (optional)"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:117
@@ -112214,12 +112755,15 @@ msgid ""
 "When calculating the value to output to the hardware, if *value* + *offset* "
 "is greater than *high_limit*, then *high_limit* will be used instead."
 msgstr ""
+"Wenn bei der Berechnung des an die Hardware auszugebenden Wertes *value* + "
+"*offset* größer ist als *high_limit*, wird stattdessen *high_limit* "
+"verwendet."
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:117
 #, no-wrap
 msgid "(float) *low_limit* (optional)"
-msgstr ""
+msgstr "(float) *low_limit* (optional)"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:120
@@ -112227,12 +112771,14 @@ msgid ""
 "When calculating the value to output to the hardware, if *value* + *offset* "
 "is less than *low_limit*, then *low_limit* will be used instead."
 msgstr ""
+"Wenn bei der Berechnung des an die Hardware auszugebenden Wertes *value* + "
+"*offset* kleiner als *low_limit* ist, wird stattdessen *low_limit* verwendet."
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:120
 #, no-wrap
 msgid "(float) *bit_weight* (optional)"
-msgstr ""
+msgstr "(float) *bit_weight* (optional)"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:122
@@ -112240,12 +112786,14 @@ msgid ""
 "The value of one least significant bit (LSB), in volts (or mA, for current "
 "outputs)"
 msgstr ""
+"Der Wert des niedrigstwertigen Bits (LSB) in Volt (oder mA bei "
+"Stromausgängen)"
 
 #. type: Labeled list
 #: src/hal/canonical-devices.adoc:122
 #, no-wrap
 msgid "(float) *hw_offset*  (optional)"
-msgstr ""
+msgstr "(float) *hw_offset*  (optional)"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:124
@@ -112253,12 +112801,14 @@ msgid ""
 "The actual voltage (or current)  that will be output if 0 is written to the "
 "hardware."
 msgstr ""
+"Die tatsächliche Spannung (oder Stromstärke), die ausgegeben wird, wenn 0 in "
+"die Hardware geschrieben wird."
 
 #. type: Title ===
 #: src/hal/canonical-devices.adoc:126
 #, no-wrap
 msgid "Functions(((HAL Analog Output Functions)))"
-msgstr ""
+msgstr "Funktionen(((HAL Analog Output Funktionen)))"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:137
@@ -112271,12 +112821,20 @@ msgid ""
 "and output to the adc (*scale* * *value*) + *offset*. If enable is false, "
 "then output 0."
 msgstr ""
+"Dies bewirkt, dass der berechnete Wert an die Hardware ausgegeben wird. Wenn "
+"enable false ist, wird 0 ausgegeben, unabhängig von *value*, *scale* und "
+"*offset*.  Die Bedeutung von \"0\" ist von der Hardware abhängig. Bei einem "
+"bipolaren 12-Bit-A/D kann es z. B. erforderlich sein, 0x1FF (mittlere Skala) "
+"an den D/A zu schreiben, um 0 Volt vom Hardware-Pin zu erhalten. Wenn enable "
+"true ist, werden Skala, Offset und Wert gelesen und an den ADC ausgegeben "
+"(*scale* (Skala) * *value* (Wert)) + *offset*. Wenn enable false ist, dann "
+"wird 0 ausgegeben."
 
 #. type: Title =
 #: src/hal/comp.adoc:5
 #, no-wrap
 msgid "HAL Component Generator(((HAL Component Generator)))"
-msgstr ""
+msgstr "HAL-Komponentengenerator(((HAL-Komponentengenerator)))"
 
 #. type: Plain text
 #: src/hal/comp.adoc:18
@@ -112285,6 +112843,10 @@ msgid ""
 "to 'rtapi_' and 'hal_' functions and associated error checking.  "
 "'halcompile' will write all this code for you, automatically."
 msgstr ""
+"Das Schreiben einer HAL-Komponente kann ein langwieriger Prozess sein, der "
+"zum größten Teil aus Aufrufen der Funktionen 'rtapi_' und 'hal_' und der "
+"damit verbundenen Fehlerprüfung besteht. 'halcompile' schreibt all diesen "
+"Code automatisch für Sie."
 
 #. type: Plain text
 #: src/hal/comp.adoc:21
@@ -112292,6 +112854,9 @@ msgid ""
 "Compiling a HAL component is also much easier when using 'halcompile', "
 "whether the component is part of the LinuxCNC source tree, or outside it."
 msgstr ""
+"Das Kompilieren einer HAL-Komponente ist auch viel einfacher, wenn man "
+"'halcompile' benutzt, egal ob die Komponente Teil des LinuxCNC-Quellbaums "
+"ist oder nicht."
 
 #. type: Plain text
 #: src/hal/comp.adoc:25
@@ -112300,12 +112865,15 @@ msgid ""
 "80 lines of code. The equivalent component is very short when written using "
 "the 'halcompile' preprocessor:"
 msgstr ""
+"Eine einfache Komponente wie \"ddt\", die in C kodiert ist, umfasst "
+"beispielsweise etwa 80 Zeilen Code. Die entsprechende Komponente ist sehr "
+"kurz, wenn sie mit dem Präprozessor \"halcompile\" geschrieben wird:"
 
 #. type: Block title
 #: src/hal/comp.adoc:27
 #, no-wrap
 msgid "Simple Component Example"
-msgstr ""
+msgstr "Beispiel für eine einfache Komponente"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:39
@@ -112322,6 +112890,16 @@ msgid ""
 "out = (tmp - old) / fperiod;\n"
 "old = tmp;\n"
 msgstr ""
+"component ddt \"Berechne die Ableitung der Eingangsfunktion\";\n"
+"pin in float in;\n"
+"pin out float out;\n"
+"variable double old;\n"
+"function _;\n"
+"license \"GPL\"; // gibt GPL v2 oder höher an\n"
+";;\n"
+"float tmp = in;\n"
+"out = (tmp - old) / fperiod;\n"
+"old = tmp;\n"
 
 #. type: Plain text
 #: src/hal/comp.adoc:46
@@ -112331,12 +112909,17 @@ msgid ""
 "main menu 'System -> Administration -> Synaptic package manager' or running "
 "one of the following commands in a terminal window:"
 msgstr ""
+"Um eine Komponente zu kompilieren, wenn eine gepackte Version von LinuxCNC "
+"verwendet wird, müssen Entwicklungspakete installiert werden, indem man "
+"entweder Synaptic aus dem Hauptmenü 'System -> Administration -> Synaptic "
+"package manager' benutzt oder einen der folgenden Befehle in einem "
+"Terminalfenster ausführt:"
 
 #. type: Block title
 #: src/hal/comp.adoc:47
 #, no-wrap
 msgid "Development packages installation"
-msgstr ""
+msgstr "Installation von Entwicklungspaketen"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:52
@@ -112346,6 +112929,9 @@ msgid ""
 "# or\n"
 "sudo apt install linuxcnc-uspace-dev\n"
 msgstr ""
+"sudo apt install linuxcnc-dev\n"
+"# oder\n"
+"sudo apt install linuxcnc-uspace-dev\n"
 
 #. type: Plain text
 #: src/hal/comp.adoc:57
@@ -112353,18 +112939,23 @@ msgid ""
 "Another method is using the Synaptic package manager, from the Applications "
 "menu, to install the `linuxcnc-dev` or `linuxcnc-uspace-dev` packages."
 msgstr ""
+"Eine andere Methode ist die Verwendung des Synaptic-Paketmanagers aus dem "
+"Anwendungsmenü, um die Pakete `linuxcnc-dev` oder `linuxcnc-uspace-dev` zu "
+"installieren."
 
 #. type: Title ==
 #: src/hal/comp.adoc:58
 #, no-wrap
 msgid "Using a Component"
-msgstr ""
+msgstr "Verwendung einer Komponente"
 
 #. type: Plain text
 #: src/hal/comp.adoc:61
 msgid ""
 "Components need to be loaded and added to a thread before it can be used."
 msgstr ""
+"Komponenten müssen geladen und einem Thread hinzugefügt werden, bevor er "
+"verwendet werden kann."
 
 #. type: delimited block -
 #: src/hal/comp.adoc:67
@@ -112374,6 +112965,9 @@ msgid ""
 "loadrt ddt\n"
 "addf ddt.0 servo-thread\n"
 msgstr ""
+"loadrt threads name1=servo-thread period1=1000000\n"
+"loadrt ddt\n"
+"addf ddt.0 servo-thread\n"
 
 #. type: Plain text
 #: src/hal/comp.adoc:71
@@ -112381,6 +112975,8 @@ msgid ""
 "More information on 'loadrt' and 'addf' can be found in the <<cha:basic-hal-"
 "reference,Hal Basics>>."
 msgstr ""
+"More information on 'loadrt' and 'addf' can be found in the <<cha:basic-hal-"
+"reference,HAL Grundlagen>>."
 
 #. type: Plain text
 #: src/hal/comp.adoc:74
@@ -112388,12 +112984,14 @@ msgid ""
 "To test your component you can follow the examples in the <<cha:hal-tutorial,"
 "HAL Tutorial>>."
 msgstr ""
+"Um Ihre Komponente zu testen, können Sie den Beispielen im <<cha:hal-"
+"tutorial,HAL Tutorial>> folgen."
 
 #. type: Title ==
 #: src/hal/comp.adoc:75
 #, no-wrap
 msgid "Definitions"
-msgstr ""
+msgstr "Definitionen"
 
 #. type: Plain text
 #: src/hal/comp.adoc:80
@@ -112402,6 +113000,9 @@ msgid ""
 "'halcmd loadrt'. One '.comp' file specifies one component. The component "
 "name and file name must match."
 msgstr ""
+"'component' - Eine Komponente ist ein einzelnes Echtzeitmodul, das mit "
+"'halcmd loadrt' geladen wird. Eine '.comp'-Datei gibt eine Komponente an. "
+"Der Komponentenname und der Dateiname müssen übereinstimmen."
 
 #. type: Plain text
 #: src/hal/comp.adoc:85
@@ -112411,6 +113012,10 @@ msgid ""
 "functions, and data) but behave independently when their pins, parameters, "
 "and data have different values."
 msgstr ""
+"'instance' – Eine Komponente kann null oder mehr Instanzen haben. Jede "
+"Instanz einer Komponente wird gleich erstellt (sie haben alle dieselben "
+"Pins, Parameter, Funktionen und Daten), verhalten sich jedoch unabhängig, "
+"wenn ihre Pins, Parameter und Daten unterschiedliche Werte haben."
 
 #. type: Plain text
 #: src/hal/comp.adoc:93
@@ -112422,18 +113027,26 @@ msgid ""
 "provide a pin with the current UNIX time, or a hardware driver for the "
 "internal PC speaker)"
 msgstr ""
+"'singleton' - Es ist möglich, dass eine Komponente ein \"Singleton\" ist, in "
+"diesem Fall wird genau eine Instanz erstellt. Es ist selten sinnvoll, eine "
+"\"Singleton\"-Komponente zu schreiben, es sei denn, es kann buchstäblich nur "
+"ein einziges Objekt dieser Art im System geben (z.B. eine Komponente, deren "
+"Zweck es ist, einen Pin mit der aktuellen UNIX-Zeit zu versehen, oder ein "
+"Hardware-Treiber für den internen PC-Lautsprecher)"
 
 #. type: Title ==
 #: src/hal/comp.adoc:94
 #, no-wrap
 msgid "Instance creation"
-msgstr ""
+msgstr "Erstellung einer Instanz"
 
 #. type: Plain text
 #: src/hal/comp.adoc:98
 msgid ""
 "For a singleton, the one instance is created when the component is loaded."
 msgstr ""
+"Bei einem Singleton wird eine Instanz erstellt, wenn die Komponente geladen "
+"wird."
 
 #. type: Plain text
 #: src/hal/comp.adoc:104
@@ -114826,62 +115439,69 @@ msgstr ""
 #: src/hal/components.adoc:102
 #, no-wrap
 msgid "Arithmetic and float-components"
-msgstr ""
+msgstr "Arithmetische und Fließkomma-Komponenten"
 
 #. type: Labeled list
 #: src/hal/components.adoc:104
 #, no-wrap
 msgid "abs"
-msgstr ""
+msgstr "abs"
 
 #. type: Plain text
 #: src/hal/components.adoc:105
 msgid ""
 "[[sub:abs]](((abs))) Compute the absolute value and sign of the input signal."
 msgstr ""
+"[[sub:abs]](((abs))) Berechnet den Absolutwert und das Vorzeichen des "
+"Eingangssignals."
 
 #. type: Labeled list
 #: src/hal/components.adoc:106
 #, no-wrap
 msgid "blend"
-msgstr ""
+msgstr "blend"
 
 #. type: Plain text
 #: src/hal/components.adoc:107
 msgid "(((blend))) Perform linear interpolation between two values."
 msgstr ""
+"(((blend))) Führt eine lineare Interpolation zwischen zwei Werten durch."
 
 #. type: Plain text
 #: src/hal/components.adoc:109
 msgid "(((comp))) Two input comparator with hysteresis."
-msgstr ""
+msgstr "(((comp)))) Komparator mit zwei Eingängen und Hysterese."
 
 #. type: Plain text
 #: src/hal/components.adoc:111
 msgid "(((constant))) Use a parameter to set the value of a pin."
 msgstr ""
+"(((constant))) Verwenden Sie einen Parameter, um den Wert eines Pins "
+"festzulegen."
 
 #. type: Labeled list
 #: src/hal/components.adoc:112
 #, no-wrap
 msgid "sum2"
-msgstr ""
+msgstr "sum2"
 
 #. type: Plain text
 #: src/hal/components.adoc:113
 msgid "(((sum2))) Sum of two inputs (each with a gain) and an offset."
 msgstr ""
+"(((sum2))) Summe aus zwei Eingängen (jeweils mit einem Verstärkungsfaktor) "
+"und einem Offset."
 
 #. type: Labeled list
 #: src/hal/components.adoc:114
 #, no-wrap
 msgid "counter"
-msgstr ""
+msgstr "counter (engl. für Zähler)"
 
 #. type: Plain text
 #: src/hal/components.adoc:115
 msgid "(((counter))) Counts input pulses (deprecated)."
-msgstr ""
+msgstr "(((counter))) Zählt Eingangsimpulse (veraltet)."
 
 #. type: Plain text
 #: src/hal/components.adoc:118
@@ -114889,123 +115509,136 @@ msgid ""
 "Use the _encoder_ component with _... counter-mode = TRUE_.  See section "
 "<<sec:encoder,encoder>>."
 msgstr ""
+"Verwenden Sie die Komponente _encoder_ mit _... counter-mode = TRUE_.  Siehe "
+"Abschnitt <<sec:encoder,Encoder>>."
 
 #. type: Labeled list
 #: src/hal/components.adoc:119
 #, no-wrap
 msgid "updown"
-msgstr ""
+msgstr "updown"
 
 #. type: Plain text
 #: src/hal/components.adoc:120
 msgid ""
 "(((updown))) Counts up or down, with optional limits and wraparound behavior."
 msgstr ""
+"(((updown))) Zählt aufwärts oder abwärts, mit optionalen Grenzen und "
+"Wraparound-Verhalten."
 
 #. type: Labeled list
 #: src/hal/components.adoc:121
 #, no-wrap
 msgid "ddt"
-msgstr ""
+msgstr "ddt"
 
 #. type: Plain text
 #: src/hal/components.adoc:122
 msgid "(((ddt))) Compute the derivative of the input function."
-msgstr ""
+msgstr "(((ddt))) Berechnen Sie die Ableitung der Eingangsfunktion."
 
 #. type: Labeled list
 #: src/hal/components.adoc:123
 #, no-wrap
 msgid "deadzone"
-msgstr ""
+msgstr "deadzone"
 
 #. type: Plain text
 #: src/hal/components.adoc:124
+#, fuzzy
 msgid "(((deadzone))) Return the center if within the threshold."
 msgstr ""
+"(((deadzone))) Gibt den Mittelpunkt zurück, wenn er innerhalb der Schwelle "
+"liegt."
 
 #. type: Labeled list
 #: src/hal/components.adoc:125
 #, no-wrap
 msgid "hypot"
-msgstr ""
+msgstr "hypot"
 
 #. type: Plain text
 #: src/hal/components.adoc:126
 msgid "(((hypot))) Three-input hypotenuse (Euclidean distance) calculator."
 msgstr ""
+"(((hypot))) Rechner für die Hypotenuse (euklidischer Abstand) mit drei "
+"Eingaben."
 
 #. type: Labeled list
 #: src/hal/components.adoc:127
 #, no-wrap
 msgid "mult2"
-msgstr ""
+msgstr "mult2"
 
 #. type: Plain text
 #: src/hal/components.adoc:128
 msgid "(((mult2))) Product of two inputs."
-msgstr ""
+msgstr "(((mult2))) Produkt aus zwei Eingaben."
 
 #. type: Labeled list
 #: src/hal/components.adoc:129
 #, no-wrap
 msgid "mux16"
-msgstr ""
+msgstr "mux16"
 
 #. type: Plain text
 #: src/hal/components.adoc:130
 msgid "(((mux16))) Select from one of sixteen input values."
 msgstr ""
+"(((mux16))) Auswahl aus einem von sechzehn Eingangswerten (von \"multiplexing"
+"\")."
 
 #. type: Labeled list
 #: src/hal/components.adoc:131
 #, no-wrap
 msgid "mux2"
-msgstr ""
+msgstr "mux2"
 
 #. type: Plain text
 #: src/hal/components.adoc:132
 msgid "(((mux2))) Select from one of two input values."
 msgstr ""
+"(((mux2))) Wahl zwischen zwei Eingangswerten aus (von \"multiplexing\")."
 
 #. type: Labeled list
 #: src/hal/components.adoc:133
 #, no-wrap
 msgid "mux4"
-msgstr ""
+msgstr "mux4"
 
 #. type: Plain text
 #: src/hal/components.adoc:134
 msgid "(((mux4))) Select from one of four input values."
-msgstr ""
+msgstr "(((mux4))) Wähl eines von vier Eingangswerten (von \"multiplexing\")."
 
 #. type: Labeled list
 #: src/hal/components.adoc:135
 #, no-wrap
 msgid "mux8"
-msgstr ""
+msgstr "mux8"
 
 #. type: Plain text
 #: src/hal/components.adoc:136
 msgid "(((mux8))) Select from one of eight input values."
 msgstr ""
+"(((mux8))) Wahl aus einem von acht Eingangswerten (von \"multiplexing\")."
 
 #. type: Labeled list
 #: src/hal/components.adoc:137
 #, no-wrap
 msgid "near"
-msgstr ""
+msgstr "near"
 
 #. type: Plain text
 #: src/hal/components.adoc:138
 msgid "(((near))) Determine whether two values are roughly equal."
-msgstr ""
+msgstr "(((near)))) Bestimmt, ob zwei Werte annähernd gleich sind."
 
 #. type: Labeled list
 #: src/hal/components.adoc:139
 #, no-wrap
 msgid "offset"
-msgstr ""
+msgstr "offset"
 
 #. type: Plain text
 #: src/hal/components.adoc:140
@@ -115013,72 +115646,76 @@ msgid ""
 "(((offset))) Adds an offset to an input, and subtracts it from the feedback "
 "value."
 msgstr ""
+"(((offset))) Fügt einer Eingabe einen Offset hinzu und subtrahiert ihn vom "
+"Feedbackwert."
 
 #. type: Labeled list
 #: src/hal/components.adoc:141
 #, no-wrap
 msgid "integ"
-msgstr ""
+msgstr "integ"
 
 #. type: Plain text
 #: src/hal/components.adoc:142
 msgid "(((integ))) Integrator."
-msgstr ""
+msgstr "(((integ))) Integrator."
 
 #. type: Plain text
 #: src/hal/components.adoc:144
 msgid "(((invert))) Compute the inverse of the input signal."
-msgstr ""
+msgstr "(((invert))) Berechnen Sie die Umkehrung des Eingangssignals."
 
 #. type: Labeled list
 #: src/hal/components.adoc:145
 #, no-wrap
 msgid "wcomp"
-msgstr ""
+msgstr "wcomp"
 
 #. type: Plain text
 #: src/hal/components.adoc:146
 msgid "(((wcomp))) Window comparator."
-msgstr ""
+msgstr "(((wcomp))) Fensterkomparator."
 
 #. type: Labeled list
 #: src/hal/components.adoc:147
 #, no-wrap
 msgid "weighted_sum"
-msgstr ""
+msgstr "weighted_sum"
 
 #. type: Plain text
 #: src/hal/components.adoc:148
 msgid "(((weighted_sum))) Convert a group of bits to an integer."
 msgstr ""
+"(((weighted_sum))) Gewichtete Summe, konvertiert eine Gruppe von Bits in "
+"eine ganze Zahl."
 
 #. type: Labeled list
 #: src/hal/components.adoc:149
 #, no-wrap
 msgid "biquad"
-msgstr ""
+msgstr "biquad"
 
 #. type: Plain text
 #: src/hal/components.adoc:150
 msgid "(((biquad))) Biquad IIR filter"
-msgstr ""
+msgstr "(((biquad))) Biquad-IIR-Filter"
 
 #. type: Labeled list
 #: src/hal/components.adoc:151
 #, no-wrap
 msgid "lowpass"
-msgstr ""
+msgstr "lowpass"
 
 #. type: Plain text
 #: src/hal/components.adoc:152
 msgid "(((lowpass))) Low-pass filter"
-msgstr ""
+msgstr "(((lowpass,Tiefpass))) Tiefpassfilter"
 
 #. type: Labeled list
 #: src/hal/components.adoc:153
 #, no-wrap
 msgid "limit1"
-msgstr ""
+msgstr "limit1"
 
 #. type: Plain text
 #: src/hal/components.adoc:156
@@ -115086,12 +115723,15 @@ msgid ""
 "(((limit1))) Limit the output signal to fall between min and max.  footnote:"
 "[When the input is a position, this means that the 'position' is limited.]"
 msgstr ""
+"(((limit1))) Begrenzt das Ausgangssignal auf einen Wert zwischen min und "
+"max. Fußnote:[Wenn der Eingang eine Position ist, bedeutet dies, dass die "
+"'Position' begrenzt ist.]"
 
 #. type: Labeled list
 #: src/hal/components.adoc:157
 #, no-wrap
 msgid "limit2"
-msgstr ""
+msgstr "limit2"
 
 #. type: Plain text
 #: src/hal/components.adoc:160
@@ -115100,12 +115740,16 @@ msgid ""
 "slew rate to less than maxv per second. footnote:[When the input is a "
 "position, this means that 'position' and 'velocity' are limited.]"
 msgstr ""
+"(((limit2))) Begrenzt das Ausgangssignal auf einen Wert zwischen min und "
+"max.  Begrenzung der Anstiegsgeschwindigkeit auf weniger als maxv pro "
+"Sekunde. Fußnote:[Wenn der Eingang eine Position ist, bedeutet dies, dass "
+"'Position' und 'Geschwindigkeit' begrenzt sind.]"
 
 #. type: Labeled list
 #: src/hal/components.adoc:161
 #, no-wrap
 msgid "limit3"
-msgstr ""
+msgstr "limit3"
 
 #. type: Plain text
 #: src/hal/components.adoc:166
@@ -115115,150 +115759,156 @@ msgid ""
 "than MaxA per second squared.  footnote:[When the input is a position, this "
 "means that the 'position', 'velocity', and 'acceleration' are limited.]"
 msgstr ""
+"(((limit3))) Begrenzt das Ausgangssignal so, dass es zwischen min und max "
+"liegt.  Begrenze die Anstiegsgeschwindigkeit auf weniger als maxv pro "
+"Sekunde.  Begrenzung der zweiten Ableitung auf weniger als MaxA pro Sekunde "
+"zum Quadrat. Fußnote:[Wenn die Eingabe eine Position ist, bedeutet dies, "
+"dass die 'Position', 'Geschwindigkeit' und 'Beschleunigung' begrenzt sind.]"
 
 #. type: Labeled list
 #: src/hal/components.adoc:167
 #, no-wrap
 msgid "maj3"
-msgstr ""
+msgstr "maj3"
 
 #. type: Plain text
 #: src/hal/components.adoc:168
 msgid "(((maj3))) Compute the majority of 3 inputs."
-msgstr ""
+msgstr "(((maj3))) Berechne die Mehrheit von 3 Eingaben."
 
 #. type: Plain text
 #: src/hal/components.adoc:170
 msgid "(((scale))) Applies a scale and offset to its input."
 msgstr ""
+"(((scale))) Wendet eine Skalierung und einen Offset auf seinen Eingang an."
 
 #. type: Title ===
 #: src/hal/components.adoc:171
 #, no-wrap
 msgid "Type conversion"
-msgstr ""
+msgstr "Typumwandlung"
 
 #. type: Labeled list
 #: src/hal/components.adoc:173
 #, no-wrap
 msgid "conv_bit_s32"
-msgstr ""
+msgstr "conv_bit_s32"
 
 #. type: Plain text
 #: src/hal/components.adoc:174
 msgid "(((conv_bit_s32))) Convert a value from bit to s32."
-msgstr ""
+msgstr "(((conv_bit_s32))) Konvertiert einen Wert von bit nach s32."
 
 #. type: Labeled list
 #: src/hal/components.adoc:175
 #, no-wrap
 msgid "conv_bit_u32"
-msgstr ""
+msgstr "conv_bit_u32"
 
 #. type: Plain text
 #: src/hal/components.adoc:176
 msgid "(((conv_bit_u32))) Convert a value from bit to u32."
-msgstr ""
+msgstr "(((conv_bit_u32))) Konvertiert einen Wert von bit nach u32."
 
 #. type: Labeled list
 #: src/hal/components.adoc:177
 #, no-wrap
 msgid "conv_float_s32"
-msgstr ""
+msgstr "conv_float_s32"
 
 #. type: Plain text
 #: src/hal/components.adoc:178
 msgid "(((conv_float_s32))) Convert a value from float to s32."
-msgstr ""
+msgstr "(((conv_float_s32))) Konvertiert einen Wert von float nach s32."
 
 #. type: Labeled list
 #: src/hal/components.adoc:179
 #, no-wrap
 msgid "conv_float_u32"
-msgstr ""
+msgstr "conv_float_u32"
 
 #. type: Plain text
 #: src/hal/components.adoc:180
 msgid "(((conv_float_u32))) Convert a value from float to u32."
-msgstr ""
+msgstr "(((conv_float_u32))) Konvertiert einen Wert von float nach u32."
 
 #. type: Labeled list
 #: src/hal/components.adoc:181
 #, no-wrap
 msgid "conv_s32_bit"
-msgstr ""
+msgstr "conv_s32_bit"
 
 #. type: Plain text
 #: src/hal/components.adoc:182
 msgid "(((conv_s32_bit))) Convert a value from s32 to bit."
-msgstr ""
+msgstr "(((conv_s32_bit))) Konvertiert einen Wert von s32 in Bit."
 
 #. type: Labeled list
 #: src/hal/components.adoc:183
 #, no-wrap
 msgid "conv_s32_float"
-msgstr ""
+msgstr "conv_s32_float"
 
 #. type: Plain text
 #: src/hal/components.adoc:184
 msgid "(((conv_s32_float))) Convert a value from s32 to float."
-msgstr ""
+msgstr "(((conv_s32_float))) Konvertiert einen Wert von s32 in float."
 
 #. type: Labeled list
 #: src/hal/components.adoc:185
 #, no-wrap
 msgid "conv_s32_u32"
-msgstr ""
+msgstr "conv_s32_u32"
 
 #. type: Plain text
 #: src/hal/components.adoc:186
 msgid "(((conv_s32_u32))) Convert a value from s32 to u32."
-msgstr ""
+msgstr "(((conv_s32_u32))) Konvertiert einen Wert von s32 nach u32."
 
 #. type: Labeled list
 #: src/hal/components.adoc:187
 #, no-wrap
 msgid "conv_u32_bit"
-msgstr ""
+msgstr "conv_u32_bit"
 
 #. type: Plain text
 #: src/hal/components.adoc:188
 msgid "(((conv_u32_bit))) Convert a value from u32 to bit."
-msgstr ""
+msgstr "(((conv_u32_bit))) Konvertiert einen Wert von u32 in Bit."
 
 #. type: Labeled list
 #: src/hal/components.adoc:189
 #, no-wrap
 msgid "conv_u32_float"
-msgstr ""
+msgstr "conv_u32_float"
 
 #. type: Plain text
 #: src/hal/components.adoc:190
 msgid "(((conv_u32_float))) Convert a value from u32 to float."
-msgstr ""
+msgstr "(((conv_u32_float))) Konvertiert einen Wert von u32 in float."
 
 #. type: Labeled list
 #: src/hal/components.adoc:191
 #, no-wrap
 msgid "conv_u32_s32"
-msgstr ""
+msgstr "conv_u32_s32"
 
 #. type: Plain text
 #: src/hal/components.adoc:192
 msgid "(((conv_u32_s32))) Convert a value from u32 to s32."
-msgstr ""
+msgstr "(((conv_u32_s32))) Konvertiert einen Wert von u32 nach s32."
 
 #. type: Title ===
 #: src/hal/components.adoc:194
 #, no-wrap
 msgid "Hardware Drivers"
-msgstr ""
+msgstr "Hardware-Treiber"
 
 #. type: Labeled list
 #: src/hal/components.adoc:196
 #, no-wrap
 msgid "hal_ppmc"
-msgstr ""
+msgstr "hal_ppmc"
 
 #. type: Plain text
 #: src/hal/components.adoc:197
@@ -115266,12 +115916,14 @@ msgid ""
 "(((hal_ppmc))) Pico Systems <<cha:pico-drivers,driver>> for analog servo, "
 "PWM and Stepper controller."
 msgstr ""
+"(((hal_ppmc))) Pico Systems <<cha:pico-drivers,Treiber>> für analoge Servo-, "
+"PWM- und Stepper-Controller."
 
 #. type: Labeled list
 #: src/hal/components.adoc:198
 #, no-wrap
 msgid "hm2_7i43"
-msgstr ""
+msgstr "hm2_7i43"
 
 #. type: Plain text
 #: src/hal/components.adoc:199
@@ -115279,12 +115931,14 @@ msgid ""
 "(((hm2_7i43))) Mesa Electronics driver for the 7i43 EPP Anything IO board "
 "with HostMot2. (See the man page for more information)"
 msgstr ""
+"(((hm2_7i43))) Mesa Electronics-Treiber für die 7i43 EPP Anything IO-Karte "
+"mit HostMot2 (weitere Informationen finden Sie in der Manpage)"
 
 #. type: Labeled list
 #: src/hal/components.adoc:200
 #, no-wrap
 msgid "hm2_pci"
-msgstr ""
+msgstr "hm2_pci"
 
 #. type: Plain text
 #: src/hal/components.adoc:201
@@ -115293,12 +115947,15 @@ msgid ""
 "4i68 Anything I/O boards, with HostMot2 firmware.  (See the man page for "
 "more information)"
 msgstr ""
+"(((hm2_pci))) Mesa Electronics-Treiber für die 5i20-, 5i22-, 5i23-, 4i65- "
+"und 4i68 Anything I/O-Karten mit HostMot2-Firmware.  (Siehe die Manpage für "
+"weitere Informationen)"
 
 #. type: Labeled list
 #: src/hal/components.adoc:202
 #, no-wrap
 msgid "hostmot2"
-msgstr ""
+msgstr "hostmot2"
 
 #. type: Plain text
 #: src/hal/components.adoc:203
@@ -115306,12 +115963,14 @@ msgid ""
 "(((hostmot2))) Mesa Electronics <<cha:mesa-hostmot2-driver,driver>> for the "
 "HostMot2 firmware."
 msgstr ""
+"(((hostmot2))) Mesa Electronics <<cha:mesa-hostmot2-driver,Treiber>> für die "
+"HostMot2-Firmware."
 
 #. type: Labeled list
 #: src/hal/components.adoc:204
 #, no-wrap
 msgid "mesa_7i65"
-msgstr ""
+msgstr "mesa_7i65"
 
 #. type: Plain text
 #: src/hal/components.adoc:205
@@ -115319,12 +115978,14 @@ msgid ""
 "(((7i65))) Mesa Electronics driver for the 7i65 eight-axis servo card. (See "
 "the man page for more information)"
 msgstr ""
+"(((7i65))) Mesa Electronics-Treiber für die 7i65 Acht-Achsen-Servokarte. ("
+"Siehe die Manpage für weitere Informationen)"
 
 #. type: Labeled list
 #: src/hal/components.adoc:206
 #, no-wrap
 msgid "pluto_servo"
-msgstr ""
+msgstr "pluto_servo"
 
 #. type: Plain text
 #: src/hal/components.adoc:207
@@ -115332,12 +115993,14 @@ msgid ""
 "(((pluto_servo))) Pluto-P <<cha:pluto-p-driver,driver>> and firmware for the "
 "parallel port FPGA, for servos."
 msgstr ""
+"(((pluto_servo))) Pluto-P <<cha:pluto-p-driver,driver>> und Firmware für den "
+"Parallelport FPGA, für Servos."
 
 #. type: Labeled list
 #: src/hal/components.adoc:208
 #, no-wrap
 msgid "pluto_step"
-msgstr ""
+msgstr "pluto_step"
 
 #. type: Plain text
 #: src/hal/components.adoc:209
@@ -115345,12 +116008,14 @@ msgid ""
 "(((pluto_step))) Pluto-P <<cha:pluto-p-driver,driver>> for the parallel port "
 "FPGA, for steppers."
 msgstr ""
+"(((pluto_step))) Pluto-P <<cha:pluto-p-driver,Treiber>> für den Parallelport "
+"FPGA, für Stepper."
 
 #. type: Labeled list
 #: src/hal/components.adoc:210
 #, no-wrap
 msgid "thc"
-msgstr ""
+msgstr "thc"
 
 #. type: Plain text
 #: src/hal/components.adoc:211
@@ -115358,12 +116023,14 @@ msgid ""
 "(((torch height control))) Torch Height Control using a Mesa THC card or any "
 "analog to velocity input"
 msgstr ""
+"(((Brennerhöhensteuerung))) Brennerhöhensteuerung mit einer Mesa THC-Karte "
+"oder einem beliebigen Analog-/Geschwindigkeitseingang"
 
 #. type: Labeled list
 #: src/hal/components.adoc:212
 #, no-wrap
 msgid "serport"
-msgstr ""
+msgstr "serport"
 
 #. type: Plain text
 #: src/hal/components.adoc:213
@@ -115371,35 +116038,39 @@ msgid ""
 "(((serport))) Hardware driver for the digital I/O bits of the 8250 and 16550 "
 "serial port."
 msgstr ""
+"(((serport))) Hardwaretreiber für die digitalen E/A-Bits der seriellen "
+"Schnittstelle 8250 und 16550."
 
 #. type: Labeled list
 #: src/hal/components.adoc:217
 #, no-wrap
 msgid "kins"
-msgstr ""
+msgstr "kins"
 
 #. type: Plain text
 #: src/hal/components.adoc:218
 msgid "(((kins))) kinematics definitions for LinuxCNC."
-msgstr ""
+msgstr "(((kins))) Kinematik Definitionen für LinuxCNC."
 
 #. type: Labeled list
 #: src/hal/components.adoc:219
 #, no-wrap
 msgid "gantrykins"
-msgstr ""
+msgstr "gantrykins"
 
 #. type: Plain text
 #: src/hal/components.adoc:220
 msgid ""
 "(((gantrykins))) A kinematics module that maps one axis to multiple joints."
 msgstr ""
+"(((gantrykins))) Ein Kinematikmodul, das eine Achse auf mehrere Gelenke "
+"abbildet."
 
 #. type: Labeled list
 #: src/hal/components.adoc:221
 #, no-wrap
 msgid "genhexkins"
-msgstr ""
+msgstr "genhexkins"
 
 #. type: Plain text
 #: src/hal/components.adoc:223
@@ -115407,12 +116078,14 @@ msgid ""
 "(((genhexkins))) Gives six degrees of freedom in position and orientation "
 "(XYZABC).  The location of the motors is defined at compile time."
 msgstr ""
+"(((genhexkins))) Ergibt sechs Freiheitsgrade in Position und Orientierung "
+"(XYZABC).  Die Position der Motoren wird zur Kompilierzeit festgelegt."
 
 #. type: Labeled list
 #: src/hal/components.adoc:224
 #, no-wrap
 msgid "genserkins"
-msgstr ""
+msgstr "genserkins"
 
 #. type: Plain text
 #: src/hal/components.adoc:226
@@ -115420,12 +116093,14 @@ msgid ""
 "(((genserkins))) Kinematics that can model a general serial-link manipulator "
 "with up to 6 angular joints."
 msgstr ""
+"(((genserkins))) Kinematik, die einen allgemeinen Manipulator mit seriellen "
+"Gliedern und bis zu 6 Winkelgelenken modellieren kann."
 
 #. type: Labeled list
 #: src/hal/components.adoc:227
 #, no-wrap
 msgid "maxkins"
-msgstr ""
+msgstr "maxkins"
 
 #. type: Plain text
 #: src/hal/components.adoc:231
@@ -115435,12 +116110,17 @@ msgid ""
 "UVW motion in the rotated coordinate system.  The source file, maxkins.c, "
 "may be a useful starting point for other 5-axis systems."
 msgstr ""
+"(((maxkins))) Kinematik für eine 5-Achsen-Tischfräse namens 'max' mit "
+"schwenkbarem Kopf (B-Achse) und horizontaler Drehung auf dem Tisch (C-Achse)"
+".  Ermöglicht UVW-Bewegung im gedrehten Koordinatensystem.  Die Quelldatei, "
+"maxkins.c, kann ein nützlicher Ausgangspunkt für andere 5-Achsen-Systeme "
+"sein."
 
 #. type: Labeled list
 #: src/hal/components.adoc:232
 #, no-wrap
 msgid "tripodkins"
-msgstr ""
+msgstr "tripodkins"
 
 #. type: Plain text
 #: src/hal/components.adoc:235
@@ -115449,12 +116129,15 @@ msgid ""
 "from three predefined locations (the motors), giving three degrees of "
 "freedom in position (XYZ)."
 msgstr ""
+"(((tripodkins))) Die Gelenke stellen den Abstand des kontrollierten Punktes "
+"von drei vordefinierten Orten (den Motoren) dar, was drei Freiheitsgrade in "
+"der Position (XYZ) ergibt."
 
 #. type: Labeled list
 #: src/hal/components.adoc:236
 #, no-wrap
 msgid "trivkins"
-msgstr ""
+msgstr "trivkins"
 
 #. type: Plain text
 #: src/hal/components.adoc:238
@@ -115462,23 +116145,26 @@ msgid ""
 "(((trivkins))) There is a 1:1 correspondence between joints and axes. Most "
 "standard milling machines and lathes use the trivial kinematics module."
 msgstr ""
+"(((trivkins))) Es besteht eine 1:1-Entsprechung zwischen Gelenken und "
+"Achsen. Die meisten Standardfräs- und -drehmaschinen verwenden das triviale "
+"Kinematikmodul."
 
 #. type: Labeled list
 #: src/hal/components.adoc:239
 #, no-wrap
 msgid "pumakins"
-msgstr ""
+msgstr "pumakins"
 
 #. type: Plain text
 #: src/hal/components.adoc:240
 msgid "(((pumakins))) Kinematics for PUMA-style robots."
-msgstr ""
+msgstr "(((pumakins))) Kinematik für PUMA-ähnliche Roboter."
 
 #. type: Labeled list
 #: src/hal/components.adoc:241
 #, no-wrap
 msgid "rotatekins"
-msgstr ""
+msgstr "rotatekins"
 
 #. type: Plain text
 #: src/hal/components.adoc:242
@@ -115486,41 +116172,44 @@ msgid ""
 "(((rotatekins))) The X and Y axes are rotated 45 degrees compared to the "
 "joints 0 and 1."
 msgstr ""
+"(((rotatekins))) Die X- und Y-Achsen werden um 45 Grad gegenüber den "
+"Gelenken 0 und 1 gedreht."
 
 #. type: Labeled list
 #: src/hal/components.adoc:243
 #, no-wrap
 msgid "scarakins"
-msgstr ""
+msgstr "scarakins"
 
 #. type: Plain text
 #: src/hal/components.adoc:244
 msgid "(((scarakins))) Kinematics for SCARA-type robots."
-msgstr ""
+msgstr "(((scarakins))) Kinematik für SCARA-Roboter."
 
 #. type: Title ===
 #: src/hal/components.adoc:245
 #, no-wrap
 msgid "Motor control"
-msgstr ""
+msgstr "Motor control"
 
 #. type: Labeled list
 #: src/hal/components.adoc:247
 #, no-wrap
 msgid "at_pid"
-msgstr ""
+msgstr "at_pid"
 
 #. type: Plain text
 #: src/hal/components.adoc:248
 msgid ""
 "(((at_pid))) Proportional/integral/derivative controller with auto tuning."
 msgstr ""
+"(((at_pid))) Proportional-/Integral-/Ableitungsregler mit Selbstoptimierung."
 
 #. type: Labeled list
 #: src/hal/components.adoc:249
 #, no-wrap
 msgid "pid"
-msgstr ""
+msgstr "pid"
 
 #. type: Plain text
 #: src/hal/components.adoc:250
@@ -115528,23 +116217,25 @@ msgid ""
 "(((pid))) Proportional/integral/derivative controller. <<sec:pid,"
 "Description>>"
 msgstr ""
+"(((pid))) Proportionaler/integraler/derivativer Regler "
+"<<sec:pid,Beschreibung>>"
 
 #. type: SS
 #: src/hal/components.adoc:251 man/man9/hostmot2.9:796
 #, no-wrap
 msgid "pwmgen"
-msgstr ""
+msgstr "pwmgen"
 
 #. type: Plain text
 #: src/hal/components.adoc:252
 msgid "(((pwmgen))) Software PWM/PDM generation. <<sec:pwmgen,Description>>"
-msgstr ""
+msgstr "(((pwmgen))) Software-PWM/PDM-Erzeugung <<sec:pwmgen,Beschreibung>>"
 
 #. type: SS
 #: src/hal/components.adoc:253 man/man9/hostmot2.9:317
 #, no-wrap
 msgid "encoder"
-msgstr ""
+msgstr "encoder"
 
 #. type: Plain text
 #: src/hal/components.adoc:254
@@ -115552,30 +116243,33 @@ msgid ""
 "(((encoder))) Software counting of quadrature encoder signals. <<sec:encoder,"
 "Description>>."
 msgstr ""
+"(((encoder))) Software-Zählung von Quadratur-Encoder-Signalen. "
+"<<sec:encoder,Description>>."
 
 #. type: SS
 #: src/hal/components.adoc:255 man/man9/hostmot2.9:1002
 #, no-wrap
 msgid "stepgen"
-msgstr ""
+msgstr "stepgen"
 
 #. type: Plain text
 #: src/hal/components.adoc:256
 msgid ""
 "(((stepgen))) Software step pulse generation. <<sec:stepgen,Description>>."
 msgstr ""
+"(((stepgen))) Software-Schrittimpulsgenerierung <<sec:stepgen,Beschreibung>>."
 
 #. type: Title ===
 #: src/hal/components.adoc:257
 #, no-wrap
 msgid "BLDC and 3-phase motor control"
-msgstr ""
+msgstr "BLDC- und 3-Phasen-Motorsteuerung"
 
 #. type: Labeled list
 #: src/hal/components.adoc:259
 #, no-wrap
 msgid "bldc_hall3"
-msgstr ""
+msgstr "bldc_hall3"
 
 #. type: Plain text
 #: src/hal/components.adoc:260
@@ -115583,51 +116277,53 @@ msgid ""
 "(((bldc_hall3))) 3-wire Bipolar trapezoidal commutation BLDC motor driver "
 "using Hall sensors."
 msgstr ""
+"(((bldc_hall3))) 3-Draht-Bipolar-Trapezkommutierungs-BLDC-Motortreiber mit "
+"Hall-Sensoren."
 
 #. type: Labeled list
 #: src/hal/components.adoc:261
 #, no-wrap
 msgid "clarke2"
-msgstr ""
+msgstr "clarke2"
 
 #. type: Plain text
 #: src/hal/components.adoc:262
 msgid "(((clarke2))) Two input version of Clarke transform."
-msgstr ""
+msgstr "(((clarke2))) Zwei-Eingabe-Version der Clarke-Transformation."
 
 #. type: Labeled list
 #: src/hal/components.adoc:263
 #, no-wrap
 msgid "clarke3"
-msgstr ""
+msgstr "clarke3"
 
 #. type: Plain text
 #: src/hal/components.adoc:264
 msgid "(((clarke3))) Clarke (3 phase to cartesian) transform."
-msgstr ""
+msgstr "(((clarke3))) Clarke-Transformation (3-Phasen nach kartesisch)."
 
 #. type: Labeled list
 #: src/hal/components.adoc:265
 #, no-wrap
 msgid "clarkeinv"
-msgstr ""
+msgstr "clarkeinv"
 
 #. type: Plain text
 #: src/hal/components.adoc:266
 msgid "(((clarkeinv))) Inverse Clarke transform."
-msgstr ""
+msgstr "(((clarkeinv))) Inverse Clarke-Transformation."
 
 #. type: Title ===
 #: src/hal/components.adoc:267
 #, no-wrap
 msgid "Other Components"
-msgstr ""
+msgstr "Andere Komponenten"
 
 #. type: Labeled list
 #: src/hal/components.adoc:269
 #, no-wrap
 msgid "charge_pump"
-msgstr ""
+msgstr "charge_pump"
 
 #. type: Plain text
 #: src/hal/components.adoc:271
@@ -116118,7 +116814,7 @@ msgstr ""
 #. type: Plain text
 #: src/hal/general-ref.adoc:28
 msgid "The PID loop output"
-msgstr ""
+msgstr "Der PID-Regelkreis Ausgang"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:32
@@ -116127,12 +116823,16 @@ msgid ""
 "the second pin above could be simply called with _.output_ when it can be "
 "done without causing confusion."
 msgstr ""
+"Gelegentlich kann eine abgekürzte Version des Namens verwendet werden, z. B. "
+"könnte der zweite Pin oben einfach mit _.output_ aufgerufen werden, wenn "
+"dies möglich ist, ohne dass es zu Verwechslungen kommt."
 
 #. type: Title ==
 #: src/hal/general-ref.adoc:34
 #, no-wrap
 msgid "HAL General Naming Conventions(((HAL General Naming Conventions)))"
 msgstr ""
+"Allgemeine HAL-Namenskonventionen(((Allgemeine HAL-Namenskonventionen)))"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:45
@@ -116146,6 +116846,16 @@ msgid ""
 "that problem by defining some conventions, but it will probably be a while "
 "before all the modules are converted to follow them."
 msgstr ""
+"Einheitliche Namenskonventionen würden die Verwendung von HAL wesentlich "
+"erleichtern. Wenn zum Beispiel jeder Encoder-Treiber den gleichen Satz von "
+"Pins zur Verfügung stellen und diese auch gleich benennen würde, wäre es "
+"einfach, von einem Encoder-Treiber zu einem anderen zu wechseln. Leider ist "
+"HAL, wie viele Open-Source-Projekte, eine Kombination aus Dingen, die "
+"entworfen wurden, und Dingen, die sich einfach entwickelt haben. "
+"Infolgedessen gibt es viele Inkonsistenzen. Dieser Abschnitt versucht, "
+"dieses Problem zu lösen, indem er einige Konventionen definiert, aber es "
+"wird wahrscheinlich noch eine Weile dauern, bis alle Module so konvertiert "
+"sind, dass sie ihnen folgen."
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:57
@@ -116161,6 +116871,17 @@ msgid ""
 "structure, if the names provide the necessary information. To do that, all "
 "HAL components should follow these rules:"
 msgstr ""
+"Halcmd und andere Low-Level-HAL-Utilities behandeln HAL-Namen als einzelne "
+"Einheiten ohne interne Struktur. Die meisten Module haben jedoch eine "
+"implizite Struktur. Ein Board bietet beispielsweise mehrere Funktionsblöcke, "
+"jeder Block kann mehrere Kanäle haben, und jeder Kanal hat einen oder "
+"mehrere Pins. Dies führt zu einer Struktur, die einem Verzeichnisbaum "
+"ähnelt. Auch wenn halcmd die Baumstruktur nicht erkennt, kann es durch die "
+"richtige Wahl der Namenskonventionen verwandte Elemente zusammenfassen (da "
+"es die Namen sortiert). Darüber hinaus können Werkzeuge auf höherer Ebene so "
+"gestaltet werden, dass sie eine solche Struktur erkennen, wenn die Namen die "
+"notwendigen Informationen liefern. Um dies zu erreichen, sollten alle HAL-"
+"Komponenten diese Regeln befolgen:"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:60
@@ -116168,12 +116889,15 @@ msgid ""
 "Dots (“.”) separate levels of the hierarchy.  This is analogous to the slash "
 "(“/”) in a filename."
 msgstr ""
+"Punkte (\".\") trennen die einzelnen Ebenen der Hierarchie.  Dies ist "
+"vergleichbar mit dem Schrägstrich (\"/\") in einem Dateinamen."
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:61
 msgid ""
 "Hyphens (“-”) separate words or fields in the same level of the hierarchy."
 msgstr ""
+"Bindestriche („-“) trennen Wörter oder Felder auf derselben Hierarchieebene."
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:65
@@ -116182,17 +116906,23 @@ msgid ""
 "[Underlined characters have been removed, but there are still a few cases of "
 "broken mixture, for example _pid.0.Pgain_ in place of _pid.0.p-gain_.]"
 msgstr ""
+"HAL-Komponenten sollten keine Unterstriche oder \"MixedCase\" verwenden. "
+"footnote:[Die unterstrichenen Zeichen wurden entfernt, aber es gibt immer "
+"noch einige Fälle, in denen die Mischung nicht stimmt, zum Beispiel "
+"_pid.0.Pgain_ anstelle von _pid.0.p-gain_.]"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:66
 msgid "Use only lowercase letters and numbers in names."
-msgstr ""
+msgstr "Verwenden Sie in Namen nur Kleinbuchstaben und Zahlen."
 
 #. type: Title ==
 #: src/hal/general-ref.adoc:68
 #, no-wrap
 msgid "Hardware Driver Naming Conventions(((HAL Hardware Driver Naming Conventions)))"
 msgstr ""
+"Namenskonventionen für Hardwaretreiber(((HAL-Namenskonventionen für "
+"Hardwaretreiber)))"
 
 #. type: delimited block =
 #: src/hal/general-ref.adoc:74
@@ -116200,12 +116930,14 @@ msgid ""
 "Most drivers do not follow these conventions in version 2.0.  This chapter "
 "is really a guide for future developments."
 msgstr ""
+"Die meisten Treiber folgen diesen Konventionen in Version 2.0 nicht.  Dieses "
+"Kapitel ist eher ein Leitfaden für zukünftige Entwicklungen."
 
 #. type: Title ===
 #: src/hal/general-ref.adoc:77
 #, no-wrap
 msgid "Pins/Parameters names(((HAL Hardware Driver Pins/Parameters Names)))"
-msgstr ""
+msgstr "Pins/Parameter-Namen(((HAL Hardware-Treiber Pins/Parameter-Namen)))"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:81
@@ -116213,23 +116945,27 @@ msgid ""
 "Hardware drivers should use five fields (on three levels) to make up a pin "
 "or parameter name, as follows:"
 msgstr ""
+"Hardwaretreiber sollten fünf Felder (auf drei Ebenen) verwenden, um einen "
+"PIN- oder Parameternamen wie folgt zu bilden:"
 
 #. type: delimited block -
 #: src/hal/general-ref.adoc:84
 #, no-wrap
 msgid "<device-name>.<device-num>.<io-type>.<chan-num>.<specific-name>\n"
 msgstr ""
+"<Gerätename>.<Gerätenummer>.<E/A-Typ>.<Kanal-Nummer>.<Spezifischer Name>\n"
+"(engl. <device-name>.<device-num>.<io-type>.<chan-num>.<specific-name>)\n"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:87
 msgid "The individual fields are:"
-msgstr ""
+msgstr "Die einzelnen Felder sind:"
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:88 src/hal/general-ref.adoc:175
 #, no-wrap
 msgid "<device-name>"
-msgstr ""
+msgstr "<Gerätename> (engl. device-name)"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:92
@@ -116237,12 +116973,15 @@ msgid ""
 "The device that the driver is intended to work with. This is most often an "
 "interface board of some type, but there are other possibilities."
 msgstr ""
+"Das Gerät, mit dem der Treiber arbeiten soll. In den meisten Fällen handelt "
+"es sich dabei um eine Schnittstellenkarte, aber es gibt auch andere "
+"Möglichkeiten."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:93 src/hal/general-ref.adoc:178
 #, no-wrap
 msgid "<device-num>"
-msgstr ""
+msgstr "<Gerät-Nr.> (engl. device-num)"
 
 #. FIXME Has this indeed been fixed and footnote should be removed
 #. type: Plain text
@@ -116259,12 +116998,24 @@ msgid ""
 "without having any in number 0. This is a bug that should disappear in "
 "version 2.1.]"
 msgstr ""
+"Es ist möglich, mehr als eine Servokarte, eine parallele Schnittstelle oder "
+"ein anderes Hardwaregerät in einem Computer zu installieren. Die "
+"Gerätenummer identifiziert ein bestimmtes Gerät. Die Gerätenummern beginnen "
+"bei 0 und werden inkrementell erhöht. footnote:[Einige Hardwares verwenden "
+"Jumper oder andere Geräte, um eine spezifische Identifikation für jedes "
+"Gerät zu definieren. Im Idealfall bietet der Treiber dem Benutzer die "
+"Möglichkeit zu sagen: _Gerätenummer 0 ist spezifisch für das Gerät mit der "
+"ID XXX_, seine Untergruppen tragen alle eine Nummer, die mit 0 beginnt. "
+"Zurzeit verwenden einige Treiber jedoch die ID direkt als Peripherienummer. "
+"Das bedeutet, dass es möglich ist, ein Gerät mit der Nummer 2 zu haben, ohne "
+"eines mit der Nummer 0. Dies ist ein Fehler, der in Version 2.1 verschwinden "
+"sollte.]"
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:106 src/hal/general-ref.adoc:181
 #, no-wrap
 msgid "<io-type>"
-msgstr ""
+msgstr "<E/A-Typ> (engl. io-type)"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:118
@@ -116280,12 +117031,23 @@ msgid ""
 "all digital inputs should behave the same when seen from inside the HAL, "
 "regardless of the device."
 msgstr ""
+"Die meisten Geräte bieten mehr als eine Art von E/A. Selbst der einfache "
+"Parallelport hat sowohl digitale Eingänge als auch digitale Ausgänge. "
+"Komplexere Karten können digitale Ein- und Ausgänge, Encoderzähler, PWM- "
+"oder Schrittimpulsgeneratoren, Analog-Digital-Wandler, Digital-Analog-"
+"Wandler oder andere einzigartige Funktionen haben. Der E/A-Typ wird "
+"verwendet, um die Art der E/A zu identifizieren, mit der ein Pin oder "
+"Parameter verbunden ist.  Idealerweise sollten Treiber, die denselben E/A-"
+"Typ implementieren, auch wenn sie für sehr unterschiedliche Geräte bestimmt "
+"sind, einen konsistenten Satz von Pins und Parametern und ein identisches "
+"Verhalten aufweisen. Beispielsweise sollten sich alle digitalen Eingänge von "
+"der HAL aus gesehen gleich verhalten, unabhängig vom Gerät."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:119
 #, no-wrap
 msgid "<chan-num>"
-msgstr ""
+msgstr "<Kanal-Nummer> (engl. channel-number, kurz chan-num)"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:138
@@ -116306,12 +117068,28 @@ msgid ""
 "that controls all four channels (due to hardware limitations). The frequency "
 "parameter should use \"0-3\" as the channel number."
 msgstr ""
+"Praktisch jedes E/A-Gerät verfügt über mehrere Kanäle, und die Kanalnummer "
+"identifiziert einen dieser Kanäle. Wie die Gerätenummern beginnen auch die "
+"Kanalnummern bei Null und erhöhen sich. Fußnote:[Eine Ausnahme von der Regel "
+"\"Kanalnummern beginnen bei Null\" ist der Parallelport. Seine HAL-Pins sind "
+"mit der entsprechenden Pin-Nummer auf dem DB-25-Stecker nummeriert. Dies ist "
+"praktisch für die Verdrahtung, aber inkonsistent mit anderen Treibern. Es "
+"ist umstritten, ob dies ein Fehler oder eine Funktion ist]. Wenn mehr als "
+"ein Gerät installiert ist, beginnen die Kanalnummern auf zusätzlichen "
+"Geräten wieder bei Null. Wenn es möglich ist, eine Kanalnummer größer als 9 "
+"zu haben, dann sollten die Kanalnummern zweistellig sein, mit einer "
+"führenden Null bei Nummern kleiner als 10, um die Sortierreihenfolge zu "
+"erhalten. Einige Module haben Pins und/oder Parameter, die mehr als einen "
+"Kanal betreffen. Ein PWM-Generator kann z. B. vier Kanäle mit vier "
+"unabhängigen \"Tastverhältnis\"-Eingängen haben, aber einen \"Frequenz\"-"
+"Parameter, der alle vier Kanäle steuert (aufgrund von Hardwarebeschränkungen)"
+". Der Frequenzparameter sollte \"0-3\" als Kanalnummer verwenden."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:139
 #, no-wrap
 msgid "<specific-name>"
-msgstr ""
+msgstr "<Spezifischer-Name>"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:149
@@ -116325,35 +117103,46 @@ msgid ""
 "implement. The canonical interfaces are described in the <<cha:hal-canonical-"
 "device-interfaces,Canonical Device Interfaces>> chapter."
 msgstr ""
+"Einem einzelnen E/A-Kanal kann nur ein einziger HAL-Pin zugeordnet sein, "
+"aber die meisten haben mehr als einen. Ein digitaler Eingang hat "
+"beispielsweise zwei Pins, von denen einer den Zustand des physischen Pins "
+"und der andere den gleichen Zustand invertiert darstellt. So kann der "
+"Konfigurator zwischen aktiven High und aktiven Low-Eingängen wählen. Für die "
+"meisten E/A-Typen gibt es einen Standardsatz von Pins und Parametern (die so "
+"genannte \"kanonische Schnittstelle\"), die der Treiber implementieren "
+"sollte. Die kanonischen Schnittstellen sind im Kapitel <<cha:hal-canonical-"
+"device-interfaces,Kanonische Geräte-Schnittstellen>> beschrieben."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:152
 #, no-wrap
 msgid "motenc.0.encoder.2.position"
-msgstr ""
+msgstr "motenc.0.encoder.2.position"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:155
 msgid ""
 "The position output of the third encoder channel on the first Motenc board."
 msgstr ""
+"Der Positionsausgang des dritten Encoderkanals auf der ersten Motenc-Platine."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:156
 #, no-wrap
 msgid "stg.0.din.03.in"
-msgstr ""
+msgstr "stg.0.din.03.in"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:159
 msgid "The state of the fourth digital input on the first Servo-to-Go board."
 msgstr ""
+"Der Zustand des vierten digitalen Eingangs auf der ersten Servo-to-Go-Karte."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:160
 #, no-wrap
 msgid "ppmc.0.pwm.00-03.frequency"
-msgstr ""
+msgstr "ppmc.0.pwm.00-03.frequency"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:163
@@ -116361,12 +117150,14 @@ msgid ""
 "The carrier frequency used for PWM channels 0 through 3 on the first Pico "
 "Systems ppmc board."
 msgstr ""
+"Die für die PWM-Kanäle 0 bis 3 auf der ersten Pico Systems ppmc-Karte "
+"verwendete Trägerfrequenz."
 
 #. type: Title ===
 #: src/hal/general-ref.adoc:165
 #, no-wrap
 msgid "Function Names(((HAL Hardware Driver Function Names)))"
-msgstr ""
+msgstr "Funktionsnamen(((HAL Hardware-Treiber Funktionsnamen)))"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:170
@@ -116375,22 +117166,26 @@ msgid ""
 "read the hardware and update HAL pins, and ones that write to the hardware "
 "using data from HAL pins. They should be named as follows:"
 msgstr ""
+"Hardwaretreiber haben in der Regel nur zwei Arten von HAL-Funktionen: "
+"solche, die aus der Hardware lesen und HAL-Pins aktualisieren, und solche, "
+"die mit Daten von HAL-Pins in die Hardware schreiben. Sie sollten wie folgt "
+"benannt werden:"
 
 #. type: delimited block -
 #: src/hal/general-ref.adoc:173
 #, no-wrap
 msgid "<device-name>-<device-num>.<io-type>-<chan-num-range>.read|write\n"
-msgstr ""
+msgstr "<device-name>-<device-num>.<io-type>-<chan-num-range>.read|write\n"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:177
 msgid "The same as used for pins and parameters."
-msgstr ""
+msgstr "Das gleiche wie für Pins und Parameter."
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:180
 msgid "The specific device that the function will access."
-msgstr ""
+msgstr "Das spezifische Gerät, auf das die Funktion zugreift."
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:193
@@ -116406,12 +117201,24 @@ msgid ""
 "inputs, and then resuming the encoder read will cause problems, then "
 "implement a single function that does everything.]"
 msgstr ""
+"Optional. Eine Funktion kann auf alle E/A auf einer Karte zugreifen oder nur "
+"auf einen bestimmten Typ. So kann es beispielsweise unabhängige Funktionen "
+"zum Lesen von Encoderzählern und zum Lesen von digitalen E/A geben. Für "
+"solche unabhängigen Funktionen gibt das Feld <io-type> die Art der E/A an, "
+"auf die sie zugreifen. Wenn eine einzige Funktion alle von der Karte "
+"bereitgestellten E/A liest, wird <io-type> nicht verwendet. footnote:["
+"Hinweis für Treiberprogrammierer: Implementieren Sie KEINE separaten "
+"Funktionen für verschiedene E/A-Typen, es sei denn, sie sind unterbrechbar "
+"und können in unabhängigen Threads arbeiten. Wenn die Unterbrechung eines "
+"Encoder-Lesevorgangs, das Lesen digitaler Eingänge und die anschließende "
+"Wiederaufnahme des Encoder-Lesevorgangs zu Problemen führen, dann "
+"implementieren Sie eine einzige Funktion, die alles erledigt.]"
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:194
 #, no-wrap
 msgid "<chan-num-range>"
-msgstr ""
+msgstr "<chan-num-range>"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:197
@@ -116419,34 +117226,38 @@ msgid ""
 "Optional. Used only if the <io-type> I/O is broken into groups and accessed "
 "by different functions."
 msgstr ""
+"Optional. Wird nur verwendet, wenn die <io-type> E/A in Gruppen unterteilt "
+"ist und verschiedene Funktionen darauf zugreifen."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:198
 #, no-wrap
 msgid "read|write"
-msgstr ""
+msgstr "read|write"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:200
 msgid "Indicates whether the function reads the hardware or writes to it."
 msgstr ""
+"Gibt an, ob die Funktion die Hardware liest (engl. read) oder in sie "
+"schreibt (engl. write)."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:203
 #, no-wrap
 msgid "motenc.0.encoder.read"
-msgstr ""
+msgstr "motenc.0.encoder.read"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:205
 msgid "Reads all encoders on the first motenc board."
-msgstr ""
+msgstr "Liest alle Encoder auf der ersten Motenc-Platine aus."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:206
 #, no-wrap
 msgid "generic8255.0.din.09-15.read"
-msgstr ""
+msgstr "generic8255.0.din.09-15.read"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:209
@@ -116454,12 +117265,14 @@ msgid ""
 "Reads the second 8 bit port on the first generic 8255 based digital I/O "
 "board."
 msgstr ""
+"Liest den zweiten 8-Bit-Port auf der ersten generischen 8255-basierten "
+"digitalen E/A-Karte."
 
 #. type: Labeled list
 #: src/hal/general-ref.adoc:210
 #, no-wrap
 msgid "ppmc.0.write"
-msgstr ""
+msgstr "ppmc.0.write"
 
 #. type: Plain text
 #: src/hal/general-ref.adoc:213
@@ -116467,12 +117280,14 @@ msgid ""
 "Writes all outputs (step generators, pwm, DACs, and digital) on the first "
 "Pico Systems ppmc board."
 msgstr ""
+"Schreibt alle Ausgänge (Schrittgeneratoren, PWM, DACs und Digital) auf die "
+"erste Pico Systems ppmc-Karte."
 
 #. type: Title =
 #: src/hal/hal-examples.adoc:5
 #, no-wrap
 msgid "HAL Examples(((HAL Examples)))"
-msgstr ""
+msgstr "HAL-Beispiele(((HAL-Beispiele)))"
 
 #. type: Plain text
 #: src/hal/hal-examples.adoc:19
@@ -116483,12 +117298,18 @@ msgid ""
 "file. The custom.hal file will be loaded after the configuration HAL file "
 "and the custom_postgui.hal file is loaded after the GUI has been loaded."
 msgstr ""
+"Bei all diesen Beispielen wird davon ausgegangen, dass Sie mit einer "
+"stepconf-basierten Konfiguration beginnen und zwei Threads 'base-thread' und "
+"'servo-thread' haben. Der stepconf-Assistent erstellt eine leere Datei "
+"custom.hal und eine Datei custom_postgui.hal. Die Datei custom.hal wird nach "
+"der Konfigurations-HAL-Datei geladen und die Datei custom_postgui.hal wird "
+"geladen, nachdem die GUI geladen wurde."
 
 #. type: Title ==
 #: src/hal/hal-examples.adoc:20
 #, no-wrap
 msgid "Connecting Two Outputs"
-msgstr ""
+msgstr "Verbinden von zwei Ausgängen"
 
 #. type: Plain text
 #: src/hal/hal-examples.adoc:25
@@ -119454,7 +120275,7 @@ msgstr ""
 #. type: Plain text
 #: src/hal/halui-examples.adoc:39
 msgid "The hal commands needed to accomplish the above are:"
-msgstr ""
+msgstr "Die für das Vorstehende erforderlichen HAL-Befehle sind:"
 
 #. type: delimited block -
 #: src/hal/halui-examples.adoc:45
@@ -119464,6 +120285,9 @@ msgid ""
 "net program-run-ok and2.0.in1 <= halui.mode.is-auto\n"
 "net remote-program-run halui.program.run <= and2.0.out\n"
 msgstr ""
+"net program-start-btn halui.mode.auto and2.0.in0 <= <your input pin>\n"
+"net program-run-ok and2.0.in1 <= halui.mode.is-auto\n"
+"net remote-program-run halui.program.run <= and2.0.out\n"
 
 #. type: Plain text
 #: src/hal/halui-examples.adoc:49
@@ -119471,6 +120295,8 @@ msgid ""
 "Notice on line one that there are two reader pins, this can also be split up "
 "to two lines like this:"
 msgstr ""
+"Beachten Sie, dass es in der ersten Zeile zwei Leser-Pins gibt, die auch in "
+"zwei Zeilen aufgeteilt werden können:"
 
 #. type: delimited block -
 #: src/hal/halui-examples.adoc:54
@@ -119479,12 +120305,14 @@ msgid ""
 "net program-start-btn halui.mode.auto <= <your input pin>\n"
 "net program-start-btn and2.0.in0\n"
 msgstr ""
+"net program-start-btn halui.mode.auto <= <your input pin>\n"
+"net program-start-btn and2.0.in0\n"
 
 #. type: Title ==
 #: src/hal/halui-examples.adoc:56
 #, no-wrap
 msgid "Pause & Resume"
-msgstr ""
+msgstr "Pause & Fortsetzen"
 
 #. type: Plain text
 #: src/hal/halui-examples.adoc:62
@@ -119493,6 +120321,10 @@ msgid ""
 "signal from an external machine.  The coordination between the two systems "
 "will be provided by two Halui components:"
 msgstr ""
+"Dieses Beispiel wurde entwickelt, um LinuxCNC zu ermöglichen, eine Drehachse "
+"auf ein Signal von einer externen Maschine zu bewegen.  Die Koordination "
+"zwischen den beiden Systemen wird durch zwei Halui Komponenten "
+"bereitgestellt:"
 
 #. type: Plain text
 #: src/hal/halui-examples.adoc:64
@@ -121901,6 +122733,18 @@ msgid ""
 "50uS * 50% = 400 iterations. This also means that you have a 800 possible "
 "duty cycle values (without dithering)"
 msgstr ""
+"'(funct) pwmgen.make-pulses' - Hochgeschwindigkeitsfunktion zur Erzeugung "
+"von PWM-Wellenformen (keine Fließkommazahlen). Die "
+"Hochgeschwindigkeitsfunktion 'pwmgen.make-pulses' sollte im Basis-Thread ("
+"schnellster Thread) ausgeführt werden, je nach den Fähigkeiten des Computers "
+"zwischen 10 und 50 us. Die Periode dieses Threads bestimmt die maximale PWM-"
+"Trägerfrequenz sowie die Auflösung der PWM- oder PDM-Signale. Wenn der Basis-"
+"Thread 50.000 ns beträgt, entscheidet das Modul alle 50 µs, ob es an der "
+"Zeit ist, den Zustand des Ausgangs zu ändern. Bei einem Tastverhältnis von "
+"50 % und einer PWM-Frequenz von 25 Hz bedeutet dies, dass sich der Zustand "
+"des Ausgangs alle (1 / 25) Sekunden / 50 µs * 50 % = 400 Iterationen ändert. "
+"Das bedeutet auch, dass Sie 800 mögliche Tastverhältniswerte haben (ohne "
+"Dithering)"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:347
@@ -122180,11 +123024,25 @@ msgid ""
 "revolution 'encoder') to be used for lathe threading, and may have other "
 "uses as well."
 msgstr ""
+"'encoder.<chan>.position-interpolated' (float, Out) - Position in skalierten "
+"Einheiten, interpoliert zwischen Encoder-Zählungen. +\n"
+"Die 'position-interpolated' versucht, zwischen den Encoderzählungen zu "
+"interpolieren, basierend auf der zuletzt gemessenen Geschwindigkeit. Nur "
+"gültig, wenn die Geschwindigkeit annähernd konstant ist und über der 'min-"
+"speed-estimate' liegt. Nicht für die Lageregelung verwenden, da der Wert bei "
+"niedrigen Geschwindigkeiten, bei Richtungsumkehr und bei "
+"Geschwindigkeitsänderungen falsch ist. +\n"
+"Er ermöglicht jedoch die Verwendung eines Encoders mit niedrigem Impuls pro "
+"Umdrehung (einschließlich eines 'Encoders' mit einem Impuls pro Umdrehung) "
+"für das Gewindeschneiden auf einer Drehmaschine und kann auch für andere "
+"Zwecke verwendet werden."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:444
 msgid "'encoder.<chan>.position-latched (float, Out)' - Not used at this time."
 msgstr ""
+"'encoder. <chan>.position-latched (float, out)' - Wird derzeit nicht "
+"verwendet."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:448
@@ -122193,6 +123051,10 @@ msgid ""
 "length unit. For example, if position-scale is 500, then 1000 counts of the "
 "encoder will be reported as a position of 2.0 units."
 msgstr ""
+"'encoder.<chan>.position-scale (float, I/O)' – Skalierungsfaktor, in "
+"Zählungen pro Längeneinheit. Wenn beispielsweise die Positionsskala 500 "
+"beträgt, werden 1000 Zählwerte des Encoders als Position von 2.0 Einheiten "
+"gemeldet."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:452
@@ -122201,6 +123063,9 @@ msgid ""
 "update-counters. This value is updated more frequently than counts and "
 "position. It is also unaffected by reset or the index pulse."
 msgstr ""
+"'encoder.<chan>.rawcounts (s32, In)' - Die rohe Anzahl, wie durch Update-"
+"Zähler bestimmt. Dieser Wert wird häufiger aktualisiert als Anzahl und "
+"Position. Es ist auch unbeeinflusst von Reset oder dem Indeximpuls."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:454
@@ -122208,6 +123073,8 @@ msgid ""
 "'encoder.<chan>.reset' (bit, In) - When True, force 'counts' and 'position' "
 "to zero immediately."
 msgstr ""
+"'encoder.<chan>.reset' (bit, In) - Wenn True, werden 'counts' und 'position' "
+"sofort auf Null gesetzt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:460
@@ -122218,6 +123085,12 @@ msgid ""
 "magnitude of the true velocity is below min-speed-estimate, the velocity "
 "output is 0."
 msgstr ""
+"'encoder.<chan>.velocity' (float, Out) - Geschwindigkeit in skalierten "
+"Einheiten pro Sekunde. 'encoder' verwendet einen Algorithmus, der das "
+"Quantisierungsrauschen im Vergleich zur einfachen Differenzierung des "
+"'position'-Ausgangs stark reduziert. Wenn der Wert der tatsächlichen "
+"Geschwindigkeit unter der geschätzten Mindestgeschwindigkeit liegt, ist die "
+"Geschwindigkeitsausgabe 0."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:465
@@ -122233,33 +123106,33 @@ msgstr ""
 #: src/hal/rtcomps.adoc:466
 #, no-wrap
 msgid "Encoder Parameters"
-msgstr ""
+msgstr "Encoder-Parameter"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:469
 msgid "'encoder.<chan>.capture-position.time (s32, RO)'"
-msgstr ""
+msgstr "'encoder.<chan>.capture-position.time (s32, RO)'"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:470
 msgid "'encoder.<chan>.capture-position.tmax (s32, RW)'"
-msgstr ""
+msgstr "'encoder.<chan>.capture-position.tmax (s32, RW)'"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:471
 msgid "'encoder.<chan>.update-counters.time (s32, RO)'"
-msgstr ""
+msgstr "'encoder.<chan>.update-counters.time (s32, RO)'"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:472
 msgid "'encoder.<chan>.update-counter.tmax (s32, RW)'"
-msgstr ""
+msgstr "'encoder.<chan>.update-counter.tmax (s32, RW)'"
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:473
 #, no-wrap
 msgid "Encoder Functions"
-msgstr ""
+msgstr "Encoder-Funktionen"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:478
@@ -122268,6 +123141,9 @@ msgid ""
 "encoder counters - running different counters in different threads is not "
 "supported."
 msgstr ""
+"Die Komponente exportiert zwei Funktionen. Jede Funktion wirkt auf alle "
+"Zähler des Encoders - die Ausführung verschiedener Zähler in verschiedenen "
+"Threads wird nicht unterstützt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:481
@@ -122275,6 +123151,8 @@ msgid ""
 "'(funct) encoder.update-counters' - High speed function to count pulses (no "
 "floating point)."
 msgstr ""
+"'(funct) encoder.update-counters' - Hochgeschwindigkeitsfunktion zum Zählen "
+"von Impulsen (kein Gleitkomma)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:483
@@ -122282,12 +123160,14 @@ msgid ""
 "'(funct) encoder.capture-position' - Low speed function to update latches "
 "and scale position."
 msgstr ""
+"'(funct) encoder.capture-position' - Funktion mit niedriger Geschwindigkeit "
+"zur Aktualisierung von Latches und Skalenposition."
 
 #. type: Title ==
 #: src/hal/rtcomps.adoc:485
 #, no-wrap
 msgid "PID(((PID)))"
-msgstr ""
+msgstr "PID(((PID)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:493
@@ -122298,33 +123178,41 @@ msgid ""
 "implement other feedback loops such as speed, torch height, temperature, "
 "etc. The PID Loop Block Diagram is a block diagram of a single PID loop."
 msgstr ""
+"Diese Komponente bietet Proportional/Integral/Derivativ-Regelkreise. Es "
+"handelt sich um eine reine Echtzeitkomponente. Der Einfachheit halber wird "
+"in dieser Diskussion davon ausgegangen, dass es sich um Positionsregelkreise "
+"handelt. Diese Komponente kann jedoch auch zur Implementierung anderer "
+"Rückkopplungsschleifen wie Geschwindigkeit, Brennerhöhe, Temperatur usw. "
+"verwendet werden. Das Blockdiagramm der PID-Schleife ist ein Blockdiagramm "
+"einer einzelnen PID-Schleife."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:495
 #, no-wrap
 msgid "PID Loop Block Diagram(((PID Block Diagram)))"
-msgstr ""
+msgstr "PID-Regelkreis-Blockdiagramm(((PID-Blockdiagramm)))"
 
 #. type: Target for macro image
 #: src/hal/rtcomps.adoc:496
 #, no-wrap
 msgid "images/pid-block-diag.png"
-msgstr ""
+msgstr "images/pid-block-diag.png"
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:498
 #, no-wrap
 msgid "Loading PID"
-msgstr ""
+msgstr "PID laden"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:501
 #, no-wrap
 msgid "halcmd: loadrt pid [num_chan=<loops>] [debug=1]\n"
-msgstr ""
+msgstr "halcmd: loadrt pid [num_chan=<loops>] [debug=1]\n"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:509
+#, fuzzy
 msgid ""
 "'<loops>' is the number of PID loops that you want to install. If 'numchan' "
 "is not specified, one loop will be installed. The maximum number of loops is "
@@ -122332,6 +123220,12 @@ msgid ""
 "In the following descriptions, '<loopnum>' is the loop number of a specific "
 "loop. The first loop is number 0."
 msgstr ""
+"<Schleifen>' ist die Anzahl der PID-Schleifen, die Sie installieren möchten. "
+"Wenn 'numchan' nicht angegeben wird, wird eine Schleife installiert. Die "
+"maximale Anzahl von Schleifen ist 16 (wie durch MAX_CHAN in pid.c definiert)"
+". Jede Schleife ist völlig unabhängig. In den folgenden Beschreibungen ist "
+"'<Schleifennummer>' die Schleifennummer einer bestimmten Schleife. Die erste "
+"Schleife hat die Nummer 0."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:515
@@ -122340,29 +123234,33 @@ msgid ""
 "may be useful during debugging and tuning. By default, the extra pins are "
 "not exported, to save shared memory space and avoid cluttering the pin list."
 msgstr ""
+"Wenn 'debug=1' angegeben ist, exportiert die Komponente einige zusätzliche "
+"Pins, die bei der Fehlersuche und beim Tuning nützlich sein können. "
+"Standardmäßig werden die zusätzlichen Pins nicht exportiert, um gemeinsamen "
+"Speicherplatz zu sparen und die Pin-Liste nicht zu überfrachten."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:516
 #, no-wrap
 msgid "Unloading PID"
-msgstr ""
+msgstr "PID entfernen (engl. unload)"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:519
 #, no-wrap
 msgid "halcmd: unloadrt pid\n"
-msgstr ""
+msgstr "halcmd: unloadrt pid\n"
 
 #. type: Title ===
 #: src/hal/rtcomps.adoc:521
 #, no-wrap
 msgid "PID Pins"
-msgstr ""
+msgstr "PID Pins"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:524
 msgid "The three most important pins are"
-msgstr ""
+msgstr "Die drei wichtigsten Pins sind"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:527
@@ -122370,6 +123268,8 @@ msgid ""
 "'(float) pid.<loopnum>.command' - The desired position, as commanded by "
 "another system component."
 msgstr ""
+"'(float) pid.<Loopnum>.command' - Die gewünschte Position, wie sie von einer "
+"anderen Systemkomponente befohlen wurde."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:529
@@ -122377,6 +123277,8 @@ msgid ""
 "'(float) pid.<loopnum>.feedback' - The present position, as measured by a "
 "feedback device such as an encoder."
 msgstr ""
+"'(Float) pid.<Schleifennummer>.Rückmeldung' - Die aktuelle Position, wie sie "
+"von einem Rückmeldegerät wie einem Encoder gemessen wird."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:531
@@ -122384,6 +123286,8 @@ msgid ""
 "'(float) pid.<loopnum>.output' - A velocity command that attempts to move "
 "from the present position to the desired position."
 msgstr ""
+"'(float) pid.<loopnum>.output' - Ein Geschwindigkeitsbefehl, der versucht, "
+"von der aktuellen Position zur gewünschten Position zu gelangen."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:541
@@ -122397,6 +123301,16 @@ msgid ""
 "velocity units match the position units. If command and feedback are in "
 "meters, then output is in meters per second."
 msgstr ""
+"Bei einer Positionsschleife sind \"Befehl\" und \"Rückmeldung\" in "
+"Positionseinheiten angegeben.  Bei einer linearen Achse können dies Zoll, "
+"mm, Meter oder andere relevante Einheiten sein. Bei einer Winkelachse kann "
+"es sich um Grad, Bogenmaß usw. handeln. Die Einheiten des Ausgangspins "
+"entsprechen der Änderung, die erforderlich ist, damit die Rückmeldung mit "
+"dem Befehl übereinstimmt. Bei einer Positionsschleife ist der \"Ausgang\" "
+"eine Geschwindigkeit in Zoll/Sekunde, mm/Sekunde, Grad/Sekunde usw. "
+"Zeiteinheiten sind immer Sekunden, und die Geschwindigkeitseinheiten "
+"entsprechen den Positionseinheiten. Wenn Befehl und Rückmeldung in Metern "
+"angegeben sind, erfolgt die Ausgabe in Metern pro Sekunde."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:544
@@ -122404,11 +123318,13 @@ msgid ""
 "Each loop has two pins which are used to monitor or control the general "
 "operation of the component."
 msgstr ""
+"Jede Schleife hat zwei Pins, die zur Überwachung oder Steuerung des "
+"allgemeinen Betriebs der Komponente dienen."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:546
 msgid "'(float) pid.<loopnum>.error' - Equals '.command' minus '.feedback'."
-msgstr ""
+msgstr "'(float) pid.<loopnum>.error' - Equals '.command' minus '.feedback'."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:549
@@ -122417,6 +123333,10 @@ msgid ""
 "false, all integrators are reset, and the output is forced to zero. If '."
 "enable' is true, the loop operates normally."
 msgstr ""
+"'(bit) pid.<loopnum>.enable' - Ein Bit, das die Schleife aktiviert. Wenn "
+"'.enable' falsch ist, werden alle Integratoren zurückgesetzt und der Ausgang "
+"wird auf Null gezwungen. Wenn '.enable' wahr ist, arbeitet die Schleife "
+"normal."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:552
@@ -122424,17 +123344,22 @@ msgid ""
 "Pins used to report saturation. Saturation occurs when the output of the PID "
 "block is at its maximum or minimum limit."
 msgstr ""
+"Pins zur Meldung der Sättigung. Eine Sättigung ist gegeben, wenn der Ausgang "
+"des PID-Blocks an seinem maximalen oder minimalen Grenzwert liegt."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:554
 msgid "'(bit) pid.<loopnum>.saturated' - True when output is saturated."
 msgstr ""
+"'(Bit) pid. <loopnum>.gesättigt\" - True, wenn die Ausgabe gesättigt ist."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:555
 msgid ""
 "'(float) pid.<loopnum>.saturated_s' - The time the output has been saturated."
 msgstr ""
+"'(float) pid.<loopnum>.saturated_s' – Die Zeit, zu der die Ausgabe zuerst "
+"gesättigt war."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:556
@@ -122442,6 +123367,8 @@ msgid ""
 "'(s32) pid.<loopnum>.saturated_count' - The time the output has been "
 "saturated."
 msgstr ""
+"'(s32) pid. <loopnum>.saturated_count' - Die Dauer, seit der die Ausgabe "
+"gesättigt ist."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:560
@@ -122450,26 +123377,32 @@ msgid ""
 "available as pins so that they can be adjusted dynamically for more advanced "
 "tuning possibilities."
 msgstr ""
+"Die PID-Verstärkungen, Grenzwerte und andere \"abstimmbare\" Merkmale des "
+"Regelkreises sind als Pins verfügbar, so dass sie dynamisch für erweiterte "
+"Abstimmungsmöglichkeiten angepasst werden können."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:562
 msgid "'(float) pid.<loopnum>.Pgain' - Proportional gain"
-msgstr ""
+msgstr "'(float) pid.<loopnum>.Pgain' - Proportionale Verstärkung"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:563
 msgid "'(float) pid.<loopnum>.Igain' - Integral gain"
-msgstr ""
+msgstr "'(float) pid.<loopnum>.Igain' - Integrale Verstärkung"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:564
+#, fuzzy
 msgid "'(float) pid.<loopnum>.Dgain' - Derivative gain"
 msgstr ""
+"'(float) pid.<loopnum>.Dgain' - Abgeleitete (engl. derivative) Verstärkung"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:565
 msgid "'(float) pid.<loopnum>.bias' - Constant offset on output"
 msgstr ""
+"'(float) pid.<loopnum>.bias' - Konstanter Offset (engl. bias) am Ausgang"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:567
@@ -122496,21 +123429,22 @@ msgstr ""
 #: src/hal/rtcomps.adoc:573
 msgid "'(float) pid.<loopnum>.deadband' - Amount of error that will be ignored"
 msgstr ""
+"'(float) pid.<loopnum>.deadband' - Betrag des Fehlers, der ignoriert wird"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:574
 msgid "'(float) pid.<loopnum>.maxerror' - Limit on error"
-msgstr ""
+msgstr "'(float) pid. <loopnum>.maxerror' - Fehlerbegrenzung"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:575
 msgid "'(float) pid.<loopnum>.maxerrorI' - Limit on error integrator"
-msgstr ""
+msgstr "'(float) pid. <loopnum>.maxerrorI' - Limit für Fehlerintegrator"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:576
 msgid "'(float) pid.<loopnum>.maxerrorD' - Limit on error derivative"
-msgstr ""
+msgstr "'(float) pid. <loopnum>.maxerrorD' - Limit für Fehlerableitung"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:577
@@ -122533,6 +123467,8 @@ msgid ""
 "All _max*_ limits are implemented so that if the value of this parameter is "
 "zero, there is no limit."
 msgstr ""
+"Alle _max*_-Grenzwerte sind so implementiert, dass es keinen Grenzwert gibt, "
+"wenn der Wert dieses Parameters Null ist."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:585
@@ -122540,16 +123476,18 @@ msgid ""
 "If 'debug=1' was specified when the component was installed, four additional "
 "pins will be exported:"
 msgstr ""
+"Wenn bei der Installation der Komponente 'debug=1' angegeben wurde, werden "
+"vier zusätzliche Pins exportiert:"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:587
 msgid "'(float) pid.<loopnum>.errorI' - Integral of error."
-msgstr ""
+msgstr "'(float) pid.<Schleifennummer>.errorI' - Integral des Fehlers."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:588
 msgid "'(float) pid.<loopnum>.errorD' - Derivative of error."
-msgstr ""
+msgstr "'(float) pid.<Schleifennummer>.errorD' - Ableitung von error."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:589
@@ -122565,7 +123503,7 @@ msgstr ""
 #: src/hal/rtcomps.adoc:591
 #, no-wrap
 msgid "PID Functions"
-msgstr ""
+msgstr "PID-Funktionen"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:597
@@ -122575,6 +123513,11 @@ msgid ""
 "function, individual loops can be included in different threads and execute "
 "at different rates."
 msgstr ""
+"Die Komponente exportiert eine Funktion für jede PID-Schleife. Diese "
+"Funktion führt alle für die Schleife erforderlichen Berechnungen durch. Da "
+"jede Schleife ihre eigene Funktion hat, können einzelne Schleifen in "
+"verschiedene Threads eingebunden werden und mit unterschiedlichen "
+"Geschwindigkeiten ausgeführt werden."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:600
@@ -122582,9 +123525,12 @@ msgid ""
 "'(funct) pid.<loopnum>.do_pid_calcs' - Performs all calculations for a "
 "single PID loop."
 msgstr ""
+"'(funct) pid.<loopnum>.do_pid_calcs' - Führt alle Berechnungen für eine "
+"einzelne PID-Schleife durch."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:606
+#, fuzzy
 msgid ""
 "If you want to understand the exact algorithm used to compute the output of "
 "the PID loop, refer to figure <<fig:pid-block-diag,PID Loop Block Diagram>>, "
@@ -122592,12 +123538,17 @@ msgid ""
 "course to the code itself. The loop calculations are in the C function "
 "'calc_pid()'."
 msgstr ""
+"Wenn Sie den genauen Algorithmus zur Berechnung des Ausgangs der PID-"
+"Schleife verstehen wollen, lesen Sie die Abbildung <<fig:pid-block-diag,PID-"
+"Regelkreis Block Diagram>>, die Kommentare am Anfang von 'emc2/src/hal/"
+"components/pid.c' und natürlich den Code selbst. Die Schleifenberechnungen "
+"erfolgen in der C-Funktion 'calc_pid()'."
 
 #. type: Title ==
 #: src/hal/rtcomps.adoc:608
 #, no-wrap
 msgid "Simulated Encoder(((Simulated Encoder)))"
-msgstr ""
+msgstr "Simulierter Encoder(((Simulierter Encoder)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:613
@@ -122605,18 +123556,21 @@ msgid ""
 "The simulated encoder is exactly that. It produces quadrature pulses with an "
 "index pulse, at a speed controlled by a HAL pin. Mostly useful for testing."
 msgstr ""
+"Der simulierte Encoder ist genau das. Er erzeugt Quadraturimpulse mit einem "
+"Indeximpuls, und zwar mit einer durch einen HAL-Pin gesteuerten "
+"Geschwindigkeit. Er ist vor allem für Tests nützlich."
 
 #. type: Block title
 #: src/hal/rtcomps.adoc:614
 #, no-wrap
 msgid "Loading sim-encoder"
-msgstr ""
+msgstr "Sim-Encoder laden"
 
 #. type: delimited block -
 #: src/hal/rtcomps.adoc:617
 #, no-wrap
 msgid "halcmd: loadrt sim-encoder num_chan=<number>\n"
-msgstr ""
+msgstr "halcmd: loadrt sim-encoder num_chan=<number>\n"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:622

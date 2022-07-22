@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-07-21 03:05+0000\n"
+"PO-Revision-Date: 2022-07-22 01:50+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -37355,6 +37355,8 @@ msgid ""
 "'-d' or '--device <path>' (default /dev/ttyS0) Set the name of the serial "
 "device node to use"
 msgstr ""
+"'-d' oder '--device <path>' (Standard /dev/ttyS0) Legt den Dateipfad fest "
+"zum Ansprechen des seriellen Geräts"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:36
@@ -37363,6 +37365,9 @@ msgid ""
 "flag. Debug mode will cause all modbus messages to be printed in hex on the "
 "terminal."
 msgstr ""
+"'-g' oder '--debug' Schaltet Debug-Meldungen ein. Dadurch wird auch das "
+"Verbose-Flag gesetzt. Der Debug-Modus bewirkt, dass alle Modbus-Meldungen in "
+"Hexadezimalschrift auf dem Terminal ausgegeben werden."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:39
@@ -37371,6 +37376,9 @@ msgid ""
 "The HAL comp name will be set to <string>, and all pin and parameter names "
 "will begin with <string>."
 msgstr ""
+"'-n' oder '--name <string>' (Standard gs2_vfd) Setzt den Namen des HAL-"
+"Moduls. Der HAL-Comp-Name wird auf <string> gesetzt, und alle Pin- und "
+"Parameternamen beginnen mit <string>."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:41
@@ -37378,6 +37386,9 @@ msgid ""
 "'-p' or '--parity {even,odd,none}' (default odd) Set serial parity to even, "
 "odd, or none."
 msgstr ""
+"'-p' oder '--parity {even,odd,none}' (Voreinstellung odd) Setzt die serielle "
+"Parität auf gerade (engl. even), ungerade (engl. odd) oder keine (engl. "
+"none)."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:44
@@ -37386,11 +37397,16 @@ msgid ""
 "the rate is not one of the following: 110, 300, 600, 1200, 2400, 4800, 9600, "
 "19200, 38400, 57600, 115200"
 msgstr ""
+"'-r' oder '--rate <n>' (Voreinstellung 38400) Setzt die Baudrate auf <n>. Es "
+"ist ein Fehler, wenn die Rate nicht eine der folgenden ist: 110, 300, 600, "
+"1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:45
 msgid "'-s' or '--stopbits {1,2}' (default 1) Set serial stop bits to 1 or 2"
 msgstr ""
+"'-s' oder '--stopbits {1,2}' (Voreinstellung 1) Setzt die Anzahl von "
+"Stopbits auf 1 oder 2"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:47
@@ -37398,11 +37414,14 @@ msgid ""
 "'-t' or '--target <n>' (default 1) Set MODBUS target (slave) number. This "
 "must match the device number you set on the GS2."
 msgstr ""
+"'-t' oder '--target <n>' (Voreinstellung 1) Legt die MODBUS-Zielnummer "
+"(slave) fest. Diese muss mit der Gerätenummer übereinstimmen, die Sie am GS2 "
+"eingestellt haben."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:48
 msgid "'-v' or '--verbose' Turn on debug messages."
-msgstr ""
+msgstr "'-v' oder '--verbose' Schaltet Debug-Meldungen ein."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:50
@@ -37410,6 +37429,8 @@ msgid ""
 "'-A' or '--accel-seconds' <n> (default 10.0) Seconds to accelerate the "
 "spindle from 0 to Max RPM."
 msgstr ""
+"'-A' oder '--accel-seconds' <n> (Voreinstellung 10.0) Sekunden um die "
+"Spindel von 0 auf Max U/min (engl. RPM) zu beschleunigen."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:53
@@ -37418,6 +37439,9 @@ msgid ""
 "spindle from Max RPM to 0. If set to 0.0 the spindle will be allowed to "
 "coast to a stop without controlled deceleration."
 msgstr ""
+"'-D' oder '--decel-seconds' <n> (Voreinstellug 0.0) Sekunden, um die Spindel "
+"von max. U/min auf 0 abzubremsen. Bei einer Einstellung von 0.0 kann die "
+"Spindel ohne kontrollierte Abbremsung bis zum Stillstand ausrollen."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:59
@@ -37429,6 +37453,13 @@ msgid ""
 "the motor is regenerating high voltage. The regenerated voltage gets safely "
 "dumped into the braking resistor."
 msgstr ""
+"'-R' oder '--braking-resistor' (engl. für Bremswiderstand) Dieses Argument "
+"sollte verwendet werden, wenn ein Bremswiderstand am GS2-VFD installiert ist "
+"(siehe Anhang A des GS2-Handbuchs).  Es deaktiviert die "
+"Überspannungsabschaltung bei Verzögerung (siehe GS2 Modbus Parameter 6.05), "
+"so dass der Frequenzumrichter auch in Situationen, in denen der Motor eine "
+"hohe Spannung zurückspeist, weiter bremsen kann. Die rückgespeiste Spannung "
+"wird sicher in den Bremswiderstand abgeleitet."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:63 src/drivers/vfs11.adoc:53
@@ -37436,77 +37467,83 @@ msgid ""
 "That if there are serial configuration errors, turning on verbose may result "
 "in a flood of timeout errors."
 msgstr ""
+"Bei seriellen Konfigurationsfehlern kann das Einschalten von verbose zu "
+"einer Flut von Timeout-Fehlern führen."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:67 src/drivers/gs2.adoc:98
 msgid ""
 "Where <n> is gs2_vfd or the name given during loading with the -n option."
 msgstr ""
+"Dabei ist <n> gs2_vfd oder der Name, der beim Laden mit der Option -n "
+"angegeben wurde."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:69
 msgid "'<n>.DC-bus-volts' (float, out) The DC bus voltage of the VFD"
-msgstr ""
+msgstr "'<n>.DC-bus-volts' (float, out) Die Zwischenkreisspannung des VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:70
 msgid "'<n>.at-speed' (bit, out) when drive is at commanded speed"
 msgstr ""
+"'<n>.at-speed' (bit, out), wenn der Antrieb die befohlene Geschwindigkeit "
+"erreicht"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:71
 msgid "'<n>.err-reset' (bit, in) reset errors sent to VFD"
-msgstr ""
+msgstr "'<n>.err-reset' (bit, in) Rücksetzen der an den VFD gesendeten Fehler"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:72
 msgid "'<n>.firmware-revision' (s32, out) from the VFD"
-msgstr ""
+msgstr "'<n>.firmware-revision' (s32, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:73
 msgid "'<n>.frequency-command' (float, out) from the VFD"
-msgstr ""
+msgstr "'<n>.Frequenz-Befehl' (float, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:74
 msgid "'<n>.frequency-out' (float, out) from the VFD"
-msgstr ""
+msgstr "'<n>.frequency-out' (float, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:75
 msgid "'<n>.is-stopped' (bit, out) when the VFD reports 0 Hz output"
-msgstr ""
+msgstr "'<n>.is-stopped' (Bit, out), wenn der VFD 0 Hz Ausgang meldet"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:76
 msgid "'<n>.load-percentage' (float, out) from the VFD"
-msgstr ""
+msgstr "'<n>.load-percentage' (float, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:77
 msgid "'<n>.motor-RPM' (float, out) from the VFD"
-msgstr ""
+msgstr "'<n>.motor-RPM' (float, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:78
 msgid "'<n>.output-current' (float, out) from the VFD"
-msgstr ""
+msgstr "'<n>.output-current' (float, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:79
 msgid "'<n>.output-voltage' (float, out) from the VFD"
-msgstr ""
+msgstr "'<n>.output-voltage' (float, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:80
 msgid "'<n>.power-factor' (float, out) from the VFD"
-msgstr ""
+msgstr "'<n>.power-factor' (float, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:81
 msgid "'<n>.scale-frequency' (float, out) from the VFD"
-msgstr ""
+msgstr "'<n>.scale-frequency' (float, out) vom VFD"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:84
@@ -37514,31 +37551,37 @@ msgid ""
 "'<n>.speed-command' (float, in) speed sent to VFD in RPM It is an error to "
 "send a speed faster than the Motor Max RPM as set in the VFD"
 msgstr ""
+"'<n>.speed-command' (float, in) an den VFD gesendete Geschwindigkeit in U/"
+"min.\n"
+"Es ist ein Fehler, eine Geschwindigkeit zu senden, die höher ist als die im "
+"VFD eingestellte Motor max. U/min (engl. RPM)."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:85
 msgid "'<n>.spindle-fwd' (bit, in) 1 for FWD and 0 for REV sent to VFD"
-msgstr ""
+msgstr "'<n>.spindle-fwd' (bit, in) 1 für FWD und 0 für REV an VFD gesendet"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:86
 msgid "'<n>.spindle-rev' (bit, in) 1 for REV and 0 if off"
-msgstr ""
+msgstr "'<n>.spindle-rev' (bit, in) 1 für REV und 0 wenn aus"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:87
 msgid "'<n>.spindle-on' (bit, in) 1 for ON and 0 for OFF sent to VFD"
-msgstr ""
+msgstr "'<n>.spindle-on' (bit, in) 1 für EIN und 0 für AUS an VFD gesendet"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:88
 msgid "'<n>.status-1' (s32, out) Drive Status of the VFD (see the GS2 manual)"
-msgstr ""
+msgstr "'<n>.status-1' (s32, out) Antriebsstatus des VFD (siehe GS2-Handbuch)"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:89
 msgid "'<n>.status-2' (s32, out) Drive Status of the VFD (see the GS2 manual)"
 msgstr ""
+"'<n>.status-2' (s32, out) Laufwerksstatus des Frequenzumrichters (siehe "
+"GS2-Handbuch)"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:94
@@ -37547,37 +37590,46 @@ msgid ""
 "the drive is in the run mode is the sum of 3 (run) + 32 (freq set by serial) "
 "+ 128 (operation set by serial)."
 msgstr ""
+"Der Statuswert ist die Summe aller Bits, die eingeschaltet sind. So ist eine "
+"163, die bedeutet, dass sich das Laufwerk im Betriebsmodus befindet, die "
+"Summe aus 3 (Betrieb) + 32 (über die serielle Schnittstelle eingestellte "
+"Frequenz) + 128 (über die serielle Schnittstelle eingestellter Betrieb)."
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:100
 msgid "'<n>.error-count' (s32, RW)"
-msgstr ""
+msgstr "'<n>.error-count' (s32, RW)"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:101
 msgid ""
 "'<n>.loop-time' (float, RW) how often the modbus is polled (default 0.1)"
 msgstr ""
+"'<n>.loop-time' (float, RW) wie oft der Modbus abgefragt wird (Standard 0.1)"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:102
 msgid "'<n>.nameplate-HZ' (float, RW) Nameplate Hz of motor (default 60)"
 msgstr ""
+"'<n>.nameplate-HZ' (float, RW) Typenschild-Hz des Motors (Voreinstellung: 60)"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:103
 msgid "'<n>.nameplate-RPM' (float, RW) Nameplate RPM of motor (default 1730)"
 msgstr ""
+"'<n>.nameplate-RPM' (float, RW) Typenschild-Drehzahl des Motors in U/min "
+"(Voreinstellung: 1730)"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:104
 msgid "'<n>.retval' (s32, RW) the return value of an error in HAL"
-msgstr ""
+msgstr "'<n>.retval' (s32, RW) der Rückgabewert eines Fehlers in HAL"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:105
 msgid "'<n>.tolerance' (s32, RW) speed tolerance (default 0.01)"
 msgstr ""
+"'<n>.tolerance' (s32, RW) Geschwindigkeitstoleranz (Voreinstellung: 0.01)"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:107
@@ -37585,6 +37637,8 @@ msgid ""
 "'<n>.ack-delay' (s32, RW) number of read/write cycles before checking at-"
 "speed (default 2)"
 msgstr ""
+"'<n>.ack-delay' (s32, RW) Anzahl der Lese-/Schreibzyklen vor der Überprüfung "
+"bei Geschwindigkeit (Voreinstellung: 2)"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:110
@@ -37592,12 +37646,14 @@ msgid ""
 "For an example of using this component to drive a spindle see the <<cha:gs2-"
 "spindle,GS2 Spindle>> example."
 msgstr ""
+"Ein Beispiel für die Verwendung dieser Komponente zum Antreiben einer "
+"Spindel finden Sie im Beispiel <<cha:gs2-spindle,GS2 Spindel>>."
 
 #. type: Title =
 #: src/drivers/hostmot2.adoc:5
 #, no-wrap
 msgid "Mesa HostMot2 Driver"
-msgstr ""
+msgstr "Mesa HostMot2-Treiber"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:24
@@ -37611,18 +37667,27 @@ msgid ""
 "to pins on the I/O headers. I/O pins not driven by a Module instance revert "
 "to general-purpose bi-directional digital I/O."
 msgstr ""
+"HostMot2 ist eine FPGA-Konfiguration, die von Mesa Electronics für ihre "
+"'Anything I/O'-Bewegungssteuerungskarten entwickelt wurde. Die Firmware ist "
+"quelloffen, portabel und flexibel. Sie kann (zur Kompilierzeit) mit null "
+"oder mehr Instanzen (ein zur Laufzeit erstelltes Objekt) von jedem der "
+"verschiedenen Module konfiguriert werden: Encoder (Quadraturzähler), PWM-"
+"Generatoren und Schritt-/Differenzgeneratoren. Die Firmware kann (zur "
+"Laufzeit) so konfiguriert werden, dass jede dieser Instanzen mit Pins an den "
+"E/A-Headern verbunden wird. Die nicht von einer Modulinstanz angesteuerten E/"
+"A-Pins werden zu allgemeinen bidirektionalen digitalen E/A Pins."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:25
 #, no-wrap
 msgid "Firmware Binaries"
-msgstr ""
+msgstr "Firmware-Binärdateien"
 
 #. type: Block title
 #: src/drivers/hostmot2.adoc:27
 #, no-wrap
 msgid "50 Pin Header FPGA cards"
-msgstr ""
+msgstr "50 Pin Header FPGA-Karten"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:32
@@ -37631,77 +37696,81 @@ msgid ""
 "different Anything I/O boards. (This list is incomplete, check the hostmot2-"
 "firmware distribution for up-to-date firmware lists.)"
 msgstr ""
+"Mehrere vorkompilierte HostMot2-Firmware-Binärdateien sind für die "
+"verschiedenen Anything-I/O-Karten verfügbar. (Diese Liste ist unvollständig, "
+"schauen Sie in der hostmot2-firmware-Distribution nach aktuellen Firmware-"
+"Listen.)"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:34
 msgid "3x20 (144 I/O pins): using hm2_pci module"
-msgstr ""
+msgstr "3x20 (144 E/A-Pins): mit hm2_pci-Modul"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:35
 msgid "24-channel servo"
-msgstr ""
+msgstr "24-Kanal-Servo"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:36
 msgid "16-channel servo plus 24 step/dir generators"
-msgstr ""
+msgstr "16-Kanal-Servo und 24 Schritt/Richtung (engl. step/dir)-Generatoren"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:38
 msgid "5i22 (96 I/O pins): using hm2_pci module"
-msgstr ""
+msgstr "5i22 (96 E/A-Stifte): mit hm2_pci-Modul"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:39
 msgid "16-channel servo"
-msgstr ""
+msgstr "16-Kanal-Servo"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:40
 msgid "8-channel servo plus 24 step/dir generators"
-msgstr ""
+msgstr "8-Kanal-Servo plus 24 Step/Dir-Generatoren"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:42
 msgid "5i20, 5i23, 4i65, 4i68 (72 I/O pins): using hm2_pci module"
-msgstr ""
+msgstr "5i20, 5i23, 4i65, 4i68 (72 E/A-Stifte): mit hm2_pci-Modul"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:43
 msgid "12-channel servo"
-msgstr ""
+msgstr "12-Kanal-Servo"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:44
 msgid "8-channel servo plus 4 step/dir generators"
-msgstr ""
+msgstr "8-Kanal-Servo plus 4 Step/Dir-Generatoren"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:45
 msgid "4-channel servo plus 8 step/dir generators"
-msgstr ""
+msgstr "4-Kanal-Servo plus 8 Step/Dir-Generatoren"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:47
 msgid "7i43 (48 I/O pins): using hm2_7i43 module"
-msgstr ""
+msgstr "7i43 (48 E/A-Stifte): Verwendung des Moduls hm2_7i43"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:48
 msgid "8-channel servo (8 PWM generators & 8 encoders)"
-msgstr ""
+msgstr "8-Kanal-Servo (8 PWM-Generatoren und 8 Encoder)"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:49
 msgid "4-channel servo plus 4 step/dir generators"
-msgstr ""
+msgstr "4-Kanal-Servo plus 4 Step/Dir-Generatoren"
 
 #. type: Block title
 #: src/drivers/hostmot2.adoc:50
 #, no-wrap
 msgid "DB25 FPGA cards"
-msgstr ""
+msgstr "DB25 FPGA-Karten"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:54
@@ -37709,12 +37778,14 @@ msgid ""
 "The 5i25 Superport FPGA card is preprogrammed when purchased and does not "
 "need a firmware binary."
 msgstr ""
+"Die 5i25 Superport FPGA-Karte ist beim Kauf bereits vorprogrammiert und "
+"benötigt keine binäre Firmware."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:55
 #, no-wrap
 msgid "Installing Firmware"
-msgstr ""
+msgstr "Installieren der Firmware"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:62
@@ -37724,12 +37795,17 @@ msgid ""
 "card. The quickest way to find them is to do a search for 'hostmot2' in the "
 "Synaptic Package Manager. Mark the firmware for installation, then apply."
 msgstr ""
+"Je nachdem, wie Sie LinuxCNC installiert haben, müssen Sie möglicherweise "
+"den Synaptic Package Manager aus dem Systemmenü öffnen und das Paket für "
+"Ihre Mesa-Karte installieren. Der schnellste Weg, um sie zu finden, ist eine "
+"Suche nach \"hostmot2\" in der Synaptic Package Manager zu tun. Markieren "
+"Sie die Firmware für die Installation, und wenden Sie sie an."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:63
 #, no-wrap
 msgid "Loading HostMot2"
-msgstr ""
+msgstr "Laden von HostMot2"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:70
@@ -37740,17 +37816,23 @@ msgid ""
 "PCI- and PC-104/Plus-based Anything I/O boards). The hostmot2 driver must be "
 "loaded first, using a HAL command like this:"
 msgstr ""
+"Die LinuxCNC-Unterstützung für die HostMot2-Firmware ist in einen "
+"generischen Treiber namens 'hostmot2' und zwei Low-Level-I/O-Treiber für die "
+"Anything-I/O-Karten aufgeteilt. Die Low-Level-I/O-Treiber sind 'hm2_7i43' "
+"und 'hm2_pci' (für alle PCI- und PC-104/Plus-basierten Anything-I/O-Karten). "
+"Der hostmot2-Treiber muss zuerst mit einem HAL-Befehl wie diesem geladen "
+"werden:"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:74
 #, no-wrap
 msgid "loadrt hostmot2\n"
-msgstr ""
+msgstr "loadrt hostmot2\n"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:77
 msgid "See the hostmot2(9) man page for details."
-msgstr ""
+msgstr "Siehe die Manpage zu hostmot2(9) für Details."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:82
@@ -37759,6 +37841,10 @@ msgid ""
 "running the HostMot2 firmware. The low-level I/O drivers provide this "
 "access. The low-level I/O drivers are loaded with commands like this:"
 msgstr ""
+"Der Hostmot2-Treiber für sich allein tut nichts, er braucht Zugang zu den "
+"tatsächlichen Boards, auf denen die HostMot2-Firmware läuft. Die Low-Level-I/"
+"O-Treiber stellen diesen Zugang zur Verfügung. Die Low-Level-I/O-Treiber "
+"werden mit Befehlen wie diesem geladen:"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:87
@@ -37767,17 +37853,20 @@ msgid ""
 "loadrt hm2_pci config=\"firmware=hm2/5i20/SVST8_4.BIT\n"
 "       num_encoders=3 num_pwmgens=3 num_stepgens=1\"\n"
 msgstr ""
+"loadrt hm2_pci config=\"firmware=hm2/5i20/SVST8_4.BIT\n"
+"       num_encoders=3 num_pwmgens=3 num_stepgens=1\"\n"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:90
 msgid "The config parameters are described in the hostmot2 man page."
 msgstr ""
+"Die Konfigurationsparameter sind in der Manpage zu hostmot2 beschrieben."
 
 #. type: SS
 #: src/drivers/hostmot2.adoc:91 man/man9/hostmot2.9:1555
 #, no-wrap
 msgid "Watchdog"
-msgstr ""
+msgstr "Watchdog"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:95
@@ -37785,6 +37874,8 @@ msgid ""
 "The HostMot2 firmware may include a watchdog Module; if it does, the "
 "hostmot2 driver will use it."
 msgstr ""
+"Die HostMot2-Firmware kann ein Watchdog-Modul enthalten; wenn dies der Fall "
+"ist, wird es vom Hostmot2-Treiber verwendet."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:98
@@ -37792,6 +37883,8 @@ msgid ""
 "The watchdog must be petted by LinuxCNC periodically or it will bite.  The "
 "hm2 write function (see below) pets the watchdog."
 msgstr ""
+"Der Watchdog muss von Zeit zu Zeit von LinuxCNC gestreichelt werden, sonst "
+"beißt er.  Die hm2 Schreibfunktion (siehe unten) streichelt den Watchdog."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:106
@@ -37803,6 +37896,13 @@ msgid ""
 "pulses, and pwm- and step-generators keep generating signals (which are not "
 "relayed to the motors, because the I/O Pins have become inputs)."
 msgstr ""
+"Wenn der Watchdog anspricht, werden alle E/A-Pins des Boards von ihren "
+"Modulinstanzen getrennt und werden zu hochohmigen Eingängen (hochgezogen).  "
+"Der Zustand der HostMot2-Firmware-Module wird nicht gestört (mit Ausnahme "
+"der Konfiguration der I/O-Pins). Die Encoder-Instanzen zählen weiterhin die "
+"Quadraturimpulse, und die Pwm- und Schrittgeneratoren erzeugen weiterhin "
+"Signale (die nicht an die Motoren weitergeleitet werden, da die I/O-Pins zu "
+"Eingängen geworden sind)."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:109
@@ -37810,6 +37910,8 @@ msgid ""
 "Resetting the watchdog resets the I/O pins to the configuration chosen at "
 "load-time."
 msgstr ""
+"Durch das Zurücksetzen des Watchdogs werden die E/A-Pins auf die zum "
+"Zeitpunkt des Ladens gewählte Konfiguration zurückgesetzt."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:112 man/man9/hostmot2.9:1580
@@ -37817,6 +37919,8 @@ msgid ""
 "If the firmware includes a watchdog, the following HAL objects will be "
 "exported:"
 msgstr ""
+"Wenn die Firmware einen Watchdog enthält, werden die folgenden HAL-Objekte "
+"exportiert:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:113 man/man9/hostmot2.9:264
@@ -37829,7 +37933,7 @@ msgstr ""
 #: man/man9/sserial.9:499
 #, no-wrap
 msgid "Pins:"
-msgstr ""
+msgstr "Pins:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:118
@@ -37838,6 +37942,10 @@ msgid ""
 "has not bit. If the watchdog has bit and the has_bit bit is True, the user "
 "can reset it to False to resume operation."
 msgstr ""
+"has_bit' - (bit i/o) True, wenn der Watchdog ein Bit hat, False, wenn der "
+"Watchdog kein Bit hat. Wenn der Watchdog ein Bit hat und das has_bit-Bit "
+"True ist, kann der Benutzer es auf False zurücksetzen, um den Betrieb wieder "
+"aufzunehmen."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:119 man/man9/hostmot2.9:433
@@ -37848,7 +37956,7 @@ msgstr ""
 #: man/man9/sserial.9:423 man/man9/sserial.9:461 man/man9/sserial.9:521
 #, no-wrap
 msgid "Parameters:"
-msgstr ""
+msgstr "Parameter:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:125
@@ -37858,12 +37966,16 @@ msgid ""
 "this amount of time passes between calls to the hm2 write function, the "
 "watchdog will bite."
 msgstr ""
+"timeout_ns' - (u32 read/write) Watchdog-Timeout, in Nanosekunden.  Dieser "
+"Wert wird beim Laden des Moduls auf 5.000.000 (5 Millisekunden) "
+"initialisiert.  Wenn zwischen den Aufrufen der hm2-Schreibfunktion mehr als "
+"diese Zeitspanne vergeht, wird der Watchdog aktiv."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:126
 #, no-wrap
 msgid "HostMot2 Functions"
-msgstr ""
+msgstr "HostMot2-Funktionen"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:129
@@ -39583,6 +39695,9 @@ msgid ""
 "Modbus devices. So far, there are two options to communicate with a Modbus "
 "device:"
 msgstr ""
+"MB2HAL ist eine generische Userspace-HAL-Komponente zur Kommunikation mit "
+"einem oder mehreren Modbus-Geräten. Bislang gibt es zwei Möglichkeiten, mit "
+"einem Modbus-Gerät zu kommunizieren:"
 
 #. type: Plain text
 #: src/drivers/mb2hal.adoc:21
@@ -42258,6 +42373,8 @@ msgid ""
 "'(UPC float) ppmc.<port>.pwm.<channel>.min-dc' - Minimum duty cycle, from "
 "0.0 to 1.0."
 msgstr ""
+"'(UPC float) ppmc.<port>.pwm.<channel>.min-dc' – Mindestarbeitszyklus von "
+"0,0 bis 1,0."
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:194
@@ -42265,6 +42382,8 @@ msgid ""
 "'(UPC float) ppmc.<port>.pwm.<channel>.duty-cycle' - Actual duty cycle (used "
 "mostly for troubleshooting.)"
 msgstr ""
+"'(UPC float) ppmc.<port>.pwm.<channel>.duty-cycle' - Tatsächlicher "
+"Arbeitszyklus (wird hauptsächlich zur Fehlerbehebung verwendet.)"
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:198
@@ -42273,6 +42392,9 @@ msgid ""
 "will generate a short sequence of pulses of both polarities when E-stop goes "
 "false, to reset the shutdown latches on some PWM servo drives."
 msgstr ""
+"'(UPC bit) ppmc.<port>.pwm.<channel>.bootstrap' - Wenn true, erzeugt der PWM-"
+"Generator eine kurze Sequenz von Impulsen beider Polaritäten, wenn Not-Aus "
+"falsch ist, um die Abschalt-Latches einiger PWM-Servoantriebe zurückzusetzen."
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:202
@@ -42282,6 +42404,11 @@ msgid ""
 "a group of four consecutive step generators, as indicated by '<channel-"
 "range>'. Values between 200 ns and 25.5 us can be specified."
 msgstr ""
+"'(USC u32) ppmc.<port>.stepgen.<channel-range>.setup-time' - Legt die "
+"Mindestzeit zwischen Richtungswechsel und Schrittimpuls fest, in Einheiten "
+"von 100 ns. Gilt für eine Gruppe von vier aufeinanderfolgenden "
+"Schrittgeneratoren, wie durch '<Kanalbereich>' angegeben. Es können Werte "
+"zwischen 200 ns und 25,5 µs angegeben werden."
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:206
@@ -42291,6 +42418,10 @@ msgid ""
 "generators, as indicated by '<channel-range>'.  Values between 200 ns and "
 "25.5 us may be specified."
 msgstr ""
+"'(USC u32) ppmc.<port>.stepgen.<channel-range>.pulse-width' - Bestimmt die "
+"Breite der Schrittimpulse in Einheiten von 100 ns. Gilt für eine Gruppe von "
+"vier aufeinanderfolgenden Schrittgeneratoren, wie durch '<Kanalbereich>' "
+"angegeben.  Es können Werte zwischen 200 ns und 25,5 »s angegeben werden."
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:212
@@ -42301,6 +42432,12 @@ msgid ""
 "between 200 ns and 25.5 us can be specified.  The maximum step rate is: "
 "image:images/pico-ppmc-math.png[]"
 msgstr ""
+"'(USC u32) ppmc.<port>.stepgen.<channel-range>.pulse-space-min' - Legt die "
+"Mindestzeit zwischen den Impulsen in Einheiten von 100 ns fest.  Gilt für "
+"eine Gruppe von vier aufeinanderfolgenden Schrittgeneratoren, wie durch "
+"'<Kanalbereich>' angegeben. Es können Werte zwischen 200 ns und 25,5 µs "
+"angegeben werden.  Die maximale Schrittfrequenz beträgt: image:images/pico-"
+"ppmc-math.png[]"
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:215
@@ -42309,14 +42446,21 @@ msgid ""
 "generator. The step frequency in Hz is the absolute value of 'velocity' * "
 "'scale'."
 msgstr ""
+"'(USC float) ppmc.<port>.stepgen.<channel>.scale' - Skalierung für "
+"Schrittimpulsgenerator. Die Schrittfrequenz in Hz ist der absolute Wert von "
+"'velocity' (engl. für Geschwindkeit) * 'scale' (engl. für Skala/Maßstab)."
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:218
+#, fuzzy
 msgid ""
 "'(USC float) ppmc.<port>.stepgen.<channel>.max-vel' - The maximum value for "
 "'velocity'. Commands greater than 'max-vel' will be clamped.  Also applies "
 "to negative values. (The absolute value is clamped.)"
 msgstr ""
+"'(USC float) ppmc.<port>.stepgen.<channel>.max-vel' - Der Höchstwert für "
+"'velocity'. Befehle, die größer als 'max-vel' sind, werden gekappt.  Gilt "
+"auch für negative Werte. (Der absolute Wert wird gekappt.)"
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:220
@@ -42324,6 +42468,8 @@ msgid ""
 "'(USC float) ppmc.<port>.stepgen.<channel>.frequency' - Actual step pulse "
 "frequency in Hz (used mostly for troubleshooting.)"
 msgstr ""
+"'(USC float) ppmc.<port>.stepgen.<channel>.frequency' - Tatsächliche "
+"Schrittimpulsfrequenz in Hz (wird meist zur Fehlersuche verwendet.)"
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:224
@@ -42333,6 +42479,10 @@ msgid ""
 "output. (The sign of the output is set by jumpers and/or other digital "
 "outputs.)"
 msgstr ""
+"'(Option float) ppmc. <port>. DAC8. <channel>.scale' - Legt die Skalierung "
+"des zusätzlichen DAC-Ausgangs so fest, dass ein der Skalierung "
+"entsprechender Ausgangswert eine Größe von 10,0 V ergibt. (Das Vorzeichen "
+"des Ausgangs wird durch Jumper und/oder andere digitale Ausgänge gesetzt.)"
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:226
@@ -42340,6 +42490,8 @@ msgid ""
 "'(Option bit) ppmc.<port>.dout.<channel>.invert' - Inverts a digital output, "
 "see canonical digital output."
 msgstr ""
+"'(Optionsbit) ppmc.<Port>.dout.<Kanal>.invert' - Invertiert einen digitalen "
+"Ausgang, siehe kanonischer digitaler Ausgang."
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:228
@@ -42347,6 +42499,8 @@ msgid ""
 "'(Option bit) ppmc.<port>.dout.<channel>.invert' - Inverts a digital output "
 "pin of J8, see canonical digital output."
 msgstr ""
+"'(Optionsbit) ppmc. .<port>dout. <channel>.invert' - Invertiert einen "
+"digitalen Ausgangspin von J8, siehe Kanonischer Digitalausgang."
 
 #. type: Plain text
 #: src/drivers/pico-ppmc.adoc:235
@@ -42416,7 +42570,7 @@ msgstr ""
 #: src/drivers/pluto-p.adoc:26
 #, no-wrap
 msgid "Connectors"
-msgstr ""
+msgstr "Verbinder"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:33
@@ -42439,6 +42593,10 @@ msgid ""
 "connector is not. If OUT2…OUT9 are not required, a single IDC connector can "
 "span the bottom connector and the bottom two rows of the right connector."
 msgstr ""
+"Der untere und der rechte Anschluss befinden sich auf demselben .1\"-Raster, "
+"der linke Anschluss jedoch nicht. Wenn OUT2...OUT9 nicht benötigt werden, "
+"kann ein einzelner IDC-Stecker den unteren Stecker und die unteren beiden "
+"Reihen des rechten Steckers überbrücken."
 
 #. type: Title ===
 #: src/drivers/pluto-p.adoc:38
@@ -43195,22 +43353,29 @@ msgid ""
 "outputs OUT10 through OUT17 are updated at the same time as the pwm function "
 "they are shared with."
 msgstr ""
+"Die digitalen Ausgänge OUT0 bis OUT9 werden alle zur gleichen Zeit "
+"aktualisiert.  Die digitalen Ausgänge OUT10 bis OUT17 werden gleichzeitig "
+"mit der PWM-Funktion aktualisiert, mit der sie geteilt werden."
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:202
 msgid "Digital inputs IN0 through IN19 are all latched at the same time."
 msgstr ""
+"Die digitalen Eingänge IN0 bis IN19 werden alle gleichzeitig gehalten (engl. "
+"latched)."
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:203
 msgid "Quadrature positions for each channel are latched at different times."
 msgstr ""
+"Die Quadraturpositionen werden für jeden Kanal zu unterschiedlichen Zeiten "
+"gespeichert."
 
 #. type: Title ===
 #: src/drivers/pluto-p.adoc:204 src/drivers/pluto-p.adoc:273
 #, no-wrap
 msgid "HAL Functions, Pins and Parameters"
-msgstr ""
+msgstr "HAL-Funktionen, Pins und Parameter"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:208
@@ -43218,12 +43383,14 @@ msgid ""
 "A list of all 'loadrt' arguments, HAL function names, pin names and "
 "parameter names is in the manual page, 'pluto_servo.9'."
 msgstr ""
+"Eine Liste aller 'loadrt'-Argumente, HAL-Funktionsnamen, Pin-Namen und "
+"Parameter-Namen befindet sich in der Manpage zu 'pluto_servo.9'."
 
 #. type: Title ===
 #: src/drivers/pluto-p.adoc:209
 #, no-wrap
 msgid "Compatible driver hardware"
-msgstr ""
+msgstr "Kompatible Treiber-Hardware"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:219
@@ -43236,12 +43403,21 @@ msgid ""
 "stall currents. For higher currents and voltages, some users have reported "
 "success with International Rectifier's integrated high-side/low-side drivers."
 msgstr ""
+"Ein Schaltplan für eine 2A, 2-Achsen-PWM-Servoverstärkerplatine ist von der "
+"(http://emergent.unpy.net/projects/01148303608[der Softwareentwickler]) "
+"erhältlich.  Die L298 H-Bridge kann für Motoren bis zu 4A (ein Motor pro "
+"L298) oder bis zu 2A (zwei Motoren pro L298) mit einer Versorgungsspannung "
+"von bis zu 46V verwendet werden. Der L298 verfügt jedoch nicht über eine "
+"eingebaute Strombegrenzung, was bei Motoren mit hohen Stillstandsströmen ein "
+"Problem darstellt. Für höhere Ströme und Spannungen haben einige Anwender "
+"über Erfolge mit den integrierten High-Side/Low-Side-Treibern von "
+"International Rectifier berichtet."
 
 #. type: Title ==
 #: src/drivers/pluto-p.adoc:221
 #, no-wrap
 msgid "Pluto Step(((pluto-step)))"
-msgstr ""
+msgstr "Pluto Step(((pluto-step)))"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:226
@@ -43249,11 +43425,14 @@ msgid ""
 "Pluto-step is suitable for control of a 3- or 4-axis CNC mill with stepper "
 "motors. The large number of inputs allows for a full set of limit switches."
 msgstr ""
+"Pluto-step ist für die Steuerung einer 3- oder 4-Achsen-CNC-Fräse mit "
+"Schrittmotoren geeignet. Die große Anzahl von Eingängen ermöglicht einen "
+"vollständigen Satz von Endschaltern."
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:228
 msgid "The board features:"
-msgstr ""
+msgstr "Die Karte hat folgende Merkmale:"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:231
@@ -43261,31 +43440,33 @@ msgid ""
 "4 'step+direction' channels with 312.5kHz maximum step rate, programmable "
 "step length, space, and direction change times"
 msgstr ""
+"4 'Schritt+Richtung'-Kanäle mit 312,5kHz maximaler Schrittrate, "
+"programmierbarer Schrittlänge, Abstand und Richtungswechselzeiten"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:232
 msgid "14 dedicated digital outputs"
-msgstr ""
+msgstr "14 dedizierte digitale Ausgänge"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:233
 msgid "16 dedicated digital inputs"
-msgstr ""
+msgstr "16 dedizierte digitale Eingänge"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:234
 msgid "EPP communication with the PC"
-msgstr ""
+msgstr "EPP-Kommunikation mit dem PC"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:238
 msgid "'STEPx' - The 'step' (clock) output of stepgen channel 'x'"
-msgstr ""
+msgstr "'STEPx' - Der 'Step' (Clock) Ausgang des Stepgen-Kanals 'x'"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:239
 msgid "'DIRx' - The 'direction' output of stepgen channel 'x'"
-msgstr ""
+msgstr "'DIRx' - Die 'Richtungs'-Ausgabe des Stepgen-Kanals 'x'"
 
 #. type: Plain text
 #: src/drivers/pluto-p.adoc:249
@@ -43501,24 +43682,27 @@ msgid ""
 "*enable* pin and it may then initiate a request to the Powermax by writing a "
 "valid string to the following pins:"
 msgstr ""
+"Um mit einem Powermax zu kommunizieren, muss die Komponente zunächst über "
+"den *enable*-Pin aktiviert werden und kann dann eine Anfrage an den Powermax "
+"stellen, indem sie einen gültigen String an die folgenden Pins schreibt:"
 
 #. type: Plain text
 #: src/drivers/pmx485.adoc:56
 #, no-wrap
 msgid "*mode-set*\n"
-msgstr ""
+msgstr "*mode-set* (engl. für 'Modus gesetzt')\n"
 
 #. type: Plain text
 #: src/drivers/pmx485.adoc:57
 #, no-wrap
 msgid "*current-set*\n"
-msgstr ""
+msgstr "*current-set* (engl. für 'Stromfluss gesetzt')\n"
 
 #. type: Plain text
 #: src/drivers/pmx485.adoc:58
 #, no-wrap
 msgid "*pressure-set*\n"
-msgstr ""
+msgstr "*pressure-set* (engl. für Druck-gesetzt)\n"
 
 #. type: Plain text
 #: src/drivers/pmx485.adoc:61
@@ -43526,6 +43710,8 @@ msgid ""
 "A *pressure-set* value of zero is valid, the Powermax will then calculate "
 "the required pressure internally."
 msgstr ""
+"Ein *pressure-set*-Wert von Null ist gültig, der Powermax berechnet dann "
+"intern den erforderlichen Druck."
 
 #. type: Plain text
 #: src/drivers/pmx485.adoc:65
@@ -43534,17 +43720,23 @@ msgid ""
 "pin. While in remote mode, the mode, current and pressure may be changed as "
 "needed."
 msgstr ""
+"Die Kommunikation kann über das Powermax-Display oder den *Status*-Pin "
+"validiert werden. Im Fernsteuerungsmodus können der Modus, der Strom und der "
+"Druck nach Bedarf geändert werden."
 
 #. type: Plain text
 #: src/drivers/pmx485.adoc:67
 msgid "To terminate the communications, do one of the following:"
 msgstr ""
+"Um die Kommunikation zu beenden, führen Sie einen der folgenden Schritte aus:"
 
 #. type: Plain text
 #: src/drivers/pmx485.adoc:70
 msgid ""
 "Set all set pins to zero: *mode-set*, *current-set*, and *pressure-set*."
 msgstr ""
+"Setzen Sie alle Set-Pins auf Null: *mode-set*, *current-set* und *pressure-"
+"set*."
 
 #. type: Plain text
 #: src/drivers/pmx485.adoc:73
@@ -46285,6 +46477,14 @@ msgid ""
 "'exactly' the same you should to use the 'near' component to determine that "
 "the two numbers are close enough."
 msgstr ""
+"So LinuxCNC zu ermöglichen darauf zu warten, dass die Spindel auf "
+"Geschwindigkeit ist, die Ausführung einer Reihe von Bewegungen werden, muss "
+"spindle.N.at-speed in dem Moment auf true gesetzt werden, bei dem die "
+"Spindel bei der befohlenen Geschwindigkeit ist. Dazu benötigen Sie ein "
+"Spindel-Feedback von einem Encoder. Da die Rückmeldung und die Solldrehzahl "
+"in der Regel nicht 'genau' übereinstimmen, sollten Sie die 'near' Komponente "
+"verwenden, um festzustellen, ob die beiden Zahlen nahe genug beieinander "
+"liegen."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:236
@@ -46567,50 +46767,50 @@ msgstr "Variable"
 #: src/gcode/coordinates.adoc:103 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5241"
-msgstr ""
+msgstr "5241"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:104
 #, no-wrap
 msgid "2.000000"
-msgstr ""
+msgstr "2.000000"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:104 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5242"
-msgstr ""
+msgstr "5242"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:105
 #, no-wrap
 msgid "1.000000"
-msgstr ""
+msgstr "1.000000"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:105 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5243"
-msgstr ""
+msgstr "5243"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:106
 #, no-wrap
 msgid "-2.000000"
-msgstr ""
+msgstr "-2.000000"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:106 src/gcode/g-code.adoc:1577
 #: src/gcode/overview.adoc:115 src/gcode/tool-compensation.adoc:75
 #, no-wrap
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:106 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5244"
-msgstr ""
+msgstr "5244"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:107 src/gcode/coordinates.adoc:108
@@ -46618,20 +46818,20 @@ msgstr ""
 #: src/gcode/coordinates.adoc:111 src/gcode/coordinates.adoc:112
 #, no-wrap
 msgid "0.000000"
-msgstr ""
+msgstr "0.000000"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:107 src/gcode/g-code.adoc:1577
 #: src/gcode/overview.adoc:116 src/gcode/tool-compensation.adoc:75
 #, no-wrap
 msgid "B"
-msgstr ""
+msgstr "B"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:107 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5245"
-msgstr ""
+msgstr "5245"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:108 src/gcode/g-code.adoc:1577
@@ -46639,26 +46839,26 @@ msgstr ""
 #: src/gui/axis.adoc:618 src/plasma/qtplasmac.adoc:821
 #, no-wrap
 msgid "C"
-msgstr ""
+msgstr "C"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:108 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5246"
-msgstr ""
+msgstr "5246"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:109 src/gcode/g-code.adoc:1577
 #: src/gcode/overview.adoc:135 src/gcode/tool-compensation.adoc:75
 #, no-wrap
 msgid "U"
-msgstr ""
+msgstr "U"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:109 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5247"
-msgstr ""
+msgstr "5247"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:110 src/gcode/g-code.adoc:1577
@@ -46666,26 +46866,26 @@ msgstr ""
 #: src/gui/axis.adoc:632
 #, no-wrap
 msgid "V"
-msgstr ""
+msgstr "V"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:110 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5248"
-msgstr ""
+msgstr "5248"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:111 src/gcode/g-code.adoc:1577
 #: src/gcode/overview.adoc:137 src/gcode/tool-compensation.adoc:75
 #, no-wrap
 msgid "W"
-msgstr ""
+msgstr "W"
 
 #. type: Table
 #: src/gcode/coordinates.adoc:111 src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5249"
-msgstr ""
+msgstr "5249"
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:116
@@ -46693,6 +46893,8 @@ msgid ""
 "You should read this as moving the zero positions of G55 to X = 2 units, Y= "
 "1 unit, and Z = -2 units away from the absolute zero position."
 msgstr ""
+"Dies bedeutet, dass die Nullpositionen von G55 auf X = 2 Einheiten, Y = 1 "
+"Einheit und Z = -2 Einheiten von der absoluten Nullposition entfernt sind."
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:126
@@ -46706,6 +46908,16 @@ msgid ""
 "to be done there. The following code is offered as an example of making a "
 "square using the G55 offsets that we set above."
 msgstr ""
+"Sobald die Werte zugewiesen sind, würde ein Aufruf von G55 in einem "
+"Programmsatz den Nullbezug um die gespeicherten Werte verschieben. Die "
+"folgende Zeile würde dann jede Achse auf die neue Nullposition fahren. Im "
+"Gegensatz zu G53 sind G54 bis G59.3 modale Befehle. Sie wirken auf alle "
+"Codesätze, nachdem einer von ihnen gesetzt wurde. Das Programm, das unter "
+"Verwendung von Vorrichtungsoffsets ausgeführt werden könnte, würde nur eine "
+"einzige Koordinatenreferenz für jede der Positionen und alle dort "
+"auszuführenden Arbeiten erfordern. Der folgende Code ist ein Beispiel für "
+"die Herstellung eines Quadrats unter Verwendung der G55-Offsets, die wir "
+"oben festgelegt haben."
 
 #. type: delimited block -
 #: src/gcode/coordinates.adoc:140
@@ -46723,6 +46935,17 @@ msgid ""
 "G0 X0 Y0 Z0\n"
 "M2\n"
 msgstr ""
+"G55 ; Nutze Koordinaten-System 2\n"
+"G0 X0 Y0 Z0\n"
+"G1 F2 Z-0.2000\n"
+"X1\n"
+"Y1\n"
+"X0\n"
+"Y0\n"
+"G0 Z0\n"
+"G54 ; Nutze coordinaten-System 1\n"
+"G0 X0 Y0 Z0\n"
+"M2\n"
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:150
@@ -46735,6 +46958,14 @@ msgid ""
 "modal and any commands issued after it would have returned to using the G55 "
 "offsets because that coordinate system would still be in effect."
 msgstr ""
+"In diesem Beispiel verlässt der G54 gegen Ende das G54-Koordinatensystem mit "
+"allen Nullpunktverschiebungen, so dass es einen Modalcode für die absoluten "
+"maschinenbasierten Achsenpositionen gibt. Dieses Programm geht davon aus, "
+"dass wir dies getan haben und verwendet den Endbefehl als einen Befehl zum "
+"Maschinennullpunkt. Es wäre möglich gewesen, G53 zu verwenden und an "
+"dieselbe Stelle zu gelangen, aber dieser Befehl wäre nicht modal gewesen, "
+"und alle danach erteilten Befehle hätten wieder die G55-Offsets verwendet, "
+"da dieses Koordinatensystem noch in Kraft wäre."
 
 #. type: delimited block -
 #: src/gcode/coordinates.adoc:162
@@ -46750,12 +46981,21 @@ msgid ""
 "G59.2\tuses parameters of coordinate system 8(((G59.2)))\n"
 "G59.3\tuses parameters of coordinate system 9(((G59.3)))\n"
 msgstr ""
+"G54 verwendet die Parameter des Koordinatensystems 1(((G54)))\n"
+"G55 verwendet die Parameter des Koordinatensystems 2(((G55)))\n"
+"G56 verwendet die Parameter des Koordinatensystems 3(((G56)))\n"
+"G57 verwendet Parameter des Koordinatensystems 4(((G57)))\n"
+"G58 verwendet Parameter des Koordinatensystems 5(((G58)))\n"
+"G59 verwendet Parameter des Koordinatensystems 6(((G59)))\n"
+"G59.1 verwendet Parameter des Koordinatensystems 7(((G59.1)))\n"
+"G59.2 verwendet Parameter des Koordinatensystems 8(((G59.2)))\n"
+"G59.3 verwendet die Parameter des Koordinatensystems 9(((G59.3)))\n"
 
 #. type: Title ===
 #: src/gcode/coordinates.adoc:164
 #, no-wrap
 msgid "Default Coordinate System"
-msgstr ""
+msgstr "Standard-Koordinatensystem"
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:174
@@ -46769,17 +47009,27 @@ msgid ""
 "5220 variable will cause the LinuxCNC to revert to the default value of "
 "1.00000 on start up."
 msgstr ""
+"Eine weitere Variable in der VAR-Datei wird wichtig, wenn wir über Offset-"
+"Systeme nachdenken. Diese Variable heißt 5220. In den Standarddateien ist "
+"ihr Wert auf 1.00000 gesetzt. Dies bedeutet, dass, wenn LinuxCNC startet das "
+"erste Koordinatensystem als Standard verwendet werden. Wenn Sie diesen Wert "
+"auf 9.00000 setzen, würde er das neunte Offset-System als Standard für das "
+"Starten und Zurücksetzen verwenden. Jeder andere Wert als eine ganze Zahl ("
+"dezimal wirklich) zwischen 1 und 9, oder eine fehlende 5220 Variable wird "
+"die LinuxCNC auf den Standardwert von 1.00000 beim Start zurückkehren."
 
 #. type: Title ===
 #: src/gcode/coordinates.adoc:175
 #, no-wrap
 msgid "Setting Coordinate System Offsets"
-msgstr ""
+msgstr "Koordinatensystem-Offsets einstellen"
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:178
 msgid "The G10 L2x command can be used to set coordinate system offsets:"
 msgstr ""
+"Der Befehl G10 L2x kann verwendet werden, um Koordinatensystem-Offsets zu "
+"setzen:"
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:181
@@ -46787,6 +47037,8 @@ msgid ""
 "'G10 L2 P(1-9)' - Set offset(s) to a value.  Current position irrelevant "
 "(see <<gcode:g10-l2,G10 L2>> for details)."
 msgstr ""
+"G10 L2 P(1-9)' - Offset(s) auf einen Wert setzen.  Aktuelle Position "
+"irrelevant (siehe <<gcode:g10-l2,G10 L2>> für Details)."
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:183
@@ -46794,6 +47046,8 @@ msgid ""
 "'G10 L20 P(1-9)' - Set offset(s) so current position becomes a value (see "
 "<<gcode:g10-l20,G10 L20>> for details)."
 msgstr ""
+"G10 L20 P(1-9)' - Offset(s) setzen, so dass die aktuelle Position zu einem "
+"Wert wird (siehe <<gcode:g10-l20,G10 L20>> für Details)."
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:187
@@ -46801,18 +47055,20 @@ msgid ""
 "We only give a brief overview here, refer to the G-code sections for a full "
 "description."
 msgstr ""
+"Wir geben hier nur einen kurzen Überblick, eine vollständige Beschreibung "
+"finden Sie in den G-Code-Abschnitten."
 
 #. type: Title ==
 #: src/gcode/coordinates.adoc:189
 #, no-wrap
 msgid "Local and Global Offsets"
-msgstr ""
+msgstr "Lokale und globale Offsets"
 
 #. type: Title ===
 #: src/gcode/coordinates.adoc:192
 #, no-wrap
 msgid "The G52 command"
-msgstr ""
+msgstr "Der Befehl G52"
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:200
@@ -46824,6 +47080,13 @@ msgid ""
 "coordinates, and a subprogram is called to machine the feature relative to "
 "that point."
 msgstr ""
+"G52' wird in einem Teileprogramm als temporärer \"lokaler "
+"Koordinatensystemversatz\" innerhalb des Werkstückkoordinatensystems "
+"verwendet.  Ein Beispiel für einen Anwendungsfall ist die Bearbeitung "
+"mehrerer identischer Features an verschiedenen Stellen eines Werkstücks.  "
+"Für jedes Feature programmiert 'G52' einen lokalen Referenzpunkt innerhalb "
+"der Werkstückkoordinaten, und ein Unterprogramm wird aufgerufen, um das "
+"Feature relativ zu diesem Punkt zu bearbeiten."
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:206
@@ -46833,9 +47096,15 @@ msgid ""
 "workpiece offset, including rotation.  Thus, a part feature will be machined "
 "identically on each part regardless of the part's orientation on the pallet."
 msgstr ""
+"Die Achsversätze 'G52' werden relativ zu den Werkstückkoordinatenversätzen "
+"'G54' bis 'G59.3' programmiert.  Als lokaler Versatz wird 'G52' nach dem "
+"Werkstückversatz angewendet, einschließlich Drehung.  Auf diese Weise wird "
+"ein Teilemerkmal auf jedem Teil identisch bearbeitet, unabhängig von der "
+"Ausrichtung des Teils auf der Palette."
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:214
+#, fuzzy
 msgid ""
 "As a temporary offset, set and unset within the localized scope of a part "
 "program, in other G-code interpreters 'G52' does not persist after machine "
@@ -46843,6 +47112,11 @@ msgid ""
 "which, for historical reasons, *does* persist these parameters.  See <<sec:"
 "g92-persistence-cautions,G92 Persistence Cautions>> below."
 msgstr ""
+"Als temporäre Offset, Set und Unset innerhalb der lokalisierten Umfang eines "
+"Teils Programm, in anderen G-Code-Interpreter 'G52' nicht nach Maschinen-"
+"Reset, 'M02' oder 'M30' persistieren.  In LinuxCNC, 'G52' teilt Parameter "
+"mit 'G92', die, aus historischen Gründen, *persistieren*.  Siehe <<sec:g92"
+"-persistence-cautions,G92 Persistence Cautions>> unten."
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:222
@@ -47428,6 +47702,8 @@ msgid ""
 "Axis numbers are in the currently active coordinate system, unless "
 "explicitly described as being in the absolute coordinate system."
 msgstr ""
+"Die Achsennummern beziehen sich auf das derzeit aktive Koordinatensystem, es "
+"sei denn, es wird ausdrücklich als absolutes Koordinatensystem bezeichnet."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:43
@@ -47442,6 +47718,8 @@ msgid ""
 "Any items in the G-code prototypes not explicitly described as optional are "
 "required."
 msgstr ""
+"Alle Elemente in den G-Code-Prototypen, die nicht ausdrücklich als optional "
+"beschrieben werden, sind obligatorisch."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:51
@@ -47451,42 +47729,47 @@ msgid ""
 "L2' could equally well be written 'G[2*5] L[1+1]'. If the value of parameter "
 "100 were 2, 'G10 L#100' would also mean the same."
 msgstr ""
+"Die Werte, die auf Buchstaben folgen, werden oft als explizite Zahlen "
+"angegeben.  Sofern nicht anders angegeben, können die expliziten Zahlen "
+"reelle Werte sein. Zum Beispiel könnte \"G10 L2\" genauso gut als \"G[2*5] "
+"L[1+1]\" geschrieben werden. Wäre der Wert des Parameters 100 gleich 2, "
+"würde \"G10 L#100\" dasselbe bedeuten."
 
 #. type: Title ==
 #: src/gcode/g-code.adoc:56
 #, no-wrap
 msgid "G-Code Quick Reference Table(((G-Code Table)))"
-msgstr ""
+msgstr "G-Code-Kurzübersicht(((G-Code-Tabelle)))"
 
 #. type: Table
 #: src/gcode/g-code.adoc:61
 #, no-wrap
 msgid "<<gcode:g0,G0>>"
-msgstr ""
+msgstr "<<gcode:g0,G0>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:62
 #, no-wrap
 msgid "Coordinated Motion at Rapid Rate"
-msgstr ""
+msgstr "Koordinierte Bewegung im Eiltempo"
 
 #. type: Table
 #: src/gcode/g-code.adoc:62
 #, no-wrap
 msgid "<<gcode:g1,G1>>"
-msgstr ""
+msgstr "<<gcode:g1,G1>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:63
 #, no-wrap
 msgid "Coordinated Motion at Feed Rate"
-msgstr ""
+msgstr "Koordinierte Bewegung mit Vorschubgeschwindigkeit"
 
 #. type: Table
 #: src/gcode/g-code.adoc:63
 #, no-wrap
 msgid "<<gcode:g2-g3,G2 G3>>"
-msgstr ""
+msgstr "<<gcode:g2-g3,G2 G3>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:65
@@ -47495,269 +47778,275 @@ msgid ""
 "Coordinated Helical Motion at Feed\n"
 "                                     Rate"
 msgstr ""
+"Koordinierte spiralförmige Bewegung mit Vorschub\n"
+"                                     Geschwindigkeit"
 
 #. type: Table
 #: src/gcode/g-code.adoc:65
 #, no-wrap
 msgid "<<gcode:g4,G4>>"
-msgstr ""
+msgstr "<<gcode:g4,G4>>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: src/gcode/g-code.adoc:66 html/gcode.html:60
 #, no-wrap
 msgid "Dwell"
-msgstr ""
+msgstr "Verweilen (engl. dwell)"
 
 #. type: Table
 #: src/gcode/g-code.adoc:66
 #, no-wrap
 msgid "<<gcode:g5,G5>>"
-msgstr ""
+msgstr "<<gcode:g5,G5>>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: src/gcode/g-code.adoc:67 html/gcode.html:61
 #, no-wrap
 msgid "Cubic Spline"
-msgstr ""
+msgstr "Kubischer Spline"
 
 #. type: Table
 #: src/gcode/g-code.adoc:67
 #, no-wrap
 msgid "<<gcode:g5.1,G5.1>>"
-msgstr ""
+msgstr "<<gcode:g5.1,G5.1>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:68
 #, no-wrap
 msgid "Quadratic B-Spline"
-msgstr ""
+msgstr "Quadratischer B-Spline"
 
 #. type: Table
 #: src/gcode/g-code.adoc:68
 #, no-wrap
 msgid "<<gcode:g5.2-g5.3,G5.2,G5.3>>"
-msgstr ""
+msgstr "<<gcode:g5.2-g5.3,G5.2,G5.3>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:69
 #, no-wrap
 msgid "NURBS, add control point"
-msgstr ""
+msgstr "NURBS, Kontrollpunkt hinzufügen"
 
 #. type: Table
 #: src/gcode/g-code.adoc:69
 #, no-wrap
 msgid "<<gcode:g7,G7>>"
-msgstr ""
+msgstr "<<gcode:g7,G7>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:70
 #, no-wrap
 msgid "Diameter Mode (lathe)"
-msgstr ""
+msgstr "Durchmesser-Modus (Drehmaschine)"
 
 #. type: Table
 #: src/gcode/g-code.adoc:70
 #, no-wrap
 msgid "<<gcode:g8,G8>>"
-msgstr ""
+msgstr "<<gcode:g8,G8>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:71
 #, no-wrap
 msgid "Radius Mode (lathe)"
-msgstr ""
+msgstr "Radius-Modus (Drehmaschine)"
 
 #. type: Table
 #: src/gcode/g-code.adoc:71
 #, no-wrap
 msgid "<<gcode:g10-l0,G10 L0>>"
-msgstr ""
+msgstr "<<gcode:g10-l0,G10 L0>>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: src/gcode/g-code.adoc:72 html/gcode.html:159
 #, no-wrap
 msgid "Reload Tool Table Data"
-msgstr ""
+msgstr "Werkzeug-Tabellendaten neu laden"
 
 #. type: Table
 #: src/gcode/g-code.adoc:72
 #, no-wrap
 msgid "<<gcode:g10-l1,G10 L1>>"
-msgstr ""
+msgstr "<<gcode:g10-l1,G10 L1>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:73
 #, no-wrap
 msgid "Set Tool Table Entry"
-msgstr ""
+msgstr "Werkzeugtabelleneintrag festlegen"
 
 #. type: Table
 #: src/gcode/g-code.adoc:73
 #, no-wrap
 msgid "<<gcode:g10-l10,G10 L10>>"
-msgstr ""
+msgstr "<<gcode:g10-l10,G10 L10>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:75
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "Set Tool Table, Calculated,\n"
 "                                     Workpiece"
 msgstr ""
+"Werkzeugtabelle einstellen, Berechnet,\n"
+"                                     Werkstück"
 
 #. type: Table
 #: src/gcode/g-code.adoc:75
 #, no-wrap
 msgid "<<gcode:g10-l11,G10 L11>>"
-msgstr ""
+msgstr "<<gcode:g10-l11,G10 L11>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:76
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Set Tool Table, Calculated, Fixture"
-msgstr ""
+msgstr "Bestimme Werkzeugtabelle, Berechnet, Spannmittel"
 
 #. type: Table
 #: src/gcode/g-code.adoc:76
 #, no-wrap
 msgid "<<gcode:g10-l2,G10 L2>>"
-msgstr ""
+msgstr "<<gcode:g10-l2,G10 L2>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:77
 #, no-wrap
 msgid "Coordinate System Origin Setting"
-msgstr ""
+msgstr "Festlegung des Koordinatensystem-Ursprungs"
 
 #. type: Table
 #: src/gcode/g-code.adoc:77
 #, no-wrap
 msgid "<<gcode:g10-l20,G10 L20>>"
-msgstr ""
+msgstr "<<gcode:g10-l20,G10 L20>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:79
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "Coordinate System Origin Setting\n"
 "                                     Calculated"
 msgstr ""
+"Koordinatensystem Ursprungseinstellung\n"
+"                                     Berechnet"
 
 #. type: Table
 #: src/gcode/g-code.adoc:79
 #, no-wrap
 msgid "<<gcode:g17-g19.1,G17 - G19.1>>"
-msgstr ""
+msgstr "<<gcode:g17-g19.1,G17 - G19.1>>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: src/gcode/g-code.adoc:80 html/gcode.html:112
 #, no-wrap
 msgid "Plane Select"
-msgstr ""
+msgstr "Ebene auswählen"
 
 #. type: Table
 #: src/gcode/g-code.adoc:80
 #, no-wrap
 msgid "<<gcode:g20-g21,G20 G21>>"
-msgstr ""
+msgstr "<<gcode:g20-g21,G20 G21>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:81
 #, no-wrap
 msgid "Set Units of Measure"
-msgstr ""
+msgstr "Maßeinheiten festlegen"
 
 #. type: Table
 #: src/gcode/g-code.adoc:81
 #, no-wrap
 msgid "<<gcode:g28-g28.1,G28 - G28.1>>"
-msgstr ""
+msgstr "<<gcode:g28-g28.1,G28 - G28.1>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:82 src/gcode/g-code.adoc:83
 #, no-wrap
 msgid "Go to Predefined Position"
-msgstr ""
+msgstr "Zur vordefinierten Position gehen"
 
 #. type: Table
 #: src/gcode/g-code.adoc:82
 #, no-wrap
 msgid "<<gcode:g30-g30.1,G30 - G30.1>>"
-msgstr ""
+msgstr "<<gcode:g30-g30.1,G30 - G30.1>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:83
 #, no-wrap
 msgid "<<gcode:g33,G33>>"
-msgstr ""
+msgstr "<<gcode:g33,G33>>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: src/gcode/g-code.adoc:84 src/lathe/lathe-user.adoc:185 html/gcode.html:65
 #, no-wrap
 msgid "Spindle Synchronized Motion"
-msgstr ""
+msgstr "Spindelsynchronisierte Bewegung"
 
 #. type: Table
 #: src/gcode/g-code.adoc:84
 #, no-wrap
 msgid "<<gcode:g33.1,G33.1>>"
-msgstr ""
+msgstr "<<gcode:g33.1,G33.1>>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: src/gcode/g-code.adoc:85 html/gcode.html:66
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Rigid Tapping"
-msgstr ""
+msgstr "Starres Gewindeschneiden"
 
 #. type: Table
 #: src/gcode/g-code.adoc:85
 #, no-wrap
 msgid "<<gcode:g38,G38.2 - G38.5>>"
-msgstr ""
+msgstr "<<gcode:g38,G38.2 - G38.5>>"
 
 #. type: Title ===
 #: src/gcode/g-code.adoc:86 src/gui/qtdragon.adoc:467
 #: src/plasma/qtplasmac.adoc:1879
 #, no-wrap
 msgid "Probing"
-msgstr ""
+msgstr "Sondieren"
 
 #. type: Table
 #: src/gcode/g-code.adoc:86
 #, no-wrap
 msgid "<<gcode:g40,G40>>"
-msgstr ""
+msgstr "<<gcode:g40,G40>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:87
 #, no-wrap
 msgid "Cancel Cutter Compensation"
-msgstr ""
+msgstr "Fräserkompensation abbrechen"
 
 #. type: Table
 #: src/gcode/g-code.adoc:87
 #, no-wrap
 msgid "<<gcode:g41-g42,G41 G42>>"
-msgstr ""
+msgstr "<<gcode:g41-g42,G41 G42>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:88
 #, no-wrap
 msgid "<<gcode:g41.1-g42.1,G41.1 G42.1>>"
-msgstr ""
+msgstr "<<gcode:g41.1-g42.1,G41.1 G42.1>>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: src/gcode/g-code.adoc:89 html/gcode.html:117
 #, no-wrap
 msgid "Dynamic Cutter Compensation"
-msgstr ""
+msgstr "Dynamische Fräserkompensation"
 
 #. type: Table
 #: src/gcode/g-code.adoc:89
 #, no-wrap
 msgid "<<gcode:g43,G43>>"
-msgstr ""
+msgstr "<<gcode:g43,G43>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:91
@@ -47766,6 +48055,8 @@ msgid ""
 "Use Tool Length Offset from Tool\n"
 "                                     Table"
 msgstr ""
+"Werkzeuglängenversatz vom Werkzeug verwenden\n"
+"                                     Tabelle"
 
 #. type: Table
 #: src/gcode/g-code.adoc:91
@@ -48189,12 +48480,17 @@ msgid ""
 "coordinated motion to the destination point at the maximum rapid rate (or "
 "slower). 'G0' is typically used as a positioning move."
 msgstr ""
+"Für den Eilgang programmieren Sie 'G0-Achsen', wobei alle Achsenwörter "
+"optional sind. Das 'G0' ist optional, wenn der aktuelle Bewegungsmodus 'G0' "
+"ist. Dies führt zu einer koordinierten Bewegung zum Zielpunkt mit der "
+"maximalen Eilgeschwindigkeit (oder langsamer). 'G0' wird typischerweise als "
+"Positionierbewegung verwendet."
 
 #. type: Title ===
 #: src/gcode/g-code.adoc:143
 #, no-wrap
 msgid "Rapid Velocity Rate"
-msgstr ""
+msgstr "Eilgangs-Geschwindigkeitsrate"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:151
@@ -48206,12 +48502,18 @@ msgid ""
 "the [TRAJ] section if an axis MAX_VELOCITY or trajectory constraints limit "
 "it."
 msgstr ""
+"Die Einstellung MAX_VELOCITY im Abschnitt [TRAJ] der INI-Datei definiert die "
+"maximale Eilganggeschwindigkeit. Die maximale Eilganggeschwindigkeit kann "
+"bei einer koordinierten Bewegung höher sein als die MAX_VELOCITY-Einstellung "
+"der einzelnen Achsen. Der maximale Eilgang kann langsamer sein als die "
+"MAX_VELOCITY-Einstellung in der Sektion [TRAJ], wenn eine Achsen-"
+"MAX_VELOCITY oder Trajektorienbeschränkungen ihn begrenzen."
 
 #. type: Block title
 #: src/gcode/g-code.adoc:152 src/gcode/g-code.adoc:2163
 #, no-wrap
 msgid "G0 Example"
-msgstr ""
+msgstr "G0 Beispiel"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:158
@@ -48221,6 +48523,10 @@ msgid ""
 "G0 X1 Y-2.3 (Rapid linear move from current location to X1 Y-2.3)\n"
 "M2 (end program)\n"
 msgstr ""
+"G90 (Einstellung des absoluten Abstandsmodus)\n"
+"G0 X1 Y-2.3 (Schnelle lineare Bewegung von der aktuellen Position zu X1 Y-2."
+"3)\n"
+"M2 (Programm beenden)\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:162
@@ -48228,6 +48534,7 @@ msgid ""
 "See <<gcode:g90-g91,G90>> & <<mcode:m2-m30,M2>> sections for more "
 "information."
 msgstr ""
+"Siehe <<gcode:g90-g91,G90>> & <<mcode:m2-m30,M2>> für weitere Informationen."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:166 src/gcode/g-code.adoc:216
@@ -48235,6 +48542,9 @@ msgid ""
 "If cutter compensation is active, the motion will differ from the above; see "
 "the <<sec:cutter-radius-compensation,Cutter Compensation>> Section."
 msgstr ""
+"Wenn die Schneidekantenkompensation aktiv ist, weicht die Bewegung von der "
+"obigen ab; siehe Abschnitt "
+"<<sec:Schneidekantenradiuskompensation,Schneidekantenkompensation>>."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:169 src/gcode/g-code.adoc:219
@@ -48242,6 +48552,9 @@ msgid ""
 "If 'G53' is programmed on the same line, the motion will also differ; see "
 "the <<gcode:g53,G53>> Section for more information."
 msgstr ""
+"Wenn 'G53' in der gleichen Zeile programmiert wird, unterscheidet sich auch "
+"die Bewegung; siehe den Abschnitt <<gcode:g53,G53>> für weitere "
+"Informationen."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:173
@@ -50925,60 +51238,62 @@ msgstr ""
 #, no-wrap
 msgid "G54-G59.3 Select Coordinate System(((G54-G59.3 Select Coordinate System)))"
 msgstr ""
+"G54-G59.3 Auswahl des Koordinatensystems(((G54-G59.3 Auswahl des "
+"Koordinatensystems)))"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1562
 #, no-wrap
 msgid "'G54'   - select coordinate system 1\n"
-msgstr ""
+msgstr "'G54' - Koordinatensystem 1 auswählen\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1563
 #, no-wrap
 msgid "'G55'   - select coordinate system 2\n"
-msgstr ""
+msgstr "'G55' - Koordinatensystem 2 auswählen\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1564
 #, no-wrap
 msgid "'G56'   - select coordinate system 3\n"
-msgstr ""
+msgstr "'G56' - Koordinatensystem 3 auswählen\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1565
 #, no-wrap
 msgid "'G57'   - select coordinate system 4\n"
-msgstr ""
+msgstr "'G57' - Koordinatensystem auswählen 4\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1566
 #, no-wrap
 msgid "'G58'   - select coordinate system 5\n"
-msgstr ""
+msgstr "'G58' - Koordinatensystem 5 auswählen\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1567
 #, no-wrap
 msgid "'G59'   - select coordinate system 6\n"
-msgstr ""
+msgstr "'G59' - Koordinatensystem 6 auswählen\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1568
 #, no-wrap
 msgid "'G59.1' - select coordinate system 7\n"
-msgstr ""
+msgstr "'G59.1' - Koordinatensystem 7 auswählen\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1569
 #, no-wrap
 msgid "'G59.2' - select coordinate system 8\n"
-msgstr ""
+msgstr "'G59.2' - Koordinatensystem 8 auswählen\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1570
 #, no-wrap
 msgid "'G59.3' - select coordinate system 9\n"
-msgstr ""
+msgstr "'G59.3' - Koordinatensystem 9 auswählen\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1573
@@ -50986,521 +51301,525 @@ msgid ""
 "The coordinate systems store the axis values and the XY rotation angle "
 "around the Z axis in the parameters shown in the following table."
 msgstr ""
+"Die Koordinatensysteme speichern die Achsenwerte und den XY-Drehwinkel um "
+"die Z-Achse in den in der folgenden Tabelle aufgeführten Parametern."
 
 #. type: Block title
 #: src/gcode/g-code.adoc:1574
 #, no-wrap
 msgid "Coordinate System Parameters"
-msgstr ""
+msgstr "Koordinatensystem-Parameter"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1577
 #, no-wrap
 msgid "Select"
-msgstr ""
+msgstr "Wählen Sie"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1577
 #, no-wrap
 msgid "CS"
-msgstr ""
+msgstr "CS"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578 src/gcode/overview.adoc:132 src/gui/axis.adoc:627
 #, no-wrap
 msgid "R"
-msgstr ""
+msgstr "R"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5221"
-msgstr ""
+msgstr "5221"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5222"
-msgstr ""
+msgstr "5222"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5223"
-msgstr ""
+msgstr "5223"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5224"
-msgstr ""
+msgstr "5224"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5225"
-msgstr ""
+msgstr "5225"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5226"
-msgstr ""
+msgstr "5226"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5227"
-msgstr ""
+msgstr "5227"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5228"
-msgstr ""
+msgstr "5228"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1578
 #, no-wrap
 msgid "5229"
-msgstr ""
+msgstr "5229"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1579
 #, no-wrap
 msgid "5230"
-msgstr ""
+msgstr "5230"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5250"
-msgstr ""
+msgstr "5250"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5261"
-msgstr ""
+msgstr "5261"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5262"
-msgstr ""
+msgstr "5262"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5263"
-msgstr ""
+msgstr "5263"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5264"
-msgstr ""
+msgstr "5264"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5265"
-msgstr ""
+msgstr "5265"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5266"
-msgstr ""
+msgstr "5266"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5267"
-msgstr ""
+msgstr "5267"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5268"
-msgstr ""
+msgstr "5268"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1580
 #, no-wrap
 msgid "5269"
-msgstr ""
+msgstr "5269"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5270"
-msgstr ""
+msgstr "5270"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5281"
-msgstr ""
+msgstr "5281"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5282"
-msgstr ""
+msgstr "5282"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5283"
-msgstr ""
+msgstr "5283"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5284"
-msgstr ""
+msgstr "5284"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5285"
-msgstr ""
+msgstr "5285"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5286"
-msgstr ""
+msgstr "5286"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5287"
-msgstr ""
+msgstr "5287"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5288"
-msgstr ""
+msgstr "5288"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1581
 #, no-wrap
 msgid "5289"
-msgstr ""
+msgstr "5289"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5290"
-msgstr ""
+msgstr "5290"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5301"
-msgstr ""
+msgstr "5301"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5302"
-msgstr ""
+msgstr "5302"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5303"
-msgstr ""
+msgstr "5303"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5304"
-msgstr ""
+msgstr "5304"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5305"
-msgstr ""
+msgstr "5305"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5306"
-msgstr ""
+msgstr "5306"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5307"
-msgstr ""
+msgstr "5307"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5308"
-msgstr ""
+msgstr "5308"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1582
 #, no-wrap
 msgid "5309"
-msgstr ""
+msgstr "5309"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5310"
-msgstr ""
+msgstr "5310"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5321"
-msgstr ""
+msgstr "5321"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5322"
-msgstr ""
+msgstr "5322"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5323"
-msgstr ""
+msgstr "5323"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5324"
-msgstr ""
+msgstr "5324"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5325"
-msgstr ""
+msgstr "5325"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5326"
-msgstr ""
+msgstr "5326"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5327"
-msgstr ""
+msgstr "5327"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5328"
-msgstr ""
+msgstr "5328"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1583
 #, no-wrap
 msgid "5329"
-msgstr ""
+msgstr "5329"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5330"
-msgstr ""
+msgstr "5330"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5341"
-msgstr ""
+msgstr "5341"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5342"
-msgstr ""
+msgstr "5342"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5343"
-msgstr ""
+msgstr "5343"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5344"
-msgstr ""
+msgstr "5344"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5345"
-msgstr ""
+msgstr "5345"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5346"
-msgstr ""
+msgstr "5346"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5347"
-msgstr ""
+msgstr "5347"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5348"
-msgstr ""
+msgstr "5348"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1584
 #, no-wrap
 msgid "5349"
-msgstr ""
+msgstr "5349"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5350"
-msgstr ""
+msgstr "5350"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5361"
-msgstr ""
+msgstr "5361"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5362"
-msgstr ""
+msgstr "5362"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5363"
-msgstr ""
+msgstr "5363"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5364"
-msgstr ""
+msgstr "5364"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5365"
-msgstr ""
+msgstr "5365"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5366"
-msgstr ""
+msgstr "5366"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5367"
-msgstr ""
+msgstr "5367"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5368"
-msgstr ""
+msgstr "5368"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1585
 #, no-wrap
 msgid "5369"
-msgstr ""
+msgstr "5369"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5370"
-msgstr ""
+msgstr "5370"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5381"
-msgstr ""
+msgstr "5381"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5382"
-msgstr ""
+msgstr "5382"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5383"
-msgstr ""
+msgstr "5383"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5384"
-msgstr ""
+msgstr "5384"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5385"
-msgstr ""
+msgstr "5385"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5386"
-msgstr ""
+msgstr "5386"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5387"
-msgstr ""
+msgstr "5387"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5388"
-msgstr ""
+msgstr "5388"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1586
 #, no-wrap
 msgid "5389"
-msgstr ""
+msgstr "5389"
 
 #. type: Table
 #: src/gcode/g-code.adoc:1587
 #, no-wrap
 msgid "5390"
-msgstr ""
+msgstr "5390"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1592
 msgid "selecting a coordinate system is used while cutter compensation is on."
 msgstr ""
+"Die Auswahl eines Koordinatensystems wird verwendet, wenn die "
+"Fräskompensation eingeschaltet ist."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1595 src/gcode/g-code.adoc:2609
@@ -51508,6 +51827,8 @@ msgid ""
 "See the <<cha:coordinate-system,Coordinate System>> Section for an overview "
 "of coordinate systems."
 msgstr ""
+"Einen Überblick über Koordinatensysteme finden Sie im Abschnitt <<cha"
+":coordinate-system,Koordinatensystem>>."
 
 #. type: Title ==
 #: src/gcode/g-code.adoc:1597

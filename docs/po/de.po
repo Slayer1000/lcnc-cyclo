@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-06 12:00+0000\n"
-"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
+"PO-Revision-Date: 2022-08-06 12:22+0000\n"
+"Last-Translator: mk00002 <codo1983@gmail.com>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -53756,6 +53756,11 @@ msgid ""
 "0.2 length units along the thread.  For a 45 degree taper program E the same "
 "as K."
 msgstr ""
+" E-' - Gibt den Abstand entlang der Antriebslinie an, der für die Verjüngung "
+"verwendet wird.  Der Winkel der Verjüngung ist so, dass sich der letzte "
+"Durchgang über die mit E angegebene Strecke zum Gewindescheitel verjüngt. "
+"'E0.2' ergibt eine Verjüngung für die ersten/letzten 0,2 Längeneinheiten "
+"entlang des Gewindes.  Für eine 45 Grad Verjüngung programmieren Sie E wie K."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1907
@@ -53783,6 +53788,9 @@ msgid ""
 "The X position is the 'drive line' and the Z position is the start of the "
 "threads."
 msgstr ""
+" Das Werkzeug wird vor der Ausgabe des G76 in die X- und Z-Ausgangsposition "
+"gefahren. Die X-Position ist die \"Antriebslinie\" und die Z-Position ist "
+"der Beginn des Gewindes."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1916
@@ -53791,6 +53799,10 @@ msgid ""
 "so a relief groove will be required at the entry unless the beginning of the "
 "thread is past the end of the material or an entry taper is used."
 msgstr ""
+"Das Werkzeug macht vor jedem Gewindedurchgang eine kurze "
+"Synchronisationspause, so dass eine Entlastungsnut am Einlauf erforderlich "
+"ist, es sei denn, der Gewindeanfang liegt hinter dem Ende des Materials oder "
+"es wird ein Einlaufkegel verwendet."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1925
@@ -53803,6 +53815,15 @@ msgid ""
 "during the exit move. This can be avoided by providing a relief groove at "
 "the exit, or by not changing the spindle speed while threading."
 msgstr ""
+" Wenn kein Ausgangskegel verwendet wird, ist die Ausgangsbewegung nicht mit "
+"der Spindeldrehzahl synchronisiert und wird eine <<gcode:g0,rapid move>> "
+"sein. Bei einer langsamen Spindel kann die Ausfahrbewegung nur einen kleinen "
+"Bruchteil einer Umdrehung dauern. Wenn die Spindeldrehzahl nach mehreren "
+"Durchgängen erhöht wird, benötigen die nachfolgenden Ausfahrbewegungen einen "
+"größeren Teil einer Umdrehung, was zu einem sehr starken Schnitt während der "
+"Ausfahrbewegung führt. Dies kann vermieden werden, indem eine Entlastungsnut "
+"am Ausgang vorgesehen wird oder indem die Spindeldrehzahl während des "
+"Gewindeschneidens nicht verändert wird."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1929

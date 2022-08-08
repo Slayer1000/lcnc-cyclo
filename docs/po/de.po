@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-06 12:39+0000\n"
-"Last-Translator: mk00002 <codo1983@gmail.com>\n"
+"PO-Revision-Date: 2022-08-06 13:30+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -53806,6 +53806,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1925
+#, fuzzy
 msgid ""
 "Unless using an exit taper, the exit move is not synchronized to the spindle "
 "speed and will be a <<gcode:g0,rapid move>>. With a slow spindle, the exit "
@@ -53815,12 +53816,12 @@ msgid ""
 "during the exit move. This can be avoided by providing a relief groove at "
 "the exit, or by not changing the spindle speed while threading."
 msgstr ""
-" Wenn kein Ausgangskegel verwendet wird, ist die Ausgangsbewegung nicht mit "
-"der Spindeldrehzahl synchronisiert und wird eine <<gcode:g0,rapid move>> "
-"sein. Bei einer langsamen Spindel kann die Ausfahrbewegung nur einen kleinen "
-"Bruchteil einer Umdrehung dauern. Wenn die Spindeldrehzahl nach mehreren "
-"Durchgängen erhöht wird, benötigen die nachfolgenden Ausfahrbewegungen einen "
-"größeren Teil einer Umdrehung, was zu einem sehr starken Schnitt während der "
+"Wird kein Ausgangskegel verwendet, ist die Ausgangsbewegung nicht mit der "
+"Spindeldrehzahl synchronisiert und wird ein <<gcode:g0,Eilgang>> sein. Bei "
+"einer langsamen Spindel kann die Ausfahrbewegung nur einen kleinen Bruchteil "
+"einer Umdrehung dauern. Wenn die Spindeldrehzahl nach mehreren Durchgängen "
+"erhöht wird, benötigen die nachfolgenden Ausfahrbewegungen einen größeren "
+"Teil einer Umdrehung, was zu einem sehr starken Schnitt während der "
 "Ausfahrbewegung führt. Dies kann vermieden werden, indem eine Entlastungsnut "
 "am Ausgang vorgesehen wird oder indem die Spindeldrehzahl während des "
 "Gewindeschneidens nicht verändert wird."
@@ -53844,12 +53845,12 @@ msgstr "Die aktive Ebene ist nicht die ZX-Ebene"
 #. type: Plain text
 #: src/gcode/g-code.adoc:1934
 msgid "Other axis words, such as X- or Y-, are specified"
-msgstr "Andere Achsenbezeichnungen, wie X- oder Y-, werden angegeb"
+msgstr "Andere Achsenbezeichnungen wie X- oder Y- werden angegeben."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1935
 msgid "The 'R-' degression value is less than 1.0."
-msgstr ""
+msgstr "Der 'R-' Degressionswert ist kleiner als 1,0."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1936
@@ -74042,12 +74043,14 @@ msgstr ""
 msgid ""
 "See also the Machine menu options: 'Touch part' and 'Touch part holder'."
 msgstr ""
+"Siehe auch die Optionen im Menü Maschine: \"Werkstück berühren\" und "
+"\"Werkstückhalter berühren\"."
 
 #. type: Title ==
 #: src/gui/axis.adoc:501 src/lathe/lathe-user.adoc:97
 #, no-wrap
 msgid "Tool Touch Off"
-msgstr ""
+msgstr "Werkzeug Touch Off"
 
 #. type: Plain text
 #: src/gui/axis.adoc:505
@@ -74093,6 +74096,15 @@ msgid ""
 "allow a jog past a soft limit.  The only way to disable a soft limit on an "
 "axis is to Unhome it._"
 msgstr ""
+"Wenn Sie auf \"Grenzen außer Kraft setzen\" (engl. override limits) klicken, "
+"kann die Maschine vorübergehend über einen physischen Endschalter "
+"hinausfahren. Dieses Kontrollkästchen ist nur verfügbar, wenn ein "
+"Endschalter ausgelöst wird.  Die Überbrückung wird nach einem Tippen "
+"zurückgesetzt.  Wenn die Achse mit separaten positiven und negativen "
+"Endschaltern konfiguriert ist, wird LinuxCNC das Joggen nur in der richtigen "
+"Richtung erlauben.  Die Funktion _Override Limits erlaubt kein Überschreiten "
+"eines Softlimits.  Der einzige Weg, um eine weiche Grenze auf einer Achse zu "
+"deaktivieren ist, um einen neuen Referenzpunkt zu bestimmen (engl. unhome)._"
 
 #. type: Block title
 #: src/gui/axis.adoc:521

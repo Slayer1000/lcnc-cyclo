@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-06 10:34+0000\n"
-"Last-Translator: mk00002 <codo1983@gmail.com>\n"
+"PO-Revision-Date: 2022-08-06 10:38+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -51859,13 +51859,15 @@ msgstr ""
 msgid ""
 "Cutter compensation may be performed if the XY-plane or XZ-plane is active."
 msgstr ""
-"Bei aktiver XY-Ebene oder XZ-Ebene kann ein Schneideausgleich durchgeführt "
+"Bei aktiver XY-Ebene oder XZ-Ebene kann eine Fräserkompensation durchgeführt "
 "werden."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1349
 msgid "User M100-M199 commands are allowed when Cutter Compensation is on."
 msgstr ""
+"Benutzerbefehle M100-M199 sind zulässig, wenn die Fräserkompensation "
+"aktiviert ist."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1353
@@ -57513,7 +57515,7 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/m-code.adoc:278
 msgid "'M50 P0' - disable the feed rate control."
-msgstr ""
+msgstr "'M50 P0' - Vorschubsteuerung deaktivieren."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:282
@@ -57522,12 +57524,18 @@ msgid ""
 "be executed at programmed feed rate.  (unless there is an adaptive feed rate "
 "override active)."
 msgstr ""
+"Im deaktivierten Zustand hat der Vorschub-Neufestsetzung (engl. override) "
+"keinen Einfluss, und die Bewegung wird mit der programmierten "
+"Vorschubgeschwindigkeit ausgeführt.  (es sei denn, es ist ein adaptiver "
+"Vorschub-Override aktiv)."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:284
 #, no-wrap
 msgid "M51 Spindle Speed Override Control(((M51 Spindle Speed Override)))"
 msgstr ""
+"M51 Spindeldrehzahl-Neufestsetzuung (engl. override) Steuerung(((M51 "
+"Spindeldrehzahl-Override)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:288
@@ -57535,11 +57543,15 @@ msgid ""
 "'M51 <P1> <$->'- enable the spindle speed override control for the selected "
 "spindle. The P1 is optional."
 msgstr ""
+"M51 <P1> <$->'- aktiviert die Spindeldrehzahlneufestsetzung für die "
+"ausgewählte Spindel. Die Angabe P1 ist optional."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:289
 msgid "'M51 P0 <$->' - disable the spindle speed override control program."
 msgstr ""
+"M51 P0 <$->' - Deaktivieren Sie das Programm zur Neufestsetzung der "
+"Spindeldrehzahl."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:294
@@ -57548,25 +57560,32 @@ msgid ""
 "spindle speed will have the exact program specified value of the S-word "
 "(described in <<sec:set-spindle-speed,Spindle Speed>> Section)."
 msgstr ""
+"Wenn diese Funktion deaktiviert ist, hat die Spindeldrehzahlneufestsetzung "
+"keinen Einfluss und die Spindeldrehzahl hat den exakten programmierten Wert "
+"des S-Wortes (beschrieben im Abschnitt zur <<sec:set-spindle-speed,Spindle "
+"Speed>>)."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:296
 #, no-wrap
 msgid "M52 Adaptive Feed Control(((M52 Adaptive Feed Control)))"
-msgstr ""
+msgstr "M52 Adaptive Vorschubregelung(((M52 Adaptive Vorschubregelung)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:299
 msgid "'M52 <P1>' - use an adaptive feed. The P1 is optional."
 msgstr ""
+"'M52 <P1>' - Verwendung eines adaptiven Vorschubs. Die Angabe P1 ist "
+"optional."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:300
 msgid "'M52 P0' - stop using adaptive feed."
-msgstr ""
+msgstr "'M52 P0' - Verwendung des adaptiven Feeds beenden."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:307
+#, fuzzy
 msgid ""
 "When adaptive feed is enabled, some external input value is used together "
 "with the user interface feed override value and the commanded feed rate to "
@@ -57575,6 +57594,13 @@ msgid ""
 "(programmed speed in reverse) to 1 (full speed). 0 is equivalent to feed-"
 "hold."
 msgstr ""
+"Wenn der adaptive Vorschub aktiviert ist, wird ein externer Eingangswert "
+"zusammen mit dem Vorschub-Override-Wert der Benutzeroberfläche und der "
+"befohlenen Vorschubgeschwindigkeit verwendet, um die tatsächliche "
+"Vorschubgeschwindigkeit einzustellen. In LinuxCNC wird der HAL-Pin 'motion."
+"adaptive-feed' für diesen Zweck verwendet. Werte auf 'motion.adaptive-feed' "
+"sollte im Bereich von -1 (programmierte Geschwindigkeit in umgekehrter "
+"Richtung) bis 1 (volle Geschwindigkeit). 0 ist gleichbedeutend mit feed-hold."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:312
@@ -57583,12 +57609,16 @@ msgid ""
 "not very well tested as yet. The intended use is for plasma cutters and wire "
 "spark eroders but it is not limited to such applications."
 msgstr ""
+"Die Verwendung des negativen adaptiven Vorschubs für den Rückwärtslauf ist "
+"eine neue Funktion, die noch nicht sehr gut getestet wurde. Sie ist für "
+"Plasmaschneider und Drahterodiermaschinen vorgesehen, aber nicht auf diese "
+"Anwendungen beschränkt."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:314
 #, no-wrap
 msgid "M53 Feed Stop Control(((M53 Feed Stop Control)))"
-msgstr ""
+msgstr "M53 Vorschub-Halt-Steuerung (((M53 Vorschub-Halt-Steuerung)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:321
@@ -57598,6 +57628,11 @@ msgid ""
 "stop control. In LinuxCNC, the HAL pin 'motion.feed-hold' is used for this "
 "purpose. A 'true' value will cause the motion to stop when 'M53' is active."
 msgstr ""
+"'M53 <P1>' - Aktivierung des Vorschubstoppschalters. Der P1 ist optional.  "
+"Durch die Aktivierung des Vorschubstoppschalters kann die Bewegung mit Hilfe "
+"der Vorschubstoppsteuerung unterbrochen werden. In LinuxCNC wird der HAL-Pin "
+"'motion.feed-hold' für diesen Zweck verwendet. Ein 'true'-Wert wird die "
+"Bewegung zu stoppen, wenn 'M53' aktiv ist."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:323
@@ -57605,12 +57640,14 @@ msgid ""
 "'M53 P0' - disable the feed stop switch. The state of 'motion.feed-hold' "
 "will have no effect on feed when M53 is not active."
 msgstr ""
+"'M53 P0' - deaktiviert den Feed-Stop-Schalter. Der Zustand von 'motion.feed-"
+"hold' hat keine Auswirkungen auf den Feed, wenn M53 nicht aktiv ist."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:325
 #, no-wrap
 msgid "M61 Set Current Tool(((M61 Set Current Tool)))"
-msgstr ""
+msgstr "M61 Aktuelles Werkzeug setzen(((M61 Aktuelles Werkzeug setzen)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:331
@@ -57620,6 +57657,10 @@ msgid ""
 "currently in the spindle you can set that tool number without doing a tool "
 "change."
 msgstr ""
+"'M61 Q-' - ändert die aktuelle Werkzeugnummer, während in MDI-oder "
+"Handbetrieb ohne einen Werkzeugwechsel. Wenn Sie LinuxCNC einschalten mit "
+"einem Werkzeug bereits in der Spindel, können Sie die Werkzeug-Nummer setzen "
+"ohne einen Werkzeugwechsel zu initiieren."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:335
@@ -57627,17 +57668,21 @@ msgid ""
 "The tool length offset is not changed by 'M61', use '<<gcode:g43,G43>>' "
 "after the 'M61' to change the tool length offset."
 msgstr ""
+"Der Werkzeuglängen-Offset wird durch 'M61' nicht verändert, verwenden Sie "
+"'<<gcode:g43,G43>>' nach 'M61', um den Werkzeuglängen-Offset zu ändern."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:339
 msgid "Q- is not 0 or greater"
-msgstr ""
+msgstr "Q- ist nicht 0 oder größer"
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:341
 #, no-wrap
 msgid "M62 - M65 Digital Output Control(((M62 - M65 Digital Output Control)))"
 msgstr ""
+"M62 - M65 Digitale Ausgangssteuerung(((M62 - M65 Digitale "
+"Ausgangssteuerung)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:344
@@ -72146,7 +72191,7 @@ msgstr ""
 #: src/getting-started/updating-linuxcnc.adoc:1326
 #, no-wrap
 msgid "Extra Joints"
-msgstr ""
+msgstr "Extra Gelenke"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1334

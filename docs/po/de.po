@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-07 19:26+0000\n"
-"Last-Translator: mk00002 <codo1983@gmail.com>\n"
+"PO-Revision-Date: 2022-08-08 16:53+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -21500,12 +21500,6 @@ msgstr "Unmittelbare Referenzfahrt (engl. immediate homing)(((Unmittelbares Refe
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:378
-#, fuzzy
-#| msgid ""
-#| "If a joint does not have home switches or does not have a logical home "
-#| "position like a rotary joint and you want that joint to home at the "
-#| "current position when the \"Home All\" button is pressed in the Axis gui, "
-#| "then the following ini entries for that joint are needed."
 msgid ""
 "If a joint does not have home switches or does not have a logical home "
 "position like a rotary joint and you want that joint to home at the current "
@@ -21581,13 +21575,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:404
-#, fuzzy
-#| msgid ""
-#| "Some systems take advantage of the provisions for synchronizing final "
-#| "joint homing moves as controlled by negative [JOINT_N]HOME_SEQUENCE= ini "
-#| "file items.  By default, the synchronization provisions disallow *joint* "
-#| "jogging prior to homing in order to prevent *joint* jogs that could "
-#| "misalign the machine (gantry racking for example)."
 msgid ""
 "Some systems take advantage of the provisions for synchronizing final joint "
 "homing moves as controlled by negative [JOINT_N]HOME_SEQUENCE= INI file "
@@ -21604,7 +21591,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:410
-#, fuzzy
 msgid ""
 "System integrator can allow *joint* jogging prior to homing with HAL logic "
 "that switches the [JOINT_N]HOME_SEQUENCE items.  This logic should also "
@@ -21612,18 +21598,13 @@ msgid ""
 "inadvertently initiated when *joint* jogging is enabled."
 msgstr ""
 "Der Systemintegrator kann das *Gelenk*-Jogging vor der Referenzfahrt mit "
-"einer HAL-Logik erlauben, die die [JOINT_N]HOME_SEQUENCE-Elemente "
-"umschaltet.  Diese Logik sollte auch den Pin *motion.homing-inhibit* "
+"einer HAL-Logik erlauben, um die [JOINT_N]HOME_SEQUENCE-Elemente "
+"umzuschalten.  Diese Logik sollte auch den Pin *motion.homing-inhibit* "
 "aktivieren, um sicherzustellen, dass die Referenzfahrt nicht versehentlich "
 "eingeleitet wird, wenn der *Joint*-Jogging-Modus aktiviert ist."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:415
-#, fuzzy
-#| msgid ""
-#| "Example: Synced joints 0,1 using negative sequence (-1) for synchronized "
-#| "homing with a switch (allow_jjog) that selects a positive sequence (1) "
-#| "for individual *joint* jogging prior to homing (partial hal code):"
 msgid ""
 "Example: Synced joints 0,1 using negative sequence (-1) for synchronized "
 "homing with a switch (allow_jjog) that selects a positive sequence (1) for "
@@ -21676,11 +21657,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:442
-#, fuzzy
-#| msgid ""
-#| "Inihal pins (like ini.N.home_sequence) are not available until milltask "
-#| "starts so execution of the above hal commands should be deferred using a "
-#| "postgui halfile or a delayed [APPLICATION]APP= script."
 msgid ""
 "INI HAL pins (like ini.N.home_sequence) are not available until milltask "
 "starts so execution of the above HAL commands should be deferred using a "
@@ -21693,11 +21669,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:447
-#, fuzzy
-#| msgid ""
-#| "Realtime synchronization of joint jogging for multiple joints requires "
-#| "additional hal connections for the Manual-Pulse-Generator (MPG) type jog "
-#| "pins (joint.N.enable, joint.N.scale, joint.N.counts)."
 msgid ""
 "Realtime synchronization of joint jogging for multiple joints requires "
 "additional HAL connections for the Manual-Pulse-Generator (MPG) type jog "
@@ -21747,11 +21718,6 @@ msgstr "Installiert"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:17
-#, fuzzy
-#| msgid ""
-#| "If your running LinuxCNC from the LiveCD or you installed via a deb and "
-#| "use the configuration picker 'LinuxCNC' from the menu LinuxCNC looks in "
-#| "the following directories:"
 msgid ""
 "If your running LinuxCNC from the LiveCD or you installed via a .deb and use "
 "the configuration picker 'LinuxCNC' from the menu LinuxCNC looks in the "
@@ -26634,6 +26600,8 @@ msgid ""
 "Allows setting of the latch direction to the same or opposite of the search "
 "direction."
 msgstr ""
+"Ermöglicht die Einstellung der Verriegelungsrichtung auf die gleiche oder "
+"entgegengesetzte Richtung wie die Suchrichtung."
 
 #. type: Labeled list
 #: src/config/pncconf.adoc:726
@@ -55447,7 +55415,7 @@ msgstr ""
 msgid ""
 "'G92.3' - set the G92 offset to the values saved in parameters 5211 to 5219"
 msgstr ""
-" G92.3\" - setzt den G92-Offset auf die in den Parametern 5211 bis 5219 "
+"'G92.3' - setzt den G92-Offset auf die in den Parametern 5211 bis 5219 "
 "gespeicherten Werte"
 
 #. type: Plain text
@@ -55483,9 +55451,9 @@ msgid ""
 "minutes.  For example, if the F number is 2.0, the move should be completed "
 "in half a minute."
 msgstr ""
-"G93' - ist der Modus \"Inverse Zeit\".  Im Modus für inverse Zeitvorschübe "
+"'G93' - ist der Modus \"Inverse Zeit\".  Im Modus für inverse Zeitvorschübe "
 "bedeutet ein F-Wert, dass die Bewegung in [eins geteilt durch die F-Zahl] "
-"Minuten abgeschlossen sein sollte.  Wenn die F-Zahl beispielsweise 2,0 "
+"Minuten abgeschlossen sein sollte.  Wenn die F-Zahl beispielsweise 2.0 "
 "beträgt, sollte die Bewegung in einer halben Minute abgeschlossen sein."
 
 #. type: Plain text

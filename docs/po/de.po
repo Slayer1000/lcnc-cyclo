@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-05 09:22+0000\n"
-"Last-Translator: mk00002 <codo1983@gmail.com>\n"
+"PO-Revision-Date: 2022-08-05 16:05+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -108,8 +108,8 @@ msgid ""
 "The src/Submakefile, src/docs.xml, docs/po4a.cfg and src/index.tmpl files "
 "must be updated to add a new document file."
 msgstr ""
-"Die Dateien src/Submakefile, src/docs.xml und src/index.tmpl müssen "
-"aktualisiert werden, um ein neues Dokument hinzuzufügen."
+"Die Dateien src/Submakefile, src/docs.xml, docs/po4a.cfg und src/index.tmpl "
+"müssen aktualisiert werden, um ein neues Dokument hinzuzufügen."
 
 #. type: Plain text
 #: README.adoc:14
@@ -1089,9 +1089,9 @@ msgid ""
 "RT patches (refer to the documentation of the project on how to achieve "
 "that)."
 msgstr ""
-"LinuxCNC kann Hardware nur betreiben, wenn ein _Echtzeitsystem_ installiert "
-"wurde: entweder *RT-PREEMPT* oder *RTAI*. Wenn Sie keines hiervon "
-"installiert haben, können Sie nicht LinuxCNC nutzen, um Maschinen zu "
+"LinuxCNC kann Hardware nur betreiben, wenn ein Echtzeitsystem installiert "
+"wurde, entweder ein *RT-PREEMPT* oder *RTAI* Kern.  Wenn Sie keines hiervon "
+"installiert haben, können Sie  LinuxCNC nicht nutzen, um eine Maschinen zu "
 "steuern. Bitte installieren Sie einen der RT-Patches (lesen Sie hier in der "
 "Dokumentation des Projekts nach)."
 
@@ -1104,8 +1104,8 @@ msgid ""
 "This is an alternate mode of *uspace* _realtime_."
 msgstr ""
 "Allerdings ist es möglich, LinuxCNC ohne ein Echtzeit-System zu testen. Dies "
-"ist möglich mit einem _simulator mode_, in dem die Hardware-Steuerung nicht "
-"gestatttet ist. Dies ist ein alternativer Modus der *uspace* _Echtzeit_-"
+"ist möglich in einem Simulator mode, in dem die Steuerung der Hardware nicht "
+"gestattet ist. Dies ist ein alternativer Modus der *uspace*  Echtzeit-"
 "Umgebung."
 
 #. type: Plain text
@@ -1139,7 +1139,7 @@ msgstr ""
 #: INSTALL.adoc:104
 #, no-wrap
 msgid "Operation Controls"
-msgstr "Bedienelemente"
+msgstr "Betriebssteuerung"
 
 #. type: Plain text
 #: INSTALL.adoc:107
@@ -30047,8 +30047,8 @@ msgstr "Spindle: Spindelnummer für den Befehl ist standardmäßig 0\n"
 #, no-wrap
 msgid "Wait_for_speed: if 1 motion will wait for speed before continuing, defaults to not.\n"
 msgstr ""
-"Wait_for_speed: wenn 1, wartet die Bewegung auf die Geschwindigkeit, bevor "
-"sie fortgesetzt wird; Standardeinstellung: nicht."
+"Wait_for_speed: wenn auf 1 gesetzt warten Bewegung auf die Geschwindigkeit "
+"bevor sie fortgesetzt werden, die Standardeinstellung verlang dies nicht."
 
 #. type: Plain text
 #: src/config/python-interface.adoc:760
@@ -55468,7 +55468,7 @@ msgstr ""
 #: src/gcode/g-code.adoc:2712
 #, no-wrap
 msgid "G98, G99 Canned Cycle Return Level(((G98, G99 Canned Cycle Return)))"
-msgstr "G98, G99 Festzyklusrücklauf Level(((G98, G99 Festzyklusrücklauf)))"
+msgstr "G98, G99 Festzyklusrücklauf Ebene(((G98, G99 Festzyklusrücklauf)))"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2716
@@ -57635,22 +57635,24 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/m-code.adoc:344
 msgid "'M62 P-' - turn on digital output synchronized with motion."
-msgstr ""
+msgstr "'M62 P-' - schaltet den digitalen Ausgang synchron zur Bewegung ein."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:345
 msgid "'M63 P-' - turn off digital output synchronized with motion."
 msgstr ""
+"'M63 P-' - Ausschalten des mit der Bewegung synchronisierten digitalen "
+"Ausgangs."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:346
 msgid "'M64 P-' - turn on digital output immediately."
-msgstr ""
+msgstr "'M64 P-' - Digitalausgang sofort einschalten."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:347
 msgid "'M65 P-' - turn off digital output immediately."
-msgstr ""
+msgstr "'M65 P-' - digitale Ausgabe sofort abschalten."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:353
@@ -57660,6 +57662,11 @@ msgid ""
 "using the num_dio parameter when loading the motion controller. See the "
 "<<sec:motion,Motion Section>> for more information."
 msgstr ""
+"Das P-Wort gibt die Anzahl der digitalen Ausgänge an.  Das P-Wort reicht von "
+"0 bis zu einem Standardwert von 3. Bei Bedarf kann die Anzahl der E/A durch "
+"Verwendung des Parameters num_dio beim Laden des Motion Controllers erhöht "
+"werden. Siehe Abschnitt zu <<sec:motion,Bewegungen>> für weitere "
+"Informationen."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:358
@@ -57668,6 +57675,10 @@ msgid ""
 "same output number will overwrite the older settings. More than one output "
 "change can be specified by issuing more than one M62/M63 command."
 msgstr ""
+"Die Befehle M62 und M63 werden in eine Warteschlange gestellt. Nachfolgende "
+"Befehle, die sich auf dieselbe Ausgangsnummer beziehen, überschreiben die "
+"älteren Einstellungen. Mehr als eine Ausgangsänderung kann durch mehrere M62/"
+"M63-Befehle festgelegt werden."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:363
@@ -57677,6 +57688,11 @@ msgid ""
 "queued output changes won't happen. It's best to always program a motion G-"
 "code (G0, G1, etc) right after the M62/63."
 msgstr ""
+"Die tatsächliche Änderung der angegebenen Ausgänge erfolgt zu Beginn des "
+"nächsten Fahrbefehls. Wenn es keinen nachfolgenden Fahrbefehl gibt, werden "
+"die in der Warteschlange stehenden Ausgangsänderungen nicht ausgeführt. Es "
+"ist am besten, immer einen Bewegungs-G-Code (G0, G1, etc.) direkt nach dem "
+"M62/63 zu programmieren."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:367
@@ -57684,6 +57700,9 @@ msgid ""
 "M64 & M65 happen immediately as they are received by the motion controller. "
 "They are not synchronized with movement, and they will break blending."
 msgstr ""
+"M64 und M65 treten sofort auf, wenn sie von der Bewegungssteuerung empfangen "
+"werden. Sie sind nicht mit der Bewegung synchronisiert und unterbrechen den "
+"Übergang."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:371
@@ -57691,33 +57710,35 @@ msgid ""
 "M62-65 will not function unless the appropriate motion.digital-out-nn pins "
 "are connected in your hal file to outputs."
 msgstr ""
+"M62-65 funktionieren nur dann, wenn die entsprechenden motion.digital-out-nn-"
+"Pins in Ihrer HAL-Datei mit Ausgängen verbunden sind."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:373
 #, no-wrap
 msgid "M66 Wait on Input(((M66 Wait on Input)))"
-msgstr ""
+msgstr "M66 Warten auf Eingabe(((M66 Warten auf Eingabe)))"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:378
 #, no-wrap
 msgid "M66 P- | E- <L->\n"
-msgstr ""
+msgstr "M66 P- | E- <L->\n"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:381
 msgid "'P-' - specifies the digital input number from 0 to 3."
-msgstr ""
+msgstr "'P-' - gibt die Nummer des digitalen Eingangs von 0 bis 3 an."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:382
 msgid "'E-' - specifies the analog input number from 0 to 3."
-msgstr ""
+msgstr "'E-' - gibt die analoge Eingangsnummer von 0 bis 3 an."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:383
 msgid "'L-' - specifies the wait mode type."
-msgstr ""
+msgstr "'L-' - legt den Wartemodus fest."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:385
@@ -57725,52 +57746,70 @@ msgid ""
 "'Mode 0: IMMEDIATE' - no waiting, returns immediately.  The current value of "
 "the input is stored in parameter #5399"
 msgstr ""
+"Mode 0: IMMEDIATE' - kein Warten, kehrt sofort zurück.  Der aktuelle Wert "
+"des Eingangs wird in Parameter #5399 gespeichert"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:386
 msgid "'Mode 1: RISE' - waits for the selected input to perform a rise event."
 msgstr ""
+"'Mode 1: RISE' - wartet darauf, dass die ausgewählte Eingabe ein RISE-"
+"Ereignis ausführt."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:387
 msgid "'Mode 2: FALL' - waits for the selected input to perform a fall event."
 msgstr ""
+"'Mode 2: FALL' - wartet darauf, dass die ausgewählte Eingabe ein "
+"Fallereignis ausführt."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:388
 msgid "'Mode 3: HIGH' - waits for the selected input to go to the HIGH state."
 msgstr ""
+"'Mode 3: HIGH' - wartet darauf, dass die ausgewählte Eingabe in den HIGH-"
+"Zustand wechselt."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:389
 msgid "'Mode 4: LOW' - waits for the selected input to go to the LOW state."
 msgstr ""
+"'Mode 4: LOW' - wartet, bis die ausgewählte Eingabe in den LOW-Zustand "
+"wechselt."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:393
+#, fuzzy
 msgid ""
 "'Q-' - specifies the timeout in seconds for waiting. If the timeout is "
 "exceeded, the wait is interrupt, and the variable #5399 will be holding the "
 "value -1. The Q value is ignored if the L-word is zero (IMMEDIATE).  A Q "
 "value of zero is an error if the L-word is non-zero."
 msgstr ""
+"'Q-' - gibt das Timeout in Sekunden für das Warten an. Wenn das Timeout "
+"überschritten wird, wird die Wartezeit unterbrochen, und die Variable #5399 "
+"enthält den Wert -1. Der Q-Wert wird ignoriert, wenn das L-Wort Null ist "
+"(SOFORT).  Ein Q-Wert von Null ist ein Fehler, wenn das L-Wort ungleich Null "
+"ist."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:394
 msgid "Mode 0 is the only one permitted for an analog input."
-msgstr ""
+msgstr "Für einen Analogeingang ist nur der Modus 0 zulässig."
 
 #. type: Block title
 #: src/gcode/m-code.adoc:395
 #, no-wrap
 msgid "M66 Example Lines"
-msgstr ""
+msgstr "M66 Beispielzeilen"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:400
 #, no-wrap
 msgid "M66 P0 L3 Q5 (wait up to 5 seconds for digital input 0 to turn on)\n"
 msgstr ""
+"M66 P0 L3 Q5 (bis zu 5 Sekunden warten, bis der digitale Eingang 0 "
+"eingeschaltet wird)\n"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:404
@@ -57850,7 +57889,7 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/m-code.adoc:433 src/gcode/m-code.adoc:459
 msgid "'E-' - output number ranging from 0 to 3."
-msgstr ""
+msgstr "'E-' - Ausgangsnummer im Bereich von 0 bis 3."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:434 src/gcode/m-code.adoc:460
@@ -58513,6 +58552,9 @@ msgid ""
 "After creating a new 'M1nn' file you must restart the GUI so it is aware of "
 "the new file, otherwise you will get an 'Unknown m code' error."
 msgstr ""
+"Nach dem Erstellen einer neuen 'M1nn'-Datei müssen Sie die grafische "
+"Benutzeroberfläche neu starten, damit sie die neue Datei erkennt, sonst "
+"erhalten Sie die Fehlermeldung 'Unbekannter m-Code'."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:698
@@ -58521,6 +58563,10 @@ msgid ""
 "found in directory pointed by '[DISPLAY] PROGRAM_PREFIX' parameter of the "
 "INI file) is executed with the optional P and Q values as its two arguments."
 msgstr ""
+"Das externe Programm mit den Namen 'M100' bis 'M199' (keine Erweiterung, ein "
+"großes M, das sich im Verzeichnis befindet, auf das der Parameter '[DISPLAY] "
+"PROGRAM_PREFIX' der INI-Datei verweist) wird mit den optionalen Werten P und "
+"Q als seinen beiden Argumenten ausgeführt."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:703
@@ -58530,6 +58576,11 @@ msgid ""
 "path specified in the ini file configuration.  See the <<sub:ini:sec:display,"
 "Display Section>> for more information on search paths."
 msgstr ""
+"Die Ausführung der G-Code-Datei wird angehalten, bis das externe Programm "
+"beendet wird.  Es kann jede gültige ausführbare Datei verwendet werden. Die "
+"Datei muss sich in dem Suchpfad befinden, der in der Konfiguration der ini-"
+"Datei angegeben ist.  Weitere Informationen zu Suchpfaden finden Sie im "
+"Abschnitt <<sub:ini:sec:display,Display>>."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:706
@@ -58538,6 +58589,9 @@ msgid ""
 "new program is taken into account, otherwise a 'Unknown M-code' error will "
 "occur."
 msgstr ""
+"Nach dem Erstellen eines neuen M1nn-Programms sollte die GUI neu gestartet "
+"werden, damit das neue Programm berücksichtigt wird, da sonst ein "
+"'Unbekantner M-Code'-Fehler auftritt."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:712
@@ -58547,37 +58601,46 @@ msgid ""
 "python file from working. Use a text editor like Geany in Debian or Notepad+"
 "+ in other operating systems to create or edit the files."
 msgstr ""
+"Verwenden Sie kein Textverarbeitungsprogramm, um die Dateien zu erstellen "
+"oder zu bearbeiten. Ein Textverarbeitungsprogramm hinterlässt unsichtbare "
+"Codes, die Probleme verursachen und verhindern können, dass eine Bash- oder "
+"Python-Datei funktioniert. Verwenden Sie einen Texteditor wie Geany in "
+"Debian oder Notepad++ in anderen Betriebssystemen, um die Dateien zu "
+"erstellen oder zu bearbeiten."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:714
 msgid "The error 'Unknown M code used' denotes one of the following:"
 msgstr ""
+"Der Fehler \"Unbekannter M-Code verwendet\" bedeutet eine der folgenden "
+"Möglichkeiten:"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:716
 msgid "The specified User Defined Command does not exist"
-msgstr ""
+msgstr "Der angegebene benutzerdefinierte Befehl existiert nicht"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:717
 msgid "The file is not an executable file"
-msgstr ""
+msgstr "Die Datei ist keine ausführbare Datei"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:718
 msgid "The file name has an extension"
-msgstr ""
+msgstr "Der Dateiname hat eine Erweiterung"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:719
 msgid ""
 "The file name does not follow this format Mnnn where nnn = 100 through 199"
 msgstr ""
+"Der Dateiname entspricht nicht diesem Format Mnnn, wobei nnn = 100 bis 199"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:720
 msgid "The file name used a lower case M"
-msgstr ""
+msgstr "Der Dateiname enthielt ein kleines M"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:726
@@ -58588,12 +58651,19 @@ msgid ""
 "click/properties/permissions) before running LinuxCNC. Make sure the "
 "parallel port pin is not connected to anything in a HAL file."
 msgstr ""
+"Beispiel: Öffnen und Schließen eines Spannzangenverschlusses, der über einen "
+"Pin der parallelen Schnittstelle gesteuert wird, mit einer Bash-Skriptdatei "
+"unter Verwendung von M101 und M102. Erstellen Sie zwei Dateien mit den Namen "
+"M101 und M102. Setzen Sie sie als ausführbare Dateien (typischerweise "
+"Rechtsklick/Eigenschaften/Berechtigungen), bevor Sie LinuxCNC ausführen. "
+"Stellen Sie sicher, dass der Parallelport-Pin nicht mit irgendetwas in einer "
+"HAL-Datei verbunden ist."
 
 #. type: Block title
 #: src/gcode/m-code.adoc:727
 #, no-wrap
 msgid "M101 Example File"
-msgstr ""
+msgstr "M101-Beispieldatei"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:733
@@ -58604,12 +58674,17 @@ msgid ""
 "halcmd setp parport.0.pin-14-out True\n"
 "exit 0\n"
 msgstr ""
+"#!/bin/bash\n"
+"# Datei zum Einschalten von Parport Pin 14, um die Spannzange näher zu "
+"öffnen\n"
+"halcmd setp parport.0.pin-14-out True\n"
+"exit 0\n"
 
 #. type: Block title
 #: src/gcode/m-code.adoc:735
 #, no-wrap
 msgid "M102 Example File"
-msgstr ""
+msgstr "M102 Beispieldatei"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:741
@@ -58620,23 +58695,30 @@ msgid ""
 "halcmd setp parport.0.pin-14-out False\n"
 "exit 0\n"
 msgstr ""
+"#!/bin/bash\n"
+"# Datei zum Ausschalten von Parport Pin 14, um die Spannzange näher zu "
+"öffnen\n"
+"halcmd setp parport.0.pin-14-out False\n"
+"exit 0\n"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:744
 msgid "To pass a variable to a M1nn file you use the P and Q option like this:"
 msgstr ""
+"Um eine Variable an eine M1nn-Datei zu übergeben, verwenden Sie die Optionen "
+"P und Q wie folgt:"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:748
 #, no-wrap
 msgid "M100 P123.456 Q321.654\n"
-msgstr ""
+msgstr "M100 P123.456 Q321.654\n"
 
 #. type: Block title
 #: src/gcode/m-code.adoc:750
 #, no-wrap
 msgid "M100 Example file"
-msgstr ""
+msgstr "M100 Beispieldatei"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:758
@@ -58649,6 +58731,12 @@ msgid ""
 "halcmd setp thc.feedrate $feedrate\n"
 "exit 0\n"
 msgstr ""
+"#!/bin/bash\n"
+"voltage=$1\n"
+"feedrate=$2\n"
+"halcmd setp thc.voltage $voltage\n"
+"halcmd setp thc.feedrate $feedrate\n"
+"exit 0\n"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:763
@@ -58657,12 +58745,16 @@ msgid ""
 "a graphic display program like Eye of Gnome to display the graphic file. "
 "When you close it the program will resume."
 msgstr ""
+"Um eine grafische Nachricht anzuzeigen und anzuhalten, bis das "
+"Meldungsfenster geschlossen wird, verwenden Sie ein grafisches "
+"Anzeigeprogramm wie Eye of Gnome, um die Grafikdatei anzuzeigen. Wenn Sie es "
+"schließen, wird das Programm fortgesetzt."
 
 #. type: Block title
 #: src/gcode/m-code.adoc:764
 #, no-wrap
 msgid "M110 Example file"
-msgstr ""
+msgstr "M110 Beispieldatei"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:769
@@ -58672,6 +58764,9 @@ msgid ""
 "eog /home/john/linuxcnc/nc_files/message.png\n"
 "exit 0\n"
 msgstr ""
+"#!/bin/bash\n"
+"eog /home/john/linuxcnc/nc_files/message.png\n"
+"exit 0\n"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:773
@@ -58679,12 +58774,14 @@ msgid ""
 "To display a graphic message and continue processing the G-code file suffix "
 "an ampersand to the command."
 msgstr ""
+"Um eine grafische Meldung anzuzeigen und die Bearbeitung der G-Code-Datei "
+"fortzusetzen, fügen Sie dem Befehl ein kaufmännisches Und hinzu."
 
 #. type: Block title
 #: src/gcode/m-code.adoc:774
 #, no-wrap
 msgid "M110 Example display and keep going"
-msgstr ""
+msgstr "M110 Beispielanzeige und Weiterfahrt"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:779
@@ -58694,12 +58791,15 @@ msgid ""
 "eog /home/john/linuxcnc/nc_files/message.png &\n"
 "exit 0\n"
 msgstr ""
+"#!/bin/bash\n"
+"eog /home/john/linuxcnc/nc_files/message.png &\n"
+"exit 0\n"
 
 #. type: Title =
 #: src/gcode/o-code.adoc:5
 #, no-wrap
 msgid "O Codes(((O Codes)))"
-msgstr ""
+msgstr "O Codes(((O Codes)))"
 
 #. type: Title ==
 #: src/gcode/o-code.adoc:13
@@ -61277,6 +61377,9 @@ msgid ""
 "Such parameters will be read by the Interpreter and written to the file as "
 "it exits."
 msgstr ""
+"Parameter im benutzerdefinierten Bereich (31-5000) können in diese Datei "
+"eingefügt werden. Solche Parameter werden vom Interpreter gelesen und in die "
+"Datei geschrieben, wenn er beendet wird."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:354
@@ -70538,6 +70641,10 @@ msgid ""
 "between joint and world (teleop) modes for machines that use 'non-IDENTITY' "
 "kinematics."
 msgstr ""
+"Obwohl das Joggen im Gelenkmodus nach der Referenzfahrt oft nicht "
+"erforderlich ist, bieten einige GUIs (wie z. B. AXIS) eine Tastenkombination "
+"(\"$\"), mit der bei Maschinen, die eine 'nicht-Idenitäts\"-Kinematik "
+"verwenden, zwischen Gelenk- und Weltmodus (Teleop) umgeschaltet werden kann."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:759
@@ -70548,6 +70655,13 @@ msgid ""
 "the machine homes and changes to world mode automatically.  See <<cha:homing-"
 "configuration,Homing Configuration>>"
 msgstr ""
+"In vielen häufigen Situationen ist gleichzeitiges Jogging nicht "
+"erforderlich, da die Referenzfahrt mit Referenzpunkt-Schalter durchgeführt "
+"wird und/oder die verschiedenen Referenzfahrt-Methoden von LinuxCNC zur "
+"Verfügung gestellt werden.  Man schaltet einfach die Maschine ein, gibt den "
+"Befehl Referenzfahrt-Alle, die Maschine referenziert und wechselt "
+"automatisch in den Weltmodus.  Siehe <<cha:homing-configuration"
+",Referenzfahrt-Konfiguration>>."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:764
@@ -70557,6 +70671,11 @@ msgid ""
 "immediate homing (see the homing docs) for joints that do not require homing "
 "to a fixed position."
 msgstr ""
+"Bei Maschinen, die keine Referenzfahrtschalter verwenden, kann es "
+"erforderlich sein, vor der Referenzfahrt jedes einzelnen Gelenk manuell in "
+"den Gelenkmodus zu schalten.  Es ist auch möglich, die sofortige "
+"Referenzfahrt (siehe Referenzfahrt-Dokumente) für Gelenke zu verwenden, die "
+"keine Referenzfahrt zu einer festen Position erfordern."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:768
@@ -70565,6 +70684,10 @@ msgid ""
 "machines, it is usually important to complete homing in order to run "
 "programs or use features provided by a gui."
 msgstr ""
+"Obwohl ein GUI die Unterscheidung zwischen Gelenken und Achsen für \"IDENTITY"
+"\"-Kinematikmaschinen ausblenden kann, ist es in der Regel wichtig, die "
+"Referenzfahrt abzuschließen, um Programme auszuführen oder von einer "
+"Benutzeroberfläche bereitgestellte Funktionen zu nutzen."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:778
@@ -70577,6 +70700,15 @@ msgid ""
 "provisions that hide the distinctions of joints and axis letters should not "
 "be employed.  For example, for an xyz configuration, specify:"
 msgstr ""
+"Standardmäßig deklariert sich das trivkins-Modul mit einer 'IDENTITÄTs'-"
+"Kinematik.  Die Unterscheidung zwischen Gelenk- und Weltoperationen kann bei "
+"der Verwendung von trivkins in der Achsen-GUI sichtbar gemacht werden, indem "
+"der Kinematik-Typ mit 'kinstype=both' auf einen 'nicht-IDENTITÄTs'-Typ "
+"gesetzt wird.  Die Einstellung 'both' zeigt an, dass sowohl Vorwärts- als "
+"auch Inverskinematik-Funktionen verfügbar sind, und dass in der "
+"Benutzeroberfläche keine Unterscheidung zwischen Gelenken und "
+"Achsenbuchstaben vorgenommen werden sollte.  Geben Sie zum Beispiel für eine "
+"xyz-Konfiguration an:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:783
@@ -70585,33 +70717,39 @@ msgid ""
 "[KINS]\n"
 "KINEMATICS = trivkins coordinates=xyz kinstype=both\n"
 msgstr ""
+"[KINS]\n"
+"KINEMATICS = trivkins coordinates=xyz kinstype=both\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:787
 msgid ""
 "With this setting, identity kinematics will be used but the axis gui will:"
 msgstr ""
+"Mit dieser Einstellung wird die Identitätskinematik verwendet, aber die "
+"Achsensteuerung:"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:789
 msgid "show joint numbers prior to homing"
-msgstr ""
+msgstr "Gelenknummern vor Referenzfahrt anzeigen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:790
 msgid "show axis letters after successful homing"
-msgstr ""
+msgstr "Achsenbuchstaben nach erfolgreicher Referenzfahrt anzeigen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:791
 msgid "support toggling between joint and teleop modes with the '$' key"
 msgstr ""
+"Unterstützung des Umschaltens zwischen Gelenk- und Teleop-Modus mit der "
+"'$'-Taste"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:792
 #, no-wrap
 msgid "Halui"
-msgstr ""
+msgstr "Halui"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:796
@@ -70619,22 +70757,24 @@ msgid ""
 "Halui now supports teleop jogging resulting in some changed pin names and "
 "numerous new names for jogging-related pins."
 msgstr ""
+"Halui unterstützt nun Teleop-Jogging, was zu einigen geänderten Pin-Namen "
+"und zahlreichen neuen Namen für Jogging-bezogene Pins führt."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:798
 msgid "See the man page ('$ man halui') for all pin names."
-msgstr ""
+msgstr "In der Manpage ('$ man halui') finden Sie alle Pin-Namen."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:799
 #, no-wrap
 msgid "TELEOP jogging (also called axis or world jogging)"
-msgstr ""
+msgstr "TELEOP-Jogging (auch Achsen- oder Welt-Jogging genannt)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:802
 msgid "New pins for teleop jogging are:"
-msgstr ""
+msgstr "Neue Pins für Teleop-Jogging sind:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:806
@@ -70643,6 +70783,8 @@ msgid ""
 "new: halui.axis.jog-speed\n"
 "new: halui.axis.jog-deadband\n"
 msgstr ""
+"new: halui.axis.jog-speed\n"
+"new: halui.axis.jog-deadband\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:810
@@ -70652,6 +70794,9 @@ msgid ""
 "new: halui.axis.L.minus\n"
 "      ... etc.\n"
 msgstr ""
+"neu: halui.axis.L.plus\n"
+"neu: halui.axis.L.minus\n"
+"      ... usw.\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:815
@@ -70660,25 +70805,31 @@ msgid ""
 "[TRAJ]COORDINATES or 'selected' for the axis selected by the halui.axis.L."
 "select pins."
 msgstr ""
+"wobei 'L' ein Buchstabe ist, der einem der durch [TRAJ]COORDINATES "
+"angegebenen Achsenbuchstaben entspricht, oder 'selected' für die durch die "
+"halui.axis.L.select-Pins ausgewählte Achse."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:816
 #, no-wrap
 msgid "Joint jogging"
-msgstr ""
+msgstr "Gemeinsames Joggen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:819
 msgid "All pins for joint jogging were renamed for specificity:"
 msgstr ""
+"Alle Pins für gemeinsames Joggen wurden aus Gründen der Spezifität umbenannt:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:823
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "was: halui.jog-speed          is: halui.joint.jog-speed\n"
 "was: halui.jog-deadband       is: halui.joint.jog-deadband\n"
 msgstr ""
+"war: halui.jog-speed ist: halui.joint.jog-speed\n"
+"war: halui.jog-deadband ist: halui.joint.jog-deadband\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:827
@@ -70688,6 +70839,9 @@ msgid ""
 "was: halui.jog.N.minus        is: halui.joint.N.minus\n"
 "      ...  etc.                    ... etc.\n"
 msgstr ""
+"was: halui.jog.N.plus         ist: halui.joint.N.plus\n"
+"was: halui.jog.N.minus        ist: halui.joint.N.minus\n"
+"      ...  usw.                    ... usw.\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:831
@@ -70695,12 +70849,14 @@ msgid ""
 "where 'N' is a joint number (0 ... num_noints-1) or 'selected' for the joint "
 "selected by the halui.joint.N.select pins."
 msgstr ""
+"wobei 'N' eine Gelenknummer (0 ... num_noints-1) oder 'selected' für das "
+"durch die halui.joint.N.select Pins ausgewählte Gelenk ist."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:832
 #, no-wrap
 msgid "Additional pin renames"
-msgstr ""
+msgstr "Zusätzliche Pin-Umbenennungen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:836
@@ -70708,6 +70864,8 @@ msgid ""
 "The hal pins for 'selected' joints were renamed for consistency with related "
 "pins."
 msgstr ""
+"Die Hal-Pins für \"ausgewählte\" Gelenke wurden umbenannt, damit sie mit "
+"verwandten Pins konsistent sind."
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:840
@@ -70716,6 +70874,8 @@ msgid ""
 "was: halui.joint.selected.is_homed\n"
 "is: halui.joint.selected.is-homed\n"
 msgstr ""
+"war: halui.joint.selected.is_homed\n"
+"ist: halui.joint.selected.is-homed\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:843
@@ -70724,18 +70884,20 @@ msgid ""
 "was: halui.joint.selected.on-soft-limit\n"
 "is: halui.joint.selected.on-soft-min-limit\n"
 msgstr ""
+"war: halui.joint.selected.on-soft-limit\n"
+"ist: halui.joint.selected.on-soft-min-limit\n"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:845
 #, no-wrap
 msgid "AXIS GUI"
-msgstr ""
+msgstr "AXIS GUI"
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:847
 #, no-wrap
 msgid "Identity Kinematics"
-msgstr ""
+msgstr "Identitäts-Kinematik"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:852
@@ -70744,12 +70906,15 @@ msgid ""
 "gui hides the distinctions of axes and joints in order to simplify the "
 "display and usage of simple machines."
 msgstr ""
+"Die AXIS-GUI unterstützt weiterhin Identitätskinematik-Konfigurationen. "
+"Diese Steuerung verbirgt die Unterscheidung von Achsen und Gelenken, um die "
+"Anzeige und Verwendung von einfachen Maschinen zu vereinfachen."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:853
 #, no-wrap
 msgid "Special case kinematics"
-msgstr ""
+msgstr "Sonderfall-Kinematiken"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:859
@@ -70759,6 +70924,11 @@ msgid ""
 "kinematics module using repeated coordinate letters.  For example, a machine "
 "configured with ini settings:"
 msgstr ""
+"Einige Maschinen, typischerweise Gantrys, können eine Konfiguration "
+"verwenden, bei der einem Achsenbuchstaben mehr als ein Gelenk zugeordnet "
+"ist.  Dies kann mit dem trivkins Kinematikmodul unter Verwendung "
+"wiederholter Koordinatenbuchstaben erfolgen.  Beispiel: Eine Maschine, die "
+"mit INI-Einstellungen wie folgt konfiguriert ist:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:868
@@ -70771,6 +70941,12 @@ msgid ""
 "COORDINATES = XYYZ\n"
 "...\n"
 msgstr ""
+"[KINS]\n"
+"KINEMATICS = trivkins coordinates=XYYZ kinstype=BOTH\n"
+"...\n"
+"[TRAJ]\n"
+"COORDINATES = XYYZ\n"
+"...\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:873
@@ -70779,28 +70955,35 @@ msgid ""
 "axis letter (Y) and a pair of joints (1,2).  Using 'kinematics=BOTH' allows "
 "control of individual joints in joint mode 'if/when required'."
 msgstr ""
+"Diese Maschine hat nach der Referenzfahrt eine Eins-zu-Eins-Entsprechung "
+"zwischen einem einzelnen Achsenbuchstaben (Y) und einem Gelenkpaar (1,2).  "
+"Die Verwendung von 'kinematics=BOTH' ermöglicht die Steuerung einzelner "
+"Gelenke im Gelenkmodus 'falls erforderlich'."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:874
 #, no-wrap
 msgid "Non-identity kinematics"
-msgstr ""
+msgstr "Nicht-Identitäts-Kinematik"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:877
 msgid ""
 "The axis gui supports configurations using non-identity kinematics with:"
 msgstr ""
+"Die Axis-GUI unterstützt Konfigurationen mit Nicht-Identitäts-Kinematiken:"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:879
 msgid "Key binding ('$') to toggle joint or teleop mode"
-msgstr ""
+msgstr "Tastenbindung ('$') zum Umschalten des Gelenk- oder Teleop-Modus"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:880
 msgid "Preview Tab display of joints or axes according to joint or teleop mode"
 msgstr ""
+"Vorschau Tab-Anzeige von Gelenken oder Achsen je nach Gelenk- oder Teleop-"
+"Modus"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:881
@@ -70816,22 +70999,24 @@ msgstr ""
 #: src/getting-started/updating-linuxcnc.adoc:883
 msgid "DRO Tab display of joint or axes according to joint or teleop mode"
 msgstr ""
+"DRO Tab-Anzeige des Gelenks oder der Achsen je nach Gelenk- oder Teleop-Modus"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:884
 msgid "Jogging is supported in both joint and teleop motion modes"
 msgstr ""
+"Jogging wird sowohl im Gelenk- als auch im Teleop-Bewegungsmodus unterstützt."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:885
 msgid "External changes to the joint/teleop motion mode are detected."
-msgstr ""
+msgstr "Externe Änderungen des Bewegungsmodus \"Joint/Teleop\" werden erkannt."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:886
 #, no-wrap
 msgid "Home icons"
-msgstr ""
+msgstr "Referenzpunkt-Symbole"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:890
@@ -70839,6 +71024,9 @@ msgid ""
 "For identity kinematics, 'Home' icons are shown for the corresponding (one-"
 "to-one) axis letter when a joint is homed."
 msgstr ""
+"Bei Identitätskinematiken werden \"Referenzpunkt\" (engl. home)-Symbole für "
+"den entsprechenden (eins-zu-eins) Achsenbuchstaben angezeigt, wenn ein "
+"Gelenk referenziert ist."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:894
@@ -70853,7 +71041,7 @@ msgstr ""
 #: src/getting-started/updating-linuxcnc.adoc:895
 #, no-wrap
 msgid "Limit icons"
-msgstr ""
+msgstr "Grenzwert (engl. limit)-Icons"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:899
@@ -70861,20 +71049,27 @@ msgid ""
 "For identity kinematics, 'Limit' icons are shown for the corresponding (one-"
 "to-one) axis letter when a joint limit is active."
 msgstr ""
+"Bei Identitätskinematiken werden \"Limit\"-Symbole für den entsprechenden "
+"(eineindeutigen) Achsenbuchstaben angezeigt, wenn ein Gelenklimit aktiv ist."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:903
+#, fuzzy
 msgid ""
 "For non-identity kinematics, 'Limit' icons are shown for individual joints "
 "when the joint limit is active in joint display mode.  An 'Any-Limit' icon "
 "is displayed if any joint is at a limit in teleop display mode."
 msgstr ""
+"Bei Nicht-Identitätskinematiken werden \"Limit\"-Symbole für einzelne "
+"Gelenke angezeigt, wenn das Gelenklimit im Gelenkanzeigemodus aktiv ist.  "
+"Ein \"Any-Limit\"-Symbol wird angezeigt, wenn sich ein beliebiges Gelenk im "
+"Teleop-Anzeigemodus an einem Limit befindet."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:904
 #, no-wrap
 msgid "Key bindings for a fourth axis"
-msgstr ""
+msgstr "Tastenbelegung für eine vierte Achse"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:912
@@ -70886,6 +71081,13 @@ msgid ""
 "assignments can be controlled by new inifile directives in the <<sub:ini:sec:"
 "display,[DISPLAY] section of the inifile>>."
 msgstr ""
+"In der AXIS-Bedienoberfläche werden die Jogging-Tasten den Achsen auf eine "
+"konfigurierbare Weise zugewiesen.  Für 3-Achsen-Maschinen, XYZA-Maschinen "
+"und Drehmaschinen ist die Voreinstellung die gleiche wie in 2.7.  Bei "
+"anderen Maschinen werden die 4 Tipptastenpaare den ersten 4 Achsen "
+"zugewiesen, die in der Reihenfolge XYZ ABC UVW existieren.  Diese "
+"Zuweisungen können durch neue INI-Datei-Direktiven im Abschnitt "
+"<<sub:ini:sec:display,[DISPLAY] der INI-Datei>> gesteuert werden."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:915
@@ -70893,12 +71095,15 @@ msgid ""
 "Note that the parameters used for jogging may not be appropriate for both "
 "modes for machines with non-identity kinematics."
 msgstr ""
+"Beachten Sie, dass die für das Jogging verwendeten Parameter bei Maschinen "
+"mit nicht identischer Kinematik möglicherweise nicht für beide Modi geeignet "
+"sind."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:916
 #, no-wrap
 msgid "tklinuxcnc"
-msgstr ""
+msgstr "TkLinuxCNC"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:924
@@ -70910,6 +71115,13 @@ msgid ""
 "that the parameters used for jogging may not be appropriate for both modes "
 "for machines with non-identity kinematics."
 msgstr ""
+"Die tklinuxcnc-GUI unterstützt sowohl Identitäts- als auch Nicht-"
+"Identitätskinematiken, enthält GUI-Radiobuttons und eine Tastenbindung ('$') "
+"zum Umschalten zwischen Gelenk- und Teleop-Modus.  Externe Änderungen des "
+"Gelenk- oder Teleop-Bewegungsmodus werden erkannt.  Jogging wird sowohl im "
+"Gelenk- als auch im Teleop-Bewegungsmodus unterstützt.  Beachten Sie, dass "
+"die für das Jogging verwendeten Parameter bei Maschinen mit nicht "
+"identischer Kinematik möglicherweise nicht für beide Modi geeignet sind."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:927
@@ -70917,6 +71129,9 @@ msgid ""
 "OpenGL is not used by tklinuxcnc so it may be used to isolate problems and "
 "system dependencies that are exposed with more modern guis like axis."
 msgstr ""
+"OpenGL wird von TkLinuxCNC nicht verwendet, so dass es verwendet werden "
+"kann, um Probleme und Systemabhängigkeiten zu isolieren, die mit moderneren "
+"GUIs wie AXIS offengelegt werden."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:930
@@ -70924,12 +71139,14 @@ msgid ""
 "The rudimentary backplot gui provided is available for use with identity "
 "kinematics (xyz) machine configurations."
 msgstr ""
+"Die rudimentäre Backplot-GUI ist für die Verwendung mit identischen "
+"kinematischen (xyz) Maschinenkonfigurationen verfügbar."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:931
 #, no-wrap
 msgid "emcsh commands"
-msgstr ""
+msgstr "emcsh-Befehle"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:938
@@ -70941,6 +71158,12 @@ msgid ""
 "commands have been simplified to use an argument that is just the coordinate "
 "letter."
 msgstr ""
+"Der Code von emcsh.cc stellt die von TkLinuxCNC verwendeten Tcl-Befehle "
+"bereit.  Die Befehle sind für tcl-Anwendungen als tcl-Paket mit dem Namen "
+"'Linuxcnc' verfügbar.  Eine Reihe von Befehlen erforderte bisher die "
+"Verwendung eines numerischen Arguments zur Angabe einer Achsenkoordinate (0--"
+">X, 1-->Y, ..., 8-->W).  Diese Befehle wurden vereinfacht, so dass nur noch "
+"der Koordinatenbuchstabe als Argument verwendet wird."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:940
@@ -70950,43 +71173,43 @@ msgstr ""
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:942
 msgid "emc_pos_offset"
-msgstr ""
+msgstr "emc_pos_offset"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:943
 msgid "emc_abs_cmd_pos"
-msgstr ""
+msgstr "emc_abs_cmd_pos"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:944
 msgid "emc_abs_act_pos"
-msgstr ""
+msgstr "emc_abs_act_pos"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:945
 msgid "emc_rel_cmd_pos"
-msgstr ""
+msgstr "emc_rel_cmd_pos"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:946
 msgid "emc_rel_act_pos"
-msgstr ""
+msgstr "emc_rel_act_pos"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:947
 msgid "emc_tool_offset"
-msgstr ""
+msgstr "emc_tool_offset"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:948
 msgid "emc_probed_pos"
-msgstr ""
+msgstr "emc_probed_pos"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:949
 #, no-wrap
 msgid "touchy"
-msgstr ""
+msgstr "touchy"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:954
@@ -70995,12 +71218,15 @@ msgid ""
 "that it supported prior to joints_axes incorporation.  Jogging is done in "
 "teleop mode."
 msgstr ""
+"Die Touchy-GUI unterstützt weiterhin die Identitätskinematik-"
+"Konfigurationen, die sie vor der Integration von joints_axes unterstützt "
+"hat.  Joggen wird im Teleop-Modus ausgeführt."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:955
 #, no-wrap
 msgid "gscreen"
-msgstr ""
+msgstr "gscreen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:960
@@ -71009,12 +71235,15 @@ msgid ""
 "that it supported prior to joints_axes incorporation.  Jogging is done in "
 "teleop mode."
 msgstr ""
+"Die gscreen-GUI unterstützt weiterhin die Identitätskinematik-"
+"Konfigurationen, die sie vor der Integration von joints_axes unterstützt "
+"hat.  Jogging wird im Teleop-Modus durchgeführt."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:961
 #, no-wrap
 msgid "gmoccapy"
-msgstr ""
+msgstr "gmoccapy"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:966
@@ -71023,12 +71252,15 @@ msgid ""
 "that it supported prior to joints_axes incorporation.  Jogging is done in "
 "teleop mode."
 msgstr ""
+"Die gmoccapy-GUI unterstützt weiterhin die Identitätskinematik-"
+"Konfigurationen, die sie vor der Integration von joints_axes unterstützt "
+"hat.  Jogging wird im Teleop-Modus durchgeführt."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:967
 #, no-wrap
 msgid "`shuttlexpress` driver renamed to `shuttle`"
-msgstr ""
+msgstr "`shuttlexpress`-Treiber umbenannt in `shuttle`"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:973
@@ -71038,6 +71270,10 @@ msgid ""
 "variant of \"loadusr shuttlexpress\", replace \"shuttlexpress\" with "
 "\"shuttle\"."
 msgstr ""
+"Der HAL-Treiber für das Contour Designs ShuttleXpress-Gerät wurde von "
+"\"shuttlexpress\" in einfach \"shuttle\" umbenannt.  Wenn Ihre HAL-Dateien "
+"eine Variante von \"loadusr shuttlexpress\" enthalten, ersetzen Sie "
+"\"shuttlexpress\" durch \"shuttle\"."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:976
@@ -71045,13 +71281,15 @@ msgid ""
 "Support has been added for the ShuttlePRO, a bigger version of the "
 "ShuttleXpress, so the old driver name is no longer accurate."
 msgstr ""
+"Der ShuttlePRO, eine größere Version des ShuttleXpress, wird nun "
+"unterstützt, so dass der alte Treibername nicht mehr korrekt ist."
 
 #. type: TH
 #: src/getting-started/updating-linuxcnc.adoc:977 src/user/user-intro.adoc:149
 #: man/man1/linuxcncrsh.1:1
 #, no-wrap
 msgid "linuxcncrsh"
-msgstr ""
+msgstr "linuxcncrsh"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:981
@@ -71066,6 +71304,8 @@ msgid ""
 "The jogging commands have been altered to accommodate both joint (free)  and "
 "teleop (world) jogging."
 msgstr ""
+"Die Jogging-Befehle wurden geändert, um sowohl das gemeinsame (freie) als "
+"auch das Teleop-Jogging (Welt) zu ermöglichen."
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:988
@@ -71074,6 +71314,8 @@ msgid ""
 "was: set jog      joint_number             speed\n"
 "is: set jog      joint_number|axis_letter speed\n"
 msgstr ""
+"war: set jog      joint_number             speed\n"
+"ist: set jog      joint_number|axis_letter speed\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:991
@@ -71082,6 +71324,8 @@ msgid ""
 "was: set jog_incr joint_number             speed increment\n"
 "is: set jog_incr joint_number|axis_letter speed increment\n"
 msgstr ""
+"war: set jog_incr joint_number             speed increment\n"
+"ist: set jog_incr joint_number|axis_letter speed increment\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:994
@@ -71090,6 +71334,8 @@ msgid ""
 "was: set jog_stop\n"
 "is: set jog_stop joint_number|axis_letter\n"
 msgstr ""
+"war: set jog_stop\n"
+"ist: set jog_stop joint_number|axis_letter\n"
 
 #. type: delimited block =
 #: src/getting-started/updating-linuxcnc.adoc:1001
@@ -71099,6 +71345,9 @@ msgid ""
 "If TELEOP_ENABLE=YES, use axis_letter; +\n"
 "Else                  use joint_number\n"
 msgstr ""
+"Test auf Teleop-Modus mit dem Befehl: `get teleop_enable` +\n"
+"Wenn TELEOP_ENABLE=YES, benutze axis_letter; +\n"
+"Andernfalls joint_number verwenden\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1008
@@ -71109,18 +71358,24 @@ msgid ""
 "teleop).  To jog the X axis, the mode must be teleop and the corresponding "
 "command is: 'set jog x 1.234'"
 msgstr ""
+"Früher hat der Befehl 'set jog 0 1.234' die nullte Achse (X) mit der "
+"geforderten Geschwindigkeit=1.234 in jedem Modus (frei oder teleop) "
+"verfahren.  Dieser Befehl versucht nun, das nullte Gelenk (Joint0) zu "
+"verfahren, vorausgesetzt der Modus ist frei (nicht teleop).  Um die X-Achse "
+"zu verfahren, muss der Modus teleop sein und der entsprechende Befehl lautet:"
+" 'set jog x 1.234'."
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:1009
 #, no-wrap
 msgid "Tools"
-msgstr ""
+msgstr "Werkzeuge (engl. tools)"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:1011
 #, no-wrap
 msgid "Calibration (emccalib.tcl)"
-msgstr ""
+msgstr "Kalibrierung (emccalib.tcl)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1014
@@ -71131,7 +71386,7 @@ msgstr ""
 #: src/getting-started/updating-linuxcnc.adoc:1016
 #, no-wrap
 msgid "  [JOINT_N], [AXIS_L], [SPINDLE_S], [TUNE]\n"
-msgstr ""
+msgstr "  [JOINT_N], [AXIS_L], [SPINDLE_S], [TUNE]\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1020
@@ -71139,6 +71394,9 @@ msgid ""
 "where N is a joint number (0 .. ([KINS]JOINTS-1) ), L is an axis coordinate "
 "letter (X,Y,Z,A,B,C,U,V,W), and S is a spindle number (0 .. 9)"
 msgstr ""
+"wobei N eine Gelenknummer (0 ... ([KINS]JOINTS-1) ), L ein "
+"Achsenkoordinatenbuchstabe (X,Y,Z,A,B,C,U,V,W) und S eine Spindelnummer (0 "
+"... 9) ist."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1024
@@ -71158,7 +71416,7 @@ msgstr ""
 #: src/getting-started/updating-linuxcnc.adoc:1029
 #, no-wrap
 msgid "Obsolete Guis (removed for 2.8.x)"
-msgstr ""
+msgstr "Veraltete GUIs (entfernt für 2.8.x)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1034
@@ -71167,12 +71425,15 @@ msgid ""
 "conjunction with updates for joints_axes.  All related source code, "
 "examples, and documentation are available in the git repository."
 msgstr ""
+"Die Guis 'mini', 'keystick' und 'xlinuxcnc' wurden in Verbindung mit Updates "
+"für joints_axes entfernt.  Der gesamte zugehörige Quellcode, die Beispiele "
+"und die Dokumentation sind im Git-Repository verfügbar."
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:1035
 #, no-wrap
 msgid "Deprecated Guis (marked at 2.8.x)"
-msgstr ""
+msgstr "Veraltete GUIs (markiert bei 2.8.x)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1040
@@ -71181,18 +71442,21 @@ msgid ""
 "removed, all related source code, examples, and documentation will be "
 "available in the git repository."
 msgstr ""
+"Die Benutzeroberfläche 'linuxcnclcd' ist ein Kandidat für die Entfernung.  "
+"Sollte diese Komponente entfernt werden, bleiben alle zugehörigen "
+"Quellcodes, Beispiele und Dokumentationen im Git-Repository verfügbar."
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:1041
 #, no-wrap
 msgid "Simulator configurations (updates for joints axes 2.8.x)"
-msgstr ""
+msgstr "Simulator-Konfigurationen (Aktualisierungen für Gelenke Achsen 2.8.x)"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:1043
 #, no-wrap
 msgid "Pre-joints_axes"
-msgstr ""
+msgstr "Vor joints_axes"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1049
@@ -71201,6 +71465,10 @@ msgid ""
 "typically supported a common milling machine -- a Cartesian system with "
 "trivial kinematics and three axes named 'X Y Z'.  Typical halfile entries:"
 msgstr ""
+"Vor der Integration von joints_axes unterstützten die in den Sim-"
+"Konfigurationen verwendeten Halfiles typischerweise eine gewöhnliche "
+"Fräsmaschine - ein kartesisches System mit trivialer Kinematik und drei "
+"Achsen mit der Bezeichnung 'X Y Z'.  Typische halfile-Einträge:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:1057
@@ -71212,6 +71480,11 @@ msgid ""
 "HALFILE = axis_manualtoolchange.hal\n"
 "HALFILE = simulated_home.hal\n"
 msgstr ""
+"[HAL]\n"
+"HALFILE = core_sim.hal\n"
+"HALFILE = sim_spindle_encoder.hal\n"
+"HALFILE = axis_manualtoolchange.hal\n"
+"HALFILE = simulated_home.hal\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1063
@@ -71220,12 +71493,16 @@ msgid ""
 "of specifying 3 axes with 'Y' unused.  More complex sim configs provided "
 "specific sets of halfiles according to the configuration purpose."
 msgstr ""
+"Drehbankkonfigurationen hatten oft dieselben Halbprofile und verwendeten die "
+"zweckmäßige Methode, 3 Achsen mit unbenutztem \"Y\" anzugeben.  Komplexere "
+"Sim-Konfigurationen boten je nach Konfigurationszweck spezifische Sätze von "
+"HAL-Dateien."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:1064
 #, no-wrap
 msgid "Post-joints_axes"
-msgstr ""
+msgstr "Nach joints_axes"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1070
@@ -71235,6 +71512,10 @@ msgid ""
 "supports numerous configurations automatically.  A typical sim config "
 "HALFILE specification is:"
 msgstr ""
+"Mit der Einbindung der joints_axes-Funktionalität nutzen viele der in der "
+"Distribution enthaltenen Simulationen nun die Vorteile einer Allzweck-"
+"HALFILE, die automatisch zahlreiche Konfigurationen unterstützt.  Eine "
+"typische sim config HALFILE-Spezifikation ist:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:1075
@@ -71243,6 +71524,8 @@ msgid ""
 "[HAL]\n"
 "HALFILE = LIB:basic_sim.tcl\n"
 msgstr ""
+"[HAL]\n"
+"HALFILE = LIB:basic_sim.tcl\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1079
@@ -71250,6 +71533,9 @@ msgid ""
 "The basic_sim.tcl HALFILE supports a number of commonly required functions "
 "for any number of joints as specified by:"
 msgstr ""
+"Die HALFILE basic_sim.tcl unterstützt eine Reihe von häufig benötigten "
+"Funktionen für eine beliebige Anzahl von Gelenken, die angegeben werden "
+"durch:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:1086
@@ -71260,11 +71546,15 @@ msgid ""
 "JOINTS = number_of_joints\n"
 "...\n"
 msgstr ""
+"[KINS]\n"
+"...\n"
+"JOINTS = anzahl_an_gelenken\n"
+"...\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1089
 msgid "Functions supported include:"
-msgstr ""
+msgstr "Zu den unterstützten Funktionen gehören:"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1092
@@ -71272,6 +71562,8 @@ msgid ""
 "'ddts' -- differentiator hal components are loaded and connected for each "
 "joint (and xy, xyz for trivkins machines)"
 msgstr ""
+"'ddts' -- die Komponenten des Differenzierers werden für jedes Gelenk "
+"geladen und verbunden (und xy, xyz für Trivkins-Maschinen)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1094
@@ -71280,6 +71572,9 @@ msgid ""
 "for each joint.  The homing conditions are specified by the usual "
 "[JOINT_n]HOME_* ini file items."
 msgstr ""
+"'simulated_home' -- eine sim_home_switch hal-Komponente wird geladen und für "
+"jedes Gelenk verbunden. Die Homing-Bedingungen werden durch die üblichen "
+"[JOINT_n]HOME_* INI-Dateielemente spezifiziert."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1096
@@ -71287,6 +71582,8 @@ msgid ""
 "'use_hal_manualtoolchange' -- the user space hal_manualtoolchange component "
 "is loaded and connected."
 msgstr ""
+"'use_hal_manualtoolchange' – der Benutzerbereich hal_manualtoolchange "
+"Komponente wird geladen und verbunden."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1099
@@ -71295,6 +71592,9 @@ msgid ""
 "additional loaded hal components to simulate the inertia of a rotating "
 "spindle mass."
 msgstr ""
+"'sim_spindle' -- die sim_spindle-Komponente wird geladen und mit zusätzlich "
+"geladenen hal-Komponenten verbunden, um die Trägheit einer rotierenden "
+"Spindelmasse zu simulieren."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1103
@@ -72779,6 +73079,12 @@ msgid ""
 "damage can be avoided.  Once the G code program has been debugged and is "
 "running smoothly, the Distance to Go display can be disabled if desired."
 msgstr ""
+"'Restweg anzeigen' (engl. Show Distance to Go) - Der Restweg ist ein sehr "
+"nützlicher Hinweis, wenn Sie ein unbekanntes G-Code-Programm zum ersten Mal "
+"ausführen. In Kombination mit den Eilgang- und Vorschub-Override-Steuerungen "
+"können unerwünschte Werkzeug- und Maschinenschäden vermieden werden.  Sobald "
+"das G-Code-Programm fehlerfrei läuft, kann die Restweg-Anzeige auf Wunsch "
+"deaktiviert werden."
 
 #. type: Plain text
 #: src/gui/axis.adoc:249
@@ -72786,6 +73092,9 @@ msgid ""
 "'Coordinates in large font...' - The coordinates of the axes and the speed "
 "in advance, will display in large font in the toolpath view."
 msgstr ""
+"'Koordinaten in großer Schrift...' - Die Koordinaten der Achsen und die "
+"Geschwindigkeit im Voraus werden in großer Schrift in der Werkzeugwegansicht "
+"angezeigt."
 
 #. type: Plain text
 #: src/gui/axis.adoc:252
@@ -72794,6 +73103,10 @@ msgid ""
 "is highlighted.  To repeat the program, or to better see an area of "
 "interest, the previously highlighted paths can be cleared."
 msgstr ""
+"'Live Plot löschen' - Während das Werkzeug in der Axis-Anzeige reist, wird "
+"der G-Code-Pfad hervorgehoben.  Um das Programm zu wiederholen oder einen "
+"Interessenbereich besser zu sehen, können die zuvor markierten Pfade "
+"gelöscht werden."
 
 #. type: Plain text
 #: src/gui/axis.adoc:254
@@ -72802,6 +73115,9 @@ msgid ""
 "go to. Once motion has stopped, this is the position LinuxCNC will try to "
 "hold."
 msgstr ""
+"'Zeige befohlene Position' (engl. show commanded position) - Dies ist die "
+"Position, die LinuxCNC versuchen wird zu gehen. Sobald die Bewegung gestoppt "
+"wurde, ist dies die Position, die LinuxCNC versuchen wird, zu halten."
 
 #. type: Plain text
 #: src/gui/axis.adoc:258
@@ -72811,6 +73127,11 @@ msgid ""
 "differ slightly from the Commanded Position for many reasons including PID "
 "tuning, physical constraints, or position quantization."
 msgstr ""
+"'Ist-Position anzeigen' (engl. show actual position) - Die Ist-Position ist "
+"die gemessene Position, wie sie von den Encodern des Systems zurückgelesen "
+"oder von Schrittgeneratoren simuliert wird. Diese kann aus vielen Gründen, "
+"wie z. B. PID-Abstimmung, physikalische Einschränkungen oder "
+"Positionsquantisierung, leicht von der befohlenen Position abweichen."
 
 #. type: Plain text
 #: src/gui/axis.adoc:259
@@ -72818,6 +73139,9 @@ msgid ""
 "'Show Machine Position' - This is the position in unoffset coordinates, as "
 "established by Homing."
 msgstr ""
+"'Maschinenposition anzeigen' (engl. show machine position) - Dies ist die "
+"Position in nicht verschobenen Koordinaten, wie sie bei der Referenzfahrt "
+"ermittelt wurde."
 
 #. type: Plain text
 #: src/gui/axis.adoc:260
@@ -72825,28 +73149,31 @@ msgid ""
 "'Show Relative Position' - This is the Machine Position modified by 'G5x', "
 "'G92', and 'G43' offsets."
 msgstr ""
+"'Relative Position anzeigen' (engl. show relative position) - Dies ist die "
+"Maschinenposition, modifiziert durch die Offsets \"G5x\", \"G92\" und \"G43\""
+"."
 
 #. type: Title ====
 #: src/gui/axis.adoc:261
 #, no-wrap
 msgid "Help Menu"
-msgstr ""
+msgstr "Hilfemenü"
 
 #. type: Plain text
 #: src/gui/axis.adoc:264
 msgid "'About Axis' - We all know what this is."
-msgstr ""
+msgstr "\"Über AXIS\" - Wir alle wissen, was das ist."
 
 #. type: Plain text
 #: src/gui/axis.adoc:265
 msgid "'Quick Reference' - Shows the keyboard shortcut keys."
-msgstr ""
+msgstr "'Schnellübersicht' - Zeigt die Tastenkombinationen an."
 
 #. type: Title ===
 #: src/gui/axis.adoc:266
 #, no-wrap
 msgid "Toolbar buttons"
-msgstr ""
+msgstr "Schaltflächen der Symbolleiste"
 
 #. type: Plain text
 #: src/gui/axis.adoc:269
@@ -72854,6 +73181,8 @@ msgid ""
 "From left to right in the Axis display, the toolbar buttons (keyboard "
 "shortcuts shown [in brackets]) are:"
 msgstr ""
+"Von links nach rechts in der Achsenanzeige lauten die Schaltflächen der "
+"Symbolleiste (Tastenkombinationen werden [in Klammern] angezeigt):"
 
 #. type: Plain text
 #: src/gui/axis.adoc:271
@@ -72861,6 +73190,8 @@ msgid ""
 "image:images/tool_estop.png[\"Toggle Emergency Stop\"] Toggle Emergency Stop "
 "[F1] (also called E-Stop)"
 msgstr ""
+"image:images/tool_estop.png[\"Ein-/ausschalten Notaus\"] Umschalten des "
+"Notausschalters [F1] (auch E-Stop genannt)"
 
 #. type: Plain text
 #: src/gui/axis.adoc:272
@@ -72868,11 +73199,14 @@ msgid ""
 "image:images/tool_power.png[\"Toggle Machine Power\"] Toggle Machine Power "
 "[F2]"
 msgstr ""
+"image:images/tool_power.png[\"Ein-/ausschalten Stromversorgung\"] Umschalten "
+"Machinenstrom [F2]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:273
 msgid "image:images/tool_open.png[\"Open G Code file\"] Open G Code file [O]"
 msgstr ""
+"image:images/tool_open.png[\"G-Code-Datei öffnen\"] G-Code-Datei öffnen [O]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:274
@@ -72880,6 +73214,8 @@ msgid ""
 "image:images/tool_reload.png[\"Reload current file\"] Reload current file "
 "[Ctrl-R]"
 msgstr ""
+"image:images/tool_reload.png[\"Aktuelle Datei neu laden\"] Aktuelle Datei "
+"neu laden [Strg-R]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:275
@@ -72887,11 +73223,15 @@ msgid ""
 "image:images/tool_run.png[\"Begin executing the current file\"] Begin "
 "executing the current file [R]"
 msgstr ""
+"image:images/tool_run.png[\"Beginn der Ausführung der aktuellen Datei\"] "
+"Beginn der Ausführung der aktuellen Datei [R]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:276
 msgid "image:images/tool_step.png[\"Execute next line\"] Execute next line [T]"
 msgstr ""
+"image:images/tool_step.png[\"Nächste Zeile ausführen\"] Nächste Zeile "
+"ausführen [T]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:277
@@ -72899,6 +73239,8 @@ msgid ""
 "image:images/tool_pause.png[\"Pause Execution - Resume Execution\"] Pause "
 "Execution [P] Resume Execution [S]"
 msgstr ""
+"image:images/tool_pause.png[\"Ausführung anhalten - Ausführung fortsetzen\"] "
+"Ausführung anhalten [P] Ausführung fortsetzen [S]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:278
@@ -72906,6 +73248,8 @@ msgid ""
 "image:images/tool_stop.png[\"Stop Program Execution\"] Stop Program "
 "Execution [ESC]"
 msgstr ""
+"image:images/tool_stop.png[\"Programmausführung anhalten\"] "
+"Programmausführung anhalten [ESC]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:279
@@ -72913,6 +73257,8 @@ msgid ""
 "image:images/tool_blockdelete.png[\"Toggle Skip lines\"] Toggle Skip lines "
 "with \"/\" [Alt-M-/]"
 msgstr ""
+"image:images/tool_blockdelete.png[\"Zeilen überspringen\"] Zeilen "
+"überspringen mit \"/\" [Alt-M-/] umschalten"
 
 #. type: Plain text
 #: src/gui/axis.adoc:280
@@ -72920,41 +73266,52 @@ msgid ""
 "image:images/tool_optpause.png[\"Toggle Optional Pause\"] Toggle Optional "
 "Pause [Alt-M-1]"
 msgstr ""
+"image:images/tool_optpause.png[\"Optionale Pause einschalten\"] Optionale "
+"Pause einschalten [Alt-M-1]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:281
 msgid "image:images/tool_zoomin.png[\"Zoom In\"] Zoom In"
 msgstr ""
+"image:images/tool_zoomin.png[\"Hineinzoomen\"] Vergrößern (engl. zoom in)"
 
 #. type: Plain text
 #: src/gui/axis.adoc:282
+#, fuzzy
 msgid "image:images/tool_zoomout.png[\"Zoom Out\"] Zoom Out"
 msgstr ""
+"image:images/tool_zoomout.png[\"Herauszoomen\"] Herauszoomen (engl. zoom out)"
 
 #. type: Plain text
 #: src/gui/axis.adoc:283
+#, fuzzy
 msgid "image:images/tool_axis_z.png[\"Top view\"] Top view"
-msgstr ""
+msgstr "image:images/tool_axis_z.png[\"Draufsicht\"] Draufsicht"
 
 #. type: Plain text
 #: src/gui/axis.adoc:284
 msgid "image:images/tool_axis_z2.png[\"Rotated Top view\"] Rotated Top view"
 msgstr ""
+"image:images/tool_axis_z2.png[\"Gedrehte Draufsicht\"] Gedrehte Draufsicht"
 
 #. type: Plain text
 #: src/gui/axis.adoc:285
+#, fuzzy
 msgid "image:images/tool_axis_x.png[\"Side view\"] Side view"
-msgstr ""
+msgstr "image:images/tool_axis_x.png[\"Seitenansicht\"] Seitenansicht"
 
 #. type: Plain text
 #: src/gui/axis.adoc:286
+#, fuzzy
 msgid "image:images/tool_axis_y.png[\"Front view\"] Front view"
-msgstr ""
+msgstr "image:images/tool_axis_y.png[\"Vorderansicht\"] Vorderansicht"
 
 #. type: Plain text
 #: src/gui/axis.adoc:287
 msgid "image:images/tool_axis_p.png[\"Perspective view\"] Perspective view"
 msgstr ""
+"image:images/tool_axis_p.png[\"Perspektivische Ansicht\"] Perspektivische "
+"Ansicht"
 
 #. type: Plain text
 #: src/gui/axis.adoc:288
@@ -72962,6 +73319,8 @@ msgid ""
 "image:images/tool_rotate.png[\"Toggle between Drag and Rotate Mode\"] Toggle "
 "between Drag and Rotate Mode [D]"
 msgstr ""
+"image:images/tool_rotate.png[\"Umschalten zwischen Ziehen und Drehen\"] "
+"Umschalten zwischen Ziehen und Drehen [D]"
 
 #. type: Plain text
 #: src/gui/axis.adoc:289
@@ -72969,18 +73328,20 @@ msgid ""
 "image:images/tool_clear.png[\"Clear live backplot\"] Clear live backplot "
 "[Ctrl-K]"
 msgstr ""
+"image:images/tool_clear.png[\"Live-Backplot löschen\"] Live-Backplot löschen "
+"[Strg-K]"
 
 #. type: Title ===
 #: src/gui/axis.adoc:290
 #, no-wrap
 msgid "Graphical Display Area"
-msgstr ""
+msgstr "Grafischer Anzeigebereich"
 
 #. type: Block title
 #: src/gui/axis.adoc:292
 #, no-wrap
 msgid "Coordinate Display"
-msgstr ""
+msgstr "Koordinatenanzeige"
 
 #. type: Plain text
 #: src/gui/axis.adoc:296
@@ -72990,6 +73351,11 @@ msgid ""
 "images/axis-homed.png[\"origin symbol is shown if the axis has been homed\"] "
 "is shown if the axis has been homed."
 msgstr ""
+"In der oberen linken Ecke der Programmanzeige befindet sich die Anzeige der "
+"Koordinatenposition für jede Achse. Rechts neben der Nummer wird ein "
+"Ursprungssymbol image:images/axis-homed.png[\"Ursprungssymbol wird "
+"angezeigt, wenn die Achse referenziert wurde\"] angezeigt, wenn die Achse "
+"referenziert wurde."
 
 #. type: Plain text
 #: src/gui/axis.adoc:299
@@ -72998,6 +73364,9 @@ msgid ""
 "right side of the coordinate position number if the axis is on one of its "
 "limit switches."
 msgstr ""
+"Ein Grenzwertsymbol image:images/axis-limit.png[\"Grenzwertsymbol\"] wird "
+"rechts neben der Koordinatenpositionsnummer angezeigt, wenn die Achse an "
+"einem ihrer Endschalter steht."
 
 #. type: Plain text
 #: src/gui/axis.adoc:307
@@ -73011,6 +73380,14 @@ msgid ""
 "system,'machine origin'>> image:images/axis-machineorigin.png[\"cyan machine "
 "origin\"] marker."
 msgstr ""
+"Um die Positionsnummern richtig zu interpretieren, beachten Sie die Anzeige "
+"\"Position:\" in der Statusleiste. Wenn die Position \"Maschinen-Ist\" "
+"lautet, dann ist die angezeigte Zahl im Maschinenkoordinatensystem. Steht "
+"sie auf \"Relativ Aktuell\", dann ist die angezeigte Zahl im Offset-"
+"Koordinatensystem. Wenn die angezeigten Koordinaten relativ sind und ein "
+"Offset eingestellt wurde, enthält die Anzeige eine cyanfarbene Markierung "
+"<<sec:machine-coordinate-system,'Maschinen-Ursprung'>> (engl. machine origin)"
+" image:images/axis-machineorigin.png[\"cyan Maschinen-Ursprung\"]."
 
 #. type: Plain text
 #: src/gui/axis.adoc:315
@@ -73024,12 +73401,22 @@ msgid ""
 "position might be 0.0033, but the 'Actual' position will be 0.0025 (2 steps) "
 "or 0.00375 (3 steps)."
 msgstr ""
+"Ist die Position 'Befohlen' (engl. commanded), wird die genaue Koordinate "
+"angezeigt, die in einem G-Code-Befehl angegeben wurde. Ist die Position "
+"'Ist' (engl. actual), dann ist es von der Maschine tatsächlich angefahrene "
+"Position. Diese Werte können aufgrund von Schleppfehler, Totzone, "
+"Messgeräteauflösung oder Schrittweite von der befohlenen Position abweichen. "
+"Wenn Sie z. B. eine Bewegung mit X 0,0033 auf Ihrer Fräsmaschine befehlen, "
+"aber ein Schritt Ihres Schrittmotors oder eine Encoderzählung 0,00125 "
+"beträgt, dann könnte die 'befohlene' Position 0,0033 sein, aber die "
+"'tatsächliche' Position wird 0,0025 (2 Schritte) oder 0,00375 (3 Schritte) "
+"sein."
 
 #. type: Block title
 #: src/gui/axis.adoc:316
 #, no-wrap
 msgid "Preview Plot"
-msgstr ""
+msgstr "Vorschau-Plot"
 
 #. type: Plain text
 #: src/gui/axis.adoc:325
@@ -73040,6 +73427,12 @@ msgid ""
 "as solid white lines. Dwells (such as those produced by the 'G4' command)  "
 "are shown as small pink 'X' marks."
 msgstr ""
+"Wird eine Datei geladen, so wird im Anzeigebereich eine Vorschau angezeigt.  "
+"Schnelle Bewegungen (z.B. durch den Befehl 'G0') werden als cyanfarbene "
+"Linien dargestellt. Bewegungen im Vorschub (z. B. mit dem Befehl \"G1\") "
+"werden als durchgezogene weiße Linien dargestellt. Verweilzeiten (z. B. "
+"durch den Befehl \"G4\") werden als kleine rosa \"X\"-Markierungen "
+"dargestellt."
 
 #. type: Plain text
 #: src/gui/axis.adoc:332
@@ -73049,6 +73442,11 @@ msgid ""
 "after the first feed move.  To turn either of these features off program a "
 "G1 without any moves prior to the G0 moves."
 msgstr ""
+"G0 (Eilgang) Bewegungen vor einer Vorschubbewegung werden nicht in der "
+"Vorschau angezeigt.  Eilgangbewegungen nach einem T<n> (Werkzeugwechsel) "
+"werden erst nach der ersten Vorschubbewegung in der Vorschau angezeigt.  Um "
+"eine dieser Funktionen auszuschalten, programmieren Sie einen G1 ohne "
+"Bewegungen vor den G0-Bewegungen."
 
 #. type: Block title
 #: src/gui/axis.adoc:333
@@ -73075,24 +73473,33 @@ msgid ""
 "3.83 inches of X travel.  To move the program so it's within the machine's "
 "travel in this case, jog to the left and Touch Off X again."
 msgstr ""
+"Wenn einige Koordinaten die \"weichen Grenzen\" in der INI-Datei "
+"überschreiten, wird die betreffende Abmessung in einer anderen Farbe "
+"angezeigt und von einem Kästchen umgeben.  In der nachstehenden Abbildung "
+"ist die maximale weiche Grenze auf der X-Achse überschritten, was durch das "
+"Kästchen um den Koordinatenwert angezeigt wird.  Der minimale X-Verfahrweg "
+"des Programms ist -1,95, der maximale X-Verfahrweg ist 1,88, und das "
+"Programm benötigt einen X-Verfahrweg von 3,83 Zoll.  Um das Programm so zu "
+"verschieben, dass es sich innerhalb des Verfahrwegs der Maschine befindet, "
+"gehen Sie nach links und berühren Sie die X-Position erneut."
 
 #. type: Block title
 #: src/gui/axis.adoc:349
 #, no-wrap
 msgid "Soft Limits(((Soft Limits)))"
-msgstr ""
+msgstr "Weiche Grenzwerte (engl. soft limits)(((Weiche Grenzwerte)))"
 
 #. type: Title ===
 #: src/gui/axis.adoc:350 src/motion/external-offsets.adoc:109
 #, no-wrap
 msgid "Soft Limits"
-msgstr ""
+msgstr "Weiche Grenzwerte"
 
 #. type: Target for macro image
 #: src/gui/axis.adoc:350
 #, no-wrap
 msgid "images/axis-outofrange.png"
-msgstr ""
+msgstr "images/axis-outofrange.png"
 
 #. type: Block title
 #: src/gui/axis.adoc:352
@@ -73120,7 +73527,7 @@ msgstr ""
 #: src/gui/axis.adoc:361 src/gui/tklinuxcnc.adoc:127
 #, no-wrap
 msgid "Backplot"
-msgstr ""
+msgstr "Backplot"
 
 #. type: Plain text
 #: src/gui/axis.adoc:367
@@ -73130,12 +73537,17 @@ msgid ""
 "rapid movements, red for straight moves at a feed rate, and magenta for "
 "circular moves at a feed rate."
 msgstr ""
+"Wenn sich die Maschine bewegt, hinterlässt sie eine Spur, den so genannten "
+"Backplot.  Die Farbe der Linie gibt die Art der Bewegung an: Gelb für "
+"Jogging, blassgrün für schnelle Bewegungen, rot für gerade Bewegungen mit "
+"Vorschubgeschwindigkeit und magenta für kreisförmige Bewegungen mit "
+"Vorschubgeschwindigkeit."
 
 #. type: Block title
 #: src/gui/axis.adoc:368
 #, no-wrap
 msgid "Grid"
-msgstr ""
+msgstr "Raster"
 
 #. type: Plain text
 #: src/gui/axis.adoc:375
@@ -73147,17 +73559,25 @@ msgid ""
 "in the 'Grid' menu are controlled by the inifile item `[DISPLAY]GRIDS`.  If "
 "unspecified, the default is `10mm 20mm 50mm 100mm 1in 2in 5in 10in`."
 msgstr ""
+"AXIS kann in orthogonalen Ansichten optional ein Raster anzeigen.  "
+"Aktivieren oder deaktivieren Sie das Raster über das Menü \"Raster\" unter "
+"\"Ansicht\".  Wenn es aktiviert ist, wird das Gitter in der Draufsicht und "
+"der gedrehten Draufsicht angezeigt; wenn das Koordinatensystem nicht gedreht "
+"ist, wird das Gitter auch in der Vorder- und Seitenansicht angezeigt.  Die "
+"Voreinstellungen im Menü 'Raster' werden durch den Eintrag `[DISPLAY]GRIDS` "
+"in der Datei gesteuert.  Wenn nichts angegeben wird, ist die Voreinstellung `"
+"10mm 20mm 50mm 100mm 1in 2in 5in 10in`."
 
 #. type: Plain text
 #: src/gui/axis.adoc:377
 msgid "Specifying a very small grid may decrease performance."
-msgstr ""
+msgstr "Die Angabe eines sehr kleinen Rasters kann die Leistung verringern."
 
 #. type: Block title
 #: src/gui/axis.adoc:378
 #, no-wrap
 msgid "Interacting"
-msgstr ""
+msgstr "Interaktionen"
 
 #. type: Plain text
 #: src/gui/axis.adoc:381
@@ -73166,6 +73586,10 @@ msgid ""
 "highlighted in both the graphical and text displays.  By left-clicking on an "
 "empty area, the highlighting will be removed."
 msgstr ""
+"Wenn Sie mit der linken Maustaste auf einen Teil des Vorschaudiagramms "
+"klicken, wird die Linie sowohl in der grafischen Darstellung als auch in der "
+"Textanzeige hervorgehoben.  Wenn Sie mit der linken Maustaste auf einen "
+"leeren Bereich klicken, wird die Hervorhebung wieder entfernt."
 
 #. type: Plain text
 #: src/gui/axis.adoc:384
@@ -73173,6 +73597,8 @@ msgid ""
 "By dragging with the left mouse button pressed, the preview plot will be "
 "shifted (panned)."
 msgstr ""
+"Durch Ziehen mit gedrückter linker Maustaste wird die Vorschaudarstellung "
+"verschoben (Panning)."
 
 #. type: Plain text
 #: src/gui/axis.adoc:392
@@ -73182,6 +73608,10 @@ msgid ""
 "is highlighted, the center of rotation is the center of the line.  "
 "Otherwise, the center of rotation is the center of the entire program."
 msgstr ""
+"Durch Ziehen mit gedrückter linker Maustaste bei gedrückter Umschalttaste "
+"oder durch Ziehen mit gedrücktem Mausrad wird das Vorschaubild gedreht.  Bei "
+"einer hervorgehoben Linie ist der Drehpunkt der Mittelpunkt der Linie.  "
+"Andernfalls ist der Drehpunkt der Mittelpunkt des gesamten Programms."
 
 #. type: Plain text
 #: src/gui/axis.adoc:396
@@ -73190,6 +73620,9 @@ msgid ""
 "pressed, or by dragging with control and the left mouse button pressed, the "
 "preview plot will be zoomed in or out."
 msgstr ""
+"Durch Drehen des Mausrads oder durch Ziehen mit gedrückter rechter Maustaste "
+"oder durch Ziehen mit der Steuerung und gedrückter linker Maustaste wird die "
+"Vorschaudarstellung vergrößert oder verkleinert."
 
 #. type: Plain text
 #: src/gui/axis.adoc:399
@@ -73197,12 +73630,14 @@ msgid ""
 "By clicking one of the 'Preset View' icons, or by pressing 'V', several "
 "preset views may be selected."
 msgstr ""
+"Durch Anklicken eines der Symbole \"Voreingestellte Ansicht\" oder durch "
+"Drücken von \"V\" können mehrere voreingestellte Ansichten ausgewählt werden."
 
 #. type: Title ===
 #: src/gui/axis.adoc:400
 #, no-wrap
 msgid "Text Display Area"
-msgstr ""
+msgstr "Textanzeigebereich"
 
 #. type: Plain text
 #: src/gui/axis.adoc:404
@@ -73210,6 +73645,9 @@ msgid ""
 "By left-clicking a line of the program, the line will be highlighted in both "
 "the graphical and text displays."
 msgstr ""
+"Wenn Sie mit der linken Maustaste auf eine Zeile des Programms klicken, wird "
+"diese Zeile sowohl in der grafischen als auch in der Textanzeige "
+"hervorgehoben."
 
 #. type: Plain text
 #: src/gui/axis.adoc:408
@@ -73218,24 +73656,27 @@ msgid ""
 "highlighted in red. If no line has been selected by the user, the text "
 "display will automatically scroll to show the current line."
 msgstr ""
+"Wenn das Programm läuft, wird die Zeile, die gerade ausgeführt wird, rot "
+"hervorgehoben. Wenn der Benutzer keine Zeile ausgewählt hat, wird die "
+"Textanzeige automatisch umgeschaltet, um die aktuelle Zeile anzuzeigen."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/axis.adoc:409 src/gui/axis.adoc:410
 #, no-wrap
 msgid "Current and Selected Lines"
-msgstr ""
+msgstr "Aktuelle und ausgewählte Zeilen"
 
 #. type: Target for macro image
 #: src/gui/axis.adoc:410
 #, no-wrap
 msgid "images/axis-currentandselected.png"
-msgstr ""
+msgstr "images/axis-currentandselected.png"
 
 #. type: Title ===
 #: src/gui/axis.adoc:412 src/gui/tklinuxcnc.adoc:154
 #, no-wrap
 msgid "Manual Control"
-msgstr ""
+msgstr "Manuelle Steuerung"
 
 #. type: Plain text
 #: src/gui/axis.adoc:417
@@ -73352,6 +73793,14 @@ msgid ""
 "sequences. Pressing the HOME key will home the joint corresponding to the "
 "currently selected axis even if no homing sequence is defined."
 msgstr ""
+"Wenn *alle* Gelenke für die Referenzfahrt konfiguriert sind und über gültige "
+"Referenzfahrten verfügen, zeigt die Referenzfahrt-Schaltfläche \"Alle "
+"Referenzfahrten\" an. Durch Drücken der Schaltfläche \"Alle referenzieren\" ("
+"oder der Taste Strg-Pos1 (engl. Ctrl-HOME) ) wird die Referenzfahrt für alle "
+"Gelenke unter Verwendung ihrer definierten Referenzfahrt-Sequenzen "
+"eingeleitet. Durch Drücken der Taste Pos1/HOME wird die Referenzfahrt für "
+"das Gelenk, das der aktuell ausgewählten Achse entspricht, eingeleitet, auch "
+"wenn keine Referenzfahrtsequenz definiert ist."
 
 #. type: Plain text
 #: src/gui/axis.adoc:468
@@ -73360,6 +73809,10 @@ msgid ""
 "Axis' and will home the joint for the currently selected axis only.  Each "
 "axis must be selected and homed separately."
 msgstr ""
+"Wenn nicht alle Achsen über gültige Referenzfahrt-Sequenzen verfügen, zeigt "
+"die Referenzfahrt-Schaltfläche \"Home Axis\" (Referenzfahrt-Achse) an und "
+"führt die Referenzfahrt nur für die aktuell ausgewählte Achse durch.  Jede "
+"Achse muss separat ausgewählt und referenziert werden."
 
 #. type: Plain text
 #: src/gui/axis.adoc:472
@@ -73367,6 +73820,9 @@ msgid ""
 "The dropdown menu Machine/Homing provides an alternate method to home axes. "
 "The dropdown menu Machine/Unhoming provides means to unhome axes."
 msgstr ""
+"Das Dropdown-Menü Maschine/Referenzierung bietet eine alternative Methode "
+"zum Referenzieren von Achsen. Das Dropdown-Menü Maschine/Unhoming bietet die "
+"Möglichkeit, die Referenzfahrt von Achsen aufzuheben."
 
 #. type: Plain text
 #: src/gui/axis.adoc:476
@@ -73376,6 +73832,10 @@ msgid ""
 "absolute position 0 for that axis and will set the 'is-homed' bit for that "
 "axis."
 msgstr ""
+"Wenn Ihre Maschine keine Home-Schalter in der Konfiguration definiert hat, "
+"setzt die Schaltfläche \"Home\" die aktuelle Position der ausgewählten Achse "
+"als absolute Position 0 für diese Achse und setzt das Bit \"is-homed\" für "
+"diese Achse."
 
 #. type: Plain text
 #: src/gui/axis.adoc:478 src/gui/axis.adoc:487
@@ -73383,12 +73843,14 @@ msgid ""
 "See the <<cha:homing-configuration,Homing Configuration Chapter>> for more "
 "information."
 msgstr ""
+"Weitere Informationen finden Sie im Kapitel <<cha:homing-"
+"configuration,Referenzfahrt Konfiguration>>."
 
 #. type: Block title
 #: src/gui/axis.adoc:479
 #, no-wrap
 msgid "Homing (Non-Identity Kinematics)"
-msgstr ""
+msgstr "Referenzfahrt (engl. homing) (nicht-Identität-Kinematik)"
 
 #. type: Plain text
 #: src/gui/axis.adoc:485
@@ -73398,12 +73860,18 @@ msgid ""
 "show 'Home All' if all joints are configured for homing and have valid home "
 "sequences.  Otherwise, the homing button will show 'Home Joint'."
 msgstr ""
+"Die Bedienung ist ähnlich wie bei der Identitätskinematik, aber vor der "
+"Referenzfahrt wählen die Auswahlknöpfe die Gelenke nach Nummern aus. Die "
+"Schaltfläche für die Referenzfahrt zeigt \"Home All\" an, wenn alle Gelenke "
+"für die Referenzfahrt konfiguriert sind und über gültige Referenzfahrten "
+"verfügen.  Andernfalls zeigt die Schaltfläche für die Referenzfahrt \"Home "
+"Joint\" an."
 
 #. type: Block title
 #: src/gui/axis.adoc:489
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Touch Off"
-msgstr ""
+msgstr "Touch-Off"
 
 #. type: Plain text
 #: src/gui/axis.adoc:495
@@ -77059,6 +77527,8 @@ msgid ""
 "as a consequence, all HAL plumbing involving gladeVCP HAL pins as source or "
 "destination must be run *after* the GUI has been set up"
 msgstr ""
+"als Folge davon müssen alle HAL-Pins, die gladeVCP HAL-Pins als Quelle oder "
+"Ziel verwenden, *nach* der Einrichtung der GUI ausgeführt werden"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:506
@@ -77073,6 +77543,18 @@ msgid ""
 "early. Assuming gladeVCP pins are referenced herein, this will fail with an "
 "error message indicating that the gladeVCP HAL component is not available."
 msgstr ""
+"Dies ist der Zweck der Option \"POSTGUI_HALFILE\". Diese ini-Option wird von "
+"den GUIs überprüft. Wenn ein GUI diese Option erkennt, führt es die "
+"entsprechende HAl-Datei aus, nachdem ein eingebettetes gladVCP-Panel "
+"eingerichtet wurde. Es wird jedoch nicht geprüft, ob ein gladeVCP-Panel "
+"tatsächlich verwendet wird, in diesem Fall wird die HAL cmd-Datei einfach "
+"normal ausgeführt. Wenn man also gladeVCP NICHT über `GLADEVCP` oder "
+"`EMBED_TAB` usw. startet, sondern später in einem separaten Shell-Fenster "
+"oder einem anderen Mechanismus, wird eine HAL-Befehlsdatei in "
+"`POSTGUI_HALFILE` zu früh ausgeführt. Unter der Annahme, dass hierin "
+"gladeVCP-Pins referenziert werden, wird dies mit einer Fehlermeldung "
+"fehlschlagen, die anzeigt, dass die gladeVCP-HAL-Komponente nicht verfügbar "
+"ist."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:509
@@ -77080,6 +77562,8 @@ msgid ""
 "So, in case you run gladeVCP from a separate shell window (i.e. not started "
 "by the GUI in an embedded fashion):"
 msgstr ""
+"Falls Sie also gladeVCP von einem separaten Shell-Fenster aus starten (d.h. "
+"nicht von der GUI eingebettet gestartet):"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:513
@@ -77087,6 +77571,9 @@ msgid ""
 "you cannot rely on the `POSTGUI_HALFILE` ini option causing the HAL commands "
 "being run 'at the right point in time', so comment that out in the ini file"
 msgstr ""
+"Sie können sich nicht darauf verlassen, dass die INI-Option \"POSTGUI_HALFILE"
+"\" dazu führt, dass die HAL-Befehle \"zum richtigen Zeitpunkt\" ausgeführt "
+"werden, also kommentieren Sie sie in der INI-Datei aus"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:515
@@ -77094,12 +77581,14 @@ msgid ""
 "explicitly pass the HAL command file which refers to gladeVCP pins to "
 "gladeVCP with the '-H <halcmd file>' option (see previous section)."
 msgstr ""
+"Übergeben Sie die HAL-Befehlsdatei, die auf gladeVCP-Pins verweist, explizit "
+"an gladeVCP mit der Option '-H <halcmd file>' (siehe vorheriger Abschnitt)."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:516
 #, no-wrap
 msgid "HAL Widget reference"
-msgstr ""
+msgstr "HAL Widget-Referenz"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:524
@@ -77111,6 +77600,14 @@ msgid ""
 "in Glade's 'HAL Python' widget group. Many HAL specific fields in the Glade "
 "'General' section have an associated mouse-over tool tip."
 msgstr ""
+"GladeVcp enthält eine Sammlung von Gtk-Widgets mit angehängten HAL-Pins, "
+"genannt HAL-Widgets, die zur Steuerung, Anzeige oder anderweitigen "
+"Interaktion mit der LinuxCNC-HAL-Schicht gedacht sind. Sie sind für die "
+"Verwendung mit dem Glade-Benutzerschnittstellen-Editor vorgesehen. Bei "
+"ordnungsgemäßer Installation sollten die HAL Widgets in der Widget-Gruppe "
+"\"HAL Python\" von Glade auftauchen. Viele HAL-spezifische Felder im Glade-"
+"Abschnitt \"Allgemein\" haben einen zugehörigen Tooltip, wenn man mit der "
+"Maus darüber fährt."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:533
@@ -77123,11 +77620,19 @@ msgid ""
 "GladeVcp widgets that you can connect to a HAL signal. Another class of "
 "helper widgets allow you to organize and label your panel."
 msgstr ""
+"HAL-Signale gibt es in zwei Varianten: Bits und Zahlen. Bits sind Aus/Ein-"
+"Signale. Zahlen können \"float\", \"s32\" oder \"u32\" sein. Für weitere "
+"Informationen über HAL-Datentypen siehe <<sec:hal-data,HAL Handbuch>>. Die "
+"GladeVcp-Widgets können entweder den Wert des Signals mit einem Indikator-"
+"Widget anzeigen oder den Signalwert mit einem Kontroll-Widget verändern. Es "
+"gibt also vier Klassen von GladeVcp-Widgets, die Sie mit einem HAL-Signal "
+"verbinden können. Eine weitere Klasse von Hilfs-Widgets ermöglicht es Ihnen, "
+"Ihr Panel zu organisieren und zu beschriften."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:535
 msgid "Widgets for indicating \"bit\" signals: <<gladevcp:hal-led,HAL_LED>>"
-msgstr ""
+msgstr "Widgets zur Anzeige von \"Bit\"-Signalen: <<gladevcp:hal-led,HAL_LED>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:536
@@ -77135,6 +77640,8 @@ msgid ""
 "Widgets for controlling \"bit\" signals: <<gladevcp:hal-buttons,HAL_Button "
 "HAL_RadioButton HAL_CheckButton>>"
 msgstr ""
+"Widgets zur Steuerung von „Bit“-Signalen: <<gladevcp:hal-buttons,HAL_Button "
+"HAL_RadioButton HAL_CheckButton>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:539
@@ -77143,6 +77650,9 @@ msgid ""
 "<<gladevcp:hal-progressbar,HAL_ProgressBar>>, <<gladevcp:hal-bars,HAL_HBar "
 "and HAL_VBar>>, <<gladevcp:hal-meter,HAL_Meter>>"
 msgstr ""
+"Widgets zur Anzeige von \"Zahlen\"-Signalen: <<gladevcp:hal-"
+"label,HAL_Label>>, <<gladevcp:hal-progressbar,HAL_ProgressBar>>, <<gladevcp"
+":hal-bars,HAL_HBar und HAL_VBar>>, <<gladevcp:hal-meter,HAL_Meter>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:541
@@ -77151,6 +77661,10 @@ msgid ""
 "HAL_SpinButton>>, <<gladevcp:hal-scales,HAL_HScale and HAL_VScale>>, "
 "<<gladevcp:jogwheel,Jog Wheel>>, <<gladevcp:speedcontrol,Speed Control>>"
 msgstr ""
+"Widgets zur Steuerung von \"Zahlen\"-Signalen: <<gladevcp:hal-"
+"spinbutton,HAL_SpinButton>>, <<gladevcp:hal-scales,HAL_HScale and "
+"HAL_VScale>>, <<gladevcp:jogwheel,Jog Wheel>>, <<gladevcp:speedcontrol "
+",Geschwindigkeitsregelung>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:542
@@ -77158,11 +77672,13 @@ msgid ""
 "Sensitive control widgets: <<gladevcp:hal-table,State_Sensitive_Table "
 "HAL_Table and HAL_HBox>>"
 msgstr ""
+"Empfindliche Kontroll-Widgets: <<gladevcp:hal-table,State_Sensitive_Table "
+"HAL_Table and HAL_HBox>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:543
 msgid "Tool Path preview: <<gladevcp:hal-gremlin,HAL_Gremlin>>"
-msgstr ""
+msgstr "Vorschau des Werkzeugpfads: <<gladevcp:hal-gremlin,HAL_Gremlin>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:545
@@ -77170,12 +77686,16 @@ msgid ""
 "Widgets to show axis positions: <<gladevcp:dro_widget,DRO Widget>>, "
 "<<gladevcp:combi_dro,Combi DRO Widget>>"
 msgstr ""
+"Widgets zur Anzeige der Achsenpositionen: <<gladevcp:dro_widget,DRO "
+"Widget>>, <<gladevcp:combi_dro,Combi DRO Widget>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:546
 msgid ""
 "Widgets for file handling: <<gladevcp:iconview,IconView File Selection>>"
 msgstr ""
+"Widgets für die Dateiverarbeitung: <<gladevcp:iconview,IconView Datei "
+"Auswahl>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:547
@@ -77183,6 +77703,8 @@ msgid ""
 "Widgets for display/edit of all axes offsets: <<gladevcp:offsetpage,"
 "OffsetPage >>"
 msgstr ""
+"Widgets zur Anzeige/Bearbeitung aller Achsen-Offsets: <<gladevcp:offsetpage"
+",Offset-Seite>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:548
@@ -77190,6 +77712,8 @@ msgid ""
 "Widgets for display/edit of all tool offsets: <<gladevcp:tooledit,Tooloffset "
 "editor >>"
 msgstr ""
+"Widgets zur Anzeige/Bearbeitung aller Werkzeugversätze: <<gladevcp:tooledit"
+",Werkzeug-Versatz-Editor >>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:549
@@ -77197,6 +77721,8 @@ msgid ""
 "Widget for Gcode display and edit: <<gladevcp:hal-sourceview,HAL_Sourceview "
 ">>"
 msgstr ""
+"Widget zur Anzeige und Bearbeitung von G-Code: <<gladevcp:hal-"
+"sourceview,HAL_Sourceview >>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:550
@@ -77204,12 +77730,14 @@ msgid ""
 "Widget for MDI input and history display: <<gladevcp:mdi-history,MDI History "
 ">>"
 msgstr ""
+"Widget für MDI-Eingabe und Verlaufsanzeige: <<gladevcp:mdi-history,MDI "
+"History >>"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:551
 #, no-wrap
 msgid "Widget and HAL pin naming"
-msgstr ""
+msgstr "Benennung von Widgets und HAL-Pins"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:555
@@ -77217,11 +77745,13 @@ msgid ""
 "Most HAL widgets have a single associated HAL pin with the same HAL name as "
 "the widget (glade: General→Name)."
 msgstr ""
+"Die meisten HAL-Widgets haben einen einzigen zugehörigen HAL-Pin mit "
+"demselben HAL-Namen wie das Widget (glade: General→Name)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:557
 msgid "Exceptions to this rule currently are:"
-msgstr ""
+msgstr "Ausnahmen von dieser Regel sind derzeit:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:559
@@ -77229,6 +77759,8 @@ msgid ""
 "'HAL_Spinbutton' and 'HAL_ComboBox', which have two pins: a +<widgetname>-f+ "
 "(float) and a +<widgetname>-s+ (s32) pin"
 msgstr ""
+"HAL_Spinbutton' und 'HAL_ComboBox', die zwei Pins haben: einen "
+"+<widgetname>-f+ (float) und einen +<widgetname>-s+ (s32) Pin"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:560
@@ -77236,12 +77768,14 @@ msgid ""
 "'HAL_ProgressBar', which has a +<widgetname>-value+ input pin, and a "
 "+<widgetname>-scale+ input pin."
 msgstr ""
+"HAL_ProgressBar', die einen +<widgetname>-value+-Eingangspin und einen "
+"+<widgetname>-scale+-Eingangspin hat."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:561
 #, no-wrap
 msgid "Python attributes and methods of HAL Widgets"
-msgstr ""
+msgstr "Python-Attribute und Methoden von HAL Widgets"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:569
@@ -77253,6 +77787,12 @@ msgid ""
 "class-gtkbutton.html[GtkButton] in the http://www.pygtk.org/docs/pygtk[PyGtk "
 "Reference Manual]."
 msgstr ""
+"HAL-Widgets sind Instanzen von GtKWidgets und erben daher die Methoden, "
+"Eigenschaften und Signale der entsprechenden GtkWidget-Klasse. Um zum "
+"Beispiel herauszufinden, welche GtkWidget-bezogenen Methoden, Eigenschaften "
+"und Signale ein 'HAL_Button' hat, schauen Sie in der Beschreibung von "
+"http://www.pygtk.org/docs/pygtk/class-gtkbutton.html[GtkButton] im http://www"
+".pygtk.org/docs/pygtk[PyGtk Referenzhandbuch] nach."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:576
@@ -77264,29 +77804,38 @@ msgid ""
 "'GtkWidget', which in turn is derived from a 'GtkObject', and eventually a "
 "'GObject'."
 msgstr ""
+"Ein einfacher Weg, um die Vererbungsbeziehung eines bestimmten HAL-Widgets "
+"herauszufinden, ist folgender: Starten Sie Glade, platzieren Sie das Widget "
+"in einem Fenster und wählen Sie es aus; wählen Sie dann die Registerkarte "
+"'Signale' im Fenster 'Eigenschaften'. Wenn Sie zum Beispiel ein 'HAL_LED'-"
+"Widget auswählen, wird dies zeigen, dass ein 'HAL_LED' von einem 'GtkWidget' "
+"abgeleitet ist, welches wiederum von einem 'GtkObject' und schließlich einem "
+"'GObject' abgeleitet ist."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:578
 msgid "HAL Widgets also have a few HAL-specific Python attributes:"
-msgstr ""
+msgstr "HAL-Widgets haben auch einige HAL-spezifische Python-Attribute:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:579
 #, no-wrap
 msgid "hal_pin"
-msgstr ""
+msgstr "hal_pin"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:582
 msgid ""
 "the underlying HAL pin Python object in case the widget has a single pin type"
 msgstr ""
+"das zugrundeliegende HAL-Pin-Python-Objekt, falls das Widget einen einzigen "
+"Pin-Typ hat"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:583
 #, no-wrap
 msgid "hal_pin_s, hal_pin_f"
-msgstr ""
+msgstr "hal_pin_s, hal_pin_f"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:587
@@ -77294,12 +77843,14 @@ msgid ""
 "the S32 and float pins of the 'HAL_Spinbutton' and 'HAL_ComboBox' widgets - "
 "note these widgets do not have a 'hal_pin' attribute!"
 msgstr ""
+"die s32- und Float-Pins der Widgets 'HAL_Spinbutton' und 'HAL_ComboBox' - "
+"beachten Sie, dass diese Widgets kein Attribut 'hal_pin' haben!"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:588
 #, no-wrap
 msgid "hal_pin_scale"
-msgstr ""
+msgstr "hal_pin_scale"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:591
@@ -77307,6 +77858,8 @@ msgid ""
 "the float input pin of 'HAL_ProgressBar' widget representing the maximum "
 "absolute value of input."
 msgstr ""
+"der Float-Eingangs-Pin des Widgets \"HAL_ProgressBar\", der den maximalen "
+"absoluten Wert des Eingangs darstellt."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:594
@@ -77314,12 +77867,14 @@ msgid ""
 "The are several HAL-specific methods of HAL Widgets, but the only relevant "
 "method is:"
 msgstr ""
+"Es gibt mehrere HAL-spezifische Methoden von HAL Widgets, aber die einzige "
+"relevante Methode ist:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:595
 #, no-wrap
 msgid "<halpin>.get()"
-msgstr ""
+msgstr "<halpin>.get()"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:598
@@ -77327,12 +77882,14 @@ msgid ""
 "Retrieve the value of the current HAL pin, where '<halpin>' is the "
 "applicable HAL pin name listed above."
 msgstr ""
+"Abrufen des Wertes des aktuellen HAL-Pins, wobei '<halpin>' der oben "
+"aufgeführte zutreffende HAL-Pinname ist."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:599
 #, no-wrap
 msgid "Setting pin and widget values"
-msgstr ""
+msgstr "Einstellung von Pin- und Widget-Werten"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:606
@@ -77343,6 +77900,11 @@ msgid ""
 "value by +halcomp[pinname] = value+ directly because the widget will not "
 "take notice of the change!."
 msgstr ""
+"Als allgemeine Regel gilt: Wenn Sie den Wert eines HAL-Ausgabe-Widgets von "
+"Python-Code aus setzen müssen, tun Sie dies, indem Sie den zugrundeliegenden "
+"Gtk-'Setter' (z.B. +set_active()+, +set_value()+) aufrufen - versuchen Sie "
+"nicht, den Wert des zugehörigen Pins direkt durch +halcomp[pinname] = value+ "
+"zu setzen, da das Widget die Änderung nicht zur Kenntnis nimmt!"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:613
@@ -77354,6 +77916,13 @@ msgid ""
 "Python, this doesn't make sense. You might use setp pinname value in the "
 "associated halfile for testing though."
 msgstr ""
+"Es mag verlockend sein, HAL-Widget-Eingangs-Pins programmatisch zu setzen.  "
+"Beachten Sie, dass dies den Zweck eines Eingangspins von vornherein zunichte "
+"macht - er sollte mit anderen HAL-Komponenten verknüpft sein und auf von "
+"ihnen erzeugte Signale reagieren. Da es derzeit keinen Schreibschutz für das "
+"Schreiben auf Input-Pins in HAL Python gibt, macht dies keinen Sinn. Zum "
+"Testen können Sie aber setp pinname value in der zugehörigen HAL-Datei "
+"verwenden."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:619
@@ -77364,12 +77933,17 @@ msgid ""
 "<direction>))+ method (see <<gladevcp:programming,GladeVCP Programming>> for "
 "an example)."
 msgstr ""
+"Es ist völlig in Ordnung, den Wert eines Ausgangs-HAL-Pins mit "
+"+halcomp[pinname] = value+ zu setzen, vorausgesetzt, dieser HAL-Pin ist "
+"nicht mit einem Widget verbunden, d.h. er wurde mit der Methode +hal_glib."
+"GPin(halcomp.newpin(<name>,<type>,<direction>))+ erstellt (siehe <<gladevcp:"
+"programming,GladeVCP Programming>> für ein Beispiel)."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:621
 #, no-wrap
 msgid "The hal-pin-changed signal"
-msgstr ""
+msgstr "Das hal-pin-changed-Signal"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:631

@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-06 13:48+0000\n"
-"Last-Translator: mk00002 <codo1983@gmail.com>\n"
+"PO-Revision-Date: 2022-08-06 16:40+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -53952,7 +53952,7 @@ msgid ""
 "The canned cycles 'G81' through 'G89' and the canned cycle stop 'G80' are "
 "described in this section."
 msgstr ""
-" In diesem Abschnitt werden die Festzyklen 'G81' bis 'G89' und der "
+"In diesem Abschnitt werden die Festzyklen 'G81' bis 'G89' und der "
 "Festzyklusstopp 'G80' beschrieben."
 
 #. type: Plain text
@@ -54022,9 +54022,9 @@ msgid ""
 "value on the rest of the lines if they are not explicitly programmed to be "
 "different. The R number is always sticky."
 msgstr ""
-"Bei Festzyklen bezeichnen wir eine Zahl als \" haftend (engl. sticky)\", "
-"wenn derselbe Zyklus in mehreren aufeinanderfolgenden Codezeilen verwendet "
-"wird und die Zahl beim ersten Mal verwendet werden muss, aber in den übrigen "
+"Bei Festzyklen bezeichnen wir eine Zahl als \"haftend\" (engl. sticky), wenn "
+"derselbe Zyklus in mehreren aufeinanderfolgenden Codezeilen verwendet wird "
+"und die Zahl beim ersten Mal verwendet werden muss, aber in den übrigen "
 "Zeilen optional ist. Sticky-Zahlen behalten ihren Wert in den übrigen Zeilen "
 "bei, wenn sie nicht ausdrücklich anders programmiert sind. Die R-Nummer ist "
 "immer \"sticky\"."
@@ -54037,6 +54037,11 @@ msgid ""
 "before the move involving Z takes place. In absolute distance mode, the X, "
 "Y, R, and Z numbers are absolute positions in the current coordinate system."
 msgstr ""
+"Im inkrementellen Abstandsmodus werden die X-, Y- und R-Zahlen als "
+"Inkremente von der aktuellen Position und Z als Inkrement von der Position "
+"der Z-Achse behandelt, bevor die Bewegung mit Z stattfindet. Im absoluten "
+"Abstandsmodus sind die X-, Y-, R- und Z-Zahlen absolute Positionen im "
+"aktuellen Koordinatensystem."
 
 #. type: Title ===
 #: src/gcode/g-code.adoc:2009
@@ -74205,6 +74210,9 @@ msgid ""
 "'MDI Command' - This allows you to enter a G-code command to be executed. "
 "Execute the command by pressing Enter or by clicking 'Go'."
 msgstr ""
+"'MDI-Befehl' - Hier können Sie einen G-Code-Befehl eingeben, der ausgeführt "
+"werden soll. Führen Sie den Befehl aus, indem Sie Enter drücken oder auf \"Go"
+"\" klicken."
 
 #. type: Plain text
 #: src/gui/axis.adoc:552
@@ -74228,6 +74236,10 @@ msgid ""
 "instance, if a program requests 'F60' and the slider is set to 120%, then "
 "the resulting feed rate will be 72."
 msgstr ""
+"Durch Verschieben dieses Schiebereglers kann der programmierte Vorschub "
+"geändert werden. Wenn z.B. ein Programm \"F60\" verlangt und der "
+"Schieberegler auf 120% eingestellt ist, dann ist der resultierende Vorschub "
+"72."
 
 #. type: Plain text
 #: src/gui/axis.adoc:565
@@ -74237,12 +74249,17 @@ msgid ""
 "resulting spindle speed will be 6400. This item only appears when the HAL "
 "pin 'spindle.0.speed-out' is connected."
 msgstr ""
+"Durch Verschieben dieses Schiebereglers kann die programmierte "
+"Spindeldrehzahl geändert werden. Wenn ein Programm beispielsweise S8000 "
+"anfordert und der Schieberegler auf 80% eingestellt ist, beträgt die "
+"resultierende Spindeldrehzahl 6400. Dieser Punkt erscheint nur, wenn der HAL-"
+"Pin 'spindle.0.speed-out' angeschlossen ist."
 
 #. type: Title ===
 #: src/gui/axis.adoc:566 src/gui/tklinuxcnc.adoc:216
 #, no-wrap
 msgid "Jog Speed"
-msgstr ""
+msgstr "Jog-Geschwindigkeit"
 
 #. type: Plain text
 #: src/gui/axis.adoc:574
@@ -74254,6 +74271,14 @@ msgid ""
 "spaced much further apart, allowing a wide range of jog speeds with fine "
 "control when it is most important."
 msgstr ""
+"Durch Bewegen dieses Schiebereglers kann die Geschwindigkeit des Joggens "
+"geändert werden. Zum Beispiel, wenn der Schieberegler auf 1 Zoll / min "
+"eingestellt ist, dann wird ein 0,01-Zoll-Joggen in etwa 0,6 Sekunden oder 1/"
+"100 einer Minute abgeschlossen. In der Nähe der linken Seite (langsames "
+"Joggen) sind die Werte eng beieinander angeordnet, während sie in der Nähe "
+"der rechten Seite (schnelle Jogs) viel weiter voneinander entfernt sind, was "
+"eine breite Palette von Jog-Geschwindigkeiten mit feiner Kontrolle "
+"ermöglicht, wenn es am wichtigsten ist."
 
 #. type: Plain text
 #: src/gui/axis.adoc:577

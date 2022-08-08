@@ -3,13 +3,14 @@
 # This file is distributed under the same license as the PACKAGE package.
 # Александр Макарчук <mr.makarchuk.aleksandr@gmail.com>, 2022.
 # Egor Komogortsev <egor.komogorcev@gmail.com>, 2022.
+# Дмитрий <krdima352@gmail.com>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-03 04:47+0000\n"
-"Last-Translator: Egor Komogortsev <egor.komogorcev@gmail.com>\n"
+"PO-Revision-Date: 2022-08-08 19:59+0000\n"
+"Last-Translator: Дмитрий <krdima352@gmail.com>\n"
 "Language-Team: none\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -328,7 +329,7 @@ msgstr ""
 #. type: Plain text
 #: README.adoc:89
 msgid "Click \"OK\""
-msgstr ""
+msgstr "Нажмите «ОК»"
 
 #. type: Plain text
 #: README.adoc:94
@@ -338,6 +339,11 @@ msgid ""
 "available as a pre-compiled package, but available in source form from "
 "https://github.com/Seablade/vec2web"
 msgstr ""
+"У создателей QCAD также есть конвертер форматов под лицензией GPL под "
+"названием vec2web, который может выполнять преобразование dxf в postscript "
+"из командной строки. Он недоступен в виде предварительно скомпилированного "
+"пакета, но доступен в виде исходного кода по адресу https://github.com/"
+"Seablade/vec2web"
 
 #. type: Plain text
 #: README.adoc:99
@@ -347,6 +353,10 @@ msgid ""
 "it would be nice to automate conversion from DXF to PS for systems where "
 "vec2web is installed."
 msgstr ""
+"vec2web требует пакет разработки Qt 3 (qt3-dev-tools) для компиляции, "
+"поэтому он не должен быть зависимостью для сборки документации LinuxCNC. Но "
+"если configure может его обнаружить, было бы неплохо автоматизировать "
+"преобразование из DXF в PS для систем, где установлен vec2web."
 
 #. type: Plain text
 #: README.adoc:103
@@ -355,21 +365,24 @@ msgid ""
 "contains a build script, but before you run it you must set $QTDIR to point "
 "at your Qt 3 installation — in my case it was:"
 msgstr ""
+"Чтобы собрать vec2web, apt-get install qt3-dev-tools. Архив vec2web содержит "
+"скрипт сборки, но перед его запуском вы должны установить $QTDIR так, чтобы "
+"он указывал на вашу установку Qt 3 — в моем случае это было:"
 
 #. type: Plain text
 #: README.adoc:107
 msgid "``` export QTDIR=/usr/share/qt3 ```"
-msgstr ""
+msgstr "``` экспортировать QTDIR=/usr/share/qt3 ```"
 
 #. type: Plain text
 #: README.adoc:109
 msgid "Then run the build script:"
-msgstr ""
+msgstr "Затем запустите скрипт сборки:"
 
 #. type: Plain text
 #: README.adoc:111 README.adoc:113
 msgid "```"
-msgstr ""
+msgstr "```"
 
 #. type: Block title
 #: README.adoc:111
@@ -384,6 +397,9 @@ msgid ""
 "directory. + There is also no man page, but running it with no args prints "
 "the following usage instructions:"
 msgstr ""
+"Нет шага установки, исполняемый файл сбрасывается в каталог сборки. + Также "
+"нет справочной страницы, но запуск ее без аргументов выводит следующие "
+"инструкции по использованию:"
 
 #. type: Plain text
 #: README.adoc:125
@@ -396,18 +412,26 @@ msgid ""
 "        -y #      maximum y size for the output bitmap in pixel\n"
 "        -b        black/white instead of using colors\n"
 msgstr ""
+"```\n"
+"Использование: vec2web <входной файл> <выходной файл> [опции]\n"
+"Где опциями являются:\n"
+"        -x # максимальный размер x для выходного растрового изображения в "
+"пикселях\n"
+"        -y # максимальный размер y для выходного растрового изображения в "
+"пикселях\n"
+"        -b черный/белый вместо использования цветов\n"
 
 #. type: Plain text
 #: README.adoc:126
 #, no-wrap
 msgid "[l|p]  orientation for PS output (landscape or portrait)\n"
-msgstr ""
+msgstr "[l|p] ориентация для вывода PS (альбомная или книжная)\n"
 
 #. type: Plain text
 #: README.adoc:127
 #, no-wrap
 msgid "-s ..     page size for PS output (A4, A5)\n"
-msgstr ""
+msgstr "-s ... размер страницы для вывода на PS (A4, A5)\n"
 
 #. type: Plain text
 #: README.adoc:131
@@ -417,6 +441,9 @@ msgid ""
 "        converts drawing.dxf to a portable network graphic\n"
 "```\n"
 msgstr ""
+"например vec2web рисунок.dxf рисунок.png\n"
+"        преобразует Drawing.dxf в портативную сетевую графику\n"
+"```\n"
 
 #. type: Plain text
 #: README.adoc:137
@@ -427,38 +454,42 @@ msgid ""
 "library for reading DXF files, which might be worthwhile to the LinuxCNC "
 "community."
 msgstr ""
+"Первые попытки использовать vec2web привели к преобразованию графической "
+"части чертежа, но весь текст был потерян. Я не знаю, стоит ли тратить на "
+"vec2web больше времени, однако, он _является_ GPLv2, и включает библиотеку "
+"для чтения файлов DXF, что может быть полезно для сообщества LinuxCNC."
 
 #. type: Title ===
 #: README.adoc:138
 #, no-wrap
 msgid "Drawings from QCAD"
-msgstr ""
+msgstr "Чертежи из QCAD"
 
 #. type: Plain text
 #: README.adoc:141
 msgid "Save as .dxf to the same directory as the image"
-msgstr ""
+msgstr "Сохраните как .dxf в тот же каталог, что и изображение"
 
 #. type: Plain text
 #: README.adoc:142
 msgid "Set line thickness to 0.50mm"
-msgstr ""
+msgstr "Установить толщину линии 0,50 мм"
 
 #. type: Plain text
 #: README.adoc:143
 msgid "Export the image as 480 x 480 Resolution Auto .png"
-msgstr ""
+msgstr "Экспорт изображения в формате 480 x 480 .png"
 
 #. type: Title ==
 #: README.adoc:144
 #, no-wrap
 msgid "Dealing with translations"
-msgstr ""
+msgstr "Работа с переводами"
 
 #. type: Plain text
 #: README.adoc:147
 msgid "Translation of our documentation is in transition at the moment."
-msgstr ""
+msgstr "Перевод нашей документации еще не завершён."
 
 #. type: Plain text
 #: README.adoc:152
@@ -468,6 +499,10 @@ msgid ""
 "some point, and diverged from there over time.  This turned out not to be an "
 "ideal situation."
 msgstr ""
+"У нас есть несколько переводов в старом стиле, которые представляют собой "
+"отдельные файлы asciidoc .adoc, зарегистрированные в git. В какой-то момент "
+"они начинались как копии основных документов на английском языке и со "
+"временем расходились с ними. Это оказалось не лучшей идеей."
 
 #. type: Plain text
 #: README.adoc:157
@@ -476,6 +511,10 @@ msgid ""
 "[po4a]. With po4a, the English text is the master document, and each "
 "paragraph is translated using gettext, just like the strings in our software."
 msgstr ""
+"Мы экспериментируем с новой системой, используя https://po4a.alioth.debian."
+"org/[po4a]. В po4a основным документом является английский текст, и каждый "
+"абзац переводится с помощью gettext, точно так же, как строки в нашем "
+"программном обеспечении."
 
 #. type: Plain text
 #: README.adoc:160
@@ -483,17 +522,19 @@ msgid ""
 "Some documentation of po4a is available in the https://po4a.alioth.debian."
 "org/man/man7/po4a.7.php[po4a(7)] manpage."
 msgstr ""
+"Некоторая документация по po4a доступна на странице руководства https://po4a."
+"alioth.debian.org/man/man7/po4a.7.php[po4a(7)]."
 
 #. type: Plain text
 #: README.adoc:162
 msgid "We are using po4a version 0.62, available in Debian Bullseye."
-msgstr ""
+msgstr "Мы используем po4a версии 0.62, доступную в Debian Bullseye."
 
 #. type: Title ===
 #: README.adoc:163
 #, no-wrap
 msgid "Transfer a translated file to po4a"
-msgstr ""
+msgstr "Перенесите переведенный файл на po4a"
 
 #. type: Plain text
 #: README.adoc:167
@@ -501,6 +542,8 @@ msgid ""
 "If there is a pre-existing translation of the file to your language, create "
 "a .po translation database seeded by the old translation."
 msgstr ""
+"Если уже существует перевод файла на ваш язык, создайте базу данных "
+"переводов .po, заполнив ее старым переводом."
 
 #. type: Plain text
 #: README.adoc:173
@@ -511,6 +554,10 @@ msgid ""
 "\"file.fr.po\". Creating PO file from adoc can be done by running this "
 "command:"
 msgstr ""
+"Если английский файл называется «file.adoc», то старый ранее существовавший "
+"переведенный файл, вероятно, называется «file_fr.adoc» (например, для "
+"французского перевода), а база данных перевода должна называться «file.fr.pо»"
+". Создать PO-файл из adoc можно с помощью этой команды:"
 
 #. type: Plain text
 #: README.adoc:181
@@ -528,7 +575,7 @@ msgstr ""
 #. type: Plain text
 #: README.adoc:183
 msgid "Similarly, for translated manual pages:"
-msgstr ""
+msgstr "Аналогично, для переведенных страниц руководства:"
 
 #. type: Plain text
 #: README.adoc:191
@@ -542,6 +589,13 @@ msgid ""
 "  -p ${f}.${l}.po)\n"
 "```\n"
 msgstr ""
+"```\n"
+"(f=elbpcom.1; l=es; po4a-gettextize \\\n"
+"  > --format asciidoc \\\n"
+"  > -m man/man1/${f} -M utf8 \\\n"
+"  > -l man/${l}/man1/${f} -L utf8 \\\n"
+"  -p ${f}.${l}.po)\n"
+"```\n"
 
 #. type: Plain text
 #: README.adoc:194

@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-06 13:38+0000\n"
-"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
+"PO-Revision-Date: 2022-08-06 13:48+0000\n"
+"Last-Translator: mk00002 <codo1983@gmail.com>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -53952,6 +53952,8 @@ msgid ""
 "The canned cycles 'G81' through 'G89' and the canned cycle stop 'G80' are "
 "described in this section."
 msgstr ""
+" In diesem Abschnitt werden die Festzyklen 'G81' bis 'G89' und der "
+"Festzyklusstopp 'G80' beschrieben."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1982
@@ -53964,6 +53966,13 @@ msgid ""
 "W, and the locations or increments are given with U and V. In this case "
 "substitute U,V,W for X,Y,Z in the instructions below."
 msgstr ""
+"Alle Festzyklen werden in Bezug auf die aktuell gewählte Ebene ausgeführt. "
+"Jede der neun Ebenen kann ausgewählt werden. In diesem Abschnitt wird bei "
+"den meisten Beschreibungen davon ausgegangen, dass die XY-Ebene ausgewählt "
+"wurde. Das Verhalten ist analog, wenn eine andere Ebene gewählt wird, und es "
+"müssen die richtigen Worte verwendet werden. In der Ebene \"G17.1\" zum "
+"Beispiel verläuft die Wirkung des Festzyklus entlang W, und die Positionen "
+"oder Inkremente werden mit U und V angegeben."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1987
@@ -53973,12 +53982,16 @@ msgid ""
 "the active plane is one of the UVW family, the XYZ axis words are not "
 "allowed."
 msgstr ""
+"Drehachsenbegriffe sind in Festzyklen nicht erlaubt. Wenn die aktive Ebene "
+"zur XYZ-Familie gehört, sind die UVW-Achsenwörter nicht erlaubt. Wenn die "
+"aktive Ebene zur UVW-Familie gehört, sind die XYZ-Achsenwörter ebenfalls "
+"nicht erlaubt."
 
 #. type: Title ===
 #: src/gcode/g-code.adoc:1988
 #, no-wrap
 msgid "Common Words"
-msgstr ""
+msgstr "Geläufige Begriffe"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1994
@@ -53988,12 +54001,17 @@ msgid ""
 "axis perpendicular to the currently selected plane (Z-axis for XY-plane, "
 "etc.) Some canned cycles use additional arguments."
 msgstr ""
+"Alle Festzyklen verwenden X-, Y-, Z- oder U-, V-, W-Gruppen, je nach "
+"gewählter Ebene und R-Wort. Die R-Position (in der Regel bedeutet sie "
+"Rückzug) befindet sich entlang der Achse, die senkrecht zur aktuell "
+"gewählten Ebene steht (Z-Achse für XY-Ebene usw.) Einige Festzyklen "
+"verwenden zusätzliche Argumente."
 
 #. type: Title ===
 #: src/gcode/g-code.adoc:1995
 #, no-wrap
 msgid "Sticky Words"
-msgstr ""
+msgstr "Anhaftende Begriffe"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2002
@@ -54004,6 +54022,12 @@ msgid ""
 "value on the rest of the lines if they are not explicitly programmed to be "
 "different. The R number is always sticky."
 msgstr ""
+"Bei Festzyklen bezeichnen wir eine Zahl als \" haftend (engl. sticky)\", "
+"wenn derselbe Zyklus in mehreren aufeinanderfolgenden Codezeilen verwendet "
+"wird und die Zahl beim ersten Mal verwendet werden muss, aber in den übrigen "
+"Zeilen optional ist. Sticky-Zahlen behalten ihren Wert in den übrigen Zeilen "
+"bei, wenn sie nicht ausdrücklich anders programmiert sind. Die R-Nummer ist "
+"immer \"sticky\"."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2008

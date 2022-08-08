@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-04 14:47+0000\n"
-"Last-Translator: mk00002 <codo1983@gmail.com>\n"
+"PO-Revision-Date: 2022-08-04 15:39+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -170,18 +170,6 @@ msgstr "Hinweise zu Zeichnungen"
 
 #. type: Plain text
 #: README.adoc:39
-#, fuzzy
-#| msgid ""
-#| "Many of the documents include drawings. Most of them originally created "
-#| "using the non-free Windows app EasyCAD and then exported to .eps files "
-#| "and included in the the docs. The original 'source' files (EasyCad .FC7 "
-#| "format) were not usable on a free system.  To fix this problem, all of "
-#| "the source files have been converted to .dxf files, and added to Git. "
-#| "The .dxf files can be edited with multiple CAD packages, and serve as the "
-#| "'source' files for future changes to the drawings.  They can be converted "
-#| "from .dxf to postscript (not .eps) using QCAD, which is available for "
-#| "many systems (https://repology.org/project/qcad/versions)[![Packaging "
-#| "status](https://repology.org/badge/tiny-repos/qcad.svg)]."
 msgid ""
 "Many of the documents include drawings. Most of them originally created "
 "using the non-free Windows app EasyCAD and then exported to .eps files and "
@@ -194,16 +182,15 @@ msgid ""
 "link:https://repology.org/project/qcad/[here]."
 msgstr ""
 "Viele der Dokumente enthalten Zeichnungen. Die meisten von ihnen wurden "
-"ursprünglich mit der unfreien Windows-Anwendung EasyCAD erstellt und dann "
-"in .eps-Dateien exportiert und in die Dokumente aufgenommen. Die "
-"ursprünglichen 'Quell' Dateien (EasyCad .FC7 Format) waren auf einem freien "
-"System nicht verwendbar.  Um dieses Problem zu beheben, wurden alle "
-"Quelldateien in .dxf-Dateien konvertiert und zu Git hinzugefügt. Die .dxf-"
-"Dateien können mit mehreren CAD-Paketen bearbeitet werden und dienen als "
-"'Quell' Dateien für zukünftige Änderungen an den Zeichnungen.  Sie können "
-"von .dxf in Postscript (nicht .eps) mit QCAD konvertiert werden, das für "
-"viele Systeme verfügbar ist (https://repology.org/project/qcad/versions)[!"
-"[Verpackungsstatus](https://repology.org/badge/tiny-repos/qcad.svg)]."
+"ursprünglich mit der unfreien Windows-Anwendung EasyCAD erstellt und dann in "
+".eps-Dateien exportiert und in die Dokumente aufgenommen. Die ursprünglichen "
+"'Quell' Dateien (EasyCad .FC7 Format) waren auf einem freien System nicht "
+"verwendbar.  Um dieses Problem zu beheben, wurden alle Quelldateien in .dxf-"
+"Dateien konvertiert und zu Git hinzugefügt. Die .dxf-Dateien können mit "
+"mehreren CAD-Paketen bearbeitet werden und dienen als 'Quell' Dateien für "
+"zukünftige Änderungen an den Zeichnungen.  Sie können von .dxf in Postscript "
+"(nicht .eps) mit QCAD konvertiert werden, das für viele Systeme verfügbar "
+"ist, siehe link:https://repology.org/project/qcad/[hier]."
 
 #. type: Plain text
 #: README.adoc:51
@@ -1912,9 +1899,10 @@ msgid ""
 "operate the spindle brake for maintenance or tramming operations. + The 'B' "
 "and 'b' key, in Manual mode,"
 msgstr ""
-"Zieht die Spindelbremse an oder löst sie. + Damit kann die Spindelbremse für "
-"Wartungs- oder Feststellarbeiten manuell betätigt werden.  +Im manuellen "
-"Modus verwendet man die  'B' und 'b' Taste,"
+"Zieht die Spindelbremse an oder löst sie. +\n"
+"Damit kann die Spindelbremse für Wartungs- oder Feststellarbeiten manuell "
+"betätigt werden. +\n"
+"Im manuellen Modus verwendet man die 'B' und 'b' Taste,"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:123
@@ -55102,7 +55090,7 @@ msgstr ""
 #: src/gcode/g-code.adoc:2553
 #, no-wrap
 msgid "G92 Coordinate System Offset(((G92 Coordinate System Offset)))"
-msgstr "G92-Koordinatensystem-Offset(((G92-Koordinatensystem-Offset)))"
+msgstr "G92 Koordinatensystem-Offset(((G92-Koordinatensystem-Offset)))"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:2558
@@ -63591,6 +63579,13 @@ msgid ""
 "the active comment. For example, '(foo)  (debug,#1)' will print the value of "
 "parameter '#1', however '(debug,#1)(foo)' will not."
 msgstr ""
+"Es gibt mehrere 'aktive' Kommentare, die wie Kommentare aussehen, aber eine "
+"Aktion auslösen, wie z.B. '(debug,..)' oder '(print,..)'. Wenn es mehrere "
+"Kommentare in einer Zeile gibt, wird nur der letzte Kommentar nach diesen "
+"Regeln interpretiert. Daher wird ein normaler Kommentar, der auf einen "
+"aktiven Kommentar folgt, den aktiven Kommentar deaktivieren. Zum Beispiel "
+"wird '(foo) (debug,#1)' den Wert des Parameters '#1' ausgeben, "
+"'(debug,#1)(foo)' jedoch nicht."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1003
@@ -63598,6 +63593,9 @@ msgid ""
 "A comment introduced by a semicolon is by definition the last comment on "
 "that line, and will always be interpreted for active comment syntax."
 msgstr ""
+"Ein Kommentar, der durch ein Semikolon eingeleitet wird, ist per Definition "
+"der letzte Kommentar in dieser Zeile und wird immer als aktive "
+"Kommentarsyntax interpretiert."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1006
@@ -63605,12 +63603,14 @@ msgid ""
 "Inline comments on O words should not be used see the O Code <<ocode:"
 "comments, comments>> section for more information."
 msgstr ""
+"Inline-Kommentare zu O-Wörtern sollten nicht verwendet werden, siehe den "
+"Abschnitt O-Code <<ocode:comments,Kommentare>> für weitere Informationen."
 
 #. type: Title ==
 #: src/gcode/overview.adoc:1008
 #, no-wrap
 msgid "Messages(((Messages)))"
-msgstr ""
+msgstr "Meldungen(((Meldungen)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1016
@@ -63622,24 +63622,30 @@ msgid ""
 "should be displayed on the message display device of the user interface if "
 "provided."
 msgstr ""
+"'(MSG,)' - zeigt eine Meldung an, wenn 'MSG' nach der linken Klammer und vor "
+"einem anderen Druckzeichen erscheint. Varianten von 'MSG', die Leerzeichen "
+"und Kleinbuchstaben enthalten, sind zulässig. Der Rest der Zeichen vor der "
+"rechten Klammer wird als Nachricht betrachtet.  Meldungen sollten auf dem "
+"Meldungsanzeigegerät der Benutzeroberfläche angezeigt werden, falls "
+"vorhanden."
 
 #. type: Block title
 #: src/gcode/overview.adoc:1017
 #, no-wrap
 msgid "Message Example"
-msgstr ""
+msgstr "Beispiel für eine Nachricht"
 
 #. type: delimited block -
 #: src/gcode/overview.adoc:1020
 #, no-wrap
 msgid "(MSG, This is a message)\n"
-msgstr ""
+msgstr "(MSG, Dies ist eine Nachricht)\n"
 
 #. type: Title ==
 #: src/gcode/overview.adoc:1023
 #, no-wrap
 msgid "Probe Logging(((Probe Logging)))"
-msgstr ""
+msgstr "Probe Logging(((Probe Logging)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1027
@@ -63647,22 +63653,27 @@ msgid ""
 "'(PROBEOPEN filename.txt)' - will open filename.txt and store the 9-number "
 "coordinate consisting of XYZABCUVW of each successful straight probe in it."
 msgstr ""
+"'(PROBEOPEN dateiname.txt)' - öffnet dateiname.txt und speichert darin die 9-"
+"stellige Koordinate, bestehend aus XYZABCUVW, jeder erfolgreichen geraden "
+"Probe."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1028
 msgid "'(PROBECLOSE)' - will close the open probelog file."
-msgstr ""
+msgstr "'(PROBECLOSE)' - schließt die geöffnete Probelog-Datei."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1030
 msgid "For more information on probing see the <<gcode:g38,G38>> Section."
 msgstr ""
+"Weitere Informationen zur Sondierung finden Sie im Abschnitt "
+"<<gcode:g38,G38>>."
 
 #. type: Title ==
 #: src/gcode/overview.adoc:1032
 #, no-wrap
 msgid "Logging(((Logging)))"
-msgstr ""
+msgstr "Protokollierung (engl. logging)(((Protokollierung)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1036
@@ -63734,12 +63745,14 @@ msgid ""
 "'(PRINT,)' - messages are output to 'stderr' with special handling for "
 "comment parameters as described below."
 msgstr ""
+"'(PRINT,)' - Meldungen werden auf 'stderr' ausgegeben, wobei "
+"Kommentarparameter wie unten beschrieben besonders behandelt werden."
 
 #. type: Title ==
 #: src/gcode/overview.adoc:1058
 #, no-wrap
 msgid "Comment Parameters(((Comment Parameters)))"
-msgstr ""
+msgstr "Kommentar-Parameter(((Kommentar Parameter)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1062
@@ -64364,6 +64377,11 @@ msgid ""
 "location changed depending on whether G20 or G21 was active when G28, G30, "
 "G10 L2, or G92.3 is programmed."
 msgstr ""
+"In LinuxCNC werden die Werte in den Parametern für die G28 und G30 "
+"Referenzpunkte, die P1...P9 Koordinatensysteme und die G92 Offset sind in "
+"\"INI-Datei Einheiten\" gespeichert. Diese Änderung wurde vorgenommen, weil "
+"sonst die Bedeutung eines Standortes geändert, je nachdem, ob G20 oder G21 "
+"aktiv war, wenn G28, G30, G10 L2, oder G92.3 programmiert wird."
 
 #. type: Labeled list
 #: src/gcode/rs274ngc.adoc:32
@@ -69254,7 +69272,7 @@ msgstr "Portale mit zwei Gelenken für eine Achse"
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:235
 msgid "machines with jogwheels"
-msgstr ""
+msgstr "Maschinen mit Handsteuerung (engl. jogwheels)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:236
@@ -69334,9 +69352,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:264
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "TRAJ velocities, accelerations names"
-msgstr ""
+msgstr "TRAJ Geschwindigkeiten, Beschleunigungen Namen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:268
@@ -69422,11 +69440,14 @@ msgid ""
 "Configurations using gantrykins should be updated to use trivkins with the "
 "kinstype= parameter set to BOTH (for KINEMATICS_BOTH)."
 msgstr ""
+"Konfigurationen, die gantrykins verwenden, sollten aktualisiert werden, um "
+"trivkins zu verwenden, wobei der Parameter kinstype= auf BOTH (für "
+"KINEMATICS_BOTH) gesetzt wird."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:299
 msgid "Hal file example:"
-msgstr ""
+msgstr "Beispiel einer HAL-Datei:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:303
@@ -69435,11 +69456,15 @@ msgid ""
 "was: loadrt gantrykins coordinates=xyyz\n"
 " is: loadrt trivkins   coordinates=xyyz kinstype=BOTH\n"
 msgstr ""
+"war: loadrt gantrykins Koordinaten=xyyz\n"
+" ist: loadrt trivkins Koordinaten=xyyz kinstype=BOTH\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:306
 msgid "See the trivkins man page for additional information ('$ man trivkins')"
 msgstr ""
+"Weitere Informationen finden Sie in der Manpage von trivkins ('$ man "
+"trivkins')"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:311
@@ -69449,6 +69474,10 @@ msgid ""
 "reference them within the specified [HAL]HALFILES ( .hal .tcl files). For "
 "example:"
 msgstr ""
+"Note: Die am meisten unterstützte Verwendung für die Angabe von Kinematik in "
+"joints_axes ist die Festlegung von Werten im Abschnitt [KINS] der "
+"Konfigurations-INI-Datei und die anschließende Bezugnahme auf diese Werte "
+"innerhalb der angegebenen [HAL]HALFILES ( .hal .tcl-Dateien). Zum Beispiel:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:317
@@ -69459,24 +69488,28 @@ msgid ""
 "            JOINTS = 3\n"
 "            ...\n"
 msgstr ""
+"INI-Datei:    [KINS]\n"
+"            KINEMATICS = trivkins\n"
+"            JOINTS = 3\n"
+"            ...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:319
 #, no-wrap
 msgid "halfile:    loadrt [KINS]KINEMATICS\n"
-msgstr ""
+msgstr "HAL-Datei:    loadrt [KINS]KINEMATICS\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:321
 #, no-wrap
 msgid "haltclfile: loadrt $::KINS(KINEMATICS)\n"
-msgstr ""
+msgstr "haltcl Datei: loadrt $::KINS(KINEMATICS)\n"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:323
 #, no-wrap
 msgid "Lathe Configurations"
-msgstr ""
+msgstr "Drehmaschinen-Konfigurationen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:331
@@ -69488,6 +69521,13 @@ msgid ""
 "homing the unused Y coordinate. These arrangements are no longer required or "
 "recommended."
 msgstr ""
+"Vor der Einführung von joints_axes wurden Drehmaschinen oft so konfiguriert, "
+"als wären sie dreiachsige (XYZ) Maschinen mit einer unbenutzten Achse (Y). "
+"Dies war praktisch für die gemeinsame Nutzung von HAL-Dateien (insbesondere "
+"für Simulationskonfigurationen), erforderte jedoch die Angabe von [TRAJ]AXES "
+"=3, einen \"Dummy\"-Abschnitt AXIS_Y und Vorkehrungen für die Referenzierung "
+"der unbenutzten Y-Koordinate. Diese Vorkehrungen sind nicht mehr "
+"erforderlich oder empfehlenswert."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:338
@@ -69499,6 +69539,13 @@ msgid ""
 "number of joints accordingly to 2.  There is no need for an ini file "
 "[AXIS_Y] section and only two [JOINT_N] sections need be defined."
 msgstr ""
+"Historische Drehmaschinenkonfigurationen verwendeten die Standardoptionen "
+"für das trivkins Kinematikmodul. Diese Standardoptionen konfigurieren alle "
+"Achsenbuchstaben (XYZABCUVW). Mit der Einbindung von joints_axes setzt eine "
+"geeignetere Kinematik-Spezifikation die Koordinaten auf genau die "
+"verwendeten (XZ) und setzt die Anzahl der Gelenke entsprechend auf 2. Es "
+"besteht keine Notwendigkeit für einen [AXIS_Y]-Abschnitt in der INI-Datei "
+"und es müssen nur zwei [JOINT_N]-Abschnitte definiert werden."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:341
@@ -69506,6 +69553,8 @@ msgid ""
 "Example ini file items for a lathe (only sections relevant to kinematics are "
 "shown):"
 msgstr ""
+"Beispiel für INI-Dateien für eine Drehmaschine (es werden nur die für die "
+"Kinematik relevanten Abschnitte gezeigt):"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:351
@@ -69515,6 +69564,9 @@ msgid ""
 "COORDINATES = XZ\n"
 "...\n"
 msgstr ""
+"[TRAJ]\n"
+"COORDINATES = XZ\n"
+"...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:354
@@ -69523,6 +69575,8 @@ msgid ""
 "[AXIS_X]\n"
 "...\n"
 msgstr ""
+"[AXIS_X]\n"
+"...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:357
@@ -69531,6 +69585,8 @@ msgid ""
 "[AXIS_Z]\n"
 "...\n"
 msgstr ""
+"[AXIS_Z]\n"
+"...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:360
@@ -69539,6 +69595,8 @@ msgid ""
 "[JOINT_0]\n"
 "...\n"
 msgstr ""
+"[JOINT_0]\n"
+"...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:363
@@ -69547,6 +69605,8 @@ msgid ""
 "[JOINT_1]\n"
 "...\n"
 msgstr ""
+"[JOINT_1]\n"
+"...\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:367
@@ -69554,17 +69614,21 @@ msgid ""
 "Note that some simulation configurations may still use the historical lathe "
 "configuration precedents."
 msgstr ""
+"Beachten Sie, dass einige Simulationskonfigurationen möglicherweise noch "
+"immer die historischen Drehbankkonfigurationen verwenden."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:368
 #, no-wrap
 msgid "Consistent Joints/Axes specifications"
-msgstr ""
+msgstr "Konsistente Gelenke/Achsen-Spezifikationen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:371
 msgid "Ini file items that affect joints and axes usage must be consistent."
 msgstr ""
+"INI-Datei-Elemente für die Verwendung von Gelenken und Achsen müssen "
+"konsistent sein."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:374
@@ -69572,6 +69636,9 @@ msgid ""
 "The motion kinematics module typically loaded with '[KINS]KINEMATICS=' must "
 "use a number of joints equal to the number specified with '[KINS]JOINTS='."
 msgstr ""
+"Das Bewegungskinematikmodul, das normalerweise mit '[KINS]KINEMATICS=' "
+"geladen wird, muss eine Anzahl von Gelenken verwenden, die der mit '[KINS]"
+"JOINTS=' angegebenen Anzahl entspricht."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:377
@@ -69579,11 +69646,13 @@ msgid ""
 "The kinematics module must implement axis letters that are consistent with "
 "the specification used by the task module item '[TRAJ]COORDINATES='."
 msgstr ""
+"Das Kinematikmodul muss Achsenbuchstaben implementieren, die mit der vom "
+"Aufgabenmodul verwendeten Spezifikation '[TRAJ]COORDINATES=' übereinstimmen."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:381
 msgid "Three axis Cartesian machine using trivkins (KINEMATICS_IDENTITY):"
-msgstr ""
+msgstr "Dreiachsige kartesische Maschine mit trivkins (KINEMATICS_IDENTITY):"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:386
@@ -69593,6 +69662,9 @@ msgid ""
 "[KINS]JOINTS      = 3\n"
 "[TRAJ]COORDINATES = XYZ\n"
 msgstr ""
+"[KINS]KINEMATICS  = trivkins\n"
+"[KINS]JOINTS      = 3\n"
+"[TRAJ]COORDINATES = XYZ\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:390
@@ -69600,6 +69672,8 @@ msgid ""
 "Two axis lathe using trivkins (KINEMATICS_IDENTITY) with non-consecutive "
 "axis letters:"
 msgstr ""
+"Zweiachsige Drehmaschine mit trivkins (KINEMATICS_IDENTITY) mit nicht "
+"aufeinanderfolgenden Achsenbuchstaben:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:395
@@ -69609,6 +69683,9 @@ msgid ""
 "[KINS]JOINTS      = 2\n"
 "[TRAJ]COORDINATES = XZ\n"
 msgstr ""
+"[KINS]KINEMATICS  = trivkins coordinates=XZ\n"
+"[KINS]JOINTS      = 2\n"
+"[TRAJ]COORDINATES = XZ\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:399
@@ -69616,6 +69693,9 @@ msgid ""
 "Gantry using trivkins with duplicated axis letters and KINEMATICS_BOTH to "
 "allow individual joint positioning (for homing):"
 msgstr ""
+"Gantry unter Verwendung von trivkins mit doppelten Achsenbuchstaben und "
+"KINEMATICS_BOTH, um eine individuelle Gelenkpositionierung (für die "
+"Referenzfahrt) zu ermöglichen:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:404
@@ -69625,6 +69705,9 @@ msgid ""
 "[KINS]JOINTS      = 4\n"
 "[TRAJ]COORDINATES = XYYZ\n"
 msgstr ""
+"[KINS]KINEMATICS  = trivkins coordinates=XYYZ kinstype=BOTH\n"
+"[KINS]JOINTS      = 4\n"
+"[TRAJ]COORDINATES = XYYZ\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:408
@@ -69632,6 +69715,8 @@ msgid ""
 "Gantry using trivkins (KINEMATICS_BOTH) with duplicated axis letters and a "
 "rotary axis with skipped axis letters (A,B skipped):"
 msgstr ""
+"Gantry mit Trivkins (KINEMATICS_BOTH) mit doppelten Achsenbuchstaben und "
+"einer Drehachse mit übersprungenen Achsenbuchstaben (A,B übersprungen):"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:413
@@ -69641,6 +69726,9 @@ msgid ""
 "[KINS]JOINTS      = 5\n"
 "[TRAJ]COORDINATES = XYYZC\n"
 msgstr ""
+"[KINS]KINEMATICS  = trivkins coordinates=XYYZC kinstype=BOTH\n"
+"[KINS]JOINTS      = 5\n"
+"[TRAJ]COORDINATES = XYYZC\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:417
@@ -69648,6 +69736,8 @@ msgid ""
 "Linear Delta Robot with non-identity kins (KINEMATICS_BOTH) working in "
 "Cartesian frame with an additional rotary coordinate:"
 msgstr ""
+"Linearer Delta-Roboter mit nicht-identischen Kins (KINEMATICS_BOTH), der im "
+"kartesischen Rahmen mit einer zusätzlichen Drehkoordinate arbeitet:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:422
@@ -69657,6 +69747,9 @@ msgid ""
 "[KINS]JOINTS      = 4\n"
 "[TRAJ]COORDINATES = XYZA\n"
 msgstr ""
+"[KINS]KINEMATICS  = lineardeltakins\n"
+"[KINS]JOINTS      = 4\n"
+"[TRAJ]COORDINATES = XYZA\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:428
@@ -69666,6 +69759,11 @@ msgid ""
 "letters).  Axis letters may be omitted.  Axis letters may be duplicated.  "
 "Joints are assigned to axis letters in a defined manner ('$ man trivkins')."
 msgstr ""
+"Note: Einige universelle Kinematikmodule (wie trivkins) implementieren "
+"Identitätskinematik mit Unterstützung für Koordinatenangaben "
+"(Achsenbuchstaben).  Achsenbuchstaben können weggelassen werden.  "
+"Achsenbuchstaben können dupliziert werden.  Gelenke werden den "
+"Achsenbuchstaben auf definierte Weise zugewiesen (\"$ man trivkins\")."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:430
@@ -69673,6 +69771,8 @@ msgid ""
 "Note: For trivkins module loading, do not include spaces about the = sign or "
 "letters:"
 msgstr ""
+"Note: Für das Laden von trivkins-Modulen dürfen Sie keine Leerzeichen um das "
+"=-Zeichen oder Buchstaben einfügen:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:434
@@ -69681,6 +69781,8 @@ msgid ""
 "This:     [KINS]KINEMATICS = trivkins coordinates=XZ\n"
 "NOT This: [KINS]KINEMATICS = trivkins coordinates = X Z\n"
 msgstr ""
+"This:     [KINS]KINEMATICS = trivkins coordinates=XZ\n"
+"NOT This: [KINS]KINEMATICS = trivkins coordinates = X Z\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:443
@@ -69693,12 +69795,21 @@ msgid ""
 "'[KINS]JOINTS' and '[TRAJ]COORDINATES'.  The details will usually be "
 "explained in the module man page (for example, '$ man lineardeltakins')."
 msgstr ""
+"Note: Benutzerdefinierte Kinematikmodule, die Nicht-Identitätskinematiken "
+"implementieren (wie lineardeltakins), definieren maschinenspezifische "
+"Beziehungen zwischen einem Satz von Koordinaten und einem Satz von "
+"Gelenken.  Normalerweise berechnen benutzerdefinierte Kinematikmodule die "
+"Beziehungen zwischen Gelenken und Achsen innerhalb des benutzerdefinierten "
+"Moduls, aber es ist wichtig, konsistente Einstellungen für die zugehörigen "
+"INI-Elemente zu verwenden: '[KINS]JOINTS' und '[TRAJ]COORDINATES'.  Die "
+"Details werden in der Regel in der Manpage des Moduls erklärt (z.B. '$ man "
+"lineardeltakins')."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:444
 #, no-wrap
 msgid "Home sequences"
-msgstr ""
+msgstr "Referenzierfahrt-Sequenzen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:452
@@ -69711,12 +69822,22 @@ msgid ""
 "See the chapter: <<cha:homing-configuration,'Homing Configuration'>>\n"
 "for more information.\n"
 msgstr ""
+"*Negative* Werte können für die Ini-Datei-Elemente verwendet werden\n"
+"mit der Bezeichnung [JOINT_n]HOME_SEQUENCE.  Vor der Aufnahme von "
+"joints_axes bedeutete ein Wert\n"
+"von -1 oder das Weglassen des Elements an, dass keine Sequenz anwendbar war."
+"\n"
+"Jetzt wird nur noch das Weglassen des Eintrags für diesen Zweck verwendet.\n"
+"Siehe das Kapitel: <<cha:homing-configuration,'Referenzierfahrt "
+"Konfiguration'>>\n"
+"für weitere Informationen.\n"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:453
 #, no-wrap
 msgid "Locking rotary indexer (updates for joints_axes)"
 msgstr ""
+"Sperrender (engl. locking) rotierender Indexers (Updates für joints_axes)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:458
@@ -69725,6 +69846,10 @@ msgid ""
 "must also be unlocked from G-code.  This requires a one-to-one "
 "correspondence between a single joint and an axis."
 msgstr ""
+"Bei joints_axes ist ein Indexer ein Gelenk, das referenziert werden kann "
+"(Gelenkmodus), aber auch aus dem G-Code heraus entriegelt werden muss.  Dies "
+"erfordert eine Eins-zu-eins-Entsprechung zwischen einem einzelnen Gelenk und "
+"einer Achse."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:461
@@ -69732,12 +69857,14 @@ msgid ""
 "Specify the joint number that corresponds to a rotary axis (L = A,B, or C)  "
 "with an ini file setting for the axis:"
 msgstr ""
+"Geben Sie die Gelenknummer an, die einer Drehachse (L = A, B oder C) mit "
+"einer INI-Datei-Einstellung für die Achse entspricht:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:465
 #, no-wrap
 msgid "[AXIS_L]LOCKING_INDEXER_JOINT = joint_number_for_indexer\n"
-msgstr ""
+msgstr "[AXIS_L]LOCKING_INDEXER_JOINT = Gelenknummer_für_Indexer\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:469
@@ -69745,17 +69872,23 @@ msgid ""
 "Specify that the joint is a locking indexer with an ini file setting for the "
 "joint (N is the joint_number_for_indexer):"
 msgstr ""
+"Geben Sie an, dass es sich bei der Verbindung um einen sperrenden (engl. "
+"locking) Indexer handelt, indem Sie in der INI-Datei eine Einstellung für "
+"die Verbindung vornehmen (N steht für joint_number_for_indexer):"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:473
 #, no-wrap
 msgid "[JOINT_N]LOCKING_INDEXER = 1\n"
-msgstr ""
+msgstr "[JOINT_N]LOCKING_INDEXER = 1\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:476
+#, fuzzy
 msgid "Hal pins can be created to coordinate use of a locking indicator joint:"
 msgstr ""
+"Es können HAL Pins erstellt werden, um die Verwendung eines sperrenden ("
+"engl. locking) Indikator-Gelenks zu koordinieren:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:480
@@ -69764,6 +69897,8 @@ msgid ""
 "joint.N.unlock      (BIT output from Hal)\n"
 "joint.N.is-unlocked (BIT input  to   Hal)\n"
 msgstr ""
+"joint.N.unlock (BIT-Ausgang vom HAL)\n"
+"joint.N.is-unlocked (BIT-Eingang zum HAL)\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:485
@@ -69772,6 +69907,10 @@ msgid ""
 "used as locking indexers with the 'unlock_joints_mask' parameter for the "
 "motmod module.  (bit0(LSB)==>joint0, bit1==>joint1, etc.)"
 msgstr ""
+"Um diese HAL-Pins für sperrende Gelenke zu erzeugen, müssen alle Gelenke, "
+"die als sperrende Indexer verwendet werden, mit dem Parameter "
+"'unlock_joints_mask' für das motmod-Modul angegeben werden.  (bit0(LSB)"
+"==>Gelenk0, bit1==>Gelenk1, usw.)"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:490
@@ -69780,6 +69919,8 @@ msgid ""
 "[EMCMOT]\n"
 "EMCMOT = motmod unlock_joints_mask=BITMASK\n"
 msgstr ""
+"[EMCMOT]\n"
+"EMCMOT = motmod unlock_joints_mask=BITMASK\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:497
@@ -69791,11 +69932,19 @@ msgid ""
 "Y==>joint1, Z==>joint2, B==>joint3.  The mask to specify joint 3 is "
 "000001000 (binary) == 0x08 (hexadecimal)"
 msgstr ""
+"Nehmen wir als Beispiel eine Maschine mit einer Trivkins-Kinematik mit den "
+"Koordinaten XYZB, wobei B ein Verriegelungsindexer ist.  Bei der Trivkins-"
+"Kinematik werden den angegebenen Koordinaten fortlaufend Gelenknummern ("
+"beginnend mit 0) zugewiesen (die Buchstaben der Achsenkoordinaten können "
+"weggelassen werden).  In diesem Beispiel: X==>Gelenk0, Y==>Gelenk1, "
+"Z==>Gelenk2, B==>Gelenk3.  Die Maske zur Angabe von Gelenk 3 ist 000001000 "
+"(binär) == 0x08 (hexadezimal)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:499
 msgid "The required ini file entries for this trivkins XYZB example are:"
 msgstr ""
+"Die erforderlichen INI-Datei-Einträge für dieses trivkins XYZB-Beispiel sind:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:506
@@ -69806,6 +69955,10 @@ msgid ""
 "KINEMATICS = trivkins coordinates=XYZB\n"
 "...\n"
 msgstr ""
+"[KINS]\n"
+"JOINTS = 4\n"
+"KINEMATICS = trivkins coordinates=XYZB\n"
+"...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:510
@@ -69815,6 +69968,9 @@ msgid ""
 "COORDINATES = XYZB\n"
 "...\n"
 msgstr ""
+"[TRAJ]\n"
+"COORDINATES = XYZB\n"
+"...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:514
@@ -69824,6 +69980,9 @@ msgid ""
 "EMCMOT = motmod unlock_joints_mask=0x08\n"
 "...\n"
 msgstr ""
+"[EMCMOT]\n"
+"EMCMOT = motmod unlock_joints_mask=0x08\n"
+"...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:518
@@ -69833,6 +69992,9 @@ msgid ""
 "LOCKING_INDEXER_JOINT = 3\n"
 "...\n"
 msgstr ""
+"[AXIS_B]\n"
+"LOCKING_INDEXER_JOINT = 3\n"
+"...\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:522
@@ -69842,6 +70004,9 @@ msgid ""
 "LOCKING_INDEXER = 1\n"
 "...\n"
 msgstr ""
+"[JOINT_3]\n"
+"LOCKING_INDEXER = 1\n"
+"...\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:526
@@ -69850,18 +70015,23 @@ msgid ""
 "must be a one-to-one correspondence between the rotary axis and the joint "
 "number."
 msgstr ""
+"Für komplexere Kinematiken wählen Sie die Gelenknummer nach Bedarf aus - es "
+"muss eine Eins-zu-Eins-Entsprechung zwischen der Drehachse und der "
+"Gelenknummer bestehen."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:528
 msgid ""
 "(See the motion man page ('$ man motion') for more information on motmod)"
 msgstr ""
+"(Weitere Informationen zu motmod finden Sie in der motion man-Seite ('$ man "
+"motion'))"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:529
 #, no-wrap
 msgid "Stricter INI file syntax"
-msgstr ""
+msgstr "Strengere INI-Datei Syntax"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:536
@@ -69872,22 +70042,27 @@ msgid ""
 "This includes hash characters (\"#\"), which in this position are a part of "
 "the value, not a comment character."
 msgstr ""
+"Zeilen mit numerischen INI-Variablen sind nicht mehr erlaubt, um Text am "
+"Ende zu haben.  In früheren Versionen von LinuxCNC wurde jeglicher Text nach "
+"der Zahl stillschweigend ignoriert, aber ab dieser Version ist ein solcher "
+"Text völlig unzulässig.  Dies schließt Rautezeichen (\"#\") ein, die in "
+"dieser Position ein Teil des Wertes sind, nicht ein Kommentarzeichen."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:538
 msgid "For example, lines like this will no longer be accepted:"
-msgstr ""
+msgstr "Beispielsweise werden Zeilen wie diese nicht mehr akzeptiert:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:541
 #, no-wrap
 msgid "MAX_VELOCITY = 7.5 # This is the max velocity of the axis.\n"
-msgstr ""
+msgstr "MAX_VELOCITY = 7.5 # Dies ist die maximale Geschwindigkeit der Achse.\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:544
 msgid "They could be transformed into pairs of lines like this:"
-msgstr ""
+msgstr "Sie könnten wie folgt in zwei Zeilen ausgedrückt werden:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:548
@@ -69896,17 +70071,21 @@ msgid ""
 "# This is the max velocity of the axis.\n"
 "MAX_VELOCITY = 7.5\n"
 msgstr ""
+"# Dies ist die maximale Geschwindigkeit der Achse.\n"
+"MAX_VELOCITY = 7.5\n"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:550
 #, no-wrap
 msgid "[TRAJ] settings"
-msgstr ""
+msgstr "[TRAJ] Einstellungen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:553
 msgid "In 2.7.x versions, trajectory planning ([TRAJ]) settings included:"
 msgstr ""
+"In den Versionen 2.7.x sind die Einstellungen für die Trajektorien-Planung "
+"([TRAJ]) enthalten:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:559
@@ -69916,13 +70095,19 @@ msgid ""
 "DEFAULT_ACCELERATION\n"
 "MAX_ACCELERATION\n"
 msgstr ""
+"[TRAJ]\n"
+"DEFAULT_ACCELERATION\n"
+"MAX_ACCELERATION\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:563
+#, fuzzy
 msgid ""
 "Interim work prepared for distinct linear and angular items by renaming "
 "these items as:"
 msgstr ""
+"Zwischenzeitlich wurden Abreiten für unterschiedliche lineare und winklige "
+"Elemente vorbereitet, indem diese Elemente in umbenannt wurden:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:569
@@ -69932,6 +70117,9 @@ msgid ""
 "DEFAULT_LINEAR_ACCEL\n"
 "MAX_LINEAR_ACCEL\n"
 msgstr ""
+"[TRAJ]\n"
+"DEFAULT_LINEAR_ACCEL\n"
+"MAX_LINEAR_ACCEL\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:574
@@ -69940,6 +70128,9 @@ msgid ""
 "the implementation of the update_ini script, the interim naming has been "
 "corrected to use:"
 msgstr ""
+"Da diese abgekürzten Namen nicht mit anderen Namenskonventionen und der "
+"Implementierung des update_ini-Skripts übereinstimmten, wurde die vorläufige "
+"Namensgebung korrigiert und verwendet:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:580
@@ -69949,6 +70140,9 @@ msgid ""
 "DEFAULT_LINEAR_ACCELERATION\n"
 "MAX_LINEAR_ACCELERATION\n"
 msgstr ""
+"[TRAJ]\n"
+"DEFAULT_LINEAR_ACCELERATION\n"
+"MAX_LINEAR_ACCELERATION\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:585
@@ -69956,18 +70150,20 @@ msgid ""
 "Support for specifying trajectory planning angular default and maximum "
 "accelerations has not been implemented."
 msgstr ""
+"Eine Unterstützung für die Angabe von Winkelvorgaben und "
+"Maximalbeschleunigungen bei der Flugbahnplanung wurde nicht implementiert."
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:587
 #, no-wrap
 msgid "Hal Changes (updates for joints_axes 2.8.x)"
-msgstr ""
+msgstr "HAL Änderungen (Aktualisierungen für joints_axes 2.8.x)"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:589
 #, no-wrap
 msgid "Wheel or MPG (manual pulse generator) jogging"
-msgstr ""
+msgstr "Joggen mit dem Handrad oder MPG (manueller Impulsgeber)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:593
@@ -69975,6 +70171,8 @@ msgid ""
 "Prior to incorporation of joints_axes updates, wheel jogging was supported "
 "in joint mode only and controlled with hal pins:"
 msgstr ""
+"Vor der Einbindung der joints_axes-Updates wurde das Joggen der Räder nur im "
+"Gelenkmodus unterstützt und mit HAL-Pins gesteuert:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:599
@@ -69985,12 +70183,18 @@ msgid ""
 "s32   IN  axis.M.jog-counts\n"
 "bit   IN  axis.M.jog-vel-mode\n"
 msgstr ""
+"bit   IN  axis.M.jog-enable\n"
+"float IN  axis.M.jog-scale\n"
+"s32   IN  axis.M.jog-counts\n"
+"bit   IN  axis.M.jog-vel-mode\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:602
 msgid ""
 "where 'M' is a number corresponding to an axis letter (0==>X, 1==>Y, etc.)"
 msgstr ""
+"wobei \"M\" eine Zahl ist, die einem Achsenbuchstaben entspricht (0==>X, "
+"1==>Y, usw.)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:606
@@ -69999,6 +70203,9 @@ msgid ""
 "joints in joint mode and for each axis coordinate in teleop mode.  The "
 "controlling hal pins provided are:"
 msgstr ""
+"Durch die Einbindung von joints_axes-Updates ist das Joggen der Räder für "
+"Gelenke im Gelenkmodus und für jede Achsenkoordinate im Teleop-Modus "
+"verfügbar.  Die zur Verfügung stehenden Kontrollstifte sind:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:612
@@ -70009,6 +70216,10 @@ msgid ""
 "s32   IN  joint.N.jog-counts\n"
 "bit   IN  joint.N.jog-vel-mode\n"
 msgstr ""
+"bit   IN  joint.N.jog-enable\n"
+"float IN  joint.N.jog-scale\n"
+"s32   IN  joint.N.jog-counts\n"
+"bit   IN  joint.N.jog-vel-mode\n"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:617
@@ -70019,11 +70230,15 @@ msgid ""
 "s32   IN  axis.L.jog-counts\n"
 "bit   IN  axis.L.jog-vel-mode\n"
 msgstr ""
+"bit   IN  axis.L.jog-enable\n"
+"float IN  axis.L.jog-scale\n"
+"s32   IN  axis.L.jog-counts\n"
+"bit   IN  axis.L.jog-vel-mode\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:620
 msgid "where 'N' is a joint number and 'L' is an axis letter."
-msgstr ""
+msgstr "wobei 'N' eine Gelenknummer und 'L' ein Achsenbuchstabe ist."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:625
@@ -70033,6 +70248,11 @@ msgid ""
 "connect the corresponding hal pins.  For example, if joint 1 corresponds "
 "exactly to axis letter y:"
 msgstr ""
+"Um ein Handrad in Identitäts-Kins-Konfigurationen zu verwenden, bei denen es "
+"eine Eins-zu-Eins-Entsprechung zwischen einer Gelenknummer und einem "
+"Achsenbuchstaben gibt, kann es sinnvoll sein, die entsprechenden HAL-Pins zu "
+"verbinden.  Zum Beispiel, wenn Gelenk 1 genau dem Achsenbuchstaben y "
+"entspricht:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:632
@@ -70043,6 +70263,10 @@ msgid ""
 "net jora_1_y_counts   => joint.1.jog-counts => axis.y.jog-counts\n"
 "net jora_1_y_vel-mode => joint.1.jog-counts => axis.y.jog-vel-mode\n"
 msgstr ""
+"net jora_1_y_enable   => joint.1.jog-enable => axis.y.jog-enable\n"
+"net jora_1_y_scale    => joint.1.jog-scale  => axis.y.jog-scale\n"
+"net jora_1_y_counts   => joint.1.jog-counts => axis.y.jog-counts\n"
+"net jora_1_y_vel-mode => joint.1.jog-counts => axis.y.jog-vel-mode\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:636
@@ -70050,6 +70274,8 @@ msgid ""
 "(The signal names jora_1_y_* are examples, names prior to conversion for "
 "joints_axes will depend upon the specific configuration details.)"
 msgstr ""
+"(Die Signalnamen jora_1_y_* sind Beispiele, die Namen vor der Konvertierung "
+"für joints_axes hängen von den spezifischen Konfigurationsdetails ab.)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:641

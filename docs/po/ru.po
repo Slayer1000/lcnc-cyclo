@@ -2,13 +2,14 @@
 # Copyright (C) YEAR Free Software Foundation, Inc.
 # This file is distributed under the same license as the PACKAGE package.
 # Александр Макарчук <mr.makarchuk.aleksandr@gmail.com>, 2022.
+# Egor Komogortsev <egor.komogorcev@gmail.com>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-07-04 03:20+0000\n"
-"Last-Translator: Александр Макарчук <mr.makarchuk.aleksandr@gmail.com>\n"
+"PO-Revision-Date: 2022-08-03 04:47+0000\n"
+"Last-Translator: Egor Komogortsev <egor.komogorcev@gmail.com>\n"
 "Language-Team: none\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
 "%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.13.1-dev\n"
+"X-Generator: Weblate 4.14-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -184,7 +185,7 @@ msgstr ""
 "dxf и добавлены в Git. Файлы .dxf можно редактировать с помощью нескольких "
 "пакетов САПР, и они служат «исходными» файлами для будущих изменений "
 "чертежей. Их можно преобразовать из .dxf в postscript (не .eps) с помощью "
-"QCAD, который доступен для многих систем, см. ссылку: https://repology.org/"
+"QCAD, который доступен для многих систем, см. link: https://repology.org/"
 "project/qcad/[здесь]."
 
 #. type: Plain text
@@ -201,6 +202,17 @@ msgid ""
 "arrowheads to hollow before exporting them.  Hollow arrowheads don't look as "
 "nice as solid ones, but at least they are visible."
 msgstr ""
+"К сожалению, EasyCAD (и AutoCAD) поддерживают ряд объектов, которые QCAD "
+"импортирует неправильно. Включая некоторые, которые использовались в "
+"чертежах LinuxCNC: закрашенные круги, закрашенные стрелки, линии ненулевой "
+"ширины и пунктирные линии.  Qcad отображает заполненные круги как пустые, "
+"все линии одинаковой ширины и пунктирные линии как сплошные, если вы не "
+"укажете ему сделать иначе.  Все эти вещи делают чертежи менее "
+"привлекательными, но в некоторой степени приемлемыми.  Однако Qcad вообще не "
+"импортирует заполненные стрелки, что серьезно вредит чертежам.  Поэтому "
+"EasyCad использовался для преобразования стрелок в полые перед их "
+"экспортом.  Полые стрелки выглядят не так красиво, как сплошные, но, по "
+"крайней мере, они видны."
 
 #. type: Plain text
 #: README.adoc:57
@@ -211,6 +223,11 @@ msgid ""
 "connection would remain broken. New lines with arrowheads can be created in "
 "Qcad with the 'leader' dimension tool."
 msgstr ""
+"После экспорта стрелки теряют связь с линией, на которой они находятся, и их "
+"необходимо перемещать и/или поворачивать вручную, если линия перемещается.  "
+"Я полагаю, что даже если их импортировать обратно в EasyCad, связь между "
+"линией и стрелками останется нарушенной. Новые линии с наконечниками стрелок "
+"можно создать в Qcad с помощью инструмента  \"Leader\"."
 
 #. type: Plain text
 #: README.adoc:64
@@ -221,6 +238,12 @@ msgid ""
 "because of changes in the software, we will have to edit the DXF files, "
 "generate PostScript, and use the less pretty, but factually correct images."
 msgstr ""
+"Поскольку оригинальные файлы EPS с заполненными линиями и кругами, широкими "
+"линиями и пунктиром выглядят намного красивее, они останутся в Git и, "
+"вероятно, должны быть использованы для документов, однако если они станут "
+"неточными из-за изменений в программном обеспечении, нам придется "
+"редактировать файлы DXF, генерировать PostScript и использовать менее "
+"красивые, но фактически правильные изображения."
 
 #. type: Plain text
 #: README.adoc:72
@@ -233,26 +256,33 @@ msgid ""
 "files. If/when the DXF files are edited, they have to be converted to "
 "PostScript manually as follows:"
 msgstr ""
+"Поскольку QCAD сам по себе является приложением с графическим интерфейсом, "
+"преобразование DXF в PostScript включает в себя клик-клики, и не может быть "
+"автоматизировано и сделано частью makefile. Кроме того, не у всех в системе "
+"установлен QCAD.  Поэтому, как DXF файлы, так и результирующие PostScript "
+"файлы хранятся в Git, и обычный процесс сборки документации использует "
+"только PostScript файлы. Если/когда файлы DXF редактируются, они должны быть "
+"преобразованы в PostScript вручную следующим образом:"
 
 #. type: Plain text
 #: README.adoc:74
 msgid "Start QCAD"
-msgstr ""
+msgstr "Запуск QCAD"
 
 #. type: Plain text
 #: README.adoc:75
 msgid "File → Open → choose DXF file (the drawing appears in window)"
-msgstr ""
+msgstr "File → Open → выберите файл DXF (чертеж появится в окне)"
 
 #. type: Plain text
 #: README.adoc:77
 msgid "Edit → Current Drawing Preferences → Paper + Set:"
-msgstr ""
+msgstr "Edit → Current Drawing Preferences → Paper + Set:"
 
 #. type: Plain text
 #: README.adoc:78
 msgid "Paper size to \"Letter\","
-msgstr ""
+msgstr "Установите размер бумаги на \"Letter\","
 
 #. type: Plain text
 #: README.adoc:80
@@ -260,6 +290,8 @@ msgid ""
 "Orientation to \"Landscape\" or Portrait\", depending on the aspect ratio of "
 "the drawing."
 msgstr ""
+"Ориентация \"Landscape-Альбомная\" или \"Portrait-Книжная\", в зависимости "
+"от соотношения сторон рисунка."
 
 #. type: Plain text
 #: README.adoc:83
@@ -267,26 +299,31 @@ msgid ""
 "File → Print Preview + Click the \"Fit to page\" button on the toolbar (last "
 "button on the right - at least on version 2.0.4.0 of QCAD)"
 msgstr ""
+"File → Print Preview + Нажмите кнопку \"Fit to page\"-\"Подогнать под "
+"страницу\" (последняя кнопка справа - по крайней мере, в версии 2.0.4.0 QCAD)"
 
 #. type: Plain text
 #: README.adoc:84
 msgid "File → Print"
-msgstr ""
+msgstr "File → Print"
 
 #. type: Plain text
 #: README.adoc:85
 msgid "Select \"Print to file\""
-msgstr ""
+msgstr "Выберите \"Print to file\" *печать в файл"
 
 #. type: Plain text
 #: README.adoc:86
 msgid "Set the path to point to the same directory as the source .dxf file"
 msgstr ""
+"Установите путь, указывающий на тот же каталог, что и исходный .dxf файл"
 
 #. type: Plain text
 #: README.adoc:88
 msgid "Set the name to be the same as the source file, but .ps instead of .dxf"
 msgstr ""
+"Установите имя, совпадающее с именем исходного файла, но с расширением .ps "
+"вместо .dxf"
 
 #. type: Plain text
 #: README.adoc:89

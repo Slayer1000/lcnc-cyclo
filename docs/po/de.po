@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-04 02:00+0000\n"
-"Last-Translator: mk00002 <codo1983@gmail.com>\n"
+"PO-Revision-Date: 2022-08-04 11:10+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -54091,6 +54091,10 @@ msgid ""
 "does a <<gcode:g0,rapid move>> to the R position. This happens only once, "
 "regardless of the value of L."
 msgstr ""
+"Die Vorbewegung ist eine Reihe von Bewegungen, die für alle feststehenden "
+"Fräszyklen gelten. Wenn die aktuelle Z-Position unterhalb der R-Position "
+"liegt, führt die Z-Achse einen <<gcode:g0,Eilgang>> zur R-Position aus. Dies "
+"geschieht nur einmal, unabhängig vom Wert von L."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2067
@@ -55266,12 +55270,17 @@ msgid ""
 "G92.1 only clears G92 offsets, to change G53-G59.3 coordinate system offsets "
 "in G-code use either <<gcode:g10-l2,G10 L2>> or <<gcode:g10-l20,G10 L20>>."
 msgstr ""
+"G92.1 löscht nur G92-Offsets, um G53-G59.3-Koordinatensystem-Offsets im G-"
+"Code zu ändern, verwenden Sie entweder <<gcode:g10-l2,G10 L2>> oder "
+"<<gcode:g10-l20,G10 L20>>."
 
 #. type: Title ==
 #: src/gcode/g-code.adoc:2627
 #, no-wrap
 msgid "G92.3 Restore G92 Offsets(((G92.3 Restore G92 Offsets)))"
 msgstr ""
+"G92.3 Wiederherstellung von G92-Offsets(((G92.3 Wiederherstellung von "
+"G92-Offsets)))"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2631
@@ -57842,23 +57851,25 @@ msgid ""
 "M67 will not function unless the appropriate motion.analog-out-nn pins are "
 "connected in your hal file to outputs."
 msgstr ""
+"M67 funktioniert nur, wenn die entsprechenden motion.analog-out-nn Pins in "
+"Ihrer HAL-Datei mit Ausgängen verbunden sind."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:450
 #, no-wrap
 msgid "M68 Analog Output, Immediate(((M68 Analog Output)))"
-msgstr ""
+msgstr "M68 Analogausgang, Sofort(((M68 Analogausgang)))"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:455
 #, no-wrap
 msgid "M68 E- Q-\n"
-msgstr ""
+msgstr "M68 E-Q-\n"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:458
 msgid "'M68' - set an analog output immediately."
-msgstr ""
+msgstr "'M68' - sofort einen analogen Ausgang einstellen."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:464
@@ -57867,6 +57878,9 @@ msgid ""
 "They are not synchronized with movement, and they will break blending. M68 "
 "functions the same as M64-65."
 msgstr ""
+"M68-Ausgaben erfolgen sofort, wenn sie vom Motion Controller empfangen "
+"werden. Sie sind nicht mit der Bewegung synchronisiert und unterbrechen das "
+"Blending. M68 funktioniert genauso wie M64-65."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:472
@@ -57874,12 +57888,14 @@ msgid ""
 "M68 will not function unless the appropriate motion.analog-out-nn pins are "
 "connected in your hal file to outputs."
 msgstr ""
+"M68 funktioniert nur dann, wenn die entsprechenden motion.analog-out-nn Pins "
+"in Ihrer HAL-Datei mit Ausgängen verbunden sind."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:474
 #, no-wrap
 msgid "M70 Save Modal State(((M70 Save Modal State)))"
-msgstr ""
+msgstr "M70 Modalen Zustand speichern(((M70 Modalen Zustand speichern)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:479
@@ -57888,6 +57904,10 @@ msgid ""
 "Once modal state has been saved with 'M70', it can be restored to exactly "
 "that state by executing an 'M72'."
 msgstr ""
+"Um den modalen Zustand explizit auf der aktuellen Aufrufebene zu speichern, "
+"programmieren Sie 'M70'. Sobald der modale Zustand mit 'M70' gespeichert "
+"wurde, kann er durch die Ausführung von 'M72' wieder in genau diesen Zustand "
+"versetzt werden."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:483
@@ -57895,22 +57915,25 @@ msgid ""
 "A pair of 'M70' and 'M72' instructions will typically be used to protect a "
 "program against inadvertent modal changes within subroutines."
 msgstr ""
+"Ein Paar von 'M70'- und 'M72'-Befehlen wird normalerweise verwendet, um ein "
+"Programm gegen unbeabsichtigte Modaländerungen innerhalb von Unterprogrammen "
+"zu schützen."
 
 #. type: Block title
 #: src/gcode/m-code.adoc:485
 #, no-wrap
 msgid "M70 Saved state(((M70 Saved state)))"
-msgstr ""
+msgstr "M70 Gespeicherter Zustand(((M70 Gespeicherter Zustand)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:487
 msgid "The state saved consists of:"
-msgstr ""
+msgstr "Der gespeicherte Zustand besteht aus:"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:489
 msgid "current G20/G21 settings (imperial/metric)"
-msgstr ""
+msgstr "aktuelle G20/G21-Einstellungen (imperial/metrisch)"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:490
@@ -58007,16 +58030,21 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/m-code.adoc:510
 msgid "'current call level' means either:"
-msgstr ""
+msgstr "'aktuelle Aufruf-Ebene' (engl. current call level) bedeutet entweder:"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:515
+#, fuzzy
 msgid ""
 "executing in the main program. There is a single storage location for state "
 "at the main program level; if several 'M70' instructions are executed in "
 "turn, only the most recently saved state is restored when an 'M72' is "
 "executed."
 msgstr ""
+"im Hauptprogramm ausgeführt zu werden. Es gibt einen einzigen Speicherplatz "
+"für den Zustand auf der Ebene des Hauptprogramms; wenn mehrere 'M70'-Befehle "
+"nacheinander ausgeführt werden, wird bei der Ausführung eines 'M72' nur der "
+"zuletzt gespeicherte Zustand wiederhergestellt."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:519
@@ -58026,17 +58054,25 @@ msgid ""
 "to only within this subroutine invocation with an 'M72' and when the "
 "subroutine exits, the parameter goes away."
 msgstr ""
+"innerhalb eines G-Code-Unterprogramms ausgeführt zu werden. Der innerhalb "
+"eines Unterprogramms mit 'M70' gespeicherte Zustand verhält sich genau wie "
+"ein lokaler benannter Parameter - er kann nur innerhalb dieses "
+"Unterprogrammaufrufs mit einem 'M72' angesprochen werden, und wenn das "
+"Unterprogramm beendet wird, verschwindet der Parameter."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:521
 msgid "A recursive invocation of a subroutine introduces a new call level."
 msgstr ""
+"Ein rekursiver Aufruf eines Unterprogramms führt eine neue Aufrufebene ein."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:523
 #, no-wrap
 msgid "M71 Invalidate Stored Modal State(((M71 Invalidate Stored Modal State)))"
 msgstr ""
+"M71 Gespeicherten modalen Zustand ungültig machen(((M71 Gespeicherten "
+"modalen Zustand ungültig machen)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:527
@@ -58044,6 +58080,9 @@ msgid ""
 "Modal state saved with an 'M70' or by an 'M73' at the current call level is "
 "invalidated (cannot be restored from anymore)."
 msgstr ""
+"Der mit einem 'M70' oder einem 'M73' auf der aktuellen Anrufebene "
+"gespeicherte Modalzustand wird ungültig (kann nicht mehr wiederhergestellt "
+"werden)."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:529
@@ -58254,6 +58293,12 @@ msgid ""
 "inadvertent modal changes. Note the use of <<gcode:predefined-named-"
 "parameters, predefined named parameters>> in the 'showstate' subroutine."
 msgstr ""
+"Die empfohlene Verwendung ist am Anfang eines O-Wort-Unterprogramms wie im "
+"folgenden Beispiel. Die Verwendung von 'M73' auf diese Weise ermöglicht den "
+"Entwurf von Unterprogrammen, die den Modalzustand ändern müssen, schützt "
+"aber das aufrufende Programm vor versehentlichen Modaländerungen. Beachten "
+"Sie die Verwendung von <<gcode:predefined-named-parameters, predefined named "
+"parameters>> im Unterprogramm \"showstate\"."
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:622
@@ -58268,6 +58313,15 @@ msgid ""
 "(debug, in subroutine, state now:)\n"
 "o<showstate> call\n"
 msgstr ""
+"O<imperialsub> sub\n"
+"M73 (Zustand des Aufrufers im aktuellen Aufrufkontext speichern, bei "
+"Rückkehr oder Endsub wiederherstellen)\n"
+"g20 (imperial)\n"
+"g91 (relativer Modus)\n"
+"F5 (niedriger Vorschub)\n"
+"S300 (niedrige Drehzahl)\n"
+"(debug, im Unterprogramm, Zustand jetzt:)\n"
+"o<showstate> call\n"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:626
@@ -58277,6 +58331,9 @@ msgid ""
 "; explicit 'return' will restore caller state\n"
 "O<imperialsub> endsub\n"
 msgstr ""
+"; Hinweis: Hier wird kein M72 benötigt - das folgende endsub oder ein\n"
+"; explizites 'return' wird den Zustand des Aufrufers wiederherstellen\n"
+"O<imperialsub> endsub\n"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:638
@@ -58294,12 +58351,23 @@ msgid ""
 "o<showstate> call\n"
 "m2\n"
 msgstr ""
+"; Hauptprogramm\n"
+"g21 (metrisch)\n"
+"g90 (absolut)\n"
+"f200 (schnelle Drehzahl)\n"
+"S2500 (hohe Drehzahl)\n"
+"(debug, in Hauptprogramm, Zustand jetzt:)\n"
+"o<showstate> call\n"
+"o<imperialsub> call\n"
+"(debug, zurück im Hauptmenü, Status jetzt:)\n"
+"o<showstate> call\n"
+"m2\n"
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:641
 #, no-wrap
 msgid "M98 and M99"
-msgstr ""
+msgstr "M98 und M99"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:646
@@ -58307,12 +58375,15 @@ msgid ""
 "The interpreter supports Fanuc-style main- and sub-programs with the 'M98' "
 "and 'M99' M-codes.  See <<ocode:fanuc-style-programs,Fanuc-Style Programs>>."
 msgstr ""
+"Der Interpreter unterstützt Haupt- und Unterprogramme im Fanuc-Stil mit den "
+"M-Codes 'M98' und 'M99'.  Siehe <<ocode:fanuc-style-programs,Fanuc-Style "
+"Programme>>."
 
 #. type: Title ===
 #: src/gcode/m-code.adoc:647
 #, no-wrap
 msgid "Selectively Restoring Modal State"
-msgstr ""
+msgstr "Selektive Wiederherstellung des modalen Zustands"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:651
@@ -58320,6 +58391,9 @@ msgid ""
 "Executing an 'M72' or returning from a subroutine which contains an 'M73' "
 "will restore <<mcode:m70-saved-state,*all* modal state saved>>."
 msgstr ""
+"Die Ausführung eines 'M72' oder die Rückkehr aus einer Unterroutine, die ein "
+"'M73' enthält, stellt <<mcode:m70-saved-state,*alle* gesicherten modalen "
+"Zustände>> wieder her."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:658
@@ -58331,6 +58405,13 @@ msgid ""
 "restore these before exiting. Here is an example, based on snippet of "
 "'nc_files/tool-length-probe.ngc':"
 msgstr ""
+"Wenn nur einige Aspekte des modalen Zustands erhalten bleiben sollen, ist "
+"eine Alternative die Verwendung von <<gcode:predefined-named-parameters, "
+"vordefinierten benannten Parametern>>, lokalen Parametern und bedingten "
+"Anweisungen. Die Idee ist, sich zu Beginn des Unterprogramms die "
+"wiederherzustellenden Modi zu merken und diese vor dem Verlassen des "
+"Programms wiederherzustellen. Hier ist ein Beispiel, das auf einem "
+"Ausschnitt aus 'nc_files/tool-length-probe.ngc' basiert:"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:676
@@ -58352,33 +58433,53 @@ msgid ""
 ";\n"
 "O<measure> endsub\n"
 msgstr ""
+"O<Maßnahme> sub (Referenzwerkzeug für Maßnahmen)\n"
+";\n"
+"#<absolute> = #<_absolute> (in lokaler Variable speichern, wenn G90 gesetzt "
+"wurde)\n"
+";\n"
+"g30 (über Schalter)\n"
+"g38.2 z0 f15 (messen)\n"
+"g91 g0z.2 (außerhalb des Schalters)\n"
+"#1000=#5063 (Referenzlänge des Werkzeugs speichern)\n"
+"(print, Referenzlänge ist #1000)\n"
+";\n"
+"O<restore_abs> if [#<absolute>]\n"
+"    g90 (G90 nur dann wiederherstellen, wenn es bei der Eingabe gesetzt "
+"wurde:)\n"
+"O<restore_abs> endif\n"
+";\n"
+"O<measure> endsub\n"
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:679
 #, no-wrap
 msgid "M100-M199 User Defined Commands(((M100-M199 User Defined Commands)))"
 msgstr ""
+"M100-M199 Benutzerdefinierte Befehle(((M100-M199 Benutzerdefinierte "
+"Befehle)))"
 
 #. type: delimited block -
 #: src/gcode/m-code.adoc:684
 #, no-wrap
 msgid "M1-- <P- Q->\n"
-msgstr ""
+msgstr "M1-- <P- Q->\n"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:687
 msgid "'M1--' - an integer in the range of 100 - 199."
-msgstr ""
+msgstr "'M1--' - eine ganze Zahl im Bereich von 100 - 199."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:688
 msgid "'P-' - a number passed to the file as the first parameter."
-msgstr ""
+msgstr "'P-' - eine Zahl, die als erster Parameter an die Datei übergeben wird."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:689
 msgid "'Q-' - a number passed to the file as the second parameter."
 msgstr ""
+"'Q-' - eine Zahl, die als zweiter Parameter an die Datei übergeben wird."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:693
@@ -71274,18 +71375,23 @@ msgid ""
 "Added twopass support for loadrt config modparams with multiple settings "
 "separated by blanks and enclosed with quotes.  Example:"
 msgstr ""
+"Twopass-Unterstützung für loadrt config modparams mit mehreren durch "
+"Leerzeichen getrennten und in Anführungszeichen eingeschlossenen "
+"Einstellungen hinzugefügt.  Beispiel:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:1257
 #, no-wrap
 msgid "loadrt hm2_eth board_ip=10.10.10.10 config=\"num_encoders=2 num_pwmgens=2 num_stepgens=3\"\n"
 msgstr ""
+"loadrt hm2_eth board_ip=10.10.10.10 config=\"num_encoders=2 num_pwmgens=2 "
+"num_stepgens=3\"\n"
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:1259
 #, no-wrap
 msgid "Changes beyond 2.8.x (master branch development)"
-msgstr ""
+msgstr "Änderungen nach 2.8.x (Master-Zweig Entwicklung)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1263
@@ -71293,12 +71399,14 @@ msgid ""
 "The master branch is version-tagged with prerelease notation, typically "
 "2.9~pre*"
 msgstr ""
+"Der Master-Zweig ist mit einer Vorabversion gekennzeichnet, normalerweise 2."
+"9~pre*"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:1264
 #, no-wrap
 msgid "Python3 and GTK3"
-msgstr ""
+msgstr "Python3 und GTK3"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1267
@@ -71306,22 +71414,28 @@ msgid ""
 "2.9 changed to Python3 and GTK3. This only affects you if you have custom "
 "glade or python handlers in your config."
 msgstr ""
+"2.9 wurde auf Python3 und GTK3 umgestellt. Dies betrifft Sie nur, wenn Sie "
+"benutzerdefinierte Glade- oder Python-Handler in Ihrer Konfiguration haben."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1269
 msgid "run py3clean in your config directory to remove any temporary files."
 msgstr ""
+"Führen Sie py3clean in Ihrem Konfigurationsverzeichnis aus, um alle "
+"temporären Dateien zu entfernen."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1270
 msgid ""
 "run py3clean in your LinuxCNC source directory if you compile from source"
 msgstr ""
+"Führen Sie py3clean in Ihrem LinuxCNC-Quellverzeichnis aus, wenn Sie aus den "
+"Quellen kompilieren"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1271
 msgid "run 2to3 -w on any .py files you have written"
-msgstr ""
+msgstr "Führen Sie 2to3 -w für alle .py-Dateien aus, die Sie geschrieben haben"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1272
@@ -74991,7 +75105,7 @@ msgstr ""
 #: src/gui/axis.adoc:1352
 #, no-wrap
 msgid "Hide Widgets"
-msgstr ""
+msgstr "Widgets ausblenden"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1359
@@ -75001,12 +75115,17 @@ msgid ""
 "# use 'grid' or 'pack' depending on how it was originally placed\n"
 "root_window.tk.call('grid','forget','.pane.top.tabs.fmanual.jogf.zerohome.tooltouch')\n"
 msgstr ""
+"# ein Widget ausblenden\n"
+"# 'grid' oder 'pack' verwenden, je nachdem, wie es ursprünglich platziert "
+"wurde\n"
+"root_window.tk.call('grid','forget','.pane.top.tabs.fmanual.jogf.zerohome."
+"tooltouch')\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1361
 #, no-wrap
 msgid "Change a label"
-msgstr ""
+msgstr "Ändern eines Labels"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1367
@@ -75015,6 +75134,9 @@ msgid ""
 "# change label of a widget\n"
 "root_window.tk.call('setup_widget_accel','.pane.top.tabs.fmanual.mist','Downdraft')\n"
 msgstr ""
+"# Label eines Widgets ändern\n"
+"root_window.tk.call('setup_widget_accel','.pane.top.tabs.fmanual."
+"mist','Downdraft')\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1370
@@ -75023,12 +75145,16 @@ msgid ""
 "# make sure it appears (only needed in this case if the mist button was hidden)\n"
 "root_window.tk.call('grid','.pane.top.tabs.fmanual.mist','-column','1','-row','5','-columnspan','2','-padx','4','-sticky','w')\n"
 msgstr ""
+"# sicherstellen, dass es erscheint (in diesem Fall nur erforderlich, wenn "
+"die Schaltfläche mist ausgeblendet war)\n"
+"root_window.tk.call('grid','.pane.top.tabs.fmanual."
+"mist','-column','1','-row','5','-columnspan','2','-padx','4','-sticky','w')\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1372
 #, no-wrap
 msgid "Redirect an existing command"
-msgstr ""
+msgstr "Einen bestehenden Befehl umleiten"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1379
@@ -75038,6 +75164,10 @@ msgid ""
 "# originally the mist button calls the mist function\n"
 "root_window.tk.call('.pane.top.tabs.fmanual.mist','configure','-command','hijacked_command')\n"
 msgstr ""
+"# einen bestehenden Befehl abgreifen\n"
+"# ursprünglich ruft die Schaltfläche mist die Funktion mist auf\n"
+"root_window.tk.call('.pane.top.tabs.fmanual."
+"mist','configure','-command','hijacked_command')\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1383
@@ -75047,21 +75177,27 @@ msgid ""
 "def hijacked_command():\n"
 "    print('hijacked mist command')\n"
 msgstr ""
+"# Die neue Funktion\n"
+"def hijacked_command():\n"
+"    print('abgegriffener mist command')\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1387
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "# add the function to TclCommands\n"
 "TclCommands.hijacked_command = hijacked_command\n"
 "commands = TclCommands(root_window)\n"
 msgstr ""
+"# Hinzufügen der Funktion zu TclCommands\n"
+"TclCommands.hijacked_command = hijacked_command\n"
+"Befehle = TclCommands(root_window)\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1389
 #, no-wrap
 msgid "Change the DRO color"
-msgstr ""
+msgstr "Ändern Sie die DRO-Farbe"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1395
@@ -75070,18 +75206,21 @@ msgid ""
 "# change dro screen\n"
 "root_window.tk.call('.pane.top.right.fnumbers.text','configure','-foreground','green','-background','black')\n"
 msgstr ""
+"# dro-Bildschirm ändern\n"
+"root_window.tk.call('.pane.top.right.fnumbers."
+"text','configure','-foreground','green','-background','black')\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1397
 #, no-wrap
 msgid "Change the Toolbar Buttons"
-msgstr ""
+msgstr "Ändern der Buttons der Werkzeugleiste"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1402
 #, no-wrap
 msgid "# change the toolbar buttons\n"
-msgstr ""
+msgstr "# ändern der Werkzeugleisten-Buttons\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1406
@@ -75091,10 +75230,13 @@ msgid ""
 "buH = '2'\n"
 "boW = '3'\n"
 msgstr ""
+"buW = '3'\n"
+"buH = '2'\n"
+"boW = '3'\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1426
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "root_window.tk.call('.toolbar.machine_estop','configure','-image','','-text','ESTOP','-width',buW,'-height',buH,'-borderwidth',boW)\n"
 "root_window.tk.call('.toolbar.machine_power','configure','-image','','-text','POWER','-width',buW,'-height',buH,'-borderwidth',boW)\n"
@@ -75116,17 +75258,57 @@ msgid ""
 "root_window.tk.call('.toolbar.rotate','configure','-image','','-text','Rotate','-width',buW,'-height',buH,'-borderwidth',boW)\n"
 "root_window.tk.call('.toolbar.clear_plot','configure','-image','','-text','Clear','-width',buW,'-height',buH,'-borderwidth',boW)\n"
 msgstr ""
+"root_window.tk.call('.toolbar.machine_estop','configure','-image','','-text',"
+"'ESTOP','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.machine_power','configure','-image','','-text',"
+"'POWER','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.file_open','configure','-image','','-text','OPE"
+"N','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.reload','configure','-image','','-text','RELOAD"
+"','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.program_run','configure','-image','','-text','R"
+"UN','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.program_step','configure','-image','','-text','"
+"STEP','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.program_pause','configure','-image','','-text',"
+"'PAUSE','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.program_stop','configure','-image','','-text','"
+"STOP','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.program_blockdelete','configure','-image','','-"
+"text','Skip /','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.program_optpause','configure','-image','','-tex"
+"t','M1','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.view_zoomin','configure','-image','','-text','Z"
+"oom+','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.view_zoomout','configure','-image','','-text','"
+"Zoom-','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.view_z','configure','-image','','-text','Top "
+"X','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.view_z2','configure','-image','','-text','Top "
+"Y','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.view_x','configure','-image','','-text','Right'"
+",'-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.view_y','configure','-image','','-text','Front'"
+",'-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.view_p','configure','-image','','-text','3D','-"
+"width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.rotate','configure','-image','','-text','Rotate"
+"','-width',buW,'-height',buH,'-borderwidth',boW)\n"
+"root_window.tk.call('.toolbar.clear_plot','configure','-image','','-text','Cl"
+"ear','-width',buW,'-height',buH,'-borderwidth',boW)\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1428
 #, no-wrap
 msgid "Change Plotter Colors"
-msgstr ""
+msgstr "Plotterfarben ändern"
 
 #. type: Plain text
 #: src/gui/axis.adoc:1432
 msgid "In RGBA format, in this order: jog, rapid, feed, arc, toolchange, probe"
 msgstr ""
+"Im RGBA-Format, in dieser Reihenfolge: Joggen, Eilgang, Vorschub, "
+"Lichtbogen, Werkzeugwechsel, Messtaster"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1445
@@ -75143,12 +75325,22 @@ msgid ""
 "except Exception as e:\n"
 "    print(e)\n"
 msgstr ""
+"# Plotterfarben ändern\n"
+"try:\n"
+"    live_plotter.logger.set_colors((255,0,0,255),\n"
+"                                    (0,255,0,255),\n"
+"                                    (0,0,255,255),\n"
+"                                    (255,255,0,255),\n"
+"                                    (255,255,255,255),\n"
+"                                    (0,255,255,255))\n"
+"except Exception as e:\n"
+"    print(e)\n"
 
 #. type: Title =
 #: src/gui/filter-programs.adoc:4
 #, no-wrap
 msgid "Filter Programs"
-msgstr ""
+msgstr "Filter-Programme"
 
 #. type: Plain text
 #: src/gui/filter-programs.adoc:19

@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-07-09 22:32+0100\n"
-"PO-Revision-Date: 2022-08-04 11:26+0000\n"
-"Last-Translator: mk00002 <codo1983@gmail.com>\n"
+"PO-Revision-Date: 2022-08-04 12:01+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -55098,7 +55098,7 @@ msgid ""
 "effect I and J both must be specified with G2/3 for the XY plane or J and K "
 "for the XZ plane or it is an error."
 msgstr ""
-"G90.1' - absoluter Abstandsmodus für I, J und K Versatz.  Wenn G90.1 in "
+"'G90.1' - absoluter Abstandsmodus für I, J und K Versatz.  Wenn G90.1 in "
 "Kraft ist, müssen I und J beide mit G2/3 für die XY-Ebene oder J und K für "
 "die XZ-Ebene angegeben werden, sonst ist es ein Fehler."
 
@@ -55108,6 +55108,8 @@ msgid ""
 "'G91.1' - incremental distance mode for I, J & K offsets.  G91.1 Returns I, "
 "J & K to their default behavior."
 msgstr ""
+"'G91.1' - inkrementeller Abstandsmodus für I, J und K Offsets.  G91.1 Setzt "
+"I, J und K auf ihren Standardwert zurück."
 
 #. type: Title ==
 #: src/gcode/g-code.adoc:2553
@@ -55534,9 +55536,9 @@ msgid ""
 "The G98 to the second line above means that the return move will be to the "
 "value of Z in the first line since it is higher that the R value specified."
 msgstr ""
-"Das G98 in der zweiten Zeile oben bedeutet, dass der Rücksprung auf den Wert "
-"von Z in der ersten Zeile erfolgt, da dieser höher ist als der angegebene "
-"R-Wert."
+"Das G98 in der zweiten Zeile im obigen Beispiel bedeutet, dass der "
+"Rücksprung auf den Wert von Z in der ersten Zeile erfolgt, da dieser höher "
+"ist als der angegebene R-Wert."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2744
@@ -71746,6 +71748,11 @@ msgid ""
 "file src/hal/components/tpcomp.com illustrates a method for creating a "
 "module using halcompile."
 msgstr ""
+"Der Trajektorienplaner ist jetzt als ladbares Modul implementiert "
+"(Standard:tpmod).  Ein alternativer (vom Benutzer erstellter) Planer kann "
+"mit der INI-Einstellung [TRAJ]TPMOD= modulename oder der Option 'linuxcnc -t "
+"modulename' geladen werden.  Die Beispieldatei src/hal/components/tpcomp.com "
+"illustriert eine Methode zur Erstellung eines Moduls mit halcompile."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1401
@@ -71756,13 +71763,19 @@ msgid ""
 "example file src/hal/components/homecomp.comp is a minimal example of a "
 "homing module that can be built with halcompile."
 msgstr ""
+"Die Referenzfahrt (engl. homing)-Funktionen werden jetzt durch ein ladbares "
+"Modul implementiert (Standard:homemod).  Ein alternativer (vom Benutzer "
+"erstellter) Planer kann mit der INI-Einstellung [EMCMOT]HOMEMOD=modulename "
+"oder der Option 'linuxcnc -m modulename' geladen werden.  Die Beispieldatei "
+"src/hal/components/homecomp.comp ist ein Minimalbeispiel für ein Homing-"
+"Modul, das mit halcompile erstellt werden kann."
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:1402
 #: src/gui/qtvcp-widgets.adoc:2447
 #, no-wrap
 msgid "Other"
-msgstr ""
+msgstr "Sonstiges"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1406
@@ -71770,46 +71783,49 @@ msgid ""
 "lib/hallib/sim_lib.tcl: simulate encoder index if [JOINT_n]HOME_USE_INDEX is "
 "specified."
 msgstr ""
+"lib/hallib/sim_lib.tcl: Simulation des Encoder-Index, wenn [JOINT_n]"
+"HOME_USE_INDEX angegeben ist."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1408
+#, fuzzy
 msgid "lib/python/vismach.py: new hal pin vismach.plotclear"
-msgstr ""
+msgstr "lib/python/vismach.py: neuer HAL-Pin vismach.plotclear"
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:1411
 #: src/ladder/classic-ladder.adoc:47
 #, no-wrap
 msgid "Components"
-msgstr ""
+msgstr "Komponenten"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1414
 msgid "sim_home_switch: added I/O pin for index-enable"
-msgstr ""
+msgstr "sim_home_switch: I/O-Pin für Index-Aktivierung hinzugefügt"
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:1415
 #, no-wrap
 msgid "Motion module pins"
-msgstr ""
+msgstr "Pins für Bewegungsmodule"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1418
 msgid "motion.feed-upm -- current feed in units per minute"
-msgstr ""
+msgstr "motion.feed-upm -- aktueller Vorschub in Einheiten pro Minute"
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:1419
 #, no-wrap
 msgid "Configs"
-msgstr ""
+msgstr "Konfigurationen"
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:1421
 #, no-wrap
 msgid "Inifile"
-msgstr ""
+msgstr "INI-Datei"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1425
@@ -71817,12 +71833,14 @@ msgid ""
 "[DISPLAY]GEOMETRY settings that include the '!' character specify that "
 "displayed rotations respect G5x,G92 offsets."
 msgstr ""
+"[DISPLAY]GEOMETRY Einstellungen, die das '!' Zeichen geben an, dass die "
+"angezeigten Drehungen G5x-, G92-Offsets berücksichtigen."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:1426
 #, no-wrap
 msgid "Simulation Configs"
-msgstr ""
+msgstr "Simulationskonfigurationen"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1429
@@ -75128,6 +75146,67 @@ msgid ""
 "    tto_g11                 = BooleanVar\n"
 "    view_type               = IntVar\n"
 msgstr ""
+"    active_codes            = StringVar\n"
+"    block_delete            = BooleanVar\n"
+"    brake                   = BooleanVar\n"
+"    coord_type              = IntVar\n"
+"    display_type            = IntVar\n"
+"    dro_large_font          = IntVar\n"
+"    emcini                  = StringVar\n"
+"    exec_state              = IntVar\n"
+"    feedrate                = IntVar\n"
+"    flood                   = BooleanVar\n"
+"    grid_size               = DoubleVar\n"
+"    has_editor              = IntVar\n"
+"    has_ladder              = IntVar\n"
+"    highlight_line          = IntVar\n"
+"    interp_pause            = IntVar\n"
+"    interp_state            = IntVar\n"
+"    ja_rbutton              = StringVar\n"
+"    jog_aspeed              = DoubleVar\n"
+"    jog_speed               = DoubleVar\n"
+"    kinematics_type         = IntVar\n"
+"    linuxcnctop_command     = StringVar\n"
+"    machine                 = StringVar\n"
+"    max_aspeed              = DoubleVar\n"
+"    max_maxvel              = DoubleVar\n"
+"    max_queued_mdi_commands = IntVar\n"
+"    max_speed               = DoubleVar\n"
+"    maxvel_speed            = DoubleVar\n"
+"    mdi_command             = StringVar\n"
+"    metric                  = IntVar\n"
+"    mist                    = BooleanVar\n"
+"    motion_mode             = IntVar\n"
+"    on_any_limit            = BooleanVar\n"
+"    optional_stop           = BooleanVar\n"
+"    override_limits         = BooleanVar\n"
+"    program_alpha           = IntVar\n"
+"    queued_mdi_commands     = IntVar\n"
+"    rapidrate               = IntVar\n"
+"    rotate_mode             = BooleanVar\n"
+"    running_line            = IntVar\n"
+"    show_distance_to_go     = IntVar\n"
+"    show_extents            = IntVar\n"
+"    show_live_plot          = IntVar\n"
+"    show_machine_limits     = IntVar\n"
+"    show_machine_speed      = IntVar\n"
+"    show_program            = IntVar\n"
+"    show_pyvcppanel         = IntVar\n"
+"    show_rapids             = IntVar\n"
+"    show_tool               = IntVar\n"
+"    show_offsets            = IntVar\n"
+"    spindledir              = IntVar\n"
+"    spindlerate             = IntVar\n"
+"    task_mode               = IntVar\n"
+"    task_paused             = IntVar\n"
+"    task_state              = IntVar\n"
+"    taskfile                = StringVar\n"
+"    teleop_mode             = IntVar\n"
+"    tool                    = StringVar\n"
+"    touch_off_system        = StringVar\n"
+"    trajcoordinates         = StringVar\n"
+"    tto_g11                 = BooleanVar\n"
+"    view_type               = IntVar\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1352
@@ -76022,6 +76101,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:178
+#, fuzzy
 msgid ""
 "To see how the panel is integrated into Axis, see the '[DISPLAY]GLADEVCP' "
 "statement in configs/sim/axis/gladevcp/gladevcp_panel.ini, the "
@@ -76029,12 +76109,17 @@ msgid ""
 "and '[HAL]POSTGUI_HALFILE' statements in both configs/sim/axis/gladevcp/"
 "gladevcp_tab.ini and configs/sim/axis/gladevcp/gladevcp_panel.ini."
 msgstr ""
+"Um zu sehen, wie das Panel in Axis integriert ist, sehen Sie die Anweisung "
+"'[DISPLAY]GLADEVCP' in configs/sim/axis/gladevcp/gladevcp_panel.ini, die "
+"Anweisung '[DISPLAY]EMBED*' in configs/sim/axis/gladevcp/gladevcp_tab.ini "
+"und '[HAL]POSTGUI_HALFILE' sowohl in configs/sim/axis/gladevcp/"
+"gladevcp_tab.ini als auch in configs/sim/axis/gladevcp/gladevcp_panel.ini."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:179
 #, no-wrap
 msgid "Exploring the User Interface description"
-msgstr ""
+msgstr "Erkunden der Beschreibung der Benutzeroberfläche"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:184
@@ -76043,18 +76128,23 @@ msgid ""
 "need to have <<gladevcp:prerequisites, glade installed>>. To edit the user "
 "interface, run the command"
 msgstr ""
+"Die Benutzeroberfläche wird mit dem glade UI-Editor erstellt - um sie zu "
+"erkunden, müssen Sie <<gladevcp:prerequisites, glade installed>> haben. Um "
+"die Benutzeroberfläche zu bearbeiten, nutzen Sie den Befehl"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:187
 #, no-wrap
 msgid "$ glade configs/axis/gladevcp/manual-example.ui\n"
-msgstr ""
+msgstr "$ glade configs/axis/gladevcp/manual-example.ui\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:190
 msgid ""
 "The required glade program may be named glade-gtk2 on more recent systems."
 msgstr ""
+"Das erforderliche glade-Programm kann auf neueren Systemen den Namen glade-"
+"gtk2 tragen."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:196
@@ -76065,6 +76155,12 @@ msgid ""
 "properties of the selected widget are displayed, and can be changed, in the "
 "right bottom window."
 msgstr ""
+"Das mittlere Fenster zeigt das Aussehen der Benutzeroberfläche. Alle Objekte "
+"der Benutzeroberfläche und Unterstützungsobjekte befinden sich im rechten "
+"oberen Fenster, in dem Sie ein bestimmtes Widget auswählen können (oder "
+"indem Sie es im mittleren Fenster anklicken). Die Eigenschaften des "
+"ausgewählten Widgets werden im rechten unteren Fenster angezeigt und können "
+"dort geändert werden."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:201
@@ -76073,22 +76169,26 @@ msgid ""
 "widgets listed under 'Actions' in the top right window, and in the right "
 "bottom window, under the 'General' tab, the 'MDI command' property."
 msgstr ""
+"Um zu sehen, wie MDI-Befehle von den MDI-Aktions-Widgets weitergegeben "
+"werden, erkunden Sie die Widgets, die unter \"Aktionen\" im Fenster oben "
+"rechts aufgeführt sind, und im Fenster unten rechts unter der Registerkarte "
+"\"Allgemein\" die Eigenschaft \"MDI-Befehl\"."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:202
 #, no-wrap
 msgid "Exploring the Python callback"
-msgstr ""
+msgstr "Erkunden der Python Callback Funktionen"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:205
 msgid "See how a Python callback is integrated into the example:"
-msgstr ""
+msgstr "Sehen Sie, wie ein Python-Callback in das Beispiel integriert wird:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:207
 msgid "in glade, see the +hits+ label widget (a plain GTK+ widget)"
-msgstr ""
+msgstr "in glade, siehe das +hits+ Label Widget (ein einfaches GTK+ Widget)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:208
@@ -76096,6 +76196,8 @@ msgid ""
 "in the +button1+ widget, look at the 'Signals' tab, and find the signal "
 "'pressed' associated with the handler 'on_button_press'"
 msgstr ""
+"im Widget +button1+ auf der Registerkarte \"Signale\" das Signal \"gedrückt\""
+" suchen, das mit dem Handler \"on_button_press\" verknüpft ist"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:209
@@ -76103,6 +76205,8 @@ msgid ""
 "in hitcounter.py, see the method 'on_button_press' and see how it sets the "
 "label property in the 'hits' object"
 msgstr ""
+"In hitcounter.py sehen Sie sich die Methode 'on_button_press' an und sehen, "
+"wie sie die Eigenschaft label im Objekt 'hits' setzt"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:213
@@ -76111,18 +76215,21 @@ msgid ""
 "handled in more detail in the <<gladevcp:programming,GladeVCP Programming>> "
 "section."
 msgstr ""
+"Dies ist nur ein kurzer Überblick über das Konzept - der Callback-"
+"Mechanismus wird im Abschnitt <<gladevcp:programming,GladeVCP Programming>> "
+"ausführlicher behandelt."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:214
 #, no-wrap
 msgid "Creating and Integrating a Glade user interface"
-msgstr ""
+msgstr "Erstellen und Integrieren einer Glade-Benutzeroberfläche"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:217
 #, no-wrap
 msgid "Prerequisite: Glade installation"
-msgstr ""
+msgstr "Voraussetzung ist: Glade-Installation"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:222
@@ -82918,12 +83025,19 @@ msgid ""
 "be mixed if you use several configs. If you only want to use one file for "
 "several machines, you need to include PREFERENCE_FILE_PATH in your INI."
 msgstr ""
+"Wenn kein Pfad oder keine Datei angegeben wird, verwendet gmoccapy "
+"standardmäßig <Ihr_Maschinenname>.pref. Ist kein Maschinenname in Ihrer INI-"
+"Datei angegeben, so verwendet es gmoccapy.pref. Die Datei wird in Ihrem "
+"Konfigurationsverzeichnis gespeichert, so dass die Einstellungen nicht "
+"vermischt werden, wenn Sie mehrere Konfigurationen verwenden. Wenn Sie nur "
+"eine Datei für mehrere Rechner verwenden wollen, müssen Sie "
+"PREFERENCE_FILE_PATH in Ihre INI-Datei aufnehmen."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:165
 #, no-wrap
 msgid "MAX_FEED_OVERRIDE = 1.5\n"
-msgstr ""
+msgstr "MAX_FEED_OVERRIDE = 1.5\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:169
@@ -82931,11 +83045,15 @@ msgid ""
 "Sets the maximum feed override, in the example given, you will be allowed to "
 "override the feed by 150%."
 msgstr ""
+"Legt die maximale Überschreitung/Neufestsetzung (engl. override) des "
+"Vorschubs fest. Im angegebenen Beispiel können Sie den Vorschub um 150 % "
+"überschreiten."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:172
+#, fuzzy
 msgid "If no value is given, it will be set to 1.0"
-msgstr ""
+msgstr "Wenn kein Wert angegeben wird, wird er auf 1,0 gesetzt."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:177

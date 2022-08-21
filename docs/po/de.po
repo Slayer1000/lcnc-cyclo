@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-08-20 10:50+0200\n"
-"PO-Revision-Date: 2022-08-20 08:48+0000\n"
+"PO-Revision-Date: 2022-08-21 18:59+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -8010,6 +8010,8 @@ msgstr "`status.motion.traj.axes` (deprecated)"
 msgid ""
 "This value was removed in LinuxCNC version 2.9.  Use `axis_mask` instead."
 msgstr ""
+"Dieser Wert wurde in LinuxCNC Version 2.9 entfernt.  Verwenden Sie "
+"stattdessen `axis_mask`."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1525
@@ -17139,6 +17141,12 @@ msgid ""
 "FEATURES & 0x10 -> NO_DOWNCASE_OWORD\n"
 "FEATURES & 0x20 -> OWORD_WARNONLY\n"
 msgstr ""
+"FEATURES & 0x1  -> RETAIN_G43\n"
+"FEATURES & 0x2  -> OWORD_NARGS\n"
+"FEATURES & 0x4  -> INI_VARS\n"
+"FEATURES & 0x8  -> HAL_PIN_VARS\n"
+"FEATURES & 0x10 -> NO_DOWNCASE_OWORD\n"
+"FEATURES & 0x20 -> OWORD_WARNONLY\n"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:623
@@ -22275,7 +22283,7 @@ msgstr "[EMCIO] Abschnitt"
 #: src/config/iov2.adoc:57
 #, no-wrap
 msgid "PROTOCOL_VERSION = 2 "
-msgstr ""
+msgstr "PROTOCOL_VERSION = 2 "
 
 #. type: Plain text
 #: src/config/iov2.adoc:58
@@ -22292,7 +22300,7 @@ msgstr ""
 #: src/config/iov2.adoc:59
 #, no-wrap
 msgid "EMCIO = iov2 -support-start-change "
-msgstr ""
+msgstr "EMCIO = iov2 -support-start-change "
 
 #. type: Plain text
 #: src/config/iov2.adoc:63
@@ -22326,7 +22334,7 @@ msgstr "[TASK] Abschnitt"
 #: src/config/iov2.adoc:65
 #, no-wrap
 msgid "IO_ERROR "
-msgstr ""
+msgstr "IO_ERROR "
 
 #. type: Plain text
 #: src/config/iov2.adoc:68
@@ -77574,13 +77582,13 @@ msgstr ""
 #: src/gui/axis.adoc:1083
 #, no-wrap
 msgid "Change the Text Font"
-msgstr ""
+msgstr "Ändern Sie die Textschriftart"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1088
 #, no-wrap
 msgid "# change the font\n"
-msgstr ""
+msgstr "# Schriftart ändern\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1092
@@ -77606,12 +77614,20 @@ msgid ""
 "root_window.tk.call('.pane.top.right','itemconfigure','preview','-text',' Preview ')\n"
 "root_window.tk.call('.pane.top.right','itemconfigure','numbers','-text',' DRO ')\n"
 msgstr ""
+"root_window.tk.call('.pane.top.tabs','itemconfigure','manual','-text',' "
+"Manual - F3 ')\n"
+"root_window.tk.call('.pane.top.tabs','itemconfigure','mdi','-text',' MDI - "
+"F5 ')\n"
+"root_window.tk.call('.pane.top.right','itemconfigure','preview','-text',' "
+"Preview ')\n"
+"root_window.tk.call('.pane.top.right','itemconfigure','numbers','-text',' "
+"DRO ')\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1102
 #, no-wrap
 msgid "# G-code font is independent\n"
-msgstr ""
+msgstr "# G-Code-Schriftart ist unabhängig\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1106
@@ -77621,6 +77637,11 @@ msgid ""
 "#root_window.tk.call('.pane.bottom.t.text','configure','-foreground','blue','-font',font)\n"
 "#root_window.tk.call('.pane.bottom.t.text','configure','-foreground','blue','-font',font,'-height','12')\n"
 msgstr ""
+"root_window.tk.call('.pane.bottom.t.text','configure','-foreground','blue')\n"
+"#root_window.tk.call('.pane.bottom.t."
+"text','configure','-foreground','blue','-font',font)\n"
+"#root_window.tk.call('.pane.bottom.t."
+"text','configure','-foreground','blue','-font',font,'-height','12')\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1108
@@ -77669,12 +77690,34 @@ msgid ""
 "root_window.bind('<Key-9>',lambda event: set_feedrate(90))\n"
 "root_window.bind('<Key-0>',lambda event: set_feedrate(100))\n"
 msgstr ""
+"root_window.bind('<Control-Key-quoteleft>',lambda event: set_rapidrate(0))\n"
+"root_window.bind('<Control-Key-1>',lambda event: set_rapidrate(10))\n"
+"root_window.bind('<Control-Key-2>',lambda event: set_rapidrate(20))\n"
+"root_window.bind('<Control-Key-3>',lambda event: set_rapidrate(30))\n"
+"root_window.bind('<Control-Key-4>',lambda event: set_rapidrate(40))\n"
+"root_window.bind('<Control-Key-5>',lambda event: set_rapidrate(50))\n"
+"root_window.bind('<Control-Key-6>',lambda event: set_rapidrate(60))\n"
+"root_window.bind('<Control-Key-7>',lambda event: set_rapidrate(70))\n"
+"root_window.bind('<Control-Key-8>',lambda event: set_rapidrate(80))\n"
+"root_window.bind('<Control-Key-9>',lambda event: set_rapidrate(90))\n"
+"root_window.bind('<Control-Key-0>',lambda event: set_rapidrate(100))\n"
+"root_window.bind('<Key-quoteleft>',lambda event: set_feedrate(0))\n"
+"root_window.bind('<Key-1>',lambda event: set_feedrate(10))\n"
+"root_window.bind('<Key-2>',lambda event: set_feedrate(20))\n"
+"root_window.bind('<Key-3>',lambda event: set_feedrate(30))\n"
+"root_window.bind('<Key-4>',lambda event: set_feedrate(40))\n"
+"root_window.bind('<Key-5>',lambda event: set_feedrate(50))\n"
+"root_window.bind('<Key-6>',lambda event: set_feedrate(60))\n"
+"root_window.bind('<Key-7>',lambda event: set_feedrate(70))\n"
+"root_window.bind('<Key-8>',lambda event: set_feedrate(80))\n"
+"root_window.bind('<Key-9>',lambda event: set_feedrate(90))\n"
+"root_window.bind('<Key-0>',lambda event: set_feedrate(100))\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1141
 #, no-wrap
 msgid "Read the INI file"
-msgstr ""
+msgstr "Lesen der INI-Datei"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1148
@@ -77694,7 +77737,7 @@ msgstr ""
 #: src/gui/axis.adoc:1150
 #, no-wrap
 msgid "Read linuxcnc Status"
-msgstr ""
+msgstr "linuxcnc Status lesen"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1157
@@ -77704,12 +77747,15 @@ msgid ""
 "print(s.actual_position)\n"
 "print(s.paused)\n"
 msgstr ""
+"# linuxcnc-Status kann aus s gelesen werden.\n"
+"print(s.actual_position)\n"
+"print(s.paused)\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1159
 #, no-wrap
 msgid "Change the current view"
-msgstr ""
+msgstr "Ändern der aktuellen Ansicht"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1166
@@ -77719,12 +77765,15 @@ msgid ""
 "# valid views are view_x view_y view_y2 view_z view_z2 view_p\n"
 "commands.set_view_z()\n"
 msgstr ""
+"# Legen Sie die Ansicht der Vorschau fest.\n"
+"# gültige Ansichten sind view_x view_y view_y2 view_z view_z2 view_p\n"
+"commands.set_view_z()\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1168
 #, no-wrap
 msgid "Creating new AXISUI HAL Pins"
-msgstr ""
+msgstr "Erstellen neuer AXISUI HAL-Pins"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1175
@@ -77734,6 +77783,9 @@ msgid ""
 "    comp.newpin('my-new-in-pin', hal.HAL_BIT, hal.HAL_IN)\n"
 "    comp.ready()\n"
 msgstr ""
+"def user_hal_pins():\n"
+"    comp.newpin('my-new-in-pin', hal.HAL_BIT, hal.HAL_IN)\n"
+"    comp.ready()\n"
 
 #. type: Title ===
 #: src/gui/axis.adoc:1177
@@ -78435,7 +78487,7 @@ msgstr ""
 #: src/gui/filter-programs.adoc:20
 #, no-wrap
 msgid "Setting up the INI for Program Filters"
-msgstr ""
+msgstr "Einrichten der INI für Programmfilter"
 
 #. type: Plain text
 #: src/gui/filter-programs.adoc:56
@@ -78537,6 +78589,9 @@ msgid ""
 "import os\n"
 "import time\n"
 msgstr ""
+"import sys\n"
+"import os\n"
+"import time\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:111
@@ -78546,12 +78601,15 @@ msgid ""
 "                            QVBoxLayout,QDialogButtonBox)\n"
 "from PyQt5.QtCore import QTimer, Qt\n"
 msgstr ""
+"from PyQt5.QtWidgets import (QApplication, QDialog, QDialogButtonBox,\n"
+"                            QVBoxLayout,QDialogButtonBox)\n"
+"from PyQt5.QtCore import QTimer, Qt\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:113
 #, no-wrap
 msgid "class CustomDialog(QDialog):\n"
-msgstr ""
+msgstr "class CustomDialog(QDialog):\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:118
@@ -78562,12 +78620,16 @@ msgid ""
 "        self.setWindowFlags(self.windowFlags() | Qt.WindowStaysOnTopHint)\n"
 "        self.setWindowTitle(\"Filter-with-GUI Test\")\n"
 msgstr ""
+"    def __init__(self, path):\n"
+"        super(CustomDialog, self).__init__(None)\n"
+"        self.setWindowFlags(self.windowFlags() | Qt.WindowStaysOnTopHint)\n"
+"        self.setWindowTitle(\"Filter-with-GUI Test\")\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:120
 #, no-wrap
 msgid "        QBtn = QDialogButtonBox.Cancel\n"
-msgstr ""
+msgstr "        QBtn = QDialogButtonBox.Cancel\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:123
@@ -78576,6 +78638,8 @@ msgid ""
 "        self.buttonBox = QDialogButtonBox(QBtn)\n"
 "        self.buttonBox.rejected.connect(self.reject)\n"
 msgstr ""
+"        self.buttonBox = QDialogButtonBox(QBtn)\n"
+"        self.buttonBox.rejected.connect(self.reject)\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:127
@@ -78585,6 +78649,9 @@ msgid ""
 "        self.layout.addWidget(self.buttonBox)\n"
 "        self.setLayout(self.layout)\n"
 msgstr ""
+"        self.layout = QVBoxLayout()\n"
+"        self.layout.addWidget(self.buttonBox)\n"
+"        self.setLayout(self.layout)\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:130
@@ -78593,6 +78660,8 @@ msgid ""
 "        self.line = 0\n"
 "        self._percentDone = 0\n"
 msgstr ""
+"        self.line = 0\n"
+"        self._percentDone = 0\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:134
@@ -78602,6 +78671,10 @@ msgid ""
 "            print(\"Path: '{}' doesn't exist:\".format(path), file=sys.stderr)\n"
 "            raise SystemExit(1)\n"
 msgstr ""
+"        if not os.path.exists(path):\n"
+"            print(\"Path: '{}' existiert nicht:\".format(path), file=sys."
+"stderr)\n"
+"            raise SystemExit(1)\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:137
@@ -78610,6 +78683,8 @@ msgid ""
 "        self.infile = open(path, \"r\")\n"
 "        self.temp = self.infile.readlines()\n"
 msgstr ""
+"        self.infile = open(path, \"r\")\n"
+"        self.temp = self.infile.readlines()\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:140
@@ -78618,6 +78693,8 @@ msgid ""
 "        # calculate percent update interval\n"
 "        self.bump = 100/float(len(self.temp))\n"
 msgstr ""
+"        # calculate percent update interval\n"
+"        self.bump = 100/float(len(self.temp))\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:144
@@ -78627,6 +78704,9 @@ msgid ""
 "        self._timer.timeout.connect(self.process)\n"
 "        self._timer.start(100)\n"
 msgstr ""
+"        self._timer = QTimer()\n"
+"        self._timer.timeout.connect(self.process)\n"
+"        self._timer.start(100)\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:149
@@ -78637,22 +78717,30 @@ msgid ""
 "        print('You asked to cancel before finished.', file=sys.stderr)\n"
 "        raise SystemExit(1)\n"
 msgstr ""
+"    def reject(self):\n"
+"        # This provides an error message\n"
+"        print('You asked to cancel before finished.', file=sys.stderr)\n"
+"        raise SystemExit(1)\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:154
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "    def process(self):\n"
 "        try:\n"
 "            # get next line of code\n"
 "            codeLine = self.temp[self.line]\n"
 msgstr ""
+"    def process(self):\n"
+"        try:\n"
+"            # nächste Codezeile erhalten\n"
+"            codeLine = self.temp[self.line]\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:156
 #, no-wrap
 msgid "            # process the line somehow\n"
-msgstr ""
+msgstr "            # die Zeile irgendwie verarbeiten\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:160
@@ -78662,6 +78750,9 @@ msgid ""
 "            print(codeLine, file=sys.stdout)\n"
 "            self.line +=1\n"
 msgstr ""
+"            # Verarbeiteten Code ausgeben\n"
+"            print(codeLine, file=sys.stdout)\n"
+"            self.line +=1\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:164
@@ -80013,6 +80104,13 @@ msgid ""
 "    Use -g WIDTHxHEIGHT for just setting size or -g +XOFFSET+YOFFSET for just\n"
 "    position\n"
 msgstr ""
+"-g GEOMETRIE::\n"
+"    Legt die Geometrie WIDTHxHEIGHT+XOFFSET+YOFFSET fest. Die Werte sind in "
+"Pixel-Einheiten,\n"
+"    XOFFSET/YOFFSET wird vom linken oberen Bildschirmrand aus referenziert.\n"
+"    Verwenden Sie -g WIDTHxHEIGHT, um nur die Größe zu bestimmen, oder -g "
+"+XOFFSET+YOFFSET, um nur\n"
+"    Position zu bestimmen.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:455
@@ -80022,6 +80120,9 @@ msgid ""
 "    Execute HAL statements from FILE with halcmd after the\n"
 "    component is set up and ready\n"
 msgstr ""
+"-H DATEI::\n"
+"    Führt HAL-Anweisungen aus DATEI mit halcmd aus, nachdem die\n"
+"    Komponente eingerichtet und bereit ist\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:459
@@ -80031,6 +80132,11 @@ msgid ""
 "    Force panel window to maximize. Together with the -g geometry option\n"
 "    one can move the panel to a second monitor and force it to use all of the screen\n"
 msgstr ""
+"-m MAXIMUM::\n"
+"    Erzwingt die Maximierung des Panel-Fensters. Zusammen mit der Option -g "
+"geometry\n"
+"    kann man das Panel auf einen zweiten Monitor verschieben und es zwingen, "
+"den gesamten Bildschirm zu nutzen.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:463
@@ -80040,6 +80146,11 @@ msgid ""
 "    Set gtk theme. Default is system theme. Different panels can have different themes.\n"
 "    An example theme can be found in the http://wiki.linuxcnc.org/cgi-bin/wiki.pl?GTK_Themes[EMC Wiki].\n"
 msgstr ""
+"-t THEME::\n"
+"    Setzt das gtk-Theme. Standard ist das Systemthema. Verschiedene Panels "
+"können unterschiedliche Themen haben.\n"
+"    Ein Beispielthema finden Sie im http://wiki.linuxcnc.org/cgi-bin/wiki."
+"pl?GTK_Themes[EMC Wiki].\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:467
@@ -80049,6 +80160,9 @@ msgid ""
 "    Re-parent GladeVCP into an existing window XID instead of creating a\n"
 "    new top level window\n"
 msgstr ""
+"-x XID::\n"
+"    GladeVCP in ein bestehendes Fenster XID einbinden, anstatt eines\n"
+"    neuen Fensters der obersten Ebene\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:470
@@ -80057,6 +80171,9 @@ msgid ""
 "-u FILE::\n"
 "    Use File's as additional user defined modules with handlers\n"
 msgstr ""
+"-u FILE::\n"
+"    Dateien als zusätzliche benutzerdefinierte Module mit Handlern "
+"verwenden\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:473
@@ -80065,12 +80182,14 @@ msgid ""
 "-U USEROPT::\n"
 "    pass USEROPTs to Python modules\n"
 msgstr ""
+"-U USEROPT::\n"
+"    übergibt USEROPTs an Python-Module\n"
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:475
 #, no-wrap
 msgid "Understanding the gladeVCP startup process"
-msgstr ""
+msgstr "Verstehen des GladeVCP-Startvorgangs"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:480
@@ -80079,31 +80198,35 @@ msgid ""
 "does therefore help to understand the startup process of LinuxCNC and how "
 "this relates to gladeVCP."
 msgstr ""
+"Die oben beschriebenen Integrationsschritte sehen ein wenig kompliziert aus, "
+"und das sind sie auch. Es ist daher hilfreich, den Startvorgang von LinuxCNC "
+"zu verstehen und wie sich dieser auf GladeVCP bezieht."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:482
 msgid "The normal LinuxCNC startup process does the following:"
-msgstr ""
+msgstr "Der normale Startvorgang von LinuxCNC macht folgendes:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:484
 msgid "the realtime environment is started"
-msgstr ""
+msgstr "die Echtzeitumgebung wird gestartet"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:485
 msgid "all HAL components are loaded"
-msgstr ""
+msgstr "alle HAL-Komponenten werden geladen"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:486
 msgid "the HAL components are linked together through the .hal cmd scripts"
 msgstr ""
+"die HAL-Komponenten sind durch die .hal cmd-Skripte miteinander verbunden"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:487
 msgid "task, iocontrol and eventually the user interface is started"
-msgstr ""
+msgstr "task, iocontrol und schließlich die Benutzeroberfläche werden gestartet"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:488
@@ -80111,6 +80234,9 @@ msgid ""
 "pre-gladeVCP the assumption was: by the time the UI starts, all of HAL is "
 "loaded, plumbed and ready to go"
 msgstr ""
+"Vor der Einführung von GladeVCP wurde davon ausgegangen, dass zu dem "
+"Zeitpunkt, zu dem die Benutzeroberfläche gestartet wird, die gesamte HAL "
+"geladen, verkabelt und einsatzbereit ist."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:490

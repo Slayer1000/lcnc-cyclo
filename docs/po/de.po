@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-08-20 10:50+0200\n"
-"PO-Revision-Date: 2022-08-21 18:59+0000\n"
+"PO-Revision-Date: 2022-08-22 16:19+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -74669,7 +74669,7 @@ msgstr ""
 #: src/gui/axis.adoc:217
 #, no-wrap
 msgid "Point of View"
-msgstr ""
+msgstr "Sichtweise"
 
 #. type: delimited block *
 #: src/gui/axis.adoc:224
@@ -77662,6 +77662,8 @@ msgstr ""
 #, no-wrap
 msgid "help1.insert(10,(\"Control+ `,1..9,0\", _(\"Set Rapid Override from 0% to 100%\")),)\n"
 msgstr ""
+"help1.insert(10,(\"Strg+ `,1..9,0\", _(\"Set Rapid Override from 0% to 100%\""
+")),)\n"
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1139
@@ -78492,13 +78494,13 @@ msgstr "Einrichten der INI für Programmfilter"
 #. type: Plain text
 #: src/gui/filter-programs.adoc:56
 msgid "If the filter program sends lines to stderr of the form:"
-msgstr ""
+msgstr "Wenn das Filterprogramm Zeilen in der folgenden Form an stderr sendet:"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:60
 #, no-wrap
 msgid "FILTER_PROGRESS=10\n"
-msgstr ""
+msgstr "FILTER_PROGRESS=10\n"
 
 #. type: Plain text
 #: src/gui/filter-programs.adoc:64
@@ -78522,7 +78524,7 @@ msgstr ""
 #: src/gui/filter-programs.adoc:65
 #, no-wrap
 msgid "Making Python Based Filter Programs"
-msgstr ""
+msgstr "Erstellung von Filterprogrammen auf Python-Basis"
 
 #. type: Plain text
 #: src/gui/filter-programs.adoc:72
@@ -78533,6 +78535,12 @@ msgid ""
 "progress message out to the Unix standard error stream.  If there was an "
 "error it would post an error message and exit with an exitcode of 1."
 msgstr ""
+"Hier ist ein sehr einfaches Beispiel für die Filtermechanik: Wenn ein "
+"Linucnc-Bildschirm, der Programmfilterung bietet, durchläuft, wird jede "
+"100stel Sekunde eine Zeile G-Code erzeugt und auf die Standardausgabe "
+"geschrieben.  Außerdem sendet es eine Fortschrittsmeldung an den Unix-"
+"Standardfehlerstrom.  Wenn ein Fehler auftritt, gibt es eine Fehlermeldung "
+"aus und beendet sich mit dem Exitcode 1."
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:77
@@ -78541,24 +78549,32 @@ msgid ""
 "import time\n"
 "import sys\n"
 msgstr ""
+"import time\n"
+"import sys\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:82
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "for i in range(0,100):\n"
 "    try:\n"
 "        # simulate calculation time\n"
 "        time.sleep(.1)\n"
 msgstr ""
+"for i in range(0,100):\n"
+"    try:\n"
+"        # Rechenzeit simulieren\n"
+"        time.sleep(.1)\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:85
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "        # output a line of G-code\n"
 "        print('G0 X1', file=sys.stdout)\n"
 msgstr ""
+"        # Ausgabe einer Zeile G-Code\n"
+"        print('G0 X1', file=sys.stdout)\n"
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:92
@@ -78571,6 +78587,12 @@ msgid ""
 "        print('Error; But this was only a test', file=sys.stderr)\n"
 "        raise SystemExit(1)\n"
 msgstr ""
+"        # Fortschritt aktualisieren\n"
+"        print('FILTER_PROGRESS={}'.format(i), file=sys.stderr)\n"
+"    except:\n"
+"        # Dies führt zu einer Fehlermeldung\n"
+"        print('Fehler; Aber das war nur ein Test', file=sys.stderr)\n"
+"        raise SystemExit(1)\n"
 
 #. type: Plain text
 #: src/gui/filter-programs.adoc:99
@@ -78580,6 +78602,11 @@ msgid ""
 "passes it to standard output.  As it goes along, it updates any process "
 "listening to standard error output."
 msgstr ""
+"Hier ist ein ähnliches Programm, aber es kann tatsächlich filtern.  Es zeigt "
+"einen PyQt5-Dialog mit einer Abbruch-Schaltfläche an.  Dann liest es das "
+"Programm Zeile für Zeile und gibt es an die Standardausgabe weiter.  Während "
+"es weiterläuft, aktualisiert es jeden Prozess, der auf die "
+"Standardfehlerausgabe hört."
 
 #. type: delimited block -
 #: src/gui/filter-programs.adoc:107
@@ -80241,7 +80268,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:490
 msgid "The introduction of gladeVCP brought the following issue:"
-msgstr ""
+msgstr "Die Einführung von GladeVCP brachte das folgende Problem mit sich:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:492
@@ -80249,6 +80276,9 @@ msgid ""
 "gladeVCP panels need to be embedded in a master GUI window setup, e.g. AXIS, "
 "or Touchy, Gscreen, or Gmoccapy (embedded window or as an embedded tab)"
 msgstr ""
+"GladeVCP-Panels müssen in ein übergeordnetes GUI-Fenster eingebettet werden, "
+"z.B. AXIS, oder Touchy, Gscreen, oder Gmoccapy (eingebettetes Fenster oder "
+"als eingebettete Registerkarte)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:493
@@ -80256,12 +80286,15 @@ msgid ""
 "this requires the master GUI to run before the gladeVCP window can be hooked "
 "into the master GUI"
 msgstr ""
+"Dies erfordert, dass die Master-GUI läuft, bevor das GladeVCP-Fenster in die "
+"Master-GUI eingehängt werden kann."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:494
 msgid ""
 "however gladeVCP is also a HAL component, and creates HAL pins of its own."
 msgstr ""
+"GladeVCP ist jedoch auch eine HAL-Komponente und erzeugt eigene HAL-Pins."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:495
@@ -80739,6 +80772,15 @@ msgid ""
 "there's no more need for permanent polling of HAL pin changes in your code, "
 "the widgets do that in the background and let you know."
 msgstr ""
+"Ereignisgesteuerte Programmierung bedeutet, dass die Benutzeroberfläche "
+"Ihrem Code mitteilt, wenn \"etwas passiert\" - durch einen Rückruf, z. B. "
+"wenn eine Taste gedrückt wurde. Die Ausgabe-HAL-Widgets (die den Wert eines "
+"HAL-Pins anzeigen) wie LED, Balken, VStabi, Zähler usw. unterstützen das "
+"Signal \"hal-pin-changed\", das einen Callback in Ihrem Python-Code auslösen "
+"kann, wenn - nun ja, ein HAL-Pin seinen Wert ändert. Das bedeutet, dass es "
+"keine Notwendigkeit mehr gibt, HAL-Pin-Änderungen in Ihrem Code permanent "
+"abzufragen, die Widgets erledigen das im Hintergrund und informieren Sie "
+"darüber."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:634
@@ -80746,12 +80788,14 @@ msgid ""
 "Here is an example how to set a +hal-pin-changed+ signal for a HAL_LED in "
 "the Glade UI editor:"
 msgstr ""
+"Hier ist ein Beispiel, wie man ein +hal-pin-changed+ Signal für eine HAL_LED "
+"im Glade UI Editor setzt:"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:635
 #, no-wrap
 msgid "images/hal-pin-change-66.png"
-msgstr ""
+msgstr "images/hal-pin-change-66.png"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:639
@@ -80759,13 +80803,15 @@ msgid ""
 "The example in +configs/apps/gladevcp/complex+ shows how this is handled in "
 "Python."
 msgstr ""
+"Das Beispiel in +configs/apps/gladevcp/complex+ zeigt, wie dies in Python "
+"gehandhabt wird."
 
 #. type: Title ====
 #: src/gui/gladevcp.adoc:641 src/gui/pyvcp.adoc:466 src/gui/qtdragon.adoc:300
 #: src/man/man1/xhc-whb04b-6.1.adoc:272
 #, no-wrap
 msgid "Buttons"
-msgstr ""
+msgstr "Buttons"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:648
@@ -80775,6 +80821,11 @@ msgid ""
 "of them have a single output BIT pin named identical to the widget. Buttons "
 "have no additional properties compared to their base Gtk classes."
 msgstr ""
+"Diese Gruppe von Widgets ist von verschiedenen Gtk-Buttons abgeleitet und "
+"besteht aus den Widgets HAL_Button, HAL_ToggleButton, HAL_RadioButton und "
+"CheckButton. Alle haben einen einzelnen BIT-Ausgangspin, der den gleichen "
+"Namen wie das Widget trägt. Buttons haben keine zusätzlichen Eigenschaften "
+"im Vergleich zu ihren Gtk-Basisklassen."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:651
@@ -80782,6 +80833,8 @@ msgid ""
 "HAL_Button: instantaneous action, does not retain state. Important signal: "
 "+pressed+"
 msgstr ""
+"HAL_Button: Sofortige Aktion, behält den Zustand nicht bei. Wichtiges Signal:"
+" +gedrückt+"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:653
@@ -80789,6 +80842,8 @@ msgid ""
 "HAL_ToggleButton, HAL_CheckButton: retains on/off state. Important signal: "
 "+toggled+"
 msgstr ""
+"HAL_ToggleButton, HAL_CheckButton: behält den Ein/Aus-Zustand bei. Wichtiges "
+"Signal: +toggled+ (engl. für umgeschaltet)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:655
@@ -80796,63 +80851,65 @@ msgid ""
 "HAL_RadioButton: a one-of-many group. Important signal: +toggled+ (per "
 "button)."
 msgstr ""
+"HAL_RadioButton: eine \"One-of-many\"-Gruppe. Wichtiges Signal: "
+"+Umgeschaltet+ (pro Button)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:656
 msgid "Important common methods: +set_active()+, +get_active()+"
-msgstr ""
+msgstr "Wichtige gemeinsame Methoden: +set_active()+, +get_active()+"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:657
 msgid "Important properties: +label+, +image+"
-msgstr ""
+msgstr "Wichtige Eigenschaften: +label+, +image+"
 
 #. .Buttons
 #. type: Block title
 #: src/gui/gladevcp.adoc:659
 #, no-wrap
 msgid "Check button"
-msgstr ""
+msgstr "Checkbutton"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:660
 #, no-wrap
 msgid "images/checkbutton.png"
-msgstr ""
+msgstr "images/checkbutton.png"
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:662
 #, no-wrap
 msgid "Radio buttons"
-msgstr ""
+msgstr "Radiobuttons"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:663
 #, no-wrap
 msgid "images/radiobutton.png"
-msgstr ""
+msgstr "images/radiobutton.png"
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:665
 #, no-wrap
 msgid "Toggle button"
-msgstr ""
+msgstr "Toggle-Button"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:666
 #, no-wrap
 msgid "images/button.png"
-msgstr ""
+msgstr "images/button.png"
 
 #. type: delimited block =
 #: src/gui/gladevcp.adoc:671
 msgid "Defining radio button groups in Glade:"
-msgstr ""
+msgstr "Definieren von Optionsschaltflächengruppen in Glade:"
 
 #. type: delimited block =
 #: src/gui/gladevcp.adoc:673
 msgid "Decide on default active button"
-msgstr ""
+msgstr "Entscheiden Sie sich für einen aktive nStandardbutton"
 
 #. type: delimited block =
 #: src/gui/gladevcp.adoc:675
@@ -80867,6 +80924,8 @@ msgid ""
 "See +configs/apps/gladevcp/by-widget/+ for a GladeVCP applications and UI "
 "file for working with radio buttons."
 msgstr ""
+"Siehe +configs/apps/gladevcp/by-widget/+ für eine GladeVCP-Anwendung und UI-"
+"Datei für die Arbeit mit Optionsfeldern."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:681
@@ -81088,7 +81147,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1296
 #, no-wrap
 msgid "label"
-msgstr ""
+msgstr "label"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:756
@@ -81098,12 +81157,17 @@ msgid ""
 "If the label given is longer than 15 Characters, it will be cut to 15 Characters.\n"
 "default = blank"
 msgstr ""
+"Legen Sie den Inhalt der Beschriftung fest, die über dem Zählwert angezeigt "
+"werden kann.\n"
+"Ist die angegebene Beschriftung länger als 15 Zeichen, wird sie auf 15 "
+"Zeichen gekürzt.\n"
+"Standard = leer"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:756
 #, no-wrap
 msgid "center_color"
-msgstr ""
+msgstr "center_color"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:759
@@ -81112,12 +81176,15 @@ msgid ""
 "This allows one to change the color of the wheel. It uses a GDK color string.\n"
 "default = #bdefbdefbdef (gray)"
 msgstr ""
+"Damit kann man die Farbe des Rades ändern. Sie verwendet einen GDK-"
+"Farbstring. +\n"
+"Standard = #bdefbdefbdef (grau)"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:759
 #, no-wrap
 msgid "count_type_shown"
-msgstr ""
+msgstr "count_type_shown"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:762
@@ -81126,6 +81193,9 @@ msgid ""
 "There are three counts available 0) Raw CPR counts 1) Scaled counts 2) Delta scaled counts.\n"
 "default = 1"
 msgstr ""
+"Es sind drei Zählungen verfügbar 0) Rohe CPR-Zählungen 1) Skalierte "
+"Zählungen 2) Delta-skalierte Zählungen. +\n"
+"Standard = 1"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:763
@@ -81133,6 +81203,8 @@ msgid ""
 "count is based on the CPR selected - it will count positive and negative. It "
 "is available as a s32 pin. +"
 msgstr ""
+"Die Zählung basiert auf der gewählten CPR - sie zählt positiv und negativ. "
+"Er ist als s32-Pin verfügbar."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:765
@@ -81141,6 +81213,10 @@ msgid ""
 "Scaled-count is CPR count times the scale - it can be positive and negative.\n"
 "If you change the scale the output will immediately reflect the change. It is available as a FLOAT pin. +"
 msgstr ""
+"Der skalierte Zähler ist die CPR-Zahl mal der Skala - er kann positiv und "
+"negativ sein. +\n"
+"Wenn Sie die Skala ändern, spiegelt der Ausgang die Änderung sofort wider. "
+"Er ist als FLOAT-Pin verfügbar."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:768
@@ -81150,12 +81226,16 @@ msgid ""
 "If you change the scale, only the counts after that change will be scaled and then added to the current value.\n"
 "It is available as a FLOAT pin."
 msgstr ""
+"Delta-scaled-count ist cpr count CHANGE, mal scale. +\n"
+"Wenn Sie die Skala ändern, werden nur die Zählerstände nach dieser Änderung "
+"skaliert und dann zum aktuellen Wert addiert. +\n"
+"Er ist als FLOAT-Pin verfügbar."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:768
 #, no-wrap
 msgid "scale_adjustable"
-msgstr ""
+msgstr "scale_adjustable"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:772
@@ -81165,13 +81245,18 @@ msgid ""
 "If this is false the scale factor will not show on the widget.\n"
 "default = True"
 msgstr ""
+"Setzen Sie diesen Wert auf False, wenn Sie Änderungen der Skalierung durch "
+"Doppelklick auf das Widget nicht zulassen wollen. +\n"
+"Wenn dieser Wert auf False gesetzt ist, wird der Skalierungsfaktor im Widget "
+"nicht angezeigt. +\n"
+"Standard = True"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:772 src/gui/gladevcp.adoc:1145
 #: src/hal/components.adoc:173
 #, no-wrap
 msgid "scale"
-msgstr ""
+msgstr "scale"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:775
@@ -81180,6 +81265,8 @@ msgid ""
 "Set this to scale the counts.\n"
 "default = 1.0"
 msgstr ""
+"Legen Sie diesen Wert fest, um die Zählungen zu skalieren. +\n"
+"Standard = 1.0"
 
 #. type: Title ====
 #: src/gui/gladevcp.adoc:776 src/gui/gladevcp.adoc:865
@@ -81190,12 +81277,12 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2017 src/gui/gladevcp.adoc:2068
 #, no-wrap
 msgid "Direct program control"
-msgstr ""
+msgstr "Direkte Programmsteuerung"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:779
 msgid "There are ways to directly control the widget using Python."
-msgstr ""
+msgstr "Es gibt Möglichkeiten, das Widget direkt mit Python zu steuern."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:781 src/gui/gladevcp.adoc:1414
@@ -81204,6 +81291,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1967 src/gui/gladevcp.adoc:2071
 msgid "Using goobject to set the above listed properties:"
 msgstr ""
+"Verwenden Sie goobject, um die oben aufgeführten Eigenschaften einzustellen:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:790
@@ -81217,12 +81305,19 @@ msgid ""
 "[widget name].set_property('scale', 10.5)\n"
 "[widget name].set_property('count_type_shown', 0)\n"
 msgstr ""
+"[widget name].set_property(\"cpr\",int(value))\n"
+"[widget name].set_property(\"show_counts, True)\n"
+"[widget name].set_property(\"center_color\",gtk.gdk.Color('#bdefbdefbdef'))\n"
+"[widget name].set_property('label', 'Test Dial 12345')\n"
+"[widget name].set_property('scale_adjustable', True)\n"
+"[widget name].set_property('scale', 10.5)\n"
+"[widget name].set_property('count_type_shown', 0)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:793 src/gui/gladevcp.adoc:1432
 #: src/gui/gladevcp.adoc:1845 src/gui/gladevcp.adoc:1888
 msgid "There are python methods:"
-msgstr ""
+msgstr "Es gibt Python-Methoden:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:796
@@ -81231,6 +81326,8 @@ msgid ""
 "`[widget name].get_value()`\n"
 "Will return the counts value as a s32 integer"
 msgstr ""
+"`[Widgetname].get_value()`\n"
+"Gibt den Zählwert als s32-Ganzzahl zurück"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:798
@@ -81239,6 +81336,8 @@ msgid ""
 "`[widget name].get_scaled_value()`\n"
 "Will return the counts value as a float"
 msgstr ""
+"[Widgetname].get_scaled_value()`\n"
+"Gibt den Zählwert als Gleitkommazahl zurück"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:800
@@ -81247,6 +81346,8 @@ msgid ""
 "`[widget name].get_delta_scaled_value()`\n"
 "Will return the counts value as a float"
 msgstr ""
+"'[Widget-Name].get_delta_scaled_value()' +\n"
+"Gibt den Counts-Wert als Gleitkommawert zurück"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:802 src/gui/gladevcp.adoc:883
@@ -81255,11 +81356,13 @@ msgid ""
 "`[widget name].set_label(\"string\")`\n"
 "Sets the label content with \"string\""
 msgstr ""
+"`[Widgetname].set_label(\"string\")` +\n"
+"Setzt den Inhalt des Labels mit \"string\""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:804
 msgid "There are two GObject signals emitted:"
-msgstr ""
+msgstr "Es werden zwei GObject-Signale ausgegeben:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:807
@@ -81268,6 +81371,9 @@ msgid ""
 "`count_changed`\n"
 "Emitted when the widget's count changes eg. from being wheel scrolled."
 msgstr ""
+"`count_changed` +\n"
+"Wird ausgesendet, wenn sich die Anzahl des Widgets ändert, z.B. wenn es mit "
+"dem Rad gescrollt wird."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:809
@@ -81276,6 +81382,9 @@ msgid ""
 "`scale_changed`\n"
 "Emitted when the widget's scale changes eg. from double clicking."
 msgstr ""
+"`scale_changed`\n"
+"Wird ausgegeben, wenn sich der Maßstab des Widgets ändert, z. B. durch "
+"Doppelklick."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:811
@@ -81309,24 +81418,26 @@ msgid ""
 "This will return: the widget, the current count, scale and delta scale of "
 "that widget."
 msgstr ""
+"Dies gibt zurück: das Widget, die aktuelle Anzahl, Skalierung und Delta-"
+"Skalierung dieses Widgets."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:825
 #, no-wrap
 msgid "Example Hal_Dial"
-msgstr ""
+msgstr "Beispiel Hal_Dial"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:826
 #, no-wrap
 msgid "images/Hal_Dial.png"
-msgstr ""
+msgstr "images/Hal_Dial.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:829
 #, no-wrap
 msgid "Jog Wheel"
-msgstr ""
+msgstr "Jog-Handrad (engl. jog wheel)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:834
@@ -81335,29 +81446,34 @@ msgid ""
 "The `jogwheel` widget simulates a real jogwheel. It can be operated with the mouse. You can just use the mouse wheel, while the mouse cursor is over the JogWheel widget,\n"
 "or you push the left mouse button and move the cursor in circular direction to increase or degrease the counts. +"
 msgstr ""
+"Das Jogwheel-Widget simuliert ein echtes Handrad. Es kann mit der Maus "
+"bedient werden. Sie können einfach das Mausrad verwenden, während sich der "
+"Mauszeiger über dem JogWheel-Widget befindet.\n"
+"Oder Sie drücken die linke Maustaste und bewegen den Cursor in kreisförmiger "
+"Richtung, um die Anzahl zu erhöhen oder zu entfetten."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:836
 msgid "Counterclockwise = reduce counts"
-msgstr ""
+msgstr "Gegen den Uhrzeigersinn = kleinere Zählwerte"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:837
 #, no-wrap
 msgid "Clockwise        = increase counts\n"
-msgstr ""
+msgstr "Im Uhrzeigersinn = erhöhte Zählungen\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:838
 #, no-wrap
 msgid "Wheel up         = increase counts\n"
-msgstr ""
+msgstr "Rad hoch = Zählungen erhöhen\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:839
 #, no-wrap
 msgid "Wheel down       = reduce counts\n"
-msgstr ""
+msgstr "Rad nach unten = Zählungen reduzieren\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:842
@@ -81366,11 +81482,15 @@ msgid ""
 "update itself, you may loose counts turning to fast.  It is recommended to "
 "use the mouse wheel, and only for very rough movements the drag and drop way."
 msgstr ""
+"Da das Bewegen der Maus per Drag & Drop schneller sein kann, als das Widget "
+"sich selbst zu aktualisieren vermag, kann, dass Sie Zähler verlieren, wenn "
+"Sie zu schnell drehen.  Es wird empfohlen, das Mausrad zu verwenden, und nur "
+"für sehr grobe Bewegungen die Drag-and-Drop-Methode."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:846
 msgid "`jogwheel` exports it's count value as HAL pin:"
-msgstr ""
+msgstr "`jogwheel` exportiert seinen Zählwert als HAL-Pin:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:853
@@ -81589,7 +81709,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:917
 #, no-wrap
 msgid "<widgetname>-decrease"
-msgstr ""
+msgstr "<widgetname>-decrease"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:921
@@ -81599,17 +81719,20 @@ msgid ""
 "As long as the pin is true, the value will decrease.\n"
 "Very handy with connected momentary switch."
 msgstr ""
+"in Bit-Pin\n"
+"Solange der Pin wahr ist, wird der Wert verringert.\n"
+"Sehr praktisch bei angeschlossenem Taster."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:925
 msgid "`speedcontrol` has the following properties:"
-msgstr ""
+msgstr "'speedcontrol' hat die folgenden Eigenschaften:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:926
 #, no-wrap
 msgid "height"
-msgstr ""
+msgstr "height (engl. für Höhe)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:931
@@ -81620,6 +81743,10 @@ msgid ""
 "Allowed values are 24 to 96.\n"
 "Default is 36."
 msgstr ""
+"Integer +\n"
+"Die Höhe des Widgets in Pixel. +\n"
+"Erlaubte Werte sind 24 bis 96. +\n"
+"Voreinstellung ist 36."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:936
@@ -81630,12 +81757,16 @@ msgid ""
 "Allowed values are in the range from 0.001 to 99999.0.\n"
 "Default is 10.0."
 msgstr ""
+"Gleitkommazahl +\n"
+"Der einzustellende Startwert. +\n"
+"Erlaubte Werte liegen im Bereich von 0,001 bis 99999,0. +\n"
+"Standardwert ist 10,0."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:936
 #, no-wrap
 msgid "min"
-msgstr ""
+msgstr "min"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:942
@@ -81647,12 +81778,19 @@ msgid ""
 "Default is 0.0.\n"
 "If you change this value, the increment will be reset to default, so it might be necessary to set afterwards a new increment."
 msgstr ""
+"Gleitkommazahl +\n"
+"Der zulässige Mindestwert. +\n"
+"Erlaubte Werte sind 0,0 bis 99999,0. +\n"
+"Der Standardwert ist 0,0. +\n"
+"Wenn Sie diesen Wert ändern, wird die Schrittweite auf den Standardwert "
+"zurückgesetzt, so dass es notwendig sein kann, anschließend eine neue "
+"Schrittweite festzulegen."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:942
 #, no-wrap
 msgid "max"
-msgstr ""
+msgstr "max"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:948
@@ -81663,12 +81801,18 @@ msgid ""
 "Default is 100.0.\n"
 "If you change this value, the increment will be reset to default, so it might be necessary to set afterwards a new increment."
 msgstr ""
+"Float Der maximal zulässige Wert. +\n"
+"Erlaubte Werte sind 0,001 bis 99999,0. +\n"
+"Der Standardwert ist 100,0. +\n"
+"Wenn Sie diesen Wert ändern, wird die Schrittweite auf den Standardwert "
+"zurückgesetzt, so dass es notwendig sein kann, anschließend eine neue "
+"Schrittweite festzulegen."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:948
 #, no-wrap
 msgid "increment"
-msgstr ""
+msgstr "increment (engl. für Zunahme)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:953
@@ -81679,12 +81823,16 @@ msgid ""
 "Allowed values are 0.001 to 99999.0 and -1.\n"
 "Default is -1, resulting in 100 increments from min to max."
 msgstr ""
+"Gleitkomma +\n"
+"Legt die angewandte Schrittweite pro Mausklick fest. +\n"
+"Erlaubte Werte sind 0,001 bis 99999,0 und -1. +\n"
+"Standardwert ist -1, was zu 100 Schritten von min bis max führt."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:953
 #, no-wrap
 msgid "inc_speed"
-msgstr ""
+msgstr "inc_speed"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:958
@@ -81695,12 +81843,17 @@ msgid ""
 "Allowed values are 20 to 300.\n"
 "Default is 100."
 msgstr ""
+"Ganzzahlig +\n"
+"Legt die Zeitverzögerung für die Erhöhung der Geschwindigkeit fest, bei der "
+"die Tasten gedrückt gehalten werden. +\n"
+"Erlaubte Werte sind 20 bis 300. +\n"
+"Voreinstellung ist 100."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:958
 #, no-wrap
 msgid "unit"
-msgstr ""
+msgstr "unit (engl. für Einheit)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:963
@@ -81710,12 +81863,16 @@ msgid ""
 "Any string is allowed.\n"
 "Default is \"\"."
 msgstr ""
+"String Legt die Einheit fest, die in der Leiste hinter dem Wert angezeigt "
+"werden soll. +\n"
+"Jede Zeichenkette ist erlaubt. +\n"
+"Standard ist \"\"."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:963
 #, no-wrap
 msgid "color"
-msgstr ""
+msgstr "color (engl. für Farbe)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:968
@@ -81726,12 +81883,16 @@ msgid ""
 "Any hex color is allowed.\n"
 "Default is \"#FF8116\"."
 msgstr ""
+"Farbe +\n"
+"Legt die Farbe des Balkens fest. +\n"
+"Jede Hex-Farbe ist erlaubt. +\n"
+"Standard ist \"#FF8116\"."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:968
 #, no-wrap
 msgid "template"
-msgstr ""
+msgstr "template (engl. für Vorlage)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:973
@@ -81742,12 +81903,17 @@ msgid ""
 "Any allowed format.\n"
 "Default is \"%.1f\"."
 msgstr ""
+"Zeichenfolge +\n"
+"Textvorlage zur Anzeige des Wertes. Es wird die Python-Formatierung "
+"verwendet. +\n"
+"Jedes zulässige Format. +\n"
+"Standard ist \"%.1f\"."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:973
 #, no-wrap
 msgid "do_hide_button"
-msgstr ""
+msgstr "do_hide_button"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:978
@@ -81758,6 +81924,11 @@ msgid ""
 "True or False.\n"
 "Default = False."
 msgstr ""
+"Boolescher Wert +\n"
+"Ob die Schaltfläche zum Erhöhen und Verringern angezeigt oder ausgeblendet "
+"werden soll. +\n"
+"True oder False. +\n"
+"Voreinstellung = False."
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:990
@@ -82547,11 +82718,13 @@ msgstr ""
 msgid ""
 "`HAL_Meter` is a widget similar to PyVCP meter - it represents a float value."
 msgstr ""
+"'HAL_Meter' ist ein Widget ähnlich dem PyVCP-Meter - es stellt einen "
+"Gleitkommawert dar."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1281
 msgid "`HAL_Meter` has one input FLOAT HAL pin."
-msgstr ""
+msgstr "`HAL_Meter` hat einen Eingangs-FLOAT-HAL-Pin."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1285
@@ -82623,35 +82796,41 @@ msgid ""
 "By default only one zone is enabled. If you want more then one zone set `z0_border` and `z1_border` to desired values so zone 0 will fill from min to first border, zone 1 will fill from first to second border and zone 2 from last border to max.\n"
 "Borders are set as values in range min-max."
 msgstr ""
+"Definieren Sie die Grenzen der Farbzonen. +\n"
+"Standardmäßig ist nur eine Zone aktiviert. Wenn Sie mehr als eine Zone "
+"wünschen, setzen Sie `z0_border` und `z1_border` auf die gewünschten Werte, "
+"so dass Zone 0 vom Minimum bis zum ersten Rand, Zone 1 vom ersten bis zum "
+"zweiten Rand und Zone 2 vom letzten Rand bis zum Maximum gefüllt wird. +\n"
+"Die Ränder werden als Werte im Bereich min-max eingestellt."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:1314
 #, no-wrap
 msgid "Example HAL Meters"
-msgstr ""
+msgstr "Beispiel HAL-Messgeräte"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1315
 #, no-wrap
 msgid "images/hal_meter.png"
-msgstr ""
+msgstr "images/hal_meter.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1318
 #, no-wrap
 msgid "HAL_Graph"
-msgstr ""
+msgstr "HAL_Graph"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1321
 msgid "This widget is for plotting values over time."
-msgstr ""
+msgstr "Dieses Widget dient zum Auftragen von Werten über die Zeit."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1323
 #, no-wrap
 msgid "Gremlin tool path preview for .ngc files"
-msgstr ""
+msgstr "Gremlin-Werkzeugpfad-Vorschau für .ngc-Dateien"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1333
@@ -82664,22 +82843,30 @@ msgid ""
 "application when LinuxCNC is not running, you might get a traceback because "
 "the Gremlin widget can't find LinuxCNC status, like the current file name."
 msgstr ""
+"Gremlin ist ein Plot-Vorschau-Widget ähnlich dem AXIS-Vorschaufenster.  Es "
+"setzt eine laufende LinuxCNC-Umgebung wie AXIS oder Touchy voraus. Um sich "
+"damit zu verbinden, prüft die INI_FILE_NAME Umgebungsvariable. Gremlin zeigt "
+"die aktuelle .ngc-Datei an - er überwacht auf Änderungen und lädt die ngc-"
+"Datei neu, wenn sich der Dateiname in AXIS/Touchy ändert. Wenn Sie es in "
+"einer GladeVCP-Anwendung ausführen, wenn LinuxCNC nicht läuft, könnten Sie "
+"einen Traceback bekommen, weil das Gremlin-Widget den LinuxCNC-Status, wie "
+"den aktuellen Dateinamen, nicht finden kann."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1337
 msgid "Gremlin does not export any HAL pins."
-msgstr ""
+msgstr "Gremlin exportiert keine HAL-Pins."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1341
 msgid "Gremlin has the following properties:"
-msgstr ""
+msgstr "Gremlin hat die folgenden Eigenschaften:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1342
 #, no-wrap
 msgid "show tool speed"
-msgstr ""
+msgstr "Anzeige der Werkzeuggeschwindigkeit"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1345
@@ -83980,6 +84167,8 @@ msgid ""
 "If the button box has been hidden, you can reach the functions of this "
 "button through it's clicked signals like so:"
 msgstr ""
+"Wenn der Button ausgeblendet wurde, können Sie die Funktionen dieses Buttons "
+"über die angeklickten Signale wie folgt erreichen:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1792
@@ -83993,6 +84182,13 @@ msgid ""
 "[widget name].btn_dir_up.emit(\"clicked\")\n"
 "[widget name].btn_exit.emit(\"clicked\")\n"
 msgstr ""
+"[widget name].btn_home.emit(\"clicked\")\n"
+"[widget name].btn_jump_to.emit(\"clicked\")\n"
+"[widget name].btn_sel_prev.emit(\"clicked\")\n"
+"[widget name].btn_sel_next.emit(\"clicked\")\n"
+"[widget name].btn_get_selected.emit(\"clicked\")\n"
+"[widget name].btn_dir_up.emit(\"clicked\")\n"
+"[widget name].btn_exit.emit(\"clicked\")\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1802
@@ -84002,6 +84198,10 @@ msgid ""
 "This signal is emitted when the user selects an icon.\n"
 "It will return a string containing a file path if a file has been selected, or `None` if a directory has been selected."
 msgstr ""
+"`selected` (engl. für ausgewählt) +\n"
+"Dieses Signal wird ausgegeben, wenn der Benutzer ein Symbol auswählt. +\n"
+"Es gibt einen String zurück, der einen Dateipfad enthält, wenn eine Datei "
+"ausgewählt wurde, oder `None`, wenn ein Verzeichnis ausgewählt wurde."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1808
@@ -94508,7 +94708,7 @@ msgstr ""
 #: src/gui/gstat.adoc:383
 #, no-wrap
 msgid "*g-code-changed* "
-msgstr ""
+msgstr "*g-code-changed*"
 
 #. type: Plain text
 #: src/gui/gstat.adoc:385
@@ -104738,12 +104938,12 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtdragon.adoc:317
 msgid "click the MAIN page button"
-msgstr ""
+msgstr "Klicken Sie auf den MAIN page Button"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:318
 msgid "click the KEYBD button"
-msgstr ""
+msgstr "Klicken Sie den KEYBD Button"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:319
@@ -207778,7 +207978,7 @@ msgstr "B<bitslice.>I<N>B<.out->I<MM> bit out (MM=00..personality) "
 #. type: Plain text
 #: man/man9/bldc.9:259
 msgid "Fanuc Gray-code bit 0 output"
-msgstr ""
+msgstr "Fanuc Gray-Code Bit 0 Ausgang"
 
 #. type: TP
 #: man/man9/bldc.9:259
@@ -207790,7 +207990,7 @@ msgstr "B<bitslice.>I<N>B<.out->I<MM> bit out (MM=00..personality) "
 #. type: Plain text
 #: man/man9/bldc.9:262
 msgid "Fanuc Gray-code bit 1 output"
-msgstr ""
+msgstr "Fanuc Gray-Code Bit 1 Ausgang"
 
 #. type: TP
 #: man/man9/bldc.9:262
@@ -207802,7 +208002,7 @@ msgstr "B<bitslice.>I<N>B<.out->I<MM> bit out (MM=00..personality) "
 #. type: Plain text
 #: man/man9/bldc.9:265
 msgid "Fanuc Gray-code bit 2 output"
-msgstr ""
+msgstr "Fanuc Gray-Code Bit 2 Ausgang"
 
 #. type: TP
 #: man/man9/bldc.9:265
@@ -207814,7 +208014,7 @@ msgstr "B<bitslice.>I<N>B<.out->I<MM> bit out (MM=00..personality) "
 #. type: Plain text
 #: man/man9/bldc.9:268
 msgid "Fanuc Gray-code bit 3 output"
-msgstr ""
+msgstr "Fanuc Gray-Code Bit 3 Ausgang"
 
 #. type: TP
 #: man/man9/bldc.9:268

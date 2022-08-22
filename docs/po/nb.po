@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
-"POT-Creation-Date: 2022-08-20 10:50+0200\n"
+"POT-Creation-Date: 2022-08-22 22:09+0200\n"
 "PO-Revision-Date: 2022-08-20 09:35+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -580,8 +580,12 @@ msgstr ""
 
 #. type: Plain text
 #: README.adoc:188
+#, fuzzy
+#| msgid ""
+#| "Add the new language code to the proper place in docs/po4a.conf.  Update "
+#| "build rules for the new language in `docs/src/Submakefile`."
 msgid ""
-"Add the new language code to the proper place in docs/po4a.conf.  Update "
+"Add the new language code to the proper place in docs/po4a.cfg.  Update "
 "build rules for the new language in `docs/src/Submakefile`."
 msgstr ""
 "Legg til den nye språkkoden på riktig plass i docs/po4a.conf.  Oppdater "
@@ -594,8 +598,8 @@ msgid ""
 "the new doc package to the \"or\" list of the \"Recommends\" line of the "
 "linuxcnc main package."
 msgstr ""
-"Endre debian/control.in for å legge inn en ny pakke linuxcnc-doc-$"
-"NYTTSPRÅK.  Legg inn den nye dokumentasjonspakken i «eller»-listen til "
+"Endre debian/control.in for å legge inn en ny pakke linuxcnc-doc-"
+"$NYTTSPRÅK.  Legg inn den nye dokumentasjonspakken i «eller»-listen til "
 "«Recommends»-linjen til hovedpakken for linuxcnc."
 
 #. type: Plain text
@@ -15191,7 +15195,7 @@ msgstr ""
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:13 src/config/stepper.adoc:169
-#: src/gcode/overview.adoc:15 src/gcode/tool-compensation.adoc:336
+#: src/gcode/overview.adoc:15 src/gcode/tool-compensation.adoc:359
 #: src/gui/gscreen.adoc:69 src/gui/gstat.adoc:16 src/gui/ngcgui.adoc:16
 #: src/gui/qtvcp.adoc:279 src/gui/qtvcp.adoc:456 src/gui/qtvcp.adoc:801
 #: src/gui/qtvcp-custom-widgets.adoc:7 src/gui/qtvcp-development.adoc:15
@@ -20456,8 +20460,8 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:161 src/config/python-interface.adoc:439
-#: src/config/python-interface.adoc:518
+#: src/config/python-interface.adoc:161 src/config/python-interface.adoc:442
+#: src/config/python-interface.adoc:521
 #, no-wrap
 msgid "*enabled*"
 msgstr ""
@@ -20605,8 +20609,8 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:209 src/config/python-interface.adoc:451
-#: src/config/python-interface.adoc:521
+#: src/config/python-interface.adoc:209 src/config/python-interface.adoc:454
+#: src/config/python-interface.adoc:524
 #, no-wrap
 msgid "*homed*"
 msgstr ""
@@ -20641,7 +20645,7 @@ msgid "'(returns string)' - path to the INI file passed to linuxcnc."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:218 src/config/python-interface.adoc:457
+#: src/config/python-interface.adoc:218 src/config/python-interface.adoc:460
 #, no-wrap
 msgid "*inpos*"
 msgstr ""
@@ -21209,22 +21213,35 @@ msgstr ""
 #. type: Labeled list
 #: src/config/python-interface.adoc:374
 #, no-wrap
-msgid "*tool_offset*"
+msgid "*tool_from_pocket*"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:376
-msgid "'(returns tuple of floats)' - offset values of the current tool."
+msgid ""
+"'(returns integer)' - pocket number for the currently loaded tool (0 if no "
+"tool loaded)."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:377
 #, no-wrap
+msgid "*tool_offset*"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:379
+msgid "'(returns tuple of floats)' - offset values of the current tool."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:380
+#, no-wrap
 msgid "*tool_table*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:382
+#: src/config/python-interface.adoc:385
 msgid ""
 "'(returns tuple of tool_results)' - list of tool entries. Each entry is a "
 "sequence of the following fields: id, xoffset, yoffset, zoffset, aoffset, "
@@ -21234,7 +21251,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:395
+#: src/config/python-interface.adoc:398
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -21250,27 +21267,27 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:397 src/config/python-interface.adoc:418
-#: src/config/python-interface.adoc:506
+#: src/config/python-interface.adoc:400 src/config/python-interface.adoc:421
+#: src/config/python-interface.adoc:509
 #, no-wrap
 msgid "*velocity*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:399
+#: src/config/python-interface.adoc:402
 msgid ""
 "'(returns float)' - This property is defined, but it does not have a useful "
 "interpretation."
 msgstr ""
 
 #. type: Title ===
-#: src/config/python-interface.adoc:401
+#: src/config/python-interface.adoc:404
 #, no-wrap
 msgid "The `axis` dictionary"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:409
+#: src/config/python-interface.adoc:412
 msgid ""
 "The axis configuration and status values are available through a list of per-"
 "axis dictionaries. Here's an example how to access an attribute of a "
@@ -21281,44 +21298,44 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:410 src/config/python-interface.adoc:475
+#: src/config/python-interface.adoc:413 src/config/python-interface.adoc:478
 #, no-wrap
 msgid "*max_position_limit*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:413
+#: src/config/python-interface.adoc:416
 msgid ""
 "'(returns float)' - maximum limit (soft limit) for axis motion, in machine "
 "units.configuration parameter, reflects [JOINT_n]MAX_LIMIT."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:414 src/config/python-interface.adoc:488
+#: src/config/python-interface.adoc:417 src/config/python-interface.adoc:491
 #, no-wrap
 msgid "*min_position_limit*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:417
+#: src/config/python-interface.adoc:420
 msgid ""
 "'(returns float)' - minimum limit (soft limit) for axis motion, in machine "
 "units.configuration parameter, reflects [JOINT_n]MIN_LIMIT."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:420 src/config/python-interface.adoc:508
+#: src/config/python-interface.adoc:423 src/config/python-interface.adoc:511
 msgid "'(returns float)' - current velocity."
 msgstr ""
 
 #. type: Title ===
-#: src/config/python-interface.adoc:422
+#: src/config/python-interface.adoc:425
 #, no-wrap
 msgid "The `joint` dictionary"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:432
+#: src/config/python-interface.adoc:435
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -21330,101 +21347,101 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:435
+#: src/config/python-interface.adoc:438
 msgid "For each joint, the following dictionary keys are available:"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:436
+#: src/config/python-interface.adoc:439
 #, no-wrap
 msgid "*backlash*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:438
+#: src/config/python-interface.adoc:441
 msgid ""
 "'(returns float)' - Backlash in machine units. configuration parameter, "
 "reflects [JOINT_n]BACKLASH."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:441
-msgid "'(returns integer)' - non-zero means enabled."
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:442
-#, no-wrap
-msgid "*fault*"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:444
-msgid "'(returns integer)' - non-zero means axis amp fault."
+msgid "'(returns integer)' - non-zero means enabled."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:445
 #, no-wrap
-msgid "*ferror_current*"
+msgid "*fault*"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:447
-msgid "'(returns float)' - current following error."
+msgid "'(returns integer)' - non-zero means axis amp fault."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:448
 #, no-wrap
-msgid "*ferror_highmark*"
+msgid "*ferror_current*"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:450
-msgid "'(returns float)' - magnitude of max following error."
+msgid "'(returns float)' - current following error."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:451
+#, no-wrap
+msgid "*ferror_highmark*"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:453
+msgid "'(returns float)' - magnitude of max following error."
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:456
 msgid "'(returns integer)' - non-zero means has been homed."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:454
+#: src/config/python-interface.adoc:457
 #, no-wrap
 msgid "*homing*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:456
+#: src/config/python-interface.adoc:459
 msgid "'(returns integer)' - non-zero means homing in progress."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:459
-msgid "'(returns integer)' - non-zero means in position."
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:460
-#, no-wrap
-msgid "*input*"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:462
-msgid "'(returns float)' - current input position."
+msgid "'(returns integer)' - non-zero means in position."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:463
 #, no-wrap
+msgid "*input*"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:465
+msgid "'(returns float)' - current input position."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:466
+#, no-wrap
 msgid "*jointType*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:467
+#: src/config/python-interface.adoc:470
 msgid ""
 "'(returns integer)' - type of axis configuration parameter, reflects "
 "[JOINT_n]TYPE. LINEAR=1, ANGULAR=2. See <<sub:ini:sec:axis-letter, Joint INI "
@@ -21432,118 +21449,118 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:468
+#: src/config/python-interface.adoc:471
 #, no-wrap
 msgid "*max_ferror*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:471
+#: src/config/python-interface.adoc:474
 msgid ""
 "'(returns float)' - maximum following error. configuration parameter, "
 "reflects [JOINT_n]FERROR."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:472
+#: src/config/python-interface.adoc:475
 #, no-wrap
 msgid "*max_hard_limit*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:474
+#: src/config/python-interface.adoc:477
 msgid "'(returns integer)' - non-zero means max hard limit exceeded."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:478
+#: src/config/python-interface.adoc:481
 msgid ""
 "'(returns float)' - maximum limit (soft limit) for joint motion, in machine "
 "units. configuration parameter, reflects [JOINT_n]MAX_LIMIT."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:479
+#: src/config/python-interface.adoc:482
 #, no-wrap
 msgid "*max_soft_limit*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:481
-msgid "non-zero means `max_position_limit` was exceeded, int"
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:482
-#, no-wrap
-msgid "*min_ferror*"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:484
-msgid ""
-"'(returns float)' - configuration parameter, reflects [JOINT_n]MIN_FERROR."
+msgid "non-zero means `max_position_limit` was exceeded, int"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:485
 #, no-wrap
-msgid "*min_hard_limit*"
+msgid "*min_ferror*"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:487
+msgid ""
+"'(returns float)' - configuration parameter, reflects [JOINT_n]MIN_FERROR."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:488
+#, no-wrap
+msgid "*min_hard_limit*"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:490
 msgid "'(returns integer)' - non-zero means min hard limit exceeded."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:491
+#: src/config/python-interface.adoc:494
 msgid ""
 "'(returns float)' - minimum limit (soft limit) for joint motion, in machine "
 "units. configuration parameter, reflects [JOINT_n]MIN_LIMIT."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:492
+#: src/config/python-interface.adoc:495
 #, no-wrap
 msgid "*min_soft_limit*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:494
+#: src/config/python-interface.adoc:497
 msgid "'(returns integer)' - non-zero means `min_position_limit` was exceeded."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:495
+#: src/config/python-interface.adoc:498
 #, no-wrap
 msgid "*output*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:497
+#: src/config/python-interface.adoc:500
 msgid "'(returns float)' - commanded output position."
 msgstr ""
 
 #. type: Block title
-#: src/config/python-interface.adoc:498 src/gui/panelui.adoc:256
+#: src/config/python-interface.adoc:501 src/gui/panelui.adoc:256
 #, no-wrap
 msgid "*override_limits*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:500
+#: src/config/python-interface.adoc:503
 msgid "'(returns integer)' - non-zero means limits are overridden."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:501
+#: src/config/python-interface.adoc:504
 #, no-wrap
 msgid "*units*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:505
+#: src/config/python-interface.adoc:508
 #, no-wrap
 msgid ""
 "'(returns float)' - joint units per mm, or per degree for angular joints.\n"
@@ -21551,162 +21568,162 @@ msgid ""
 msgstr ""
 
 #. type: Title ==
-#: src/config/python-interface.adoc:510
+#: src/config/python-interface.adoc:513
 #, no-wrap
 msgid "The `spindle` dictionary"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:512
+#: src/config/python-interface.adoc:515
 #, no-wrap
 msgid "*brake*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:514
+#: src/config/python-interface.adoc:517
 msgid "'(returns integer)' - value of the spindle brake flag."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:515
+#: src/config/python-interface.adoc:518
 #, no-wrap
 msgid "*direction*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:517
+#: src/config/python-interface.adoc:520
 msgid ""
 "'(returns integer)' - rotational direction of the spindle. forward=1, "
 "reverse=-1."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:520
+#: src/config/python-interface.adoc:523
 msgid "'(returns integer)' - value of the spindle enabled flag."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:522
-msgid "(not currently implemented)"
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:523
-#, no-wrap
-msgid "*increasing*"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:525
-msgid "'(returns integer)' - unclear."
+msgid "(not currently implemented)"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:526
 #, no-wrap
+msgid "*increasing*"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:528
+msgid "'(returns integer)' - unclear."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:529
+#, no-wrap
 msgid "*orient_fault*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:527 src/config/python-interface.adoc:529
+#: src/config/python-interface.adoc:530 src/config/python-interface.adoc:532
 msgid "'(returns integer)'"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:528
+#: src/config/python-interface.adoc:531
 #, no-wrap
 msgid "*orient_state*"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:530
+#: src/config/python-interface.adoc:533
 #, no-wrap
 msgid "*override*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:532
-msgid "'(returns float)' - spindle speed override scale."
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:533
-#, no-wrap
-msgid "*override_enabled*"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:535
-msgid "'(returns boolean)' - value of the spindle override enabled flag."
+msgid "'(returns float)' - spindle speed override scale."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:536
 #, no-wrap
+msgid "*override_enabled*"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:538
+msgid "'(returns boolean)' - value of the spindle override enabled flag."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:539
+#, no-wrap
 msgid "*speed*"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:539
+#: src/config/python-interface.adoc:542
 msgid ""
 "'(returns float)' - spindle speed value, rpm, > 0: clockwise, < 0: "
 "counterclockwise."
 msgstr ""
 
 #. type: Title ==
-#: src/config/python-interface.adoc:540
+#: src/config/python-interface.adoc:543
 #, no-wrap
 msgid "Preparing to send commands"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:544
+#: src/config/python-interface.adoc:547
 msgid ""
 "Some commands can always be sent, regardless of mode and state; for "
 "instance, the `linuxcnc.command.abort()` method can always be called."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:547
+#: src/config/python-interface.adoc:550
 msgid ""
 "Other commands may be sent only in appropriate state, and those tests can be "
 "a bit tricky. For instance, an MDI command can be sent only if:"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:549
+#: src/config/python-interface.adoc:552
 msgid "ESTOP has not been triggered, and"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:550
+#: src/config/python-interface.adoc:553
 msgid "the machine is turned on and"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:551
+#: src/config/python-interface.adoc:554
 msgid "the axes are homed and"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:552
+#: src/config/python-interface.adoc:555
 msgid "the interpreter is not running and"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:553
+#: src/config/python-interface.adoc:556
 msgid "the mode is set to `MDI mode`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:556
+#: src/config/python-interface.adoc:559
 msgid ""
 "so an appropriate test before sending an MDI command through `linuxcnc."
 "command.mdi()` could be:"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:564
+#: src/config/python-interface.adoc:567
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -21717,7 +21734,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:568
+#: src/config/python-interface.adoc:571
 #, no-wrap
 msgid ""
 "def ok_for_mdi():\n"
@@ -21726,7 +21743,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:573
+#: src/config/python-interface.adoc:576
 #, no-wrap
 msgid ""
 "if ok_for_mdi():\n"
@@ -21736,18 +21753,18 @@ msgid ""
 msgstr ""
 
 #. type: Title ==
-#: src/config/python-interface.adoc:575
+#: src/config/python-interface.adoc:578
 #, no-wrap
 msgid "Sending commands through `linuxcnc.command`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:578
+#: src/config/python-interface.adoc:581
 msgid "Before sending a command, initialize a command channel like so:"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:585
+#: src/config/python-interface.adoc:588
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -21757,7 +21774,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:588
+#: src/config/python-interface.adoc:591
 #, no-wrap
 msgid ""
 "# Usage examples for some of the commands listed below:\n"
@@ -21765,7 +21782,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:593
+#: src/config/python-interface.adoc:596
 #, no-wrap
 msgid ""
 "c.auto(linuxcnc.AUTO_RUN, program_start_line)\n"
@@ -21775,7 +21792,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:596
+#: src/config/python-interface.adoc:599
 #, no-wrap
 msgid ""
 "c.brake(linuxcnc.BRAKE_ENGAGE)\n"
@@ -21783,7 +21800,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:599
+#: src/config/python-interface.adoc:602
 #, no-wrap
 msgid ""
 "c.flood(linuxcnc.FLOOD_ON)\n"
@@ -21791,13 +21808,13 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:601
+#: src/config/python-interface.adoc:604
 #, no-wrap
 msgid "c.home(2)\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:605
+#: src/config/python-interface.adoc:608
 #, no-wrap
 msgid ""
 "c.jog(linuxcnc.JOG_STOP,        jjogmode, joint_num_or_axis_index)\n"
@@ -21806,25 +21823,25 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:607
+#: src/config/python-interface.adoc:610
 #, no-wrap
 msgid "c.load_tool_table()\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:609
+#: src/config/python-interface.adoc:612
 #, no-wrap
 msgid "c.maxvel(200.0)\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:611
+#: src/config/python-interface.adoc:614
 #, no-wrap
 msgid "c.mdi(\"G0 X10 Y20 Z30\")\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:614
+#: src/config/python-interface.adoc:617
 #, no-wrap
 msgid ""
 "c.mist(linuxcnc.MIST_ON)\n"
@@ -21832,7 +21849,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:618
+#: src/config/python-interface.adoc:621
 #, no-wrap
 msgid ""
 "c.mode(linuxcnc.MODE_MDI)\n"
@@ -21841,13 +21858,13 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:620
+#: src/config/python-interface.adoc:623
 #, no-wrap
 msgid "c.override_limits()\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:623
+#: src/config/python-interface.adoc:626
 #, no-wrap
 msgid ""
 "c.program_open(\"foo.ngc\")\n"
@@ -21855,125 +21872,125 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:625
+#: src/config/python-interface.adoc:628
 #, no-wrap
 msgid "c.tool_offset(toolno, z_offset,  x_offset, diameter, frontangle, backangle, orientation)\n"
 msgstr ""
 
 #. type: Title ===
-#: src/config/python-interface.adoc:627
+#: src/config/python-interface.adoc:630
 #, no-wrap
 msgid "`linuxcnc.command` attributes"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:629
+#: src/config/python-interface.adoc:632
 #, no-wrap
 msgid "`serial`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:631
+#: src/config/python-interface.adoc:634
 msgid "the current command serial number"
 msgstr ""
 
 #. type: Title ===
-#: src/config/python-interface.adoc:632
+#: src/config/python-interface.adoc:635
 #, no-wrap
 msgid "`linuxcnc.command` methods:"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:634
+#: src/config/python-interface.adoc:637
 #, no-wrap
 msgid "`abort()`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:636
-msgid "send EMC_TASK_ABORT message."
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:637
-#, no-wrap
-msgid "`auto(int[, int])`"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:639
-msgid "run, step, pause or resume a program."
+msgid "send EMC_TASK_ABORT message."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:640
 #, no-wrap
-msgid "`brake(int)`"
+msgid "`auto(int[, int])`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:642
-msgid "engage or release spindle brake."
+msgid "run, step, pause or resume a program."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:643
 #, no-wrap
-msgid "`debug(int)`"
+msgid "`brake(int)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:645
-msgid "set debug level via EMC_SET_DEBUG message."
+msgid "engage or release spindle brake."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:646
 #, no-wrap
-msgid "`display_msg(string)`"
+msgid "`debug(int)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:648
-msgid "sends a operator display message to the screen. (max 254 characters)"
+msgid "set debug level via EMC_SET_DEBUG message."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:649
 #, no-wrap
-msgid "`error_msg(string)`"
+msgid "`display_msg(string)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:651
-msgid "sends a operator error message to the screen. (max 254 characters)"
+msgid "sends a operator display message to the screen. (max 254 characters)"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:652
 #, no-wrap
-msgid "`feedrate(float)`"
+msgid "`error_msg(string)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:654
-msgid "set the feedrate."
+msgid "sends a operator error message to the screen. (max 254 characters)"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:655
 #, no-wrap
-msgid "`flood(int)`"
+msgid "`feedrate(float)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:657
+msgid "set the feedrate."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:658
+#, no-wrap
+msgid "`flood(int)`"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:660
 msgid "turn on/off flooding."
 msgstr ""
 
 #. type: Title ==
-#: src/config/python-interface.adoc:657 src/config/python-interface.adoc:669
-#: src/config/python-interface.adoc:698 src/gcode/overview.adoc:195
+#: src/config/python-interface.adoc:660 src/config/python-interface.adoc:672
+#: src/config/python-interface.adoc:701 src/gcode/overview.adoc:195
 #: src/gui/pyvcp.adoc:255 src/hal/basic-hal.adoc:389 src/hal/basic-hal.adoc:421
 #: src/hal/basic-hal.adoc:451 src/hal/basic-hal.adoc:483 src/hal/comp.adoc:113
 #, no-wrap
@@ -21981,7 +21998,7 @@ msgid "Syntax"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:661
+#: src/config/python-interface.adoc:664
 #, no-wrap
 msgid ""
 "flood(command) +\n"
@@ -21990,14 +22007,14 @@ msgid ""
 msgstr ""
 
 #. type: Title ==
-#: src/config/python-interface.adoc:661 src/config/python-interface.adoc:702
+#: src/config/python-interface.adoc:664 src/config/python-interface.adoc:705
 #: src/hal/halmodule.adoc:360
 #, no-wrap
 msgid "Constants"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:664
+#: src/config/python-interface.adoc:667
 #, no-wrap
 msgid ""
 "FLOOD_ON +\n"
@@ -22005,24 +22022,24 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:665
+#: src/config/python-interface.adoc:668
 #, no-wrap
 msgid "`home(int)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:667
+#: src/config/python-interface.adoc:670
 msgid "home a given joint."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:668
+#: src/config/python-interface.adoc:671
 #, no-wrap
 msgid "`jog(command-constant, bool, int[, float[, float]])`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:674
+#: src/config/python-interface.adoc:677
 #, no-wrap
 msgid ""
 "jog(command,                 jjogmode, joint_num_or_axis_index, velocity[, distance]) +\n"
@@ -22032,13 +22049,13 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:674
+#: src/config/python-interface.adoc:677
 #, no-wrap
 msgid "Command Constants"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:678
+#: src/config/python-interface.adoc:681
 #, no-wrap
 msgid ""
 "linuxcnc.JOG_STOP +\n"
@@ -22047,13 +22064,13 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:678
+#: src/config/python-interface.adoc:681
 #, no-wrap
 msgid "jjogmode"
 msgstr ""
 
 #. type: Table
-#: src/config/python-interface.adoc:679 src/hal/basic-hal.adoc:411
+#: src/config/python-interface.adoc:682 src/hal/basic-hal.adoc:411
 #: src/hal/basic-hal.adoc:412 src/hal/basic-hal.adoc:413
 #: src/hal/basic-hal.adoc:414 src/hal/basic-hal.adoc:442
 #: src/hal/basic-hal.adoc:444 src/hal/basic-hal.adoc:472
@@ -22066,12 +22083,12 @@ msgid "True"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:680
+#: src/config/python-interface.adoc:683
 msgid "request individual joint jog (requires teleop_enable(0))"
 msgstr ""
 
 #. type: Table
-#: src/config/python-interface.adoc:680 src/hal/basic-hal.adoc:410
+#: src/config/python-interface.adoc:683 src/hal/basic-hal.adoc:410
 #: src/hal/basic-hal.adoc:411 src/hal/basic-hal.adoc:412
 #: src/hal/basic-hal.adoc:413 src/hal/basic-hal.adoc:443
 #: src/hal/basic-hal.adoc:472 src/hal/basic-hal.adoc:474
@@ -22083,36 +22100,36 @@ msgid "False"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:681
+#: src/config/python-interface.adoc:684
 msgid "request axis Cartesian coordinate jog (requires teleop_enable(1))"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:681
+#: src/config/python-interface.adoc:684
 #, no-wrap
 msgid "joint_num_or_axis_index"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:682
+#: src/config/python-interface.adoc:685
 #, no-wrap
 msgid "For joint jog (jjogmode=1)"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:683 src/gui/gladevcp.adoc:1554
+#: src/config/python-interface.adoc:686 src/gui/gladevcp.adoc:1554
 #, no-wrap
 msgid "joint_number"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:683
+#: src/config/python-interface.adoc:686
 #, no-wrap
 msgid "For axis Cartesian coordinate jog (jjogmode=0)"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:687
+#: src/config/python-interface.adoc:690
 #, no-wrap
 msgid ""
 "zero-based index of the axis coordinate with respect to\n"
@@ -22121,51 +22138,51 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:688
+#: src/config/python-interface.adoc:691
 #, no-wrap
 msgid "`load_tool_table()`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:690
-msgid "reload the tool table."
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:691
-#, no-wrap
-msgid "`maxvel(float)`"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:693
-msgid "set maximum velocity"
+msgid "reload the tool table."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:694
 #, no-wrap
-msgid "`mdi(string)`"
+msgid "`maxvel(float)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:696
-msgid "send an MDI command. Maximum 254 chars."
+msgid "set maximum velocity"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:697
 #, no-wrap
+msgid "`mdi(string)`"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:699
+msgid "send an MDI command. Maximum 254 chars."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:700
+#, no-wrap
 msgid "`mist(int)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:698
+#: src/config/python-interface.adoc:701
 msgid "turn on/off mist. +"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:702
+#: src/config/python-interface.adoc:705
 #, no-wrap
 msgid ""
 "mist(command) +\n"
@@ -22174,7 +22191,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:705
+#: src/config/python-interface.adoc:708
 #, no-wrap
 msgid ""
 "MIST_ON +\n"
@@ -22182,220 +22199,220 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:706
+#: src/config/python-interface.adoc:709
 #, no-wrap
 msgid "`mode(int)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:708
-msgid "set mode (MODE_MDI, MODE_MANUAL, MODE_AUTO)."
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:709
-#, no-wrap
-msgid "`override_limits()`"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:711
-msgid "set the override axis limits flag."
+msgid "set mode (MODE_MDI, MODE_MANUAL, MODE_AUTO)."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:712
 #, no-wrap
-msgid "`program_open(string)`"
+msgid "`override_limits()`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:714
-msgid "open an NGC file."
+msgid "set the override axis limits flag."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:715
 #, no-wrap
-msgid "`rapidrate()`"
+msgid "`program_open(string)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:717
-msgid "set rapid override factor"
+msgid "open an NGC file."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:718
 #, no-wrap
-msgid "`reset_interpreter()`"
+msgid "`rapidrate()`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:720
-msgid "reset the RS274NGC interpreter"
+msgid "set rapid override factor"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:721
 #, no-wrap
-msgid "`set_adaptive_feed(int)`"
+msgid "`reset_interpreter()`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:723
-msgid "set adaptive feed flag"
+msgid "reset the RS274NGC interpreter"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:724
 #, no-wrap
-msgid "`set_analog_output(int, float)`"
+msgid "`set_adaptive_feed(int)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:726
-msgid "set analog output pin to value"
+msgid "set adaptive feed flag"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:727
 #, no-wrap
-msgid "`set_block_delete(int)`"
+msgid "`set_analog_output(int, float)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:729
-msgid "set block delete flag"
+msgid "set analog output pin to value"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:730
 #, no-wrap
-msgid "`set_digital_output(int, int)`"
+msgid "`set_block_delete(int)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:732
-msgid "set digital output pin to value"
+msgid "set block delete flag"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:733
 #, no-wrap
-msgid "`set_feed_hold(int)`"
+msgid "`set_digital_output(int, int)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:735
-msgid "set feed hold on/off"
+msgid "set digital output pin to value"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:736
 #, no-wrap
-msgid "`set_feed_override(int)`"
+msgid "`set_feed_hold(int)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:738
-msgid "set feed override on/off"
+msgid "set feed hold on/off"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:739
 #, no-wrap
-msgid "`set_max_limit(int, float)`"
+msgid "`set_feed_override(int)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:741
-msgid "set max position limit for a given axis"
+msgid "set feed override on/off"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:742
 #, no-wrap
-msgid "`set_min_limit()`"
+msgid "`set_max_limit(int, float)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:744
-msgid "set min position limit for a given axis"
+msgid "set max position limit for a given axis"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:745
 #, no-wrap
-msgid "`set_optional_stop(int)`"
+msgid "`set_min_limit()`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:747
-msgid "set optional stop on/off"
+msgid "set min position limit for a given axis"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:748
 #, no-wrap
-msgid "`set_spindle_override(int [, int])`"
+msgid "`set_optional_stop(int)`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:750
-msgid "set spindle override enabled. Defaults to spindle 0."
+msgid "set optional stop on/off"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:751
 #, no-wrap
+msgid "`set_spindle_override(int [, int])`"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:753
+msgid "set spindle override enabled. Defaults to spindle 0."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:754
+#, no-wrap
 msgid "`spindle(direction: int, speed: float=0, spindle: int=0, wait_for_speed: int=0)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:754
+#: src/config/python-interface.adoc:757
 msgid ""
 "Direction: [SPINDLE_FORWARD, SPINDLE_REVERSE, SPINDLE_OFF, SPINDLE_INCREASE, "
 "SPINDLE_DECREASE, or SPINDLE_CONSTANT]"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:755
+#: src/config/python-interface.adoc:758
 msgid "Speed: Speed in RPM, defaults to 0."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:756
+#: src/config/python-interface.adoc:759
 msgid "Spindle: Spindle number to command defaults to 0."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:757
+#: src/config/python-interface.adoc:760
 msgid ""
 "Wait_for_speed: if 1 motion will wait for speed before continuing, defaults "
 "to not."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:760
+#: src/config/python-interface.adoc:763
 msgid ""
 "MDI commands will ignore this. \"S1000\" after this will turn the spindle "
 "off."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:761
+#: src/config/python-interface.adoc:764
 #, no-wrap
 msgid "`text_msg(string)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:763
+#: src/config/python-interface.adoc:766
 msgid "sends a operator text message to the screen. (max 254 characters)"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:769
+#: src/config/python-interface.adoc:772
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -22404,7 +22421,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:772
+#: src/config/python-interface.adoc:775
 #, no-wrap
 msgid ""
 "# Increase speed of spindle 0 by 100rpm. Spindle must be on first.\n"
@@ -22412,7 +22429,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:775
+#: src/config/python-interface.adoc:778
 #, no-wrap
 msgid ""
 "# Increase speed of spindle 2 by 100rpm. Spindle must be on first.\n"
@@ -22420,7 +22437,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:778
+#: src/config/python-interface.adoc:781
 #, no-wrap
 msgid ""
 "# Set speed of spindle 0 to 1024 rpm.\n"
@@ -22428,7 +22445,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:781
+#: src/config/python-interface.adoc:784
 #, no-wrap
 msgid ""
 "# Set speed of spindle 1 to -666 rpm.\n"
@@ -22436,7 +22453,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:784
+#: src/config/python-interface.adoc:787
 #, no-wrap
 msgid ""
 "# Stop spindle 0.\n"
@@ -22444,7 +22461,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:787
+#: src/config/python-interface.adoc:790
 #, no-wrap
 msgid ""
 "# Stop spindle 0 explicitly.\n"
@@ -22452,95 +22469,95 @@ msgid ""
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:789
+#: src/config/python-interface.adoc:792
 #, no-wrap
 msgid "`spindleoverride(float [, int])`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:791
+#: src/config/python-interface.adoc:794
 msgid "Set spindle override factor. Defaults to spindle 0."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:792
+#: src/config/python-interface.adoc:795
 #, no-wrap
 msgid "`state(int)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:794
+#: src/config/python-interface.adoc:797
 msgid ""
 "Set the machine state. Machine state should be STATE_ESTOP, "
 "STATE_ESTOP_RESET, STATE_ON, or STATE_OFF."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:795
+#: src/config/python-interface.adoc:798
 #, no-wrap
 msgid "`task_plan_sync()`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:798
+#: src/config/python-interface.adoc:801
 msgid ""
 "On completion of this call, the var file on disk is updated with live values "
 "from the interpreter."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:799
+#: src/config/python-interface.adoc:802
 #, no-wrap
 msgid "`teleop_enable(int)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:801
-msgid "Enable/disable teleop mode (disable for joint jogging)."
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:802
-#, no-wrap
-msgid "`tool_offset(int, float, float, float, float, float, int)`"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:804
-msgid "Set the tool offset. See usage example above."
+msgid "Enable/disable teleop mode (disable for joint jogging)."
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:805
 #, no-wrap
+msgid "`tool_offset(int, float, float, float, float, float, int)`"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:807
+msgid "Set the tool offset. See usage example above."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:808
+#, no-wrap
 msgid "`traj_mode(int)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:808
+#: src/config/python-interface.adoc:811
 msgid ""
 "Set trajectory mode. Mode is one of MODE_FREE, MODE_COORD, or MODE_TELEOP."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:809
+#: src/config/python-interface.adoc:812
 #, no-wrap
 msgid "`unhome(int)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:811
+#: src/config/python-interface.adoc:814
 msgid "Unhome a given joint."
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:812
+#: src/config/python-interface.adoc:815
 #, no-wrap
 msgid "`wait_complete([float])`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:817
+#: src/config/python-interface.adoc:820
 msgid ""
 "Wait for completion of the last command sent. If timeout in seconds not "
 "specified, default is 5 seconds. Return -1 if timed out, return RCS_DONE or "
@@ -22548,20 +22565,20 @@ msgid ""
 msgstr ""
 
 #. type: Title ==
-#: src/config/python-interface.adoc:818
+#: src/config/python-interface.adoc:821
 #, no-wrap
 msgid "Reading the error channel"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:822
+#: src/config/python-interface.adoc:825
 msgid ""
 "To handle error messages, connect to the error channel and periodically "
 "poll() it."
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:829
+#: src/config/python-interface.adoc:832
 msgid ""
 "Note that the NML channel for error messages has a queue (other than the "
 "command and status channels), which means that the first consumer of an "
@@ -22572,7 +22589,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:836
+#: src/config/python-interface.adoc:839
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -22582,13 +22599,13 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:838
+#: src/config/python-interface.adoc:841
 #, no-wrap
 msgid "error = e.poll()\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:846
+#: src/config/python-interface.adoc:849
 #, no-wrap
 msgid ""
 "if error:\n"
@@ -22601,20 +22618,20 @@ msgid ""
 msgstr ""
 
 #. type: Title ==
-#: src/config/python-interface.adoc:849
+#: src/config/python-interface.adoc:852
 #, no-wrap
 msgid "Reading INI file values"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:853
+#: src/config/python-interface.adoc:856
 msgid ""
 "Here's an example for reading values from an INI file through the `linuxcnc."
 "ini` object:"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:860
+#: src/config/python-interface.adoc:863
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -22624,7 +22641,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:863
+#: src/config/python-interface.adoc:866
 #, no-wrap
 msgid ""
 "import sys\n"
@@ -22632,13 +22649,13 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:865
+#: src/config/python-interface.adoc:868
 #, no-wrap
 msgid "inifile = linuxcnc.ini(sys.argv[1])\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:868
+#: src/config/python-interface.adoc:871
 #, no-wrap
 msgid ""
 "# inifile.find() returns None if the key wasn't found - the\n"
@@ -22646,7 +22663,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:871
+#: src/config/python-interface.adoc:874
 #, no-wrap
 msgid ""
 "machine_name = inifile.find(\"EMC\", \"MACHINE\") or \"unknown\"\n"
@@ -22654,7 +22671,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:874
+#: src/config/python-interface.adoc:877
 #, no-wrap
 msgid ""
 "# inifile.findall() returns a list of matches, or an empty list\n"
@@ -22662,7 +22679,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:877
+#: src/config/python-interface.adoc:880
 #, no-wrap
 msgid ""
 "extensions = inifile.findall(\"FILTER\", \"PROGRAM_EXTENSION\")\n"
@@ -22670,7 +22687,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:882
+#: src/config/python-interface.adoc:885
 #, no-wrap
 msgid ""
 "# override default NML file by INI parameter if given\n"
@@ -22680,12 +22697,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:885
+#: src/config/python-interface.adoc:888
 msgid "Or for the same INI file as LinuxCNC:"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:892
+#: src/config/python-interface.adoc:895
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -22695,13 +22712,13 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:894
+#: src/config/python-interface.adoc:897
 #, no-wrap
 msgid "import linuxcnc\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:897
+#: src/config/python-interface.adoc:900
 #, no-wrap
 msgid ""
 "stat = linuxcnc.stat()\n"
@@ -22709,104 +22726,104 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:899
+#: src/config/python-interface.adoc:902
 #, no-wrap
 msgid "inifile = linuxcnc.ini(stat.ini_filename)\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/config/python-interface.adoc:901
+#: src/config/python-interface.adoc:904
 #, no-wrap
 msgid "# See example above for usage of 'inifile' object\n"
 msgstr ""
 
 #. type: Title ==
-#: src/config/python-interface.adoc:903
+#: src/config/python-interface.adoc:906
 #, no-wrap
 msgid "The `linuxcnc.positionlogger` type"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:907
+#: src/config/python-interface.adoc:910
 msgid ""
 "Some usage hints can be gleaned from `src/emc/usr_intf/gremlin/gremlin.py`."
 msgstr ""
 
 #. type: Title ===
-#: src/config/python-interface.adoc:908
+#: src/config/python-interface.adoc:911
 #, no-wrap
 msgid "members"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:910
+#: src/config/python-interface.adoc:913
 #, no-wrap
 msgid "`npts`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:912
+#: src/config/python-interface.adoc:915
 msgid "number of points."
 msgstr ""
 
 #. type: Title ===
-#: src/config/python-interface.adoc:913
+#: src/config/python-interface.adoc:916
 #, no-wrap
 msgid "methods"
 msgstr ""
 
 #. type: Labeled list
-#: src/config/python-interface.adoc:915
+#: src/config/python-interface.adoc:918
 #, no-wrap
 msgid "`start(float)`"
 msgstr ""
 
 #. type: Plain text
-#: src/config/python-interface.adoc:917
-msgid "start the position logger and run every ARG seconds"
-msgstr ""
-
-#. type: Labeled list
-#: src/config/python-interface.adoc:918
-#, no-wrap
-msgid "`clear()`"
-msgstr ""
-
-#. type: Plain text
 #: src/config/python-interface.adoc:920
-msgid "clear the position logger"
+msgid "start the position logger and run every ARG seconds"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:921
 #, no-wrap
-msgid "`stop()`"
+msgid "`clear()`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:923
-msgid "stop the position logger"
+msgid "clear the position logger"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:924
 #, no-wrap
-msgid "`call()`"
+msgid "`stop()`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:926
-msgid "Plot the backplot now."
+msgid "stop the position logger"
 msgstr ""
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:927
 #, no-wrap
-msgid "`last([int])`"
+msgid "`call()`"
 msgstr ""
 
 #. type: Plain text
 #: src/config/python-interface.adoc:929
+msgid "Plot the backplot now."
+msgstr ""
+
+#. type: Labeled list
+#: src/config/python-interface.adoc:930
+#, no-wrap
+msgid "`last([int])`"
+msgstr ""
+
+#. type: Plain text
+#: src/config/python-interface.adoc:932
 msgid "Return the most recent point on the plot or None"
 msgstr ""
 
@@ -50992,117 +51009,145 @@ msgstr ""
 msgid "*iocontrol.0.tool-prep-pocket*\n"
 msgstr ""
 
-#. type: Title ====
+#. type: Plain text
 #: src/gcode/tool-compensation.adoc:208
+#, no-wrap
+msgid "*iocontrol.0.tool-from-pocket*\n"
+msgstr ""
+
+#. type: Title ====
+#: src/gcode/tool-compensation.adoc:209
 #, no-wrap
 msgid "IO for non-random toolchanger"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:211
+#: src/gcode/tool-compensation.adoc:212
 msgid "Tool number n==0 indicates no tool"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:212
-msgid "The pocket number for a tool is fixed when tooldata is loaded"
-msgstr ""
-
-#. type: Plain text
-#: src/gcode/tool-compensation.adoc:213
-msgid "At G-code *Tn* (n != 0) command:"
-msgstr ""
-
-#. type: Plain text
 #: src/gcode/tool-compensation.adoc:214
-#, no-wrap
-msgid "*iocontrol.0.tool-prep-index*  = idx (index based on tooldata load sequence)\n"
+msgid ""
+"The pocket number for a tool is set when tooldata is loaded/reloaded from "
+"its data source ([EMCIO]TOOL_TABLE or [EMCIO]DB_PROGRAM)."
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:215 src/gcode/tool-compensation.adoc:229
-#, no-wrap
-msgid "*iocontrol.0.tool-prep-number* = n\n"
+#: src/gcode/tool-compensation.adoc:215
+msgid "At G-code *Tn* (n != 0) command:"
 msgstr ""
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:216
 #, no-wrap
-msgid "*iocontrol.0.tool-prep-pocket* = the fixed pocketno for n\n"
+msgid "*iocontrol.0.tool-prep-index*  = idx (index based on tooldata load sequence)\n"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:217
+#: src/gcode/tool-compensation.adoc:217 src/gcode/tool-compensation.adoc:233
 #, no-wrap
-msgid "At G-code *T0* (n == 0 remove) command:\n"
+msgid "*iocontrol.0.tool-prep-number* = n\n"
 msgstr ""
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:218
 #, no-wrap
-msgid "*iocontrol.0.tool-prep-index*  = 0\n"
+msgid "*iocontrol.0.tool-prep-pocket* = the pocketno for n\n"
 msgstr ""
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:219
 #, no-wrap
-msgid "*iocontrol.0.tool-prep-number* = 0\n"
+msgid "At G-code *T0* (n == 0 remove) command:\n"
 msgstr ""
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:220
 #, no-wrap
+msgid "*iocontrol.0.tool-prep-index*  = 0\n"
+msgstr ""
+
+#. type: Plain text
+#: src/gcode/tool-compensation.adoc:221
+#, no-wrap
+msgid "*iocontrol.0.tool-prep-number* = 0\n"
+msgstr ""
+
+#. type: Plain text
+#: src/gcode/tool-compensation.adoc:222
+#, no-wrap
 msgid "*iocontrol.0.tool-prep-pocket* = 0\n"
 msgstr ""
 
+#. type: Plain text
+#: src/gcode/tool-compensation.adoc:223 src/gcode/tool-compensation.adoc:235
+#, no-wrap
+msgid "At M-code *M6* (following iocontrol.0.tool-changed pin 0-->1):\n"
+msgstr ""
+
+#. type: Plain text
+#: src/gcode/tool-compensation.adoc:224 src/gcode/tool-compensation.adoc:236
+#, no-wrap
+msgid "*iocontrol.0.tool-from-pocket* = pocket number used to retrieve tool\n"
+msgstr ""
+
 #. type: Title ====
-#: src/gcode/tool-compensation.adoc:221
+#: src/gcode/tool-compensation.adoc:225
 #, no-wrap
 msgid "IO for random toolchanger"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:224
+#: src/gcode/tool-compensation.adoc:228
 msgid "Tool number n==0 is *not special*."
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:225
+#: src/gcode/tool-compensation.adoc:229
 msgid "Pocket number 0 is *special* as it indicates the *spindle*."
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:226
+#: src/gcode/tool-compensation.adoc:230
 msgid ""
 "The *current* pocket number for tool N is the tooldata index (idx) for tool "
 "n."
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:227
+#: src/gcode/tool-compensation.adoc:231
 msgid "At G-code command *Tn*:"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:228
+#: src/gcode/tool-compensation.adoc:232
 #, no-wrap
-msgid "*iocontrol.0.tool-prep-index*  = pocket number for tool n\n"
+msgid "*iocontrol.0.tool-prep-index*  = tooldata index (idx) for tool n\n"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:230
+#: src/gcode/tool-compensation.adoc:234
 #, no-wrap
 msgid "*iocontrol.0.tool-prep-pocket* = pocket number for tool n\n"
 msgstr ""
 
+#. type: Plain text
+#: src/gcode/tool-compensation.adoc:241
+msgid ""
+"At startup, *iocontrol.0.tool-from-pocket* = 0.  An M61Qn (n!=0) command "
+"does not change the *iocontrol.0.tool-from-pocket*.  An M61Qn (n==0) command "
+"sets *iocontrol.0.tool-from-pocket* to 0."
+msgstr ""
+
 #. type: Title ===
-#: src/gcode/tool-compensation.adoc:232
+#: src/gcode/tool-compensation.adoc:243
 #, no-wrap
 msgid "Tool Changers(((Tool Changers)))"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:237
+#: src/gcode/tool-compensation.adoc:248
 msgid ""
 "LinuxCNC supports three types of tool changers: 'manual', 'random location' "
 "and 'non-random or fixed location'. Information about configuring a LinuxCNC "
@@ -51111,13 +51156,13 @@ msgid ""
 msgstr ""
 
 #. type: Block title
-#: src/gcode/tool-compensation.adoc:238
+#: src/gcode/tool-compensation.adoc:249
 #, no-wrap
 msgid "Manual Tool Changer"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:244
+#: src/gcode/tool-compensation.adoc:255
 msgid ""
 "Manual tool changer (you change the tool by hand) is treated like a fixed "
 "location tool changer.  Manual toolchanges can be aided by a HAL "
@@ -51126,7 +51171,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/gcode/tool-compensation.adoc:249
+#: src/gcode/tool-compensation.adoc:260
 #, no-wrap
 msgid ""
 "[HAL]\n"
@@ -51134,13 +51179,13 @@ msgid ""
 msgstr ""
 
 #. type: Block title
-#: src/gcode/tool-compensation.adoc:251
+#: src/gcode/tool-compensation.adoc:262
 #, no-wrap
-msgid "Fixed Location Tool Changers"
+msgid "Fixed Location Tool Changers "
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:258
+#: src/gcode/tool-compensation.adoc:269
 msgid ""
 "Fixed location tool changers always return the tools to a fixed position in "
 "the tool changer. This would also include designs like lathe turrets. When "
@@ -51149,30 +51194,45 @@ msgid ""
 "can use P for any bookkeeping number you want."
 msgstr ""
 
+#. type: Plain text
+#: src/gcode/tool-compensation.adoc:281
+msgid ""
+"When using [EMCIO]RANDOM_TOOLCHANGER = 0 (the default), the 'P' pocket "
+"number is a parameter of the tooldata that is retrieved from the tooldata "
+"source ([EMCIO]TOOL_TABLE or [EMCIO]DB_PROGRAM).  In many applications it is "
+"fixed but it may be changed by edits to the [EMCIO]TOOL_TABLE or "
+"programatically when the [EMCIO]DB_PROGRAM is used.  LinuxCNC pushes updates "
+"to the data source ([EMCIO]TOOL_TABLE or [EMCIO]DB_PROGRAM) for gcodes G10L1,"
+"G10L10,G10L11,M61.  LinuxCNC can pull tooldata updates from the data source "
+"by UI (user-interface)  commands (python example: linuxcnc.command()."
+"load_tool_table()) or by the gcode: G10L0."
+msgstr ""
+
 #. type: Block title
-#: src/gcode/tool-compensation.adoc:259
+#: src/gcode/tool-compensation.adoc:282
 #, no-wrap
 msgid "Random Location Tool Changers"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:266
+#: src/gcode/tool-compensation.adoc:289
 msgid ""
-"Random location tool changers swap the tool in the spindle with the one in "
-"the changer. With this type of tool changer the tool will always be in a "
-"different pocket after a tool change. When a tool is changed LinuxCNC "
-"rewrites the pocket number to keep track of where the tools are. T can be "
-"any number but P must be a number that makes sense for the machine."
+"Random location tool changers ([EMCIO]RANDOM_TOOLCHANGER = 1) swap the tool "
+"in the spindle with the one in the changer. With this type of tool changer "
+"the tool will always be in a different pocket after a tool change. When a "
+"tool is changed LinuxCNC rewrites the pocket number to keep track of where "
+"the tools are. T can be any number but P must be a number that makes sense "
+"for the machine."
 msgstr ""
 
 #. type: Title ==
-#: src/gcode/tool-compensation.adoc:268
+#: src/gcode/tool-compensation.adoc:291
 #, no-wrap
 msgid "Tool Length Compensation(((Tool Length Compensation)))"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:274
+#: src/gcode/tool-compensation.adoc:297
 msgid ""
 "The tool length compensations are given as positive numbers in the tool "
 "table.  A tool compensation is programmed using G43 H'n', where 'n' is the "
@@ -51182,7 +51242,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:282
+#: src/gcode/tool-compensation.adoc:305
 msgid ""
 "If G43 H'n' is programmed, a call to the function "
 "USE_TOOL_LENGTH_OFFSET(length) is made (where length is the length "
@@ -51193,7 +51253,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:293
+#: src/gcode/tool-compensation.adoc:316
 msgid ""
 "If G49 is programmed, USE_TOOL_LENGTH_OFFSET(0.0) is called, "
 "tool_length_offset is reset to 0.0 in the machine settings template and the "
@@ -51207,13 +51267,13 @@ msgid ""
 msgstr ""
 
 #. type: Block title
-#: src/gcode/tool-compensation.adoc:294
+#: src/gcode/tool-compensation.adoc:317
 #, no-wrap
 msgid "Tool length test program. Tool #1 is one inch long."
 msgstr ""
 
 #. type: delimited block -
-#: src/gcode/tool-compensation.adoc:303
+#: src/gcode/tool-compensation.adoc:326
 #, no-wrap
 msgid ""
 "N01 G1 F15 X0 Y0 Z0\n"
@@ -51226,25 +51286,25 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:306
+#: src/gcode/tool-compensation.adoc:329
 msgid "image:images/length1.png[]"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:309
+#: src/gcode/tool-compensation.adoc:332
 msgid ""
 "With this program, in most cases, the machine will apply the offset in the "
 "form of a ramp during the movement in xyz following the word G43."
 msgstr ""
 
 #. type: Title ==
-#: src/gcode/tool-compensation.adoc:311
+#: src/gcode/tool-compensation.adoc:334
 #, no-wrap
 msgid "Cutter Radius Compensation(((Cutter Radius Compensation)))"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:317
+#: src/gcode/tool-compensation.adoc:340
 msgid ""
 "Cutter Compensation allows the programmer to program the tool path without "
 "knowing the exact tool diameter. The only caveat is the programmer must "
@@ -51253,7 +51313,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:324
+#: src/gcode/tool-compensation.adoc:347
 msgid ""
 "There are two possible paths the cutter can take since the cutter "
 "compensation can be on to the left or right side of a line when facing the "
@@ -51264,7 +51324,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:331
+#: src/gcode/tool-compensation.adoc:354
 msgid ""
 "The end point of each move depends on the next move. If the next move "
 "creates an outside corner the move will be to the end point of the "
@@ -51274,44 +51334,44 @@ msgid ""
 msgstr ""
 
 #. type: Block title
-#: src/gcode/tool-compensation.adoc:333
+#: src/gcode/tool-compensation.adoc:356
 #, no-wrap
 msgid "Compensation End Point(((Compensation End Point)))"
 msgstr ""
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
-#: src/gcode/tool-compensation.adoc:334
+#: src/gcode/tool-compensation.adoc:357
 #, no-wrap
 msgid "Compensation End Point"
 msgstr ""
 
 #. type: Target for macro image
-#: src/gcode/tool-compensation.adoc:334
+#: src/gcode/tool-compensation.adoc:357
 #, no-wrap
 msgid "images/comp-path_en.svg"
 msgstr ""
 
 #. type: Title ====
-#: src/gcode/tool-compensation.adoc:338
+#: src/gcode/tool-compensation.adoc:361
 #, no-wrap
 msgid "Tool Table"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:343
+#: src/gcode/tool-compensation.adoc:366
 msgid ""
 "Cutter compensation uses the data from the tool table to determine the "
 "offset needed. The data can be set at run time with G10 L1."
 msgstr ""
 
 #. type: Title ====
-#: src/gcode/tool-compensation.adoc:344
+#: src/gcode/tool-compensation.adoc:367
 #, no-wrap
 msgid "Programming Entry Moves"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:351
+#: src/gcode/tool-compensation.adoc:374
 msgid ""
 "Any move that is long enough to perform the compensation will work as the "
 "entry move. The minimum length is the cutter radius. This can be a rapid "
@@ -51320,7 +51380,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:357
+#: src/gcode/tool-compensation.adoc:380
 msgid ""
 "In the following figure you can see that the entry move is compensated to "
 "the right of the line. This puts the center of the tool to the right of X0 "
@@ -51329,25 +51389,25 @@ msgid ""
 msgstr ""
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
-#: src/gcode/tool-compensation.adoc:359 src/gcode/tool-compensation.adoc:360
+#: src/gcode/tool-compensation.adoc:382 src/gcode/tool-compensation.adoc:383
 #, no-wrap
 msgid "Entry Move"
 msgstr ""
 
 #. type: Target for macro image
-#: src/gcode/tool-compensation.adoc:360
+#: src/gcode/tool-compensation.adoc:383
 #, no-wrap
 msgid "images/comp02_en.svg"
 msgstr ""
 
 #. type: Title ====
-#: src/gcode/tool-compensation.adoc:362
+#: src/gcode/tool-compensation.adoc:385
 #, no-wrap
 msgid "Z Motion"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:367
+#: src/gcode/tool-compensation.adoc:390
 msgid ""
 "Z axis motion may take place while the contour is being followed in the XY "
 "plane. Portions of the contour may be skipped by retracting the Z axis above "
@@ -51355,29 +51415,29 @@ msgid ""
 msgstr ""
 
 #. type: Title ====
-#: src/gcode/tool-compensation.adoc:368
+#: src/gcode/tool-compensation.adoc:391
 #, no-wrap
 msgid "Rapid Moves"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:371
+#: src/gcode/tool-compensation.adoc:394
 msgid "Rapid moves may be programmed while compensation is turned on."
 msgstr ""
 
 #. type: Title ====
-#: src/gcode/tool-compensation.adoc:372
+#: src/gcode/tool-compensation.adoc:395
 #, no-wrap
 msgid "Good Practices"
 msgstr ""
 
 #. type: Plain text
-#: src/gcode/tool-compensation.adoc:375
+#: src/gcode/tool-compensation.adoc:398
 msgid "Start a program with G40 to make sure compensation is off."
 msgstr ""
 
 #. type: Title ==
-#: src/gcode/tool-compensation.adoc:376 src/hal/comp.adoc:594
+#: src/gcode/tool-compensation.adoc:399 src/hal/comp.adoc:594
 #: src/hal/general-ref.adoc:150 src/hal/general-ref.adoc:201
 #: src/hal/twopass.adoc:229 src/motion/external-offsets.adoc:259
 #, no-wrap
@@ -51385,37 +51445,37 @@ msgid "Examples"
 msgstr ""
 
 #. type: Title ====
-#: src/gcode/tool-compensation.adoc:378
+#: src/gcode/tool-compensation.adoc:401
 #, no-wrap
 msgid "Outside Profile Example"
 msgstr ""
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
-#: src/gcode/tool-compensation.adoc:381 src/gcode/tool-compensation.adoc:382
+#: src/gcode/tool-compensation.adoc:404 src/gcode/tool-compensation.adoc:405
 #, no-wrap
 msgid "Outside Profile"
 msgstr ""
 
 #. type: Target for macro image
-#: src/gcode/tool-compensation.adoc:382
+#: src/gcode/tool-compensation.adoc:405
 #, no-wrap
 msgid "images/outside-comp.png"
 msgstr ""
 
 #. type: Title ====
-#: src/gcode/tool-compensation.adoc:384
+#: src/gcode/tool-compensation.adoc:407
 #, no-wrap
 msgid "Inside Profile Example"
 msgstr ""
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
-#: src/gcode/tool-compensation.adoc:387 src/gcode/tool-compensation.adoc:388
+#: src/gcode/tool-compensation.adoc:410 src/gcode/tool-compensation.adoc:411
 #, no-wrap
 msgid "Inside Profile"
 msgstr ""
 
 #. type: Target for macro image
-#: src/gcode/tool-compensation.adoc:388
+#: src/gcode/tool-compensation.adoc:411
 #, no-wrap
 msgid "images/inside-comp.png"
 msgstr ""
@@ -56012,7 +56072,7 @@ msgstr ""
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:1175
-#: src/motion/external-offsets.adoc:160 src/tooldatabase/tooldatabase.adoc:234
+#: src/motion/external-offsets.adoc:160 src/tooldatabase/tooldatabase.adoc:274
 #, no-wrap
 msgid "Notes"
 msgstr ""
@@ -121937,22 +121997,21 @@ msgstr ""
 #: man/man1/axis-remote.1:57 man/man1/debuglevel.1:35 man/man1/elbpcom.1:82
 #: man/man1/gladevcp.1:76 man/man1/gladevcp_demo.1:36 man/man1/gmoccapy.1:44
 #: man/man1/gremlin_view.1:79 man/man1/gs2_vfd.1:172 man/man1/gscreen.1:44
-#: man/man1/halcmd.1:427 man/man1/halcmd_twopass.1:36 man/man1/halcompile.1:79
+#: man/man1/halcmd.1:425 man/man1/halcmd_twopass.1:36 man/man1/halcompile.1:79
 #: man/man1/hal-histogram.1:37 man/man1/hal_input.1:186
-#: man/man1/hal_manualtoolchange.1:76 man/man1/halmeter.1:107
-#: man/man1/hal_parport.1:175 man/man1/halreport.1:53 man/man1/halrmt.1:288
-#: man/man1/halrun.1:104 man/man1/halsampler.1:143 man/man1/halscope.1:36
-#: man/man1/halshow.1:50 man/man1/haltcl.1:92 man/man1/halui.1:567
-#: man/man1/hbmgui.1:37 man/man1/hexagui.1:37 man/man1/image-to-gcode.1:38
-#: man/man1/inivar.1:44 man/man1/io.1:97 man/man1/iocontrol.1:28
-#: man/man1/iov2.1:147 man/man1/latency-histogram.1:103
-#: man/man1/latency-plot.1:69 man/man1/latency-test.1:35
-#: man/man1/lineardelta.1:36 man/man1/linuxcnc_info.1:36
-#: man/man1/linuxcnclcd.1:45 man/man1/linuxcncmkdesktop.1:36
-#: man/man1/linuxcnc_module_helper.1:36 man/man1/linuxcncsvr.1:35
-#: man/man1/linuxcnctop.1:39 man/man1/linuxcnc_var.1:50
-#: man/man1/maho600gui.1:37 man/man1/max5gui.1:37 man/man1/mdi.1:52
-#: man/man1/monitor-xhc-hb04.1:39 man/man1/motion-logger.1:37
+#: man/man1/hal_manualtoolchange.1:76 man/man1/hal_parport.1:175
+#: man/man1/halreport.1:53 man/man1/halrmt.1:288 man/man1/halrun.1:102
+#: man/man1/halsampler.1:143 man/man1/halscope.1:36 man/man1/halshow.1:50
+#: man/man1/haltcl.1:92 man/man1/halui.1:567 man/man1/hbmgui.1:37
+#: man/man1/hexagui.1:37 man/man1/image-to-gcode.1:38 man/man1/inivar.1:44
+#: man/man1/io.1:97 man/man1/iocontrol.1:28 man/man1/iov2.1:147
+#: man/man1/latency-histogram.1:103 man/man1/latency-plot.1:69
+#: man/man1/latency-test.1:35 man/man1/lineardelta.1:36
+#: man/man1/linuxcnc_info.1:36 man/man1/linuxcnclcd.1:45
+#: man/man1/linuxcncmkdesktop.1:36 man/man1/linuxcnc_module_helper.1:36
+#: man/man1/linuxcncsvr.1:35 man/man1/linuxcnctop.1:39
+#: man/man1/linuxcnc_var.1:50 man/man1/maho600gui.1:37 man/man1/max5gui.1:37
+#: man/man1/mdi.1:52 man/man1/monitor-xhc-hb04.1:39 man/man1/motion-logger.1:37
 #: man/man1/moveoff_gui.1:230 man/man1/ngcgui.1:36 man/man1/panelui.1:42
 #: man/man1/pmx485.1:35 man/man1/pncconf.1:37 man/man1/puma560gui.1:37
 #: man/man1/pumagui.1:37 man/man1/pyngcgui.1:35 man/man1/pyui.1:37
@@ -122015,37 +122074,37 @@ msgstr ""
 
 #. type: SH
 #: src/man/man1/halstreamer.1.adoc:89 src/man/man1/sendkeys.1.adoc:125
-#: src/man/man9/streamer.9.adoc:85 man/man1/5axisgui.1:47 man/man1/axis.1:56
-#: man/man1/axis-remote.1:68 man/man1/debuglevel.1:47
-#: man/man1/gladevcp_demo.1:48 man/man1/gmoccapy.1:55
-#: man/man1/gremlin_view.1:91 man/man1/gs2_vfd.1:179 man/man1/gscreen.1:55
-#: man/man1/halcmd.1:416 man/man1/halcmd_twopass.1:48
-#: man/man1/hal-histogram.1:48 man/man1/halmeter.1:113
-#: man/man1/hal_parport.1:177 man/man1/halreport.1:64 man/man1/halrmt.1:299
-#: man/man1/halrun.1:91 man/man1/halsampler.1:152 man/man1/halscope.1:47
-#: man/man1/halshow.1:68 man/man1/halui.1:573 man/man1/hbmgui.1:48
-#: man/man1/hexagui.1:48 man/man1/hy_vfd.1:334 man/man1/image-to-gcode.1:49
-#: man/man1/inivar.1:55 man/man1/io.1:123 man/man1/iov2.1:176
+#: src/man/man9/streamer.9.adoc:85 man/man1/5axisgui.1:45 man/man1/axis.1:54
+#: man/man1/axis-remote.1:66 man/man1/debuglevel.1:45
+#: man/man1/gladevcp_demo.1:46 man/man1/gmoccapy.1:53
+#: man/man1/gremlin_view.1:89 man/man1/gs2_vfd.1:179 man/man1/gscreen.1:53
+#: man/man1/halcmd.1:414 man/man1/halcmd_twopass.1:46
+#: man/man1/hal-histogram.1:46 man/man1/halmeter.1:107
+#: man/man1/hal_parport.1:177 man/man1/halreport.1:62 man/man1/halrmt.1:297
+#: man/man1/halrun.1:89 man/man1/halsampler.1:148 man/man1/halscope.1:45
+#: man/man1/halshow.1:68 man/man1/halui.1:571 man/man1/hbmgui.1:46
+#: man/man1/hexagui.1:46 man/man1/hy_vfd.1:334 man/man1/image-to-gcode.1:47
+#: man/man1/inivar.1:53 man/man1/io.1:123 man/man1/iov2.1:176
 #: man/man1/latency-histogram.1:113 man/man1/latency-plot.1:79
-#: man/man1/latency-test.1:49 man/man1/lineardelta.1:47
-#: man/man1/linuxcnc_info.1:47 man/man1/linuxcnclcd.1:56
-#: man/man1/linuxcncmkdesktop.1:47 man/man1/linuxcnc_module_helper.1:47
-#: man/man1/linuxcncsvr.1:46 man/man1/linuxcnctop.1:50
-#: man/man1/linuxcnc_var.1:61 man/man1/maho600gui.1:48 man/man1/max5gui.1:48
-#: man/man1/mb2hal.1:110 man/man1/mdi.1:63 man/man1/monitor-xhc-hb04.1:51
-#: man/man1/motion-logger.1:48 man/man1/ngcgui.1:47 man/man1/panelui.1:53
-#: man/man1/pmx485.1:37 man/man1/pmx485-test.1:44 man/man1/pncconf.1:48
-#: man/man1/puma560gui.1:48 man/man1/pumagui.1:48 man/man1/pyngcgui.1:47
-#: man/man1/pyui.1:48 man/man1/pyvcp_demo.1:53
+#: man/man1/latency-test.1:47 man/man1/lineardelta.1:45
+#: man/man1/linuxcnc_info.1:45 man/man1/linuxcnclcd.1:54
+#: man/man1/linuxcncmkdesktop.1:45 man/man1/linuxcnc_module_helper.1:45
+#: man/man1/linuxcncsvr.1:44 man/man1/linuxcnctop.1:48
+#: man/man1/linuxcnc_var.1:59 man/man1/maho600gui.1:46 man/man1/max5gui.1:46
+#: man/man1/mb2hal.1:110 man/man1/mdi.1:61 man/man1/monitor-xhc-hb04.1:49
+#: man/man1/motion-logger.1:46 man/man1/ngcgui.1:45 man/man1/panelui.1:51
+#: man/man1/pmx485.1:37 man/man1/pmx485-test.1:44 man/man1/pncconf.1:46
+#: man/man1/puma560gui.1:46 man/man1/pumagui.1:46 man/man1/pyngcgui.1:45
+#: man/man1/pyui.1:46 man/man1/pyvcp_demo.1:51
 #: man/man1/qtplasmac-cfg2prefs.1:39 man/man1/qtplasmac-materials.1:40
 #: man/man1/qtplasmac-plasmac2qt.1:38 man/man1/qtplasmac-setup.1:39
-#: man/man1/qtvcp.1:47 man/man1/rotarydelta.1:47 man/man1/rs274.1:92
-#: man/man1/rtapi_app.1:47 man/man1/scaragui.1:48 man/man1/schedrmt.1:219
-#: man/man1/scorbot-er-3.1:54 man/man1/simulate_probe.1:46
-#: man/man1/stepconf.1:48 man/man1/teach-in.1:53 man/man1/tooledit.1:48
-#: man/man1/touchy.1:55 man/man1/update_ini.1:50 man/man1/vfdb_vfd.1:259
-#: man/man1/vfs11_vfd.1:214 man/man1/xhc-hb04-accels.1:47
-#: man/man1/xyzac-trt-gui.1:48 man/man1/xyzbc-trt-gui.1:48
+#: man/man1/qtvcp.1:45 man/man1/rotarydelta.1:45 man/man1/rs274.1:90
+#: man/man1/rtapi_app.1:45 man/man1/scaragui.1:46 man/man1/schedrmt.1:217
+#: man/man1/scorbot-er-3.1:52 man/man1/simulate_probe.1:44
+#: man/man1/stepconf.1:46 man/man1/teach-in.1:51 man/man1/tooledit.1:46
+#: man/man1/touchy.1:53 man/man1/update_ini.1:48 man/man1/vfdb_vfd.1:259
+#: man/man1/vfs11_vfd.1:214 man/man1/xhc-hb04-accels.1:45
+#: man/man1/xyzac-trt-gui.1:46 man/man1/xyzbc-trt-gui.1:46
 #: man/man9/bin2gray.9:30 man/man9/bitslice.9:32 man/man9/bitwise.9:45
 #: man/man9/bldc.9:463 man/man9/carousel.9:217 man/man9/ddt.9:44
 #: man/man9/demux.9:44 man/man9/filter_kalman.9:69 man/man9/gray2bin.9:30
@@ -122053,7 +122112,7 @@ msgstr ""
 #: man/man9/max31855.9:72 man/man9/mesa_7i65.9:54
 #: man/man9/mesa_pktgyro_test.9:60 man/man9/multiswitch.9:44
 #: man/man9/mux_generic.9:89 man/man9/ohmic.9:120 man/man9/orient.9:91
-#: man/man9/plasmac.9:552 man/man9/sampler.9:141
+#: man/man9/plasmac.9:552 man/man9/sampler.9:137
 #: man/man9/sim_axis_hardware.9:511 man/man9/sim_parport.9:405
 #: man/man9/sphereprobe.9:48 man/man9/streamer.9:219 man/man9/thc.9:129
 #: man/man9/thcud.9:126 man/man9/time.9:121 man/man9/timedelay.9:40
@@ -122063,7 +122122,7 @@ msgstr "FORFATTER"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:93 src/man/man9/streamer.9.adoc:88
-#: man/man1/halmeter.1:117 man/man1/halsampler.1:156 man/man9/sampler.9:145
+#: man/man1/halmeter.1:111 man/man1/halsampler.1:152 man/man9/sampler.9:141
 msgid ""
 "Original version by John Kasunich, as part of the LinuxCNC project.  "
 "Improvements by several other members of the LinuxCNC development team."
@@ -122073,16 +122132,55 @@ msgstr ""
 
 #. type: SH
 #: src/man/man1/halstreamer.1.adoc:95 src/man/man9/streamer.9.adoc:90
-#: man/man1/5axisgui.1:49 man/man1/axis.1:58 man/man1/axis-remote.1:70
-#: man/man1/debuglevel.1:49 man/man1/gladevcp_demo.1:50 man/man1/gmoccapy.1:57
-#: man/man1/gremlin_view.1:93 man/man1/gscreen.1:57 man/man1/halcmd.1:419
-#: man/man1/halcmd_twopass.1:50 man/man1/hal-histogram.1:50
-#: man/man1/halmeter.1:117 man/man1/halreport.1:66 man/man1/halrmt.1:301
-#: man/man1/halrun.1:95 man/man1/halsampler.1:156 man/man1/halscope.1:49
-#: man/man1/halshow.1:70 man/man1/haltcl.1:84 man/man1/halui.1:576
-#: man/man1/hbmgui.1:50 man/man1/hexagui.1:50 man/man1/image-to-gcode.1:51
-#: man/man1/inivar.1:57 man/man1/io.1:119 man/man1/iov2.1:172
+#: man/man1/5axisgui.1:47 man/man1/axis.1:56 man/man1/axis-remote.1:68
+#: man/man1/debuglevel.1:47 man/man1/gladevcp_demo.1:48 man/man1/gmoccapy.1:55
+#: man/man1/gremlin_view.1:91 man/man1/gscreen.1:55 man/man1/halcmd.1:417
+#: man/man1/halcmd_twopass.1:48 man/man1/hal-histogram.1:48
+#: man/man1/halmeter.1:111 man/man1/halreport.1:64 man/man1/halrmt.1:299
+#: man/man1/halrun.1:93 man/man1/halsampler.1:152 man/man1/halscope.1:47
+#: man/man1/halshow.1:70 man/man1/haltcl.1:84 man/man1/halui.1:574
+#: man/man1/hbmgui.1:48 man/man1/hexagui.1:48 man/man1/image-to-gcode.1:49
+#: man/man1/inivar.1:55 man/man1/io.1:119 man/man1/iov2.1:172
 #: man/man1/latency-histogram.1:115 man/man1/latency-plot.1:81
+#: man/man1/latency-test.1:49 man/man1/lineardelta.1:47
+#: man/man1/linuxcnc_info.1:47 man/man1/linuxcnclcd.1:56
+#: man/man1/linuxcncmkdesktop.1:47 man/man1/linuxcnc_module_helper.1:47
+#: man/man1/linuxcncsvr.1:46 man/man1/linuxcnctop.1:50
+#: man/man1/linuxcnc_var.1:61 man/man1/maho600gui.1:48 man/man1/max5gui.1:48
+#: man/man1/mdi.1:63 man/man1/monitor-xhc-hb04.1:51 man/man1/motion-logger.1:48
+#: man/man1/ngcgui.1:47 man/man1/panelui.1:53 man/man1/pncconf.1:48
+#: man/man1/puma560gui.1:48 man/man1/pumagui.1:48 man/man1/pyngcgui.1:47
+#: man/man1/pyui.1:48 man/man1/pyvcp_demo.1:53 man/man1/qtvcp.1:47
+#: man/man1/rotarydelta.1:47 man/man1/rs274.1:92 man/man1/rtapi_app.1:47
+#: man/man1/scaragui.1:48 man/man1/schedrmt.1:219 man/man1/scorbot-er-3.1:54
+#: man/man1/simulate_probe.1:46 man/man1/stepconf.1:48 man/man1/teach-in.1:53
+#: man/man1/tooledit.1:48 man/man1/touchy.1:55 man/man1/update_ini.1:50
+#: man/man1/xhc-hb04-accels.1:47 man/man1/xyzac-trt-gui.1:48
+#: man/man1/xyzbc-trt-gui.1:48 man/man9/sampler.9:141 man/man9/streamer.9:222
+#, no-wrap
+msgid "REPORTING BUGS"
+msgstr "FEILRAPPORTERING"
+
+#. type: Plain text
+#: src/man/man1/halstreamer.1.adoc:98 src/man/man9/streamer.9.adoc:92
+#: man/man1/halmeter.1:113 man/man1/halsampler.1:154 man/man9/sampler.9:143
+#: man/man9/streamer.9:225
+msgid "Report bugs to jmkasunich AT users DOT sourceforge DOT net"
+msgstr "Rapporter feil til jmkasunich AT users DOT sourceforge DOT net"
+
+#. type: SH
+#: src/man/man1/halstreamer.1.adoc:100 src/man/man1/xhc-whb04b-6.1.adoc:613
+#: src/man/man9/streamer.9.adoc:94 man/man1/5axisgui.1:49 man/man1/axis.1:58
+#: man/man1/axis-remote.1:70 man/man1/debuglevel.1:49
+#: man/man1/gladevcp_demo.1:50 man/man1/gmoccapy.1:57
+#: man/man1/gremlin_view.1:93 man/man1/gscreen.1:57 man/man1/halcmd.1:420
+#: man/man1/halcmd_twopass.1:50 man/man1/hal-histogram.1:50
+#: man/man1/halmeter.1:113 man/man1/halreport.1:66 man/man1/halrmt.1:301
+#: man/man1/halrun.1:96 man/man1/halsampler.1:154 man/man1/halscope.1:49
+#: man/man1/halshow.1:72 man/man1/haltcl.1:87 man/man1/halui.1:576
+#: man/man1/hbmgui.1:50 man/man1/hexagui.1:50 man/man1/image-to-gcode.1:51
+#: man/man1/inivar.1:57 man/man1/io.1:125 man/man1/iov2.1:180
+#: man/man1/latency-histogram.1:118 man/man1/latency-plot.1:84
 #: man/man1/latency-test.1:51 man/man1/lineardelta.1:49
 #: man/man1/linuxcnc_info.1:49 man/man1/linuxcnclcd.1:58
 #: man/man1/linuxcncmkdesktop.1:49 man/man1/linuxcnc_module_helper.1:49
@@ -122097,46 +122195,7 @@ msgstr ""
 #: man/man1/simulate_probe.1:48 man/man1/stepconf.1:50 man/man1/teach-in.1:55
 #: man/man1/tooledit.1:50 man/man1/touchy.1:57 man/man1/update_ini.1:52
 #: man/man1/xhc-hb04-accels.1:49 man/man1/xyzac-trt-gui.1:50
-#: man/man1/xyzbc-trt-gui.1:50 man/man9/sampler.9:145 man/man9/streamer.9:222
-#, no-wrap
-msgid "REPORTING BUGS"
-msgstr "FEILRAPPORTERING"
-
-#. type: Plain text
-#: src/man/man1/halstreamer.1.adoc:98 src/man/man9/streamer.9.adoc:92
-#: man/man1/halmeter.1:119 man/man1/halsampler.1:158 man/man9/sampler.9:147
-#: man/man9/streamer.9:225
-msgid "Report bugs to jmkasunich AT users DOT sourceforge DOT net"
-msgstr "Rapporter feil til jmkasunich AT users DOT sourceforge DOT net"
-
-#. type: SH
-#: src/man/man1/halstreamer.1.adoc:100 src/man/man1/xhc-whb04b-6.1.adoc:613
-#: src/man/man9/streamer.9.adoc:94 man/man1/5axisgui.1:51 man/man1/axis.1:60
-#: man/man1/axis-remote.1:72 man/man1/debuglevel.1:51
-#: man/man1/gladevcp_demo.1:52 man/man1/gmoccapy.1:59
-#: man/man1/gremlin_view.1:95 man/man1/gscreen.1:59 man/man1/halcmd.1:422
-#: man/man1/halcmd_twopass.1:52 man/man1/hal-histogram.1:52
-#: man/man1/halmeter.1:119 man/man1/halreport.1:68 man/man1/halrmt.1:303
-#: man/man1/halrun.1:98 man/man1/halsampler.1:158 man/man1/halscope.1:51
-#: man/man1/halshow.1:72 man/man1/haltcl.1:87 man/man1/halui.1:578
-#: man/man1/hbmgui.1:52 man/man1/hexagui.1:52 man/man1/image-to-gcode.1:53
-#: man/man1/inivar.1:59 man/man1/io.1:125 man/man1/iov2.1:180
-#: man/man1/latency-histogram.1:118 man/man1/latency-plot.1:84
-#: man/man1/latency-test.1:53 man/man1/lineardelta.1:51
-#: man/man1/linuxcnc_info.1:51 man/man1/linuxcnclcd.1:60
-#: man/man1/linuxcncmkdesktop.1:51 man/man1/linuxcnc_module_helper.1:51
-#: man/man1/linuxcncsvr.1:50 man/man1/linuxcnctop.1:54
-#: man/man1/linuxcnc_var.1:65 man/man1/maho600gui.1:52 man/man1/max5gui.1:52
-#: man/man1/mdi.1:67 man/man1/monitor-xhc-hb04.1:55 man/man1/motion-logger.1:52
-#: man/man1/ngcgui.1:51 man/man1/panelui.1:57 man/man1/pncconf.1:52
-#: man/man1/puma560gui.1:52 man/man1/pumagui.1:52 man/man1/pyngcgui.1:51
-#: man/man1/pyui.1:52 man/man1/pyvcp_demo.1:57 man/man1/qtvcp.1:51
-#: man/man1/rotarydelta.1:51 man/man1/rs274.1:96 man/man1/rtapi_app.1:51
-#: man/man1/scaragui.1:52 man/man1/schedrmt.1:223 man/man1/scorbot-er-3.1:58
-#: man/man1/simulate_probe.1:50 man/man1/stepconf.1:52 man/man1/teach-in.1:57
-#: man/man1/tooledit.1:52 man/man1/touchy.1:59 man/man1/update_ini.1:54
-#: man/man1/xhc-hb04-accels.1:51 man/man1/xyzac-trt-gui.1:52
-#: man/man1/xyzbc-trt-gui.1:52 man/man9/sampler.9:147 man/man9/streamer.9:225
+#: man/man1/xyzbc-trt-gui.1:50 man/man9/sampler.9:143 man/man9/streamer.9:225
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "ÅNDSVERKSRETTIGHETER"
@@ -123562,9 +123621,9 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: src/man/man1/xhc-whb04b-6.1.adoc:92 man/man1/halcmd.1:412
-#: man/man1/halmeter.1:72 man/man1/halrun.1:87 man/man9/eoffset_per_angle.9:101
-#: man/man9/logic.9:80 man/man9/moveoff.9:184 man/man9/ohmic.9:87
+#: src/man/man1/xhc-whb04b-6.1.adoc:92 man/man1/halmeter.1:72
+#: man/man9/eoffset_per_angle.9:101 man/man9/logic.9:80 man/man9/moveoff.9:184
+#: man/man9/ohmic.9:87
 #, no-wrap
 msgid "EXAMPLES"
 msgstr "EKSEMPLER"
@@ -125087,30 +125146,7 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: src/man/man1/xhc-whb04b-6.1.adoc:608 man/man1/5axisgui.1:42
-#: man/man1/axis.1:51 man/man1/axis-remote.1:63 man/man1/debuglevel.1:42
-#: man/man1/gladevcp_demo.1:43 man/man1/gmoccapy.1:50
-#: man/man1/gremlin_view.1:86 man/man1/gscreen.1:50 man/man1/halcmd.1:413
-#: man/man1/halcmd_twopass.1:43 man/man1/hal-histogram.1:43
-#: man/man1/halmeter.1:109 man/man1/halreport.1:59 man/man1/halrmt.1:294
-#: man/man1/halrun.1:88 man/man1/halsampler.1:148 man/man1/halscope.1:42
-#: man/man1/halshow.1:56 man/man1/halui.1:569 man/man1/hbmgui.1:43
-#: man/man1/hexagui.1:43 man/man1/image-to-gcode.1:44 man/man1/inivar.1:50
-#: man/man1/latency-test.1:44 man/man1/lineardelta.1:42
-#: man/man1/linuxcnc_info.1:42 man/man1/linuxcnclcd.1:51
-#: man/man1/linuxcncmkdesktop.1:42 man/man1/linuxcnc_module_helper.1:42
-#: man/man1/linuxcncsvr.1:41 man/man1/linuxcnctop.1:45
-#: man/man1/linuxcnc_var.1:56 man/man1/maho600gui.1:43 man/man1/max5gui.1:43
-#: man/man1/mdi.1:58 man/man1/monitor-xhc-hb04.1:46 man/man1/motion-logger.1:43
-#: man/man1/ngcgui.1:42 man/man1/panelui.1:48 man/man1/pncconf.1:43
-#: man/man1/puma560gui.1:43 man/man1/pumagui.1:43 man/man1/pyngcgui.1:42
-#: man/man1/pyui.1:43 man/man1/pyvcp_demo.1:48 man/man1/qtvcp.1:42
-#: man/man1/rotarydelta.1:42 man/man1/rs274.1:87 man/man1/rtapi_app.1:42
-#: man/man1/scaragui.1:43 man/man1/schedrmt.1:214 man/man1/scorbot-er-3.1:49
-#: man/man1/simulate_probe.1:41 man/man1/stepconf.1:43 man/man1/teach-in.1:48
-#: man/man1/tooledit.1:43 man/man1/touchy.1:50 man/man1/update_ini.1:45
-#: man/man1/xhc-hb04-accels.1:42 man/man1/xyzac-trt-gui.1:43
-#: man/man1/xyzbc-trt-gui.1:43 man/man9/sampler.9:137
+#: src/man/man1/xhc-whb04b-6.1.adoc:608 man/man1/halshow.1:56
 #, no-wrap
 msgid "HISTORY"
 msgstr "HISTORIE"
@@ -125339,35 +125375,34 @@ msgid "*halstreamer*(1) *sampler*(9) *halsampler*(1)\n"
 msgstr ""
 
 #. type: SH
-#: src/man/man9/streamer.9.adoc:81 man/man1/5axisgui.1:44 man/man1/axis.1:53
-#: man/man1/axis-remote.1:65 man/man1/debuglevel.1:44
-#: man/man1/gladevcp_demo.1:45 man/man1/gmoccapy.1:52
-#: man/man1/gremlin_view.1:88 man/man1/gs2_vfd.1:177 man/man1/gscreen.1:52
-#: man/man1/halcmd.1:414 man/man1/halcmd_twopass.1:45
-#: man/man1/hal-histogram.1:45 man/man1/hal_input.1:183 man/man1/halmeter.1:111
-#: man/man1/halreport.1:61 man/man1/halrmt.1:296 man/man1/halrun.1:89
-#: man/man1/halsampler.1:150 man/man1/halscope.1:44 man/man1/halshow.1:65
-#: man/man1/halui.1:571 man/man1/hbmgui.1:45 man/man1/hexagui.1:45
-#: man/man1/image-to-gcode.1:46 man/man1/inivar.1:52
+#: src/man/man9/streamer.9.adoc:81 man/man1/5axisgui.1:42 man/man1/axis.1:51
+#: man/man1/axis-remote.1:63 man/man1/debuglevel.1:42
+#: man/man1/gladevcp_demo.1:43 man/man1/gmoccapy.1:50
+#: man/man1/gremlin_view.1:86 man/man1/gs2_vfd.1:177 man/man1/gscreen.1:50
+#: man/man1/halcmd.1:412 man/man1/halcmd_twopass.1:43
+#: man/man1/hal-histogram.1:43 man/man1/hal_input.1:183 man/man1/halreport.1:59
+#: man/man1/halrmt.1:294 man/man1/halrun.1:87 man/man1/halscope.1:42
+#: man/man1/halshow.1:65 man/man1/halui.1:569 man/man1/hbmgui.1:43
+#: man/man1/hexagui.1:43 man/man1/image-to-gcode.1:44 man/man1/inivar.1:50
 #: man/man1/latency-histogram.1:111 man/man1/latency-plot.1:77
-#: man/man1/latency-test.1:46 man/man1/lineardelta.1:44
-#: man/man1/linuxcnc_info.1:44 man/man1/linuxcnclcd.1:53
-#: man/man1/linuxcncmkdesktop.1:44 man/man1/linuxcnc_module_helper.1:44
-#: man/man1/linuxcncsvr.1:43 man/man1/linuxcnctop.1:47
-#: man/man1/linuxcnc_var.1:58 man/man1/maho600gui.1:45 man/man1/max5gui.1:45
-#: man/man1/mdi.1:60 man/man1/monitor-xhc-hb04.1:48 man/man1/motion-logger.1:45
-#: man/man1/ngcgui.1:44 man/man1/panelui.1:50 man/man1/pncconf.1:45
-#: man/man1/puma560gui.1:45 man/man1/pumagui.1:45 man/man1/pyngcgui.1:44
-#: man/man1/pyui.1:45 man/man1/pyvcp_demo.1:50 man/man1/qtvcp.1:44
-#: man/man1/rotarydelta.1:44 man/man1/rs274.1:89 man/man1/rtapi_app.1:44
-#: man/man1/scaragui.1:45 man/man1/schedrmt.1:216 man/man1/scorbot-er-3.1:51
-#: man/man1/simulate_probe.1:43 man/man1/stepconf.1:45 man/man1/teach-in.1:50
-#: man/man1/tooledit.1:45 man/man1/touchy.1:52 man/man1/update_ini.1:47
-#: man/man1/xhc-hb04-accels.1:44 man/man1/xyzac-trt-gui.1:45
-#: man/man1/xyzbc-trt-gui.1:45 man/man3/hal_stream.3hal:209
+#: man/man1/latency-test.1:44 man/man1/lineardelta.1:42
+#: man/man1/linuxcnc_info.1:42 man/man1/linuxcnclcd.1:51
+#: man/man1/linuxcncmkdesktop.1:42 man/man1/linuxcnc_module_helper.1:42
+#: man/man1/linuxcncsvr.1:41 man/man1/linuxcnctop.1:45
+#: man/man1/linuxcnc_var.1:56 man/man1/maho600gui.1:43 man/man1/max5gui.1:43
+#: man/man1/mdi.1:58 man/man1/monitor-xhc-hb04.1:46 man/man1/motion-logger.1:43
+#: man/man1/ngcgui.1:42 man/man1/panelui.1:48 man/man1/pncconf.1:43
+#: man/man1/puma560gui.1:43 man/man1/pumagui.1:43 man/man1/pyngcgui.1:42
+#: man/man1/pyui.1:43 man/man1/pyvcp_demo.1:48 man/man1/qtvcp.1:42
+#: man/man1/rotarydelta.1:42 man/man1/rs274.1:87 man/man1/rtapi_app.1:42
+#: man/man1/scaragui.1:43 man/man1/schedrmt.1:214 man/man1/scorbot-er-3.1:49
+#: man/man1/simulate_probe.1:41 man/man1/stepconf.1:43 man/man1/teach-in.1:48
+#: man/man1/tooledit.1:43 man/man1/touchy.1:50 man/man1/update_ini.1:45
+#: man/man1/xhc-hb04-accels.1:42 man/man1/xyzac-trt-gui.1:43
+#: man/man1/xyzbc-trt-gui.1:43 man/man3/hal_stream.3hal:209
 #: man/man9/classicladder.9:72 man/man9/hm2_eth.9:191 man/man9/motion.9:723
-#: man/man9/opto_ac5.9:60 man/man9/pid.9:430 man/man9/sampler.9:139
-#: man/man9/streamer.9:216 man/man9/threads.9:44
+#: man/man9/opto_ac5.9:60 man/man9/pid.9:430 man/man9/streamer.9:216
+#: man/man9/threads.9:44
 #, no-wrap
 msgid "BUGS"
 msgstr "FEIL"
@@ -129061,7 +129096,7 @@ msgid ""
 msgstr ""
 
 #. type: Title ==
-#: src/motion/switchkins.adoc:313 src/tooldatabase/tooldatabase.adoc:213
+#: src/motion/switchkins.adoc:313 src/tooldatabase/tooldatabase.adoc:244
 #, no-wrap
 msgid "Simulation configs"
 msgstr ""
@@ -153596,25 +153631,22 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:131
+#: src/tooldatabase/tooldatabase.adoc:137
 msgid ""
-"By default, requests for tool data are made at startup only.  A database "
-"program may update tool usage data on a continuous basis so long-lived "
-"LinuxCNC applications may benefit by refreshing the tool data.  The G-code "
-"command *G10 L0* can be used to request a tool data reload ('g' command) "
-"from within G-code programs or by MDI."
-msgstr ""
-
-#. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:135
-msgid ""
-"A reload operation is also typically provided by a Graphical User Interface "
-"(GUI) so that on-demand reloads can be requested.  For example, a python GUI "
-"application can use:"
+"Tool data changes made within LinuxCNC ('p','u','l' commands) are pushed "
+"immediately to the *db_program* which is expected to synchronize its source "
+"data.  By default, LinuxCNC requests for tool data ('g' commands) are made "
+"at startup only.  A database program may update tool usage data on a "
+"continuous basis so long-lived LinuxCNC applications may benefit by "
+"refreshing the tool data provided by the *db_program*.  The G-code command "
+"*G10L0* can be used to request a tool data reload ('g' command) from within "
+"G-code programs or by MDI.  A reload operation is also typically provided by "
+"a Graphical User Interface (GUI) so that on-demand reloads can be "
+"requested.  For example, a python GUI application can use:"
 msgstr ""
 
 #. type: delimited block -
-#: src/tooldatabase/tooldatabase.adoc:141
+#: src/tooldatabase/tooldatabase.adoc:143
 #, no-wrap
 msgid ""
 "#!/usr/bin/env python3\n"
@@ -153622,14 +153654,54 @@ msgid ""
 "command().load_tool_table()\n"
 msgstr ""
 
+#. type: Plain text
+#: src/tooldatabase/tooldatabase.adoc:150
+msgid ""
+"Alternatively, a *db_program* may push its local data changes to synchronize "
+"its data with LinuxCNC by using the load_tool_table()  interface command.  "
+"Commands which push changes to LinuxCNC may be rejected if the interpreter "
+"is running.  The interpreter state can be checked before issuing a "
+"load_tool_table() command.  Example:"
+msgstr ""
+
+#. type: delimited block -
+#: src/tooldatabase/tooldatabase.adoc:161
+#, no-wrap
+msgid ""
+"#! /usr/bin/env python3\n"
+"import linuxcnc\n"
+"s = linuxcnc.stat()\n"
+"s.poll()\n"
+"if s.interp_state == linuxcnc.INTERP_IDLE:\n"
+"    linuxcnc.command().load_tool_table()\n"
+"else: # defer until interp not idle\n"
+"   ...\n"
+msgstr ""
+
+#. type: Plain text
+#: src/tooldatabase/tooldatabase.adoc:168
+msgid ""
+"If the database application adds or removes tools after initialization, a "
+"call to tooldb_tools() must be issued with an updated user_tools list.  The "
+"updated list of tools will be used on subsequent get commands or "
+"load_tool_table()  requests."
+msgstr ""
+
+#. type: Plain text
+#: src/tooldatabase/tooldatabase.adoc:172
+msgid ""
+"Removal of a tool number should only be done if the tool number is not "
+"currently loaded in spindle."
+msgstr ""
+
 #. type: Title ====
-#: src/tooldatabase/tooldatabase.adoc:143
+#: src/tooldatabase/tooldatabase.adoc:174
 #, no-wrap
 msgid "Debug Environmental Variables"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:148
+#: src/tooldatabase/tooldatabase.adoc:179
 msgid ""
 "Exporting the environmental variable DB_SHOW enables LinuxCNC prints (to "
 "stdout) that show tool data retrieved from the *db_program* at startup and "
@@ -153637,61 +153709,61 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:151
+#: src/tooldatabase/tooldatabase.adoc:182
 msgid ""
 "Exporting the environmental variable DB_DEBUG enables LinuxCNC prints (to "
 "stdout) for additional debugging information about interface activity."
 msgstr ""
 
 #. type: Title ===
-#: src/tooldatabase/tooldatabase.adoc:152
+#: src/tooldatabase/tooldatabase.adoc:183
 #, no-wrap
 msgid "Example program"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:157
+#: src/tooldatabase/tooldatabase.adoc:188
 msgid ""
 "An example *db_program* (implemented as a python script) is provided with "
 "the simulation examples.  The program demonsrates the required operations to:"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:159
+#: src/tooldatabase/tooldatabase.adoc:190
 msgid "acknowledge startup version"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:160
+#: src/tooldatabase/tooldatabase.adoc:191
 msgid "receive tool data requests: 'g' (*get* command)"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:161
+#: src/tooldatabase/tooldatabase.adoc:192
 #, no-wrap
 msgid "receive tool data updates:   'p' (*put* command)\n"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:162
+#: src/tooldatabase/tooldatabase.adoc:193
 #, no-wrap
 msgid "receive tool load updates:   'l' (*load_spindle* command)\n"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:163
+#: src/tooldatabase/tooldatabase.adoc:194
 #, no-wrap
 msgid "receive tool unload updates: 'u' (*unload_spindle* command)\n"
 msgstr ""
 
 #. type: Title ===
-#: src/tooldatabase/tooldatabase.adoc:164
+#: src/tooldatabase/tooldatabase.adoc:195
 #, no-wrap
 msgid "Python tooldb module"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:171
+#: src/tooldatabase/tooldatabase.adoc:202
 msgid ""
 "The example program uses a LinuxCNC provided python module ('tooldb')  that "
 "manages the low-level details for communication and version verification.  "
@@ -153701,20 +153773,20 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:174
+#: src/tooldatabase/tooldatabase.adoc:205
 msgid ""
 "The *db_program* uses the 'tooldb' module by implementing the following "
 "python code:"
 msgstr ""
 
 #. type: delimited block -
-#: src/tooldatabase/tooldatabase.adoc:178
+#: src/tooldatabase/tooldatabase.adoc:209
 #, no-wrap
 msgid "user_tools = list(...)   # list of available tool numbers\n"
 msgstr ""
 
 #. type: delimited block -
-#: src/tooldatabase/tooldatabase.adoc:192
+#: src/tooldatabase/tooldatabase.adoc:223
 #, no-wrap
 msgid ""
 "def user_get_tool(toolno):\n"
@@ -153733,7 +153805,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/tooldatabase/tooldatabase.adoc:198
+#: src/tooldatabase/tooldatabase.adoc:229
 #, no-wrap
 msgid ""
 "#------------------------------------------------------------\n"
@@ -153744,7 +153816,7 @@ msgid ""
 msgstr ""
 
 #. type: delimited block -
-#: src/tooldatabase/tooldatabase.adoc:206
+#: src/tooldatabase/tooldatabase.adoc:237
 #, no-wrap
 msgid ""
 "tooldb_tools(user_tools)\n"
@@ -153757,7 +153829,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:212
+#: src/tooldatabase/tooldatabase.adoc:243
 msgid ""
 "Use of 'tooldb' is not required -- it is provided as a demonstration of the "
 "required interface and as a convenience for implementing python-based "
@@ -153765,31 +153837,31 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:216
+#: src/tooldatabase/tooldatabase.adoc:247
 msgid "Simulation configs using the axis gui:"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:218
+#: src/tooldatabase/tooldatabase.adoc:249
 #, no-wrap
 msgid "configs/sim/axis/db_demo/*db_ran*.ini    (random_toolchanger)\n"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:219
+#: src/tooldatabase/tooldatabase.adoc:250
 #, no-wrap
 msgid "configs/sim/axis/db_demo/*db_nonran*.ini (nonrandom_toolchanger)\n"
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:222
+#: src/tooldatabase/tooldatabase.adoc:253
 msgid ""
 "Each sim config simulates a *db_program* implementing a database with 10 "
 "tools numbered 10--19."
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:228
+#: src/tooldatabase/tooldatabase.adoc:259
 #, no-wrap
 msgid ""
 "The *db_program* is provided by a single script (db.py) and symbolic\n"
@@ -153800,7 +153872,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:233
+#: src/tooldatabase/tooldatabase.adoc:264
 msgid ""
 "The sim configs demonstrate the use of the python 'tooldb' interface module "
 "and implement a basic flat-file database that tracks tool time usage for "
@@ -153809,7 +153881,26 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: src/tooldatabase/tooldatabase.adoc:240
+#: src/tooldatabase/tooldatabase.adoc:270
+msgid ""
+"The sim configs use a primary task to monitor and respond to tool updates "
+"initiated from within LinuxCNC.  Separate, concurrent tasks show the code "
+"required when changes are initiated by the *db_program* and demonstrate "
+"methods for synchronizing LinuxCNC internal tooldata.  Examples include:"
+msgstr ""
+
+#. type: Plain text
+#: src/tooldatabase/tooldatabase.adoc:272
+msgid "updates of tool parameters"
+msgstr ""
+
+#. type: Plain text
+#: src/tooldatabase/tooldatabase.adoc:273
+msgid "addition and removal of tool numbers"
+msgstr ""
+
+#. type: Plain text
+#: src/tooldatabase/tooldatabase.adoc:280
 msgid ""
 "When a *db_program* is used in conjunction with a random tool changer "
 "([EMCIO]RANDOM_TOOLCHANGER), LinuxCNC maintains a file ('db_spindle.tbl' in "
@@ -155581,46 +155672,72 @@ msgstr ""
 "for LinuxCNC og HAL, tilgjengelig i /usr/share/doc/LinuxCNC/."
 
 #. type: Plain text
-#: man/man1/5axisgui.1:46 man/man1/axis.1:55 man/man1/axis-remote.1:67
-#: man/man1/debuglevel.1:46 man/man1/gladevcp_demo.1:47 man/man1/gmoccapy.1:54
-#: man/man1/gremlin_view.1:90 man/man1/gscreen.1:54 man/man1/halcmd.1:416
-#: man/man1/halcmd_twopass.1:47 man/man1/hal-histogram.1:47
-#: man/man1/halreport.1:63 man/man1/halrun.1:91 man/man1/halscope.1:46
-#: man/man1/halshow.1:67 man/man1/hbmgui.1:47 man/man1/hexagui.1:47
-#: man/man1/image-to-gcode.1:48 man/man1/inivar.1:54
+#: man/man1/5axisgui.1:44 man/man1/axis.1:53 man/man1/axis-remote.1:65
+#: man/man1/debuglevel.1:44 man/man1/gladevcp_demo.1:45 man/man1/gmoccapy.1:52
+#: man/man1/gremlin_view.1:88 man/man1/gscreen.1:52 man/man1/halcmd.1:414
+#: man/man1/halcmd_twopass.1:45 man/man1/hal-histogram.1:45
+#: man/man1/halreport.1:61 man/man1/halrun.1:89 man/man1/halscope.1:44
+#: man/man1/halshow.1:67 man/man1/halui.1:571 man/man1/hbmgui.1:45
+#: man/man1/hexagui.1:45 man/man1/image-to-gcode.1:46 man/man1/inivar.1:52
 #: man/man1/latency-histogram.1:113 man/man1/latency-plot.1:79
-#: man/man1/latency-test.1:48 man/man1/lineardelta.1:46
-#: man/man1/linuxcnclcd.1:55 man/man1/linuxcncmkdesktop.1:46
-#: man/man1/linuxcnc_module_helper.1:46 man/man1/linuxcncsvr.1:45
-#: man/man1/linuxcnctop.1:49 man/man1/linuxcnc_var.1:60
-#: man/man1/maho600gui.1:47 man/man1/max5gui.1:47 man/man1/mdi.1:62
-#: man/man1/monitor-xhc-hb04.1:50 man/man1/motion-logger.1:47
-#: man/man1/ngcgui.1:46 man/man1/panelui.1:52 man/man1/pncconf.1:47
-#: man/man1/puma560gui.1:47 man/man1/pumagui.1:47 man/man1/pyngcgui.1:46
-#: man/man1/pyui.1:47 man/man1/pyvcp_demo.1:52 man/man1/qtvcp.1:46
-#: man/man1/rotarydelta.1:46 man/man1/rs274.1:91 man/man1/rtapi_app.1:46
-#: man/man1/scaragui.1:47 man/man1/schedrmt.1:218 man/man1/scorbot-er-3.1:53
-#: man/man1/simulate_probe.1:45 man/man1/stepconf.1:47 man/man1/teach-in.1:52
-#: man/man1/tooledit.1:47 man/man1/touchy.1:54 man/man1/update_ini.1:49
-#: man/man1/xhc-hb04-accels.1:46 man/man1/xyzac-trt-gui.1:47
-#: man/man1/xyzbc-trt-gui.1:47
+#: man/man1/latency-test.1:46 man/man1/lineardelta.1:44
+#: man/man1/linuxcnclcd.1:53 man/man1/linuxcncmkdesktop.1:44
+#: man/man1/linuxcnc_module_helper.1:44 man/man1/linuxcncsvr.1:43
+#: man/man1/linuxcnctop.1:47 man/man1/linuxcnc_var.1:58
+#: man/man1/maho600gui.1:45 man/man1/max5gui.1:45 man/man1/mdi.1:60
+#: man/man1/monitor-xhc-hb04.1:48 man/man1/motion-logger.1:45
+#: man/man1/ngcgui.1:44 man/man1/panelui.1:50 man/man1/pncconf.1:45
+#: man/man1/puma560gui.1:45 man/man1/pumagui.1:45 man/man1/pyngcgui.1:44
+#: man/man1/pyui.1:45 man/man1/pyvcp_demo.1:50 man/man1/qtvcp.1:44
+#: man/man1/rotarydelta.1:44 man/man1/rs274.1:89 man/man1/rtapi_app.1:44
+#: man/man1/scaragui.1:45 man/man1/schedrmt.1:216 man/man1/scorbot-er-3.1:51
+#: man/man1/simulate_probe.1:43 man/man1/stepconf.1:45 man/man1/teach-in.1:50
+#: man/man1/tooledit.1:45 man/man1/touchy.1:52 man/man1/update_ini.1:47
+#: man/man1/xhc-hb04-accels.1:44 man/man1/xyzac-trt-gui.1:45
+#: man/man1/xyzbc-trt-gui.1:45
 msgid "None known at this time."
 msgstr "Ingen kjent for øyeblikket."
+
+#. type: Plain text
+#: man/man1/5axisgui.1:47 man/man1/debuglevel.1:47 man/man1/gladevcp_demo.1:48
+#: man/man1/gmoccapy.1:55 man/man1/gremlin_view.1:91 man/man1/gscreen.1:55
+#: man/man1/halcmd_twopass.1:48 man/man1/hal-histogram.1:48
+#: man/man1/halreport.1:64 man/man1/halrmt.1:299 man/man1/halscope.1:47
+#: man/man1/halshow.1:70 man/man1/hbmgui.1:48 man/man1/hexagui.1:48
+#: man/man1/image-to-gcode.1:49 man/man1/inivar.1:55
+#: man/man1/latency-histogram.1:115 man/man1/latency-plot.1:81
+#: man/man1/latency-test.1:49 man/man1/lineardelta.1:47
+#: man/man1/linuxcnc_info.1:47 man/man1/linuxcnclcd.1:56
+#: man/man1/linuxcncmkdesktop.1:47 man/man1/linuxcnc_module_helper.1:47
+#: man/man1/linuxcncsvr.1:46 man/man1/linuxcnctop.1:50
+#: man/man1/linuxcnc_var.1:61 man/man1/maho600gui.1:48 man/man1/max5gui.1:48
+#: man/man1/mdi.1:63 man/man1/monitor-xhc-hb04.1:51 man/man1/motion-logger.1:48
+#: man/man1/ngcgui.1:47 man/man1/panelui.1:53 man/man1/pncconf.1:48
+#: man/man1/puma560gui.1:48 man/man1/pumagui.1:48 man/man1/pyngcgui.1:47
+#: man/man1/pyui.1:48 man/man1/pyvcp_demo.1:53 man/man1/qtvcp.1:47
+#: man/man1/rotarydelta.1:47 man/man1/rs274.1:92 man/man1/rtapi_app.1:47
+#: man/man1/scaragui.1:48 man/man1/schedrmt.1:219 man/man1/scorbot-er-3.1:54
+#: man/man1/simulate_probe.1:46 man/man1/stepconf.1:48 man/man1/teach-in.1:53
+#: man/man1/tooledit.1:48 man/man1/touchy.1:55 man/man1/update_ini.1:50
+#: man/man1/xhc-hb04-accels.1:47 man/man1/xyzac-trt-gui.1:48
+#: man/man1/xyzbc-trt-gui.1:48
+msgid "This man page written by andypugh, as part of the LinuxCNC project."
+msgstr ""
+"Denne manualsiden ble skrevet av andypugh, som del av LinuxCNC-prosjektet."
 
 #. type: Plain text
 #: man/man1/5axisgui.1:49 man/man1/debuglevel.1:49 man/man1/gladevcp_demo.1:50
 #: man/man1/gmoccapy.1:57 man/man1/gremlin_view.1:93 man/man1/gscreen.1:57
 #: man/man1/halcmd_twopass.1:50 man/man1/hal-histogram.1:50
 #: man/man1/halreport.1:66 man/man1/halrmt.1:301 man/man1/halscope.1:49
-#: man/man1/halshow.1:70 man/man1/hbmgui.1:50 man/man1/hexagui.1:50
-#: man/man1/image-to-gcode.1:51 man/man1/inivar.1:57
-#: man/man1/latency-histogram.1:115 man/man1/latency-plot.1:81
-#: man/man1/latency-test.1:51 man/man1/lineardelta.1:49
-#: man/man1/linuxcnc_info.1:49 man/man1/linuxcnclcd.1:58
-#: man/man1/linuxcncmkdesktop.1:49 man/man1/linuxcnc_module_helper.1:49
-#: man/man1/linuxcncsvr.1:48 man/man1/linuxcnctop.1:52
-#: man/man1/linuxcnc_var.1:63 man/man1/maho600gui.1:50 man/man1/max5gui.1:50
-#: man/man1/mdi.1:65 man/man1/monitor-xhc-hb04.1:53 man/man1/motion-logger.1:50
+#: man/man1/halshow.1:72 man/man1/hbmgui.1:50 man/man1/hexagui.1:50
+#: man/man1/image-to-gcode.1:51 man/man1/inivar.1:57 man/man1/latency-test.1:51
+#: man/man1/lineardelta.1:49 man/man1/linuxcnc_info.1:49
+#: man/man1/linuxcnclcd.1:58 man/man1/linuxcncmkdesktop.1:49
+#: man/man1/linuxcnc_module_helper.1:49 man/man1/linuxcncsvr.1:48
+#: man/man1/linuxcnctop.1:52 man/man1/linuxcnc_var.1:63
+#: man/man1/maho600gui.1:50 man/man1/max5gui.1:50 man/man1/mdi.1:65
+#: man/man1/monitor-xhc-hb04.1:53 man/man1/motion-logger.1:50
 #: man/man1/ngcgui.1:49 man/man1/panelui.1:55 man/man1/pncconf.1:50
 #: man/man1/puma560gui.1:50 man/man1/pumagui.1:50 man/man1/pyngcgui.1:49
 #: man/man1/pyui.1:50 man/man1/pyvcp_demo.1:55 man/man1/qtvcp.1:49
@@ -155630,23 +155747,23 @@ msgstr "Ingen kjent for øyeblikket."
 #: man/man1/tooledit.1:50 man/man1/touchy.1:57 man/man1/update_ini.1:52
 #: man/man1/xhc-hb04-accels.1:49 man/man1/xyzac-trt-gui.1:50
 #: man/man1/xyzbc-trt-gui.1:50
-msgid "This man page written by andypugh, as part of the LinuxCNC project."
-msgstr ""
-"Denne manualsiden ble skrevet av andypugh, som del av LinuxCNC-prosjektet."
+msgid "Report bugs at https://github.com/LinuxCNC/linuxcnc/issues"
+msgstr "Rapporter feil på https://github.com/LinuxCNC/linuxcnc/issues"
 
 #. type: Plain text
 #: man/man1/5axisgui.1:51 man/man1/debuglevel.1:51 man/man1/gladevcp_demo.1:52
 #: man/man1/gmoccapy.1:59 man/man1/gremlin_view.1:95 man/man1/gscreen.1:59
 #: man/man1/halcmd_twopass.1:52 man/man1/hal-histogram.1:52
 #: man/man1/halreport.1:68 man/man1/halrmt.1:303 man/man1/halscope.1:51
-#: man/man1/halshow.1:72 man/man1/hbmgui.1:52 man/man1/hexagui.1:52
-#: man/man1/image-to-gcode.1:53 man/man1/inivar.1:59 man/man1/latency-test.1:53
-#: man/man1/lineardelta.1:51 man/man1/linuxcnc_info.1:51
-#: man/man1/linuxcnclcd.1:60 man/man1/linuxcncmkdesktop.1:51
-#: man/man1/linuxcnc_module_helper.1:51 man/man1/linuxcncsvr.1:50
-#: man/man1/linuxcnctop.1:54 man/man1/linuxcnc_var.1:65
-#: man/man1/maho600gui.1:52 man/man1/max5gui.1:52 man/man1/mdi.1:67
-#: man/man1/monitor-xhc-hb04.1:55 man/man1/motion-logger.1:52
+#: man/man1/halshow.1:74 man/man1/hbmgui.1:52 man/man1/hexagui.1:52
+#: man/man1/image-to-gcode.1:53 man/man1/inivar.1:59
+#: man/man1/latency-histogram.1:120 man/man1/latency-plot.1:86
+#: man/man1/latency-test.1:53 man/man1/lineardelta.1:51
+#: man/man1/linuxcnc_info.1:51 man/man1/linuxcnclcd.1:60
+#: man/man1/linuxcncmkdesktop.1:51 man/man1/linuxcnc_module_helper.1:51
+#: man/man1/linuxcncsvr.1:50 man/man1/linuxcnctop.1:54
+#: man/man1/linuxcnc_var.1:65 man/man1/maho600gui.1:52 man/man1/max5gui.1:52
+#: man/man1/mdi.1:67 man/man1/monitor-xhc-hb04.1:55 man/man1/motion-logger.1:52
 #: man/man1/ngcgui.1:51 man/man1/panelui.1:57 man/man1/pncconf.1:52
 #: man/man1/puma560gui.1:52 man/man1/pumagui.1:52 man/man1/pyngcgui.1:51
 #: man/man1/pyui.1:52 man/man1/pyvcp_demo.1:57 man/man1/qtvcp.1:51
@@ -155656,17 +155773,20 @@ msgstr ""
 #: man/man1/tooledit.1:52 man/man1/touchy.1:59 man/man1/update_ini.1:54
 #: man/man1/xhc-hb04-accels.1:51 man/man1/xyzac-trt-gui.1:52
 #: man/man1/xyzbc-trt-gui.1:52
-msgid "Report bugs at https://github.com/LinuxCNC/linuxcnc/issues"
-msgstr "Rapporter feil på https://github.com/LinuxCNC/linuxcnc/issues"
+msgid "Copyright \\(co 2020 andypugh."
+msgstr "\\(co 2020 andypugh."
 
 #. type: Plain text
-#: man/man1/5axisgui.1:53 man/man1/debuglevel.1:53 man/man1/gladevcp_demo.1:54
-#: man/man1/gmoccapy.1:61 man/man1/gremlin_view.1:97 man/man1/gscreen.1:61
+#: man/man1/5axisgui.1:53 man/man1/axis.1:62 man/man1/axis-remote.1:74
+#: man/man1/debuglevel.1:53 man/man1/gladevcp_demo.1:54 man/man1/gmoccapy.1:61
+#: man/man1/gremlin_view.1:97 man/man1/gscreen.1:61 man/man1/halcmd.1:425
 #: man/man1/halcmd_twopass.1:54 man/man1/hal-histogram.1:54
-#: man/man1/halreport.1:70 man/man1/halrmt.1:305 man/man1/halscope.1:53
-#: man/man1/halshow.1:74 man/man1/hbmgui.1:54 man/man1/hexagui.1:54
-#: man/man1/image-to-gcode.1:55 man/man1/inivar.1:61
-#: man/man1/latency-histogram.1:120 man/man1/latency-plot.1:86
+#: man/man1/halmeter.1:117 man/man1/halreport.1:70 man/man1/halrmt.1:305
+#: man/man1/halrun.1:101 man/man1/halsampler.1:158 man/man1/halscope.1:53
+#: man/man1/halshow.1:76 man/man1/haltcl.1:91 man/man1/halui.1:580
+#: man/man1/hbmgui.1:54 man/man1/hexagui.1:54 man/man1/image-to-gcode.1:55
+#: man/man1/inivar.1:61 man/man1/io.1:130 man/man1/iov2.1:184
+#: man/man1/latency-histogram.1:122 man/man1/latency-plot.1:88
 #: man/man1/latency-test.1:55 man/man1/lineardelta.1:53
 #: man/man1/linuxcnc_info.1:53 man/man1/linuxcnclcd.1:62
 #: man/man1/linuxcncmkdesktop.1:53 man/man1/linuxcnc_module_helper.1:53
@@ -155681,36 +155801,7 @@ msgstr "Rapporter feil på https://github.com/LinuxCNC/linuxcnc/issues"
 #: man/man1/simulate_probe.1:52 man/man1/stepconf.1:54 man/man1/teach-in.1:59
 #: man/man1/tooledit.1:54 man/man1/touchy.1:61 man/man1/update_ini.1:56
 #: man/man1/xhc-hb04-accels.1:53 man/man1/xyzac-trt-gui.1:54
-#: man/man1/xyzbc-trt-gui.1:54
-msgid "Copyright \\(co 2020 andypugh."
-msgstr "\\(co 2020 andypugh."
-
-#. type: Plain text
-#: man/man1/5axisgui.1:55 man/man1/axis.1:64 man/man1/axis-remote.1:76
-#: man/man1/debuglevel.1:55 man/man1/gladevcp_demo.1:56 man/man1/gmoccapy.1:63
-#: man/man1/gremlin_view.1:99 man/man1/gscreen.1:63 man/man1/halcmd.1:427
-#: man/man1/halcmd_twopass.1:56 man/man1/hal-histogram.1:56
-#: man/man1/halmeter.1:123 man/man1/halreport.1:72 man/man1/halrmt.1:307
-#: man/man1/halrun.1:103 man/man1/halsampler.1:162 man/man1/halscope.1:55
-#: man/man1/halshow.1:76 man/man1/haltcl.1:91 man/man1/halui.1:582
-#: man/man1/hbmgui.1:56 man/man1/hexagui.1:56 man/man1/image-to-gcode.1:57
-#: man/man1/inivar.1:63 man/man1/io.1:130 man/man1/iov2.1:184
-#: man/man1/latency-histogram.1:122 man/man1/latency-plot.1:88
-#: man/man1/latency-test.1:57 man/man1/lineardelta.1:55
-#: man/man1/linuxcnc_info.1:55 man/man1/linuxcnclcd.1:64
-#: man/man1/linuxcncmkdesktop.1:55 man/man1/linuxcnc_module_helper.1:55
-#: man/man1/linuxcncsvr.1:54 man/man1/linuxcnctop.1:58
-#: man/man1/linuxcnc_var.1:69 man/man1/maho600gui.1:56 man/man1/max5gui.1:56
-#: man/man1/mdi.1:71 man/man1/monitor-xhc-hb04.1:59 man/man1/motion-logger.1:56
-#: man/man1/ngcgui.1:55 man/man1/panelui.1:61 man/man1/pncconf.1:56
-#: man/man1/puma560gui.1:56 man/man1/pumagui.1:56 man/man1/pyngcgui.1:55
-#: man/man1/pyui.1:56 man/man1/pyvcp_demo.1:61 man/man1/qtvcp.1:55
-#: man/man1/rotarydelta.1:55 man/man1/rs274.1:100 man/man1/rtapi_app.1:55
-#: man/man1/scaragui.1:56 man/man1/schedrmt.1:227 man/man1/scorbot-er-3.1:62
-#: man/man1/simulate_probe.1:54 man/man1/stepconf.1:56 man/man1/teach-in.1:61
-#: man/man1/tooledit.1:56 man/man1/touchy.1:63 man/man1/update_ini.1:58
-#: man/man1/xhc-hb04-accels.1:55 man/man1/xyzac-trt-gui.1:56
-#: man/man1/xyzbc-trt-gui.1:56 man/man9/sampler.9:151
+#: man/man1/xyzbc-trt-gui.1:54 man/man9/sampler.9:147
 msgid ""
 "This is free software; see the source for copying conditions.  There is NO "
 "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
@@ -155761,17 +155852,17 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: man/man1/axis.1:58 man/man1/axis-remote.1:70
+#: man/man1/axis.1:56 man/man1/axis-remote.1:68
 msgid "This man page written by Alex Joni, as part of the LinuxCNC project."
 msgstr ""
 
 #. type: Plain text
-#: man/man1/axis.1:60 man/man1/axis-remote.1:72 man/man1/halui.1:578
+#: man/man1/axis.1:58 man/man1/axis-remote.1:70 man/man1/halui.1:576
 msgid "Report bugs to alex_joni AT users DOT sourceforge DOT net"
 msgstr ""
 
 #. type: Plain text
-#: man/man1/axis.1:62 man/man1/axis-remote.1:74
+#: man/man1/axis.1:60 man/man1/axis-remote.1:72
 msgid "Copyright \\(co 2007 Alex Joni."
 msgstr ""
 
@@ -157839,7 +157930,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: man/man1/halcmd.1:419
+#: man/man1/halcmd.1:417
 #, fuzzy
 #| msgid ""
 #| "Original version by John Kasunich, as part of the LinuxCNC project.  "
@@ -157852,19 +157943,19 @@ msgstr ""
 "Forbedringer av flere andre medlemmer av LinuxCNC-utviklingsgruppen."
 
 #. type: Plain text
-#: man/man1/halcmd.1:422 man/man1/halrun.1:98 man/man1/haltcl.1:87
+#: man/man1/halcmd.1:420 man/man1/halrun.1:96 man/man1/haltcl.1:87
 msgid ""
 "Report bugs to the E<.URL http://sf.net/p/emc/bugs/ \"LinuxCNC bug tracker"
 "\" .>"
 msgstr ""
 
 #. type: Plain text
-#: man/man1/halcmd.1:424 man/man1/halmeter.1:121 man/man1/halrun.1:100
+#: man/man1/halcmd.1:422 man/man1/halmeter.1:115 man/man1/halrun.1:98
 msgid "Copyright \\(co 2003 John Kasunich."
 msgstr ""
 
 #. type: Plain text
-#: man/man1/halcmd.1:430
+#: man/man1/halcmd.1:428
 msgid ""
 "B<halrun(1)> -- a convenience script to start a realtime environment, "
 "process a .hal or a .tcl file, and optionally start an interactive command "
@@ -160126,7 +160217,7 @@ msgid "  Stop\n"
 msgstr ""
 
 #. type: Plain text
-#: man/man1/halrmt.1:298
+#: man/man1/halrmt.1:296
 msgid "It is not know if this interface currently works."
 msgstr ""
 
@@ -160273,7 +160364,7 @@ msgid "display a brief help screen and exit"
 msgstr ""
 
 #. type: Plain text
-#: man/man1/halrun.1:95
+#: man/man1/halrun.1:93
 #, fuzzy
 #| msgid ""
 #| "Original version by John Kasunich, as part of the LinuxCNC project.  "
@@ -160287,7 +160378,7 @@ msgstr ""
 "Forbedringer av flere andre medlemmer av LinuxCNC-utviklingsgruppen."
 
 #. type: Plain text
-#: man/man1/halrun.1:105
+#: man/man1/halrun.1:103
 msgid "B<halcmd>(1), B<haltcl>(1)"
 msgstr ""
 
@@ -160446,7 +160537,7 @@ msgid "B<sampler>(9)  B<streamer>(9)  B<halstreamer>(1)"
 msgstr ""
 
 #. type: Plain text
-#: man/man1/halsampler.1:160 man/man9/sampler.9:149
+#: man/man1/halsampler.1:156 man/man9/sampler.9:145
 msgid "Copyright \\(co 2006 John Kasunich."
 msgstr ""
 
@@ -162563,19 +162654,14 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: man/man1/halui.1:573
-msgid "none known at this time."
-msgstr ""
-
-#. type: Plain text
-#: man/man1/halui.1:576
+#: man/man1/halui.1:574
 msgid ""
 "Written by Alex Joni, as part of the LinuxCNC project. Updated by John "
 "Thornton"
 msgstr ""
 
 #. type: Plain text
-#: man/man1/halui.1:580
+#: man/man1/halui.1:578
 msgid "Copyright \\(co 2006 Alex Joni."
 msgstr ""
 
@@ -164412,7 +164498,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: man/man1/linuxcnc_info.1:46
+#: man/man1/linuxcnc_info.1:44
 msgid "It appears to hang until the text editor is closed."
 msgstr ""
 
@@ -167774,15 +167860,10 @@ msgstr ""
 #: man/man9/bitslice.9:9 man/man9/bitwise.9:9 man/man9/bldc.9:9
 #: man/man9/blend.9:9 man/man9/carousel.9:9 man/man9/charge_pump.9:9
 #: man/man9/clarke2.9:9 man/man9/clarke3.9:9 man/man9/clarkeinv.9:9
-#: man/man9/comp.9:9 man/man9/constant.9:9 man/man9/conv_bit_float.9:9
-#: man/man9/conv_bit_s32.9:9 man/man9/conv_bit_u32.9:9
-#: man/man9/conv_float_s32.9:9 man/man9/conv_float_u32.9:9
-#: man/man9/conv_s32_bit.9:9 man/man9/conv_s32_float.9:9
-#: man/man9/conv_s32_u32.9:9 man/man9/conv_u32_bit.9:9
-#: man/man9/conv_u32_float.9:9 man/man9/conv_u32_s32.9:9
-#: man/man9/corexy_by_hal.9:9 man/man9/dbounce.9:9 man/man9/ddt.9:9
-#: man/man9/deadzone.9:9 man/man9/demux.9:9 man/man9/differential.9:9
-#: man/man9/edge.9:9 man/man9/eoffset_per_angle.9:9 man/man9/estop_latch.9:9
+#: man/man9/comp.9:9 man/man9/constant.9:9 man/man9/corexy_by_hal.9:9
+#: man/man9/dbounce.9:9 man/man9/ddt.9:9 man/man9/deadzone.9:9
+#: man/man9/demux.9:9 man/man9/differential.9:9 man/man9/edge.9:9
+#: man/man9/eoffset_per_angle.9:9 man/man9/estop_latch.9:9
 #: man/man9/feedcomp.9:9 man/man9/filter_kalman.9:9 man/man9/flipflop.9:9
 #: man/man9/gantry.9:9 man/man9/gearchange.9:9 man/man9/gray2bin.9:9
 #: man/man9/histobins.9:9 man/man9/hypot.9:9 man/man9/ilowpass.9:9
@@ -167809,7 +167890,7 @@ msgstr ""
 #: man/man9/xhc_hb04_util.9:9 man/man9/xor2.9:9
 #, fuzzy, no-wrap
 #| msgid "2022-07-09"
-msgid "2022-08-19"
+msgid "2022-08-21"
 msgstr "2022-07-09"
 
 #. type: Plain text
@@ -181084,6 +181165,18 @@ msgstr ""
 msgid "CONV_BIT_FLOAT"
 msgstr ""
 
+#. type: TH
+#: man/man9/conv_bit_float.9:9 man/man9/conv_bit_s32.9:9
+#: man/man9/conv_bit_u32.9:9 man/man9/conv_float_s32.9:9
+#: man/man9/conv_float_u32.9:9 man/man9/conv_s32_bit.9:9
+#: man/man9/conv_s32_float.9:9 man/man9/conv_s32_u32.9:9
+#: man/man9/conv_u32_bit.9:9 man/man9/conv_u32_float.9:9
+#: man/man9/conv_u32_s32.9:9
+#, fuzzy, no-wrap
+#| msgid "2022-07-09"
+msgid "2022-08-22"
+msgstr "2022-07-09"
+
 #. type: Plain text
 #: man/man9/conv_bit_float.9:13
 msgid "conv_bit_float - Convert a value from bit to float"
@@ -189640,7 +189733,9 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/kins.9:7
-msgid "For additional information, see the Documents 'Advanced Topics'"
+#, fuzzy
+#| msgid "For additional information, see the Documents 'Advanced Topics'"
+msgid "For additional information, see the Documents 'Advanced Topics':"
 msgstr "For ytterligere informasjon, se dokuments `Avanserte emner`:"
 
 #. type: Plain text
@@ -198386,10 +198481,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/plasmac.9:25
-#, fuzzy
-#| msgid "1.227"
-msgid "1.229"
-msgstr "1.227"
+msgid "1.230"
+msgstr ""
 
 #. type: Plain text
 #: man/man9/plasmac.9:27
@@ -205932,7 +206025,7 @@ msgstr ""
 #. type: TH
 #: man/man9/streamer.9:10
 #, no-wrap
-msgid "08/19/2022"
+msgid "08/12/2022"
 msgstr ""
 
 #. type: groff code
@@ -210167,6 +210260,11 @@ msgstr ""
 "toggle_section(this);\" id=\"manExpand\"/> <input type=\"button\" value="
 "\"Fold sammen manualsider\" onclick=\"return toggle_section(this);\" id="
 "\"manCollapse\"/>"
+
+#, fuzzy
+#~| msgid "1.227"
+#~ msgid "1.229"
+#~ msgstr "1.227"
 
 #, no-wrap
 #~ msgid "and2 Functions"

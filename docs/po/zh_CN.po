@@ -5,20 +5,21 @@
 #
 # 大宝剑 <lixin201601@outlook.com>, 2022.
 # 陈浩 <748812963@qq.com>, 2022.
+# panming <1042253456@qq.com>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-09-12 08:24+0200\n"
-"PO-Revision-Date: 2022-08-08 19:59+0000\n"
-"Last-Translator: 陈浩 <748812963@qq.com>\n"
+"PO-Revision-Date: 2022-09-18 02:07+0000\n"
+"Last-Translator: panming <1042253456@qq.com>\n"
 "Language-Team: none\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 4.14-dev\n"
+"X-Generator: Weblate 4.14.1\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -97,8 +98,7 @@ msgstr "写给文档编辑者的README"
 
 #. type: Title ==
 #: README.adoc:6
-#, fuzzy, no-wrap
-#| msgid "Adding files:"
+#, no-wrap
 msgid "Adding files"
 msgstr "添加文件"
 
@@ -187,6 +187,13 @@ msgid ""
 "postscript (not .eps) using QCAD, which is available for many systems, see "
 "link:https://repology.org/project/qcad/[here]."
 msgstr ""
+"许多文档都包含图纸。它们中的大多数最初是使用非开源的Windows应用程序EasyCAD创"
+"建的，然后导出到.eps文件并包含在文档中。原始的“源”文件（EasyCAD .FC7 "
+"格式）在开源系统上不可用。为了解决此问题，所有源文件都已转换为.dxf文件，"
+"并添加到 Git。.dxf文件可以使用多个CAD包进行编辑，并用作将来对图纸进行更改的“"
+"源”文件。它们可以使用QCAD从.dxf转换为postscript（不是."
+"eps），这适用于许多系统，请参阅链接：link:https://repology.org/project/qcad/"
+"[here].    "
 
 #. type: Plain text
 #: README.adoc:51
@@ -202,6 +209,12 @@ msgid ""
 "arrowheads to hollow before exporting them.  Hollow arrowheads don't look as "
 "nice as solid ones, but at least they are visible."
 msgstr ""
+"不幸的是，EasyCAD和AutoCAD支持一些QCAD不能正确导入的条目。包含一些LinuxCNC中"
+"使用的绘图功能，比如：圆形填充、箭头填充、非零线宽、点画线等。除非明确要求，"
+"否则QCAD将填充圆渲染为空，将所有的线条渲染为同样线宽，将点划线渲染为实现。这"
+"使得QCAD的绘制不那么有吸引力但是也能够接受。然而，QCAD根本就不会导入填充箭头"
+"，这极大影响画图质量。所以在导出箭头前采用EasyCAD来转换成空箭头。空箭头看起来"
+"没有实箭头那么好看，但是至少是可见的。"
 
 #. type: Plain text
 #: README.adoc:57
@@ -212,6 +225,9 @@ msgid ""
 "connection would remain broken. New lines with arrowheads can be created in "
 "Qcad with the 'leader' dimension tool."
 msgstr ""
+"导出后，箭头将失去与所在行的关系，如果移动了线，则需要手动移动和/或旋转箭头。"
+"我相信，即使将它们导入回EasyCad，线/箭头连接也会断开。可以使用“引线”"
+"尺寸工具在 Qcad 中创建带有箭头的新线。  "
 
 #. type: Plain text
 #: README.adoc:64
@@ -222,6 +238,9 @@ msgid ""
 "because of changes in the software, we will have to edit the DXF files, "
 "generate PostScript, and use the less pretty, but factually correct images."
 msgstr ""
+"因为带有填充线和圆圈，宽线和虚线的原始EPS文件看起来要好得多，所以它们将保留在"
+"Git中，并且可能应该用于文档，但是如果它们由于软件的变化而变得不准确，我们将不"
+"得不编辑DXF文件，生成PostScript，并使用不太漂亮的， 但事实上正确的图像。"
 
 #. type: Plain text
 #: README.adoc:72
@@ -234,16 +253,21 @@ msgid ""
 "files. If/when the DXF files are edited, they have to be converted to "
 "PostScript manually as follows:"
 msgstr ""
+"由于 QCAD 本身是一个 GUI 应用程序，因此 DXF 到 PostScript 的转换涉及点击式点"
+"击，并且无法自动化并成为生成文件的一部分。此外，并非每个人都会在其系统上安装Q"
+"CAD。因此，DXF 文件和生成的后脚本文件都存储在 Git 中，"
+"并且正常的文档构建过程仅使用 PostScript 文件。如果/当 DXF 文件被编辑时，"
+"必须手动将它们转换为 PostScript，如下所示："
 
 #. type: Plain text
 #: README.adoc:74
 msgid "Start QCAD"
-msgstr ""
+msgstr "启动QCAD"
 
 #. type: Plain text
 #: README.adoc:75
 msgid "File → Open → choose DXF file (the drawing appears in window)"
-msgstr ""
+msgstr "文件→打开“→选择”DXF 文件“（图形将会出现在窗口中）"
 
 #. type: Plain text
 #: README.adoc:77
@@ -843,7 +867,7 @@ msgstr ""
 #: INSTALL.adoc:125
 #, no-wrap
 msgid "`--version`"
-msgstr ""
+msgstr "`--版本`"
 
 #. type: Plain text
 #: INSTALL.adoc:127

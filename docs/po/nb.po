@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-09-18 07:59+0200\n"
-"PO-Revision-Date: 2022-09-01 14:59+0000\n"
+"PO-Revision-Date: 2022-09-24 13:48+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.14.1-dev\n"
+"X-Generator: Weblate 4.14.1\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -539,6 +539,9 @@ msgid ""
 "propagated into the PO files for each translation.  This can be done using "
 "the build system:"
 msgstr ""
+"Når kildedokumentet (engelsk) endres, så må POT-filen med alle oversettbare "
+"strenger oppdateres, og oppdateringen må spre seg videre til PO-filene for "
+"hver oversettelse. Dette kan gjøres med byggesystemet:"
 
 #. type: Plain text
 #: README.adoc:175
@@ -777,6 +780,12 @@ msgid ""
 "linuxcnc`.  `configure` will also replace some default values for your "
 "system (folders, paths, etc)."
 msgstr ""
+"Med et kjør-på-stedet-system (med andre ord, det du akkurat har hentet ut "
+"fra git), så er kjøreskriptet `scripts/linuxcnc`.  Umiddelbart etter utsjekk "
+"av en oppdatert kopi av LinuxCNC, så eksisterer ikke `scripts/linuxcnc`, kun "
+"et skript `scripts/linuxcnc.in`.  Ved å kjøre `configure` så vil filen bli "
+"omformet til `scripts/linuxcnc`.  `configure` vil også bytte inn noen "
+"forvalgte verdier som gjelder ditt system (mapper, stier, etc)."
 
 #. type: Title ===
 #: INSTALL.adoc:60
@@ -829,12 +838,14 @@ msgstr ""
 #: INSTALL.adoc:74
 #, no-wrap
 msgid "`config.log` file"
-msgstr ""
+msgstr "filen `config.log`"
 
 #. type: Plain text
 #: INSTALL.adoc:76
 msgid "Containing compiler output (useful mainly for debugging `configure`)."
 msgstr ""
+"Inneholder det kompilatoren skrev ut (hovedsaklig nyttig for å feilsøke "
+"`configure`)."
 
 #. type: Plain text
 #: INSTALL.adoc:81
@@ -844,12 +855,16 @@ msgid ""
 "`configure.ac` if you want to change `configure`, or regenerate it using a "
 "newer version of `autoconf`."
 msgstr ""
+"Filen *`configure.ac`brukes av skriptet `autogen.sh`, fra pakken `autoconf`, "
+"for å lage skriptet `configure. Du trenger kun `configure.ac` hvis du ønsker "
+"å endre `configure`, eller lage den på nytt med en nyere versjon av "
+"`autoconf`."
 
 #. type: Title ====
 #: INSTALL.adoc:82
 #, no-wrap
 msgid "Optional Features"
-msgstr ""
+msgstr "Valgbare egenskaper"
 
 #. type: Plain text
 #: INSTALL.adoc:89
@@ -860,6 +875,11 @@ msgid ""
 "RT patches (refer to the documentation of the project on how to achieve "
 "that)."
 msgstr ""
+"LinuxCNC kan kun kontrollere maskinvare hvis et _sanntidssystem_ er "
+"installert: enten *RT-PREEMPT* eller *RTAI*. Hvis du ikke har noen av dem "
+"installert, så kan du ikke kjøre LinuxCNC for å styre noen maskiner. "
+"Installer en av sanntidspatchene (se dokumentasjonen til prosjektet om "
+"hvordan det gjøres)."
 
 #.  FIXME Add pointers for RT install
 #. type: Plain text
@@ -879,6 +899,8 @@ msgid ""
 "To specify RT-PREEMPT or non-realtime, use `--with-realtime=uspace`.  "
 "Otherwise, use `--with-realtime=[location where rtai is installed]`."
 msgstr ""
+"For å oppgi RT-PREEMPT eller uten sanntid, bruk `--with-realtime=uspace`.  "
+"Ellers, bruk `--with-realtime=[stedet hvor rtai er installert]`."
 
 #. type: Plain text
 #: INSTALL.adoc:101
@@ -886,12 +908,14 @@ msgid ""
 "If you don't want to generate the documentation from source use `--disable-"
 "build-documentation`"
 msgstr ""
+"Hvis du ikke ønsker å bygge dokumentasjonen fra kildekoden, bruk `--disable-"
+"build-documentation`"
 
 #. type: Plain text
 #: INSTALL.adoc:103
 msgid ""
 "`configure` also accepts other arguments. Use `--help` to view the list."
-msgstr ""
+msgstr "`configure` tar også andre argumenter. Benytt `--help` for å se listen."
 
 #. type: Title ====
 #: INSTALL.adoc:104
@@ -1006,24 +1030,21 @@ msgstr ""
 
 #. type: Title =
 #: src/Master_Documentation.adoc:11
-#, fuzzy, no-wrap
-#| msgid "Machine Configurations"
+#, no-wrap
 msgid "Getting Started & Configuration"
-msgstr "Maskinoppsett"
+msgstr "Første steg & oppsett"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:14
-#, fuzzy, no-wrap
-#| msgid "Getting Started with LinuxCNC</a>"
+#, no-wrap
 msgid "Getting Started with LinuxCNC"
-msgstr "Komme i gang med LinuxCNC</a>"
+msgstr "Første steg med LinuxCNC"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:31
-#, fuzzy, no-wrap
-#| msgid "Developer Information</a>"
+#, no-wrap
 msgid "General User Information"
-msgstr "Utviklerinformasjon</a>"
+msgstr "Generell informasjon for brukere"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:50
@@ -1053,17 +1074,15 @@ msgstr ""
 
 #. type: Title =
 #: src/Master_Documentation.adoc:150
-#, fuzzy, no-wrap
-#| msgid "Hardware Examples</a>"
+#, no-wrap
 msgid "Hardware Examples"
-msgstr "Maskinvareeksempler</a>"
+msgstr "Maskinvareeksempler"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:164
-#, fuzzy, no-wrap
-#| msgid "G-Code Examples"
+#, no-wrap
 msgid "ClassicLadder"
-msgstr "G-kode-eksempler"
+msgstr "ClassicLadder"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:175
@@ -1106,10 +1125,9 @@ msgstr ""
 
 #. type: Title =
 #: src/Master_Documentation.adoc:301
-#, fuzzy, no-wrap
-#| msgid "Glossary, Copyright, History &amp; Overview</a>"
+#, no-wrap
 msgid "Glossary, Copyright & History"
-msgstr "Ordliste, Åndsverksrettigheter, historisk overblikk</a>"
+msgstr "Ordliste, åndsverksrettigheter & historie"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:304
@@ -8526,10 +8544,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/common/glossary.adoc:30
-#, fuzzy, no-wrap
-#| msgid "GMOCCAPY"
+#, no-wrap
 msgid "GMOCCAPY (GUI)"
-msgstr "GMOCCAPY"
+msgstr "GMOCCAPY (GUI)"
 
 #. type: Plain text
 #: src/common/glossary.adoc:36
@@ -20106,10 +20123,9 @@ msgstr ""
 #. constants are located in src/emc/usr_intf/axis/extensions/emcmodule.cc
 #. type: Title ==
 #: src/config/python-interface.adoc:18
-#, fuzzy, no-wrap
-#| msgid "Configure shell environment for LinuxCNC commands and Python modules"
+#, no-wrap
 msgid "The `linuxcnc` Python module"
-msgstr "Sett opp skallomgivelsen for LinuxCNC-kommandoer og Python-moduler"
+msgstr "Pythonmodulen `linuxcnc`"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:23
@@ -55173,10 +55189,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:715
-#, fuzzy, no-wrap
-#| msgid "Notes on LinuxCNC documentation"
+#, no-wrap
 msgid "Python LinuxCNC module"
-msgstr "Merknader om LinuxCNC-dokumentasjon"
+msgstr "LinuxCNC pythonmodul"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:719
@@ -56441,10 +56456,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:1295
-#, fuzzy, no-wrap
-#| msgid "LinuxCNC"
+#, no-wrap
 msgid "LinuxCNC Startup"
-msgstr "LinuxCNC"
+msgstr "LinuxCNC-oppstart"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1301
@@ -58964,10 +58978,9 @@ msgstr ""
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/axis.adoc:761 src/gui/axis.adoc:762
-#, fuzzy, no-wrap
-#| msgid "Lathe Radius Mode"
+#, no-wrap
 msgid "AXIS Lathe Mode"
-msgstr "Dreiebenk radiusmodus"
+msgstr "AXIS dreiebenkmodus"
 
 #. type: Target for macro image
 #: src/gui/axis.adoc:762
@@ -65795,32 +65808,27 @@ msgstr "Sett opp skallomgivelsen for LinuxCNC-kommandoer og Python-moduler"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2142
-#, fuzzy
-#| msgid "Configure shell environment for LinuxCNC commands and Python modules"
 msgid ""
 "`STAT` for access to LinuxCNC's raw status via the LinuxCNC Python module."
-msgstr "Sett opp skallomgivelsen for LinuxCNC-kommandoer og Python-moduler"
+msgstr ""
+"`STAT` for tilgang til den rå statusen til LinuxCNC via LinuxCNC-"
+"pythonmodulen."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2143
-#, fuzzy
-#| msgid "Configure shell environment for LinuxCNC commands and Python modules"
 msgid "`CMD` for access to LinuxCNC's commands via the LinuxCNC Python module."
-msgstr "Sett opp skallomgivelsen for LinuxCNC-kommandoer og Python-moduler"
+msgstr ""
+"`CMD` for tilgang til LinuxCNC sine kommandoer via LinuxCNC-pythonmodulen."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2144
-#, fuzzy
-#| msgid "There are some helper functions available:"
 msgid "`EXT` for access to the handler file functions if available."
-msgstr "Noen hjelpefunksjoner er tilgjengelig:"
+msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2145
-#, fuzzy
-#| msgid "Configure shell environment for LinuxCNC commands and Python modules"
 msgid "`linuxcnc` for access to the LinuxCNC Python module."
-msgstr "Sett opp skallomgivelsen for LinuxCNC-kommandoer og Python-moduler"
+msgstr "`linuxcnc` for tilgang til LinuxCNC-pythonmodulen."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2146
@@ -67914,10 +67922,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:106
-#, fuzzy
-#| msgid "There are some helper functions available:"
 msgid "There are some 'helper functions' - mostly used for widget support"
-msgstr "Noen hjelpefunksjoner er tilgjengelig:"
+msgstr ""
+"Det er noen hjelpefunksjoner - hovedsaklig brukt for skjermelementstøtte"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:116
@@ -76314,10 +76321,9 @@ msgstr ""
 
 #. type: Block title
 #: src/gui/halui.adoc:64
-#, fuzzy, no-wrap
-#| msgid "HAL file example:"
+#, no-wrap
 msgid "HAL file"
-msgstr "HAL-fileksempel:"
+msgstr "HAL-fil"
 
 #. type: delimited block -
 #: src/gui/halui.adoc:70
@@ -106114,10 +106120,9 @@ msgstr ""
 
 #. type: Table
 #: src/hal/components.adoc:173
-#, fuzzy, no-wrap
-#| msgid "Functions"
+#, no-wrap
 msgid "General logic function component."
-msgstr "Enkoder-funksjoner"
+msgstr "Kompontent for generelle logiske funksjoner."
 
 #. type: Table
 #: src/hal/components.adoc:174
@@ -106416,10 +106421,9 @@ msgstr ""
 
 #. type: Table
 #: src/hal/components.adoc:203
-#, fuzzy, no-wrap
-#| msgid "The name of the function"
+#, no-wrap
 msgid "Compute the derivative of the input function."
-msgstr "Funksjonens navn"
+msgstr "Beregn den deriverte av innverdifunksjonen."
 
 #. type: Table
 #: src/hal/components.adoc:204
@@ -212715,10 +212719,8 @@ msgstr ""
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:247
-#, fuzzy
-#| msgid "<a href=\"motion/pid-theory.html\">PID theory</a>"
 msgid "<a href=\"gui/axis.html\">AXIS, Keyboard GUI</a>"
-msgstr "<a href=\"motion/pid-theory.html\">PID-teori</a>"
+msgstr "<a href=\"gui/axis.html\">AXIS, tastatur-GUI</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:248
@@ -212999,10 +213001,8 @@ msgstr "<a href=\"code/building-linuxcnc.html\">LinuxCNC-bygging</a>"
 
 #. type: Content of: <html><body><h3>
 #: src/index.tmpl:323
-#, fuzzy
-#| msgid "Functions"
 msgid "General Information"
-msgstr "Enkoder-funksjoner"
+msgstr "Generell informasjon"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:325

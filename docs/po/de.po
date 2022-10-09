@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
-"POT-Creation-Date: 2022-10-05 07:53+0200\n"
+"POT-Creation-Date: 2022-10-09 16:04+0200\n"
 "PO-Revision-Date: 2022-10-09 10:52+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
@@ -15902,8 +15902,8 @@ msgid ""
 "'EMBED_TAB_COMMAND = halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x "
 "\\{XID\\} -u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui'"
 msgstr ""
-"'EMBED_TAB_COMMAND = halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x \\{"
-"XID\\} -u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui'"
+"'EMBED_TAB_COMMAND = halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x "
+"\\{XID\\} -u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui'"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:330
@@ -30565,8 +30565,8 @@ msgid ""
 "(Programmable Logic Controller). See the <<cha:classicladder,ClassicLadder "
 "Chapter>> for more information."
 msgstr ""
-"'Include ClassicLadder PLC' - Diese Option fügt die ClassicLadder PLC ("
-"Speicherprogrammierbare Steuerung) hinzu. Weitere Informationen finden Sie "
+"'Include ClassicLadder PLC' - Diese Option fügt die ClassicLadder PLC "
+"(Speicherprogrammierbare Steuerung) hinzu. Weitere Informationen finden Sie "
 "im Kapitel <cha:classicladder,ClassicLadder>>."
 
 #. type: Plain text
@@ -37421,17 +37421,17 @@ msgstr ""
 "Frequenz'; die Frequenz, bei der der PDM-Generator in der Anything-I/O-"
 "Platine entscheidet, ob er einen Puls oder ein Leerzeichen aussendet.  Jeder "
 "Impuls (und jedes Leerzeichen) in der PDM-Impulsfolge hat eine Dauer von 1/"
-"pdm_frequency Sekunden.  Wenn Sie beispielsweise die pdm_Frequenz auf 2*10^6^"
-" (2&thinsp;MHz) und das Tastverhältnis auf 50 % einstellen, erhalten Sie "
-"eine 1&thinsp;MHz-Rechteckwelle, die einem 1&thinsp;MHz-PWM-Signal mit 50 % "
-"Tastverhältnis entspricht. Der effektive Bereich dieses Parameters reicht "
-"von etwa 1525&thinsp;Hz bis zu knapp 100&thinsp;MHz. Beachten Sie, dass die "
-"maximale Frequenz durch die ClockHigh-Frequenz der Anything I/O-Karte "
-"bestimmt wird; die 5i20 und 7i43 haben beide einen 100&thinsp;MHz-Takt, was "
-"zu einer maximalen PDM-Frequenz von 100&thinsp;MHz führt. Andere Karten "
-"können andere Takte haben, was zu anderen maximalen PDM-Frequenzen führt. "
-"Wenn der Benutzer versucht, die Frequenz zu hoch einzustellen, wird sie auf "
-"die maximal unterstützte Frequenz der Karte begrenzt."
+"pdm_frequency Sekunden.  Wenn Sie beispielsweise die pdm_Frequenz auf "
+"2*10^6^ (2&thinsp;MHz) und das Tastverhältnis auf 50 % einstellen, erhalten "
+"Sie eine 1&thinsp;MHz-Rechteckwelle, die einem 1&thinsp;MHz-PWM-Signal mit "
+"50 % Tastverhältnis entspricht. Der effektive Bereich dieses Parameters "
+"reicht von etwa 1525&thinsp;Hz bis zu knapp 100&thinsp;MHz. Beachten Sie, "
+"dass die maximale Frequenz durch die ClockHigh-Frequenz der Anything I/O-"
+"Karte bestimmt wird; die 5i20 und 7i43 haben beide einen 100&thinsp;MHz-"
+"Takt, was zu einer maximalen PDM-Frequenz von 100&thinsp;MHz führt. Andere "
+"Karten können andere Takte haben, was zu anderen maximalen PDM-Frequenzen "
+"führt. Wenn der Benutzer versucht, die Frequenz zu hoch einzustellen, wird "
+"sie auf die maximal unterstützte Frequenz der Karte begrenzt."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:638
@@ -39864,10 +39864,10 @@ msgstr ""
 #: man/man9/steptest.9:16 man/man9/streamer.9:113 man/man9/sum2.9:16
 #: man/man9/supply.9:29 man/man9/thc.9:66 man/man9/thcud.9:75
 #: man/man9/threads.9:32 man/man9/threadtest.9:16 man/man9/time.9:101
-#: man/man9/timedelay.9:16 man/man9/timedelta.9:16 man/man9/tristate_bit.9:16
-#: man/man9/tristate_float.9:16 man/man9/updown.9:16 man/man9/watchdog.9:11
-#: man/man9/wcomp.9:16 man/man9/weighted_sum.9:20 man/man9/xhc_hb04_util.9:26
-#: man/man9/xor2.9:16
+#: man/man9/timedelay.9:16 man/man9/timedelta.9:16 man/man9/toggle2nist.9:44
+#: man/man9/toggle.9:27 man/man9/tristate_bit.9:16 man/man9/tristate_float.9:16
+#: man/man9/updown.9:16 man/man9/watchdog.9:11 man/man9/wcomp.9:16
+#: man/man9/weighted_sum.9:20 man/man9/xhc_hb04_util.9:26 man/man9/xor2.9:16
 #, no-wrap
 msgid "FUNCTIONS"
 msgstr "FUNKTIONEN"
@@ -63870,9 +63870,7 @@ msgstr "Beim Befehl G-Code *T__n__* (_n_ != 0):"
 #: src/gcode/tool-compensation.adoc:218
 #, no-wrap
 msgid "*iocontrol.0.tool-prep-index*  = _idx_ (index based on tooldata load sequence)\n"
-msgstr ""
-"*iocontrol.0.tool-prep-index* = _idx_ (Index basierend auf der Tooldaten-"
-"Ladesefolge)\n"
+msgstr "*iocontrol.0.tool-prep-index* = _idx_ (Index basierend auf der Tooldaten-Ladesefolge)\n"
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:219 src/gcode/tool-compensation.adoc:235
@@ -63884,8 +63882,7 @@ msgstr "*iocontrol.0.tool-prep-number* = _n_\n"
 #: src/gcode/tool-compensation.adoc:220
 #, no-wrap
 msgid "*iocontrol.0.tool-prep-pocket* = the pocket number for _n_\n"
-msgstr ""
-"*iocontrol.0.tool-prep-pocket* = die feste Platz-/Taschen-Nummer für _n_\n"
+msgstr "*iocontrol.0.tool-prep-pocket* = die feste Platz-/Taschen-Nummer für _n_\n"
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:221
@@ -64063,9 +64060,9 @@ msgstr ""
 "Bei Verwendung von [EMCIO]RANDOM_TOOLCHANGER = 0 (Standardeinstellung) ist "
 "die Taschennummer 'P' ein Parameter der Werkzeugdaten, die aus der tooldata-"
 "Quelle ([EMCIO]TOOL_TABLE oder [EMCIO]DB_PROGRAM) abgerufen werden.  In "
-"vielen Anwendungen ist es behoben, kann aber durch Änderungen am [EMCIO]"
-"TOOL_TABLE oder programmgesteuert geändert werden, wenn das [EMCIO]"
-"DB_PROGRAM verwendet wird.  LinuxCNC pusht Aktualisierungen an die "
+"vielen Anwendungen ist es behoben, kann aber durch Änderungen am "
+"[EMCIO]TOOL_TABLE oder programmgesteuert geändert werden, wenn das "
+"[EMCIO]DB_PROGRAM verwendet wird.  LinuxCNC pusht Aktualisierungen an die "
 "Datenquelle ([EMCIO]TOOL_TABLE oder [EMCIO]DB_PROGRAM) für die G-codes "
 "G10L1, G10L10, G10L11, M61.  LinuxCNC kann Werkzeugdaten-Aktualisierungen "
 "aus der Datenquelle über UI-Befehle (Benutzeroberfläche) (Python-Beispiel: "
@@ -73858,8 +73855,8 @@ msgid ""
 "configuration chapter."
 msgstr ""
 "Weitere Informationen zu den Einstellungen in der INI-Datei der "
-"Funktionsweise von AXIS, finden Sie im Kapitel INI-Konfiguration zur "
-"<<sub:ini:sec:display,Display Section>>."
+"Funktionsweise von AXIS, finden Sie im Kapitel INI-Konfiguration zur <<sub:"
+"ini:sec:display,Display Section>>."
 
 #. type: Title ===
 #: src/gui/axis.adoc:804
@@ -78478,9 +78475,7 @@ msgid ""
 "The shown value divided by the scale value, this is very useful, if the velocity is shown in units / min, but LinuxCNC expects it to be in units / second."
 msgstr ""
 "out float pin +\n"
-"Der angezeigte Wert geteilt durch den Skalenwert, ist dies sehr nützlich, "
-"wenn die Geschwindigkeit in Einheiten / min angezeigt wird, aber LinuxCNC "
-"erwartet, dass es in Einheiten / Sekunde sind."
+"Der angezeigte Wert geteilt durch den Skalenwert, ist dies sehr nützlich, wenn die Geschwindigkeit in Einheiten / min angezeigt wird, aber LinuxCNC erwartet, dass es in Einheiten / Sekunde sind."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:912 src/gui/gladevcp.adoc:1141
@@ -79114,10 +79109,8 @@ msgid ""
 "Select/deselect creation of a HAL pin to control the LED.\n"
 "With no HAL pin created LED can be controlled with a Python function."
 msgstr ""
-"Aktivierung/Deaktivierung der Erstellung eines HAL-Pins zur Steuerung der "
-"LED. +\n"
-"Wenn kein HAL-Pin erstellt wurde, kann die LED mit einer Python-Funktion "
-"gesteuert werden."
+"Aktivierung/Deaktivierung der Erstellung eines HAL-Pins zur Steuerung der LED. +\n"
+"Wenn kein HAL-Pin erstellt wurde, kann die LED mit einer Python-Funktion gesteuert werden."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:1106 src/gui/gladevcp.adoc:1797
@@ -80499,8 +80492,7 @@ msgid ""
 "You can use Python formatting to display the position with different precision.\n"
 "Default is \"%10.3f\"."
 msgstr ""
-"Sie können die Python-Formatierung verwenden, um die Position mit "
-"unterschiedlicher Genauigkeit anzuzeigen.\n"
+"Sie können die Python-Formatierung verwenden, um die Position mit unterschiedlicher Genauigkeit anzuzeigen.\n"
 "Standard ist \"%10.3f\"."
 
 #. type: Labeled list
@@ -80516,8 +80508,7 @@ msgid ""
 "You can use Python formatting to display the position with different precision.\n"
 "Default is \"%9.4f\"."
 msgstr ""
-"Sie können die Python-Formatierung verwenden, um die Position mit "
-"unterschiedlicher Genauigkeit anzuzeigen.\n"
+"Sie können die Python-Formatierung verwenden, um die Position mit unterschiedlicher Genauigkeit anzuzeigen.\n"
 "Standard ist \"%9.4f\"."
 
 #. type: Labeled list
@@ -80707,8 +80698,7 @@ msgid ""
 "Default is False."
 msgstr ""
 "`[Name des Widgets].set_to_diameter(state)`\n"
-"Wenn True, zeigt die DRO den Durchmesser und nicht den Radius an, d. h. den "
-"Achsenwert multipliziert mit 2 (speziell für Drehmaschinen erforderlich).\n"
+"Wenn True, zeigt die DRO den Durchmesser und nicht den Radius an, d. h. den Achsenwert multipliziert mit 2 (speziell für Drehmaschinen erforderlich).\n"
 "`state` = boolean (Wahr oder Falsch)\n"
 "Der Standardwert ist Falsch."
 
@@ -81040,9 +81030,7 @@ msgid ""
 "Must be a string, containing a valid directory path.\n"
 "Default is \"\\~\"."
 msgstr ""
-"Legt das Verzeichnis fest, in das gesprungen werden soll und das durch die "
-"entsprechende Schaltfläche in der unteren Schaltflächenliste ausgewählt wird "
-"(die 5. Schaltfläche von links).\n"
+"Legt das Verzeichnis fest, in das gesprungen werden soll und das durch die entsprechende Schaltfläche in der unteren Schaltflächenliste ausgewählt wird (die 5. Schaltfläche von links).\n"
 "Muss ein String sein, der einen gültigen Verzeichnispfad enthält.\n"
 "Voreinstellung ist \"\\~\"."
 
@@ -81769,9 +81757,7 @@ msgid ""
 "Allows you to directly set a row to highlight, e.g., in case you wish to use your own navigation controls. See the chapter on <<cha:gmoccapy,GMOCCAPY>>."
 msgstr ""
 "`[Widgetname].mark_active(\"G55\")`\n"
-"Ermöglicht es Ihnen, eine Zeile direkt zu markieren, z.B. wenn Sie Ihre "
-"eigenen Navigationskontrollen verwenden möchten. Siehe das Kapitel über "
-"<<cha:gmoccapy,GMOCCAPY>>."
+"Ermöglicht es Ihnen, eine Zeile direkt zu markieren, z.B. wenn Sie Ihre eigenen Navigationskontrollen verwenden möchten. Siehe das Kapitel über <<cha:gmoccapy,GMOCCAPY>>."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1996
@@ -82250,7 +82236,8 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2144
 msgid "`EXT` for access to the handler file functions if available."
-msgstr "`EXT` für den Zugriff auf die Handler-Dateifunktionen, falls verfügbar."
+msgstr ""
+"`EXT` für den Zugriff auf die Handler-Dateifunktionen, falls verfügbar."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2145
@@ -82983,8 +82970,8 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2392
 msgid "'Status': Reports the state of LinuxCNC. It wraps around 'Gstat'."
 msgstr ""
-"'Status': Meldet den Status von LinuxCNC. Es führt intern \"Gstat\" aus ("
-"\"wrapt\")."
+"'Status': Meldet den Status von LinuxCNC. Es führt intern \"Gstat\" aus "
+"(\"wrapt\")."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2394
@@ -83374,19 +83361,8 @@ msgid ""
 "For GladeVCP panel which respond to HAL inputs it may be important that the handler code can tell that the GladeVCP panel is currently active and displayed. For example a panel inside the Touchy interface might well need to perform an action when the switch connected to touchy.cycle-start is operated (in the same way that the native tabs respond differently to the same button).\n"
 "To make this possible a signal is sent from the GUI (at the time of writing, only Touchy) to the embedded tab. The signal is of type \"Gladevcp\" and the two messages sent are \"Visible\" and \"Hidden\". (Note that the signals  have a fixed length of 20 characters so only the first characters should be used in any comparison, hence the [:7] below.) A sample handler for these signals is:"
 msgstr ""
-"Für GladeVCP-Panels, die auf HAL-Eingaben reagieren, kann es wichtig sein, "
-"dass der Handler-Code erkennen kann, dass das GladeVCP-Panel gerade aktiv "
-"und angezeigt ist. Zum Beispiel könnte ein Panel innerhalb der Touchy-"
-"Schnittstelle durchaus eine Aktion ausführen müssen, wenn der mit touchy."
-"cycle-start verbundene Schalter betätigt wird (so wie die nativen Tabs "
-"unterschiedlich auf die gleiche Schaltfläche reagieren).\n"
-"Um dies zu ermöglichen, wird ein Signal von der GUI (zum Zeitpunkt des "
-"Schreibens nur Touchy) an die eingebettete Registerkarte gesendet. Das "
-"Signal ist vom Typ \"Gladevcp\" und die beiden gesendeten Nachrichten sind "
-"\"Sichtbar\" und \"Ausgeblendet\". (Beachten Sie, dass die Signale eine "
-"feste Länge von 20 Zeichen haben, so dass nur die ersten Zeichen in einem "
-"Vergleich verwendet werden sollten, daher die [:7] unten). Ein Beispiel für "
-"einen Handler für diese Signale ist:"
+"Für GladeVCP-Panels, die auf HAL-Eingaben reagieren, kann es wichtig sein, dass der Handler-Code erkennen kann, dass das GladeVCP-Panel gerade aktiv und angezeigt ist. Zum Beispiel könnte ein Panel innerhalb der Touchy-Schnittstelle durchaus eine Aktion ausführen müssen, wenn der mit touchy.cycle-start verbundene Schalter betätigt wird (so wie die nativen Tabs unterschiedlich auf die gleiche Schaltfläche reagieren).\n"
+"Um dies zu ermöglichen, wird ein Signal von der GUI (zum Zeitpunkt des Schreibens nur Touchy) an die eingebettete Registerkarte gesendet. Das Signal ist vom Typ \"Gladevcp\" und die beiden gesendeten Nachrichten sind \"Sichtbar\" und \"Ausgeblendet\". (Beachten Sie, dass die Signale eine feste Länge von 20 Zeichen haben, so dass nur die ersten Zeichen in einem Vergleich verwendet werden sollten, daher die [:7] unten). Ein Beispiel für einen Handler für diese Signale ist:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2568
@@ -83567,10 +83543,10 @@ msgid ""
 "`connect_signals()/signal_autoconnect()` (depending on the type of UI "
 "imported - GtkBuilder vs the old libglade format)."
 msgstr ""
-"Alle qualifizierenden Methodennamen werden mit "
-"'connect_signals()/signal_autoconnect()' mit dem Widget-Baum verbunden ("
-"abhängig von der Art der importierten Benutzeroberfläche - GtkBuilder im "
-"Vergleich zum alten libglade-Format)."
+"Alle qualifizierenden Methodennamen werden mit 'connect_signals()/"
+"signal_autoconnect()' mit dem Widget-Baum verbunden (abhängig von der Art "
+"der importierten Benutzeroberfläche - GtkBuilder im Vergleich zum alten "
+"libglade-Format)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2627
@@ -84323,8 +84299,7 @@ msgid ""
 msgstr ""
 "        # HAL pin with change callback.\n"
 "        # When the pin's value changes the callback is executed.\n"
-"        self.max_value = hal_glib.GPin(halcomp.newpin('max-value',  "
-"hal.HAL_FLOAT, hal.HAL_IN))\n"
+"        self.max_value = hal_glib.GPin(halcomp.newpin('max-value',  hal.HAL_FLOAT, hal.HAL_IN))\n"
 "        self.max_value.connect('value-changed', self._on_max_value_change)\n"
 
 #. type: delimited block -
@@ -84507,10 +84482,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2994
 #, no-wrap
 msgid "I defined a `hal_spinbutton` widget in Glade, and set a default `value` property in the corresponding adjustment. It comes up with zero?"
-msgstr ""
-"Ich habe ein \"hal_spinbutton\"-Widget in Glade definiert und eine Standard-"
-"Eigenschaft `value` in der entsprechenden Einstellung festgelegt. Wieso "
-"zeigt es Null?"
+msgstr "Ich habe ein \"hal_spinbutton\"-Widget in Glade definiert und eine Standard-Eigenschaft `value` in der entsprechenden Einstellung festgelegt. Wieso zeigt es Null?"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:3002
@@ -84558,11 +84530,11 @@ msgid ""
 "py in the same directory and confuses the import mechanism."
 msgstr ""
 "Starten Sie GladeVCP oder AXIS in einem Terminalfenster. Wenn Sie Python-"
-"Fehler erhalten, prüfen Sie, ob neben der neueren +/usr/lib/python2.6/"
-"dist-packages/_hal.so+ Datei noch eine +/usr/lib/python2.6/dist-packages/_hal"
-".so+ Datei herumliegt (Unterstrich beachten); wenn ja, entfernen Sie die +hal"
-".so+ Datei. Sie wurde durch hal.py im selben Verzeichnis ersetzt und "
-"verwirrt den Importmechanismus."
+"Fehler erhalten, prüfen Sie, ob neben der neueren +/usr/lib/python2.6/dist-"
+"packages/_hal.so+ Datei noch eine +/usr/lib/python2.6/dist-packages/_hal.so+ "
+"Datei herumliegt (Unterstrich beachten); wenn ja, entfernen Sie die +hal.so+ "
+"Datei. Sie wurde durch hal.py im selben Verzeichnis ersetzt und verwirrt den "
+"Importmechanismus."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:3016
@@ -85597,12 +85569,8 @@ msgid ""
 "GMOCCAPY 3 is included in the standard distribution of LinuxCNC since release 2.8. So the easiest way to get GMOCCAPY on your controlling PC, is just to download the http://www.linuxcnc.org/index.php/english/download[ISO] and install it from the CD/DVD/USB-stick.\n"
 "This allows you to receive updates with the regular Debian packages."
 msgstr ""
-" GMOCCAPY 3 ist in der Standardinstallation von LinuxCNC seit Version 2.8. "
-"Der einfachste Weg, GMOCCAPY auf Ihrem PC zu installieren, ist die http://www"
-".linuxcnc.org/index.php/english/download[ISO] und die Installation von der "
-"CD/DVD/USB-Stick.\n"
-"So können Sie auch Updates zusammen mit den regulären Debian Paketen "
-"erhalten."
+" GMOCCAPY 3 ist in der Standardinstallation von LinuxCNC seit Version 2.8. Der einfachste Weg, GMOCCAPY auf Ihrem PC zu installieren, ist die http://www.linuxcnc.org/index.php/english/download[ISO] und die Installation von der CD/DVD/USB-Stick.\n"
+"So können Sie auch Updates zusammen mit den regulären Debian Paketen erhalten."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:75
@@ -86373,9 +86341,8 @@ msgid ""
 "PangoMarkupFormat.html[Pango Markup]."
 msgstr ""
 "Die Nachrichten unterstützen die Auszeichnungssprache Pango. Detaillierte "
-"Informationen über die Auszeichnungssprache finden Sie unter "
-"https://developer.gnome.org/pango/stable/PangoMarkupFormat.html[Pango "
-"Markup]."
+"Informationen über die Auszeichnungssprache finden Sie unter https://"
+"developer.gnome.org/pango/stable/PangoMarkupFormat.html[Pango Markup]."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:327
@@ -86389,8 +86356,7 @@ msgid ""
 "*status* - Will just display a message as pop up window, using the messaging\n"
 "system of GMOCCAPY.\n"
 msgstr ""
-"*status* - Zeigt eine Nachricht in einem Pop-up-Fenster an, das "
-"Nachrichtensystem\n"
+"*status* - Zeigt eine Nachricht in einem Pop-up-Fenster an, das Nachrichtensystem\n"
 "System von GMOCCAPY nutzend.\n"
 
 #. type: Plain text
@@ -93684,8 +93650,7 @@ msgstr ""
 "'(gibt Float zurück)' - Wird gesendet, wenn sich die Jog-Rate geändert hat.\n"
 "LinuxCNC verfügt nicht über eine interne Jog-Geschwindigkeit.\n"
 "Dies ist die interne Jog-Rate von GStat.\n"
-"Es wird erwartet, dass sie in den nativen Einheiten der Maschine angegeben "
-"wird, unabhängig vom aktuellen Einheitenmodus."
+"Es wird erwartet, dass sie in den nativen Einheiten der Maschine angegeben wird, unabhängig vom aktuellen Einheitenmodus."
 
 #. type: Labeled list
 #: src/gui/gstat.adoc:252
@@ -93705,8 +93670,7 @@ msgstr ""
 "'(gibt Float zurück)' - Wird gesendet, wenn sich die Jog-Rate geändert hat.\n"
 "LinuxCNC verfügt über keine interne Jog-Geschwindigkeit.\n"
 "Dies ist die interne Jog-Rate von GStat.\n"
-"Es wird erwartet, dass sie in den nativen Einheiten der Maschine angegeben "
-"wird, unabhängig vom aktuellen Einheitenmodus."
+"Es wird erwartet, dass sie in den nativen Einheiten der Maschine angegeben wird, unabhängig vom aktuellen Einheitenmodus."
 
 #. type: Labeled list
 #: src/gui/gstat.adoc:258
@@ -93723,12 +93687,10 @@ msgid ""
 "This is GStat's internal jog increment.\n"
 "It is expected to be in the machine's native units regardless of the current unit mode ."
 msgstr ""
-"'(liefert Float, Text)' - Wird gesendet, wenn sich die Schrittweite geändert "
-"hat.\n"
+"'(liefert Float, Text)' - Wird gesendet, wenn sich die Schrittweite geändert hat.\n"
 "LinuxCNC verfügt über keine interne Schrittweite.\n"
 "Dies ist die interne Schrittweite von GStat.\n"
-"Es wird erwartet, dass es in den nativen Einheiten der Maschine angegeben "
-"wird, unabhängig vom aktuellen Einheitenmodus."
+"Es wird erwartet, dass es in den nativen Einheiten der Maschine angegeben wird, unabhängig vom aktuellen Einheitenmodus."
 
 #. type: Labeled list
 #: src/gui/gstat.adoc:264
@@ -93745,12 +93707,10 @@ msgid ""
 "This is GStat's internal angular jog increment.\n"
 "It is expected to be in the machine's native units regardless of the current unit mode ."
 msgstr ""
-"'(gibt float, text zurück)' - Wird gesendet, wenn sich das Winkeljog-"
-"Inkrement geändert hat.\n"
+"'(gibt float, text zurück)' - Wird gesendet, wenn sich das Winkeljog-Inkrement geändert hat.\n"
 "LinuxCNC hat kein internes Winkeljog-Inkrement.\n"
 "Dies ist das interne Winkeljog-Inkrement von GStat.\n"
-"Es wird erwartet, dass es sich unabhängig vom aktuellen Einheitenmodus in "
-"den nativen Einheiten der Maschine befindet."
+"Es wird erwartet, dass es sich unabhängig vom aktuellen Einheitenmodus in den nativen Einheiten der Maschine befindet."
 
 #. type: Labeled list
 #: src/gui/gstat.adoc:270
@@ -93830,8 +93790,7 @@ msgid ""
 "'(returns integer)' - Sent when LinuxCNC has read a new line.\n"
 "LinuxCNC does not update this for every type of line."
 msgstr ""
-"'(gibt eine ganze Zahl zurück)' - Wird gesendet, wenn LinuxCNC eine neue "
-"Zeile gelesen hat.\n"
+"'(gibt eine ganze Zahl zurück)' - Wird gesendet, wenn LinuxCNC eine neue Zeile gelesen hat.\n"
 "LinuxCNC aktualisiert diese nicht für jede Art von Zeile."
 
 #. type: Labeled list
@@ -93939,11 +93898,8 @@ msgid ""
 "'(returns pyobject, pyobject, pyobject, pyobject)' - Sent every 100&thinsp;ms.\n"
 "returns tuples of position, relative position, distance-to-go and the joint actual position. Before homing, on multi-joint axes, only joint position is valid."
 msgstr ""
-"'(liefert pyobject, pyobject, pyobject, pyobject)' - Wird alle 100&thinsp;ms "
-"gesendet.\n"
-"liefert Tupel von Position, relativer Position, Restweg und der aktuellen "
-"Gelenkposition. Vor der Referenzfahrt ist bei Multigelenkachsen nur die "
-"Gelenkposition gültig."
+"'(liefert pyobject, pyobject, pyobject, pyobject)' - Wird alle 100&thinsp;ms gesendet.\n"
+"liefert Tupel von Position, relativer Position, Restweg und der aktuellen Gelenkposition. Vor der Referenzfahrt ist bei Multigelenkachsen nur die Gelenkposition gültig."
 
 #. type: Labeled list
 #: src/gui/gstat.adoc:316
@@ -94049,8 +94005,7 @@ msgid ""
 "'(returns float)' - Sent when the maximum velocity override value changes\n"
 "in units per minute"
 msgstr ""
-"'(returns float)' - Wird gesendet, wenn sich der Override-Wert der maximalen "
-"Geschwindigkeit ändert\n"
+"'(returns float)' - Wird gesendet, wenn sich der Override-Wert der maximalen Geschwindigkeit ändert\n"
 "in Einheiten pro Minute"
 
 #. type: Labeled list
@@ -94265,8 +94220,7 @@ msgid ""
 "'(returns string, string)' - intended to be sent when an MDI line is selected by user.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(returns string, string)' - soll gesendet werden, wenn eine MDI-Zeile vom "
-"Benutzer ausgewählt wird. +\n"
+"'(returns string, string)' - soll gesendet werden, wenn eine MDI-Zeile vom Benutzer ausgewählt wird. +\n"
 "Dies hängt von den verwendeten Widgets / Bibliotheken ab."
 
 #. type: Labeled list
@@ -94282,8 +94236,7 @@ msgid ""
 "'(returns integer)' - intended to be sent when a G-code line is selected by user.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt eine ganze Zahl zurück)' - soll gesendet werden, wenn eine G-Code-"
-"Zeile vom Benutzer ausgewählt wird. +\n"
+"'(gibt eine ganze Zahl zurück)' - soll gesendet werden, wenn eine G-Code-Zeile vom Benutzer ausgewählt wird. +\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94299,8 +94252,7 @@ msgid ""
 "'(returns integer)' - intended to be sent when graphics line is selected by user.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt eine ganze Zahl zurück)' - soll gesendet werden, wenn der Benutzer "
-"eine Grafikzeile auswählt. +\n"
+"'(gibt eine ganze Zahl zurück)' - soll gesendet werden, wenn der Benutzer eine Grafikzeile auswählt. +\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94316,9 +94268,7 @@ msgid ""
 "'(returns integer)' - intended to return percentage done of loading a program or running a program.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt eine ganze Zahl zurück)' - soll den Prozentsatz zurückgeben, der beim "
-"Laden eines Programms oder bei der Ausführung eines Programms erreicht wurde."
-"\n"
+"'(gibt eine ganze Zahl zurück)' - soll den Prozentsatz zurückgeben, der beim Laden eines Programms oder bei der Ausführung eines Programms erreicht wurde.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94334,8 +94284,7 @@ msgid ""
 "'(returns string)' - intended to be sent when a G-code error is found when loading.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt String zurück)' - soll gesendet werden, wenn beim Laden ein G-Code-"
-"Fehler gefunden wird.\n"
+"'(gibt String zurück)' - soll gesendet werden, wenn beim Laden ein G-Code-Fehler gefunden wird.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94367,8 +94316,7 @@ msgid ""
 "'(returns string, Python dict or None)' - intended to be sent when graphics view is changed.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(liefert string, Python dict oder None)' - soll gesendet werden, wenn die "
-"Grafikansicht geändert wird. \n"
+"'(liefert string, Python dict oder None)' - soll gesendet werden, wenn die Grafikansicht geändert wird. \n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94384,8 +94332,7 @@ msgid ""
 "'(returns None)' - intended to be sent when an MDI history needs to be reloaded.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt keine zurück)' - soll gesendet werden, wenn ein MDI-Verlauf neu "
-"geladen werden muss.\n"
+"'(gibt keine zurück)' - soll gesendet werden, wenn ein MDI-Verlauf neu geladen werden muss.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94401,8 +94348,7 @@ msgid ""
 "'(returns None)' - intended to be sent when machine log has changed.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt keine zurück)' - soll gesendet werden, wenn sich das "
-"Maschinenprotokoll geändert hat.\n"
+"'(gibt keine zurück)' - soll gesendet werden, wenn sich das Maschinenprotokoll geändert hat.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94418,8 +94364,7 @@ msgid ""
 "'(returns string, string)' - intended to be sent when updating the machine.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt String, String zurück)' - soll bei der Aktualisierung der Maschine "
-"gesendet werden.\n"
+"'(gibt String, String zurück)' - soll bei der Aktualisierung der Maschine gesendet werden.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94435,8 +94380,7 @@ msgid ""
 "'(returns None)' - intended to be sent when moving the cursor one line up in G-code display.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt None zurück)' - soll gesendet werden, wenn der Cursor in der G-Code-"
-"Anzeige um eine Zeile nach oben bewegt wird.\n"
+"'(gibt None zurück)' - soll gesendet werden, wenn der Cursor in der G-Code-Anzeige um eine Zeile nach oben bewegt wird.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94452,8 +94396,7 @@ msgid ""
 "'(returns None)' - intended to be sent when moving the cursor one line down in G-code display.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt None zurück)' - soll gesendet werden, wenn der Cursor in der G-Code-"
-"Anzeige eine Zeile nach unten bewegt wird.\n"
+"'(gibt None zurück)' - soll gesendet werden, wenn der Cursor in der G-Code-Anzeige eine Zeile nach unten bewegt wird.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94484,8 +94427,7 @@ msgid ""
 "This depends on the widget/libraries used."
 msgstr ""
 "NAME: 'angeforderter Dialogname'\n"
-"Das dict (engl. kurz für dictionary, eine Python Funktionalität) hat "
-"normalerweise mehrere Keyname-Paare - das hängt vom Dialog ab.\n"
+"Das dict (engl. kurz für dictionary, eine Python Funktionalität) hat normalerweise mehrere Keyname-Paare - das hängt vom Dialog ab.\n"
 "Dialoge geben Informationen über eine allgemeine Nachricht zurück\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
@@ -94502,8 +94444,7 @@ msgid ""
 "'(returns bool, string, Python object)' - intended to be sent when requesting an overlay to be put over the display.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt bool, string, Python object)' - soll gesendet werden, wenn ein "
-"Overlay über die Anzeige gelegt werden soll.\n"
+"'(gibt bool, string, Python object)' - soll gesendet werden, wenn ein Overlay über die Anzeige gelegt werden soll.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94519,8 +94460,7 @@ msgid ""
 "'(returns string)' - intended to be sent when requesting a specific sound file to be played.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(returns string)' - soll gesendet werden, wenn eine bestimmte Sounddatei "
-"angefordert wird, die abgespielt werden soll.\n"
+"'(returns string)' - soll gesendet werden, wenn eine bestimmte Sounddatei angefordert wird, die abgespielt werden soll.\n"
 "Dies hängt von den verwendeten Widgets / Bibliotheken ab."
 
 #. type: Labeled list
@@ -94536,8 +94476,7 @@ msgid ""
 "'(returns string)' - intended to be sent when requesting a on screen keyboard.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt String zurück)' - soll gesendet werden, wenn eine Bildschirmtastatur "
-"angefordert wird.\n"
+"'(gibt String zurück)' - soll gesendet werden, wenn eine Bildschirmtastatur angefordert wird.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94554,8 +94493,7 @@ msgid ""
 "0 = machine, 1 = relative, 3 = distance-to-go\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(liefert eine ganze Zahl)' - soll gesendet werden, wenn ein DRO-Widget "
-"aufgefordert wird, seine Referenz zu ändern.\n"
+"'(liefert eine ganze Zahl)' - soll gesendet werden, wenn ein DRO-Widget aufgefordert wird, seine Referenz zu ändern.\n"
 "0 = Maschine, 1 = relativ, 3 = Restweg\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
@@ -94572,8 +94510,7 @@ msgid ""
 "'(returns None)' - intended to be sent when requesting the screen preferences to be displayed.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(returns string)' - soll gesendet werden, wenn eine bestimmte Sounddatei "
-"angefordert wird, die abgespielt werden soll.\n"
+"'(returns string)' - soll gesendet werden, wenn eine bestimmte Sounddatei angefordert wird, die abgespielt werden soll.\n"
 "Dies hängt von den verwendeten Widgets / Bibliotheken ab."
 
 #. type: Labeled list
@@ -94589,8 +94526,7 @@ msgid ""
 "'(returns None)' - intended to be sent when requesting LinuxCNC to shutdown.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(gibt None zurück)' - soll gesendet werden, wenn LinuxCNC zum "
-"Herunterfahren aufgefordert wird.\n"
+"'(gibt None zurück)' - soll gesendet werden, wenn LinuxCNC zum Herunterfahren aufgefordert wird.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94608,8 +94544,7 @@ msgid ""
 "string is the actual error message.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(liefert Integer, String)' - soll gesendet werden, wenn ein Fehler gemeldet "
-"wurde.\n"
+"'(liefert Integer, String)' - soll gesendet werden, wenn ein Fehler gemeldet wurde.\n"
 "integer steht für die Art des Fehlers. ERROR, TEXT oder DISPLAY\n"
 "string ist die eigentliche Fehlermeldung.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
@@ -94629,14 +94564,10 @@ msgid ""
 "It uses a Python dict for communication.\n"
 "The dict should include and be checked for a unique id  keyname pair: +"
 msgstr ""
-"'(gibt Python dict zurück)' - soll gesendet werden, wenn eine Nachricht "
-"gesendet werden muss, die nicht von einer spezifischeren Nachricht abgedeckt "
-"wird.\n"
-"Die allgemeine Nachricht sollte spärlich als vernünftig verwendet werden, da "
-"alle damit verbundenen Objekte sie analysieren müssen.\n"
+"'(gibt Python dict zurück)' - soll gesendet werden, wenn eine Nachricht gesendet werden muss, die nicht von einer spezifischeren Nachricht abgedeckt wird.\n"
+"Die allgemeine Nachricht sollte spärlich als vernünftig verwendet werden, da alle damit verbundenen Objekte sie analysieren müssen.\n"
 "Es verwendet ein Python-Diktum für die Kommunikation.\n"
-"Das Diktat sollte ein eindeutiges ID-Schlüsselnamenpaar enthalten und darauf "
-"überprüft werden: +"
+"Das Diktat sollte ein eindeutiges ID-Schlüsselnamenpaar enthalten und darauf überprüft werden: +"
 
 #. type: Plain text
 #: src/gui/gstat.adoc:485
@@ -94659,8 +94590,7 @@ msgid ""
 "'(returns None)' - intended to be sent when one wishes to initialize or arbitrarily update an object.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"(gibt keine zurück)\" - soll gesendet werden, wenn ein Objekt initialisiert "
-"oder willkürlich aktualisiert werden soll.\n"
+"(gibt keine zurück)\" - soll gesendet werden, wenn ein Objekt initialisiert oder willkürlich aktualisiert werden soll.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -94676,8 +94606,7 @@ msgid ""
 "'(returns integer, Python object)' - intended to be sent to indicate the progress of a filter program.\n"
 "This depends on the widget/libraries used."
 msgstr ""
-"'(liefert Integer, Python-Objekt)' - soll gesendet werden, um den "
-"Fortschritt eines Filterprogramms anzuzeigen.\n"
+"'(liefert Integer, Python-Objekt)' - soll gesendet werden, um den Fortschritt eines Filterprogramms anzuzeigen.\n"
 "Dies hängt von den verwendeten Widgets/Bibliotheken ab."
 
 #. type: Labeled list
@@ -95197,9 +95126,7 @@ msgstr ""
 #: src/gui/halui.adoc:71
 #, no-wrap
 msgid "Nets connecting the `halui.mdi-command-NN` pins provided by halui."
-msgstr ""
-"Netze zum Verbinden der von halui bereitgestellten `halui.mdi-command-"
-"NN`-Pins."
+msgstr "Netze zum Verbinden der von halui bereitgestellten `halui.mdi-command-NN`-Pins."
 
 #. type: delimited block -
 #: src/gui/halui.adoc:81
@@ -98229,16 +98156,14 @@ msgstr ""
 "Optionen, die Werte erfordern:\n"
 "    [-d | --demo] [0|1|2] (0: DEMO eigenständige Toplevel)\n"
 "                          (1: DEMO neues Notizbuch einbetten)\n"
-"                          (2: DEMO innerhalb eines bestehenden Notizbuchs "
-"einbetten)\n"
+"                          (2: DEMO innerhalb eines bestehenden Notizbuchs einbetten)\n"
 "    [-S | --subfile <sub_filename>]\n"
 "    [-p | --preamble <preamble_filename>]\n"
 "    [-P | --postamble <postamble_filename>]\n"
 "    [-i | --ini <inifile_name>]\n"
 "    [-a | --autofile <auto_filename>]\n"
 "    [-t | --test <testno>]\n"
-"    [-K | --keyboardfile <glade_file>] (benutzerdefinierte popupkeyboard "
-"glade-Datei verwenden)\n"
+"    [-K | --keyboardfile <glade_file>] (benutzerdefinierte popupkeyboard glade-Datei verwenden)\n"
 "Solo-Optionen:\n"
 "    [-v | --verbose]\n"
 "    [-D | --debug]\n"
@@ -98247,8 +98172,7 @@ msgstr ""
 "    [-k | --keyboard] (Standard-Popupkeybaord verwenden)\n"
 "    [-s | --sendtoaxis] (generierte ngc-Datei an Achsen-GUI senden)\n"
 "Anmerkungen:\n"
-"      Ein Satz von Dateien besteht aus einer Präambel, einer Unterdatei und "
-"einer Postambel.\n"
+"      Ein Satz von Dateien besteht aus einer Präambel, einer Unterdatei und einer Postambel.\n"
 "      Die Präambel und Postambel sind optional.\n"
 "      Ein Satz von Dateien kann über cmdline angegeben werden.\n"
 "      Mehrere Dateisätze können über eine inifile angegeben werden.\n"
@@ -102797,8 +102721,8 @@ msgid ""
 "`<justify>_pos_</justify>`, where _pos_ is LEFT, CENTER, or RIGHT (doesn't "
 "work)."
 msgstr ""
-"`<justify>_pos_</justify>`, wobei _pos_ LEFT, CENTER oder RIGHT ist ("
-"funktioniert nicht)."
+"`<justify>_pos_</justify>`, wobei _pos_ LEFT, CENTER oder RIGHT ist "
+"(funktioniert nicht)."
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:592
@@ -103038,7 +102962,8 @@ msgstr ""
 #. type: Plain text
 #: src/gui/pyvcp.adoc:666
 msgid "`<canvas_width>200</canvas_width>` (number), sets the overall width."
-msgstr "`<canvas_width>200</canvas_width>`, (Zahl), legt die Gesamtbreite fest."
+msgstr ""
+"`<canvas_width>200</canvas_width>`, (Zahl), legt die Gesamtbreite fest."
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:667
@@ -104333,12 +104258,14 @@ msgstr "Die Option pyvcp -c sorgt dafür, dass PyVCP das Panel benennt."
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:51
 msgid "The HAL pins from panel1.xml will be named btnpanel.<_pin name_>."
-msgstr "Die HAL-Pins aus panel1.xml werden als btnpanel.<_Pinname_> bezeichnet."
+msgstr ""
+"Die HAL-Pins aus panel1.xml werden als btnpanel.<_Pinname_> bezeichnet."
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:53
 msgid "The HAL pins from panel2.xml will be named sppanel.<_pin name_>."
-msgstr "Die HAL-Pins aus panel2.xml werden als btnpanel.<_Pinname_> bezeichnet."
+msgstr ""
+"Die HAL-Pins aus panel2.xml werden als btnpanel.<_Pinname_> bezeichnet."
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:56
@@ -105837,8 +105764,7 @@ msgid ""
 msgstr ""
 "[DISPLAY]\n"
 "MESSAGE_BOLDTEXT = Dies ist der kurze Text\n"
-"MESSAGE_TEXT = Dies ist der längere Text des Tests der beiden Typen. Er kann "
-"länger sein als der Text der Statusleiste\n"
+"MESSAGE_TEXT = Dies ist der längere Text des Tests der beiden Typen. Er kann länger sein als der Text der Statusleiste\n"
 "MESSAGE_DETAILS = BOTH DETAILS\n"
 "MESSAGE_TYPE = okdialog\n"
 "MESSAGE_PINNAME = oktest\n"
@@ -105858,14 +105784,10 @@ msgid ""
 "The `TAB_NAME` entry will used as the title for the new tab.\n"
 "Tab `TAB_LOCATION` options include: `tabWidget_utilities` and `tabWidget_setup`. See qtvcp/VCP panels for other available builtin panels."
 msgstr ""
-"Sie können QtVCP Virtual Control Panels in den QtDragon oder QtDragon_hd "
-"Bildschirm einbetten.\n"
-"Diese Panels können entweder vom Benutzer erstellt oder eingebaut werden "
-"<<cha:qtvcp:panels,QtVCP Panels>>.\n"
+"Sie können QtVCP Virtual Control Panels in den QtDragon oder QtDragon_hd Bildschirm einbetten.\n"
+"Diese Panels können entweder vom Benutzer erstellt oder eingebaut werden <<cha:qtvcp:panels,QtVCP Panels>>.\n"
 "Der `TAB_NAME` Eintrag wird als Titel für den neuen Tab verwendet.\n"
-"Tab `TAB_LOCATION` Optionen beinhalten: `tabWidget_utilities` und "
-"`tabWidget_setup`. Siehe QtVCP/VCP-Panels für andere verfügbare eingebaute "
-"Panels."
+"Tab `TAB_LOCATION` Optionen beinhalten: `tabWidget_utilities` und `tabWidget_setup`. Siehe QtVCP/VCP-Panels für andere verfügbare eingebaute Panels."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:175
@@ -105903,12 +105825,8 @@ msgid ""
 "Magic comments can be used to control the G-code preview.\n"
 "On very large programs the preview can take a long time to load. You can control what is shown and what is hidden the the graphics screen by adding the appropriate comments from this list into your gcode:"
 msgstr ""
-"Magische Kommentare können verwendet werden, um die G-Code-Vorschau zu "
-"steuern.\n"
-"Bei sehr großen Programmen kann die Vorschau sehr lange zum Laden brauchen. "
-"Sie können steuern, was auf dem Grafikbildschirm angezeigt und was "
-"ausgeblendet wird, indem Sie die entsprechenden Kommentare aus dieser Liste "
-"in Ihren G-Code einfügen:"
+"Magische Kommentare können verwendet werden, um die G-Code-Vorschau zu steuern.\n"
+"Bei sehr großen Programmen kann die Vorschau sehr lange zum Laden brauchen. Sie können steuern, was auf dem Grafikbildschirm angezeigt und was ausgeblendet wird, indem Sie die entsprechenden Kommentare aus dieser Liste in Ihren G-Code einfügen:"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:195
@@ -106102,8 +106020,8 @@ msgstr ""
 "der INI-Liste, der Maschinenursprung der zweite.  Diese können auch OWord-"
 "Routinen aufrufen, falls gewünscht.  Dieses Beispiel zeigt, wie man die Z-"
 "Achse zuerst nach oben bewegt. Die Befehle sind durch ein ';' getrennt. Die "
-"Beschriftung wird nach dem Komma gesetzt. Die Symbole '\\n"
-"' fügen einen Zeilenumbruch hinzu."
+"Beschriftung wird nach dem Komma gesetzt. Die Symbole '\\n' fügen einen "
+"Zeilenumbruch hinzu."
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:288
@@ -106179,8 +106097,7 @@ msgid ""
 "Buttons that are checkable will change their text colour when checked.\n"
 "This is controlled by the stylesheet/theme +"
 msgstr ""
-"Schaltflächen, die ankreuzbar sind, ändern ihre Textfarbe, wenn sie "
-"angekreuzt werden.\n"
+"Schaltflächen, die ankreuzbar sind, ändern ihre Textfarbe, wenn sie angekreuzt werden.\n"
 "Dies wird durch das Stylesheet/Thema gesteuert +"
 
 #. type: Title ==
@@ -106198,12 +106115,9 @@ msgid ""
 "Clicking on any input field, such as probe parameters or tool table entries, will show the keyboard.\n"
 "To hide the keyboard, do one of the following:"
 msgstr ""
-"QtDragon enthält eine virtuelle Tastatur für die Verwendung mit Touchscreens."
-"\n"
-"Um die Tastatur zu aktivieren, markieren Sie das Kontrollkästchen Virtuelle "
-"Tastatur verwenden auf der Seite Einstellungen.\n"
-"Wenn Sie auf ein beliebiges Eingabefeld klicken, wie z.B. Sondenparameter "
-"oder Tooltabelleneinträge, wird die Tastatur angezeigt.\n"
+"QtDragon enthält eine virtuelle Tastatur für die Verwendung mit Touchscreens.\n"
+"Um die Tastatur zu aktivieren, markieren Sie das Kontrollkästchen Virtuelle Tastatur verwenden auf der Seite Einstellungen.\n"
+"Wenn Sie auf ein beliebiges Eingabefeld klicken, wie z.B. Sondenparameter oder Tooltabelleneinträge, wird die Tastatur angezeigt.\n"
 "Um die Tastatur auszublenden, führen Sie einen der folgenden Schritte aus:"
 
 #. type: Plain text
@@ -107461,8 +107375,7 @@ msgid ""
 "# is the sub, with is called when a error during tool change happens.\n"
 "ON_ABORT_COMMAND=O <on_abort> call\n"
 msgstr ""
-"# ist die Sub, die aufgerufen wird, wenn ein Fehler beim Werkzeugwechsel "
-"auftritt.\n"
+"# ist die Sub, die aufgerufen wird, wenn ein Fehler beim Werkzeugwechsel auftritt.\n"
 "ON_ABORT_COMMAND=O <on_abort> Aufruf\n"
 
 #. type: delimited block -
@@ -107820,10 +107733,8 @@ msgid ""
 "You can use this tab to load or transfer programs.\n"
 "Editing of G-code programs can be selected from this tab. With qtdragon_hd, this is where you can load 'Gcode Ripper'"
 msgstr ""
-"Sie können diese Registerkarte verwenden, um Programme zu laden oder zu "
-"übertragen.\n"
-"Die Bearbeitung von G-Code-Programmen kann über diese Registerkarte "
-"ausgewählt werden. Bei qtdragon_hd können Sie hier den 'Gcode Ripper' laden"
+"Sie können diese Registerkarte verwenden, um Programme zu laden oder zu übertragen.\n"
+"Die Bearbeitung von G-Code-Programmen kann über diese Registerkarte ausgewählt werden. Bei qtdragon_hd können Sie hier den 'Gcode Ripper' laden"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:967
@@ -130748,10 +130659,8 @@ msgid ""
 "_class name_ to set all `JoyPad` widgets the same:\n"
 msgstr ""
 "*Stylesheets*: +\n"
-"Normalerweise würden Sie den Qt Designer Widget-Namen mit `#` _Präfix_ "
-"verwenden, um\n"
-"individuelle Widget-Eigenschaften zu setzen, andernfalls würden Sie den "
-"`JoyPad`\n"
+"Normalerweise würden Sie den Qt Designer Widget-Namen mit `#` _Präfix_ verwenden, um\n"
+"individuelle Widget-Eigenschaften zu setzen, andernfalls würden Sie den `JoyPad`\n"
 "_Klassenname_, um alle `JoyPad` Widgets gleich zu setzen:\n"
 
 #. type: delimited block -
@@ -137564,9 +137473,7 @@ msgstr ""
 #: src/hal/components.adoc:19
 #, no-wrap
 msgid "man axis (or perhaps 'man <n> axis' if your system requires it. n = 1 for userspace and 9 for realtime components)\n"
-msgstr ""
-"man axis (oder vielleicht 'man <n> axis', wenn Ihr System dies erfordert. n "
-"= 1 für Userspace und 9 für Echtzeitkomponenten)\n"
+msgstr "man axis (oder vielleicht 'man <n> axis', wenn Ihr System dies erfordert. n = 1 für Userspace und 9 für Echtzeitkomponenten)\n"
 
 #. type: Plain text
 #: src/hal/components.adoc:24
@@ -137720,8 +137627,7 @@ msgstr "link:../man/man1/gladevcp.1.html[gladevcp]"
 #: src/hal/components.adoc:45
 #, no-wrap
 msgid "Virtual Control Panel for LinuxCNC based on Glade, Gtk and HAL widgets"
-msgstr ""
-"Virtuelles Bedienfeld für LinuxCNC basierend auf Glade, Gtk und HAL Widgets"
+msgstr "Virtuelles Bedienfeld für LinuxCNC basierend auf Glade, Gtk und HAL Widgets"
 
 #. type: Table
 #: src/hal/components.adoc:46
@@ -137733,9 +137639,7 @@ msgstr "link:../man/man1/gladevcp_demo.1.html[gladevcp_demo]"
 #: src/hal/components.adoc:46
 #, no-wrap
 msgid "GladeVCP - used by sample configs to deonstrate Glade Virtual_demo"
-msgstr ""
-"GladeVCP - verwendet von Beispielkonfigurationen zur Demonstration von Glade "
-"Virtual_demo"
+msgstr "GladeVCP - verwendet von Beispielkonfigurationen zur Demonstration von Glade Virtual_demo"
 
 #. type: Table
 #: src/hal/components.adoc:47
@@ -137956,8 +137860,7 @@ msgstr "link:../man/man1/mdi.1.html[mdi]"
 #: src/hal/components.adoc:78
 #, no-wrap
 msgid "Send G-code commands from the terminal to the running LinuxCNC instance"
-msgstr ""
-"Senden von G-Code-Befehlen vom Terminal an die laufende LinuxCNC-Instanz"
+msgstr "Senden von G-Code-Befehlen vom Terminal an die laufende LinuxCNC-Instanz"
 
 #. type: Table
 #: src/hal/components.adoc:79
@@ -138023,9 +137926,7 @@ msgstr "link:../man/man1/hal_parport.1.html[hal_parport]"
 #: src/hal/components.adoc:89
 #, no-wrap
 msgid "Realtime HAL component to communicate with one or more pc parallel ports"
-msgstr ""
-"Echtzeit-HAL-Komponente zur Kommunikation mit einer oder mehreren parallelen "
-"PC-Ports"
+msgstr "Echtzeit-HAL-Komponente zur Kommunikation mit einer oder mehreren parallelen PC-Ports"
 
 #. type: Table
 #: src/hal/components.adoc:90
@@ -138073,9 +137974,7 @@ msgstr "link:../man/man1/mitsub_vfd.1.html[mitsub_vfd]"
 #: src/hal/components.adoc:93
 #, no-wrap
 msgid "HAL userspace component for Mitsubishi A500 F500 E500 A500 D700 E700 F700-series VFDs (others may work)"
-msgstr ""
-"HAL Userspace-Komponente für Mitsubishi A500 F500 E500 A500 D700 E700 F700-"
-"Serien VFDs (andere können funktionieren)"
+msgstr "HAL Userspace-Komponente für Mitsubishi A500 F500 E500 A500 D700 E700 F700-Serien VFDs (andere können funktionieren)"
 
 #. type: Table
 #: src/hal/components.adoc:94
@@ -138087,9 +137986,7 @@ msgstr "link:../man/man1/monitor-xhc-hb04.1.html[monitor-xhc-hb04]"
 #: src/hal/components.adoc:94
 #, no-wrap
 msgid "Monitors the XHC-HB04 pendant and warns of disconnection"
-msgstr ""
-"Überwacht die XHC-HB04-Hängeleuchte und warnt vor einer Unterbrechung der "
-"Verbindung"
+msgstr "Überwacht die XHC-HB04-Hängeleuchte und warnt vor einer Unterbrechung der Verbindung"
 
 #. type: Table
 #: src/hal/components.adoc:95
@@ -138240,9 +138137,7 @@ msgstr "hal_ppmc"
 #: src/hal/components.adoc:111
 #, no-wrap
 msgid "Pico Systems <<cha:pico-drivers,driver>> for analog servo, PWM and Stepper controller"
-msgstr ""
-"Pico Systems <<cha:pico-drivers,Treiber>> für analoge Servo-, PWM- und "
-"Stepper-Controller"
+msgstr "Pico Systems <<cha:pico-drivers,Treiber>> für analoge Servo-, PWM- und Stepper-Controller"
 
 #. type: Table
 #: src/hal/components.adoc:112
@@ -138278,9 +138173,7 @@ msgstr "link:../man/man9/hm2_7i90.9.html[hm2_7i90]"
 #: src/hal/components.adoc:114
 #, no-wrap
 msgid "LinuxCNC HAL driver for the Mesa Electronics 7i90 EPP Anything IO board with HostMot2 firmware"
-msgstr ""
-"LinuxCNC HAL-Treiber für die Mesa Electronics 7i90 EPP Anything IO-Karte mit "
-"HostMot2-Firmware"
+msgstr "LinuxCNC HAL-Treiber für die Mesa Electronics 7i90 EPP Anything IO-Karte mit HostMot2-Firmware"
 
 #. type: Table
 #: src/hal/components.adoc:115
@@ -138292,9 +138185,7 @@ msgstr "link:../man/man9/hm2_eth.9.html[hm2_eth]"
 #: src/hal/components.adoc:115
 #, no-wrap
 msgid "LinuxCNC HAL driver for the Mesa Electronics Ethernet Anything IO boards, with HostMot2 firmware"
-msgstr ""
-"LinuxCNC HAL-Treiber für die Mesa Electronics Ethernet Anything IO-Karten, "
-"mit HostMot2-Firmware"
+msgstr "LinuxCNC HAL-Treiber für die Mesa Electronics Ethernet Anything IO-Karten, mit HostMot2-Firmware"
 
 #. type: Table
 #: src/hal/components.adoc:116
@@ -138318,9 +138209,7 @@ msgstr "link:../man/man9/hm2_rpspi.9.html[hm2_rpspi]"
 #: src/hal/components.adoc:117 src/hal/components.adoc:118
 #, no-wrap
 msgid "LinuxCNC HAL driver for the Mesa Electronics SPI Anything IO boards, with HostMot2 firmware"
-msgstr ""
-"LinuxCNC HAL-Treiber für die Mesa Electronics SPI Anything IO Boards, mit "
-"HostMot2-Firmware"
+msgstr "LinuxCNC HAL-Treiber für die Mesa Electronics SPI Anything IO Boards, mit HostMot2-Firmware"
 
 #. type: Table
 #: src/hal/components.adoc:118
@@ -138350,9 +138239,7 @@ msgstr "link:../man/man9/max31855.9.html[max31855]"
 #: src/hal/components.adoc:120
 #, no-wrap
 msgid "Support for the MAX31855 Thermocouple-to-Digital converter using bitbanged SPI"
-msgstr ""
-"Unterstützung für den MAX31855 Thermoelement-zu-Digital-Wandler mit "
-"Bitbanged SPI"
+msgstr "Unterstützung für den MAX31855 Thermoelement-zu-Digital-Wandler mit Bitbanged SPI"
 
 #. type: Table
 #: src/hal/components.adoc:121
@@ -138400,9 +138287,7 @@ msgstr "pluto_servo"
 #: src/hal/components.adoc:124
 #, no-wrap
 msgid "Pluto-P <<cha:pluto-p-driver,driver>> and firmware for the parallel port FPGA, for servos"
-msgstr ""
-"Pluto-P <<cha:pluto-p-driver,Treiber>> und Firmware für den Parallelport "
-"FPGA, für Servos"
+msgstr "Pluto-P <<cha:pluto-p-driver,Treiber>> und Firmware für den Parallelport FPGA, für Servos"
 
 #. type: Table
 #: src/hal/components.adoc:125
@@ -138414,8 +138299,7 @@ msgstr "pluto_step"
 #: src/hal/components.adoc:125
 #, no-wrap
 msgid "Pluto-P <<cha:pluto-p-driver,driver>> for the parallel port FPGA, for steppers"
-msgstr ""
-"Pluto-P <<cha:pluto-p-driver,Treiber>> für den Parallelport FPGA, für Stepper"
+msgstr "Pluto-P <<cha:pluto-p-driver,Treiber>> für den Parallelport FPGA, für Stepper"
 
 #. type: Table
 #: src/hal/components.adoc:126
@@ -138427,9 +138311,7 @@ msgstr "link:../man/man9/serport.9.html[serport]"
 #: src/hal/components.adoc:126
 #, no-wrap
 msgid "Hardware driver for the digital I/O bits of the 8250 and 16550 serial port"
-msgstr ""
-"Hardwaretreiber für die digitalen E/A-Bits der seriellen Schnittstelle des "
-"8250 und 16550"
+msgstr "Hardwaretreiber für die digitalen E/A-Bits der seriellen Schnittstelle des 8250 und 16550"
 
 #. type: Table
 #: src/hal/components.adoc:127
@@ -138441,9 +138323,7 @@ msgstr "link:../man/man9/sserial.9.html[sserial]"
 #: src/hal/components.adoc:127 man/man9/sserial.9:8
 #, no-wrap
 msgid "hostmot2 - Smart Serial LinuxCNC HAL driver for the Mesa Electronics HostMot2 Smart-Serial remote cards"
-msgstr ""
-"hostmot2 - Smart Serial LinuxCNC HAL Treiber für die Mesa Electronics "
-"HostMot2 Smart-Serial Remote Karten"
+msgstr "hostmot2 - Smart Serial LinuxCNC HAL Treiber für die Mesa Electronics HostMot2 Smart-Serial Remote Karten"
 
 #. type: Table
 #: src/hal/components.adoc:128
@@ -138563,9 +138443,7 @@ msgstr "link:../man/man1/halscope.1.html[halscope]"
 #: src/hal/components.adoc:143
 #, no-wrap
 msgid "Software oscilloscope for viewing real time waveforms of HAL pins and signals"
-msgstr ""
-"Software-Oszilloskop zur Anzeige von Echtzeit-Wellenformen von HAL-Pins und "
-"-Signalen"
+msgstr "Software-Oszilloskop zur Anzeige von Echtzeit-Wellenformen von HAL-Pins und -Signalen"
 
 #. type: Table
 #: src/hal/components.adoc:144
@@ -138678,10 +138556,8 @@ msgid ""
 "Smart-serial remote parameters can now be set in the HAL file in the normal way."
 msgstr ""
 "Dienstprogramm zur Einstellung der Smart Serial NVRAM-Parameter.\n"
-"NOTE: Dieses recht klobige Dienstprogramm wird nicht mehr benötigt, außer "
-"zum Flashen neuer Smart-Serial-Remote-Firmware.\n"
-"Smart-Serial-Remote-Parameter können jetzt auf normale Weise in der HAL-"
-"Datei gesetzt werden."
+"NOTE: Dieses recht klobige Dienstprogramm wird nicht mehr benötigt, außer zum Flashen neuer Smart-Serial-Remote-Firmware.\n"
+"Smart-Serial-Remote-Parameter können jetzt auf normale Weise in der HAL-Datei gesetzt werden."
 
 #. type: Table
 #: src/hal/components.adoc:155
@@ -138753,9 +138629,7 @@ msgstr "link:../man/man9/dbounce.9.html[dbounce]"
 #: src/hal/components.adoc:165
 #, no-wrap
 msgid "Filter noisy digital inputs link:../man/man9/dbounce.9.html[Details]"
-msgstr ""
-"Filtert verrauschte digitale Eingänge: link:../man/man9/dbounce.9."
-"html[Details]"
+msgstr "Filtert verrauschte digitale Eingänge: link:../man/man9/dbounce.9.html[Details]"
 
 #. type: Table
 #: src/hal/components.adoc:166
@@ -138767,9 +138641,7 @@ msgstr "link:../man/man9/debounce.9.html[debounce]"
 #: src/hal/components.adoc:166
 #, no-wrap
 msgid "Filter noisy digital inputs link:../man/man9/debounce.9.html[Details] <<sec:debounce, Description>>"
-msgstr ""
-"Filtert verrauschte digitale Eingänge: link:../man/man9/debounce.9."
-"html[Details]. <<sec:debounce, Beschreibung>>"
+msgstr "Filtert verrauschte digitale Eingänge: link:../man/man9/debounce.9.html[Details]. <<sec:debounce, Beschreibung>>"
 
 #. type: Table
 #: src/hal/components.adoc:167
@@ -138781,9 +138653,7 @@ msgstr "link:../man/man9/demux.9.html[demux]"
 #: src/hal/components.adoc:167
 #, no-wrap
 msgid "Select one of several output pins by integer and/or or individual bits"
-msgstr ""
-"Auswahl eines von mehreren Ausgangsstiften durch Ganzzahl und/oder oder "
-"einzelne Bits"
+msgstr "Auswahl eines von mehreren Ausgangsstiften durch Ganzzahl und/oder oder einzelne Bits"
 
 #. type: Table
 #: src/hal/components.adoc:168
@@ -138844,9 +138714,7 @@ msgstr "link:../man/man9/lut5.9.html[lut5]"
 #: src/hal/components.adoc:172
 #, no-wrap
 msgid "5-input logic function based on a look-up table <<sec:lut5,Description>>"
-msgstr ""
-"Logikfunktion mit 5 Eingängen, die auf einer Look-up-Tabelle basiert, siehe "
-"<<sec:lut5,Beschreibung>>"
+msgstr "Logikfunktion mit 5 Eingängen, die auf einer Look-up-Tabelle basiert, siehe <<sec:lut5,Beschreibung>>"
 
 #. type: Table
 #: src/hal/components.adoc:173
@@ -139014,9 +138882,7 @@ msgstr "link:../man/man9/tristate_bit.9.html[tristate_bit]"
 #: src/hal/components.adoc:186
 #, no-wrap
 msgid "Places signal on an I/O pin only when enabled, similar to a tristate buffer in electronics"
-msgstr ""
-"Legt ein Signal nur dann auf einen E/A-Pin, wenn es aktiviert ist, ähnlich "
-"wie ein Tristate-Puffer in der Elektronik"
+msgstr "Legt ein Signal nur dann auf einen E/A-Pin, wenn es aktiviert ist, ähnlich wie ein Tristate-Puffer in der Elektronik"
 
 #. type: Table
 #: src/hal/components.adoc:187
@@ -139028,9 +138894,7 @@ msgstr "link:../man/man9/tristate_float.9.html[tristate_float]"
 #: src/hal/components.adoc:187
 #, no-wrap
 msgid "Places signal on an I/O pin only when enabled, similar to a tristatebuffer in electronics"
-msgstr ""
-"Legt ein Signal nur dann auf einen E/A-Pin, wenn es aktiviert ist, ähnlich "
-"wie ein Tristate-Puffer in der Elektronik"
+msgstr "Legt ein Signal nur dann auf einen E/A-Pin, wenn es aktiviert ist, ähnlich wie ein Tristate-Puffer in der Elektronik"
 
 #. type: Table
 #: src/hal/components.adoc:188
@@ -139126,9 +138990,7 @@ msgstr "link:../man/man9/counter.9.html[counter]"
 #: src/hal/components.adoc:200
 #, no-wrap
 msgid "Counts input pulses (deprecated). Use the <<sec:encoder, encoder>> component."
-msgstr ""
-"Zählt Eingangsimpulse (veraltet). Verwenden Sie die Komponente <<sec:"
-"encoder, encoder>>."
+msgstr "Zählt Eingangsimpulse (veraltet). Verwenden Sie die Komponente <<sec:encoder, encoder>>."
 
 #. type: Table
 #: src/hal/components.adoc:201
@@ -139152,9 +139014,7 @@ msgstr "link:../man/man9/deadzone.9.html[deadzone]"
 #: src/hal/components.adoc:202
 #, no-wrap
 msgid "Returns the center if within the threshold."
-msgstr ""
-"Gibt den Mittelpunkt zurück, wenn er sich innerhalb des Schwellenwerts "
-"befindet."
+msgstr "Gibt den Mittelpunkt zurück, wenn er sich innerhalb des Schwellenwerts befindet."
 
 #. type: Table
 #: src/hal/components.adoc:203
@@ -139214,9 +139074,7 @@ msgstr "link:../man/man9/filter_kalman.9.html[filter_kalman]"
 #: src/hal/components.adoc:207
 #, no-wrap
 msgid "Unidimensional Kalman filter, also known as linear quadratic estimation (LQE)"
-msgstr ""
-"Eindimensionaler Kalman-Filter, auch bekannt als lineare quadratische "
-"Schätzung (LQE)"
+msgstr "Eindimensionaler Kalman-Filter, auch bekannt als lineare quadratische Schätzung (LQE)"
 
 #. type: Table
 #: src/hal/components.adoc:208
@@ -139228,9 +139086,7 @@ msgstr "link:../man/man9/knob2float.9.html[knob2float]"
 #: src/hal/components.adoc:208
 #, no-wrap
 msgid "Converts counts (probably from an encoder) to a float value."
-msgstr ""
-"Konvertiert die Anzahl (wahrscheinlich von einem Encoder) in einen "
-"Gleitkommawert."
+msgstr "Konvertiert die Anzahl (wahrscheinlich von einem Encoder) in einen Gleitkommawert."
 
 #. type: Table
 #: src/hal/components.adoc:209
@@ -139254,10 +139110,7 @@ msgstr "link:../man/man9/limit1.9.html[limit1]"
 #: src/hal/components.adoc:210
 #, no-wrap
 msgid "Limits the output signal to fall between min and max. footnote:[When the input is a position, this means that the 'position' is limited.]"
-msgstr ""
-"Begrenzt das Ausgangssignal auf einen Wert zwischen min und max. footnote:["
-"Wenn der Eingang eine Position ist, bedeutet dies, dass die 'Position' "
-"begrenzt ist.]"
+msgstr "Begrenzt das Ausgangssignal auf einen Wert zwischen min und max. footnote:[Wenn der Eingang eine Position ist, bedeutet dies, dass die 'Position' begrenzt ist.]"
 
 #. type: Table
 #: src/hal/components.adoc:211
@@ -139271,11 +139124,7 @@ msgstr "link:../man/man9/limit2.9.html[limit2]"
 msgid ""
 "Limits the output signal to fall between min and max.  Limit its slew rate to less than maxv per second. \n"
 "footnote:[When the input is a position, this means that 'position' and 'velocity' are limited.]"
-msgstr ""
-"Begrenzt das Ausgangssignal auf einen Wert zwischen min und max.  Begrenzung "
-"der Anstiegsgeschwindigkeit auf weniger als maxv pro Sekunde. footnote:[Wenn "
-"der Eingang eine Position ist, bedeutet dies, dass 'Position' und "
-"'Geschwindigkeit' begrenzt sind.]"
+msgstr "Begrenzt das Ausgangssignal auf einen Wert zwischen min und max.  Begrenzung der Anstiegsgeschwindigkeit auf weniger als maxv pro Sekunde. footnote:[Wenn der Eingang eine Position ist, bedeutet dies, dass 'Position' und 'Geschwindigkeit' begrenzt sind.]"
 
 #. type: Table
 #: src/hal/components.adoc:213
@@ -139333,8 +139182,7 @@ msgstr "link:../man/man9/minmax.9.html[minmax]"
 #: src/hal/components.adoc:218
 #, no-wrap
 msgid "Tracks the minimum and maximum values of the input to the outputs."
-msgstr ""
-"Verfolgt die minimalen und maximalen Werte der Eingabe für die Ausgänge."
+msgstr "Verfolgt die minimalen und maximalen Werte der Eingabe für die Ausgänge."
 
 #. type: Table
 #: src/hal/components.adoc:219
@@ -139742,9 +139590,7 @@ msgstr "link:../man/man9/gantry.9.html[gantry]"
 #: src/hal/components.adoc:261
 #, no-wrap
 msgid "LinuxCNC HAL component for driving multiple joints from a single axi"
-msgstr ""
-"LinuxCNC HAL-Komponente für den Antrieb mehrerer Gelenke von einer einzigen "
-"Achse"
+msgstr "LinuxCNC HAL-Komponente für den Antrieb mehrerer Gelenke von einer einzigen Achse"
 
 #. type: Table
 #: src/hal/components.adoc:262
@@ -139918,9 +139764,7 @@ msgstr "link:../man/man9/trivkins.9.html[trivkins]"
 #: src/hal/components.adoc:276
 #, no-wrap
 msgid "1:1 correspondence between joints and axes. Most standard milling machines and lathes use the trivial kinematics module."
-msgstr ""
-"1:1-Entsprechung zwischen Gelenken und Achsen. Die meisten Standardfräs- und "
-"-drehmaschinen verwenden das triviale Kinematikmodul."
+msgstr "1:1-Entsprechung zwischen Gelenken und Achsen. Die meisten Standardfräs- und -drehmaschinen verwenden das triviale Kinematikmodul."
 
 #. type: Table
 #: src/hal/components.adoc:277
@@ -140010,9 +139854,7 @@ msgstr "link:../man/man9/encoder.9.html[encoder]"
 #: src/hal/components.adoc:288
 #, no-wrap
 msgid "Software counting of quadrature encoder signals, see <<sec:encoder,Description>>."
-msgstr ""
-"Software-Zählung von Quadratur-Encoder-Signalen, siehe "
-"<<sec:encoder,Description>>."
+msgstr "Software-Zählung von Quadratur-Encoder-Signalen, siehe <<sec:encoder,Description>>."
 
 #. type: Table
 #: src/hal/components.adoc:289
@@ -140101,14 +139943,9 @@ msgid ""
 "To calculate the frequency of the output 1/(period time in seconds x 2) = Hz. For example if you have a base period of 100,000 ns that \n"
 "is 0.0001 seconds and the formula would be 1/(0.0001 x 2) = 5,000 Hz or 5 kHz."
 msgstr ""
-"Erzeugt eine Rechteckwelle für den 'Charge Pump'-Eingang einiger Controller-"
-"Boards.\n"
-"Die Funktion \"Charge Pump\" sollte zur Basis-Thread-Funktion hinzugefügt "
-"werden. Wenn sie aktiviert ist, dann ist der Ausgang eine Periode lang an "
-"und eine Periode lang aus. \n"
-"Zur Berechnung der Frequenz des Ausgangs wird 1/(Periodenzeit in Sekunden x "
-"2) = Hz verwendet. Wenn Sie zum Beispiel eine Basisperiode von 100.000 ns "
-"haben, ist das \n"
+"Erzeugt eine Rechteckwelle für den 'Charge Pump'-Eingang einiger Controller-Boards.\n"
+"Die Funktion \"Charge Pump\" sollte zur Basis-Thread-Funktion hinzugefügt werden. Wenn sie aktiviert ist, dann ist der Ausgang eine Periode lang an und eine Periode lang aus. \n"
+"Zur Berechnung der Frequenz des Ausgangs wird 1/(Periodenzeit in Sekunden x 2) = Hz verwendet. Wenn Sie zum Beispiel eine Basisperiode von 100.000 ns haben, ist das \n"
 "0,0001 Sekunden und die Formel wäre 1/(0,0001 x 2) = 5.000 Hz oder 5 kHz."
 
 #. type: Table
@@ -140205,8 +140042,7 @@ msgstr "link:../man/man9/sim_encoder.9.html[sim_encoder]"
 #: src/hal/components.adoc:311
 #, no-wrap
 msgid "Simulated quadrature encoder. <<sec:simulated-encoder,Description>>."
-msgstr ""
-"Simulierter Quadratur-Encoder, siehe <<sec:simulated-encoder,Description>>."
+msgstr "Simulierter Quadratur-Encoder, siehe <<sec:simulated-encoder,Description>>."
 
 #. type: Table
 #: src/hal/components.adoc:312
@@ -140230,9 +140066,7 @@ msgstr "link:../man/man9/steptest.9.html[steptest]"
 #: src/hal/components.adoc:313
 #, no-wrap
 msgid "Used by Stepconf to allow testing of acceleration and velocity values for an axis."
-msgstr ""
-"Wird von Stepconf verwendet, um das Testen von Beschleunigungs- und "
-"Geschwindigkeitswerten für eine Achse zu ermöglichen."
+msgstr "Wird von Stepconf verwendet, um das Testen von Beschleunigungs- und Geschwindigkeitswerten für eine Achse zu ermöglichen."
 
 #. type: Table
 #: src/hal/components.adoc:314
@@ -140292,8 +140126,7 @@ msgstr "link:../man/man9/watchdog.9.html[watchdog]"
 #: src/hal/components.adoc:318
 #, no-wrap
 msgid "Monitor one to thirty-two inputs for a 'heartbeat'."
-msgstr ""
-"Überwachen Sie einen bis zweiunddreißig Eingänge auf einen „Herzschlag“."
+msgstr "Überwachen Sie einen bis zweiunddreißig Eingänge auf einen „Herzschlag“."
 
 #. type: Title ==
 #: src/hal/components.adoc:324
@@ -146399,7 +146232,8 @@ msgstr "'(bit) stepgen._<chan>_.dir' - Richtungsausgabe (nur Schritttyp 0)."
 #. type: Plain text
 #: src/hal/rtcomps.adoc:80
 msgid "'(bit) stepgen._<chan>_.up' - UP pseudo-PWM output (step type 1 only)."
-msgstr "'(bit) stepgen._<chan>_.up' - UP Pseudo-PWM Ausgang (nur Schritttyp 1)."
+msgstr ""
+"'(bit) stepgen._<chan>_.up' - UP Pseudo-PWM Ausgang (nur Schritttyp 1)."
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:81
@@ -147705,8 +147539,8 @@ msgid ""
 "is false, all integrators are reset, and the output is forced to zero. If '."
 "enable' is true, the loop operates normally."
 msgstr ""
-"'(bit) pid._<loopnum>_.enable' - Ein Bit, das die Schleife aktiviert. Wenn "
-"'.enable' falsch ist, werden alle Integratoren zurückgesetzt und der Ausgang "
+"'(bit) pid._<loopnum>_.enable' - Ein Bit, das die Schleife aktiviert. Wenn '."
+"enable' falsch ist, werden alle Integratoren zurückgesetzt und der Ausgang "
 "wird auf Null gezwungen. Wenn '.enable' wahr ist, arbeitet die Schleife "
 "normal."
 
@@ -149246,8 +149080,8 @@ msgstr "LinuxCNC (oder eine andere HAL-Anwendung) muss laufen."
 #: src/hal/tools.adoc:256
 msgid "If no pinname is specified, default is: motion-command-handler.time ."
 msgstr ""
-"Wenn kein Pinname angegeben wird, lautet die Vorgabe: `motion-command-handler"
-".time`."
+"Wenn kein Pinname angegeben wird, lautet die Vorgabe: `motion-command-"
+"handler.time`."
 
 #. type: Plain text
 #: src/hal/tools.adoc:257
@@ -149541,7 +149375,8 @@ msgstr "alias pin hm2_7i92.0.stepgen.00.position-fb h.00.position-fb\n"
 #. type: delimited block =
 #: src/hal/tools.adoc:355
 msgid "Questionable component function detection may occur for"
-msgstr "Eine fragwürdige Erkennung von Komponentenfunktionen kann auftreten bei"
+msgstr ""
+"Eine fragwürdige Erkennung von Komponentenfunktionen kann auftreten bei"
 
 #. type: delimited block =
 #: src/hal/tools.adoc:357
@@ -149784,11 +149619,11 @@ msgstr ""
 "Um diese Unterschiede zu beseitigen, hat das LinuxCNC-Team die RTAPI "
 "entwickelt, die einen einheitlichen Weg für Programme bietet, um mit dem "
 "RTOS zu kommunizieren. Wenn Sie ein Programmierer sind, der an den Interna "
-"von LinuxCNC arbeiten will, sollten Sie vielleicht 'linuxcnc/src/rtapi/"
-"rtapi.h' studieren, um die API zu verstehen. Aber wenn Sie eine normale "
-"Person sind, ist alles, was Sie über RTAPI wissen müssen, dass es (und das "
-"RTOS) in den Speicher Ihres Computers geladen werden muss, bevor Sie etwas "
-"mit HAL machen."
+"von LinuxCNC arbeiten will, sollten Sie vielleicht 'linuxcnc/src/rtapi/rtapi."
+"h' studieren, um die API zu verstehen. Aber wenn Sie eine normale Person "
+"sind, ist alles, was Sie über RTAPI wissen müssen, dass es (und das RTOS) in "
+"den Speicher Ihres Computers geladen werden muss, bevor Sie etwas mit HAL "
+"machen."
 
 #. type: Title ==
 #: src/hal/tutorial.adoc:81
@@ -150058,19 +149893,13 @@ msgid ""
 msgstr ""
 "Der Befehl 'show param' zeigt alle Parameter im HAL an. Im Moment\n"
 "hat jeder Parameter den Standardwert, der ihm beim Laden der Komponente\n"
-"geladen wurde. Beachten Sie die Spalte mit der Bezeichnung 'Dir'. Die mit '-"
-"W' beschrifteten Parameter\n"
-"sind beschreibbare Parameter, die niemals von der Komponente selbst geändert "
-"werden,\n"
+"geladen wurde. Beachten Sie die Spalte mit der Bezeichnung 'Dir'. Die mit '-W' beschrifteten Parameter\n"
+"sind beschreibbare Parameter, die niemals von der Komponente selbst geändert werden,\n"
 "Stattdessen sind sie dafür gedacht, vom Benutzer geändert zu werden, um die\n"
-" Komponente zu steuern. Wir werden später sehen, wie man das macht. Die mit "
-"'R-' gekennzeichneten Parameter sind schreibgeschützt. Sie können nur von "
-"der Komponente geändert werden.\n"
-" Parameter mit der Bezeichnung 'RW' schließlich sind Schreib-Lese-Parameter. "
-"Das bedeutet\n"
+" Komponente zu steuern. Wir werden später sehen, wie man das macht. Die mit 'R-' gekennzeichneten Parameter sind schreibgeschützt. Sie können nur von der Komponente geändert werden.\n"
+" Parameter mit der Bezeichnung 'RW' schließlich sind Schreib-Lese-Parameter. Das bedeutet\n"
 "dass sie von der Komponente geändert werden\n"
-" Komponente geändert werden, aber auch vom Benutzer geändert werden können. "
-"Hinweis: Die Parameter\n"
+" Komponente geändert werden, aber auch vom Benutzer geändert werden können. Hinweis: Die Parameter\n"
 "'siggen.0.update.time' und 'siggen.0.update.tmax' sind für Debugging\n"
 "Zwecke und werden in diesem Abschnitt nicht behandelt.\n"
 
@@ -150138,8 +149967,8 @@ msgstr ""
 "Um den in der Funktion'siggen.0.update' enthaltenen Code tatsächlich "
 "auszuführen, benötigen wir einen Echtzeit-Thread. Die Komponente namens "
 "'threads' wird zum Erstellen eines neuen Threads verwendet. Erstellen wir "
-"einen Thread namens 'test-thread' mit einer Periode von 1&thinsp;ms (1."
-"000&thinsp;µs oder 1.000.000&thinsp;ns):"
+"einen Thread namens 'test-thread' mit einer Periode von 1&thinsp;ms "
+"(1.000&thinsp;µs oder 1.000.000&thinsp;ns):"
 
 #. type: delimited block -
 #: src/hal/tutorial.adoc:227
@@ -150257,7 +150086,8 @@ msgstr "halcmd: start\n"
 #. type: Plain text
 #: src/hal/tutorial.adoc:278
 msgid "Now the signal generator is running. Let's look at its output pins:"
-msgstr "Jetzt läuft der Signalgenerator. Schauen wir uns seine Ausgangspins an:"
+msgstr ""
+"Jetzt läuft der Signalgenerator. Schauen wir uns seine Ausgangspins an:"
 
 #. type: delimited block -
 #: src/hal/tutorial.adoc:293
@@ -152458,9 +152288,9 @@ msgid ""
 "loadrt declarations for the necessary components in a preloaded HAL file."
 msgstr ""
 "Die Verarbeitung erfolgt in zwei Schritten, bevor das GUI geladen wird. Bei "
-"Verwendung einer [HAL]POSTGUI_HALFILE ist es zweckmäßig, alle [HAL"
-"]POSTGUI_HALFILE-Loadrt-Deklarationen für die erforderlichen Komponenten in "
-"einer vorgeladenen HAL-Datei unterzubringen."
+"Verwendung einer [HAL]POSTGUI_HALFILE ist es zweckmäßig, alle "
+"[HAL]POSTGUI_HALFILE-Loadrt-Deklarationen für die erforderlichen Komponenten "
+"in einer vorgeladenen HAL-Datei unterzubringen."
 
 #. type: Block title
 #: src/hal/twopass.adoc:140
@@ -153951,9 +153781,7 @@ msgstr "20000"
 #: src/integrator/stepper-timing.adoc:33 src/integrator/stepper-timing.adoc:36
 #, no-wrap
 msgid "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g201-rev-16.html"
-msgstr ""
-"http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/"
-"g201-rev-16.html"
+msgstr "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g201-rev-16.html"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:34
@@ -153971,9 +153799,7 @@ msgstr "4500"
 #: src/integrator/stepper-timing.adoc:34
 #, no-wrap
 msgid "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g202-rev-15.html"
-msgstr ""
-"http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/"
-"g202-rev-15.html"
+msgstr "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g202-rev-15.html"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:35
@@ -154030,9 +153856,7 @@ msgstr "Steigende Flanke"
 #: src/integrator/stepper-timing.adoc:35
 #, no-wrap
 msgid "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g203v-rev-7.html"
-msgstr ""
-"http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g203v-"
-"rev-7.html"
+msgstr "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g203v-rev-7.html"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:36
@@ -154056,9 +153880,7 @@ msgstr "212"
 #: src/integrator/stepper-timing.adoc:37
 #, no-wrap
 msgid "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g212-rev-15.html"
-msgstr ""
-"http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/"
-"g212-rev-15.html"
+msgstr "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g212-rev-15.html"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:38
@@ -154070,9 +153892,7 @@ msgstr "213v"
 #: src/integrator/stepper-timing.adoc:38
 #, no-wrap
 msgid "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g213v-rev-7.html"
-msgstr ""
-"http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g213v-"
-"rev-7.html"
+msgstr "http://www.geckodrive.com/support/motor-control-manuals/stepper-drives/g213v-rev-7.html"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:39
@@ -154090,9 +153910,7 @@ msgstr "3500"
 #: src/integrator/stepper-timing.adoc:39
 #, no-wrap
 msgid "http://www.geckodrive.com/support/motor-control-manuals/dc-servo-drives/g320-rev-7.html"
-msgstr ""
-"http://www.geckodrive.com/support/motor-control-manuals/dc-servo-drives/"
-"g320-rev-7.html"
+msgstr "http://www.geckodrive.com/support/motor-control-manuals/dc-servo-drives/g320-rev-7.html"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:40
@@ -154117,9 +153935,7 @@ msgstr "2500"
 #: src/integrator/stepper-timing.adoc:40
 #, no-wrap
 msgid "http://www.geckodrive.com/support/motor-control-manuals/dc-servo-drives/g320x-rev-10.html"
-msgstr ""
-"http://www.geckodrive.com/support/motor-control-manuals/dc-servo-drives/"
-"g320x-rev-10.html"
+msgstr "http://www.geckodrive.com/support/motor-control-manuals/dc-servo-drives/g320x-rev-10.html"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:41 src/integrator/stepper-timing.adoc:42
@@ -155990,9 +155806,7 @@ msgstr ""
 #: src/ladder/classic-ladder.adoc:5
 #, no-wrap
 msgid "ClassicLadder Programming(((ClassicLadder Programming,CL Programming)))"
-msgstr ""
-"ClassicLadder / Kontaktplan Programmierung(((Kontaktplan-Programmierung,CL-"
-"Programmierung)))"
+msgstr "ClassicLadder / Kontaktplan Programmierung(((Kontaktplan-Programmierung,CL-Programmierung)))"
 
 #. type: Title ==
 #: src/ladder/classic-ladder.adoc:13
@@ -156112,10 +155926,10 @@ msgid ""
 "working from a Stepconf generated configuration. These must not be placed in "
 "the custom_postgui.hal file or the Ladder Editor menu will be grayed out."
 msgstr ""
-"Normalerweise werden klassische Kontaktplan-Komponenten in der Datei "
-"custom.hal platziert, wenn Sie mit einer von Stepconf generierten "
-"Konfiguration arbeiten. Diese dürfen nicht in der Datei custom_postgui.hal "
-"platziert werden, da sonst das Kontaktplan-Editor-Menü ausgegraut wird."
+"Normalerweise werden klassische Kontaktplan-Komponenten in der Datei custom."
+"hal platziert, wenn Sie mit einer von Stepconf generierten Konfiguration "
+"arbeiten. Diese dürfen nicht in der Datei custom_postgui.hal platziert "
+"werden, da sonst das Kontaktplan-Editor-Menü ausgegraut wird."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:62
@@ -157929,8 +157743,8 @@ msgid ""
 msgstr ""
 "'JUMP COIL' - (eine 'goto' Spule), wenn die Spule erregt wird, springt das "
 "Kontaktplanprogramm zu einem Strompfad (im Abschnitt CURRENT) - die "
-"Sprungpunkte werden durch eine Strompfadbezeichnung gekennzeichnet ("
-"Sprossenbeschriftungen in der Abschnittsanzeige, oben links, hinzufügen)."
+"Sprungpunkte werden durch eine Strompfadbezeichnung gekennzeichnet "
+"(Sprossenbeschriftungen in der Abschnittsanzeige, oben links, hinzufügen)."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:626
@@ -158850,8 +158664,8 @@ msgid ""
 "number (register 9) so register numbers 9-10 are mapped onto ClassicLadder's "
 "%Q variables starting at %Q9 ending at %Q10."
 msgstr ""
-"Die zweite Zeile ist für 2 Ausgangsbits ab der neunten Registernummer ("
-"Register 9) eingestellt, so dass die Registernummern 9-10 auf die %Q-"
+"Die zweite Zeile ist für 2 Ausgangsbits ab der neunten Registernummer "
+"(Register 9) eingestellt, so dass die Registernummern 9-10 auf die %Q-"
 "Variablen von ClassicLadder abgebildet werden, die bei %Q9 beginnen und bei "
 "%Q10 enden."
 
@@ -159626,8 +159440,8 @@ msgid ""
 "the first one."
 msgstr ""
 "(High- und Low-Bytes werden zu einem 16-Bit-Wert kombiniert und dann an die "
-"ClassicLadder-Variable übertragen). Leseregister können auf %W oder %QW ("
-"interner Speicher oder HAL-Out-Pins) abgebildet werden. Schreibregister "
+"ClassicLadder-Variable übertragen). Leseregister können auf %W oder %QW "
+"(interner Speicher oder HAL-Out-Pins) abgebildet werden. Schreibregister "
 "können auf %W, %QW oder %IW (interner Speicher, HAL-Out-Pins oder HAL-In-"
 "Pins) abgebildet werden: Wenn mehrere Register in einem Lese-/Schreibvorgang "
 "angefordert werden, sind die Variablennummern nach der ersten fortlaufend."
@@ -159772,8 +159586,8 @@ msgid ""
 "possible to have more than one circuit in a run the results are not "
 "predictable."
 msgstr ""
-"Starten Sie nun Ihre Konfiguration und wählen Sie \"Datei/Kontaktplan-"
-"Editor\", um die GUI des klassischen Kontaktplans zu öffnen. Sie sollten ein "
+"Starten Sie nun Ihre Konfiguration und wählen Sie \"Datei/Kontaktplan-Editor"
+"\", um die GUI des klassischen Kontaktplans zu öffnen. Sie sollten ein "
 "leeres Fenster für die Abschnittsanzeige und den Abschnittsmanager sehen, "
 "wie oben gezeigt. Im Fenster Abschnittsanzeige öffnen Sie den Editor. Wählen "
 "Sie im Editor-Fenster \"Ändern\". Jetzt erscheint ein Fenster Eigenschaften "
@@ -161792,10 +161606,11 @@ msgstr "halstreamer(1)"
 #: man/man9/stepgen.9:3 man/man9/steptest.9:10 man/man9/streamer.9:30
 #: man/man9/sum2.9:10 man/man9/supply.9:3 man/man9/thc.9:10 man/man9/thcud.9:10
 #: man/man9/threads.9:3 man/man9/threadtest.9:10 man/man9/time.9:10
-#: man/man9/timedelay.9:10 man/man9/timedelta.9:10 man/man9/tristate_bit.9:10
-#: man/man9/tristate_float.9:10 man/man9/updown.9:10 man/man9/userkins.9:10
-#: man/man9/watchdog.9:2 man/man9/wcomp.9:10 man/man9/weighted_sum.9:2
-#: man/man9/xhc_hb04_util.9:10 man/man9/xor2.9:10
+#: man/man9/timedelay.9:10 man/man9/timedelta.9:10 man/man9/toggle2nist.9:10
+#: man/man9/toggle.9:10 man/man9/tristate_bit.9:10 man/man9/tristate_float.9:10
+#: man/man9/updown.9:10 man/man9/userkins.9:10 man/man9/watchdog.9:2
+#: man/man9/wcomp.9:10 man/man9/weighted_sum.9:2 man/man9/xhc_hb04_util.9:10
+#: man/man9/xor2.9:10
 #, no-wrap
 msgid "NAME"
 msgstr "NAME"
@@ -161887,10 +161702,11 @@ msgstr "halstreamer - Streaming von Daten aus Dateien zu HAL in Echtzeit"
 #: man/man9/stepgen.9:5 man/man9/steptest.9:13 man/man9/streamer.9:32
 #: man/man9/sum2.9:13 man/man9/supply.9:5 man/man9/thc.9:13 man/man9/thcud.9:13
 #: man/man9/threads.9:5 man/man9/threadtest.9:13 man/man9/time.9:13
-#: man/man9/timedelay.9:13 man/man9/timedelta.9:13 man/man9/tristate_bit.9:13
-#: man/man9/tristate_float.9:13 man/man9/updown.9:13 man/man9/userkins.9:13
-#: man/man9/watchdog.9:5 man/man9/wcomp.9:13 man/man9/weighted_sum.9:4
-#: man/man9/xhc_hb04_util.9:13 man/man9/xor2.9:13
+#: man/man9/timedelay.9:13 man/man9/timedelta.9:13 man/man9/toggle2nist.9:13
+#: man/man9/toggle.9:13 man/man9/tristate_bit.9:13 man/man9/tristate_float.9:13
+#: man/man9/updown.9:13 man/man9/userkins.9:13 man/man9/watchdog.9:5
+#: man/man9/wcomp.9:13 man/man9/weighted_sum.9:4 man/man9/xhc_hb04_util.9:13
+#: man/man9/xor2.9:13
 #, no-wrap
 msgid "SYNOPSIS"
 msgstr "SYNOPSIS"
@@ -162000,8 +161816,9 @@ msgstr "*halstreamer* [_Optionen_]\n"
 #: man/man9/sim_home_switch.9:16 man/man9/sim_parport.9:16
 #: man/man9/spindle.9:16 man/man9/stepgen.9:8 man/man9/streamer.9:35
 #: man/man9/supply.9:8 man/man9/thc.9:16 man/man9/thcud.9:16
-#: man/man9/threads.9:8 man/man9/time.9:16 man/man9/userkins.9:16
-#: man/man9/weighted_sum.9:9 man/man9/xhc_hb04_util.9:16
+#: man/man9/threads.9:8 man/man9/time.9:16 man/man9/toggle2nist.9:16
+#: man/man9/toggle.9:16 man/man9/userkins.9:16 man/man9/weighted_sum.9:9
+#: man/man9/xhc_hb04_util.9:16
 #, no-wrap
 msgid "DESCRIPTION"
 msgstr "BESCHREIBUNG"
@@ -162139,12 +161956,9 @@ msgid ""
 "killed or reads EOF from stdin.  Data can be redirected from a file or\n"
 "piped from some other program.\n"
 msgstr ""
-"Der *Halstreamer* überträgt Daten so schnell wie möglich in den FIFO, bis "
-"dieser voll ist.\n"
-"FIFO voll ist, dann versucht er es in regelmäßigen Abständen erneut, bis er "
-"entweder\n"
-"beendet wird oder EOF von stdin liest.  Die Daten können aus einer Datei "
-"umgeleitet werden oder\n"
+"Der *Halstreamer* überträgt Daten so schnell wie möglich in den FIFO, bis dieser voll ist.\n"
+"FIFO voll ist, dann versucht er es in regelmäßigen Abständen erneut, bis er entweder\n"
+"beendet wird oder EOF von stdin liest.  Die Daten können aus einer Datei umgeleitet werden oder\n"
 "von einem anderen Programm weitergeleitet werden.\n"
 
 #. type: Plain text
@@ -162362,9 +162176,10 @@ msgstr "*streamer*(9) *sampler*(9) *halsampler*(1)\n"
 #: man/man9/spindle_monitor.9:45 man/man9/steptest.9:81 man/man9/streamer.9:219
 #: man/man9/sum2.9:46 man/man9/thc.9:129 man/man9/thcud.9:126
 #: man/man9/threadtest.9:26 man/man9/time.9:121 man/man9/timedelay.9:40
-#: man/man9/timedelta.9:48 man/man9/tristate_bit.9:30
-#: man/man9/tristate_float.9:30 man/man9/updown.9:46 man/man9/userkins.9:79
-#: man/man9/wcomp.9:42 man/man9/xhc_hb04_util.9:133 man/man9/xor2.9:51
+#: man/man9/timedelta.9:48 man/man9/toggle2nist.9:63 man/man9/toggle.9:42
+#: man/man9/tristate_bit.9:30 man/man9/tristate_float.9:30 man/man9/updown.9:46
+#: man/man9/userkins.9:79 man/man9/wcomp.9:42 man/man9/xhc_hb04_util.9:133
+#: man/man9/xor2.9:51
 #, no-wrap
 msgid "AUTHOR"
 msgstr "AUTOR"
@@ -162622,7 +162437,8 @@ msgstr "P2.01 = ???"
 #. type: Plain text
 #: src/man/man1/hy_gt_vfd.1.adoc:68
 msgid "Set Motor Rated Power to the motor's power rating in kW."
-msgstr "Setzen Sie die Motornennleistung auf die Nennleistung des Motors in kW."
+msgstr ""
+"Setzen Sie die Motornennleistung auf die Nennleistung des Motors in kW."
 
 #. type: Labeled list
 #: src/man/man1/hy_gt_vfd.1.adoc:69
@@ -162963,10 +162779,10 @@ msgstr ""
 #: man/man9/streamer.9:119 man/man9/sum2.9:20 man/man9/supply.9:34
 #: man/man9/thc.9:70 man/man9/thcud.9:79 man/man9/threads.9:36
 #: man/man9/threadtest.9:23 man/man9/time.9:105 man/man9/timedelay.9:20
-#: man/man9/timedelta.9:20 man/man9/tristate_bit.9:20
-#: man/man9/tristate_float.9:20 man/man9/updown.9:20 man/man9/userkins.9:76
-#: man/man9/watchdog.9:24 man/man9/wcomp.9:20 man/man9/weighted_sum.9:24
-#: man/man9/xhc_hb04_util.9:30 man/man9/xor2.9:20
+#: man/man9/timedelta.9:20 man/man9/toggle2nist.9:48 man/man9/toggle.9:31
+#: man/man9/tristate_bit.9:20 man/man9/tristate_float.9:20 man/man9/updown.9:20
+#: man/man9/userkins.9:76 man/man9/watchdog.9:24 man/man9/wcomp.9:20
+#: man/man9/weighted_sum.9:24 man/man9/xhc_hb04_util.9:30 man/man9/xor2.9:20
 #, no-wrap
 msgid "PINS"
 msgstr "PINS"
@@ -163507,7 +163323,7 @@ msgstr ""
 #: man/man9/sim_spindle.9:30 man/man9/spindle_monitor.9:39
 #: man/man9/stepgen.9:114 man/man9/steptest.9:73 man/man9/sum2.9:32
 #: man/man9/thc.9:113 man/man9/thcud.9:119 man/man9/threads.9:40
-#: man/man9/updown.9:33 man/man9/watchdog.9:39
+#: man/man9/toggle.9:38 man/man9/updown.9:33 man/man9/watchdog.9:39
 #, no-wrap
 msgid "PARAMETERS"
 msgstr "PARAMETER"
@@ -163659,9 +163475,10 @@ msgstr "Andy Pugh"
 #: man/man9/spindle_monitor.9:48 man/man9/steptest.9:84 man/man9/sum2.9:49
 #: man/man9/thc.9:132 man/man9/thcud.9:129 man/man9/threadtest.9:29
 #: man/man9/time.9:124 man/man9/timedelay.9:43 man/man9/timedelta.9:51
-#: man/man9/tristate_bit.9:33 man/man9/tristate_float.9:33 man/man9/updown.9:49
-#: man/man9/userkins.9:82 man/man9/watchdog.9:48 man/man9/wcomp.9:45
-#: man/man9/xhc_hb04_util.9:136 man/man9/xor2.9:54
+#: man/man9/toggle2nist.9:66 man/man9/toggle.9:45 man/man9/tristate_bit.9:33
+#: man/man9/tristate_float.9:33 man/man9/updown.9:49 man/man9/userkins.9:82
+#: man/man9/watchdog.9:48 man/man9/wcomp.9:45 man/man9/xhc_hb04_util.9:136
+#: man/man9/xor2.9:54
 #, no-wrap
 msgid "LICENSE"
 msgstr "LIZENZ"
@@ -164039,8 +163856,7 @@ msgid ""
 msgstr ""
 "*-u, -U*\n"
 "Zeigt die vom Gerät empfangenen Daten an.\n"
-"Mit -U werden empfangene und gesendete Daten gedruckt. Die Ausgabe wird mit "
-"dem Präfix \"usb\" versehen.\n"
+"Mit -U werden empfangene und gesendete Daten gedruckt. Die Ausgabe wird mit dem Präfix \"usb\" versehen.\n"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:63
@@ -164050,8 +163866,7 @@ msgid ""
 "Show HAL pins and HAL related messages. Output is prefixed with \"hal\".\n"
 msgstr ""
 "*-p*\n"
-"Zeigt HAL-Pins und HAL-bezogene Meldungen an. Der Ausgabe ist ein \"hal\" "
-"vorangestellt.\n"
+"Zeigt HAL-Pins und HAL-bezogene Meldungen an. Der Ausgabe ist ein \"hal\" vorangestellt.\n"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:67
@@ -164062,8 +163877,7 @@ msgid ""
 "Output is prefixed with \"event\".\n"
 msgstr ""
 "*-e*\n"
-"Zeigt erfasste Ereignisse an, z. B. Taste gedrückt/freigegeben, Jog-Dial, "
-"Achsendrehknopf und Vorschubdrehknopf-Ereignis.\n"
+"Zeigt erfasste Ereignisse an, z. B. Taste gedrückt/freigegeben, Jog-Dial, Achsendrehknopf und Vorschubdrehknopf-Ereignis.\n"
 "Der Ausgabe wird ein \"event\" vorangestellt.\n"
 
 #. type: Plain text
@@ -164085,10 +163899,8 @@ msgid ""
 "Do not rely on this feature since it will be removed once the generator is implemented.\n"
 msgstr ""
 "*-c*\n"
-"Aktiviert die Ausgabe von Prüfsummen, die für die Fehlersuche in der "
-"Funktion des Prüfsummengenerators erforderlich ist.\n"
-"Verlassen Sie sich nicht auf diese Funktion, da sie entfernt wird, sobald "
-"der Generator implementiert ist.\n"
+"Aktiviert die Ausgabe von Prüfsummen, die für die Fehlersuche in der Funktion des Prüfsummengenerators erforderlich ist.\n"
+"Verlassen Sie sich nicht auf diese Funktion, da sie entfernt wird, sobald der Generator implementiert ist.\n"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:78
@@ -164118,13 +163930,10 @@ msgid ""
 "should be created with the single line\n"
 "`ATTR{idProduct}==\"eb93\", ATTR{idVendor}==\"10ce\", MODE=\"0666\", OWNER=\"root\", GROUP=\"plugdev\"`."
 msgstr ""
-"Die ausführbare Datei xhc-whb04b-6 benötigt die Berechtigung zum Lesen des "
-"USB-Geräts des Pendants. Möglicherweise sind zusätzliche udev-Regeln "
-"erforderlich. Wenn dies der Fall ist, muss diese Datei\n"
+"Die ausführbare Datei xhc-whb04b-6 benötigt die Berechtigung zum Lesen des USB-Geräts des Pendants. Möglicherweise sind zusätzliche udev-Regeln erforderlich. Wenn dies der Fall ist, muss diese Datei\n"
 "`/etc/udev/rules.d/99-xhc-whb04b-6.rules`\n"
 "sollte mit einer einzigen Zeile erstellt werden\n"
-"`ATTR{idProduct}==\"eb93\", ATTR{idVendor}==\"10ce\", MODE=\"0666\", OWNER="
-"\"root\", GROUP=\"plugdev\"`."
+"`ATTR{idProduct}==\"eb93\", ATTR{idVendor}==\"10ce\", MODE=\"0666\", OWNER=\"root\", GROUP=\"plugdev\"`."
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:91
@@ -164200,8 +164009,8 @@ msgstr "*xhc-whb04b-6 -HsfB*"
 msgid ""
 "Start in HAL mode + Spindle Override + Feedrate Override + Big step 5/10mm)."
 msgstr ""
-"Start im HAL-Modus + Spindel-Override + Vorschub-Override + Großer Schritt 5/"
-"10mm)."
+"Start im HAL-Modus + Spindel-Override + Vorschub-Override + Großer Schritt "
+"5/10mm)."
 
 #. type: Title ==
 #: src/man/man1/xhc-whb04b-6.1.adoc:104
@@ -164334,8 +164143,8 @@ msgid ""
 "connect to *axis._<N>_.jog-scale* The distance to move for each count on "
 "\"jog-counts\", in machine units."
 msgstr ""
-"connect to *axis._<N>_.jog-scale* Die Strecke, die für jede Zählung bei \"jog"
-"-counts\" zurückgelegt wird, in Maschineneinheiten."
+"connect to *axis._<N>_.jog-scale* Die Strecke, die für jede Zählung bei "
+"\"jog-counts\" zurückgelegt wird, in Maschineneinheiten."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:138
@@ -176759,8 +176568,8 @@ msgid ""
 "Warning* checkbox on the <<qt_parameters-tab,PARAMETERS Tab>>."
 msgstr ""
 "Eine Shutdown-Warnung kann bei jedem Herunterfahren angezeigt werden, indem "
-"Sie das Kontrollkästchen *Exit Warning* auf dem <<qt_parameters-"
-"tab,PARAMETERS Tab>> markieren."
+"Sie das Kontrollkästchen *Exit Warning* auf dem <<qt_parameters-tab,"
+"PARAMETERS Tab>> markieren."
 
 #. type: Title ===
 #: src/plasma/qtplasmac.adoc:741
@@ -177021,10 +176830,8 @@ msgid ""
 "    If a cycle is paused, this button will display *CYCLE RESUME* and flash. +\n"
 "    Pressing *CYCLE RESUME* will resume the cycle."
 msgstr ""
-"Mit diesem Button wird der Zyklus für jede geladene G-Code-Datei angehalten. "
-"+\n"
-"    Wenn ein Zyklus pausiert wird, zeigt dieser Button \"ZYKLUS FORTSETZEN ("
-"engl. CYCLE RESUME) an und blinkt. +\n"
+"Mit diesem Button wird der Zyklus für jede geladene G-Code-Datei angehalten. +\n"
+"    Wenn ein Zyklus pausiert wird, zeigt dieser Button \"ZYKLUS FORTSETZEN (engl. CYCLE RESUME) an und blinkt. +\n"
 "    Durch Drücken von *ZYKLUS FORTSETZEN* wird der Zyklus fortgesetzt."
 
 #. type: Table
@@ -179611,10 +179418,8 @@ msgstr ""
 "PUDDLE_JUMP_DELAY   = value\n"
 "CUT_HEIGHT          = value\n"
 "CUT_SPEED           = value\n"
-"CUT_AMPS            = value (for info only unless PowerMax communications is "
-"enabled)\n"
-"CUT_VOLTS           = value (modes 0 & 1 only, if not using auto voltage "
-"sampling)\n"
+"CUT_AMPS            = value (for info only unless PowerMax communications is enabled)\n"
+"CUT_VOLTS           = value (modes 0 & 1 only, if not using auto voltage sampling)\n"
 "PAUSE_AT_END        = value\n"
 "GAS_PRESSURE        = value (only used for PowerMax communications)\n"
 "CUT_MODE            = value (only used for PowerMax communications)\n"
@@ -194232,17 +194037,13 @@ msgid ""
 "  EMC_DEBUG_USER1             0x10000000  user-defined - not interpreted by LinuxCNC\n"
 "  EMC_DEBUG_USER2             0x20000000  user-defined - not interpreted by LinuxCNC\n"
 msgstr ""
-"  EMC_DEBUG_OWORD             0x00002000  traces execution of O-word "
-"subroutines\n"
-"  EMC_DEBUG_REMAP             0x00004000  traces execution of remap-related "
-"code\n"
+"  EMC_DEBUG_OWORD             0x00002000  traces execution of O-word subroutines\n"
+"  EMC_DEBUG_REMAP             0x00004000  traces execution of remap-related code\n"
 "  EMC_DEBUG_PYTHON            0x00008000  calls to the Python plug in\n"
 "  EMC_DEBUG_NAMEDPARAM        0x00010000  trace named parameter access\n"
 "  EMC_DEBUG_PYTHON_TASK       0x00040000  trace the task Python plug in\n"
-"  EMC_DEBUG_USER1             0x10000000  user-defined - not interpreted by "
-"LinuxCNC\n"
-"  EMC_DEBUG_USER2             0x20000000  user-defined - not interpreted by "
-"LinuxCNC\n"
+"  EMC_DEBUG_USER1             0x10000000  user-defined - not interpreted by LinuxCNC\n"
+"  EMC_DEBUG_USER2             0x20000000  user-defined - not interpreted by LinuxCNC\n"
 
 #. type: Plain text
 #: src/remap/remap.adoc:2029
@@ -197597,11 +197398,11 @@ msgid ""
 "database (SQLite for example), or other data sources."
 msgstr ""
 "Das *db_program* kann in jeder Sprache implementiert werden, die derzeit von "
-"LinuxCNC unterstützt wird (z. B. Bash-Skripte, Python oder Tcl-Skripte, C/"
-"C++-Programme), solange es mit den Schnittstellenmeldungen übereinstimmt, "
-"die auf stdin empfangen und auf stdout zurückgegeben werden.  Ein "
-"*db_program* kann Daten aus einer flachen Datei, einer relationalen "
-"Datenbank (z.B. SQLite) oder anderen Datenquellen verwalten."
+"LinuxCNC unterstützt wird (z. B. Bash-Skripte, Python oder Tcl-Skripte, C/C+"
+"+-Programme), solange es mit den Schnittstellenmeldungen übereinstimmt, die "
+"auf stdin empfangen und auf stdout zurückgegeben werden.  Ein *db_program* "
+"kann Daten aus einer flachen Datei, einer relationalen Datenbank (z.B. "
+"SQLite) oder anderen Datenquellen verwalten."
 
 #. type: Title ===
 #: src/tooldatabase/tooldatabase.adoc:50
@@ -199748,10 +199549,10 @@ msgstr ""
 #: man/man9/streamer.9:10 man/man9/sum2.9:9 man/man9/supply.9:1
 #: man/man9/thc.9:9 man/man9/thcud.9:9 man/man9/threads.9:1
 #: man/man9/threadtest.9:9 man/man9/time.9:9 man/man9/timedelay.9:9
-#: man/man9/timedelta.9:9 man/man9/tristate_bit.9:9 man/man9/tristate_float.9:9
-#: man/man9/updown.9:9 man/man9/userkins.9:9 man/man9/watchdog.9:1
-#: man/man9/wcomp.9:9 man/man9/weighted_sum.9:1 man/man9/xhc_hb04_util.9:9
-#: man/man9/xor2.9:9
+#: man/man9/timedelta.9:9 man/man9/toggle2nist.9:9 man/man9/toggle.9:9
+#: man/man9/tristate_bit.9:9 man/man9/tristate_float.9:9 man/man9/updown.9:9
+#: man/man9/userkins.9:9 man/man9/watchdog.9:1 man/man9/wcomp.9:9
+#: man/man9/weighted_sum.9:1 man/man9/xhc_hb04_util.9:9 man/man9/xor2.9:9
 #, no-wrap
 msgid "LinuxCNC Documentation"
 msgstr ""
@@ -201158,10 +200959,10 @@ msgstr ""
 #: man/man9/sim_parport.9:410 man/man9/simple_tp.9:46 man/man9/sim_spindle.9:43
 #: man/man9/sphereprobe.9:53 man/man9/spindle.9:153 man/man9/steptest.9:86
 #: man/man9/sum2.9:51 man/man9/threadtest.9:31 man/man9/time.9:126
-#: man/man9/timedelay.9:45 man/man9/timedelta.9:53 man/man9/tristate_bit.9:35
-#: man/man9/tristate_float.9:35 man/man9/updown.9:51 man/man9/userkins.9:84
-#: man/man9/watchdog.9:50 man/man9/wcomp.9:47 man/man9/xhc_hb04_util.9:138
-#: man/man9/xor2.9:56
+#: man/man9/timedelay.9:45 man/man9/timedelta.9:53 man/man9/toggle2nist.9:68
+#: man/man9/toggle.9:47 man/man9/tristate_bit.9:35 man/man9/tristate_float.9:35
+#: man/man9/updown.9:51 man/man9/userkins.9:84 man/man9/watchdog.9:50
+#: man/man9/wcomp.9:47 man/man9/xhc_hb04_util.9:138 man/man9/xor2.9:56
 msgid "GPL"
 msgstr ""
 
@@ -208370,9 +208171,10 @@ msgstr ""
 #: man/man9/steptest.9:9 man/man9/sum2.9:9 man/man9/supply.9:1 man/man9/thc.9:9
 #: man/man9/thcud.9:9 man/man9/threads.9:1 man/man9/threadtest.9:9
 #: man/man9/time.9:9 man/man9/timedelay.9:9 man/man9/timedelta.9:9
-#: man/man9/tristate_bit.9:9 man/man9/tristate_float.9:9 man/man9/updown.9:9
-#: man/man9/userkins.9:9 man/man9/watchdog.9:1 man/man9/wcomp.9:9
-#: man/man9/weighted_sum.9:1 man/man9/xhc_hb04_util.9:9 man/man9/xor2.9:9
+#: man/man9/toggle2nist.9:9 man/man9/toggle.9:9 man/man9/tristate_bit.9:9
+#: man/man9/tristate_float.9:9 man/man9/updown.9:9 man/man9/userkins.9:9
+#: man/man9/watchdog.9:1 man/man9/wcomp.9:9 man/man9/weighted_sum.9:1
+#: man/man9/xhc_hb04_util.9:9 man/man9/xor2.9:9
 #, no-wrap
 msgid "HAL Component"
 msgstr ""
@@ -224009,7 +223811,7 @@ msgstr ""
 #: man/man9/clarkeinv.9:56 man/man9/constant.9:29 man/man9/estop_latch.9:112
 #: man/man9/flipflop.9:42 man/man9/knob2float.9:43 man/man9/limit3.9:62
 #: man/man9/match8.9:94 man/man9/mult2.9:35 man/man9/oneshot.9:60
-#: man/man9/xor2.9:54
+#: man/man9/toggle.9:45 man/man9/xor2.9:54
 msgid "John Kasunich"
 msgstr ""
 
@@ -255181,6 +254983,227 @@ msgid "The average scheduling error (in ns)."
 msgstr ""
 
 #. type: TH
+#: man/man9/toggle2nist.9:9
+#, no-wrap
+msgid "TOGGLE2NIST"
+msgstr ""
+
+#. type: TH
+#: man/man9/toggle2nist.9:9 man/man9/toggle.9:9
+#, fuzzy, no-wrap
+#| msgid "2022-09-18"
+msgid "2022-10-09"
+msgstr "2022-09-18"
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:13
+#, fuzzy
+#| msgid "Toggle button to nist logic"
+msgid "toggle2nist - toggle button to nist logic"
+msgstr "Button auf Nist-Logik umschalten"
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:16
+#, fuzzy
+#| msgid "B<loadrt blend [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
+msgid ""
+"B<loadrt toggle2nist [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
+msgstr "B<loadrt blend [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:22
+msgid ""
+"Toggle2nist can be used with a momentary push button to control a device "
+"that has separate on and off inputs and an is-on output."
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:24
+msgid ""
+"\\[bu] On a rising edge on pin I<in> when I<is-on> is low: It sets I<on> "
+"until I<is-on> becomes high."
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:26
+msgid ""
+"\\[bu] On a rising edge on pin I<in> when I<is-on> is high: It sets I<off> "
+"until I<is-on> becomes low."
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:29
+#, no-wrap
+msgid "       ┐     ┏─────xxxxxxxxxxxx┐           ┏─────xxxxxxxxxxxx┐     \n"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:31
+msgid "in : └─────┛ xxxxxxxxxxxx└───────────┛ xxxxxxxxxxxx└─────"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:33
+#, no-wrap
+msgid "       ┐     ┌───────────┐                                         \n"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:36
+#, no-wrap
+msgid ""
+"on   : └─────┘           └─────────────────────────────────────────\n"
+"       ┐                                   ┌───────────┐           \n"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:38
+msgid "off : └───────────────────────────────────┘ └───────────"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:40
+#, no-wrap
+msgid "       ┐                 ┌─────────────────────────────┐           \n"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:42
+msgid "is-on: └─────────────────┘ └───────────"
+msgstr ""
+
+#. type: TP
+#: man/man9/toggle2nist.9:45
+#, fuzzy, no-wrap
+#| msgid "toggle2nist"
+msgid "B<toggle2nist.>I<N>"
+msgstr "toggle2nist"
+
+#. type: TP
+#: man/man9/toggle2nist.9:49
+#, fuzzy, no-wrap
+#| msgid "B<xor2.>I<N>B<.in0> bit in "
+msgid "B<toggle2nist.>I<N>B<.in> bit in "
+msgstr "B<xor2.>I<N>B<.in0> bit in"
+
+#. type: TP
+#: man/man9/toggle2nist.9:53
+#, fuzzy, no-wrap
+#| msgid "B<xor2.>I<N>B<.in0> bit in "
+msgid "B<toggle2nist.>I<N>B<.is-on> bit in "
+msgstr "B<xor2.>I<N>B<.in0> bit in"
+
+#. type: TP
+#: man/man9/toggle2nist.9:57
+#, fuzzy, no-wrap
+#| msgid "B<xor2.>I<N>B<.out> bit out "
+msgid "B<toggle2nist.>I<N>B<.on> bit out "
+msgstr "B<xor2.>I<N>B<.out> bit out"
+
+#. type: TP
+#: man/man9/toggle2nist.9:61
+#, fuzzy, no-wrap
+#| msgid "B<xor2.>I<N>B<.out> bit out "
+msgid "B<toggle2nist.>I<N>B<.off> bit out "
+msgstr "B<xor2.>I<N>B<.out> bit out"
+
+#. type: Plain text
+#: man/man9/toggle2nist.9:66
+#, fuzzy
+#| msgid "Installing"
+msgid "Anders Wallin"
+msgstr "Installation"
+
+#. type: TH
+#: man/man9/toggle.9:9
+#, no-wrap
+msgid "TOGGLE"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle.9:13
+#, fuzzy
+#| msgid "Push-on, push-off from momentary pushbuttons"
+msgid "toggle - 'push-on, push-off' from momentary pushbuttons"
+msgstr "Push-on, push-off von Drucktastern mit kurzem Tastendruck"
+
+#. type: Plain text
+#: man/man9/toggle.9:16
+#, fuzzy
+#| msgid "B<loadrt blend [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
+msgid "B<loadrt toggle [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
+msgstr "B<loadrt blend [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
+
+#. type: Plain text
+#: man/man9/toggle.9:20
+#, no-wrap
+msgid "     ┐     ┏──┐        ┏──┐  \n"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle.9:22
+msgid "in : └─────┛ └────────┛ └──"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle.9:24
+#, no-wrap
+msgid "     ┐     ┌───────────┐     \n"
+msgstr ""
+
+#. type: Plain text
+#: man/man9/toggle.9:26
+msgid "out: └─────┘ └─────"
+msgstr ""
+
+#. type: TP
+#: man/man9/toggle.9:28
+#, fuzzy, no-wrap
+#| msgid "B<bitslice.>I<N>"
+msgid "B<toggle.>I<N>"
+msgstr "B<bitslice.>I<N>"
+
+#. type: TP
+#: man/man9/toggle.9:32
+#, fuzzy, no-wrap
+#| msgid "B<xor2.>I<N>B<.in0> bit in "
+msgid "B<toggle.>I<N>B<.in> bit in "
+msgstr "B<xor2.>I<N>B<.in0> bit in"
+
+#. type: Plain text
+#: man/man9/toggle.9:35
+#, fuzzy
+#| msgid "Estop 0 input"
+msgid "button input"
+msgstr "Notaus0 Eingang"
+
+#. type: TP
+#: man/man9/toggle.9:35
+#, fuzzy, no-wrap
+#| msgid "B<xor2.>I<N>B<.out> bit out "
+msgid "B<toggle.>I<N>B<.out> bit io "
+msgstr "B<xor2.>I<N>B<.out> bit out"
+
+#. type: Plain text
+#: man/man9/toggle.9:38
+#, fuzzy
+#| msgid "Torch On (output)"
+msgid "on/off output"
+msgstr "Brenner an (Ausgang)"
+
+#. type: TP
+#: man/man9/toggle.9:39
+#, fuzzy, no-wrap
+#| msgid "B<bldc.>I<N>B<.out-type> s32 r (default: I<-1>)"
+msgid "B<toggle.>I<N>B<.debounce> u32 rw (default: I<2>)"
+msgstr "B<bldc.>I<N>B<.out-type> s32 r (Voreinstellung: I<-1>)"
+
+#. type: Plain text
+#: man/man9/toggle.9:42
+msgid "debounce delay in periods"
+msgstr ""
+
+#. type: TH
 #: man/man9/tristate_bit.9:9
 #, no-wrap
 msgid "TRISTATE_BIT"
@@ -255641,12 +255664,12 @@ msgid ""
 "true.  Also note that excessively long timeouts are relatively useless for "
 "monitoring purposes."
 msgstr ""
-"Timeout-Wert für Eingang Nummer n. Die Eingänge sind von 0 bis B<num_inputs>-"
-"1 nummeriert.  Die Zeitüberschreitung wird in Sekunden angegeben und darf "
-"nicht unter Null liegen.  Beachten Sie, dass eine Zeitüberschreitung von 0,0 "
-"wahrscheinlich verhindert, dass B<ok-out> jemals wahr wird.  Beachten Sie "
-"auch, dass übermäßig lange Timeouts für Überwachungszwecke relativ nutzlos "
-"sind."
+"Timeout-Wert für Eingang Nummer n. Die Eingänge sind von 0 bis "
+"B<num_inputs>-1 nummeriert.  Die Zeitüberschreitung wird in Sekunden "
+"angegeben und darf nicht unter Null liegen.  Beachten Sie, dass eine "
+"Zeitüberschreitung von 0,0 wahrscheinlich verhindert, dass B<ok-out> jemals "
+"wahr wird.  Beachten Sie auch, dass übermäßig lange Timeouts für "
+"Überwachungszwecke relativ nutzlos sind."
 
 #. type: TH
 #: man/man9/wcomp.9:9
@@ -255905,9 +255928,9 @@ msgid ""
 "is_paused>, B<is_idle>, B<is_running> to generate outputs for B<halui."
 "program.pause>, B<resume>, B<run>."
 msgstr ""
-"Stellt Logik für eine Start/Pause-Taste und eine Schnittstelle zu "
-"B<halui.program.is_paused>, B<is_idle>, B<is_running> bereit, um Ausgaben "
-"für B<halui.program.pause>, B<resume>, B<run> zu erzeugen."
+"Stellt Logik für eine Start/Pause-Taste und eine Schnittstelle zu B<halui."
+"program.is_paused>, B<is_idle>, B<is_running> bereit, um Ausgaben für "
+"B<halui.program.pause>, B<resume>, B<run> zu erzeugen."
 
 #. type: Plain text
 #: man/man9/xhc_hb04_util.9:24
@@ -260333,10 +260356,6 @@ msgstr ""
 #, no-wrap
 #~ msgid "timedelta"
 #~ msgstr "timedelta"
-
-#, no-wrap
-#~ msgid "toggle2nist"
-#~ msgstr "toggle2nist"
 
 #, no-wrap
 #~ msgid "toggle"

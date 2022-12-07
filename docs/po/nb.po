@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2022-12-04 09:18+0100\n"
-"PO-Revision-Date: 2022-12-04 07:34+0000\n"
+"PO-Revision-Date: 2022-12-07 01:21+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -36996,7 +36996,7 @@ msgstr "<<gcode:g53,G53>>"
 #: src/gcode/g-code.adoc:92 html/gcode.html:167
 #, no-wrap
 msgid "Move in Machine Coordinates"
-msgstr ""
+msgstr "Beveg i maskinkoordinater"
 
 #. type: Table
 #: src/gcode/g-code.adoc:92
@@ -37236,7 +37236,7 @@ msgstr ""
 #: src/gcode/g-code.adoc:112 html/gcode.html:80 html/gcode.html:81
 #, no-wrap
 msgid "Distance Mode"
-msgstr ""
+msgstr "Avstandsmodus"
 
 #. type: Table
 #: src/gcode/g-code.adoc:112
@@ -37482,6 +37482,14 @@ msgid ""
 "Z1 F25 (linear move at a feed rate of 25 from current position to Z1)\n"
 "M2 (end program)\n"
 msgstr ""
+"G90 (velg absolutt avstandsmodus)\n"
+"G1 X1.2 Y-3 F10 (linær bevegelse med matingshastighet 10 fra gjeldende "
+"posisjon til X1.2 Y-3)\n"
+"Z-2.3 (linær bevegelse med samme matingshastighet fra gjeldende posisjon til "
+"Z-2.3)\n"
+"Z1 F25 (linær bevegelse med matingshastighet 25 fra gjeldende posisjon til "
+"Z1)\n"
+"M2 (programslutt)\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:203
@@ -38377,6 +38385,10 @@ msgid ""
 "center of the lathe. For example X1 would move the cutter to 0.500\" from "
 "the center of the lathe thus giving a 1\" diameter part."
 msgstr ""
+"Programmer G7 for å gå inn i diametermodus for X-aksen til dreiebenken. X-"
+"aksen flytter halvparten av avstanden til senter av dreiebenken når i "
+"diametermodus. For eksempel så vil X1 flytte skjæret 0.500\" fra senter av "
+"dreiebenken og dermed gi arbeidsstykke diameter 1\"."
 
 #. type: Title ==
 #: src/gcode/g-code.adoc:683
@@ -38398,6 +38410,10 @@ msgid ""
 "a cut at X1 would result in a part that is 2\" in diameter.  G8 is default "
 "at power up."
 msgstr ""
+"Programmer G8 for å gå inn i radiusmodus på dreiebenken. Ved radiusmodus vil "
+"x-aksebevegelser på dreiebenken være avstand fra senter.  Dermed vil et kutt "
+"med X1 gi et arbeidsstykke som er 2\" i diameter. G8 er forvalgt ved "
+"oppstart."
 
 #. type: Title ==
 #: src/gcode/g-code.adoc:696
@@ -39945,7 +39961,7 @@ msgstr ""
 #: src/gcode/g-code.adoc:1520
 #, no-wrap
 msgid "G53 Move in Machine Coordinates(((G53 Machine Coordinates)))"
-msgstr "G53 Flytt i maskinkoordinater(((G53 Maskinkoordinater)))"
+msgstr "G53 Beveg i maskinkoordinater(((G53 Maskinkoordinater)))"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:1525
@@ -42379,7 +42395,7 @@ msgstr ""
 #: src/gcode/g-code.adoc:2510
 #, no-wrap
 msgid "G90, G91 Distance Mode(((G90, G91 Distance Mode)))"
-msgstr ""
+msgstr "G90, G91 Avstandsmodus(((G90, G91 Avstandsmodus)))"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2516
@@ -43673,7 +43689,7 @@ msgstr ""
 #: src/gcode/m-code.adoc:25 html/gcode.html:132
 #, no-wrap
 msgid "Feed Override Control"
-msgstr ""
+msgstr "Mateoverstyringskontroll"
 
 #. type: Table
 #: src/gcode/m-code.adoc:25
@@ -43911,7 +43927,7 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/m-code.adoc:72
 msgid "Distance mode is set to absolute mode (like 'G90')."
-msgstr ""
+msgstr "Avstandsmodus er satt til absolutt modus (med 'G90')."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:73
@@ -44813,7 +44829,7 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/m-code.adoc:491
 msgid "distance mode - relative/absolute (G90/G91)"
-msgstr ""
+msgstr "Avstandsmodus - relativ/absolutt (G90/G91)"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:492
@@ -71058,6 +71074,9 @@ msgid ""
 "and will interfere otherwise.* The position to move the machine before "
 "giving the change tool command. All values are in absolute coordinates."
 msgstr ""
+"Dette er med vilje ikke navngitt TOOL_CHANGE_POSITION - *canon bruker dette "
+"navnet og vil ellers forstyrres.* Posisjonen å bevege maskinen til før en "
+"kommanderer verktøybytte. Alle verdier er i absolutte koordinater."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:990 src/gui/qtdragon.adoc:884
@@ -74553,7 +74572,7 @@ msgstr ""
 #: src/gui/gstat.adoc:179 html/gcode.html:175
 #, no-wrap
 msgid "Messages"
-msgstr ""
+msgstr "Meldinger"
 
 #. type: Labeled list
 #: src/gui/gstat.adoc:181
@@ -220484,7 +220503,7 @@ msgstr "<a href=\"gcode/other-code.html#sec:set-feed-rate\">F</a>"
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:128
 msgid "Set Feed Rate"
-msgstr ""
+msgstr "Sett matehastighet"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:129
@@ -220508,8 +220527,6 @@ msgstr "<a href=\"gcode/other-code.html#sec:select-tool\">T</a>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:130
-#, fuzzy
-#| msgid "Select Tool)"
 msgid "Select Tool"
 msgstr "Velg verktøy"
 
@@ -220521,7 +220538,7 @@ msgstr "<a href=\"gcode/m-code.html#mcode:m48-m49\">M48, M49</a>"
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:131
 msgid "Speed and Feed Override Control"
-msgstr ""
+msgstr "Hastighet- og mateoverstyringskontroll"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:132

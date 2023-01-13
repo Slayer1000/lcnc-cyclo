@@ -1,16 +1,22 @@
+/* brushed_metal_color stylesheet designed for qtdragon */
+
 QMainWindow {
    background-image: url(:/images/images/brushed_metal.png);
 }
 
+#screen_options {qproperty-focusBlur_option: false;}
+
 QPushButton,
 ActionButton,
 SystemToolButton,
+OffsetToolButton,
 AxisToolButton {
     border: 2px solid black;
     border-radius: 4px;
     font: 10pt "Lato Heavy";
-    background: rgb(140, 140, 140,120);
+    background: rgb(140, 140, 140,140);
 }
+
 
 QPushButton:checked,
 QPushButton:pressed {
@@ -49,28 +55,36 @@ ActionButton#y_minus_jogbutton {
    background: rgb(255, 80, 80,120);
     
 }
+
 ActionButton#z_plus_jogbutton,
 ActionButton#z_minus_jogbutton {
     border-radius: 4px;
    background: rgb(80, 80, 255,120);
     
 }
+
 ActionButton#a_plus_jogbutton,
 ActionButton#a_minus_jogbutton {
     border-radius: 4px;
     background: rgb(60, 60, 60,120);
     
 }
+
 ActionButton#action_machine_on[isStateOn=true] {
     color: #00FF00;
 }
 
 ActionButton#action_estop {
     color: #00FF00;
+    background: rgb(255, 80, 80,160);
 }
 
 ActionButton#action_estop:checked {
-    color: #FF0000;
+    color: #000000;
+}
+
+QComboBox {
+     border-radius: 4px;
 }
 
 QLabel {
@@ -115,7 +129,6 @@ QLabel#label_axis_a {
     background: rgb(150, 150, 150,120);
 }
 
-
 QLabel#lbl_cycle_start,
 QLabel#lbl_home_all {
     font: 10pt "Lato Heavy";
@@ -153,6 +166,9 @@ DROLabel {
     border-radius: 4px;
     font: 20pt "Lato Heavy";
     color: #00FF00;
+    qproperty-imperial_template: '%9.4f'; 
+    qproperty-metric_template: '%10.2f'; 
+    qproperty-angular_template: '%11.1f';
 }
 
 DROLabel[isHomed=false] {
@@ -295,8 +311,8 @@ QSlider::handle:horizontal {
     background: lightgray;
     border: 1px solid black;
     width: 14px;
-    margin-top: -4px;
-    margin-bottom: -4px;
+    margin-top: -6px;
+    margin-bottom: -6px;
     border-radius: 2px;
 }
 
@@ -304,8 +320,8 @@ QSlider::handle:vertical {
     background: lightgray;
     border: 1px solid black;
     height: 14px;
-    margin-left: -4px;
-    margin-right: -4px;
+    margin-left: -6px;
+    margin-right: -6px;
     border-radius: 2px;
 }
 QDialog{
@@ -352,4 +368,16 @@ QTabBar::tab:selected {
 
 QTabBar::tab:!selected {
     margin-top: 2px; /* make non-selected tabs look smaller */
+}
+
+ToolOffsetView { 
+    font: 12pt "Lato Heavy";
+    qproperty-imperial_template: '%9.4f'; 
+    qproperty-metric_template: '%10.2f'; 
+}
+
+OriginOffsetView { 
+   font: 11pt "Lato Heavy"; 
+   qproperty-imperial_template: '%9.4f'; 
+   qproperty-metric_template: '%10.2f'; 
 }

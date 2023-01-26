@@ -4,20 +4,21 @@
 # Steffen Möller <steffen_moeller@gmx.de>, 2022, 2023.
 # Petter Reinholdtsen <pere-weblate@hungry.com>, 2022.
 # ddlu <lerdu.david@gmail.com>, 2022.
+# Jérémie Tarot <silopolis@gmail.com>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-01-12 08:55+0100\n"
-"PO-Revision-Date: 2023-01-11 23:10+0000\n"
-"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
+"PO-Revision-Date: 2023-01-26 19:17+0000\n"
+"Last-Translator: Jérémie Tarot <silopolis@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.15.1-dev\n"
+"X-Generator: Weblate 4.16-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -127,9 +128,9 @@ msgstr "LinuxCNC V{lversion}, {date}"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:11
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Getting Started & Configuration"
-msgstr "Restaurer la configuration de HAL "
+msgstr "Démarrage et configuration"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:14
@@ -141,7 +142,7 @@ msgstr "Premiers pas avec LinuxCNC"
 #: src/Master_Documentation.adoc:31
 #, no-wrap
 msgid "General User Information"
-msgstr "Informations générales sur l'utilisateur"
+msgstr "Informations générales pour l'utilisateur"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:50
@@ -160,19 +161,19 @@ msgstr "Configuration"
 #: src/Master_Documentation.adoc:84
 #, no-wrap
 msgid "HAL (Hardware Abstraction Layer)"
-msgstr ""
+msgstr "HAL (Hardware Abstraction Layer, Couche d'Abstraction Matériel)"
 
 #. type: Title ===
 #: src/Master_Documentation.adoc:115 src/hal/components.adoc:83
 #, no-wrap
 msgid "Hardware Drivers"
-msgstr "Pilotes de matériel"
+msgstr "Pilotes matériels"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:150
 #, no-wrap
 msgid "Hardware Examples"
-msgstr "Exemples de matériel"
+msgstr "Exemples de matériels"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:164
@@ -198,7 +199,7 @@ msgstr "Sujets avancés"
 #: src/motion/switchkins.adoc:135 src/tooldatabase/tooldatabase.adoc:80
 #, no-wrap
 msgid "Usage"
-msgstr ""
+msgstr "Utilisation"
 
 #. type: Title ==
 #: src/Master_Documentation.adoc:203 src/code/code-notes.adoc:804
@@ -222,19 +223,19 @@ msgstr "Panneaux de contrôle virtuels"
 #: src/Master_Documentation.adoc:282
 #, no-wrap
 msgid "User Interface Programming"
-msgstr "Programmation de l'interface utilisateur"
+msgstr "Programmation d'interface utilisateur"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:301
 #, no-wrap
 msgid "Glossary, Copyright & History"
-msgstr "Glossaire, droits d'auteur et histoire"
+msgstr "Glossaire, droits d'auteur et historique"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:304
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Overleaf"
-msgstr "Overview"
+msgstr "4ᵉ de couverture"
 
 #. type: Title =
 #: src/Master_Documentation.adoc:311
@@ -357,6 +358,85 @@ msgid ""
 "}\n"
 "//"
 msgstr ""
+"var sections = [['sec0', 'sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6',\n"
+"   'sec7', 'sec8', 'sec9', 'sec10','sec11','sec12','sec13', 'sec14', "
+"'sec15'],\n"
+"   ['man_1', 'man_9','man_3hal', 'man_3rtapi', 'man_3hm2', 'man_3']];\n"
+"\n"
+"function storeOK() { // Check for HTML5 Local Storage\n"
+"  try {\n"
+"    return 'localStorage' in window && window['localStorage'] !== null;\n"
+"  } catch (e) {\n"
+"    return false;\n"
+"  }\n"
+"}\n"
+"\n"
+"function toggle(sec){\n"
+"  var e = document.getElementById(sec);\n"
+"  var i = document.getElementById(sec + '_image');\n"
+"  if(!e)return true;\n"
+"  if(e.style.display==\"none\"){\n"
+"    e.style.display=\"block\"\n"
+"    i.src = 'minus.png';\n"
+"    i.alt = '-';\n"
+"    if (storeOK()){localStorage.setItem(sec, \"block\");}\n"
+"  }\n"
+"  else {\n"
+"    e.style.display=\"none\"\n"
+"    i.src = 'plus.png';\n"
+"    if (storeOK()){localStorage.setItem(sec, \"none\");}\n"
+"  }\n"
+"  return false;\n"
+"}\n"
+"\n"
+"function toggle_section(a){\n"
+"  if (a.id.substring(0,3) === \"doc\"){var s = 0;}\n"
+"  if (a.id.substring(0,3) === \"man\"){var s = 1;}\n"
+"  if (a.value.substring(0,6) === \"Expand\"){\n"
+"    for (var i in sections[s]){\n"
+"      document.getElementById(sections[s][i]).style.display = 'block';\n"
+"      document.getElementById(sections[s][i] + '_image').src = 'minus.png';\n"
+"      document.getElementById(sections[s][i] + '_image').alt = '-';\n"
+"      if (storeOK()){localStorage.setItem(sections[s][i], \"block\");}\n"
+"    }\n"
+"  }\n"
+"  else{\n"
+"    for (var i in sections[s]){\n"
+"      document.getElementById(sections[s][i]).style.display = 'none';\n"
+"      document.getElementById(sections[s][i] + '_image').src = 'plus.png';\n"
+"      document.getElementById(sections[s][i] + '_image').alt = '+';\n"
+"      if (storeOK()){localStorage.setItem(sections[s][i], \"none\");}\n"
+"    }\n"
+"  }\n"
+"}\n"
+"\n"
+"function setup_page(){\n"
+"  for (var s in sections){\n"
+"    for (var i in sections[s]){\n"
+"      if (localStorage.getItem(sections[s][i]) != null){\n"
+"        if (localStorage.getItem(sections[s][i]) === \"block\"){\n"
+"          document.getElementById(sections[s][i]).style.display = 'block';\n"
+"          document.getElementById(sections[s][i] + '_image').src = 'minus."
+"png';\n"
+"          document.getElementById(sections[s][i] + '_image').alt = '-';\n"
+"        }\n"
+"        else{\n"
+"          document.getElementById(sections[s][i]).style.display = 'none';\n"
+"          document.getElementById(sections[s][i] + '_image').src = 'plus."
+"png';\n"
+"          document.getElementById(sections[s][i] + '_image').alt = '+';\n"
+"        }\n"
+"      }\n"
+"      else{\n"
+"        document.getElementById(sections[s][i]).style.display = 'none';\n"
+"        document.getElementById(sections[s][i] + '_image').src = 'plus.png';"
+"\n"
+"        document.getElementById(sections[s][i] + '_image').alt = '+';\n"
+"      }\n"
+"    }\n"
+"  }\n"
+"}\n"
+"//"
 
 #. type: Attribute 'alt' of: <html><body><div><img>
 #: src/index.tmpl:94
@@ -370,6 +450,7 @@ msgstr "@TRANSLATIONS@"
 
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:98
+#, fuzzy
 msgid ""
 "Translations: <a href=\"cs/\">Czech</a> <a href=\"da/\">Dansk</a> <a href="
 "\"de/\">Deutsch</a> <a href=\"es/\">Espa&ntilde;ol</a> <a href=\"fr/"
@@ -380,6 +461,16 @@ msgid ""
 "<a href=\"uk/\">Ukrainian</a> <a href=\"vi/\">Vietnamese</a> <a href=\"zh_CN/"
 "\">中文</a>"
 msgstr ""
+"Traductions : <a href=\"cs/\">Czech</a> <a href=\"da/\">Dansk</a> <a href="
+"\"de/\">Deutsch</a> <a href=\"es/\">Espa&ntilde;ol</a> <a href=\"fr/\""
+">Français</a> <a href=\"hu/\">Magyar</a> <a href=\"it/\">Italiano</a> <a "
+"href=\"ka/\">&#4325;&#4304;&#4320;&#4311;&#4323;&#4314;&#4312;</a> <a href="
+"\"nb/\">Norsk bokm&aring;l</a> <a href=\"pt/\">Portugu&#234;s</a> <a href="
+"\"pt_BR/\">Portugues do Brasil</a> <a href=\"ru/\""
+">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</a> <a href=\"sk/\""
+">Slovensk&#253;</a> <a href=\"tr/\">T&#252;rk</a> <a href=\"uk/\""
+">&#1091;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</a> "
+"<a href=\"vi/\">Ti&#7871;ng Vi&#7879;t</a> <a href=\"zh_CN/\">中文</a>"
 
 #.  <h3 align="center">
 #. LinuxCNC version <strong>@VERSION@</strong></h3>
@@ -392,7 +483,7 @@ msgstr "@ENDTRANSLATIONS@"
 #. type: Content of: <html><body><h2>
 #: src/index.tmpl:121
 msgid "LinuxCNC version <strong>@VERSION@</strong> Documentation"
-msgstr ""
+msgstr "Documentation de LinuxCNC version <strong>@VERSION@</strong>"
 
 #. type: Content of: <html><body><div><p>
 #: src/index.tmpl:124
@@ -403,6 +494,11 @@ msgid ""
 "LinuxCNC/linuxcnc\">Source</a> &bull; <a href=\"gcode.html\">G-Code Quick "
 "Reference</a>"
 msgstr ""
+"<a href=\"http://linuxcnc.org\">Page d'Accueil de LinuxCNC</a> &bull; <a "
+"href=\"https://wiki.linuxcnc.org/cgi-bin/wiki.pl\">Wiki</a> &bull; <a href="
+"\"https://forum.linuxcnc.org\">Forum</a> &bull; <a href=\"https://github.com/"
+"LinuxCNC/linuxcnc\">Source</a> &bull; <a href=\"gcode.html\">Référence "
+"rapide G-Code</a>"
 
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:130
@@ -415,7 +511,7 @@ msgstr ""
 #. type: Content of: <html><body><h3>
 #: src/index.tmpl:133
 msgid "Getting Started &amp; Configuration"
-msgstr "Mise en route et configuration"
+msgstr "Démarrage et configuration"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:135
@@ -435,39 +531,45 @@ msgstr ""
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:135
 msgid "Getting Started with LinuxCNC</a>"
-msgstr "Premiers pas avec LinuxCNC"
+msgstr "Premiers pas avec LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:138
 msgid "<a href=\"getting-started/about-linuxcnc.html\">About LinuxCNC</a>"
 msgstr ""
+"<a href=\"getting-started/about-linuxcnc.html\">À propos de LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:139
 msgid ""
 "<a href=\"getting-started/system-requirements.html\">System Requirements</a>"
 msgstr ""
+"<a href=\"getting-started/system-requirements.html\">Configuration "
+"requise</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:140
 msgid "<a href=\"getting-started/getting-linuxcnc.html\">Getting LinuxCNC</a>"
-msgstr ""
+msgstr "<a href=\"getting-started/getting-linuxcnc.html\">Obtenir LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:141
 msgid "<a href=\"getting-started/running-linuxcnc.html\">Running LinuxCNC</a>"
 msgstr ""
+"<a href=\"getting-started/running-linuxcnc.html\">Exécution de LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:142
 msgid ""
 "<a href=\"getting-started/updating-linuxcnc.html\">Updating LinuxCNC</a>"
 msgstr ""
+"<a href=\"getting-started/updating-linuxcnc.html\">Mise à jour de "
+"LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:143
 msgid "<a href=\"common/linux-faq.html\">Linux FAQ</a>"
-msgstr ""
+msgstr "<a href=\"common/linux-faq.html\">FAQ Linux</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:147
@@ -477,42 +579,45 @@ msgstr ""
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:147
 msgid "General User Information</a>"
-msgstr "Informations générales sur l’utilisateur</a>"
+msgstr "Informations générales utilisateur</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:150
 msgid "<a href=\"user/user-foreword.html\">User Foreword</a>"
-msgstr ""
+msgstr "<a href=\"user/user-foreword.html\">Avant-propos utilisateur</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:151
 msgid "<a href=\"user/user-intro.html\">LinuxCNC User Introduction</a>"
 msgstr ""
+"<a href=\"user/user-intro.html\">Introduction utilisateur à LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:152
 msgid "<a href=\"user/user-concepts.html\">Important User Concepts</a>"
-msgstr ""
+msgstr "<a href=\"user/user-concepts.html\">Concepts utilisateur importants</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:153
 msgid "<a href=\"user/starting-linuxcnc.html\">Starting LinuxCNC</a>"
-msgstr ""
+msgstr "<a href=\"user/starting-linuxcnc.html\">Démarrer LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:154
 msgid "<a href=\"gcode/machining-center.html\">CNC Machine Overview</a>"
-msgstr ""
+msgstr "<a href=\"gcode/machining-center.html\">Aperçu d'une machine CN</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:155
 msgid "<a href=\"lathe/lathe-user.html\">Lathe User Information</a>"
-msgstr ""
+msgstr "<a href=\"lathe/lathe-user.html\">Informations utilisateur de tour</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:156
 msgid "<a href=\"plasma/plasma-cnc-primer.html\">Plasma CNC Primer</a>"
 msgstr ""
+"<a href=\"plasma/plasma-cnc-primer.html\">Introduction à la découpe Plasma "
+"CNC</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:160
@@ -530,6 +635,8 @@ msgid ""
 "<a href=\"config/stepconf.html\" class=\"tooltips\">Stepconf, Parallel Port "
 "Stepper Configurator</a>"
 msgstr ""
+"<a href=\"config/stepconf.html\" class=\"tooltips\">Stepconf, configurateur "
+"moteurs pas à pas sur port parallèle</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:164
@@ -537,6 +644,8 @@ msgid ""
 "<a href=\"config/pncconf.html\" class=\"tooltips\">Pncconf, Mesa Hardware "
 "Configurator</a>"
 msgstr ""
+"<a href=\"config/pncconf.html\" class=\"tooltips\">PnCConf, configurateur de "
+"matériel Mesa</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:168
@@ -552,53 +661,57 @@ msgstr "Configuration</a>"
 #: src/index.tmpl:171
 msgid "<a href=\"config/integrator-concepts.html\">Integrator Concepts</a>"
 msgstr ""
+"<a href=\"config/integrator-concepts.html\">Concepts pour l'intégrateur</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:172
 msgid "<a href=\"install/latency-test.html\">Latency Test</a>"
-msgstr ""
+msgstr "<a href=\"install/latency-test.html\">Test de latence</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:173
 msgid "<a href=\"motion/tweaking-steppers.html\">Stepper Tuning</a>"
-msgstr ""
+msgstr "<a href=\"motion/tweaking-steppers.html\">Réglage moteurs pas à pas</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:174
 msgid "<a href=\"config/ini-config.html\">INI Configuration</a>"
-msgstr ""
+msgstr "<a href=\"config/ini-config.html\">Configuration INI</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:175
 msgid "<a href=\"config/ini-homing.html\">Homing Configuration</a>"
 msgstr ""
+"<a href=\"config/ini-homing.html\">Configuration de la prise d'origine</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:176
 msgid "<a href=\"config/iov2.html\">I/O Control V2</a>"
-msgstr ""
+msgstr "<a href=\"config/iov2.html\">Contrôle des E/S V2</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:177
 msgid "<a href=\"config/lathe-config.html\">Lathe Configuration</a>"
-msgstr ""
+msgstr "<a href=\"config/lathe-config.html\">Configuration de tour</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:178
 msgid "<a href=\"config/stepper-quickstart.html\">Stepper Quick Start</a>"
 msgstr ""
+"<a href=\"config/stepper-quickstart.html\">Démarrage rapide moteurs pas à "
+"pas</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:179
 msgid "<a href=\"config/stepper.html\">Stepper Configuration</a>"
-msgstr ""
+msgstr "<a href=\"config/stepper.html\">Configuration moteurs pas à pas</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:180
 msgid "<a href=\"config/stepper-diagnostics.html\">Stepper Diagnostics</a>"
 msgstr ""
-"<a href=\"config/stepper-diagnostics.html\">Diagnostiques Moteurs Pas à Pas</"
-"a>"
+"<a href=\"config/stepper-diagnostics.html\">Diagnostiques moteurs pas à "
+"pas</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:184
@@ -608,64 +721,64 @@ msgstr ""
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:184
 msgid "HAL (Hardware Abstraction Layer)</a>"
-msgstr ""
+msgstr "HAL (couche d’abstraction matérielle)</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:187
 msgid "<a href=\"hal/intro.html\">HAL Introduction</a>"
-msgstr ""
+msgstr "<a href=\"hal/intro.html\">Introduction à HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:188
 msgid "<a href=\"hal/basic-hal.html\">HAL Basics</a>"
-msgstr ""
+msgstr "<a href=\"hal/basic-hal.html\">Les bases de HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:189
 msgid "<a href=\"hal/twopass.html\">HAL Twopass</a>"
-msgstr ""
+msgstr "<a href=\"hal/twopass.html\">Double passe HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:190
 msgid "<a href=\"hal/tutorial.html\">HAL Tutorial</a>"
-msgstr ""
+msgstr "<a href=\"hal/tutorial.html\">Tutoriel HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:191
 msgid "<a href=\"hal/hal-examples.html\">HAL Examples</a>"
-msgstr ""
+msgstr "<a href=\"hal/hal-examples.html\">Exemples HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:192
 msgid "<a href=\"config/core-components.html\">HAL Core Components</a>"
-msgstr ""
+msgstr "<a href=\"config/core-components.html\">Composants HAL principaux</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:193
 msgid "<a href=\"hal/components.html\">HAL Component List</a>"
-msgstr "<a href=\"hal/components.html\">Les composants de HAL</a>"
+msgstr "<a href=\"hal/components.html\">Liste des composants HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:194
 msgid "<a href=\"hal/rtcomps.html\">HAL Component Descriptions</a>"
-msgstr "<a href=\"hal/rtcomps.html\">Descriptions des composants de HAL</a>"
+msgstr "<a href=\"hal/rtcomps.html\">Descriptions des composants HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:195
 msgid "<a href=\"hal/comp.html\">HAL Component Generator</a>"
-msgstr ""
+msgstr "<a href=\"hal/comp.html\">Générateur de composants HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:196
 msgid "<a href=\"hal/haltcl.html\">HAL TCL Files</a>"
-msgstr ""
+msgstr "<a href=\"hal/haltcl.html\">Fichiers TCL HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:197
 msgid "<a href=\"hal/halmodule.html\">Creating Userspace Python Components</a>"
 msgstr ""
-"<a href=\"hal/halmodule.html\">Créer des composants de l'espace utilisateur</"
-"a>"
+"<a href=\"hal/halmodule.html\">Créer des composants de l'espace utilisateur "
+"en Python</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:198
@@ -677,7 +790,7 @@ msgstr ""
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:199
 msgid "<a href=\"hal/tools.html\">HAL Tools</a>"
-msgstr ""
+msgstr "<a href=\"hal/tools.html\">Outils HAL</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:203
@@ -687,83 +800,83 @@ msgstr ""
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:203
 msgid "Hardware Drivers</a>"
-msgstr "Pilotes de matériel</a>"
+msgstr "Pilotes matériels</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:206
 msgid "<a href=\"hal/parallel-port.html\">Parallel Port Driver</a>"
-msgstr ""
+msgstr "<a href=\"hal/parallel-port.html\">Pilote de port parallèle</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:207
 msgid "<a href=\"drivers/ax5214h.html\">AX5214H Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/ax5214h.html\">Pilote AX5214H</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:208
 msgid "<a href=\"drivers/gm.html\">General Mechatronics GM6-PCI Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/gm.html\">Pilote General Mechatronics GM6-PCI</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:209
 msgid "<a href=\"drivers/gs2.html\">GS2 Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/gs2.html\">Pilote GS2</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:210
 msgid "<a href=\"drivers/hostmot2.html\">Mesa HostMot2 Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/hostmot2.html\">Pilote Mesa HostMot2</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:211
 msgid "<a href=\"drivers/mb2hal.html\">Modbus to HAL Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/mb2hal.html\">Pilote Modbus vers HAL</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:212
 msgid "<a href=\"drivers/mitsub-vfd.html\">Mitsubishi VFD Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/mitsub-vfd.html\">Pilote VFD Mitsubishi</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:213
 msgid "<a href=\"drivers/motenc.html\">Motenc Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/motenc.html\">Pilote Motenc</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:214
 msgid "<a href=\"drivers/opto22.html\">Opto22 Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/opto22.html\">Pilote Opto22</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:215
 msgid "<a href=\"drivers/pico-ppmc.html\">Pico Drivers</a>"
-msgstr ""
+msgstr "<a href=\"drivers/pico-ppmc.html\">Pilotes Pico</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:216
 msgid "<a href=\"drivers/pluto-p.html\">Pluto P Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/pluto-p.html\">Pilote Pluto P</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:217
 msgid "<a href=\"drivers/pmx485.html\">Powermax Modbus Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/pmx485.html\">Pilote Modbus Powermax</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:218
 msgid "<a href=\"drivers/servo-to-go.html\">Servo To Go Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/servo-to-go.html\">Pilote Servo To Go</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:219
 msgid ""
 "<a href=\"drivers/shuttle.html\">ShuttleXpress and ShuttlePRO Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/shuttle.html\">Pilote ShuttleXpress et ShuttlePRO</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:220
 msgid "<a href=\"drivers/vfs11.html\">VFS11 Driver</a>"
-msgstr ""
+msgstr "<a href=\"drivers/vfs11.html\">Pilote VFS11</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:224
@@ -780,21 +893,23 @@ msgstr "Exemples de matériel</a>"
 msgid ""
 "<a href=\"examples/pci-parallel-port.html\">PCI Parallel Port Example</a>"
 msgstr ""
+"<a href=\"examples/pci-parallel-port.html\">Exemple avec port parallèle "
+"PCI</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:228
 msgid "<a href=\"examples/spindle.html\">Spindle Control Example</a>"
-msgstr ""
+msgstr "<a href=\"examples/spindle.html\">Exemple de contrôle de broche</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:229
 msgid "<a href=\"examples/mpg.html\">MPG Example</a>"
-msgstr ""
+msgstr "<a href=\"examples/mpg.html\">Exemple de manivelle</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:230
 msgid "<a href=\"examples/gs2-example.html\">GS2 Example</a>"
-msgstr ""
+msgstr "<a href=\"examples/gs2-example.html\">Exemple GS2</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:234
@@ -812,21 +927,23 @@ msgid ""
 "ClassicLadder is a software PLC (Programmable Logic Controller) built into "
 "LinuxCNC."
 msgstr ""
+"ClassicLadder est un logiciel API (Automate Programmable Industriel) intégré "
+"à LinuxCNC."
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:239
 msgid "<a href=\"ladder/ladder-intro.html\">ClassicLadder Introduction</a>"
-msgstr ""
+msgstr "<a href=\"ladder/ladder-intro.html\">Introduction à ClassicLadder</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:240
 msgid "<a href=\"ladder/classic-ladder.html\">ClassicLadder Programming</a>"
-msgstr ""
+msgstr "<a href=\"ladder/classic-ladder.html\">Programmation ClassicLadder</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:241
 msgid "<a href=\"ladder/ladder-examples.html\">ClassicLadder Examples</a>"
-msgstr ""
+msgstr "<a href=\"ladder/ladder-examples.html\">Exemples ClassicLadder</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:245
@@ -841,52 +958,57 @@ msgstr "Sujets avancés</a>"
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:248
 msgid "<a href=\"motion/kinematics.html\">Kinematics</a>"
-msgstr ""
+msgstr "<a href=\"motion/kinematics.html\">Cinématique</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:249
 msgid "<a href=\"motion/dh-parameters.html\">DH Parameters</a>"
 msgstr ""
+"<a href=\"motion/dh-parameters.html\">Paramètres Denavit-Hartenberg (DH)</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:250
 msgid "<a href=\"motion/5-axis-kinematics.html\">5-Axis-Kinematics</a>"
-msgstr ""
+msgstr "<a href=\"motion/5-axis-kinematics.html\">Cinématique 5 axes</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:251
 msgid "<a href=\"motion/switchkins.html\">Switchable Kinematics</a>"
-msgstr ""
+msgstr "<a href=\"motion/switchkins.html\">Cinématique commutable</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:252
 msgid "<a href=\"motion/pid-theory.html\">PID theory</a>"
 msgstr ""
+"<a href=\"motion/pid-theory.html\">Théorie du régulateur Proportionnel – "
+"Intégral – Dérivé (PID)</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:253
 msgid "<a href=\"remap/remap.html\">Remap: Extending LinuxCNC</a>"
-msgstr ""
+msgstr "<a href=\"remap/remap.html\">Ré-association : extension de LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:254
 msgid "<a href=\"config/moveoff.html\">Moveoff Component</a>"
-msgstr ""
+msgstr "<a href=\"config/moveoff.html\">Composant moveoff</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:255
 msgid "<a href=\"code/rs274.html\">Stand Alone Interpreter</a>"
-msgstr "<a href=\"code/rs274.html\">Utilisation autonome</a>"
+msgstr "<a href=\"code/rs274.html\">Interpréteur autonome</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:256
 msgid "<a href=\"motion/external-offsets.html\">External Offsets</a>"
-msgstr ""
+msgstr "<a href=\"motion/external-offsets.html\">Décalages externes</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:257
 msgid "<a href=\"tooldatabase/tooldatabase.html\">Tool Database Interface</a>"
 msgstr ""
+"<a href=\"tooldatabase/tooldatabase.html\">Interface de la base de données "
+"d’outils</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:261
@@ -901,17 +1023,19 @@ msgstr "Manuel de l'intégrateur</a>"
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:264
 msgid "<a href=\"integrator/steppers.html\">Stepper Information</a>"
-msgstr ""
+msgstr "<a href=\"integrator/steppers.html\">Informations moteurs pas à pas</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:265
 msgid "<a href=\"integrator/stepper-timing.html\">Stepper Drive Timing</a>"
 msgstr ""
+"<a href=\"integrator/stepper-timing.html\"> Synchronisation de variateur pas "
+"à pas</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:266
 msgid "<a href=\"integrator/wiring.html\">Best Wiring Practices</a>"
-msgstr ""
+msgstr "<a href=\"integrator/wiring.html\">Meilleures pratiques de câblage</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:272
@@ -926,24 +1050,28 @@ msgstr "Interfaces utilisateur</a>"
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:275
 msgid "<a href=\"gui/axis.html\">AXIS, Keyboard GUI</a>"
-msgstr "<a href=\"gui/axis.html\"> AXIS, interface graphique du clavier</a>"
+msgstr "<a href=\"gui/axis.html\"> AXIS, interface graphique au clavier</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:276
 msgid "<a href=\"gui/gmoccapy.html\">GMOCCAPY, Touchscreen GUI</a>"
-msgstr "<a href=\"gui/gmoccapy.html\">GMOCCAPY, GUI à écran tactile</a>"
+msgstr ""
+"<a href=\"gui/gmoccapy.html\">GMOCCAPY, interface graphique pour écran "
+"tactile</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:277
 msgid "<a href=\"gui/touchy.html\">Touchy, Touchscreen GUI</a>"
-msgstr "<a href=\"gui/touchy.html\">GUI tactile, écran tactile</a>"
+msgstr ""
+"<a href=\"gui/touchy.html\">Touchy, interface graphique pour écran "
+"tactile</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:278
 msgid "<a href=\"gui/gscreen.html\">Gscreen, Customizable Touchscreen GUI</a>"
 msgstr ""
-"<a href=\"gui/gscreen.html\"> Gscreen, interface graphique personnalisable à "
-"écran tactile</a>"
+"<a href=\"gui/gscreen.html\"> Gscreen, interface graphique personnalisable "
+"pour écran tactile</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:279
@@ -956,11 +1084,14 @@ msgstr ""
 #: src/index.tmpl:280
 msgid "<a href=\"gui/ngcgui.html\">NGCGUI, Subroutine GUI</a>"
 msgstr ""
+"<a href=\"gui/ngcgui.html\">NGCGUI, interface graphique à sous-programmes</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:281
 msgid "<a href=\"gui/tklinuxcnc.html\">TkLinuxCNC, (no opengl) GUI</a>"
 msgstr ""
+"<a href=\"gui/tklinuxcnc.html\">TkLinuxCNC, interface graphique (pas "
+"d'OpenGL)</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:282
@@ -968,12 +1099,15 @@ msgid ""
 "<a href=\"plasma/qtplasmac.html\">QtPlasmaC, A Complete Plasma Cutting "
 "Configuration</a>"
 msgstr ""
+"<a href=\"plasma/qtplasmac.html\">QtPlasmaC, une configuration complète de "
+"découpe au plasma</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:283
 msgid ""
 "<a href=\"gui/mdro.html\">MDRO, A Display for Digital Read Out scales</a>"
 msgstr ""
+"<a href=\"gui/mdro.html\">MDRO, un affichage pour les règles numériques</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:287
@@ -998,49 +1132,47 @@ msgstr "<a href=\"gcode/tool-compensation.html\">Compensation d'outil</a>"
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:292
 msgid "<a href=\"gui/tooledit.html\">Tool Table Editor</a>"
-msgstr ""
+msgstr "<a href=\"gui/tooledit.html\">Éditeur de table d’outils</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:293
-#, fuzzy
 msgid "<a href=\"gcode/overview.html\">G-code Overview</a>"
-msgstr "Systèmes de coordonnées et décalages(((Systemes-de-coordonnees)))"
+msgstr "<a href=\"gcode/overview.html\">Vue d’ensemble du G-code</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:294
 msgid "<a href=\"gcode/g-code.html\">G-codes</a>"
-msgstr "<a href=\"gcode/g-code.html\">Codes G</a>"
+msgstr "<a href=\"gcode/g-code.html\">G-codes</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:295
 msgid "<a href=\"gcode/m-code.html\">M-codes</a>"
-msgstr "<a href=\"gcode/m-code.html\">Codes M</a>"
+msgstr "<a href=\"gcode/m-code.html\">M-codes</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:296
 msgid "<a href=\"gcode/o-code.html\">O-codes</a>"
-msgstr "<a href=\"gcode/o-code.html\">Codes O</a>"
+msgstr "<a href=\"gcode/o-code.html\">O-codes</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:297
 msgid "<a href=\"gcode/other-code.html\">Other Codes</a>"
-msgstr ""
+msgstr "<a href=\"gcode/other-code.html\">Autres codes</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:298
 msgid "<a href=\"examples/gcode.html\">G-code Examples</a>"
-msgstr "<a href=\"examples/gcode.html\">Exemples de code G</a>"
+msgstr "<a href=\"examples/gcode.html\">Exemples de G-code</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:299
-#, fuzzy
 msgid "<a href=\"gui/image-to-gcode.html\">Image to G-code</a>"
-msgstr "Diagnostiques Moteurs Pas à Pas(((Diagnostiques Pas à Pas)))"
+msgstr "<a href=\"gui/image-to-gcode.html\">Image vers G-code</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:300
 msgid "<a href=\"gcode/rs274ngc.html\">RS274/NGC Differences</a>"
-msgstr ""
+msgstr "<a href=\"gcode/rs274ngc.html\">Différences RS274/NGC</a>"
 
 #. type: Content of: <html><body><h3>
 #: src/index.tmpl:304
@@ -1055,68 +1187,72 @@ msgstr ""
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:306
 msgid "Virtual Control Panels</a>"
-msgstr "Panneaux de contrôle virtuels</a>"
+msgstr "Panneaux de contrôle virtuels (VCPs)</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:309
 msgid "<a href=\"gui/pyvcp.html\">Python Virtual Control Panel (PyVCP)</a>"
 msgstr ""
+"<a href=\"gui/pyvcp.html\">PyVCP, panneau de contrôle virtuel Python</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:310
 msgid "<a href=\"gui/pyvcp-examples.html\">PyVCP Examples</a>"
-msgstr ""
+msgstr "<a href=\"gui/pyvcp-examples.html\">Exemples PyVCP</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:311
 msgid ""
 "<a href=\"gui/gladevcp.html\">Glade Virtual Control Panel (GladeVCP)</a>"
 msgstr ""
+"<a href=\"gui/gladevcp.html\">GladeVCP, panneau de contrôle virtuel Glade</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:312
 msgid "<a href=\"gui/gladevcp-libraries.html\">GladeVCP Libraries</a>"
-msgstr ""
+msgstr "<a href=\"gui/gladevcp-libraries.html\">Bibliothèques GladeVCP</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:313
 msgid "<a href=\"gui/qtvcp.html\">QtVCP</a>"
-msgstr ""
+msgstr "<a href=\"gui/qtvcp.html\">QtVCP, panneau de contrôle virtuel Qt</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:314
 msgid "<a href=\"gui/qtvcp-vcp-panels.html\">QtVCP -VCP Panels</a>"
-msgstr ""
+msgstr "<a href=\"gui/qtvcp-vcp-panels.html\">QtVCP - Écrans</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:315
 msgid "<a href=\"gui/qtvcp-widgets.html\">QtVCP -widgets</a>"
-msgstr "<a href=\"gui/qtvcp-widgets.html\">QtVCP -widgets</a>"
+msgstr "<a href=\"gui/qtvcp-widgets.html\">QtVCP - Composants</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:316
 msgid "<a href=\"gui/qtvcp-libraries.html\">QtVCP -libraries</a>"
-msgstr ""
+msgstr "<a href=\"gui/qtvcp-libraries.html\">QtVCP - Bibliothèques</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:317
 msgid "<a href=\"gui/qtvcp-vismach.html\">QtVCP -Vismach</a>"
-msgstr ""
+msgstr "<a href=\"gui/qtvcp-vismach.html\">QtVCP - Vismach</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:318
 msgid "<a href=\"gui/qtvcp-custom-widgets.html\">QtVCP -Custom Widgets</a>"
 msgstr ""
+"<a href=\"gui/qtvcp-custom-widgets.html\">QtVCP - Composants "
+"personnalisés</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:319
 msgid "<a href=\"gui/qtvcp-code-snippets.html\">QtVCP -Code Snippets</a>"
-msgstr "<a href=\"gui/qtvcp-code-snippets.html\"> QtVCP -Extraits de code</a>"
+msgstr "<a href=\"gui/qtvcp-code-snippets.html\"> QtVCP - Fragments de code</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:320
 msgid "<a href=\"gui/qtvcp-development.html\">QtVCP -Development</a>"
-msgstr "<a href=\"gui/qtvcp-development.html\">QtVCP -Développement</a>"
+msgstr "<a href=\"gui/qtvcp-development.html\">QtVCP - Développement</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:324
@@ -1131,12 +1267,12 @@ msgstr "Programmation d'interfaces utilisateur</a>"
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:327
 msgid "<a href=\"gui/panelui.html\">Panelui</a>"
-msgstr ""
+msgstr "<a href=\"gui/panelui.html\">PanelUI</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:328
 msgid "<a href=\"gui/filter-programs.html\">Filter Programs</a>"
-msgstr ""
+msgstr "<a href=\"gui/filter-programs.html\">Programmes de filtrage</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:329
@@ -1144,26 +1280,28 @@ msgid ""
 "<a href=\"gui/halui.html\" class=\"tooltips\">HALUI, Hardware Abstract Layer "
 "User Interface</a>"
 msgstr ""
+"<a href=\"gui/halui.html\" class=\"tooltips\">HALUI, interface utilisateur "
+"de la couche d'abstraction matériel.</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:330
 msgid "<a href=\"hal/halui-examples.html\">HALUI Examples</a>"
-msgstr ""
+msgstr "<a href=\"hal/halui-examples.html\">Exemples HALUI</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:331
 msgid "<a href=\"config/python-interface.html\">Python Interface</a>"
-msgstr ""
+msgstr "<a href=\"config/python-interface.html\">Interface Python</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:332
 msgid "<a href=\"gui/gstat.html\">GStat Module</a>"
-msgstr ""
+msgstr "<a href=\"gui/gstat.html\">Module GStat</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:333
 msgid "<a href=\"gui/vismach.html\">Vismach Virtual Machines</a>"
-msgstr ""
+msgstr "<a href=\"gui/vismach.html\"> Machines virtuelles Vismach</a>"
 
 #. type: Content of: <html><body><p><a>
 #: src/index.tmpl:338
@@ -1178,33 +1316,36 @@ msgstr "Informations pour les développeurs</a>"
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:341
 msgid "<a href=\"hal/general-ref.html\">General Reference</a>"
-msgstr ""
+msgstr "<a href=\"hal/general-ref.html\">Référence générale</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:342
 msgid "<a href=\"code/code-notes.html\">Code Notes</a>"
-msgstr ""
+msgstr "<a href=\"code/code-notes.html\">Notes de développement</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:343
 msgid "<a href=\"code/nml-messages.html\">NML Messages</a>"
-msgstr ""
+msgstr "<a href=\"code/nml-messages.html\">Messages NML</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:344
 msgid "<a href=\"code/style-guide.html\">Style Guide</a>"
-msgstr ""
+msgstr "<a href=\"code/style-guide.html\">Guide de style</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:345
 msgid "<a href=\"code/adding-configs.html\">Adding Configs for Selection</a>"
 msgstr ""
+"<a href=\"code/adding-configs.html\">Ajout de configurations pour la "
+"sélection</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:346
 msgid ""
 "<a href=\"code/contributing-to-linuxcnc.html\">Contributing to LinuxCNC</a>"
 msgstr ""
+"<a href=\"code/contributing-to-linuxcnc.html\">Contribuer à LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:347
@@ -1214,7 +1355,7 @@ msgstr "<a href=\"code/writing-tests.html\">Écrire des tests pour LinuxCNC</a>"
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:348
 msgid "<a href=\"code/building-linuxcnc.html\">Building LinuxCNC</a>"
-msgstr ""
+msgstr "<a href=\"code/building-linuxcnc.html\">Compiler LinuxCNC</a>"
 
 #. type: Content of: <html><body><h3>
 #: src/index.tmpl:352
@@ -1229,22 +1370,22 @@ msgstr ""
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:354
 msgid "Glossary, Copyright, History &amp; Overview</a>"
-msgstr ""
+msgstr "Glossaire, Copyright, Histoire &amp; Présentation</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:357
 msgid "<a href=\"common/overleaf.html\">LinuxCNC Document Overview</a>"
-msgstr ""
+msgstr "<a href=\"common/overleaf.html\">Mentions légales</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:358
 msgid "<a href=\"common/emc-history.html\">LinuxCNC History</a>"
-msgstr ""
+msgstr "<a href=\"common/emc-history.html\">Histoire de LinuxCNC</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:359
 msgid "<a href=\"common/glossary.html\">Glossary</a>"
-msgstr ""
+msgstr "<a href=\"common/glossary.html\">Glossaire</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:360
@@ -1252,11 +1393,13 @@ msgid ""
 "<a href=\"common/gpld-copyright.html\">Copyright &amp; Documentation "
 "License</a>"
 msgstr ""
+"<a href=\"common/gpld-copyright.html\">Copyright &amp; Licence de la "
+"documentation</a>"
 
 #. type: Content of: <html><body><h3>
 #: src/index.tmpl:364
 msgid "Man Pages"
-msgstr "Man Pages"
+msgstr "Pages de manuel"
 
 #. type: Content of: <html><body><div><p>
 #: src/index.tmpl:366
@@ -1264,6 +1407,8 @@ msgid ""
 "For more information about man pages see the <a href=\"common/linux-faq."
 "html#faq:man-pages\">Linux FAQ</a>"
 msgstr ""
+"Pour plus d'informations sur les pages de manuel, consultez la <a href="
+"\"common/linux-faq.html#faq:man-pages\">FAQ Linux</a>"
 
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:368
@@ -1278,12 +1423,14 @@ msgstr ""
 #: help/rtfaults.adoc:3
 #, no-wrap
 msgid "RT Faults"
-msgstr ""
+msgstr "Erreurs RT"
 
 #. type: Plain text
 #: help/rtfaults.adoc:6
 msgid "Finding line number information for faults in realtime components"
 msgstr ""
+"Trouver l'information de numéro de ligne pour les erreurs dans les "
+"composants en temps réel :"
 
 #. type: Plain text
 #: help/rtfaults.adoc:9
@@ -1291,6 +1438,8 @@ msgid ""
 "Get a version of LinuxCNC which prints the faulting instruction address "
 "(that includes this version of LinuxCNC)"
 msgstr ""
+"Procurez-vous une version de LinuxCNC qui renvoie l'adresse de l'instruction "
+"en erreur (ceci inclut la présente version de LinuxCNC)"
 
 #. type: Plain text
 #: help/rtfaults.adoc:13
@@ -1299,6 +1448,9 @@ msgid ""
 "Include debugging info in your modules.\n"
 "For built-in modules, below the definition of EXTRA_CFLAGS in Makefile, add:"
 msgstr ""
+"Inclure les informations de débogage dans vos modules.\n"
+"Pour les modules intégrés, sous la définition de EXTRA_CFLAGS dans le "
+"Makefile, ajouter :"
 
 #. type: Plain text
 #: help/rtfaults.adoc:15
@@ -1310,6 +1462,8 @@ msgstr ""
 #: help/rtfaults.adoc:17
 msgid "For standalone modules, add the same line just above the line:"
 msgstr ""
+"Pour les modules autonomes, ajoutez la même ligne juste au-dessus de la "
+"ligne :"
 
 #. type: Plain text
 #: help/rtfaults.adoc:19
@@ -1320,7 +1474,7 @@ msgstr ""
 #. type: Plain text
 #: help/rtfaults.adoc:21
 msgid "and (re)build the component"
-msgstr "et (re)construire le composant"
+msgstr "et (re)compiler le composant"
 
 #. type: Plain text
 #: help/rtfaults.adoc:25
@@ -1329,11 +1483,14 @@ msgid ""
 "Run hal until the following fault occurs: *DO NOT EXIT THE HAL SESSION YET*.\n"
 "You must find the start of the module (step 5) first."
 msgstr ""
+"Exécutez HAL jusqu'à ce que l'erreur suivante se produise : *NE QUITTEZ PAS "
+"ENCORE LA SESSION HAL*.\n"
+"Vous devez d'abord trouver le début du module (étape 5)."
 
 #. type: Plain text
 #: help/rtfaults.adoc:27
 msgid "Note the ip (instruction pointer) address in dmesg, e.g.:"
-msgstr ""
+msgstr "Notez l'adresse IP (pointeur d'instruction) dans dmesg, par exemple :"
 
 #. type: Plain text
 #: help/rtfaults.adoc:30
@@ -1346,7 +1503,7 @@ msgstr ""
 #. type: Plain text
 #: help/rtfaults.adoc:32
 msgid "Find the module which contains the offending IP."
-msgstr ""
+msgstr "Trouvez le module qui contient l'IP incriminée."
 
 #. type: Plain text
 #: help/rtfaults.adoc:37
@@ -1361,7 +1518,7 @@ msgstr ""
 #. type: Plain text
 #: help/rtfaults.adoc:39
 msgid "Now you can exit hal/emc2."
-msgstr ""
+msgstr "Maintenant, vous pouvez quitter HAL/LinuxCNC."
 
 #. type: Plain text
 #: help/rtfaults.adoc:43
@@ -1370,6 +1527,8 @@ msgid ""
 "Subtract the start of the module from the faulting ip (in this case, 0x1a)\n"
 "Among other ways to do this, you can use the shell:"
 msgstr ""
+"Soustraire le début du module de l'IP en défaut (dans ce cas, 0x1a).\n"
+"Pour ce faire, vous pouvez notamment utiliser la ligne de commande :"
 
 #. type: Plain text
 #: help/rtfaults.adoc:46
@@ -1382,7 +1541,7 @@ msgstr ""
 #. type: Plain text
 #: help/rtfaults.adoc:48
 msgid "Use addr2line to find out the source code line:"
-msgstr ""
+msgstr "Utilisez addr2line pour trouver la ligne de code source :"
 
 #. type: Plain text
 #: help/rtfaults.adoc:51
@@ -1398,6 +1557,8 @@ msgid ""
 "Ignore how the directory name is wrong and see whether this has helped you "
 "localize the problem:"
 msgstr ""
+"Ignorez le fait que le nom du répertoire est erroné et voyez si cela vous a "
+"aidé à localiser le problème :"
 
 #. type: Plain text
 #: help/rtfaults.adoc:56
@@ -1408,7 +1569,7 @@ msgstr ""
 #. type: Plain text
 #: help/rtfaults.adoc:58
 msgid "Yup! Looks like it has."
-msgstr ""
+msgstr "Ouaip ! On dirait que oui."
 
 #. type: Plain text
 #: help/rtfaults.adoc:63
@@ -1418,6 +1579,11 @@ msgid ""
 "information if passing a decimal number. Thus take care to always use hex "
 "addresses with addr2line."
 msgstr ""
+"Notez que même si vous ne préfixez pas l'argument adresse de `addr2line` par "
+"`0x`, il est interprété comme un nombre hexadécimal. Vous obtiendrez ainsi "
+"des informations erronées sur le numéro de ligne si vous passez un nombre "
+"décimal. Faites donc attention de toujours utiliser des adresses "
+"hexadécimales avec `addr2line`."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:4 src/config/pncconf.adoc:166
@@ -1436,7 +1602,7 @@ msgstr "Menus"
 #: help/tklinuxcnc.adoc:14
 #, no-wrap
 msgid "*File -> Run...*"
-msgstr ""
+msgstr "*Fichier -> Exécuter...*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:17
@@ -1890,9 +2056,9 @@ msgstr ""
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:224
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Program Display"
-msgstr "Zone texte d'affichage du programme"
+msgstr "Affichage du programme"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:232
@@ -2178,9 +2344,9 @@ msgstr ""
 
 #. type: Table
 #: help/tklinuxcnc.adoc:303
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "cutter compensation for tool <#>, tool on left"
-msgstr "La compensation de d'outil est activée."
+msgstr "compensation de la fraise pour l'outil <#>, outil à gauche"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:303
@@ -130235,12 +130401,12 @@ msgstr ""
 #, fuzzy
 msgid ""
 "To alter the allowed number of personality items for user-built components, "
-"use the '--personalities' option with halcompile.  For example, to allow up to "
-"128 personality times:"
+"use the '--personalities' option with halcompile.  For example, to allow up "
+"to 128 personality times:"
 msgstr ""
 "To alter the allowed number of personality items for user-built components, "
-"use the '--personalities' option with halcompile.  For example, to allow up to "
-"128 personality times:"
+"use the '--personalities' option with halcompile.  For example, to allow up "
+"to 128 personality times:"
 
 #. type: delimited block -
 #: src/hal/comp.adoc:410

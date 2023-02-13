@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-02-12 11:32+0100\n"
-"PO-Revision-Date: 2023-02-10 22:48+0000\n"
+"PO-Revision-Date: 2023-02-13 23:42+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -16430,6 +16430,16 @@ msgid ""
 "#<_task> == 1.  If nonzero offsets exist at startup due to persistence, "
 "offsets should be zeroed and preview reloaded."
 msgstr ""
+"Experimentell: Wenn das Zeichen \"*!*\" in der Zeichenkette GEOMETRY "
+"enthalten ist, werden die Anzeigepunkte für A-, B- und C-Drehungen unter "
+"Berücksichtigung der durch die Codes G5x und G92 festgelegten X-, Y- und Z-"
+"Offsets angezeigt.  Beispiel: Verwendung von GEOMETRY = !CXZ für eine "
+"Maschine mit [TRAJ]COORDINATES=XZC.  Diese Bestimmung gilt nur für Liveplots "
+"- G-Code-Vorschauen sollten mit Null G5x, G92 Offsets durchgeführt werden. "
+"Dies kann dadurch erleichtert werden, dass die Offsets in den Programmen nur "
+"dann gesetzt werden, wenn die Aufgabe läuft (#<_task> == 1). Wenn beim Start "
+"aufgrund von Persistenz Offsets ungleich Null vorhanden sind, sollten die "
+"Offsets auf Null gesetzt und die Vorschau neu geladen werden."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:411
@@ -21829,13 +21839,13 @@ msgstr ""
 #: src/config/integrator-concepts.adoc:281
 #, no-wrap
 msgid "Computer/Machine Interface Hardware Options"
-msgstr ""
+msgstr "Hardwareoptionen für Computer-/Maschinenschnittstellen"
 
 #. type: Title ===
 #: src/config/integrator-concepts.adoc:283
 #, no-wrap
 msgid "litehm2/rv901t"
-msgstr ""
+msgstr "litehm2/rv901t"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:292
@@ -21848,6 +21858,14 @@ msgid ""
 "ports half/half between input and output. The rv901t interfaces to the "
 "computer via Gigabit or 100Mbit Ethernet."
 msgstr ""
+"Litehm2 ist ein Board-agnostischer Port der HostMot2-FPGA-Firmware. Das "
+"erste unterstützte Board ist das linsn rv901t, das ursprünglich als LED-"
+"Controller-Board gebaut wurde, aber aufgrund der verfügbaren I/Os auch gut "
+"als Maschinencontroller geeignet ist. Es bietet etwa 80 5V-gepufferte I/O-"
+"Ports und kann zwischen allen Eingängen und allen Ausgängen umschalten. Es "
+"kann auch leicht modifiziert werden, um die Ports halb/halb zwischen Eingang "
+"und Ausgang aufzuteilen. Der rv901t wird über Gigabit- oder 100-Mbit-"
+"Ethernet mit dem Computer verbunden."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:296
@@ -21856,17 +21874,15 @@ msgid ""
 "boards. Currently only the rv901t is supported, but support for more boards "
 "is under development."
 msgstr ""
+"Litehm2 basiert auf dem LiteX-Framework, das eine breite Palette von FPGA-"
+"Boards unterstützt. Derzeit wird nur das rv901t unterstützt, aber die "
+"Unterstützung für weitere Boards ist in der Entwicklung."
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:298
-#, fuzzy
-#| msgid ""
-#| "More information can be found at https://en.wikipedia.org/wiki/"
-#| "Kalman_filter."
 msgid "More information can be found at https://github.com/sensille/litehm2."
 msgstr ""
-"Weitere Informationen finden Sie unter https://de.wikipedia.org/wiki/Kalman-"
-"Filter."
+"Weitere Informationen finden Sie unter https://github.com/sensille/litehm2."
 
 #. type: Title =
 #: src/config/iov2.adoc:5

@@ -15,8 +15,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-03-05 15:00+0100\n"
-"PO-Revision-Date: 2023-03-29 03:16+0000\n"
-"Last-Translator: FireplayerDB <FireplayerDB@onlinehome.de>\n"
+"PO-Revision-Date: 2023-04-01 02:18+0000\n"
+"Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -17605,14 +17605,6 @@ msgstr ""
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:615
-#, fuzzy
-#| msgid ""
-#| "If 'HALFILE' is specified multiple times, the files are executed in the "
-#| "order they appear in the INI file.  Almost all configurations will have "
-#| "at least one 'HALFILE', and stepper systems typically have two such "
-#| "files, one which specifies the generic stepper configuration "
-#| "('core_stepper.hal') and one which specifies the machine pin out "
-#| "('xxx_pinout.hal')."
 msgid ""
 "If `HALFILE` is specified multiple times, the files are interpreted in the "
 "order they appear in the INI file.  HAL files are descriptive, the execution "
@@ -17629,9 +17621,9 @@ msgstr ""
 "beschrieben ist, wird durch die Threads ausgelöst, in die Funktionen "
 "eingebettet sind, nicht durch das Lesen der HAL-Datei.  Fast alle "
 "Konfigurationen haben mindestens eine `HALFILE`, und Steppersysteme haben "
-"typischerweise zwei solcher Dateien, d.h. eine, die die allgemeine "
-"Stepperkonfiguration spezifiziert ('core_stepper.hal') und eine, die die "
-"Pinbelegung der Maschine spezifiziert ('xxx_pinout.hal')."
+"typischerweise zwei solcher Dateien, d.h. eine zur Spezifikation der "
+"allgemeinen Stepperkonfiguration ('core_stepper.hal') und eine zur "
+"Spezifikation der Pinbelegung der Maschine ('xxx_pinout.hal')."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:619
@@ -19122,15 +19114,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1049
-#, fuzzy
-#| msgid ""
-#| "'HOME = 0.0' - The position that the joint will go to upon completion of "
-#| "the homing sequence."
 msgid ""
 "`HOME = 0.0` - The position that the joint will go to upon completion of the "
 "homing sequence."
 msgstr ""
-"'HOME = 0.0' - Die Position, die das Gelenk nach Abschluss der Referenzfahrt "
+"`HOME = 0.0` - Die Position, die das Gelenk nach Abschluss der Referenzfahrt "
 "anfahren wird."
 
 #. type: Plain text
@@ -19172,44 +19160,28 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1061
-#, fuzzy
-#| msgid ""
-#| "'HOME_LATCH_VEL = 0.0' - Homing velocity in machine units per second to "
-#| "the home switch latch position.  Sign denotes direction of travel."
 msgid ""
 "`HOME_LATCH_VEL = 0.0` - Homing velocity in machine units per second to the "
 "home switch latch position.  Sign denotes direction of travel."
 msgstr ""
-"'HOME_LATCH_VEL = 0.0' - Referenzfahrtgeschwindigkeit in Maschineneinheiten "
+"`HOME_LATCH_VEL = 0.0` - Referenzfahrtgeschwindigkeit in Maschineneinheiten "
 "pro Sekunde zur Endschalter-Auslöse-Position.  Das Vorzeichen gibt die "
 "Fahrtrichtung an."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1065
-#, fuzzy
-#| msgid ""
-#| "'HOME_FINAL_VEL = 0.0' - Velocity in machine units per second from home "
-#| "latch position to home position.  If left at 0 or not included in the "
-#| "joint rapid velocity is used.  Must be a positive number."
 msgid ""
 "`HOME_FINAL_VEL = 0.0` - Velocity in machine units per second from home "
 "latch position to home position.  If left at 0 or not included in the joint "
 "rapid velocity is used.  Must be a positive number."
 msgstr ""
-"'HOME_FINAL_VEL = 0.0' - Geschwindigkeit in Maschineneinheiten pro Sekunde "
+"`HOME_FINAL_VEL = 0.0` - Geschwindigkeit in Maschineneinheiten pro Sekunde "
 "von der Home-Latch-Position zur Home-Position.  Wird der Wert 0 belassen "
 "oder ist er nicht im Gelenk enthalten, wird die Eilgeschwindigkeit "
 "verwendet.  Muss eine positive Zahl sein."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1069
-#, fuzzy
-#| msgid ""
-#| "'HOME_USE_INDEX = NO' - If the encoder used for this joint has an index "
-#| "pulse, and the motion card has provision for this signal you may set it "
-#| "to yes.  When it is yes, it will affect the kind of home pattern used.  "
-#| "Currently, you can't home to index with steppers unless you're using "
-#| "StepGen in velocity mode and PID."
 msgid ""
 "`HOME_USE_INDEX = NO` - If the encoder used for this joint has an index "
 "pulse, and the motion card has provision for this signal you may set it to "
@@ -19217,7 +19189,7 @@ msgid ""
 "Currently, you can't home to index with steppers unless you're using StepGen "
 "in velocity mode and PID."
 msgstr ""
-"'HOME_USE_INDEX = NO' - Wenn der für dieses Gelenk verwendete Encoder einen "
+"`HOME_USE_INDEX = NO` - Wenn der für dieses Gelenk verwendete Encoder einen "
 "Indeximpuls hat und die Bewegungskarte (engl. motion card) dieses Signal "
 "vorsieht, können Sie diese Option auf ja setzen.  Wenn dies der Fall ist, "
 "hat dies Auswirkungen auf die Art des verwendeten Referenzfahrtmusters.  "
@@ -19530,13 +19502,6 @@ msgstr ""
 #.  latexmath:[$\frac{volt}{mu\, s^{2}}$].
 #. type: Plain text
 #: src/config/ini-config.adoc:1163
-#, fuzzy
-#| msgid ""
-#| "'FF2 = 0' - The 2nd order feed forward gain.  This number is multiplied "
-#| "by the change in commanded position per second per second, resulting in a "
-#| "contribution to the computed voltage for the motor amplifier.  The units "
-#| "on the FF2 gain are volts per machine unit per second per second, e.g., "
-#| "image:images/ff2.png[height=25]"
 msgid ""
 "`FF2 = 0` - The 2^nd^ order feed forward gain.  This number is multiplied by "
 "the change in commanded position per second per second, resulting in a "
@@ -19544,7 +19509,7 @@ msgid ""
 "the FF2 gain are volts per machine unit per second per second, e.g., image:"
 "images/ff2.png[height=25]"
 msgstr ""
-"'FF2 = 0' - Die Vorwärtsverstärkung zweiter Ordnung.  Diese Zahl wird mit "
+"`FF2 = 0` - Die Vorwärtsverstärkung zweiter Ordnung.  Diese Zahl wird mit "
 "der Änderung der befohlenen Position pro Sekunde multipliziert, was zu einem "
 "Beitrag zur berechneten Spannung für den Motorverstärker führt.  Die "
 "Einheiten für die FF2-Verstärkung sind Volt pro Maschineneinheit pro "
@@ -19552,17 +19517,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1165
-#, fuzzy
-#| msgid "'OUTPUT_SCALE = 1.000'"
 msgid "`OUTPUT_SCALE = 1.000`"
-msgstr "'OUTPUT_SCALE = 1.000'"
+msgstr "`OUTPUT_SCALE = 1.000`"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1166
-#, fuzzy
-#| msgid "'OUTPUT_OFFSET = 0.000'"
 msgid "`OUTPUT_OFFSET = 0.000`"
-msgstr "'OUTPUT_OFFSET = 0.000'"
+msgstr "`OUTPUT_OFFSET = 0.000`"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1169
@@ -107770,10 +107731,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:283
-#, fuzzy, no-wrap
-#| msgid "Short description"
+#, no-wrap
 msgid "Abort detection"
-msgstr "Kurzbeschreibung"
+msgstr "Abbruch-Erkennung"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:288
@@ -107987,16 +107947,15 @@ msgstr "Integrierte Beispielkonfigurationen"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:382
-#, fuzzy, no-wrap
-#| msgid ""
-#| "The sample configurations 'sim/qtvcp_screens/qtdragon/qtdragon_xyza.ini' is already configured to use QtDragon as its front-end.\n"
-#| "There are several others, to demonstrate different machine configurations."
+#, no-wrap
 msgid ""
 "The sample configurations 'sim/qtdragon/' or `sim/qtdragon_hd` are already configured to use QtDragon as the screen.\n"
 "There are several examples, to demonstrate different machine configurations."
 msgstr ""
-"Die Beispielkonfiguration \"sim/qtvcp_screens/qtdragon/qtdragon_xyza.ini\" ist bereits so konfiguriert, dass sie QtDragon als Front-End verwendet.\n"
-"Es gibt mehrere andere, um verschiedene Maschinenkonfigurationen zu demonstrieren."
+"Die Beispielkonfigurationen 'sim/qtdragon/' oder `sim/qtdragon_hd` sind "
+"bereits so konfiguriert, dass sie QtDragon als Bildschirm verwenden.\n"
+"Es gibt mehrere Beispiele, um verschiedene Maschinenkonfigurationen zu "
+"demonstrieren."
 
 #. type: Title ==
 #: src/gui/qtdragon.adoc:383
@@ -108006,8 +107965,7 @@ msgstr "Tastenbelegungen"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:388
-#, fuzzy, no-wrap
-#| msgid "QtDragon is not intended to primarily use a keyboard for machine control.  It lacks many keyboard short cuts that for instance AXIS has - but you can use a mouse.  There are several key presses that will control the machine for convenience."
+#, no-wrap
 msgid ""
 "QtDragon is not intended to primarily use a keyboard for machine control.\n"
 "It lacks many keyboard short cuts that for instance AXIS has - but you can use a mouse or touchscreen.\n"
@@ -108017,8 +107975,8 @@ msgstr ""
 "Maschinensteuerung gedacht.\n"
 "Es fehlen viele Tastenkombinationen, die zum Beispiel AXIS hat - aber Sie "
 "können eine Maus oder einen Touchscreen verwenden.\n"
-"Der Einfachheit halber gibt es mehrere Tastenkombinationen, die die Maschine "
-"steuern."
+"Der Einfachheit halber gibt es mehrere Tastenkombinationen zur Steuerung der "
+"Maschine."
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:396
@@ -108311,11 +108269,6 @@ msgstr "Manueller Werkzeugwechsel"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:522
-#, fuzzy
-#| msgid ""
-#| "If your machine requires manual tool changes, QtDragon can pop a message "
-#| "box to direct you.  You must connect the proper HAL pin in the postgui "
-#| "HAL file.  For example:"
 msgid ""
 "If your machine requires manual tool changes, QtDragon can pop a message box "
 "to direct you.  QtDragon emulates the hal_manualtoolchange HAL pins - don't "
@@ -108323,8 +108276,10 @@ msgid ""
 "connect the proper HAL pin in the postgui HAL file, for example:"
 msgstr ""
 "Wenn Ihre Maschine einen manuellen Werkzeugwechsel erfordert, kann QtDragon "
-"ein Meldungsfenster öffnen, um Sie anzuweisen.  Sie müssen den richtigen HAL-"
-"Pin in der postgui HAL-Datei anschließen.  Zum Beispiel:"
+"ein Meldungsfenster anzeigen, um Sie anzuleiten.  QtDragon emuliert die "
+"hal_manualtoolchange HAL Pins - laden Sie nicht die separate HAL Komponente "
+"'hal_manualtoolchange'.  Dazu müssen Sie z.B. den richtigen HAL-Pin in der "
+"postgui HAL-Datei verbinden:"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:535
@@ -108443,15 +108398,6 @@ msgstr "Diese Funktion ist nur in der Version QtDragon_hd verfügbar."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:579
-#, fuzzy
-#| msgid ""
-#| "Z level compensation is a bed levelling/distortion correction function "
-#| "typically used in 3D printing or engraving.  It uses a HAL user space "
-#| "component which utilizes the external offsets feature of LinuxCNC.  The "
-#| "component has a HAL pin that specifies an interpolation type, which must "
-#| "be one of cubic, linear or nearest (0,1,2 respectively).  If none is "
-#| "specified or if an invalid number is specified, the default is assumed to "
-#| "be cubic."
 msgid ""
 "Z level compensation is a bed levelling/distortion correction function "
 "typically used in 3D printing or engraving.  It uses a HAL user space "
@@ -108465,7 +108411,7 @@ msgstr ""
 "typischerweise in 3D-Druck oder Gravur verwendet. Es verwendet eine HAL "
 "Userspace-Komponente, welche die externen Offsets Funktion von LinuxCNC "
 "verwendet. Die Komponente hat einen HAL-Pin, der einen Interpolationstyp "
-"spezifiziert, der entweder kubisch, linear oder am nächsten (0,1,2) sein "
+"spezifiziert, der entweder kubisch, linear oder am nächsten (0, 1, 2) sein "
 "muss. Wenn keine angegeben ist oder wenn eine ungültige Zahl angegeben ist, "
 "wird die Standardeinstellung kubisch sein."
 
@@ -108628,10 +108574,11 @@ msgstr ""
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:616
-#, fuzzy, no-wrap
-#| msgid "sample postgui HAL file for combined spindle raise and Z Level compensation"
+#, no-wrap
 msgid "Sample postgui HAL file for combined spindle raise and Z Level compensation"
-msgstr "Beispiel einer postgui HAL-Datei für kombinierte Spindelanhebung und Z-Niveau-Kompensation"
+msgstr ""
+"Beispiel einer postgui HAL-Datei für kombinierte Spindelanhebung und Z"
+"-Niveau-Kompensation"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:621
@@ -108790,12 +108737,6 @@ msgstr "images/qtdragon_versaprobe.png"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:677
-#, fuzzy
-#| msgid ""
-#| "QtDragon has 2 methods for setting Z0. The first is a touchplate, where a "
-#| "metal plate of known thickness is placed on top of the workpiece and then "
-#| "the tool is lowered until it touches the plate, triggering the probe "
-#| "signal.  Z0 is set to probe height - plate thickness."
 msgid ""
 "QtDragon has 2 methods for setting Z0.  The first is a touchplate, where a "
 "metal plate of known thickness is placed on top of the workpiece, then the "
@@ -108804,7 +108745,7 @@ msgid ""
 msgstr ""
 "QtDragon verfügt über 2 Methoden zur Einstellung von Z0. Die erste ist eine "
 "Tastplatte, bei der eine Metallplatte mit bekannter Dicke auf das Werkstück "
-"gelegt wird und dann das Werkzeug abgesenkt wird, bis es die Platte berührt, "
+"gelegt wird. Dann wird das Werkzeug abgesenkt, bis es die Platte berührt, "
 "wodurch das Messtastersignal ausgelöst wird. Z0 wird auf Tasthöhe - "
 "Plattendicke eingestellt."
 
@@ -109628,13 +109569,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:920
-#, fuzzy, no-wrap
-#| msgid ""
-#| "[TOOLSENSOR]\n"
-#| "X = 10\n"
-#| "Y = 10\n"
-#| "Z = -20\n"
-#| "MAXPROBE =  -20\n"
+#, no-wrap
 msgid ""
 "[VERSA_TOOLSETTER]\n"
 "X = 10\n"
@@ -109642,7 +109577,7 @@ msgid ""
 "Z = -20\n"
 "MAXPROBE =  -20\n"
 msgstr ""
-"[TOOLSENSOR]\n"
+"[VERSA_TOOLSETTER]\n"
 "X = 10\n"
 "Y = 10\n"
 "Z = -20\n"
@@ -109664,11 +109599,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:940
-#, fuzzy
-#| msgid ""
-#| "The Python section sets up what files LinuxCNC's Python interpreter looks "
-#| "for.  I.e., 'toplevel.py' file in the 'python' folder in the "
-#| "configuration directory:"
 msgid ""
 "The Python section sets up what files LinuxCNC's Python interpreter looks "
 "for, e.g., 'toplevel.py' file in the 'python' folder in the configuration "
@@ -109680,10 +109610,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:950
-#, fuzzy, no-wrap
-#| msgid "Required"
+#, no-wrap
 msgid "Required Files"
-msgstr "Erforderlich"
+msgstr "Erforderliche Dateien"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:953
@@ -110067,12 +109996,6 @@ msgstr "Camview-Registerkarte"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1081
-#, fuzzy
-#| msgid ""
-#| "If the recognized webcam is connected, this tab will display the video "
-#| "image overlayed with a cross-hair, circle and degree readout. This can be "
-#| "adjusted to suit a part feature for such things as touchoff.  The "
-#| "underlying library uses openCV Python module to connect to the webcam."
 msgid ""
 "If the recognized webcam is connected, this tab will display the video image "
 "overlayed with a cross-hair, circle and degree readout.  This can be "
@@ -110274,10 +110197,6 @@ msgstr "Anpassung"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1131
-#, fuzzy
-#| msgid ""
-#| "A general overview of <<cha:qtvcp:modifying-screens,Customizing Stock "
-#| "Screens>>"
 msgid ""
 "A general overview of <<cha:qtvcp:modifying-screens,Customizing Stock "
 "Screens>>."
@@ -111209,36 +111128,24 @@ msgstr "Lokale Dateien"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:205
-#, fuzzy
-#| msgid ""
-#| "If present, local UI files in the configuration folder will be loaded "
-#| "instead of the stock UI files."
 msgid ""
 "If present, local UI/QSS/python files in the configuration folder will be "
 "loaded instead of the stock UI files."
 msgstr ""
-"Falls vorhanden, werden die lokalen UI-Dateien im Konfigurationsordner "
-"anstelle der Standard-UI-Dateien geladen."
+"Falls vorhanden, werden die lokalen UI/QSS/Python-Dateien im "
+"Konfigurationsordner anstelle der Standard-UI-Dateien geladen."
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:207
-#, fuzzy
-#| msgid ""
-#| "Local UI files allow you to use your customized designs rather than the "
-#| "default screens."
 msgid ""
 "Local UI/QSS/python files allow you to use your customized designs rather "
 "than the default screens."
 msgstr ""
-"Lokale UI-Dateien ermöglichen es Ihnen, anstelle der Standardbildschirme "
-"Ihre eigenen Designs zu verwenden."
+"Lokale UI/QSS/Python-Dateien ermöglichen es Ihnen, Ihre eigenen Designs "
+"anstelle der Standardbildschirme zu verwenden."
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:209
-#, fuzzy
-#| msgid ""
-#| "QtVCP will look for a folder named _<screen_name>_ (in the launched "
-#| "configuration folder that holds the INI file)."
 msgid ""
 "QtVCP will look for a folder named <screen_name> (in the launched "
 "configuration folder that holds the INI file)."
@@ -111384,16 +111291,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:256
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Only local functions and local attributes* can be referenced. +\n"
-#| "Global libraries can not be referenced. (usually seen as all capital words with no preceding self.) +\n"
+#, no-wrap
 msgid ""
 "*Only local functions and local attributes* can be referenced.\n"
 "Global libraries can not be referenced. (usually seen as all capital words with no preceding self.)\n"
 msgstr ""
-"*Nur lokale Funktionen und lokale Attribute* können referenziert werden. +\n"
-"Globale Bibliotheken können nicht referenziert werden. (üblicherweise als große Worte ohne vorangestelltes \"self\"). +\n"
+"*Nur lokale Funktionen und lokale Attribute* können referenziert werden.\n"
+"Globale Bibliotheken können nicht referenziert werden. (üblicherweise als "
+"große Worte ohne vorangestelltes \"self\").\n"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:258
@@ -112132,11 +112037,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:507
-#, fuzzy
-#| msgid ""
-#| "conveniently, left double clicking on the button to launch a _properties "
-#| "dialog_, that allows selecting actions while only displaying relevant "
-#| "data to the action."
 msgid ""
 "conveniently, left double clicking on the button to launch a _properties "
 "dialog_ that allows selecting actions while only displaying relevant data to "
@@ -114821,10 +114721,9 @@ msgstr ""
 
 #. type: Title ==
 #: src/gui/qtvcp-code-snippets.adoc:422
-#, fuzzy, no-wrap
-#| msgid "QtVCP File Manager Widget"
+#, no-wrap
 msgid "Class Patch The File Manager Widget"
-msgstr "QtVCP-Dateimanager-Widget"
+msgstr "Klassen-Patch Dateimanager-Widget"
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:426
@@ -124021,10 +123920,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/gui/qtvcp-vismach.adoc:395
-#, fuzzy, no-wrap
-#| msgid "*`myhud = Hud()`*"
+#, no-wrap
 msgid "*`myhud = HalHud()`*"
-msgstr "*`myhud = Hud()`*"
+msgstr "*`myhud = HalHud()`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:397
@@ -125156,8 +125054,10 @@ msgid ""
 "File or resource path to an image to display in the described button location.\n"
 "If the reset button is pressed in the Qt Designer editor property, the image will not be displayed (allowing optional text)."
 msgstr ""
-"Datei- oder Ressourcenpfad zu einem Bild, das an der beschriebenen Stelle der Schaltfläche angezeigt werden soll.\n"
-"Wenn die Schaltfläche \"Zurücksetzen\" in der Qt Designer-Editor-Eigenschaft gedrückt wird, wird das Bild nicht angezeigt (optionaler Text ist möglich)."
+"Datei- oder Ressourcenpfad zu einem Bild, das an der beschriebenen Stelle "
+"der Schaltfläche angezeigt werden soll.\n"
+"Wenn die Schaltfläche \"Zurücksetzen\" in der Qt Designer-Editor-Eigenschaft "
+"gedrückt wird, wird das Bild nicht angezeigt (optionaler Text ist möglich)."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:228 src/gui/qtvcp-widgets.adoc:2601
@@ -134244,8 +134144,6 @@ msgstr "In der ersten Zeile kann ein Kommentar des Typs info stehen:"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2912
-#, fuzzy
-#| msgid "The subroutine must be surrounded by the `sub` and `endsub` tags."
 msgid "The subroutine must be surrounded by the sub and endsub tags."
 msgstr "Das Unterprogramm muss von den Tags `sub` und `endsub` umgeben sein."
 
@@ -136336,12 +136234,6 @@ msgstr "loadrt(((HAL loadrt,loadrt)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:32
-#, fuzzy
-#| msgid ""
-#| "The command 'loadrt' loads a real time HAL component.  Real time "
-#| "component functions need to be added to a thread to be updated at the "
-#| "rate of the thread.  You cannot load a user space component into the real "
-#| "time space."
 msgid ""
 "The command `loadrt` loads a real time HAL component.  Real time component "
 "functions need to be added to a thread to be updated at the rate of the "
@@ -136387,14 +136279,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:51
-#, fuzzy
-#| msgid ""
-#| "`addf` adds function 'functname' to thread 'threadname'.  Default is to "
-#| "add the function in the order they are in the file.  If 'position' is "
-#| "specified, adds the function to that spot in the thread.  Negative "
-#| "'position' means position with respect to the end of the thread.  For "
-#| "example '1' is start of thread, '-1' is the end of the thread, '-3' is "
-#| "third from the end."
 msgid ""
 "`addf` adds function _functname_ to thread _threadname_.  Default is to add "
 "the function in the order they are in the file.  If _position_ is specified, "
@@ -136403,21 +136287,16 @@ msgid ""
 "'1' is start of thread, '-1' is the end of the thread, '-3' is third from "
 "the end."
 msgstr ""
-"`addf` fügt Funktion 'functname' zum Thread 'threadname' hinzu. "
+"`addf` fügt Funktion _Funktionsname_ zu Thread _Threadname_ hinzu.  "
 "Standardmäßig wird die Funktion in der Reihenfolge hinzugefügt, in der sie "
-"in der Datei steht. Wenn 'position' angegeben ist, wird die Funktion an "
-"dieser Stelle des Threads hinzugefügt. Eine negative 'position' bedeutet "
-"Position in Bezug auf das Ende des Threads. Beispiel: '1' ist der Anfang des "
-"Fadens, '-1' ist das Ende des Fadens, '-3' ist die drittletzte Position."
+"in der Datei steht.  Wenn _Position_ angegeben ist, wird die Funktion an "
+"dieser Stelle des Threads hinzugefügt.  Eine negative _Position_ gibt die "
+"Position in Bezug auf das Ende des Threads an.  Zum Beispiel '1' ist der "
+"Anfang des Threads, '-1' ist das Ende des Threads, '-3' ist das dritte Ende "
+"vom Ende."
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:55
-#, fuzzy
-#| msgid ""
-#| "For some functions it is important to load them in a certain order, like "
-#| "the parport read and write functions.  The function name is usually the "
-#| "component name plus a number.  In the following example the component "
-#| "'or2' is loaded and 'show function' shows the name of the or2 function."
 msgid ""
 "For some functions it is important to load them in a certain order, like the "
 "parport read and write functions.  The function name is usually the "
@@ -136428,7 +136307,7 @@ msgstr ""
 "Reihenfolge geladen werden, wie z. B. die Parport-Lese- und "
 "Schreibfunktionen. Der Funktionsname ist normalerweise der Komponentenname "
 "plus eine Zahl. Im folgenden Beispiel wird die Komponente \"or2\" geladen "
-"und \"show function\" zeigt den Namen der or2-Funktion an."
+"und `show function` zeigt den Namen der or2-Funktion an."
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:63
@@ -137019,17 +136898,12 @@ msgstr "*Der Befehl `linksp` wurde durch den Befehl `net` abgelöst.*\n"
 
 #. type: Title ====
 #: src/hal/basic-hal.adoc:248
-#, fuzzy, no-wrap
-#| msgid "deprecated"
+#, no-wrap
 msgid "linkps (deprecated)"
-msgstr "veraltet"
+msgstr "linkps (veraltet)"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:252
-#, fuzzy
-#| msgid ""
-#| "The command 'linkps' creates a 'connection' between one pin and one "
-#| "signal.  It is the same as linksp but the arguments are reversed."
 msgid ""
 "The command `linkps` creates a 'connection' between one pin and one signal.  "
 "It is the same as linksp but the arguments are reversed."
@@ -137056,9 +136930,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:261
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "*The `linkps` command has been superseded by the `net` command.*\n"
-msgstr "*Der Befehl `linkps` wurde durch den Befehl `net` abgelöst.*"
+msgstr "*Der Befehl `linkps` wurde durch den Befehl `net` abgelöst.*\n"
 
 #. type: Title ====
 #: src/hal/basic-hal.adoc:262
@@ -137068,19 +136942,14 @@ msgstr "newsig"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:266
-#, fuzzy
-#| msgid ""
-#| "the command 'newsig' creates a new HAL signal by the name <signame> and "
-#| "the data type of <type>.  Type must be 'bit', 's32', 'u32' or 'float'. "
-#| "Error if <signame> all ready exists."
 msgid ""
 "the command `newsig` creates a new HAL signal by the name _<signame>_ and "
 "the data type of _<type>_.  Type must be 'bit', 's32', 'u32' or 'float'. "
 "Error if _<signame>_ already exists."
 msgstr ""
-"der Befehl `newsig` erzeugt ein neues HAL-Signal mit dem Namen <signame> und "
-"dem Datentyp <type>. Der Typ muss 'bit', 's32', 'u32' oder 'float' sein. "
-"Fehler, wenn <signame> bereits existiert."
+"der Befehl `newsig` erzeugt ein neues HAL-Signal mit dem Namen _<signame>_ "
+"und dem Datentyp _<type>_. Der Typ muss 'bit', 's32', 'u32' oder 'float' "
+"sein. Es ist ein Fehler, wenn _<signame>_ bereits existiert."
 
 #. type: Block title
 #: src/hal/basic-hal.adoc:267
@@ -137344,17 +137213,12 @@ msgstr "and2(((HAL and2,and2)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:350
-#, fuzzy
-#| msgid ""
-#| "The 'and2' component is a two input 'and' gate.  The truth table below "
-#| "shows the output based on each combination of input."
 msgid ""
 "The `and2` component is a two input and-gate.  The truth table below shows "
 "the output based on each combination of input."
 msgstr ""
-"Die Komponente \"and2\" ist ein \"und\"-Gatter mit zwei Eingängen. Die "
-"folgende Wahrheitstabelle zeigt die Ausgabe für jede Kombination von "
-"Eingängen."
+"Die Komponente `and2` ist ein und-Gatter mit zwei Eingängen. Die folgende "
+"Wahrheitstabelle zeigt die Ausgabe für jede Kombination von Eingängen."
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:354
@@ -137422,10 +137286,8 @@ msgstr "not(((HAL not,not)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:382
-#, fuzzy
-#| msgid "The 'not' component is a bit inverter."
 msgid "The `not` component is a bit inverter."
-msgstr "Die Komponente \"not\" ist ein Bit-Inverter."
+msgstr "Die Komponente `not` ist ein Bit-Inverter."
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:386
@@ -137482,10 +137344,8 @@ msgstr "or2(((HAL or2,or2)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:412
-#, fuzzy
-#| msgid "The 'or2' component is a two input OR gate."
 msgid "The `or2` component is a two input or-gate."
-msgstr "Die 'or2'-Komponente ist ein ODER-Gatter mit zwei Eingängen."
+msgstr "Die `or2`-Komponente ist ein oder-Gatter mit zwei Eingängen."
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:416
@@ -137525,12 +137385,9 @@ msgstr "xor2(((HAL xor2,xor2)))"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:444
-#, fuzzy
-#| msgid "The 'xor2' component is a two input XOR (exclusive OR) gate."
 msgid "The `xor2` component is a two input xor (exclusive or)-gate."
 msgstr ""
-"Die 'xor2'-Komponente ist ein XOR-Gatter (exklusives ODER) mit zwei "
-"Eingängen."
+"Die `xor2`-Komponente ist ein xor-Gatter (entweder oder) mit zwei Eingängen."
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:448
@@ -137857,11 +137714,6 @@ msgstr "Kanonische Geräteschnittstellen (engl. canonical device interfaces)(((H
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:11
-#, fuzzy
-#| msgid ""
-#| "The following sections show the pins, parameters, and functions that are "
-#| "supplied by \"canonical devices\". All HAL device drivers should supply "
-#| "the same pins and parameters, and implement the same behavior."
 msgid ""
 "The following sections show the pins, parameters, and functions that are "
 "supplied by \"canonical devices\".  All HAL device drivers should supply the "
@@ -137874,19 +137726,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:14
-#, fuzzy
-#| msgid ""
-#| "Note that only the `<io-type>` and `<specific-name>` fields are defined "
-#| "for a canonical device. The `<device-name>`, `<device-num>`, and `<chan-"
-#| "num>` fields are set based on the characteristics of the real device."
 msgid ""
 "Note that only the `_<io-type>_` and `_<specific-name>_` fields are defined "
 "for a canonical device.  The `_<device-name>`, `_<device-num>_`, and `_<chan-"
 "num>_` fields are set based on the characteristics of the real device."
 msgstr ""
-"Beachten Sie, dass nur die Felder `<io-type>` und `<specific-name>` für ein "
-"kanonisches Gerät definiert sind. Die Felder `<device-name>`, `<device-num>` "
-"und `<chan-num>` werden auf der Grundlage der Eigenschaften des realen "
+"Beachten Sie, dass nur die Felder _<io-type>_ und _<specific-name>_ für ein "
+"kanonisches Gerät definiert sind. Die Felder _<device-name>_, _<device-num>_ "
+"und _<chan-num>_ werden auf der Grundlage der Eigenschaften des realen "
 "Geräts festgelegt."
 
 #. type: Title ==
@@ -138039,17 +137886,12 @@ msgstr "Analoger Eingang(((HAL-Analogeingang)))"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:61
-#, fuzzy
-#| msgid ""
-#| "The canonical analog input (I/O type: `adcin`). This is expected to be "
-#| "used for analog to digital converters, which convert e.g. voltage to a "
-#| "continuous range of values."
 msgid ""
 "The canonical analog input (I/O type: `adcin`).  This is expected to be used "
 "for analog to digital converters, which convert e.g. voltage to a continuous "
 "range of values."
 msgstr ""
-"Der kanonische Analogeingang (E/A-Typ: \"adcin\"). Dieser wird "
+"Der kanonische Analogeingang (E/A-Typ: `adcin`).  Dieser wird "
 "voraussichtlich für Analog-Digital-Wandler verwendet, die z. B. Spannung in "
 "einen kontinuierlichen Wertebereich umwandeln."
 
@@ -138134,10 +137976,6 @@ msgstr "(float) *hw_offset*"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:75
-#, fuzzy
-#| msgid ""
-#| "The value present on the input when 0 volts is applied to the input "
-#| "pin(s)."
 msgid ""
 "The value present on the input when 0 Volts is applied to the input pin(s)."
 msgstr ""
@@ -138167,17 +138005,12 @@ msgstr "Analogausgang(((HAL Analogausgang)))"
 
 #. type: Plain text
 #: src/hal/canonical-devices.adoc:87
-#, fuzzy
-#| msgid ""
-#| "The canonical analog output (I/O Type: *adcout*). This is intended for "
-#| "any kind of hardware that can output a more-or-less continuous range of "
-#| "values. Examples are digital to analog converters or PWM generators."
 msgid ""
 "The canonical analog output (I/O Type: *adcout*).  This is intended for any "
 "kind of hardware that can output a more-or-less continuous range of values.  "
 "Examples are digital to analog converters or PWM generators."
 msgstr ""
-"Der kanonische Analogausgang (E/A-Typ: *adcout*). Dieser ist für jede Art "
+"Der kanonische Analogausgang (E/A-Typ: *adcout*).  Dieser ist für jede Art "
 "von Hardware gedacht, die einen mehr oder weniger kontinuierlichen "
 "Wertebereich ausgeben kann. Beispiele sind Digital-Analog-Wandler oder PWM-"
 "Generatoren."
@@ -138338,11 +138171,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/comp.adoc:23
-#, fuzzy
-#| msgid ""
-#| "Writing a HAL component can be a tedious process, most of it in setup "
-#| "calls to 'rtapi_' and 'hal_' functions and associated error checking.  "
-#| "'halcompile' will write all this code for you, automatically."
 msgid ""
 "Writing a HAL component can be a tedious process, most of it in setup calls "
 "to 'rtapi_' and 'hal_' functions and associated error checking.  "
@@ -138350,25 +138178,22 @@ msgid ""
 "HAL component is also much easier when using 'halcompile', whether the "
 "component is part of the LinuxCNC source tree, or outside it."
 msgstr ""
-"Das Schreiben einer HAL-Komponente kann ein langwieriger Prozess sein, der "
-"zum größten Teil aus Aufrufen der Funktionen 'rtapi_' und 'hal_' und der "
-"damit verbundenen Fehlerprüfung besteht. 'halcompile' schreibt all diesen "
-"Code automatisch für Sie."
+"Das Schreiben einer HAL-Komponente kann ein langwieriger Prozess sein, die "
+"meisten davon in Setup-Aufrufe zu 'rtapi_' und 'hal_' Funktionen und damit "
+"verbundene Fehlerprüfung. 'halcompile' wird all diesen Code für Sie "
+"schreiben, automatisch.  Das Kompilieren einer HAL-Komponente ist auch viel "
+"einfacher, wenn man 'halcompile' benutzt, egal ob die Komponente Teil des "
+"LinuxCNC-Source-Trees ist, oder außerhalb davon."
 
 #. type: Plain text
 #: src/hal/comp.adoc:26
-#, fuzzy
-#| msgid ""
-#| "For instance, when coded in C, a simple component such as \"ddt\" is "
-#| "around 80 lines of code. The equivalent component is very short when "
-#| "written using the 'halcompile' preprocessor:"
 msgid ""
 "For instance, when coded in C, a simple component such as \"ddt\" is around "
 "80 lines of code.  The equivalent component is very short when written using "
 "the 'halcompile' preprocessor:"
 msgstr ""
 "Eine einfache Komponente wie \"ddt\", die in C kodiert ist, umfasst "
-"beispielsweise etwa 80 Zeilen Code. Die entsprechende Komponente ist sehr "
+"beispielsweise etwa 80 Zeilen Code.  Die entsprechende Komponente ist sehr "
 "kurz, wenn sie mit dem Präprozessor \"halcompile\" geschrieben wird:"
 
 #. type: Block title
@@ -138405,12 +138230,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/comp.adoc:47
-#, fuzzy
-#| msgid ""
-#| "To compile a component, if a packaged version of LinuxCNC is used, "
-#| "development packages have to be installed using either Synaptic from the "
-#| "main menu 'System -> Administration -> Synaptic package manager' or "
-#| "running one of the following commands in a terminal window:"
 msgid ""
 "To compile a component, if a packaged version of LinuxCNC is used, "
 "development packages have to be installed using either Synaptic from the "
@@ -139068,12 +138887,6 @@ msgstr "'fp' - Gibt an, dass die Funktion Gleitkommaberechnungen durchführt."
 
 #. type: Plain text
 #: src/hal/comp.adoc:214
-#, fuzzy
-#| msgid ""
-#| "'nofp' - Indicates that it only performs integer calculations.  If "
-#| "neither is specified, 'fp' is assumed.  Neither 'halcompile' nor gcc can "
-#| "detect the use of floating-point calculations in functions that are "
-#| "tagged 'nofp', but use of such operations results in undefined behavior."
 msgid ""
 "'nofp' - Indicates that it only performs integer calculations.  If neither "
 "is specified, 'fp' is assumed.  Neither 'halcompile' nor gcc can detect the "
@@ -139189,16 +139002,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/comp.adoc:251
-#, fuzzy, no-wrap
-#| msgid ""
-#| "'option extra_cleanup yes' - (default: no)\n"
-#| "If specified, call the function defined by 'EXTRA_CLEANUP' from the automatically defined 'rtapi_app_exit', or if an error is detected in the automatically defined 'rtapi_app_main'."
+#, no-wrap
 msgid ""
 "'option extra_cleanup yes' - (default: no)\n"
 "If specified, call the function defined by 'EXTRA_CLEANUP' from the automatically defined 'rtapi_app_exit' or, in case of a detected error, in the automatically defined 'rtapi_app_main'."
 msgstr ""
-"'option extra_cleanup yes' - (Standard: nein)\n"
-"Falls angegeben, rufen Sie die durch 'EXTRA_CLEANUP' definierte Funktion aus dem automatisch definierten 'rtapi_app_exit' auf, oder wenn im automatisch definierten 'rtapi_app_main' ein Fehler erkannt wird."
+"option extra_cleanup yes' - (Voreinstellung: no)\n"
+"Wenn angegeben, wird die durch 'EXTRA_CLEANUP' definierte Funktion aus dem "
+"automatisch definierten 'rtapi_app_exit' oder, im Falle eines erkannten "
+"Fehlers, im automatisch definierten 'rtapi_app_main' aufgerufen."
 
 #. type: Plain text
 #: src/hal/comp.adoc:259
@@ -153132,15 +152944,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/tools.adoc:72
-#, fuzzy
-#| msgid ""
-#| "Halmeter can be loaded from a terminal or from AXIS.  Halmeter is faster "
-#| "than Halshow at displaying values.  Halmeter has two windows, one to pick "
-#| "the pin, signal, or parameter to monitor and one that displays the "
-#| "value.  Multiple Halmeters can be open at the same time.  If you use a "
-#| "script to open multiple Halmeters you can set the position of each one "
-#| "with the argument `-g X Y` relative to the upper left corner of your "
-#| "screen.  For example:"
 msgid ""
 "`halmeter` can be loaded from a terminal or from AXIS. `halmeter` is faster "
 "than `halshow` at displaying values.  `halmeter` has two windows, one to "
@@ -153149,14 +152952,13 @@ msgid ""
 "script to open multiple ``halmeter``s you can set the position of each one "
 "with `-g X Y` relative to the upper left corner of your screen.  For example:"
 msgstr ""
-"Halmeter kann von einem Terminal oder von AXIS geladen werden.  Halmeter ist "
-"bei der Anzeige von Werten schneller als Halshow.  Halmeter hat zwei "
+"`halmeter` kann von einem Terminal oder von AXIS geladen werden. `halmeter` "
+"ist bei der Anzeige von Werten schneller als `halshow`.  `halmeter` hat zwei "
 "Fenster, eines zur Auswahl des zu überwachenden Pins, Signals oder "
-"Parameters und eines zur Anzeige des Wertes.  Es können mehrere Halmeter "
-"gleichzeitig geöffnet sein.  Wenn Sie ein Skript verwenden, um mehrere "
-"Halmeter zu öffnen, können Sie die Position jedes einzelnen mit dem Argument "
-"`-g X Y` relativ zur oberen linken Ecke Ihres Bildschirms festlegen.  Zum "
-"Beispiel:"
+"Parameters und eines zur Anzeige des Wertes.  Mehrere `halmeter` können "
+"gleichzeitig geöffnet sein.  Wenn man ein Skript benutzt, um mehrere "
+"`halmeter` zu öffnen, kann man die Position jedes einzelnen mit `-g X Y` "
+"relativ zur oberen linken Ecke des Bildschirms festlegen.  Zum Beispiel:"
 
 #. type: delimited block -
 #: src/hal/tools.adoc:76
@@ -153204,15 +153006,6 @@ msgstr "Halshow"
 
 #. type: Plain text
 #: src/hal/tools.adoc:94
-#, fuzzy
-#| msgid ""
-#| "Halshow (<<cha:halshow,complete usage description>>)  can be started from "
-#| "the command line to show details for selected components, pins, "
-#| "parameters, signals, functions, and threads of a running HAL.  The WATCH "
-#| "tab provides a continuous display of selected pin, parameters, and signal "
-#| "items.  The File menu provides buttons to save the watch items to a watch "
-#| "list and to load an existing watch list.  The watch list items can also "
-#| "be loaded automatically on startup.  For command line usage:"
 msgid ""
 "`halshow` (<<cha:halshow,complete usage description>>) can be started from "
 "the command line to show details for selected components, pins, parameters, "
@@ -153222,15 +153015,15 @@ msgid ""
 "existing watch list.  The watch list items can also be loaded automatically "
 "on startup.  For command line usage:"
 msgstr ""
-"Halshow (<<cha:halshow,komplettee Beschreibung der Anwendung>>) kann von der "
-"Kommandozeile aus gestartet werden, um Details für ausgewählte Komponenten, "
-"Pins, Parameter, Signale, Funktionen und Threads einer laufenden HAL "
-"anzuzeigen.  Die Registerkarte WATCH bietet eine kontinuierliche Anzeige der "
-"ausgewählten Pins, Parameter und Signale.  Das Menü \"Datei\" enthält "
-"Schaltflächen zum Speichern der Watch-Elemente in einer Watch-Liste und zum "
-"Laden einer bestehenden Watch-Liste.  Die Elemente der Überwachungsliste "
-"können auch automatisch beim Starten geladen werden.  Für die Verwendung in "
-"der Befehlszeile:"
+"`halshow` (<<cha:halshow,vollständige Beschreibung der Anwendung>>) kann von "
+"der Kommandozeile aus gestartet werden, um Details für ausgewählte "
+"Komponenten, Pins, Parameter, Signale, Funktionen und Threads einer "
+"laufenden HAL anzuzeigen.  Die Registerkarte WATCH bietet eine "
+"kontinuierliche Anzeige der ausgewählten Pins, Parameter und Signale.  Das "
+"Menü \"Datei\" enthält Schaltflächen zum Speichern der Watch-Elemente in "
+"einer Watch-Liste und zum Laden einer bestehenden Watch-Liste.  Die Elemente "
+"der Überwachungsliste können auch automatisch beim Starten geladen werden.  "
+"Für die Verwendung in der Befehlszeile:"
 
 #. type: delimited block -
 #: src/hal/tools.adoc:103
@@ -153272,12 +153065,6 @@ msgstr "images/halshow-4.png"
 
 #. type: Plain text
 #: src/hal/tools.adoc:115
-#, fuzzy
-#| msgid ""
-#| "A watchfile created using the 'File/Save Watch List' menu item is "
-#| "formatted as a single line with tokens \"pin+\", \"param+\", \"sig=+\" "
-#| "followed by the appropriate pin, param, or signal name.  The token-name "
-#| "pairs are separated by a space character."
 msgid ""
 "A watchfile created using the 'File/Save Watch List' menu item is formatted "
 "as a single line with tokens \"pin+\", \"param+\", \"sig=+\", followed by "
@@ -153350,20 +153137,13 @@ msgstr "Halscope"
 
 #. type: Plain text
 #: src/hal/tools.adoc:139
-#, fuzzy
-#| msgid ""
-#| "Halscope is an 'oscilloscope' for the HAL. It lets you capture the value "
-#| "of pins, signals, and parameters as a function of time.  Complete "
-#| "operating instructions should be located here eventually.  For now, refer "
-#| "to section <<sec:tutorial-halscope>> in the tutorial chapter, which "
-#| "explains the basics."
 msgid ""
 "`Halscope` is an 'oscilloscope' for the HAL. It lets you capture the value "
 "of pins, signals, and parameters as a function of time.  Complete operating "
 "instructions should be located here eventually.  For now, refer to section "
 "<<sec:tutorial-halscope>> in the tutorial chapter, which explains the basics."
 msgstr ""
-"Halscope ist ein 'Oszilloskop' für den HAL. Damit können Sie den Wert von "
+"`halscope` ist ein 'Oszilloskop' für den HAL. Damit können Sie den Wert von "
 "Pins, Signalen und Parametern als Funktion der Zeit aufzeichnen. Eine "
 "vollständige Bedienungsanleitung sollte hier zu finden sein. Für den Moment "
 "verweisen wir auf den Abschnitt <<sec:tutorial-halscope>> im Kapitel "
@@ -153383,16 +153163,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/tools.adoc:145
-#, fuzzy
-#| msgid ""
-#| "Configuration files may also be specified when starting halscope from the "
-#| "commandline.  Commandline help (-h) usage:"
 msgid ""
 "Configuration files may also be specified when starting halscope from the "
 "commandline.  Commandline help (`-h`) usage:"
 msgstr ""
 "Konfigurationsdateien können auch beim Start von halscope über die "
-"Kommandozeile angegeben werden.  Verwendung der Kommandozeilenhilfe (-h):"
+"Kommandozeile angegeben werden.  Verwendung der Kommandozeilenhilfe (`-h`):"
 
 #. type: delimited block -
 #: src/hal/tools.adoc:150
@@ -153429,32 +153205,25 @@ msgstr "`sim_pin` Verwendung"
 
 #. type: delimited block -
 #: src/hal/tools.adoc:161
-#, fuzzy, no-wrap
-#| msgid ""
-#| "  Usage:\n"
-#| "         sim_pin [Options] name1 [name2 ...] &\n"
+#, no-wrap
 msgid ""
 "Usage:\n"
 "        sim_pin [Options] name1 [name2 ...] &\n"
 msgstr ""
-"  Usage:\n"
-"         sim_pin [Options] name1 [name2 ...] &\n"
+"Usage:\n"
+"        sim_pin [Options] name1 [name2 ...] &\n"
 
 #. type: delimited block -
 #: src/hal/tools.adoc:165
-#, fuzzy, no-wrap
-#| msgid ""
-#| "  Options:\n"
-#| "         --help                (this text)\n"
-#| "         --title title_string  (window title, default: sim_pin)\n"
+#, no-wrap
 msgid ""
 "Options:\n"
 "        --help                (this text)\n"
 "        --title title_string  (window title, default: sim_pin)\n"
 msgstr ""
-"  Options:\n"
-"         --help                (this text)\n"
-"         --title title_string  (window title, default: sim_pin)\n"
+"Options:\n"
+"        --help                (this text)\n"
+"        --title title_string  (window title, default: sim_pin)\n"
 
 #. type: delimited block -
 #: src/hal/tools.adoc:172
@@ -153470,10 +153239,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/hal/tools.adoc:174
-#, fuzzy, no-wrap
-#| msgid "         HAL item types bit, s32, u32, float are supported\n"
+#, no-wrap
 msgid "        HAL item types bit,s32,u32,float are supported.\n"
-msgstr "         HAL-Elementtypen bit, s32, u32, float werden unterstützt\n"
+msgstr "        HAL item types bit,s32,u32,float werden unterstützt.\n"
 
 #. type: delimited block -
 #: src/hal/tools.adoc:186
@@ -153933,8 +153701,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/tools.adoc:293
-#, fuzzy
-#| msgid "read input pins,"
 msgid "Read input pins,"
 msgstr "Eingangspins lesen,"
 
@@ -153981,11 +153747,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/tools.adoc:303
-#, fuzzy
-#| msgid ""
-#| "Example report file excerpts showing a pid loop for a hostmot2 stepgen "
-#| "operated in velocity mode on a trivkins machine with joint.0 "
-#| "corresponding to the X axis coordinate:"
 msgid ""
 "Example report file excerpts showing a pid loop for a hostmot2 stepgen "
 "operated in velocity mode on a trivkins machine with `joint.0` corresponding "
@@ -153993,7 +153754,7 @@ msgid ""
 msgstr ""
 "Beispiel für eine PID-Schleife für einen hostmot2-Stepgen, der im "
 "Geschwindigkeitsmodus auf einer Trivkins-Maschine betrieben wird, wobei "
-"joint.0 der X-Achsenkoordinate entspricht:"
+"`joint.0` der X-Achsenkoordinate entspricht:"
 
 #. type: delimited block -
 #: src/hal/tools.adoc:321
@@ -154094,14 +153855,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/tools.adoc:347
-#, fuzzy
-#| msgid ""
-#| "`halreport` generates a connections report (without pin types, and "
-#| "current values)  for a running HAL application to aid in designing and "
-#| "verifying connections.  This helps with the understanding what the source "
-#| "of a pin value is.  Use this information with applications like "
-#| "`halshow`, `halmeter`, `halscope` or the `halcmd show` command in a "
-#| "terminal."
 msgid ""
 "`halreport` generates a connections report (without pin types, and current "
 "values) for a running HAL application to aid in designing and verifying "
@@ -156706,10 +156459,11 @@ msgstr ""
 
 #. type: Block title
 #: src/hal/twopass.adoc:23
-#, fuzzy, no-wrap
-#| msgid "resulting in components and2.0, and2.1, and2.2."
+#, no-wrap
 msgid "Example resulting in real-time components with default names `and2.0`, `and2.1`, `and2.2`."
-msgstr "was zu den Komponenten and2.0, and2.1 und 2.2 führt."
+msgstr ""
+"Beispiel, das zu Echtzeitkomponenten mit den Standardnamen `and2.0`, `and2.1`"
+", `and2.2` führt."
 
 #. type: delimited block -
 #: src/hal/twopass.adoc:27
@@ -156719,15 +156473,11 @@ msgstr "loadrt and2 count=3\n"
 
 #. type: Plain text
 #: src/hal/twopass.adoc:31
-#, fuzzy
-#| msgid ""
-#| "Configurations are more readable if you specify with the names=option for "
-#| "components where it is supported, e.g.,:"
 msgid ""
 "Configurations are more readable if you specify with the `names=` option for "
 "components where it is supported, e.g.:"
 msgstr ""
-"Konfigurationen sind besser lesbar, wenn Sie die Option names= für "
+"Konfigurationen sind besser lesbar, wenn Sie die Option `names=` für "
 "Komponenten angeben, bei denen sie unterstützt wird, z. B.:"
 
 #. type: Block title
@@ -156744,11 +156494,6 @@ msgstr "loadrt and2 names=aa,ab,ac\n"
 
 #. type: Plain text
 #: src/hal/twopass.adoc:40
-#, fuzzy
-#| msgid ""
-#| "It can be a maintenance problem to keep track of the components and their "
-#| "names since when you add (or remove) a component, you must find and "
-#| "update the single loadrt directive applicable to the component."
 msgid ""
 "It can be a maintenance problem to keep track of the components and their "
 "names, since when you add (or remove) a component, you must find and update "
@@ -156756,7 +156501,7 @@ msgid ""
 msgstr ""
 "Es kann ein Wartungsproblem sein, den Überblick über die Komponenten und "
 "ihre Namen zu behalten, denn wenn Sie eine Komponente hinzufügen (oder "
-"entfernen), müssen Sie die einzelne loadrt-Richtlinie für die Komponente "
+"entfernen), müssen Sie die einzelne loadrt-Anweisung für die Komponente "
 "finden und aktualisieren."
 
 #. type: Block title
@@ -156803,11 +156548,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/twopass.adoc:62
-#, fuzzy
-#| msgid ""
-#| "These commands can appear in different HAL files. The HAL files are "
-#| "processed in the order of their appearance in the INI file, in multiple "
-#| "HALFILE assignments."
 msgid ""
 "These commands can appear in different HAL files.  The HAL files are "
 "processed in the order of their appearance in the INI file, in multiple "
@@ -156950,11 +156690,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/twopass.adoc:107
-#, fuzzy
-#| msgid ""
-#| "Many comps supplied with the distribution are created with the halcompile "
-#| "utility and support the 'names=' option. These include the common logic "
-#| "components that are the glue of many LinuxCNC configurations."
 msgid ""
 "Many comps supplied with the distribution are created with the halcompile "
 "utility and support the 'names=' option.  These include the common logic "
@@ -156983,21 +156718,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/twopass.adoc:114
-#, fuzzy
-#| msgid ""
-#| "Two-step processing occurs before the GUI is loaded. When using a "
-#| "[HAL]POSTGUI_HALFILE, it is convenient to place all the "
-#| "[HAL]POSTGUI_HALFILE loadrt declarations for the necessary components in "
-#| "a preloaded HAL file."
 msgid ""
 "Two-step processing occurs before the GUI is loaded.  When using a "
 "[HAL]POSTGUI_HALFILE, it is convenient to place all the [HAL]POSTGUI_HALFILE "
 "loadrt declarations for the necessary components in a preloaded HAL file."
 msgstr ""
 "Die Verarbeitung erfolgt in zwei Schritten, bevor das GUI geladen wird. Bei "
-"Verwendung einer [HAL]POSTGUI_HALFILE ist es zweckmäßig, alle "
-"[HAL]POSTGUI_HALFILE-Loadrt-Deklarationen für die erforderlichen Komponenten "
-"in einer vorgeladenen HAL-Datei unterzubringen."
+"Verwendung einer [HAL]POSTGUI_HALFILE ist es zweckmäßig, alle [HAL"
+"]POSTGUI_HALFILE-Loadrt-Deklarationen für die erforderlichen Komponenten in "
+"einer vorgeladenen HAL-Datei unterzubringen."
 
 #. type: Block title
 #: src/hal/twopass.adoc:115
@@ -157041,14 +156770,6 @@ msgstr "Post GUI (lat. für nach dem GUI auszuführen)"
 
 #. type: Plain text
 #: src/hal/twopass.adoc:137
-#, fuzzy
-#| msgid ""
-#| "Some GUIs support HAL files that are processed after the GUI is started "
-#| "in order to connect LinuxCNC pins that are created by the GUI.  When "
-#| "using a postgui HAL file with TWOPASS processing, include all loadrt "
-#| "items for components added by postgui HAL files in a separate HAL file "
-#| "that is processed before the GUI.  The addf commands can also be included "
-#| "in the file."
 msgid ""
 "Some GUIs support HAL files that are processed after the GUI is started in "
 "order to connect LinuxCNC pins that are created by the GUI.  When using a "
@@ -157062,7 +156783,7 @@ msgstr ""
 "wurden.  Wenn Sie eine Postgui-HAL-Datei mit TWOPASS-Verarbeitung verwenden, "
 "fügen Sie alle loadrt-Elemente für Komponenten, die durch Postgui-HAL-"
 "Dateien hinzugefügt wurden, in ein separates HAL-Dateien ein, das vor der "
-"GUI verarbeitet wird.  Die addf-Befehle können ebenfalls in diese Datei "
+"GUI verarbeitet wird.  Die `addf`-Befehle können ebenfalls in diese Datei "
 "aufgenommen werden."
 
 #. type: delimited block -
@@ -157095,14 +156816,6 @@ msgstr "Ausschließen von HAL-Dateien"
 
 #. type: Plain text
 #: src/hal/twopass.adoc:156
-#, fuzzy
-#| msgid ""
-#| "TWOPASS processing converts '.hal' files to equivalent '.tcl' files and "
-#| "uses haltcl to find loadrt and addf commands in order to accumulate and "
-#| "consolidate their usage.  Loadrt parameters that conform to the simple "
-#| "'names=' (or 'count=') parameters accepted by the HAL Component Generator "
-#| "('halcompile') are expected.  More complex parameter items included in "
-#| "specialized LinuxCNC components may not be handled properly."
 msgid ""
 "TWOPASS processing converts '.hal' files to equivalent '.tcl' files and uses "
 "haltcl to find loadrt and addf commands in order to accumulate and "
@@ -157114,14 +156827,13 @@ msgstr ""
 "Die TWOPASS-Verarbeitung konvertiert '.hal'-Dateien in äquivalente '.tcl'-"
 "Dateien und verwendet haltcl, um loadrt- und addf-Befehle zu finden, um ihre "
 "Nutzung zu akkumulieren und zu konsolidieren.  Loadrt-Parameter, die den "
-"einfachen Parametern 'names=' (oder 'count=') entsprechen, wie sie der HAL "
-"Component Generator ('halcompile') akzeptiert, werden erwartet.  Komplexere "
+"einfachen Parametern `names=` (oder `count=`) entsprechen, wie sie der HAL "
+"Component Generator (`halcompile`) akzeptiert, werden erwartet.  Komplexere "
 "Parameterelemente, die in spezialisierten LinuxCNC-Komponenten enthalten "
 "sind, werden möglicherweise nicht ordnungsgemäß behandelt."
 
 #. type: Plain text
 #: src/hal/twopass.adoc:160
-#, fuzzy
 msgid ""
 "A '.hal' file may be excluded from TWOPASS processing by including a magic "
 "comment line anywhere in the '.hal' file.  The magic comment line must begin "
@@ -157134,8 +156846,7 @@ msgstr ""
 "einfügt.   Die magische Kommentarzeile muss beginnen mit der Zeichenfolge '#"
 "NOTWOPASS' beginnen.  Die mit diesem magischen Kommentar bedachten Dateien "
 "werden von halcmd unter Verwendung der Optionen `-k` (bei Fehlschlag "
-"weitermachen) und `-v` (verbose)\n"
-"gelesen.\n"
+"weitermachen) und `-v` (verbose) gelesen."
 
 #. type: Plain text
 #: src/hal/twopass.adoc:162
@@ -157173,8 +156884,7 @@ msgstr ""
 
 #. type: Block title
 #: src/hal/twopass.adoc:169
-#, fuzzy, no-wrap
-#| msgid "Excluded '.hal' file example"
+#, no-wrap
 msgid "Excluded HAL file example"
 msgstr "Beispiel einer ausgeschlossenen HAL-Datei"
 
@@ -157218,15 +156928,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/hal/twopass.adoc:191
-#, fuzzy
-#| msgid ""
-#| "Case and whitespace within the magic comment are ignored.  The loading of "
-#| "components that use 'names=' or 'count=' parameters (typically built by "
-#| "halcompile) should not be used in excluded files as that would eliminate "
-#| "the benefits of TWOPASS processing.  The LinuxCNC commands that create "
-#| "signals (net) and commands that establish execution order (addf) should "
-#| "not be placed in excluded files.  This is especially true for addf "
-#| "commands since their ordering may be important."
 msgid ""
 "Case and whitespace within the magic comment are ignored.  The loading of "
 "components that use `names=` or `count=` parameters (typically built by "
@@ -157237,12 +156938,12 @@ msgid ""
 "since their ordering may be important."
 msgstr ""
 "Groß- und Kleinschreibung sowie Leerzeichen innerhalb des magischen "
-"Kommentars werden ignoriert.  Das Laden von Komponenten, die 'names=' oder "
-"'count=' Parameter verwenden (typischerweise von halcompile erstellt) sollte "
+"Kommentars werden ignoriert.  Das Laden von Komponenten, die `names=` oder "
+"`count=` Parameter verwenden (typischerweise von halcompile erstellt) sollte "
 "nicht in ausgeschlossenen Dateien verwendet werden, da dies die Vorteile der "
 "TWOPASS-Verarbeitung eliminieren würde.  Die LinuxCNC-Befehle, die Signale "
-"erzeugen (net) und Befehle, welche die Ausführungsreihenfolge festlegen "
-"(addf), sollten nicht in ausgeschlossenen Dateien platziert werden.  Dies "
+"erzeugen (`net`) und Befehle, welche die Ausführungsreihenfolge festlegen "
+"(`addf`), sollten nicht in ausgeschlossenen Dateien platziert werden.  Dies "
 "gilt insbesondere für addf-Befehle, da ihre Reihenfolge wichtig sein kann."
 
 #. type: Plain text
@@ -178511,17 +178212,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/plasma-cnc-primer.adoc:407
-#, fuzzy
-#| msgid ""
-#| "In a non-QtPlasmaC configuration, usually triggered by a ``motion.digital-"
-#| "out-``_<nn>_ so it can be controlled in G-code by `M62`/`M63`/`M64`/`M65`"
 msgid ""
 "In a non-QtPlasmaC configuration, usually triggered by a ``motion.digital-"
 "out-``_<nn>_ so it can be controlled in G-code by `M62`/`M63`/`M64`/`M65`."
 msgstr ""
 "In einer Nicht-QtPlasmaC-Konfiguration in der Regel ausgelöst durch einen "
-"``motion.digital-out-``_<nn>_, so dass er im G-Code von `M62`/`M63`/`M64`/"
-"`M65` gesteuert werden kann."
+"``motion.digital-out-``_<nn>_, so dass er im G-Code von "
+"`M62`/`M63`/`M64`/`M65` gesteuert werden kann."
 
 #. type: Title ===
 #: src/plasma/plasma-cnc-primer.adoc:408
@@ -178639,10 +178336,11 @@ msgstr ""
 
 #. type: Block title
 #: src/plasma/plasma-cnc-primer.adoc:434
-#, fuzzy, no-wrap
-#| msgid "Select Material Settings In QtPlasmaC And Use The Feedrate For That Material"
+#, no-wrap
 msgid "Select Material Settings in QtPlasmaC and Use the Feedrate for that Material."
-msgstr "Wählen Sie die Materialeinstellungen in QtPlasmaC und verwenden Sie die Vorschubgeschwindigkeit für dieses Material"
+msgstr ""
+"Wählen Sie die Materialeinstellungen in QtPlasmaC und verwenden Sie die "
+"Vorschubgeschwindigkeit für dieses Material."
 
 #. type: delimited block -
 #: src/plasma/plasma-cnc-primer.adoc:441
@@ -196701,12 +196399,10 @@ msgstr "images/qtplasmac_relay_contact.png"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4354
-#, fuzzy
-#| msgid "A full description is at <<plasma:qt-contact-load,Contact Load>>"
 msgid "A full description is at <<plasma:qt-contact-load,Contact Load>>."
 msgstr ""
-"Eine vollständige Beschreibung finden Sie unter <<plasma:contact-load,"
-"Contact Load>>."
+"Eine vollständige Beschreibung finden Sie unter <<plasma:contact-"
+"load,Contact Load>>."
 
 #. type: Title ===
 #: src/plasma/qtplasmac.adoc:4357
@@ -198252,16 +197948,12 @@ msgstr "Die Ausführung von `M400 P123` wird `P-Wort=123.000000` anzeigen."
 
 #. type: Plain text
 #: src/remap/remap.adoc:407
-#, fuzzy
-#| msgid ""
-#| "Executing `M400 P123 Q456` will display `P word=123.000000` and `Q word "
-#| "set: 456.000000`"
 msgid ""
 "Executing `M400 P123 Q456` will display `P word=123.000000` and `Q word set: "
 "456.000000`."
 msgstr ""
-"Die Ausführung von `M400 P123 Q456` zeigt `P-Wort=123.000000` und `Q-"
-"Wortsatz: 456.000000`."
+"Die Ausführung von `M400 P123 Q456` zeigt `P-Wort=123.000000` und "
+"`Q-Wortsatz: 456.000000`."
 
 #. type: Block title
 #: src/remap/remap.adoc:408
@@ -199715,29 +199407,21 @@ msgstr "Was Sie zum Beispiel tun könnten, ist:"
 
 #. type: Plain text
 #: src/remap/remap.adoc:856
-#, fuzzy
-#| msgid ""
-#| "In a remapped T, just set the equivalent of the \"tool-prepare\" pin, but "
-#| "*not* wait for \"tool-prepared\" here."
 msgid ""
 "In a remapped T, just set the equivalent of the `tool-prepare` pin, but "
 "*not* wait for `tool-prepared` here."
 msgstr ""
-"In einem neu zugeordneten T einfach das Äquivalent des \"tool-prepare\"-Pins "
-"setzen, aber hier *nicht* auf \"tool-prepared\" warten."
+"In einem neu zugeordneten T einfach das Äquivalent des `tool-prepare`-Pins "
+"setzen, aber hier *nicht* auf `tool-prepared` warten."
 
 #. type: Plain text
 #: src/remap/remap.adoc:857
-#, fuzzy
-#| msgid ""
-#| "In the corresponding remapped M6, wait for the \"tool-prepared\" at the "
-#| "very beginning of the O-word procedure."
 msgid ""
 "In the corresponding remapped M6, wait for the `tool-prepared` at the very "
 "beginning of the O-word procedure."
 msgstr ""
-"In der entsprechenden neu zugeordneten M6, warten Sie auf das \"tool-prepared"
-"\" ganz am Anfang des O-Wort-Verfahrens."
+"In der entsprechenden neu zugeordneten M6, warten Sie auf das `tool-prepared`"
+" ganz am Anfang der O-Wort-Prozedur."
 
 #. type: Plain text
 #: src/remap/remap.adoc:859
@@ -207500,13 +207184,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/user/user-concepts.adoc:127
-#, fuzzy
-#| msgid ""
-#| "The acceleration and deceleration phase each use half the INI file "
-#| "MAX_ACCELERATION.  In a blend that is an exact reversal, this causes the "
-#| "total axis acceleration to equal the INI file MAX_ACCELERATION.  In other "
-#| "cases, the actual machine acceleration is somewhat less than the INI file "
-#| "acceleration"
 msgid ""
 "The acceleration and deceleration phase each use half the INI file "
 "MAX_ACCELERATION.  In a blend that is an exact reversal, this causes the "
@@ -259489,6 +259166,7 @@ msgstr "B<ohmic.>I<N>B<.ohmic-on> bit out "
 #: man/man9/ohmic.9:75
 msgid "True if ohmic circuit is closed (material is sensed)"
 msgstr ""
+"Wahr, wenn der ohmsche Stromkreis geschlossen ist (Material wird erkannt)"
 
 #. type: TP
 #: man/man9/ohmic.9:75
@@ -262966,7 +262644,7 @@ msgstr "B<plasmac.cornerlock-is-locked> bit out "
 #. type: Plain text
 #: man/man9/plasmac.9:435
 msgid "corner locked indicator"
-msgstr ""
+msgstr "Eckverriegelungs (engl. corner locked) -anzeige"
 
 #. type: TP
 #: man/man9/plasmac.9:435

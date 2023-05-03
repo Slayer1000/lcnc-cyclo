@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-03-05 15:00+0100\n"
-"PO-Revision-Date: 2023-03-14 19:56+0000\n"
+"PO-Revision-Date: 2023-05-03 00:04+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: fr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.16.2-dev\n"
+"X-Generator: Weblate 4.18-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -16146,7 +16146,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:897
-#, fuzzy
 msgid ""
 "`MAX_LIMIT = 1000` - (((MAX LIMIT))) The maximum limit (soft limit) for axis "
 "motion, in machine units.  When this limit is exceeded, the controller "
@@ -16162,21 +16161,19 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:899
-#, fuzzy
 msgid ""
 "`WRAPPED_ROTARY = 1` - When this is set to 1 for an ANGULAR axis the axis "
 "will move 0-359.999 degrees.  Positive Numbers will move the axis in a "
 "positive direction and negative numbers will move the axis in the negative "
 "direction."
 msgstr ""
-"'WRAPPED_ROTARY = 1' - Lorsque ce paramètre est réglé à 1 pour un axe "
+"`WRAPPED_ROTARY = 1` - Lorsque ce paramètre est réglé à 1 pour un axe "
 "angulaire l'axe se déplace de 0 à 359.999 degrés. Les nombres positifs "
 "déplacent l'axe dans le sens positif et les nombres négatifs dans le sens "
 "négatif."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:905
-#, fuzzy
 msgid ""
 "`LOCKING_INDEXER_JOINT = 4` - This value selects a joint to use for a "
 "locking indexer for the specified axis <letter>.  In this example, the joint "
@@ -16188,27 +16185,31 @@ msgid ""
 "unlocked` to go false.  Moving with other joints is not allowed when moving "
 "a locked rotary joint.  To create the unlock pins, use the motmod parameter:"
 msgstr ""
-"'LOCKING_INDEXER_JOINT = 4' - This value selects a joint to use for a "
-"locking indexer for the specified axis <letter>.  In this example, the joint "
-"is 4 which would correspond to the B axis for a XYZAB system with trivkins "
-"(identity) kinematics.  When set, a G0 move for this axis will initiate an "
-"unlock with the joint.4.unlock pin then wait for the joint.4.is-unlocked pin "
-"then move the joint at the rapid rate for that joint.  After the move the "
-"joint.4.unlock will be false and motion will wait for joint.4.is-unlocked to "
-"go false.  Moving with other joints is not allowed when moving a locked "
-"rotary joint.  To create the unlock pins, use the motmod parameter:"
+"`LOCKING_INDEXER_JOINT = 4` - Cette valeur sélectionne une articulation à "
+"utiliser comme indexeur de verrouillage pour l'axe <lettre> spécifié.  Dans "
+"cet exemple, l'articulation est 4, ce qui correspond à l'axe B d'un système "
+"XYZAB avec une cinématique trivkins (identité).  Lorsqu'il est défini, un "
+"mouvement G0 pour cet axe déclenche un déverrouillage avec la broche `"
+"joint.4.unlock pin`, puis attend la broche `joint.4.is-unlocked` et déplace "
+"l'articulation à la vitesse rapide pour cette articulation.  Après le "
+"mouvement, `joint.4.unlock` sera faux et le mouvement attendra que `joint.4."
+"is-unlocked` devienne faux.  Le déplacement avec d'autres articulations "
+"n'est pas autorisé lors du déplacement d'une articulation rotative "
+"verrouillée.  Pour créer les broches de déverrouillage, utilisez le "
+"paramètre motmod :"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:909
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "unlock_joints_mask=jointmask\n"
 msgstr "unlock_joints_mask=jointmask\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:912
-#, fuzzy
 msgid "The jointmask bits are: (LSB)0:joint0, 1:joint1, 2:joint2, ..."
-msgstr "The jointmask bits are: (LSB)0:joint0, 1:joint1, 2:joint2, ..."
+msgstr ""
+"Les bits du masque de jointure sont les suivants : (LSB)0:joint0, 1:joint1, "
+"2:joint2, ..."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:914
@@ -16222,25 +16223,24 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:916
-#, fuzzy
 msgid ""
 "`OFFSET_AV_RATIO = 0.1` - If nonzero, this item enables the use of HAL input "
 "pins for external axis offsets:"
 msgstr ""
-"'OFFSET_AV_RATIO = 0.1' - If nonzero, this item enables the use of hal input "
-"pins for external axis offsets:"
+"`OFFSET_AV_RATIO = 0.1` - S'il est différent de zéro, cet élément permet "
+"d'utiliser les broches d'entrée HAL pour les décalages d'axe externes :"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:922
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "axis.<letter>.eoffset-enable\n"
 "axis.<letter>.eoffset-count\n"
 "axis.<letter>.eoffset-scale\n"
 msgstr ""
-"'axis.<letter>.eoffset-enable'\n"
-"'axis.<letter>.eoffset-counts'\n"
-"'axis.<letter>.eoffset-scale'\n"
+"axis.<letter>.eoffset-enable\n"
+"axis.<letter>.eoffset-count\n"
+"axis.<letter>.eoffset-scale\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:925

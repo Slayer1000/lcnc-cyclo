@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-05-03 08:21+0200\n"
-"PO-Revision-Date: 2023-06-30 10:37+0000\n"
+"PO-Revision-Date: 2023-07-02 20:18+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -166425,7 +166425,7 @@ msgstr ""
 #: src/lathe/lathe-user.adoc:292 src/lathe/lathe-user.adoc:293
 #, no-wrap
 msgid "Turning Cut"
-msgstr ""
+msgstr "Drehbearbeitung (engl. turning cut)"
 
 #. type: Target for macro image
 #: src/lathe/lathe-user.adoc:293
@@ -178238,6 +178238,8 @@ msgstr ""
 #, no-wrap
 msgid "Corner Lock / Velocity Anti-Dive"
 msgstr ""
+"Eckensicherung (engl. corner lock) / Verhindern von Eintauchen bei "
+"Geschwindigkeitsänderung (engl. velocity anti-dive)"
 
 #. type: Plain text
 #: src/plasma/plasma-cnc-primer.adoc:309
@@ -178270,7 +178272,7 @@ msgstr ""
 #: src/plasma/plasma-cnc-primer.adoc:310
 #, no-wrap
 msgid "Void / Kerf Crossing"
-msgstr ""
+msgstr "Hohlraum- / Schnitt-Kreuzung (engl. void/kerf crossing)"
 
 #. type: Plain text
 #: src/plasma/plasma-cnc-primer.adoc:317
@@ -181256,6 +181258,11 @@ msgid ""
 "offset probing then the required offsets need to be applied by following the "
 "procedure described in <<peripheral-offsets,Peripheral Offsets>>."
 msgstr ""
+"Wenn der Tisch mit einem Laser oder einer Kamera für die Blechausrichtung, "
+"einem Ritzgerät (engl. scribe) oder einer Versatz-Messung (engl. offset "
+"probing) ausgestattet ist, müssen die erforderlichen Offsets nach dem unter "
+"<< peripheral-offsets,Peripherie-Offsets>> beschriebenen Verfahren "
+"angewendet werden."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:337
@@ -189695,6 +189702,19 @@ msgid ""
 "G0 X0 Y0 (parking position)\n"
 "M5 $-1 (end all)\n"
 msgstr ""
+"...\n"
+"M52 P1 (Bewegungen pausieren)\n"
+"F#<_hal[plasmac.cut-feed-rate]>\n"
+"T1 M6 (Ritzer auswählen)\n"
+"G43 H0 (Offsets für aktuelles Werkzeug auswählen)\n"
+"M3 $1 S1 (Ritzen starten)\n"
+".\n"
+"M5 $1 (Ritzen wird gestoppt)\n"
+".\n"
+"T0 M6 (Brenner auswählen)\n"
+"G43 H0 (Offsets für aktuelles Werkzeug anwenden)\n"
+"G0 X0 Y0 (Park-Position)\n"
+"M5 $-1 (Ende des gesamten Vorgangs)\n"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2484
@@ -189747,7 +189767,7 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:2493
 #, no-wrap
 msgid "Spotting"
-msgstr ""
+msgstr "Spotting"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2496
@@ -190674,13 +190694,13 @@ msgstr "*Ursprung (engl. origin) (Mitte (center) oder unten links (bottom left) 
 #: src/plasma/qtplasmac.adoc:2690
 #, no-wrap
 msgid "*Leadin length*\n"
-msgstr ""
+msgstr "*Einführungslänge* (engl. leadin length)\n"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2691
 #, no-wrap
 msgid "*Leadout length*\n"
-msgstr ""
+msgstr "*Ausgangslänge* (engl. leadout length)\n"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2692
@@ -192837,6 +192857,14 @@ msgid ""
 "\"runcritical\" button is not \"ON\" then the user will receive a dialog "
 "warning them as such and asking to CONTINUE or CANCEL."
 msgstr ""
+"Bei Toggle-Halpin-Tasten kann der Benutzer den zugehörigen HAL-Pin als \"EIN"
+"\" markiert werden, bevor ein Schnittzyklus gestartet wird, indem er "
+"\"runcritical\" (engl. für kritisch für Lauf) nach dem HAL-Pin in den "
+"Tastencode einfügt. Wenn *TORCH ENABLE* (engl. für Brenner aktivieren) "
+"aktiviert ist und *CYCLE START* (engl. für Zyklusstart) gedrückt wird, "
+"während die \"runcritical\"-Taste nicht \"ON\" ist, erhält der Benutzer "
+"einen Dialog, der ihn darauf hinweist und ihn auffordert, fortzufahren oder "
+"abzubrechen."
 
 #. type: delimited block -
 #: src/plasma/qtplasmac.adoc:3307
@@ -193658,7 +193686,7 @@ msgstr ""
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3585
 msgid "The Get Peripheral Offsets dialog will now be showing."
-msgstr ""
+msgstr "Das Dialogfeld Peripherie-Offsets abrufen wird nun angezeigt."
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:3586
@@ -193719,6 +193747,10 @@ msgid ""
 "a camera selection dialog will show.  The appropriate camera needs to be "
 "selected before the Get Peripheral Offsets dialog will appear."
 msgstr ""
+"Wenn unter Punkt 7 CAMERA ausgewählt wurde und mehr als eine Kamera "
+"vorhanden ist, wird ein Dialogfeld zur Kameraauswahl angezeigt. Die "
+"entsprechende Kamera muss ausgewählt werden, bevor der Dialog \"Peripherie-"
+"Offsets abrufen\" angezeigt wird."
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:3599
@@ -193733,6 +193765,9 @@ msgid ""
 "the confirmation dialog at item 11.  This is for the delay required for the "
 "probe to deploy to its working position."
 msgstr ""
+"Wenn PROBE unter Punkt 7 ausgewählt wurde, wird vor dem Bestätigungsdialog "
+"unter Punkt 11 ein Verzögerungsdialog angezeigt. Dies ist die Verzögerung, "
+"die erforderlich ist, um die Sonde in ihre Arbeitsposition zu bringen."
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:3604
@@ -194220,7 +194255,7 @@ msgstr "qtplasmac.ext_cutrec_n"
 #: src/plasma/qtplasmac.adoc:3661
 #, no-wrap
 msgid "CUT RECOVERY arrow up"
-msgstr ""
+msgstr "SCHNITT FORTSETZUNG (engl. cut recovery) Pfeil nach oben"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:3661
@@ -195202,7 +195237,7 @@ msgstr "CUT_RECOVERY_ON"
 #: src/plasma/qtplasmac.adoc:3878
 #, no-wrap
 msgid "cut recovery is active"
-msgstr ""
+msgstr "Schnittfortsetzung is aktiv"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:3878
@@ -195214,7 +195249,7 @@ msgstr "CUT_RECOVERY_OFF"
 #: src/plasma/qtplasmac.adoc:3879
 #, no-wrap
 msgid "cut recovery is deactivated"
-msgstr ""
+msgstr "Schnittfortsetzung ist deaktiviert"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:3879 src/remap/remap.adoc:1843
@@ -195645,7 +195680,7 @@ msgstr "linguist\n"
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4010
 msgid "Open the TS file and translate the strings"
-msgstr ""
+msgstr "Öffnen Sie die TS-Datei und übersetzen Sie die Zeichenfolgen"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4013
@@ -199614,7 +199649,7 @@ msgstr ""
 #. type: Plain text
 #: src/remap/remap.adoc:687
 msgid "quill up - *can be done in NGC*"
-msgstr ""
+msgstr "nach oben fahren - *kann in NGC vorgenommen werden*"
 
 #. type: Plain text
 #: src/remap/remap.adoc:688 src/remap/remap.adoc:2249
@@ -202782,7 +202817,7 @@ msgstr ""
 #: src/remap/remap.adoc:1703
 #, no-wrap
 msgid "EMC_DEBUG_OWORD"
-msgstr ""
+msgstr "EMC_DEBUG_OWORD"
 
 #. type: Table
 #: src/remap/remap.adoc:1703
@@ -202800,7 +202835,7 @@ msgstr "verfolgt die Ausführung von O-Wort-Unterprogrammen"
 #: src/remap/remap.adoc:1704
 #, no-wrap
 msgid "EMC_DEBUG_REMAP"
-msgstr ""
+msgstr "EMC_DEBUG_REMAP"
 
 #. type: Table
 #: src/remap/remap.adoc:1704
@@ -202812,13 +202847,13 @@ msgstr "0x00004000"
 #: src/remap/remap.adoc:1705
 #, no-wrap
 msgid "traces execution of remap-related code"
-msgstr ""
+msgstr "verfolgt die Ausführung von remap-bezogenem Code"
 
 #. type: Table
 #: src/remap/remap.adoc:1705
 #, no-wrap
 msgid "EMC_DEBUG_PYTHON"
-msgstr ""
+msgstr "EMC_DEBUG_PYTHON"
 
 #. type: Table
 #: src/remap/remap.adoc:1705
@@ -202830,7 +202865,7 @@ msgstr "0x00008000"
 #: src/remap/remap.adoc:1706
 #, no-wrap
 msgid "calls to the Python plug in"
-msgstr ""
+msgstr "Aufrufe für das Python-Plugin"
 
 #. type: Table
 #: src/remap/remap.adoc:1706
@@ -202866,7 +202901,7 @@ msgstr "0x00040000"
 #: src/remap/remap.adoc:1708
 #, no-wrap
 msgid "trace the task Python plug in"
-msgstr ""
+msgstr "Verfolgen des task im Python-Plugin"
 
 #. type: Table
 #: src/remap/remap.adoc:1708
@@ -250916,7 +250951,7 @@ msgstr "B<integ.>I<N>B<.reset> bit in "
 #. type: Plain text
 #: man/man9/integ.9:35
 msgid "When asserted, set out to 0"
-msgstr ""
+msgstr "Wenn aktiviert, auf 0 zurücksetzen"
 
 #. type: TP
 #: man/man9/integ.9:35
@@ -263284,7 +263319,7 @@ msgstr "B<plasmac.scribe-arm> bit out "
 #. type: Plain text
 #: man/man9/plasmac.9:513
 msgid "arm the scribe"
-msgstr ""
+msgstr "Ritzgerät vorbereiten"
 
 #. type: TP
 #: man/man9/plasmac.9:513
@@ -263295,7 +263330,7 @@ msgstr "B<plasmac.scribe-on> bit out "
 #. type: Plain text
 #: man/man9/plasmac.9:516
 msgid "turn scribe on"
-msgstr ""
+msgstr "Ritzgerät einschalten"
 
 #. type: TP
 #: man/man9/plasmac.9:516
@@ -263571,7 +263606,7 @@ msgstr ""
 #. type: Plain text
 #: man/man9/pwmgen.9:20
 msgid "Suitable for single ended circuits."
-msgstr ""
+msgstr "Geeignet für unipolare Schaltungen (engl. single ended circuits)."
 
 #. type: TP
 #: man/man9/pwmgen.9:20
@@ -270741,7 +270776,7 @@ msgstr "B<thc.volts-requested> float in "
 #. type: Plain text
 #: man/man9/thc.9:83
 msgid "Tip Volts current_vel E<gt>= min_velocity requested"
-msgstr ""
+msgstr "Spitze Volt current_vel E<gt>= min_velocity angefordert"
 
 #. type: TP
 #: man/man9/thc.9:83

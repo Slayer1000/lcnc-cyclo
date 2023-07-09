@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-07-04 21:28+0200\n"
-"PO-Revision-Date: 2023-07-06 12:46+0000\n"
+"PO-Revision-Date: 2023-07-09 18:30+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -1777,7 +1777,7 @@ msgstr ""
 #: help/tklinuxcnc.adoc:96
 #, no-wrap
 msgid "*MIST ON/OFF, FLOOD ON/OFF*"
-msgstr ""
+msgstr "*TÅKE PÅ/Av, FLOM PÅ/AV*"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:101
@@ -2808,7 +2808,7 @@ msgstr ""
 #: help/tklinuxcnc.adoc:348
 #, no-wrap
 msgid "mist coolant on"
-msgstr ""
+msgstr "tåkekjøling på"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:348
@@ -2832,7 +2832,7 @@ msgstr ""
 #: help/tklinuxcnc.adoc:350
 #, no-wrap
 msgid "all coolant off"
-msgstr ""
+msgstr "all kjøleveske av"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:350
@@ -5124,6 +5124,9 @@ msgid ""
 "iocontrol. These are relatively low speed events, high speed coordinated I/O "
 "is handled in motion."
 msgstr ""
+"For tiden håndteres ESTOP/aktiver, kjøleveske, smøring og verktøybytte av "
+"iocontrol. Disse er hendelser med forholdsvis lav hastighet, koordinert I/O "
+"med høy hastighet håndteres i motion."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:774
@@ -8013,7 +8016,7 @@ msgstr ""
 #: src/code/nml-messages.adoc:192
 #, no-wrap
 msgid "COOLANT"
-msgstr "COOLANT"
+msgstr "KJØLEVESKE"
 
 #. type: delimited block -
 #: src/code/nml-messages.adoc:200
@@ -12393,12 +12396,14 @@ msgid ""
 "'iocontrol.0.coolant-flood' - (bit, out) TRUE when flood coolant is "
 "requested."
 msgstr ""
+"'iocontrol.0.coolant-flood' - (bit, ut) SANN når flomkjøling forespørres."
 
 #. type: Plain text
 #: src/config/core-components.adoc:327
 msgid ""
 "'iocontrol.0.coolant-mist' - (bit, out) TRUE when mist coolant is requested."
 msgstr ""
+"'iocontrol.0.coolant-mist' - (bit, ut) SANN når tåkekjøling forespørres."
 
 #. type: Plain text
 #: src/config/core-components.adoc:328
@@ -17858,7 +17863,7 @@ msgstr ""
 #. type: Plain text
 #: src/config/iov2.adoc:77
 msgid "iocontrol.0.coolant-mist (Bit, Out) TRUE when mist coolant is requested"
-msgstr ""
+msgstr "iocontrol.0.coolant-mist (Bit, Ut) SANN når tåkekjøling forespørres"
 
 #. type: Plain text
 #: src/config/iov2.adoc:80
@@ -22229,12 +22234,12 @@ msgstr ""
 #: src/config/python-interface.adoc:275
 #, no-wrap
 msgid "*mist*"
-msgstr ""
+msgstr "*tåke*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:277
 msgid "'(returns integer)' - Mist status, either MIST_OFF or MIST_ON"
-msgstr ""
+msgstr "'(returnerer heltall)' - Tåkestatus, enten MIST_OFF eller MIST_ON"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:278
@@ -23254,6 +23259,8 @@ msgid ""
 "c.mist(linuxcnc.MIST_ON)\n"
 "c.mist(linuxcnc.MIST_OFF)\n"
 msgstr ""
+"c.mist(linuxcnc.MIST_ON)\n"
+"c.mist(linuxcnc.MIST_OFF)\n"
 
 #. type: delimited block -
 #: src/config/python-interface.adoc:644
@@ -23582,12 +23589,12 @@ msgstr ""
 #: src/config/python-interface.adoc:723
 #, no-wrap
 msgid "`mist(int)`"
-msgstr ""
+msgstr "`mist(int)`"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:724
 msgid "turn on/off mist. +"
-msgstr ""
+msgstr "skru på/av tåke. +"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:728
@@ -23597,6 +23604,9 @@ msgid ""
 "mist(linuxcnc.MIST_ON) +\n"
 "mist(linuxcnc.MIST_OFF) +\n"
 msgstr ""
+"mist(kommando) +\n"
+"mist(linuxcnc.MIST_ON) +\n"
+"mist(linuxcnc.MIST_OFF) +\n"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:731
@@ -23605,6 +23615,8 @@ msgid ""
 "MIST_ON +\n"
 "MIST_OFF\n"
 msgstr ""
+"MIST_ON +\n"
+"MIST_OFF\n"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:732
@@ -32069,7 +32081,7 @@ msgstr ""
 #: src/drivers/mitsub-vfd.adoc:31
 #, no-wrap
 msgid "loadusr -Wn coolant mitsub_vfd spindle=02 coolant=01\n"
-msgstr ""
+msgstr "loadusr -Wn coolant mitsub_vfd spindle=02 coolant=01\n"
 
 #. type: Plain text
 #: src/drivers/mitsub-vfd.adoc:36
@@ -32226,6 +32238,10 @@ msgid ""
 "#\n"
 "loadusr -Wn coolant mitsub_vfd spindle=02 coolant=01\n"
 msgstr ""
+"#\n"
+"# eksempelbruk av driver for Mitsubishi-frekvensomformer\n"
+"#\n"
+"loadusr -Wn coolant mitsub_vfd spindle=02 coolant=01\n"
 
 #. type: delimited block -
 #: src/drivers/mitsub-vfd.adoc:127
@@ -44454,7 +44470,7 @@ msgstr "Spindelkontrollmodus"
 #. type: Content of: <html><body><table><tbody><tr><th>
 #: html/gcode.html:94
 msgid "Coolant"
-msgstr "Kjøling"
+msgstr "Kjøleveske"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:95
@@ -44465,7 +44481,7 @@ msgstr "<a href=\"gcode/m-code.html#mcode:m7-m8-m9\">M7, M8, M9</a>"
 #: html/gcode.html:95 src/gcode/m-code.adoc:22
 #, no-wrap
 msgid "Coolant Control"
-msgstr ""
+msgstr "Kjøleveskekontroll"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:97 html/gcode.html:98
@@ -45228,7 +45244,7 @@ msgstr ""
 #: src/gcode/machining-center.adoc:74
 #, no-wrap
 msgid "Coolant(((coolant)))"
-msgstr ""
+msgstr "Kjøleveske(((coolant)))"
 
 #. type: Plain text
 #: src/gcode/machining-center.adoc:79
@@ -46403,18 +46419,21 @@ msgstr ""
 #: src/gcode/m-code.adoc:194
 #, no-wrap
 msgid "M7, M8, M9 Coolant Control(((M7, M8, M9 Coolant Control)))"
-msgstr ""
+msgstr "M7, M8, M9 Kjøleveskekontroll(((M7, M8, M9 Coolant Control)))"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:197
 msgid "'M7' - turn mist coolant on. M7 controls iocontrol.0.coolant-mist pin."
 msgstr ""
+"'M7' - skru tåkekjøling på. M7 kontrollerer pinnen iocontrol.0.coolant-mist."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:198
 msgid ""
 "'M8' - turn flood coolant on. M8 controls iocontrol.0.coolant-flood pin."
 msgstr ""
+"'M8' - skru flomkjøling på. M8 kontrollerer pinnnen iocontrol.0.coolant-"
+"flood."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:199
@@ -46434,6 +46453,8 @@ msgid ""
 "It is OK to use any of these commands, regardless of the current coolant "
 "state."
 msgstr ""
+"Det fungerer å bruke hvilke som helst av disse kommandoene, uavhengig av "
+"gjeldende kjøleveskestatus."
 
 #. type: Title ==
 #: src/gcode/m-code.adoc:207
@@ -47109,7 +47130,7 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/m-code.adoc:502
 msgid "mist (M7) and flood (M8) status"
-msgstr ""
+msgstr "tåke- (M7) og flomstatus (M8)"
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:503
@@ -50269,7 +50290,7 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/overview.adoc:537
 msgid "'#<_mist>' - Return 1 if mist (M7) is on."
-msgstr ""
+msgstr "'#<_mist>' - Returnerer 1 hvis tåke (M7) er på."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:538
@@ -51488,7 +51509,7 @@ msgstr ""
 #: src/gcode/overview.adoc:941
 #, no-wrap
 msgid "Coolant (Group 8)"
-msgstr ""
+msgstr "Kjøleveske (gruppe 8)"
 
 #. type: Table
 #: src/gcode/overview.adoc:942
@@ -51590,6 +51611,9 @@ msgid ""
 "G0 X1 Y1 (Rapid to start; but don't forget the coolant)\n"
 "M2 ; End of program.\n"
 msgstr ""
+"G0 (ilgang til start) X1 Y1\n"
+"G0 X1 Y1 (ilgang til start; men ikke glem kjølevesken)\n"
+"M2 ; Program slutt\n"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:998
@@ -51959,7 +51983,7 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/overview.adoc:1149
 msgid "Coolant on or off (M7, M8, M9)."
-msgstr ""
+msgstr "Kjøleveske på eller av (M7, M8, M9)."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1150
@@ -177790,10 +177814,9 @@ msgstr ""
 
 #. type: SS
 #: man/man1/halui.1:243
-#, fuzzy, no-wrap
-#| msgid "Coolant"
+#, no-wrap
 msgid "Mist coolant"
-msgstr "Kjøling"
+msgstr "Tåkekjøling"
 
 #. type: TP
 #: man/man1/halui.1:244
@@ -178660,10 +178683,9 @@ msgstr ""
 
 #. type: SS
 #: man/man1/halui.1:486
-#, fuzzy, no-wrap
-#| msgid "Coolant"
+#, no-wrap
 msgid "Flood coolant"
-msgstr "Kjøling"
+msgstr "Flomkjøling"
 
 #. type: TP
 #: man/man1/halui.1:487
@@ -179901,23 +179923,23 @@ msgstr ""
 #: man/man1/io.1:28 man/man1/iov2.1:45
 #, no-wrap
 msgid "B<iocontrol.0.coolant-flood>"
-msgstr ""
+msgstr "B<iocontrol.0.coolant-flood>"
 
 #. type: Plain text
 #: man/man1/io.1:31 man/man1/iov2.1:48
 msgid "(Bit, Out) TRUE when flood coolant is requested."
-msgstr ""
+msgstr "(Bit, Ut) SANN når flomkjøling forespørres."
 
 #. type: TP
 #: man/man1/io.1:32 man/man1/iov2.1:49
 #, no-wrap
 msgid "B<iocontrol.0.coolant-mist >"
-msgstr ""
+msgstr "B<iocontrol.0.coolant-mist >"
 
 #. type: Plain text
 #: man/man1/io.1:35 man/man1/iov2.1:52
 msgid "(Bit, Out) TRUE when mist coolant is requested."
-msgstr ""
+msgstr "(Bit, Ut) SANN når tåkekjøling forespørres."
 
 #. type: TP
 #: man/man1/io.1:36 man/man1/iov2.1:53
@@ -183498,12 +183520,12 @@ msgstr ""
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:204
 msgid "net coolant-flood coolant.run"
-msgstr ""
+msgstr "net coolant-flood coolant.run"
 
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:206
 msgid "net coolant-is-on coolant.up-to-speed"
-msgstr ""
+msgstr "net coolant-is-on coolant.up-to-speed"
 
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:208
@@ -183513,12 +183535,12 @@ msgstr ""
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:210
 msgid "setp coolant.scale-cmd 1"
-msgstr ""
+msgstr "setp coolant.scale-cmd 1"
 
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:212
 msgid "setp coolant.scale-fb 1"
-msgstr ""
+msgstr "setp coolant.scale-fb 1"
 
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:214
@@ -183528,7 +183550,7 @@ msgstr ""
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:216
 msgid "setp coolant.motor-cmd 60"
-msgstr ""
+msgstr "setp coolant.motor-cmd 60"
 
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:218
@@ -183538,12 +183560,12 @@ msgstr ""
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:220
 msgid "setp coolant.monitor 1"
-msgstr ""
+msgstr "setp coolant.monitor 1"
 
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:222
 msgid "net estop-out coolant.estop"
-msgstr ""
+msgstr "net estop-out coolant.estop"
 
 #. type: Plain text
 #: man/man1/mitsub_vfd.1:227
@@ -211195,6 +211217,9 @@ msgid ""
 "warnings, custom HAL component errors. If driven TRUE this will disable a "
 "machine. Similar to spindle.amp-fault-in."
 msgstr ""
+"Ekstra feilinnganger for feil som overhetingssensorer, varsel om lite "
+"kjøleveske, maskinspesifikke HAL-komponentfeil. Hvis de settes til SANN så "
+"vil de stoppe en maskin. Tilsvarende som for spindle.amp-fault-in."
 
 #. type: TP
 #: man/man9/motion.9:232

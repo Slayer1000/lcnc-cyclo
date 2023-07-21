@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-07-04 21:28+0200\n"
-"PO-Revision-Date: 2023-07-13 14:52+0000\n"
+"PO-Revision-Date: 2023-07-21 19:35+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -110152,9 +110152,9 @@ msgid ""
 "It can also be sued to auto probe tool length at tool changes with added remap code. "
 msgstr ""
 "Der Versa-Taster wird zum halbautomatischen Antasten von Werkstücken "
-"verwendet, um Kanten, Mittelpunkte und Winkel zu finden. Er kann auch zum "
-"automatischen Antasten der Werkzeuglänge beim Werkzeugwechsel mit "
-"zusätzlichem Remap-Code verwendet werden. "
+"verwendet, um Kanten, Mittelpunkte und Winkel zu finden.\n"
+"Er kann auch zum automatischen Antasten der Werkzeuglänge beim "
+"Werkzeugwechsel mit zusätzlichem Remap-Code verwendet werden. "
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:739 src/gui/qtdragon.adoc:774
@@ -110672,6 +110672,8 @@ msgid ""
 "These distance are always to be set in 'machine units' (mm for metric "
 "machine, inch for imprial machine)"
 msgstr ""
+"Dieser Abstand ist immer in \"Maschineneinheiten\" anzugeben (mm für "
+"metrische Maschine, Zoll für imperiale Maschinen)"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:818
@@ -110717,11 +110719,14 @@ msgid ""
 "corner, along the wall to where you wish to probe. this edge distance will "
 "be used along the X wall and then the Y wall."
 msgstr ""
+"setzen Sie EDGE WIDTH auf einen Wert, der den von der Ecke gemessenen "
+"Abstand entlang der Wand beschreibt, wo Sie Sonden wünschen. dieser "
+"Kantenabstand wird entlang der X-Wand und dann der Y-Wand verwendet."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:826
 msgid "Sequence after pressing the probe button: +"
-msgstr ""
+msgstr "Abfolge nach Betätigung der Sondentaste: +"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:828
@@ -110733,22 +110738,24 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtdragon.adoc:829
 msgid "move probe down by Z CLEARANCE + EXTRA DEPTH"
-msgstr ""
+msgstr "Sonde nach unten bewegen um Z CLEARANCE + EXTRA DEPTH"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:830
 msgid "probe wall twice (rough and fine)"
-msgstr ""
+msgstr "Wand zweimal sondieren (grob (engl. rough) und fein)"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:831
 msgid "move diagonally to the other wall as set by EDGE WIDTH and XY CLEARANCE"
 msgstr ""
+"diagonal zur anderen Wand bewegen, wie durch EDGE WIDTH und XY CLEARANCE "
+"festgelegt"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:832
 msgid "probe wall twice"
-msgstr ""
+msgstr "Wand zweimal sondieren"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:833
@@ -111246,6 +111253,8 @@ msgid ""
 "'qtversaprobe.backoffdist' (HAL_FLOAT) the distance the probe backs off "
 "after triggering. Reflects screen entry."
 msgstr ""
+"'qtversaprobe.backoffdist' (HAL_FLOAT) Die Entfernung, um die sich die Sonde "
+"nach dem Auslösen zurückzieht. Entsprich der Bildschirmeingabe."
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:953
@@ -112206,6 +112215,8 @@ msgid ""
 "To have the manual spindle buttons also incrementally increase/decrease "
 "speed:"
 msgstr ""
+"Damit die manuellen Spindeltasten auch die Geschwindigkeit schrittweise erhö"
+"hen/verringern:"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:1342
@@ -112218,6 +112229,12 @@ msgid ""
 "    qproperty-spindle_down_action: true;\n"
 "}\n"
 msgstr ""
+"#action_spindle_fwd{\n"
+"    qproperty-spindle_up_action: true;\n"
+"}\n"
+"#action_spindle_rev{\n"
+"    qproperty-spindle_down_action: true;\n"
+"}\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:1344
@@ -112264,6 +112281,8 @@ msgid ""
 "See <<cha:qtvcp:modifying-screens,Modifying Screens>> for more information "
 "about customization."
 msgstr ""
+"Siehe <<cha:qtvcp:modifying-screens,Bildschirmmasken anpassen>> für weitere "
+"Informationen zur Anpassung."
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:1361
@@ -113117,11 +113136,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:260
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Only local functions and local attributes* can be referenced.\n"
-#| "Global libraries can not be referenced.\n"
-#| "These are usually seen as all capital words with no preceding self.\n"
+#, no-wrap
 msgid ""
 "*Only local functions and local attributes* can be referenced. +\n"
 "Global libraries defined in the screen's handler file can be referenced but must be preceded with 'self.' +\n"
@@ -113129,9 +113144,14 @@ msgid ""
 "'self' references the window class +\n"
 "'self.w' typically references the widgets\n"
 msgstr ""
-"*Nur lokale Funktionen und lokale Attribute* können referenziert werden.\n"
-"Globale Bibliotheken können nicht referenziert werden.\n"
-"Üblicherweise dargestellt als große Worte ohne vorangestelltes \"self\".\n"
+"*Nur lokale Funktionen und lokale Attribute* können referenziert werden. +\n"
+"Globale Bibliotheken, die in der Handler-Datei des Bildschirms definiert "
+"sind, können referenziert werden, müssen aber mit 'self' eingeleitet werden."
+"\n"
+"Diese werden normalerweise vollständig mit Großbuchstaben ohne "
+"vorangestelltes 'self' dargestellt. +\n"
+"'self' verweist auf die Fensterklasse +\n"
+"'self.w' verweist typischerweise auf die Widgets\n"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:262
@@ -113152,6 +113172,8 @@ msgid ""
 "Reference the main window to change the title (Won't show if using INI "
 "entries for title change)"
 msgstr ""
+"Verweis auf das Hauptfenster, um den Titel zu ändern (wird nicht angezeigt, "
+"wenn INI-Einträge für die Titeländerung verwendet werden)"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:269
@@ -113172,6 +113194,9 @@ msgid ""
 "This could work with the Qtdragon screen's handler file.\n"
 "Here we show how to add new functions and override existing ones."
 msgstr ""
+"Dies könnte mit der Handler-Datei des Qtdragon-Bildschirms funktionieren.\n"
+"Hier zeigen wir, wie man neue Funktionen hinzufügt und bestehende "
+"überschreibt."
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:280
@@ -113181,6 +113206,10 @@ msgid ""
 "# reference: https://ruivieira.dev/python-monkey-patching-for-readability.html\n"
 "import types\n"
 msgstr ""
+"# benötigt für Instanz-Patch\n"
+"# Referenz: https://ruivieira.dev/python-monkey-patching-for-readability."
+"html\n"
+"import types\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:284
@@ -113190,6 +113219,10 @@ msgid ""
 "# use <screenname>_handler\n"
 "import qtdragon_handler as hdlr\n"
 msgstr ""
+"# importiere das Handlerfile, um einen Verweis auf die Bibliotheken zu "
+"erhalten\n"
+"# benutze <Bildschirmname>_handler\n"
+"import qtdragon_handler as hdlr\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:291
@@ -113202,6 +113235,13 @@ msgid ""
 "def test_function(obj):\n"
 "    print(dir(obj))\n"
 msgstr ""
+"# Dies ist eigentlich eine unbeschränkte Funktion mit 'obj' als Parameter.\n"
+"# Sie rufen diese Funktion ohne das übliche vorangestellte 'self' auf.\n"
+"# Das liegt daran, dass sie nicht in die ursprüngliche Instanz der Handler-"
+"Klasse eingefügt wird.\n"
+"# Sie wird nur von Code in dieser Datei aufgerufen\n"
+"def test_function(obj):\n"
+"    print(dir(obj))\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:299
@@ -113215,6 +113255,16 @@ msgid ""
 "        print ('F10')\n"
 "        test_function(self)\n"
 msgstr ""
+"# Dies ist eine neue Funktion, die wir der bestehenden Handler-"
+"Klasseninstanz hinzufügen werden.\n"
+"# Beachten Sie, dass sie die unbeschränkte Funktion mit 'self' als Parameter "
+"aufruft.\n"
+"# 'self' ist der einzige verfügbare globale Verweis. Sie verweist auf die "
+"Fensterinstanz\n"
+"def on_keycall_F10(self,event,state,shift,cntrl):\n"
+"    if state:\n"
+"        print ('F10')\n"
+"        test_function(self)\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:307
@@ -113228,6 +113278,16 @@ msgid ""
 "        self.on_keycall_F11_super(event,state,shift,cntrl)\n"
 "        print ('Hello')\n"
 msgstr ""
+"# Dies wird verwendet, um eine bestehende Funktion in der bestehenden "
+"Handler-Klasseninstanz außer Kraft zu setzen.\n"
+"# beachten Sie, dass wir auch eine Kopie der ursprünglichen Funktion "
+"aufrufen\n"
+"# dies zeigt, wie man eine bestehende Funktion um zusätzliche Funktionen "
+"erweitert\n"
+"def on_keycall_F11(self,event,state,shift,cntrl):\n"
+"    if state:\n"
+"        self.on_keycall_F11_super(event,state,shift,cntrl)\n"
+"        print ('Hallo')\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:312
@@ -113238,6 +113298,12 @@ msgid ""
 "# This function tells KEYBIND to call 'on_keycall_F10' when F10 is pressed\n"
 "hdlr.KEYBIND.add_call('Key_F10','on_keycall_F10')\n"
 msgstr ""
+"# Wir verweisen auf die KEYBIND-Bibliothek, die in der ursprünglichen "
+"Handler-Klasseninstanz instanziiert wurde. \n"
+"# durch Hinzufügen von 'hdlr.' (vom imp).\n"
+"# Diese Funktion weist KEYBIND an, 'on_keycall_F10' aufzurufen, wenn F10 "
+"gedrückt wird\n"
+"hdlr.KEYBIND.add_call('Key_F10','on_keycall_F10')\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:317
@@ -125259,12 +125325,14 @@ msgid ""
 "will be specific to the screen and specifies the tabWidget or stackedWidget "
 "to embed into."
 msgstr ""
+"ist spezifisch für den Bildschirm und gibt das tabWidget oder stackedWidget "
+"an, in das eingebettet werden soll."
 
 #. type: Labeled list
 #: src/gui/qtvcp-vcp-panels.adoc:399
 #, no-wrap
 msgid "*'EMBED_TAB_COMMAND'*"
-msgstr ""
+msgstr "*'EMBED_TAB_COMMAND'*"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:400
@@ -125274,6 +125342,11 @@ msgid ""
 "to load. You cannot currently add any switches to the command line. The "
 "panel will follow the debugging mode setting of the main screen."
 msgstr ""
+"ist der Befehl, mit dem das Laden des Panels aufgerufen wird. Bei nativen "
+"eingebetteten Panels ist das erste Wort immer \"qtvcp\", das zweite Wort ist "
+"das zu ladende Panel. Sie können derzeit keine Schalter in die Befehlszeile "
+"einfügen. Das Panel folgt der Einstellung des Debugging-Modus des "
+"Hauptbildschirms."
 
 #. type: Title ===
 #: src/gui/qtvcp-vcp-panels.adoc:401
@@ -125291,6 +125364,17 @@ msgid ""
 "The builtin panel search path is 'share/qtvcp/panels/PANELNAME'.\n"
 "Run-In-Place and installed versions of linuxcnc have these in different locations on the system."
 msgstr ""
+"Es gibt Panels, die in LinuxCNC enthalten sind. Um eine Liste zu sehen, "
+"öffnen Sie ein Terminal, geben Sie \"qtvcp\" ein und drücken Sie die "
+"Eingabetaste.\n"
+"Sie erhalten einen Hilfeausdruck und eine Liste der eingebauten Bildschirme "
+"und Bedienfelder.\n"
+"Wählen Sie einen der Namen aus der Liste und fügen Sie ihn dem COMMAND-"
+"Eintrag nach 'qtvcp' hinzu.\n"
+"Der Suchpfad für die eingebauten Bedienfelder lautet 'share/qtvcp/panels/"
+"PANELNAME'.\n"
+"Run-In-Place und installierte Versionen von LinuxCNC haben diese an "
+"unterschiedlichen Stellen im System."
 
 #. type: Title ===
 #: src/gui/qtvcp-vcp-panels.adoc:408
@@ -125307,6 +125391,14 @@ msgid ""
 "'PANNELNAME' being any valid string with no spaces. If no path is found there, then looks in the builtin file path.\n"
 "QtVCP will do the same process for the optional handler file: 'qtvcp/panels/PANELNAME/PANELNAME_handler.py'"
 msgstr ""
+"Auch benutzerdefinierte Panels können eingebettet werden - entweder ein "
+"modifiziertes eingebautes Panel oder ein neues vom Benutzer erstelltes.\n"
+"Beim Laden von Panels sucht QtVCP im Pfad des Konfigurationsordners nach '"
+"qtvcp/panels/PANELNAME/PANELNAME.ui'.\n"
+"PANNELNAME' ist ein beliebiger gültiger String ohne Leerzeichen. Wenn dort "
+"kein Pfad gefunden wird, dann wird im eingebauten Dateipfad gesucht.\n"
+"QtVCP wird den gleichen Prozess für die optionale Handler-Datei durchführen: "
+"'qtvcp/panels/PANELNAME/PANELNAME_handler.py'"
 
 #. type: Title ===
 #: src/gui/qtvcp-vcp-panels.adoc:414
@@ -125322,6 +125414,13 @@ msgid ""
 "In QtVCP panels, that reference will refers to the panel's window.\n"
 "To reference the main window use 'self.w.MAIN' If your panel is to be able to run independently and embedded, you must trap errors from referencing objects not available. (ie main screen objects are not available in an independent panel.)"
 msgstr ""
+"In einer Screen-Handler-Datei ist die Referenz für das Fenster \"self.w\".\n"
+"In QtVCP-Panels bezieht sich diese Referenz auf das Fenster des Panels.\n"
+"Um das Hauptfenster zu referenzieren, verwenden Sie 'self.w.MAIN'. Wenn Ihr "
+"Panel unabhängig und eingebettet laufen soll, müssen Sie Fehler abfangen, "
+"die durch die Referenzierung von nicht verfügbaren Objekten entstehen. (D.h. "
+"Objekte des Hauptbildschirms sind in einem unabhängigen Panel nicht "
+"verfügbar.)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:422
@@ -125337,11 +125436,18 @@ msgid ""
 "except:\n"
 "    belt_en = 1\n"
 msgstr ""
+"try:\n"
+"    belt_en = self.w.PREFS_.getpref('Front_Belt_enabled', 1, int, "
+"'SPINDLE_EXTRAS')\n"
+"except:\n"
+"    belt_en = 1\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:431
 msgid "This would use the main screen preference file if there is one."
 msgstr ""
+"Dabei wird die Einstellungsdatei für den Hauptbildschirm verwendet, sofern "
+"eine solche vorhanden ist."
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:437
@@ -125352,6 +125458,11 @@ msgid ""
 "except:\n"
 "    belt_en = 1\n"
 msgstr ""
+"try:\n"
+"    belt_en = self.w.MAIN.PREFS_.getpref('Front_Belt_enabled', 1, int, "
+"'SPINDLE_EXTRAS')\n"
+"except:\n"
+"    belt_en = 1\n"
 
 #. type: Title ===
 #: src/gui/qtvcp-vcp-panels.adoc:439
@@ -125365,6 +125476,8 @@ msgid ""
 "When using python command option in Action Button widgets of an embedded "
 "panel:"
 msgstr ""
+"Bei Verwendung der Python-Befehlsoption in Action-Button-Widgets eines "
+"eingebetteten Panels:"
 
 #. type: Labeled list
 #: src/gui/qtvcp-vcp-panels.adoc:443 src/gui/qtvcp-widgets.adoc:2851
@@ -125400,6 +125513,8 @@ msgstr ""
 #: src/gui/qtvcp-vcp-panels.adoc:452
 msgid "If the panel is not embedded, both refer to the panel window. +"
 msgstr ""
+"Wenn das Panel nicht eingebettet ist, beziehen sich beide auf das Panel-"
+"Fenster. +"
 
 #. type: Title =
 #: src/gui/qtvcp-vismach.adoc:5
@@ -129349,6 +129464,9 @@ msgid ""
 "You must have selected an entry dialog that corresponds to the "
 "dialog_code_string, usually this is selected from the screenOptions widget."
 msgstr ""
+"Sie müssen einen Eingabedialog ausgewählt haben, welcher der Zeichenkette "
+"dialog_code_string entspricht, normalerweise wird dieser aus dem "
+"screenOptions-Widget ausgewählt."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:636
@@ -129358,6 +129476,11 @@ msgid ""
 "appropriate joint number.  The property 'axis_letter' should be set to the "
 "appropriate axis letter."
 msgstr ""
+"Sie können die Eigenschaft 'halpin_option' auswählen, die dann einen HAL-Pin "
+"auf true setzt, wenn die Achse ausgewählt wird.  Die Eigenschaft "
+"'joint_number' sollte auf die entsprechende Gelenknummer gesetzt werden.  "
+"Die Eigenschaft 'axis_letter' sollte auf den entsprechenden Achsenbuchstaben "
+"eingestellt werden."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:639
@@ -129366,6 +129489,10 @@ msgid ""
 "to call a typing only entry dialog or a touch/typing calculator type entry "
 "dialog."
 msgstr ""
+"Die Eigenschaft 'dialog_code_string' kann auf 'ENTRY' (engl. für Eingabe) "
+"oder 'CALCULATOR' (engl. für Rechner)geändert werden, um einen reinen "
+"Eingabedialog oder einen Eingabedialog vom Typ touch/typing calculator "
+"aufzurufen."
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:643
@@ -147861,6 +147988,8 @@ msgid ""
 "See <<cha:python-hal-interface, Python HAL Interface>> for an overview of "
 "available functions."
 msgstr ""
+"Siehe <<cha:python-hal-interface, Python HAL Interface>> für eine Übersicht "
+"der verfügbaren Funktionen."
 
 #. type: Plain text
 #: src/hal/halmodule.adoc:171
@@ -149664,6 +149793,16 @@ msgid ""
 "of 'building blocks' to be loaded and interconnected to assemble a complex "
 "system."
 msgstr ""
+"Bei LinuxCNC geht es um die Interaktion mit Hardware. Aber nur wenige "
+"Benutzer haben die gleichen genauen Hardware-Spezifikationen - ähnlich, aber "
+"nicht gleich.  Und selbst für die exakt gleiche Hardware, kann es "
+"verschiedene Möglichkeiten, diese zu benutzen, sagen wir für verschiedene "
+"Materialien oder mit verschiedenen Fräsen, die Anpassungen an der Steuerung "
+"eines bereits laufenden Systems erfordern würde.  Es wurde eine Abstraktion "
+"benötigt, um die Konfiguration von LinuxCNC für eine Vielzahl von Hardware-"
+"Geräten zu erleichtern.  Auf der höchsten Ebene könnte es einfach eine "
+"Möglichkeit sein, eine Reihe von \"Bausteinen\" zu laden und miteinander zu "
+"verbinden, um ein komplexes System zusammenzustellen."
 
 #. type: Plain text
 #: src/hal/intro.adoc:22
@@ -149689,6 +149828,9 @@ msgid ""
 "wikipedia.org/wiki/2001:_A_Space_Odyssey_(film)[2001 Space Odyssey movie] "
 "just \"HAL\") is a software to"
 msgstr ""
+"Der Hardware Abstraction Layer (oder mit einem Verweis auf den "
+"link:https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey_(film)[2001 Space "
+"Odyssey Film] einfach \"HAL\") ist eine Software zur"
 
 #. type: Plain text
 #: src/hal/intro.adoc:28
@@ -149696,6 +149838,8 @@ msgid ""
 "provide the infrastructure for the communication with and between the many "
 "software and hardware components of the system."
 msgstr ""
+"stellen die Infrastruktur für die Kommunikation mit und zwischen den "
+"zahlreichen Software- und Hardwarekomponenten des Systems bereit."
 
 #. type: Plain text
 #: src/hal/intro.adoc:29
@@ -149703,6 +149847,8 @@ msgid ""
 "optionally process and/or override that information as it flows from "
 "component to component."
 msgstr ""
+"diese Informationen bei ihrem Fluss von Komponente zu Komponente optional "
+"verarbeiten und/oder überschreiben."
 
 #. type: Plain text
 #: src/hal/intro.adoc:34
@@ -149715,6 +149861,14 @@ msgid ""
 "world.  Such a synchronisation of motor positions with real-world positions "
 "is reminiscent of what CNC machines need to do, or space craft."
 msgstr ""
+"An sich ist diese link:https://en.wikipedia.org/wiki/Middleware[Middleware] "
+"bezüglich seiner Anwendung auf CNC nicht speziell ausgelegt.  Eine "
+"Internetsuche fand beispielsweise eine astronomische Anwendung zur Steuerung "
+"von Teleskopen mit LinuxCNC.  Motoren bewegen das Teleskop in die richtige "
+"Position, und man muss wissen, wie man die Motoraktivität mit den "
+"Auswirkungen dieser Positionierung auf die reale Welt abbildet.  Eine solche "
+"Synchronisierung der Motorpositionen mit den Positionen in der realen Welt "
+"erinnert an das, was CNC-Maschinen tun müssen, oder gar ein Raumschiff."
 
 #. type: Plain text
 #: src/hal/intro.adoc:37
@@ -149727,22 +149881,26 @@ msgid ""
 "about its internal state and how this maps to the environment (machine "
 "coordinates, state of switches/regulators),"
 msgstr ""
+"über ihren internen Zustand und dessen Abbildung auf die Umgebung ("
+"Maschinenkoordinaten, Zustand von Schaltern/Reglern),"
 
 #. type: Plain text
 #: src/hal/intro.adoc:40
 msgid "how actuators are expected to change that state,"
-msgstr ""
+msgstr "wie die Aktoren diesen Zustand verändern sollen,"
 
 #. type: Plain text
 #: src/hal/intro.adoc:41
 msgid ""
 "how allow for updates of the internal state by sensors (encoders, probes)."
 msgstr ""
+"wie die Aktualisierung des internen Zustands durch Sensoren (Encoder, Sonden)"
+" ermöglichen."
 
 #. type: Plain text
 #: src/hal/intro.adoc:43
 msgid "The HAL layer consists of parts (referred to as \"components\") that"
-msgstr ""
+msgstr "Die HAL-Schicht besteht aus Teilen (als „Komponenten“ bezeichnet), die"
 
 #. type: Plain text
 #: src/hal/intro.adoc:45
@@ -149750,11 +149908,14 @@ msgid ""
 "are connected with each other, e.g., to update position data or have the "
 "planning algorithm tell the motors about the next step."
 msgstr ""
+"miteinander verbunden sind, z. B. um die Positionsdaten zu aktualisieren "
+"oder um den Planungsalgorithmus den Motoren den nächsten Schritt mitteilen "
+"zu lassen."
 
 #. type: Plain text
 #: src/hal/intro.adoc:46
 msgid "may know how to communicate with hardware,"
-msgstr ""
+msgstr "wissen vielleicht, wie man mit Hardware kommuniziert,"
 
 #. type: Plain text
 #: src/hal/intro.adoc:47
@@ -149762,11 +149923,13 @@ msgid ""
 "may simply process incoming data and provide data outputs to other "
 "components,"
 msgstr ""
+"kann einfach eingehende Daten verarbeiten und Datenausgaben für andere "
+"Komponenten bereitstellen,"
 
 #. type: Plain text
 #: src/hal/intro.adoc:48
 msgid "are always periodically executed either"
-msgstr ""
+msgstr "werden immer periodisch ausgeführt"
 
 #. type: Plain text
 #: src/hal/intro.adoc:49
@@ -149774,11 +149937,13 @@ msgid ""
 "with a very high frequency of a few microseconds (µs) execution time, called "
 "base thread, e.g., to"
 msgstr ""
+"mit einer sehr hohen Frequenz von wenigen Mikrosekunden (μs) "
+"Ausführungszeit, genannt Basis-Thread, z.B. um"
 
 #. type: Plain text
 #: src/hal/intro.adoc:50
 msgid "give a stepper motor a trigger to step ahead, or to"
-msgstr ""
+msgstr "einen Schrittmotor dazu zu bewegen, einen weiteren Schritt zu machen"
 
 #. type: Plain text
 #: src/hal/intro.adoc:51
@@ -149788,13 +149953,15 @@ msgstr "die von einem Encoder angezeigte Position auslesen."
 #. type: Plain text
 #: src/hal/intro.adoc:52
 msgid "with a lower frequency every millisecond (ms), e.g. to"
-msgstr ""
+msgstr "mit einer niedrigeren Frequenz pro Millisekunde (ms), z.B. um"
 
 #. type: Plain text
 #: src/hal/intro.adoc:53
 msgid ""
 "adjust the planning for the next moves to complete a G-code instruction."
 msgstr ""
+"die Planung für die nächsten Züge anzupassen, um eine G-Code-Anweisung "
+"auszuführen."
 
 #. type: Plain text
 #: src/hal/intro.adoc:54
@@ -149803,11 +149970,15 @@ msgid ""
 "any other software, and may be interrupted or delayed when the rest of the "
 "system is busy or overloaded."
 msgstr ""
+"als Nicht-Echtzeit-\"User-Space\"-Komponenten, die wie jede andere Software "
+"eine \"Hauptschleife\" (engl. main loop) ausführen und unterbrochen oder "
+"verzögert werden können, wenn der Rest des Systems ausgelastet oder "
+"überlastet ist."
 
 #. type: Plain text
 #: src/hal/intro.adoc:57
 msgid "Taken together, HAL allows"
-msgstr ""
+msgstr "Zusammengenommen ermöglicht HAL"
 
 #. type: Plain text
 #: src/hal/intro.adoc:61
@@ -149816,6 +149987,10 @@ msgid ""
 "rely on a programming interface with well-specified effect on the machine.  "
 "That interface may be used to"
 msgstr ""
+"für eine Maschine zu programmieren, die der Programmierer nicht direkt "
+"kennt, sich aber auf eine Programmierschnittstelle mit genau spezifizierter "
+"Wirkung auf die Maschine verlassen kann.  Diese Schnittstelle kann verwendet "
+"werden, um"
 
 #. type: Plain text
 #: src/hal/intro.adoc:62
@@ -149826,12 +150001,16 @@ msgstr "der Maschine sagen, was sie tun soll"
 #: src/hal/intro.adoc:63
 msgid "listen to what the machine wants to tell about the state it is in."
 msgstr ""
+"zu hören, was die Maschine über den Zustand sagen will, in dem sie gerade "
+"ist."
 
 #. type: Plain text
 #: src/hal/intro.adoc:64
 msgid ""
 "Vertical Abstractions: The human system integrator of such machine uses HAL"
 msgstr ""
+"Vertikale Abstraktionen: Der menschliche Systemintegrator einer solchen "
+"Maschine verwendet HAL"
 
 #. type: Plain text
 #: src/hal/intro.adoc:65
@@ -149839,6 +150018,8 @@ msgid ""
 "to describe what the machine is looking like and how what cable controls "
 "which motor that drives which axis."
 msgstr ""
+"um zu beschreiben, wie die Maschine aussieht und wie welches Kabel welchen "
+"Motor steuert, der welche Achse antreibt."
 
 #. type: Plain text
 #: src/hal/intro.adoc:66
@@ -149846,6 +150027,9 @@ msgid ""
 "The description of the machine, the programmer's interfaces and the user's "
 "interface somehow \"meet\" in that abstract layer."
 msgstr ""
+"Die Beschreibung der Maschine, die Schnittstellen des Programmierers und die "
+"Benutzerschnittstelle \"treffen\" sich irgendwie in dieser abstrakten "
+"Schicht."
 
 #. type: Plain text
 #: src/hal/intro.adoc:67
@@ -149860,17 +150044,17 @@ msgstr "Nicht alle Maschinen verfügen über alle möglichen Funktionen"
 #. type: Plain text
 #: src/hal/intro.adoc:69
 msgid "Mills, Lathes and Robots share many"
-msgstr ""
+msgstr "Mühlen, Drehmaschinen und Roboter teilen viele"
 
 #. type: Plain text
 #: src/hal/intro.adoc:70
 msgid "features (motors, joints, ...),"
-msgstr ""
+msgstr "Merkmale (Motoren, Gelenke, ...),"
 
 #. type: Plain text
 #: src/hal/intro.adoc:71
 msgid "planning algorithms for their movements."
-msgstr ""
+msgstr "Planungsalgorithmen für ihre Bewegungen."
 
 #. type: Plain text
 #: src/hal/intro.adoc:74
@@ -149878,6 +150062,8 @@ msgid ""
 "HAL has no direct interaction with the user.  But multiple interfaces have "
 "been provided that allow HAL to be manipulated"
 msgstr ""
+"HAL hat keine direkte Interaktion mit dem Benutzer.  Es wurden jedoch "
+"mehrere Schnittstellen bereitgestellt, mit denen HAL manipuliert werden kann"
 
 #. type: Plain text
 #: src/hal/intro.adoc:76
@@ -149892,12 +150078,12 @@ msgstr "aus Python-Skripten und"
 #. type: Plain text
 #: src/hal/intro.adoc:78
 msgid "from within C/C++ programs,"
-msgstr ""
+msgstr "aus C/C++-Programmen heraus,"
 
 #. type: Plain text
 #: src/hal/intro.adoc:80
 msgid "but none of these interfaces are 'HAL itself'."
-msgstr ""
+msgstr "aber keine dieser Schnittstellen ist \"HAL selbst\"."
 
 #. type: Plain text
 #: src/hal/intro.adoc:83
@@ -149910,6 +150096,13 @@ msgid ""
 "components and setting up the data links between them (the \"signals\" and "
 "\"pins\")"
 msgstr ""
+"HAL selbst ist kein Programm, es besteht aus einer oder mehreren Listen "
+"geladener Programme (die Komponenten), die periodisch ausgeführt werden (in "
+"strenger Reihenfolge), und einem Bereich des gemeinsamen Speichers für den "
+"Datenaustausch verwenden. Das Haupt-HAL-Skript läuft nur einmal beim "
+"Maschinenstart, die Einrichtung der Echtzeit-Gewinde und der gemeinsamen "
+"Speicherplätze, das Laden der Komponenten und die Einrichtung der "
+"Datenverbindungen zwischen ihnen (die \"Signale\" und \"Pins\")."
 
 #. type: Plain text
 #: src/hal/intro.adoc:88
@@ -149924,6 +150117,17 @@ msgid ""
 "steps for the future development of LinuxCNC to address.  It is a bit tricky "
 "though and the community is still organizing its thoughts on this."
 msgstr ""
+"Im Prinzip könnten sich mehrere Maschinen eine gemeinsame HAL teilen, um "
+"ihnen die Zusammenarbeit zu ermöglichen, jedoch ist die aktuelle "
+"Implementierung von LinuxCNC auf einen einzigen Interpreter und ein "
+"einzelnes Task-Modul beschränkt.  Derzeit handelt es sich dabei fast immer "
+"um einen G-Code-Interpreter und den \"milltask\" (der sich auch für "
+"Drehmaschinen und für Roboter bewährt hat), aber diese Module sind zur "
+"Ladezeit auswählbar.  Mit einem zunehmenden Interesse an der Steuerung "
+"mehrerer kooperierender Maschinen ist die Überwindung dieser Einschränkung "
+"wahrscheinlich einer der wichtigsten Schritte für die zukünftige Entwicklung "
+"von LinuxCNC.  Es ist jedoch ein bisschen knifflig und die Community ist "
+"immer noch dabei, ihre Gedanken dazu zu organisieren."
 
 #. type: Plain text
 #: src/hal/intro.adoc:93
@@ -149937,6 +150141,16 @@ msgid ""
 "of version 2.9, the GUIs still make bit of an exception to that rule and may "
 "know something that HAL does not (need to) know."
 msgstr ""
+"HAL ist das Herzstück von LinuxCNC und wird von allen Teilen von LinuxCNC, "
+"einschließlich der GUIs, verwendet und/oder erweitert.  Der G-Code-"
+"Interpreter (oder alternative Sprache) weiß, wie der G-Code zu "
+"interpretieren ist, und übersetzt ihn in Maschinenoperationen, indem er "
+"Signale in HAL auslöst.  Der Benutzer kann HAL auf verschiedene Weise "
+"abfragen, um Informationen über seinen Zustand zu erhalten, der dann auch "
+"den Zustand des Computers darstellt.  Während des Schreibens während der "
+"Entwicklung von Version 2.9 machen die GUIs immer noch eine kleine Ausnahme "
+"von dieser Regel und wissen möglicherweise etwas, das HAL nicht weiß (und "
+"auch nicht wissen muss)."
 
 #. type: Title ==
 #: src/hal/intro.adoc:95
@@ -149947,7 +150161,7 @@ msgstr "Kommunikation"
 #. type: Plain text
 #: src/hal/intro.adoc:98
 msgid "HAL is special in that it can communicate really fast"
-msgstr ""
+msgstr "HAL ist besonders, da er richtig schnell kommunizieren kann"
 
 #. type: Plain text
 #: src/hal/intro.adoc:100
@@ -149958,6 +150172,8 @@ msgstr "mit anderen Programmen, vor allem aber"
 #: src/hal/intro.adoc:101
 msgid "with its components that typically run in one of the realtime threads."
 msgstr ""
+"mit seinen Komponenten, die in der Regel in einem der Echtzeit-Threads "
+"ausgeführt werden."
 
 #. type: Plain text
 #: src/hal/intro.adoc:104
@@ -149969,6 +150185,13 @@ msgid ""
 "wait until a particular message has arrived - like an enable-signal, but it "
 "does not need to prepare for receiving that message."
 msgstr ""
+"Und während der Kommunikation muss sich der Teil von LinuxCNC, mit dem "
+"gesprochen wird, nicht auf die Kommunikation vorbereiten: Alle diese "
+"Aktionen werden asynchron ausgeführt, d.h. keine Komponente unterbricht ihre "
+"reguläre Ausführung, um ein Signal zu empfangen, und Signale können sofort "
+"gesendet werden, d.h. eine Anwendung kann warten, bis eine bestimmte "
+"Nachricht angekommen ist - wie ein Enable-Signal, sie muss sich jedoch nicht "
+"auf den Empfang dieser Nachricht vorbereiten."
 
 #. type: Plain text
 #: src/hal/intro.adoc:106
@@ -149979,11 +150202,13 @@ msgstr "Das Kommunikationssystem"
 #: src/hal/intro.adoc:108
 msgid "represents and controls all the hardware attached to the system,"
 msgstr ""
+"repräsentiert und steuert die gesamte Hardware, die an das System "
+"angeschlossen ist,"
 
 #. type: Plain text
 #: src/hal/intro.adoc:109
 msgid "starts and stops other communicating programs."
-msgstr ""
+msgstr "startet und stoppt andere kommunizierende Programme."
 
 #. type: Plain text
 #: src/hal/intro.adoc:111
@@ -149991,6 +150216,8 @@ msgid ""
 "The communication with the hardware of the machine itself is performed by "
 "respective dedicated HAL components."
 msgstr ""
+"Die Kommunikation mit der Hardware der Maschine selbst erfolgt durch "
+"jeweilige individuell darauf ausgelegte HAL-Komponenten."
 
 #. type: Plain text
 #: src/hal/intro.adoc:116
@@ -150005,6 +150232,16 @@ msgid ""
 "uses a private shared memory area, rather than a HAL pin).  These latter two "
 "types are used relatively infrequently."
 msgstr ""
+"Die HAL-Schicht ist ein geteilter Raum, in dem alle vielen Teile, die "
+"LinuxCNC bilden, Informations austauschen. Dieser Raum verfügt über Pins, "
+"die mit einem Namen identifiziert werden, auch wenn ein LinuxCNC-Ingenieur "
+"vielleicht eher die Assoziation mit einem Pin einer elektronischen Schaltung "
+"bevorzugt. Diese Pins können numerische und logische Werte tragen, boolean, "
+"Gleitkommezahlen sowie ganze Zahlen, jeweils mit oder ohne Vorzeichen. Es "
+"gibt auch einen (relativ neuen) Pin-Typ namens hal_port für Byte-Streams, "
+"und ein Framework zum Austausch komplexer Daten genannt hal_stream (die "
+"einen privaten gemeinsamen Speicherbereich verwendet, anstatt eines HAL-Pin)"
+". Diese beiden letztgenannten Typen werden relativ selten eingesetzt."
 
 #. type: Plain text
 #: src/hal/intro.adoc:122
@@ -150016,6 +150253,13 @@ msgid ""
 "with a large number of components that know a lot about CNC and present that "
 "information via pins.  There are pins representing"
 msgstr ""
+"Mit HAL können Sie ein Signal an diesen benannten Pin senden. Jeder Teil von "
+"HAL kann den Pin lesen, der dann diesen zuvor gesendeten Signalwert hält. "
+"Dies gilt so lange, bis ein neues Signal an diesen Pin gesendet wird, um den "
+"vorherigen Wert zu ersetzen. Das zentrale Nachrichtenaustauschsystem von HAL "
+"ist CNC-unabhängig, HAL wird jedoch mit einer großen Anzahl von Komponenten "
+"ausgeliefert, die viel über CNC wissen und diese Informationen über Pins "
+"präsentieren. Es gibt Pins, die darstellen"
 
 #. type: Plain text
 #: src/hal/intro.adoc:124
@@ -150036,6 +150280,7 @@ msgstr "Endschalter (engl. end switches)"
 #: src/hal/intro.adoc:127
 msgid "positions counted by steppers or as measured by encoders"
 msgstr ""
+"Positionen, die von Schrittmotoren gezählt oder von Encodern gemessen werden"
 
 #. type: Plain text
 #: src/hal/intro.adoc:128
@@ -150045,12 +150290,12 @@ msgstr "Empfänger von Anweisungen"
 #. type: Plain text
 #: src/hal/intro.adoc:129
 msgid "manual control of machine position (\"jogging\")"
-msgstr ""
+msgstr "manuelle Steuerung der Maschinenposition (\"Jogging\")"
 
 #. type: Plain text
 #: src/hal/intro.adoc:130
 msgid "positions that stepper motors should take next"
-msgstr ""
+msgstr "Positionen, die Schrittmotoren als nächstes einnehmen sollten"
 
 #. type: Plain text
 #: src/hal/intro.adoc:133
@@ -150059,6 +150304,10 @@ msgid ""
 "in one pin serves as input to another pin.  HAL components prepare such "
 "input and output pins and are thus automatically triggered to perform."
 msgstr ""
+"In Analogie zu elektronischen Kabeln können Pins verdrahtet werden, sodass "
+"die Wertänderung an einem Pin als Eingabe für einen anderen Pin dient. HAL-"
+"Komponenten bereiten solche Ein- und Ausgangspins vor und werden so "
+"automatisch zur Ausführung veranlasst."
 
 #. type: Plain text
 #: src/hal/intro.adoc:139
@@ -150072,6 +150321,15 @@ msgid ""
 "performed to reduce that difference, while perpetually writing updates of "
 "the current states back to the HAL data space."
 msgstr ""
+"Die vielen \"Experten\"-Softwareteile von LinuxCNC werden typischerweise als "
+"_Komponenten_ von HAL implementiert, konzeptionell auch als _Module_ "
+"bezeichnet.  Diese computerimplementierten Experten lesen ständig von HAL "
+"über einen Zustand, den die Maschine anstreben sollte, und vergleichen "
+"diesen gewünschten Zustand mit dem Zustand, in dem sich die Maschine gerade "
+"befindet.  Wenn es einen Unterschied zwischen dem, was sein sollte, und dem, "
+"was der aktuelle Zustand ist, gibt, werden Maßnahmen ergriffen, um diesen "
+"Unterschied zu verringern, während ständig Aktualisierungen der aktuellen "
+"Zustände zurück in den HAL-Datenraum geschrieben werden."
 
 #. type: Plain text
 #: src/hal/intro.adoc:144
@@ -150086,6 +150344,17 @@ msgid ""
 "different purposes, but when they both use servo motors then they can still "
 "both use the same HAL servo component."
 msgstr ""
+"Es gibt Komponenten, die darauf spezialisiert sind, mit Schrittmotoren zu "
+"kommunizieren, und andere Komponenten, die wissen, wie man Servos steuert.  "
+"Auf einer höheren Ebene wissen einige Komponenten, wie die Achsen der "
+"Maschine in 3D angeordnet sind, und wieder andere, wie sie eine gleichmäßige "
+"Bewegung von einem Punkt im Raum zum anderen ausführen können.  "
+"Drehmaschinen, Fräsen und Roboter unterscheiden sich in den LinuxCNC-"
+"Komponenten, die gerade aktiv sind, d.h. die von einer HAL-"
+"Konfigurationsdatei für diese Maschine geladen wird.  Dennoch mögen zwei "
+"Maschinen sehr unterschiedlich aussehen, da sie für sehr unterschiedliche "
+"Zwecke gebaut wurden, aber wenn beide Servomotoren verwenden, können sie "
+"immer noch beide die gleiche HAL-Servokomponente verwenden."
 
 #. type: Block title
 #: src/hal/intro.adoc:145
@@ -150106,6 +150375,16 @@ msgid ""
 "components have already been limited and shaped to suit the configured "
 "machine limits or the current feed rate.)"
 msgstr ""
+"Auf der niedrigsten (nahe an Hardware) Ebene, z.B. für Schrittmotoren, ist "
+"die Beschreibung eines Zustands dieses Motors sehr intuitiv: Es ist die "
+"Anzahl der Schritte in einer bestimmten Richtung. Ein Unterschied zwischen "
+"der Sollposition und der Istposition führt zu einer Bewegung. "
+"Geschwindigkeiten, Beschleunigungen und andere Parameter können im Bauteil "
+"selbst intern begrenzt sein oder gegebenenfalls durch vorgeschaltete "
+"Komponenten begrenzt sein. (In den meisten Fällen wurden z.B. die an die "
+"Schrittgeneratorkomponenten gesendeten Moment-zu-Moment-Achsen-"
+"Positionswerte bereits begrenzt und entsprechend den konfigurierten "
+"Maschinengrenzen bzw. der aktuellen Vorschubrate angepasst.)"
 
 #. type: Plain text
 #: src/hal/intro.adoc:153
@@ -150114,6 +150393,9 @@ msgid ""
 "know how to communicate with components that are on a middle layer, e.g., to "
 "create a circle."
 msgstr ""
+"Jede G-Code-Linie wird interpretiert und löst eine Reihe von Routinen aus, "
+"die wiederum wissen, wie mit Komponenten einer mittleren Schicht "
+"kommunizieren, z.B. um auf einem Kreis zu fahren."
 
 #. type: Block title
 #: src/hal/intro.adoc:154
@@ -150132,6 +150414,13 @@ msgid ""
 "mill, a HAL engineer establishes the data flow between pins of module "
 "instances."
 msgstr ""
+"HAL hat einen besonderen Platz im Herzen seiner Programmierer für die "
+"Darstellung des Datenflusses zwischen Modulen. Wenn traditionelle "
+"Programmierer an Variablen, Adressen oder I/O-Ports denken, bezieht sich HAL "
+"auf \"Pins\". Und diese Pins (deutsch auch \"Stifte\") sind über Signale mit "
+"oder mit Werten verbunden. Ähnlich wie ein Elektroingenieur Drähte zwischen "
+"Pins von Bauteilen einer Mühle verbinden würde, stellt ein HAL-Ingenieur den "
+"Datenfluss zwischen Pins von Modulinstanzen her."
 
 #. type: Plain text
 #: src/hal/intro.adoc:161
@@ -150141,11 +150430,15 @@ msgid ""
 "for troubleshooting and configuration: Halshow, Halmeter, Halscope and "
 "Halreport."
 msgstr ""
+"Die LinuxCNC GUIS (AXIS, GMOCCAPY, Touchy, etc.) werden die Zustände einiger "
+"Pins (wie Limit Switches) darstellen, aber auch andere grafische Tools zur "
+"Fehlerbehebung und Konfiguration existieren: Halshow, Halmeter, Halscope und "
+"Halreport."
 
 #. type: Plain text
 #: src/hal/intro.adoc:163
 msgid "The remainder of this introduction presents"
-msgstr ""
+msgstr "Der Rest dieser Einleitung präsentiert"
 
 #. type: Plain text
 #: src/hal/intro.adoc:165
@@ -150153,6 +150446,8 @@ msgid ""
 "the syntax of how pins of different components are connected in the HAL "
 "configuration files, and"
 msgstr ""
+"die Syntax, wie Pins verschiedener Komponenten in den HAL-"
+"Konfigurationsdateien verbunden sind, und"
 
 #. type: Plain text
 #: src/hal/intro.adoc:166
@@ -150167,7 +150462,7 @@ msgstr "zu jedem Zeitpunkt,"
 #. type: Plain text
 #: src/hal/intro.adoc:168
 msgid "developing over time."
-msgstr ""
+msgstr "sich im Laufe der Zeit entwickeln."
 
 #. type: Title ==
 #: src/hal/intro.adoc:170
@@ -189910,6 +190205,8 @@ msgstr ""
 #, no-wrap
 msgid "*Pierce Only* is one of two different <<plasma:cut-types,cut types>>\n"
 msgstr ""
+"*Pierce Only* (engl. für \"nur durchstechen\") ist eine von zwei "
+"verschiedenen <<Plasma:Cut-Typen,Cut-Typen>>\n"
 
 #. type: Block title
 #: src/plasma/qtplasmac.adoc:2288

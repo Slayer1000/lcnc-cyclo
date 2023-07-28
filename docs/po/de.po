@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-07-04 21:28+0200\n"
-"PO-Revision-Date: 2023-07-21 19:35+0000\n"
+"PO-Revision-Date: 2023-07-26 06:30+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -26857,7 +26857,7 @@ msgstr ""
 "Erstellen eines neuen Pins.\n"
 "Argumente: Suffix des Pin-Namens, Pin-Typ und Pin-Richtung. Bei Parametern "
 "lauten die Argumente: Parameternamenssuffix, Parametertyp und "
-"Parameterrichtung."
+"Parameterrichtung. +"
 
 #. type: delimited block -
 #: src/config/python-hal-interface.adoc:51 src/hal/halmodule.adoc:80
@@ -31941,7 +31941,7 @@ msgid ""
 "travel is called the 'hard stop'."
 msgstr ""
 "Für jede Achse gibt es einen begrenzten Verfahrbereich.  Das physische Ende "
-"des Verfahrwegs wird als Endanschlag' (engl. hard stop) bezeichnet."
+"des Verfahrwegs wird als Endanschlag (engl. hard stop) bezeichnet."
 
 #. type: Plain text
 #: src/config/stepconf.adoc:416
@@ -67208,6 +67208,9 @@ msgid ""
 "To change the startup command line settings, which will be built into `/boot/"
 "firmware/cmdline.txt` we modify an upstream file by typing:"
 msgstr ""
+"Um die Einstellungen für die Startbefehlszeile zu ändern, aus der sich er "
+"Inhalt der Datei `/boot/firmware/cmdline.txt` ableitet, ändern wir eine "
+"vorbereitete (engl. upstream) Datei durch die Eingabe von:"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:114
@@ -72092,7 +72095,6 @@ msgstr "Glade Virtuelle Schalttafeln"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:1068
-#, fuzzy
 msgid ""
 "In LinuxCNC 2.8 the Glade VCPs are loaded after the `POSTGUI_HALFILE` is "
 "loaded.  So connecting the pins which are created by the Glade VCP in the "
@@ -72100,10 +72102,10 @@ msgid ""
 "connected in a separate HAL file passed to the gladevcp command like this:"
 msgstr ""
 "In LinuxCNC 2.8 werden die Glade VCPs geladen, nachdem das 'POSTGUI_HALFILE' "
-"geladen wurde.  Das Verbinden der Pins, die vom Glade VCP im "
+"geladen wurde.  Das Verbinden der Pins, die von GladeVCP im "
 "'POSTGUI_HALFILE' erzeugt werden, ist in 2.8 also nicht mehr möglich. "
 "Stattdessen müssen sie in einer separaten HAL-Datei verbunden werden, die "
-"wie folgt an den Befehl gladevcp übergeben wird:"
+"wie folgt an den Befehl `gladevcp` übergeben wird:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:1071
@@ -86891,7 +86893,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2726
 #, no-wrap
 msgid "Value-changed callback with hal_glib"
-msgstr ""
+msgstr "\"Wert hat sich geändert\"-Callback Funktion mit hal_glib"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2730
@@ -109999,7 +110001,7 @@ msgid ""
 "net z_compensation_on       z_level_compensation.enable-in  <= qtdragon.comp-on\n"
 "net eoffset-zlevel-count    z_level_compensation.counts     => qtdragon.eoffset-zlevel-count\n"
 msgstr ""
-"## Z level compensation\n"
+"## Z level Kompensation\n"
 "####################################################\n"
 "net eoffset-clr2            z_level_compensation.clear      => logic-and.in-"
 "01\n"
@@ -110622,10 +110624,9 @@ msgstr ""
 
 #. type: Title ====
 #: src/gui/qtdragon.adoc:804
-#, fuzzy, no-wrap
-#| msgid "Inside Profile Example"
+#, no-wrap
 msgid "Corner Probe Example"
-msgstr "Beispiel für ein Innenprofil"
+msgstr "Beispiel für eine Ecksonde"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:808
@@ -110774,6 +110775,8 @@ msgid ""
 "if auto zero button is enabled, set X and Y of the current user system to "
 "zero."
 msgstr ""
+"Wenn die Schaltfläche für die automatische Nullung aktiviert ist, setzen von "
+"X und Y des aktuellen Benutzersystems auf Null."
 
 #. type: Title ==
 #: src/gui/qtdragon.adoc:836
@@ -113314,6 +113317,11 @@ msgid ""
 "# defined in this file\n"
 "self.on_keycall_F10 = types.MethodType(on_keycall_F10, self)\n"
 msgstr ""
+"# Hier patchen wir die ursprüngliche Handler-Datei, um eine neue Funktion "
+"hinzuzufügen,\n"
+"# die unsere neue Funktion (mit demselben Namen) aufruft,\n"
+"# definiert in dieser Datei.\n"
+"self.on_keycall_F10 = types.MethodType(on_keycall_F10, self)\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:322
@@ -113324,6 +113332,12 @@ msgid ""
 "# We need to do this before overriding the original function.\n"
 "self.on_keycall_F11_super = self.on_keycall_F11\n"
 msgstr ""
+"# Hier definieren wir eine Kopie der ursprünglichen Funktion "
+"'on_keycall_F11'.\n"
+"# damit wir sie später aufrufen können. Wir können jeden gültigen, "
+"unbenutzten Funktionsnamen verwenden.\n"
+"# Wir müssen dies tun, bevor wir die ursprüngliche Funktion überschreiben.\n"
+"self.on_keycall_F11_super = self.on_keycall_F11\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:327
@@ -113334,12 +113348,17 @@ msgid ""
 "# defined in this file\n"
 "self.on_keycall_F11 = types.MethodType(on_keycall_F11, self)\n"
 msgstr ""
+"# Hier patchen wir die ursprüngliche Handler-Datei, um\n"
+"# eine bestehende Funktion zu überschreiben, und so auf unsere neue Funktion "
+"(mit demselben Namen) zu verweisen \n"
+"# definiert in dieser Datei\n"
+"self.on_keycall_F11 = types.MethodType(on_keycall_F11, self)\n"
 
 #. type: Title ====
 #: src/gui/qtvcp.adoc:330
 #, no-wrap
 msgid "Full Creative Control with custom handler/ui files"
-msgstr ""
+msgstr "Volle kreative Kontrolle mit benutzerdefinierten Handler/UI-Dateien"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:333
@@ -113387,6 +113406,10 @@ msgid ""
 "FOLDER>/qtvcp/screens/' for panels: named '<CONFIG FOLDER>/qtvcp/panels/' "
 "add the folders if they are missing and copy your folder/files in it."
 msgstr ""
+"Es sollte einen Ordner im Konfigurationsordner geben; für Bildschirme: mit "
+"dem Namen '<CONFIG FOLDER>/qtvcp/screens/' für Panels: mit dem Namen "
+"'<CONFIG FOLDER>/qtvcp/panels/' fügen Sie die Ordner hinzu, wenn sie fehlen, "
+"und kopieren Sie Ihre Ordner/Dateien hinein."
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:346
@@ -122595,6 +122618,11 @@ msgid ""
 "Letter keys use 'Key_' with the upper or lower letter added.\n"
 "ie. 'Key_a' and 'Key_A'"
 msgstr ""
+"Hier finden Sie eine Liste mit anerkannten Schlüsselwörtern. Verwenden Sie "
+"den zitierten Text.\n"
+"Buchstabenschlüssel verwenden 'Key_' mit dem hinzugefügten Groß- oder "
+"Kleinbuchstaben.\n"
+"z. B. 'Key_a' und 'Key_A'."
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:874
@@ -122717,12 +122745,128 @@ msgid ""
 "        Qt.Key_BraceRight: \"Key_BraceRight\",\n"
 "        Qt.Key_AsciiTilde: \"Key_AsciiTilde\",\n"
 msgstr ""
+"    keys = {\n"
+"        Qt.Key_Escape: \"Key_Escape\",\n"
+"        Qt.Key_Tab: \"Key_Tab\",\n"
+"        Qt.Key_Backtab: \"Key_Backtab\",\n"
+"        Qt.Key_Backspace: \"Key_Backspace\",\n"
+"        Qt.Key_Return: \"Key_Return\",\n"
+"        Qt.Key_Enter: \"Key_Enter\",\n"
+"        Qt.Key_Insert: \"Key_Insert\",\n"
+"        Qt.Key_Delete: \"Key_Delete\",\n"
+"        Qt.Key_Pause: \"Key_Pause\",\n"
+"        Qt.Key_Print: \"Key_Print\",\n"
+"        Qt.Key_SysReq: \"Key_SysReq\",\n"
+"        Qt.Key_Clear: \"Key_Clear\",\n"
+"        Qt.Key_Home: \"Key_Home\",\n"
+"        Qt.Key_End: \"Key_End\",\n"
+"        Qt.Key_Left: \"Key_Left\",\n"
+"        Qt.Key_Up: \"Key_Up\",\n"
+"        Qt.Key_Right: \"Key_Right\",\n"
+"        Qt.Key_Down: \"Key_Down\",\n"
+"        Qt.Key_PageUp: \"Key_PageUp\",\n"
+"        Qt.Key_PageDown: \"Key_PageDown\",\n"
+"        Qt.Key_Shift: \"Key_Shift\",\n"
+"        Qt.Key_Control: \"Key_Control\",\n"
+"        Qt.Key_Meta: \"Key_Meta\",\n"
+"        # Qt.Key_Alt: \"Key_Alt\",\n"
+"        Qt.Key_AltGr: \"Key_AltGr\",\n"
+"        Qt.Key_CapsLock: \"Key_CapsLock\",\n"
+"        Qt.Key_NumLock: \"Key_NumLock\",\n"
+"        Qt.Key_ScrollLock: \"Key_ScrollLock\",\n"
+"        Qt.Key_F1: \"Key_F1\",\n"
+"        Qt.Key_F2: \"Key_F2\",\n"
+"        Qt.Key_F3: \"Key_F3\",\n"
+"        Qt.Key_F4: \"Key_F4\",\n"
+"        Qt.Key_F5: \"Key_F5\",\n"
+"        Qt.Key_F6: \"Key_F6\",\n"
+"        Qt.Key_F7: \"Key_F7\",\n"
+"        Qt.Key_F8: \"Key_F8\",\n"
+"        Qt.Key_F9: \"Key_F9\",\n"
+"        Qt.Key_F10: \"Key_F10\",\n"
+"        Qt.Key_F11: \"Key_F11\",\n"
+"        Qt.Key_F12: \"Key_F12\",\n"
+"        Qt.Key_F13: \"Key_F13\",\n"
+"        Qt.Key_F14: \"Key_F14\",\n"
+"        Qt.Key_F15: \"Key_F15\",\n"
+"        Qt.Key_F16: \"Key_F16\",\n"
+"        Qt.Key_F17: \"Key_F17\",\n"
+"        Qt.Key_F18: \"Key_F18\",\n"
+"        Qt.Key_F19: \"Key_F19\",\n"
+"        Qt.Key_F20: \"Key_F20\",\n"
+"        Qt.Key_F21: \"Key_F21\",\n"
+"        Qt.Key_F22: \"Key_F22\",\n"
+"        Qt.Key_F23: \"Key_F23\",\n"
+"        Qt.Key_F24: \"Key_F24\",\n"
+"        Qt.Key_F25: \"Key_F25\",\n"
+"        Qt.Key_F26: \"Key_F26\",\n"
+"        Qt.Key_F27: \"Key_F27\",\n"
+"        Qt.Key_F28: \"Key_F28\",\n"
+"        Qt.Key_F29: \"Key_F29\",\n"
+"        Qt.Key_F30: \"Key_F30\",\n"
+"        Qt.Key_F31: \"Key_F31\",\n"
+"        Qt.Key_F32: \"Key_F32\",\n"
+"        Qt.Key_F33: \"Key_F33\",\n"
+"        Qt.Key_F34: \"Key_F34\",\n"
+"        Qt.Key_F35: \"Key_F35\",\n"
+"        Qt.Key_Super_L: \"Key_Super_L\",\n"
+"        Qt.Key_Super_R: \"Key_Super_R\",\n"
+"        Qt.Key_Menu: \"Key_Menu\",\n"
+"        Qt.Key_Hyper_L: \"Key_HYPER_L\",\n"
+"        Qt.Key_Hyper_R: \"Key_Hyper_R\",\n"
+"        Qt.Key_Help: \"Key_Help\",\n"
+"        Qt.Key_Direction_L: \"Key_Direction_L\",\n"
+"        Qt.Key_Direction_R: \"Key_Direction_R\",\n"
+"        Qt.Key_Space: \"Key_Space\",\n"
+"        Qt.Key_Any: \"Key_Any\",\n"
+"        Qt.Key_Exclam: \"Key_Exclam\",\n"
+"        Qt.Key_QuoteDbl: \"Key_QuoteDdl\",\n"
+"        Qt.Key_NumberSign: \"Key_NumberSign\",\n"
+"        Qt.Key_Dollar: \"Key_Dollar\",\n"
+"        Qt.Key_Percent: \"Key_Percent\",\n"
+"        Qt.Key_Ampersand: \"Key_Ampersand\",\n"
+"        Qt.Key_Apostrophe: \"Key_Apostrophe\",\n"
+"        Qt.Key_ParenLeft: \"Key_ParenLeft\",\n"
+"        Qt.Key_ParenRight: \"Key_ParenRight\",\n"
+"        Qt.Key_Asterisk: \"Key_Asterisk\",\n"
+"        Qt.Key_Plus: \"Key_Plus\",\n"
+"        Qt.Key_Comma: \"Key_Comma\",\n"
+"        Qt.Key_Minus: \"Key_Minus\",\n"
+"        Qt.Key_Period: \"Key_Period\",\n"
+"        Qt.Key_Slash: \"Key_Slash\",\n"
+"        Qt.Key_0: \"Key_0\",\n"
+"        Qt.Key_1: \"Key_1\",\n"
+"        Qt.Key_2: \"Key_2\",\n"
+"        Qt.Key_3: \"Key_3\",\n"
+"        Qt.Key_4: \"Key_4\",\n"
+"        Qt.Key_5: \"Key_5\",\n"
+"        Qt.Key_6: \"Key_6\",\n"
+"        Qt.Key_7: \"Key_7\",\n"
+"        Qt.Key_8: \"Key_8\",\n"
+"        Qt.Key_9: \"Key_9\",\n"
+"        Qt.Key_Colon: \"Key_Colon\",\n"
+"        Qt.Key_Semicolon: \"Key_Semicolon\",\n"
+"        Qt.Key_Less: \"Key_Less\",\n"
+"        Qt.Key_Equal: \"Key_Equal\",\n"
+"        Qt.Key_Greater: \"Key_Greater\",\n"
+"        Qt.Key_Question: \"Key_Question\",\n"
+"        Qt.Key_At: \"Key_At\",\n"
+"        Qt.Key_BracketLeft: \"Key_BracketLeft\",\n"
+"        Qt.Key_Backslash: \"Key_Backslash\",\n"
+"        Qt.Key_BracketRight: \"Key_BracketRight\",\n"
+"        Qt.Key_AsciiCircum: \"Key_AsciiCircum\",\n"
+"        Qt.Key_Underscore: \"Key_Underscore\",\n"
+"        Qt.Key_QuoteLeft: \"Key_QuoteLeft\",\n"
+"        Qt.Key_BraceLeft: \"Key_BraceLeft\",\n"
+"        Qt.Key_Bar: \"Key_Bar\",\n"
+"        Qt.Key_BraceRight: \"Key_BraceRight\",\n"
+"        Qt.Key_AsciiTilde: \"Key_AsciiTilde\",\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:876
 #, no-wrap
 msgid "    }\n"
-msgstr ""
+msgstr "    }\n"
 
 #. type: Title ==
 #: src/gui/qtvcp-libraries.adoc:877
@@ -124332,6 +124476,9 @@ msgid ""
 "This panel is designed to display additional RS485 VFD data and also to "
 "configure a 4 sheave, 2 belt spindle drive via a series of buttons."
 msgstr ""
+"Dieses Panel dient zur Anzeige zusätzlicher RS485-VFD-Daten und zur "
+"Konfiguration eines Spindelantriebs mit 4 Scheiben und 2 Riemen über eine "
+"Reihe von Tasten."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/qtvcp-vcp-panels.adoc:44
@@ -124351,16 +124498,19 @@ msgid ""
 "In addition, it is also a useful template to use for your custom panel "
 "because it includes:"
 msgstr ""
+"Darüber hinaus ist es auch eine nützliche Vorlage für Ihr "
+"benutzerdefiniertes Panel, denn es enthält:"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:49
 msgid "Display of additional hal data"
-msgstr ""
+msgstr "Anzeige von zusätzlichen HAL Daten"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:50
 msgid "Buttons and button groups"
 msgstr ""
+"Schaltflächen (engl. buttons) und Schaltflächengruppen (engl. button groups)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:51
@@ -124368,16 +124518,18 @@ msgid ""
 "Dynamic changes to button enabled/disabled state based on the state of other "
 "buttons"
 msgstr ""
+"Dynamische Änderungen des Aktivierungs-/Deaktivierungsstatus von "
+"Schaltflächen (engl. buttons) basierend auf dem Status anderer Schaltflächen"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:52
 msgid "Saving data to the qtdragon.prefs file"
-msgstr ""
+msgstr "Speichern von Daten in die qtdragon.prefs Datei"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:53
 msgid "Custom button to reset the VFD"
-msgstr ""
+msgstr "Benutzerdefinierte Taste zum Zurücksetzen des VFD"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:56
@@ -124387,6 +124539,11 @@ msgid ""
 "display code from the qtdragon core code so upgrading the system will not "
 "break your customization."
 msgstr ""
+"Passen Sie dieses Panel an Ihre eigenen Anforderungen an. Die meisten "
+"gängigen Funktionen werden verwendet.  Der Vorteil der Verwendung von Panels "
+"besteht darin, dass Ihr benutzerdefinierter Anzeigecode vom qtdragon-"
+"Kerncode getrennt wird, so dass ein Upgrade des Systems Ihre Anpassungen "
+"nicht zerstört."
 
 #. type: Title ====
 #: src/gui/qtvcp-vcp-panels.adoc:57
@@ -124397,7 +124554,7 @@ msgstr "Zusätzliche Anforderungen"
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:60
 msgid "A spindle drive (for instance VFDMOD)"
-msgstr ""
+msgstr "Einen Spindelantrieb (z.B. VFDMOD)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:61
@@ -124405,6 +124562,8 @@ msgid ""
 "A custom component that scales the VFD frequency to obtain the desired "
 "spindle speed."
 msgstr ""
+"Eine benutzerdefinierte Komponente zur Skalierung der Frequenz des VFD, um "
+"die gewünschte Spindeldrehzahl zu erhalten."
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:62
@@ -124412,12 +124571,16 @@ msgid ""
 "A belt driven spindle that uses two belts and an intermediate idler pulley "
 "much like a drill press."
 msgstr ""
+"Eine riemengetriebene Spindel mit zwei Riemen und einer dazwischenliegenden "
+"Umlenkrolle, ähnlich wie bei einer Bohrmaschine."
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:63
 msgid ""
 "Connect the input pins qtdragon.belts.<pin-name> in your postgui hal file."
 msgstr ""
+"Verbinden der Eingangspins qtdragon.belts.<pin-name> in Ihrer postgui HAL "
+"Datei."
 
 #. [grid=none,frame=ends]
 #. type: Table
@@ -124444,6 +124607,11 @@ msgid ""
 "pulley sheave.. So if a belt is selected, its opposite button is disabled. "
 "Eg. if belt 3 is selected, belt 7 is disabled."
 msgstr ""
+"Außerdem ist es bei dieser Art von Mechanismus nicht möglich, beide Riemen "
+"auf der gleichen Ebene zu haben, da man nicht zwei Riemen auf eine "
+"Umlenkrolle auflegen kann. Wenn also ein Riemen ausgewählt ist, ist die "
+"gegenüberliegende Taste deaktiviert. Wenn z. B. Riemen 3 ausgewählt ist, ist "
+"Riemen 7 deaktiviert."
 
 #. type: Title ====
 #: src/gui/qtvcp-vcp-panels.adoc:69
@@ -124458,6 +124626,8 @@ msgid ""
 "Add these lines to the [DISPLAY] section in your .ini file\n"
 "The example tab_location is for the QtDragon screen."
 msgstr ""
+"Fügen Sie diese Zeilen in den Abschnitt [DISPLAY] in Ihrer .ini-Datei ein\n"
+"Das Beispiel tab_location ist für den QtDragon-Bildschirm."
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:76
@@ -124500,16 +124670,19 @@ msgid ""
 "linuxcnc/configs/<my_configuration_folder>/qtvcp/panels/belts (you can use "
 "the copy dialog panel to do this)"
 msgstr ""
+"Kopieren Sie die Dateien in /user/share/qtvcp/qtdragon/panels/belts nach: ~/"
+"linuxcnc/configs/<Mein_Konfigurationsordner>/qtvcp/panels/belts (Sie können "
+"dazu das Kopierdialogfeld verwenden)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:93
 msgid "Edit belts.ui with designer."
-msgstr ""
+msgstr "Bearbeiten Sie belts.ui mit Designer."
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:94
 msgid "Edit belts_handler.py with a text editor"
-msgstr ""
+msgstr "Bearbeiten Sie Belts_handler.py mit einem Texteditor"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:95
@@ -124520,6 +124693,8 @@ msgstr "Verbinden Sie die relevanten Pins in der Datei postgui.hal"
 #: src/gui/qtvcp-vcp-panels.adoc:96
 msgid "Make sure your postgui file is loaded by your .ini file."
 msgstr ""
+"Stellen Sie sicher, dass Ihre Postgui-Datei von Ihrer .ini-Datei geladen "
+"wird."
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:99
@@ -124528,6 +124703,9 @@ msgid ""
 "documentation The python handler file also provides a useful template for "
 "any custom panel."
 msgstr ""
+"Informationen zu den Feinheiten finden Sie in der QtVCP- und QtDragon-"
+"Dokumentation. Die Python-Handler-Datei bietet auch eine nützliche Vorlage "
+"für jedes benutzerdefinierte Panel."
 
 #. type: Title ===
 #: src/gui/qtvcp-vcp-panels.adoc:101
@@ -125090,6 +125268,10 @@ msgid ""
 "3D OpenGL view of a _3-Axis router style, gantry bed milling machine_.\n"
 "This particular panel shows how to define and connect the model parts in the handler file, rather then importing the pre-built model from qtvcp's vismach library."
 msgstr ""
+"3D-OpenGL-Ansicht einer _3-Achsen-Fräsmaschine im Gantry-Bett-Stil_.\n"
+"Dieses spezielle Panel zeigt, wie man die Modellteile in der Handler-Datei "
+"definiert und verbindet, anstatt das vorgefertigte Modell aus der Vismach-"
+"Bibliothek von QtVCP zu importieren."
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:287
@@ -125274,6 +125456,9 @@ msgid ""
 "Qtvcp panels can be embedded into most Qtvcp screens and avoids problems "
 "such as focus transferring that can be a problem in non-native embedding."
 msgstr ""
+"Qtvcp-Panels können in die meisten Qtvcp-Bildschirme eingebettet werden und "
+"vermeiden Probleme wie z. B. Fokusübertragungen (engl. focus transferring), "
+"die bei nicht-nativen Einbettungen ein Problem darstellen können."
 
 #. type: Title ===
 #: src/gui/qtvcp-vcp-panels.adoc:386
@@ -125287,6 +125472,8 @@ msgid ""
 "A typical screen such as QtDragon will search the INI file under the heading "
 "[DISPLAY] for commands to embed a panel."
 msgstr ""
+"Ein typischer Bildschirm wie QtDragon sucht in der INI-Datei unter der "
+"Überschrift [DISPLAY] nach Befehlen zum Einbetten eines Panels."
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:395
@@ -125306,18 +125493,18 @@ msgstr ""
 #: src/gui/qtvcp-vcp-panels.adoc:397
 #, no-wrap
 msgid "*'EMBED_TAB_NAME'*"
-msgstr ""
+msgstr "*'EMBED_TAB_NAME'*"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:398
 msgid "will typically be the title of the tab."
-msgstr ""
+msgstr "ist normalerweise der Titel der Registerkarte."
 
 #. type: Labeled list
 #: src/gui/qtvcp-vcp-panels.adoc:398
 #, no-wrap
 msgid "*'EMBED_TAB_LOCATION'*"
-msgstr ""
+msgstr "*'EMBED_TAB_LOCATION'*"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:399
@@ -150360,7 +150547,7 @@ msgstr ""
 #: src/hal/intro.adoc:145
 #, no-wrap
 msgid "From Where the Incentive to Move Originates"
-msgstr ""
+msgstr "Ursprung des Strebens sich zu bewergen"
 
 #. type: Plain text
 #: src/hal/intro.adoc:151
@@ -154971,6 +155158,19 @@ msgid ""
 "        If the mode begins with an uppercase letter, the radio\n"
 "        buttons for selecting other modes are not shown\n"
 msgstr ""
+"        Wird ein Bit-Element angegeben, so wird eine Drucktaste erstellt\n"
+"        um das Element auf eine von drei Arten zu verwalten, \n"
+"        durch Optionsfelder:\n"
+"            toggle: Wert umschalten, wenn die Taste gedrückt wird\n"
+"            pulse: Beim Drücken der Taste wird der Wert einmalig auf 1 "
+"gesetzt.\n"
+"            hold:   Auf 1 setzen, solange die Taste gedrückt ist\n"
+"        Das Bit \"pushbutton\" kann in der Befehlszeile angegeben werden,\n"
+"        indem der Name des Elements formatiert wird:\n"
+"            namei/mode=[toggle | pulse | hold]\n"
+"        Wenn der Modus mit einem Großbuchstaben beginnt, werden die "
+"Optionsfelder\n"
+"        zur Auswahl anderer Modi nicht angezeigt\n"
 
 #. type: Plain text
 #: src/hal/tools.adoc:189
@@ -158328,7 +158528,7 @@ msgid ""
 "automatically"
 msgstr ""
 "Nach dem ersten Durchlauf werden die Echtzeitmodule automatisch geladen "
-"(loadrt)."
+"(loadrt)"
 
 #. type: Plain text
 #: src/hal/twopass.adoc:82
@@ -190177,6 +190377,10 @@ msgstr "*Nur Durchstechen* (engl. pierce only)"
 #, no-wrap
 msgid "*Pierce Only* mode converts the loaded G-code program and then runs the program to pierce the material at the start position of each cut. Scribe and Spotting commands will be ignored and no pierce will take place in those locations.\n"
 msgstr ""
+"Der Modus *Pierce Only* (engl. für \"nur durchstechen\") konvertiert das "
+"geladene G-Code-Programm und führt dann das Programm aus, um das Material an "
+"der Startposition jedes Schnitts zu lochen. Ritz- und Punktierbefehle werden "
+"ignoriert, und es findet kein Lochstechen an diesen Stellen statt.\n"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2283
@@ -190411,7 +190615,7 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:2342
 #, no-wrap
 msgid "Cut Recovery"
-msgstr ""
+msgstr "Schnitt Wiederaufnahme (engl. cut recovery)"
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:2344
@@ -190429,6 +190633,13 @@ msgid ""
 "CUT RECOVERY panel will display automatically over top of the JOGGING panel "
 "when motion is paused."
 msgstr ""
+"Diese Funktion erzeugt eine Tafel CUT RECOVERY, die es ermöglicht, den "
+"Brenner während einer <<Plasma:paused-motion,unterbrochenen Bewegung>> ("
+"engl. paused motion)-Ereignisses von der Schneidbahn wegzubewegen, um den "
+"Brenner über einem Reststück des zu schneidenden Materials zu positionieren, "
+"so dass der Schnitt mit einem minimierten Lichtbogen-Divot neu beginnt.  Das "
+"Feld CUT RECOVERY wird automatisch über dem Feld JOGGING angezeigt, wenn die "
+"Bewegung angehalten wird."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2352
@@ -190443,6 +190654,16 @@ msgid ""
 "torch a distance equivalent to the *Kerf Width* parameter of the currently "
 "selected material."
 msgstr ""
+"Es ist vorzuziehen, die Brennerposition von dem Punkt aus anzupassen, an dem "
+"die angehaltene Bewegung aufgetreten ist, aber wenn vor dem Setzen des neuen "
+"Startpunkts eine Bewegung entlang des Schnittpfads erforderlich ist, kann "
+"der Benutzer die angehaltenen Bewegungssteuerungen (*REV*, *FWD* und ein "
+"*JOG-SPEED*-Schieberegler) oben im CUT RECOVERY-Bedienfeld verwenden.  "
+"Sobald der Benutzer mit der Positionierung des Brenners entlang der "
+"Schnittbahn zufrieden ist, erfolgt das Verlassen der Schnittbahn durch "
+"Drücken der Tasten *DIRECTION*.  Jedes Drücken der *DIRECTION*-Taste bewegt "
+"den Brenner um eine Entfernung, die dem Parameter *Schnittfugenbreite* des "
+"aktuell ausgewählten Materials entspricht."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2354
@@ -210327,6 +210548,8 @@ msgid ""
 "These User interfaces are a way to interact with linuxcnc outside of the "
 "graphical user interfaces."
 msgstr ""
+"Diese Benutzeroberflächen sind eine Möglichkeit, mit LinuxCNC außerhalb der "
+"grafischen Benutzeroberflächen zu interagieren."
 
 #. type: Labeled list
 #: src/user/user-intro.adoc:151
@@ -210798,10 +211021,10 @@ msgid ""
 "PostScript manually as follows:"
 msgstr ""
 "Da QCAD selbst eine GUI-Anwendung ist, erfordert die DXF-zu-PostScript-"
-"Konvertierung ein \"clicky clicky\" und kann nicht automatisiert und in das "
-"Makefile integriert werden. Außerdem wird nicht jeder QCAD auf seinem System "
-"installiert haben.  Daher werden sowohl die DXF-Dateien als auch die "
-"resultierenden Postscript-Dateien in Git gespeichert, und der normale "
+"Konvertierung ein \"klicker, klacker\" und kann nicht automatisiert und in "
+"das Makefile integriert werden. Außerdem wird nicht jeder QCAD auf seinem "
+"System installiert haben.  Daher werden sowohl die DXF-Dateien als auch die "
+"resultierenden PostScript-Dateien in Git gespeichert, und der normale "
 "Dokumentationserstellungsprozess verwendet nur die PostScript-Dateien. Wenn "
 "die DXF-Dateien bearbeitet werden, müssen sie wie folgt manuell in "
 "PostScript konvertiert werden:"
@@ -239974,6 +240197,19 @@ msgid ""
 "configurations can use a stepgen in position control mode or in velocity "
 "control mode with a PID."
 msgstr ""
+"Um die Komponente mit einem Encoder oder Stepgen zu betreiben, verwenden Sie "
+"den Modus \"C\". Der Pin B<scale> (engl. für Skalierung) sollte die Anzahl "
+"der Schritte oder Encoderzählungen zwischen den Taschenmitten sein. Der Pin "
+"B<width> (engl. für Breite) kann verwendet werden, um den Motor in einem "
+"gewissen Abstand vor der Taschenmitte anzuhalten, damit der Motor Zeit zum "
+"Abbremsen hat.  Im Modus \"C\" ist es möglich, entweder die in den anderen "
+"Modi verwendete Geschwindigkeits-/Richtungssteuerung zu verwenden oder den "
+"direkten Positionsmodus unter Verwendung des Pins mit Namen counts-target zu "
+"nutzen. Die interne Skalierung des Encoders oder Stepgen sollte auf 1.0 "
+"gesetzt werden. Für Encoder-Anwendungen wird eine PID hal-Komponente "
+"benötigt, während Stepgen-Konfigurationen einen Stepgen im "
+"Lageregelungsmodus oder im Geschwindigkeitsregelungsmodus mit einem PID "
+"verwenden können."
 
 #. type: Plain text
 #: man/man9/carousel.9:116
@@ -250298,7 +250534,7 @@ msgstr "(float r) width_us"
 #. type: Plain text
 #: man/man9/hostmot2.9:880
 msgid "Input pulse width in microseconds."
-msgstr "Breite des Eingansimpulses in Mikrosekunden (µs)"
+msgstr "Breite des Eingansimpulses in Mikrosekunden (µs)."
 
 #. type: TP
 #: man/man9/hostmot2.9:881

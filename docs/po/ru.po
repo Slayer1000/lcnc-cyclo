@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-09-21 23:32+0200\n"
-"PO-Revision-Date: 2023-09-27 13:16+0000\n"
+"PO-Revision-Date: 2023-09-28 23:50+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -31268,7 +31268,7 @@ msgstr "Бинарные файлы прошивки"
 #: src/drivers/hostmot2.adoc:26
 #, no-wrap
 msgid "50 Pin Header FPGA cards"
-msgstr ""
+msgstr "Карты FPGA с 50-контактным разъемом"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:30
@@ -31289,7 +31289,7 @@ msgstr "3x20 (144 I/O контактов): используя модуль hm2_p
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:33
 msgid "24-channel servo"
-msgstr "24 серво каналрв"
+msgstr "24 серво каналов"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:34
@@ -31350,7 +31350,7 @@ msgstr "4 серво-канала плюс 4 генератора step/dir"
 #: src/drivers/hostmot2.adoc:48
 #, no-wrap
 msgid "DB25 FPGA cards"
-msgstr "DB25 FPG карты"
+msgstr "DB25 FPGA карты"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:52
@@ -31396,17 +31396,22 @@ msgid ""
 "PCI- and PC-104/Plus-based Anything I/O boards). The hostmot2 driver must be "
 "loaded first, using a HAL command like this:"
 msgstr ""
+"Поддержка LinuxCNC прошивки HostMot2 разделена на общий драйвер под "
+"названием «hostmot2» и два низкоуровневых драйвера ввода-вывода для плат "
+"Anything I/O. Драйверы ввода-вывода низкого уровня — «hm2_7i43» и «hm2_pci» ("
+"для всех плат Anything I/O на базе PCI и PC-104/Plus). Сначала необходимо "
+"загрузить драйвер hostmot2 с помощью такой команды HAL:"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:72
 #, no-wrap
 msgid "loadrt hostmot2\n"
-msgstr ""
+msgstr "loadrt hostmot2\n"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:75
 msgid "See the hostmot2(9) man page for details."
-msgstr ""
+msgstr "Смотрите hostmot2(9) man страницу на предмет подробностей."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:80
@@ -31415,25 +31420,31 @@ msgid ""
 "running the HostMot2 firmware. The low-level I/O drivers provide this "
 "access. The low-level I/O drivers are loaded with commands like this:"
 msgstr ""
+"Драйвер hostmot2 сам по себе ничего не делает, ему нужен доступ к реальным "
+"платам, на которых установлена прошивка HostMot2. Драйверы ввода-вывода "
+"низкого уровня обеспечивают такой доступ. Драйверы ввода-вывода низкого "
+"уровня загружаются такими командами:"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:85
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "loadrt hm2_pci config=\"firmware=hm2/5i20/SVST8_4.BIT\n"
 "       num_encoders=3 num_pwmgens=3 num_stepgens=1\"\n"
 msgstr ""
+"loadrt hm2_pci config=\"firmware=hm2/5i20/SVST8_4.BIT\n"
+"       num_encoders=3 num_pwmgens=3 num_stepgens=1\"\n"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:88
 msgid "The config parameters are described in the hostmot2 man page."
-msgstr ""
+msgstr "Параметры конфигурации описаны на странице man hostmot2."
 
 #. type: SS
 #: src/drivers/hostmot2.adoc:89 man/man9/hostmot2.9:1431
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Watchdog"
-msgstr ""
+msgstr "Сторожевой таймер"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:93
@@ -31441,13 +31452,18 @@ msgid ""
 "The HostMot2 firmware may include a watchdog Module; if it does, the "
 "hostmot2 driver will use it."
 msgstr ""
+"Прошивка HostMot2 может включать модуль сторожевого таймера; если это так, "
+"то драйвер hostmot2 будет использовать его."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:96
+#, fuzzy
 msgid ""
 "The watchdog must be petted by LinuxCNC periodically or it will bite.  The "
 "hm2 write function (see below) pets the watchdog."
 msgstr ""
+"LinuxCNC необходимо периодически \"гладить сторожевого пса\", иначе он "
+"укусит. Функция записи hm2 (см. ниже) заботится о сторожевом таймере."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:104
@@ -31459,6 +31475,13 @@ msgid ""
 "pulses, and pwm- and step-generators keep generating signals (which are not "
 "relayed to the motors, because the I/O Pins have become inputs)."
 msgstr ""
+"Когда сторожевой таймер срабатывает, все контакты ввода/вывода платы "
+"отключаются от своих экземпляров модуля и становятся входами с высоким "
+"импедансом (поднимаются до высокого уровня). Состояние модулей прошивки "
+"HostMot2 не нарушается (за исключением конфигурации контактов ввода/вывода). "
+"Экземпляры энкодеров продолжают считать квадратурные импульсы, а ШИМ- и "
+"шаговые генераторы продолжают генерировать сигналы (которые не передаются на "
+"двигатели, поскольку контакты ввода-вывода стали входами)."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:107
@@ -31466,6 +31489,8 @@ msgid ""
 "Resetting the watchdog resets the I/O pins to the configuration chosen at "
 "load-time."
 msgstr ""
+"Сброс сторожевого таймера сбрасывает контакты ввода-вывода в конфигурацию, "
+"выбранную во время загрузки."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:110 man/man9/hostmot2.9:1452
@@ -31473,6 +31498,8 @@ msgid ""
 "If the firmware includes a watchdog, the following HAL objects will be "
 "exported:"
 msgstr ""
+"Если прошивка включает сторожевой таймер, будут экспортированы следующие "
+"объекты HAL:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:116
@@ -31481,6 +31508,10 @@ msgid ""
 "has not bit. If the watchdog has bit and the has_bit bit is True, the user "
 "can reset it to False to resume operation."
 msgstr ""
+"'has_bit' - (bit i/o) True, если сторожевой таймер сработал, False, если "
+"сторожевой таймер не срабатывал. Если сторожевой таймер сработал и бит "
+"has_bit имеет значение True, пользователь может сбросить его на False, чтобы "
+"возобновить работу."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:123
@@ -31490,23 +31521,29 @@ msgid ""
 "this amount of time passes between calls to the hm2 write function, the "
 "watchdog will bite."
 msgstr ""
+"'timeout_ns' - (u32 read/write) Тайм-аут сторожевого таймера в наносекундах. "
+"Оно инициализируется значением \"5000000\" (5 миллисекунд) во время загрузки "
+"модуля. Если между вызовами функции записи hm2 пройдет больше этого времени, "
+"сторожевой таймер сработает."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:124
 #, no-wrap
 msgid "HostMot2 Functions"
-msgstr ""
+msgstr "HostMot2 Функции"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:127
 msgid ""
 "'hm2_<BoardType>.<BoardNum>.read' - Read all inputs, update input HAL pins."
 msgstr ""
+"'hm2_<BoardType>.<BoardNum>.read' — прочитать все входы, обновить входные "
+"контакты HAL."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:129
 msgid "'hm2_<BoardType>.<BoardNum>.write' - Write all outputs."
-msgstr ""
+msgstr "'hm2_<BoardType>.<BoardNum>.write' — запись всех выходных данных."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:132
@@ -31515,6 +31552,8 @@ msgid ""
 "(This function is not available on the 7I43 due to limitations of the EPP "
 "bus.)"
 msgstr ""
+"'hm2_<BoardType>.<BoardNum>.read_gpio' — чтение только входных контактов "
+"GPIO. (Эта функция недоступна на 7I43 из-за ограничений шины EPP.)"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:135
@@ -31523,6 +31562,9 @@ msgid ""
 "and output pins only.  (This function is not available on the 7I43 due to "
 "limitations of the EPP bus.)"
 msgstr ""
+"'hm2_<BoardType>.<BoardNum>.write_gpio' — записывает только регистры "
+"управления GPIO и выходные контакты. (Эта функция недоступна на 7I43 из-за "
+"ограничений шины EPP.)"
 
 #. type: delimited block =
 #: src/drivers/hostmot2.adoc:142
@@ -31532,6 +31574,10 @@ msgid ""
 "in the standard 'read' and 'write' functions above, which are normally run "
 "in the servo thread."
 msgstr ""
+"Вышеупомянутые функции «read_gpio» и «write_gpio» обычно не нужны, поскольку "
+"биты GPIO считываются и записываются вместе со всем остальным в стандартных "
+"функциях «чтения» и «записи», указанных выше, которые обычно выполняются в "
+"servo thread."
 
 #. type: delimited block =
 #: src/drivers/hostmot2.adoc:148
@@ -31541,12 +31587,16 @@ msgid ""
 "the base thread. If you have need for this, please send an email and tell us "
 "about it, and what your application is."
 msgstr ""
+"Функции read_gpio и write_gpio были предусмотрены на случай, если "
+"потребуется очень быстрый (часто обновляемый) ввод-вывод. Эти функции должны "
+"выполняться в base thread. Если у вас есть в этом необходимость, отправьте "
+"электронное письмо и сообщите нам об этом и о том, какое у вас приложение."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:150
 #, no-wrap
 msgid "Pinouts"
-msgstr ""
+msgstr "Распиновка"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:158
@@ -31557,12 +31607,18 @@ msgid ""
 "available encoders, pwmgens, and stepgens are used. To get a pinout list for "
 "your configuration after loading LinuxCNC in the terminal window type:"
 msgstr ""
+"Драйвер hostmot2 не имеет определенной распиновки. Распиновка берется из "
+"прошивки, которую драйвер hostmot2 отправляет на плату Anything I/O. Каждая "
+"прошивка имеет разную распиновку, причем распиновка зависит от того, сколько "
+"доступных encoders, pwmgen и stepgens используется. Чтобы получить список "
+"контактов для вашей конфигурации после загрузки LinuxCNC, введите в окне "
+"терминала:"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:161
 #, no-wrap
 msgid "dmesg > hm2.txt\n"
-msgstr ""
+msgstr "dmesg > hm2.txt\n"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:165
@@ -31570,6 +31626,8 @@ msgid ""
 "The resulting text file will contain lots of information as well as the "
 "pinout for the HostMot2 and any error and warning messages."
 msgstr ""
+"Полученный текстовый файл будет содержать большое количество информации, а "
+"также распиновку HostMot2 и любые сообщения об ошибках и предупреждения."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:168
@@ -31577,6 +31635,8 @@ msgid ""
 "To reduce the clutter by clearing the message buffer before loading LinuxCNC "
 "type the following in the terminal window:"
 msgstr ""
+"Чтобы уменьшить беспорядок, очистив буфер сообщений перед загрузкой "
+"LinuxCNC, введите в окне терминала следующее:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:180
@@ -31588,11 +31648,18 @@ msgid ""
 "number, the connector and pin, and the usage. From this printout you will "
 "know the physical connections to your card based on your configuration."
 msgstr ""
+"Теперь, когда вы запускаете LinuxCNC, а затем выполняете команду «dmesg > hm2"
+".txt» в терминале, в вашем файле будет только информация с момента загрузки "
+"LinuxCNC вместе с распиновкой. Файл будет находиться в текущем каталоге окна "
+"терминала. Каждая строка будет содержать имя карты, номер карты, номер "
+"контакта ввода-вывода, разъем и контакт, а также использование. Из этой "
+"распечатки вы узнаете физические подключения к вашей карте в зависимости от "
+"вашей конфигурации."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:182
 msgid "An example of a 5I20 configuration:"
-msgstr ""
+msgstr "Пример конфигурации 5I20 :"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:189
@@ -31603,11 +31670,16 @@ msgid ""
 "BOARD=5i20\n"
 "CONFIG=\"firmware=hm2/5i20/SVST8_4.BIT num_encoders=1 num_pwmgens=1 num_stepgens=3\"\n"
 msgstr ""
+"[HOSTMOT2]\n"
+"DRIVER=hm2_pci\n"
+"BOARD=5i20\n"
+"CONFIG=\"firmware=hm2/5i20/SVST8_4.BIT num_encoders=1 num_pwmgens=1 "
+"num_stepgens=3\"\n"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:192
 msgid "The above configuration produced this printout."
-msgstr ""
+msgstr "Приведенная выше конфигурация создала эту распечатку."
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:222
@@ -31642,6 +31714,46 @@ msgid ""
 "[ 1141.053811] hm2/hm2_5i20.0: registered\n"
 "[ 1141.053815] hm2_5i20.0: initialized AnyIO board at 0000:02:02.0\n"
 msgstr ""
+"[ 1141.053386] hm2/hm2_5i20.0: 72 I/O Pins used:\n"
+"[ 1141.053394] hm2/hm2_5i20.0: IO Pin 000 (P2-01): IOPort\n"
+"[ 1141.053397] hm2/hm2_5i20.0: IO Pin 001 (P2-03): IOPort\n"
+"[ 1141.053401] hm2/hm2_5i20.0: IO Pin 002 (P2-05): Encoder #0, pin B (Input)"
+"\n"
+"[ 1141.053405] hm2/hm2_5i20.0: IO Pin 003 (P2-07): Encoder #0, pin A (Input)"
+"\n"
+"[ 1141.053408] hm2/hm2_5i20.0: IO Pin 004 (P2-09): IOPort\n"
+"[ 1141.053411] hm2/hm2_5i20.0: IO Pin 005 (P2-11): Encoder #0, pin Index "
+"(Input)\n"
+"[ 1141.053415] hm2/hm2_5i20.0: IO Pin 006 (P2-13): IOPort\n"
+"[ 1141.053418] hm2/hm2_5i20.0: IO Pin 007 (P2-15): PWMGen #0, pin Out0 (PWM "
+"or Up) (Output)\n"
+"[ 1141.053422] hm2/hm2_5i20.0: IO Pin 008 (P2-17): IOPort\n"
+"[ 1141.053425] hm2/hm2_5i20.0: IO Pin 009 (P2-19): PWMGen #0, pin Out1 (Dir "
+"or Down) (Output)\n"
+"[ 1141.053429] hm2/hm2_5i20.0: IO Pin 010 (P2-21): IOPort\n"
+"[ 1141.053432] hm2/hm2_5i20.0: IO Pin 011 (P2-23): PWMGen #0, pin Not-Enable "
+"(Output)\n"
+"<snip>...\n"
+"[ 1141.053589] hm2/hm2_5i20.0: IO Pin 060 (P4-25): StepGen #2, pin Step "
+"(Output)\n"
+"[ 1141.053593] hm2/hm2_5i20.0: IO Pin 061 (P4-27): StepGen #2, pin Direction "
+"(Output)\n"
+"[ 1141.053597] hm2/hm2_5i20.0: IO Pin 062 (P4-29): StepGen #2, pin (unused) "
+"(Output)\n"
+"[ 1141.053601] hm2/hm2_5i20.0: IO Pin 063 (P4-31): StepGen #2, pin (unused) "
+"(Output)\n"
+"[ 1141.053605] hm2/hm2_5i20.0: IO Pin 064 (P4-33): StepGen #2, pin (unused) "
+"(Output)\n"
+"[ 1141.053609] hm2/hm2_5i20.0: IO Pin 065 (P4-35): StepGen #2, pin (unused) "
+"(Output)\n"
+"[ 1141.053613] hm2/hm2_5i20.0: IO Pin 066 (P4-37): IOPort\n"
+"[ 1141.053616] hm2/hm2_5i20.0: IO Pin 067 (P4-39): IOPort\n"
+"[ 1141.053619] hm2/hm2_5i20.0: IO Pin 068 (P4-41): IOPort\n"
+"[ 1141.053621] hm2/hm2_5i20.0: IO Pin 069 (P4-43): IOPort\n"
+"[ 1141.053624] hm2/hm2_5i20.0: IO Pin 070 (P4-45): IOPort\n"
+"[ 1141.053627] hm2/hm2_5i20.0: IO Pin 071 (P4-47): IOPort\n"
+"[ 1141.053811] hm2/hm2_5i20.0: registered\n"
+"[ 1141.053815] hm2_5i20.0: initialized AnyIO board at 0000:02:02.0\n"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:228
@@ -31650,12 +31762,16 @@ msgid ""
 "Configuration screen for GPIOs. Some of the StepGen, Encoder and PWMGen will "
 "also show up as GPIOs in the HAL Configuration screen."
 msgstr ""
+"Что контакт ввода-вывода nnn будет соответствовать номеру контакта, "
+"показанному на экране конфигурации HAL для GPIO. Некоторые из StepGen, "
+"Encoder и PWMGen также будут отображаться как GPIO на экране конфигурации "
+"HAL."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:229
 #, no-wrap
 msgid "PIN Files"
-msgstr ""
+msgstr "PIN Файлы"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:233
@@ -31663,12 +31779,14 @@ msgid ""
 "The default pinout is described in a .PIN file (human-readable text).  When "
 "you install a firmware package the .PIN files are installed in"
 msgstr ""
+"Распиновка по умолчанию описана в файле .PIN (читабельный текст). При "
+"установке пакета прошивки файлы .PIN устанавливаются в"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:236
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "/usr/share/doc/hostmot2-firmware-<board>/\n"
-msgstr ""
+msgstr "/usr/share/doc/hostmot2-firmware-<board>/\n"
 
 #. type: Title ===
 #: src/drivers/hostmot2.adoc:238 src/drivers/hostmot2.adoc:290
@@ -31678,7 +31796,7 @@ msgstr ""
 #: src/drivers/hostmot2.adoc:379 src/drivers/hostmot2.adoc:706
 #, no-wrap
 msgid "Firmware"
-msgstr ""
+msgstr "Прошивка"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:245
@@ -31689,6 +31807,11 @@ msgid ""
 "There is more information about firmware and configuration in the "
 "'Configurations' section."
 msgstr ""
+"Выбранная прошивка (файл .BIT) и конфигурация загружаются с материнской "
+"платы ПК на материнскую карту Mesa при запуске LinuxCNC. Если вы используете "
+"Run In Place, вам все равно необходимо установить пакет hostmot2-firmware-"
+"<board>. Более подробная информация о прошивке и настройке находится в "
+"разделе «Конфигурации»."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:246 src/gcode/m-code.adoc:235
@@ -31696,7 +31819,7 @@ msgstr ""
 #: src/motion/external-offsets.adoc:47 src/motion/switchkins.adoc:109
 #, no-wrap
 msgid "HAL Pins"
-msgstr ""
+msgstr "HAL Контакты"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:252
@@ -31705,24 +31828,27 @@ msgid ""
 "Configuration' from the Machine menu. All the HAL pins and parameters can be "
 "found there. The following figure is of the 5I20 configuration used above."
 msgstr ""
+"Контакты HAL для каждой конфигурации можно увидеть, открыв «Show HAL "
+"Configuration» в меню «Machine». Там можно найти все контакты и параметры "
+"HAL. На следующем рисунке показана конфигурация 5I20, использованная выше."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/drivers/hostmot2.adoc:254 src/drivers/hostmot2.adoc:255
 #, no-wrap
 msgid "5i20 HAL Pins"
-msgstr ""
+msgstr "5i20 HAL Контакты"
 
 #. type: Target for macro image
 #: src/drivers/hostmot2.adoc:255
 #, no-wrap
 msgid "images/5i20-halpins.png"
-msgstr ""
+msgstr "images/5i20-halpins.png"
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:257
 #, no-wrap
 msgid "Configurations"
-msgstr ""
+msgstr "Конфигурации"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:263
@@ -31731,6 +31857,10 @@ msgid ""
 "you are trying to accomplish. You can get a reminder of what a particular "
 "firmware is for by looking at the name. Let's look at a couple of examples."
 msgstr ""
+"Прошивка Hostmot2 доступна в нескольких версиях, в зависимости от того, чего "
+"вы пытаетесь достичь. Вы можете получить напоминание о том, для чего нужна "
+"конкретная прошивка, посмотрев на название. Давайте посмотрим на пару "
+"примеров."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:269
@@ -31741,6 +31871,12 @@ msgid ""
 "servos, you could say 'num_encoders=3' and 'num_pwmgens=3' and recover 5 "
 "servos at 6 signals each, thus gaining 30 bits of GPIO."
 msgstr ""
+"В 7I43 (два порта) SV8 («Servo 8») будет рассчитан на 8 или меньше "
+"сервоприводов с использованием «классической» 4-осевой (на порт) сервоплаты "
+"7I33. Таким образом, 8 сервоприводов будут использовать все 48 сигналов в "
+"двух портах. Но если вам нужно только 3 сервопривода, вы можете сказать "
+"«num_encoders=3» и «num_pwmgens=3» и восстановить 5 сервоприводов по 6 "
+"сигналов каждый, получив таким образом 30 бит GPIO."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:278
@@ -31753,6 +31889,14 @@ msgid ""
 "and free up one port (and save a 7I47).  So in this way we can save two "
 "ports (48 bits) for GPIO."
 msgstr ""
+"Или, в 5I22 (четыре порта), SVST8_24 ('Servo 8, Stepper 24') будет для 8 "
+"сервоприводов или меньше (снова 7I33 x2) и 24 шаговых двигателей или меньше ("
+"7I47 x2). Это приведет к использованию всех четырех портов. Если вам нужно "
+"только 4 сервопривода, вы можете сказать «num_encoders=4» и «num_pwmgens=4» "
+"и восстановить 1 порт (и сохранить 7I33). А если вам нужно всего 12 "
+"степперов, вы можете сказать «num_stepgens=12» и освободить один порт (и "
+"сохранить 7I47). Таким образом, мы можем сохранить два порта (48 бит) для "
+"GPIO."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:283
@@ -31762,6 +31906,9 @@ msgid ""
 "not yet made it into the LinuxCNC official firmware packages, so check there "
 "too."
 msgstr ""
+"Вот таблицы прошивок, доступных в официальных пакетах. На веб-сайте "
+"Mesanet.com могут быть доступны дополнительные прошивки, которые еще не "
+"вошли в официальные пакеты прошивок LinuxCNC, поэтому проверьте и их."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:287
@@ -31769,12 +31916,15 @@ msgid ""
 "3x20 (6-port various) Default Configurations (The 3x20 comes in 1M, 1.5M, "
 "and 2M gate versions.  So far, all firmware is available in all gate sizes.)"
 msgstr ""
+"3x20 (различные 6 портов) Конфигурации по умолчанию (3x20 поставляется в "
+"версиях вентилей 1M, 1,5M и 2M. На данный момент вся прошивка доступна для "
+"всех размеров вентилей.)"
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:290 src/drivers/hostmot2.adoc:562
 #, no-wrap
 msgid "PWMGen"
-msgstr ""
+msgstr "PWMGen"
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:290 src/drivers/hostmot2.adoc:301
@@ -31784,7 +31934,7 @@ msgstr ""
 #: src/drivers/hostmot2.adoc:464
 #, no-wrap
 msgid "StepGen"
-msgstr ""
+msgstr "StepGen"
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:291 src/drivers/hostmot2.adoc:302
@@ -31794,19 +31944,19 @@ msgstr ""
 #: src/drivers/hostmot2.adoc:398
 #, no-wrap
 msgid "GPIO"
-msgstr ""
+msgstr "GPIO"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:291
 #, no-wrap
 msgid "SV24"
-msgstr ""
+msgstr "SV24"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:292
 #, no-wrap
 msgid "SVST16_24"
-msgstr ""
+msgstr "SVST16_24"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:298
@@ -31814,6 +31964,9 @@ msgid ""
 "5I22 (4-port PCI) Default Configurations (The 5I22 comes in 1M and 1.5M gate "
 "versions.  So far, all firmware is available in all gate sizes.)"
 msgstr ""
+"5I22 (4-порта PCI) Конфигурации по умолчанию (5I22 поставляется в версиях с "
+"воротами 1M и 1,5M. На данный момент вся прошивка доступна для всех размеров "
+"вентилей.)"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:301 src/drivers/hostmot2.adoc:312
@@ -31822,13 +31975,13 @@ msgstr ""
 #: src/drivers/hostmot2.adoc:379
 #, no-wrap
 msgid "PWM"
-msgstr ""
+msgstr "PWM"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:302
 #, no-wrap
 msgid "SV16"
-msgstr ""
+msgstr "SV16"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:303 src/drivers/hostmot2.adoc:315
@@ -31836,102 +31989,103 @@ msgstr ""
 #: src/drivers/hostmot2.adoc:372 src/drivers/hostmot2.adoc:383
 #, no-wrap
 msgid "SVST2_4_7I47"
-msgstr ""
+msgstr "SVST2_4_7I47"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:304 src/remap/remap.adoc:1918
 #, no-wrap
 msgid "72"
-msgstr ""
+msgstr "72"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:304
 #, no-wrap
 msgid "SVST8_8"
-msgstr ""
+msgstr "SVST8_8"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:305
 #, no-wrap
 msgid "SVST8_24"
-msgstr ""
+msgstr "SVST8_24"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:309
 msgid "5I23 (3-port PCI) Default Configurations (The 5I23 has 400k gates.)"
 msgstr ""
+"5I23 (3-порта PCI) Конфигурации по умолчанию (5I23 имеет 400 тыс. вентилей.)"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:313 src/drivers/hostmot2.adoc:330
 #: src/drivers/hostmot2.adoc:344 src/drivers/hostmot2.adoc:358
 #, no-wrap
 msgid "SV12"
-msgstr ""
+msgstr "SV12"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:314 src/drivers/hostmot2.adoc:331
 #, no-wrap
 msgid "SVST2_8"
-msgstr ""
+msgstr "SVST2_8"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:314 src/drivers/hostmot2.adoc:318
 #: src/drivers/hostmot2.adoc:331
 #, no-wrap
 msgid "8 (tbl5)"
-msgstr ""
+msgstr "8 (tbl5)"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:316 src/drivers/hostmot2.adoc:333
 #: src/drivers/hostmot2.adoc:346 src/remap/remap.adoc:1876
 #, no-wrap
 msgid "48"
-msgstr ""
+msgstr "48"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:316 src/drivers/hostmot2.adoc:333
 #, no-wrap
 msgid "SV12_2X7I48_72"
-msgstr ""
+msgstr "SV12_2X7I48_72"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:317 src/drivers/hostmot2.adoc:334
 #, no-wrap
 msgid "SV12IM_2X7I48_72"
-msgstr ""
+msgstr "SV12IM_2X7I48_72"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:317 src/drivers/hostmot2.adoc:334
 #, no-wrap
 msgid "12 (+IM)"
-msgstr ""
+msgstr "12 (+IM)"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:318 src/drivers/hostmot2.adoc:346
 #, no-wrap
 msgid "SVST4_8"
-msgstr ""
+msgstr "SVST4_8"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:319 src/drivers/hostmot2.adoc:335
 #: src/drivers/hostmot2.adoc:347 src/drivers/hostmot2.adoc:359
 #, no-wrap
 msgid "SVST8_4"
-msgstr ""
+msgstr "SVST8_4"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:319 src/drivers/hostmot2.adoc:335
 #: src/drivers/hostmot2.adoc:369 src/drivers/hostmot2.adoc:381
 #, no-wrap
 msgid "4 (tbl5)"
-msgstr ""
+msgstr "4 (tbl5)"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:320 src/drivers/hostmot2.adoc:336
 #: src/drivers/hostmot2.adoc:348 src/drivers/hostmot2.adoc:360
 #, no-wrap
 msgid "SVST8_4IM2"
-msgstr ""
+msgstr "SVST8_4IM2"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:320 src/drivers/hostmot2.adoc:321
@@ -31939,40 +32093,45 @@ msgstr ""
 #: src/drivers/hostmot2.adoc:349 src/drivers/hostmot2.adoc:360
 #, no-wrap
 msgid "8 (+IM)"
-msgstr ""
+msgstr "8 (+IM)"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:321 src/drivers/hostmot2.adoc:349
 #, no-wrap
 msgid "SVST8_8IM2"
-msgstr ""
+msgstr "SVST8_8IM2"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:322
 #, no-wrap
 msgid "SVTP6_7I39"
-msgstr ""
+msgstr "SVTP6_7I39"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:322
 #, no-wrap
 msgid "0 (6 BLDC)"
-msgstr ""
+msgstr "0 (6 BLDC)"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:326
 msgid "5I20 (3-port PCI) Default Configurations (The 5I20 has 200k gates.)"
 msgstr ""
+"5I20 (3-порта PCI) Конфигурации по умолчанию (5I20 имеет 200 тыс. вентилей.)"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:340
 msgid "4I68 (3-port PC/104) Default Configurations (The 4I68 has 400k gates.)"
 msgstr ""
+"4I68 (3-порта PC/104) Конфигурации по умолчанию (4I68 имеет 400 тыс. "
+"вентилей.)"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:354
 msgid "4I65 (3-port PC/104) Default Configurations (The 4I65 has 200k gates.)"
 msgstr ""
+"4I65 (3-порта PC/104) Конфигурации по умолчанию (4I65 имеет 200 тыс. "
+"вентилей.)"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:364
@@ -31984,36 +32143,38 @@ msgstr ""
 #: src/drivers/hostmot2.adoc:368 src/drivers/hostmot2.adoc:380
 #, no-wrap
 msgid "SV8"
-msgstr ""
+msgstr "SV8"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:369 src/drivers/hostmot2.adoc:381
 #, no-wrap
 msgid "SVST4_4"
-msgstr ""
+msgstr "SVST4_4"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:370 src/drivers/hostmot2.adoc:382
 #, no-wrap
 msgid "SVST4_6"
-msgstr ""
+msgstr "SVST4_6"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:370 src/drivers/hostmot2.adoc:382
 #, no-wrap
 msgid "6 (tbl3)"
-msgstr ""
+msgstr "6 (tbl3)"
 
 #. type: Table
 #: src/drivers/hostmot2.adoc:371
 #, no-wrap
 msgid "SVST4_12"
-msgstr ""
+msgstr "SVST4_12"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:376
 msgid "7I43 (2-port parallel) 200k gate versions, Default Configurations"
 msgstr ""
+"7I43 (2 порта, параллельный порт) версии 200k вентилей, конфигурации по "
+"умолчанию"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:392
@@ -32210,7 +32371,7 @@ msgid ""
 msgstr ""
 "Каждый степгенератор выделяет 2–6 контактов ввода-вывода (выбирается во "
 "время компиляции прошивки), но в настоящее время использует только два: "
-"выходы Step и Direction . сноска: [В настоящее время прошивка поддерживает "
+"выходы Step и Direction.  footnote: [В настоящее время прошивка поддерживает "
 "выходы многофазных шаговых двигателей, но драйвер этого не делает. "
 "Приглашаются заинтересованные добровольцы.]"
 
@@ -32620,6 +32781,18 @@ msgid ""
 "GPIO pins and I/O pins used as outputs by active module instances have this "
 "parameter."
 msgstr ""
+"`is_opendrain` - (Bit, RW) Если этот параметр имеет значение false, GPIO "
+"ведет себя как обычный выходной контакт: контакт ввода-вывода на разъеме "
+"переключается на значение, указанное выводом  HAL `out` (возможно, "
+"инвертированное). Если этот параметр имеет значение true, GPIO ведет себя "
+"как контакт с открытым стоком. Запись 0 на вывод HAL «out» переводит контакт "
+"ввода-вывода в низкий уровень, запись 1 на вывод HAL «out» переводит контакт "
+"ввода-вывода в состояние с высоким импедансом. В этом состоянии с высоким "
+"импедансом контакт ввода-вывода является плавающим (слабо подтянут к "
+"высокому уровню), и другие устройства могут управлять значением; "
+"результирующее значение на контакте ввода-вывода доступно на контактах `in` "
+"и `in_not`. Этот параметр имеют только полные GPIO  контакты и контакты "
+"ввода-вывода, используемые в качестве выходов активными экземплярами модуля."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:642
@@ -32628,6 +32801,9 @@ msgid ""
 "`Instance` is a two-digit number that corresponds to the HostMot2 encoder "
 "instance number.  There are _num_encoders_ instances, starting with 00."
 msgstr ""
+"Энкодеры имеют имена типа `hm2_<BoardType>.<BoardNum>.encoder.<Instance>.`. "
+"«Instance» — это двузначное число, соответствующее номеру экземпляра "
+"энкодера HostMot2. Существуют экземпляры _num_encoders_,  начиная с 00."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:646
@@ -32636,6 +32812,10 @@ msgid ""
 "firmware was compiled.  Three-pin encoders use A, B, and Index (sometimes "
 "also known as Z).  Four-pin encoders use A, B, Index, and Index-mask."
 msgstr ""
+"Каждый энкодер использует три или четыре контакта ввода-вывода, в "
+"зависимости от того, как была скомпилирована прошивка. Трехконтактные "
+"энкодеры используют A, B и Index (иногда также известный как Z). "
+"Четырехконтактные энкодеры используют A, B, Index и Index-mask."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:650 man/man9/hostmot2.9:281
@@ -32645,26 +32825,38 @@ msgid ""
 "the software encoder component.  Each encoder instance has the following "
 "pins and parameters:"
 msgstr ""
+"Представление энкодера hm2 аналогично описанному в Canonical Device "
+"Interface (в документе HAL Общий справочник) и компоненту программного "
+"кодера. Каждый экземпляр энкодера имеет следующие контакты и параметры:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:654
 msgid "`count` - (s32, Out) Number of encoder counts since the previous reset."
 msgstr ""
+"`count` - (s32, Out) Количество отсчетов энкодера с момента предыдущего "
+"сброса."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:657
+#, fuzzy
 msgid ""
 "`index-enable` - (Bit, I/O) When this pin is set to True, the count (and "
 "therefore also position) are reset to zero on the next Index (Phase-Z) "
 "pulse.  At the same time, index-enable is reset to zero to indicate that the "
 "pulse has occurred."
 msgstr ""
+"`index-enable` - (Bit, I/O). Когда этот вывод установлен в значение True, "
+"счетчик (и, следовательно, также позиция) сбрасываются в ноль при следующем "
+"индексном импульсе (Phase-Z). В то же время index-enable сбрасывается в "
+"ноль, указывая на то, что импульс был."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:658
 msgid ""
 "`position` - (Float, Out) Encoder position in position units (count / scale)."
 msgstr ""
+"`position` - (Float, Out) Положение энкодера в единицах положения (count / "
+"scale)."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:659
@@ -32672,6 +32864,8 @@ msgid ""
 "`rawcounts` - (s32, Out) Total number of encoder counts since the start, not "
 "adjusted for index or reset."
 msgstr ""
+"`rawcounts` — (s32, Out) Общее количество отсчетов энкодера с момента "
+"запуска, без поправки на индекс или сброс."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:662
@@ -32681,6 +32875,10 @@ msgid ""
 "driver does not reset this pin to FALSE after resetting the count to 0, that "
 "is the user's job."
 msgstr ""
+"`reset` - (Bit, In) Когда этот вывод имеет значение TRUE, контакты счета и "
+"положения устанавливаются в 0. На значение контакта скорости это не влияет. "
+"Драйвер не сбрасывает этот вывод на FALSE после сброса счетчика на 0, это "
+"задача пользователя."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:663
@@ -32688,6 +32886,8 @@ msgid ""
 "`velocity` - (Float, Out) Estimated encoder velocity in position units per "
 "second."
 msgstr ""
+"`velocity` - (Float, Out) Расчетная скорость энкодера в единицах положения в "
+"секунду."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:669
@@ -32697,6 +32897,10 @@ msgid ""
 "frequency to velocity converter with a single input on Phase A when set to "
 "true."
 msgstr ""
+"`counter-mode` - (Bit, RW) Установите значение False (по умолчанию) для "
+"Quadrature. Установите значение True для «Up/Down» или для одного входа на "
+"Phase A. Может использоваться для преобразователя частоты в скорость с одним "
+"входом на Phase A, если установлен в значение true."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:675
@@ -32708,6 +32912,13 @@ msgid ""
 "sample clock runs at 33 MHz on the PCI Anything I/O cards and 50 MHz on the "
 "7I43."
 msgstr ""
+"`filter` - (Bit, RW) Если установлено значение True (по умолчанию), "
+"квадратурному счетчику требуется 15 тактов для регистрации изменения на "
+"любой из трех входных линий (любой импульс короче этого значения отвергается "
+"как шум). Если установлено значение False, квадратурному счетчику "
+"потребуется всего 3 такта для регистрации изменения. Тактовая частота "
+"выборки энкодера работает на частоте 33 МГц на картах ввода-вывода PCI "
+"Anything I/O и 50 МГц на 7I43."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:679
@@ -32716,6 +32927,9 @@ msgid ""
 "input pin triggers the Index event (if index-enable is True).  If set to "
 "False, the falling edge triggers."
 msgstr ""
+"`index-invert` - (Bit, RW) Если установлено значение True, нарастающий фронт "
+"входного контакта индекса запускает событие Index  (если index-enable равно "
+"true). Если установлено значение False, запускает задний фронт."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:683
@@ -32724,6 +32938,10 @@ msgid ""
 "effect if the Index-Mask input pin is True (or False, depending on the "
 "`index-mask-invert` pin below)."
 msgstr ""
+"`index-mask` - (Bit, RW) Если установлено значение True, входной контакт "
+"Index имеет эффект только в том случае, если входной контакт Index-Mask "
+"имеет значение True (или False, в зависимости от контакта `index-mask-invert`"
+" ниже) ."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:687
@@ -32731,6 +32949,9 @@ msgid ""
 "`index-mask-invert` - (Bit, RW) If set to True, Index-Mask must be False for "
 "Index to have an effect.  If set to False, the `Index-Mask` pin must be True."
 msgstr ""
+"`index-mask-invert` - (Bit, RW) Если установлено значение True, Index-Mask "
+"должен быть False, чтобы индекс имел эффект. Если установлено значение "
+"False, контакт Index-Mask должен быть True."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:693
@@ -32741,6 +32962,11 @@ msgid ""
 "encoder would have 100 counts per revolution as it only uses the rising edge "
 "of A and direction is B."
 msgstr ""
+"`scale` - (Float, RW) Преобразует из «счетных» единиц в единицы «позиции». "
+"Квадратурный энкодер обычно имеет 4 отсчета на импульс, поэтому энкодер со "
+"скоростью 100 PPR будет иметь 400 отсчетов на оборот. В `.counter-mode` "
+"энкодер со скоростью 100 PPR будет иметь 100 отсчетов на оборот, поскольку "
+"он использует только нарастающий фронт сигнала A и направление B."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:703
@@ -32753,12 +32979,19 @@ msgid ""
 "guessed.  This parameter specifies how long to wait for the next pulse, "
 "before reporting the encoder stopped.  This parameter is in seconds."
 msgstr ""
+"`vel-timeout` - (Float, RW) Когда энкодер движется медленнее, чем один "
+"импульс каждый раз, когда драйвер считывает счетчик из FPGA (в функции "
+"hm2_read()), скорость оценить труднее. Драйвер может ждать поступления "
+"следующего импульса несколько итераций, при этом сообщая о верхней границе "
+"скорости энкодера, которую можно точно угадать. Этот параметр определяет, "
+"как долго ждать следующего импульса, прежде чем сообщить об остановке "
+"энкодера. Этот параметр указывается в секундах."
 
 #. type: Title ==
 #: src/drivers/hostmot2.adoc:704
 #, no-wrap
 msgid "5I25 Configuration"
-msgstr ""
+msgstr "5I25 Конфигурация"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:711
@@ -32767,6 +33000,9 @@ msgid ""
 "with.  So the `firmware=xxx.BIT` is not part of the hm2_pci configuration "
 "string when using a 5I25."
 msgstr ""
+"Прошивка 5I25 поставляется предустановленной для дочерней карты, с которой "
+"она приобретена. Таким образом, `firmware=xxx.BIT` не является частью строки "
+"конфигурации hm2_pci при использовании 5I25."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:716
@@ -32774,6 +33010,8 @@ msgid ""
 "Example configurations of the 5I25/7I76 and 5I25/7I77 cards are included in "
 "the <<sub:configuration-selector,Configuration Selector>>."
 msgstr ""
+"Примеры конфигураций плат 5I25/7I76 и 5I25/7I77 включены в раздел <<sub"
+":configuration-selector,Configuration Selector>>."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:719
@@ -32781,12 +33019,14 @@ msgid ""
 "If you like to roll your own configuration the following examples show how "
 "to load the drivers in the HAL file."
 msgstr ""
+"Если вы хотите создать собственную конфигурацию, в следующих примерах "
+"показано, как загрузить драйверы в файл HAL."
 
 #. type: Block title
 #: src/drivers/hostmot2.adoc:720
 #, no-wrap
 msgid "5I25 + 7I76 Card"
-msgstr ""
+msgstr "5I25 + 7I76 карта"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:725 src/drivers/hostmot2.adoc:735
@@ -32795,6 +33035,8 @@ msgid ""
 "# load the generic driver\n"
 "loadrt hostmot2\n"
 msgstr ""
+"#загрузить универсальный драйвер\n"
+"loadrt hostmot2\n"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:728
@@ -32803,12 +33045,14 @@ msgid ""
 "# load the PCI driver and configure\n"
 "loadrt hm2_pci config=\"num_encoders=1 num_stepgens=5 sserial_port_0=0XXX\"\n"
 msgstr ""
+"# загрузите и настройте драйвер PCI\n"
+"loadrt hm2_pci config=\"num_encoders=1 num_stepgens=5 sserial_port_0=0XXX\"\n"
 
 #. type: Block title
 #: src/drivers/hostmot2.adoc:730
 #, no-wrap
 msgid "5I25 + 7I77 Card"
-msgstr ""
+msgstr "5I25 + 7I77 карта"
 
 #. type: delimited block -
 #: src/drivers/hostmot2.adoc:738
@@ -32817,12 +33061,14 @@ msgid ""
 "# load the PCI driver and configure\n"
 "loadrt hm2_pci config=\"num_encoders=6 num_pwmgens=6 sserial_port_0=0XXX\"\n"
 msgstr ""
+"# загрузите и настройте драйвер PCI\n"
+"loadrt hm2_pci config=\"num_encoders=6 num_pwmgens=6 sserial_port_0=0XXX\"\n"
 
 #. type: Title ===
 #: src/drivers/hostmot2.adoc:740
 #, no-wrap
 msgid "SSERIAL Configuration"
-msgstr ""
+msgstr "SSERIAL Конфигурация"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:747
@@ -32833,12 +33079,17 @@ msgid ""
 "in the section called SOFTWARE PROCESS DATA MODES) or see the manual page of "
 "link:../man/man9/sserial.9.html[SSERIAL(9)]."
 msgstr ""
+"Строка конфигурации `sserial_port_0=0XXX` устанавливает некоторые параметры "
+"для дочерней smart serial карты. Эти параметры индивидуальны для каждой "
+"дочерней карты. Дополнительную информацию о точном использовании см. в "
+"руководстве Mesa (обычно в разделе SOFTWARE PROCESS DATA MODES) или на "
+"странице руководства по ссылке:../man/man9/sserial.9.html[SSERIAL(9)]."
 
 #. type: Title ===
 #: src/drivers/hostmot2.adoc:748
 #, no-wrap
 msgid "7I77 Limits"
-msgstr ""
+msgstr "7I77 Пределы"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:752
@@ -32846,6 +33097,8 @@ msgid ""
 "The minlimit and maxlimit are bounds on the pin value (in this case the "
 "analog out value) fullscalemax is the scale factor."
 msgstr ""
+"Minlimit и maxlimit являются границами значения контакта (в данном случае "
+"значение аналогового выхода), а Fullscalemax — масштабный коэффициент."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:754
@@ -32853,12 +33106,16 @@ msgid ""
 "These are by default set to the analog in or analog range (most likely in "
 "Volts)."
 msgstr ""
+"По умолчанию они установлены на аналоговый вход или аналоговый диапазон ("
+"скорее всего, в вольтах)."
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:756
 msgid ""
 "So for example on the 7I77 +-10 V analog outputs, the default values are:"
 msgstr ""
+"Так, например, для аналоговых выходов 7I77 +-10 В значения по умолчанию "
+"следующие:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:760
@@ -32868,13 +33125,20 @@ msgid ""
 "maxlimit: +10\n"
 "maxfullscale: 10 +"
 msgstr ""
+"minlimit: -10\n"
+"maxlimit: +10\n"
+"maxfullscale: 10 +"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:763
+#, fuzzy
 msgid ""
 "If you wanted to say scale the analog out of a channel to IPS for a velocity "
 "mode servo (say 24 IPS max) you could set the limits like this:"
 msgstr ""
+"Если вы хотите масштабировать аналоговый выход канала до IPS для "
+"сервопривода в режиме скорости (скажем, максимум 24 IPS), вы можете "
+"установить такие ограничения:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:767
@@ -32884,6 +33148,9 @@ msgid ""
 "maxlimit: +24\n"
 "maxfullscale: 24 +"
 msgstr ""
+"minlimit: -24\n"
+"maxlimit: +24\n"
+"maxfullscale: 24 +"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:770
@@ -32891,6 +33158,9 @@ msgid ""
 "If you wanted to scale the analog out of a channel to RPM for a 0 to 6000 "
 "RPM spindle with 0-10 V control you could set the limits like this:"
 msgstr ""
+"Если вы хотите масштабировать аналоговый сигнал канала до числа оборотов в "
+"минуту для шпинделя от 0 до 6000 об/мин с управлением 0–10 В, вы можете "
+"установить следующие ограничения:"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:775
@@ -32901,12 +33171,16 @@ msgid ""
 "maxfullscale: 6000\n"
 "(this would prevent unwanted negative output voltages from being set)"
 msgstr ""
+"minlimit: 0\n"
+"maxlimit: 6000\n"
+"maxfullscale: 6000\n"
+"(это предотвратит установку нежелательных отрицательных выходных напряжений.)"
 
 #. type: Title ===
 #: src/drivers/hostmot2.adoc:776 src/plasma/qtplasmac.adoc:4110
 #, no-wrap
 msgid "Example Configurations"
-msgstr ""
+msgstr "Примеры конфигураций"
 
 #. type: Plain text
 #: src/drivers/hostmot2.adoc:787
@@ -32921,6 +33195,16 @@ msgid ""
 "parameters that your configuration gave you, open the Show HAL Configuration "
 "window from the Machine menu, or do `dmesg` as outlined above."
 msgstr ""
+"Несколько примеров конфигураций оборудования Mesa включены в состав "
+"LinuxCNC. Конфигурации расположены в разделах hm2-servo и hm2-stepper "
+"раздела <<sub:configuration-selector,Configuration Selector>>. Как правило, "
+"вам потребуется плата, установленная для конфигурации, которую вы выбираете "
+"для загрузки. Примеры — хорошая отправная точка, они сэкономят вам время. "
+"Просто выберите подходящий пример из Configuration Selector LinuxCNC и "
+"сохраните копию на своем компьютере, чтобы ее можно было редактировать. "
+"Чтобы увидеть точные контакты и параметры, которые предоставила вам ваша "
+"конфигурация, откройте окно «Show HAL Configuration» из меню «Machine » или "
+"выполните команду «dmesg», как описано выше."
 
 #. type: Title =
 #: src/drivers/hal_gpio.adoc:6
@@ -33718,6 +34002,17 @@ msgid ""
 "• fnct_15_write_multiple_coils +\n"
 "• fnct_16_write_multiple_registers +"
 msgstr ""
+"Код функции транзакции Modbus (смотрите ссылку:https://modbus.org/specs."
+"php[specifications]):\n"
+"\n"
+"• fnct_01_read_coils +\n"
+"• fnct_02_read_discrete_inputs +\n"
+"• fnct_03_read_holding_registers +\n"
+"• fnct_04_read_input_registers      +\n"
+"• fnct_05_write_single_coil +\n"
+"• fnct_06_write_single_register +\n"
+"• fnct_15_write_multiple_coils +\n"
+"• fnct_16_write_multiple_registers +"
 
 #. type: Table
 #: src/drivers/mb2hal.adoc:107
@@ -205353,13 +205648,13 @@ msgstr ""
 #: man/man9/hostmot2.9:1
 #, no-wrap
 msgid "HOSTMOT2"
-msgstr ""
+msgstr "HOSTMOT2"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:5
 msgid ""
 "hostmot2 - LinuxCNC HAL driver for the Mesa Electronics HostMot2 firmware."
-msgstr ""
+msgstr "hostmot2 — HAL-драйвер LinuxCNC для прошивки Mesa Electronics HostMot2."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:8
@@ -205367,6 +205662,8 @@ msgid ""
 "See the config modparam section below for Mesa card configuration.  "
 "Typically hostmot2 is loaded with no parameters unless debugging is required."
 msgstr ""
+"См. раздел config modparam ниже для настройки карты Mesa. Обычно хостmot2 "
+"загружается без параметров, если не требуется отладка."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:10
@@ -205374,24 +205671,28 @@ msgid ""
 "B<loadrt hostmot2 [debug_idrom=>I<N>B<] [debug_module_descriptors=>I<N>B<] "
 "[debug_pin_descriptors=>I<N>B<] [debug_modules=>I<N>B<]>"
 msgstr ""
+"B<loadrt hostmot2 [debug_idrom=>I<N>B<] [debug_module_descriptors=>I<N>B<] "
+"[debug_pin_descriptors=>I<N>B<] [debug_modules=>I<N>B<]>"
 
 #. type: TP
 #: man/man9/hostmot2.9:10
 #, no-wrap
 msgid "B<debug_idrom> [default: 0]"
-msgstr ""
+msgstr "B<debug_idrom> [default: 0]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:13
 msgid ""
 "Developer/debug use only! Enable debug logging of the HostMot2 IDROM header."
 msgstr ""
+"Только для разработчиков/отладки! Включите ведение журнала отладки заголовка "
+"IDROM HostMot2."
 
 #. type: TP
 #: man/man9/hostmot2.9:13
 #, no-wrap
 msgid "B<debug_module_descriptors> [default: 0]"
-msgstr ""
+msgstr "B<debug_module_descriptors> [default: 0]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:16
@@ -205399,12 +205700,14 @@ msgid ""
 "Developer/debug use only! Enables debug logging of the HostMot2 Module "
 "Descriptors."
 msgstr ""
+"Только для разработчиков/отладки! Включает ведение журнала отладки "
+"дескрипторов модулей HostMot2."
 
 #. type: TP
 #: man/man9/hostmot2.9:16
 #, no-wrap
 msgid "B<debug_pin_descriptors> [default: 0]"
-msgstr ""
+msgstr "B<debug_pin_descriptors> [default: 0]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:19
@@ -205412,24 +205715,28 @@ msgid ""
 "Developer/debug use only! Enables debug logging of the HostMot2 Pin "
 "Descriptors."
 msgstr ""
+"Только для разработчиков/отладки! Включает ведение журнала отладки "
+"дескрипторов контактов HostMot2."
 
 #. type: TP
 #: man/man9/hostmot2.9:19
 #, no-wrap
 msgid "B<debug_modules> [default: 0]"
-msgstr ""
+msgstr "B<debug_modules> [default: 0]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:22
 msgid ""
 "Developer/debug use only! Enables debug logging of the HostMot2 Modules used."
 msgstr ""
+"Только для разработчиков/отладки! Включает ведение журнала отладки "
+"используемых модулей HostMot2."
 
 #. type: TP
 #: man/man9/hostmot2.9:22
 #, no-wrap
 msgid "B<use_serial_numbers> [default: 0]"
-msgstr ""
+msgstr "B<use_serial_numbers> [default: 0]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:29
@@ -205442,6 +205749,14 @@ msgid ""
 "the board.  This will make configs less portable, but does mean that boards "
 "can be re-connected less carefully."
 msgstr ""
+"При создании контактов HAL для устройств с smart-serial интерфейсом "
+"называйте контакты по серийному номеру платы, а не по тому, к какой плате и "
+"порту они подключены. Если для этой опции установлено значение 1, контакты "
+"будут иметь имена типа B<hm2_8i20.1234.current>, а не "
+"B<hm2_5i23.0.8i20.0.1.current>. Идентификатор состоит из последних 4 цифр "
+"серийного номера платы, который обычно указан на наклейке на плате. Это "
+"сделает конфигурации менее переносимыми, но означает, что платы можно будет "
+"повторно подключать менее осторожно."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:34
@@ -205452,6 +205767,11 @@ msgid ""
 "anything can happen.  Currently drivers are available for PCI, Ethernet, SPI "
 "and EPP interfaced cards."
 msgstr ""
+"Hostmot2 — это драйвер устройства, который связывает прошивку Mesa или "
+"Litehm2 HostMot2 с LinuxCNC HAL. Этот драйвер сам по себе ничего не делает, "
+"платы, на которых фактически работает прошивка, требуют собственных "
+"драйверов, прежде чем что-либо произойдет. В настоящее время доступны "
+"драйверы для карт с интерфейсом PCI, Ethernet, SPI и EPP."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:38
@@ -205461,12 +205781,16 @@ msgid ""
 "called \"Modules\".  The firmware is configured, at firmware compile time, "
 "to provide zero or more instances of each of these Modules."
 msgstr ""
+"Прошивка HostMot2 предоставляет такие модули, как энкодеры, генераторы ШИМ, "
+"генераторы step/dir и контакты ввода-вывода общего назначения (GPIO). Эти "
+"вещи называются «Модули». Во время компиляции встроенное ПО настраивается "
+"так, чтобы предоставлять ноль или более экземпляров каждого из этих модулей."
 
 #. type: SS
 #: man/man9/hostmot2.9:39
 #, no-wrap
 msgid "Board I/O Pins"
-msgstr ""
+msgstr "Контакты ввода/вывода платы"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:43
@@ -205475,6 +205799,10 @@ msgid ""
 "computer via PCI, Ethernet, SPI, or EPP, and interfaces with motion control "
 "hardware, such as servos and stepper motors via I/O pins on the board."
 msgstr ""
+"Прошивка HostMot2 работает на плате FPGA. Плата взаимодействует с "
+"компьютером через PCI, Ethernet, SPI или EPP, а также взаимодействует с "
+"оборудованием управления движением, таким как сервоприводы и шаговые "
+"двигатели, через контакты ввода-вывода на плате."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:47
@@ -205485,6 +205813,12 @@ msgid ""
 "default all Module instances are enabled, and all the board's pins are used "
 "by the Module instances."
 msgstr ""
+"Каждый контакт ввода-вывода во время загрузки драйвера платы может быть "
+"настроен для использования одной из двух целей: либо в качестве конкретного "
+"контакта конкретного экземпляра модуля (encoder, pwmgen, Stepgen и т. д.), "
+"либо в качестве цифрового контакта ввода-вывода общего назначения. По "
+"умолчанию все экземпляры модулей включены, и все контакты платы используются "
+"экземплярами модуля."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:50
@@ -205493,6 +205827,9 @@ msgid ""
 "specifying a hostmot2 config string modparam.  Any pins which belong to "
 "Module instances that have been disabled automatically become GPIOs."
 msgstr ""
+"Пользователь может отключить экземпляры модуля во время загрузки драйвера "
+"платы, указав modparam строки конфигурации hostmot2. Любые контакты, "
+"принадлежащие отключенным экземплярам модуля, автоматически становятся GPIO."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:55
@@ -205504,12 +205841,19 @@ msgid ""
 "requirements of the owning Module, and have a more limited interface in "
 "HAL.  This is described in the General Purpose I/O section below."
 msgstr ""
+"Все контакты ввода-вывода имеют некоторое присутствие HAL, независимо от "
+"того, принадлежат ли они к активному экземпляру модуля или являются полными "
+"GPIO. GPIO можно переключать (во время выполнения) между входами, "
+"нормальными выходами и открытыми стоками, а также иметь гибкий интерфейс "
+"HAL. Контакты ввода-вывода, принадлежащие активным экземплярам модуля, "
+"ограничены требованиями модуля-владельца и имеют более ограниченный "
+"интерфейс в HAL. Это описано в разделе «Ввод-вывод общего назначения» ниже."
 
 #. type: SS
 #: man/man9/hostmot2.9:56
 #, no-wrap
 msgid "config modparam"
-msgstr ""
+msgstr "config modparam"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:60
@@ -205520,6 +205864,11 @@ msgid ""
 "passed to and parsed by the hostmot2 driver when the board-driver registers "
 "the board."
 msgstr ""
+"Все модули драйверов платы (hm2_pci, hm2_eth и т. д.) во время загрузки "
+"принимают modparam в виде массива строк с именем «config». Этот массив имеет "
+"одну строку конфигурации для каждой платы, которую должен использовать "
+"драйвер. Строка конфигурации каждой платы передается и анализируется "
+"драйвером hostmot2, когда драйвер платы регистрирует плату."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:62
@@ -205527,6 +205876,8 @@ msgid ""
 "The config string can contain spaces, so it is usually a good idea to wrap "
 "the whole thing in double-quotes (the \" character)."
 msgstr ""
+"Строка конфигурации может содержать пробелы, поэтому обычно рекомендуется "
+"заключить ее в двойные кавычки (символ \")."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:64
@@ -205534,6 +205885,7 @@ msgid ""
 "The comma character (,) separates members of the config array from each "
 "other."
 msgstr ""
+"Символ запятой (,) отделяет элементы массива конфигурации друг от друга."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:66
@@ -205541,12 +205893,18 @@ msgid ""
 "For example, if your control computer has one 5I20 and one 5I23 you might "
 "load the hm2_pci driver with a HAL command (in halcmd) something like this:"
 msgstr ""
+"Например, если на вашем управляющем компьютере есть одна 5I20 и одна 5I23, "
+"вы можете загрузить драйвер hm2_pci с помощью команды HAL (в halcmd) "
+"примерно так:"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:70
 #, no-wrap
 msgid "B<loadrt hm2_pci config=\"firmware=hm2/5i20/SVST8_4.BIT num_encoders=3 num_pwmgens=3 num_stepgens=3,firmware=hm2/5i23/SVSS8_8.BIT sserial_port_0=0000 num_encoders=4\">\n"
 msgstr ""
+"B<loadrt hm2_pci config=\"firmware=hm2/5i20/SVST8_4.BIT num_encoders=3 "
+"num_pwmgens=3 num_stepgens=3,firmware=hm2/5i23/SVSS8_8.BIT "
+"sserial_port_0=0000 num_encoders=4\">\n"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:78
@@ -205560,11 +205918,19 @@ msgid ""
 "not moved around.  Best to try loading it and see what the detection order "
 "is."
 msgstr ""
+"Примечание: предполагается, что драйвер hm2_pci сначала обнаруживает 5I20, а "
+"затем 5I23. Если порядок обнаружения не соответствует порядку строк "
+"конфигурации, драйвер hostmot2 откажется загружать прошивку, а драйвер платы "
+"(hm2_pci и т. д.) не сможет загрузиться. Насколько мне известно, невозможно "
+"предсказать порядок, в котором платы PCI будут обнаружены драйвером, но "
+"порядок обнаружения будет постоянным, пока платы PCI не будут перемещаться. "
+"Лучше всего попробовать загрузить его и посмотреть, каков порядок "
+"обнаружения."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:80
 msgid "The valid entries in the format string are:"
-msgstr ""
+msgstr "Допустимые записи в строке формата:"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:105
@@ -205594,12 +205960,35 @@ msgid ""
 " [num_xy2mods=>I<N>B<]\n"
 " [enable_raw]>\n"
 msgstr ""
+"B<[firmware=>I<F>B<]>\n"
+" [num_dplls=I<N>B<]\n"
+" [num_encoders=>I<N>B<]\n"
+" [ssi_chan_>I<N>B<=>I<abc%nq>B<]\n"
+" [biss_chan_>I<N>B<=>I<abc%nq>B<]\n"
+" [fanuc_chan_>I<N>B<=>I<abc%nq>B<]\n"
+" [num_inmuxs=>I<N>B<]\n"
+" [num_inms=>I<N>B<]\n"
+" [num_resolvers=>I<N>B<]\n"
+" [num_pwmgens=>I<N>B<]\n"
+" [num_3pwmgens=>I<N>B<]\n"
+" [num_oneshots=>I<N>B<]\n"
+" [num_periodms=>I<N>B<]\n"
+" [num_rcpwmgens=>I<N>B<]\n"
+" [num_stepgens=>I<N>B<]\n"
+" [stepgen_width=>I<N>B<]\n"
+" [sserial_port_>I<0>B<=>I<00000000>B<]\n"
+" [num_bspis=>I<N>B<]\n"
+" [num_leds=>I<N>B<]\n"
+" [num_ssrs=>I<N>B<]\n"
+" [num_outms=>I<N>B<]\n"
+" [num_xy2mods=>I<N>B<]\n"
+" [enable_raw]>\n"
 
 #. type: TP
 #: man/man9/hostmot2.9:106
 #, no-wrap
 msgid "B<firmware> [optional]"
-msgstr ""
+msgstr "B<firmware> [опционально]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:110
@@ -205608,6 +205997,9 @@ msgid ""
 "\"B<firmware=>I<F>\" string is specified, the FPGA will not be re-programmed "
 "but may continue to run a previously downloaded firmware."
 msgstr ""
+"Загрузите прошивку, указанную буквой F, в FPGA на этой плате. Если строка "
+"«B<firmware=>I<F>» не указана, FPGA не будет перепрограммироваться, но может "
+"продолжать использовать ранее загруженную прошивку."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:115
@@ -205621,6 +206013,13 @@ msgid ""
 "hostmot2-firmware-5i23\" to install the support files for the 5I23 for "
 "example."
 msgstr ""
+"Запрошенную прошивку F получает программа udev, которая ищет прошивку в "
+"системном пути поиска прошивки, обычно /lib/firmware. F обычно имеет форму «"
+"hm2/E<lt>BoardTypeE<gt>/file.bit»; типичное значение F может быть «hm2/5i20/"
+"SVST8_4.BIT». Файлы прошивки hostmot2 поставляются с пакетами прошивки "
+"hostmot2, доступными на linuxcnc.org, и обычно их можно установить, введя "
+"команду «sudo apt-get install hostmot2-firmware-5i23», чтобы установить "
+"файлы поддержки, например, для 5I23."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:119
@@ -205630,12 +206029,17 @@ msgid ""
 "cards the \"mesaflash\" utility should be used.  It is perfectly valid and "
 "reasonable to load these cards with no config string at all."
 msgstr ""
+"Карты  FPGA более поздней версии поставляются с предварительно "
+"запрограммированной прошивкой, и с этими картами не следует использовать "
+"строку «firmware=\". Для смены прошивки на этих картах следует использовать "
+"утилиту «mesaflash». Совершенно правильно и разумно загружать эти карты "
+"вообще без строки конфигурации."
 
 #. type: TP
 #: man/man9/hostmot2.9:119
 #, no-wrap
 msgid "B<num_dplls> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_dplls> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:124
@@ -205646,12 +206050,18 @@ msgid ""
 "one module of this type, with 4 timer channels, so the other valid numbers "
 "are -1 (enable all) and 1, both of which end up meaning the same thing."
 msgstr ""
+"hm2dpll — это модуль таймера с фазовой автоподстройкой частоты, который "
+"можно использовать для уменьшения колебания времени выборки и записи для "
+"некоторых модулей hm2. Этот параметр можно использовать для отключения "
+"hm2dpll, установив его число равным 0. Существует только один модуль этого "
+"типа с 4 каналами таймера, поэтому другие допустимые числа: -1 (включить все)"
+" и 1, и то и другое в конечном итоге означает одно и то же."
 
 #. type: TP
 #: man/man9/hostmot2.9:124
 #, no-wrap
 msgid "B<num_encoders> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_encoders> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:129
@@ -205660,12 +206070,15 @@ msgid ""
 "N is 0, no encoders are enabled.  If N is greater than the number of "
 "encoders available in the firmware, the board will fail to register."
 msgstr ""
+"Включите только первые N энкодеры. Если N равно -1, все энкодеры включены. "
+"Если N равно 0, энкодеры не включены. Если N больше, чем количество "
+"энкодеров, доступных в прошивке, плата не сможет зарегистрироваться."
 
 #. type: TP
 #: man/man9/hostmot2.9:129
 #, no-wrap
 msgid "B<ssi_chan_N> [optional, default: \"\"]"
-msgstr ""
+msgstr "B<ssi_chan_N> [опционально, по умолчанию: \"\"]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:134
@@ -205675,23 +206088,28 @@ msgid ""
 "channels with a format specifier will be enabled (as the software can not "
 "guess data rates and bit lengths)."
 msgstr ""
+"Указывает, как будет интерпретироваться поток битов от устройства "
+"Synchronous Serial интерфейса. Для каждого подключенного устройства должна "
+"быть запись. Будут включены только каналы со спецификатором формата ("
+"поскольку программное обеспечение не может угадать скорость передачи данных "
+"и длину битов)."
 
 #. type: TP
 #: man/man9/hostmot2.9:134
 #, no-wrap
 msgid "B<biss_chan_N> [optional, default: \"\"]"
-msgstr ""
+msgstr "B<biss_chan_N> [опционально, по умолчанию: \"\"]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:137
 msgid "As for ssi_chan_N, but for BiSS devices."
-msgstr ""
+msgstr "Что касается ssi_chan_N, то для устройств BiSS."
 
 #. type: TP
 #: man/man9/hostmot2.9:137
 #, no-wrap
 msgid "B<fanuc_chan_N> [optional, default: \"\"]"
-msgstr ""
+msgstr "B<fanuc_chan_N> [опционально, по умолчанию: \"\"]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:142
@@ -205701,12 +206119,17 @@ msgid ""
 "channels with a format specifier will be enabled (as the software can not "
 "guess data rates and bit lengths)."
 msgstr ""
+"Указывает, как будет интерпретироваться битовый поток от абсолютного "
+"энкодера Fanuc. Для каждого подключенного устройства должна быть запись. "
+"Будут включены только каналы со спецификатором формата (поскольку "
+"программное обеспечение не может угадать скорость передачи данных и длину "
+"битов)."
 
 #. type: TP
 #: man/man9/hostmot2.9:142
 #, no-wrap
 msgid "B<num_resolvers> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_resolvers> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:147
@@ -205716,12 +206139,16 @@ msgid ""
 "encoder module which works with any encoder).  At the time of writing this "
 "Hostmot2 Resolver function only works with the Mesa 7I49 card."
 msgstr ""
+"Включите только первые N резольверов. Если N = -1, то все резольверы "
+"включены. Этот модуль не работает с универсальными резольверами (в отличие "
+"от модуля энкодера, который работает с любым энкодером). На момент написания "
+"эта функция Hostmot2 Resolver работает только с картой Mesa 7I49."
 
 #. type: TP
 #: man/man9/hostmot2.9:147
 #, no-wrap
 msgid "B<num_pwmgens> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_pwmgens> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:152
@@ -205730,12 +206157,15 @@ msgid ""
 "is 0, no pwmgens are enabled.  If N is greater than the number of pwmgens "
 "available in the firmware, the board will fail to register."
 msgstr ""
+"Включите только первые N pwmgens. Если N равно -1, все pwmgens включены. "
+"Если N равно 0, pwmgens не включены. Если N больше количества генераторов "
+"импульсов, доступных в прошивке, плата не сможет зарегистрироваться."
 
 #. type: TP
 #: man/man9/hostmot2.9:152
 #, no-wrap
 msgid "B<num_3pwmgens> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_3pwmgens> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:157
@@ -205744,12 +206174,15 @@ msgid ""
 "enabled. If N is 0, no pwmgens are enabled.  If N is greater than the number "
 "of pwmgens available in the firmware, the board will fail to register."
 msgstr ""
+"Включите только первые N трехфазных pwmgens. Если N равно -1, все 3pwmgen "
+"включены. Если N равно 0, pwmgens не включены. Если N больше количества "
+"pwmgens, доступных в прошивке, плата не сможет зарегистрироваться."
 
 #. type: TP
 #: man/man9/hostmot2.9:157
 #, no-wrap
 msgid "B<num_rcpwmgens> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_rcpwmgens> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:162
@@ -205758,12 +206191,15 @@ msgid ""
 "If N is 0, no rcpwmgens are enabled.  If N is greater than the number of "
 "rcpwmgens available in the firmware, the board will fail to register."
 msgstr ""
+"Включите только первые N pwmgen RC. Если N равно -1, все rcpwmgen включены. "
+"Если N равно 0, rcpwmgen'ы не включены. Если N больше количества rcpwmgen, "
+"доступного во встроенном ПО, плата не сможет зарегистрироваться."
 
 #. type: TP
 #: man/man9/hostmot2.9:162
 #, no-wrap
 msgid "B<num_stepgens> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_stepgens> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:166
@@ -205772,12 +206208,15 @@ msgid ""
 "N is 0, no stepgens are enabled.  If N is greater than the number of "
 "stepgens available in the firmware, the board will fail to register."
 msgstr ""
+"Включите только первые N stepgens. Если N равно -1, все stepgens включены. "
+"Если N равно 0, stepgens не включены. Если N больше количества stepgens, "
+"доступных в прошивке, плата не сможет зарегистрироваться."
 
 #. type: TP
 #: man/man9/hostmot2.9:166
 #, no-wrap
 msgid "B<num_xy2mods> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_xy2mods> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:170
@@ -205786,12 +206225,15 @@ msgid ""
 "is 0, no xy2mods are enabled.  If N is greater than the number of xy2mods "
 "available in the firmware, the board will fail to register."
 msgstr ""
+"Включите только первые N xy2mods. Если N равно -1, все xy2mods включены. "
+"Если N равно 0, xy2mods не включены. Если N больше, чем количество модулей "
+"xy2, доступных в прошивке, плата не сможет зарегистрироваться."
 
 #. type: TP
 #: man/man9/hostmot2.9:171
 #, no-wrap
 msgid "B<stepgen_width> [optional, default: 2]"
-msgstr ""
+msgstr "B<stepgen_width> [опционально, по умолчанию: 2]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:176
@@ -205802,12 +206244,20 @@ msgid ""
 "parameter applies to all stepgen instances. Unused, masked pins will be "
 "available as GPIO."
 msgstr ""
+"Используется для маскировки дополнительных, нежелательных контактов Stepgen. "
+"Для шаговых приводов обычно требуется только два контакта (step и dir), но "
+"Stepgen Hostmot2 может управлять до 8 выходными контактами для "
+"специализированных приложений (в зависимости от прошивки). Этот параметр "
+"применяется ко всем экземплярам Stepgen. Неиспользуемые замаскированные "
+"контакты будут доступны как GPIO."
 
 #. type: TP
 #: man/man9/hostmot2.9:176
 #, no-wrap
 msgid "B<sserial_port_>I<N> (I<N> = 0 .. 3) [optional, default: 00000000 for all ports]"
 msgstr ""
+"B<sserial_port_>I<N> (I<N> = 0 .. 3) [опционально, по умолчанию: 00000000 "
+"для всех портов]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:192
@@ -205831,12 +206281,33 @@ msgid ""
 "during boot when card-detection runs, to it is best to actively disable any "
 "channel that is to be used for GPIO.  See SSERIAL(9) for more information."
 msgstr ""
+"К плате  Mesa Anything IOможно подключить до 32 устройств Smart Serial, в "
+"зависимости от используемой прошивки и количества физических соединений на "
+"плате. Они расположены в 1–4 портах (N) от 1 до 8 каналов. Некоторые карты "
+"Smart Serial (SSLBP) предлагают более одной конфигурации во время загрузки, "
+"например, все входы или все выходы, или предлагают дополнительный аналоговый "
+"вход на некоторых цифровых контактах. Чтобы установить режимы для порта 0, "
+"используйте, например, B<sserial_port_0=0120xxxx>. «0» в строке "
+"устанавливает соответствующий канал в режим 0, «1» — в режим 1 и т. д. до "
+"режима 9. «x» в любой позиции отключает этот канал и делает соответствующие "
+"выводы FPGA доступными как GPIO. . Строка может иметь длину до 8 символов, и "
+"если она определяет больше режимов, чем каналов на порту, дополнительные "
+"параметры игнорируются. Нумерация каналов ведется слева направо, поэтому в "
+"приведенном выше примере последовательному устройству 0.0 будет присвоен "
+"режим 0, 0.1 — режим 1, 0.2 — режим 2, 0.3 — режим 0 и отключены каналы 0.4 "
+"и далее. Драйвер sserial автоматически обнаружит подключенные устройства, "
+"дополнительная настройка не требуется. Неподключенные каналы по умолчанию "
+"будут использованы как GPIO, но значения контактов будут меняться "
+"полуслучайным образом во время загрузки, когда выполняется обнаружение "
+"карты, поэтому лучше всего явно отключать любой канал, который будет "
+"использоваться для GPIO. См. SSERIAL(9) для получения дополнительной "
+"информации."
 
 #. type: TP
 #: man/man9/hostmot2.9:192
 #, no-wrap
 msgid "B<num_bspis> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_bspis> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:196
@@ -205844,12 +206315,14 @@ msgid ""
 "Only enable the first N Buffered SPI drivers. If N is -1 then all the "
 "drivers are enabled.  Each BSPI driver can address 16 devices."
 msgstr ""
+"Включите только первые N драйверов SPI с буферизацией. Если N равно -1, то "
+"все драйверы включены. Каждый драйвер BSPI может адресовать 16 устройств."
 
 #. type: TP
 #: man/man9/hostmot2.9:196
 #, no-wrap
 msgid "B<num_leds> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_leds> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:200
@@ -205857,12 +206330,15 @@ msgid ""
 "Only enable the first N of the LEDs on the FPGA board. If N is -1, then HAL "
 "pins for all the LEDs will be created.  If N=0 then no pins will be added."
 msgstr ""
+"Включите только первые N светодиодов на плате FPGA. Если N равно -1, то для "
+"всех светодиодов будут созданы контакты HAL. Если N=0, то контакты "
+"добавляться не будут."
 
 #. type: TP
 #: man/man9/hostmot2.9:200
 #, no-wrap
 msgid "B<num_ssrs> [optional, default: -1]"
-msgstr ""
+msgstr "B<num_ssrs> [опционально, по умолчанию: -1]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:205
@@ -205871,12 +206347,15 @@ msgid ""
 "then HAL pins for all the SSR outputs will be created.  If N=0 then no pins "
 "will be added."
 msgstr ""
+"Включите только первые N модулей SSR на плате FPGA. Если N равно -1, то "
+"будут созданы контакты HAL для всех выходов SSR. Если N=0, то контакты "
+"добавляться не будут."
 
 #. type: TP
 #: man/man9/hostmot2.9:205
 #, no-wrap
 msgid "B<enable_raw> [optional]"
-msgstr ""
+msgstr "B<enable_raw> [опционально]"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:208
@@ -205884,12 +206363,15 @@ msgid ""
 "If specified, this turns on a raw access mode, whereby a user can peek and "
 "poke the firmware from HAL.  See Raw Mode below."
 msgstr ""
+"Если указано, включается режим необработанного доступа, в котором "
+"пользователь может просматривать и скачивать прошивку из HAL. См. режим Raw "
+"ниже."
 
 #. type: SS
 #: man/man9/hostmot2.9:209
 #, no-wrap
 msgid "dpll"
-msgstr ""
+msgstr "dpll"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:218
@@ -205908,6 +206390,18 @@ msgid ""
 "position sampling jitter.  This is especially valuable with the ethernet-"
 "interfaced cards."
 msgstr ""
+"Модуль hm2dpll имеет контакты типа «hm2_I<E<lt>BoardTypeE<gt>>."
+"I<E<lt>BoardNumE<gt>>.dplll». Вполне вероятно, что в будущем количество "
+"контактов уменьшится и что некоторые контакты станут параметрами. Этот "
+"модуль представляет собой цикл фазовой автоподстройки частоты, который "
+"синхронизируется с потоком, в котором установлена функция «чтения» хоста2, и "
+"запускает другие функции, выделенные для него, в указанное время до или "
+"после запуска функции «чтения». Это можно применить к трем типам абсолютных "
+"энкодеров, квадратурному энкодеру, stepgen и xy2mod. В случае абсолютных "
+"энкодеров это позволяет системе инициировать передачу данных непосредственно "
+"перед тем, как драйвер HAL прочитает данные. В случае stepgen, квадратурных "
+"энкодеров и xy2mod таймеры можно использовать для уменьшения джиттера "
+"выборки положения. Это особенно ценно для карт с интерфейсом Ethernet."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:220 man/man9/hostmot2.9:283 man/man9/hostmot2.9:564
@@ -205918,13 +206412,14 @@ msgstr ""
 #: man/man9/hostmot2.9:1476
 #, no-wrap
 msgid "Pins:"
-msgstr ""
+msgstr "Контакты:"
 
 #. type: TP
 #: man/man9/hostmot2.9:220
 #, no-wrap
 msgid "(float, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.NN.timer-us"
 msgstr ""
+"(float, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.NN.timer-us"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:227
@@ -205936,6 +206431,12 @@ msgid ""
 "the main hostmot read and output data is written some time after the main "
 "hostmot2 read."
 msgstr ""
+"Этот вывод устанавливает смещение запуска соответствующего таймера. Имеется "
+"4 таймера с номерами от 01 до 04, которые представлены цифрами NN в названии "
+"контакта. Единицы измерения — микросекунды (мкс). Обычно значение для чтения "
+"будет отрицательным, а для записи положительным, так что входные данные "
+"отбираются перед основным считыванием hostmot, а выходные данные "
+"записываются через некоторое время после основного считывания hostmot2."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:230
@@ -205944,6 +206445,10 @@ msgid ""
 "maximum variation between read times.  -100 will suffice for most systems, "
 "and -50 will work on systems with good performance and latency."
 msgstr ""
+"Для stepgen и квадратурных энкодеров значение должно превышать максимальную "
+"разницу между временем считывания. -100 будет достаточно для большинства "
+"систем, а -50 будет работать на системах с хорошей производительностью и "
+"latency."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:233
@@ -205953,6 +206458,10 @@ msgid ""
 "read at 500 kHz then subtract an additional 50/500 kHz = 100 µs to get a "
 "starting value of -200."
 msgstr ""
+"Для последовательных энкодеров значение также должно включать время, "
+"необходимое для передачи абсолютного положения энкодера. Например, если 50 "
+"бит необходимо прочитать с частотой 500 кГц, вычтите дополнительные 50/500 "
+"кГц = 100 мкс, чтобы получить начальное значение -200."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:237
@@ -205962,12 +206471,20 @@ msgid ""
 "so the same timer channel can be shared.  The write timer is typically set "
 "to a time after the main hostmot2 write this may take some experimentation."
 msgstr ""
+"В xy2mod используются два таймера DPLL: один для чтения, другой для записи. "
+"Значение таймера считывания может быть таким же, как и значение, "
+"используемое stepgen и квадратурными энкодерами, поэтому можно использовать "
+"один и тот же канал таймера. Таймер записи обычно устанавливается на время "
+"после основной записи на хостmot2, это может потребовать некоторых "
+"экспериментов."
 
 #. type: TP
 #: man/man9/hostmot2.9:238
 #, no-wrap
 msgid "(float, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.base-freq-khz"
 msgstr ""
+"(float, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.base-freq-"
+"khz"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:242
@@ -205976,26 +206493,36 @@ msgid ""
 "will be set to the nominal frequency of the thread in which the PLL is "
 "running and will not normally need to be changed."
 msgstr ""
+"Этот контакт устанавливает базовую частоту системы фазовой автоподстройки "
+"частоты. По умолчанию будет установлена номинальная частота потока, в "
+"котором работает ФАПЧ, и обычно ее не нужно будет менять."
 
 #. type: TP
 #: man/man9/hostmot2.9:242
 #, no-wrap
 msgid "(float, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.phase-error-us"
 msgstr ""
+"(float, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.phase-"
+"error-us"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:246
+#, fuzzy
 msgid ""
 "Indicates the phase error of the DPLL.  If the number cycles by a large "
 "amount it is likely that the PLL has failed to achieve lock and adjustments "
 "will need to be made."
 msgstr ""
+"Указывает фазовую ошибку DPLL. Если число циклов сильно колеблется, вполне "
+"вероятно, что ФАПЧ не удалось достичь фиксации и необходимо будет внести "
+"коррективы."
 
 #. type: TP
 #: man/man9/hostmot2.9:246
 #, no-wrap
 msgid "(u32, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.time-const"
 msgstr ""
+"(u32, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.time-const"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:251
@@ -206006,12 +206533,18 @@ msgid ""
 "by up to ±500ppm from its nominal value, usually by timekeeping software "
 "like ntpd and ntpdate. Default 2000 (0x7d0)."
 msgstr ""
+"Постоянная времени фильтра для ФАПЧ. Значение по умолчанию представляет "
+"собой компромисс между нечувствительностью к одноцикловым изменениям и "
+"устойчивостью к изменениям шкалы времени Linux CLOCK_MONOTONIC, которая "
+"может мгновенно изменяться на ±500 ppm от номинального значения, обычно с "
+"помощью программного обеспечения для синхронизации времени, такого как ntpd "
+"и ntpdate. По умолчанию 2000 (0x7d0)."
 
 #. type: TP
 #: man/man9/hostmot2.9:251
 #, no-wrap
 msgid "(u32, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.plimit"
-msgstr ""
+msgstr "(u32, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.plimit"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:256
@@ -206021,28 +206554,35 @@ msgid ""
 "rate.  This is probably not what you want. Default 4194304 (0x400000) Units "
 "not known..."
 msgstr ""
+"Устанавливает предел регулировки фазы ФАПЧ. Если значение равно нулю, то "
+"ФАПЧ будет работать автономно на базовой частоте независимо от скорости "
+"servo thread. Вероятно, это не то, чего вы хотите. По умолчанию 4194304 "
+"(0x400000) Единицы измерения неизвестны..."
 
 #. type: TP
 #: man/man9/hostmot2.9:256
 #, no-wrap
 msgid "(u32, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.ddsize"
-msgstr ""
+msgstr "(u32, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.ddsize"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:259
 msgid "Used internally by the driver, likely to disappear."
-msgstr ""
+msgstr "Используется внутренне драйвером , скорее всего, исчезнет."
 
 #. type: TP
 #: man/man9/hostmot2.9:259
 #, no-wrap
 msgid "(u32, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.prescale"
 msgstr ""
+"(u32, in) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.dpll.prescale"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:262
 msgid "Prescale factor for the rate generator. Default 1."
 msgstr ""
+"Предварительный масштабный коэффициент для генератора скорости. По умолчанию "
+"1."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:270
@@ -206052,6 +206592,10 @@ msgid ""
 "two-digit number that corresponds to the HostMot2 encoder instance number.  "
 "There are \"num_encoders\" instances, starting with 00."
 msgstr ""
+"Энкодеры имеют имена типа \"\"hm2_I<E<lt>BoardTypeE<gt>>."
+"I<E<lt>BoardNumE<gt>>.encoder.I<E<lt>InstanceE<gt>>\".\". «Экземпляр» — это "
+"двузначное число, соответствующее номеру экземпляра кодера HostMot2. "
+"Существуют экземпляры «num_encoders», начиная с 00."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:273
@@ -206061,6 +206605,9 @@ msgid ""
 "assumes that the firmware in that board is configured so that this HAL "
 "object is available)."
 msgstr ""
+"Так, например, контакт HAL, который имеет текущую позицию второго энкодера "
+"первой платы 5I25: hm2_5i25.0.encoder.01.position (при этом предполагается, "
+"что прошивка на этой плате настроена так, что этот объект HAL доступен)."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:277
@@ -206069,34 +206616,38 @@ msgid ""
 "was compiled.  Three-pin encoders use A, B, and Index (sometimes also known "
 "as Z).  Four-pin encoders use A, B, Index, and Index-mask."
 msgstr ""
+"Каждый энкодер использует три или четыре контакта ввода-вывода, в "
+"зависимости от того, как была скомпилирована прошивка. Трехконтактные "
+"энкодеры используют A, B и Index (иногда также известный как Z). "
+"Четырехконтактные энкодеры используют A, B, Index и Index-mask."
 
 #. type: TP
 #: man/man9/hostmot2.9:284
 #, no-wrap
 msgid "(s32 out) count"
-msgstr ""
+msgstr "(s32 out) отсчет"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:287
 msgid "Number of encoder counts since the previous reset."
-msgstr ""
+msgstr "Количество отсчетов энкодера с момента предыдущего сброса."
 
 #. type: TP
 #: man/man9/hostmot2.9:288
 #, no-wrap
 msgid "(float out) position"
-msgstr ""
+msgstr "(float out) position"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:291
 msgid "Encoder position in position units (count / scale)."
-msgstr ""
+msgstr "Положение энкодера в единицах положения (count / scale)."
 
 #. type: TP
 #: man/man9/hostmot2.9:292
 #, no-wrap
 msgid "(float out) position-interpolated"
-msgstr ""
+msgstr "(float out) position-interpolated"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:299
@@ -206106,45 +206657,51 @@ msgid ""
 "than the velocity timeout parameter value.  Do not use for position control. "
 "Useful for spindle synchronized moves with low resolution encoders."
 msgstr ""
+"Интерполированное положение энкодера в единицах положения (count / scale). "
+"Действует только тогда, когда скорость приблизительно постоянна, а время "
+"между отсчетами меньше значения параметра тайм-аута скорости. Не используйте "
+"для контроля положения. Полезно для синхронизированных перемещений шпинделя "
+"с энкодерами низкого разрешения."
 
 #. type: TP
 #: man/man9/hostmot2.9:300
 #, no-wrap
 msgid "(float out) position-latched"
-msgstr ""
+msgstr "(float out) position-latched"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:303
 msgid "Encoder latched position in position units (count / scale)."
 msgstr ""
+"Зафиксированное положение энкодера в единицах положения (count / scale)."
 
 #. type: TP
 #: man/man9/hostmot2.9:304
 #, no-wrap
 msgid "(float out) velocity"
-msgstr ""
+msgstr "(float out) velocity"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:307
 msgid "Estimated encoder velocity in position units per second."
-msgstr ""
+msgstr "Расчетная скорость энкодера в единицах положения в секунду."
 
 #. type: TP
 #: man/man9/hostmot2.9:308
 #, no-wrap
 msgid "(float out) velocity-rpm"
-msgstr ""
+msgstr "(float out) velocity-rpm"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:311
 msgid "Estimated encoder velocity in position units per minute."
-msgstr ""
+msgstr "Расчетная скорость энкодера в единицах положения в минуту."
 
 #. type: TP
 #: man/man9/hostmot2.9:312
 #, no-wrap
 msgid "(bit in) reset"
-msgstr ""
+msgstr "(bit in) reset"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:316
@@ -206153,12 +206710,16 @@ msgid ""
 "of the velocity pin is not affected by this).  The driver does not reset "
 "this pin to FALSE after resetting the count to 0, that is the user's job."
 msgstr ""
+"Когда этот контакт имеет значение True, контакты отсчета и положения "
+"устанавливаются на 0 (на значение контакта скорости это не влияет). Драйвер "
+"не сбрасывает этот контакт на FALSE после сброса отсчета на 0, это задача "
+"пользователя."
 
 #. type: TP
 #: man/man9/hostmot2.9:317 man/man9/hostmot2.9:1018
 #, no-wrap
 msgid "(bit in/out) index-enable"
-msgstr ""
+msgstr "(bit in/out) index-enable"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:321
@@ -206167,12 +206728,16 @@ msgid ""
 "reset to zero on the next Index (Phase-Z) pulse.  At the same time, index-"
 "enable is reset to zero to indicate that the pulse has occurred."
 msgstr ""
+"Когда этот контакт установлен в значение «True», отсчет (и, следовательно, "
+"также положение) сбрасывается в ноль при следующем импульсе Index (Phase-Z). "
+"В то же время index-enable сбрасывается в ноль, указывая на то, что импульс "
+"произошел."
 
 #. type: TP
 #: man/man9/hostmot2.9:322 man/man9/hostmot2.9:1028
 #, no-wrap
 msgid "(bit in/out) probe-enable"
-msgstr ""
+msgstr "(bit in/out) probe-enable"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:326
@@ -206181,12 +206746,16 @@ msgid ""
 "position) are latched on the the next probe active edge.  At the same time, "
 "probe-enable is reset to zero to indicate that latch event has occurred."
 msgstr ""
+"Когда этот контакт установлен в значение True, отсчет энкодера (и, "
+"следовательно, также положение) фиксируется на следующем активном фронте "
+"датчика. В то же время probe-enable сбрасывается в ноль, что указывает на "
+"то, что произошло событие фиксации."
 
 #. type: TP
 #: man/man9/hostmot2.9:327 man/man9/hostmot2.9:1033
 #, no-wrap
 msgid "(bit r/w) probe-invert"
-msgstr ""
+msgstr "(bit r/w) probe-invert"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:331 man/man9/hostmot2.9:1037
@@ -206194,12 +206763,15 @@ msgid ""
 "If set to True, the rising edge of the probe input pin triggers the latch "
 "event (if probe-enable is True).  If set to False, the falling edge triggers."
 msgstr ""
+"Если установлено значение True, фронт входного контакта датчика запускает "
+"событие фиксации (если для параметра  probe-enable установлено значение True)"
+". Если установлено значение False, запускает срез сигнала."
 
 #. type: TP
 #: man/man9/hostmot2.9:332
 #, no-wrap
 msgid "(s32 out) rawcounts"
-msgstr ""
+msgstr "(s32 out) rawcounts"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:335
@@ -206207,23 +206779,26 @@ msgid ""
 "Total number of encoder counts since the start, not adjusted for index or "
 "reset."
 msgstr ""
+"Общее количество отсчетов энкодера с момента запуска, без корректировки "
+"index или reset."
 
 #. type: TP
 #: man/man9/hostmot2.9:336
 #, no-wrap
 msgid "(bit out) input-a, input-b, input-index"
-msgstr ""
+msgstr "(bit out) input-a, input-b, input-index"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:339
 msgid "Real time filtered values of A,B,Index encoder signals"
 msgstr ""
+"Отфильтрованные в реальном времени значения сигналов A, B, Index энкодера"
 
 #. type: TP
 #: man/man9/hostmot2.9:340
 #, no-wrap
 msgid "(bit in) quad-error-enable"
-msgstr ""
+msgstr "(bit in) quad-error-enable"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:344
@@ -206231,12 +206806,15 @@ msgid ""
 "When this pin is True quadrature error reporting is enabled.  when False, "
 "existing quadrature errors are cleared and error reporting is disabled."
 msgstr ""
+"Когда этот вывод находится в состоянии True, отчет об ошибках квадратуры "
+"включен. Если установлено значение False, существующие квадратурные ошибки "
+"удаляются, а отчеты об ошибках отключаются."
 
 #. type: TP
 #: man/man9/hostmot2.9:345
 #, no-wrap
 msgid "(bit out) quad-error"
-msgstr ""
+msgstr "(bit out) quad-error"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:349
@@ -206244,12 +206822,15 @@ msgid ""
 "This bit indicates that a quadrature sequence error has been detected.  It "
 "can only be set if the corresponding quad-error-enable bit is True."
 msgstr ""
+"Этот бит указывает на то, что обнаружена ошибка квадратурной "
+"последовательности. Его можно установить только в том случае, если "
+"соответствующий бит quad-error-enable равен True."
 
 #. type: TP
 #: man/man9/hostmot2.9:350
 #, no-wrap
 msgid "(u32 in) hm2_XXXX.N.encoder.sample-frequency"
-msgstr ""
+msgstr "(u32 in) hm2_XXXX.N.encoder.sample-frequency"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:353
@@ -206257,12 +206838,14 @@ msgid ""
 "This is the sample frequency that determines all standard encoder channels "
 "digital filter time constant (see filter parameter)."
 msgstr ""
+"Это частота дискретизации, которая определяет постоянную времени цифрового "
+"фильтра всех стандартных каналов энкодера (см. параметр фильтра)."
 
 #. type: TP
 #: man/man9/hostmot2.9:354
 #, no-wrap
 msgid "(u32 in) hm2_XXXX.N.encoder.muxed-sample-frequency"
-msgstr ""
+msgstr "(u32 in) hm2_XXXX.N.encoder.muxed-sample-frequency"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:358
@@ -206271,12 +206854,15 @@ msgid ""
 "digital filter time constant (see filter parameter).  This also sets the "
 "encoder multiplexing frequency."
 msgstr ""
+"Это частота дискретизации, которая определяет постоянную времени цифрового "
+"фильтра всех каналов мультиплексированного энкодера (см. параметр фильтра). "
+"Это также устанавливает частоту мультиплексирования энкодера."
 
 #. type: TP
 #: man/man9/hostmot2.9:359
 #, no-wrap
 msgid "(float in) hm2_XXXX.N.encoder.muxed-skew"
-msgstr ""
+msgstr "(float in) hm2_XXXX.N.encoder.muxed-skew"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:363
@@ -206286,12 +206872,16 @@ msgid ""
 "and compensate for cable delays (suggested value is 3* cable length in feet "
 "+20)."
 msgstr ""
+"Это устанавливает задержку времени выборки мультиплексируемого энкодера (в "
+"нс) из мультиплексного сигнала. Правильная установка этого параметра может "
+"увеличить полезную частоту мультиплексирования и компенсировать задержки в "
+"кабеле (рекомендуемое значение — 3* длина кабеля в футах +20)."
 
 #. type: TP
 #: man/man9/hostmot2.9:364
 #, no-wrap
 msgid "(bit in) hm2_XXXX.N.encoder.hires-timestamp"
-msgstr ""
+msgstr "(bit in) hm2_XXXX.N.encoder.hires-timestamp"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:369
@@ -206301,6 +206891,12 @@ msgid ""
 "True for frequency counting applications to improve the resolution.  It "
 "should be set False when servo thread periods longer than 1 ms are used."
 msgstr ""
+"Когда этот вывод имеет значение True, частота счетчика меток времени "
+"энкодера составляет ~ 10 МГц, когда значение False, частота счетчика меток "
+"времени составляет ~ 2 МГц. Это значение должно быть установлено в True для "
+"приложений подсчета частоты, чтобы улучшить разрешение. Его следует "
+"установить в значение False, если используются периоды servo thread более 1 "
+"мс."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:371 man/man9/hostmot2.9:488 man/man9/hostmot2.9:615
@@ -206308,24 +206904,24 @@ msgstr ""
 #: man/man9/hostmot2.9:1267 man/man9/hostmot2.9:1418 man/man9/hostmot2.9:1461
 #, no-wrap
 msgid "Parameters:"
-msgstr ""
+msgstr "Параметры:"
 
 #. type: TP
 #: man/man9/hostmot2.9:372
 #, no-wrap
 msgid "(float r/w) scale"
-msgstr ""
+msgstr "(float r/w) scale"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:375
 msgid "Converts from \"count\" units to \"position\" units."
-msgstr ""
+msgstr "Преобразует единицы «count» в единицы «position»."
 
 #. type: TP
 #: man/man9/hostmot2.9:376 man/man9/hostmot2.9:1023
 #, no-wrap
 msgid "(bit r/w) index-invert"
-msgstr ""
+msgstr "(bit r/w) index-invert"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:380
@@ -206333,12 +206929,15 @@ msgid ""
 "If set to True, the rising edge of the Index input pin triggers the Index "
 "event (if index-enable is True).  If set to False, the falling edge triggers."
 msgstr ""
+"Если установлено значение True, фронт входного контакта Index запускает "
+"событие Index (если index-enable имеет значение True). Если установлено "
+"значение False, срабатывает срез."
 
 #. type: TP
 #: man/man9/hostmot2.9:381
 #, no-wrap
 msgid "(bit r/w) index-mask"
-msgstr ""
+msgstr "(bit r/w) index-mask"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:384
@@ -206346,12 +206945,15 @@ msgid ""
 "If set to True, the Index input pin only has an effect if the Index-Mask "
 "input pin is True (or False, depending on the index-mask-invert pin below)."
 msgstr ""
+"Если установлено значение True, входной контакт Index имеет эффект только в "
+"том случае, если входной контакт Index-Mask имеет значение True (или False, "
+"в зависимости от контакта index-mask-invert ниже)."
 
 #. type: TP
 #: man/man9/hostmot2.9:385
 #, no-wrap
 msgid "(bit r/w) index-mask-invert"
-msgstr ""
+msgstr "(bit r/w) index-mask-invert"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:389
@@ -206359,12 +206961,15 @@ msgid ""
 "If set to True, Index-Mask must be False for Index to have an effect.  If "
 "set to False, the Index-Mask pin must be True."
 msgstr ""
+"Если установлено значение True, Index-Mask должен иметь значение False, "
+"чтобы Index имел эффект. Если установлено значение False, контакт Index-Mask "
+"должен иметь значение True."
 
 #. type: TP
 #: man/man9/hostmot2.9:390
 #, no-wrap
 msgid "(bit r/w) counter-mode"
-msgstr ""
+msgstr "(bit r/w) counter-mode"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:394
@@ -206372,12 +206977,15 @@ msgid ""
 "Set to False (the default) for Quadrature.  Set to True for Step/Dir (in "
 "which case Step is on the A pin and Dir is on the B pin)."
 msgstr ""
+"Установлено в False (по умолчанию) для квадратуры. Установите значение True "
+"для Step/Dir (в этом случае Step находится на контакте A, а Dir — на "
+"контакте B)."
 
 #. type: TP
 #: man/man9/hostmot2.9:395
 #, no-wrap
 msgid "(bit r/w) filter"
-msgstr ""
+msgstr "(bit r/w) filter"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:401
@@ -206389,12 +206997,19 @@ msgid ""
 "at approximately 25 to 33 MHz but can be changed globally with the sample-"
 "frequency or muxed-sample-frequency pin."
 msgstr ""
+"Если установлено значение True (по умолчанию), квадратурному счетчику "
+"требуется 15 тактов выборки, чтобы зарегистрировать изменение на любой из "
+"трех входных линий (любой импульс короче этого значения отбрасывается как "
+"шум). Если установлено значение False, квадратурному счетчику потребуется "
+"всего 3 такта для регистрации изменения. Частота выборки энкодера по "
+"умолчанию работает на частоте примерно от 25 до 33 МГц, но ее можно изменить "
+"глобально с помощью контакта sample-frequency или muxed-sample-frequency."
 
 #. type: TP
 #: man/man9/hostmot2.9:402
 #, no-wrap
 msgid "(float r/w) vel-timeout"
-msgstr ""
+msgstr "(float r/w) vel-timeout"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:409
@@ -206407,12 +207022,19 @@ msgid ""
 "how long to wait for the next pulse, before reporting the encoder stopped.  "
 "This parameter is in seconds."
 msgstr ""
+"Когда энкодер движется медленнее, чем один импульс каждый раз, когда драйвер "
+"считывает счетчик из FPGA (в функции hm2_read()), скорость оценить труднее. "
+"Драйвер может ждать поступления следующего импульса несколько итераций, при "
+"этом сообщая о верхней границе скорости энкодера, которую можно точно "
+"угадать. Этот параметр определяет, как долго ждать следующего импульса, "
+"прежде чем сообщить об остановке энкодера. Этот параметр указывается в "
+"секундах."
 
 #. type: TP
 #: man/man9/hostmot2.9:410
 #, no-wrap
 msgid "(s32 r/w) hm2_XXXX.N.encoder.timer-number (default: -1)"
-msgstr ""
+msgstr "(s32 r/w) hm2_XXXX.N.encoder.timer-number (по умолчанию: -1)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:416
@@ -206422,6 +207044,11 @@ msgid ""
 "same time as the main hostmot2 read.  A setting of 1..4 uses a time offset "
 "from the main hostmot2 read according to the dpll's timer-us setting."
 msgstr ""
+"Устанавливает экземпляр таймера hm2dpll, который будет использоваться для "
+"фиксации отсчетов энкодеров. Настройка -1 не фиксирует отсчеты энкодера. "
+"Установка 0 фиксирует одновременно с основным чтением hostmot2. При "
+"настройке 1..4 используется смещение по времени от основного чтения hostmot2 "
+"в соответствии с настройкой таймера dpll."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:420 man/man9/hostmot2.9:1111
@@ -206431,6 +207058,10 @@ msgid ""
 "a system with good latency).  A negative number specifies latching the "
 "specified time before the nominal hostmot2 read time."
 msgstr ""
+"Обычно timer-us должно быть отрицательным числом с величиной, большей, чем "
+"наибольшая задержка (например, -100 для системы со средней задержкой, -50 "
+"для системы с хорошей задержкой). Отрицательное число указывает фиксацию "
+"указанного времени до номинального времени чтения Hostmot2."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:422
@@ -206438,6 +207069,8 @@ msgid ""
 "If no DPLL module is present in the FPGA firmware, or if the encoder module "
 "does not support DPLL, then this pin is not created."
 msgstr ""
+"Если в прошивке FPGA отсутствует модуль DPLL или если модуль энкодера не "
+"поддерживает DPLL, то этот контакт не создается."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:424 man/man9/hostmot2.9:1116
@@ -206445,17 +207078,20 @@ msgid ""
 "When available, this feature should typically be enabled.  Doing so "
 "generally reduces following errors."
 msgstr ""
+"Если эта функция доступна, ее обычно следует включить. Это обычно уменьшает "
+"количество последующих ошибок."
 
 #. type: SS
 #: man/man9/hostmot2.9:425
 #, no-wrap
 msgid "Synchronous Serial Interface (SSI)"
 msgstr ""
+"Синхронный последовательный интерфейс (Synchronous Serial Interface (SSI))"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:427
 msgid "(Not to be confused with the Smart Serial Interface)"
-msgstr ""
+msgstr "(Не путать с интерфейсом Smart Serial Interface )"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:433
@@ -206469,6 +207105,15 @@ msgid ""
 "encoder read is being triggered by the hm2dpll phase-locked-loop timer "
 "(described above) or by the trigger-encoders function (described below)."
 msgstr ""
+"Для каждого экземпляра SSI создается один контакт независимо от формата "
+"данных: (bit, in) hm2_XXXX.NN.ssi.MM.data-incomplete. Этот контакт будет "
+"установлен в состояние «True», если модуль все еще передавал данные, когда "
+"значение было считано. При наличии этой проблемы в пользовательском "
+"интерфейсе также будет выводиться ограниченное количество сообщений об "
+"ошибках. Этот контакт следует использовать для отслеживания того, решена ли "
+"проблема путем изменения конфигурации. Решение проблемы зависит от того, "
+"инициируется ли чтение энкодера таймером фазовой автоподстройки частоты "
+"hm2dpll (описанным выше) или функцией trigger-encoders (описанной ниже)."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:436
@@ -206477,6 +207122,9 @@ msgid ""
 "format string for each channel specified in the loadrt command line.  A "
 "typical format string might be B<ssi_chan_0=error%1bposition%24g>."
 msgstr ""
+"Имена контактов, созданных модулем SSI, будут полностью зависеть от строки "
+"формата для каждого канала, указанной в командной строке loadrt. Типичная "
+"строка формата может быть B<ssi_chan_0=error%1bposition%24g>."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:439
@@ -206485,6 +207133,10 @@ msgid ""
 "\"error\" and the next 24 bits as a Gray-coded encoder counter.  The encoder-"
 "related HAL pins would all begin with \"position\"."
 msgstr ""
+"Это будет интерпретировать младший бит битового потока как контакт битового "
+"типа с именем «error», а следующие 24 бита — как счетчик энкодера с "
+"кодировкой Грея. Все контакты HAL, связанные с энкодером, начинаются со "
+"слова «position»."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:441
@@ -206492,6 +207144,8 @@ msgid ""
 "There should be no spaces in the format string, as this is used as a "
 "delimiter by the low-level code."
 msgstr ""
+"В строке формата не должно быть пробелов, поскольку они используются в "
+"качестве разделителя в коде низкого уровня."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:445
@@ -206501,23 +207155,29 @@ msgid ""
 "bits in the packet must be defined, even if they are not used.  There is a "
 "limit of 64 bits in total."
 msgstr ""
+"Формат состоит из строки буквенно-цифровых символов, которые образуют имена "
+"контактов HAL, за которыми следуют символ %, количество бит и тип данных. "
+"Все биты в пакете должны быть определены, даже если они не используются. "
+"Есть ограничение в 64 бита всего."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:447
 msgid "The valid format characters and the pins they create are:"
-msgstr ""
+msgstr "Допустимые символы формата и пины, которые они создают:"
 
 #. type: TP
 #: man/man9/hostmot2.9:447
 #, no-wrap
 msgid "p: (Pad). Does not create any pins, used to ignore sections of the bit stream that are not required."
 msgstr ""
+"p: (Pad). Не создает никаких контактов, используется для игнорирования "
+"ненужных разделов битового потока."
 
 #. type: TP
 #: man/man9/hostmot2.9:449
 #, no-wrap
 msgid "b: (Boolean)."
-msgstr ""
+msgstr "b: (Boolean)."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:453
@@ -206526,36 +207186,50 @@ msgid ""
 "  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. If any bits in the designated field width are non-zero then the HAL pin will be \"True\".\n"
 "  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-not. An inverted version of the above, the HAL pin will be \"True\" if all bits in the field are zero.\n"
 msgstr ""
+"  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. Если какие-либо биты в "
+"назначенной ширине поля не равны нулю, то на контакте HAL будет «True».\n"
+"  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-not. Инвертированная версия "
+"вышеприведенного: контакт HAL будет иметь значение «True», если все биты в "
+"поле равны нулю.\n"
 
 #. type: TP
 #: man/man9/hostmot2.9:453 man/man9/hostmot2.9:507
 #, no-wrap
 msgid "u: (Unsigned)"
-msgstr ""
+msgstr "u: (Unsigned)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:456
 #, no-wrap
 msgid "  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. The value of the bits interpreted as an unsigned integer then scaled such that the pin value will equal the scalemax parameter value when all bits are high. (for example if the field is 8 bits wide and the scalmax parameter was 20 then a value of 255 would return 20, and 0 would return 0.\n"
 msgstr ""
+"  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. Значение битов "
+"интерпретируется как целое число без знака, а затем масштабируется таким "
+"образом, что значение контакта будет равняться значению параметра Scalemax, "
+"когда все биты имеют высокий уровень. (например, если ширина поля 8 бит и "
+"параметр scalmax равен 20, то значение 255 вернет 20, а 0 вернет 0.\n"
 
 #. type: TP
 #: man/man9/hostmot2.9:456 man/man9/hostmot2.9:510
 #, no-wrap
 msgid "s: (Signed)"
-msgstr ""
+msgstr "s: (Signed)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:459
 #, no-wrap
 msgid "  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. The value of the bits interpreted as a 2s complement signed number then scaled similarly to the unsigned variant, except symmetrical around zero.\n"
 msgstr ""
+"  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. Значение битов "
+"интерпретируется как знаковое число, дополняемое до 2, затем масштабируется "
+"аналогично беззнаковому варианту, за исключением симметричности относительно "
+"нуля.\n"
 
 #. type: TP
 #: man/man9/hostmot2.9:459
 #, no-wrap
 msgid "f: (bitField)"
-msgstr ""
+msgstr "f: (bitField)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:463
@@ -206564,12 +207238,16 @@ msgid ""
 "  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-NN. The value of each individual bit in the data field. NN starts at 00 up to the number of bits in the field.\n"
 "  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-NN-not. An inverted version of the individual bit values.\n"
 msgstr ""
+"(bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-NN. Значение каждого отдельного "
+"бита в поле данных. NN начинается с 00 и до количества битов в поле.\n"
+"   (bit, out) hm2_XXXX.N.ssi.MM.E<lt>имяE<gt>-NN-нет. Инвертированная версия "
+"значений отдельных битов.\n"
 
 #. type: TP
 #: man/man9/hostmot2.9:463
 #, no-wrap
 msgid "e: (Encoder)"
-msgstr ""
+msgstr "e: (Encoder)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:470
@@ -206581,12 +207259,31 @@ msgid ""
 " (bit, IO) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.index-enable. When this pin is set \"True\" the module will wait until the raw encoder counts next passes through an integer multiple of the number of counts specified by counts-per-rev parameter and then it will zero the counts and position pins, and set the index-enable pin back to \"False\" as a signal to the system that \"index\" has been passed.  this pin is used for spindle-synchronised motion and index-homing.\n"
 " (bit, in) (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.reset. When this pin is set high the counts and position pins are zeroed.\n"
 msgstr ""
+"(s32, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.count. Младшие 32 бита общего "
+"количества отсчетов энкодера. Это значение сбрасывается контактами как  "
+"...reset, так и ...index-enable.\n"
+"  (s32, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.rawcounts. Младшие 32 бита "
+"общего количетсва отсчетов энкодера. На контакт не влияют reset и index.\n"
+"  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.position. Положение энкодера "
+"в единицах станка. Оно рассчитывается на основе полных 64-битных буферов, "
+"поэтому будет показывать значение True даже после того, как выводы счетчика "
+"будут перенесены. Он обнуляется reset и index enable.\n"
+"  (bit, IO) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.index-enable. Когда для этого "
+"вывода установлено значение «True», модуль будет ждать, пока необработанные "
+"отсчеты энкодера в следующий раз пройдет через целое число, кратное "
+"количеству отсчетов, указанному параметром counts-per-rev, а затем обнулит "
+"контакты отсчетов и позиции и установит контакт index-enable обратно в "
+"«False» как сигнал системе о том, что «index» был пройден. Этот контакт "
+"используется для синхронного движения шпинделя и index-homing.\n"
+"  (bit, in) (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.reset. Когда этот "
+"контакт установлен на высокий уровень, контакты отсчетов и положения "
+"обнуляются.\n"
 
 #. type: TP
 #: man/man9/hostmot2.9:470
 #, no-wrap
 msgid "h: (Split encoder, high-order bits)"
-msgstr ""
+msgstr "h: (Split encoder, high-order bits)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:475
@@ -206596,34 +207293,41 @@ msgid ""
 "order bits of such an encoder module.  There can be only one h and one l tag "
 "per channel, the behaviour with multiple such channels will be undefined."
 msgstr ""
+"Некоторые энкодеры (включая Fanuc) размещают отсчеты неполных и полных "
+"оборотов энкодера в отдельных несмежных полях. Этот тег определяет старшие "
+"биты такого модуля энкодера. На канале может быть только один тег h и один "
+"тег l, поведение с несколькими такими каналами будет неопределенным."
 
 #. type: TP
 #: man/man9/hostmot2.9:475
 #, no-wrap
 msgid "l: (Split encoder, low-order bits)"
-msgstr ""
+msgstr "l: (Split encoder, low-order bits)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:478
 msgid "Low order bits (see \"h\")"
-msgstr ""
+msgstr "Младшие биты (см. «h»)"
 
 #. type: TP
 #: man/man9/hostmot2.9:478
 #, no-wrap
 msgid "g: (Gray-code). This is a modifier that indicates that the following format string is gray-code encoded."
 msgstr ""
+"g: (Gray-code). Это модификатор, указывающий, что следующая строка формата "
+"закодирована кодом Грея."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:481
 msgid "This is only valid for encoders (e, h l) and unsigned (u) data types."
 msgstr ""
+"Это справедливо только для энкодеров (e, h l) и беззнаковых (u) типов данных."
 
 #. type: TP
 #: man/man9/hostmot2.9:481
 #, no-wrap
 msgid "m: (Multi-turn). This is a modifier that indicates that the following"
-msgstr ""
+msgstr "m: (Multi-turn). Это модификатор, который указывает, что следующая"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:487
@@ -206634,17 +207338,23 @@ msgid ""
 "encoder this is only likely to be a data glitch and will lead to a permanent "
 "offset.  This flag endures that such encoders will never wrap."
 msgstr ""
+"строка формата — многооборотный энкодер. Это справедливо только для "
+"энкодеров (e, h l). Скачок положения энкодера более чем на половину полной "
+"шкалы интерпретируется как полный оборот и отсчеты переносятся. В случае "
+"многооборотного энкодера это может быть всего лишь сбой данных и приведет к "
+"необратимому смещению. Этот флаг гарантирует, что такие энкодеры никогда не "
+"будут выполнять перенос."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:491
 msgid "Two parameters is universally created for all SSI instances"
-msgstr ""
+msgstr "Два параметра создаются универсально для всех экземпляров SSI"
 
 #. type: TP
 #: man/man9/hostmot2.9:492
 #, no-wrap
 msgid "(float r/w) hm2_XXXX.N.ssi.MM.frequency-khz"
-msgstr ""
+msgstr "(float r/w) hm2_XXXX.N.ssi.MM.frequency-khz"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:495
@@ -206652,12 +207362,14 @@ msgid ""
 "This parameter sets the SSI clock frequency. The units are kHz, so 500 will "
 "give a clock frequency of 500,000 Hz."
 msgstr ""
+"Этот параметр устанавливает тактовую частоту SSI. Единицы измерения — кГц, "
+"поэтому 500 даст тактовую частоту 500 000 Гц."
 
 #. type: TP
 #: man/man9/hostmot2.9:496
 #, no-wrap
 msgid "(s32 r/w) hm2_XXXX.N.ssi.timer-number-num"
-msgstr ""
+msgstr "(s32 r/w) hm2_XXXX.N.ssi.timer-number-num"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:501
@@ -206668,24 +207380,30 @@ msgid ""
 "0 if there is not.  The pin can be used to disable reads of the encoder, by "
 "setting to a nonexistent timer number, or to 0."
 msgstr ""
+"Этот параметр назначает модуль SSI определенному экземпляру таймера hm2dpll. "
+"Этот вывод используется только в прошивках, содержащих функцию hm2dpll, и по "
+"умолчанию он имеет значение 1 в случаях, когда такая функция есть, и 0, если "
+"ее нет. Вывод можно использовать для отключения чтения энкодера, установив "
+"несуществующий номер таймера или установив его на 0."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:503
 msgid ""
 "Other parameters depend on the data types specified in the config string."
 msgstr ""
+"Остальные параметры зависят от типов данных, указанных в строке конфигурации."
 
 #. type: TP
 #: man/man9/hostmot2.9:503
 #, no-wrap
 msgid "p: (Pad) No Parameters."
-msgstr ""
+msgstr "p: (Pad) Нет параметров."
 
 #. type: TP
 #: man/man9/hostmot2.9:505
 #, no-wrap
 msgid "b: (Boolean) No Parameters."
-msgstr ""
+msgstr "b: (Boolean) Нет параметров."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:510 man/man9/hostmot2.9:513
@@ -206693,18 +207411,20 @@ msgid ""
 "(float, r/w) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-scalemax. The scaling factor "
 "for the channel."
 msgstr ""
+"(float, r/w) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-scalemax. Коэффициент "
+"масштабирования канала."
 
 #. type: TP
 #: man/man9/hostmot2.9:513
 #, no-wrap
 msgid "f: (bitField): No parameters."
-msgstr ""
+msgstr "f: (bitField): Нет параметров."
 
 #. type: TP
 #: man/man9/hostmot2.9:515
 #, no-wrap
 msgid "e: (Encoder):"
-msgstr ""
+msgstr "e: (Encoder):"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:524
@@ -206718,12 +207438,25 @@ msgid ""
 "Integer divisors or multipliers of the true PPR might be useful for index-homing.\n"
 "Non-integer factors might be appropriate where there is a synchronous drive ratio between the encoder and the spindle or ballscrew.\n"
 msgstr ""
+"(float, r/w) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.scale: (float, r.w)\n"
+"\n"
+"Шкала энкодера в отсчетах в единицах станка.\n"
+"  (u32, r/w) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.counts-per-rev (u32, r/w)\n"
+"Используется для эмуляции поведения индекса инкрементно-индексного энкодера."
+"\n"
+"Обычно это значение равно фактическому количеству отсчетов на оборот "
+"энкодера, но может быть любым целым числом оборотов.\n"
+"Целочисленные делители или множители истинного PPR могут быть полезны для "
+"index-homing.\n"
+"Нецелочисленные коэффициенты могут быть уместны там, где имеется синхронное "
+"передаточное число между энкодером и шпинделем или шариковой винтовой парой."
+"\n"
 
 #. type: SS
 #: man/man9/hostmot2.9:526
 #, no-wrap
 msgid "BiSS"
-msgstr ""
+msgstr "BiSS"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:528
@@ -206731,14 +207464,19 @@ msgid ""
 "BiSS is a bidirectional variant of SSI. Currently only a single direction is "
 "supported by LinuxCNC (encoder to PC)."
 msgstr ""
+"BiSS — это двунаправленный вариант SSI. В настоящее время LinuxCNC "
+"поддерживает только одно направление (энкодер в ПК)."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:530
 msgid "One pin is created for each BiSS instance regardless of data format:"
 msgstr ""
+"Для каждого экземпляра BiSS создается один контакт независимо от формата "
+"данных:"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:536
+#, fuzzy
 msgid ""
 "(bit, in) hm2_XXXX.NN.biss.MM.data-incomplete This pin will be set \"True\" "
 "if the module was still transferring data when the value was read.  When "
@@ -206749,6 +207487,14 @@ msgid ""
 "timer (described above) or by the trigger-encoders function (described "
 "below)."
 msgstr ""
+"(бит, вход) hm2_XXXX.NN.biss.MM.data-incomplete Этот вывод будет установлен "
+"как «True», если модуль все еще передавал данные, когда значение было "
+"считано. При наличии этой проблемы в пользовательском интерфейсе также будет "
+"выводиться ограниченное количество сообщений об ошибках. Этот контакт "
+"следует использовать для отслеживания того, решена ли проблема путем "
+"изменения конфигурации. Решение проблемы зависит от того, инициируется ли "
+"чтение энкодера  hm2dpll phase-locked-loop timer (описанным выше) или "
+"функцией trigger-encoders (описанной ниже)."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:540
@@ -206761,12 +207507,19 @@ msgid ""
 "the number of packets supported by the driver if there is a requirement to "
 "do so."
 msgstr ""
+"Имена контактов, созданных модулем BiSS, будут полностью зависеть от строки "
+"формата для каждого канала, указанной в командной строке loadrt, и точно "
+"соответствовать формату, определенному выше для SSI. В настоящее время "
+"пакеты данных длиной до 96 бит поддерживаются драйвером LinuxCNC, хотя "
+"модуль Mesa Hostmot2 может обрабатывать 512-битные пакеты. Возможно "
+"расширить количество пакетов, поддерживаемых драйвером, если в этом есть "
+"необходимость."
 
 #. type: SS
 #: man/man9/hostmot2.9:541
 #, no-wrap
 msgid "Fanuc encoder"
-msgstr ""
+msgstr "Fanuc encoder"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:555
@@ -206786,12 +207539,36 @@ msgid ""
 " hm2_XXXX.N.fanuc.MM.valid               Indicates that the absolute position is valid\n"
 " hm2_XXXX.N.fanuc.MM.valid-not           Inverted version\n"
 msgstr ""
+"Контакты и спецификатор формата для этого модуля идентичны описанному выше "
+"модулю SSI, за исключением того, что предусмотрен по крайней мере один "
+"предварительно настроенный формат.\n"
+"Параметр modparam fanuc_chan_N=AA64 (с учетом регистра) настроит канал для "
+"кодера Fanuc Aa64. Созданные контакты:\n"
+"  hm2_XXXX.N.fanuc.MM.batt                 указывает состояние батареи\n"
+"  hm2_XXXX.N.fanuc.MM.batt-not                 инвертированная версия "
+"приведенного выше\n"
+"  hm2_XXXX.N.fanuc.MM.comm                 Абсолютный выход 0–1023 для "
+"коммутации двигателя.\n"
+"  hm2_XXXX.N.fanuc.MM.crc                 Контрольная сумма CRC. В настоящее "
+"время у HAL нет возможности использовать это.\n"
+"  hm2_XXXX.N.fanuc.MM.encoder.count                 Отсчеты энкодера\n"
+"  hm2_XXXX.N.fanuc.MM.encoder.index-enable                 Имитируемый "
+"индекс. Устанавливается параметром counts-per-rev\n"
+"  hm2_XXXX.N.fanuc.MM.encoder.position                 Отсчеты, "
+"масштабируемые параметром ...scale\n"
+"  hm2_XXXX.N.fanuc.MM.encoder.rawcounts                 Необработанные "
+"отсчеты, на которые не влияют reset или index\n"
+"  hm2_XXXX.N.fanuc.MM.encoder.reset                 Если высокий/True, то "
+"отсчеты и позиция = 0\n"
+"  hm2_XXXX.N.fanuc.MM.valid                 Указывает, что абсолютная "
+"позиция действительна.\n"
+"  hm2_XXXX.N.fanuc.MM.valid-not                 Инвертированная версия\n"
 
 #. type: SS
 #: man/man9/hostmot2.9:556
 #, no-wrap
 msgid "resolver"
-msgstr ""
+msgstr "resolver"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:562
@@ -206805,12 +207582,20 @@ msgid ""
 "will be listed in the dmesg output, but are unlikely to be usefully probed "
 "with HAL tools."
 msgstr ""
+"Резольверы имеют имена типа hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>."
+"resolver.I<E<lt>InstanceE<gt>>. E<lt>InstanceE<gt> — это двухзначное число, "
+"которое для платы 7I49 будет находиться в диапазоне от 00 до 05. Эта функция "
+"работает только с интерфейсными платами Mesa Resolver (единственным примером "
+"которых на момент написания является 7I49). Эта плата использует интерфейс "
+"SPI для карты FPGA и будет работать только с правильной прошивкой. "
+"Выделенные контакты будут перечислены в выводе dmesg, но вряд ли их можно "
+"будет проверить с помощью инструментов HAL."
 
 #. type: TP
 #: man/man9/hostmot2.9:565
 #, no-wrap
 msgid "(float, out) angle"
-msgstr ""
+msgstr "(float, out) angle"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:568
@@ -206818,12 +207603,14 @@ msgid ""
 "This pin indicates the angular position of the resolver. It is a number "
 "between 0 and 1 for each electrical rotation."
 msgstr ""
+"Этот контакт указывает угловое положение резольвера. Это число от 0 до 1 для "
+"каждого электрического вращения."
 
 #. type: TP
 #: man/man9/hostmot2.9:569
 #, no-wrap
 msgid "(float, out) position"
-msgstr ""
+msgstr "(float, out) position"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:572
@@ -206831,12 +207618,14 @@ msgid ""
 "Calculated from the number of complete and partial revolutions since "
 "startup, reset, or index-reset multiplied by the scale parameter."
 msgstr ""
+"Рассчитывается на основе количества полных и частичных оборотов с момента "
+"запуска, сброса или сброса индекса, умноженного на параметр масштаба."
 
 #. type: TP
 #: man/man9/hostmot2.9:573
 #, no-wrap
 msgid "(float, out) velocity"
-msgstr ""
+msgstr "(float, out) velocity"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:576
@@ -206844,23 +207633,25 @@ msgid ""
 "Calculated from the rotational velocity and the velocity-scale parameter. "
 "The default scale is electrical rotations per second."
 msgstr ""
+"Рассчитывается на основе скорости вращения и параметра масштаба скорости. "
+"Масштаб по умолчанию — электрические обороты в секунду."
 
 #. type: TP
 #: man/man9/hostmot2.9:577
 #, no-wrap
 msgid "(float, out) velocity-rpm"
-msgstr ""
+msgstr "(float, out) velocity-rpm"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:580
 msgid "Simply velocity scaled by a factor of 60 for convenience."
-msgstr ""
+msgstr "Просто скорость масштабирована в 60 раз для удобства."
 
 #. type: TP
 #: man/man9/hostmot2.9:581
 #, no-wrap
 msgid "(s32, out) count"
-msgstr ""
+msgstr "(s32, out) count"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:584
@@ -206868,12 +207659,14 @@ msgid ""
 "This pins outputs a simulated encoder count at 2^24 counts per rev (16777216 "
 "counts)."
 msgstr ""
+"Эти контакты выводят смоделированные отсчеты энкодера со скоростью 2^24 "
+"отсчетов на оборот (16777216 отсчетов)."
 
 #. type: TP
 #: man/man9/hostmot2.9:585
 #, no-wrap
 msgid "(s32, out) rawcounts"
-msgstr ""
+msgstr "(s32, out) rawcounts"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:589
@@ -206882,6 +207675,10 @@ msgid ""
 "or \"reset\" pins.  This is the pin which would be linked to the bldc HAL "
 "component if the resolver was being used to commutate a motor."
 msgstr ""
+"Это идентично контактам отсчетов, за исключением отсутствия сброса от "
+"контактов «index» или «reset». Этот контакт, который был бы связан с "
+"компонентом HAL bldc, если бы резольвер использовался для коммутации "
+"двигателя."
 
 #. type: TP
 #: man/man9/hostmot2.9:590

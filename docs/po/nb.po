@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-09-21 23:32+0200\n"
-"PO-Revision-Date: 2023-09-28 07:18+0000\n"
+"PO-Revision-Date: 2023-10-07 09:41+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -826,18 +826,16 @@ msgstr "<a href=\"drivers/gs2.html\">GS2 driver</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:219
-#, fuzzy
-#| msgid "<a href=\"drivers/gm.html\">General Mechatronics GM6-PCI Driver</a>"
 msgid ""
 "<a href=\"drivers/hal_gpio.html\">Generic GPIO Driver using libgpiod</a>"
-msgstr "<a href=\"drivers/gm.html\">General Mechatronics GM6-PCI driver</a>"
+msgstr ""
+"<a href=\"drivers/hal_gpio.html\">Generisk GPIO-driver som bruker "
+"libgpiod</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:220
-#, fuzzy
-#| msgid "<a href=\"drivers/pluto-p.html\">Pluto P Driver</a>"
 msgid "<a href=\"drivers/hal_pi_gpio.html\">Raspberry Pi GPIO Driver</a>"
-msgstr "<a href=\"drivers/pluto-p.html\">Pluto P-driver</a>"
+msgstr "<a href=\"drivers/hal_pi_gpio.html\">Raspberry Pi GPIO-driver</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:221
@@ -1269,24 +1267,18 @@ msgstr ""
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:348
-#, fuzzy
-#| msgid "<a href=\"config/python-interface.html\">Python Interface</a>"
 msgid "<a href=\"config/python-interface.html\">LinuxCNC Python Module</a>"
-msgstr "<a href=\"config/python-interface.html\">Python-grensesnitt</a>"
+msgstr "<a href=\"config/python-interface.html\">LinuxCNC Python-modul</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:349
-#, fuzzy
-#| msgid "<a href=\"config/python-interface.html\">Python Interface</a>"
 msgid "<a href=\"config/python-hal-interface.html\">HAL Python Module</a>"
-msgstr "<a href=\"config/python-interface.html\">Python-grensesnitt</a>"
+msgstr "<a href=\"config/python-hal-interface.html\">HAL Python-modul</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:350
-#, fuzzy
-#| msgid "<a href=\"gui/image-to-gcode.html\">Image to G-code</a>"
 msgid "<a href=\"gui/gstat.html\">GStat Python Module</a>"
-msgstr "<a href=\"gui/image-to-gcode.html\">Bilde til G-kode</a>"
+msgstr "<a href=\"gui/gstat.html\">GStat Python-modul</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:351
@@ -27107,7 +27099,7 @@ msgstr ""
 #: src/drivers/gm.adoc:58
 #, no-wrap
 msgid "images/GM_IOpinout.png"
-msgstr ""
+msgstr "images/GM_IOpinout.png"
 
 #. type: Block title
 #: src/drivers/gm.adoc:60
@@ -27372,7 +27364,7 @@ msgstr ""
 #: src/drivers/gm.adoc:120
 #, no-wrap
 msgid "images/GM_AXISpinout.png"
-msgstr ""
+msgstr "images/GM_AXISpinout.png"
 
 #. type: Block title
 #: src/drivers/gm.adoc:122
@@ -27480,7 +27472,7 @@ msgstr ""
 #: src/drivers/gm.adoc:149
 #, no-wrap
 msgid "images/GM_AxisInterface.png"
-msgstr ""
+msgstr "images/GM_AxisInterface.png"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:156
@@ -56572,7 +56564,7 @@ msgstr ""
 #: src/getting-started/running-linuxcnc.adoc:138
 #, no-wrap
 msgid "Configuration Resources"
-msgstr ""
+msgstr "Oppsettressurser"
 
 #. type: Plain text
 #: src/getting-started/running-linuxcnc.adoc:145
@@ -56757,11 +56749,16 @@ msgid ""
 "LinuxCNC distributed. The package names are \"linuxcnc\" and \"linuxcnc-"
 "uspace\"."
 msgstr ""
+"LinuxCNC krever en kjerne endret for sanntidsbruk for a kontrollere ekte "
+"maskinvare. Derimot kan den kjøre på en vanlig kjerne i simuleringsmodus når "
+"formålet er å sjekke G-kode, teste oppsettfiler og lære systemet å kjenne. "
+"For bruk med disse kjerneversjonene så distribueres to utgaver av LinuxCNC. "
+"Pakkenavnene er «linuxcnc» og «linuxcnc-uspace»."
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:56
 msgid "The realtime kernel options are preempt-rt, RTAI and Xenomai."
-msgstr ""
+msgstr "Sanntidskjernevalgene er preempt-rt, RTAI og Xenomai."
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:58
@@ -56782,6 +56779,9 @@ msgid ""
 "preempt-rt kernel and should install the \"uspace\" version of LinuxCNC.  "
 "You should also install uspace for \"sim\" configs on non-realtime kernels"
 msgstr ""
+"Hvis du ser (som over) `-rt` i kjernenavnet så kjører du en «preemt-rt»-"
+"kjerne og bør installere «uspace»-utgaven av LinuxCNC. Du bør også "
+"installere denne for simulert oppsett på ikkesanntidskjerner."
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:69
@@ -56790,12 +56790,14 @@ msgid ""
 "If you see `-rtai-` in the kernel name then you are running RTAI realtime. "
 "See below for the LinuxCNC version to install."
 msgstr ""
+"Hvis du ser `-rtai-` i kjernenavnet så kjører du med RTAI-sanntidssystem. Se "
+"under om hvilken LinuxCNC-versjon å installere."
 
 #. type: Title ===
 #: src/getting-started/system-requirements.adoc:70
 #, no-wrap
 msgid "Preempt-RT with 'linuxcnc-uspace' package"
-msgstr ""
+msgstr "«Preemt-RT» med «linuxcnc-uspace»-pakke"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:81
@@ -56809,12 +56811,19 @@ msgid ""
 "hardware driver cards. In general preempt-rt has the worst latency of the "
 "available systems, but there are exceptions."
 msgstr ""
+"Preempt-RT er det nyeste av sanntidssystemene, og også den versjonen som er "
+"nærmest offisiell kjerne.  Preempt-RT-kjerner er tilgjengelige som "
+"forhåndsbygde pakker fra hovedpakkedepotene.  Søkeordet «PREEMPT_RT» finner "
+"dem, og de kan lastes ned og installeres som enhver annen pakke. Preempt-RT "
+"vil vanligvis ha best driverstøtte og er eneste valg for systemer som bruker "
+"Mesa ethernet-tilkoblede maskindriverkort. Vanligvis har preempt-rt størst "
+"forsinkelse blant de tilgjengelige systemene, men det finnes unntak."
 
 #. type: Title ===
 #: src/getting-started/system-requirements.adoc:82
 #, no-wrap
 msgid "RTAI with 'linuxcnc' package"
-msgstr ""
+msgstr "RTAI med «linuxcnc»-pakke"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:90
@@ -56826,12 +56835,18 @@ msgid ""
 "installed from the Live/Install image then switching kernel and LinuxCNC "
 "flavour is described in [Installing-RTAI]."
 msgstr ""
+"RTAI har vært hovedaktøren i LinuxCNC-distribusjoner i mange år. Den vil "
+"vanligvis gi best sanntidsytelse når det gjelder kort forsinkelse, men kan "
+"ha dårligere støtte for ekstrautstyr og dårligere skjermoppløsning. En RTAI-"
+"kjerne er tilgjengelig fra LinuxCNC-pakkedepotet. Hvis du installerer fra kjø"
+"rbart/installerings-avtrykk, så finner du bytte av kjerne og LinuxCNC-"
+"variant beskrevet i [Installing-RTAI]."
 
 #. type: Title ===
 #: src/getting-started/system-requirements.adoc:91
 #, no-wrap
 msgid "Xenomai with 'linuxcnc-uspace' package"
-msgstr ""
+msgstr "Xenomai med «linuxcnc-uspace»-pakke"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:95
@@ -56839,12 +56854,14 @@ msgid ""
 "Xenomai is also supported, but you will have to find or build the kernel and "
 "compile LinuxCNC from source to utilise it."
 msgstr ""
+"Zenomai er også støttet, men du må finne eller bygge kjernen og bygge "
+"LinuxCNC fra kildekode for å ta det i bruk."
 
 #. type: Title ===
 #: src/getting-started/system-requirements.adoc:96
 #, no-wrap
 msgid "RTAI with 'linuxcnc-uspace' package"
-msgstr ""
+msgstr "RTAI med 'linuxcnc-uspace'-pakke"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:100
@@ -56852,6 +56869,8 @@ msgid ""
 "It is also possible to run LinuxCNC with RTAI in user-space mode. As with "
 "Xenomai you will need to compile from source to do this."
 msgstr ""
+"Det er også mulig a kjøre LinuxCNC med RTAI i brukerlandmodus. Som med "
+"Xenomai må du bygge fra kildekode for å gjøre dette."
 
 #. type: Title ==
 #: src/getting-started/system-requirements.adoc:101
@@ -56863,7 +56882,7 @@ msgstr "Problematisk maskinvare"
 #: src/getting-started/system-requirements.adoc:103
 #, no-wrap
 msgid "Laptops"
-msgstr ""
+msgstr "Bærbare"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:108
@@ -56872,12 +56891,15 @@ msgid ""
 "Again a Latency Test run for an extended time will give you the info you "
 "need to determine suitability."
 msgstr ""
+"Bærbare er generelt ikke egnet for programvarebasert steggenerering i "
+"sanntid. Igjen vil en lengre kjøring av Latency Test gi deg kunnskapen du "
+"trenger for å vurdere egnethet."
 
 #. type: Title ===
 #: src/getting-started/system-requirements.adoc:109
 #, no-wrap
 msgid "Video Cards"
-msgstr ""
+msgstr "Skjermkort"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:115
@@ -56887,12 +56909,16 @@ msgid ""
 "sometimes be worked-around by installing drivers or creating / editing Xorg."
 "conf files."
 msgstr ""
+"Hvis installasjonen din dukker opp med skjermoppløsning på 800 x 600, så har "
+"Debian mest sannsynlig ikke kjent igjen skjermkortet eller skjermen din. En "
+"kan noen ganger jobbe seg rundt dette ved å installere drivere eller lage / "
+"endre på Xorg.conf-filer."
 
 #. type: Title =
 #: src/getting-started/updating-linuxcnc.adoc:5
 #, no-wrap
 msgid "Updating LinuxCNC(((Updating LinuxCNC)))"
-msgstr ""
+msgstr "Oppdatering av LinuxCNC(((Oppdatering av LinuxCNC)))"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:19
@@ -125172,10 +125198,8 @@ msgstr "Oppsett"
 
 #. type: Plain text
 #: src/hal/intro.adoc:125
-#, fuzzy
-#| msgid "The name of the thread"
 msgid "the current state of the machine"
-msgstr "Trådens navn"
+msgstr "gjeldende tilstand til maskinen"
 
 #. type: Plain text
 #: src/hal/intro.adoc:126
@@ -128881,10 +128905,9 @@ msgstr ""
 
 #. type: Table
 #: src/hal/tools.adoc:228 src/plasma/qtplasmac.adoc:1575
-#, fuzzy, no-wrap
-#| msgid "Options"
+#, no-wrap
 msgid "Option"
-msgstr "Valgmuligheter"
+msgstr "Valgmulighet"
 
 #. type: Table
 #: src/hal/tools.adoc:229
@@ -132951,10 +132974,9 @@ msgstr ""
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:47
-#, fuzzy, no-wrap
-#| msgid "Machine Configurations"
+#, no-wrap
 msgid "*Motion Control"
-msgstr "Maskinoppsett"
+msgstr "*Bevegelseskontroll"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:47
@@ -133118,10 +133140,9 @@ msgstr ""
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:55
-#, fuzzy, no-wrap
-#| msgid "Select Coordinate System"
+#, no-wrap
 msgid "*Intelligent Motion System"
-msgstr "Velg koordinatsystem"
+msgstr "*Smart bevegelsessystem"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:55
@@ -136086,10 +136107,9 @@ msgstr ""
 
 #. type: Title ==
 #: src/ladder/classic-ladder.adoc:542
-#, fuzzy, no-wrap
-#| msgid "Variable"
+#, no-wrap
 msgid "ClassicLadder Variables"
-msgstr "Variabel"
+msgstr "ClassicLadder-variabler"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:545
@@ -137650,10 +137670,9 @@ msgstr ""
 
 #. type: Title =
 #: src/ladder/ladder-examples.adoc:5
-#, fuzzy, no-wrap
-#| msgid "G-Code Examples"
+#, no-wrap
 msgid "ClassicLadder Examples"
-msgstr "G-kode-eksempler"
+msgstr "ClassicLadder-eksempler"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/ladder-examples.adoc:13 src/ladder/ladder-examples.adoc:25
@@ -137973,10 +137992,9 @@ msgstr ""
 
 #. type: Title =
 #: src/ladder/ladder-intro.adoc:5
-#, fuzzy, no-wrap
-#| msgid "Basic Instructions"
+#, no-wrap
 msgid "ClassicLadder Introduction"
-msgstr "Grunnleggende innføring"
+msgstr "ClassicLadder-innføring"
 
 #. type: Title ==
 #: src/ladder/ladder-intro.adoc:7
@@ -141226,10 +141244,9 @@ msgstr "EKSEMPLER"
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:96
-#, fuzzy, no-wrap
-#| msgid "*xhc-whb04b-6 -ue*"
+#, no-wrap
 msgid "`xhc-whb04b-6 -ue`"
-msgstr "*xhc-whb04b-6 -ue*"
+msgstr "`xhc-whb04b-6 -ue`"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:98
@@ -141240,10 +141257,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:98
-#, fuzzy, no-wrap
-#| msgid "*xhc-whb04b-6 -p*"
+#, no-wrap
 msgid "`xhc-whb04b-6 -p`"
-msgstr "*xhc-whb04b-6 -p*"
+msgstr "`xhc-whb04b-6 -p`"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:100
@@ -141254,10 +141270,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:100
-#, fuzzy, no-wrap
-#| msgid "*xhc-whb04b-6 -H*"
+#, no-wrap
 msgid "`xhc-whb04b-6 -H`"
-msgstr "*xhc-whb04b-6 -H*"
+msgstr "`xhc-whb04b-6 -H`"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:102
@@ -141266,10 +141281,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:102
-#, fuzzy, no-wrap
-#| msgid "*xhc-whb04b-6 -H*"
+#, no-wrap
 msgid "`xhc-whb04b-6 -HsfB`"
-msgstr "*xhc-whb04b-6 -H*"
+msgstr "`xhc-whb04b-6 -HsfB`"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:104
@@ -141433,10 +141447,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:152
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.reset> bit in "
+#, no-wrap
 msgid "`whb.halui.feed-override.scale` (float,in)"
-msgstr "B<timedelta.>I<N>B<.reset> bit inn "
+msgstr "`whb.halui.feed-override.scale` (flyttall,inn)"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:154
@@ -141599,10 +141612,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:189
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.reset> bit in "
+#, no-wrap
 msgid "`whb.halui.spindle-override.increase` (bit,out)"
-msgstr "B<timedelta.>I<N>B<.reset> bit inn "
+msgstr "`whb.halui.spindle-override.increase` (bit,ut)"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:192
@@ -141613,10 +141625,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:192
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.reset> bit in "
+#, no-wrap
 msgid "`whb.halui.spindle-override.decrease` (bit,out)"
-msgstr "B<timedelta.>I<N>B<.reset> bit inn "
+msgstr "`whb.halui.spindle-override.decrease` (bit,ut)"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:195
@@ -141697,10 +141708,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:222
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.reset> bit in "
+#, no-wrap
 msgid "`whb.halui.feed-override.value` (float,in)"
-msgstr "B<timedelta.>I<N>B<.reset> bit inn "
+msgstr "`whb.halui.feed-override.value` (flyttall,inn)"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:224
@@ -141710,10 +141720,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:224
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.reset> bit in "
+#, no-wrap
 msgid "`whb.halui.feed-override.decrease` (bit,out)"
-msgstr "B<timedelta.>I<N>B<.reset> bit inn "
+msgstr "`whb.halui.feed-override.decrease` (bit,ut)"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:226
@@ -141724,10 +141733,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:226
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.reset> bit in "
+#, no-wrap
 msgid "`whb.halui.feed-override.increase` (bit,out)"
-msgstr "B<timedelta.>I<N>B<.reset> bit inn "
+msgstr "`whb.halui.feed-override.increase` (bit,ut)"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:228
@@ -141738,10 +141746,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:228
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.reset> bit in "
+#, no-wrap
 msgid "`whb.halui.feed-override.scale` (float,out)"
-msgstr "B<timedelta.>I<N>B<.reset> bit inn "
+msgstr "`whb.halui.feed-override.scale` (flyttall,ut)"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:230
@@ -142084,10 +142091,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:324
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.reset> bit in "
+#, no-wrap
 msgid "`whb.button.spindle-minus` (bit,out)"
-msgstr "B<timedelta.>I<N>B<.reset> bit inn "
+msgstr "`whb.button.spindle-minus` (bit,ut)"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:329
@@ -142793,19 +142799,16 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:591
-#, fuzzy
-#| msgid ""
-#| "This is free software; see the source for copying conditions.  There is "
-#| "NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR "
-#| "PURPOSE."
 msgid ""
 "Copyright (C) 2018 Raoul Rubien (github.com/rubienr) Updated for Linuxcnc "
 "2020 by alkabal_free.fr.  This is free software; see the source for copying "
 "conditions.  There is NO warranty; not even for MERCHANTABILITY or FITNESS "
 "FOR A PARTICULAR PURPOSE."
 msgstr ""
-"Dette er fri programvare. Se kilden forbruksvilkår. Det er INGEN garanti, "
-"ikke engang når det gjelder SALGBARHET eller EGNETNET FOR ET BESTEMT FORMÅL."
+"(C) Raoul Rubien (github.com/rubienr) Oppdatert for Linuxcnc 2020 av "
+"alkabal_free.fr. Dette er fri programvare. Se kildekoden for bruksvilkår. "
+"Det er INGEN garanti, ikke engang når det gjelder SALGBARHET eller EGNETNET "
+"FOR ET BESTEMT FORMÅL."
 
 #. type: Title =
 #: src/man/man9/streamer.9.adoc:1
@@ -150643,10 +150646,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:391 src/plasma/qtplasmac.adoc:599
-#, fuzzy, no-wrap
-#| msgid "<machine_name>.ini"
+#, no-wrap
 msgid "_<machine_name>_.ini"
-msgstr "<maskin_navn>.ini"
+msgstr "_<maskin_navn>_.ini"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:391
@@ -151043,10 +151045,9 @@ msgstr ""
 
 #. type: Block title
 #: src/plasma/qtplasmac.adoc:537
-#, fuzzy, no-wrap
-#| msgid "Configuration"
+#, no-wrap
 msgid "*Calculations:*"
-msgstr "Oppsett"
+msgstr "*Beregninger:*"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:539
@@ -151206,10 +151207,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:598 src/plasma/qtplasmac.adoc:620
-#, fuzzy, no-wrap
-#| msgid "*Filename"
+#, no-wrap
 msgid "Filename"
-msgstr "*Filnavn"
+msgstr "Filnavn"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:600
@@ -151219,10 +151219,9 @@ msgstr "Oppsettfil for maskinen."
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:600
-#, fuzzy, no-wrap
-#| msgid "<machine_name>.ha"
+#, no-wrap
 msgid "_<machine_name>_.hal"
-msgstr "<maskin_navn>.ha"
+msgstr "_<maskin_navn>_.hal"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:601
@@ -151232,10 +151231,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:601
-#, fuzzy, no-wrap
-#| msgid "<machine_name>.ha"
+#, no-wrap
 msgid "_<machine_name>_.prefs"
-msgstr "<maskin_navn>.ha"
+msgstr "_<maskin_navn>_.prefs"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:602
@@ -151368,10 +151366,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:624
-#, fuzzy, no-wrap
-#| msgid "Dwell for the P number of seconds."
+#, no-wrap
 msgid "File storing the stylesheet for the currently loaded session of QtPlasmaC."
-msgstr "Opphold i P antall sekunder."
+msgstr "Fil som lagrer stilarket for gjeldede innlastede økt med QtPlasmaC."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:628
@@ -153141,10 +153138,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:1127
-#, fuzzy, no-wrap
-#| msgid "Set Spindle Speed"
+#, no-wrap
 msgid "Setup Speed"
-msgstr "Sett spindelhastighet"
+msgstr "Still inn hastighet"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:1128
@@ -153205,10 +153201,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:1147
-#, fuzzy, no-wrap
-#| msgid "and2 Functions"
+#, no-wrap
 msgid "Sample Counts"
-msgstr "and2-funksjoner"
+msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:1149
@@ -153571,10 +153566,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:1219
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_offsetpage.png"
+#, no-wrap
 msgid "images/qtplasmac_settings.png"
-msgstr "images/qtvcp_offsetpage.png"
+msgstr "images/qtplasmac_settings.png"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1222
@@ -153695,10 +153689,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:1247
-#, fuzzy, no-wrap
-#| msgid "Variable"
+#, no-wrap
 msgid "Disabled"
-msgstr "Variabel"
+msgstr "Utkoblet"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:1248
@@ -158818,10 +158811,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/plasma/qtplasmac.adoc:2832
-#, fuzzy, no-wrap
-#| msgid "MOTION"
+#, no-wrap
 msgid "ROTATION"
-msgstr "BEVEGELSE"
+msgstr "ROTERING"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2833
@@ -159158,10 +159150,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/plasma/qtplasmac.adoc:2937
-#, fuzzy, no-wrap
-#| msgid "Print Messages"
+#, no-wrap
 msgid "Warning Messages"
-msgstr "Skriv meldinger"
+msgstr "Varselmeldinger"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2940
@@ -159702,10 +159693,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3118
-#, fuzzy
-#| msgid "Open <machine_name>.prefs file."
 msgid "Open _<machine_name>_.prefs file."
-msgstr "Åpne filen <maskin_navn>.prefs."
+msgstr "Åpne filen _<maskin_navn>_.prefs."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3119
@@ -159855,10 +159844,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3172
-#, fuzzy
-#| msgid "The material file uses the following format:"
 msgid "These methods are applied by the following procedure:"
-msgstr "Materialfilen bruker følgende format:"
+msgstr "Disse metodene anvendes av følgende prosedyre:"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3174
@@ -160129,10 +160116,9 @@ msgstr ""
 
 #. type: Block title
 #: src/plasma/qtplasmac.adoc:3272
-#, fuzzy, no-wrap
-#| msgid "User Defined Commands"
+#, no-wrap
 msgid "External Commands"
-msgstr "Brukerdefinerte kommandoer"
+msgstr "Ekterne kommandoer"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3275
@@ -160161,10 +160147,9 @@ msgstr ""
 
 #. type: Block title
 #: src/plasma/qtplasmac.adoc:3293
-#, fuzzy, no-wrap
-#| msgid "G-codes"
+#, no-wrap
 msgid "*G-code*"
-msgstr "G-koder"
+msgstr "*G-kode*"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3296
@@ -160883,10 +160868,9 @@ msgstr ""
 
 #. type: Block title
 #: src/plasma/qtplasmac.adoc:3635
-#, fuzzy, no-wrap
-#| msgid "User Tabs"
+#, no-wrap
 msgid "User Manual"
-msgstr "Brukerfaner"
+msgstr "Brukerhåndbok"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3639
@@ -160938,10 +160922,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:3655
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_offsetpage.png"
+#, no-wrap
 msgid "images/qtplasmac_peripheral_offsets_set.png"
-msgstr "images/qtvcp_offsetpage.png"
+msgstr "images/qtplasmac_peripheral_offsets_set.png"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3657
@@ -160979,10 +160962,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:3663
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_offsetpage.png"
+#, no-wrap
 msgid "images/qtplasmac_peripheral_offsets_get.png"
-msgstr "images/qtvcp_offsetpage.png"
+msgstr "images/qtplasmac_peripheral_offsets_get.png"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3665
@@ -161005,10 +160987,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:3668
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_offsetpage.png"
+#, no-wrap
 msgid "images/qtplasmac_peripheral_offsets_confirm.png"
-msgstr "images/qtvcp_offsetpage.png"
+msgstr "images/qtplasmac_peripheral_offsets_confirm.png"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3670
@@ -161032,10 +161013,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:3676
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_offsetpage.png"
+#, no-wrap
 msgid "images/qtplasmac_peripheral_offsets_cam.png"
-msgstr "images/qtvcp_offsetpage.png"
+msgstr "images/qtplasmac_peripheral_offsets_cam.png"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3680
@@ -161047,10 +161027,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/plasma/qtplasmac.adoc:3681
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_offsetpage.png"
+#, no-wrap
 msgid "images/qtplasmac_peripheral_offsets_delay.png"
-msgstr "images/qtvcp_offsetpage.png"
+msgstr "images/qtplasmac_peripheral_offsets_delay.png"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3686
@@ -165740,10 +165719,9 @@ msgstr ""
 
 #. type: Table
 #: src/remap/remap.adoc:659
-#, fuzzy, no-wrap
-#| msgid "Control point"
+#, no-wrap
 msgid "`iocontrol.0` pin"
-msgstr "Kontrollpunkt"
+msgstr "`iocontrol.0` pin"
 
 #. type: Table
 #: src/remap/remap.adoc:660
@@ -165789,10 +165767,9 @@ msgstr ""
 
 #. type: Table
 #: src/remap/remap.adoc:663
-#, fuzzy, no-wrap
-#| msgid "Tool Change"
+#, no-wrap
 msgid "tool-changed"
-msgstr "Verktøybytte"
+msgstr "tool-changed"
 
 #. type: Table
 #: src/remap/remap.adoc:664
@@ -167205,10 +167182,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/remap/remap.adoc:1256
-#, fuzzy
-#| msgid "Set Current Tool"
 msgid "a float or int value,"
-msgstr "Velg gjeldende verktøy"
+msgstr "en flyttalls- eller heltallsverdi,"
 
 #. type: Plain text
 #: src/remap/remap.adoc:1257
@@ -173465,10 +173440,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/user/user-intro.adoc:185
-#, fuzzy, no-wrap
-#| msgid "images/checkbutton.png"
+#, no-wrap
 msgid "../gui/images/qtvcp_spindle_belts.png"
-msgstr "images/checkbutton.png"
+msgstr "../gui/images/qtvcp_spindle_belts.png"
 
 #. type: Plain text
 #: src/user/user-intro.adoc:194
@@ -175901,37 +175875,37 @@ msgstr ""
 #: man/man1/gs2_vfd.1:115
 #, no-wrap
 msgid "B<E<lt>nameE<gt>.load-percentage\\ (float,\\ out)>"
-msgstr ""
+msgstr "B<E<lt>nameE<gt>.load-percentage\\ (flyttall,\\ ut)>"
 
 #. type: IP
 #: man/man1/gs2_vfd.1:118 man/man1/vfdb_vfd.1:182 man/man1/vfs11_vfd.1:142
 #, no-wrap
 msgid "B<E<lt>nameE<gt>.motor-RPM\\ (float,\\ out)>"
-msgstr ""
+msgstr "B<E<lt>nameE<gt>.motor-RPM\\ (flyttall,\\ ut)>"
 
 #. type: IP
 #: man/man1/gs2_vfd.1:121 man/man1/vfdb_vfd.1:191
 #, no-wrap
 msgid "B<E<lt>nameE<gt>.output-current\\ (float,\\ out)>"
-msgstr ""
+msgstr "B<E<lt>nameE<gt>.output-current\\ (flyttall,\\ ut)>"
 
 #. type: IP
 #: man/man1/gs2_vfd.1:124 man/man1/vfdb_vfd.1:188 man/man1/vfs11_vfd.1:151
 #, no-wrap
 msgid "B<E<lt>nameE<gt>.output-voltage\\ (float,\\ out)>"
-msgstr ""
+msgstr "B<E<lt>nameE<gt>.output-voltage\\ (flyttall,\\ ut)>"
 
 #. type: IP
 #: man/man1/gs2_vfd.1:127
 #, no-wrap
 msgid "B<E<lt>nameE<gt>.power-factor\\ (float,\\ out)>"
-msgstr ""
+msgstr "B<E<lt>nameE<gt>.power-factor\\ (flyttall,\\ ut)>"
 
 #. type: IP
 #: man/man1/gs2_vfd.1:130
 #, no-wrap
 msgid "B<E<lt>nameE<gt>.scale-frequency\\ (float,\\ out)>"
-msgstr ""
+msgstr "B<E<lt>nameE<gt>.scale-frequency\\ (flyttall,\\ ut)>"
 
 #. type: IP
 #: man/man1/gs2_vfd.1:133 man/man1/vfdb_vfd.1:194 man/man1/vfs11_vfd.1:154
@@ -175983,7 +175957,7 @@ msgstr ""
 #: man/man1/gs2_vfd.1:145
 #, no-wrap
 msgid "B<E<lt>nameE<gt>.status-1\\ (s32,\\ out)>"
-msgstr ""
+msgstr "B<E<lt>nameE<gt>.status-1\\ (s32,\\ ut)>"
 
 #. type: Plain text
 #: man/man1/gs2_vfd.1:148
@@ -175994,7 +175968,7 @@ msgstr ""
 #: man/man1/gs2_vfd.1:148
 #, no-wrap
 msgid "B<E<lt>nameE<gt>.status-2\\ (s32,\\ out)>"
-msgstr ""
+msgstr "B<E<lt>nameE<gt>.status-2\\ (s32,\\ ut)>"
 
 #. type: Plain text
 #: man/man1/gs2_vfd.1:150
@@ -177050,6 +177024,9 @@ msgid ""
 "  'type' is 'B<lock>', 'B<mem>', or 'B<all>'.\n"
 "  If 'type' is omitted, it assumes 'B<all>'.\n"
 msgstr ""
+"  Skriver statusinformasjon om HAL.\n"
+"  'type' er 'B<lock>', 'B<mem>', eller 'B<all>'.\n"
+"  Hvis 'type' mangler så brukes 'B<all>'.\n"
 
 #. type: TP
 #: man/man1/halcmd.1:379
@@ -177529,7 +177506,7 @@ msgstr ""
 #. type: Plain text
 #: man/man1/hal_input.1:66
 msgid "EV_LED (LED outputs).  Subset -L"
-msgstr ""
+msgstr "EV_LED (LED-utganger).  Delmengde -L"
 
 #. type: SH
 #: man/man1/hal_input.1:66
@@ -177547,13 +177524,13 @@ msgstr "For knapper"
 #: man/man1/hal_input.1:68
 #, no-wrap
 msgid "B<input.>I<N>B<.btn->I<name> bit out"
-msgstr ""
+msgstr "B<input.>I<N>B<.btn->I<name> bit ut"
 
 #. type: TP
 #: man/man1/hal_input.1:72
 #, no-wrap
 msgid "B<input.>I<N>B<.btn->I<name>B<-not> bit out"
-msgstr ""
+msgstr "B<input.>I<N>B<.btn->I<name>B<-not> bit ut"
 
 #. type: Plain text
 #: man/man1/hal_input.1:75
@@ -177593,13 +177570,13 @@ msgstr ""
 #: man/man1/hal_input.1:84
 #, no-wrap
 msgid "B<input.>I<N>B<.abs->I<name>B<-counts> s32 out"
-msgstr ""
+msgstr "B<input.>I<N>B<.abs->I<name>B<-counts> s32 ut"
 
 #. type: TP
 #: man/man1/hal_input.1:88
 #, no-wrap
 msgid "B<input.>I<N>B<.abs->I<name>B<-position> float out"
-msgstr ""
+msgstr "B<input.>I<N>B<.abs->I<name>B<-position> float ut"
 
 #. type: TP
 #: man/man1/hal_input.1:92
@@ -177660,13 +177637,13 @@ msgstr ""
 #: man/man1/hal_input.1:124
 #, no-wrap
 msgid "B<input.>I<N>B<.rel->I<name>B<-counts> s32 out"
-msgstr ""
+msgstr "B<input.>I<N>B<.rel->I<name>B<-counts> s32 ut"
 
 #. type: TP
 #: man/man1/hal_input.1:128
 #, no-wrap
 msgid "B<input.>I<N>B<.rel->I<name>B<-position> float out"
-msgstr ""
+msgstr "B<input.>I<N>B<.rel->I<name>B<-position> flyttall ut"
 
 #. type: TP
 #: man/man1/hal_input.1:132
@@ -177725,7 +177702,7 @@ msgstr ""
 #: man/man1/hal_input.1:163
 #, no-wrap
 msgid "B<input.>I<N>B<.led->I<name> bit out"
-msgstr ""
+msgstr "B<input.>I<N>B<.led->I<name> bit ut"
 
 #. type: TP
 #: man/man1/hal_input.1:167
@@ -177853,7 +177830,7 @@ msgstr ""
 #: man/man1/hal_manualtoolchange.1:45
 #, no-wrap
 msgid "B<hal_manualtoolchange.changed> bit out"
-msgstr ""
+msgstr "B<hal_manualtoolchange.changed> bit ut"
 
 #. type: Plain text
 #: man/man1/hal_manualtoolchange.1:48
@@ -178122,7 +178099,7 @@ msgstr ""
 #: man/man1/halmeter.1:83
 #, no-wrap
 msgid "B<halmeter pin> I<parport.0.pin-03-out> B<&>"
-msgstr ""
+msgstr "B<halmeter pin> I<parport.0.pin-03-out> B<&>"
 
 #. type: Plain text
 #: man/man1/halmeter.1:87
@@ -196602,45 +196579,45 @@ msgstr ""
 #: man/man9/abs.9:9
 #, no-wrap
 msgid "ABS"
-msgstr ""
+msgstr "ABS"
 
 #. type: Plain text
 #: man/man9/abs.9:13
 msgid "abs - Compute the absolute value and sign of the input signal"
-msgstr ""
+msgstr "abs - Beregn absoluttverdi og fortegn på inngangssignal"
 
 #. type: Plain text
 #: man/man9/abs.9:16
 msgid "B<loadrt abs [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt abs [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
 
 #. type: TP
 #: man/man9/abs.9:17
 #, no-wrap
 msgid "B<abs.>I<N> (requires a floating-point thread)"
-msgstr ""
+msgstr "B<abs.>I<N> (krever en flyttallstråd)"
 
 #. type: TP
 #: man/man9/abs.9:21
 #, no-wrap
 msgid "B<abs.>I<N>B<.in> float in "
-msgstr ""
+msgstr "B<abs.>I<N>B<.in> flyttall inn "
 
 #. type: Plain text
 #: man/man9/abs.9:24 man/man9/invert.9:25
 msgid "Analog input value"
-msgstr ""
+msgstr "Analog inngangsverdi"
 
 #. type: TP
 #: man/man9/abs.9:24
 #, no-wrap
 msgid "B<abs.>I<N>B<.out> float out "
-msgstr ""
+msgstr "B<abs.>I<N>B<.out> flyttall ut "
 
 #. type: Plain text
 #: man/man9/abs.9:27
 msgid "Analog output value, always positive"
-msgstr ""
+msgstr "Analog utgangsverdi, alltid positiv"
 
 #. type: TP
 #: man/man9/abs.9:27
@@ -196651,7 +196628,7 @@ msgstr "B<abs.>I<N>B<.sign> bit ut "
 #. type: Plain text
 #: man/man9/abs.9:30 man/man9/abs_s32.9:30
 msgid "Sign of input, false for positive, true for negative"
-msgstr ""
+msgstr "Fortegn på inngangsverdi, usann for positiv, sann for negativ"
 
 #. type: TP
 #: man/man9/abs.9:30
@@ -196663,6 +196640,8 @@ msgstr "B<abs.>I<N>B<.is-positive> bit ut "
 #: man/man9/abs.9:33 man/man9/abs_s32.9:33
 msgid "TRUE if input is positive, FALSE if input is 0 or negative"
 msgstr ""
+"SANN hvis inngangsverdi er positiv, USANN hvis inngangsverdi er 0 eller "
+"negativ"
 
 #. type: TP
 #: man/man9/abs.9:33
@@ -196674,6 +196653,8 @@ msgstr "B<abs.>I<N>B<.is-negative> bit ut "
 #: man/man9/abs.9:36 man/man9/abs_s32.9:36
 msgid "TRUE if input is negative, FALSE if input is 0 or positive"
 msgstr ""
+"SANN hvis inngangsverdi er negativ, USANN hvis inngangsverdi er 0 eller "
+"positiv"
 
 #. type: Plain text
 #: man/man9/abs.9:39 man/man9/clarke2.9:56 man/man9/clarke3.9:60
@@ -196682,51 +196663,51 @@ msgstr ""
 #: man/man9/match8.9:94 man/man9/mult2.9:38 man/man9/oneshot.9:60
 #: man/man9/toggle.9:45 man/man9/xor2.9:54
 msgid "John Kasunich"
-msgstr ""
+msgstr "John Kasunich"
 
 #. type: TH
 #: man/man9/abs_s32.9:9
 #, no-wrap
 msgid "ABS_S32"
-msgstr ""
+msgstr "ABS_S32"
 
 #. type: Plain text
 #: man/man9/abs_s32.9:13
 msgid "abs_s32 - Compute the absolute value and sign of the input signal"
-msgstr ""
+msgstr "abs_s32 - Beregn absoluttverdi og fortegn på inngangssignal"
 
 #. type: Plain text
 #: man/man9/abs_s32.9:16
 msgid "B<loadrt abs_s32 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt abs_s32 [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
 
 #. type: TP
 #: man/man9/abs_s32.9:17
 #, no-wrap
 msgid "B<abs-s32.>I<N>"
-msgstr ""
+msgstr "B<abs-s32.>I<N>"
 
 #. type: TP
 #: man/man9/abs_s32.9:21
 #, no-wrap
 msgid "B<abs-s32.>I<N>B<.in> s32 in "
-msgstr ""
+msgstr "B<abs-s32.>I<N>B<.in> s32 inn "
 
 #. type: Plain text
 #: man/man9/abs_s32.9:24
 msgid "input value"
-msgstr ""
+msgstr "inngangsverdi"
 
 #. type: TP
 #: man/man9/abs_s32.9:24
 #, no-wrap
 msgid "B<abs-s32.>I<N>B<.out> s32 out "
-msgstr ""
+msgstr "B<abs-s32.>I<N>B<.out> s32 ut "
 
 #. type: Plain text
 #: man/man9/abs_s32.9:27
 msgid "output value, always non-negative"
-msgstr ""
+msgstr "utgangsverdi, alltid ikke-negativ"
 
 #. type: TP
 #: man/man9/abs_s32.9:27
@@ -196750,35 +196731,35 @@ msgstr "B<abs-s32.>I<N>B<.is-negative> bit ut "
 #: man/man9/and2.9:9
 #, no-wrap
 msgid "AND2"
-msgstr ""
+msgstr "AND2"
 
 #. type: Plain text
 #: man/man9/and2.9:13
 msgid "and2 - Two-input AND gate"
-msgstr ""
+msgstr "and2 - Toinngangs OG-port"
 
 #. type: Plain text
 #: man/man9/and2.9:16
 msgid "B<loadrt and2 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt and2 [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
 
 #. type: TP
 #: man/man9/and2.9:17
 #, no-wrap
 msgid "B<and2.>I<N>"
-msgstr ""
+msgstr "B<and2.>I<N>"
 
 #. type: TP
 #: man/man9/and2.9:21
 #, no-wrap
 msgid "B<and2.>I<N>B<.in0> bit in "
-msgstr ""
+msgstr "B<and2.>I<N>B<.in0> bit inn "
 
 #. type: TP
 #: man/man9/and2.9:25
 #, no-wrap
 msgid "B<and2.>I<N>B<.in1> bit in "
-msgstr ""
+msgstr "B<and2.>I<N>B<.in1> bit inn "
 
 #. type: TP
 #: man/man9/and2.9:29
@@ -196792,46 +196773,47 @@ msgid ""
 "The B<out> pin is computed from the value of the B<in0> and B<in1> pins "
 "according to the following rule:"
 msgstr ""
+"Pinne B<out> beregnes fra verdiene til pinnnene B<in0> og B<in1> i henhold "
+"til følgende regel:"
 
 #. type: TP
 #: man/man9/and2.9:36
 #, no-wrap
 msgid "B<in0=TRUE in1=TRUE>"
-msgstr ""
+msgstr "B<in0=SANN in1=SANN>"
 
 #. type: Plain text
 #: man/man9/and2.9:39 man/man9/or2.9:41 man/man9/xor2.9:39
 msgid "B<out=TRUE>"
-msgstr ""
+msgstr "B<out=SANN>"
 
 #. type: TP
 #: man/man9/and2.9:39 man/man9/or2.9:38 man/man9/xor2.9:39
 #, no-wrap
 msgid "Otherwise,"
-msgstr ""
+msgstr "Ellers,"
 
 #. type: Plain text
 #: man/man9/and2.9:42 man/man9/or2.9:38 man/man9/xor2.9:42
 msgid "B<out=FALSE>"
-msgstr ""
+msgstr "B<out=USANN>"
 
 #. type: Plain text
 #: man/man9/and2.9:51
 msgid "B<logic>(9), B<lut5>(9), B<not>(9), B<or2>(9), B<xor2>(9)."
-msgstr ""
+msgstr "B<logic>(9), B<lut5>(9), B<not>(9), B<or2>(9), B<xor2>(9)."
 
 #. type: TH
 #: man/man9/at_pid.9:1
 #, no-wrap
 msgid "AT_PID"
-msgstr ""
+msgstr "AT_PID"
 
 #. type: TH
 #: man/man9/at_pid.9:1
-#, fuzzy, no-wrap
-#| msgid "2022-07-09"
+#, no-wrap
 msgid "2022-07-28"
-msgstr "2022-07-09"
+msgstr "2022-07-28"
 
 #. type: Plain text
 #: man/man9/at_pid.9:5
@@ -199030,10 +199012,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/carousel.9:207
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.err> s32 out (default: I<0>)"
+#, no-wrap
 msgid "B<carousel.>I<N>B<.homed> bit out (default: I<0>)"
-msgstr "B<timedelta.>I<N>B<.err> s32 ut (forvalgt: I<0>)"
+msgstr "B<carousel.>I<N>B<.homed> bit ut (forvalgt: I<0>)"
 
 #. type: Plain text
 #: man/man9/carousel.9:210
@@ -199042,10 +199023,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/carousel.9:210
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.err> s32 out (default: I<0>)"
+#, no-wrap
 msgid "B<carousel.>I<N>B<.unhome> bit in (default: I<0>)"
-msgstr "B<timedelta.>I<N>B<.err> s32 ut (forvalgt: I<0>)"
+msgstr "B<carousel.>I<N>B<.unhome> bit inn (forvalgt: I<0>)"
 
 #. type: Plain text
 #: man/man9/carousel.9:213
@@ -199054,10 +199034,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/carousel.9:213
-#, fuzzy, no-wrap
-#| msgid "B<timedelay.>I<N>B<.elapsed> float out "
+#, no-wrap
 msgid "B<carousel.>I<N>B<.counts-target> float out "
-msgstr "B<timedelay.>I<N>B<.elapsed> float ut "
+msgstr "B<carousel.>I<N>B<.counts-target> flyttall ut "
 
 #. type: Plain text
 #: man/man9/carousel.9:216
@@ -199110,10 +199089,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/carousel.9:229
-#, fuzzy, no-wrap
-#| msgid "B<toggle.>I<N>B<.debounce> u32 rw (default: I<2>)"
+#, no-wrap
 msgid "B<carousel.>I<N>B<.counts-offset> s32 r "
-msgstr "B<toggle.>I<N>B<.debounce> u32 rw (forvalgt: I<2>)"
+msgstr "B<carousel.>I<N>B<.counts-offset> s32 r "
 
 #. type: Plain text
 #: man/man9/carousel.9:232
@@ -199122,10 +199100,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/carousel.9:232
-#, fuzzy, no-wrap
-#| msgid "B<toggle.>I<N>B<.debounce> u32 rw (default: I<2>)"
+#, no-wrap
 msgid "B<carousel.>I<N>B<.debounce> u32 rw "
-msgstr "B<toggle.>I<N>B<.debounce> u32 rw (forvalgt: I<2>)"
+msgstr "B<carousel.>I<N>B<.debounce> u32 rw "
 
 #. type: Plain text
 #: man/man9/carousel.9:235
@@ -199134,10 +199111,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/carousel.9:235
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.err> s32 out (default: I<0>)"
+#, no-wrap
 msgid "B<carousel.>I<N>B<.base-counts> s32 r (default: I<0>)"
-msgstr "B<timedelta.>I<N>B<.err> s32 ut (forvalgt: I<0>)"
+msgstr "B<carousel.>I<N>B<.base-counts> s32 r (forvalgt: I<0>)"
 
 #. type: TH
 #: man/man9/charge_pump.9:9
@@ -200844,10 +200820,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/deadzone.9:31
-#, fuzzy, no-wrap
-#| msgid "B<xhc-hb04-util.>I<N>B<.coef0> float in (default: I<1.0>)"
+#, no-wrap
 msgid "B<deadzone.>I<N>B<.threshold> float rw (default: I<1.0>)"
-msgstr "B<xhc-hb04-util.>I<N>B<.coef0> float inn (forvalgt: I<1.0>)"
+msgstr "B<deadzone.>I<N>B<.threshold> flyttall rw (forvalgt: I<1.0>)"
 
 #. type: Plain text
 #: man/man9/deadzone.9:34
@@ -201149,62 +201124,62 @@ msgstr ""
 #: man/man9/edge.9:9
 #, no-wrap
 msgid "EDGE"
-msgstr ""
+msgstr "EDGE"
 
 #. type: Plain text
 #: man/man9/edge.9:13
 msgid "edge - Edge detector"
-msgstr ""
+msgstr "edge - kantsensor"
 
 #. type: Plain text
 #: man/man9/edge.9:16
 msgid "B<loadrt edge [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr ""
+msgstr "B<loadrt edge [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
 
 #. type: TP
 #: man/man9/edge.9:17
 #, no-wrap
 msgid "B<edge.>I<N>"
-msgstr ""
+msgstr "B<edge.>I<N>"
 
 #. type: Plain text
 #: man/man9/edge.9:20 man/man9/oneshot.9:28
 msgid "Produce output pulses from input edges"
-msgstr ""
+msgstr "Lager utgangspulser fra inngangskanter"
 
 #. type: TP
 #: man/man9/edge.9:21
 #, no-wrap
 msgid "B<edge.>I<N>B<.in> bit in "
-msgstr ""
+msgstr "B<edge.>I<N>B<.in> bit inn "
 
 #. type: TP
 #: man/man9/edge.9:25
 #, no-wrap
 msgid "B<edge.>I<N>B<.out> bit out "
-msgstr ""
+msgstr "B<edge.>I<N>B<.out> bit ut "
 
 #. type: Plain text
 #: man/man9/edge.9:28
 msgid "Goes high when the desired edge is seen on 'in'"
-msgstr ""
+msgstr "Bringes høy når ønsket kant er sett på 'in'"
 
 #. type: TP
 #: man/man9/edge.9:28
 #, no-wrap
 msgid "B<edge.>I<N>B<.out-invert> bit out "
-msgstr ""
+msgstr "B<edge.>I<N>B<.out-invert> bit ut "
 
 #. type: Plain text
 #: man/man9/edge.9:31
 msgid "Goes low when the desired edge is seen on 'in'"
-msgstr ""
+msgstr "Går lav når ønsket kant er sett i 'in'"
 
 #. type: TP
 #: man/man9/edge.9:32
 #, no-wrap
 msgid "B<edge.>I<N>B<.both> bit rw (default: I<FALSE>)"
-msgstr ""
+msgstr "B<edge.>I<N>B<.both> bit rw (forvalgt: I<FALSE>)"
 
 #. type: Plain text
 #: man/man9/edge.9:35
@@ -201217,7 +201192,7 @@ msgstr ""
 #: man/man9/edge.9:35
 #, no-wrap
 msgid "B<edge.>I<N>B<.in-edge> bit rw (default: I<TRUE>)"
-msgstr ""
+msgstr "B<edge.>I<N>B<.in-edge> bit rw (forvalgt: I<TRUE>)"
 
 #. type: Plain text
 #: man/man9/edge.9:38
@@ -201230,34 +201205,34 @@ msgstr ""
 #: man/man9/edge.9:38
 #, no-wrap
 msgid "B<edge.>I<N>B<.out-width-ns> s32 rw (default: I<0>)"
-msgstr ""
+msgstr "B<edge.>I<N>B<.out-width-ns> s32 rw (forvalgt: I<0>)"
 
 #. type: Plain text
 #: man/man9/edge.9:41
 msgid "Time in nanoseconds of the output pulse"
-msgstr ""
+msgstr "Varighet i nanosekunder for utgangspulsen"
 
 #. type: TP
 #: man/man9/edge.9:41
 #, no-wrap
 msgid "B<edge.>I<N>B<.time-left-ns> s32 r "
-msgstr ""
+msgstr "B<edge.>I<N>B<.time-left-ns> s32 r "
 
 #. type: Plain text
 #: man/man9/edge.9:44
 msgid "Time left in this output pulse"
-msgstr ""
+msgstr "Gjenværende tid for denne utgangspuls"
 
 #. type: TP
 #: man/man9/edge.9:44
 #, no-wrap
 msgid "B<edge.>I<N>B<.last-in> bit r "
-msgstr ""
+msgstr "B<edge.>I<N>B<.last-in> bit r "
 
 #. type: Plain text
 #: man/man9/edge.9:47
 msgid "Previous input value"
-msgstr ""
+msgstr "Forrige inngangsverdi"
 
 #. type: TH
 #: man/man9/encoder.9:1
@@ -201308,6 +201283,9 @@ msgid ""
 "neither B<num_chan=> nor B<names=> are specified, or if B<num_chan=0> is "
 "specified, the default value is three."
 msgstr ""
+"Oppføringene B<num_chan=> og B<names=> er gjensidig utelukkende. Hvis ingen "
+"av B<num_chan=> og B<names=> er oppgitt, eller hvis B<num_chan=0> er "
+"oppgitt, så er forvalgt verdi tre."
 
 #. type: Plain text
 #: man/man9/encoder.9:31
@@ -209285,8 +209263,6 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/kins.9:7
-#, fuzzy
-#| msgid "For additional information, see the Documents 'Advanced Topics'"
 msgid "For additional information, see the Documents 'Advanced Topics':"
 msgstr "For ytterligere informasjon, se dokuments `Avanserte emner`:"
 
@@ -211285,12 +211261,12 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/logic.9:18
-#, fuzzy
-#| msgid "B<loadrt xor2 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 msgid ""
 "B<loadrt logic> B<[count=N|names=name1[,name2...]]> "
 "B<personality=0xXXXX[,0xXXXX...]>"
-msgstr "B<loadrt xor2 [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
+msgstr ""
+"B<loadrt logic> B<[count=N|names=navn1[,navn2...]]> "
+"B<personality=0xXXXX[,0xXXXX...]>"
 
 #. type: TP
 #: man/man9/logic.9:19
@@ -211377,10 +211353,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/logic.9:57
-#, fuzzy
-#| msgid "Read all input values and update all output values."
 msgid "Read the inputs and toggle the output bit."
-msgstr "Leser alle inn-verdier og oppdaterer alle ut-verdier."
+msgstr "Leser inngangsverdier og endrer på utgangsbit-et."
 
 #. type: TP
 #: man/man9/logic.9:58
@@ -211594,10 +211568,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/lut5.9:16
-#, fuzzy
-#| msgid "B<loadrt xor2 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 msgid "B<loadrt lut5 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr "B<loadrt xor2 [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
+msgstr "B<loadrt lut5 [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
 
 #. type: Plain text
 #: man/man9/lut5.9:25
@@ -211625,10 +211597,9 @@ msgstr ""
 
 #. type: SS
 #: man/man9/lut5.9:32
-#, fuzzy, no-wrap
-#| msgid "and2 Functions"
+#, no-wrap
 msgid "Example Functions"
-msgstr "and2-funksjoner"
+msgstr "Eksempelfunksjoner"
 
 #. type: Plain text
 #: man/man9/lut5.9:36
@@ -211760,59 +211731,51 @@ msgstr ""
 
 #. type: TP
 #: man/man9/lut5.9:144
-#, fuzzy, no-wrap
-#| msgid "B<xor2.>I<N>"
+#, no-wrap
 msgid "B<lut5.>I<N>"
-msgstr "B<xor2.>I<N>"
+msgstr "B<lut5.>I<N>"
 
 #. type: TP
 #: man/man9/lut5.9:148
-#, fuzzy, no-wrap
-#| msgid "B<xor2.>I<N>B<.in0> bit in "
+#, no-wrap
 msgid "B<lut5.>I<N>B<.in-0> bit in "
-msgstr "B<xor2.>I<N>B<.in0> bit inn "
+msgstr "B<lut5.>I<N>B<.in-0> bit inn "
 
 #. type: TP
 #: man/man9/lut5.9:152
-#, fuzzy, no-wrap
-#| msgid "B<xor2.>I<N>B<.in1> bit in "
+#, no-wrap
 msgid "B<lut5.>I<N>B<.in-1> bit in "
-msgstr "B<xor2.>I<N>B<.in1> bit inn "
+msgstr "B<lut5.>I<N>B<.in-1> bit inn "
 
 #. type: TP
 #: man/man9/lut5.9:156
-#, fuzzy, no-wrap
-#| msgid "B<xor2.>I<N>B<.in0> bit in "
+#, no-wrap
 msgid "B<lut5.>I<N>B<.in-2> bit in "
-msgstr "B<xor2.>I<N>B<.in0> bit inn "
+msgstr "B<lut5.>I<N>B<.in-2> bit inn "
 
 #. type: TP
 #: man/man9/lut5.9:160
-#, fuzzy, no-wrap
-#| msgid "B<xor2.>I<N>B<.in0> bit in "
+#, no-wrap
 msgid "B<lut5.>I<N>B<.in-3> bit in "
-msgstr "B<xor2.>I<N>B<.in0> bit inn "
+msgstr "B<lut5.>I<N>B<.in-3> bit inn "
 
 #. type: TP
 #: man/man9/lut5.9:164
-#, fuzzy, no-wrap
-#| msgid "B<xor2.>I<N>B<.in0> bit in "
+#, no-wrap
 msgid "B<lut5.>I<N>B<.in-4> bit in "
-msgstr "B<xor2.>I<N>B<.in0> bit inn "
+msgstr "B<lut5.>I<N>B<.in-4> bit inn "
 
 #. type: TP
 #: man/man9/lut5.9:168
-#, fuzzy, no-wrap
-#| msgid "B<xor2.>I<N>B<.out> bit out "
+#, no-wrap
 msgid "B<lut5.>I<N>B<.out> bit out "
-msgstr "B<xor2.>I<N>B<.out> bit ut "
+msgstr "B<lut5.>I<N>B<.out> bit ut "
 
 #. type: TP
 #: man/man9/lut5.9:171
-#, fuzzy, no-wrap
-#| msgid "B<time.>I<N>B<.seconds> u32 out "
+#, no-wrap
 msgid "B<lut5.>I<N>B<.function> u32 rw "
-msgstr "B<time.>I<N>B<.seconds> u32 ut "
+msgstr "B<lut5.>I<N>B<.function> u32 rw "
 
 #. type: Plain text
 #: man/man9/lut5.9:181
@@ -212742,10 +212705,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/millturn.9:16
-#, fuzzy
-#| msgid "B<loadrt xor2 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 msgid "B<loadrt millturn [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr "B<loadrt xor2 [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
+msgstr "B<loadrt millturn [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
 
 #. type: Plain text
 #: man/man9/millturn.9:23
@@ -212808,10 +212769,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/millturn.9:50
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.err> s32 out (default: I<0>)"
+#, no-wrap
 msgid "B<millturn.>I<N>B<.fpin> s32 out (default: I<0>)"
-msgstr "B<timedelta.>I<N>B<.err> s32 ut (forvalgt: I<0>)"
+msgstr "B<millturn.>I<N>B<.fpin> s32 ut (forvalgt: I<0>)"
 
 #. type: Plain text
 #: man/man9/millturn.9:53 man/man9/userkins.9:73
@@ -216140,10 +216100,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/mux_generic.9:81
-#, fuzzy
-#| msgid "B<and2>(9), B<logic>(9), B<lut5>(9), B<not>(9), B<or2>(9)."
 msgid "B<mux2>(9), B<mux4>(9), B<mux8>(9), B<mux16>(9)."
-msgstr "B<and2>(9), B<logic>(9), B<lut5>(9), B<not>(9), B<or2>(9)."
+msgstr "B<mux2>(9), B<mux4>(9), B<mux8>(9), B<mux16>(9)."
 
 #. type: TH
 #: man/man9/near.9:9
@@ -216276,10 +216234,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/offset.9:20
-#, fuzzy
-#| msgid "Compute the derivative of the input function."
 msgid "Updated the output value by adding the offset to the input."
-msgstr "Beregn den deriverte av innverdifunksjonen."
+msgstr ""
 
 #. type: TP
 #: man/man9/offset.9:20
@@ -216429,10 +216385,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/ohmic.9:47
-#, fuzzy, no-wrap
-#| msgid "B<xhc-hb04-util.>I<N>B<.coef0> float in (default: I<1.0>)"
+#, no-wrap
 msgid "B<ohmic.>I<N>B<.ohmic-low> float in (default: I<21>)"
-msgstr "B<xhc-hb04-util.>I<N>B<.coef0> float inn (forvalgt: I<1.0>)"
+msgstr "B<ohmic.>I<N>B<.ohmic-low> flyttall inn (forvalgt: I<21>)"
 
 #. type: Plain text
 #: man/man9/ohmic.9:50
@@ -227194,10 +227149,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/timedelta.9:27
-#, fuzzy, no-wrap
-#| msgid "B<timedelta.>I<N>B<.err> s32 out (default: I<0>)"
+#, no-wrap
 msgid "B<timedelta.>I<N>B<.current-error> s32 out (default: I<0>)"
-msgstr "B<timedelta.>I<N>B<.err> s32 ut (forvalgt: I<0>)"
+msgstr "B<timedelta.>I<N>B<.current-error> s32 ut (forvalgt: I<0>)"
 
 #. type: Plain text
 #: man/man9/timedelta.9:30
@@ -227291,11 +227245,10 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/toggle2nist.9:16
-#, fuzzy
-#| msgid "B<loadrt xor2 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 msgid ""
 "B<loadrt toggle2nist [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
-msgstr "B<loadrt xor2 [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
+msgstr ""
+"B<loadrt toggle2nist [count=>I<N>B<|names=>I<navn1>B<[,>I<navn2...>B<]]>"
 
 #. type: Plain text
 #: man/man9/toggle2nist.9:22
@@ -227361,10 +227314,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/toggle2nist.9:45
-#, fuzzy, no-wrap
-#| msgid "B<xor2.>I<N>"
+#, no-wrap
 msgid "B<toggle2nist.>I<N>"
-msgstr "B<xor2.>I<N>"
+msgstr "B<toggle2nist.>I<N>"
 
 #. type: TP
 #: man/man9/toggle2nist.9:49

@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-10-08 07:28+0200\n"
-"PO-Revision-Date: 2023-08-28 14:57+0000\n"
+"PO-Revision-Date: 2023-10-19 01:50+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.0.1-dev\n"
+"X-Generator: Weblate 5.1\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -846,18 +846,15 @@ msgstr "<a href=\"drivers/gs2.html\">GS2-Treiber</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:211
-#, fuzzy
-#| msgid "<a href=\"drivers/gm.html\">General Mechatronics GM6-PCI Driver</a>"
 msgid ""
 "<a href=\"drivers/hal_gpio.html\">Generic GPIO Driver using libgpiod</a>"
-msgstr "<a href=\"drivers/gm.html\">General Mechatronics GM6-PCI-Treiber</a>"
+msgstr ""
+"<a href=\"drivers/hal_gpio.html\">Generischer GPIO Treiber mit libgpiod</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:212
-#, fuzzy
-#| msgid "<a href=\"drivers/pluto-p.html\">Pluto P Driver</a>"
 msgid "<a href=\"drivers/hal_pi_gpio.html\">Raspberry Pi GPIO Driver</a>"
-msgstr "<a href=\"drivers/pluto-p.html\">Pluto P Treiber</a>"
+msgstr "<a href=\"drivers/hal_pi_gpio.html\">Raspberry Pi GPIO Treiber</a>"
 
 #. type: Content of: <html><body><div><ul><li>
 #: src/index.tmpl:213
@@ -3315,14 +3312,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/adding-configs.adoc:19
-#, fuzzy
-#| msgid ""
-#| "Runtime settings -- the configuration selector can also offer "
-#| "configuration subdirectories specified at runtime using an exported "
-#| "environamental variable (LINUXCNC_AUX_CONFIGS).  This variable should be "
-#| "a path list of one or more configuration directories separated by a (:).  "
-#| "Typically, this variable would be set in a shell starting linuxcnc or in "
-#| "a user's ~/.profile startup script.  Example:"
 msgid ""
 "Runtime settings -- the configuration selector can also offer configuration "
 "subdirectories specified at runtime using an exported environamental "
@@ -3336,8 +3325,8 @@ msgstr ""
 "exportierten Umgebungsvariablen (LINUXCNC_AUX_CONFIGS) angegeben werden.  "
 "Diese Variable sollte eine Pfadliste von einem oder mehreren "
 "Konfigurationsverzeichnissen sein, die durch ein (:) getrennt sind.  "
-"Typischerweise wird diese Variable in einer Shell gesetzt, die linuxcnc "
-"startet, oder in einem Startskript des Benutzers ~/.profile.  Beispiel:"
+"Typischerweise wird diese Variable in einer Shell gesetzt, die `linuxcnc` "
+"startet, oder in einem Startskript des Benutzers `~/.profile`.  Beispiel:"
 
 #. type: delimited block -
 #: src/code/adding-configs.adoc:22
@@ -4640,18 +4629,6 @@ msgstr "LinuxCNC-Softwarearchitektur"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:122
-#, fuzzy
-#| msgid ""
-#| "At the coarsest level, LinuxCNC is a hierarchy of three controllers: the "
-#| "task level command handler and program interpreter, the motion "
-#| "controller, and the discrete I/O controller. The discrete I/O controller "
-#| "is implemented as a hierarchy of controllers, in this case for spindle, "
-#| "coolant, and auxiliary (e.g., estop, lube)  subsystems. The task "
-#| "controller coordinates the actions of the motion and discrete I/O "
-#| "controllers. Their actions are programmed in conventional numerical "
-#| "control \"G and M code\" programs, which are interpreted by the task "
-#| "controller into NML messages and sent to either the motion or discrete I/"
-#| "O controllers at the appropriate times."
 msgid ""
 "At the coarsest level, LinuxCNC is a hierarchy of three controllers: the "
 "task level command handler and program interpreter, the motion controller, "
@@ -4667,13 +4644,13 @@ msgstr ""
 "der Task-Level-Befehlshandler und Programminterpreter, der Motion-Controller "
 "und der diskrete E/A-Controller (engl. I/O). Der diskrete E/A-Controller ist "
 "als eine Hierarchie von Controllern implementiert, in diesem Fall für "
-"Spindel-, Kühlmittel- und Hilfs-Subsysteme (z. B. Notaus, Schmierung). Der "
-"Task-Controller koordiniert die Aktionen der Bewegungssteuerung und der "
-"diskreten E/A-Steuerung. Deren Aktionen werden in konventionellen "
-"numerischen Steuerungs- \"G- und M-Code\" Programmen programmiert, die von "
-"der Aufgabensteuerung in NML-Nachrichten interpretiert und zu den "
-"entsprechenden Zeitpunkten entweder an die Bewegungssteuerung oder die "
-"diskreten E/A-Steuerungen gesendet werden."
+"Spindel-, Kühlmittel- und Hilfs-Subsysteme (z. B. Notaus). Der Task-"
+"Controller koordiniert die Aktionen der Bewegungssteuerung und der diskreten "
+"E/A-Steuerung. Deren Aktionen werden in konventionellen numerischen "
+"Steuerungs- \"G- und M-Code\" Programmen programmiert, die von der "
+"Aufgabensteuerung in NML-Nachrichten interpretiert und zu den entsprechenden "
+"Zeitpunkten entweder an die Bewegungssteuerung oder die diskreten E/A-"
+"Steuerungen gesendet werden."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:123
@@ -6117,29 +6094,18 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/code-notes.adoc:769
-#, fuzzy
-#| msgid ""
-#| "Currently ESTOP/Enable, coolant, lube, and tool changing are handled by "
-#| "iocontrol. These are relatively low speed events, high speed coordinated "
-#| "I/O is handled in motion."
 msgid ""
 "Currently ESTOP/Enable, coolant, and tool changing are handled by iocontrol. "
 "These are relatively low speed events, high speed coordinated I/O is handled "
 "in motion."
 msgstr ""
-"Derzeit werden NOTAUS (ESTOP)/Enable, Kühlmittel, Schmiermittel und "
-"Werkzeugwechsel von iocontrol abgewickelt. Dies sind Ereignisse mit relativ "
-"geringer Geschwindigkeit, koordinierte Hochgeschwindigkeits-E/A werden in "
-"der Bewegung (motion) abgewickelt."
+"Derzeit werden NOTAUS (ESTOP)/Enable, Kühlmittel und Werkzeugwechsel von "
+"iocontrol abgewickelt. Dies sind Ereignisse mit relativ geringer "
+"Geschwindigkeit, koordinierte Hochgeschwindigkeits-E/A werden in der "
+"Bewegung (motion) abgewickelt."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:773
-#, fuzzy
-#| msgid ""
-#| "emctaskmain.cc sends I/O commands via taskclass.cc.  Taskclass's "
-#| "functions send NML messages out to iocontrol.cc.  Taskclass either uses "
-#| "the commands defined in c++ in it's file or, if defined, runs python "
-#| "based commands defined in files provided by the user."
 msgid ""
 "emctaskmain.cc sends I/O commands via taskclass.cc.  Taskclass's functions "
 "send NML messages out to iocontrol.cc.  Taskclass either uses the commands "
@@ -7260,21 +7226,15 @@ msgstr "Werkzeugwechsler Abstraktion in LinuxCNC"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1145
-#, fuzzy
-#| msgid ""
-#| "LinuxCNC supports two kinds of toolchanger hardware, called _nonrandom_ "
-#| "and _random_.  The INI setting <<sub:ini:sec:emcio,"
-#| "[EMCIO]RANDOM_TOOLCHANGER>> controls which of these kinds of hardware "
-#| "LinuxCNC thinks it's connected to."
 msgid ""
 "LinuxCNC supports two kinds of toolchanger hardware, called _nonrandom_ and "
 "_random_.  The INI setting <<sub:ini:sec:emcio,[EMCIO]RANDOM_TOOLCHANGER>> "
 "controls which of these kinds of hardware LinuxCNC thinks it is connected to."
 msgstr ""
 "LinuxCNC unterstützt zwei Arten von Werkzeugwechsler Hardware, genannt "
-"_nonrandom_ und _random_.  Die INI-Einstellung <<sub:ini:sec:emcio,"
-"[EMCIO]RANDOM_TOOLCHANGER>> steuert, mit welche dieser Arten von Hardware "
-"LinuxCNC denkt verbunden zu sein."
+"_nonrandom_ und _random_.  Die INI-Einstellung <<sub:ini:sec:emcio,[EMCIO]"
+"RANDOM_TOOLCHANGER>> steuert, mit welche dieser Arten von Hardware LinuxCNC "
+"denkt verbunden zu sein."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1146
@@ -7319,11 +7279,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1158
-#, fuzzy
-#| msgid ""
-#| "In LinuxCNC configured for nonrandom toolchanger, tool 0 (T0) has special "
-#| "meaning: \"no tool\".  T0 may not appear in the tool table file, and "
-#| "changing to T0 will result in LinuxCNC thinking it's got an empty spindle."
 msgid ""
 "In LinuxCNC configured for nonrandom toolchanger, tool 0 (T0) has special "
 "meaning: \"no tool\".  T0 may not appear in the tool table file, and "
@@ -7384,13 +7339,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1175
-#, fuzzy
-#| msgid ""
-#| "If LinuxCNC is configured for random toolchanger, tool 0 (T0) has *no* "
-#| "special meaning.  It is treated exactly like any other tool in the tool "
-#| "table.  It is customary to use T0 to represent \"no tool\" (ie, a tool "
-#| "with zero TLO), so that the spindle can be conveniently emptied when "
-#| "needed."
 msgid ""
 "If LinuxCNC is configured for random toolchanger, tool 0 (T0) has *no* "
 "special meaning.  It is treated exactly like any other tool in the tool "
@@ -7400,7 +7348,7 @@ msgstr ""
 "Wenn LinuxCNC für zufällige Werkzeugwechsler konfiguriert ist, hat Werkzeug "
 "0 (T0) *keine* besondere Bedeutung.  Es wird genau wie jedes andere Werkzeug "
 "in der Werkzeugtabelle behandelt.  Es ist üblich, T0 zu verwenden, um \"kein "
-"Werkzeug\" (dh, ein Werkzeug mit Null TLO), so dass die Spindel bequem "
+"Werkzeug\" (d.h. ein Werkzeug mit Null TLO), so dass die Spindel bequem "
 "geleert werden kann."
 
 #. type: Title ===
@@ -7651,12 +7599,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1234
-#, fuzzy
-#| msgid ""
-#| "(saicanon) Sets sai's +_active_slot+ to the passed-in pocket number.  "
-#| "Tool information is copied from the selected pocket of of the tool table "
-#| "(ie, from sai's +_tools[_active_slot]+)  to the spindle (aka sai's "
-#| "+_tools[0]+)."
 msgid ""
 "(saicanon) Sets sai's +_active_slot+ to the passed-in pocket number.  Tool "
 "information is copied from the selected pocket of of the tool table (ie, "
@@ -7899,15 +7841,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1286
-#, fuzzy
-#| msgid ""
-#| "Back in interp, if the modified tool is currently loaded in the spindle, "
-#| "and if the machine is a non-random toolchanger, then the new tool "
-#| "information is copied from the tool's home pocket to pocket 0 (the "
-#| "spindle) in interp's copy of the tool table, +settings->tool_table+.  "
-#| "(This copy is not needed on random tool changer machines because there, "
-#| "tools don't have a home pocket and instead we just updated the tool in "
-#| "pocket 0 directly.)"
 msgid ""
 "Back in interp, if the modified tool is currently loaded in the spindle, and "
 "if the machine is a non-random toolchanger, then the new tool information is "
@@ -7924,11 +7857,15 @@ msgstr ""
 "Zurück in interp, wenn das geänderte Werkzeug gerade in der Spindel geladen "
 "ist und wenn die Maschine ein nicht-zufälliger Werkzeugwechsler ist, dann "
 "wird die neue Werkzeuginformation vom Stammplatz des Werkzeugs in den Platz "
-"0 (die Spindel) in interp's Kopie der Werkzeugtabelle, +settings-"
-">tool_table+ kopiert.  (Diese Kopie wird auf Maschinen mit "
-"Zufallswerkzeugwechsler nicht benötigt, da die Werkzeuge dort keinen "
-"Stammplatz haben und wir stattdessen das Werkzeug in Platz 0 direkt "
-"aktualisieren.)"
+"0 (die Spindel) in interp's Kopie der Werkzeugtabelle, +settings->tool_table+"
+" kopiert.  (Diese Kopie wird auf Maschinen mit Zufallswerkzeugwechsler nicht "
+"benötigt, da die Werkzeuge dort keinen Stammplatz haben und wir stattdessen "
+"das Werkzeug in Platz 0 direkt aktualisieren.) Die relevanten nummerierten "
+"Parameter (<<sub:numbered-parameters,#5400-#5413>>) werden aktualsiert von "
+"der Werkzeug-Information in der Spindel (durch Kopieren der Information von "
+"interps' +settings->tool_table+ to +settings->parameters+)). (FIXME: Dies "
+"ist ein buglet, die Parameter sollten nur aktualisiert werden wenn das "
+"aktuelle Werkzeug modifiziert wurde)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1289
@@ -8099,13 +8036,6 @@ msgstr "emcioStatus.tool.toolTable[]"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1338
-#, fuzzy
-#| msgid ""
-#| "An array of +CANON_TOOL_TABLE+ structures, +CANON_POCKETS_MAX+ long.  "
-#| "Loaded from the tool table file at startup and maintained there after.  "
-#| "Index 0 is the spindle, indexes 1-(CANON_POCKETS_MAX-1)  are the pockets "
-#| "in the toolchanger.  This is a complete copy of the tool information, "
-#| "maintained separately from Interp's +settings.tool_table+."
 msgid ""
 "An array of +CANON_TOOL_TABLE+ structures, +CANON_POCKETS_MAX+ long.  Loaded "
 "from the tool table file at startup and maintained there after.  Index 0 is "
@@ -8199,13 +8129,6 @@ msgstr "settings.toolchange_flag"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1362
-#, fuzzy
-#| msgid ""
-#| "Interp sets this to true when calling Canon's CHANGE_TOOL()  function.  "
-#| "It is checked in +Interp::convert_tool_length_offset()+ to decide which "
-#| "tooldata index to use for G43 (with no H-word): +settings-"
-#| ">current_pocket+ if the tool change is still in progress, tooldata index "
-#| "0 (the spindle) if the tool change is complete."
 msgid ""
 "Interp sets this to true when calling Canon's CHANGE_TOOL() function.  It is "
 "checked in +Interp::convert_tool_length_offset()+ to decide which tooldata "
@@ -8215,10 +8138,10 @@ msgid ""
 msgstr ""
 "Interp setzt dies auf true, wenn die Funktion CHANGE_TOOL() von "
 "Canon'aufgerufen wird.  Er wird in +Interp::convert_tool_length_offset()+ "
-"überprüft, um zu entscheiden, welcher Werkzeugdatenindex für G43 (ohne H-"
-"Wort) zu verwenden ist: +settings->current_pocket+ wenn der Werkzeugwechsel "
-"noch im Gange ist, Werkzeugdaten-Index 0 (die Spindel), wenn der "
-"Werkzeugwechsel abgeschlossen ist."
+"überprüft, um zu entscheiden, welcher Werkzeugdatenindex für G43 (ohne "
+"H-Wort) zu verwenden ist: +settings->current_pocket+ wenn der "
+"Werkzeugwechsel noch im Gange ist, Werkzeugdaten-Index 0 (die Spindel), wenn "
+"der Werkzeugwechsel abgeschlossen ist."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1363
@@ -8261,12 +8184,6 @@ msgstr "Dient zur Berechnung der Position an verschiedenen Orten."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1376
-#, fuzzy
-#| msgid ""
-#| "Sent to Motion via the +EMCMOT_SET_OFFSET+ message.  All motion does with "
-#| "the offsets is export them to the HAL pins +motion.0.tooloffset."
-#| "[xyzabcuvw]+.  FIXME: export these from someplace closer to the tool "
-#| "table (io or interp, probably)  and remove the EMCMOT_SET_OFFSET message."
 msgid ""
 "Sent to Motion via the +EMCMOT_SET_OFFSET+ message.  All motion does with "
 "the offsets is export them to the HAL pins +motion.0.tooloffset."
@@ -8274,10 +8191,10 @@ msgid ""
 "(io or interp, probably) and remove the EMCMOT_SET_OFFSET message."
 msgstr ""
 "Wird über die Nachricht +EMCMOT_SET_OFFSET+ an Motion gesendet.  Alles, was "
-"Motion mit den Offsets macht, ist, sie in die HAL-Pins +motion.0.tooloffset."
-"[xyzabcuvw]+ zu exportieren.  FIXME: die Offsets von einem Ort exportieren, "
-"der näher an der Werkzeugtabelle liegt (wahrscheinlich io oder interp) und "
-"entfernen der EMCMOT_SET_OFFSET-Nachricht."
+"Motion mit den Offsets macht, ist, sie in die HAL-Pins +motion.0."
+"tooloffset.[xyzabcuvw]+ zu exportieren.  FIXME: die Offsets von einem Ort "
+"exportieren, der näher an der Werkzeugtabelle liegt (wahrscheinlich io oder "
+"interp) und entfernen der EMCMOT_SET_OFFSET-Nachricht."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1377
@@ -8382,14 +8299,6 @@ msgstr "`status.motion.traj.axis_mask`"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1405
-#, fuzzy
-#| msgid ""
-#| "A bitmask with a \"1\" for the axes that are present and a \"0\" for the "
-#| "axes that are not present. X is bit 0 with value 2^0^ = 1 if set, Y is "
-#| "bit 1 with value 2^1^ = 2, Z is bit 2 with value 4, etc.  For example, a "
-#| "machine with X and Z axes would have an `axis_mask` of 0x5, an XYZ "
-#| "machine would have 0x7, and an XYZB machine would have an `axis_mask` of "
-#| "0x17."
 msgid ""
 "A bitmask with a \"1\" for the axes that are present and a \"0\" for the "
 "axes that are not present.  X is bit 0 with value 2^0^ = 1 if set, Y is bit "
@@ -8446,18 +8355,13 @@ msgstr "`status.motion.axis[EMCMOT_MAX_AXIS]`"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1417
-#, fuzzy
-#| msgid ""
-#| "An array of `EMCMOT_MAX_AXIS` axis structures. `axis[n]` is valid if "
-#| "`(axis_mask & (1 << n))` is True. If `(axis_mask & (1 << n))` is False, "
-#| "then `axis[n]` does not exist on this machine and must be ignored."
 msgid ""
 "An array of `EMCMOT_MAX_AXIS` axis structures. `axis[n]` is valid if "
 "`(axis_mask & (1 << n))` is True.  If `(axis_mask & (1 << n))` is False, "
 "then `axis[n]` does not exist on this machine and must be ignored."
 msgstr ""
 "Eine Reihe von `EMCMOT_MAX_AXIS`-Achsenstrukturen. axis[n]` ist gültig, wenn "
-"`(axis_mask & (1 << n))` Wahr ist. Wenn `(axis_mask & (1 << n))` False ist, "
+"`(axis_mask & (1 << n))` Wahr ist.  Wenn `(axis_mask & (1 << n))` False ist, "
 "dann existiert `axis[n]` nicht auf dieser Maschine und muss ignoriert werden."
 
 #. type: Labeled list
@@ -8468,29 +8372,17 @@ msgstr "`status.motion.joint[EMCMOT_MAX_JOINTS]`"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1421
-#, fuzzy
-#| msgid ""
-#| "An array of `EMCMOT_MAX_JOINTS` joint structures. `joint[0]` through "
-#| "`joint[joints-1]` are valid, the others do not exist on this machine and "
-#| "must be ignored."
 msgid ""
 "An array of `EMCMOT_MAX_JOINTS` joint structures.  `joint[0]` through "
 "`joint[joints-1]` are valid, the others do not exist on this machine and "
 "must be ignored."
 msgstr ""
-"Ein Array von `EMCMOT_MAX_JOINTS` Gelenkstrukturen. Gelenk[0]` bis "
-"`Gelenk[Gelenke-1]` sind gültig, die anderen existieren auf diesem Rechner "
-"nicht und müssen ignoriert werden."
+"Ein Array von `EMCMOT_MAX_JOINTS` Gelenkstrukturen (engl. joint structures). "
+"`joint[0]` bis `joint[joints-1]` sind gültig, die anderen existieren auf "
+"diesem Rechner nicht und müssen ignoriert werden."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1425
-#, fuzzy
-#| msgid ""
-#| "Things are not this way currently in the joints-axes branch, but "
-#| "deviations from this design are considered bugs. For an example of such a "
-#| "bug, see the treatment of axes in src/emc/ini/initraj.cc:loadTraj().  "
-#| "There are undoubtedly more, and I need your help to find them and fix "
-#| "them."
 msgid ""
 "Things are not this way currently in the joints-axes branch, but deviations "
 "from this design are considered bugs.  For an example of such a bug, see the "
@@ -8498,10 +8390,10 @@ msgid ""
 "undoubtedly more, and I need your help to find them and fix them."
 msgstr ""
 "Im Joints-Axes-Entwicklungszweig sind die Dinge derzeit nicht so, aber "
-"Abweichungen von diesem Design werden als Fehler betrachtet. Ein Beispiel "
-"für einen solchen Fehler ist die Behandlung von Achsen in src/emc/ini/"
-"initraj.cc:loadTraj().  Es gibt zweifellos noch mehr, und ich brauche Ihre "
-"Hilfe, um sie zu finden und zu beheben."
+"Abweichungen von diesem Design werden als Fehler betrachtet.  Ein Beispiel "
+"für einen solchen Fehler ist die Behandlung von Achsen in src/emc/ini/initraj"
+".cc:loadTraj().  Es gibt zweifellos noch mehr, und ich brauche Ihre Hilfe, "
+"um sie zu finden und zu beheben."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1426
@@ -10758,10 +10650,9 @@ msgstr ""
 
 #. type: Block title
 #: src/code/writing-tests.adoc:18
-#, fuzzy, no-wrap
-#| msgid "Here is an example running only the tests in `tests/lathe/`"
+#, no-wrap
 msgid "An example running only the tests in `tests/lathe/`."
-msgstr "Hier ist ein Beispiel, in dem nur die Tests in 'tests/lathe/' ausgeführt werden:"
+msgstr "Ein Beispiel, in dem nur die Tests in `tests/lathe/` ausgeführt werden."
 
 #. type: delimited block -
 #: src/code/writing-tests.adoc:23
@@ -16393,6 +16284,8 @@ msgid ""
 "`NML_FILE = /usr/share/linuxcnc/linuxcnc.nml` - Set this if you want to use "
 "a non-default NML configuration file."
 msgstr ""
+"`NML_FILE = /usr/share/linuxcnc/linuxcnc.nml` - Setzen Sie diese, wenn Sie "
+"eine nicht-Standard-NML-Konfigurationsdatei verwenden möchten."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:224
@@ -16706,6 +16599,10 @@ msgid ""
 "message is equivalent to pressing the \"Home All\" button(or the Ctrl-HOME "
 "key)."
 msgstr ""
+"`HOMING_PROMPT = TRUE` - Schnellnachricht mit Homing-Anfrage anzeigen, wenn "
+"die Einschalt (engl. power on)-Buton in der AXIS GUI gedrückt wird. Das "
+"Drücken des Button \"Ok\" in der Eingabeaufforderung entspricht dem Drücken "
+"des Button \"Home All\" (oder der Ctrl-HOME-Tastenkombination)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:292
@@ -17652,6 +17549,9 @@ msgid ""
 "imperial machine: .050 inches)  Chip breaking back-off distance in machine "
 "units"
 msgstr ""
+"'PARAMETER_G73_PECK_CLEARANCE = .020' (Standard: Metrische Maschine: 1&#8239;"
+"mm, imperiale Maschine: .05&#8239;Zoll) Splitter/Span (chip)-Back-off-"
+"Abstand in Maschineneinheiten"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:550
@@ -20763,12 +20663,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:54
-#, fuzzy
-#| msgid ""
-#| "While it is possible to use LinuxCNC with the G53 machine origin outside "
-#| "the soft machine limits, if you use G28 or G30 without setting the "
-#| "parameters it goes to the origin by default. This would trip the limit "
-#| "switches before getting to position."
 msgid ""
 "While it is possible to use LinuxCNC with the G53 machine origin outside the "
 "soft machine limits, if you use G28 or G30 without setting the parameters it "
@@ -20777,8 +20671,8 @@ msgid ""
 msgstr ""
 "Es ist zwar möglich, LinuxCNC mit dem G53-Maschinenursprung außerhalb der "
 "weichen Maschinengrenzen zu verwenden, aber wenn Sie G28 oder G30 verwenden, "
-"ohne die Parameter einzustellen, geht es standardmäßig zum Ursprung. Dadurch "
-"würden die Endschalter ausgelöst, bevor die Position erreicht wird."
+"ohne die Parameter einzustellen, geht es standardmäßig zum Ursprung.  "
+"Dadurch würden die Endschalter ausgelöst, bevor die Position erreicht wird."
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:55
@@ -20998,14 +20892,6 @@ msgstr "Referenzfahrt Abfolge"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:105
-#, fuzzy
-#| msgid ""
-#| "There are four possible homing sequences defined by the sign of "
-#| "HOME_SEARCH_VEL and HOME_LATCH_VEL, along with the associated "
-#| "configuration parameters as shown in the following table. Two basic "
-#| "conditions exist, HOME_SEARCH_VEL and HOME_LATCH_VEL are the same sign or "
-#| "they are opposite signs. For a more detailed description of what each "
-#| "configuration parameter does, see the following section."
 msgid ""
 "There are four possible homing sequences defined by the sign of "
 "HOME_SEARCH_VEL and HOME_LATCH_VEL, along with the associated configuration "
@@ -21017,9 +20903,9 @@ msgstr ""
 "Es gibt vier mögliche Referenzfahrt-Abfolgen, die durch das Vorzeichen von "
 "HOME_SEARCH_VEL und HOME_LATCH_VEL sowie die zugehörigen "
 "Konfigurationsparameter definiert sind, wie in der folgenden Tabelle "
-"dargestellt. Es gibt zwei wesentliche Varianten: HOME_SEARCH_VEL und "
+"dargestellt.  Es gibt zwei wesentliche Varianten: HOME_SEARCH_VEL und "
 "HOME_LATCH_VEL haben das gleiche Vorzeichen oder sie haben entgegengesetzte "
-"Vorzeichen. Eine genauere Beschreibung der Funktionen der einzelnen "
+"Vorzeichen.  Eine genauere Beschreibung der Funktionen der einzelnen "
 "Konfigurationsparameter finden Sie im folgenden Abschnitt."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
@@ -21139,20 +21025,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:142
-#, fuzzy
-#| msgid ""
-#| "If HOME_SEARCH_VEL is non-zero, then LinuxCNC assumes that there is a "
-#| "home switch. It begins by checking whether the home switch is already "
-#| "tripped. If tripped it backs off the switch at HOME_SEARCH_VEL. The "
-#| "direction of the back-off is opposite the sign of HOME_SEARCH_VEL. Then "
-#| "it searches for the home switch by moving in the direction specified by "
-#| "the sign of HOME_SEARCH_VEL, at a speed determined by its absolute value. "
-#| "When the home switch is detected, the joint will stop as fast as "
-#| "possible, but there will always be some overshoot. The amount of "
-#| "overshoot depends on the speed. If it is too high, the joint might "
-#| "overshoot enough to hit a limit switch or crash into the end of travel.  "
-#| "On the other hand, if HOME_SEARCH_VEL is too low, homing can take a long "
-#| "time."
 msgid ""
 "If HOME_SEARCH_VEL is non-zero, then LinuxCNC assumes that there is a home "
 "switch.  It begins by checking whether the home switch is already tripped.  "
@@ -21189,22 +21061,6 @@ msgstr "HOME_LATCH_VEL(((HOME LATCH VEL)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:156
-#, fuzzy
-#| msgid ""
-#| "Specifies the speed and direction that LinuxCNC uses when it makes its "
-#| "final accurate determination of the home switch (if present) and index "
-#| "pulse location (if present). It will usually be slower than the search "
-#| "velocity to maximize accuracy. If HOME_SEARCH_VEL and HOME_LATCH_VEL have "
-#| "the same sign, then the latch phase is done while moving in the same "
-#| "direction as the search phase. (In that case, LinuxCNC first backs off "
-#| "the switch, before moving towards it again at the latch velocity.) If "
-#| "HOME_SEARCH_VEL and HOME_LATCH_VEL have opposite signs, the latch phase "
-#| "is done while moving in the opposite direction from the search phase.  "
-#| "That means LinuxCNC will latch the first pulse after it moves off the "
-#| "switch. If HOME_SEARCH_VEL is zero (meaning there is no home switch), and "
-#| "this parameter is nonzero, LinuxCNC goes ahead to the index pulse search. "
-#| "If HOME_SEARCH_VEL is non-zero and this parameter is zero, it is an error "
-#| "and the homing operation will fail. The default value is zero."
 msgid ""
 "Specifies the speed and direction that LinuxCNC uses when it makes its final "
 "accurate determination of the home switch (if present) and index pulse "
@@ -21267,17 +21123,6 @@ msgstr "HOME_IGNORE_LIMITS(((HOME IGNORE LIMITS)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:174
-#, fuzzy
-#| msgid ""
-#| "Can hold the values YES / NO. The default value for this parameter is "
-#| "NO.  This flag determines whether LinuxCNC will ignore the limit switch "
-#| "input for this joint while homing. This setting will not ignore limit "
-#| "inputs for other joints. If you do not have a separate home switch set "
-#| "this to YES and connect the limit switch signal to the joint home switch "
-#| "input in HAL. LinuxCNC will ignore the limit switch input for this joint "
-#| "while homing. To use only one input for all homing and limits you will "
-#| "have to block the limit signals of the joints not homing in HAL and home "
-#| "one joint at a time."
 msgid ""
 "Can hold the values YES / NO. The default value for this parameter is NO.  "
 "This flag determines whether LinuxCNC will ignore the limit switch input for "
@@ -21293,10 +21138,10 @@ msgstr ""
 "Gelenk während der Referenzfahrt ignoriert. Diese Einstellung wird nicht "
 "ignorieren Endschalter Eingänge für andere Gelenke. Wenn Sie keinen "
 "separaten Refrenzschalter haben, setzen Sie diesen Parameter auf YES und "
-"verbinden Sie das Endschaltersignal mit dem gemeinsamen Referenz-(engl. "
-"Home-)schalter-Eingang in HAL. LinuxCNC wird den Endschaltereingang für "
-"dieses Gelenk während der Referenzfahrt ignorieren. Um nur einen Eingang für "
-"alle Referenzfahrten und Endschalter zu verwenden, müssen Sie die "
+"verbinden Sie das Endschaltersignal mit dem gemeinsamen Referenz-(engl. Home"
+"-)schalter-Eingang in HAL. LinuxCNC wird den Endschaltereingang für dieses "
+"Gelenk während der Referenzfahrt ignorieren. Um nur einen Eingang für alle "
+"Referenzfahrten und Endschalter zu verwenden, müssen Sie die "
 "Endschaltersignale der Gelenke, die nicht in HAL referenzieren, blockieren "
 "und ein Gelenk nach dem anderen referenzieren."
 
@@ -21308,13 +21153,6 @@ msgstr "HOME_USE_INDEX(((HOME USE INDEX)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:181
-#, fuzzy
-#| msgid ""
-#| "Specifies whether or not there is an index pulse. If the flag is true "
-#| "(HOME_USE_INDEX = YES), LinuxCNC will latch on the rising edge of the "
-#| "index pulse. If false, LinuxCNC will latch on either the rising or "
-#| "falling edge of the home switch (depending on the signs of "
-#| "HOME_SEARCH_VEL and HOME_LATCH_VEL). The default value is NO."
 msgid ""
 "Specifies whether or not there is an index pulse.  If the flag is true "
 "(HOME_USE_INDEX = YES), LinuxCNC will latch on the rising edge of the index "
@@ -21322,24 +21160,20 @@ msgid ""
 "of the home switch (depending on the signs of HOME_SEARCH_VEL and "
 "HOME_LATCH_VEL).  The default value is NO."
 msgstr ""
-"Gibt an, ob es einen Indeximpuls gibt oder nicht. Wenn das Flag wahr ist "
-"(HOME_USE_INDEX = YES), wird LinuxCNC auf die steigende Flanke des Index-"
+"Gibt an, ob es einen Indeximpuls gibt oder nicht. Wenn das Flag wahr ist ("
+"HOME_USE_INDEX = YES), wird LinuxCNC auf die steigende Flanke des Index-"
 "Impulses einrasten. Wenn falsch, wird LinuxCNC entweder auf die steigende "
 "oder die fallende Flanke des Home-Schalters einrasten (abhängig von den "
 "Vorzeichen von HOME_SEARCH_VEL und HOME_LATCH_VEL). Der Standardwert ist NO."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:184
-#, fuzzy
-#| msgid ""
-#| "HOME_USE_INDEX requires connections in your HAL file to joint.n.index-"
-#| "enable from the encoder.n.index-enable."
 msgid ""
 "HOME_USE_INDEX requires connections in your HAL file to `joint.n.index-"
 "enable` from the `encoder.n.index-enable`."
 msgstr ""
-"HOME_USE_INDEX erfordert Verbindungen in Ihrer HAL-Datei zu joint.n.index-"
-"enable vom encoder.n.index-enable."
+"HOME_USE_INDEX erfordert Verbindungen in Ihrer HAL-Datei zu `joint.n.index-"
+"enable` vom `encoder.n.index-enable`."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:185
@@ -21349,11 +21183,6 @@ msgstr "HOME_INDEX_NO_ENCODER_RESET(((HOME INDEX NO ENCODER RESET)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:190
-#, fuzzy
-#| msgid ""
-#| "Default is NO. Use YES if the encoder used for this joint does not reset "
-#| "its counter when an index pulse is detected after assertion of the joint "
-#| "index_enable HAL pin.  Applicable only for HOME_USE_INDEX = YES."
 msgid ""
 "Default is NO.  Use YES if the encoder used for this joint does not reset "
 "its counter when an index pulse is detected after assertion of the joint "
@@ -21390,18 +21219,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:200
-#, fuzzy
-#| msgid ""
-#| "The home switch location, as indicated by the HOME_OFFSET variable, can "
-#| "be inside or outside the soft limits. They will be shared with or inside "
-#| "the hard limit switches."
 msgid ""
 "The home switch location, as indicated by the HOME_OFFSET variable, can be "
 "inside or outside the soft limits.  They will be shared with or inside the "
 "hard limit switches."
 msgstr ""
 "Die Position des Referenzschalters, die durch die Variable HOME_OFFSET "
-"angegeben wird, kann innerhalb oder außerhalb der Soft Limits liegen. Sie "
+"angegeben wird, kann innerhalb oder außerhalb der Soft Limits liegen.  Sie "
 "werden gemeinsam mit oder innerhalb der harten Endschalter verwendet."
 
 #. type: Title ===
@@ -21412,18 +21236,6 @@ msgstr "Referenzpunkt (engl. Home)(((HOME)))(((Referenzpunkt)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:210
-#, fuzzy
-#| msgid ""
-#| "The position that the joint will go to upon completion of the homing "
-#| "sequence. After detecting the home switch or home switch then index pulse "
-#| "(depending on configuration), and setting the coordinate of that point to "
-#| "HOME_OFFSET, LinuxCNC makes a move to HOME as the final step of the "
-#| "homing process. The default value is zero. Note that even if this "
-#| "parameter is the same as HOME_OFFSET, the joint will slightly overshoot "
-#| "the latched position as it stops. Therefore there will always be a small "
-#| "move at this time (unless HOME_SEARCH_VEL is zero, and the entire search/"
-#| "latch stage was skipped). This final move will be made at the joint's "
-#| "maximum velocity unless HOME_FINAL_VEL has been set."
 msgid ""
 "The position that the joint will go to upon completion of the homing "
 "sequence.  After detecting the home switch or home switch then index pulse "
@@ -21470,13 +21282,6 @@ msgstr "HOME_IS_SHARED(((HOME IS SHARED)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:219
-#, fuzzy
-#| msgid ""
-#| "If there is not a separate home switch input for this joint, but a number "
-#| "of momentary switches wired to the same pin, set this value to 1 to "
-#| "prevent homing from starting if one of the shared switches is already "
-#| "closed. Set this value to 0 to permit homing even if the switch is "
-#| "already closed."
 msgid ""
 "If there is not a separate home switch input for this joint, but a number of "
 "momentary switches wired to the same pin, set this value to 1 to prevent "
@@ -21486,7 +21291,7 @@ msgstr ""
 "Wenn es keinen separaten Referenzschaltereingang für diese Gelenk gibt, "
 "sondern mehrere Taster an denselben Pin angeschlossen sind, setzen Sie "
 "diesen Wert auf 1, um zu verhindern, dass die Referenzfahrt beginnt, wenn "
-"einer der gemeinsamen Schalter bereits geschlossen ist. Setzen Sie diesen "
+"einer der gemeinsamen Schalter bereits geschlossen ist.  Setzen Sie diesen "
 "Wert auf 0, um die Referenzfahrt zu ermöglichen, auch wenn der Schalter "
 "bereits geschlossen ist."
 
@@ -21547,13 +21352,6 @@ msgstr "HOME_SEQUENCE(((HOME SEQUENCE)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:244
-#, fuzzy
-#| msgid ""
-#| "Used to define a multi-joint homing sequence *HOME ALL* and enforce "
-#| "homing order (e.g., Z may not be homed if X is not yet homed). A joint "
-#| "may be homed after all joints with a lower (absolute value)  "
-#| "HOME_SEQUENCE have already been homed and are at the HOME_OFFSET. If two "
-#| "joints have the same HOME_SEQUENCE, they may be homed at the same time."
 msgid ""
 "Used to define a multi-joint homing sequence *HOME ALL* and enforce homing "
 "order (e.g., Z may not be homed if X is not yet homed).  A joint may be "
@@ -21563,10 +21361,10 @@ msgid ""
 msgstr ""
 "Wird verwendet, um eine Multigelenk-Referenzierungssequenz *HOME ALL* zu "
 "definieren und die Referenzierungsreihenfolge zu erzwingen (z.B. darf Z "
-"nicht referenziert werden, wenn X noch nicht referenziert ist). Ein Gelenk "
+"nicht referenziert werden, wenn X noch nicht referenziert ist).  Ein Gelenk "
 "kann erst dann referenziert werden, wenn alle Gelenke mit einer niedrigeren "
 "(absoluten) HOME_SEQUENCE bereits referenziert wurden und sich am "
-"HOME_OFFSET befinden. Wenn zwei Gelenke die gleiche HOME_SEQUENCE haben, "
+"HOME_OFFSET befinden.  Wenn zwei Gelenke die gleiche HOME_SEQUENCE haben, "
 "können sie gleichzeitig referenziert werden."
 
 #. type: Plain text
@@ -23096,29 +22894,21 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/iov2.adoc:82
-#, fuzzy
-#| msgid ""
-#| "'iocontrol.0.user-enable-out' - (bit, out) FALSE when an internal E-Stop "
-#| "condition exists."
 msgid ""
 "'iocontrol.0.user-enable-out' (bit, out) FALSE when an internal E-stop "
 "condition exists"
 msgstr ""
-"'iocontrol.0.user-enable-out' - (bit, out) FALSE, wenn eine interne Not-Aus-"
-"Bedingung vorliegt."
+"'iocontrol.0.user-enable-out' (bit, out) FALSE, wenn eine interne Notaus-"
+"Bedingung vorliegt"
 
 #. type: Plain text
 #: src/config/iov2.adoc:83
-#, fuzzy
-#| msgid ""
-#| "'iocontrol.0.user-request-enable' - (bit, out) TRUE when the user has "
-#| "requested that E-Stop be cleared."
 msgid ""
 "'iocontrol.0.user-request-enable' (bit, out) TRUE when the user has "
 "requested that E-stop be cleared"
 msgstr ""
-"'iocontrol.0.user-request-enable' - (bit, out) TRUE, wenn der Benutzer die "
-"Freigabe des Notausschalters angefordert hat."
+"'iocontrol.0.user-request-enable' (bit, out) TRUE, wenn der Benutzer die "
+"Freigabe des Notaus-Schalters angefordert hat"
 
 #. type: Plain text
 #: src/config/iov2.adoc:85
@@ -23127,101 +22917,71 @@ msgstr "Zusätzliche Pins hinzugefügt durch I/O Control V2"
 
 #. type: Plain text
 #: src/config/iov2.adoc:87
-#, fuzzy
-#| msgid "emc-abort: (Bit, Out) signals emc-originated abort to toolchanger."
 msgid "emc-abort: (bit, out) signals emc-originated abort to toolchanger."
 msgstr ""
-"emc-abort: (Bit, Out) signalisiert emc-verursachten Abbruch an "
+"emc-abort: (bit, out) signalisiert emc-verursachten Abbruch an "
 "Werkzeugwechsler."
 
 #. type: Plain text
 #: src/config/iov2.adoc:91
-#, fuzzy
-#| msgid ""
-#| "emc-abort-ack: (Bit, In) Acknowledge line from toolchanger for previous "
-#| "signal, or jumpered to abort-tool-change if not used in toolchanger. NB: "
-#| "after signaling an emc-abort, iov2 will block until emc-abort-ack is "
-#| "raised."
 msgid ""
 "emc-abort-ack: (bit, in) Acknowledge line from toolchanger for previous "
 "signal, or jumpered to abort-tool-change if not used in toolchanger. NB: "
 "after signaling an emc-abort, iov2 will block until emc-abort-ack is raised."
 msgstr ""
-"emc-abort-ack: (Bit, In) Bestätigung vom Werkzeugwechsler für das vorherige "
+"emc-abort-ack: (bit, in) Bestätigung vom Werkzeugwechsler für das vorherige "
 "Signal, oder gejumpert auf abort-tool-change, wenn nicht im Werkzeugwechsler "
 "verwendet. Hinweis: Nach der Signalisierung eines emc-abort blockiert iov2 "
 "bis emc-abort-ack ausgelöst wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:94
-#, fuzzy
-#| msgid ""
-#| "emc-reason: (S32, Out) convey cause for EMC-originated abort to "
-#| "toolchanger.  Usage: UI informational. Valid during emc-abort TRUE."
 msgid ""
 "emc-reason: (S32, out) convey cause for EMC-originated abort to "
 "toolchanger.  Usage: UI informational. Valid during emc-abort TRUE."
 msgstr ""
-"emc-reason: (S32, Out) Übermittelt die Ursache für den EMC-verursachten "
+"emc-reason: (S32, out) Übermittelt die Ursache für den EMC-verursachten "
 "Abbruch an den Werkzeugwechsler.  Verwendung: UI informational. Gültig "
 "während emc-abort TRUE."
 
 #. type: Plain text
 #: src/config/iov2.adoc:98
-#, fuzzy
-#| msgid ""
-#| "start-change: (Bit, Out) asserted at the very beginning of an M6 "
-#| "operation, before any spindle-off, quill-up, or move-to-toolchange-"
-#| "position operations are executed."
 msgid ""
 "start-change: (bit, out) asserted at the very beginning of an M6 operation, "
 "before any spindle-off, quill-up, or move-to-toolchange-position operations "
 "are executed."
 msgstr ""
-"start-change: (Bit, Out) wird zu Beginn einer M6-Operation ausgelöst, bevor "
+"start-change: (bit, out) wird zu Beginn einer M6-Operation ausgelöst, bevor "
 "eine Spindel-Aus-, Hochfahr- oder Move-to-toolchange-Position-Operation "
 "ausgeführt wird."
 
 #. type: Plain text
 #: src/config/iov2.adoc:100
-#, fuzzy
-#| msgid "start-change-ack: (Bit, In) acknowledgment line for start-change."
 msgid "start-change-ack: (bit, in) acknowledgment line for start-change."
 msgstr ""
-"start-change-ack: (Bit, In) Quittungsleitung (engl. acknowledgement line) "
+"start-change-ack: (bit, in) Quittungsleitung (engl. acknowledgement line) "
 "für start-change."
 
 #. type: Plain text
 #: src/config/iov2.adoc:104
-#, fuzzy
-#| msgid ""
-#| "toolchanger-fault: (Bit, In) toolchanger signals fault. This line is "
-#| "contionuously monitored. A fault toggles a flag in iocontrol which is "
-#| "reflected in the toolchanger-faulted pin."
 msgid ""
 "toolchanger-fault: (bit, in) toolchanger signals fault. This line is "
 "contionuously monitored. A fault toggles a flag in iocontrol which is "
 "reflected in the toolchanger-faulted pin."
 msgstr ""
-"Werkzeugwechsler-Störung: (Bit, In) Werkzeugwechsler meldet Störung. Diese "
+"Werkzeugwechsler-Störung: (bit, in) Werkzeugwechsler meldet Störung. Diese "
 "Leitung wird laufend überwacht. Ein Fehler schaltet ein Flag in iocontrol "
 "um, das sich in dem fehlerhaften Pin des Werkzeugwechslers widerspiegelt."
 
 #. type: Plain text
 #: src/config/iov2.adoc:109
-#, fuzzy
-#| msgid ""
-#| "toolchanger-fault-ack: (Bit, Out) handshake line for above signal. will "
-#| "be set by iov2 after above fault line TRUE is recognized and deasserted "
-#| "when toolchanger-fault drops. Toolchanger is free to interpret the ack; "
-#| "reading the -ack lines assures fault has been received and acted upon."
 msgid ""
 "toolchanger-fault-ack: (bit, out) handshake line for above signal. will be "
 "set by iov2 after above fault line TRUE is recognized and deasserted when "
 "toolchanger-fault drops. Toolchanger is free to interpret the ack; reading "
 "the -ack lines assures fault has been received and acted upon."
 msgstr ""
-"toolchanger-fault-ack: (Bit, Out) Handshake-Leitung für obiges Signal. wird "
+"toolchanger-fault-ack: (bit, out) Handshake-Leitung für obiges Signal. wird "
 "von iov2 gesetzt, nachdem die obige Fehlerleitung TRUE erkannt und "
 "abgewertet wurd, wenn toolchanger-fault fällt. Es steht dem Werkzeugwechsler "
 "frei, das Ack zu interpretieren; das Lesen der -ack-Leitungen stellt sicher, "
@@ -23229,13 +22989,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/iov2.adoc:114
-#, fuzzy
-#| msgid ""
-#| "toolchanger-reason: (S32, In) convey reason code for toolchanger-"
-#| "originated fault to iov2. Usage: signal whether to continue or abort the "
-#| "program, plus UI informational if negative. Read during toolchanger-fault "
-#| "TRUE. Non-zero values will cause an Axis operator operator message or "
-#| "error message, see below."
 msgid ""
 "toolchanger-reason: (S32, in) convey reason code for toolchanger-originated "
 "fault to iov2. Usage: signal whether to continue or abort the program, plus "
@@ -23243,7 +22996,7 @@ msgid ""
 "values will cause an Axis operator operator message or error message, see "
 "below."
 msgstr ""
-"toolchanger-reason: (S32, In) Übermittlung des Grundcodes für den vom "
+"toolchanger-reason: (S32, in) Übermittlung des Grundcodes für den vom "
 "Toolchanger verursachten Fehler an iov2. Verwendung: Signal, ob das Programm "
 "fortgesetzt oder abgebrochen werden soll, plus UI-Informationen, falls "
 "negativ. Wird während des Werkzeugwechsler-Fehlers gelesen TRUE. Werte "
@@ -23252,46 +23005,27 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/iov2.adoc:117
-#, fuzzy
-#| msgid ""
-#| "toolchanger-faulted: (Bit, Out) signals toolchanger-notify line has "
-#| "toggled and toolchanger-reason-code was in the fault range. Next M6 will "
-#| "abort."
 msgid ""
 "toolchanger-faulted: (bit, out) signals toolchanger-notify line has toggled "
 "and toolchanger-reason-code was in the fault range. Next M6 will abort."
 msgstr ""
-"toolchanger-faulted: (Bit, Out) signalisiert, dass die toolchanger-notify-"
+"toolchanger-faulted: (bit, out) signalisiert, dass die toolchanger-notify-"
 "Leitung umgeschaltet hat und der toolchanger-reason-code im Fehlerbereich "
 "lag. Der nächste M6 bricht ab."
 
 #. type: Plain text
 #: src/config/iov2.adoc:121
-#, fuzzy
-#| msgid ""
-#| "toolchanger-clear-fault: (Bit, In) resets TC fault condition. Deasserts "
-#| "toolchanger-faulted if toolchanger-notify is line FALSE. Usage: UI - e."
-#| "g.  clear fault condition button."
 msgid ""
 "toolchanger-clear-fault: (bit, in) resets TC fault condition.  Deasserts "
 "toolchanger-faulted if toolchanger-notify is line FALSE.  Usage: UI - e.g., "
 "clear fault condition button."
 msgstr ""
-"toolchanger-clear-fault: (Bit, In) setzt TC-Fehlerzustand zurück. Setzt "
-"toolchanger-faulted zurück, wenn toolchanger-notify auf FALSE steht. "
+"toolchanger-clear-fault: (bit, in) setzt TC-Fehlerzustand zurück. Setzt "
+"toolchanger-faulted zurück, wenn toolchanger-notify auf FALSE steht.  "
 "Verwendung: UI - z.B. Schaltfläche Fehlerzustand löschen."
 
 #. type: Plain text
 #: src/config/iov2.adoc:130
-#, fuzzy
-#| msgid ""
-#| "iocontrol.0.tool-prep-index (s32, RO) IO's internal array index of the "
-#| "prepped tool requested by the most recent T-word. 0 if no tool is "
-#| "prepped. On random toolchanger machines this is tool's pocket number (ie, "
-#| "the same as the tool-prep-pocket pin), on non-random toolchanger machines "
-#| "this is a small integer corresponding to the tool's location in the "
-#| "internal representation of the tool table. This parameter returns to 0 "
-#| "after a successful tool change M6."
 msgid ""
 "iocontrol.0.tool-prep-index (s32, RO) IO's internal array index of the "
 "prepped tool requested by the most recent T-word. 0 if no tool is prepped. "
@@ -23333,10 +23067,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/config/iov2.adoc:141
-#, fuzzy, no-wrap
-#| msgid " net emc-abort-ack iocontrol.0.emc-abort iocontrol.0.emc-abort-ack \n"
+#, no-wrap
 msgid "net emc-abort-ack iocontrol.0.emc-abort iocontrol.0.emc-abort-ack\n"
-msgstr " net emc-abort-ack iocontrol.0.emc-abort iocontrol.0.emc-abort-ack\n"
+msgstr "net emc-abort-ack iocontrol.0.emc-abort iocontrol.0.emc-abort-ack\n"
 
 #. type: Plain text
 #: src/config/iov2.adoc:144
@@ -23462,17 +23195,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/iov2.adoc:179
-#, fuzzy
-#| msgid ""
-#| "The usage of the toolchanger-fault-ack pin is optional. It will become "
-#| "TRUE when toolchanger-fault is raised and the toolchanger-reason pin has "
-#| "been read by iov2."
 msgid ""
 "The usage of the toolchanger-fault-ack pin is optional.  It will become TRUE "
 "when toolchanger-fault is raised and the toolchanger-reason pin has been "
 "read by iov2."
 msgstr ""
-"Die Verwendung des Pins \"toolchanger-fault-ack\" ist optional. Er wird "
+"Die Verwendung des Pins \"toolchanger-fault-ack\" ist optional.  Dieser wird "
 "TRUE, wenn toolchanger-fault ausgelöst wird und der toolchanger-reason-Pin "
 "von iov2 gelesen wurde."
 
@@ -24487,13 +24215,6 @@ msgstr "Bei der Verwendung von PnCconf gibt es zwei Denkansätze:"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:20
-#, fuzzy
-#| msgid ""
-#| "One is to use PnCconf to always configure your system - if you decide to "
-#| "change options, reload PnCconf and allow it to configure the new options. "
-#| "This will work well if your machine is fairly standard and you can use "
-#| "custom files to add non standard features. PnCconf tries to work with you "
-#| "in this regard."
 msgid ""
 "One is to use PnCconf to always configure your system - if you decide to "
 "change options, reload PnCconf and allow it to configure the new options.  "
@@ -24502,19 +24223,13 @@ msgid ""
 "in this regard."
 msgstr ""
 "Wenn Sie sich entscheiden, Optionen zu ändern, laden Sie PnCconf neu und "
-"lassen Sie es die neuen Optionen konfigurieren. Dies funktioniert gut, wenn "
+"lassen Sie es die neuen Optionen konfigurieren.  Dies funktioniert gut, wenn "
 "Ihr Rechner ziemlich standardmäßig ist und Sie benutzerdefinierte Dateien "
-"verwenden können, um nicht standardmäßige Funktionen hinzuzufügen. PnCconf "
+"verwenden können, um nicht standardmäßige Funktionen hinzuzufügen.  PnCconf "
 "versucht, Sie in dieser Hinsicht zu unterstützen."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:23
-#, fuzzy
-#| msgid ""
-#| "The other is to use PnCconf to build a config that is close to what you "
-#| "want and then hand edit everything to tailor it to your needs. This would "
-#| "be the choice if you need extensive modifications beyond PnCconf's scope "
-#| "or just want to tinker with / learn about LinuxCNC."
 msgid ""
 "The other is to use PnCconf to build a config that is close to what you want "
 "and then hand edit everything to tailor it to your needs.  This would be the "
@@ -24580,18 +24295,6 @@ msgstr "Erstellen oder bearbeiten"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:44
-#, fuzzy
-#| msgid ""
-#| "This allows you to select a previously saved configuration or create a "
-#| "new one.  If you pick 'Modify a configuration' and then press 'Next' a "
-#| "file selection box will show. PnCconf preselects your last saved file. "
-#| "Choose the config you wish to edit. If you made any changes to the main "
-#| "HAL or INI files *PnCconf will overwrite* those files and those changes "
-#| "will be lost. Some files will not be over written and PnCconf places a "
-#| "note in those files. It also allows you to select desktop shortcut / "
-#| "launcher options. A desktop shortcut will place a folder icon on the "
-#| "desktop that points to your new configuration files.  Otherwise you would "
-#| "have to look in your home folder under linuxcnc/configs."
 msgid ""
 "This allows you to select a previously saved configuration or create a new "
 "one.  If you pick 'Modify a configuration' and then press 'Next' a file "
@@ -24619,12 +24322,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:47
-#, fuzzy
-#| msgid ""
-#| "A Desktop launcher will add an icon to the desktop for starting your "
-#| "config directly. You can also launch it from the main menu by using the "
-#| "Configuration Selector 'LinuxCNC' found in CNC menu and selecting your "
-#| "config name."
 msgid ""
 "A Desktop launcher will add an icon to the desktop for starting your config "
 "directly.  You can also launch it from the main menu by using the "
@@ -24668,13 +24365,6 @@ msgstr "Maschinengrundlagen"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:58
-#, fuzzy
-#| msgid ""
-#| "If you use a name with spaces PnCconf will replace the spaces with "
-#| "underscore (as a loose rule Linux doesn't like spaces in names)  Pick an "
-#| "axis configuration - this selects what type of machine you are building "
-#| "and what axes are available. The Machine units selector allows data entry "
-#| "of metric or imperial units in the following pages."
 msgid ""
 "If you use a name with spaces PnCconf will replace the spaces with "
 "underscore (as a loose rule Linux doesn't like spaces in names)  Pick an "
@@ -24706,16 +24396,6 @@ msgstr "Reaktionszeit des Computers"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:68
-#, fuzzy
-#| msgid ""
-#| "The servo period sets the heart beat of the system. Latency refers to the "
-#| "amount of time the computer can be longer then that period. Just like a "
-#| "railroad, LinuxCNC requires everything on a very tight and consistent "
-#| "time line or bad things happen. LinuxCNC requires and uses a 'real time' "
-#| "operating system, which just means it has a low latency ( lateness ) "
-#| "response time when LinuxCNC requires its calculations and when doing "
-#| "LinuxCNCs calculations it cannot be interrupted by lower priority "
-#| "requests (such as user input to screen buttons or drawing etc)."
 msgid ""
 "The servo period sets the heart beat of the system.  Latency refers to the "
 "amount of time the computer can be longer then that period.  Just like a "
@@ -24732,33 +24412,12 @@ msgstr ""
 "konsistente Zeitlinie oder schlechte Dinge passieren. LinuxCNC erfordert und "
 "verwendet ein 'Echtzeit' Betriebssystem, das nur bedeutet, dass es hat eine "
 "niedrige Latenz (LReaktionszeit) hat. Bbei der Durchführung von LinuxCNCs "
-"Berechnungen können diese nicht durch Anforderungen niedrigerer Priorität "
-"(wie Benutzereingaben auf dem Bildschirm Tasten oder Zeichnung usw.) "
+"Berechnungen können diese nicht durch Anforderungen niedrigerer Priorität ("
+"wie Benutzereingaben auf dem Bildschirm Tasten oder Zeichnung usw.) "
 "unterbrochen werden."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:81
-#, fuzzy
-#| msgid ""
-#| "Testing the latency is very important and a key thing to check early. "
-#| "Luckily by using the Mesa card to do the work that requires the fastest "
-#| "response time (encoder counting and PWM generation) we can endure a lot "
-#| "more latency then if we used the parallel port for these things. The "
-#| "standard test in LinuxCNC is checking the BASE period latency (even "
-#| "though we are not using a base period). If you press the 'test base "
-#| "period jitter' button, this launches the latency test window ( you can "
-#| "also load this directly from the applications/cnc panel ). The test "
-#| "mentions to run it for a few minutes but the longer the better. consider "
-#| "15 minutes a bare minimum and overnight even better. At this time use the "
-#| "computer to load things, use the net, use USB etc we want to know the "
-#| "worst case latency and to find out if any particular activity hurts our "
-#| "latency. We need to look at base period jitter.  Anything under 20000 is "
-#| "excellent - you could even do fast software stepping with the machine "
-#| "20000 - 50000 is still good for software stepping and fine for us.  50000 "
-#| "- 100000 is really not that great but could still be used with hardware "
-#| "cards doing the fast response stuff.  So anything under 100000 is usable "
-#| "to us.  If the latency is disappointing or you get a bad hiccup "
-#| "periodically you may still be able to improve it."
 msgid ""
 "Testing the latency is very important and a key thing to check early.  "
 "Luckily by using the Mesa card to do the work that requires the fastest "
@@ -24804,12 +24463,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:85
-#, fuzzy
-#| msgid ""
-#| "There is a user compiled list of equipment and the latency obtained on "
-#| "the LinuxCNC wiki : https://wiki.linuxcnc.org/cgi-bin/wiki.pl?Latency-"
-#| "Test Please consider adding your info to the list. Also on that page are "
-#| "links to info about fixing some latency problems."
 msgid ""
 "There is a user compiled list of equipment and the latency obtained on the "
 "LinuxCNC wiki: https://wiki.linuxcnc.org/cgi-bin/wiki.pl?Latency-Test Please "
@@ -24824,19 +24477,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:92
-#, fuzzy
-#| msgid ""
-#| "Now we are happy with the latency and must pick a servo period. In most "
-#| "cases a servo period of 1000000 ns is fine ( that gives a 1 kHz servo "
-#| "calculation rate - 1000 calculations a second)  if you are building a "
-#| "closed loop servo system that controls torque (current)  rather then "
-#| "velocity (voltage) a faster rate would be better - something like 200000 "
-#| "(5 kHz calculation rate). The problem with lowering the servo rate is "
-#| "that it leaves less time available for the computer to do other things "
-#| "besides LinuxCNC's calculations. Typically the display (GUI) becomes less "
-#| "responsive. You must decide on a balance. Keep in mind that if you tune "
-#| "your closed loop servo system then change the servo period you probably "
-#| "will need to tune them again."
 msgid ""
 "Now we are happy with the latency and must pick a servo period.  In most "
 "cases a servo period of 1000000 ns is fine (that gives a 1 kHz servo "
@@ -24872,11 +24512,6 @@ msgstr "E/A-Steueranschlüsse/Karten (engl. I/O Control Ports/Boards)"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:96
-#, fuzzy
-#| msgid ""
-#| "PnCconf is capable of configuring machines that have up to two Mesa "
-#| "boards and three parallel ports. Parallel ports can only be used for "
-#| "simple low speed (servo rate) I/O."
 msgid ""
 "PnCconf is capable of configuring machines that have up to two Mesa boards "
 "and three parallel ports.  Parallel ports can only be used for simple low "
@@ -24894,19 +24529,6 @@ msgstr "Mesa"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:104
-#, fuzzy
-#| msgid ""
-#| "You must choose at least one Mesa board as PnCconf will not configure the "
-#| "parallel ports to count encoders or output step or PWM signals.  The mesa "
-#| "cards available in the selection box are based on what PnCconf finds for "
-#| "firmware on the systems. There are options to add custom firmware and/or "
-#| "'blacklist' (ignore) some firmware or boards using a preference file.  If "
-#| "no firmware is found PnCconf will show a warning and use internal sample "
-#| "firmware - no testing will be possible. One point to note is that if you "
-#| "choose two PCI Mesa cards there currently is no way to predict which card "
-#| "is 0 and which is 1 - you must test - moving the cards could change their "
-#| "order. If you configure with two cards both cards must be installed for "
-#| "tests to function."
 msgid ""
 "You must choose at least one Mesa board as PnCconf will not configure the "
 "parallel ports to count encoders or output step or PWM signals.  The mesa "
@@ -24942,24 +24564,6 @@ msgstr "Parallelport"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:117
-#, fuzzy
-#| msgid ""
-#| "Up to 3 parallel ports (referred to as parports) can be used as simple I/"
-#| "O. You must set the address of the parport. You can either enter the "
-#| "Linux parallel port numbering system (0,1,or 2) or enter the actual "
-#| "address. The address for an on board parport is often 0x0278 or 0x0378 "
-#| "(written in hexadecimal) but can be found in the BIOS page. The BIOS page "
-#| "is found when you first start your computer you must press a key to enter "
-#| "it (such as F2). On the BIOS page you can find the parallel port address "
-#| "and set the mode such as SPP, EPP, etc on some computers this info is "
-#| "displayed for a few seconds during start up. For PCI parallel port cards "
-#| "the address can be found by pressing the 'parport address search' button. "
-#| "This pops up the help output page with a list of all the PCI devices that "
-#| "can be found. In there should be a reference to a parallel port device "
-#| "with a list of addresses. One of those addresses should work. Not all PCI "
-#| "parallel ports work properly. Either type can be selected as "
-#| "'in' (maximum amount of input pins) or 'out' (maximum amount of output "
-#| "pins)."
 msgid ""
 "Up to 3 parallel ports (referred to as parports) can be used as simple I/O.  "
 "You must set the address of the parport.  You can either enter the Linux "
@@ -24994,9 +24598,8 @@ msgstr ""
 "angezeigt, die gefunden werden können. Darin sollte ein Verweis auf ein "
 "Parallelport-Gerät mit einer Liste von Adressen enthalten sein. Eine dieser "
 "Adressen sollte funktionieren. Nicht alle PCI-Parallelports funktionieren "
-"ordnungsgemäß. Beide Typen können als 'in' (maximale Anzahl von "
-"Eingangspins) oder 'out' (maximale Anzahl von Ausgangspins) ausgewählt "
-"werden."
+"ordnungsgemäß. Beide Typen können als 'in' (maximale Anzahl von Eingangspins)"
+" oder 'out' (maximale Anzahl von Ausgangspins) ausgewählt werden."
 
 #. type: Labeled list
 #: src/config/pncconf.adoc:118
@@ -25163,14 +24766,6 @@ msgstr "images/pncconf-external.png"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:161
-#, fuzzy
-#| msgid ""
-#| "If you select a Joystick for jogging, You will need it always connected "
-#| "for LinuxCNC to load. To use the analog sticks for useful jogging you "
-#| "probably need to add some custom HAL code. MPG jogging requires a pulse "
-#| "generator connected to a MESA encoder counter. Override controls can "
-#| "either use a pulse generator (MPG) or switches (such as a rotary dial). "
-#| "External buttons might be used with a switch based OEM joystick."
 msgid ""
 "If you select a Joystick for jogging, You will need it always connected for "
 "LinuxCNC to load.  To use the analog sticks for useful jogging you probably "
@@ -25184,9 +24779,9 @@ msgstr ""
 "werden Sie wahrscheinlich einigen HAL-Code selber hinzufügen müssen. Handrad "
 "(auch Impulsgenerator oder engl. MPG)-Jogging erfordert einen Impulsgeber, "
 "der mit einem MESA-Geberzähler verbunden ist. Override-Steuerungen können "
-"entweder einen Impulsgenerator oder einem Schalter (z. B. einen "
-"Drehschalter) verwenden. Externe Tasten können mit einem schalterbasierten "
-"OEM-Joystick verwendet werden."
+"entweder einen Impulsgenerator oder einem Schalter (z. B. einen Drehschalter)"
+" verwenden. Externe Tasten können mit einem schalterbasierten OEM-Joystick "
+"verwendet werden."
 
 #. type: Labeled list
 #: src/config/pncconf.adoc:162
@@ -25196,11 +24791,6 @@ msgstr "Joystick-Joggen"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:166
-#, fuzzy
-#| msgid ""
-#| "Requires a custom 'device rule' to be installed in the system. This is a "
-#| "file that LinuxCNC uses to connect to Linux's device list. PnCconf will "
-#| "help to prepare this file."
 msgid ""
 "Requires a custom 'device rule' to be installed in the system.  This is a "
 "file that LinuxCNC uses to connect to Linux's device list.  PnCconf will "
@@ -25252,16 +24842,12 @@ msgstr "Externe Tasten"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:176
-#, fuzzy
-#| msgid ""
-#| "allows jogging the axis with simple buttons at a specified jog rate. "
-#| "Probably best for rapid jogging."
 msgid ""
 "allows jogging the axis with simple buttons at a specified jog rate.  "
 "Probably best for rapid jogging."
 msgstr ""
 "Ermöglicht das Joggen der Achse mit einfachen Tasten mit einer bestimmten "
-"Geschwindigkeit. Wahrscheinlich am besten für schnelles Joggen geeignet."
+"Geschwindigkeit.  Wahrscheinlich am besten für schnelles Joggen geeignet."
 
 #. type: Labeled list
 #: src/config/pncconf.adoc:177
@@ -25278,12 +24864,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:184
-#, fuzzy
-#| msgid ""
-#| "MPG's are often found on commercial grade machines. They output "
-#| "quadrature pulses that can be counted with a MESA encoder counter. "
-#| "PnCconf allows for an MPG per axis or one MPG shared with all axis. It "
-#| "allows for selection of jog speeds using switches or a single speed."
 msgid ""
 "MPG's are often found on commercial grade machines.  They output quadrature "
 "pulses that can be counted with a MESA encoder counter.  PnCconf allows for "
@@ -25298,11 +24878,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:187
-#, fuzzy
-#| msgid ""
-#| "The selectable increments option uses the mux16 component. This component "
-#| "has options such as debounce and gray code to help filter the raw switch "
-#| "input."
 msgid ""
 "The selectable increments option uses the mux16 component.  This component "
 "has options such as debounce and gray code to help filter the raw switch "
@@ -25366,13 +24941,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:206
-#, fuzzy
-#| msgid ""
-#| "AXIS defaults are options specific to AXIS. If you choose size , position "
-#| "or force maximize options then PnCconf will ask if it's alright to "
-#| "overwrite a preference file (.axisrc). Unless you have manually added "
-#| "commands to this file it is fine to allow it. Position and force max can "
-#| "be used to move AXIS to a second monitor if the system is capable."
 msgid ""
 "AXIS defaults are options specific to AXIS.  If you choose size, position or "
 "force maximize options then PnCconf will ask if it is alright to overwrite a "
@@ -25389,17 +24957,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:214
-#, fuzzy
-#| msgid ""
-#| "Touchy defaults are options specific to Touchy. Most of Touchy's options "
-#| "can be changed while Touchy is running using the preference page. Touchy "
-#| "uses GTK to draw its screen, and GTK supports themes. Themes controls the "
-#| "basic look and feel of a program. You can download themes from the net or "
-#| "edit them yourself.  There are a list of the current themes on the "
-#| "computer that you can pick from.  To help some of the text to stand out "
-#| "PnCconf allows you to override the Themes's defaults. The position and "
-#| "force max options can be used to move Touchy to a second monitor if the "
-#| "system is capable."
 msgid ""
 "Touchy defaults are options specific to Touchy.  Most of Touchy's options "
 "can be changed while Touchy is running using the preference page.  Touchy "
@@ -25445,13 +25002,6 @@ msgstr "VCP Optionen"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:222
-#, fuzzy
-#| msgid ""
-#| "Virtual Control Panels allow one to add custom controls and displays to "
-#| "the screen. AXIS and Touchy can integrate these controls inside the "
-#| "screen in designated positions. There are two kinds of VCPs - PyVCP which "
-#| "uses 'Tkinter' to draw the screen and GladeVCP that uses 'GTK' to draw "
-#| "the screen."
 msgid ""
 "Virtual Control Panels allow one to add custom controls and displays to the "
 "screen.  AXIS and Touchy can integrate these controls inside the screen in "
@@ -25474,10 +25024,6 @@ msgstr "PyVCP"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:226
-#, fuzzy
-#| msgid ""
-#| "PyVCPs screen XML file can only be hand built. PyVCPs fit naturally in "
-#| "with AXIS as they both use TKinter."
 msgid ""
 "PyVCPs screen XML file can only be hand built.  PyVCPs fit naturally in with "
 "AXIS as they both use TKinter."
@@ -25517,12 +25063,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:237
-#, fuzzy
-#| msgid ""
-#| "You can use the geometry options to size and move the panel, for instance "
-#| "to move it to a second screen if the system is capable. If you press the "
-#| "'Display sample panel' button the size and placement options will be "
-#| "honored."
 msgid ""
 "You can use the geometry options to size and move the panel, for instance to "
 "move it to a second screen if the system is capable.  If you press the "
@@ -25765,14 +25305,6 @@ msgstr "images/pncconf-mesa-config.png"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:299
-#, fuzzy
-#| msgid ""
-#| "Parport address is used only with Mesa parport card, the 7i43. An on "
-#| "board parallel port usually uses 0x278 or 0x378 though you should be able "
-#| "to find the address from the BIOS page. The 7i43 requires the parallel "
-#| "port to use the EPP mode, again set in the BIOS page. If using a PCI "
-#| "parallel port the address can be searched for by using the search button "
-#| "on the basic page."
 msgid ""
 "Parport address is used only with Mesa parport card, the 7i43.  An on board "
 "parallel port usually uses 0x278 or 0x378 though you should be able to find "
@@ -25795,11 +25327,6 @@ msgstr "Viele PCI-Karten unterstützen das EPP-Protokoll nicht richtig."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:305
-#, fuzzy
-#| msgid ""
-#| "PDM PWM and 3PWM base frequency sets the balance between ripple and "
-#| "linearity.  If using Mesa daughter boards the docs for the board should "
-#| "give recommendations"
 msgid ""
 "PDM PWM and 3PWM base frequency sets the balance between ripple and "
 "linearity.  If using Mesa daughter boards the docs for the board should give "
@@ -25807,7 +25334,7 @@ msgid ""
 msgstr ""
 "Die PDM-PWM- und 3PWM-Basisfrequenz bestimmt das Gleichgewicht zwischen "
 "Restwelligkeit und Linearität.  Bei der Verwendung von Mesa-Tochterkarten "
-"sollten die Unterlagen für die Karte Empfehlungen enthalten"
+"sollten die Unterlagen für die Karte Empfehlungen enthalten."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:308
@@ -25841,13 +25368,6 @@ msgstr "Watchdog-Zeitüberschreitung"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:320
-#, fuzzy
-#| msgid ""
-#| "is used to set how long the MESA board will wait before killing outputs "
-#| "if communication is interrupted from the computer. Please remember Mesa "
-#| "uses 'active low' outputs meaning that when the output pin is on, it is "
-#| "low (approx 0 volts) and if it's off the output in high (approx 5 volts)  "
-#| "make sure your equipment is safe when in the off (watchdog bitten) state."
 msgid ""
 "is used to set how long the MESA board will wait before killing outputs if "
 "communication is interrupted from the computer.  Please remember Mesa uses "
@@ -25881,20 +25401,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:332
-#, fuzzy
-#| msgid ""
-#| "Choosing less then the maximum number of components allows one to gain "
-#| "more GPIO pins. If using daughter boards keep in mind you must not "
-#| "deselect pins that the card uses. For instance some firmware supports two "
-#| "7i33 cards, If you only have one you may deselect enough components to "
-#| "utilize the connector that supported the second 7i33. Components are "
-#| "deselected numerically by the highest number first then down with out "
-#| "skipping a number. If by doing this the components are not where you want "
-#| "them then you must use a different firmware. The firmware dictates where, "
-#| "what and the max amounts of the components. Custom firmware is possible, "
-#| "ask nicely when contacting the LinuxCNC developers and Mesa. Using custom "
-#| "firmware in PnCconf requires special procedures and is not always "
-#| "possible - Though I try to make PnCconf as flexible as possible."
 msgid ""
 "Choosing less then the maximum number of components allows one to gain more "
 "GPIO pins.  If using daughter boards keep in mind you must not deselect pins "
@@ -25926,19 +25432,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:335
-#, fuzzy
-#| msgid ""
-#| "After choosing all these options press the 'Accept Component Changes' "
-#| "button and PnCconf will update the I/O setup pages. Only I/O tabs will be "
-#| "shown for available connectors, depending on the Mesa board."
 msgid ""
 "After choosing all these options press the 'Accept Component Changes' button "
 "and PnCconf will update the I/O setup pages.  Only I/O tabs will be shown "
 "for available connectors, depending on the Mesa board."
 msgstr ""
 "Nachdem Sie all diese Optionen ausgewählt haben, drücken Sie die "
-"Schaltfläche 'Accept Component Changes' und PnCconf aktualisiert die E/A-"
-"Setup-Seiten. Abhängig von der Mesa-Karte werden nur E/A-Registerkarten für "
+"Schaltfläche 'Accept Component Changes' und PnCconf aktualisiert die E/A"
+"-Setup-Seiten. Abhängig von der Mesa-Karte werden nur E/A-Registerkarten für "
 "verfügbare Anschlüsse angezeigt."
 
 #. type: Title ==
@@ -26021,12 +25522,6 @@ msgstr "images/pncconf-mesa-io4.png"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:363
-#, fuzzy
-#| msgid ""
-#| "On this tab there are a mix of step generators and GPIO.  Step generators "
-#| "output and direction pins can be inverted. Note that inverting a Step Gen-"
-#| "A pin (the step output pin) changes the step timing. It should match what "
-#| "your controller expects."
 msgid ""
 "On this tab there are a mix of step generators and GPIO.  Step generators "
 "output and direction pins can be inverted.  Note that inverting a Step Gen-A "
@@ -26097,21 +25592,6 @@ msgstr "Open-Loop-Test"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:389
-#, fuzzy
-#| msgid ""
-#| "An open loop test is important as it confirms the direction of the motor "
-#| "and encoder. The motor should move the axis in the positive direction "
-#| "when the positive button is pushed and also the encoder should count in "
-#| "the positive direction. The axis movement should follow the Machinery's "
-#| "Handbook footnote:[\"axis nomenclature\" in the chapter \"Numerical "
-#| "Control\" in the \"Machinery's Handbook\" published by Industrial Press.] "
-#| "standards or AXIS graphical display will not make much sense. Hopefully "
-#| "the help page and diagrams can help figure this out. Note that axis "
-#| "directions are based on TOOL movement not table movement. There is no "
-#| "acceleration ramping with the open loop test so start with lower DAC "
-#| "numbers. By moving the axis a known distance one can confirm the encoder "
-#| "scaling. The encoder should count even without the amp enabled depending "
-#| "on how power is supplied to the encoder."
 msgid ""
 "An open loop test is important as it confirms the direction of the motor and "
 "encoder.  The motor should move the axis in the positive direction when the "
@@ -26131,14 +25611,14 @@ msgstr ""
 "die positive Taste gedrückt wird, und auch der Encoder sollte in die "
 "positive Richtung zählen. Die Achsenbewegung sollte den Fußnoten des "
 "Machinery's Handbook folgen:[\"Achsennomenklatur\" im Kapitel \"Numerische "
-"Steuerung\" im \"Machinery's Handbook\", herausgegeben von Industrial "
-"Press,] sonst macht die grafische AXIS-Anzeige nicht viel Sinn. Hoffentlich "
-"können die Hilfeseite und die Diagramme helfen, dies herauszufinden. "
-"Beachten Sie, dass die Richtungen der Achsen auf der Bewegung des Werkzeugs "
-"und nicht auf der Bewegung des Tisches basieren. Beim Open-Loop-Test gibt es "
-"keine Beschleunigungsrampe, beginnen Sie also mit niedrigeren DAC-Zahlen. "
-"Durch Bewegen der Achse über eine bekannte Strecke kann man die Skalierung "
-"des Encoders bestätigen. Der Encoder sollte auch ohne aktivierten Verstärker "
+"Steuerung\" im \"Machinery's Handbook\", herausgegeben von Industrial Press,]"
+" sonst macht die grafische AXIS-Anzeige nicht viel Sinn. Hoffentlich können "
+"die Hilfeseite und die Diagramme helfen, dies herauszufinden. Beachten Sie, "
+"dass die Richtungen der Achsen auf der Bewegung des Werkzeugs und nicht auf "
+"der Bewegung des Tisches basieren. Beim Open-Loop-Test gibt es keine "
+"Beschleunigungsrampe, beginnen Sie also mit niedrigeren DAC-Zahlen. Durch "
+"Bewegen der Achse über eine bekannte Strecke kann man die Skalierung des "
+"Encoders bestätigen. Der Encoder sollte auch ohne aktivierten Verstärker "
 "zählen, je nachdem wie der Encoder mit Strom versorgt wird."
 
 #. type: Plain text
@@ -26199,18 +25679,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:410
-#, fuzzy
-#| msgid ""
-#| "Specifically, when writing outputs, the LinuxCNC first converts the "
-#| "desired output in quasi-SI units to raw actuator values, e.g., volts for "
-#| "an amplifier DAC. This scaling looks like: The value for scale can be "
-#| "obtained analytically by doing a unit analysis, i.e., units are [output "
-#| "SI units]/[actuator units].  For example, on a machine with a velocity "
-#| "mode amplifier such that 1 volt results in 250 mm/sec velocity, Note that "
-#| "the units of the offset are in machine units, e.g., mm/sec, and they are "
-#| "pre-subtracted from the sensor readings. The value for this offset is "
-#| "obtained by finding the value of your output which yields 0.0 for the "
-#| "actuator output. If the DAC is linearized, this offset is normally 0.0."
 msgid ""
 "Specifically, when writing outputs, the LinuxCNC first converts the desired "
 "output in quasi-SI units to raw actuator values, e.g., volts for an "
@@ -26227,8 +25695,8 @@ msgstr ""
 "gewünschte Ausgabe von Quasi-SI-Einheiten zu rohen Aktor Werten, z. B. Volt "
 "für einen Verstärker DAC. Diese Skalierung sieht wie folgt aus: Der Wert für "
 "die Skalierung kann analytisch ermittelt werden, indem man eine "
-"Einheitenanalyse durchführt, d.h. die Einheiten sind [Ausgabe-SI-Einheiten]/"
-"[Aktoreinheiten].  Bei einer Maschine mit einem Verstärker im "
+"Einheitenanalyse durchführt, d.h. die Einheiten sind [Ausgabe-SI-"
+"Einheiten]/[Aktoreinheiten].  Bei einer Maschine mit einem Verstärker im "
 "Geschwindigkeitsmodus, bei dem 1 Volt zu einer Geschwindigkeit von 250 mm/s "
 "führt, ist zu beachten, dass die Einheiten des Offsets in "
 "Maschineneinheiten, z. B. mm/s, angegeben sind und von den Sensormesswerten "
@@ -26295,12 +25763,6 @@ msgstr "MAX OUTPUT"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:437
-#, fuzzy
-#| msgid ""
-#| "The maximum value for the output of the PID compensation that is written "
-#| "to the motor amplifier, in volts. The computed output value is clamped to "
-#| "this limit.  The limit is applied before scaling to raw output units. The "
-#| "value is applied symmetrically to both the plus and the minus side."
 msgid ""
 "The maximum value for the output of the PID compensation that is written to "
 "the motor amplifier, in volts.  The computed output value is clamped to this "
@@ -26321,16 +25783,6 @@ msgstr "Tuning-Test"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:445
-#, fuzzy
-#| msgid ""
-#| "The tuning test unfortunately only works with stepper based systems. "
-#| "Again confirm the directions on the axis is correct. Then test the system "
-#| "by running the axis back and forth, If the acceleration or max speed is "
-#| "too high you will lose steps. While jogging, Keep in mind it can take a "
-#| "while for an axis with low acceleration to stop. Limit switches are not "
-#| "functional during this test. You can set a pause time so each end of the "
-#| "test movement. This would allow you to set up and read a dial indicator "
-#| "to see if you are losing steps."
 msgid ""
 "The tuning test unfortunately only works with stepper based systems.  Again "
 "confirm the directions on the axis is correct.  Then test the system by "
@@ -26360,14 +25812,6 @@ msgstr "Schrittmotor-Timing"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:451
-#, fuzzy
-#| msgid ""
-#| "Stepper timing needs to be tailored to the step controller's "
-#| "requirements.  PnCconf supplies some default controller timing or allows "
-#| "custom timing settings.  See https://wiki.linuxcnc.org/cgi-bin/wiki.pl?"
-#| "Stepper_Drive_Timing for some more known timing numbers (feel free to add "
-#| "ones you have figured out). If in doubt use large numbers such as 5000 "
-#| "this will only limit max speed."
 msgid ""
 "Stepper timing needs to be tailored to the step controller's requirements.  "
 "PnCconf supplies some default controller timing or allows custom timing "
@@ -26392,13 +25836,6 @@ msgstr "Bürstenlose Motorsteuerung"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:457
-#, fuzzy
-#| msgid ""
-#| "These options are used to allow low level control of brushless motors "
-#| "using special firmware and daughter boards. It also allows conversion of "
-#| "HALL sensors from one manufacturer to another. It is only partially "
-#| "supported and will require one to finish the HAL connections. Contact the "
-#| "mail-list or forum for more help."
 msgid ""
 "These options are used to allow low level control of brushless motors using "
 "special firmware and daughter boards.  It also allows conversion of HALL "
@@ -26427,14 +25864,6 @@ msgstr "images/pncconf-scale-calc.png"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:466
-#, fuzzy
-#| msgid ""
-#| "The scale settings can be directly entered or one can use the 'calculate "
-#| "scale' button to assist. Use the check boxes to select appropriate "
-#| "calculations. Note that 'pulley teeth' requires the number of teeth not "
-#| "the gear ratio. Worm turn ratio is just the opposite it requires the gear "
-#| "ratio. If your happy with the scale press apply otherwise push cancel and "
-#| "enter the scale directly."
 msgid ""
 "The scale settings can be directly entered or one can use the 'calculate "
 "scale' button to assist.  Use the check boxes to select appropriate "
@@ -26460,11 +25889,6 @@ msgstr "images/pncconf-axis-config.png"
 
 #. type: Plain text
 #: src/config/pncconf.adoc:472
-#, fuzzy
-#| msgid ""
-#| "Also refer to the diagram tab for two examples of home and limit "
-#| "switches. These are two examples of many different ways to set homing and "
-#| "limits."
 msgid ""
 "Also refer to the diagram tab for two examples of home and limit switches.  "
 "These are two examples of many different ways to set homing and limits."
@@ -33007,13 +32431,6 @@ msgstr "Pinbelegung"
 
 #. type: Plain text
 #: src/config/stepper.adoc:47
-#, fuzzy
-#| msgid ""
-#| "One of the major flaws in LinuxCNC was that you couldn't specify the "
-#| "pinout without recompiling the source code.  LinuxCNC is far more "
-#| "flexible, and now (thanks to the Hardware Abstraction Layer) you can "
-#| "easily specify which signal goes where.  See the <<cha:basic-hal-"
-#| "reference,HAL Basics>> for more information on HAL."
 msgid ""
 "One of the major flaws in EMC was that you couldn't specify the pinout "
 "without recompiling the source code.  EMC2 was far more flexible, and thus "
@@ -33021,9 +32438,9 @@ msgid ""
 "specify which signal goes where.  See the <<cha:basic-hal-reference,HAL "
 "Basics>> for more information on HAL."
 msgstr ""
-"Einer der größten Mängel in LinuxCNC war, dass man die Pinbelegung nicht "
-"ohne Neukompilierung des Quellcodes angeben konnte. LinuxCNC ist viel "
-"flexibler, und jetzt (dank der Hardware Abstraction Layer) können Sie leicht "
+"Einer der größten Mängel in EMC war, dass man die Pinbelegung nicht ohne "
+"Neukompilierung des Quellcodes angeben konnte. EMC2 war viel flexibler, und "
+"jetzt in LinuxCNC (dank der Hardware Abstraction Layer) können Sie leicht "
 "angeben, welches Signal welchen Weg nimmt. Siehe die <<cha:basic-hal-"
 "reference,HAL Grundlagen>> für weitere Informationen über HAL."
 
@@ -37432,17 +36849,12 @@ msgstr "GS2 VFD-Treiber(((GS2 VFD-Treiber)))"
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:14
-#, fuzzy
-#| msgid ""
-#| "This is a non-realtime HAL program for the GS2 series of VFD's at "
-#| "Automation Direct. footnote:[In Europe the equivalent can be found under "
-#| "the brand name Omron.]"
 msgid ""
 "This is a non-realtime HAL program for the GS2 series of VFDs at Automation "
 "Direct. footnote:[In Europe the equivalent can be found under the brand name "
 "Omron.]"
 msgstr ""
-"Dies ist ein nicht-Echtzeit HAL-Programm für die GS2-Serie von VFD's bei "
+"Dies ist ein nicht-Echtzeit HAL-Programm für die GS2-Serie von VFDs bei "
 "Automation Direct. footnote:[In Europa kann das Äquivalent unter dem "
 "Markennamen Omron gefunden werden.]"
 
@@ -37496,11 +36908,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:32
-#, fuzzy
-#| msgid ""
-#| "'-g' or '--debug' Turn on debugging messages. This will also set the "
-#| "verbose flag. Debug mode will cause all modbus messages to be printed in "
-#| "hex on the terminal."
 msgid ""
 "'-g' or '--debug' Turn on debugging messages.  This will also set the "
 "verbose flag.  Debug mode will cause all modbus messages to be printed in "
@@ -37512,18 +36919,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:34
-#, fuzzy
-#| msgid ""
-#| "'-n' or '--name <string>' (default: gs2_vfd) Set the name of the HAL "
-#| "module. The HAL comp name will be set to <string>, and all pin and "
-#| "parameter names will begin with <string>."
 msgid ""
 "'-n' or '--name <string>' (default: gs2_vfd) Set the name of the HAL "
 "module.  The HAL comp name will be set to <string>, and all pin and "
 "parameter names will begin with <string>."
 msgstr ""
 "'-n' oder '--name <string>' (Standard: gs2_vfd) Setzt den Namen des HAL-"
-"Moduls. Der HAL-Comp-Name wird auf <string> gesetzt, und alle Pin- und "
+"Moduls.  Der HAL-Comp-Name wird auf <string> gesetzt, und alle Pin- und "
 "Parameternamen beginnen mit <string>."
 
 #. type: Plain text
@@ -37538,17 +36940,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:37
-#, fuzzy
-#| msgid ""
-#| "'-r' or '--rate _<n>_' (default: 38400) Set baud rate to _n_. It is an "
-#| "error if the rate is not one of the following: 110, 300, 600, 1200, 2400, "
-#| "4800, 9600, 19200, 38400, 57600, 115200."
 msgid ""
 "'-r' or '--rate _<n>_' (default: 38400) Set baud rate to _n_.  It is an "
 "error if the rate is not one of the following: 110, 300, 600, 1200, 2400, "
 "4800, 9600, 19200, 38400, 57600, 115200."
 msgstr ""
-"'-r' oder '--rate _<n>_' (Voreinstellung 38400) Setzt die Baudrate auf _n_. "
+"'-r' oder '--rate _<n>_' (Voreinstellung 38400) Setzt die Baudrate auf _n_.  "
 "Es ist ein Fehler, wenn die Rate nicht eine der folgenden ist: 110, 300, "
 "600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200."
 
@@ -37561,10 +36958,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/drivers/gs2.adoc:40
-#, fuzzy
-#| msgid ""
-#| "'-t' or '--target _<n>_' (default: 1) Set MODBUS target (slave) number. "
-#| "This must match the device number you set on the GS2."
 msgid ""
 "'-t' or '--target _<n>_' (default: 1) Set MODBUS target (slave) number.  "
 "This must match the device number you set on the GS2."

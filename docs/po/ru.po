@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-10-08 07:28+0200\n"
-"PO-Revision-Date: 2023-10-19 01:51+0000\n"
-"Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
+"PO-Revision-Date: 2023-10-25 20:52+0000\n"
+"Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: none\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.1\n"
+"X-Generator: Weblate 5.1.1\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -1927,6 +1927,10 @@ msgid ""
 "tool is in the spindle. The offset is non-zero if a tool length offset is "
 "active."
 msgstr ""
+"Слева, под командными кнопками, отображается текущий загруженный инструмент "
+"и коррекция инструмента, если таковая имеется. Значение 0 для инструмента "
+"означает, что в шпинделе нет инструмента. Коррекция не равна нулю, если "
+"коррекция длины инструмента активна."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:138
@@ -4215,6 +4219,23 @@ msgid ""
 "addition, the INI file uses the term 'axis' for data that would more "
 "accurately be described as joint data, such as input and output scaling, etc."
 msgstr ""
+"'JOINT' — Сочленение — это одна из подвижных частей машины. Сочленения "
+"отличаются от осей, хотя эти два термина иногда (неправильно) используются "
+"для обозначения одного и того же. В LinuxCNC сочленение — это физический "
+"объект, который можно перемещать, а не координата в пространстве. Например, "
+"пиноль, колено, седло и стол фрезера Bridgeport представляют собой "
+"сочленения. Плечо, локоть и запястье руки робота являются сочленениями, как "
+"и линейные приводы гексапода. С каждым сочленением связан двигатель или "
+"привод определенного типа. Сочленения не обязательно соответствуют осям X, Y "
+"и Z, хотя для машин с тривиальной кинематикой это может иметь место. Даже на "
+"этих машинах положение сочленения и положение оси — это принципиально разные "
+"вещи. В этом документе термины 'сочленение' и 'ось' используются осторожно, "
+"с учетом их различных значений. К сожалению, это не обязательно так везде. В "
+"частности, ГИП'ы станков с тривиальной кинематикой могут затушевывать или "
+"полностью скрывать различие между сочленениями и осями. Кроме того, в файле "
+"INI используется термин 'ось' для данных, которые точнее было бы описать "
+"как  данные сочленения, например масштабирование входных и выходных данных и "
+"т. д."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:74
@@ -4226,6 +4247,12 @@ msgid ""
 "update script has been provided to transform old INI files to the new axes/"
 "joints configuration."
 msgstr ""
+"Это различие было сделано в версии 2.8 LinuxCNC. В INI-файле появился новый "
+"раздел [JOINT_<num>]. Многие параметры, которые раньше относились к разделу "
+"[AXIS_<letter>], теперь находятся в новом разделе. Другие разделы, такие как "
+"[KINS], также принимают новые параметры, соответствующие этому. Был "
+"предоставлен скрипт обновления для преобразования старых файлов INI в новую "
+"конфигурацию осей/сочленений."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:79
@@ -17319,9 +17346,9 @@ msgstr ""
 
 #. type: Title =
 #: src/config/ini-homing.adoc:5
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Homing Configuration"
-msgstr ""
+msgstr "Конфигурация исходного положения"
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:13 src/config/stepper.adoc:152
@@ -17332,7 +17359,7 @@ msgstr ""
 #: src/gui/tooledit.adoc:13 src/remap/remap.adoc:587
 #, no-wrap
 msgid "Overview"
-msgstr ""
+msgstr "Обзор"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:22
@@ -17349,6 +17376,19 @@ msgid ""
 "different machines have different requirements, and homing is actually quite "
 "complicated."
 msgstr ""
+"Приведение к исходному положению устанавливает нулевое начало координат "
+"станка G53. Программные пределы определяются относительно исходной точки "
+"станка. Программные пределы автоматически замедляют и останавливают оси до "
+"того, как они достигнут концевых выключателей. Правильно сконфигурированный "
+"и функционирующий станок не выйдет за пределы программных пределов, и "
+"исходная точка станка будет установлена с такой же повторяемостью, как и "
+"механизм исходного концевика/метки. Linuxcnc можно установить на глаз (метки "
+"совмещения), с помощью концевиков, концевиков и метки энкодера или с помощью "
+"абсолютных энкодеров. Возврат в исходное положение кажется достаточно "
+"простым — просто переместите каждое сочленение в известное место и "
+"соответствующим образом установите внутренние переменные LinuxCNC. Однако у "
+"разных станков разные требования, и приведение в исходное положение на самом "
+"деле довольно сложное."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:26
@@ -17356,17 +17396,22 @@ msgid ""
 "While it is possible to use LinuxCNC without homing switches/home procedures "
 "or limit switches, It defeats the extra security of the soft limits."
 msgstr ""
+"Хотя можно использовать LinuxCNC без концевиков/процедур приведения в "
+"исходное положение или концевиков пределов, это нарушает дополнительную "
+"безопасность программных пределов."
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:27
 #, no-wrap
 msgid "Prerequisite"
-msgstr ""
+msgstr "Предварительные условия"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:30
 msgid "Homing relies on some fundamental machine assumptions."
 msgstr ""
+"Возврат в исходное положение опирается на некоторые фундаментальные "
+"предположения о станке."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:33
@@ -17376,6 +17421,10 @@ msgid ""
 "machine movement.  I.e., on a mill typically the table moves rather then the "
 "tool."
 msgstr ""
+"Отрицательное и положительное направления основаны на <<sec:machine-"
+"configurations,Tool Movement>>, которые могут отличаться от фактического "
+"движения станка. То есть на фрезерном станке обычно движется стол, а не "
+"инструмент."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:34
@@ -17383,6 +17432,8 @@ msgid ""
 "Everything is referenced from the G53 machine zero origin, the origin can be "
 "anywhere (even outside where you can move)"
 msgstr ""
+"Все происходит от нулевой точки станка G53, начало координат может быть где "
+"угодно (даже за пределами места, куда вы можете перемещаться)"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:35
@@ -17390,6 +17441,8 @@ msgid ""
 "The G53 machine zero origin is typically inside the soft limits area but not "
 "necessarily."
 msgstr ""
+"Начало координат станка G53 обычно находится внутри области программных "
+"пределов, но не обязательно."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:36
@@ -17397,6 +17450,8 @@ msgid ""
 "The homing switch offset sets where the origin is, but even it is referenced "
 "from the origin."
 msgstr ""
+"Смещение концевика исходного положения устанавливает начало координат, но "
+"даже на него ссылаются из начала координат."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:37
@@ -17404,6 +17459,9 @@ msgid ""
 "When using encoder index homing, the home switch offset is calculated from "
 "the encoder reference position, after the home switch has been tripped."
 msgstr ""
+"При использовании для возврата в исходное положение индекса энкодера, "
+"смещение концевика исходного положения рассчитывается на основе референтного "
+"положения энкодера после срабатывания концевика исходного положения."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:39
@@ -17412,6 +17470,9 @@ msgid ""
 "direction after homing.  (but they might not be negative in the absolute "
 "sense)"
 msgstr ""
+"Отрицательные пределы программных пределов — это максимум, который вы можете "
+"изменить в отрицательном направлении после возврата в исходное положение. ("
+"но они могут не быть отрицательными в абсолютном смысле)"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:41
@@ -17420,16 +17481,22 @@ msgid ""
 "direction after homing.  (but they might not be positive in the absolute "
 "sense, though it is usual to set it as a positive number)"
 msgstr ""
+"Положительные программные пределы — это максимум, на который вы можете "
+"двигаться в положительном направлении после возврата в исходное положение. ("
+"но они могут не быть положительными в абсолютном смысле, хотя обычно их "
+"определяют как положительное число)"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:42
 msgid "Soft(ware) limits are inside the limit switch area."
-msgstr ""
+msgstr "Программные пределы находятся внутри области концевого выключателя."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:43
 msgid "(Final) Homed Position is inside the soft limit area"
 msgstr ""
+"(Окончательное) Исходное положение находится внутри области программного "
+"предела"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:45
@@ -17438,6 +17505,11 @@ msgid ""
 "limit switches (shared home / limit switch), or when using a separate home "
 "switch, are inside the limit switch area."
 msgstr ""
+"(При использовании приведения в исходное положение с помощью концевика) "
+"концевик(и) возврата в исходное положение либо используют концевые "
+"выключатели пределов (общий концевик предела/исходного положения), либо при "
+"использовании отдельного концевика исходного положения находятся внутри "
+"области концевика предела."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:50
@@ -17451,6 +17523,16 @@ msgid ""
 "_after_ the switch), and must stay that way even if the dog coasts past the "
 "switch in the same direction."
 msgstr ""
+"При использовании отдельного концевика возврата в исходное положение можно "
+"начать возвращение к исходному состоянию не с той стороны переключателя "
+"исходного положения, что в сочетании с опцией HOME_IGNORE_LIMITS приведет к "
+"серьезному сбою. Вы можете избежать этого, заставив концевик исходного "
+"положения переключать свое состояние, когда ограничитель находится на "
+"определенной стороне, пока он снова не пройдет точку срабатывания. Другими "
+"словами, состояние концевика исходного положения должно отражать положение "
+"ограничителя относительно концевика(т.е. _до_ или _после_ переключателя) и "
+"должно оставаться таким, даже если ограничитель проезжает мимо переключателя "
+"в том же направлении."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:54
@@ -17460,12 +17542,16 @@ msgid ""
 "goes to the origin by default.  This would trip the limit switches before "
 "getting to position."
 msgstr ""
+"Хотя можно использовать LinuxCNC с началом координат станка G53 за пределами "
+"программных пределов станка, если вы используете G28 или G30 без установки "
+"параметров, он по умолчанию переходит в начало координат. Это приведет к "
+"отключению концевиков пределов еще до достижения положения."
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:55
 #, no-wrap
 msgid "Separate Home Switch Example Layout"
-msgstr ""
+msgstr "Пример схемы отдельного концевика исходного положения"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:58
@@ -17473,12 +17559,14 @@ msgid ""
 "This example shows minimum and maximum limit switches with a separate home "
 "switch."
 msgstr ""
+"В этом примере показаны минимальные и максимальные концевики пределов с "
+"отдельным концевиком исходного положения."
 
 #. type: Block title
 #: src/config/ini-homing.adoc:59
 #, no-wrap
 msgid "Demonstrative Separate Switch Layout"
-msgstr ""
+msgstr "Демонстрационная схема отдельного концевика"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/ini-homing.adoc:60
@@ -17495,52 +17583,52 @@ msgstr ""
 #. type: Plain text
 #: src/config/ini-homing.adoc:63
 msgid "A is the negative soft limit"
-msgstr ""
+msgstr "A — отрицательный программный предел"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:64
 msgid "B is the G53 machine coordinate Origin"
-msgstr ""
+msgstr "B — это G53 начало координат станка"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:65
 msgid "C is the home switch trip point"
-msgstr ""
+msgstr "C — точка срабатывания концевика исходного положения"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:66
 msgid "D is the positive soft limit"
-msgstr ""
+msgstr "D — положительный программный предел"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:67
 msgid "H is the final home position (HOME) = 0 units"
-msgstr ""
+msgstr "H — конечное исходное положение (HOME) = 0 единиц"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:68
 msgid "The -L and +L are the limit switches trip points"
-msgstr ""
+msgstr "-L и +L — точки срабатывания концевиков"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:69
 msgid "A<->B is the negative soft limits (MIN_LIMITS) = -3 units"
-msgstr ""
+msgstr "A<->B — отрицательные программные пределы (MIN_LIMITS) = -3 единицы"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:70
 msgid "B<->C is the home_offset (HOME_OFFSET) = -2.3 units"
-msgstr ""
+msgstr "B<->C — смещение home_offset (HOME_OFFSET) = -2,3 единицы"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:71
 msgid "B<->D is the positive soft limits (MAX_LIMITS) = 7 units"
-msgstr ""
+msgstr "B<->D — положительные программные пределы (MAX_LIMITS) = 7 единиц"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:72
 msgid "A<->D is the total travel = 10 units"
-msgstr ""
+msgstr "A<->D — общий ход = 10 единиц"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:73
@@ -17548,6 +17636,8 @@ msgid ""
 "The distance between the limit switches and soft limits (-L<->A and D<-+L) "
 "is magnified in this example"
 msgstr ""
+"Расстояние между концевиками и программными пределами (-L<->A и D<-+L) в "
+"этом примере увеличено"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:74 src/config/ini-homing.adoc:99
@@ -17555,6 +17645,8 @@ msgid ""
 "Note that there is distance between the limit switches and actual physical "
 "hard contact for coasting after the amplifier is disabled."
 msgstr ""
+"Обратите внимание, что между концевиками и реальным физическим жестким "
+"контактом существует расстояние для выбега после отключения усилителя."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:79
@@ -17564,12 +17656,17 @@ msgid ""
 "G53 coordinates positive, which is probably easiest to remember. Do this by "
 "setting MIN_LIMIT = 0 and make sure MAX_LIMIT is positive."
 msgstr ""
+"При приведении в исходное положение задается система координат G53, тогда "
+"как начало координат станка (нулевая точка) может находиться где угодно, а "
+"установка нулевой точки в отрицательном программном пределе делает все "
+"координаты G53 положительными, что, вероятно, легче всего запомнить. "
+"Сделайте это, установив MIN_LIMIT = 0 и убедитесь, что MAX_LIMIT положителен."
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:80
 #, no-wrap
 msgid "Shared Limit/Home Switch Example Layout"
-msgstr ""
+msgstr "Пример схемы общего концевика предела/исходного положения"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:83
@@ -17577,74 +17674,78 @@ msgid ""
 "This example shows a maximum limit switch and a combined minimum limit/home "
 "switch."
 msgstr ""
+"В этом примере показан концевик максимального предела и комбинированный "
+"концевик минимального предела/исходного положения."
 
 #. type: Block title
 #: src/config/ini-homing.adoc:84
 #, no-wrap
 msgid "Demonstrative Shared Switch Layout"
-msgstr ""
+msgstr "Демонстрационная схема общего концевика"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/ini-homing.adoc:85
 #, no-wrap
 msgid "Example shared Home Limit Switch layout"
-msgstr ""
+msgstr "Пример общего концевика исходного положения/предела"
 
 #. type: Target for macro image
 #: src/config/ini-homing.adoc:85
 #, no-wrap
 msgid "images/HomeAxisTravel_V3.png"
-msgstr ""
+msgstr "images/HomeAxisTravel_V3.png"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:88
 msgid "A is the negative soft limit."
-msgstr ""
+msgstr "A — отрицательный программный предел."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:89
 msgid "B is the G53 machine coordinate Origin."
-msgstr ""
+msgstr "B — это G53 начало координат станка."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:90
 msgid "C is the home switch trip point shared with (-L) minimum limit trip."
 msgstr ""
+"C — точка срабатывания концевика исходного положения, общий с (-L) "
+"срабатыванием минимального предела."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:91
 msgid "D is the positive soft limit."
-msgstr ""
+msgstr "D — положительный программный предел."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:92
 msgid "H is the final home position (HOME) = 3 units."
-msgstr ""
+msgstr "H — конечное исходное положение (HOME) = 3 единицы."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:93
 msgid "The -L and +L are the limit switch trip points."
-msgstr ""
+msgstr "-L и +L — это точки срабатывания концевика предела."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:94
 msgid "A<->B is the negative soft limits (MIN_LIMITS) = 0 units."
-msgstr ""
+msgstr "A<->B — отрицательные программные пределы (MIN_LIMITS) = 0 единиц."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:95
 msgid "B<->C is the home_offset (HOME_OFFSET) = -0.7 units."
-msgstr ""
+msgstr "B<->C — это home_offset (HOME_OFFSET) = -0,7 единицы."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:96
 msgid "B<->D is the positive soft limits (MAX_LIMITS) 10 units."
-msgstr ""
+msgstr "B<->D — положительные программные пределы (MAX_LIMITS) 10 единиц."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:97
 msgid "A<->D is the total travel = 10 units."
-msgstr ""
+msgstr "A<->D — общий ход = 10 единиц."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:98
@@ -17652,12 +17753,14 @@ msgid ""
 "The distance between the limits switches and soft limits (-L<->A and D<->+L) "
 "is magnified in this example."
 msgstr ""
+"Расстояние между концевиками пределов и программными пределами (-L<->A и "
+"D<->+L) в этом примере увеличено."
 
 #. type: Title ==
 #: src/config/ini-homing.adoc:100
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Homing Sequence"
-msgstr ""
+msgstr "Последовательность приведения к исходному положению"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:105
@@ -17669,18 +17772,24 @@ msgid ""
 "signs.  For a more detailed description of what each configuration parameter "
 "does, see the following section."
 msgstr ""
+"Существует четыре возможных последовательности возврата в исходное "
+"положение, определяемые знаком HOME_SEARCH_VEL и HOME_LATCH_VEL, а также "
+"соответствующими параметрами конфигурации, как показано в следующей таблице. "
+"Существуют два основных условия: HOME_SEARCH_VEL и HOME_LATCH_VEL — это один "
+"и тот же знак или противоположные знаки. Более подробное описание того, что "
+"делает каждый параметр конфигурации, см. в следующем разделе."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/config/ini-homing.adoc:106 src/config/ini-homing.adoc:107
 #, no-wrap
 msgid "Homing Sequences"
-msgstr ""
+msgstr "Последовательности приведения в исходное положение"
 
 #. type: Target for macro image
 #: src/config/ini-homing.adoc:107
 #, no-wrap
 msgid "images/emc2-motion-homing-diag.png"
-msgstr ""
+msgstr "images/emc2-motion-homing-diag.png"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:113
@@ -17688,90 +17797,92 @@ msgid ""
 "The following determines exactly how the home sequence behaves.  They are "
 "defined in an [JOINT_n] section of the INI file."
 msgstr ""
+"Следующее точно определяет, как ведет себя последовательность приведения в "
+"исходное положение. Они определены в разделе [JOINT_n] INI-файла."
 
 #. type: Table
 #: src/config/ini-homing.adoc:116
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Homing Type"
-msgstr ""
+msgstr "Тип последовательности"
 
 #. type: Table
 #: src/config/ini-homing.adoc:116
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "HOME_SEARCH_VEL"
-msgstr ""
+msgstr "HOME_SEARCH_VEL"
 
 #. type: Table
 #: src/config/ini-homing.adoc:116
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "HOME_LATCH_VEL"
-msgstr ""
+msgstr "HOME_LATCH_VEL"
 
 #. type: Table
 #: src/config/ini-homing.adoc:117
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "HOME_USE_INDEX"
-msgstr ""
+msgstr "HOME_USE_INDEX"
 
 #. type: Table
 #: src/config/ini-homing.adoc:117
 #, no-wrap
 msgid "Immediate"
-msgstr ""
+msgstr "Немедленно"
 
 #. type: Table
 #: src/config/ini-homing.adoc:118 src/config/ini-homing.adoc:120
 #, no-wrap
 msgid "NO"
-msgstr ""
+msgstr "НЕТ"
 
 #. type: Table
 #: src/config/ini-homing.adoc:118
 #, no-wrap
 msgid "Index-only"
-msgstr ""
+msgstr "Только метка"
 
 #. type: Table
 #: src/config/ini-homing.adoc:118 src/config/ini-homing.adoc:119
 #: src/config/ini-homing.adoc:120
 #, no-wrap
 msgid "nonzero"
-msgstr ""
+msgstr "nonzero"
 
 #. type: Table
 #: src/config/ini-homing.adoc:119 src/config/ini-homing.adoc:121
 #, no-wrap
 msgid "YES"
-msgstr ""
+msgstr "ДА"
 
 #. type: Table
 #: src/config/ini-homing.adoc:119
 #, no-wrap
 msgid "Switch-only"
-msgstr ""
+msgstr "Только концевик"
 
 #. type: Table
 #: src/config/ini-homing.adoc:120
 #, no-wrap
 msgid "Switch and Index"
-msgstr ""
+msgstr "Концевик и Метка"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:125
 msgid "Any other combinations may result in an error."
-msgstr ""
+msgstr "Любые другие комбинации могут привести к ошибке."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:126
 #, no-wrap
 msgid "HOME_SEARCH_VEL(((HOME SEARCH VEL)))"
-msgstr ""
+msgstr "HOME_SEARCH_VEL(((HOME SEARCH VEL)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:129 src/config/ini-homing.adoc:146
 #: src/config/ini-homing.adoc:160
 msgid "This variable has units of machine-units per second."
-msgstr ""
+msgstr "Эта переменная имеет единицы измерения — единицы-станка в секунду."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:132
@@ -17779,6 +17890,9 @@ msgid ""
 "The default value is zero. A value of zero causes LinuxCNC to assume that "
 "there is no home switch; the search stage of homing is skipped."
 msgstr ""
+"Значение по умолчанию равно нулю. Значение 0 заставляет LinuxCNC "
+"предполагать, что концевика исходного положения нет; этап поиска исходного "
+"положения пропускается."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:142
@@ -17795,15 +17909,28 @@ msgid ""
 "crash into the end of travel.  On the other hand, if HOME_SEARCH_VEL is too "
 "low, homing can take a long time."
 msgstr ""
+"Если HOME_SEARCH_VEL не равно нулю, LinuxCNC предполагает, что существует "
+"концевик исходного положения. Он начинает с проверки, не сработал ли уже "
+"концевик исходного положения. В случае срабатывания он откатывает на "
+"HOME_SEARCH_VEL. Направление отката противоположно знаку HOME_SEARCH_VEL. "
+"Затем он ищет концевик исходного положения, перемещаясь в направлении, "
+"указанном знаком HOME_SEARCH_VEL, со скоростью, определяемой его абсолютным "
+"значением. При обнаружении концевика исходного положения сочленение "
+"остановится как можно быстрее, но всегда будет некоторый выкат. Величина "
+"выката зависит от скорости. Если он слишком высок, сочленение может "
+"проскочить настолько, что ударится о концевой выключатель или врежется в "
+"конец хода. С другой стороны, если HOME_SEARCH_VEL слишком низкий, "
+"приведение к исходному положению может занять много времени."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:143
 #, no-wrap
 msgid "HOME_LATCH_VEL(((HOME LATCH VEL)))"
-msgstr ""
+msgstr "HOME_LATCH_VEL(((HOME LATCH VEL)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:156
+#, fuzzy
 msgid ""
 "Specifies the speed and direction that LinuxCNC uses when it makes its final "
 "accurate determination of the home switch (if present) and index pulse "
@@ -17820,12 +17947,28 @@ msgid ""
 "zero and this parameter is zero, it is an error and the homing operation "
 "will fail.  The default value is zero."
 msgstr ""
+"Указывает скорость и направление, которые LinuxCNC использует при "
+"окончательном точном определении концевика исходного положения (если он "
+"присутствует) и местоположения индексного импульса (если он присутствует). "
+"Обычно она будет медленнее, чем скорость поиска, чтобы максимизировать "
+"точность. Если HOME_SEARCH_VEL и HOME_LATCH_VEL имеют одинаковый знак, то "
+"фаза фиксации выполняется при движении в том же направлении, что и фаза "
+"поиска. (В этом случае LinuxCNC сначала откатывает от концевика, а затем "
+"снова движется к нему со скоростью фиксации.) Если HOME_SEARCH_VEL и "
+"HOME_LATCH_VEL имеют противоположные знаки, фаза фиксации выполняется при "
+"движении в направлении, противоположном фазе поиска. Это означает, что "
+"LinuxCNC зафиксирует первый импульс после того, как он уйдет с концевика. "
+"Если HOME_SEARCH_VEL равен нулю (это означает, что концевик исходной позиции "
+"отсутствует), и этот параметр не равен нулю, LinuxCNC переходит к поиску "
+"индексного импульса. Если HOME_SEARCH_VEL не равно нулю и этот параметр "
+"равен нулю, это ошибка и операция возврата в исходное положение завершится "
+"неудачей. Значение по умолчанию равно нулю."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:157
 #, no-wrap
 msgid "HOME_FINAL_VEL"
-msgstr ""
+msgstr "HOME_FINAL_VEL"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:165
@@ -17835,12 +17978,16 @@ msgid ""
 "INI file, then the maximum joint speed is used to make this move.  The value "
 "must be a positive number."
 msgstr ""
+"Этот параметр определяет скорость, которую LinuxCNC использует при переходе "
+"из позиции HOME_OFFSET в позицию HOME. Если HOME_FINAL_VEL отсутствует в INI-"
+"файле, то для выполнения этого движения используется максимальная скорость "
+"сочленения. Значение должно быть положительным числом."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:166
 #, no-wrap
 msgid "HOME_IGNORE_LIMITS(((HOME IGNORE LIMITS)))"
-msgstr ""
+msgstr "HOME_IGNORE_LIMITS(((HOME IGNORE LIMITS)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:174
@@ -17854,12 +18001,24 @@ msgid ""
 "use only one input for all homing and limits you will have to block the "
 "limit signals of the joints not homing in HAL and home one joint at a time."
 msgstr ""
+"Этот параметр может иметь значения YES / NO. Значение по умолчанию для этого "
+"параметра — NO. Этот флаг определяет, будет ли LinuxCNC игнорировать вход "
+"концевика предела для этого сочленения во время возврата в исходное "
+"положение. Эта настройка не будет игнорировать входы пределов для других "
+"сочленений. Если у вас нет отдельного концевика исходного положения, "
+"установите этот параметр в YES и подключите сигнал концевика предела к входу "
+"концевика исходного положения сочленения в HAL. LinuxCNC будет игнорировать "
+"вход концевика для этого сочленения во время возврата в исходное положение. "
+"Чтобы использовать только один вход для всех исходных положений и пределов, "
+"вам придется заблокировать сигналы пределов сочленений, не возвращающихся в "
+"исходное положение в HAL, и приводить в исходное положение одно сочленение "
+"за раз."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:175
 #, no-wrap
 msgid "HOME_USE_INDEX(((HOME USE INDEX)))"
-msgstr ""
+msgstr "HOME_USE_INDEX(((HOME USE INDEX)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:181
@@ -17870,6 +18029,11 @@ msgid ""
 "of the home switch (depending on the signs of HOME_SEARCH_VEL and "
 "HOME_LATCH_VEL).  The default value is NO."
 msgstr ""
+"Указывает, есть ли индексный импульс. Если флаг равен true (HOME_USE_INDEX = "
+"YES), LinuxCNC будет фиксировать фронт индексного импульса. Если значение "
+"равно false, LinuxCNC будет фиксировать либо фронт, либо срез концевика "
+"исходного положения (в зависимости от знаков HOME_SEARCH_VEL и "
+"HOME_LATCH_VEL). Значение по умолчанию — NO."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:184
@@ -17877,12 +18041,14 @@ msgid ""
 "HOME_USE_INDEX requires connections in your HAL file to `joint.n.index-"
 "enable` from the `encoder.n.index-enable`."
 msgstr ""
+"HOME_USE_INDEX требует соединения в вашем файле HAL к «joint.n.index-enable» "
+"из «encoder.n.index-enable»."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:185
 #, no-wrap
 msgid "HOME_INDEX_NO_ENCODER_RESET(((HOME INDEX NO ENCODER RESET)))"
-msgstr ""
+msgstr "HOME_INDEX_NO_ENCODER_RESET(((HOME INDEX NO ENCODER RESET)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:190
@@ -17891,12 +18057,16 @@ msgid ""
 "its counter when an index pulse is detected after assertion of the joint "
 "index_enable HAL pin.  Applicable only for HOME_USE_INDEX = YES."
 msgstr ""
+"По умолчанию NO. Используйте YES, если энкодер, используемый для этого "
+"сочленения, не сбрасывает свой счетчик при обнаружении индексного импульса "
+"после активации контакта index_enable сочленения HAL. Применимо только для "
+"HOME_USE_INDEX = YES."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:191
 #, no-wrap
 msgid "HOME_OFFSET(((HOME OFFSET)))"
-msgstr ""
+msgstr "HOME_OFFSET(((HOME OFFSET)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:197
@@ -17908,20 +18078,31 @@ msgid ""
 "coordinate position to HOME_OFFSET, thus defining the origin, which the soft "
 "limits references from.  The default value is zero."
 msgstr ""
+"Этот параметр определяет положение начальной нулевой точки системы координат "
+"станка G53. Это расстояние (смещение) в единицах сочленения от начала "
+"координат станка до точки срабатывания концевика исходного положения или "
+"индексного импульса. После обнаружения точки срабатывания концевика/"
+"индексного импульса LinuxCNC устанавливает положение координат сочленения на "
+"HOME_OFFSET, тем самым определяя начало координат, от которого происходит "
+"программный предел. Значение по умолчанию равно нулю."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:200
+#, fuzzy
 msgid ""
 "The home switch location, as indicated by the HOME_OFFSET variable, can be "
 "inside or outside the soft limits.  They will be shared with or inside the "
 "hard limit switches."
 msgstr ""
+"Местоположение концевика исходного положения, указанное переменной "
+"HOME_OFFSET, может находиться внутри или за пределами программных пределов. "
+"Они будут использоваться совместно или внутри аппаратных концевиков пределов."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:201
 #, no-wrap
 msgid "HOME(((HOME)))"
-msgstr ""
+msgstr "HOME(((HOME)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:210
@@ -17937,21 +18118,39 @@ msgid ""
 "skipped).  This final move will be made at the joint's maximum velocity "
 "unless HOME_FINAL_VEL has been set."
 msgstr ""
+"Положение, в которое перейдет сочленение по завершению последовательности "
+"приведения в исходное положение. После обнаружения срабатывания концевика "
+"исходного положения или концевика исходного положения, а затем индексного "
+"импульса (в зависимости от конфигурации) и установки координаты этой точки "
+"на HOME_OFFSET, LinuxCNC выполняет переход на HOME в качестве последнего "
+"шага процесса возврата в исходное положение. Значение по умолчанию равно "
+"нулю. Обратите внимание, что даже если этот параметр такой же, как "
+"HOME_OFFSET, при остановке сочленение немного выйдет за пределы "
+"зафиксированного положения. Поэтому в это время всегда будет небольшое "
+"перемещение (если только HOME_SEARCH_VEL не равен нулю и весь этап поиска/"
+"фиксации не был пропущен). Это последнее движение будет выполнено с "
+"максимальной скоростью сочленения, если не установлено значение "
+"HOME_FINAL_VEL."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:214
+#, fuzzy
 msgid ""
 "The distinction between 'HOME_OFFSET' and 'HOME' is that 'HOME_OFFSET' first "
 "establishes the origin location and scale on the machine by applying the "
 "'HOME_OFFSET' value to the location where home was found, and then 'HOME' "
 "says where the joint should move to on that scale."
 msgstr ""
+"Разница между «HOME_OFFSET» и «HOME» заключается в том, что «HOME_OFFSET» "
+"сначала устанавливает исходное местоположение и шкалу на станке, применяя "
+"значение «HOME_OFFSET» к месту, где был найдено исходное положение, а затем "
+"«HOME» указывает, куда должно переместиться сочленение на этой шкале."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:215
 #, no-wrap
 msgid "HOME_IS_SHARED(((HOME IS SHARED)))"
-msgstr ""
+msgstr "HOME_IS_SHARED(((HOME IS SHARED)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:219
@@ -17961,12 +18160,18 @@ msgid ""
 "homing from starting if one of the shared switches is already closed.  Set "
 "this value to 0 to permit homing even if the switch is already closed."
 msgstr ""
+"Если для этого сочленения нет отдельного входа концевика исходного "
+"положения, но к одному контакту подключено несколько концевиков мгновенного "
+"действия, установите это значение равным 1, чтобы предотвратить запуск "
+"возврата в исходное состояние, если один из общих переключателей уже "
+"замкнут. Установите это значение на 0, чтобы разрешить возврат в исходное "
+"положение, даже если переключатель уже замкнут."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:220
 #, no-wrap
 msgid "HOME_ABSOLUTE_ENCODER(((HOME ABSOLUTE ENCODER)))"
-msgstr ""
+msgstr "HOME_ABSOLUTE_ENCODER(((HOME ABSOLUTE ENCODER)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:223
@@ -17974,6 +18179,9 @@ msgid ""
 "Use for absolute encoders.  When a request is made to home the joint, the "
 "current joint position is set to the '[JOINT_n]HOME_OFFSET' value."
 msgstr ""
+"Используется для абсолютных энкодеров. Когда делается запрос на приведение в "
+"исходное положение сочленения, текущая позиция сочленения устанавливается на "
+"значение «[JOINT_n]HOME_OFFSET»."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:225
@@ -17981,6 +18189,8 @@ msgid ""
 "The final move to the '[JOINT_n]HOME' position is optional according to the "
 "'HOME_ABSOLUTE_ENCODER' setting:"
 msgstr ""
+"Окончательный переход в позицию «[JOINT_n]HOME» не является обязательным в "
+"соответствии с настройкой «HOME_ABSOLUTE_ENCODER»:"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:230
@@ -17990,22 +18200,28 @@ msgid ""
 "HOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\n"
 "HOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME\n"
 msgstr ""
+"HOME_ABSOLUTE_ENCODER = 0 (По умолчанию) сочленение не использует абсолютный "
+"энкодер\n"
+"HOME_ABSOLUTE_ENCODER = 1 Абсолютный энкодер, окончательный переход в "
+"[JOINT_n]HOME\n"
+"HOME_ABSOLUTE_ENCODER = 2 Абсолютный энкодер, NO (нет) окончательного "
+"перехода в [JOINT_n]HOME\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:234
 msgid "A HOME_IS_SHARED setting is silently ignored."
-msgstr ""
+msgstr "Параметр HOME_IS_SHARED молча игнорируется."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:237
 msgid "A request to rehome the joint is silently ignored."
-msgstr ""
+msgstr "Запрос приведения сочленения в исходное положение молча игнорируется."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:239
 #, no-wrap
 msgid "HOME_SEQUENCE(((HOME SEQUENCE)))"
-msgstr ""
+msgstr "HOME_SEQUENCE(((HOME SEQUENCE)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:244
@@ -18016,6 +18232,14 @@ msgid ""
 "already been homed and are at the HOME_OFFSET.  If two joints have the same "
 "HOME_SEQUENCE, they may be homed at the same time."
 msgstr ""
+"Используется для определения последовательности приведения множества "
+"сочленений в исходное положение *HOME ALL* и обеспечения порядка возвращения "
+"в исходное положение (например, Z не может быть возвращен в исходное "
+"положение, если X еще не установлен в исходное положение). Сочленение может "
+"быть приведено в исходное положение после того, как все сочленения с меньшим "
+"(абсолютным значением) HOME_SEQUENCE уже приведены и находятся в положении "
+"HOME_OFFSET. Если два сочленения имеют одинаковую HOME_SEQUENCE, они могут "
+"быть приведены одновременно."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:247
@@ -18024,6 +18248,9 @@ msgid ""
 "*HOME ALL* sequence (but may be homed by individual joint-specific homing "
 "commands)."
 msgstr ""
+"Если HOME_SEQUENCE не указан, сочленение не будет приведено в исходное "
+"положение последовательностью *HOME ALL* (но может быть приведено отдельными "
+"командами приведения конкретного сочленения)."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:251
@@ -18033,6 +18260,11 @@ msgid ""
 "supported.  If a sequence number is omitted, *HOME ALL* homing will stop "
 "upon completion of the last valid sequence number."
 msgstr ""
+"Начальное число HOME_SEQUENCE может быть 0, 1 (или -1). Абсолютное значение "
+"порядковых номеров должно увеличиваться на единицу — пропуск порядковых "
+"номеров не поддерживается. Если порядковый номер опущен, возврат в исходное "
+"положение *HOME ALL* прекратится после завершения последнего допустимого "
+"порядкового номера."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:254
@@ -18041,6 +18273,14 @@ msgid ""
 "*Negative* HOME_SEQUENCE values indicate that joints in the sequence should *synchronize the final move* to [JOINT_n]HOME by waiting until all joints in the sequence are ready.\n"
 "If any joint has a *negative* HOME_SEQUENCE value, then all joints with the same absolute value (positive or negative) of the HOME_SEQUENCE item value will synchronize the final move.\n"
 msgstr ""
+"*Отрицательные* значения HOME_SEQUENCE указывают, что соединения в "
+"последовательности должны *синхронизировать окончательное перемещение* с "
+"[JOINT_n]HOME, ожидая, пока все сочленения в последовательности не будут "
+"готовы.\n"
+"Если какое-либо сочленение имеет *отрицательное* значение HOME_SEQUENCE, то "
+"все сочленения с одинаковым абсолютным значением (положительным или "
+"отрицательным) значения элемента HOME_SEQUENCE будут синхронизировать "
+"окончательное перемещение.\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:258
@@ -18051,6 +18291,13 @@ msgid ""
 "synchronized final move*.  If the HOME_SEQUENCE value is zero or positive, a "
 "command to home the joint will home only the specified joint."
 msgstr ""
+"*Отрицательное* значение HOME_SEQUENCE также применяется к командам "
+"приведения одного сочленения в исходное положение. Если значение "
+"HOME_SEQUENCE *отрицательное*, все сочленения, имеющие одинаковое абсолютное "
+"значение этого HOME_SEQUENCE, будут *приведены в исходное положение вместе с "
+"синхронизированным окончательным перемещением*. Если значение HOME_SEQUENCE "
+"равно нулю или положительному значению, команда для исходного сочленения "
+"будет приводить в исходное положение только указанное соединение."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:262
@@ -18060,16 +18307,21 @@ msgid ""
 "(racking).  Note that conventional jogging in world coordinates is always "
 "available once a machine is homed."
 msgstr ""
+"Режим медленной подачи сочленений с отрицательным значением HOME_SEQUENCE "
+"запрещен. В обычных портальных приложениях такое перемещение может привести "
+"к перекосу (сдвигу). Обратите внимание, что обычное перемещение по "
+"глобальным координатам всегда доступно по приведению станка в исходное "
+"положение."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:264
 msgid "Examples for a 3 joint system"
-msgstr ""
+msgstr "Примеры для системы с тремя сочленениями"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:266
 msgid "Two sequences (0,1), no synchronization"
-msgstr ""
+msgstr "Две последовательности (0,1), без синхронизации"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:272
@@ -18079,53 +18331,67 @@ msgid ""
 "[JOINT_1]HOME_SEQUENCE = 1\n"
 "[JOINT_2]HOME_SEQUENCE = 1\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE = 0\n"
+"[JOINT_1]HOME_SEQUENCE = 1\n"
+"[JOINT_2]HOME_SEQUENCE = 1\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:275
 msgid "Two sequences, joints 1 and 2 synchronized"
-msgstr ""
+msgstr "Две последовательности, сочленения 1 и 2 синхронизированы"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:281
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[JOINT_0]HOME_SEQUENCE =  0\n"
 "[JOINT_1]HOME_SEQUENCE = -1\n"
 "[JOINT_2]HOME_SEQUENCE = -1\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE =  0\n"
+"[JOINT_1]HOME_SEQUENCE = -1\n"
+"[JOINT_2]HOME_SEQUENCE = -1\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:284
 msgid "With mixed positive and negative values, joints 1 and 2 synchronized"
 msgstr ""
+"При смешанных положительных и отрицательных значениях сочленения 1 и 2 "
+"синхронизированы"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:290
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[JOINT_0]HOME_SEQUENCE =  0\n"
 "[JOINT_1]HOME_SEQUENCE = -1\n"
 "[JOINT_2]HOME_SEQUENCE =  1\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE =  0\n"
+"[JOINT_1]HOME_SEQUENCE = -1\n"
+"[JOINT_2]HOME_SEQUENCE =  1\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:293
 msgid "One sequence, no synchronization"
-msgstr ""
+msgstr "Одна последовательность, без синхронизации"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:299
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[JOINT_0]HOME_SEQUENCE =  0\n"
 "[JOINT_1]HOME_SEQUENCE =  0\n"
 "[JOINT_2]HOME_SEQUENCE =  0\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE =  0\n"
+"[JOINT_1]HOME_SEQUENCE =  0\n"
+"[JOINT_2]HOME_SEQUENCE =  0\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:302
 msgid "One sequence, all joints synchronized"
-msgstr ""
+msgstr "Одна последовательность, все сочленения синхронизированы"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:308
@@ -18135,12 +18401,15 @@ msgid ""
 "[JOINT_1]HOME_SEQUENCE = -1\n"
 "[JOINT_2]HOME_SEQUENCE = -1\n"
 msgstr ""
+"[JOINT_0]HOME_SEQUENCE = -1\n"
+"[JOINT_1]HOME_SEQUENCE = -1\n"
+"[JOINT_2]HOME_SEQUENCE = -1\n"
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:310
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "VOLATILE_HOME(((VOLATILE HOME)))"
-msgstr ""
+msgstr "VOLATILE_HOME(((VOLATILE HOME)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:315
@@ -18150,12 +18419,17 @@ msgid ""
 "not maintain position when the joint drive is off.  Some stepper drives, "
 "especially microstep drives, may need this."
 msgstr ""
+"Если настройка в true, это сочленение становится не в исходном положении "
+"всякий раз, когда станок переходит в состояние ВЫКЛ. Это подходит для любого "
+"сочленения, которое не сохраняет положение при выключенном приводе "
+"сочленения. Это может потребоваться некоторым шаговым приводам, особенно "
+"микрошаговым."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:316
 #, no-wrap
 msgid "LOCKING_INDEXER(((LOCKING INDEXER)))"
-msgstr ""
+msgstr "LOCKING_INDEXER(((LOCKING INDEXER)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:319
@@ -18163,12 +18437,15 @@ msgid ""
 "If this joint is a locking rotary indexer, it will unlock before homing, and "
 "lock afterward."
 msgstr ""
+"Если это сочленение представляет собой делительную головку с блокировкой, "
+"оно разблокируется перед возвратом в исходное положение и зафиксируется "
+"после этого."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:320
 #, no-wrap
 msgid "Immediate Homing(((Immediate Homing)))"
-msgstr ""
+msgstr "Immediate Homing(((Immediate Homing)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:324
@@ -18178,6 +18455,11 @@ msgid ""
 "position when the \"Home All\" button is pressed in the AXIS GUI, then the "
 "following INI entries for that joint are needed."
 msgstr ""
+"Если сочленение не имеет концевиков исходного положения или не имеет "
+"логического исходного положения, как, например, поворотное сочленение, и вы "
+"хотите, чтобы это сочленение возвращалось в исходное положение в текущем "
+"положении при нажатии кнопки \"Home All\" в графическом интерфейсе AXIS, то "
+"необходимы следующие записи INI для этого сочленения."
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:331
@@ -18189,6 +18471,11 @@ msgid ""
 "HOME_OFFSET = 0 (Or the home position offset (HOME))\n"
 "HOME_SEQUENCE = 0 (or other valid sequence number)\n"
 msgstr ""
+"HOME_SEARCH_VEL = 0\n"
+"HOME_LATCH_VEL = 0\n"
+"HOME_USE_INDEX = NO\n"
+"HOME_OFFSET = 0 (Или смещение исходной позиции (HOME))\n"
+"HOME_SEQUENCE = 0 (или другой действительный порядковый номер)\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:336
@@ -18199,12 +18486,17 @@ msgid ""
 "usually be included since omitting a HOME_SEQUENCE eliminates the joint from "
 "*HOME ALL* behavior as noted above."
 msgstr ""
+"Значения по умолчанию для неуказанных HOME_SEARCH_VEL, HOME_LATCH_VEL, "
+"HOME_USE_INDEX, HOME и HOME_OFFSET равны *нулю*, поэтому их можно опустить "
+"при запросе немедленного возврата в исходное положение. Обычно следует "
+"включать действительный номер HOME_SEQUENCE, поскольку пропуск HOME_SEQUENCE "
+"исключает сочленение из поведения *HOME ALL*, как отмечено выше."
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:337
 #, no-wrap
 msgid "Inhibiting Homing(((Inhibiting Homing)))"
-msgstr ""
+msgstr "Запрет возврата в исходное положение(((Inhibiting Homing)))"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:340
@@ -18212,6 +18504,9 @@ msgid ""
 "A HAL pin (motion.homing-inhibit) is provided to disallow homing initiation "
 "for both \"Home All\" and individual joint homing."
 msgstr ""
+"Контакт HAL (motion.homing-inhibit) предназначен для запрета инициирования "
+"возврата в исходное положение как для \"Home All\", так и для отдельного "
+"сочленения."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:343
@@ -18222,6 +18517,12 @@ msgid ""
 "prior to homing in order to prevent *joint* jogs that could misalign the "
 "machine (gantry racking for example)."
 msgstr ""
+"Некоторые системы используют преимущества синхронизации окончательных "
+"перемещений сочленения в исходное положение, контролируемых отрицательными "
+"[JOINT_N]HOME_SEQUENCE= элементами INI файла. По умолчанию условия "
+"синхронизации запрещают медленную подачу *сочленения* перед перемещением в "
+"исходное положение, чтобы предотвратить перемещение *сочленения*, которое "
+"может привести к смещению станка (например, портальная стойка)."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:346
@@ -18231,6 +18532,12 @@ msgid ""
 "assert the *motion.homing-inhibit* pin to ensure that homing is not "
 "inadvertently initiated when *joint* jogging is enabled."
 msgstr ""
+"Системный разработчике может разрешить медленную подачу *сочленения* перед "
+"возвратом в исходное положение с помощью логики HAL, которая переключает "
+"элементы [JOINT_N]HOME_SEQUENCE. Эта логика также должна активировать вывод "
+"*motion.homing-inhibit*, чтобы гарантировать, что возврат в исходное "
+"положение не будет случайно инициирован, когда разрешена медленная подача "
+"*сочленения*."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:348
@@ -18239,6 +18546,11 @@ msgid ""
 "homing with a switch (allow_jjog) that selects a positive sequence (1) for "
 "individual *joint* jogging prior to homing (partial HAL code):"
 msgstr ""
+"Пример: Синхронизированные сочленения 0,1 с использованием отрицательной "
+"последовательности (-1) для синхронного возврата в исходное положение с "
+"концевиком (allow_jjog), который выбирает положительную последовательность "
+"(1) для индивидуального перемещения *сочленения* перед возвратом в исходное "
+"положение (частичный код HAL):"
 
 #. type: delimited block -
 #: src/config/ini-homing.adoc:368
@@ -18262,6 +18574,23 @@ msgid ""
 "net hsequence_select => home_sequence_mux.sel\n"
 "net hsequence_select => motion.homing-inhibit\n"
 msgstr ""
+"loadrt mux2           names=home_sequence_mux\n"
+"loadrt conv_float_s32 names=home_sequence_s32\n"
+"setp home_sequence_mux.in0 -1\n"
+"setp home_sequence_mux.in1  1\n"
+"addf home_sequence_mux servo-thread\n"
+"addf home_sequence_s32 servo-thread\n"
+"...\n"
+"net home_seq_float <= home_sequence_mux.out\n"
+"net home_seq_float => home_sequence_s32.in\n"
+"net home_seq_s32   <= home_sequence_s32.out\n"
+"net home_seq_s32   => ini.0.home_sequence\n"
+"net home_seq_s32   => ini.1.home_sequence\n"
+"...\n"
+"# allow_jjog: pin created by a virtual panel or hardware switch\n"
+"net hsequence_select <= allow_jjog\n"
+"net hsequence_select => home_sequence_mux.sel\n"
+"net hsequence_select => motion.homing-inhibit\n"
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:372
@@ -18270,22 +18599,22 @@ msgid ""
 "starts so execution of the above HAL commands should be deferred using a "
 "postgui HAL file or a delayed [APPLICATION]APP= script."
 msgstr ""
-"Контакты INI HAL (типа ini.N.home_sequence) недоступны до тех пор, пока не "
-"запустится milltask, поэтому выполнение вышеуказанных команд HAL следует "
+"Контакты INI HAL (подобные ini.N.home_sequence) недоступны до тех пор, пока "
+"не запустится milltask, поэтому выполнение вышеуказанных команд HAL следует "
 "отложить с помощью файла HAL postgui или отложенного сценария "
 "[APPLICATION]APP=."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:375
-#, fuzzy
 msgid ""
 "Realtime synchronization of joint jogging for multiple joints requires "
 "additional HAL connections for the Manual-Pulse-Generator (MPG) type jog "
 "pins (`joint.N.enable`, `joint.N.scale`, `joint.N.counts`)."
 msgstr ""
-"Синхронизация медленной подачи сочленений в реальном времени для нескольких "
-"сочленений требует дополнительных соединений HAL для контактов типа РГИ "
-"(MPG) («joint.N.enable», «joint.N.scale», «joint.N.counts»). ."
+"Синхронизация медленной подачи сочленения для нескольких сочленений в "
+"реальном времени требует дополнительных соединений HAL для контактов "
+"медленной подачи типа РГИ (MPG) (`joint.N.enable`, `joint.N.scale`, `joint.N."
+"counts`). ."
 
 #. type: Plain text
 #: src/config/ini-homing.adoc:377
@@ -18294,6 +18623,10 @@ msgid ""
 "jogging when using negative home sequences is located in the: configs/sim/"
 "axis/gantry/ directory."
 msgstr ""
+"Пример конфигурации моделирования (gantry_jjog.ini), демонстрирующий "
+"медленную подачу сочленения при использовании отрицательных "
+"последовательностей приведения в исходное положение, находится в каталоге: "
+"configs/sim/axis/gantry/."
 
 #. type: Title =
 #: src/config/integrator-concepts.adoc:5
@@ -20785,6 +21118,9 @@ msgid ""
 "using AXIS then the panel will be separate 'stand-alone' from the front-end "
 "screen."
 msgstr ""
+"PnCconf подключит за вас соответствующие контакты HAL дисплея шпинделя. Если "
+"вы используете AXIS, панель будет интегрирована с правой стороны. Если вы не "
+"используете AXIS, панель будет автономной от основного экрана."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:237
@@ -20815,6 +21151,9 @@ msgid ""
 "It uses a graphical editor to build its XML files.  HAL pins are created for "
 "the user to connect to, inside of their custom HAL file."
 msgstr ""
+"Для создания XML-файлов он использует графический редактор. Контакты HAL "
+"создаются для подключения пользователя внутри его пользовательского файла "
+"HAL."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:248
@@ -21061,6 +21400,19 @@ msgid ""
 "PnCconf requires special procedures and is not always possible - though I "
 "try to make PnCconf as flexible as possible."
 msgstr ""
+"Выбор меньшего максимального количества компонентов позволяет получить "
+"больше контактов GPIO. При использовании дочерних плат имейте в виду, что "
+"нельзя отменять выбор контактов, которые использует карта. Например, "
+"некоторые прошивки поддерживают две карты 7i33. Если у вас есть только одна, "
+"вы можете отменить выбор достаточного количества компонентов, чтобы "
+"использовать разъем, поддерживающий вторую карту 7i33. Выбор компонентов "
+"отменяется численно сначала по наибольшему номеру, а затем вниз, без "
+"пропуска номера. Если при этом компоненты находятся не там, где вы хотите, "
+"вам придется использовать другую прошивку. Прошивка определяет, где, какие и "
+"максимальное количество компонентов. Возможна кастомная прошивка, "
+"спрашивайте при обращении к разработчикам LinuxCNC и Mesa. Использование "
+"кастомной прошивки в PnCconf требует специальных процедур и не всегда "
+"возможно — хотя я стараюсь сделать PnCconf максимально гибким."
 
 #. type: Plain text
 #: src/config/pncconf.adoc:335
@@ -80961,43 +81313,53 @@ msgstr "'halui.spindle._N_.override.value' (float, out) - текущее зна�
 
 #. type: Plain text
 #: src/gui/halui.adoc:296
+#, fuzzy
 msgid ""
 "'halui.spindle._N_.override.reset' (bit, in) - pin for resetting the SO "
 "value (scale=1.0)"
 msgstr ""
+"'halui.spindle._N_.override.reset' (bit, in) - контакт для сброса значения "
+"SO (масштаб=1,0)"
 
 #. type: Plain text
 #: src/gui/halui.adoc:300
 msgid "'halui.spindle._N_.brake-is-on' (bit, out) - indicates brake is on"
 msgstr ""
+"'halui.spindle._N_.brake-is-on' (bit, out) - указывает на то, что тормоз "
+"включен"
 
 #. type: Plain text
 #: src/gui/halui.adoc:301
 msgid ""
 "'halui.spindle._N_.brake-off' (bit, in) - pin for deactivating spindle/brake"
 msgstr ""
+"'halui.spindle._N_.brake-off' (bit, in) - контакт для отключения "
+"шпинделя/тормоза"
 
 #. type: Plain text
 #: src/gui/halui.adoc:302
 msgid ""
 "'halui.spindle._N_.brake-on' (bit, in) - pin for activating spindle-brake"
 msgstr ""
+"'halui.spindle._N_.brake-on' (bit, in) - контакт для активации тормоза "
+"шпинделя"
 
 #. type: Plain text
 #: src/gui/halui.adoc:303
 msgid "'halui.spindle._N_.decrease' (bit, in) - decreases spindle speed"
-msgstr ""
+msgstr "'halui.spindle._N_.decrease' (bit, in) - уменьшает скорость шпинделя"
 
 #. type: Plain text
 #: src/gui/halui.adoc:304
 msgid ""
 "'halui.spindle._N_.forward' (bit, in) - starts the spindle with CW motion"
 msgstr ""
+"'halui.spindle._N_.forward' (bit, in) - запускает шпиндель по часовой стрелке"
 
 #. type: Plain text
 #: src/gui/halui.adoc:305
 msgid "'halui.spindle._N_.increase' (bit, in)- increases spindle speed"
-msgstr ""
+msgstr "'halui.spindle._N_.increase' (bit, in)- увеличивает скорость шпинделя"
 
 #. type: Plain text
 #: src/gui/halui.adoc:306
@@ -81005,19 +81367,26 @@ msgid ""
 "'halui.spindle._N_.is-on' (bit, out) - indicates spindle is on (either "
 "direction)"
 msgstr ""
+"'halui.spindle._N_.is-on' (bit, out) - указывает на то, что шпиндель включен "
+"(в любом направлении)"
 
 #. type: Plain text
 #: src/gui/halui.adoc:307
 msgid ""
 "'halui.spindle._N_.reverse' (bit, in)- starts the spindle with a CCW motion"
 msgstr ""
+"'halui.spindle._N_.reverse' (bit, in)- запускает движение шпинделя против "
+"часовой стрелки"
 
 #. type: Plain text
 #: src/gui/halui.adoc:308
+#, fuzzy
 msgid ""
 "'halui.spindle._N_.runs-backward' (bit, out) - indicates spindle is on, and "
 "in reverse"
 msgstr ""
+"'halui.spindle._N_.runs-backward' (bit, out) - указывает на то, что шпиндель "
+"включен и в обратном направлении"
 
 #. type: Plain text
 #: src/gui/halui.adoc:309
@@ -81025,22 +81394,24 @@ msgid ""
 "'halui.spindle._N_.runs-forward' (bit, out) - indicates spindle is on, and "
 "in forward"
 msgstr ""
+"'halui.spindle._N_.runs-forward' (bit, out) - указывает, что шпиндель "
+"включен и вращается в прямом направлении"
 
 #. type: Plain text
 #: src/gui/halui.adoc:310
 msgid "'halui.spindle._N_.start' (bit, in) - starts the spindle"
-msgstr ""
+msgstr "'halui.spindle._N_.start' (bit, in) - запускает шпиндель"
 
 #. type: Plain text
 #: src/gui/halui.adoc:311
 msgid "'halui.spindle._N_.stop' (bit, in) - stops the spindle"
-msgstr ""
+msgstr "'halui.spindle._N_.stop' (bit, in) - останавливает шпиндель"
 
 #. type: SS
 #: src/gui/halui.adoc:312 man/man1/halui.1:56
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Tool"
-msgstr ""
+msgstr "Инструмент"
 
 #. type: Plain text
 #: src/gui/halui.adoc:315
@@ -81048,6 +81419,8 @@ msgid ""
 "'halui.tool.length-offset.a' (float out) - current applied tool length "
 "offset for the A axis"
 msgstr ""
+"'halui.tool.length-offset.a' (float out) - текущая примененная коррекция "
+"длины инструмента для оси A"
 
 #. type: Plain text
 #: src/gui/halui.adoc:316
@@ -81055,6 +81428,8 @@ msgid ""
 "'halui.tool.length-offset.b' (float out) - current applied tool length "
 "offset for the B axis"
 msgstr ""
+"'halui.tool.length-offset.b' (float out) - текущая примененная коррекция "
+"длины инструмента для оси B"
 
 #. type: Plain text
 #: src/gui/halui.adoc:317
@@ -81062,6 +81437,8 @@ msgid ""
 "'halui.tool.length-offset.c' (float out) - current applied tool length "
 "offset for the C axis"
 msgstr ""
+"'halui.tool.length-offset.c' (float out) - текущая примененная коррекция "
+"длины инструмента для оси C"
 
 #. type: Plain text
 #: src/gui/halui.adoc:318
@@ -81069,6 +81446,8 @@ msgid ""
 "'halui.tool.length-offset.u' (float out) - current applied tool length "
 "offset for the U axis"
 msgstr ""
+"'halui.tool.length-offset.u' (float out) - текущее применяемое смещение "
+"длины инструмента для оси U"
 
 #. type: Plain text
 #: src/gui/halui.adoc:319
@@ -81076,6 +81455,8 @@ msgid ""
 "'halui.tool.length-offset.v' (float out) - current applied tool length "
 "offset for the V axis"
 msgstr ""
+"'halui.tool.length-offset.v' (float out) - текущее применяемое смещение "
+"длины инструмента для оси V"
 
 #. type: Plain text
 #: src/gui/halui.adoc:320
@@ -81083,6 +81464,8 @@ msgid ""
 "'halui.tool.length-offset.w' (float out) - current applied tool length "
 "offset for the W axis"
 msgstr ""
+"'halui.tool.length-offset.w' (float out) - текущее применяемое смещение "
+"длины инструмента для оси W"
 
 #. type: Plain text
 #: src/gui/halui.adoc:321
@@ -81090,6 +81473,8 @@ msgid ""
 "'halui.tool.length-offset.x' (float out) - current applied tool length "
 "offset for the X axis"
 msgstr ""
+"'halui.tool.length-offset.x' (float out) - текущее примененное смещение "
+"длины инструмента для оси X"
 
 #. type: Plain text
 #: src/gui/halui.adoc:322
@@ -81097,6 +81482,8 @@ msgid ""
 "'halui.tool.length-offset.y' (float out) - current applied tool length "
 "offset for the Y axis"
 msgstr ""
+"'halui.tool.length-offset.y' (float out) - текущее примененное смещение "
+"длины инструмента для оси Y"
 
 #. type: Plain text
 #: src/gui/halui.adoc:323
@@ -81104,6 +81491,8 @@ msgid ""
 "'halui.tool.length-offset.z' (float out) - current applied tool length "
 "offset for the Z axis"
 msgstr ""
+"'halui.tool.length-offset.z' (float out) - текущая примененная коррекция "
+"длины инструмента для оси Z"
 
 #. type: Plain text
 #: src/gui/halui.adoc:324
@@ -81111,11 +81500,13 @@ msgid ""
 "'halui.tool.diameter' (float out) - Current tool diameter, or 0 if no tool "
 "is loaded."
 msgstr ""
+"'halui.tool.diameter' (float out) - Текущий диаметр инструмента или 0, если "
+"инструмент не загружен."
 
 #. type: Plain text
 #: src/gui/halui.adoc:325
 msgid "'halui.tool.number' (u32, out) - indicates current selected tool"
-msgstr ""
+msgstr "'halui.tool.number' (u32, out) - указывает текущий выбранный инструмент"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/image-to-gcode.adoc:5 src/gui/image-to-gcode.adoc:13
@@ -128957,7 +129348,7 @@ msgstr "Вычисления цикла находятся в функции C '
 #: src/hal/rtcomps.adoc:459
 #, no-wrap
 msgid "Simulated Encoder(((Simulated Encoder)))"
-msgstr "Имитированный энкодер(((Simulated Encoder)))"
+msgstr "Simulated Encoder(((Имитированный энкодер)))"
 
 #. type: Plain text
 #: src/hal/rtcomps.adoc:464
@@ -141237,7 +141628,7 @@ msgstr ""
 #: man/man9/xor2.9:10
 #, no-wrap
 msgid "NAME"
-msgstr ""
+msgstr "ИМЯ"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:7
@@ -141444,7 +141835,7 @@ msgstr ""
 #: man/man9/weighted_sum.9:9 man/man9/xhc_hb04_util.9:16
 #, no-wrap
 msgid "DESCRIPTION"
-msgstr ""
+msgstr "ОПИСАНИЕ"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:19
@@ -141471,7 +141862,7 @@ msgstr ""
 #: man/man9/hal_parport.9:32 man/man9/sampler.9:46 man/man9/streamer.9:38
 #, no-wrap
 msgid "OPTIONS"
-msgstr ""
+msgstr "ОПЦИИ"
 
 #. type: Labeled list
 #: src/man/man1/halstreamer.1.adoc:23
@@ -141506,7 +141897,7 @@ msgstr ""
 #: man/man1/vfs11_vfd.1:209 man/man9/hal_parport.9:108 man/man9/setsserial.9:21
 #, no-wrap
 msgid "USAGE"
-msgstr ""
+msgstr "ИСПОЛЬЗОВАНИЕ"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:38
@@ -141572,7 +141963,7 @@ msgstr ""
 #: src/man/man1/halstreamer.1.adoc:64 man/man1/halsampler.1:129
 #, no-wrap
 msgid "EXIT STATUS"
-msgstr ""
+msgstr "СТАТУС ЗАВЕРШЕНИЯ"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:68
@@ -141673,7 +142064,7 @@ msgstr ""
 #: man/man9/xor2.9:42
 #, no-wrap
 msgid "SEE ALSO"
-msgstr ""
+msgstr "СМОТРИТЕ ТАКЖЕ"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:80
@@ -141760,7 +142151,7 @@ msgstr ""
 #: man/man9/xor2.9:51
 #, no-wrap
 msgid "AUTHOR"
-msgstr ""
+msgstr "АВТОР"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:86 src/man/man9/streamer.9.adoc:80
@@ -141799,7 +142190,7 @@ msgstr ""
 #: man/man1/xyzbc-trt-gui.1:48 man/man9/sampler.9:142 man/man9/streamer.9:222
 #, no-wrap
 msgid "REPORTING BUGS"
-msgstr ""
+msgstr "СООБЩЕНИЕ ОБ ОШИБКАХ"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:91 src/man/man9/streamer.9.adoc:84
@@ -141837,7 +142228,7 @@ msgstr ""
 #: man/man1/xyzbc-trt-gui.1:50 man/man9/sampler.9:144 man/man9/streamer.9:225
 #, no-wrap
 msgid "COPYRIGHT"
-msgstr ""
+msgstr "АВТОРСКОЕ ПРАВО"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:97 src/man/man9/streamer.9.adoc:89
@@ -208563,7 +208954,7 @@ msgstr ""
 #. type: Plain text
 #: man/man9/hostmot2.9:447
 msgid "The valid format characters and the pins they create are:"
-msgstr "Допустимые символы формата и пины, которые они создают:"
+msgstr "Допустимые символы формата и контакты, которые они создают:"
 
 #. type: TP
 #: man/man9/hostmot2.9:447
@@ -208643,11 +209034,26 @@ msgid ""
 " (bit, IO) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.index-enable. When this pin is set \"True\" the module will wait until the raw encoder counts next passes through an integer multiple of the number of counts specified by counts-per-rev parameter and then it will zero the counts and position pins, and set the index-enable pin back to \"False\" as a signal to the system that \"index\" has been passed.  this pin is used for spindle-synchronised motion and index-homing.\n"
 " (bit, in) (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.reset. When this pin is set high the counts and position pins are zeroed.\n"
 msgstr ""
-"(s32, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.count. Младшие 32 бита общего количества отсчетов энкодера. Это значение сбрасывается контактами как  ...reset, так и ...index-enable.\n"
-"  (s32, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.rawcounts. Младшие 32 бита общего количетсва отсчетов энкодера. На контакт не влияют reset и index.\n"
-"  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.position. Положение энкодера в единицах станка. Оно рассчитывается на основе полных 64-битных буферов, поэтому будет показывать значение True даже после того, как выводы счетчика будут перенесены. Он обнуляется reset и index enable.\n"
-"  (bit, IO) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.index-enable. Когда для этого вывода установлено значение «True», модуль будет ждать, пока необработанные отсчеты энкодера в следующий раз пройдет через целое число, кратное количеству отсчетов, указанному параметром counts-per-rev, а затем обнулит контакты отсчетов и позиции и установит контакт index-enable обратно в «False» как сигнал системе о том, что «index» был пройден. Этот контакт используется для синхронного движения шпинделя и index-homing.\n"
-"  (bit, in) (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.reset. Когда этот контакт установлен на высокий уровень, контакты отсчетов и положения обнуляются.\n"
+"B<hm2_XXXX.N.ssi.MM.>E<lt>nameE<gt>B<.count>. (s32, out) Младшие 32 бита "
+"общего количества отсчетов энкодера. Это значение сбрасывается контактами "
+"как  ...reset, так и ...index-enable.\n"
+"  B<hm2_XXXX.N.ssi.MM.>E<lt>nameE<gt>B<.rawcounts.> (s32, out) Младшие 32 "
+"бита общего количетсва отсчетов энкодера. На контакт не влияют reset и index."
+"\n"
+"  B<hm2_XXXX.N.ssi.MM.>E<lt>nameE<gt>B<.position.> (float, out)Положение "
+"энкодера в единицах станка. Оно рассчитывается на основе полных 64-битных "
+"буферов, поэтому будет показывать значение True даже после того, как выводы "
+"счетчика будут перенесены. Он обнуляется reset и index enable.\n"
+"   B<hm2_XXXX.N.ssi.MM.>E<lt>nameE<gt>B<.index-enable.> (bit, IO) Когда для "
+"этого вывода установлено значение «True», модуль будет ждать, пока "
+"необработанные отсчеты энкодера в следующий раз пройдет через целое число, "
+"кратное количеству отсчетов, указанному параметром counts-per-rev, а затем "
+"обнулит контакты отсчетов и позиции и установит контакт index-enable обратно "
+"в «False» как сигнал системе о том, что «index» был пройден. Этот контакт "
+"используется для синхронного движения шпинделя и index-homing.\n"
+"  B<hm2_XXXX.N.ssi.MM.>E<lt>nameE<gt>B<.reset.>(bit, in) (bit, out) Когда "
+"этот контакт установлен в высокий уровень, контакты отсчетов и положения "
+"обнуляются.\n"
 
 #. type: TP
 #: man/man9/hostmot2.9:470
@@ -208722,7 +209128,7 @@ msgstr "Два параметра создаются универсально д
 #: man/man9/hostmot2.9:492
 #, no-wrap
 msgid "(float r/w) hm2_XXXX.N.ssi.MM.frequency-khz"
-msgstr "(float r/w) hm2_XXXX.N.ssi.MM.frequency-khz"
+msgstr "B<hm2_XXXX.>I<N>B<.ssi.MM.frequency-khz> (float r/w)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:495
@@ -208806,13 +209212,20 @@ msgid ""
 "Integer divisors or multipliers of the true PPR might be useful for index-homing.\n"
 "Non-integer factors might be appropriate where there is a synchronous drive ratio between the encoder and the spindle or ballscrew.\n"
 msgstr ""
-"(float, r/w) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.scale: (float, r.w)\n"
+"B<hm2_XXXX.N.ssi.MM.>E<lt>nameE<gt>B<.scale:> (float, r.w)\n"
+"\n"
 "Шкала энкодера в отсчетах в единицах станка.\n"
-" (u32, r/w) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.counts-per-rev (u32, r/w)\n"
-"Используется для эмуляции поведения индекса инкрементно-индексного энкодера.\n"
-"Обычно это значение равно фактическому количеству отсчетов на оборот энкодера, но может быть любым целым числом оборотов.\n"
-"Целочисленные делители или множители истинного PPR могут быть полезны для index-homing.\n"
-"Нецелочисленные коэффициенты могут быть уместны там, где имеется синхронное передаточное число между энкодером и шпинделем или шариковой винтовой парой.\n"
+"B<hm2_XXXX.N.ssi.MM.>E<lt>nameE<gt>.counts-per-rev (u32, r/w)\n"
+"\n"
+"Используется для эмуляции поведения индекса инкрементно-индексного энкодера."
+"\n"
+"Обычно это значение равно фактическому количеству отсчетов на оборот "
+"энкодера, но может быть любым целым числом оборотов.\n"
+"Целочисленные делители или множители истинного PPR могут быть полезны для "
+"index-homing.\n"
+"Нецелочисленные коэффициенты могут быть уместны там, где имеется синхронное "
+"передаточное число между энкодером и шпинделем или шариковой винтовой парой."
+"\n"
 
 #. type: SS
 #: man/man9/hostmot2.9:526
@@ -208946,7 +209359,7 @@ msgstr ""
 #: man/man9/hostmot2.9:565
 #, no-wrap
 msgid "(float, out) angle"
-msgstr "(float, out) angle"
+msgstr "B<angle> (float, out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:568
@@ -209046,7 +209459,7 @@ msgstr "Немедленно сбрасывает в ноль контакты �
 #: man/man9/hostmot2.9:594
 #, no-wrap
 msgid "(bit, in)  joint-pos-fb"
-msgstr "(bit, in)  joint-pos-fb"
+msgstr "B<joint-pos-fb> (bit, in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:604
@@ -209198,7 +209611,7 @@ msgstr ""
 #: man/man9/hostmot2.9:643
 #, no-wrap
 msgid "(bit, read/write) use-position-file"
-msgstr "(bit, read/write) use-position-file"
+msgstr "B<use-position-file> (bit, read/write)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:646
@@ -209312,7 +209725,7 @@ msgstr ""
 #: man/man9/hostmot2.9:684
 #, no-wrap
 msgid "(s32 rw) output-type"
-msgstr "(s32 rw) output-type"
+msgstr "B<output-type> (s32 rw)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:689
@@ -209466,8 +209879,8 @@ msgstr ""
 "верхнего и нижнего плеча драйвера трехфазного двигателя. Эта функция "
 "включена для поддержки дочерних плат контроллера двигателя Mesa, но может "
 "использоваться для непосредственного управления IGBT или аналогичным "
-"драйвером. 3pwmgens имеют имена типа «hm2_I<E<lt>BoardTypeE<gt>>."
-"I<E<lt>BoardNumE<gt>>.3pwmgen.I<E<lt>InstanceE<gt>>», где E<lt>InstanceE< "
+"драйвером. 3pwmgens имеют имена типа \"hm2_I<E<lt>BoardTypeE<gt>>."
+"I<E<lt>BoardNumE<gt>>.3pwmgen.I<E<lt>InstanceE<gt>>\", где E<lt>InstanceE< "
 "gt> — двузначное число. Будет число экземпляров num_3pwmgens, начиная с 00. "
 "Каждый экземпляр выделяет 7 выходных и один входной контакты на разъемах "
 "карты Mesa. Выходы: PWM A, PWM B, PWM C, /PWM A, /PWM B, /PWM C, Enable. "
@@ -209487,9 +209900,9 @@ msgid ""
 "on high-side and low-sidepins (but see the \"deadtime\" parameter)."
 msgstr ""
 "(float input) A-value, B-value, C-value: значение команды ШИМ для каждой "
-"фазы, ограниченное +/- «scale». По умолчанию установлено нулевое значение, "
-"что соответствует рабочему циклу 50 % на контактах верхнего и нижнего плеча "
-"(но см. параметр «deadtime»)."
+"фазы, ограниченное +/- \"scale\". По умолчанию установлено нулевое значение, "
+"что соответствует рабочему циклу 50 % на контактах верхнего и нижнего плеча ("
+"но см. параметр \"deadtime\")."
 
 #. type: Plain text
 #: man/man9/hostmot2.9:747
@@ -209505,13 +209918,13 @@ msgstr ""
 "отключается, при этом драйверы как верхнего, так и нижнего плеча находятся в "
 "низком состоянии. Это не то же самое, что выходной сигнал 0 (50% рабочий "
 "цикл на обоих наборах контактов) или отрицательная полная шкала (когда "
-"драйверы нижнего плеча «включены» 100% времени)."
+"драйверы нижнего плеча \"включены\" 100% времени)."
 
 #. type: TP
 #: man/man9/hostmot2.9:748
 #, no-wrap
 msgid "(bit output) fault"
-msgstr "(bit output) fault"
+msgstr "B<fault> (bit output)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:751
@@ -209521,7 +209934,7 @@ msgid ""
 msgstr ""
 "Указывает состояние бита неисправности. Этот выход фиксируется на высоком "
 "уровне после установки контакта физической неисправности до тех пор, пока на "
-"выводе «enable» не будет установлен высокий уровень."
+"выводе \"enable\" не будет установлен высокий уровень."
 
 #. type: TP
 #: man/man9/hostmot2.9:754
@@ -209616,7 +210029,7 @@ msgstr ""
 #: man/man9/hostmot2.9:783
 #, no-wrap
 msgid "(u32 rw) frequency"
-msgstr "(u32 rw) frequency"
+msgstr "B<frequency> (u32 rw)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:786
@@ -209724,7 +210137,7 @@ msgstr ""
 #: man/man9/hostmot2.9:814 man/man9/hostmot2.9:936
 #, no-wrap
 msgid "(float rw) rate"
-msgstr "(float rw) rate"
+msgstr "B<rate> (float rw)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:817
@@ -209830,7 +210243,7 @@ msgstr ""
 #: man/man9/hostmot2.9:849
 #, no-wrap
 msgid "(bit rw) reset1,reset2"
-msgstr "(bit rw) reset1,reset2"
+msgstr "B<reset1,reset2> (bit rw)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:852
@@ -210769,9 +211182,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1168
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit out) in & in_not"
-msgstr "(bit out) in & in_not"
+msgstr "B<in & in_not> (bit out) "
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1172
@@ -210785,9 +211198,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1173
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit in) out"
-msgstr "(bit in) out"
+msgstr "B<out> (bit in) "
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1177
@@ -210805,9 +211218,9 @@ msgstr "Каждый GPIO может иметь следующие параме�
 
 #. type: TP
 #: man/man9/hostmot2.9:1181
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit r/w) is_output"
-msgstr "(bit r/w) is_output"
+msgstr "B<is_output> (bit r/w)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1189
@@ -210829,9 +211242,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1190
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit r/w) is_opendrain"
-msgstr "(bit r/w) is_opendrain"
+msgstr "B<is_opendrain> (bit r/w)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1200
@@ -210864,9 +211277,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1201
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit r/w) invert_output"
-msgstr "(bit r/w) invert_output"
+msgstr "B<invert_output> (bit r/w)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1206
@@ -210960,7 +211373,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1243
 #, no-wrap
 msgid "(bit out) input and input-not"
-msgstr "(bit out) input и input-not"
+msgstr "B<input и input-not> (bit out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1246
@@ -210971,7 +211384,7 @@ msgstr "Прямые и инвертированные фильтрованны�
 #: man/man9/hostmot2.9:1247
 #, no-wrap
 msgid "(bit out) raw-input and raw-input-not"
-msgstr "(bit out) raw-input и raw-input-not"
+msgstr "B<raw-input и raw-input-not> (bit out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1250
@@ -210981,9 +211394,9 @@ msgstr "Прямые и инвертированные нефильтрован�
 
 #. type: TP
 #: man/man9/hostmot2.9:1251
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit in) input-slow"
-msgstr "(bit in) input-slow"
+msgstr "B<input-slow> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1255
@@ -210996,9 +211409,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1256
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(s32 out) enc0-count,enc1-count,enc2-count,enc3-count"
-msgstr "(s32 out) enc0-count,enc1-count,enc2-count,enc3-count"
+msgstr "B<enc0-count,enc1-count,enc2-count,enc3-count> (s32 out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1259
@@ -211007,9 +211420,9 @@ msgstr "Счетчики РГИ от 0 до 3."
 
 #. type: TP
 #: man/man9/hostmot2.9:1260
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit in) enc0-reset,enc1-reset,enc2-reset,enc3-reset"
-msgstr "(bit in) enc0-reset,enc1-reset,enc2-reset,enc3-reset"
+msgstr "B<enc0-reset,enc1-reset,enc2-reset,enc3-reset> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1263
@@ -211020,9 +211433,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1268
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(u32 in) scan_rate"
-msgstr "(u32 in) scan_rate"
+msgstr "B<scan_rate> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1271
@@ -211035,9 +211448,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1272
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(u32 in) fast_scans"
-msgstr "(u32 in) fast_scans"
+msgstr "B<fast_scans> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1277
@@ -211055,9 +211468,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1278
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(u32 in) slow_scans"
-msgstr "(u32 in) slow_scans"
+msgstr "B<slow_scans> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1283
@@ -211077,7 +211490,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1284
 #, no-wrap
 msgid "(bit in) enc0_4xmode, enc1_4xmode, enc2_4xmode, and enc3_4xmode"
-msgstr "(bit in) enc0_4xmode, enc1_4xmode, enc2_4xmode, и enc3_4xmode"
+msgstr "B<enc0_4xmode, enc1_4xmode, enc2_4xmode, и enc3_4xmode> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1287
@@ -211091,7 +211504,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1288
 #, no-wrap
 msgid "(u32 out) scan_width"
-msgstr "(u32 out) scan_width"
+msgstr "B<scan_width> (u32 out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1291
@@ -211117,7 +211530,7 @@ msgstr "Создает контакты HAL для светодиодов на �
 #: man/man9/hostmot2.9:1298
 #, no-wrap
 msgid "(bit in) CRE<lt>NNE<gt>"
-msgstr "(bit in) CRE<lt>NNE<gt>"
+msgstr "B<CRE<lt>NNE<gt>> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1302
@@ -211157,9 +211570,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1313
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(u32 in) rate"
-msgstr "(u32 in) rate"
+msgstr "B<rate> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1320
@@ -211180,7 +211593,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1321 man/man9/hostmot2.9:1341
 #, no-wrap
 msgid "(bit in) out-NN"
-msgstr "(bit in) out-NN"
+msgstr "B<out-NN> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1325
@@ -211197,7 +211610,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1326 man/man9/hostmot2.9:1346
 #, no-wrap
 msgid "(bit in) invert-NN"
-msgstr "(bit in) invert-NN"
+msgstr "B<invert-NN> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1330
@@ -211276,9 +211689,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1359
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(float in) posx_cmd, posy_cmd"
-msgstr "(float in) posx_cmd, posy_cmd"
+msgstr "B<posx_cmd, posy_cmd> (float in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1362
@@ -211291,9 +211704,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1363
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(float out) posx_fb, posy_fb"
-msgstr "(float out) posx_fb, posy_fb"
+msgstr "B<posx_fb, posy_fb> (float out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1367
@@ -211309,7 +211722,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1368
 #, fuzzy, no-wrap
 msgid "(float in) velx_cmd, vely_cmd"
-msgstr "(float in) velx_cmd, vely_cmd"
+msgstr "B<velx_cmd, vely_cmd< (float in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1371
@@ -211318,9 +211731,9 @@ msgstr "Команды скорости X и Y в единицах fullscale_pos
 
 #. type: TP
 #: man/man9/hostmot2.9:1372
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(float out) velx_fb, vely_fb"
-msgstr "(float out) velx_fb, vely_fb"
+msgstr "B<velx_fb, vely_fb> (float out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1375
@@ -211329,9 +211742,9 @@ msgstr "Обратная связь по скорости X и Y в единиц
 
 #. type: TP
 #: man/man9/hostmot2.9:1376
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(float in) accx_cmd, accy_cmd"
-msgstr "(float in) accx_cmd, accy_cmd"
+msgstr "B<accx_cmd, accy_cmd> (float in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1379
@@ -211340,9 +211753,9 @@ msgstr "Команды ускорения X и Y в единицах fullscale_p
 
 #. type: TP
 #: man/man9/hostmot2.9:1380
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(float in) posx_scale, posy_scale"
-msgstr "(float in) posx_scale, posy_scale"
+msgstr "B<posx_scale, posy_scale> (float in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1383
@@ -211355,9 +211768,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1384
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit in) enable"
-msgstr "(bit in) enable"
+msgstr "B<enable> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1388
@@ -211371,9 +211784,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1389
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(u32 in) controlx, controly"
-msgstr "(u32 in) controlx, controly"
+msgstr "B<controlx, controly> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1393
@@ -211391,7 +211804,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1394
 #, no-wrap
 msgid "(u32 in) commandx, commandy"
-msgstr "(u32 in) commandx, commandy"
+msgstr "B<commandx, commandy> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1397
@@ -211402,9 +211815,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1398
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit in) commandmodex, commandmodey"
-msgstr "(bit in) commandmodex, commandmodey"
+msgstr "B<commandmodex, commandmodey> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1401
@@ -211417,9 +211830,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/hostmot2.9:1402
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "(bit in) 18bitmodex, 18bitmodey"
-msgstr "(bit in) 18bitmodex, 18bitmodey"
+msgstr "B<18bitmodex, 18bitmodey> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1405
@@ -211433,7 +211846,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1406
 #, no-wrap
 msgid "(bit out) posx-overflow, posy-overflow"
-msgstr "(bit out) posx-overflow, posy-overflow"
+msgstr "B<posx-overflow, posy-overflow> (bit out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1409
@@ -211448,7 +211861,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1410
 #, no-wrap
 msgid "(bit out) velx-overflow, vely-overflow"
-msgstr "(bit out) velx-overflow, vely-overflow"
+msgstr "B<velx-overflow, vely-overflow> (bit out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1413
@@ -211463,7 +211876,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1414
 #, no-wrap
 msgid "(u32 out) status"
-msgstr "(u32 out) status"
+msgstr "B<status> (u32 out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1417
@@ -211474,7 +211887,7 @@ msgstr "Необработанный 16-битный статус возврат
 #: man/man9/hostmot2.9:1421
 #, no-wrap
 msgid "(s32 in) read-timer-number"
-msgstr "(s32 in) read-timer-number"
+msgstr "B<read-timer-number> (s32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1425
@@ -211489,7 +211902,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1426
 #, no-wrap
 msgid "(s32 in) write-timer-number"
-msgstr "(s32 in) write-timer-number"
+msgstr "B<write-timer-number> (s32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1430
@@ -211562,7 +211975,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1455
 #, no-wrap
 msgid "(bit in/out) has_bit"
-msgstr "(bit in/out) has_bit"
+msgstr "B<has_bit> (bit in/out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1459
@@ -211579,7 +211992,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1462
 #, no-wrap
 msgid "(u32 read/write) timeout_ns"
-msgstr "(u32 read/write) timeout_ns"
+msgstr "B<timeout_ns> (u32 read/write)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1467
@@ -211625,7 +212038,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1477
 #, no-wrap
 msgid "(u32 in) read_address"
-msgstr "(u32 in) read_address"
+msgstr "B<read_address> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1480
@@ -211636,7 +212049,7 @@ msgstr "Нижние 16 бит используются в качестве ад
 #: man/man9/hostmot2.9:1481
 #, no-wrap
 msgid "(u32 out) read_data"
-msgstr "(u32 out) read_data"
+msgstr "B<read_data> (u32 out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1484
@@ -211651,7 +212064,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1485
 #, no-wrap
 msgid "(u32 in) write_address"
-msgstr "(u32 in) write_address"
+msgstr "B<write_address> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1488
@@ -211662,7 +212075,7 @@ msgstr "Нижние 16 бит используются в качестве ад
 #: man/man9/hostmot2.9:1489
 #, no-wrap
 msgid "(u32 in) write_data"
-msgstr "(u32 in) write_data"
+msgstr "B<write_data> (u32 in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1492
@@ -211673,7 +212086,7 @@ msgstr "Это значение для записи в .write_address."
 #: man/man9/hostmot2.9:1493
 #, no-wrap
 msgid "(bit in) write_strobe"
-msgstr "(bit in) write_strobe"
+msgstr "B<write_strobe> (bit in)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1497
@@ -211690,7 +212103,7 @@ msgstr ""
 #: man/man9/hostmot2.9:1498
 #, no-wrap
 msgid "(bit in/out) dump_state"
-msgstr "(bit in/out) dump_state"
+msgstr "B<dump_state> (bit in/out)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:1502

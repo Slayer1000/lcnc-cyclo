@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-10-08 07:28+0200\n"
-"PO-Revision-Date: 2023-10-28 20:00+0000\n"
+"PO-Revision-Date: 2023-10-31 06:44+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -54964,6 +54964,13 @@ msgid ""
 "the x86/AMD64 and ARM64 platforms for first time users. We will also cover "
 "some troubleshooting steps and common problems you may experience."
 msgstr ""
+"Dette avsnittet beskriver hvordan installere LinuxCNC versjon 2.9 på en PC "
+"som allerede kjører Debian Bookworm (Debian 12). LinuxCNC krever "
+"sanntidskjernen med PREEMPT_RT for å sikre at de strenge tidskravene for CNC-"
+"operasjoner blir møtt. Vi vil også dekke hvordan installere Debian Bookworm "
+"optimert for LinuxCNC på platformene x86/AMD64 og ARM64 for "
+"førstegangsbrukere. Vi dekker også noen feilsøkingssteg og vanlige problemer "
+"som du kan oppleve."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:10
@@ -55003,39 +55010,41 @@ msgid ""
 "sudo apt-get update\n"
 "sudo apt-get dist-upgrade\n"
 msgstr ""
+"sudo apt-get update\n"
+"sudo apt-get dist-upgrade\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:24
 msgid "On a Raspberry Pi, Install the PREEMPT_RT kernel.  Type:"
-msgstr ""
+msgstr "Installer PREEMPT_RT-kjernen på Raspberry Pi. Skriv inn:"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:27
 #, no-wrap
 msgid "sudo apt install linux-image-rt-arm64 linux-headers-rt-arm64\n"
-msgstr ""
+msgstr "sudo apt install linux-image-rt-arm64 linux-headers-rt-arm64\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:30
 msgid "Now install LinuxCNC (any platform)"
-msgstr ""
+msgstr "Installer nå LinuxCNC (enhver plattform)"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:33
 #, no-wrap
 msgid "sudo apt install linuxcnc-uspace linuxcnc-uspace-dev\n"
-msgstr ""
+msgstr "sudo apt install linuxcnc-uspace linuxcnc-uspace-dev\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:35
 msgid "Optionally you can install mesaflash if you are using a Mesa card:"
-msgstr ""
+msgstr "Du kan valgfritt installere mesaflash hvis du bruker Mesa-kort:"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:38
 #, no-wrap
 msgid "sudo apt install mesaflash\n"
-msgstr ""
+msgstr "sudo apt install mesaflash\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:41
@@ -55043,38 +55052,40 @@ msgid ""
 "Reboot and log in again as the same user.  Open a terminal window and check "
 "PREEMPT_RT is installed:"
 msgstr ""
+"Ta en omstart og logg inn som samme bruker. Åpne et terminalvindu og sjekk "
+"at PREEMPT_RT er installert:"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:44
 #, no-wrap
 msgid "uname -v\n"
-msgstr ""
+msgstr "uname -v\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:46
 msgid "PREEMPT_RT should be displayed in the results."
-msgstr ""
+msgstr "Resultatet bør vise PREEMPT_RT."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:48
 msgid "That's it! You are done! You will find LinuxCNC under the CNC menu."
-msgstr ""
+msgstr "Det er det hele, du er ferdig! Du vil finne LinuxCNC under CNC-menyen."
 
 #. type: Title ==
 #: src/getting-started/getting-linuxcnc.adoc:51
 #, no-wrap
 msgid "Install Debian Bookworm on a X86/AMD64 machine"
-msgstr ""
+msgstr "Installere Debian Bookworm på en X86/AMD64-maskin"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:53
 msgid "Download Balena Etcher from https://etcher.balena.io/"
-msgstr ""
+msgstr "Last ned Balena Etcher fra https://etcher.balena.io/"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:54
 msgid "Download a Debian Boookworm ISO. There are two versions to consider."
-msgstr ""
+msgstr "Last ned en Debian Bookworm-ISO. Det er to versjoner å vurdere."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:55
@@ -55083,6 +55094,9 @@ msgid ""
 "installation (recommended) https://cdimage.debian.org/debian-cd/current/"
 "amd64/iso-cd/debian-12.1.0-amd64-netinst.iso"
 msgstr ""
+"Den lille netinst-.ISO-en som krever en Internett-forbindelse under "
+"installasjon (anbefalt) https://cdimage.debian.org/debian-cd/current/amd64/"
+"iso-cd/debian-12.1.0-amd64-netinst.iso"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:56
@@ -55091,11 +55105,15 @@ msgid ""
 "you do not have an internet connection). https://cdimage.debian.org/debian-"
 "cd/current-live/amd64/iso-hybrid/debian-live-12.1.0-amd64-xfce.iso"
 msgstr ""
+"Den mye større komplette kjørbare installasjonen som har med alt i Debian ("
+"bruk denne hvis du ikke har Internett-forbindelse). https://cdimage.debian."
+"org/debian-cd/current-live/amd64/iso-hybrid/debian-live-12.1.0-amd64-xfce.iso"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:57
 msgid "Burn the Debian Image to a USB drive using Balena Etcher."
 msgstr ""
+"Brenn Debian-avtrykket til en USB-minnepinne ved hjelp av Balena Etcher."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:58
@@ -55103,6 +55121,8 @@ msgid ""
 "Connect the PC to install LinuxCNC on to a wired internet connection (only "
 "use wifi if you must)."
 msgstr ""
+"Koble PC-en som skal få LinuxCNC til kablet Internett-forbindelse (bruk kun "
+"wifi hvis du må)."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:59
@@ -55110,11 +55130,13 @@ msgid ""
 "Boot the PC from the USB image. This may require changing the boot order to "
 "boot from a USB first."
 msgstr ""
+"Start opp PC-en fra USB-avtrykket. Dette kan kreve at oppstartrekkefølgen "
+"endres for å først starte fra USB."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:60
 msgid "Follow the prompts to install Debian Bookworm."
-msgstr ""
+msgstr "Følg ledetekstene for å installere Debian Bookworm."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:61
@@ -55151,7 +55173,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:68
 #, no-wrap
 msgid "Install Debian Bookworm on a Raspberry Pi"
-msgstr ""
+msgstr "Installer Debian Bookworm på en Raspberry Pi"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:70
@@ -55196,12 +55218,12 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:82
 #, no-wrap
 msgid "root\n"
-msgstr ""
+msgstr "root\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:84
 msgid "and hit enter"
-msgstr ""
+msgstr "og trykk på entertasten"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:85
@@ -55439,10 +55461,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:176
-#, fuzzy, no-wrap
-#| msgid "Basic Instructions"
+#, no-wrap
 msgid "Basic Tweaks"
-msgstr "Grunnleggende innføring"
+msgstr "Grunnleggende tilpassninger"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:178
@@ -55528,20 +55549,18 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:206
 #, no-wrap
 msgid "quiet\n"
-msgstr ""
+msgstr "quiet\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:208
-#, fuzzy
-#| msgid "Tool Change"
 msgid "Change to"
-msgstr "Verktøybytte"
+msgstr "Bytt til"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:210
 #, no-wrap
 msgid "quiet isolcpus=2,3\n"
-msgstr ""
+msgstr "quiet isolcpus=2,3\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:212
@@ -55616,7 +55635,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:231
 #, no-wrap
 msgid "sudo geany /etc/network/interfaces\n"
-msgstr ""
+msgstr "sudo geany /etc/network/interfaces\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:233
@@ -55652,7 +55671,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:383
 #, no-wrap
 msgid "ping 10.10.10.10\n"
-msgstr ""
+msgstr "ping 10.10.10.10\n"
 
 #. type: Title ==
 #: src/getting-started/getting-linuxcnc.adoc:250
@@ -55697,6 +55716,9 @@ msgid ""
 "pin: release o=http://buildbot2.highlab.com/debian/\n"
 "Pin-Priority: 500\n"
 msgstr ""
+"package: linuxcnc-uspace\n"
+"pin: release o=http://buildbot2.highlab.com/debian/\n"
+"Pin-Priority: 500\n"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:271
@@ -55808,6 +55830,8 @@ msgid ""
 "sudo apt update\n"
 "sudo apt upgrade\n"
 msgstr ""
+"sudo apt update\n"
+"sudo apt upgrade\n"
 
 #. type: Title ==
 #: src/getting-started/getting-linuxcnc.adoc:321
@@ -55914,7 +55938,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:358
 #, no-wrap
 msgid "sudo apt update\n"
-msgstr ""
+msgstr "sudo apt update\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:360
@@ -55950,7 +55974,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:371
 #, no-wrap
 msgid "sudo apt install r8168-dkms\n"
-msgstr ""
+msgstr "sudo apt install r8168-dkms\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:373
@@ -56114,51 +56138,51 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:436
 #, no-wrap
 msgid "Distribution"
-msgstr ""
+msgstr "Distribusjon"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:436
 #, no-wrap
 msgid "Architecture"
-msgstr ""
+msgstr "Arkitektur"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:436
 #, no-wrap
 msgid "Kernel"
-msgstr ""
+msgstr "Kjerne"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:436
 #, no-wrap
 msgid "Package name"
-msgstr ""
+msgstr "Pakkenavn"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:437
 #, no-wrap
 msgid "Typical use"
-msgstr ""
+msgstr "Typisk bruk"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:437
 #, no-wrap
 msgid "Debian Bookworm"
-msgstr ""
+msgstr "Debian Bookworm"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:437
 #: src/getting-started/getting-linuxcnc.adoc:438
 #, no-wrap
 msgid "amd64 & arm64"
-msgstr ""
+msgstr "amd64 & arm64"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:437
 #: src/getting-started/getting-linuxcnc.adoc:438
 #, no-wrap
 msgid "preempt-rt"
-msgstr ""
+msgstr "preempt-rt"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:437
@@ -56168,7 +56192,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:443
 #, no-wrap
 msgid "linuxcnc-uspace"
-msgstr ""
+msgstr "linuxcnc-uspace"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:438
@@ -56177,39 +56201,39 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:443
 #, no-wrap
 msgid "machine control & simulation"
-msgstr ""
+msgstr "maskinstyring og simulering"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:438
 #: src/getting-started/getting-linuxcnc.adoc:439
 #, no-wrap
 msgid "Debian Buster"
-msgstr ""
+msgstr "Debian Buster"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:439
 #, no-wrap
 msgid "amd64"
-msgstr ""
+msgstr "amd64"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:439
 #: src/getting-started/getting-linuxcnc.adoc:441
 #, no-wrap
 msgid "linuxcnc"
-msgstr ""
+msgstr "linuxcnc"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:440
 #, no-wrap
 msgid "machine control (known issues)"
-msgstr ""
+msgstr "maskinstyring (kjente utfordringer)"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:440
 #, no-wrap
 msgid "Debian Jessie"
-msgstr ""
+msgstr "Debian Jessie"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:440
@@ -56217,21 +56241,21 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:443
 #, no-wrap
 msgid "amd64 & i386"
-msgstr ""
+msgstr "amd64 & i386"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:440
 #: src/getting-started/getting-linuxcnc.adoc:443
 #, no-wrap
 msgid "Stock"
-msgstr ""
+msgstr "Vanlig"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:441
 #: src/getting-started/getting-linuxcnc.adoc:444
 #, no-wrap
 msgid "simulation only"
-msgstr ""
+msgstr "kun simulering"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:441
@@ -56239,30 +56263,30 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:443
 #, no-wrap
 msgid "Debian Wheezy"
-msgstr ""
+msgstr "Debian Wheezy"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:441
 #, no-wrap
 msgid "i386"
-msgstr ""
+msgstr "i386"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:447
 msgid "LinuxCNC v2.8 and above is not supported on Ubuntu Lucid or older."
-msgstr ""
+msgstr "LinuxCNC v2.8 og senere er ikke støttet på Ubuntu Lucid eller senere."
 
 #. type: Title =
 #: src/getting-started/running-linuxcnc.adoc:5
 #, no-wrap
 msgid "Running LinuxCNC(((Running LinuxCNC)))"
-msgstr ""
+msgstr "LinuxCNC-kjøring(((LinuxCNC-kjøring)))"
 
 #. type: Title ==
 #: src/getting-started/running-linuxcnc.adoc:7
 #, no-wrap
 msgid "Invoking LinuxCNC"
-msgstr ""
+msgstr "LinuxCNC-oppstart"
 
 #. type: Plain text
 #: src/getting-started/running-linuxcnc.adoc:12

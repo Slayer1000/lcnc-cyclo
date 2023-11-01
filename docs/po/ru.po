@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-10-08 07:28+0200\n"
-"PO-Revision-Date: 2023-10-31 13:28+0000\n"
+"PO-Revision-Date: 2023-11-01 06:35+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -64127,9 +64127,11 @@ msgstr ""
 
 #. type: Title =
 #: src/gui/gladevcp.adoc:5
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "GladeVCP: Glade Virtual Control Panel(((GladeVCP: Glade Virtual Control Panel)))"
 msgstr ""
+"GladeVCP: Glade Virtual Control Panel(((GladeVCP: Glade Virtual Control "
+"Panel)))"
 
 #.  begin a listing of INI/HAL/NGC files like so:
 #. [source,{ini}]
@@ -64139,7 +64141,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:21
 #, no-wrap
 msgid "What is GladeVCP?"
-msgstr ""
+msgstr "Что такое GladeVCP?"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:24
@@ -64147,19 +64149,22 @@ msgid ""
 "GladeVCP is a LinuxCNC component which adds the ability to add a new user "
 "interface panel to LinuxCNC user interfaces like:"
 msgstr ""
+"GladeVCP — это компонент LinuxCNC, который добавляет возможность добавлять "
+"новую панель пользовательского интерфейса к пользовательским интерфейсам "
+"LinuxCNC, например:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:28 src/gui/gscreen.adoc:5 src/user/user-intro.adoc:111
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Gscreen"
-msgstr ""
+msgstr "Gscreen"
 
 #. type: TH
 #: src/gui/gladevcp.adoc:29 src/gui/gmoccapy.adoc:6
 #: src/user/user-intro.adoc:117 man/man1/gmoccapy.1:25
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "GMOCCAPY"
-msgstr ""
+msgstr "GMOCCAPY"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:32
@@ -64168,6 +64173,10 @@ msgid ""
 "arbitrary actions can be executed in Python code - in fact, a complete "
 "LinuxCNC user interface could be built with GladeVCP and Python."
 msgstr ""
+"В отличие от PyVCP, GladeVCP не ограничивается отображением и настройкой "
+"контактов HAL, поскольку произвольные действия могут выполняться в коде "
+"Python — фактически, с помощью GladeVCP и Python можно создать полный "
+"пользовательский интерфейс LinuxCNC."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:36
@@ -64180,12 +64189,19 @@ msgid ""
 "specialized widgets for interacting with HAL and LinuxCNC, which are "
 "documented here."
 msgstr ""
+"GladeVCP использует https://glade.gnome.org/[Glade] редактор "
+"пользовательского интерфейса WYSIWYG, который позволяет легко создавать "
+"визуально привлекательные панели. Он опирается на привязки https://pygobject."
+"readthedocs.io/en/latest/[PyGObject] к богатому набору виджетов https://docs."
+"gtk.org/gtk3/[GTK3], и фактически все эти виджеты может использоваться в "
+"приложении GladeVCP, а не только в специализированных виджетах для "
+"взаимодействия с HAL и LinuxCNC, которые описаны здесь."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:37
 #, no-wrap
 msgid "PyVCP versus GladeVCP at a glance"
-msgstr ""
+msgstr "Краткий обзор PyVCP и GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:40
@@ -64194,17 +64210,21 @@ msgid ""
 "elements like LED's, buttons, sliders etc whose values are linked to a HAL "
 "pin, which in turn interfaces to the rest of LinuxCNC."
 msgstr ""
+"Оба поддерживают создание панелей с 'HAL widgets' — элементами "
+"пользовательского интерфейса, такими как светодиоды, кнопки, ползунки и т. "
+"д., значения которых связаны с контактом HAL, который, в свою очередь, "
+"взаимодействует с остальной частью LinuxCNC."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:42
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "*PyVCP:*\n"
-msgstr ""
+msgstr "*PyVCP:*\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:44
 msgid "Widget set: uses TkInter widgets."
-msgstr ""
+msgstr "Набор виджетов: использует виджеты TkInter."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:45
@@ -64212,27 +64232,32 @@ msgid ""
 "User interface creation: \"edit XML file / run result / evaluate looks\" "
 "cycle."
 msgstr ""
+"Создание пользовательского интерфейса: цикл \"редактировать XML-файл/"
+"выполнить результат/оценить внешний вид\"."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:46
 msgid "No support for embedding user-defined event handling."
-msgstr ""
+msgstr "Нет поддержки внедрения пользовательской обработки событий."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:47
 msgid "No LinuxCNC interaction beyond HAL pin I/O supported."
 msgstr ""
+"Никакого взаимодействия LinuxCNC за пределами контактов ввода-вывода HAL не "
+"поддерживается."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:49
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "*GladeVCP:*\n"
-msgstr ""
+msgstr "*GladeVCP:*\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:51
 msgid "Widget set: relies on the https://docs.gtk.org/gtk3/[GTK3] widget set."
 msgstr ""
+"Набор виджетов: зависит от набора виджетов https://docs.gtk.org/gtk3/[GTK3]."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:52
@@ -64240,6 +64265,8 @@ msgid ""
 "User interface creation: uses the https://glade.gnome.org/[Glade] WYSIWYG "
 "user interface editor."
 msgstr ""
+"Создание пользовательского интерфейса: используется https://glade.gnome.org/"
+"[Glade] редактор пользовательского интерфейса WYSIWYG."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:53
@@ -64247,6 +64274,8 @@ msgid ""
 "Any HAL pin change may be directed to call back into a user-defined Python "
 "event handler."
 msgstr ""
+"Любое изменение контакта HAL может быть направлено на обратный вызов "
+"определяемого пользователем обработчика событий Python."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:54
@@ -64254,6 +64283,9 @@ msgid ""
 "Any GTK signal (key/button press, window, I/O, timer, network events) may be "
 "associated with user-defined handlers in Python."
 msgstr ""
+"Любой сигнал GTK (нажатие клавиши/кнопки, окно, ввод-вывод, таймер, сетевые "
+"события) может быть связан с определяемыми пользователем обработчиками в "
+"Python."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:55
@@ -64262,11 +64294,15 @@ msgid ""
 "MDI commands to call a G-code subroutine, plus support for status change "
 "operations through Action Widgets."
 msgstr ""
+"Прямое взаимодействие с LinuxCNC: выполнение произвольных команд, например, "
+"запуск команд MDI для вызова подпрограммы G-кода, а также поддержка операций "
+"изменения статуса с помощью виджетов действий."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:56
 msgid "Several independent GladeVCP panels may be run in different tabs."
 msgstr ""
+"Несколько независимых панелей GladeVCP можно запускать на разных вкладках."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:57
@@ -64274,17 +64310,19 @@ msgid ""
 "Separation of user interface appearance and functionality: change appearance "
 "without touching any code."
 msgstr ""
+"Разделение внешнего вида и функциональности пользовательского интерфейса: "
+"меняйте внешний вид, не трогая код."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:58
 #, no-wrap
 msgid "A Quick Tour with the Example Panel"
-msgstr ""
+msgstr "Краткий тур с примером панели"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:61
 msgid "GladeVCP panel windows may be run in three different setups:"
-msgstr ""
+msgstr "Окна панели GladeVCP можно запускать в трех различных конфигурациях:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:63
@@ -64292,6 +64330,8 @@ msgid ""
 "always visible integrated into AXIS at the right side, exactly like PyVCP "
 "panels,"
 msgstr ""
+"всегда видимый интегрированный в AXIS с правой стороны, точно так же как "
+"панели PyVCP,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:64
@@ -64299,6 +64339,8 @@ msgid ""
 "as a tab in AXIS,Touchy, Gscreen, or GMOCCAPY; in AXIS this would create a "
 "third tab besides the Preview and DRO tabs which must be raised explicitly,"
 msgstr ""
+"как вкладка в AXIS,Touchy, Gscreen или GMOCCAPY; в AXIS это создаст третью "
+"вкладку помимо вкладок Preview и DRO, которые необходимо вызвать явно,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:65
@@ -64306,12 +64348,14 @@ msgid ""
 "as a standalone toplevel window, which can be iconifyed/deiconified "
 "independent of the main window."
 msgstr ""
+"как отдельное окно верхнего уровня, которое можно иконизировать/"
+"деиконифицировать независимо от главного окна."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:66 src/gui/gscreen.adoc:133
 #, no-wrap
 msgid "Installed LinuxCNC"
-msgstr ""
+msgstr "Установленный LinuxCNC"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:68
@@ -64320,12 +64364,15 @@ msgid ""
 "are in the <<cha:starting-linuxcnc,configuration picker>> in the 'Sample "
 "Configurations > apps > GladeVCP' branch."
 msgstr ""
+"Если вы используете установленную версию LinuxCNC, примеры, показанные ниже, "
+"находятся в <<cha:starting-linuxcnc,configuration picker>> в ветке 'Sample "
+"Configurations > apps > GladeVCP'."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:69
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "Git Checkout"
-msgstr ""
+msgstr "Git Checkout"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:72
@@ -64334,6 +64381,9 @@ msgid ""
 "a terminal and change to the directory created by git then issue the "
 "commands as shown."
 msgstr ""
+"Следующие инструкции применимы только в том случае, если вы используете git "
+"checkout. Откройте терминал и перейдите в каталог, созданный git, затем "
+"введите команды, как показано."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:76
@@ -64342,45 +64392,55 @@ msgid ""
 "'make' then run 'sudo make setuid' then run '. ./scripts/rip-environment'.  "
 "More information about a git checkout is on the LinuxCNC wiki page."
 msgstr ""
+"Чтобы следующие команды работали с вашей git checkout, вы должны сначала "
+"запустить 'make', затем 'sudo make setuid' then run', а затем запустить '. ./"
+"scripts/rip-environment'. Дополнительную информацию о проверке git можно "
+"найти на вики-странице LinuxCNC."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:78
 msgid ""
 "Run the sample GladeVCP panel integrated into AXIS like PyVCP as follows:"
 msgstr ""
+"Запустите образец панели GladeVCP, интегрированной в AXIS, например PyVCP, "
+"следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:82
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "$ cd configs/sim/axis/gladevcp\n"
 "$ linuxcnc gladevcp_panel.ini\n"
 msgstr ""
+"$ cd configs/sim/axis/gladevcp\n"
+"$ linuxcnc gladevcp_panel.ini\n"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:84
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "images/example-panel-small.png"
-msgstr ""
+msgstr "images/example-panel-small.png"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:87
 msgid "Run the same panel, but as a tab inside AXIS:"
-msgstr ""
+msgstr "Запустите ту же панель, но как вкладку внутри AXIS:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:91
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "$ cd configs/sim/axis/gladevcp\n"
 "$ linuxcnc gladevcp_tab.ini\n"
 msgstr ""
+"$ cd configs/sim/axis/gladevcp\n"
+"$ linuxcnc gladevcp_tab.ini\n"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:93
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "images/example-tabbed-small.png"
-msgstr ""
+msgstr "images/example-tabbed-small.png"
 
 #
 #
@@ -64405,21 +64465,23 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:119
 msgid "To run this panel inside 'Touchy':"
-msgstr ""
+msgstr "Чтобы запустить эту панель внутри 'Touchy':"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:123
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "$ cd configs/sim/touchy/gladevcp\n"
 "$ linuxcnc gladevcp_touchy.ini\n"
 msgstr ""
+"$ cd configs/sim/touchy/gladevcp\n"
+"$ linuxcnc gladevcp_touchy.ini\n"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:125
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "images/touchy-tab-33.png"
-msgstr ""
+msgstr "images/touchy-tab-33.png"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:130
@@ -64430,12 +64492,17 @@ msgid ""
 "setups are possible as well - for instance a panel on the right hand side, "
 "and one or more tabs for less-frequently used parts of the interface."
 msgstr ""
+"Функционально эти настройки идентичны — они отличаются только требованиями к "
+"площади экрана и видимости. Поскольку можно запускать несколько компонентов "
+"GladeVCP параллельно (с разными именами компонентов HAL), возможны и "
+"смешанные настройки — например, панель с правой стороны и одна или несколько "
+"вкладок для менее часто используемых частей интерфейса."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:131
 #, no-wrap
 msgid "Exploring the example panel"
-msgstr ""
+msgstr "Изучение примера панели"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:136
@@ -64446,6 +64513,11 @@ msgid ""
 "with the widgets in the panel.  The HAL setup can be found in 'configs/axis/"
 "gladevcp/manual-example.hal'."
 msgstr ""
+"При запуске configs/sim/axis/gladevcp_panel.ini или configs/sim/axis/"
+"gladevcp_tab.ini изучите 'Show HAL Configuration' — вы найдете компонент HAL "
+"`gladevcp` и сможете наблюдать значения их контактов при взаимодействии с "
+"виджетами в панель. Настройки HAL можно найти в файле 'configs/axis/gladevcp/"
+"manual-example.hal'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:141
@@ -64458,6 +64530,13 @@ msgid ""
 "Executing the 'T<toolnumber>' and 'M6' commands in the MDI window will "
 "change the current and prepared tool number fields."
 msgstr ""
+"Панель примера имеет две рамки внизу. Панель настроена таким образом, что "
+"сброс ESTOP активирует рамку 'Settings', а включение машины активирует рамку "
+"'Commands' внизу. Виджеты HAL в рамке 'Settings' связаны со светодиодами и "
+"метками в рамке 'Status', а также с текущим и подготовленным номером "
+"инструмента — поиграйте с ними, чтобы увидеть эффект. Выполнение команд "
+"'T<toolnumber>' и 'M6' в окне MDI изменит поля текущего и подготовленного "
+"номера инструмента."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:145
@@ -64470,6 +64549,13 @@ msgid ""
 "'(DEBUG, )' commands - see '../../nc_files/oword.ngc' for the subroutine "
 "body."
 msgstr ""
+"Кнопки в рамке 'Commands' представляют собой 'MDI Action widgets' — нажатие "
+"на них приведет к выполнению команды MDI в интерпретаторе. Третья кнопка "
+"'Execute Oword subroutine' представляет собой расширенный пример — она берет "
+"несколько значений контактов HAL из поля 'Settings' и передает их в качестве "
+"параметров в подпрограмму Oword. Фактические параметры, полученные "
+"подпрограммой, отображаются с помощью команд '(DEBUG, )' — тело подпрограммы "
+"см. в '../../nc_files/oword.ngc'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:149
@@ -64480,12 +64566,17 @@ msgid ""
 "and '[HAL]POSTGUI_HALFILE' statements in both configs/sim/axis/gladevcp/"
 "gladevcp_tab.ini and configs/sim/axis/gladevcp/gladevcp_panel.ini."
 msgstr ""
+"Чтобы узнать, как панель интегрирована в AXIS, см. оператор '[DISPLAY]"
+"GLADEVCP' в configs/sim/axis/gladevcp/gladevcp_panel.ini, оператор "
+"'[DISPLAY]EMBED*' в configs/sim/axis/gladevcp/gladevcp_tab.ini и '[HAL]"
+"POSTGUI_HALFILE' как в configs/sim/axis/gladevcp/gladevcp_tab.ini, так и в "
+"configs/sim/axis/gladevcp/gladevcp_panel.ini."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:150
 #, no-wrap
 msgid "Exploring the User Interface description"
-msgstr ""
+msgstr "Изучение описания пользовательского интерфейса"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:154
@@ -64494,18 +64585,24 @@ msgid ""
 "need to have <<gladevcp:prerequisites,Glade installed>>.  To edit the user "
 "interface, run the command"
 msgstr ""
+"Пользовательский интерфейс создан с помощью редактора Glade UI — для его "
+"изучения вам необходимо его установить <<gladevcp:prerequisites,Glade "
+"installed>>. Чтобы отредактировать пользовательский интерфейс, выполните "
+"команду"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:157
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "$ glade configs/axis/gladevcp/manual-example.ui\n"
-msgstr ""
+msgstr "$ glade configs/axis/gladevcp/manual-example.ui\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:160
 msgid ""
 "The required glade program may be named glade-gtk2 on more recent systems."
 msgstr ""
+"Требуемая программа Glade может называться Glade-Gtk2 в более поздних "
+"системах."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:164
@@ -64516,6 +64613,11 @@ msgid ""
 "properties of the selected widget are displayed, and can be changed, in the "
 "right bottom window."
 msgstr ""
+"В центральном окне показан внешний вид пользовательского интерфейса. Все "
+"объекты пользовательского интерфейса и объекты поддержки находятся в правом "
+"верхнем окне, где вы можете выбрать конкретный виджет (или кликнув на нем "
+"центральном окне). Свойства выбранного виджета отображаются и могут быть "
+"изменены в правом нижнем окне."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:167
@@ -64524,22 +64626,25 @@ msgid ""
 "widgets listed under 'Actions' in the top right window, and in the right "
 "bottom window, under the 'General' tab, the 'MDI command' property."
 msgstr ""
+"Чтобы увидеть, как команды MDI передаются из виджетов MDI Action, изучите "
+"виджеты, перечисленные в разделе 'Actions' в правом верхнем углу окна, а в "
+"правом нижнем окне на вкладке 'General' выберите свойство 'MDI command'."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:168
 #, no-wrap
 msgid "Exploring the Python callback"
-msgstr ""
+msgstr "Изучение обратного вызова Python"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:171
 msgid "See how a Python callback is integrated into the example:"
-msgstr ""
+msgstr "Посмотрите, как обратный вызов Python интегрирован в пример:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:173
 msgid "In Glade, see the +hits+ label widget (a plain GTK+ widget)."
-msgstr ""
+msgstr "В Glade см. виджет метки +hits+ (простой виджет GTK+)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:174
@@ -64547,6 +64652,8 @@ msgid ""
 "In the +button1+ widget, look at the 'Signals' tab, and find the signal "
 "'pressed' associated with the handler 'on_button_press'."
 msgstr ""
+"В виджете +button1+ перейдите на вкладку 'Signals' и найдите сигнал "
+"'pressed', связанный с обработчиком 'on_button_press'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:175
@@ -64554,6 +64661,8 @@ msgid ""
 "In hitcounter.py, see the method 'on_button_press' and see how it sets the "
 "label property in the 'hits' object."
 msgstr ""
+"В hitcounter.py посмотрите метод 'on_button_press' и посмотрите, как он "
+"устанавливает свойство label в объекте 'hits'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:177
@@ -64562,18 +64671,20 @@ msgid ""
 "handled in more detail in the <<gladevcp:programming,GladeVCP Programming>> "
 "section."
 msgstr ""
+"Это лишь затрагивает концепцию — механизм обратного вызова будет рассмотрен "
+"более подробно в разделе <<gladevcp:programming,GladeVCP Programming>>."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:178
 #, no-wrap
 msgid "Creating and Integrating a Glade user interface"
-msgstr ""
+msgstr "Создание и интеграция пользовательского интерфейса Glade"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:181
 #, no-wrap
 msgid "Prerequisite: Glade installation"
-msgstr ""
+msgstr "Обязательное условие: установка Glade"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:185
@@ -64582,24 +64693,30 @@ msgid ""
 "it is not needed just to run a GladeVCP panel.  If the 'glade' command is "
 "missing, install it with the command:"
 msgstr ""
+"Для просмотра или изменения файлов пользовательского интерфейса Glade вам "
+"необходимо установить Glade 3.38.2 или более позднюю версию — она не нужна "
+"только для запуска панели GladeVCP. Если команда 'glade' отсутствует, "
+"установите ее командой:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:188
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "$ sudo apt install glade\n"
-msgstr ""
+msgstr "$ sudo apt install glade\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:191
 msgid ""
 "Then verify installed version, which must be equal or superior to 3.6.7:"
 msgstr ""
+"Затем проверьте установленную версию, которая должна быть равна или выше 3.6."
+"7:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:194
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "$ glade --version\n"
-msgstr ""
+msgstr "$ glade --version\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:199
@@ -64608,12 +64725,15 @@ msgid ""
 "supported.  This is true for Debian Bullseye, Ubuntu 21 and Mint 21 or "
 "later.  Older versions will not work, you will get a Python error."
 msgstr ""
+"Glade содержит внутренний интерпретатор Python, поддерживается только Python "
+"3. Это справедливо для Debian Bullseye, Ubuntu 21 и Mint 21 или более "
+"поздних версий. Старые версии не будут работать, вы получите ошибку Python."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:200
 #, no-wrap
 msgid "Running Glade to create a new user interface"
-msgstr ""
+msgstr "Запуск Glade для создания нового пользовательского интерфейса"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:205
@@ -64622,6 +64742,10 @@ msgid ""
 "information and a tutorial on Glade, see http://glade.gnome.org.  Some Glade "
 "tips & tricks may also be found on https://www.youtube.com[youtube]."
 msgstr ""
+"В этом разделе лишь описаны начальные шаги, специфичные для LinuxCNC. "
+"Дополнительную информацию и руководство по Glade можно найти на сайте http://"
+"glade.gnome.org. Некоторые советы и рекомендации Glade также можно найти на "
+"https://www.youtube.com[youtube]."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:207
@@ -64629,6 +64753,9 @@ msgid ""
 "Either modify an existing UI component by running +glade <file>.ui+ or start "
 "a new one by just running the +glade+ command from the shell."
 msgstr ""
+"Либо измените существующий компонент пользовательского интерфейса, запустив +"
+"glade <file>.ui+, либо запустите новый, просто запустив команду +glade+ из "
+"оболочки."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:210
@@ -64637,12 +64764,17 @@ msgid ""
 "needs to be set up with `source <linuxcncdir>/scripts/rip-environment`, "
 "otherwise Glade won't find the LinuxCNC-specific widgets."
 msgstr ""
+"Если LinuxCNC не был установлен из пакета, среду оболочки LinuxCNC "
+"необходимо настроить с помощью `source <linuxcncdir>/scripts/rip-environment`"
+", иначе Glade не найдет виджеты, специфичные для LinuxCNC."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:211
 msgid ""
 "When asked for unsaved preferences, just accept the defaults and hit 'Close'."
 msgstr ""
+"Когда вас спросят о несохраненных настройках, просто примите значения по "
+"умолчанию и нажмите 'Close'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:213
@@ -64651,6 +64783,10 @@ msgid ""
 "window.  Set 'window1' as ID in the right pane under the tab 'General'. This "
 "naming is important because GladeVCP relies on it."
 msgstr ""
+"В 'Toplevels' (панель инструментов) выберите 'GtkWindow' (первая запись) в "
+"качестве окна верхнего уровня. Установите 'window1' в качестве "
+"идентификатора на правой панели на вкладке 'General'. Это именование важно, "
+"поскольку GladeVCP полагается на него."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:214
@@ -64658,28 +64794,33 @@ msgid ""
 "From the button with the three dots you can find the LinuxCNC specific "
 "widgets."
 msgstr ""
+"С помощью кнопки с тремя точками вы можете найти виджеты, специфичные для "
+"LinuxCNC."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:215
 msgid ""
 "Add a container like a HAL_Box or a HAL_Table from 'HAL Python' to the frame."
 msgstr ""
+"Добавьте в фрейм контейнер, например HAL_Box или HAL_Table из 'HAL Python'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:216
 msgid "Pick and place some elements like LED, button, etc. within a container."
 msgstr ""
+"Выберите и поместите некоторые элементы, такие как светодиод, кнопка и т. "
+"д., в контейнер."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:218
 msgid "This will look like this:"
-msgstr ""
+msgstr "Это будет выглядеть так:"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:219
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "images/glade-manual-small.png"
-msgstr ""
+msgstr "images/glade-manual-small.png"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:225
@@ -64691,12 +64832,18 @@ msgid ""
 "correctly but there is no point in using it.  The convention for GtkBuilder "
 "file extension is '.ui'."
 msgstr ""
+"Glade имеет тенденцию писать много сообщений в окно оболочки, которые в "
+"большинстве случаев можно игнорировать. Выберите 'File'→'Save as', дайте ему "
+"имя, например 'myui.ui', и убедитесь, что он сохранен как файл 'GtkBuilder' ("
+"переключатель в левом нижнем углу диалогового окна «Save »). GladeVCP также "
+"корректно обрабатывает старый формат 'libglade', но использовать его нет "
+"смысла. Соглашение о расширении файла GtkBuilder — '.ui'."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:226
 #, no-wrap
 msgid "Testing a panel"
-msgstr ""
+msgstr "Тестирование панели"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:229
@@ -64704,12 +64851,14 @@ msgid ""
 "You're now ready to give it a try (while LinuxCNC, e.g. AXIS is running) it "
 "with:"
 msgstr ""
+"Теперь вы готовы попробовать (пока работает LinuxCNC, например, AXIS) с "
+"помощью:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:232
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "gladevcp myui.ui\n"
-msgstr ""
+msgstr "gladevcp myui.ui\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:236
@@ -64719,6 +64868,10 @@ msgid ""
 "option.  If running AXIS, just try 'Show HAL configuration' and inspect its "
 "pins."
 msgstr ""
+"GladeVCP создает компонент HAL, названный так же, как базовое имя файла "
+"пользовательского интерфейса - в данном случае 'myui' - если он не "
+"переопределен опцией `-c <component name>`. Если вы используете AXIS, просто "
+"попробуйте 'Show HAL configuration' и проверьте его контакты."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:240
@@ -64730,6 +64883,14 @@ msgid ""
 "machine.is-on` or one of the `halui.mode` signals, to assure some widgets "
 "appear active only in a certain state."
 msgstr ""
+"Вы можете задаться вопросом, почему виджеты, содержащие 'HAL_Hbox' или "
+"'HAL_Table', отображаются серым цветом (неактивными). Контейнеры HAL имеют "
+"связанный с ними контакт HAL, который по умолчанию отключен, что приводит к "
+"тому, что все содержащиеся в нем виджеты становятся неактивными. Обычным "
+"вариантом использования было бы связывание этих контактов HAL контейнера с "
+"сигналом `halui.machine.is-on` или одним из сигналов `halui.mode`, чтобы "
+"гарантировать, что некоторые виджеты будут активными только в определенном "
+"состоянии."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:242
@@ -64737,12 +64898,14 @@ msgid ""
 "To just activate a container, execute the HAL command `setp gladevcp."
 "<container-name> 1`."
 msgstr ""
+"Чтобы просто активировать контейнер, выполните команду HAL `setp "
+"Gladevcp.<имя-контейнера> 1`."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:243
 #, no-wrap
 msgid "Preparing the HAL command file"
-msgstr ""
+msgstr "Подготовка командного файла HAL"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:247
@@ -64751,6 +64914,9 @@ msgid ""
 "in a separate file with extension '.hal'.  This file is passed via the "
 "+POSTGUI_HALFILE=+ option in the +HAL+ section of your INI file."
 msgstr ""
+"Предлагаемый способ связывания выводов HAL на панели GladeVCP — собрать их в "
+"отдельный файл с расширением '.hal'. Этот файл передается с помощью опции "
+"+POSTGUI_HALFILE=+ в разделе +HAL+ вашего INI-файла."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:249
@@ -64758,12 +64924,14 @@ msgid ""
 "Do not add the GladeVCP HAL command file to the AXIS +[HAL]HALFILE=+ ini "
 "section, this will not have the desired effect - see the following sections."
 msgstr ""
+"Не добавляйте командный файл GladeVCP HAL в раздел AXIS +[HAL]HALFILE=+ ini, "
+"это не даст желаемого эффекта — см. следующие разделы."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:250
 #, no-wrap
 msgid "Integrating into AXIS, like PyVCP"
-msgstr ""
+msgstr "Интеграция в AXIS, например PyVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:253
@@ -64771,34 +64939,46 @@ msgid ""
 "Place the GladeVCP panel in the righthand side panel by specifying the "
 "following in the INI file:"
 msgstr ""
+"Поместите панель GladeVCP на правую боковую панель, указав в INI-файле "
+"следующее:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:259
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[DISPLAY]\n"
 "# add GladeVCP panel where PyVCP used to live:\n"
 "GLADEVCP= -u ./hitcounter.py ./manual-example.ui\n"
 msgstr ""
+"[DISPLAY]\n"
+"# add GladeVCP panel where PyVCP used to live:\n"
+"GLADEVCP= -u ./hitcounter.py ./manual-example.ui\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:263
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[HAL]\n"
 "# HAL commands for GladeVCP components in a tab must be executed via POSTGUI_HALFILE\n"
 "POSTGUI_HALFILE =  ./manual-example.hal\n"
 msgstr ""
+"[HAL]\n"
+"# HAL commands for GladeVCP components in a tab must be executed via "
+"POSTGUI_HALFILE\n"
+"POSTGUI_HALFILE =  ./manual-example.hal\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:267 src/gui/gladevcp.adoc:321
 #: src/gui/gladevcp.adoc:349
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[RS274NGC]\n"
 "# gladevcp Demo specific Oword subs live here\n"
 "SUBROUTINE_PATH = ../../nc_files/gladevcp_lib\n"
 msgstr ""
+"[RS274NGC]\n"
+"# gladevcp Demo specific Oword subs live here\n"
+"SUBROUTINE_PATH = ../../nc_files/gladevcp_lib\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:270
@@ -64806,6 +64986,8 @@ msgid ""
 "The default HAL component name of a GladeVCP application started with the "
 "GLADEVCP option is: `gladevcp`."
 msgstr ""
+"Имя компонента HAL по умолчанию для приложения GladeVCP, запускаемого с "
+"опцией GLADEVCP: `gladevcp`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:272
@@ -64813,12 +64995,16 @@ msgid ""
 "The command line actually run by AXIS in the above configuration is as "
 "follows:"
 msgstr ""
+"Командная строка, фактически запускаемая AXIS в приведенной выше "
+"конфигурации, выглядит следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:275
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x {XID} -u ./hitcounter.py ./manual-example.ui\n"
 msgstr ""
+"halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x {XID} -u ./hitcounter.py "
+"./manual-example.ui\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:278
@@ -64826,33 +65012,41 @@ msgid ""
 "You may add arbitrary `gladevcp` options here, as long as they dont collide "
 "with the above command line options."
 msgstr ""
+"Вы можете добавить сюда произвольные параметры `gladevcp`, если они не "
+"конфликтуют с указанными выше параметрами командной строки."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:280
 msgid ""
 "It is possible to create a custom HAL component name by adding the +-c+ "
 "option:"
-msgstr ""
+msgstr "Можно создать собственное имя компонента HAL, добавив параметр +-c+:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:286
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[DISPLAY]\n"
 "# add GladeVCP panel where PyVCP used to live:\n"
 "GLADEVCP= -c example -u ./hitcounter.py ./manual-example.ui\n"
 msgstr ""
+"[DISPLAY]\n"
+"# add GladeVCP panel where PyVCP used to live:\n"
+"GLADEVCP= -c example -u ./hitcounter.py ./manual-example.ui\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:289
 msgid "The command line actually run by AXIS for the above is:"
 msgstr ""
+"Командная строка, которую фактически запускает AXIS для вышеприведенного:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:292
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "halcmd loadusr -Wn example gladevcp -c example -x {XID} -u ./hitcounter.py ./manual-example.ui\n"
 msgstr ""
+"halcmd loadusr -Wn example gladevcp -c example -x {XID} -u ./hitcounter.py "
+"./manual-example.ui\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:297 src/gui/gladevcp.adoc:354
@@ -64862,6 +65056,11 @@ msgid ""
 "have to copy them to you directory (alternatively, specify a correct "
 "absolute or relative path to the file(s))."
 msgstr ""
+"Спецификаторы файлов, такие как ./hitcounter.py, ./manual-example.ui и т. "
+"д., указывают, что файлы расположены в том же каталоге, что и файл INI. "
+"Возможно, вам придется скопировать их в свой каталог (в качестве "
+"альтернативы укажите правильный абсолютный или относительный путь к "
+"файлу(ам))."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:301
@@ -64872,12 +65071,18 @@ msgid ""
 "nc_files/gladevcp_lib is constructed to work with directories copied by the "
 "configuration picker and when using a run-in-place setup."
 msgstr ""
+"Параметр +[RS274NGC]SUBROUTINE_PATH=+ установлен только для того, чтобы "
+"панель примера нашла подпрограмму Oword (oword.ngc) для виджета MDI Command. "
+"Возможно, в вашей настройке это не понадобится. Спецификатор относительного "
+"пути ../../nc_files/gladevcp_lib создан для работы с каталогами, "
+"скопированными средством выбора конфигурации, а также при использовании "
+"установки запуска на месте."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:303
 #, no-wrap
 msgid "Embedding as a Tab"
-msgstr ""
+msgstr "Встраивание в виде вкладки"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:306
@@ -64885,25 +65090,36 @@ msgid ""
 "To do so, edit your INI file and add to the DISPLAY and HAL sections of INI "
 "file as follows:"
 msgstr ""
+"Для этого отредактируйте свой INI-файл и добавьте в разделы DISPLAY и HAL "
+"INI-файла следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:313
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[DISPLAY]\n"
 "# add GladeVCP panel as a tab next to Preview/DRO:\n"
 "EMBED_TAB_NAME=GladeVCP demo\n"
 "EMBED_TAB_COMMAND=halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x {XID} -u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui\n"
 msgstr ""
+"[DISPLAY]\n"
+"# add GladeVCP panel as a tab next to Preview/DRO:\n"
+"EMBED_TAB_NAME=GladeVCP demo\n"
+"EMBED_TAB_COMMAND=halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x {XID} -"
+"u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:317
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[HAL]\n"
 "# HAL commands for GladeVCP components in a tab must be executed via POSTGUI_HALFILE\n"
 "POSTGUI_HALFILE =  ./gladevcp/manual-example.hal\n"
 msgstr ""
+"[HAL]\n"
+"# HAL commands for GladeVCP components in a tab must be executed via "
+"POSTGUI_HALFILE\n"
+"POSTGUI_HALFILE =  ./gladevcp/manual-example.hal\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:326
@@ -64915,6 +65131,12 @@ msgid ""
 "'halcmd loadusr', and this signifies to AXIS that it does not have to wait "
 "for a HAL component since there is none."
 msgstr ""
+"Обратите внимание на способ запуска команды вкладки `halcmd loadusr` — это "
+"гарантирует, что 'POSTGUI_HALFILE' будет запущен только после того, как "
+"компонент HAL будет готов. В редких случаях вы можете запустить здесь "
+"команду, которая использует вкладку, но не имеет связанного компонента HAL. "
+"Такую команду можно запустить без 'halcmd loadusr', и это означает для AXIS, "
+"что ей не нужно ждать компонента HAL, поскольку его нет."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:328
@@ -64922,6 +65144,9 @@ msgid ""
 "When changing the component name in the above example, note that the names "
 "used in `-Wn <component>` and `-c <component>` must be identical."
 msgstr ""
+"При изменении имени компонента в приведенном выше примере обратите внимание, "
+"что имена, используемые в `-Wn <component>` и `-c <component>`, должны быть "
+"идентичными."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:331
@@ -64930,6 +65155,9 @@ msgid ""
 "demo' near the DRO tab.  Select that tab, you should see the example panel "
 "nicely fit within AXIS."
 msgstr ""
+"Попробуйте это, запустив AXIS — рядом с вкладкой DRO должна появиться новая "
+"вкладка под названием 'GladeVCP demo'. Выберите эту вкладку, и вы увидите, "
+"что пример панели хорошо вписывается в AXIS."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:334
@@ -64937,32 +65165,42 @@ msgid ""
 "Make sure the UI file is the last option passed to GladeVCP in both the "
 "`GLADEVCP=` and `EMBED_TAB_COMMAND=` statements."
 msgstr ""
+"Убедитесь, что файл пользовательского интерфейса является последним "
+"параметром, передаваемым GladeVCP в операторах `GLADEVCP=` и "
+"`EMBED_TAB_COMMAND=`."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:335
 #, no-wrap
 msgid "Integrating into Touchy"
-msgstr ""
+msgstr "Интеграция в Touchy"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:338
 msgid "To do add a GladeVCP tab to 'Touchy', edit your INI file as follows:"
 msgstr ""
+"Чтобы добавить вкладку GladeVCP в 'Touchy', отредактируйте свой INI-файл "
+"следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:345
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[DISPLAY]\n"
 "# add GladeVCP panel as a tab\n"
 "EMBED_TAB_NAME=GladeVCP demo\n"
 "EMBED_TAB_COMMAND=gladevcp -c gladevcp -x {XID} -u ./hitcounter.py -H ./gladevcp-touchy.hal  ./manual-example.ui\n"
 msgstr ""
+"[DISPLAY]\n"
+"# add GladeVCP panel as a tab\n"
+"EMBED_TAB_NAME=GladeVCP demo\n"
+"EMBED_TAB_COMMAND=gladevcp -c gladevcp -x {XID} -u ./hitcounter.py -H "
+"./gladevcp-touchy.hal  ./manual-example.ui\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:356
 msgid "Note the following differences to the AXIS tab setup:"
-msgstr ""
+msgstr "Обратите внимание на следующие отличия от настройки вкладки AXIS:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:358
@@ -64971,6 +65209,9 @@ msgid ""
 "'halui' components so its signals are not available and some shortcuts have "
 "been taken."
 msgstr ""
+"Командный файл HAL немного изменен, поскольку 'Touchy' не использует "
+"компоненты 'halui', поэтому его сигналы недоступны, а некоторые ярлыки были "
+"использованы."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:359
@@ -64978,34 +65219,36 @@ msgid ""
 "There is no 'POSTGUI_HALFILE=' INI option, but passing the HAL command file "
 "on the 'EMBED_TAB_COMMAND=' line is ok."
 msgstr ""
+"Параметр INI 'POSTGUI_HALFILE=' отсутствует, но передача командного файла "
+"HAL в строке 'EMBED_TAB_COMMAND=' допускается."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:360
 msgid "The 'halcmd loaduser -Wn ...' incantation is not needed."
-msgstr ""
+msgstr "Заклинание 'halcmd loaduser -Wn ...' не требуется."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:361
 #, no-wrap
 msgid "GladeVCP command line options"
-msgstr ""
+msgstr "Параметры командной строки GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:364
 msgid "See also `man gladevcp`. These are the GladeVCP command line options:"
-msgstr ""
+msgstr "См. также `man gladevcp`. Это параметры командной строки GladeVCP:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:367
 #, no-wrap
 msgid "Usage: gladevcp [options] myfile.ui\n"
-msgstr ""
+msgstr "Использование: gladevcp [options] myfile.ui\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:369
 #, no-wrap
 msgid "Options:\n"
-msgstr ""
+msgstr "Параметры:\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:372
@@ -65014,6 +65257,8 @@ msgid ""
 "-h, --help::\n"
 "    Show this help message and exit.\n"
 msgstr ""
+"-h, --help::\n"
+"    Показывает это справочное сообщение и выходит.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:375
@@ -65022,6 +65267,9 @@ msgid ""
 "-c NAME::\n"
 "    Set component name to NAME. Default is base name of UI file.\n"
 msgstr ""
+"-c NAME::\n"
+"    Устанавливает имя компонента NAME. По умолчанию используется базовое имя "
+"файла пользовательского интерфейса.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:378
@@ -65030,6 +65278,8 @@ msgid ""
 "-d::\n"
 "    Enable debug output\n"
 msgstr ""
+"-d::\n"
+"    Разрешает вывод отладки\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:382
@@ -65039,6 +65289,11 @@ msgid ""
 "    Set geometry WIDTHxHEIGHT+XOFFSET+YOFFSET. Values are in pixel units, XOFFSET/YOFFSET is referenced from top left of screen.\n"
 "    Use -g WIDTHxHEIGHT for just setting size or -g +XOFFSET+YOFFSET for just position\n"
 msgstr ""
+"-g GEOMETRY::\n"
+"     Настройте геометрию WIDTHxHEIGHT+XOFFSET+YOFFSET. Значения указаны в "
+"пикселях, XOFFSET/YOFFSET отсчет от верхнего левого угла экрана.\n"
+"     Используйте -g WIDTHxHEIGHT для установки размера или -g +XOFFSET+"
+"YOFFSET для простого позиционирования.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:385
@@ -65047,6 +65302,9 @@ msgid ""
 "-H FILE::\n"
 "    Execute HAL statements from FILE with halcmd after the component is set up and ready\n"
 msgstr ""
+"-H FILE::\n"
+"    Выполняет инструкции HAL из FILE с помощью halcmd после того, как "
+"компонент настроен и готов.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:389
@@ -65056,6 +65314,10 @@ msgid ""
 "    Force panel window to maximize.\n"
 "    Together with the -g geometry option one can move the panel to a second monitor and force it to use all of the screen\n"
 msgstr ""
+"-m MAXIMUM::\n"
+"    Принудительно развернуть окно панели.\n"
+"    Вместе с опцией геометрии -g можно переместить панель на второй монитор "
+"и заставить ее использовать весь экран.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:392
@@ -65064,6 +65326,9 @@ msgid ""
 "-t THEME::\n"
 "    Set gtk theme. Default is system theme. Different panels can have different themes.\n"
 msgstr ""
+"-t THEME::\n"
+"    Устанавливает тему GTK. По умолчанию — системная тема. Разные панели "
+"могут иметь разные темы.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:395
@@ -65072,6 +65337,9 @@ msgid ""
 "-x XID::\n"
 "    Re-parent GladeVCP into an existing window XID instead of creating a new top level window\n"
 msgstr ""
+"-x XID::\n"
+"    Переназначает уровень GladeVCP в XID существующего окна вместо создания "
+"нового окна верхнего уровня.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:398
@@ -65080,6 +65348,9 @@ msgid ""
 "-u FILE::\n"
 "    Use File's as additional user defined modules with handlers\n"
 msgstr ""
+"-u FILE::\n"
+"    Использовать файлы в качестве дополнительных пользовательских модулей с "
+"обработчиками.\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:401
@@ -65088,12 +65359,14 @@ msgid ""
 "-U USEROPT::\n"
 "    pass USEROPTs to Python modules\n"
 msgstr ""
+"-U USEROPT::\n"
+"    передать USEROPT в модули Python\n"
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:403
 #, no-wrap
 msgid "Understanding the GladeVCP startup process"
-msgstr ""
+msgstr "Понимание процесса запуска GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:407
@@ -65102,31 +65375,36 @@ msgid ""
 "does therefore help to understand the startup process of LinuxCNC and how "
 "this relates to GladeVCP."
 msgstr ""
+"Шаги интеграции, описанные выше, кажутся немного сложными, и это так. Таким "
+"образом, это помогает понять процесс запуска LinuxCNC и то, как он связан с "
+"GladeVCP."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:409
 msgid "The normal LinuxCNC startup process does the following:"
-msgstr ""
+msgstr "Обычный процесс запуска LinuxCNC выполняет следующее:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:411
 msgid "The realtime environment is started."
-msgstr ""
+msgstr "Запускается среда реального времени."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:412
 msgid "All HAL components are loaded."
-msgstr ""
+msgstr "Загружаются все компоненты HAL."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:413
 msgid "The HAL components are linked together through the .hal cmd scripts."
-msgstr ""
+msgstr "Компоненты HAL связаны друг с другом посредством сценариев .hal cmd."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:414
 msgid "`task`, `iocontrol` and eventually the user interface is started."
 msgstr ""
+"`task`, `iocontrol` и, в конечном итоге, запускается пользовательский "
+"интерфейс."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:415
@@ -65134,16 +65412,20 @@ msgid ""
 "Pre-GladeVCP the assumption was: by the time the UI starts, all of HAL is "
 "loaded, plumbed and ready to go."
 msgstr ""
+"До GladeVCP предполагалось, что к моменту запуска пользовательского "
+"интерфейса весь HAL загружен, подключен и готов к работе."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:417
 msgid "The introduction of GladeVCP brought the following issue:"
-msgstr ""
+msgstr "Внедрение GladeVCP привело к следующей проблеме:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:419
 msgid "GladeVCP panels need to be embedded in a master GUI window setup."
 msgstr ""
+"Панели GladeVCP должны быть встроены в основную настройку окна графического "
+"интерфейса."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:420
@@ -65152,6 +65434,9 @@ msgid ""
 "AXIS, or Touchy, Gscreen, or GMOCCAPY (embedded window or as an embedded "
 "tab)."
 msgstr ""
+"Панели GladeVCP должны быть встроены в основные настройки окна графического "
+"пользовательского интерфейса, например, AXIS или Touchy, Gscreen или "
+"GMOCCAPY (встроенное окно или в виде встроенной вкладки)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:421
@@ -65159,12 +65444,16 @@ msgid ""
 "This requires the master GUI to run before the GladeVCP window can be hooked "
 "into the master GUI."
 msgstr ""
+"Для этого необходимо, чтобы главный ГИП был запущен до того, как окно "
+"GladeVCP можно будет подключить к главному ГИП."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:422
 msgid ""
 "However, GladeVCP is also a HAL component, and creates HAL pins of its own."
 msgstr ""
+"Однако GladeVCP также является компонентом HAL и создает собственные "
+"контакты HAL."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:423
@@ -65172,6 +65461,8 @@ msgid ""
 "As a consequence, all HAL plumbing involving GladeVCP HAL pins as source or "
 "destination must be run *after* the GUI has been set up."
 msgstr ""
+"Как следствие, все компоненты HAL, связанные с контактами HAL GladeVCP в "
+"качестве источника или приемника, должны запускаться *после* настройки ГИП."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:429
@@ -65187,6 +65478,16 @@ msgid ""
 "with an error message indicating that the GladeVCP HAL component is not "
 "available."
 msgstr ""
+"Это задача `POSTGUI_HALFILE`. Эта опция INI проверяется ГИП. Если ГИП "
+"обнаруживает эту опцию, он запускает соответствующий файл HAL после "
+"настройки любой встроенной панели GladeVCP. Однако, он не проверяет, "
+"действительно ли используется панель GladeVCP, и в этом случае cmd-файл HAL "
+"запускается нормально. Поэтому, если вы НЕ запускаете GladeVCP через "
+"`GLADEVCP` или `EMBED_TAB` и т. д., но позже в отдельном окне оболочки или "
+"через какой-либо другой механизм, командный файл HAL в `POSTGUI_HALFILE` "
+"будет выполнен слишком рано. Предполагая, что здесь упоминаются контакты "
+"GladeVCP, это завершится неудачно с сообщением об ошибке, указывающим, что "
+"компонент GladeVCP HAL недоступен."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:431
@@ -65194,6 +65495,8 @@ msgid ""
 "So, in case you run GladeVCP from a separate shell window (i.e., not started "
 "by the GUI in an embedded fashion):"
 msgstr ""
+"Итак, если вы запускаете GladeVCP из отдельного окна оболочки (т. е. не "
+"запускается встроенным ГИП):"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:433
@@ -65201,6 +65504,9 @@ msgid ""
 "You cannot rely on the `POSTGUI_HALFILE` INI option causing the HAL commands "
 "being run 'at the right point in time', so comment that out in the INI file."
 msgstr ""
+"Вы не можете полагаться на параметр INI `POSTGUI_HALFILE`, вызывающий запуск "
+"команд HAL 'в нужный момент времени', поэтому закомментируйте это в "
+"INI-файле."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:434
@@ -65208,12 +65514,14 @@ msgid ""
 "Explicitly pass the HAL command file which refers to GladeVCP pins to "
 "GladeVCP with the `-H <halcmd file>` option (see previous section)."
 msgstr ""
+"Явно передайте командный файл HAL, который ссылается на контакты GladeVCP, в "
+"GladeVCP с опцией `-H <halcmd file>` (см. предыдущий раздел)."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:435
 #, no-wrap
 msgid "HAL Widget reference"
-msgstr ""
+msgstr "Ссылка на виджет HAL"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:441
@@ -65225,6 +65533,13 @@ msgid ""
 "in Glade's 'HAL Python' widget group.  Many HAL specific fields in the Glade "
 "'General' section have an associated mouse-over tool tip."
 msgstr ""
+"GladeVCP включает в себя коллекцию виджетов Gtk с прикрепленными контактами "
+"HAL, называемыми виджетами HAL, предназначенными для управления, отображения "
+"или иного взаимодействия со слоем HAL LinuxCNC. Они предназначены для "
+"использования с редактором пользовательского интерфейса Glade. При "
+"правильной установке виджеты HAL должны появиться в группе виджетов Glade "
+"'HAL Python'. Многие поля, специфичные для HAL, в разделе 'General' Glade "
+"имеют соответствующую всплывающую подсказку при наведении курсора мыши."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:448
@@ -65237,11 +65552,20 @@ msgid ""
 "of GladeVCP widgets that you can connect to a HAL signal.  Another class of "
 "helper widgets allow you to organize and label your panel."
 msgstr ""
+"Сигналы HAL бывают двух вариантов: биты и числа. Биты — это сигналы "
+"выключения/включения. Числа могут быть типа \"float\", \"s32\" или \"u32\". "
+"Дополнительную информацию о типах данных HAL см. в <<sec:hal-data,HAL "
+"manual>>. Виджеты GladeVCP могут либо отображать значение сигнала с помощью "
+"виджета индикатора, либо изменять значение сигнала с помощью виджета "
+"управления. Таким образом, существует четыре класса виджетов GladeVCP, "
+"которые можно подключить к сигналу HAL. Другой класс вспомогательных "
+"виджетов позволяет вам организовывать и маркировать панель."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:450
 msgid "Widgets for indicating \"bit\" signals: <<gladevcp:hal-led,HAL_LED>>"
 msgstr ""
+"Виджеты для индикации \"битовых\" сигналов: <<gladevcp:hal-led,HAL_LED>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:451
@@ -65249,6 +65573,8 @@ msgid ""
 "Widgets for controlling \"bit\" signals: <<gladevcp:hal-buttons,HAL_Button "
 "HAL_RadioButton HAL_CheckButton>>"
 msgstr ""
+"Виджеты для управления \"битовыми\" сигналами: <<gladevcp:hal-"
+"buttons,HAL_Button HAL_RadioButton HAL_CheckButton>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:454
@@ -65257,6 +65583,9 @@ msgid ""
 "<<gladevcp:hal-progressbar,HAL_ProgressBar>>, <<gladevcp:hal-bars,HAL_HBar "
 "and HAL_VBar>>, <<gladevcp:hal-meter,HAL_Meter>>"
 msgstr ""
+"Виджеты для индикации \"числовых\" сигналов: <<gladevcp:hal-"
+"label,HAL_Label>>, <<gladevcp:hal-progressbar,HAL_ProgressBar>>, <<gladevcp"
+":hal-bars,HAL_HBar and HAL_VBar>>, <<gladevcp:hal-meter,HAL_Meter>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:456
@@ -65265,6 +65594,10 @@ msgid ""
 "HAL_SpinButton>>, <<gladevcp:hal-scales,HAL_HScale and HAL_VScale>>, "
 "<<gladevcp:jogwheel,Jog Wheel>>, <<gladevcp:speedcontrol,Speed Control>>"
 msgstr ""
+"Виджеты для управления \"числовыми\" сигналами: <<gladevcp:hal-"
+"spinbutton,HAL_SpinButton>>, <<gladevcp:hal-scales,HAL_HScale и "
+"HAL_VScale>>, <<gladevcp:jogwheel,Jog Wheel>>, <<gladevcp:speedcontrol "
+",Speed Control>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:457
@@ -65272,11 +65605,15 @@ msgid ""
 "Sensitive control widgets: <<gladevcp:hal-table,State_Sensitive_Table "
 "HAL_Table and HAL_HBox>>"
 msgstr ""
+"Виджеты управления чувствительностью : <<gladevcp:hal-"
+"table,State_Sensitive_Table HAL_Table и HAL_HBox>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:458
 msgid "Tool Path preview: <<gladevcp:hal-gremlin,HAL_Gremlin>>"
 msgstr ""
+"Предварительный просмотр пути инструмента: <<gladevcp:hal-"
+"gremlin,HAL_Gremlin>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:460
@@ -65284,12 +65621,15 @@ msgid ""
 "Widgets to show axis positions: <<gladevcp:dro_widget,DRO Widget>>, "
 "<<gladevcp:combi_dro,Combi DRO Widget>>"
 msgstr ""
+"Виджеты для отображения положения осей: <<gladevcp:dro_widget,DRO Widget>>, "
+"<<gladevcp:combi_dro,Combi DRO Widget>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:461
 msgid ""
 "Widgets for file handling: <<gladevcp:iconview,IconView File Selection>>"
 msgstr ""
+"Виджеты для работы с файлами: <<gladevcp:iconview,IconView File Selection>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:462
@@ -65297,6 +65637,8 @@ msgid ""
 "Widgets for display/edit of all axes offsets: <<gladevcp:offsetpage,"
 "OffsetPage>>"
 msgstr ""
+"Виджеты для отображения/редактирования смещений всех осей: "
+"<<gladevcp:offsetpage,OffsetPage>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:463
@@ -65304,6 +65646,8 @@ msgid ""
 "Widgets for display/edit of all tool offsets: <<gladevcp:tooledit,Tooloffset "
 "editor>>"
 msgstr ""
+"Виджеты для отображения/редактирования всех коррекций инструмента: "
+"<<gladevcp:tooledit,Tooloffset editor>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:464
@@ -65311,6 +65655,8 @@ msgid ""
 "Widget for G-code display and edit: <<gladevcp:hal-sourceview,"
 "HAL_Sourceview>>"
 msgstr ""
+"Виджет для отображения и редактирования G-кода: <<gladevcp:hal-"
+"sourceview,HAL_Sourceview>>"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:465
@@ -65318,12 +65664,14 @@ msgid ""
 "Widget for MDI input and history display: <<gladevcp:mdi-history,MDI "
 "History>>"
 msgstr ""
+"Виджет для ввода MDI и отображения истории: <<gladevcp:mdi-history,MDI "
+"History>>"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:466
 #, no-wrap
 msgid "Widget and HAL pin naming"
-msgstr ""
+msgstr "Именование виджетов и контактов HAL"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:469
@@ -65331,6 +65679,8 @@ msgid ""
 "Most HAL widgets have a single associated HAL pin with the same HAL name as "
 "the widget (glade: General→Name)."
 msgstr ""
+"Большинство виджетов HAL имеют один связанный контакт HAL с тем же именем "
+"HAL, что и виджет (поляна: General→Name)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:471
@@ -86230,13 +86580,13 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/pyvcp.adoc:268
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "<led halpin=\"my-led\"/>\n"
 msgstr "<led halpin=\"my-led\"/>\n"
 
 #. type: delimited block -
 #: src/gui/pyvcp.adoc:275
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "<led><halpin>\"my-led\"</halpin></led>\n"
 msgstr "<led><halpin>\"my-led\"</halpin></led>\n"
 
@@ -86246,8 +86596,8 @@ msgid ""
 "When the attribute-based syntax is used, the following rules are used to "
 "turn the attributes value into a Python value:"
 msgstr ""
-"При использовании синтаксиса на основе атрибутов для преобразования значения "
-"атрибута в значение Python используются следующие правила:"
+"Когда используются синтаксис на основе атрибутов, для преобразования "
+"значения атрибута в значение Python используются следующие правила:"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:282
@@ -86603,7 +86953,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:393
 #, no-wrap
 msgid "LEDs"
-msgstr "Светодиоды"
+msgstr "СИДы"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:397
@@ -86611,9 +86961,9 @@ msgid ""
 "A LED is used to indicate the status of a 'bit' halpin.  The LED color will "
 "be on_color when the halpin is true, and off_color otherwise."
 msgstr ""
-"Светодиод используется для индикации состояния 'bit' контакта HAL. Цвет "
-"светодиода будет on_color, если halpin имеет значение true, и off_color в "
-"противном случае."
+"СИД используется для индикации состояния 'bit' контакта HAL. Цвет светодиода "
+"будет on_color, если halpin имеет значение true, и off_color в противном "
+"случае."
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:399
@@ -86623,7 +86973,7 @@ msgstr "'<led></led>' - создает круглый СИД"
 #. type: Plain text
 #: src/gui/pyvcp.adoc:400
 msgid "'<rectled></rectled>' - makes a rectangle LED"
-msgstr "'<rectled></rectled>' - создает квадратный СИД"
+msgstr "'<rectled></rectled>' - создает прямоугольный СИД"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:401
@@ -86669,7 +87019,7 @@ msgstr "'<height>__n__</height>' - задает высоту светодиод�
 #. type: Plain text
 #: src/gui/pyvcp.adoc:408
 msgid "'<width>__n__</width>' - sets the width of the LED in pixels."
-msgstr "'<width>__n__</width>' - устанавливает ширину светодиода в пикселях."
+msgstr "'<width>__n__</width>' - устанавливает ширину СИД в пикселях."
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:409
@@ -86685,8 +87035,8 @@ msgid ""
 "'<disabled_color>__color__</disabled_color>' - sets the color of the LED to "
 "_color_ when the pin is disabled."
 msgstr ""
-"'<disabled_color>__color__</disabled_color>' - устанавливает цвет светодиода "
-"в _color_, когда контакт запрещен."
+"'<disabled_color>__color__</disabled_color>' - устанавливает цвет СИД в "
+"_color_, когда контакт запрещен."
 
 #. type: Block title
 #: src/gui/pyvcp.adoc:411
@@ -86728,7 +87078,7 @@ msgstr "images/pyvcp_led.png"
 #: src/gui/pyvcp.adoc:428
 #, no-wrap
 msgid "Rectangle LED"
-msgstr "Квадратный СИД"
+msgstr "Прямоугольный СИД"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:431
@@ -86776,7 +87126,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:450
 #, no-wrap
 msgid "Simple Rectangle LED Example"
-msgstr "Пример простого прямоугольного светодиода"
+msgstr "Пример простого прямоугольного СИД"
 
 #. type: Target for macro image
 #: src/gui/pyvcp.adoc:451
@@ -89617,12 +89967,16 @@ msgid ""
 "spindle-rev bit. You can't link the spindle-fwd bit twice so you use the "
 "signal that it was linked to."
 msgstr ""
+"Некоторые строки, возможно, потребуют пояснений. Линия индикатора вперед "
+"использует сигнал, созданный в файле custom.hal, тогда как индикатор обратно "
+"должен использовать бит шпинделя spindle-rev. Вы не можете связать бит "
+"шпинделя spindle-fwd, поэтому вы используете сигнал, с которым он был связан."
 
 #. type: Title ==
 #: src/gui/pyvcp-examples.adoc:478
 #, no-wrap
 msgid "Rapid to Home Button"
-msgstr ""
+msgstr "Кнопка быстрого приведения в исходное положение"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:483
@@ -89631,12 +89985,15 @@ msgid ""
 "all the axis back to the home position. This example assumes you don't have "
 "a PyVCP panel."
 msgstr ""
+"В этом примере создается кнопка на боковой панели PyVCP, при нажатии которой "
+"все оси возвращаются в исходное положение. В этом примере предполагается, "
+"что у вас нет панели PyVCP."
 
 #. type: Target for macro image
 #: src/gui/pyvcp-examples.adoc:484
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "images/pyvcp-rth.png"
-msgstr ""
+msgstr "images/pyvcp-rth.png"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:488
@@ -89645,10 +90002,12 @@ msgid ""
 "named 'rth.xml'. In the 'rth.xml' file add the following code to create the "
 "button."
 msgstr ""
+"В каталоге конфигурации создайте XML-файл. В этом примере он называется "
+"'rth.xml'. В файле 'rth.xml' добавьте следующий код для создания кнопки."
 
 #. type: delimited block -
 #: src/gui/pyvcp-examples.adoc:497
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "<pyvcp>\n"
 "<!-- rapid to home button example -->\n"
@@ -89658,6 +90017,13 @@ msgid ""
 "</button>\n"
 "</pyvcp>\n"
 msgstr ""
+"<pyvcp>\n"
+"<!-- rapid to home button example -->\n"
+"<button>\n"
+"<halpin>\"rth-button\"</halpin>\n"
+"<text>\"Rapid to Home\"</text>\n"
+"</button>\n"
+"</pyvcp>\n"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:501
@@ -89665,12 +90031,14 @@ msgid ""
 "Open your INI file with a text editor and in the [DISPLAY] section add the "
 "following line. This is what loads the PyVCP panel."
 msgstr ""
+"Откройте INI-файл в текстовом редакторе и в разделе [DISPLAY] добавьте "
+"следующую строку. Это то, что загружает панель PyVCP."
 
 #. type: delimited block -
 #: src/gui/pyvcp-examples.adoc:505
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "PYVCP = rth.xml\n"
-msgstr ""
+msgstr "PYVCP = rth.xml\n"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:509
@@ -89678,17 +90046,19 @@ msgid ""
 "If you don't have a [HALUI] section in the INI file create it and add the "
 "following MDI command."
 msgstr ""
+"Если у вас нет раздела [HALUI] в INI-файле, создайте его и добавьте "
+"следующую команду MDI."
 
 #. type: delimited block -
 #: src/gui/pyvcp-examples.adoc:513
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "MDI_COMMAND = G53 G0 X0 Y0 Z0\n"
-msgstr ""
+msgstr "MDI_COMMAND = G53 G0 X0 Y0 Z0\n"
 
 #. type: delimited block =
 #: src/gui/pyvcp-examples.adoc:518
 msgid "Information about <<gcode:g53,G53>> and <<gcode:g0,G0>> G-codes."
-msgstr ""
+msgstr "Информация о G-кодах <<gcode:g53,G53>> и <<gcode:g0,G0>>."
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:522
@@ -89696,12 +90066,14 @@ msgid ""
 "In the [HAL] section if you don't have a post gui file add the following and "
 "create a file called 'postgui.hal'."
 msgstr ""
+"Если у вас нет файла post gui, в разделе [HAL] добавьте следующее и создайте "
+"файл с именем 'postgui.hal'."
 
 #. type: delimited block -
 #: src/gui/pyvcp-examples.adoc:526
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "POSTGUI_HALFILE = postgui.hal\n"
-msgstr ""
+msgstr "POSTGUI_HALFILE = postgui.hal\n"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:530
@@ -89709,23 +90081,25 @@ msgid ""
 "In the 'postgui.hal' file add the following code to link the PyVCP button to "
 "the MDI command."
 msgstr ""
+"В файле 'postgui.hal' добавьте следующий код, чтобы связать кнопку PyVCP с "
+"командой MDI."
 
 #. type: delimited block -
 #: src/gui/pyvcp-examples.adoc:534
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "net rth halui.mdi-command-00 <= pyvcp.rth-button\n"
-msgstr ""
+msgstr "net rth halui.mdi-command-00 <= pyvcp.rth-button\n"
 
 #. type: delimited block =
 #: src/gui/pyvcp-examples.adoc:539
 msgid "Information about the <<sub:hal-net, net>> command"
-msgstr ""
+msgstr "Информация о команде <<sub:hal-net, net>>"
 
 #. type: Title =
 #: src/gui/qtdragon.adoc:5
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "QtDragon GUI(((QtDragon)))"
-msgstr ""
+msgstr "QtDragon GUI(((QtDragon)))"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:22
@@ -89740,6 +90114,17 @@ msgid ""
 "raise the spindle during a pause.  If you the VersaProbe option and remap "
 "code you can add auto tool length probing at tool changes."
 msgstr ""
+"QtDragon и QtDragon_hd созданы с использованием инфраструктуры QtVCP. Это "
+"творческое видение форумной личности Persei8. Большая часть этого основана "
+"на превосходной работе других членов сообщества LinuxCNC. Версия LinuxCNC "
+"адаптирована из версий Persei8 на Github. В первую очередь он предназначен "
+"для станков с 3/4 осями, таких как фрезерные  станки. Он хорошо работает с "
+"сенсорным экраном и/или мышью. QtDragon поддерживает несколько способов "
+"подключения инструментов и проверки заготовок. Вы можете использовать "
+"возможности внешних смещений LinuxCNC для автоматического подъема шпинделя "
+"во время паузы. Если вы используете опцию VersaProbe и переназначаете код, "
+"вы можете добавить автоматическое измерение длины инструмента при смене "
+"инструмента."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:27
@@ -89748,18 +90133,22 @@ msgid ""
 "and oddities are possible. Please test carefully when using a dangerous "
 "machine.  Please forward reports to the forum or maillist."
 msgstr ""
+"QtDragon и QtVCP — относительно новые программы, добавленные в LinuxCNC. "
+"Возможны баги и странности. Пожалуйста, проводите тщательную проверку при "
+"использовании опасного станка. Пожалуйста, направляйте отчеты на форум или в "
+"список рассылки."
 
 #. type: Labeled list
 #: src/gui/qtdragon.adoc:28 src/user/user-intro.adoc:139
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "QtDragon"
-msgstr ""
+msgstr "QtDragon"
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:30
 #, no-wrap
 msgid "QtDragon - 3 or 4 axis sample (1440x860) in silver theme"
-msgstr ""
+msgstr "QtDragon — образец с 3 или 4 осями (1440x860) в серебряной теме"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/qtdragon.adoc:31 src/gui/qtvcp.adoc:27

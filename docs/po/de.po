@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-11-01 08:44+0100\n"
-"PO-Revision-Date: 2023-10-19 01:50+0000\n"
+"PO-Revision-Date: 2023-11-03 16:28+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.1\n"
+"X-Generator: Weblate 5.2-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -53724,10 +53724,9 @@ msgstr "G73 Bohrzyklus mit Spanbrecher(((G73 Bohrzyklus mit Spanbrecher)))"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:1783
-#, fuzzy, no-wrap
-#| msgid "G73 X- Y- Z- R- Q- <L->\n"
+#, no-wrap
 msgid "G73 X- Y- Z- R- Q- P- <L->\n"
-msgstr "G73 X- Y- Z- R- Q- <L->\n"
+msgstr "G73 X- Y- Z- R- Q- P- <L->\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1786
@@ -53983,18 +53982,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1863
-#, fuzzy
-#| msgid ""
-#| "When G7 'Lathe Diameter Mode' is in force the values for 'I', 'J' and 'K' "
-#| "are diameter measurements. When G8 'Lathe Radius Mode' is in force the "
-#| "values for 'I', 'J' and 'K' are radius measurements."
 msgid ""
 "When G7 'Lathe Diameter Mode' is in force the values for 'I', 'J' and 'K' "
 "are diameter measurements.  When G8 'Lathe Radius Mode' is in force the "
 "values for 'I', 'J' and 'K' are radius measurements."
 msgstr ""
 "Wenn G7 'Drehmaschinen Durchmesser Modus' (engl. Lathe Diameter Mode') aktiv "
-"ist, sind die Werte für 'I', 'J' und 'K' Durchmessermessungen. Wenn G8 "
+"ist, sind die Werte für 'I', 'J' und 'K' Durchmessermessungen.  Wenn G8 "
 "'Drehradiusmodus' in Kraft ist, sind die Werte für 'I', 'J' und 'K' "
 "Radiusmessungen."
 
@@ -54035,33 +54029,19 @@ msgstr "Optionale Einstellungen"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1876
-#, fuzzy
-#| msgid ""
-#| "'$-' - The spindle number to which the motion will be synchronised "
-#| "(default 0).  For example if $1 is programmed then the motion will begin "
-#| "on the reset of spindle.1.index-enable and proceed in synchrony with the "
-#| "value of spindle.1.revs"
 msgid ""
 "'$-' - The spindle number to which the motion will be synchronised (default "
 "0).  For example if $1 is programmed then the motion will begin on the reset "
 "of `spindle.1.index-enable` and proceed in synchrony with the value of "
 "`spindle.1.revs`."
 msgstr ""
-"$-' - Die Spindelnummer, mit der die Bewegung synchronisiert werden soll "
-"(Standardwert 0).  Wird z.B. $1 programmiert, beginnt die Bewegung mit dem "
-"Reset von spindle.1.index-enable und verläuft synchron mit dem Wert von "
-"spindle.1.revs"
+"'$-' - Die Spindelnummer, mit der die Bewegung synchronisiert werden soll ("
+"Standardwert 0).  Wird z.B. $1 programmiert, beginnt die Bewegung mit dem "
+"Reset von `spindle.1.index-enable` und verläuft synchron mit dem Wert von "
+"`spindle.1.revs`."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1881
-#, fuzzy
-#| msgid ""
-#| "'R-' - The 'depth degression'. 'R1.0' selects constant depth on "
-#| "successive threading passes. 'R2.0' selects constant area.  Values "
-#| "between 1.0 and 2.0 select decreasing depth but increasing area.  Values "
-#| "above 2.0 select decreasing area.  Beware that unnecessarily high "
-#| "degression values will cause a large number of passes to be used. "
-#| "(degression = a descent by stages or steps.)"
 msgid ""
 "'R-' - The 'depth degression'. 'R1.0' selects constant depth on successive "
 "threading passes. 'R2.0' selects constant area.  Values between 1.0 and 2.0 "
@@ -54075,7 +54055,7 @@ msgstr ""
 "Werte zwischen 1,0 und 2,0 wählen eine abnehmende Tiefe bei zunehmender "
 "Fläche.  Werte über 2,0 wählen eine abnehmende Fläche.  Beachten Sie, dass "
 "unnötig hohe Degressionswerte dazu führen, dass eine große Anzahl von "
-"Durchgängen verwendet wird. (Degression = ein stufenweiser Abstieg)"
+"Durchgängen verwendet wird.  (Degression = ein stufenweiser Abstieg)"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1884
@@ -54088,13 +54068,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1888
-#, fuzzy
-#| msgid ""
-#| "'Q-' - The 'compound slide angle' is the angle (in degrees) describing to "
-#| "what extent successive passes should be offset along the drive line.  "
-#| "This is used to cause one side of the tool to remove more material than "
-#| "the other. A positive 'Q' value causes the leading edge of the tool to "
-#| "cut more heavily.  Typical values are 29, 29.5 or 30."
 msgid ""
 "'Q-' - The 'compound slide angle' is the angle (in degrees) describing to "
 "what extent successive passes should be offset along the drive line.  This "
@@ -55312,10 +55285,9 @@ msgstr "G83 Tiefbohrzyklus mit Spanbruch und Entspänen (engl. peck drilling cyc
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:2381
-#, fuzzy, no-wrap
-#| msgid "G83 (X- Y- Z-) or (U- V- W-) R- L- Q-\n"
+#, no-wrap
 msgid "G83 (X- Y- Z-) or (U- V- W-) R- L- Q- P-\n"
-msgstr "G83 (X- Y- Z-) or (U- V- W-) R- L- Q-\n"
+msgstr "G83 (X- Y- Z-) or (U- V- W-) R- L- Q- P-\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2392
@@ -56271,10 +56243,8 @@ msgstr "(X, Y, Z oder U, V, W gelten für Festzyklen, je nach aktiver Ebene)"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:70
-#, fuzzy
-#| msgid "<a href=\"gcode/g-code.html#gcode:g0\">G0</a>"
 msgid "<a href=\"gcode/g-code.html#gcode:g70\">G70</a>"
-msgstr "<a href=\"gcode/g-code.html#gcode:g0\">G0</a>"
+msgstr "<a href=\"gcode/g-code.html#gcode:g70\">G70</a>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:70 html/gcode.html:71
@@ -56283,10 +56253,8 @@ msgstr ""
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:71
-#, fuzzy
-#| msgid "<a href=\"gcode/g-code.html#gcode:g41-g42\">G41,G42</a>"
 msgid "<a href=\"gcode/g-code.html#gcode:g71-g72\">G71 G72</a>"
-msgstr "<a href=\"gcode/g-code.html#gcode:g41-g42\">G41,G42</a>"
+msgstr "<a href=\"gcode/g-code.html#gcode:g71-g72\">G71 G72</a>"
 
 #. type: Content of: <html><body><table><tbody><tr><td>
 #: html/gcode.html:72
@@ -60651,12 +60619,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:134
-#, fuzzy
-#| msgid ""
-#| "Subroutines can change the value of parameters above #30 and those "
-#| "changes will be visible to the calling code. Subroutines may also change "
-#| "the value of <<gcode:named-parameters,global named parameters>> (i.e. "
-#| "parameters whose names begin with the underscore character \"`_`\");"
 msgid ""
 "Subroutines can change the value of parameters above #30 and those changes "
 "will be visible to the calling code.  Subroutines may also change the value "
@@ -60664,10 +60626,10 @@ msgid ""
 "names begin with the underscore character \"`_`\")."
 msgstr ""
 "Unterprogramme können den Wert von Parametern oberhalb von #30 ändern und "
-"diese Änderungen werden für den aufrufenden Code sichtbar sein. "
+"diese Änderungen werden für den aufrufenden Code sichtbar sein.  "
 "Unterprogramme können auch den Wert von <<gcode:named-parameters,global "
 "named parameters>> (d.h. Parameter, deren Namen mit dem Unterstrich \"`_`\" "
-"beginnen) ändern;"
+"beginnen) ändern."
 
 #. type: Title ===
 #: src/gcode/o-code.adoc:136
@@ -66990,24 +66952,17 @@ msgstr "Werkzeug-E/A (engl. tool I/O)(((Werkzeug-E/A)))"
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:148
-#, fuzzy
-#| msgid ""
-#| "The non-realtime program specified by `[EMCIO]EMCIO = io` is "
-#| "conventionally used for tool changer management (and other io functions "
-#| "for enabling LinuxCNC and the control of coolant/lube hardware).  The HAL "
-#| "pins used for tool management are prefixed with `iocontrol.0.`."
 msgid ""
 "The non-realtime program specified by *[EMCIO]EMCIO = io* is conventionally "
 "used for tool changer management (and other io functions for enabling "
 "LinuxCNC and the control of coolant hardware).  The HAL pins used for tool "
 "management are prefixed with *iocontrol.0.*."
 msgstr ""
-"Das durch `[EMCIO]EMCIO = io` spezifizierte nicht-Echtzeit-Programm wird "
+"Das durch *[EMCIO]EMCIO = io* spezifizierte nicht-Echtzeit-Programm wird "
 "üblicherweise für die Werkzeugwechsler-Verwaltung (und andere E/A (I/O)-"
-"Funktionen zum Aktivieren von LinuxCNC und die Steuerung von Kühlmittel-/"
-"Schmiermittel-Hardware) verwendet.  Die HAL-Pins, die für die "
-"Werkzeugverwaltung verwendet werden, sind mit dem Präfix `iocontrol.0.` "
-"versehen."
+"Funktionen zum Aktivieren von LinuxCNC und die Steuerung von Kühlmittel-"
+"Hardware) verwendet.  Die HAL-Pins, die für die Werkzeugverwaltung verwendet "
+"werden, sind mit dem Präfix *iocontrol.0.* versehen."
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:151
@@ -67038,10 +66993,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:156
-#, fuzzy
-#| msgid ""
-#| "Tooldata is accessed by an ordered index (idx) that depends on the type "
-#| "of toolchanger specified by `[EMCIO]RANDOM_TOOLCHANGER=type`."
 msgid ""
 "Tooldata is accessed by an ordered index (idx) that depends on the type of "
 "toolchanger specified by `[EMCIO]RANDOM_TOOLCHANGER=`__type__."
@@ -67286,10 +67237,9 @@ msgstr ""
 
 #. type: Block title
 #: src/gcode/tool-compensation.adoc:215
-#, fuzzy, no-wrap
-#| msgid "Fixed Location Tool Changers "
+#, no-wrap
 msgid "Fixed Location Tool Changers"
-msgstr "Werkzeugwechsler mit festen Plätzen "
+msgstr "Werkzeugwechsler mit festen Plätzen"
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:220
@@ -67309,18 +67259,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:227
-#, fuzzy
-#| msgid ""
-#| "When using `[EMCIO]RANDOM_TOOLCHANGER = 0` (the default), the 'P' pocket "
-#| "number is a parameter of the tooldata that is retrieved from the tooldata "
-#| "source (`[EMCIO]TOOL_TABLE` or `[EMCIO]DB_PROGRAM`).  In many "
-#| "applications it is fixed but it may be changed by edits to the "
-#| "`[EMCIO]TOOL_TABLE` or programmatically when the `[EMCIO]DB_PROGRAM` is "
-#| "used.  LinuxCNC pushes updates to the data source (`[EMCIO]TOOL_TABLE` or "
-#| "`[EMCIO]DB_PROGRAM`) for G-codes G10L1, G10L10, G10L11, M61.  LinuxCNC "
-#| "can pull tooldata updates from the data source by UI (user-interface) "
-#| "commands (Python example: `linuxcnc.command().load_tool_table()`) or by "
-#| "the G-code: G10L0."
 msgid ""
 "When using `[EMCIO]RANDOM_TOOLCHANGER = 0` (the default), the 'P' pocket "
 "number is a parameter of the tooldata that is retrieved from the tooldata "
@@ -67342,7 +67280,7 @@ msgstr ""
 "`[EMCIO]DB_PROGRAM`) für G-Codes G10L1, G10L10, G10L11, M61. LinuxCNC kann "
 "Updates zu Werkzeugdaten aus der Datenquelle beziehen durch UI (User-"
 "Interface) Befehle (Python Beispiel: `linuxcnc.command().load_tool_table()`) "
-"oder durch G-Code: G10L0."
+"oder durch G-Code: `G10L0`."
 
 #. type: Block title
 #: src/gcode/tool-compensation.adoc:228
@@ -67393,14 +67331,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/tool-compensation.adoc:244
-#, fuzzy
-#| msgid ""
-#| "If G43 H_n_ is programmed, a call to the function "
-#| "USE_TOOL_LENGTH_OFFSET(length) is made (where length is the length "
-#| "difference, read from the tool table, of the indexed tool _n_), "
-#| "tool_length_offset is repositioned in the machine settings model and the "
-#| "value of current_z in the model is adjusted.  Note that _n_ does not have "
-#| "to be the same as the slot number of the tool currently in the spindle."
 msgid ""
 "If G43 H_n_ is programmed, a call to the function "
 "`USE_TOOL_LENGTH_OFFSET(`__length__`)` is made (where _length_ is the length "
@@ -67410,8 +67340,8 @@ msgid ""
 "be the same as the slot number of the tool currently in the spindle."
 msgstr ""
 "Wenn G43 H__n__ programmiert ist, erfolgt ein Aufruf der Funktion "
-"USE_TOOL_LENGTH_OFFSET(length) (wobei length die aus der Werkzeugtabelle "
-"gelesene Längendifferenz des indizierten Werkzeugs _n_ ist), "
+"`USE_TOOL_LENGTH_OFFSET(`__length__`)` (wobei _length_ die aus der "
+"Werkzeugtabelle gelesene Längendifferenz des indizierten Werkzeugs _n_ ist), "
 "tool_length_offset wird im Maschineneinstellungsmodell neu positioniert und "
 "der Wert von current_z im Modell wird angepasst. Beachten Sie, dass _n_ "
 "nicht mit der Steckplatz-Nummer des Werkzeugs übereinstimmen muss, das sich "
@@ -68125,15 +68055,6 @@ msgstr "LinuxCNC erhalten(((LinuxCNC erhalten)))"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:8
-#, fuzzy
-#| msgid ""
-#| "This section describes how to install LinuxCNC version 2.9 on a PC "
-#| "already running Debian Bookworm (Debian 12). Linuxcnc requires the "
-#| "PREEMPT_RT real time kernel to ensure the strict timing required for CNC "
-#| "operations are met. We will also cover how to install Debian Bookworm "
-#| "optimised for Linuxcnc on the x86/AMD64 and ARM64 platforms for first "
-#| "time users. We will also cover some troubleshooting steps and common "
-#| "problems you may experience."
 msgid ""
 "This section describes how to install LinuxCNC version 2.9 on a PC already "
 "running Debian Bookworm (Debian 12). LinuxCNC requires the PREEMPT_RT real "
@@ -68143,10 +68064,10 @@ msgid ""
 "some troubleshooting steps and common problems you may experience."
 msgstr ""
 "Dieser Abschnitt beschreibt, wie Sie LinuxCNC Version 2.9 auf einem PC "
-"installieren, auf dem bereits Debian Bookworm (Debian 12) läuft. Linuxcnc "
+"installieren, auf dem bereits Debian Bookworm (Debian 12) läuft. LinuxCNC "
 "benötigt den PREEMPT_RT Echtzeit-Kernel, um sicherzustellen, dass die "
 "strengen Zeitvorgaben für CNC-Operationen eingehalten werden. Wir werden "
-"auch behandeln, wie man Debian Bookworm optimiert für Linuxcnc auf den "
+"auch behandeln, wie man Debian Bookworm optimiert für LinuxCNC auf den "
 "Plattformen x86/AMD64 und ARM64 für Erstanwender installiert. Wir werden "
 "auch einige Schritte zur Fehlerbehebung und häufige Probleme, die auftreten "
 "können, behandeln."
@@ -68242,16 +68163,12 @@ msgstr "sudo apt install mesaflash\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:41
-#, fuzzy
-#| msgid ""
-#| "Reboot and log in again as the same user.  Open a terminal window and "
-#| "check PREEMPT_RT is installed"
 msgid ""
 "Reboot and log in again as the same user.  Open a terminal window and check "
 "PREEMPT_RT is installed:"
 msgstr ""
 "Starten Sie neu und melden Sie sich erneut mit demselben Benutzer an. Öffnen "
-"Sie ein Terminalfenster und überprüfen Sie, ob PREEMPT_RT installiert ist."
+"Sie ein Terminalfenster und überprüfen Sie, ob PREEMPT_RT installiert ist:"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:44
@@ -68283,36 +68200,24 @@ msgstr "Balena Etcher von https://etcher.balena.io/ herunterladen"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:54
-#, fuzzy
-#| msgid "Download a Debian Boookworm ISO. There are two versions to consider."
 msgid "Download a Debian Bookworm ISO. There are two versions to consider."
 msgstr ""
-"Laden Sie ein Debian Boookworm ISO herunter. Es gibt zwei Versionen, die in "
+"Laden Sie ein Debian Bookworm ISO herunter. Es gibt zwei Versionen, die in "
 "Frage kommen."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:55
-#, fuzzy
-#| msgid ""
-#| "The small netinst .ISO that requires a connection to the internet during "
-#| "the installation (recommended) https://cdimage.debian.org/debian-cd/"
-#| "current/amd64/iso-cd/debian-12.0.0-amd64-netinst.iso"
 msgid ""
 "The small netinst .ISO that requires a connection to the internet during the "
 "installation (recommended) https://cdimage.debian.org/debian-cd/current/"
 "amd64/iso-cd/debian-12.1.0-amd64-netinst.iso"
 msgstr ""
 "Die kleine netinst.ISO, die während der Installation eine Internetverbindung "
-"erfordert (empfohlen) https://cdimage.debian.org/debian-cd/current/amd64/iso-"
-"cd/debian-12.0.0-amd64-netinst.iso"
+"erfordert (empfohlen) https://cdimage.debian.org/debian-cd/current/amd64/"
+"iso-cd/debian-12.1.0-amd64-netinst.iso"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:56
-#, fuzzy
-#| msgid ""
-#| "The much larger full live install that includes everything in Debian (use "
-#| "if you do not have an internet connection). https://cdimage.debian.org/"
-#| "debian-cd/current-live/amd64/iso-hybrid/debian-live-12.0.0-amd64-xfce.iso"
 msgid ""
 "The much larger full live install that includes everything in Debian (use if "
 "you do not have an internet connection). https://cdimage.debian.org/debian-"
@@ -68320,22 +68225,16 @@ msgid ""
 msgstr ""
 "Die viel größere vollständige Live-Installation, die alles in Debian enthält "
 "(zu verwenden, wenn Sie keine Internetverbindung haben). https://cdimage."
-"debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-12.0.0-amd64-"
-"xfce.iso"
+"debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-12.1."
+"0-amd64-xfce.iso"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:57
-#, fuzzy
-#| msgid "Burn the Debian Image to a USB drive using Balena Etcher"
 msgid "Burn the Debian Image to a USB drive using Balena Etcher."
-msgstr "Brennen Sie das Debian-Image mit Balena Etcher auf ein USB-Laufwerk"
+msgstr "Brennen Sie das Debian-Image mit Balena Etcher auf ein USB-Laufwerk."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:58
-#, fuzzy
-#| msgid ""
-#| "Connect the PC to install Linuxcnc on to a wired internet connection "
-#| "(only use wifi if you must)"
 msgid ""
 "Connect the PC to install LinuxCNC on to a wired internet connection (only "
 "use wifi if you must)."
@@ -68355,17 +68254,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:60
-#, fuzzy
-#| msgid "Follow the prompts to install Debian Bookworm"
 msgid "Follow the prompts to install Debian Bookworm."
 msgstr "Folgen Sie den Aufforderungen zur Installation von Debian Bookworm."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:61
-#, fuzzy
-#| msgid ""
-#| "When asked to partition the drive, use all of the available space and "
-#| "install all files on one partition"
 msgid ""
 "When asked to partition the drive, use all of the available space and "
 "install all files on one partition."
@@ -68376,8 +68269,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:62
-#, fuzzy
-#| msgid "Do NOT add a password to the root account"
 msgid "Do NOT add a password to the root account."
 msgstr "Fügen Sie KEIN Passwort für das Root-Konto hinzu."
 
@@ -68392,10 +68283,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:66
-#, fuzzy
-#| msgid ""
-#| "When asked to install a desktop environment during the netinst "
-#| "installation , Choose XFCE and deselect other desktops."
 msgid ""
 "When asked to install a desktop environment during the netinst installation, "
 "choose XFCE and deselect other desktops."
@@ -68406,27 +68293,18 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:67
-#, fuzzy
-#| msgid "When complete, install Linuxcnc following the steps above."
 msgid "When complete, install LinuxCNC following the steps above."
 msgstr ""
 "Wenn Sie fertig sind, installieren Sie LinuxCNC gemäß den obigen Schritten."
 
 #. type: Title ==
 #: src/getting-started/getting-linuxcnc.adoc:68
-#, fuzzy, no-wrap
-#| msgid "Install Debian Bookworm on a  Raspberry Pi"
+#, no-wrap
 msgid "Install Debian Bookworm on a Raspberry Pi"
 msgstr "Installation von Debian Bookworm auf einem Raspberry Pi"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:70
-#, fuzzy
-#| msgid ""
-#| "Raspberry Pis (and most other Single Board Computers, or SBUs) are ARM64 "
-#| "machines. These instructions will feature arm64 kernel and can't be used "
-#| "for AMD64 machines (which is what many PCs are, including all Intel based "
-#| "machines.)"
 msgid ""
 "Raspberry Pis (and most other Single Board Computers, or SBUs) are ARM64 "
 "machines. These instructions will feature arm64 kernel and can't be used for "
@@ -68466,10 +68344,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:78
-#, fuzzy
-#| msgid ""
-#| "Ensure the Pi is connected to the internet. Boot the Pi. It will open a "
-#| "text based terminal"
 msgid ""
 "Ensure the Pi is connected to the internet. Boot the Pi. It will open a text "
 "based terminal."
@@ -68746,18 +68620,13 @@ msgstr "Probleme bei der Installation(((LinuxCNC:Installationsprobleme)))(((Inst
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:169
-#, fuzzy
-#| msgid ""
-#| "Most problems booting the installation image are due to uefi hardware. "
-#| "Fortunately, Debian Bookworm has significantly better support for uefi "
-#| "systems than earlier versions of Linux."
 msgid ""
 "Most problems booting the installation image are due to uefi hardware.  "
 "Fortunately, Debian Bookworm has significantly better support for uefi "
 "systems than earlier versions of Linux."
 msgstr ""
 "Die meisten Probleme beim Booten des Installations-Images sind auf UEFI-"
-"Hardware zurückzuführen. Glücklicherweise hat Debian Bookworm eine deutlich "
+"Hardware zurückzuführen.  Glücklicherweise hat Debian Bookworm eine deutlich "
 "bessere Unterstützung für uefi-Systeme als frühere Versionen von Linux."
 
 #. type: Plain text
@@ -68857,14 +68726,6 @@ msgstr "PREEMPT_RT Tweaks (nur für x86/AMD64)"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:198
-#, fuzzy
-#| msgid ""
-#| "isolcpus can make a huge difference to latency on some systems because it "
-#| "isolates specific CPU cores so they are purely used by real time threads "
-#| "(eg the linuxcnc servo thread). The instructions below assume a 4 core "
-#| "CPU eg. Celeron, i3, i5 etc) those with 2 cores or more than 4 cores need "
-#| "different isolcpus settings. It is best to never isolate core 0 as it is "
-#| "used for system threads so it already includes a lot of running threads."
 msgid ""
 "isolcpus can make a huge difference to latency on some systems, because it "
 "isolates specific CPU cores so they are purely used by real time threads (e."
@@ -68948,11 +68809,6 @@ msgstr "latency-histogram --nobase --sbins 1000\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:220
-#, fuzzy
-#| msgid ""
-#| "How to evaluate latency is covered in the linuxcnc documents Among other "
-#| "things, latency is affected by: BIOS settings; Isolcpus and other boot "
-#| "time settings; Kernel version used"
 msgid ""
 "How to evaluate latency is covered in the LinuxCNC documents Among other "
 "things, latency is affected by: BIOS settings; Isolcpus and other boot time "
@@ -69044,10 +68900,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:245
-#, fuzzy
-#| msgid ""
-#| "Save and close geany.  Reboot to restart the network.  Ping the mesa card "
-#| "to confirm it's all working"
 msgid ""
 "Save and close geany.  Reboot to restart the network.  Ping the mesa card to "
 "confirm it's all working:"
@@ -71123,17 +70975,15 @@ msgstr "`deb https://linuxcnc.org buster base 2.8-rt`"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:108
-#, fuzzy, no-wrap
-#| msgid "Debian Buster - preempt"
+#, no-wrap
 msgid "Debian Bookworm - preempt"
-msgstr "Debian Buster - preempt"
+msgstr "Debian Bookworm - preempt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:109
-#, fuzzy, no-wrap
-#| msgid "`deb https://linuxcnc.org buster base 2.8-rt`"
+#, no-wrap
 msgid "`deb https://linuxcnc.org bookworm base 2.9-uspace`"
-msgstr "`deb https://linuxcnc.org buster base 2.8-rt`"
+msgstr "`deb https://linuxcnc.org bookworm base 2.9-uspace`"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/getting-started/updating-linuxcnc.adoc:111
@@ -71187,11 +71037,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:127
-#, fuzzy
-#| msgid "Debian Wheezy and Stretch both use the Synaptic Package Manager."
 msgid "Debian uses the Synaptic Package Manager."
-msgstr ""
-"Debian Wheezy und Stretch verwenden beide den Synaptic Package Manager."
+msgstr "Debian verwendet den Synaptic Package Manager."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:129
@@ -71310,16 +71157,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:168
-#, fuzzy
-#| msgid ""
-#| "Pick the OS from the list then pick the major version you want like 2.8-"
-#| "rt for RTAI or 2.8-rtpreempt for preempt-rt."
 msgid ""
 "Pick the OS from the list then pick the major version you want like 2.9-rt "
 "for RTAI or 2.9-rtpreempt or 2.9-uspace for preempt-rt."
 msgstr ""
 "Wählen Sie das Betriebssystem aus der Liste und dann die gewünschte "
-"Hauptversion wie 2.8-rt für RTAI oder 2.8-rtpreempt für preempt-rt."
+"Hauptversion wie 2.9-rt für RTAI oder 2.9-rtpreempt oder 2.9-uspace für "
+"preempt-rt."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:171
@@ -71350,10 +71194,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:181
-#, fuzzy, no-wrap
-#| msgid "sudo dpkg -i linuxcnc_2.8.0.deb\n"
+#, no-wrap
 msgid "sudo dpkg -i linuxcnc_2.9.0.deb\n"
-msgstr "sudo dpkg -i linuxcnc_2.8.0.deb\n"
+msgstr "sudo dpkg -i linuxcnc_2.9.1.deb\n"
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:184
@@ -71442,10 +71285,9 @@ msgstr ""
 
 #. type: Title ==
 #: src/getting-started/updating-linuxcnc.adoc:216
-#, fuzzy, no-wrap
-#| msgid "Updating Configuration Files (for 2.8.x)"
+#, no-wrap
 msgid "Updating Configuration Files (for 2.9.x)"
-msgstr "Aktualisieren von Konfigurationsdateien (für 2.8.x)"
+msgstr "Aktualisieren von Konfigurationsdateien (für 2.9.x)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:220
@@ -71462,37 +71304,20 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:224
-#, fuzzy
-#| msgid ""
-#| "The easiest way to add halui is to add the following to the [HAL] section "
-#| "of the INI file:"
 msgid ""
 "It is now possible to add settings to the [SPINDLE] section of the INI file"
 msgstr ""
-"Der einfachste Weg, halui hinzuzufügen, besteht darin, das Folgende in den "
-"[HAL]-Abschnitt der INI-Datei einzufügen:"
+"Es ist nun möglich, in den [SPINDLE]-Abschnitt der INI-Datei zu konfigurieren"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:226
-#, fuzzy
-#| msgid ""
-#| "`MAX_VELOCITY = 20000` The maximum spindle speed (in rpm) for the "
-#| "specified spindle. Optional."
 msgid "MAX_FORWARD_VELOCITY = 20000 The maximum spindle speed (in rpm)"
-msgstr ""
-"`MAX_VELOCITY = 20000` Die maximale Spindeldrehzahl (in U/min) für die "
-"angegebene Spindel. Optional."
+msgstr "MAX_VELOCITY = 20000 Die maximale Spindeldrehzahl (in U/min)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:228
-#, fuzzy
-#| msgid ""
-#| "`MAX_VELOCITY = 20000` The maximum spindle speed (in rpm) for the "
-#| "specified spindle. Optional."
 msgid "MIN_FORWARD_VELOCITY = 3000 The minimum spindle speed (in rpm)"
-msgstr ""
-"`MAX_VELOCITY = 20000` Die maximale Spindeldrehzahl (in U/min) für die "
-"angegebene Spindel. Optional."
+msgstr "MIN_FORWARD_VELOCITY = 20000 Die minimale Spindeldrehzahl (in U/min)"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:231
@@ -77498,16 +77323,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:359
-#, fuzzy
-#| msgid ""
-#| "There is no 'POSTGUI_HALFILE=' INI option, but passing the HAL command "
-#| "file on the 'EMBED_TAB_COMMAND=' line is ok"
 msgid ""
 "There is no 'POSTGUI_HALFILE=' INI option, but passing the HAL command file "
 "on the 'EMBED_TAB_COMMAND=' line is ok."
 msgstr ""
-"Es gibt keine INI-Option \"POSTGUI_HALFILE=\", aber die Übergabe der HAL-"
-"Befehlsdatei in der Zeile \"EMBED_TAB_COMMAND=\" ist in Ordnung"
+"Es gibt keine INI-Option 'POSTGUI_HALFILE=', aber die Übergabe der HAL-"
+"Befehlsdatei in der Zeile 'EMBED_TAB_COMMAND=' ist in Ordnung."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:360
@@ -77746,18 +77567,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:429
-#, fuzzy
-#| msgid ""
-#| "This is the purpose of the `POSTGUI_HALFILE`.  This INI option is "
-#| "inspected by the GUIs.  If a GUI detects this option, it runs the "
-#| "corresponding HAL file after any embedded GladeVCP panel is set up.  "
-#| "However, it does not check whether a GladeVCP panel is actually used, in "
-#| "which case the HAL cmd file is just run normally.  So if you do NOT start "
-#| "GladeVCP through `GLADEVCP` or `EMBED_TAB` etc., but later in a separate "
-#| "shell window or some other mechanism, a HAL command file in "
-#| "`POSTGUI_HALFILE` will be executed too early.  Assuming GladeVCP pins are "
-#| "referenced herein, this will fail with an error message indicating that "
-#| "the GladeVCP HAL component is not available."
 msgid ""
 "This is the purpose of the `POSTGUI_HALFILE`. This INI option is inspected "
 "by the GUIs.  If a GUI detects this option, it runs the corresponding HAL "
@@ -77775,7 +77584,7 @@ msgstr ""
 "entsprechende HAL-Datei aus, nachdem ein eingebettetes GladeVCP-Panel "
 "eingerichtet wurde. Es wird jedoch nicht geprüft, ob ein GladeVCP-Panel "
 "tatsächlich verwendet wird, in diesem Fall wird die HAL cmd-Datei einfach "
-"normal ausgeführt. Wenn man also GladeVCP NICHT über `GLADEVCP` oder "
+"normal ausgeführt. Wenn man also GladeVCP _nicht_ über `GLADEVCP` oder "
 "`EMBED_TAB` usw. startet, sondern später in einem separaten Shell-Fenster "
 "oder einem anderen Mechanismus, wird eine HAL-Befehlsdatei in "
 "`POSTGUI_HALFILE` zu früh ausgeführt. Unter der Annahme, dass hierin "
@@ -78149,13 +77958,6 @@ msgstr "Einstellung von Pin- und Widget-Werten"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:511
-#, fuzzy
-#| msgid ""
-#| "As a general rule, if you need to set a HAL output widget's value from "
-#| "Python code, do so by calling the underlying Gtk 'setter' (e.g.  "
-#| "+set_active()+, +set_value()+) - do not try to set the associated pin's "
-#| "value by +halcomp[pinname] = value+ directly because the widget will not "
-#| "take notice of the change!"
 msgid ""
 "As a general rule, if you need to set a HAL output widget's value from "
 "Python code, do so by calling the underlying Gtk 'setter' (e.g., "
@@ -78165,7 +77967,7 @@ msgid ""
 msgstr ""
 "Als allgemeine Regel gilt: Wenn Sie den Wert eines HAL-Ausgabe-Widgets von "
 "Python-Code aus setzen müssen, tun Sie dies, indem Sie den zugrundeliegenden "
-"Gtk-'Setter' (z.B. +set_active()+, +set_value()+) aufrufen - versuchen Sie "
+"Gtk-'Setter' (z.B. +set_active()+, +set_value()+) aufrufen . Versuchen Sie "
 "nicht, den Wert des zugehörigen Pins direkt durch +halcomp[pinname] = value+ "
 "zu setzen, da das Widget die Änderung nicht zur Kenntnis nimmt!"
 
@@ -78210,16 +78012,6 @@ msgstr "Das hal-pin-changed-Signal"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:527
-#, fuzzy
-#| msgid ""
-#| "Event-driven programming means that the UI tells your code when "
-#| "\"something happens\" - through a callback, like when a button was "
-#| "pressed.  The output HAL widgets (those which display a HAL pin's value) "
-#| "like LED, Bar, VBar, Meter etc, support the 'hal-pin-changed' signal, "
-#| "which may cause a callback into your Python code when - well, a HAL pin "
-#| "changes its value.  This means there's no more need for permanent polling "
-#| "of HAL pin changes in your code, the widgets do that in the background "
-#| "and let you know."
 msgid ""
 "Event-driven programming means that the UI tells your code when \"something "
 "happens\" - through a callback, like when a button was pressed.  The output "
@@ -78241,15 +78033,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:529
-#, fuzzy
-#| msgid ""
-#| "Here is an example how to set a +hal-pin-changed+ signal for a HAL_LED in "
-#| "the Glade UI editor:"
 msgid ""
 "Here is an example how to set a `hal-pin-changed` signal for a HAL_LED in "
 "the Glade UI editor:"
 msgstr ""
-"Hier ist ein Beispiel, wie man ein +hal-pin-changed+ Signal für eine HAL_LED "
+"Hier ist ein Beispiel, wie man ein `hal-pin-changed` Signal für eine HAL_LED "
 "im Glade UI Editor setzt:"
 
 #. type: Target for macro image
@@ -78550,10 +78338,8 @@ msgstr "Rechter Doppelklick = /10 Skala\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:616
-#, fuzzy
-#| msgid "`hal_dial` exports it's count value as HAL pins:"
 msgid "`hal_dial` exports its count value as HAL pins:"
-msgstr "'hal_dial' exportiert seinen Zählwert als HAL-Pins:"
+msgstr "`hal_dial` exportiert seinen Zählwert als HAL-Pins:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:619
@@ -78958,8 +78744,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:728
-#, fuzzy
-#| msgid "`jogwheel` exports it's count value as HAL pin:"
 msgid "`jogwheel` exports its count value as HAL pin:"
 msgstr "`jogwheel` exportiert seinen Zählwert als HAL-Pin:"
 
@@ -79422,12 +79206,6 @@ msgstr "[widget name].set_adjustment(gtk-adjustment)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:882
-#, fuzzy
-#| msgid ""
-#| "You can assign a existing adjustment to the control, that way it is easy "
-#| "to replace existing sliders without many code changes. Be aware, that "
-#| "after changing the adjustment you may need to set a new increment, as it "
-#| "will be reset to its default (100 steps from MIN to MAX):"
 msgid ""
 "You can assign a existing adjustment to the control, that way it is easy to "
 "replace existing sliders without many code changes.  Be aware, that after "
@@ -79585,16 +79363,12 @@ msgstr "*HAL_HideTable*"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:919
-#, fuzzy
-#| msgid ""
-#| "Has one HAL BIT input pin which controls if it's child widgets are hidden "
-#| "or not."
 msgid ""
 "Has one HAL BIT input pin which controls if its child widgets are hidden or "
 "not."
 msgstr ""
-"Hat einen HAL BIT-Eingangspin, der steuert, ob seine untergeordneten Widgets "
-"versteckt sind oder nicht."
+"Hat einen HAL BIT-Eingangspin, der steuert, ob dessen untergeordneten "
+"Widgets versteckt sind oder nicht."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:921 src/gui/gladevcp.adoc:929
@@ -79689,16 +79463,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:954
-#, fuzzy, no-wrap
-#| msgid ""
-#| "The `hal_led` simulates a real indicator LED.\n"
-#| "It has a single input BIT pin which controls it's state: ON or OFF."
+#, no-wrap
 msgid ""
 "The `hal_led` simulates a real indicator LED.\n"
 "It has a single input BIT pin which controls its state: ON or OFF."
 msgstr ""
 "Die `hal_led` simuliert eine echte Anzeige-LED.\n"
-"Sie hat einen einzigen BIT-Eingangspin, der ihren Zustand steuert: EIN oder AUS."
+"Sie hat einen einzigen BIT-Eingangspin, der ihren Zustand steuert: EIN oder "
+"AUS."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:958
@@ -79794,16 +79566,14 @@ msgstr "led_blink_rate"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:978
-#, fuzzy, no-wrap
-#| msgid ""
-#| "If set and LED is ON then it's blinking.\n"
-#| "Blink period is equal to \"led_blink_rate\" specified in milliseconds."
+#, no-wrap
 msgid ""
 "If set and LED is ON then it is blinking.\n"
 "Blink period is equal to \"led_blink_rate\" specified in milliseconds."
 msgstr ""
-"Wenn gesetzt und die LED eingeschaltet ist, blinkt sie. +\n"
-"Die Blinkperiode ist gleich der \"led_blink_rate\", die in Millisekunden angegeben wird."
+"Wenn gesetzt und die LED eingeschaltet ist, blinkt sie.\n"
+"Die Blinkperiode ist gleich der \"led_blink_rate\", die in Millisekunden "
+"angegeben wird."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:978
@@ -80156,19 +79926,17 @@ msgstr "zero (Null)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1098
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Zero point of range.\n"
-#| "If it's inside of min/max range then the bar will grow from that value and not from the left (or right) side of the widget.\n"
-#| "Useful to represent values that may be both positive or negative."
+#, no-wrap
 msgid ""
 "Zero point of range.\n"
 "If it is inside of min/max range then the bar will grow from that value and not from the left (or right) side of the widget.\n"
 "Useful to represent values that may be both positive or negative."
 msgstr ""
 "Nullpunkt des Bereichs.\n"
-"Wenn er innerhalb des Min/Max-Bereichs liegt, wächst der Balken von diesem Wert aus und nicht von der linken (oder rechten) Seite des Widgets.\n"
-"Nützlich zur Darstellung von Werten, die sowohl positiv als auch negativ sein können."
+"Wenn er innerhalb des Min/Max-Bereichs liegt, wächst der Balken von diesem "
+"Wert aus und nicht von der linken (oder rechten) Seite des Widgets.\n"
+"Nützlich zur Darstellung von Werten, die sowohl positiv als auch negativ "
+"sein können."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1098
@@ -80907,10 +80675,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1314
-#, fuzzy
-#| msgid ""
-#| "If you get the zoom distance before changing the view then reset the zoom "
-#| "distance, it's much more user friendly."
 msgid ""
 "If you get the zoom distance before changing the view then reset the zoom "
 "distance, it is much more user friendly."
@@ -81038,16 +80802,12 @@ msgstr "Es hat die folgenden Eigenschaften:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1356
-#, fuzzy
-#| msgid ""
-#| "Used to toggle the display units between metric and imperial.  Default is "
-#| "False"
 msgid ""
 "Used to toggle the display units between metric and imperial.  Default is "
 "False."
 msgstr ""
 "Dient zum Umschalten der Anzeigeeinheiten zwischen metrisch und imperial.  "
-"Standard ist False"
+"Standard ist False."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1356 src/gui/gladevcp.adoc:1488
@@ -81057,21 +80817,16 @@ msgstr "actual (engl. für tatsächlich)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1359
-#, fuzzy
-#| msgid ""
-#| "Select actual (feedback) position or commanded position.  Default is True"
 msgid ""
 "Select actual (feedback) position or commanded position.  Default is True."
 msgstr ""
 "Wählen Sie die tatsächliche Position (Rückmeldung, engl. feedback) oder die "
-"Sollposition aus. Der Standardwert ist True"
+"Sollposition aus. Der Standardwert ist True."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1362
-#, fuzzy
-#| msgid "Display diameter for a lathe.  Default is False"
 msgid "Display diameter for a lathe.  Default is False."
-msgstr "Durchmesser für eine Drehmaschine anzeigen.  Standard ist False"
+msgstr "Durchmesser für eine Drehmaschine anzeigen.  Standard ist False."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1365
@@ -81093,16 +80848,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1372
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Used to select which axis (technically which joint) is displayed. Default is 0\n"
-#| "On a trivialkins machine (mill, lathe, router) axis vs. joint number are:"
+#, no-wrap
 msgid ""
 "Used to select which axis (technically which joint) is displayed. Default is 0.\n"
 "On a trivialkins machine (mill, lathe, router) axis vs. joint number are:"
 msgstr ""
-"Dient zur Auswahl, welche Achse (technisch gesehen welches Gelenk) angezeigt wird. Standard ist 0\n"
-"Auf einer Trivialkins-Maschine (Fräsmaschine, Drehmaschine, Oberfräse) sind die Achsen im Vergleich zur Gelenknummer:"
+"Dient zur Auswahl, welche Achse (technisch gesehen welches Gelenk) angezeigt "
+"wird. Standard ist 0.\n"
+"Auf einer Trivialkins-Maschine (Fräsmaschine, Drehmaschine, Oberfräse) sind "
+"die Achsen im Vergleich zur Gelenknummer:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1374
@@ -81128,10 +80882,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1380
-#, fuzzy
-#| msgid "Default is 0"
 msgid "Default is 0."
-msgstr "Standardeinstellung ist 0"
+msgstr "Standardeinstellung ist 0."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1380
@@ -81141,17 +80893,13 @@ msgstr "font_family"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1384
-#, fuzzy
-#| msgid ""
-#| "Specify the font family e.g. mono. Defaults to sans.  If the font does "
-#| "not exist then the current system font will be used.  Default is sans"
 msgid ""
 "Specify the font family e.g. mono. Defaults to sans.  If the font does not "
 "exist then the current system font will be used.  Default is sans."
 msgstr ""
 "Geben Sie die Schriftfamilie an, z. B. mono. Standardmäßig ist sans "
 "eingestellt.  Wenn die Schriftart nicht vorhanden ist, wird die aktuelle "
-"Systemschriftart verwendet.  Standardwert ist sans"
+"Systemschriftart verwendet.  Standardwert ist sans."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1384 src/gui/gladevcp.adoc:1519
@@ -81161,10 +80909,8 @@ msgstr "font_size"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1387
-#, fuzzy
-#| msgid "Specify the size of the font between 8 and 96.  Default is 26"
 msgid "Specify the size of the font between 8 and 96.  Default is 26."
-msgstr "Geben Sie die Größe der Schrift zwischen 8 und 96 an.  Standard ist 26"
+msgstr "Geben Sie die Größe der Schrift zwischen 8 und 96 an.  Standard ist 26."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1387
@@ -81174,17 +80920,13 @@ msgstr "font_weight"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1390
-#, fuzzy
-#| msgid ""
-#| "Specify the weight of the font. Select from lighter, normal, bold, or "
-#| "bolder.  Default is bold"
 msgid ""
 "Specify the weight of the font. Select from lighter, normal, bold, or "
 "bolder.  Default is bold."
 msgstr ""
 "Geben Sie die Stärke der Schrift an. Wählen Sie zwischen ligher (engl. für "
 "heller), normal, bold (engl. für fett) und bolder (engl. für fetter).  "
-"Standard ist fett"
+"Standard ist bold (engl. für fett)."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1390 src/gui/gladevcp.adoc:1507

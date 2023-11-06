@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-11-01 08:44+0100\n"
-"PO-Revision-Date: 2023-11-04 08:24+0000\n"
-"Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
+"PO-Revision-Date: 2023-11-06 02:12+0000\n"
+"Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -92,7 +92,7 @@ msgstr ""
 #: INSTALL.adoc:1
 #, no-wrap
 msgid "en"
-msgstr "англ."
+msgstr "en"
 
 #. type: Title =
 #: src/Master_Developer.adoc:7
@@ -68754,6 +68754,8 @@ msgid ""
 "The DRO widget is a modified gtk label widget.  As such, much of what can be "
 "done to a gtk label can be done to the DRO widget."
 msgstr ""
+"Виджет DRO — это модифицированный виджет меток GTK. Таким образом, многое из "
+"того, что можно сделать с меткой gtk, можно сделать и с виджетом DRO."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1405
@@ -68761,12 +68763,15 @@ msgid ""
 "The font properties may also be set from a css stylesheet which has the "
 "highest priority and will override values set by GObject properties."
 msgstr ""
+"Свойства шрифта также могут быть установлены из таблицы стилей CSS, которая "
+"имеет наивысший приоритет и переопределяет значения, установленные "
+"свойствами GObject."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1410
 #, no-wrap
 msgid "Using GObject to set the above listed properties"
-msgstr ""
+msgstr "Использование GObject для установки перечисленных выше свойств"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1423
@@ -68783,6 +68788,16 @@ msgid ""
 "[widget name].set_property(\"font_size\", 30)\n"
 "[widget name].set_property(\"font_weight\", \"bold\")\n"
 msgstr ""
+"[widget name].set_property(\"display_units_mm\", True)\n"
+"[widget name].set_property(\"actual\", True)\n"
+"[widget name].set_property(\"diameter\", True)\n"
+"[widget name].set_property(\"mm_text_template\", \"%10.3f\")\n"
+"[widget name].set_property(\"imperial_text_template\", \"%9.4f\")\n"
+"[widget name].set_property(\"joint_number\", 3)\n"
+"[widget name].set_property(\"reference_type\", 3)\n"
+"[widget name].set_property(\"font_family\", \"mono\")\n"
+"[widget name].set_property(\"font_size\", 30)\n"
+"[widget name].set_property(\"font_weight\", \"bold\")\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1431
@@ -68794,6 +68809,11 @@ msgid ""
 "  c.parse(color)\n"
 "  return c\n"
 msgstr ""
+"# it is easier to read colors by calling a function:\n"
+"def str_to_rgba(color):\n"
+"  c = Gdk.RGBA()\n"
+"  c.parse(color)\n"
+"  return c\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1434
@@ -68802,12 +68822,14 @@ msgid ""
 "[widget name].set_property(\"unhomed_color\", str_to_rgba(\"magenta\"))\n"
 "[widget name].set_property(\"homed_color\", str_to_rgba(\"cyan\"))\n"
 msgstr ""
+"[widget name].set_property(\"unhomed_color\", str_to_rgba(\"magenta\"))\n"
+"[widget name].set_property(\"homed_color\", str_to_rgba(\"cyan\"))\n"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1436
 #, no-wrap
 msgid "Using a CSS stylesheet to set font properties"
-msgstr ""
+msgstr "Использование таблицы стилей CSS для установки свойств шрифта"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1439
@@ -68815,11 +68837,14 @@ msgid ""
 "Colors may be specified in one of several formats, these would all specify "
 "the same color, red, *#ff0000, *rgb(255,0,0), or rgba(255,0,0,255)."
 msgstr ""
+"Цвета могут быть указаны в одном из нескольких форматов, все они будут "
+"указывать один и тот же цвет: красный, *#ff0000, *rgb(255,0,0) или "
+"rgba(255,0,0,255)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1441
 msgid "Colors may be referenced either collectively:"
-msgstr ""
+msgstr "Цвета могут упоминаться либо вместе:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1445
@@ -68828,11 +68853,13 @@ msgid ""
 ".dro_unhomed {color: magenta}\n"
 ".dro_homed {color: cyan}\n"
 msgstr ""
+".dro_unhomed {color: magenta}\n"
+".dro_homed {color: cyan}\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1448
 msgid "or individually by widget name:"
-msgstr ""
+msgstr "или индивидуально по названию виджета:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1452
@@ -68841,11 +68868,13 @@ msgid ""
 "#[widget name].dro_unhomed {color: magenta}\n"
 "#[widget name].dro_homed {color: cyan}\n"
 msgstr ""
+"#[widget name].dro_unhomed {color: magenta}\n"
+"#[widget name].dro_homed {color: cyan}\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1455
 msgid "The other style properties need to be referenced by widget name:"
-msgstr ""
+msgstr "На другие свойства стиля необходимо ссылаться по имени виджета:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1462
@@ -68857,12 +68886,17 @@ msgid ""
 "    font-weight: lighter;\n"
 "}\n"
 msgstr ""
+"#[widget name], #[widget name], #[widget name] {\n"
+"    font-family: mono;\n"
+"    font-size: 60px;\n"
+"    font-weight: lighter;\n"
+"}\n"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1464
 #, no-wrap
 msgid "There are two Python methods"
-msgstr ""
+msgstr "Существует два метода Python"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1469
@@ -68871,12 +68905,14 @@ msgid ""
 "[widget name].set_dro_inch()\n"
 "[widget name].set_dro_metric()\n"
 msgstr ""
+"[widget name].set_dro_inch()\n"
+"[widget name].set_dro_metric()\n"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1472
 #, no-wrap
 msgid "Combi_DRO widget"
-msgstr ""
+msgstr "Виджет Combi_DRO"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1477
@@ -68886,11 +68922,15 @@ msgid ""
 "By clicking on the DRO the Order of the DRO will toggle around.\n"
 "In Relative Mode the actual coordinate system will be displayed."
 msgstr ""
+"Виджет Combi_DRO используется для отображения текущего положения, положения "
+"относительной оси и расстояния, которое необходимо пройти в одном УЦИ.\n"
+"При нажатии на УЦИ порядок УЦИ будет переключаться.\n"
+"В Relative Mode будет отображаться фактическая система координат."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1481
 msgid "`Combi_DRO` has the following properties:"
-msgstr ""
+msgstr "`Combi_DRO` имеет следующие свойства:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1485
@@ -68899,27 +68939,32 @@ msgid ""
 "Used to select which axis (technically which joint) is displayed.\n"
 "On a trivialkins machine (mill, lathe, router) axis/joint numbers are:"
 msgstr ""
+"Используется для выбора отображаемой оси (технически какое сочленение).\n"
+"На станке с кинематикой trivialkins (фрезерный, токарный) номера осей/"
+"сочленений следующие:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1487
 msgid "0:X 1:Y 2:Z etc."
-msgstr ""
+msgstr "0:X 1:Y 2:Z etc."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1490
 msgid "Select actual (feedback) or commanded position."
-msgstr ""
+msgstr "Выберите фактическое (обратная связь) или заданное положение."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1492
 msgid "Used to toggle the display units between metric and imperial."
 msgstr ""
+"Используется для переключения между отображением метрических и имперских "
+"единиц."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1492
 #, no-wrap
 msgid "auto_units"
-msgstr ""
+msgstr "auto_units"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1495
@@ -68928,6 +68973,9 @@ msgid ""
 "Units will toggle between metric and imperial according to the active G-code being G20 or G21.\n"
 "Default is TRUE."
 msgstr ""
+"Единицы измерения будут переключаться между метрическими и имперскими "
+"единицами в зависимости от того, какой активный G-код — G20 или G21.\n"
+"По умолчанию — TRUE."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1498
@@ -68936,6 +68984,8 @@ msgid ""
 "Whether to display position as diameter or radius.\n"
 "In diameter mode the DRO will display the joint value multiplied by 2."
 msgstr ""
+"Отображать положение в виде диаметра или радиуса.\n"
+"В режиме диаметра УЦИ отобразит значение сочленения, умноженное на 2."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1501
@@ -68944,6 +68994,9 @@ msgid ""
 "You can use Python formatting to display the position with different precision.\n"
 "Default is \"%10.3f\"."
 msgstr ""
+"Вы можете использовать форматирование Python для отображения позиции с "
+"разной точностью.\n"
+"По умолчанию — \"%10.3f\"."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1504
@@ -68952,6 +69005,9 @@ msgid ""
 "You can use Python formatting to display the position with different precision.\n"
 "Default is \"%9.4f\"."
 msgstr ""
+"Вы можете использовать форматирование Python для отображения позиции с "
+"разной точностью.\n"
+"По умолчанию — \"%9.4f\"."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1507
@@ -68960,6 +69016,9 @@ msgid ""
 "The foreground color of the DRO numbers if the joint is homed.\n"
 "Default is green."
 msgstr ""
+"Цвет переднего плана чисел УЦИ, если сочленение находится в исходной позиции."
+"\n"
+"По умолчанию - зеленый."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1510
@@ -68968,12 +69027,15 @@ msgid ""
 "The foreground color of the DRO numbers if the joint is not homed.\n"
 "Default is red."
 msgstr ""
+"Цвет переднего плана чисел УЦИ, если сочленение не находится в исходной "
+"позиции.\n"
+"По умолчанию красный."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1510
 #, no-wrap
 msgid "abs_color"
-msgstr ""
+msgstr "abs_color"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1513
@@ -68982,12 +69044,14 @@ msgid ""
 "The background color of the DRO, if main DRO shows absolute coordinates.\n"
 "Default is blue."
 msgstr ""
+"Цвет фона УЦИ, если основной УЦИ показывает абсолютные координаты.\n"
+"По умолчанию синий."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1513
 #, no-wrap
 msgid "rel_color"
-msgstr ""
+msgstr "rel_color"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1516
@@ -68996,12 +69060,14 @@ msgid ""
 "The background color of the DRO, if main DRO shows relative coordinates.\n"
 "Default is black."
 msgstr ""
+"Цвет фона УЦИ, если основной УЦИ показывает относительные координаты.\n"
+"По умолчанию черный."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1516
 #, no-wrap
 msgid "dtg_color"
-msgstr ""
+msgstr "dtg_color"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1519
@@ -69010,6 +69076,8 @@ msgid ""
 "The background color of the DRO, if main DRO shows distance to go.\n"
 "Default is yellow."
 msgstr ""
+"Цвет фона УЦИ, если основной УЦИ показывает оставшееся расстояние.\n"
+"По умолчанию желтый."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1523
@@ -69019,12 +69087,15 @@ msgid ""
 "The value must be an integer in the range of 8 to 96.\n"
 "Default is 25."
 msgstr ""
+"Размер шрифта больших цифр, у маленьких будет в 2,5 раза меньше.\n"
+"Значение должно быть целым числом в диапазоне от 8 до 96.\n"
+"По умолчанию 25."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1523
 #, no-wrap
 msgid "toggle_readout"
-msgstr ""
+msgstr "toggle_readout"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1528
@@ -69035,12 +69106,18 @@ msgid ""
 "Value must be boolean.\n"
 "Default is TRUE."
 msgstr ""
+"Щелчок левой кнопкой мыши переключает показания УЦИ в различные режимы [\"Rel"
+"\", \"Abs\", \"DTG\"].\n"
+"Сняв флажок, вы можете запретить это поведение. Переключение по-прежнему "
+"можно выполнить с помощью `[widget name].toggle_readout()`.\n"
+"Значение должно быть boolean.\n"
+"По умолчанию — TRUE."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1528
 #, no-wrap
 msgid "cycle_time"
-msgstr ""
+msgstr "cycle_time"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1533
@@ -69051,17 +69128,23 @@ msgid ""
 "The value must be an integer in the range of 100 to 1000. FIXME unit=ms ?\n"
 "Default is 150."
 msgstr ""
+"Время ожидания DRO между двумя опросами.\n"
+"Эту настройку следует изменять только в том случае, если вы используете "
+"более 5 УЦИ одновременно, т. е. в конфигурации с 6 осями, чтобы избежать "
+"слишком сильного замедления основного приложения УЦИ.\n"
+"Значение должно быть целым числом в диапазоне от 100мс до 1000мс.\n"
+"По умолчанию — 150."
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1540
 #, no-wrap
 msgid "[widget name].set_property(property, value)\n"
-msgstr ""
+msgstr "[widget name].set_property(property, value)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1543
 msgid "There are several Python methods to control the widget:"
-msgstr ""
+msgstr "Существует несколько методов Python для управления виджетом:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1548
@@ -69072,6 +69155,10 @@ msgid ""
 "`state` = boolean (True or False)\n"
 "Default is FIXME."
 msgstr ""
+"`[widget name].set_to_inch(state)`\n"
+"Устанавливает УЦИ для отображения имперских единиц.\n"
+"`state` = boolean (True or False)\n"
+"По умолчанию FIXME."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1552
@@ -69082,6 +69169,11 @@ msgid ""
 "`state` = boolean (True or False)\n"
 "Default is True."
 msgstr ""
+"`[widget name].set_auto_units(state)`\n"
+"Если в True, УЦИ изменит единицы измерения в соответствии с активным G-кодом "
+"(G20 / G21).\n"
+"`state` = boolean (True or False)\n"
+"По умолчанию True."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1556
@@ -69092,6 +69184,11 @@ msgid ""
 "`state` = boolean (True or False)\n"
 "Default is False."
 msgstr ""
+"`[widget name].set_to_diameter(state)`\n"
+"Если True, УЦИ будет показывать диаметр, а не радиус, т. е. значение оси, "
+"умноженное на 2 (особенно необходимо для токарных станков).\n"
+"`state` = boolean (True or False)\n"
+"По умолчанию False."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1558
@@ -69100,6 +69197,8 @@ msgid ""
 "`[widget name].toggle_readout()`\n"
 "Toggles the order of the DRO in the widget."
 msgstr ""
+"`[widget name].toggle_readout()`\n"
+"Переключает порядок УЦИ в виджете."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1562
@@ -69110,6 +69209,10 @@ msgid ""
 "Very useful to change an lathe DRO from 'X' to 'R' or 'D'.\n"
 "`letter` = string"
 msgstr ""
+"`[widget name].change_axisletter(letter)`\n"
+"Изменяет автоматически заданную букву оси.\n"
+"Очень полезно изменить УЦИ токарного станка с 'X' to 'R' или 'D.\n"
+"`letter` = строка"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1566
@@ -69120,6 +69223,11 @@ msgid ""
 "The order will also be transmitted with the clicked signal.\n"
 "Returns a list containing the order."
 msgstr ""
+"`[widget name].get_order()`\n"
+"Возвращает порядок УЦИ в виджете, который в основном используется для "
+"обеспечения их согласованности.\n"
+"Порядок также будет передан вместе с сигналом нажатия.\n"
+"Возвращает список, содержащий порядок."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1569
@@ -69129,21 +69237,25 @@ msgid ""
 "Sets the order of the DRO, mainly used to maintain them consistent.\n"
 "`order` = list object, must be one of:"
 msgstr ""
+"`[widget name].set_order(order)`\n"
+"Устанавливает порядок УЦИ, в основном используется для поддержания их "
+"согласованности.\n"
+"`order` = объект списка, должен быть одним из:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1570
 msgid "`[\"Rel\", \"Abs\", \"DTG\"]` (default)"
-msgstr ""
+msgstr "`[\"Rel\", \"Abs\", \"DTG\"]` (по умолчанию)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1571
 msgid "`[\"DTG\", \"Rel\", \"Abs\"]`"
-msgstr ""
+msgstr "`[\"DTG\", \"Rel\", \"Abs\"]`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1572
 msgid "`[\"Abs\", \"DTG\", \"Rel\"]`"
-msgstr ""
+msgstr "`[\"Abs\", \"DTG\", \"Rel\"]`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1575
@@ -69153,6 +69265,10 @@ msgid ""
 "Returns the position of the DRO as a list of floats.\n"
 "The order is independent of the order shown on the DRO and will be given as `[Absolute , relative , DTG]`. +"
 msgstr ""
+"`[widget name].get_position()`\n"
+"Возвращает позицию УЦИ в виде списка чисел с плавающей запятой.\n"
+"Порядок не зависит от отображаемого на УЦИ порядка, и будет задаваться "
+"следующим образом: `[Absolute , relative , DTG]`. +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1576
@@ -69160,11 +69276,13 @@ msgid ""
 "`Absolute` = the machine coordinates, depends on the actual property will "
 "give actual or commanded position. +"
 msgstr ""
+"`Absolute` = координаты станка , зависят от фактических свойств, дают "
+"фактическое или заданное положение. +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1577
 msgid "`Relative` = will be the coordinates of the actual coordinate system. +"
-msgstr ""
+msgstr "`Relative` = будут координаты фактической системы координат. +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1579
@@ -69173,11 +69291,14 @@ msgid ""
 "`DTG` = the distance to go.\n"
 "Will mostly be 0, as this function should not be used while the machine is moving, because of time delays."
 msgstr ""
+"`DTG` = расстояние, которое нужно пройти.\n"
+"Чаще всего будет 0, так как эту функцию не следует использовать во время "
+"движения станка из-за временных задержек.."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1581 src/gui/gladevcp.adoc:1713
 msgid "The widget will emit the following signals:"
-msgstr ""
+msgstr "Виджет будет выдавать следующие сигналы:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1585
@@ -69187,6 +69308,9 @@ msgid ""
 "This signal is emitted, when the user has clicked on the Combi_DRO widget.\n"
 "It will send the following data:"
 msgstr ""
+"`clicked`\n"
+"Этот сигнал подается, когда пользователь нажимает на виджет Combi_DRO.\n"
+"Он отправит следующие данные:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1587 src/gui/gladevcp.adoc:1597
@@ -69196,6 +69320,8 @@ msgid ""
 "`widget` = widget object\n"
 "The widget object that sends the signal."
 msgstr ""
+"`widget` = объект виджета\n"
+"Объект виджета, который выдает сигнал."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1589
@@ -69204,6 +69330,8 @@ msgid ""
 "`joint_number` = integer\n"
 "The joint number of the DRO, where '0:X  1:Y  2:Z  etc'."
 msgstr ""
+"`joint_number` = integer\n"
+"Номер сочленения УЦИ, где '0:X 1:Y 2:Z и т.д.'"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1592
@@ -69213,6 +69341,10 @@ msgid ""
 "The order of the DRO in that widget.\n"
 "The order may be used to set other Combi_DRO widgets to the same order with `[widget name].set_order(order)`."
 msgstr ""
+"`order` = объект списка\n"
+"Порядок УЦИ в этом виджете.\n"
+"Порядок можно использовать для установки других виджетов Combi_DRO в тот же "
+"порядок с помощью `[widget name].set_order(order)`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1595
@@ -69222,6 +69354,9 @@ msgid ""
 "This signal is emitted if the DRO units are changed.\n"
 "It will send the following data:"
 msgstr ""
+"`units_changed`\n"
+"Этот сигнал выдается при смене единиц УЦИ.\n"
+"Он отправит следующие данные:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1599
@@ -69230,6 +69365,9 @@ msgid ""
 "`metric_units` = boolean\n"
 "True if the DRO does display metric units, False in case of imperial display."
 msgstr ""
+"`metric_units` = boolean\n"
+"True, если УЦИ отображает метрические единицы измерения, False в случае "
+"имперских.."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1602
@@ -69239,6 +69377,9 @@ msgid ""
 "This signal is emitted if the DRO units are changed.\n"
 "It will send the following data:"
 msgstr ""
+"`system_changed`\n"
+"Этот сигнал выдается при смене единиц УЦИ.\n"
+"Он отправит следующие данные:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1607
@@ -69247,6 +69388,10 @@ msgid ""
 "`system` = string\n"
 "The actual coordinate system. Will be one of G54 G55 G56 G57 G58 G59 G59.1 G59.2 G59.3 or Rel if none has been selected at all, what will only happen in Glade with no LinuxCNC running."
 msgstr ""
+"`system` = string\n"
+"Реальная система координат. Будет один из G54 G55 G56 G57 G58 G59 G59.1 "
+"G59.2 G59.3 или Rel, если ничего не выбрано вообще, что произойдет только в "
+"Glade без запуска LinuxCNC.."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1609
@@ -69254,6 +69399,8 @@ msgid ""
 "There are some information you can get through commands, which may be of "
 "interest for you:"
 msgstr ""
+"С помощью команд можно получить некоторую информацию, которая может вас "
+"заинтересовать:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1612
@@ -69262,6 +69409,8 @@ msgid ""
 "`[widget name].system`\n"
 "The actual system, as mentioned in the system_changed signal."
 msgstr ""
+"`[widget name].system`\n"
+"Фактическая система, как указано в сигнале system_changed."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1614
@@ -69270,6 +69419,8 @@ msgid ""
 "`[widget name].homed`\n"
 "True if the joint is homed."
 msgstr ""
+"`[widget name].homed`\n"
+"True , если сочленение в исходной позиции."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1616
@@ -69278,18 +69429,20 @@ msgid ""
 "`[widget name].machine_units`\n"
 "0 if Imperial, 1 if Metric."
 msgstr ""
+"`[widget name].machine_units`\n"
+"0, если имперская система мер, 1, если метрическая система мер."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:1617
 #, no-wrap
 msgid "Example: Three Combi_DRO in a window"
-msgstr ""
+msgstr "Пример: три Combi_DRO в окне"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1618
 #, no-wrap
 msgid "images/combi_dro.png"
-msgstr ""
+msgstr "images/combi_dro.png"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1624
@@ -69299,12 +69452,15 @@ msgid ""
 "Y = Absolute Mode\n"
 "Z = DTG Mode\n"
 msgstr ""
+"X = Relative Mode\n"
+"Y = Absolute Mode\n"
+"Z = DTG Mode\n"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1627
 #, no-wrap
 msgid "IconView (File Select)"
-msgstr ""
+msgstr "IconView (Выбор файла)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1630
@@ -69312,17 +69468,19 @@ msgid ""
 "This is a touch screen friendly widget to select a file and to change "
 "directories."
 msgstr ""
+"Это удобный виджет с сенсорным экраном для выбора файла и изменения "
+"каталогов."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1634
 msgid "`IconView` widget has the following properties:"
-msgstr ""
+msgstr "`IconView` виджет имеет следующие свойства:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1635
 #, no-wrap
 msgid "icon_size"
-msgstr ""
+msgstr "icon_size"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1639
@@ -69332,12 +69490,15 @@ msgid ""
 "Allowed values are integers in the range from 12 to 96.\n"
 "Default is 48."
 msgstr ""
+"Устанавливает размер отображаемого значка.\n"
+"Допустимые значения — целые числа в диапазоне от 12 до 96.\n"
+"По умолчанию — 48."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1639
 #, no-wrap
 msgid "start_dir"
-msgstr ""
+msgstr "start_dir"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1643
@@ -69347,12 +69508,15 @@ msgid ""
 "Must be a string, containing a valid directory path.\n"
 "Default is \"/\"."
 msgstr ""
+"Устанавливает каталог для запуска, когда виджет отобразится первый раз.\n"
+"Должно быть строкой, содержащей действительный путь к каталогу.\n"
+"По умолчанию — \"/\"."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1643
 #, no-wrap
 msgid "jump_to_dir"
-msgstr ""
+msgstr "jump_to_dir"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1647
@@ -69362,12 +69526,16 @@ msgid ""
 "Must be a string, containing a valid directory path.\n"
 "Default is \"\\~\"."
 msgstr ""
+"Устанавливает каталог \"перехода\", который выбирается соответствующей "
+"кнопкой в нижнем списке кнопок (5-я кнопка, считая слева).\n"
+"Должно быть строкой, содержащей действительный путь к каталогу.\n"
+"По умолчанию — \"\\~\"."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1647
 #, no-wrap
 msgid "filetypes"
-msgstr ""
+msgstr "filetypes"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1651
@@ -69377,12 +69545,16 @@ msgid ""
 "Must be a string containing a comma separated list of extensions to be shown.\n"
 "Default is \"ngc,py\"."
 msgstr ""
+"Устанавливает файловый фильтр для отображаемых объектов.\n"
+"Должно быть строкой, содержащей список отображаемых расширений, разделенных "
+"запятыми.\n"
+"По умолчанию — \"ngc,py\"."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1651
 #, no-wrap
 msgid "sortorder"
-msgstr ""
+msgstr "sortorder"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1654
@@ -69391,38 +69563,40 @@ msgid ""
 "Sets the sorting order of the displayed icon.\n"
 "Must be an integer value from 0 to 3, where: +"
 msgstr ""
+"Устанавливает порядок сортировки отображаемого значка.\n"
+"Должно быть целым числом от 0 до 3, где: +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1655
 msgid "0 = ASCENDING (sorted according to file names)"
-msgstr ""
+msgstr "0 = ASCENDING (отсортировано по именам файлов)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1656
 msgid "1 = DESCENDING (sorted according to file names)"
-msgstr ""
+msgstr "1 = DESCENDING (отсортировано по именам файлов)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1657
 msgid "2 = FOLDERFIRST (show the folders first, then the files), default"
-msgstr ""
+msgstr "2 = FOLDERFIRST (сначала показывать папки, потом файлы), по умолчанию"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1658
 msgid "3 = FILEFIRST (show the files first, then the folders)"
-msgstr ""
+msgstr "3 = FILEFIRST (сначала показывать файлы, потом папки)"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1665
 #, no-wrap
 msgid "[widget name].set_property(property,Value)\n"
-msgstr ""
+msgstr "[widget name].set_property(property,Value)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1668 src/gui/gladevcp.adoc:1891
 #: src/gui/gladevcp.adoc:1933
 msgid "There are Python methods to control the widget:"
-msgstr ""
+msgstr "Существуют методы Python для управления виджетом:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1675
@@ -69434,6 +69608,13 @@ msgid ""
 "`state` = boolean (True or False).\n"
 "Default is True."
 msgstr ""
+"`[widget name].show_buttonbox(state)`\n"
+"Если в False, нижняя панель кнопок будет скрыта.\n"
+"Это полезно для пользовательских экранов со специальным расположением "
+"кнопок, позволяющим не изменять структуру ГИП. Хорошим примером является "
+"GMOCCAPY.\n"
+"`state` = boolean (True or False).\n"
+"По умолчанию — True."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1680
@@ -69445,6 +69626,13 @@ msgid ""
 "`state` = boolean (True or False).\n"
 "Default is True."
 msgstr ""
+"`[widget name].show_filelabel(state)`\n"
+"Если принимает значение True, будет отображаться метка файла (между окном "
+"IconView и нижней панелью кнопок).\n"
+"Скрытие этой метки может сэкономить место, но ее отображение очень полезно "
+"для отладки.\n"
+"`state` = boolean (True or False).\n"
+"По умолчанию — True."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1684
@@ -69455,6 +69643,10 @@ msgid ""
 "Must be an integer in the range from 12 to 96.\n"
 "Default = 48."
 msgstr ""
+"`[widget name].set_icon_size(iconsize)`\n"
+"Устанавливает размер иконки.\n"
+"Должно быть целое число в диапазоне от 12 до 96.\n"
+"По умолчанию = 48."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1687
@@ -69464,6 +69656,9 @@ msgid ""
 "Allows to set an directory to be shown.\n"
 "`directory` = string (a valid file path)."
 msgstr ""
+"`[widget name].set_directory(directory)`\n"
+"Позволяет установить каталог для отображения.\n"
+"`directory` = string (a valid file path)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1692
@@ -69475,6 +69670,11 @@ msgid ""
 "`filetypes` = string containing a comma separated list of extensions.\n"
 "Default = \"ngc,py\"."
 msgstr ""
+"`[widget name].set_filetypes(filetypes)`\n"
+"Устанавливает используемый файловый фильтр.\n"
+"Будут показаны только файлы с указанными расширениями.\n"
+"`filetypes` = строка, содержащая список расширений, разделенных запятыми.\n"
+"По умолчанию = \"ngc,py\"."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1694
@@ -69483,6 +69683,8 @@ msgid ""
 "`[widget name].get_selected()`\n"
 "Returns the path of the selected file, or `None` if a directory has been selected."
 msgstr ""
+"`[widget name].get_selected()`\n"
+"Возвращает путь к выбранному файлу или «None», если был выбран каталог."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1697
@@ -69492,6 +69694,9 @@ msgid ""
 "Refreshes the filelist.\n"
 "Needed if you add a file without changing the directory."
 msgstr ""
+"`[widget name].refresh_filelist()`\n"
+"Обновляет список файлов.\n"
+"Нужен, если вы добавляете файл без изменения каталога."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1699
@@ -69499,6 +69704,8 @@ msgid ""
 "If the button box has been hidden, you can reach the functions of this "
 "button through its clicked signals like so:"
 msgstr ""
+"Если блок кнопки скрыт, вы можете получить доступ к функциям этой кнопки "
+"через сигналы ее нажатия следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1708
@@ -69512,6 +69719,13 @@ msgid ""
 "[widget name].btn_dir_up.emit(\"clicked\")\n"
 "[widget name].btn_exit.emit(\"clicked\")\n"
 msgstr ""
+"[widget name].btn_home.emit(\"clicked\")\n"
+"[widget name].btn_jump_to.emit(\"clicked\")\n"
+"[widget name].btn_sel_prev.emit(\"clicked\")\n"
+"[widget name].btn_sel_next.emit(\"clicked\")\n"
+"[widget name].btn_get_selected.emit(\"clicked\")\n"
+"[widget name].btn_dir_up.emit(\"clicked\")\n"
+"[widget name].btn_exit.emit(\"clicked\")\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1717
@@ -69521,6 +69735,10 @@ msgid ""
 "This signal is emitted when the user selects an icon.\n"
 "It will return a string containing a file path if a file has been selected, or `None` if a directory has been selected."
 msgstr ""
+"`selected`\n"
+"Этот сигнал выдается, когда пользователь выбирает значок.\n"
+"Он вернет строку, содержащую путь к файлу, если был выбран файл или «None», "
+"если был выбран каталог."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1721
@@ -69531,6 +69749,12 @@ msgid ""
 "This signal is useful to maintain surrounding GUI synchronized with the button of the widget. See GMOCCAPY as example.\n"
 "It will return the **buttonname** and the new **state**: +"
 msgstr ""
+"`sensitive`\n"
+"Этот сигнал подается, когда кнопки меняют свое состояние с чувствительного "
+"на нечувствительное или наоборот.\n"
+"Этот сигнал полезен для синхронизации окружающего ГИП с кнопкой виджета. См. "
+"пример GMOCCAPY.\n"
+"Он вернет **buttonname** и новое **state**: +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1723
@@ -69538,11 +69762,14 @@ msgid ""
 "`buttonname` is one of `btn_home`, `btn_dir_up`, `btn_sel_prev`, "
 "`btn_sel_next`, `btn_jump_to` or `btn_select`."
 msgstr ""
+"`buttonname` одно из `btn_home`, `btn_dir_up`, `btn_sel_prev`, `btn_sel_next`"
+", `btn_jump_to` или `btn_select`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1724
 msgid "`state` is a boolean and will be True or False."
 msgstr ""
+"`state` является логическим значением и будет иметь значение True или False."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1727
@@ -69552,24 +69779,27 @@ msgid ""
 "This signal is emitted when the exit button has been pressed to close the IconView.\n"
 "Mostly needed if the application is started as stand alone."
 msgstr ""
+"`exit`\n"
+"Этот сигнал выдается при нажатии кнопки выхода для закрытия IconView.\n"
+"Чаще всего требуется, если приложение запускается автономно."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:1728
 #, no-wrap
 msgid "Iconview Example"
-msgstr ""
+msgstr "Пример Iconview"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1729
 #, no-wrap
 msgid "images/iconview.png"
-msgstr ""
+msgstr "images/iconview.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1732
 #, no-wrap
 msgid "Calculator widget"
-msgstr ""
+msgstr "Виджет калькулятора"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1736
@@ -69578,34 +69808,38 @@ msgid ""
 "This is a simple calculator widget, that can be used for numerical input.\n"
 "You can preset the display and retrieve the result or that preset value. +"
 msgstr ""
+"Это простой виджет калькулятора, который можно использовать для числового "
+"ввода.\n"
+"Вы можете предварительно настроить отображение и получить результат или "
+"заданное значение. +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1740
 msgid "`calculator` has the following properties:"
-msgstr ""
+msgstr "`calculator`имеет следующие свойства:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1741
 #, no-wrap
 msgid "is_editable"
-msgstr ""
+msgstr "is_editable"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1743
 msgid "This allows the entry display to be typed into from a keyboard."
-msgstr ""
+msgstr "Это позволяет вводить ввод с клавиатуры."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1743 src/gui/gladevcp.adoc:1783
 #: src/gui/gladevcp.adoc:1865
 #, no-wrap
 msgid "font"
-msgstr ""
+msgstr "font"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1745
 msgid "This allows you to set the font of the display."
-msgstr ""
+msgstr "Это позволяет вам установить шрифт дисплея."
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1755
@@ -69614,6 +69848,8 @@ msgid ""
 "[widget name].set_property(\"is_editable\",True)\n"
 "[widget name].set_property(\"font\",\"sans 25\")\n"
 msgstr ""
+"[widget name].set_property(\"is_editable\",True)\n"
+"[widget name].set_property(\"font\",\"sans 25\")\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1761
@@ -69622,16 +69858,18 @@ msgid ""
 "`[widget name].set_value(2.5)`\n"
 "This presets the display and is recorded."
 msgstr ""
+"`[widget name].set_value(2.5)`\n"
+"Предустанавливает дисплей и записывается."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1762
 msgid "`[widget name].set_font(\"sans 25\")`"
-msgstr ""
+msgstr "`[widget name].set_font(\"sans 25\")`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1763
 msgid "`[widget name].set_editable(True)`"
-msgstr ""
+msgstr "`[widget name].set_editable(True)`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1765
@@ -69640,11 +69878,13 @@ msgid ""
 "`[widget name].get_value()`\n"
 "Returns the calculated value - a float."
 msgstr ""
+"`[widget name].get_value()`\n"
+"Возвращает вычисленное значение — число с плавающей запятой."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1766
 msgid "`[widget name].set_editable(True)` +"
-msgstr ""
+msgstr "`[widget name].set_editable(True)` +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1768
@@ -69653,12 +69893,14 @@ msgid ""
 "`[widget name].get_preset_value()`\n"
 "Returns the recorded value: a float."
 msgstr ""
+"`[widget name].get_preset_value()`\n"
+"Возвращает записанное значение: число с плавающей запятой."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1770
 #, no-wrap
 msgid "Tooleditor widget"
-msgstr ""
+msgstr "Виджет редактора инструментов"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1776
@@ -69669,27 +69911,36 @@ msgid ""
 "Wear offsets are designated by tool number above 10000 (Fanuc style).\n"
 "It checks the current file once a second to see if LinuxCNC updated it."
 msgstr ""
+"Это виджет `редактор инструментов` для отображения и изменения файла "
+"инструмента.\n"
+"В режиме токарного станка корректоры износа и коррекции инструмента будут "
+"отображаться отдельно.\n"
+"Коррекции износа обозначаются номером инструмента выше 10000 (стиль Fanuc).\n"
+"Он проверяет текущий файл раз в секунду, чтобы увидеть, обновил ли его "
+"LinuxCNC."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1778
 msgid "LinuxCNC requires remapping of tool calls to actually use wear offsets."
 msgstr ""
+"LinuxCNC требует переназначения вызовов инструментов для фактического "
+"использования смещений износа."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1782
 msgid "`tooleditor` has the following properties:"
-msgstr ""
+msgstr "`tooleditor` имеет следующие свойства:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1785
 msgid "  Display font to use"
-msgstr ""
+msgstr "  Отобразить шрифт, который будет использоваться"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1785 src/gui/gladevcp.adoc:1857
 #, no-wrap
 msgid "hide_columns"
-msgstr ""
+msgstr "hide_columns"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1789
@@ -69699,28 +69950,32 @@ msgid ""
 "The columns are designated (in order) as such: `s,t,p,x,y,z,a,b,c,u,v,w,d,i,j,q`.\n"
 "You can hide any number of columns including the select and comments."
 msgstr ""
+"Это скроет данные столбцы.\n"
+"Столбцы обозначаются (по порядку) следующим образом: "
+"`s,t,p,x,y,z,a,b,c,u,v,w,d,i,j,q`.\n"
+"Вы можете скрыть любое количество столбцов, включая выделение и комментарии."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1789
 #, no-wrap
 msgid "lathe_display_type"
-msgstr ""
+msgstr "lathe_display_type"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1791
 msgid "Show lathe format"
-msgstr ""
+msgstr "Показать формат токарного станка"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1800
 #, no-wrap
 msgid "[widget name].set_properties('hide_columns','uvwijq')\n"
-msgstr ""
+msgstr "[widget name].set_properties('hide_columns','uvwijq')\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1803
 msgid "This would hide the uvwij and q columns and show all others."
-msgstr ""
+msgstr "Это скроет столбцы uvwij и q и отобразит все остальные."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1808
@@ -69729,6 +69984,8 @@ msgid ""
 "`[widget name].set_visible(\"ijq\",False)`\n"
 "Would hide ij and Q columns and leave the rest as they were."
 msgstr ""
+"`[widget name].set_visible(\"ijq\",False)`\n"
+"Скрыло столбцы ij и Q, а остальные оставило как есть."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1810
@@ -69737,6 +69994,8 @@ msgid ""
 "`[widget name].set_filename(path_to_file)`\n"
 "Sets and loads the tool file."
 msgstr ""
+"`[widget name].set_filename(path_to_file)`\n"
+"Устанавливает и загружает файл инструмента."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1812
@@ -69745,6 +70004,8 @@ msgid ""
 "`[widget name].reload(None)`\n"
 "Reloads the current toolfile."
 msgstr ""
+"`[widget name].reload(None)`\n"
+"Перезагружает текущий файл инструмента."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1816
@@ -69755,6 +70016,12 @@ msgid ""
 "The `all_offsets`, `wear_offsets`, `tool_offsets` can be set at the same time by adding 1, 2 and/or 3 to the tab string.\n"
 "Default is all the tabs set."
 msgstr ""
+"`[widget name].set_font('sans 16,tab='1')`\n"
+"Устанавливает шрифт (Pango) на вкладке, заголовке столбца и данных "
+"инструмента.\n"
+"`all_offsets`, `wear_offsets`, `tool_offsets` можно установить одновременно, "
+"добавив 1, 2 и/или 3 к строке табуляции.\n"
+"По умолчанию установлены все вкладки."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1820
@@ -69765,6 +70032,11 @@ msgid ""
 "The `all_offsets`, `wear_offsets`, `tool_offsets` can be set at the same time by adding 1, 2 and/or 3 to the tab string.\n"
 "Default is all the tabs set."
 msgstr ""
+"`[widget name].set_title_font('sans 16,tab='1')`\n"
+"Устанавливает шрифт (Pango) только для заголовков столбцов.\n"
+"`all_offsets`, `wear_offsets`, `tool_offsets` можно установить одновременно, "
+"добавив 1, 2 и/или 3 к строке табуляции.\n"
+"По умолчанию установлены все вкладки."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1824
@@ -69775,6 +70047,11 @@ msgid ""
 "The `all_offsets`, `wear_offsets`, `tool_offsets` can be set at the same time by adding 1, 2 and/or 3 to the tab string.\n"
 "Default is all the tabs set."
 msgstr ""
+"`[widget name].set_tab_font('sans 16,tab='1')`\n"
+"Устанавливает шрифт (Pango) только на вкладках.\n"
+"`all_offsets`, `wear_offsets`, `tool_offsets` можно установить одновременно, "
+"добавив 1, 2 и/или 3 к строке табуляции.\n"
+"По умолчанию установлены все вкладки."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1826
@@ -69783,6 +70060,8 @@ msgid ""
 "`[widget name].set_col_visible(\"abcUVW\", False, tab='1')`\n"
 "This would hide (False) the abcuvw columns on tab 1 (all_offsets)"
 msgstr ""
+"`[widget name].set_col_visible(\"abcUVW\", False, tab='1')`\n"
+"Это скроет (False) столбцы abcuvw на вкладке 1 (all_offsets)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1828
@@ -69791,6 +70070,9 @@ msgid ""
 "`[widget name].set_lathe_display(value)`\n"
 "Hides or shows the wear and tool offset tabs used for lathes"
 msgstr ""
+"`[widget name].set_lathe_display(value)`\n"
+"Скрывает или показывает вкладки износа и коррекции инструмента, используемые "
+"на токарных станках."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1831
@@ -69800,6 +70082,11 @@ msgid ""
 "Returns the tool information array of the requested toolnumber or current tool if no tool number is specified.\n"
 "Returns None if tool not found in table or if there is no current tool."
 msgstr ""
+"`[widget name].get_toolinfo(toolnum)`\n"
+"Возвращает массив информации об инструменте с запрошенным номером "
+"инструмента или текущего инструмента, если номер инструмента не указан.\n"
+"Возвращает None, если инструмент не найден в таблице или текущий инструмент "
+"отсутствует."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1834
@@ -69809,6 +70096,9 @@ msgid ""
 "'Convenience' method to hide buttons.\n"
 "You must call this after show_all()."
 msgstr ""
+"`[widget name].hide_buttonbox(self, True)`\n"
+"'Удобный' метод скрытия кнопок.\n"
+"Вы должны вызвать это после show_all()."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1836
@@ -69817,6 +70107,8 @@ msgid ""
 "`[widget name].get_selected_tool()`\n"
 "Return the user selected (highlighted) tool number."
 msgstr ""
+"`[widget name].get_selected_tool()`\n"
+"Возвращает выбранный пользователем (выделенный) номер инструмента."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1838
@@ -69825,24 +70117,26 @@ msgid ""
 "`[widget name].set_selected_tool(toolnumber)`\n"
 "Selects (highlights) the requested tool."
 msgstr ""
+"`[widget name].set_selected_tool(toolnumber)`\n"
+"Выбирает (подсвечивает) требуемый инструмент."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:1839
 #, no-wrap
 msgid "Tooleditor Example"
-msgstr ""
+msgstr "Пример Tooleditor"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1840
 #, no-wrap
 msgid "images/gtk-tooledit.png"
-msgstr ""
+msgstr "images/gtk-tooledit.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1843
 #, no-wrap
 msgid "Offsetpage"
-msgstr ""
+msgstr "Offsetpage"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1850
@@ -69853,11 +70147,19 @@ msgid ""
 "It will only allow you to select the edit mode when the machine is on and idle.\n"
 "You can directly edit the offsets in the table at this time. Unselect the edit button to allow the `OffsetPage` to reflect changes."
 msgstr ""
+"Виджет `Offsetpage` используется для отображения/редактирования смещений "
+"всех осей.\n"
+"Он имеет удобные кнопки для обнуления смещений G92 и вращения вокруг оси Z.\n"
+"Это позволит вам выбирать режим редактирования только тогда, когда станок "
+"включен и находится в режиме ожидания.\n"
+"В это время вы можете напрямую редактировать смещения в таблице. Снимите "
+"флажок с кнопки редактирования, чтобы позволить OffsetPage отражать "
+"изменения."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1857
 msgid "Display in metrice units"
-msgstr ""
+msgstr "Отображение в метрических единицах"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1861
@@ -69866,12 +70168,15 @@ msgid ""
 "A no-space list of columns to hide. The columns are designated (in order) as such: `xyzabcuvwt`.\n"
 "You can hide any of the columns."
 msgstr ""
+"Список столбцов без пробелов, которые нужно скрыть. Столбцы обозначаются (по "
+"порядку) следующим образом: `xyzabcuvwt`.\n"
+"Вы можете скрыть любой из столбцов."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1861
 #, no-wrap
 msgid "hide_rows"
-msgstr ""
+msgstr "hide_rows"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1865
@@ -69881,28 +70186,31 @@ msgid ""
 "The rows are designated (in order) as such: `0123456789abc`.\n"
 "You can hide any of the rows."
 msgstr ""
+"Список строк без пробелов, которые нужно скрыть.\n"
+"Строки обозначаются (по порядку) так: `0123456789abc`.\n"
+"Вы можете скрыть любую из строк."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1867
 msgid "Sets text font type and size."
-msgstr ""
+msgstr "Устанавливает тип и размер шрифта текста."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1867
 #, no-wrap
 msgid "highlight_color"
-msgstr ""
+msgstr "highlight_color"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1869
 msgid "When editing this is the highlight color."
-msgstr ""
+msgstr "При редактировании это цвет выделения."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1869
 #, no-wrap
 msgid "foreground_color"
-msgstr ""
+msgstr "foreground_color"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1871
@@ -69910,6 +70218,8 @@ msgid ""
 "When `OffsetPage` detects an active user coordinate system it will use this "
 "color for the text."
 msgstr ""
+"Когда `OffsetPage` обнаруживает активную пользовательскую систему координат, "
+"он будет использовать этот цвет для текста."
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1888
@@ -69921,6 +70231,11 @@ msgid ""
 "[widget name].set_property(\"hide_rows\",\"123456789abc\")\n"
 "[widget name].set_property(\"font\",\"sans 25\")\n"
 msgstr ""
+"[widget name].set_property(\"highlight_color\",gdk.Color('blue'))\n"
+"[widget name].set_property(\"foreground_color\",gdk.Color('black'))\n"
+"[widget name].set_property(\"hide_columns\",\"xyzabcuvwt\")\n"
+"[widget name].set_property(\"hide_rows\",\"123456789abc\")\n"
+"[widget name].set_property(\"font\",\"sans 25\")\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1893
@@ -69928,46 +70243,48 @@ msgid ""
 "`[widget name].set_filename(\"../../../configs/sim/gscreen/gscreen_custom/"
 "sim.var\")`"
 msgstr ""
+"`[widget name].set_filename(\"../../../configs/sim/gscreen/gscreen_custom/sim"
+".var\")`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1894
 msgid "`[widget name].set_col_visible(\"Yabuvw\",False)`"
-msgstr ""
+msgstr "`[widget name].set_col_visible(\"Yabuvw\",False)`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1895
 msgid "`[widget name].set_row_visible(\"456789abc\",False)`"
-msgstr ""
+msgstr "`[widget name].set_row_visible(\"456789abc\",False)`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1896
 msgid "`[widget name].set_to_mm()`"
-msgstr ""
+msgstr "`[widget name].set_to_mm()`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1897
 msgid "`[widget name].set_to_inch()`"
-msgstr ""
+msgstr "`[widget name].set_to_inch()`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1898
 msgid "`[widget name].hide_button_box(True)`"
-msgstr ""
+msgstr "`[widget name].hide_button_box(True)`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1899
 msgid "`[widget name].set_font(\"sans 20\")`"
-msgstr ""
+msgstr "`[widget name].set_font(\"sans 20\")`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1900
 msgid "`[widget name].set_highlight_color(\"violet\")`"
-msgstr ""
+msgstr "`[widget name].set_highlight_color(\"violet\")`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1901
 msgid "`[widget name].set_foreground_color(\"yellow\")`"
-msgstr ""
+msgstr "`[widget name].set_foreground_color(\"yellow\")`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1904
@@ -69976,6 +70293,10 @@ msgid ""
 "`[widget name].mark_active(\"G55\")`\n"
 "Allows you to directly set a row to highlight, e.g., in case you wish to use your own navigation controls. See the chapter on <<cha:gmoccapy,GMOCCAPY>>."
 msgstr ""
+"`[widget name].mark_active(\"G55\")`\n"
+"Позволяет напрямую указать строку для выделения, например, если вы хотите "
+"использовать собственные элементы управления навигацией. См. главу "
+"<<cha:gmoccapy,GMOCCAPY>>."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1906
@@ -69984,6 +70305,8 @@ msgid ""
 "`[widget name].selection_mask = (\"Tool\",\"Rot\",\"G5x\")`\n"
 "These rows are NOT selectable in edit mode."
 msgstr ""
+"`[widget name].selection_mask = (\"Tool\",\"Rot\",\"G5x\")`\n"
+"Эти строки НЕ доступны для выбора в режиме редактирования."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1910
@@ -69994,6 +70317,11 @@ msgid ""
 "This is a list of a list of offset-name/user-name pairs.\n"
 "The default text is the same as the offset name."
 msgstr ""
+"`[widget name].set_names([['G54','Default'],[\"G55\",\"Vice1\""
+"],['Rot','Rotational']])`\n"
+"Это позволяет вам установить текст столбца 'T' каждой/любой строки.\n"
+"Это список пар offset-name/user-name.\n"
+"Текст по умолчанию тот же, что и имя смещения."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1914
@@ -70004,24 +70332,29 @@ msgid ""
 "The user name column is editable, so saving this list is user friendly.\n"
 "See `set_names` above."
 msgstr ""
+"`[widget name].get_names()`\n"
+"Это возвращает список пар row-keyword/user-name.\n"
+"Столбец имени пользователя доступен для редактирования, поэтому сохранение "
+"этого списка удобно для пользователя.\n"
+"См. `set_names` выше."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:1915
 #, no-wrap
 msgid "Offsetpage Example"
-msgstr ""
+msgstr "Пример Offsetpage"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1916
 #, no-wrap
 msgid "images/offsetpage.png"
-msgstr ""
+msgstr "images/offsetpage.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1919
 #, no-wrap
 msgid "HAL_sourceview widget"
-msgstr ""
+msgstr "Виджет HAL_sourceview"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1924
@@ -70030,21 +70363,24 @@ msgid ""
 "highlighting specs in `~/share/gtksourceview-2.0/language-specs/`.  The "
 "current running line will be highlighted."
 msgstr ""
+"Это для отображения и простого редактирования G-кода. Он ищет спецификации "
+"подсветки `.ngc` в `~/share/gtksourceview-2.0/language-specs/`. Текущая "
+"бегущая строка будет выделена."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1926
 msgid "With external Python glue code it can:"
-msgstr ""
+msgstr "С помощью внешнего связующего кода Python он может:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1928
 msgid "Search for text, undo and redo changes."
-msgstr ""
+msgstr "Поиск текста, отмена и повтор изменений."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1929
 msgid "Be used for program line selection."
-msgstr ""
+msgstr "Используется для выбора строки программы."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1936
@@ -70053,6 +70389,8 @@ msgid ""
 "`[widget name].redo()`\n"
 "Redo one level of changes."
 msgstr ""
+"`[widget name].redo()`\n"
+"Повторить один уровень изменений."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1938
@@ -70061,6 +70399,8 @@ msgid ""
 "`[widget name].undo()`\n"
 "Undo one level of changes"
 msgstr ""
+"`[widget name].undo()`\n"
+"Отменить один уровень изменений"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1941
@@ -70070,6 +70410,9 @@ msgid ""
 "Searches forward (direction = True) or backward,\n"
 "Searches with mixed case (mixed_case = True) or exact match"
 msgstr ""
+"`[widget name].text_search(direction=True,mixed_case=True,text='G92')`\n"
+"Поиск вперед (направление = True) или назад,\n"
+"Поиск со смешанным регистром (mixed_case = True) или с точным совпадением"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1944
@@ -70079,6 +70422,9 @@ msgid ""
 "Sets the line to highlight.\n"
 "Uses the sourceview line numbers."
 msgstr ""
+"`[widget name].set_line_number(linenumber)`\n"
+"Устанавливает линию для выделения.\n"
+"Использует номера строк исходного кода."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1946
@@ -70087,6 +70433,8 @@ msgid ""
 "`[widget name].get_line_number()`\n"
 "Returns the currently highlighted line."
 msgstr ""
+"`[widget name].get_line_number()`\n"
+"Возвращает текущую выделенную строку."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1948
@@ -70095,6 +70443,8 @@ msgid ""
 "`[widget name].line_up()`\n"
 "Moves the highlighted line up one line."
 msgstr ""
+"`[widget name].line_up()`\n"
+"Перемещает выделенную строку на одну строку вверх."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1950
@@ -70103,6 +70453,8 @@ msgid ""
 "`[widget name].line_down()`\n"
 "Moves the highlighted line down one line."
 msgstr ""
+"`[widget name].line_down()`\n"
+"Перемещает выделенную строку на одну строку вниз."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1953
@@ -70112,6 +70464,10 @@ msgid ""
 "Loads a file.\n"
 "Using None (not a filename string) will reload the same program."
 msgstr ""
+"`[widget name].load_file('filename')`\n"
+"Загружает файл.\n"
+"Использование None (не строки имени файла) приведет к перезагрузке той же "
+"программы."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1955
@@ -70120,24 +70476,26 @@ msgid ""
 "`[widget name].get_filename()`\n"
 "FIXME description"
 msgstr ""
+"`[widget name].get_filename()`\n"
+"FIXME описание"
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:1956
 #, no-wrap
 msgid "Sourceview Example"
-msgstr ""
+msgstr "Пример Sourceview"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1957
 #, no-wrap
 msgid "images/hal_sourceview.png"
-msgstr ""
+msgstr "images/hal_sourceview.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1960
 #, no-wrap
 msgid "MDI history"
-msgstr ""
+msgstr "История MDI"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1964
@@ -70146,12 +70504,15 @@ msgid ""
 "This is for displaying and entering MDI codes.\n"
 "It will be automatically grayed out when MDI is not available, e.g., during E-stop and program running."
 msgstr ""
+"Этоь виджет служит для отображения и ввода кодов MDI.\n"
+"Он будет автоматически затемнен, если MDI недоступен, например, во время "
+"аварийного останова и работы программы."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1967
 #, no-wrap
 msgid "font_size_tree"
-msgstr ""
+msgstr "font_size_tree"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1970
@@ -70160,12 +70521,15 @@ msgid ""
 "Integer value between 8 and 96.\n"
 "Will modify the default font size of the treeview to the selected value."
 msgstr ""
+"Целое значение от 8 до 96.\n"
+"Изменит размер шрифта по умолчанию для древовидного представления на "
+"выбранное значение."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1970
 #, no-wrap
 msgid "font_size_entry"
-msgstr ""
+msgstr "font_size_entry"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1973
@@ -70174,12 +70538,14 @@ msgid ""
 "Integer value between 8 and 96.\n"
 "Will modify the default font size of the entry to the selected value. +"
 msgstr ""
+"Целое значение от 8 до 96.\n"
+"Измените размер шрифта записи по умолчанию на выбранное значение. +"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:1973
 #, no-wrap
 msgid "use_double_click"
-msgstr ""
+msgstr "use_double_click"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1976
@@ -70188,6 +70554,10 @@ msgid ""
 "Boolean, True enables the mouse double click feature and a double click on an entry will submit that command.\n"
 "It is not recommended to use this feature on real machines, as a double click on a wrong entry may cause dangerous situations."
 msgstr ""
+"Boolean, True включает функцию двойного щелчка мышью, а двойной щелчок по "
+"записи отправляет эту команду.\n"
+"Не рекомендуется использовать эту функцию на реальных станках, поскольку "
+"двойной щелчок по неправильной записи может привести к опасным ситуациям."
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1985
@@ -70197,12 +70567,16 @@ msgid ""
 "[widget name].set_property(\"font_size_entry\",20)\n"
 "[widget name].set_property(\"use_double_click\",False)\n"
 msgstr ""
+"[widget name].set_property(\"font_size_tree\",10)\n"
+"[widget name].set_property(\"font_size_entry\",20)\n"
+"[widget name].set_property(\"use_double_click\",False)\n"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1987
 #, no-wrap
 msgid "Animated function diagrams: HAL widgets in a bitmap"
 msgstr ""
+"Анимированные функциональные диаграммы: виджеты HAL в растровом изображении"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1992
@@ -70214,24 +70588,31 @@ msgid ""
 "Fixed widget to position widgets on this image.  The code for the below "
 "example can be found in `configs/apps/gladevcp/animated-backdrop`:"
 msgstr ""
+"Для некоторых приложений может быть желательно иметь фоновое изображение ("
+"например, функциональную диаграмму) и размещать виджеты в соответствующих "
+"местах этого изображения. Хорошей комбинацией является установка растрового "
+"фонового изображения, например, из файла .png, создание фиксированного "
+"размера окна GladeVCP и использование виджета Glade фиксированного для "
+"размещения виджетов на этом изображении. Код приведенного ниже примера можно "
+"найти в `configs/apps/gladevcp/animated-backdrop`:"
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:1993
 #, no-wrap
 msgid "HAL widgets in a bitmap Example"
-msgstr ""
+msgstr "Пример виджеты HAL в растровом изображении"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1994
 #, no-wrap
 msgid "images/small-screenshot.png"
-msgstr ""
+msgstr "images/small-screenshot.png"
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:1996
 #, no-wrap
 msgid "Action Widgets Reference"
-msgstr ""
+msgstr "Справочник по виджетам действий"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1999
@@ -70239,6 +70620,8 @@ msgid ""
 "GladeVCP includes a collection of \"canned actions\" called **VCP Action "
 "Widgets** for the Glade user interface editor."
 msgstr ""
+"GladeVCP включает в себя набор \"стандартных действий\" под названием **VCP "
+"Action Widgets** для редактора пользовательского интерфейса Glade."
 
 #. type: delimited block =
 #: src/gui/gladevcp.adoc:2003
@@ -70246,26 +70629,28 @@ msgid ""
 "Other than HAL widgets, which interact with HAL pins, VCP Actions interact "
 "with LinuxCNC and the G-code interpreter."
 msgstr ""
+"Помимо виджетов HAL, которые взаимодействуют с контактами HAL, действия VCP "
+"взаимодействуют с LinuxCNC и интерпретатором G-кода."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2006
 msgid "VCP Action Widgets are derived from the `Gtk.Action` widget."
-msgstr ""
+msgstr "Виджеты действий VCP являются производными от виджета Gtk.Action."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2008
 msgid "The Action widget in a nutshell:"
-msgstr ""
+msgstr "Коротко о виджете Action:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2010
 msgid "It is an object available in Glade"
-msgstr ""
+msgstr "Это объект, доступный в Glade"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2011
 msgid "It has no visual appearance by itself"
-msgstr ""
+msgstr "Сам по себе он не имеет внешнего вида"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2013
@@ -70274,6 +70659,9 @@ msgid ""
 "toolbutton, button with a command.  See these widget's "
 "'General→Related→Action' property."
 msgstr ""
+"Его цель: связать видимый, чувствительный компонент пользовательского "
+"интерфейса, такой как меню, кнопка инструмента или кнопка, с командой. См. "
+"свойство 'General→Related→Action' этого виджета."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2014
@@ -70281,6 +70669,8 @@ msgid ""
 "The \"canned action\" will be executed when the associated UI component is "
 "triggered (button press, menu click..)."
 msgstr ""
+"\"Стандартное действие\" будет выполняться при запуске соответствующего "
+"компонента пользовательского интерфейса (нажатие кнопки, щелчок меню...)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2015
@@ -70288,34 +70678,36 @@ msgid ""
 "It provides an easy way to execute commands without resorting to Python "
 "programming."
 msgstr ""
+"Он обеспечивает простой способ выполнения команд, не прибегая к "
+"программированию на Python."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2017
 msgid "The appearance of VCP Actions in Glade is roughly as follows:"
-msgstr ""
+msgstr "Внешний вид VCP Actions в Glade примерно следующий:"
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:2018
 #, no-wrap
 msgid "Action Widgets"
-msgstr ""
+msgstr "Виджеты Action"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:2019
 #, no-wrap
 msgid "images/vcp-actions.png"
-msgstr ""
+msgstr "images/vcp-actions.png"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2022
 msgid "Tooltip hovers provide a description."
-msgstr ""
+msgstr "При наведении на подсказку предоставляется описание."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2023
 #, no-wrap
 msgid "VCP Action Widgets"
-msgstr ""
+msgstr "Виджеты VCP Action"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2027
@@ -70323,133 +70715,141 @@ msgid ""
 "VCP Action widgets are one-shot type widgets.  They implement a single "
 "action and are for use in simple buttons, menu entries or radio/check groups."
 msgstr ""
+"Виджеты действий VCP — это виджеты одноразового типа. Они реализуют одно "
+"действие и предназначены для использования в простых кнопках, пунктах меню "
+"или группах переключателей/проверок."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2028
 #, no-wrap
 msgid "VCP Action Python"
-msgstr ""
+msgstr "VCP Action Python"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2031
 msgid "This widget is used to execute small arbitrary Python code."
 msgstr ""
+"Этот виджет используется для выполнения небольшого произвольного кода Python."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2033
 msgid ""
 "The command string may use special keywords to access important functions."
 msgstr ""
+"В командной строке могут использоваться специальные ключевые слова для "
+"доступа к важным функциям."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2035
 msgid "'ACTION' for access to the ACTION command library."
-msgstr ""
+msgstr "'ACTION' для доступа к библиотеке команд ACTION."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2036
 msgid "`GSTAT` for access to the Gstat status message library."
-msgstr ""
+msgstr "`GSTAT` для доступа к библиотеке статусных сообщений Gstat."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2037
 msgid "'INFO' for access to collected data from the INI file."
-msgstr ""
+msgstr "'INFO' для доступа к собранным данным из INI-файла."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2038
 msgid "'HAL' for access to the HAL linuxcnc Python module"
-msgstr ""
+msgstr "'HAL' для доступа к модулю HAL linuxcnc Python"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2039
 msgid ""
 "`STAT` for access to LinuxCNC's raw status via the LinuxCNC Python module."
 msgstr ""
+"`STAT` для доступа к исходному статусу LinuxCNC через модуль LinuxCNC Python."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2040
 msgid "`CMD` for access to LinuxCNC's commands via the LinuxCNC Python module."
-msgstr ""
+msgstr "`CMD` для доступа к командам LinuxCNC через модуль LinuxCNC Python."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2041
 msgid "`EXT` for access to the handler file functions if available."
-msgstr ""
+msgstr "`EXT` для доступа к функциям файла-обработчика, если они доступны."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2042
 msgid "`linuxcnc` for access to the LinuxCNC Python module."
-msgstr ""
+msgstr "`linuxcnc` для доступа к модулю LinuxCNC Python."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2043
 msgid "`self` for access to the widget instance."
-msgstr ""
+msgstr "`self` для доступа к экземпляру виджета."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2044
 msgid "'dir' for access to the handlers list of attributes."
-msgstr ""
+msgstr "'dir' для доступа к списку атрибутов обработчиков."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2046
 msgid "There are options to"
-msgstr ""
+msgstr "Есть варианты"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2048
 msgid "select when the widget will be active,"
-msgstr ""
+msgstr "выбрать, когда виджет будет активен,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2049
 msgid "set the mode before the command is executed."
-msgstr ""
+msgstr "установить режим перед выполнением команды."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2051
 msgid "Example command to just print a message to the terminal:"
-msgstr ""
+msgstr "Пример команды для печати сообщения на терминале:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2055
 #, no-wrap
 msgid "print('action activated')\n"
-msgstr ""
+msgstr "print('action activated')\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2058
 msgid "Example command to set the machine to off state:"
-msgstr ""
+msgstr "Пример команды для перевода станка в выключенное состояние:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2062
 #, no-wrap
 msgid "CMD.state(linuxcnc.STATE_OFF)\n"
-msgstr ""
+msgstr "CMD.state(linuxcnc.STATE_OFF)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2065
 msgid "Example command to call a handler function that passes data:"
-msgstr ""
+msgstr "Пример команды для вызова функции-обработчика, передающей данные:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2069
 #, no-wrap
 msgid "EXT.on_button_press(self, 100)\n"
-msgstr ""
+msgstr "EXT.on_button_press(self, 100)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2072
 msgid "You can use a semicolon to separate multiple commands;"
 msgstr ""
+"Вы можете использовать точку с запятой для разделения нескольких команд;"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2076
 #, no-wrap
 msgid "print('Set Machine Off');CMD.state(linuxcnc.STATE_OFF)\n"
-msgstr ""
+msgstr "print('Set Machine Off');CMD.state(linuxcnc.STATE_OFF)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2079
@@ -70457,17 +70857,20 @@ msgid ""
 "More information on INFO and ACTION can be found here: <<cha:gladevcp-"
 "libraries,GladeVCP Libraries modules>>."
 msgstr ""
+"Более подробную информацию о INFO и ACTION можно найти здесь: <<cha:gladevcp-"
+"libraries,GladeVCP Libraries modules>>."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2081
 msgid "More information on GStat can be found here: <<cha:gstat,GStat>>."
 msgstr ""
+"Более подробную информацию о GStat можно найти здесь.: <<cha:gstat,GStat>>."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2082
 #, no-wrap
 msgid "VCP ToggleAction widgets"
-msgstr ""
+msgstr "Виджеты VCP ToggleAction"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2088
@@ -70477,11 +70880,16 @@ msgid ""
 "Toggle actions are aimed for use in `ToggleButtons`, `ToggleToolButtons` or "
 "toggling menu items.  A simplex example is the `ESTOP` toggle button."
 msgstr ""
+"Это **бимодальные** виджеты. Они реализуют два действия или используют "
+"второе (обычно `нажатое`) состояние, чтобы указать, что в данный момент "
+"выполняется действие. Действия переключения предназначены для использования "
+"в `ToggleButtons`, `ToggleToolButtons` или для переключения пунктов меню. "
+"Симплексным примером является кнопка переключения `ESTOP`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2090
 msgid "Currently the following widgets are available:"
-msgstr ""
+msgstr "На данный момент доступны следующие виджеты:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2092
@@ -70489,16 +70897,18 @@ msgid ""
 "The `ESTOP` toggle sends `ESTOP` or `ESTOP_RESET` commands to LinuxCNC "
 "depending on its state."
 msgstr ""
+"Переключатель `ESTOP` отправляет команды `ESTOP` или `ESTOP_RESET` в "
+"LinuxCNC в зависимости от его состояния."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2093
 msgid "The `ON/OFF` toggle sends `STATE_ON` and `STATE_OFF` commands."
-msgstr ""
+msgstr "Переключатель `ON/OFF` отправляет команды `STATE_ON` и `STATE_OFF`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2094
 msgid "`Pause/Resume` sends `AUTO_PAUSE` or `AUTO_RESUME` commands."
-msgstr ""
+msgstr "`Pause/Resume` отправляет команды `AUTO_PAUSE` или `AUTO_RESUME`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2096
@@ -70506,6 +70916,9 @@ msgid ""
 "The following toggle actions have only one associated command and use the "
 "`pressed` state to indicate that the requested operation is running:"
 msgstr ""
+"Следующие действия переключения имеют только одну связанную команду и "
+"используют состояние `pressed`, чтобы указать, что запрошенная операция "
+"выполняется:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2098
@@ -70513,6 +70926,8 @@ msgid ""
 "The `Run` toggle sends an `AUTO_RUN` command and waits in the `pressed` "
 "state until the interpreter is idle again."
 msgstr ""
+"Переключатель `Run` отправляет команду `AUTO_RUN` и ждет в `pressed` "
+"состоянии, пока интерпретатор снова не перейдет в режим ожидания."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2099
@@ -70520,6 +70935,9 @@ msgid ""
 "The `Stop` toggle is inactive until the interpreter enters the active state "
 "(is running G-code) and then allows user to send `AUTO_ABORT` command."
 msgstr ""
+"Переключение `Stop` неактивно до тех пор, пока интерпретатор не перейдет в "
+"активное состояние (выполняет G-код), а затем позволит пользователю "
+"отправить команду `AUTO_ABORT`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2100
@@ -70527,12 +70945,14 @@ msgid ""
 "The `MDI` toggle sends given MDI command and waits for its completion in "
 "`pressed` inactive state."
 msgstr ""
+"Переключение `MDI` отправляет заданную команду MDI и ожидает ее завершения в "
+"`pressed` неактивном состоянии."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2101
 #, no-wrap
 msgid "The Action_MDI Toggle and Action_MDI widgets"
-msgstr ""
+msgstr "Виджеты Action_MDI Toggle и Action_MDI"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2105
@@ -70541,12 +70961,15 @@ msgid ""
 "These widgets provide a means to execute arbitrary MDI commands.\n"
 "The `Action_MDI` widget does not wait for command completion as the `Action_MDI` Toggle does, which remains disabled until command complete."
 msgstr ""
+"Эти виджеты предоставляют средства для выполнения произвольных команд MDI.\n"
+"Виджет Action_MDI не ожидает завершения команды, как это делает "
+"переключатель Action_MDI, который остается отключенным до завершения команды."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2106
 #, no-wrap
 msgid "A simple example: Execute MDI command on button press"
-msgstr ""
+msgstr "Простой пример: выполнение команды MDI при нажатии кнопки"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2109
@@ -70554,11 +70977,13 @@ msgid ""
 "`configs/apps/gladevcp/mdi-command-example/whoareyou.ui` is a Glade UI file "
 "which conveys the basics:"
 msgstr ""
+"`configs/apps/gladevcp/mdi-command-example/whoareyou.ui` — это файл "
+"пользовательского интерфейса Glade, который передает основы:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2111
 msgid "Open it in Glade and study how it is done."
-msgstr ""
+msgstr "Откройте его в Glade и изучите, как это делается."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2112
@@ -70566,6 +70991,8 @@ msgid ""
 "Start AXIS, and then start this from a terminal window with `gladevcp "
 "whoareyou.ui`."
 msgstr ""
+"Запустите AXIS, а затем запустите его из окна терминала с помощью `gladevcp "
+"whoareyou.ui`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2113
@@ -70574,18 +71001,21 @@ msgid ""
 "executes `(MSG, \"Hi, I'm an VCP_Action_MDI\")` so there should be a message "
 "popup in AXIS like so:"
 msgstr ""
+"См. действие `hal_action_mdi1` и его свойство `MDI command` — оно просто "
+"выполняет `(MSG, \"Hi, I'm an VCP_Action_MDI\")`, поэтому в AXIS должно "
+"появиться всплывающее окно с сообщением, например:"
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:2114
 #, no-wrap
 msgid "Action_MDI Simple Example"
-msgstr ""
+msgstr "Простой пример Action_MDI"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:2115
 #, no-wrap
 msgid "images/whoareyou.png"
-msgstr ""
+msgstr "images/whoareyou.png"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2119
@@ -70595,12 +71025,17 @@ msgid ""
 "running.  It will automatically become active when the machine is turned on "
 "and out of E-Stop, and the program is idle."
 msgstr ""
+"Вы заметите, что кнопка, связанная с действием Action_MDI, неактивна, если "
+"машина выключена, находится в режиме аварийного останова или если "
+"интерпретатор работает. Он автоматически становится активным, когда станок "
+"включается и выходит из режима аварийного останова, а программа находится в "
+"режиме ожидания."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2120
 #, no-wrap
 msgid "Parameter passing with Action_MDI and ToggleAction_MDI widgets"
-msgstr ""
+msgstr "Передача параметров с помощью виджетов Action_MDI и ToggleAction_MDI"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2125
@@ -70609,6 +71044,9 @@ msgid ""
 "they are passed to the interpreter.  Parameters currently may be names of "
 "HAL pins in the GladeVCP component.  This is how it works:"
 msgstr ""
+"При желании в строки `MDI-команды` могут быть подставлены параметры перед их "
+"передачей интерпретатору. В настоящее время параметрами могут быть имена "
+"контактов HAL в компоненте GladeVCP. Вот как это работает:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2127
@@ -70616,6 +71054,8 @@ msgid ""
 "assume you have a 'HAL SpinBox' named +speed+, and you want to pass its "
 "current value as a parameter in an MDI command."
 msgstr ""
+"Предположим, у вас есть HAL SpinBox с именем +speed+, и вы хотите передать "
+"его текущее значение в качестве параметра в команде MDI."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2128
@@ -70623,6 +71063,8 @@ msgid ""
 "The HAL SpinBox will have a float-type HAL pin named speed-f (see HalWidgets "
 "description)."
 msgstr ""
+"HAL SpinBox будет иметь контакт HAL плавающего типа с именем Speed-f (см. "
+"описание HalWidgets)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2129
@@ -70630,6 +71072,8 @@ msgid ""
 "To substitute this value in the MDI command, insert the HAL pin name "
 "enclosed like so: `${pin-name}`"
 msgstr ""
+"Чтобы заменить это значение в команде MDI, вставьте имя контакта HAL, "
+"заключенное следующим образом: `${pin-name}`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2130
@@ -70637,6 +71081,8 @@ msgid ""
 "for the above HAL SpinBox, we could use `(MSG, \"The speed is: ${speed-"
 "f}\")` just to show what's happening."
 msgstr ""
+"для приведенного выше HAL SpinBox мы могли бы использовать `(MSG, \"The "
+"speed is: ${speed-f}\")` просто для того, чтобы показать, что происходит."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2133
@@ -70644,24 +71090,26 @@ msgid ""
 "The example UI file is `configs/apps/gladevcp/mdi-command-example/speed."
 "ui`.  Here's what you get when running it:"
 msgstr ""
+"Пример файла пользовательского интерфейса — `configs/apps/gladevcp/"
+"mdi-command-example/speed.ui`. Вот что вы получите при его запуске:"
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:2134
 #, no-wrap
 msgid "Action_MDI Parameter Passing Example"
-msgstr ""
+msgstr "Пример передачи параметра Action_MDI"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:2135
 #, no-wrap
 msgid "images/speed.png"
-msgstr ""
+msgstr "images/speed.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2137
 #, no-wrap
 msgid "An advanced example: Feeding parameters to an O-word subroutine"
-msgstr ""
+msgstr "Расширенный пример: передача параметров в подпрограмму с О-словом"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2141
@@ -70670,6 +71118,10 @@ msgid ""
 "HAL pin values as actual parameters.  An example UI file is in `configs/apps/"
 "gladevcp/mdi-command-example/owordsub.ui`."
 msgstr ""
+"Совершенно нормально вызывать подпрограмму с O-словом в команде MDI и "
+"передавать значения контактов HAL в качестве фактических параметров. Пример "
+"файла пользовательского интерфейса находится в `configs/apps/gladevcp/"
+"mdi-command-example/owordsub.ui`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2144
@@ -70677,24 +71129,26 @@ msgid ""
 "Place `nc_files/gladevcp_lib/oword.ngc` so AXIS can find it, and run "
 "`gladevcp owordsub.ui` from a terminal window.  This looks like so:"
 msgstr ""
+"Поместите `nc_files/gladevcp_lib/oword.ngc`, чтобы AXIS могла его найти, и "
+"запустите `gladevcp owordsub.ui` из окна терминала. Это выглядит так:"
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:2145
 #, no-wrap
 msgid "Action_MDI Advanced Example"
-msgstr ""
+msgstr "Расширенный пример Action_MDI"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:2146
 #, no-wrap
 msgid "images/oword.png"
-msgstr ""
+msgstr "images/oword.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2148
 #, no-wrap
 msgid "Preparing for an MDI Action, and cleaning up afterwards"
-msgstr ""
+msgstr "Подготовка к действию MDI и последующая очистка"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2153
@@ -70706,6 +71160,14 @@ msgid ""
 "set the feed value quite low.  With no further precautions, your previous "
 "feed setting will be overwritten by the probing subroutine's value."
 msgstr ""
+"Интерпретатор G-кода LinuxCNC имеет единый глобальный набор переменных, "
+"таких как подача, скорость шпинделя, относительный/абсолютный режим и "
+"другие. Если вы используете команды G-кода или подпрограммы O-слов, "
+"некоторые из этих переменных могут быть изменены командой или подпрограммой -"
+" например, процедура проверки, скорее всего, установит значение подачи "
+"довольно низким. Без каких-либо дополнительных мер предосторожности ваша "
+"предыдущая настройка подачи будет перезаписана значением подпрограммы "
+"зондирования."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2158
@@ -70718,6 +71180,14 @@ msgid ""
 "afterwards.  The signal names are +mdi-command-start+ and +mdi-command-"
 "stop+; the handler names can be set in Glade like any other handler."
 msgstr ""
+"Чтобы справиться с этим удивительным и нежелательным побочным эффектом "
+"данной подпрограммы O-слова или оператора G-кода, выполняемого с помощью "
+"LinuxCNC ToggleAction_MDI, вы можете связать обработчики до и после MDI с "
+"данным LinuxCNC ToggleAction_MDI. Эти обработчики являются необязательными и "
+"предоставляют возможность сохранить любое состояние перед выполнением "
+"действия MDI, а затем восстановить его до предыдущих значений. Имена "
+"сигналов: +mdi-command-start+ и +mdi-command-stop+; имена обработчиков могут "
+"быть установлены в Glade, как и в любом другом обработчике."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2161
@@ -70726,6 +71196,10 @@ msgid ""
 "handlers (note that LinuxCNC command and status channels are available as "
 "`self.linuxcnc` and `self.stat` through the VCP_ActionBase class):"
 msgstr ""
+"Вот пример того, как значение канала может быть сохранено и восстановлено "
+"такими обработчиками (обратите внимание, что каналы команд и состояния "
+"LinuxCNC доступны как `self.linuxcnc` и `self.stat` через класс "
+"VCP_ActionBase):"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2167
@@ -70735,6 +71209,9 @@ msgid ""
 "        action.stat.poll()\n"
 "        self.start_feed = action.stat.settings[1]\n"
 msgstr ""
+"    def on_mdi_command_start(self, action, userdata=None):\n"
+"        action.stat.poll()\n"
+"        self.start_feed = action.stat.settings[1]\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2172
@@ -70745,11 +71222,15 @@ msgid ""
 "        while action.linuxcnc.wait_complete() == -1:\n"
 "            pass\n"
 msgstr ""
+"    def on_mdi_command_stop(self, action, userdata=None):\n"
+"        action.linuxcnc.mdi('F%.1f' % (self.start_feed))\n"
+"        while action.linuxcnc.wait_complete() == -1:\n"
+"            pass\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2175
 msgid "Only the `Action_MDI` Toggle widget supports these signals."
-msgstr ""
+msgstr "Только виджет `Action_MDI` Toggle поддерживает эти сигналы."
 
 #. type: delimited block =
 #: src/gui/gladevcp.adoc:2180
@@ -70758,12 +71239,15 @@ msgid ""
 "They will make saving state before a subroutine call, and restoring state on "
 "return much easier."
 msgstr ""
+"В более поздней версии LinuxCNC будут доступны новые M-коды M70-M72. Они "
+"значительно упростят сохранение состояния перед вызовом подпрограммы и "
+"восстановление состояния при возврате."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2182
 #, no-wrap
 msgid "Using the LinuxCNC Stat object to deal with status changes"
-msgstr ""
+msgstr "Использование объекта LinuxCNC Stat для обработки изменений статуса"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2188
@@ -70774,6 +71258,12 @@ msgid ""
 "LinuxCNC actions take care of this themselves, and related buttons and menu "
 "entries are deactivated when the operation is currently impossible."
 msgstr ""
+"Многие действия зависят от статуса LinuxCNC — в ручном, MDI или "
+"автоматическом режиме? Программа запущена, приостановлена или простаивает? "
+"Вы не можете запустить команду MDI во время работы программы G-кода, поэтому "
+"об этом необходимо позаботиться. Многие действия LinuxCNC заботятся об этом "
+"сами, а соответствующие кнопки и пункты меню деактивируются, когда операция "
+"в данный момент невозможна."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2191
@@ -70783,6 +71273,10 @@ msgid ""
 "this purpose, there's the LinuxCNC Stat widget: to associate LinuxCNC status "
 "changes with event handlers."
 msgstr ""
+"При использовании обработчиков событий Python, которые находятся на более "
+"низком уровне, чем Actions, необходимо самому позаботиться о работе с "
+"зависимостями состояния. Для этой цели существует виджет LinuxCNC Stat: для "
+"связи изменений состояния LinuxCNC с обработчиками событий."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2194
@@ -70790,51 +71284,55 @@ msgid ""
 "LinuxCNC Stat has no visible component - you just add it to your UI with "
 "Glade.  Once added, you can associate handlers with its following signals:"
 msgstr ""
+"LinuxCNC Stat не имеет видимого компонента — вы просто добавляете его в свой "
+"пользовательский интерфейс с помощью Glade. После добавления вы можете "
+"связать обработчики со следующими сигналами:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2196
 msgid "state-related:"
-msgstr ""
+msgstr "связанные с состоянием:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2197
 msgid "`state-estop`: emitted when E-Stop condition occurs,"
 msgstr ""
+"`state-estop`: выдается при возникновении состояния аварийного останова,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2198
 msgid "`state-estop-reset`: emitted when machine is reset,"
-msgstr ""
+msgstr "`state-estop-reset`: выдается при сбросе станка,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2199
 msgid "`state-on`: emitted when machine is turned on,"
-msgstr ""
+msgstr "`state-on`: выдается при включении станка,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2200
 msgid "`state-off`: emitted when machine is turned off."
-msgstr ""
+msgstr "`state-off`: выдается, когда станок выключен."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2201
 msgid "mode-related:"
-msgstr ""
+msgstr "связанные с режимом:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2202
 msgid "`mode-manual`: emitted when LinuxCNC enters manual mode,"
-msgstr ""
+msgstr "`mode-manual`: выдается, когда LinuxCNC переходит в ручной режим,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2203
 msgid "`mode-mdi`: emitted when LinuxCNC enters MDI mode,"
-msgstr ""
+msgstr "`mode-mdi`: выдается, когда LinuxCNC входит в режим MDI,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2204
 msgid "`mode-auto`: emitted when LinuxCNC enters automatic mode,"
-msgstr ""
+msgstr "`mode-auto`: выдается, когда LinuxCNC переходит в автоматический режим,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2205
@@ -70842,68 +71340,72 @@ msgid ""
 "interpreter-related: emitted when the G-code interpreter changes into that "
 "mode"
 msgstr ""
+"связанный с интерпретатором: генерируется, когда интерпретатор G-кода "
+"переходит в этот режим"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2206
 msgid "`interp-run`"
-msgstr ""
+msgstr "`interp-run`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2207
 msgid "`interp-idle`"
-msgstr ""
+msgstr "`interp-idle`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2208
 msgid "`interp-paused`"
-msgstr ""
+msgstr "`interp-paused`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2209
 msgid "`interp-reading`"
-msgstr ""
+msgstr "`interp-reading`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2210
 msgid "`interp-waiting`"
-msgstr ""
+msgstr "`interp-waiting`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2211
 msgid "`file-loaded`"
-msgstr ""
+msgstr "`file-loaded`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2212
 msgid "`line-changed`"
-msgstr ""
+msgstr "`line-changed`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2213
 msgid "homing-related: emitted when LinuxCNC is homed or not"
 msgstr ""
+"связанный с исходным положением: генерируется, когда LinuxCNC в исходном "
+"состоянии или нет"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2214
 msgid "`all-homed`"
-msgstr ""
+msgstr "`all-homed`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2215
 msgid "`not-all-homed`"
-msgstr ""
+msgstr "`not-all-homed`"
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:2217
 #, no-wrap
 msgid "GladeVCP Programming"
-msgstr ""
+msgstr "Программирование GladeVCP"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2219
 #, no-wrap
 msgid "User Defined Actions"
-msgstr ""
+msgstr "Действия, определяемые пользователем"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2223
@@ -70913,6 +71415,12 @@ msgid ""
 "when 'something happens' in the UI - events like mouse clicks, characters "
 "typed, mouse movement, timer events, window hiding and exposure and so forth."
 msgstr ""
+"Большинство наборов виджетов и связанные с ними редакторы пользовательского "
+"интерфейса поддерживают концепцию обратных вызовов, то есть функций в "
+"написанном пользователем коде, которые выполняются, когда 'что-то "
+"происходит' в пользовательском интерфейсе — такие события, как щелчки мыши, "
+"ввод символов, движение мыши, события таймера и т. д. скрытие и экспозиция "
+"окон и так далее."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2226
@@ -70923,6 +71431,12 @@ msgid ""
 "supported - doing something more complex, like executing MDI commands to "
 "call a G-code subroutine, is not supported."
 msgstr ""
+"Виджеты вывода HAL обычно сопоставляют события типа ввода, такие как нажатие "
+"кнопки, с изменением значения связанного контакта HAL посредством такого "
+"заранее определенного обратного вызова. В PyVCP это действительно "
+"единственный поддерживаемый тип обработки событий — выполнение чего-то более "
+"сложного, например выполнение команд MDI для вызова подпрограммы G-кода, не "
+"поддерживается."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2229
@@ -70932,6 +71446,10 @@ msgid ""
 "and the Glade editor supports associating such a signal with a Python method "
 "or function name."
 msgstr ""
+"В GladeVCP изменения контактов HAL — это всего лишь один тип общего класса "
+"событий (называемых сигналами) в GTK+. Большинство виджетов могут "
+"генерировать такие сигналы, и редактор Glade поддерживает связывание такого "
+"сигнала с именем метода или функции Python."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2232
@@ -70942,12 +71460,18 @@ msgid ""
 "your module(s) at startup and will automatically link your event handlers "
 "with the widget signals as set in the Glade UI description."
 msgstr ""
+"Если вы решите использовать пользовательские действия, ваша задача — "
+"написать модуль Python, методы класса которого — или, в простом случае, "
+"просто функции — могут называться в Glade обработчиками событий. GladeVCP "
+"предоставляет возможность импортировать ваши модули при запуске и "
+"автоматически связывает ваши обработчики событий с сигналами виджетов, как "
+"указано в описании пользовательского интерфейса Glade."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2233
 #, no-wrap
 msgid "Core Library"
-msgstr ""
+msgstr "Основная библиотека"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2236
@@ -70955,32 +71479,34 @@ msgid ""
 "There are three libraries of functions that can be used to help program "
 "GladeVCP."
 msgstr ""
+"Существует три библиотеки функций, которые можно использовать для "
+"программирования GladeVCP."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2238
 msgid "'Info': collects details from the INI file."
-msgstr ""
+msgstr "'Info': собирает данные из INI-файла."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2239
 msgid "'Action': A collection of functions to change LinuxCNC states."
-msgstr ""
+msgstr "'Action': Набор функций для изменения состояний LinuxCNC."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2240
 msgid "'Status': Reports the state of LinuxCNC. It wraps around 'Gstat'."
-msgstr ""
+msgstr "'Status': Сообщает о состоянии LinuxCNC. Он окружает 'Gstat'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2242
 msgid "Importing and instantiating the libraries:"
-msgstr ""
+msgstr "Импорт и создание экземпляров библиотек:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2246
 #, no-wrap
 msgid "from gladevcp.core import Info, Action\n"
-msgstr ""
+msgstr "from gladevcp.core import Info, Action\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2249
@@ -70989,11 +71515,13 @@ msgid ""
 "ACTION = Action()\n"
 "INFO = Info()\n"
 msgstr ""
+"ACTION = Action()\n"
+"INFO = Info()\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2252
 msgid "Using the library functions:"
-msgstr ""
+msgstr "Использование функций библиотеки:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2257
@@ -71002,6 +71530,8 @@ msgid ""
 "print(INFO.MACHINE_IS_METRIC)\n"
 "ACTION.SET_ERROR_MESSAGE('Something went wrong')\n"
 msgstr ""
+"print(INFO.MACHINE_IS_METRIC)\n"
+"ACTION.SET_ERROR_MESSAGE('Something went wrong')\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2262
@@ -71011,12 +71541,17 @@ msgid ""
 "using the core library with GladeVCP's action Python widgets and with a "
 "Python handler file.  Try loading 'sim/axis/gladevcp/gladevcp_panel_tester'."
 msgstr ""
+"Дополнительную информацию можно найти здесь: <<cha:gladevcp-"
+"libraries,GladeVCP Libraries modules>>. Существует пример конфигурации, "
+"демонстрирующий использование базовой библиотеки с виджетами Python действий "
+"GladeVCP и файлом-обработчиком Python. Попробуйте загрузить 'sim/axis/"
+"gladevcp/gladevcp_panel_tester'."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2264
 #, no-wrap
 msgid "An example: adding custom user callbacks in Python"
-msgstr ""
+msgstr "Пример: добавление пользовательских обратных вызовов в Python"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2267
@@ -71024,6 +71559,8 @@ msgid ""
 "This is just a minimal example to convey the idea - details are laid out in "
 "the rest of this section."
 msgstr ""
+"Это всего лишь минимальный пример, передающий идею — подробности изложены в "
+"оставшейся части этого раздела."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2270
@@ -71032,11 +71569,14 @@ msgid ""
 "regular event handlers in Python.  This could be used, among others, to "
 "execute MDI commands. Here's how you do it:"
 msgstr ""
+"GladeVCP может не только манипулировать или отображать контакты HAL, вы "
+"также можете писать обычные обработчики событий на Python. Это можно "
+"использовать, среди прочего, для выполнения команд MDI. Вот как это сделать:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2272
 msgid "Write a Python module like so and save as e.g. handlers.py:"
-msgstr ""
+msgstr "Напишите такой модуль Python и сохраните его, например: handlers.py:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2280 src/gui/gladevcp.adoc:2332
@@ -71048,6 +71588,11 @@ msgid ""
 "    nhits += 1\n"
 "    gtkobj.set_label(\"hits: %d\" % nhits)\n"
 msgstr ""
+"nhits = 0\n"
+"def on_button_press(gtkobj,data=None):\n"
+"    global nhits\n"
+"    nhits += 1\n"
+"    gtkobj.set_label(\"hits: %d\" % nhits)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2284
@@ -127125,9 +127670,9 @@ msgid ""
 "wikipedia.org/wiki/2001:_A_Space_Odyssey_(film)[2001 Space Odyssey movie] "
 "just \"HAL\") is a software to"
 msgstr ""
-"Уровень аппаратной абстракции (или со ссылкой на ссылку: https://en."
-"wikipedia.org/wiki/2001:_A_Space_Odyssey_(film)[фильм «Космическая одиссея, "
-"2001 г.] просто «HAL») — это программное обеспечение, позволяющее"
+"Уровень аппаратной абстракции (или со ссылкой на link: https://en.wikipedia."
+"org/wiki/2001:_A_Space_Odyssey_(film)[фильм Космическая одиссея, 2001 г.] "
+"просто \"HAL\") — это программное обеспечение, позволяющее"
 
 #. type: Plain text
 #: src/hal/intro.adoc:28
@@ -127158,14 +127703,17 @@ msgid ""
 "world.  Such a synchronisation of motor positions with real-world positions "
 "is reminiscent of what CNC machines need to do, or space craft."
 msgstr ""
-"Сама по себе эта ссылка: https://en.wikipedia.org/wiki/"
-"Middleware[Middleware] не содержит информации о ее применении на ЧПУ. Поиск "
-"в Интернете, например, нашел астрономическое приложение для управления "
-"телескопами с помощью LinuxCNC. Двигатели перемещают телескоп в правильное "
-"положение, и он должен знать, как сопоставить двигательную активность с "
-"эффектом этого позиционирования с реальным миром. Такая синхронизация "
-"положений двигателя с реальными положениями напоминает то, что должны делать "
-"станки с ЧПУ или космические корабли."
+"Сама по себе это link: https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%8F%D0%B7"
+"%D1%83%D1%8E%D1%89%D0%B5%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%"
+"BC%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D"
+"0%B8%D0%B5[Связующее программное обеспечение] не содержит информации о ее "
+"применении на ЧПУ. Поиск в Интернете, например, нашел астрономическое "
+"приложение для управления телескопами с помощью LinuxCNC. Двигатели "
+"перемещают телескоп в правильное положение, и он должен знать, как "
+"сопоставить двигательную активность с эффектом этого позиционирования в "
+"реальном мире. Такая синхронизация положений двигателя с реальными "
+"положениями напоминает то, что должны делать станки с ЧПУ или космические "
+"корабли."
 
 #. type: Plain text
 #: src/hal/intro.adoc:37
@@ -127749,7 +128297,7 @@ msgstr "развивающийся с течением времени."
 #: src/hal/intro.adoc:170
 #, no-wrap
 msgid "HAL System Design(((HAL System Design)))"
-msgstr "HAL System Design(((HAL System Design)))"
+msgstr "HAL Системный дизайн(((HAL System Design)))"
 
 #. type: Block title
 #: src/hal/intro.adoc:172
@@ -127789,7 +128337,7 @@ msgstr "Концепция HAL – Соединение как электрич�
 #: src/hal/intro.adoc:180
 #, no-wrap
 msgid "HAL Circuit Concept"
-msgstr "Концепция схемы HAL"
+msgstr "HAL Схемная концепция"
 
 #. type: Target for macro image
 #: src/hal/intro.adoc:180
@@ -127817,7 +128365,7 @@ msgstr ""
 #: src/hal/intro.adoc:191
 #, no-wrap
 msgid "Part Selection(((HAL Part selection)))"
-msgstr "Part Selection(((HAL Part selection)))"
+msgstr "Выбор детали(((HAL Part selection)))"
 
 #. type: Plain text
 #: src/hal/intro.adoc:199
@@ -127862,7 +128410,7 @@ msgstr ""
 #: src/hal/intro.adoc:205
 #, no-wrap
 msgid "Interconnection Design(((HAL: Interconnections Design)))"
-msgstr "Interconnection Design(((HAL: Interconnections Design)))"
+msgstr "Проектирование соединений(((HAL: Interconnections Design)))"
 
 #. type: Plain text
 #: src/hal/intro.adoc:211
@@ -127898,7 +128446,7 @@ msgstr ""
 #: src/hal/intro.adoc:216
 #, no-wrap
 msgid "Implementation(((HAL: Implementation)))"
-msgstr "Implementation(((HAL: Implementation)))"
+msgstr "Реализация(((HAL: Implementation)))"
 
 #. type: Plain text
 #: src/hal/intro.adoc:221
@@ -127934,7 +128482,7 @@ msgstr ""
 #: src/hal/intro.adoc:227
 #, no-wrap
 msgid "Testing(((HAL: Testing)))"
-msgstr "Testing(((HAL: Testing)))"
+msgstr "Тестирование(((HAL: Testing)))"
 
 #. type: Plain text
 #: src/hal/intro.adoc:233
@@ -128067,7 +128615,7 @@ msgstr ""
 #: src/hal/intro.adoc:265
 #, no-wrap
 msgid "HAL Concepts(((HAL Concepts)))"
-msgstr "HAL Concepts(((HAL Concepts)))"
+msgstr "HAL Концепции(((HAL Concepts)))"
 
 #. type: Plain text
 #: src/hal/intro.adoc:269
@@ -128086,7 +128634,7 @@ msgstr ""
 #: src/hal/intro.adoc:270
 #, no-wrap
 msgid "Component"
-msgstr "Компонент (Component)"
+msgstr "Component (Компонент )"
 
 #. type: Plain text
 #: src/hal/intro.adoc:285
@@ -128109,11 +128657,11 @@ msgid ""
 "machine become one. And that is through the HAL."
 msgstr ""
 "(((HAL Component))) Когда мы говорили о проектировании аппаратного "
-"обеспечения, мы называли отдельные части 'частями', 'строительными блоками', "
-"'черными ящиками' и т. д. Эквивалентом HAL является «компонент» или "
-"«компонент HAL». '. В этом документе используется «компонент HAL», когда "
+"обеспечения, мы называли отдельные кусочки 'частями', 'строительными "
+"блоками', 'черными ящиками' и т. д. Эквивалентом HAL является 'компонент' "
+"или 'компонент HAL'. В этом документе используется 'компонент HAL', когда "
 "существует вероятность путаницы с другими типами компонентов, но обычно "
-"используется просто «компонент». Компонент HAL — это часть программного "
+"используется просто 'компонент'. Компонент HAL — это часть программного "
 "обеспечения с четко определенными входами, выходами и поведением, которую "
 "можно установить и подключить по мере необходимости. + + Многие компоненты "
 "HAL моделируют поведение осязаемой части станка, и *контакт* действительно "
@@ -128124,14 +128672,14 @@ msgstr ""
 "рисования круга уже реализована на машине или предоставлена LinuxCNC. И к "
 "воображаемой модернизации часто добавляют кнопки, которые *сигнализируют* о "
 "действии, например, об аварийной остановке. LinuxCNC и станок становятся "
-"одним целым. И это через HAL."
+"одним целым. И это происходит через HAL."
 
 #. type: Table
 #: src/hal/intro.adoc:286 src/motion/pid-theory.adoc:154
 #: src/plasma/qtplasmac.adoc:3107
 #, no-wrap
 msgid "Parameter"
-msgstr "Параметр(Parameter)"
+msgstr "Parameter (Параметр)"
 
 #. type: Plain text
 #: src/hal/intro.adoc:293
@@ -128179,7 +128727,7 @@ msgstr ""
 #: src/hal/intro.adoc:301
 #, no-wrap
 msgid "Physical_Pin"
-msgstr "Physical_Pin"
+msgstr "Physical_Pin (Физический контакт)"
 
 #. type: Plain text
 #: src/hal/intro.adoc:305
@@ -128210,7 +128758,7 @@ msgstr ""
 #: src/hal/intro.adoc:311
 #, no-wrap
 msgid "Signal"
-msgstr "Signal"
+msgstr "Signal (Сигнал)"
 
 #. type: Plain text
 #: src/hal/intro.adoc:316
@@ -128240,12 +128788,12 @@ msgstr ""
 "подключать релейный выход 24 В к аналоговому входу +/-10 В сервоусилителя. "
 "Контакты HAL имеют те же ограничения, которые зависят от их типа. И "
 "контакты, и сигналы имеют типы, и сигналы могут быть подключены только к "
-"выводам одного и того же типа. На данный момент существует 4 типа:"
+"контактам одного и того же типа. На данный момент существует 4 типа:"
 
 #. type: Plain text
 #: src/hal/intro.adoc:324
 msgid "bit - a single TRUE/FALSE or ON/OFF value"
-msgstr "bit - одно значение TRUE/FALSE или ON/OFF"
+msgstr "bit - единичное значение TRUE/FALSE или ON/OFF"
 
 #. type: Plain text
 #: src/hal/intro.adoc:326
@@ -128311,7 +128859,7 @@ msgstr ""
 #: src/hal/intro.adoc:343
 #, no-wrap
 msgid "Thread"
-msgstr "Thread"
+msgstr "Thread (Поток)"
 
 #. type: Plain text
 #: src/hal/intro.adoc:347
@@ -128358,7 +128906,7 @@ msgstr ""
 #: src/hal/intro.adoc:359
 #, no-wrap
 msgid "HAL components(((HAL Components)))"
-msgstr "HAL components(((HAL Components)))"
+msgstr "HAL компоненты(((HAL Components)))"
 
 #. type: Plain text
 #: src/hal/intro.adoc:363
@@ -128378,7 +128926,7 @@ msgstr ""
 #: src/hal/intro.adoc:365
 #, no-wrap
 msgid "Timing Issues In HAL(((HAL Timing Issues)))"
-msgstr "Timing Issues In HAL(((HAL Timing Issues)))"
+msgstr "Временные проблемы в HAL(((HAL Timing Issues)))"
 
 #. type: Plain text
 #: src/hal/intro.adoc:369
@@ -211633,7 +212181,6 @@ msgstr "3ppwmgen"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:742
-#, fuzzy
 msgid ""
 "Three-Phase PWM generators (3pwmgens) are intended for controlling the high-"
 "side and low-side gates in a 3-phase motor driver.  The function is included "
@@ -211656,12 +212203,12 @@ msgstr ""
 "включена для поддержки дочерних плат контроллера двигателя Mesa, но может "
 "использоваться для непосредственного управления IGBT или аналогичным "
 "драйвером. 3pwmgens имеют имена типа \"hm2_I<E<lt>BoardTypeE<gt>>."
-"I<E<lt>BoardNumE<gt>>.3pwmgen.I<E<lt>InstanceE<gt>>\", где E<lt>InstanceE< "
-"gt> — двузначное число. Число экземпляров num_3pwmgens будет начинаться с "
-"00. Каждый экземпляр выделяет 7 выходных и один входной контакты на разъемах "
-"карты Mesa. Выходы: PWM A, PWM B, PWM C, /PWM A, /PWM B, /PWM C, Enable. "
-"Первые три контакта — это драйверы верхнего плеча, вторые три — "
-"дополнительные драйверы нижнего плеча. Бит разрешения предназначен для "
+"I<E<lt>BoardNumE<gt>>.3pwmgen.I<E<lt>InstanceE<gt>>\", где "
+"E<lt>InstanceE<gt> — двузначное число. Число экземпляров num_3pwmgens будет "
+"начинаться с 00. Каждый экземпляр выделяет 7 выходных и один входной "
+"контакты на разъемах карты Mesa. Выходы: PWM A, PWM B, PWM C, /PWM A, /PWM "
+"B, /PWM C, Enable. Первые три контакта — это драйверы верхнего плеча, вторые "
+"три — дополнительные драйверы нижнего плеча. Бит разрешения предназначен для "
 "управления сервоусилителем. Входной бит представляет собой бит "
 "неисправности, обычно подключенный к обнаружению перегрузки по току. При "
 "установке ШИМ-генератор запрещается. Трехфазные рабочие циклы регулируются "
@@ -211824,7 +212371,6 @@ msgstr "oneshot"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:799
-#, fuzzy
 msgid ""
 "The oneshot is a hardware one-shot device suitable for various timing, "
 "delay, signal conditioning, PWM generation, and watchdog functions.  The "
@@ -211843,7 +212389,7 @@ msgstr ""
 "фазой. Источниками запуска могут быть программное обеспечение, внешние "
 "входы, таймер DPLL, встроенный генератор скорости или другой таймер. "
 "Oneshots имеют имена типа \"hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>."
-"oneshot.I<E<lt>InstanceE<gt>>\", где E<lt>InstanceE< gt> — двузначное число. "
+"oneshot.I<E<lt>InstanceE<gt>>\", где E<lt>InstanceE<gt> — двузначное число. "
 "Количество экземпляров num_oneshots будет начинаться с 00. Каждый экземпляр "
 "выделяет до двух входных и двух выходных контактов."
 
@@ -212259,7 +212805,6 @@ msgstr "rcpwmgen"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:939
-#, fuzzy
 msgid ""
 "The rcpwmgen is a simple PWM generator optimized for use with standard RC "
 "servos that use pulse width to determine position.  rcpwmgens have names "
@@ -212275,7 +212820,7 @@ msgstr ""
 "стандартными RC-сервоприводами, которые используют ширину импульса для "
 "определения положения. rcpwmgens имеют имена типа \"hm2_I"
 "<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.rcpwmgen.I<E<lt>InstanceE<gt>>\""
-", где E<lt>InstanceE< gt> — двузначное число. Количество экземпляров "
+", где E<lt>InstanceE<gt> — двузначное число. Количество экземпляров "
 "num_rcpwmgens будет начинаться с 00. Каждый экземпляр выделяет один выходной "
 "контакт. В отличие от стандартного генератора ШИМ, выходной сигнал rcpwmgen "
 "определяется шириной, а не скважностью, поэтому ширина импульса не зависит "

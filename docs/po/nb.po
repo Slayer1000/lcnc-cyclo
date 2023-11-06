@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-11-01 08:44+0100\n"
-"PO-Revision-Date: 2023-11-03 16:28+0000\n"
+"PO-Revision-Date: 2023-11-05 19:44+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -8172,7 +8172,7 @@ msgstr ""
 #: src/code/rs274.adoc:65
 #, no-wrap
 msgid "rs274 -g test.ngc -t test.tbl\n"
-msgstr ""
+msgstr "rs274 -g test.ngc -t test.tbl\n"
 
 #. type: Title =
 #: src/code/style-guide.adoc:4
@@ -8185,13 +8185,13 @@ msgstr "Kodestil"
 msgid ""
 "This chapter describes the source code style preferred by the LinuxCNC team."
 msgstr ""
-"Dette kapitelet beskriver kildekodestilen foretrukket av LinuxCNC-laget."
+"Dette kapitelet beskriver kildekodestilen foretrukket av LinuxCNC-gjengen."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:8
 #, no-wrap
 msgid "Do no harm"
-msgstr ""
+msgstr "Avstå fra å skade"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:13
@@ -8211,6 +8211,9 @@ msgid ""
 "introduced by indent make it more difficult to follow the revision history "
 "of the file."
 msgstr ""
+"Sjekk aldri inn kode etter å ha kjørt «indent» på den. Endringen av blanke "
+"tegn introdusert av indent gjør det vanskeligere å følge endringshistorikken "
+"i filen."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:21
@@ -8219,12 +8222,15 @@ msgid ""
 "replaces 8 spaces with a tabstop on a line not otherwise modified, or word-"
 "wraps lines not otherwise modified)."
 msgstr ""
+"Ikke bruke et tekstredigeringsprogram som gjør unødvendige endringer i "
+"blanke tegn (for eksempel som endrer 8 mellomrom til tabulator pa en linje "
+"som ellers ikke blir endret, eller deler linjer som ellers ikke blir endret)."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:22
 #, no-wrap
 msgid "Tab Stops"
-msgstr ""
+msgstr "Tabulatorstopp"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:26
@@ -8232,12 +8238,14 @@ msgid ""
 "A tab stop always corresponds to 8 spaces. Do not write code that displays "
 "correctly only with a differing tab stop setting."
 msgstr ""
+"En tabulatorstopp tilsvarer alltid åtte mellomrom. Ikke skriv kode som vises "
+"korrekt kun når en bruker en annen tabulatorstoppinnstilling."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:27
 #, no-wrap
 msgid "Indentation"
-msgstr ""
+msgstr "Innrykk"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:31
@@ -8245,18 +8253,21 @@ msgid ""
 "Use 4 spaces per level of indentation. Combining 8 spaces into one tab is "
 "acceptable but not required."
 msgstr ""
+"Bruk 4 mellomrom hvor hvert nivå med innrykk. Det er greit å kombinere 8 "
+"mellomrom til et tabulatortegn, men det er ikke påkrevd."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:32
 #, no-wrap
 msgid "Placing Braces"
-msgstr ""
+msgstr "Klammeplassering"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:35
 msgid ""
 "Put the opening brace last on the line, and put the closing brace first:"
 msgstr ""
+"Plasser åpningsklammen sist på linjen, og plasser avsluttningsklammen først:"
 
 #. type: delimited block -
 #: src/code/style-guide.adoc:41
@@ -8266,6 +8277,9 @@ msgid ""
 "    // do something appropriate\n"
 "}\n"
 msgstr ""
+"if (x) {\n"
+"    // gjør noe relevant\n"
+"}\n"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:46
@@ -8274,6 +8288,9 @@ msgid ""
 "followed by a continuation of the same statement, i.e. a 'while' in a do-"
 "statement or an 'else' in an if-statement, like this:"
 msgstr ""
+"Avslutningsklammen er på en linje for seg selv, unntatt i de tilfeller der "
+"den følges av en videreføring av samme uttrykk, som med en «while» i et do-"
+"uttrykk eller en «else» i et if-uttrykk, som dette:"
 
 #. type: delimited block -
 #: src/code/style-guide.adoc:52
@@ -8283,11 +8300,14 @@ msgid ""
 "    // something important\n"
 "} while (x > 0);\n"
 msgstr ""
+"do {\n"
+"    // noe viktig\n"
+"} while (x > 0);\n"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:55 src/gui/pyvcp.adoc:271
 msgid "and"
-msgstr ""
+msgstr "og"
 
 #. type: delimited block -
 #: src/code/style-guide.adoc:65
@@ -8301,6 +8321,13 @@ msgid ""
 "    // do a third thing\n"
 "}\n"
 msgstr ""
+"if (x == y) {\n"
+"    // gjør en ting\n"
+"} else if (x < y) {\n"
+"    // gjør noe annet\n"
+"} else {\n"
+"    // gjør en tredje ting\n"
+"}\n"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:70
@@ -8309,12 +8336,15 @@ msgid ""
 "lines, which allows a greater amount of code or comments to be visible at "
 "once in a terminal of a fixed size."
 msgstr ""
+"Denne klammeplasseringen minimerer også antallet blanke (eller neste blanke) "
+"linjer, hvilket øker andelen kode eller kommentarer som blir synlig i en "
+"terminal med fast størrelse."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:71
 #, no-wrap
 msgid "Naming"
-msgstr ""
+msgstr "Navngiving"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:78
@@ -8325,6 +8355,11 @@ msgid ""
 "'tmp', which is much easier to write, and not the least more difficult to "
 "understand."
 msgstr ""
+"C er et spartansk språk, og det bør også navngivingen din være. I motsetning "
+"til Modula-2- og Pascal-programmører, så bruker ikke C-programmører søte "
+"navn som DenneVariabelErEnMidlertidigTeller. En C-programmør ville kalle den "
+"variabelen «tmp» som er mye enklere å skrive, og ikke minst vanskeligere å "
+"forstå."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:81
@@ -8332,6 +8367,8 @@ msgid ""
 "However, descriptive names for global variables are a must. To call a global "
 "function 'foo' is a shooting offense."
 msgstr ""
+"Derimot er beskrivende navn for globale variable et krav. Å kalle en global "
+"funksjon «foo» fortjener dødsstraff."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:87
@@ -8343,6 +8380,11 @@ msgid ""
 " call that 'count_active_users()' or similar, you should *not* call it\n"
 "'cntusr()'.\n"
 msgstr ""
+"GLOBALE variabler (som kun skal brukes hvis du virkelig *trenger* dem), må "
+"ha beskrivende navn, akkurat som globale funksjoner.  Hvis du har en "
+"funksjon som teller antallet aktive brukere, så bør du kalle den "
+"«count_active_users()» eller tilsvarende.  Du skal *aldri* kalle den "
+"«cntusr()».\n"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:92
@@ -8352,6 +8394,10 @@ msgid ""
 "and it only confuses the programmer. No wonder Microsoft makes buggy "
 "programs."
 msgstr ""
+"Å bake typen til funksjonen inn i navnet (såkalt hungarsk notasjon), er "
+"hjerneskadet - kompilatoren vet typen uansett og kan sjekke dette, og det "
+"kun forvirrer programmøren. Ikke rart Microsoft lager programmer fulle av "
+"feil."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:98
@@ -8362,6 +8408,11 @@ msgid ""
 "misunderstood. Similarly, 'tmp' can be just about any type of variable that "
 "is used to hold a temporary value."
 msgstr ""
+"LOKALE variablenavn bør være korte og presise.  Hvis du har en tilfeldig "
+"heltallsløkketeller, så bør den antagelig hete «i».  Å navngi dem "
+"«loop_counter» er ikke-produktivt, da det ikke er noen mulighet for at det "
+"kan misforstås. Tilsvarende kan «tmp» hver enhver variabeltype som burkes "
+"til å holde på en midertidig verdi."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:102
@@ -8370,6 +8421,9 @@ msgid ""
 "problem, which is called the function-growth-hormone-imbalance syndrome. See "
 "next chapter."
 msgstr ""
+"Hvis du er redd for å blande sammen dine lokale variabelnavn, så har du et "
+"annet problem ved navn overproduksjon av funksjonsveksthormon-syndrom. Se "
+"neste kapittel."
 
 #. type: Title ===
 #: src/code/style-guide.adoc:103 src/config/core-components.adoc:200
@@ -8406,6 +8460,11 @@ msgid ""
 "you have to do lots of small things for a lot of different cases, it's OK to "
 "have a longer function."
 msgstr ""
+"Maksimallengden på en funksjon er invers proporsjonal med kompleksiteten og "
+"innrykksnivåene til funksjonen. Dermed, hvis du har en konseptuelt enkel "
+"funksjon som kun består av et langt (men enkelt) «case»-uttrykk, der du må "
+"gjøre mange små steg for en rekke ulike tilfeller, så er det greit å ha en "
+"lang funksjon."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:122
@@ -8417,6 +8476,13 @@ msgid ""
 "compiler to in-line them if you think it's performance-critical, and it will "
 "probably do a better job of it that you would have done)."
 msgstr ""
+"Derimot, hvis du har en kompleks funksjon og du mistenker at en mindre "
+"begavet førsteårselev på videregående ikke engang er i stand til å forstå "
+"hva funksjonen handler om, så bør du begrense deg så mye som mulig til "
+"maksimalgrensen. Bruk hjelpefunksjoner med beskrivende navn (du kan be "
+"kompilatoren om å bake hjelpefunksjonene inn der de kalles hvis du tror det "
+"er kritisk for ytelsen, og den vil antagelig gjøre en bedre jobb der enn du "
+"ville klart)."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:129
@@ -8428,12 +8494,18 @@ msgid ""
 "confused. You know you're brilliant, but maybe you'd like to understand what "
 "you did 2 weeks from now."
 msgstr ""
+"En annen målestokk for funksjonen er antall lokale variabler. Det bør ikke "
+"være flere enn 5-10, med mindre du gjør noe galt. Tenk igjennom funksjonen "
+"på nytt og del den inn i mindre biter. Menneskehjernen kan generelt sett "
+"enkelt holde rede på omtrent 7 ulike ting. Mer enn det og den blir "
+"forvirret. Du vet at du selv er brilliant, men det kan hende du kunne tenke "
+"deg å forstå hva du gjorde også om to uker."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:130
 #, no-wrap
 msgid "Commenting"
-msgstr ""
+msgstr "Kommentering"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:136
@@ -8443,6 +8515,10 @@ msgid ""
 "code so that the *working* is obvious, and it's a waste of time to explain "
 "badly written code."
 msgstr ""
+"Kommentarer er bra, men det er også en fare for å kommentere for mye.  "
+"Forsøk ALDRI å forklare hvordan koden din virker i en kommentar. Det er mye "
+"bedre å skrive kode slik at hvordan den *virker* er åpenbart, og det er "
+"bortkastet tid å forklare dårlig skrevet kode."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:146
@@ -38984,7 +39060,7 @@ msgstr ""
 #: src/gcode/g-code.adoc:77 html/gcode.html:114
 #, no-wrap
 msgid "Plane Select"
-msgstr ""
+msgstr "Velg plan"
 
 #. type: Table
 #: src/gcode/g-code.adoc:77

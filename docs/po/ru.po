@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-11-01 08:44+0100\n"
-"PO-Revision-Date: 2023-11-06 02:12+0000\n"
+"PO-Revision-Date: 2023-11-07 20:27+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -8149,7 +8149,7 @@ msgstr ""
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:235
 msgid "This will either report 'All is well' or 'Broke on <commit>'"
-msgstr "Это либо сообщит 'Все хорошо', либо 'Сломался при <коммите>'"
+msgstr "Это либо сообщит 'All is well', либо 'Broke on <commit>'"
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:236
@@ -8218,6 +8218,8 @@ msgid ""
 "The easiest way to help with translations is using Weblate, an open-source "
 "web service. Our translation project is here:"
 msgstr ""
+"Самый простой способ помочь с переводами — использовать Weblate, веб-сервис "
+"с открытым исходным кодом. Наш переводческий проект находится здесь:"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:264
@@ -70504,7 +70506,7 @@ msgid ""
 "This is for displaying and entering MDI codes.\n"
 "It will be automatically grayed out when MDI is not available, e.g., during E-stop and program running."
 msgstr ""
-"Этоь виджет служит для отображения и ввода кодов MDI.\n"
+"Этот виджет служит для отображения и ввода кодов MDI.\n"
 "Он будет автоматически затемнен, если MDI недоступен, например, во время "
 "аварийного останова и работы программы."
 
@@ -71601,6 +71603,9 @@ msgid ""
 "the GtkButton properties select the 'pressed' line.  Enter 'on_button_press' "
 "there, and save the Glade file."
 msgstr ""
+"В Glade определите кнопку или HAL кнопку, выберите вкладку 'Signals', а в "
+"свойствах GtkButton выберите строку 'pressed'. Введите туда "
+"'on_button_press' и сохраните файл Glade."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2287
@@ -71609,6 +71614,9 @@ msgid ""
 "event handlers are spread over several files, just add multiple '-u "
 "<pyfilename>' options."
 msgstr ""
+"Затем добавьте опцию '-u handlers.py' в командную строку GladeVCP. Если ваши "
+"обработчики событий распределены по нескольким файлам, просто добавьте "
+"несколько опций '-u <pyfilename>'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2289
@@ -71616,6 +71624,8 @@ msgid ""
 "Now, pressing the button should change its label since it is set in the "
 "callback function."
 msgstr ""
+"Теперь нажатие кнопки должно изменить ее метку, поскольку она установлена в "
+"функции обратного вызова."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2292
@@ -71626,17 +71636,23 @@ msgid ""
 "the particular object instance as parameter, like the GtkButton instance "
 "above, so you can apply any GtkButton method from there."
 msgstr ""
+"Что делает флаг `+-u+`: все функции Python в этом файле собираются и "
+"настраиваются как потенциальные обработчики обратного вызова для ваших "
+"виджетов Gtk — на них можно ссылаться на вкладках Glade 'Signals'. "
+"Обработчики обратного вызова вызываются с конкретным экземпляром объекта в "
+"качестве параметра, как и экземпляр GtkButton выше, поэтому вы можете "
+"применить оттуда любой метод GtkButton."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2294
 msgid "Or do some more useful stuff, like calling an MDI command!"
-msgstr ""
+msgstr "Или сделайте еще что-нибудь полезное, например вызов команды MDI!"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2295
 #, no-wrap
 msgid "HAL value change events"
-msgstr ""
+msgstr "События изменения значения HAL"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2298
@@ -71644,6 +71660,9 @@ msgid ""
 "HAL input widgets, like a LED, automatically associate their HAL pin state "
 "(on/off) with the optical appearance of the widget (LED lit/dark)."
 msgstr ""
+"Виджеты ввода HAL, такие как светодиод, автоматически связывают состояние "
+"своего контакта HAL (включено/выключено) с оптическим внешним видом виджета ("
+"светодиод горит/погашен)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2302
@@ -71655,6 +71674,12 @@ msgid ""
 "pin's value, generates a callback and is handled by the same orthogonal "
 "mechanism."
 msgstr ""
+"Помимо этой встроенной функциональности, можно связать обратный вызов "
+"изменения с любым контактом HAL, включая контакты предопределенных виджетов "
+"HAL. Это хорошо вписывается в управляемую событиями структуру типичного "
+"приложения-виджета: каждое действие, будь то щелчок мыши, клавиша, истечение "
+"таймера или изменение значения контакта HAL, генерирует обратный вызов и "
+"обрабатывается одним и тем же ортогональным механизмом."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2305
@@ -71663,6 +71688,9 @@ msgid ""
 "signal name is 'value-changed'.  See the <<gladevcp:adding-hal-pins,Adding "
 "HAL pins>> section below for details."
 msgstr ""
+"Для определяемых пользователем контактов HAL, не связанных с конкретным "
+"виджетом HAL, имя сигнала имеет значение 'value-changed'. Подробности см. в "
+"разделе <<gladevcp:adding-hal-pins,Добавление контактов HAL>> ниже."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2308
@@ -71670,17 +71698,20 @@ msgid ""
 "HAL widgets come with a pre-defined signal called 'hal-pin-changed'.  See "
 "the <<gladevcp:hal-pin-changed-signal,HAL Widgets>> section for details."
 msgstr ""
+"Виджеты HAL идут с заранее определенным сигналом, который называется 'hal-"
+"pin-changed'. Подробности смотрите в разделе <<gladevcp:hal-pin-changed-"
+"signal,HAL Widgets>>."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2309
 #, no-wrap
 msgid "Programming model"
-msgstr ""
+msgstr "Модель программирования"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2312
 msgid "The overall approach is as follows:"
-msgstr ""
+msgstr "Общий подход заключается в следующем:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2314
@@ -71688,6 +71719,9 @@ msgid ""
 "Design your UI with Glade, and set signal handlers where you want actions "
 "associated with a widget."
 msgstr ""
+"Создайте свой пользовательский интерфейс с помощью Glade и установите "
+"обработчики сигналов там, где вы хотите, чтобы действия были связаны с "
+"виджетом."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2315
@@ -71695,11 +71729,14 @@ msgid ""
 "Write a Python module which contains callable objects (see 'handler models' "
 "below)."
 msgstr ""
+"Напишите модуль Python, содержащий вызываемые объекты (см. 'handler models' "
+"ниже)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2316
 msgid "Pass your module's path name to GladeVCP with the '-u <module>' option."
 msgstr ""
+"Передайте путь к вашему модулю в GladeVCP с помощью опции '-u <module>'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2317
@@ -71707,17 +71744,19 @@ msgid ""
 "GladeVCP imports the module, inspects it for signal handlers and connects "
 "them to the widget tree."
 msgstr ""
+"GladeVCP импортирует модуль, проверяет его на наличие обработчиков сигналов "
+"и подключает их к дереву виджетов."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2318
 msgid "The main event loop is run."
-msgstr ""
+msgstr "Запускается основной цикл событий."
 
 #. type: Title ====
 #: src/gui/gladevcp.adoc:2319
 #, no-wrap
 msgid "The simple handler model"
-msgstr ""
+msgstr "Простая модель обработчика"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2324
@@ -71728,17 +71767,22 @@ msgid ""
 "'pressed' signal of a Gtk Button or HAL Button is linked to a callback "
 "called 'on_button_press':"
 msgstr ""
+"Для простых задач достаточно определить функции, названные в честь "
+"обработчиков сигналов Glade. Они будут вызываться, когда в дереве виджетов "
+"произойдет соответствующее событие. Вот тривиальный пример: предполагается, "
+"что сигнал 'pressed' кнопки Gtk или кнопки HAL связан с обратным вызовом под "
+"названием 'on_button_press':"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2335
 msgid "Add this function to a Python file and run as follows:"
-msgstr ""
+msgstr "Добавьте эту функцию в файл Python и запустите следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2338
 #, no-wrap
 msgid "gladevcp -u <myhandler>.py mygui.ui\n"
-msgstr ""
+msgstr "gladevcp -u <myhandler>.py mygui.ui\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2342
@@ -71747,12 +71791,15 @@ msgid ""
 "which does not scale well and is positively un-pythonic.  This is why we "
 "came up with the class-based handler model."
 msgstr ""
+"Обратите внимание, что связь между обработчиками должна осуществляться через "
+"глобальные переменные, что плохо масштабируется и явно не питонично. Вот "
+"почему мы придумали модель обработчика на основе классов."
 
 #. type: Title ====
 #: src/gui/gladevcp.adoc:2343
 #, no-wrap
 msgid "The class-based handler model"
-msgstr ""
+msgstr "Модель обработчика на основе классов"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2348
@@ -71761,6 +71808,10 @@ msgid ""
 "class(es) are instantiated and inspected during GladeVCP startup and linked "
 "to the widget tree as signal handlers.  So the task now is to write:"
 msgstr ""
+"Идея здесь такова: обработчики связаны с методами класса. Базовые классы "
+"создаются и проверяются во время запуска GladeVCP и связываются с деревом "
+"виджетов в качестве обработчиков сигналов. Итак, задача теперь состоит в "
+"том, чтобы написать:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2350
@@ -71768,6 +71819,8 @@ msgid ""
 "One or more several class definition(s) with one or several methods, in one "
 "module or split over several modules,"
 msgstr ""
+"Одно или несколько определений классов с одним или несколькими методами, в "
+"одном модуле или разделенные на несколько модулей,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2351
@@ -71775,11 +71828,14 @@ msgid ""
 "a function 'get_handlers' in each module which will return a list of class "
 "instances to GladeVCP - their method names will be linked to signal handlers."
 msgstr ""
+"функция 'get_handlers' в каждом модуле, которая будет возвращать список "
+"экземпляров классов в GladeVCP — имена их методов будут связаны с "
+"обработчиками сигналов."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2353
 msgid "Here is a minimum user-defined handler example module:"
-msgstr ""
+msgstr "Вот минимальный пример модуля определяемого пользователем обработчика:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2359
@@ -71789,6 +71845,9 @@ msgid ""
 "    def on_this_signal(self,obj,data=None):\n"
 "        print(\"this_signal happened, obj=\",obj)\n"
 msgstr ""
+"class MyCallbacks :\n"
+"    def on_this_signal(self,obj,data=None):\n"
+"        print(\"this_signal happened, obj=\",obj)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2362
@@ -71797,6 +71856,8 @@ msgid ""
 "def get_handlers(halcomp,builder,useropts):\n"
 "    return [MyCallbacks ()]\n"
 msgstr ""
+"def get_handlers(halcomp,builder,useropts):\n"
+"    return [MyCallbacks ()]\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2365
@@ -71804,12 +71865,14 @@ msgid ""
 "Now, 'on_this_signal' will be available as signal handler to your widget "
 "tree."
 msgstr ""
+"Теперь 'on_this_signal' будет доступен в качестве обработчика сигнала для "
+"вашего дерева виджетов."
 
 #. type: Title ====
 #: src/gui/gladevcp.adoc:2366
 #, no-wrap
 msgid "GladeVCP-specific signals"
-msgstr ""
+msgstr "Сигналы, специфичные для GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2374
@@ -71818,6 +71881,18 @@ msgid ""
 "For GladeVCP panel which respond to HAL inputs it may be important that the handler code can tell that the GladeVCP panel is currently active and displayed. For example a panel inside the Touchy interface might well need to perform an action when the switch connected to touchy.cycle-start is operated (in the same way that the native tabs respond differently to the same button).\n"
 "To make this possible, a signal is sent from the GUI (at the time of writing, only Touchy) to the embedded tab. The signal is of type \"Gladevcp\" and the two messages sent are \"Visible\" and \"Hidden\". (Note that the signals have a fixed length of 20 characters so only the first characters should be used in any comparison, hence the [:7] below.) A sample handler for these signals is:"
 msgstr ""
+"Для панели GladeVCP, которая реагирует на входы HAL, может быть важно, чтобы "
+"код обработчика мог сообщать, что панель GladeVCP в данный момент активна и "
+"отображается. Например, панели внутри интерфейса Touchy вполне может "
+"потребоваться выполнить действие при срабатывании переключателя, "
+"подключенного к touchy.cycle-start (точно так же, как собственные вкладки по-"
+"разному реагируют на одну и ту же кнопку).\n"
+"Чтобы это стало возможным, из ГИП (на момент написания статьи только Touchy) "
+"отправляется сигнал на встроенную вкладку. Сигнал имеет тип \"Gladevcp\", и "
+"отправляются два сообщения: \"Visible\" и \"Hidden\". (Обратите внимание, "
+"что сигналы имеют фиксированную длину в 20 символов, поэтому при любом "
+"сравнении следует использовать только первые символы, отсюда и [:7] ниже.) "
+"Пример обработчика для этих сигналов:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2385
@@ -71832,6 +71907,14 @@ msgid ""
 "            else:\n"
 "                self.active = False\n"
 msgstr ""
+"    # This catches our messages from another program\n"
+"    def event(self,w,event):\n"
+"        print(event.message_type,event.data)\n"
+"        if event.message_type == 'Gladevcp':\n"
+"            if event.data[:7] == 'Visible':\n"
+"                self.active = True\n"
+"            else:\n"
+"                self.active = False\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2391
@@ -71843,12 +71926,17 @@ msgid ""
 "        print(\"map event\")\n"
 "        top.connect('client-event', self.event)\n"
 msgstr ""
+"    # connect to client-events from the host GUI\n"
+"    def on_map_event(self, widget, data=None):\n"
+"        top = widget.get_toplevel()\n"
+"        print(\"map event\")\n"
+"        top.connect('client-event', self.event)\n"
 
 #. type: Title ====
 #: src/gui/gladevcp.adoc:2393
 #, no-wrap
 msgid "The get_handlers protocol"
-msgstr ""
+msgstr "Протокол get_handlers"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2396
@@ -71856,22 +71944,24 @@ msgid ""
 "If during module inspection GladeVCP finds a function `get_handlers`, it "
 "calls it as follows:"
 msgstr ""
+"Если во время проверки модуля GladeVCP обнаруживает функцию `get_handlers`, "
+"она вызывает ее следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2399
 #, no-wrap
 msgid "get_handlers(halcomp,builder,useropts)\n"
-msgstr ""
+msgstr "get_handlers(halcomp,builder,useropts)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2402
 msgid "The arguments are:"
-msgstr ""
+msgstr "Аргументы:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2404
 msgid "`halcomp` - refers to the HAL component under construction,"
-msgstr ""
+msgstr "`halcomp` - относится к разрабатываемому компоненту HAL,"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2405
@@ -71879,6 +71969,9 @@ msgid ""
 "`builder` - widget tree - result of reading the UI definition (either "
 "referring to a GtkBuilder or libglade-type object),"
 msgstr ""
+"`builder` - дерево виджетов — результат чтения определения пользовательского "
+"интерфейса (либо ссылка на объект типа GtkBuilder, либо на объект типа "
+"libglade),"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2406
@@ -71886,6 +71979,8 @@ msgid ""
 "`useropts` - a list of strings collected from the GladeVCP command line `-U "
 "<useropts>` option."
 msgstr ""
+"`useropts` - список строк, собранных из опции командной строки GladeVCP `-U "
+"<useropts>`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2410
@@ -71895,6 +71990,10 @@ msgid ""
 "signal handlers.  Only method names which do not begin with an "
 "'_' (underscore) are considered."
 msgstr ""
+"Затем GladeVCP проверяет список экземпляров классов и извлекает имена их "
+"методов. Имена уточняющих методов подключаются к дереву виджетов как "
+"обработчики сигналов. Учитываются только имена методов, которые не "
+"начинаются с символа '_' (подчеркивание)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2413
@@ -71904,12 +72003,17 @@ msgid ""
 "get_object(<widgetname>)`.  Also, the complete list of widgets is available "
 "as `builder.get_objects()` regardless of UI format."
 msgstr ""
+"Обратите внимание: независимо от того, используете ли вы libglade или новый "
+"формат GtkBuilder для своего пользовательского интерфейса Glade, виджеты "
+"всегда можно называть `builder.get_object(<widgetname>)`. Кроме того, полный "
+"список виджетов доступен как `builder.get_objects()` независимо от формата "
+"пользовательского интерфейса."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2414
 #, no-wrap
 msgid "Initialization sequence"
-msgstr ""
+msgstr "Последовательность инициализации"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2419
@@ -71919,6 +72023,10 @@ msgid ""
 "First, modules are imported and initialized in command line order.  After "
 "successful import, `get_handlers()` is called in the following state:"
 msgstr ""
+"Важно знать, в каком случае вызывается ваша функция get_handlers(), чтобы вы "
+"знали, что там делать безопасно, а что нет. Сначала модули импортируются и "
+"инициализируются в порядке командной строки. После успешного импорта "
+"get_handlers() вызывается в следующем состоянии:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2421
@@ -71926,6 +72034,8 @@ msgid ""
 "The widget tree is created, but not yet realized (no toplevel `window."
 "show()` has been executed yet)."
 msgstr ""
+"Дерево виджетов создано, но еще не реализовано (еще не выполнено `window."
+"show()` верхнего уровня)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2422
@@ -71933,6 +72043,8 @@ msgid ""
 "The halcomp HAL component is set up and all HAL widgets' pins have already "
 "been added to it."
 msgstr ""
+"Компонент halcomp HAL настроен, и к нему уже добавлены контакты всех "
+"виджетов HAL."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2423
@@ -71941,6 +72053,9 @@ msgid ""
 "called at this point, so you may add your own pins, for instance in the "
 "class `__init__()` method."
 msgstr ""
+"Добавлять больше контаков HAL безопасно, поскольку на этом этапе `halcomp."
+"ready()` еще не вызывался, поэтому вы можете добавить свои собственные "
+"выводы, например, в методе класса __init__()`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2425
@@ -71948,6 +72063,8 @@ msgid ""
 "Once all modules have been imported and method names extracted, the "
 "following steps happen:"
 msgstr ""
+"После того как все модули импортированы и имена методов извлечены, "
+"выполняются следующие шаги:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2427
@@ -71956,11 +72073,15 @@ msgid ""
 "`connect_signals()/signal_autoconnect()` (depending on the type of UI "
 "imported - GtkBuilder vs the old libglade format)."
 msgstr ""
+"Все имена соответствующих методов будут подключены к дереву виджетов с "
+"помощью `connect_signals()/signal_autoconnect()` (в зависимости от типа "
+"импортируемого пользовательского интерфейса — GtkBuilder или старый формат "
+"libglade)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2428
 msgid "The HAL component is finalized with halcomp.ready()."
-msgstr ""
+msgstr "Компонент HAL завершается с помощью halcomp.ready()."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2429
@@ -71968,6 +72089,9 @@ msgid ""
 "If a window ID was passed as argument, the widget tree is re-parented to run "
 "in this window, and Glade's toplevel window1 is abandoned (see FAQ)."
 msgstr ""
+"Если ID окна был передан в качестве аргумента, дерево виджетов "
+"перестраивается для запуска в этом окне, а window1 верхнего уровня Glade1 "
+"закрывается (см. FAQ)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2430
@@ -71975,11 +72099,13 @@ msgid ""
 "If a HAL command file was passed with `-H halfile`, it is executed with "
 "halcmd."
 msgstr ""
+"Если командный файл HAL был передан с параметром `-H halfile`, он "
+"выполняется с помощью halcmd."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2431
 msgid "The Gtk main loop is run."
-msgstr ""
+msgstr "Запускается основной цикл Gtk."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2434
@@ -71988,6 +72114,10 @@ msgid ""
 "yet realized (displayed on screen).  And the HAL component isn't ready as "
 "well, so its unsafe to access pins values in your `__init__()` method."
 msgstr ""
+"Поэтому, когда ваш класс-обработчик инициализирован, все виджеты существуют, "
+"но еще не реализованы (отображаются на экране). Компонент HAL также не "
+"готов, поэтому небезопасно получать доступ к значениям контактов в вашем "
+"методе `__init__()`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2437
@@ -71998,12 +72128,17 @@ msgid ""
 "GladeVCP is done with all setup tasks, the HAL file has been run, and "
 "GladeVCP is about to enter the Gtk main loop."
 msgstr ""
+"Если вы хотите, чтобы обратный вызов выполнялся при запуске программы после "
+"того, как доступ к выводам HAL станет безопасным, тогда подключите "
+"обработчик к сигналу реализации window1 верхнего уровня (что может быть его "
+"единственной реальной целью). На этом этапе GladeVCP завершил все задачи "
+"настройки, файл HAL запущен, и GladeVCP собирается войти в основной цикл Gtk."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2438
 #, no-wrap
 msgid "Multiple callbacks with the same name"
-msgstr ""
+msgstr "Несколько обратных вызовов с одним и тем же именем"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2443
@@ -72014,12 +72149,18 @@ msgid ""
 "methods will be called in definition order - module by module, and within a "
 "module, in the order class instances are returned by `get_handlers()`."
 msgstr ""
+"Внутри класса имена методов должны быть уникальными. Однако вполне нормально "
+"иметь несколько экземпляров класса, передаваемых в GladeVCP с помощью "
+"get_handlers() с одинаковыми именами методов. При возникновении "
+"соответствующего сигнала эти методы будут вызываться в порядке определения — "
+"модуль за модулем, а внутри модуля экземпляры класса возвращаются методом "
+"`get_handlers()`."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2444
 #, no-wrap
 msgid "The GladeVCP `-U <useropts>` flag"
-msgstr ""
+msgstr "Флаг GladeVCP `-U <useropts>`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2451
@@ -72032,6 +72173,13 @@ msgid ""
 "possible usage would be to pass them to the Python exec function in your "
 "`get_handlers()` as follows:"
 msgstr ""
+"Вместо расширения GladeVCP для любой мыслимой опции, которая потенциально "
+"может быть полезна для класса-обработчика, вы можете использовать флаг -U "
+"<useroption> (при желании несколько раз). Этот флаг собирает список строк "
+"<useroption>. Этот список передается в функцию get_handlers() (аргумент "
+"useropts). Ваш код может интерпретировать эти строки по своему усмотрению. "
+"Возможное использование — передать их функции exec Python в вашем "
+"`get_handlers()` следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2461
@@ -72045,6 +72193,13 @@ msgid ""
 "    for cmd in useropts:\n"
 "        exec cmd in globals()\n"
 msgstr ""
+"debug = 0\n"
+"...\n"
+"def get_handlers(halcomp,builder,useropts):\n"
+"    ...\n"
+"    global debug # assuming there's a global var\n"
+"    for cmd in useropts:\n"
+"        exec cmd in globals()\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2464
@@ -72052,24 +72207,28 @@ msgid ""
 "This way you can pass arbitrary Python statements to your module through the "
 "`gladevcp -U` option, for example:"
 msgstr ""
+"Таким образом, вы можете передавать в модуль произвольные операторы Python с "
+"помощью опции `gladevcp -U`, например:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2467
 #, no-wrap
 msgid "gladevcp -U debug=42 -U \"print 'debug=%d' % debug\" ...\n"
-msgstr ""
+msgstr "gladevcp -U debug=42 -U \"print 'debug=%d' % debug\" ...\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2470
 msgid ""
 "This should set debug to 2 and confirm that your module actually did it."
 msgstr ""
+"Это должно установить debug на 2 и подтвердить, что ваш модуль действительно "
+"это сделал."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2471
 #, no-wrap
 msgid "Persistent variables in GladeVCP"
-msgstr ""
+msgstr "Постоянные переменные в GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2475
@@ -72080,6 +72239,12 @@ msgid ""
 "at the next run of LinuxCNC - they start at the default value as set in the "
 "panel or widget definition."
 msgstr ""
+"Раздражающим аспектом GladeVCP в его более ранней форме и PyVCP является тот "
+"факт, что вы можете изменять значения и контакты HAL с помощью ввода текста, "
+"ползунков, полей прокрутки, кнопок переключения и т. д., но их настройки не "
+"сохраняются и не восстанавливаются при следующем запуске LinuxCNC — они "
+"начинаются со значения по умолчанию, установленного в определении панели или "
+"виджета."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2477
@@ -72088,6 +72253,9 @@ msgid ""
 "widgets, and program variables (in fact any instance attribute of type int, "
 "float, bool or string)."
 msgstr ""
+"GladeVCP имеет простой в использовании механизм для сохранения и "
+"восстановления состояния виджетов HAL и программных переменных (фактически "
+"любого атрибута экземпляра типа int, float, bool или string)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2479
@@ -72095,12 +72263,14 @@ msgid ""
 "This mechanism uses the popular INI file format to save and reload "
 "persistent attributes."
 msgstr ""
+"Этот механизм использует популярный формат файлов INI для сохранения и "
+"перезагрузки постоянных атрибутов."
 
 #. type: Block title
 #: src/gui/gladevcp.adoc:2480
 #, no-wrap
 msgid "Persistence, program versions and the signature check"
-msgstr ""
+msgstr "Сохраняемость, версии программ и проверка подписи"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2484
@@ -72110,6 +72280,10 @@ msgid ""
 "interface, would be not be able to restore the state properly since "
 "variables and types might have changed."
 msgstr ""
+"Представьте себе переименование, добавление или удаление виджетов в Glade: "
+"файл .INI, хранящийся в предыдущей версии программы, или совершенно другой "
+"пользовательский интерфейс не смогут правильно восстановить состояние, "
+"поскольку переменные и типы могут измениться."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2487
@@ -72118,12 +72292,16 @@ msgid ""
 "names and types which are saved and to be restored.  In the case of "
 "signature mismatch, a new INI file with default settings is generated."
 msgstr ""
+"GladeVCP обнаруживает эту ситуацию по сигнатуре, которая зависит от всех "
+"имен и типов объектов, которые сохраняются и подлежат восстановлению. В "
+"случае несовпадения подписи создается новый INI-файл с настройками по "
+"умолчанию."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2488
 #, no-wrap
 msgid "Using persistent variables"
-msgstr ""
+msgstr "Использование постоянных переменных"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2491
@@ -72132,11 +72310,14 @@ msgid ""
 "class attributes of your handler class to be retained across invocations, "
 "proceed as follows:"
 msgstr ""
+"Если вы хотите, чтобы какое-либо состояние виджета Gtk, выходные значения "
+"контактов виджетов HAL и/или атрибуты класса вашего класса-обработчика "
+"сохранялись при вызовах, действуйте следующим образом:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2493
 msgid "Import the `gladevcp.persistence` module."
-msgstr ""
+msgstr "Импортируйте модуль Gladevcp.persistence."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2494
@@ -72144,11 +72325,13 @@ msgid ""
 "Decide which instance attributes, and their default values you want to have "
 "retained, if any."
 msgstr ""
+"Решите, какие атрибуты экземпляра и их значения по умолчанию вы хотите "
+"сохранить, если таковые имеются."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2495
 msgid "Decide which widgets should have their state retained."
-msgstr ""
+msgstr "Решите, состояние каких виджетов должно сохраняться."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2496
@@ -72156,6 +72339,8 @@ msgid ""
 "Describe these decisions in your handler class' `\\__init()__` method "
 "through a nested dictionary as follows:"
 msgstr ""
+"Опишите эти решения в методе `\\__init()__` вашего класса-обработчика через "
+"вложенный словарь следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2513
@@ -72176,11 +72361,31 @@ msgid ""
 "        # IniFile.widgets: widget_defaults(select_widgets(self.builder.get_objects(), hal_only=True,output_only = True)),\n"
 "    }\n"
 msgstr ""
+"def __init__(self, halcomp,builder,useropts):\n"
+"    self.halcomp = halcomp\n"
+"    self.builder = builder\n"
+"    self.useropts = useropts\n"
+"    self.defaults = {\n"
+"        # the following names will be saved/restored as method attributes\n"
+"        # the save/restore mechanism is strongly typed - the variables type "
+"will be derived from the type of the\n"
+"        # initialization value. Currently supported types are: int, float, "
+"bool, string\n"
+"        IniFile.vars : { 'nhits' : 0, 'a': 1.67, 'd': True ,'c' : \"a "
+"string\"},\n"
+"        # to save/restore all widget's state which might remotely make "
+"sense, add this:\n"
+"        IniFile.widgets : widget_defaults(builder.get_objects())\n"
+"        # a sensible alternative might be to retain only all HAL output "
+"widgets' state:\n"
+"        # IniFile.widgets: widget_defaults(select_widgets(self.builder."
+"get_objects(), hal_only=True,output_only = True)),\n"
+"    }\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2516
 msgid "Then associate an INI file with this descriptor:"
-msgstr ""
+msgstr "Затем свяжите INI-файл с этим дескриптором:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2522
@@ -72190,6 +72395,9 @@ msgid ""
 "self.ini = IniFile(self.ini_filename,self.defaults,self.builder)\n"
 "self.ini.restore_state(self)\n"
 msgstr ""
+"self.ini_filename = __name__ + '.ini'\n"
+"self.ini = IniFile(self.ini_filename,self.defaults,self.builder)\n"
+"self.ini.restore_state(self)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2525
@@ -72197,6 +72405,8 @@ msgid ""
 "After `restore_state()`, self will have attributes set if as running the "
 "following:"
 msgstr ""
+"После `restore_state()` у self будут установлены атрибуты, если выполняется "
+"следующее:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2532
@@ -72207,6 +72417,10 @@ msgid ""
 "self.d = True\n"
 "self.c = \"a string\"\n"
 msgstr ""
+"self.nhits = 0\n"
+"self.a = 1.67\n"
+"self.d = True\n"
+"self.c = \"a string\"\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2536
@@ -72214,17 +72428,20 @@ msgid ""
 "Note that types are saved and preserved on restore.  This example assumes "
 "that the INI file didn't exist or had the default values from self.defaults."
 msgstr ""
+"Обратите внимание, что типы сохраняются и сохраняются при восстановлении. В "
+"этом примере предполагается, что файл INI не существует или имеет значения "
+"по умолчанию из self.defaults."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2538
 msgid "After this incantation, you can use the following IniFile methods:"
-msgstr ""
+msgstr "После этого заклинания вы можете использовать следующие методы IniFile:"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2539
 #, no-wrap
 msgid "ini.save_state(obj)"
-msgstr ""
+msgstr "ini.save_state(obj)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2541
@@ -72232,23 +72449,25 @@ msgid ""
 "Saves objs's attributes as per `IniFile.vars` dictionary and the widget "
 "state as described in `IniFile.widgets` in `self.defaults`."
 msgstr ""
+"Сохраняет атрибуты objs согласно словарю `IniFile.vars` и состояние виджета, "
+"как описано в `IniFile.widgets` в `self.defaults`."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2541
 #, no-wrap
 msgid "ini.create_default_ini()"
-msgstr ""
+msgstr "ini.create_default_ini()"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2543
 msgid "Create an INI file with default values."
-msgstr ""
+msgstr "Создает INI-файл со значениями по умолчанию."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2543
 #, no-wrap
 msgid "ini.restore_state(obj)"
-msgstr ""
+msgstr "ini.restore_state(obj)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2545
@@ -72256,23 +72475,27 @@ msgid ""
 "Restore HAL out pins and obj's attributes as saved/initialized to default as "
 "above."
 msgstr ""
+"Восстановите выходные контакты HAL и атрибуты объекта как сохраненные/"
+"инициализированные по умолчанию, как указано выше."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2546
 #, no-wrap
 msgid "Saving the state on GladeVCP shutdown"
-msgstr ""
+msgstr "Сохранение состояния при завершении работы GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2549
 msgid "To save the widget and/or variable state on exit, proceed as follows:"
 msgstr ""
+"Чтобы сохранить состояние виджета и/или переменной при выходе, выполните "
+"следующие действия:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2551
 msgid ""
 "Select some interior widget (type is not important, for instance a table)."
-msgstr ""
+msgstr "Выберите какой-нибудь внутренний виджет (тип не важен, например стол)."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2552
@@ -72280,16 +72503,18 @@ msgid ""
 "In the 'Signals' tab, select 'GtkObject'. It should show a 'destroy' signal "
 "in the first column."
 msgstr ""
+"На вкладке 'Signals' выберите 'GtkObject'. В первом столбце должен появиться "
+"сигнал 'destroy'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2553
 msgid "Add the handler name, e.g. 'on_destroy', to the second column."
-msgstr ""
+msgstr "Добавьте имя обработчика, например. 'on_destroy' во второй столбец."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2554
 msgid "Add a Python handler like below:"
-msgstr ""
+msgstr "Добавьте обработчик Python, как показано ниже:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2561
@@ -72300,6 +72525,10 @@ msgid ""
 "def on_destroy(self,obj,data=None):\n"
 "    self.ini.save_state(self)\n"
 msgstr ""
+"import gtk\n"
+"...\n"
+"def on_destroy(self,obj,data=None):\n"
+"    self.ini.save_state(self)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2564
@@ -72307,6 +72536,8 @@ msgid ""
 "This will save state and shutdown GladeVCP properly, regardless whether the "
 "panel is embedded in AXIS, or a standalone window."
 msgstr ""
+"Это позволит сохранить состояние и правильно завершить работу GladeVCP, "
+"независимо от того, встроена ли панель в AXIS или является отдельным окном."
 
 #. type: delimited block =
 #: src/gui/gladevcp.adoc:2571
@@ -72318,6 +72549,12 @@ msgid ""
 "use a second-level widget - for instance, if you have a table container in "
 "your panel, use that."
 msgstr ""
+"Не используйте `window1` (окно верхнего уровня) для подключения события "
+"'destroy'. Из-за того, как панель GladeVCP взаимодействует с AXIS, если "
+"панель встроена в AXIS, *window1 не будет правильно получать события "
+"уничтожения*. Однако, поскольку при выключении все виджеты уничтожаются, "
+"подойдет любой. Рекомендуется: используйте виджет второго уровня — например, "
+"если у вас на панели есть контейнер таблицы, используйте его."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2574
@@ -72325,6 +72562,8 @@ msgid ""
 "Next time you start the GladeVCP application, the widgets should come up in "
 "the state when the application was closed."
 msgstr ""
+"При следующем запуске приложения GladeVCP виджеты должны появиться в том "
+"состоянии, в котором оно было закрыто."
 
 #. type: delimited block =
 #: src/gui/gladevcp.adoc:2578
@@ -72333,12 +72572,15 @@ msgid ""
 "that to connect to the 'on_destroy' handler, it wont work* - make sure you "
 "use the 'destroy' event from the 'GtkObject' line."
 msgstr ""
+"Строка 'GtkWidget' имеет похожее звучание 'destroy-event' — *не используйте "
+"его для подключения к обработчику 'on_destroy', это не сработает* — "
+"убедитесь, что вы используете событие «'destroy' из строки 'GtkObject'."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2580
 #, no-wrap
 msgid "Saving state when Ctrl-C is pressed"
-msgstr ""
+msgstr "Сохранение состояния при нажатии Ctrl-C"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2585
@@ -72348,6 +72590,10 @@ msgid ""
 "handler call `on_unix_signal` which will be automatically be called on Ctrl-"
 "C (actually on the SIGINT and SIGTERM signals).  Example:"
 msgstr ""
+"По умолчанию реакция GladeVCP на событие Ctrl-C заключается в простом выходе "
+"- _без_ сохранения состояния. Чтобы убедиться, что этот случай рассмотрен, "
+"добавьте вызов обработчика `on_unix_signal`, который будет автоматически "
+"вызываться по Ctrl-C (фактически по сигналам SIGINT и SIGTERM). Пример:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2591
@@ -72357,12 +72603,16 @@ msgid ""
 "    print(\"on_unix_signal(): signal %d received, saving state\" % (signum))\n"
 "    self.ini.save_state(self)\n"
 msgstr ""
+"def on_unix_signal(self,signum,stack_frame):\n"
+"    print(\"on_unix_signal(): signal %d received, saving state\" % (signum))"
+"\n"
+"    self.ini.save_state(self)\n"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2593
 #, no-wrap
 msgid "Hand-editing INI (.ini) files"
-msgstr ""
+msgstr "Ручное редактирование файлов INI (.ini)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2598
@@ -72373,12 +72623,18 @@ msgid ""
 "inifile will be renamed to have the .BAD suffix.  Subsequent bad INI files "
 "overwrite earlier .BAD files."
 msgstr ""
+"Вы можете это сделать, но учтите, что значения в self.defaults "
+"переопределяют ваши изменения, если в вашем редактировании есть "
+"синтаксическая или типическая ошибка. Ошибка обнаружена, консольное "
+"сообщение уведомит об этом, а плохой ini-файл будет переименован и получит "
+"суффикс .BAD. Последующие неверные файлы INI перезаписывают более ранние "
+"файлы .BAD."
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2600
 #, no-wrap
 msgid "Adding HAL pins"
-msgstr ""
+msgstr "Добавление контактов HAL"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2603
@@ -72386,6 +72642,8 @@ msgid ""
 "If you need HAL pins which are not associated with a specific HAL widget, "
 "add them as follows:"
 msgstr ""
+"Если вам нужны контакты HAL, которые не связаны с конкретным виджетом HAL, "
+"добавьте их следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2610
@@ -72396,6 +72654,11 @@ msgid ""
 "# in your handler class __init__():\n"
 "self.example_trigger = hal_glib.GPin(halcomp.newpin('example-trigger', hal.HAL_BIT, hal.HAL_IN))\n"
 msgstr ""
+"import hal_glib\n"
+"...\n"
+"# in your handler class __init__():\n"
+"self.example_trigger = hal_glib.GPin(halcomp.newpin('example-trigger', "
+"hal.HAL_BIT, hal.HAL_IN))\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2613
@@ -72403,12 +72666,16 @@ msgid ""
 "To get a callback when this pin's value changes, associate a `value-change` "
 "callback with this pin, add:"
 msgstr ""
+"Чтобы получить обратный вызов при изменении значения этого контакта, свяжите "
+"обратный вызов `value-change` с этим контактом, добавьте:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2617
 #, no-wrap
 msgid "self.example_trigger.connect('value-changed', self._on_example_trigger_change)\n"
 msgstr ""
+"self.example_trigger.connect('value-changed', self."
+"_on_example_trigger_change)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2620
@@ -72416,6 +72683,8 @@ msgid ""
 "and define a callback method (or function, in this case leave out the `self` "
 "parameter):"
 msgstr ""
+"и определите метод обратного вызова (или функцию, в данном случае оставьте "
+"параметр `self`):"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2626
@@ -72425,12 +72694,15 @@ msgid ""
 "def _on_example_trigger_change(self,pin,userdata=None):\n"
 "    print(\"pin value changed to:\" % (pin.get()))\n"
 msgstr ""
+"# note '_' - this method will not be visible to the widget tree\n"
+"def _on_example_trigger_change(self,pin,userdata=None):\n"
+"    print(\"pin value changed to:\" % (pin.get()))\n"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2628
 #, no-wrap
 msgid "Adding timers"
-msgstr ""
+msgstr "Добавление таймеров"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2632
@@ -72439,6 +72711,9 @@ msgid ""
 "readthedocs.io/en/latest/[PyGObject] base class, the full GLib functionally "
 "is available.  Here is an example for a timer callback:"
 msgstr ""
+"Поскольку GladeVCP использует виджеты Gtk, основанные на базовом классе "
+"https://pygobject.readthedocs.io/en/latest/[PyGObject], функционально "
+"доступен полный функционал GLib. Вот пример обратного вызова таймера:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2643
@@ -72453,12 +72728,20 @@ msgid ""
 "# GLib.timeout_add(100, self._on_timer_tick,userdata) # 10Hz\n"
 "GLib.timeout_add_seconds(1, self._on_timer_tick)\n"
 msgstr ""
+"def _on_timer_tick(self,userdata=None):\n"
+"    ...\n"
+"    return True # to restart the timer; return False for on-shot\n"
+"...\n"
+"# demonstrate a slow background timer - granularity is one second\n"
+"# for a faster timer (granularity 100 ms), use this:\n"
+"# GLib.timeout_add(100, self._on_timer_tick,userdata) # 10Hz\n"
+"GLib.timeout_add_seconds(1, self._on_timer_tick)\n"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2645
 #, no-wrap
 msgid "Setting HAL widget properties programmatically"
-msgstr ""
+msgstr "Программная настройка свойств виджета HAL"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2650
@@ -72468,6 +72751,11 @@ msgid ""
 "values, which would typically be done in the handler initialization code.  "
 "Setting properties from HAL pin values is possible, too."
 msgstr ""
+"В Glade свойства виджетов обычно устанавливаются фиксированными во время "
+"редактирования. Однако вы можете установить свойства виджета во время "
+"выполнения, например, из значений INI-файла, что обычно делается в коде "
+"инициализации обработчика. Также возможна установка свойств из значений "
+"контактов HAL."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2653
@@ -72477,6 +72765,10 @@ msgid ""
 "value is set via a HAL pin, which causes the widget's scale to readjust "
 "dynamically:"
 msgstr ""
+"В следующем примере (предполагается, что виджет HAL Meter называется `meter`)"
+" минимальное значение счетчика устанавливается из параметра INI-файла при "
+"запуске, а максимальное значение устанавливается через контакт HAL, что "
+"приводит к динамической перенастройке масштаба виджета:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2660
@@ -72487,13 +72779,17 @@ msgid ""
 "import hal\n"
 "import hal_glib\n"
 msgstr ""
+"import linuxcnc\n"
+"import os\n"
+"import hal\n"
+"import hal_glib\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2662 src/gui/gstat.adoc:108 src/gui/gstat.adoc:152
 #: src/gui/qtvcp.adoc:708
 #, no-wrap
 msgid "class HandlerClass:\n"
-msgstr ""
+msgstr "class HandlerClass:\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2666
@@ -72503,6 +72799,9 @@ msgid ""
 "        self.meter.max = float(hal_pin.get())\n"
 "        self.meter.queue_draw() # force a widget redraw\n"
 msgstr ""
+"    def _on_max_value_change(self,hal_pin,data=None):\n"
+"        self.meter.max = float(hal_pin.get())\n"
+"        self.meter.queue_draw() # force a widget redraw\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2669
@@ -72511,6 +72810,8 @@ msgid ""
 "    def __init__(self, halcomp,builder,useropts):\n"
 "        self.builder = builder\n"
 msgstr ""
+"    def __init__(self, halcomp,builder,useropts):\n"
+"        self.builder = builder\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2674
@@ -72521,6 +72822,11 @@ msgid ""
 "        self.max_value = hal_glib.GPin(halcomp.newpin('max-value',  hal.HAL_FLOAT, hal.HAL_IN))\n"
 "        self.max_value.connect('value-changed', self._on_max_value_change)\n"
 msgstr ""
+"        # HAL pin with change callback.\n"
+"        # When the pin's value changes the callback is executed.\n"
+"        self.max_value = hal_glib.GPin(halcomp.newpin('max-value',  "
+"hal.HAL_FLOAT, hal.HAL_IN))\n"
+"        self.max_value.connect('value-changed', self._on_max_value_change)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2679
@@ -72531,6 +72837,10 @@ msgid ""
 "        self.meter = self.builder.get_object('meter')\n"
 "        self.meter.min = mmin\n"
 msgstr ""
+"        inifile = linuxcnc.ini(os.getenv(\"INI_FILE_NAME\"))\n"
+"        mmin = float(inifile.find(\"METER\", \"MIN\") or 0.0)\n"
+"        self.meter = self.builder.get_object('meter')\n"
+"        self.meter.min = mmin\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2683 src/gui/gstat.adoc:133
@@ -72539,12 +72849,14 @@ msgid ""
 "def get_handlers(halcomp,builder,useropts):\n"
 "    return [HandlerClass(halcomp,builder,useropts)]\n"
 msgstr ""
+"def get_handlers(halcomp,builder,useropts):\n"
+"    return [HandlerClass(halcomp,builder,useropts)]\n"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2685
 #, no-wrap
 msgid "Value-changed callback with hal_glib"
-msgstr ""
+msgstr "Обратный вызов с изменением значения с помощью hal_glib"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2689
@@ -72553,11 +72865,15 @@ msgid ""
 "GladeVCP uses the hal_glib library, which can be used to connect a \"watcher\" signal on a HAL input pin.\n"
 "This signal can be used to register a function to call when the HAL pin changes state. +"
 msgstr ""
+"GladeVCP использует библиотеку hal_glib, которую можно использовать для "
+"подключения сигнала \"watcher\" к входному контакту HAL.\n"
+"Этот сигнал можно использовать для регистрации функции, которая будет "
+"вызываться, когда вывод HAL меняет состояние. +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2691
 msgid "One must import the `hal_glib` and the `hal` modules:"
-msgstr ""
+msgstr "Необходимо импортировать модули `hal_glib` и `hal`:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2696
@@ -72566,6 +72882,8 @@ msgid ""
 "import hal_glib\n"
 "import hal\n"
 msgstr ""
+"import hal_glib\n"
+"import hal\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2699
@@ -72573,6 +72891,8 @@ msgid ""
 "Then make a pin and connect a 'value-changed' (the watcher) signal to a "
 "function call:"
 msgstr ""
+"Затем сделайте вывод и подключите сигнал 'value-changed' (watcher) к вызову "
+"функции:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2706
@@ -72583,11 +72903,17 @@ msgid ""
 "        self.example_trigger = hal_glib.GPin(halcomp.newpin('example-trigger', hal.HAL_BIT, hal.HAL_IN))\n"
 "        self.example_trigger.connect('value-changed', self._on_example_trigger_change)\n"
 msgstr ""
+"class HandlerClass:\n"
+"    def __init__(self, halcomp,builder,useropts):\n"
+"        self.example_trigger = hal_glib.GPin(halcomp.newpin('example-"
+"trigger', hal.HAL_BIT, hal.HAL_IN))\n"
+"        self.example_trigger.connect('value-changed', self."
+"_on_example_trigger_change)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2709
 msgid "And have a function to be called:"
-msgstr ""
+msgstr "И есть функция, которую нужно вызвать:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2716
@@ -72598,6 +72924,10 @@ msgid ""
 "        print(\"pin name= {}\".format(pin.get_name()))\n"
 "        print(\"pin type= {}\".format(pin.get_type()))\n"
 msgstr ""
+"    def _on_example_trigger_change(self,pin,userdata=None):\n"
+"        print(\"pin value changed to: {}\".format(pin.get()))\n"
+"        print(\"pin name= {}\".format(pin.get_name()))\n"
+"        print(\"pin type= {}\".format(pin.get_type()))\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2719
@@ -72606,12 +72936,14 @@ msgid ""
 "        # this can be called outside the function\n"
 "        self.example_trigger.get()\n"
 msgstr ""
+"        # this can be called outside the function\n"
+"        self.example_trigger.get()\n"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2721
 #, no-wrap
 msgid "Examples, and rolling your own GladeVCP application"
-msgstr ""
+msgstr "Примеры и создание собственного приложения GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2724
@@ -72619,18 +72951,22 @@ msgid ""
 "Visit `linuxcnc_root_directory/configs/apps/gladevcp` for running examples "
 "and starters for your own projects."
 msgstr ""
+"Посетите `linuxcnc_root_directory/configs/apps/gladevcp` для запуска "
+"примеров и начальных версий ваших собственных проектов."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:2725
 #, no-wrap
 msgid "FAQ"
-msgstr ""
+msgstr "FAQ"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2729
 #, no-wrap
 msgid "I get an unexpected unmap event in my handler function right after startup. What's this?"
 msgstr ""
+"Я получаю неожиданное событие unmap в моей функции-обработчике сразу после "
+"запуска. Что это?"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2734
@@ -72644,12 +72980,21 @@ msgid ""
 "get.  Suggested fix: set window1.visible to False, and ignore an initial "
 "unmap event."
 msgstr ""
+"Это является следствием того, что в вашем файле пользовательского интерфейса "
+"Glade для свойства window1 Visible установлено значение True, а также "
+"переназначение родительского окна GladeVCP на AXIS или Touchy. Создается "
+"дерево виджетов GladeVCP, включая окно верхнего уровня, а затем 'переродится "
+"в AXIS', в результате чего это окно верхнего уровня остается бесхозным. "
+"Чтобы избежать зависания этого бесполезного пустого окна, оно не "
+"отображается (сделано невидимым), что и является причиной получаемого вами "
+"сигнала отмены отображения. Предлагаемое исправление: установите для "
+"window1.visible значение False и игнорируйте начальное событие unmap."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2735
 #, no-wrap
 msgid "My GladeVCP program starts, but no window appears where I expect it to be?"
-msgstr ""
+msgstr "Моя программа GladeVCP запускается, но не появляется ожидаемое окно?"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2742
@@ -72666,12 +73011,24 @@ msgid ""
 "with 'gladevcp <uifile>' and its window has reasonable geometry, it should "
 "come up in AXIS properly as well."
 msgstr ""
+"Окно, которое AXIS выделяет для GladeVCP, получит 'естественный размер' всех "
+"своих дочерних виджетов вместе взятых. Задача дочернего виджета — запросить "
+"размер (ширину и/или высоту). Однако не все виджеты запрашивают ширину "
+"больше 0, например виджет Graph в его текущей форме. Если в вашем файле "
+"Glade есть такой виджет, и именно он определяет макет, возможно, вы захотите "
+"явно установить его ширину. Обратите внимание, что установка свойств ширины "
+"и высоты window1 в Glade не имеет смысла, поскольку это окно станет "
+"осиротевшим во время повторного родительского контроля, и, следовательно, "
+"его геометрия не будет влиять на макет (см. выше). Общее правило таково: "
+"если вы вручную запускаете файл пользовательского интерфейса с помощью "
+"'gladevcp <uifile>' и его окно имеет разумную геометрию, оно также должно "
+"корректно отображаться в AXIS."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2743
 #, no-wrap
 msgid "I want a blinking LED, but it wont blink"
-msgstr ""
+msgstr "Хочу мигающий светодиод, но он не мигает"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2747
@@ -72682,12 +73039,19 @@ msgid ""
 "seems to be a Glade bug. Just type over the blink rate field, and save again "
 "- this works for me."
 msgstr ""
+"Я установил галочку, чтобы он мигал с интервалом 100 мс. Он не мигает, и я "
+"получаю предупреждение при запуске: Внимание: значение \"0\" типа `gint` "
+"недопустимо или выходит за пределы диапазона свойства `led-blink-rate` типа "
+"`gint`? Похоже, это ошибка Glade. Просто введите в поле частоту моргания и "
+"снова сохраните — у меня это работает."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2748
 #, no-wrap
 msgid "My GladeVCP panel in AXIS doesn't save state when I close AXIS, although I defined an on_destroy handler linked to the window destroy signal"
 msgstr ""
+"Моя панель GladeVCP в AXIS не сохраняет состояние, когда я закрываю AXIS, "
+"хотя я определил обработчик on_destroy, связанный с сигналом уничтожения окна"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2753
@@ -72698,12 +73062,19 @@ msgid ""
 "inside window1, and linked on_destroy to the notebooks destroy signal, and "
 "that works fine.  It doesn't work for window1."
 msgstr ""
+"Скорее всего, этот обработчик связан с окном window1, которое из-за "
+"переоформления невозможно использовать для этой цели. Пожалуйста, свяжите "
+"обработчик on_destroy с сигналом уничтожения внутреннего окна. Например, у "
+"меня есть блокнот внутри window1, и я связал on_destroy с сигналом "
+"уничтожения блокнотов, и это работает нормально. Это не работает для window1."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2754
 #, no-wrap
 msgid "I want to set the background color or text of a HAL_Label widget depending on its HAL pin value"
 msgstr ""
+"Я хочу установить цвет фона или текст виджета HAL_Label в зависимости от его "
+"значения контакта HAL"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2759
@@ -72715,6 +73086,12 @@ msgid ""
 "color.  The solution is to enclose the Label in an EventBox container, which "
 "has a window but is otherwise invisible - see the coloredlabel.ui file."
 msgstr ""
+"См. пример в configs/apps/gladevcp/colored-label. Установить цвет фона "
+"виджета GtkLabel (а HAL_Label является производным от GtkLabel) немного "
+"сложно. Виджет GtkLabel не имеет собственного объекта окна по соображениям "
+"производительности, и только объекты окна могут иметь цвет фона. Решение "
+"состоит в том, чтобы поместить метку в контейнер EventBox, который имеет "
+"окно, но в противном случае невидим — см. файл colorlabel.ui."
 
 #.  FIXME: This is probably irrelevant now that we are on Python3 and Gtk3
 #. type: Labeled list
@@ -72722,6 +73099,8 @@ msgstr ""
 #, no-wrap
 msgid "I defined a `hal_spinbutton` widget in Glade, and set a default `value` property in the corresponding adjustment. It comes up with zero?"
 msgstr ""
+"Я определил виджет `hal_spinbutton` в Glade и установил свойство value по "
+"умолчанию в соответствующей настройке. Получается ноль?"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2766
@@ -72734,12 +73113,19 @@ msgid ""
 "creation.  See the example in `configs/apps/gladevcp/by-widget/spinbutton."
 "{ui,py}`."
 msgstr ""
+"Это связано с ошибкой в старой версии Gtk, поставляемой с Ubuntu 8.04 и "
+"10.04, и, скорее всего, это относится ко всем виджетам, использующим "
+"настройку. Обходной путь, упомянутый, например, в http://osdir.com/ml/"
+"gtk-app-devel-list/2010-04/msg00129.html, не позволяет надежно установить "
+"значение контакта HAL, лучше установить его явно в ` on_realize` обработчик "
+"сигнала во время создания виджета. См. пример в `configs/apps/gladevcp/"
+"by-widget/spinbutton.{ui,py}`."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:2767
 #, no-wrap
 msgid "Troubleshooting"
-msgstr ""
+msgstr "Решение проблем"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2771
@@ -72748,6 +73134,8 @@ msgid ""
 "need the axisrc file any more, this was mentioned in the old GladeVCP wiki "
 "page."
 msgstr ""
+"Убедитесь, что у вас установлена версия LinuxCNC для разработки. Вам больше "
+"не нужен файл axisrc, об этом упоминалось на старой вики-странице GladeVCP."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2774
@@ -72758,6 +73146,11 @@ msgid ""
 "(note the underscore); if yes, remove the `hal.so` file. It has been "
 "superseded by hal.py in the same directory and confuses the import mechanism."
 msgstr ""
+"Запустите GladeVCP или AXIS из окна терминала. Если вы получаете ошибки "
+"Python, проверьте, существует ли еще файл `/usr/lib/python2.6/dist-packages/"
+"hal.so`, помимо более нового `/usr/lib/python2.6/dist-packages/_hal. .so` ("
+"обратите внимание на подчеркивание); если да, удалите файл `hal.so`. Он был "
+"заменен файлом hal.py в том же каталоге и сбивает с толку механизм импорта."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2775
@@ -72765,6 +73158,8 @@ msgid ""
 "If you're using run-in-place, do a 'make clean' to remove any accidentally "
 "left over hal.so file, then 'make'."
 msgstr ""
+"Если вы используете запуск на месте, выполните команду 'make clean', чтобы "
+"удалить случайно оставшийся файл hal.so, а затем выполните команду 'make'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2777
@@ -72773,12 +73168,15 @@ msgid ""
 "pin associated with it which is off by default.  This pin controls whether "
 "these container's children are active or not."
 msgstr ""
+"Если вы используете виджеты 'HAL_table' или 'HAL_HBox', имейте в виду, что с "
+"ними связан контакт HAL, который по умолчанию отключен. Этот контакт "
+"контролирует, активны или нет дочерние элементы этого контейнера."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:2778
 #, no-wrap
 msgid "Implementation note: Key handling in AXIS"
-msgstr ""
+msgstr "Примечание по реализации: обработка ключей в AXIS"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2782
@@ -72787,6 +73185,9 @@ msgid ""
 "about it you so you can watch out for problems; please let us know of errors "
 "or odd behavior.  This is the story:"
 msgstr ""
+"Мы считаем, что обработка ключей работает нормально, но, поскольку это новый "
+"код, мы рассказываем вам о нем, чтобы вы могли следить за проблемами; "
+"пожалуйста, сообщите нам об ошибках или странном поведении. Это история:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2787
@@ -72796,6 +73197,11 @@ msgid ""
 "Xembed protocol.  This allows a child application like GladeVCP to properly "
 "fit in a parent's window, and - in theory - have integrated event handling."
 msgstr ""
+"AXIS использует набор виджетов TkInter. Приложения GladeVCP используют "
+"виджеты Gtk и запускаются в контексте отдельного процесса. Они подключены к "
+"AXIS с помощью протокола Xembed. Это позволяет дочернему приложению, такому "
+"как GladeVCP, правильно разместиться в родительском окне и, теоретически, "
+"иметь встроенную обработку событий."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2792
@@ -72808,6 +73214,14 @@ msgid ""
 "this case, for instance an Escape key would not have been forwarded to AXIS "
 "and cause an abort as it should, with potentially disastrous consequences."
 msgstr ""
+"Однако это предполагает, что и родительское, и дочернее приложение должным "
+"образом поддерживают протокол Xembed, что Gtk поддерживает, а TkInter — нет. "
+"Следствием этого является то, что некоторые ключи не будут правильно "
+"пересылаться с панели GladeVCP в AXIS ни при каких обстоятельствах. Одной из "
+"таких ситуаций был случай, когда виджет Entry или SpinButton имел фокус: в "
+"этом случае, например, клавиша Escape не была бы перенаправлена в AXIS и не "
+"вызвала бы аварийное завершение работы, как должно, с потенциально "
+"катастрофическими последствиями."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2795
@@ -72817,12 +73231,16 @@ msgid ""
 "details, see the `keyboard_forward()` function in `lib/python/gladevcp/"
 "xembed.py`."
 msgstr ""
+"Таким образом, ключевые события в GladeVCP обрабатываются явно и выборочно "
+"пересылаются в AXIS, чтобы гарантировать, что такие ситуации не могут "
+"возникнуть. Подробности см. в функции `keyboard_forward()` в `lib/python/"
+"gladevcp/xembed.py`."
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:2796
 #, no-wrap
 msgid "Adding Custom Widgets"
-msgstr ""
+msgstr "Добавление пользовательских виджетов"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2800
@@ -72831,12 +73249,15 @@ msgid ""
 "link:https://wiki.linuxcnc.org/cgi-bin/wiki.pl?"
 "GladeVCP_Custom_Widgets[GladeVCP Custom Widgets]"
 msgstr ""
+"В Wiki LinuxCNC есть информация о добавлении пользовательских виджетов в "
+"GladeVCP. link:https://wiki.linuxcnc.org/cgi-bin/wiki."
+"pl?GladeVCP_Custom_Widgets[Пользовательские виджеты GladeVCP]"
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:2801
 #, no-wrap
 msgid "Auxiliary GladeVCP Applications"
-msgstr ""
+msgstr "Вспомогательные приложения GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2804
@@ -72846,6 +73267,10 @@ msgid ""
 "LINUXCNC_AUX_GLADEVCP and LINUXCNC_AUX_EXAMPLES items reported by the script "
 "linuxcnc_var:"
 msgstr ""
+"Поддержка предоставляется для независимо установленных приложений GladeVCP, "
+"которые соответствуют размещению в системном каталоге, как определено "
+"элементами LINUXCNC_AUX_GLADEVCP и LINUXCNC_AUX_EXAMPLES, сообщаемыми "
+"скриптом linuxcnc_var:"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2810
@@ -72856,6 +73281,10 @@ msgid ""
 "$ linuxcnc_var LINUXCNC_AUX_EXAMPLES\n"
 "/usr/share/linuxcnc/aux_examples\n"
 msgstr ""
+"$ linuxcnc_var LINUXCNC_AUX_GLADEVCP\n"
+"/usr/share/linuxcnc/aux_gladevcp\n"
+"$ linuxcnc_var LINUXCNC_AUX_EXAMPLES\n"
+"/usr/share/linuxcnc/aux_examples\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2814
@@ -72866,6 +73295,11 @@ msgid ""
 "startup and made available to subsequent GladeVCP applications including "
 "embedded usage in supporting GUIs."
 msgstr ""
+"Системный каталог, определенный LINUXCNC_AUX_GLADEVCP (/usr/share/linuxcnc/"
+"aux_gladevcp), указывает расположение файлов Python, совместимых с GladeVCP, "
+"и связанных с ним подкаталогов. Файл Python импортируется при запуске "
+"GladeVCP и становится доступным для последующих приложений GladeVCP, включая "
+"встроенное использование в поддержке ГИП'ов."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2817
@@ -72875,6 +73309,10 @@ msgid ""
 "used for auxiliary applications.  See the getting-started/running-linuxcnc "
 "section for 'Adding Configuration Selection Items'."
 msgstr ""
+"Системный каталог, определенный LINUXCNC_AUX_EXAMPLES (/usr/share/linuxcnc/"
+"aux_examples), определяет расположение примерных подкаталогов конфигурации, "
+"используемых для вспомогательных приложений. См. раздел Начало работы/Запуск "
+"LinuxCNC на предмет 'Adding Configuration Selection Items'."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2822
@@ -72896,7 +73334,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2825
 #, no-wrap
 msgid "export GLADEVCP_EXTRAS=~/mygladevcp:/opt/othergladevcp\n"
-msgstr ""
+msgstr "export GLADEVCP_EXTRAS=~/mygladevcp:/opt/othergladevcp\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2830
@@ -72909,6 +73347,14 @@ msgid ""
 "directory without removing a system-installed application directory.  "
 "Messages indicating rejected duplicates are printed to stdout."
 msgstr ""
+"Файлы, найденные в каталогах, указанных с помощью переменной среды "
+"GLADEVCP_EXTRAS, заменяют файлы с одинаковыми именами в подкаталогах "
+"системного каталога, указанных LINUXNC_AUX_GLADEVCP (например, /usr/share/"
+"linuxcnc/aux_gladevcp). Это положение позволяет разработчику тестировать "
+"приложение, экспортируя GLADEVCP_EXTRAS, чтобы указать частный каталог "
+"приложения, не удаляя каталог приложения, установленный в системе. "
+"Сообщения, указывающие на отклоненные дубликаты, выводятся на стандартный "
+"вывод."
 
 #. type: delimited block =
 #: src/gui/gladevcp.adoc:2835
@@ -72917,12 +73363,15 @@ msgid ""
 "'importlib'.  This module may not be available in older installations like "
 "Ubuntu-Lucid."
 msgstr ""
+"Для поддержки вспомогательных приложений GladeVCP требуется модуль Python с "
+"именем 'importlib'. Этот модуль может быть недоступен в старых версиях, "
+"таких как Ubuntu-Lucid."
 
 #. type: Title =
 #: src/gui/gladevcp-libraries.adoc:5
 #, no-wrap
 msgid "GladeVCP Library modules"
-msgstr ""
+msgstr "Модули библиотеки GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:15
@@ -72931,22 +73380,25 @@ msgid ""
 "In this way you can select what features you want - yet don't have to build "
 "common ones yourself."
 msgstr ""
+"Библиотеки — это готовые модули Python, которые предоставляют GladeVCP "
+"дополнительные возможности. Таким образом, вы можете выбрать, какие функции "
+"вам нужны, но при этом вам не придется самостоятельно создавать общие."
 
 #. type: Title ==
 #: src/gui/gladevcp-libraries.adoc:16
 #, no-wrap
 msgid "Info"
-msgstr ""
+msgstr "Информация"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:19
 msgid "Info is a library to collect and filters data from the INI file."
-msgstr ""
+msgstr "Info — это библиотека для сбора и фильтрации данных из INI-файла."
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:21
 msgid "The available data and defaults:"
-msgstr ""
+msgstr "Доступные данные и значения по умолчанию:"
 
 #. TODO convert to definition list ?
 #. type: delimited block -
@@ -72967,6 +73419,19 @@ msgid ""
 "MACRO_PATH_LIST = []\n"
 "INI_MACROS = self.INI.findall(\"DISPLAY\", \"MACRO\")\n"
 msgstr ""
+"LINUXCNC_IS_RUNNING\n"
+"LINUXCNC_VERSION\n"
+"INIPATH\n"
+"INI = linuxcnc.ini(INIPATH)\n"
+"MDI_HISTORY_PATH = '~/.axis_mdi_history'\n"
+"QTVCP_LOG_HISTORY_PATH = '~/qtvcp.log'\n"
+"MACHINE_LOG_HISTORY_PATH = '~/.machine_log_history'\n"
+"PREFERENCE_PATH = '~/.Preferences'\n"
+"SUB_PATH = None\n"
+"SUB_PATH_LIST = []\n"
+"self.MACRO_PATH = None\n"
+"MACRO_PATH_LIST = []\n"
+"INI_MACROS = self.INI.findall(\"DISPLAY\", \"MACRO\")\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:40 src/gui/qtvcp-libraries.adoc:107
@@ -72975,6 +73440,8 @@ msgid ""
 "IMAGE_PATH = IMAGEDIR\n"
 "LIB_PATH = os.path.join(HOME, \"share\",\"qtvcp\")\n"
 msgstr ""
+"IMAGE_PATH = IMAGEDIR\n"
+"LIB_PATH = os.path.join(HOME, \"share\",\"qtvcp\")\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:58 src/gui/qtvcp-libraries.adoc:125
@@ -72998,6 +73465,23 @@ msgid ""
 "JOINT_SEQUENCE_LIST\n"
 "JOINT_SYNC_LIST\n"
 msgstr ""
+"PROGRAM_FILTERS = None\n"
+"PARAMETER_FILE = None\n"
+"MACHINE_IS_LATHE = False\n"
+"MACHINE_IS_METRIC = False\n"
+"MACHINE_UNIT_CONVERSION = 1\n"
+"MACHINE_UNIT_CONVERSION_9 = [1]*9\n"
+"TRAJ_COORDINATES =\n"
+"JOINT_COUNT = int(self.INI.find(\"KINS\",\"JOINTS\")or 0)\n"
+"AVAILABLE_AXES = ['X','Y','Z']\n"
+"AVAILABLE_JOINTS = [0,1,2]\n"
+"GET_NAME_FROM_JOINT = {0:'X',1:'Y',2:'Z'}\n"
+"GET_JOG_FROM_NAME = {'X':0,'Y':1,'Z':2}\n"
+"NO_HOME_REQUIRED = False\n"
+"HOME_ALL_FLAG\n"
+"JOINT_TYPE = self.INI.find(section, \"TYPE\") or \"LINEAR\"\n"
+"JOINT_SEQUENCE_LIST\n"
+"JOINT_SYNC_LIST\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:62 src/gui/qtvcp-libraries.adoc:129
@@ -73007,6 +73491,9 @@ msgid ""
 "ANGULAR_INCREMENTS = None\n"
 "GRID_INCREMENTS\n"
 msgstr ""
+"JOG_INCREMENTS = None\n"
+"ANGULAR_INCREMENTS = None\n"
+"GRID_INCREMENTS\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:66 src/gui/qtvcp-libraries.adoc:133
@@ -73016,6 +73503,9 @@ msgid ""
 "MIN_LINEAR_JOG_VEL = 60 units per minute\n"
 "MAX_LINEAR_JOG_VEL = 300 units per minute\n"
 msgstr ""
+"DEFAULT_LINEAR_JOG_VEL = 15 units per minute\n"
+"MIN_LINEAR_JOG_VEL = 60 units per minute\n"
+"MAX_LINEAR_JOG_VEL = 300 units per minute\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:70 src/gui/qtvcp-libraries.adoc:137
@@ -73025,6 +73515,9 @@ msgid ""
 "MIN_ANGULAR_JOG_VEL =\n"
 "MAX_ANGULAR_JOG_VEL =\n"
 msgstr ""
+"DEFAULT_ANGULAR_JOG_VEL =\n"
+"MIN_ANGULAR_JOG_VEL =\n"
+"MAX_ANGULAR_JOG_VEL =\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:73 src/gui/qtvcp-libraries.adoc:140
@@ -73033,6 +73526,8 @@ msgid ""
 "MAX_FEED_OVERRIDE =\n"
 "MAX_TRAJ_VELOCITY =\n"
 msgstr ""
+"MAX_FEED_OVERRIDE =\n"
+"MAX_TRAJ_VELOCITY =\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:79 src/gui/qtvcp-libraries.adoc:146
@@ -73044,6 +73539,11 @@ msgid ""
 "MAX_SPINDLE_0_OVERRIDE = 100\n"
 "MIN_SPINDLE_0_OVERRIDE = 50\n"
 msgstr ""
+"AVAILABLE_SPINDLES = int(self.INI.find(\"TRAJ\", \"SPINDLES\") or 1)\n"
+"DEFAULT_SPINDLE_0_SPEED = 200\n"
+"MAX_SPINDLE_0_SPEED = 2500\n"
+"MAX_SPINDLE_0_OVERRIDE = 100\n"
+"MIN_SPINDLE_0_OVERRIDE = 50\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:82 src/gui/qtvcp-libraries.adoc:149
@@ -73052,6 +73552,8 @@ msgid ""
 "MAX_FEED_OVERRIDE = 1.5\n"
 "MAX_TRAJ_VELOCITY\n"
 msgstr ""
+"MAX_FEED_OVERRIDE = 1.5\n"
+"MAX_TRAJ_VELOCITY\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:91
@@ -73066,12 +73568,20 @@ msgid ""
 "USRMESS_ICON = self.INI.findall(\"DISPLAY\", \"MESSAGE_ICON\")\n"
 "ZIPPED_USRMESS =\n"
 msgstr ""
+"# user message dialog info\n"
+"USRMESS_BOLDTEXT = self.INI.findall(\"DISPLAY\", \"MESSAGE_BOLDTEXT\")\n"
+"USRMESS_TEXT = self.INI.findall(\"DISPLAY\", \"MESSAGE_TEXT\")\n"
+"USRMESS_TYPE = self.INI.findall(\"DISPLAY\", \"MESSAGE_TYPE\")\n"
+"USRMESS_PINNAME = self.INI.findall(\"DISPLAY\", \"MESSAGE_PINNAME\")\n"
+"USRMESS_DETAILS = self.INI.findall(\"DISPLAY\", \"MESSAGE_DETAILS\")\n"
+"USRMESS_ICON = self.INI.findall(\"DISPLAY\", \"MESSAGE_ICON\")\n"
+"ZIPPED_USRMESS =\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:93 src/gui/qtvcp-libraries.adoc:164
 #, no-wrap
 msgid "self.GLADEVCP = (self.INI.find(\"DISPLAY\", \"GLADEVCP\")) or None\n"
-msgstr ""
+msgstr "self.GLADEVCP = (self.INI.find(\"DISPLAY\", \"GLADEVCP\")) or None\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:99
@@ -73083,6 +73593,12 @@ msgid ""
 "TAB_CMD = (self.INI.findall(\"DISPLAY\", \"EMBED_TAB_COMMAND\")) or None\n"
 "ZIPPED_TABS =\n"
 msgstr ""
+"# embedded program info\n"
+"TAB_NAMES = (self.INI.findall(\"DISPLAY\", \"EMBED_TAB_NAME\")) or None\n"
+"TAB_LOCATION = (self.INI.findall(\"DISPLAY\", \"EMBED_TAB_LOCATION\")) or []"
+"\n"
+"TAB_CMD = (self.INI.findall(\"DISPLAY\", \"EMBED_TAB_COMMAND\")) or None\n"
+"ZIPPED_TABS =\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:103 src/gui/qtvcp-libraries.adoc:178
@@ -73092,11 +73608,16 @@ msgid ""
 "TOOL_FILE_PATH =        (heading: [EMCIO], title:TOOL_TABLE)\n"
 "POSTGUI_HALFILE_PATH =  (heading: [HAL], title: POSTGUI_HALFILE)\n"
 msgstr ""
+"MDI_COMMAND_LIST =      (heading: [MDI_COMMAND_LIST], title: MDI_COMMAND\")\n"
+"TOOL_FILE_PATH =        (heading: [EMCIO], title:TOOL_TABLE)\n"
+"POSTGUI_HALFILE_PATH =  (heading: [HAL], title: POSTGUI_HALFILE)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:106
 msgid "There are some 'helper functions' - mostly used for widget support"
 msgstr ""
+"Есть несколько 'вспомогательных функций', которые в основном используются "
+"для поддержки виджетов"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:116
@@ -73111,12 +73632,21 @@ msgid ""
 "convert_units_9(data)\n"
 "get_filter_program(fname)\n"
 msgstr ""
+"get_error_safe_setting(self, heading, detail, default=None)\n"
+"convert_metric_to_machine(data)\n"
+"convert_imperial_to_machine(data)\n"
+"convert_9_metric_to_machine(data)\n"
+"convert_9_imperial_to_machine(data)\n"
+"convert_units(data)\n"
+"convert_units_9(data)\n"
+"get_filter_program(fname)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:119 src/gui/gladevcp-libraries.adoc:155
 #: src/gui/qtvcp-libraries.adoc:680
 msgid "To import this modules add this Python code to your import section:"
 msgstr ""
+"Чтобы импортировать эти модули, добавьте этот код Python в раздел импорта:"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:125 src/gui/gladevcp-libraries.adoc:161
@@ -73132,12 +73662,15 @@ msgid ""
 "# **** IMPORT SECTION **** #\n"
 "############################\n"
 msgstr ""
+"############################\n"
+"# **** IMPORT SECTION **** #\n"
+"############################\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:127
 #, no-wrap
 msgid "from gladevcp.core import Info\n"
-msgstr ""
+msgstr "from gladevcp.core import Info\n"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:130
@@ -73145,6 +73678,8 @@ msgid ""
 "To instantiate the module so you can use it in a handler file add this "
 "Python code to your instantiate section:"
 msgstr ""
+"Чтобы создать экземпляр модуля и использовать его в файле-обработчике, "
+"добавьте этот код Python в раздел создания экземпляра:"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:136 src/gui/gladevcp-libraries.adoc:172
@@ -73158,17 +73693,20 @@ msgid ""
 "# **** INSTANTIATE LIBRARIES SECTION **** #\n"
 "###########################################\n"
 msgstr ""
+"###########################################\n"
+"# **** INSTANTIATE LIBRARIES SECTION **** #\n"
+"###########################################\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:138 src/gui/qtvcp-libraries.adoc:218
 #, no-wrap
 msgid "INFO = Info()\n"
-msgstr ""
+msgstr "INFO = Info()\n"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:141
 msgid "To access INFO data use this general syntax:"
-msgstr ""
+msgstr "Для доступа к данным INFO используйте следующий общий синтаксис:"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:147 src/gui/qtvcp-libraries.adoc:227
@@ -73178,12 +73716,15 @@ msgid ""
 "if INFO.MACHINE_IS_METRIC is True:\n"
 "    print('Metric based')\n"
 msgstr ""
+"home_state = INFO.NO_HOME_REQUIRED\n"
+"if INFO.MACHINE_IS_METRIC is True:\n"
+"    print('Metric based')\n"
 
 #. type: Table
 #: src/gui/gladevcp-libraries.adoc:149 src/plasma/qtplasmac.adoc:2584
 #, no-wrap
 msgid "Action"
-msgstr ""
+msgstr "Действие"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:153
@@ -73191,12 +73732,15 @@ msgid ""
 "This library is used to command LinuxCNC's motion controller.  It tries to "
 "hide incidental details and add convenience methods for developers."
 msgstr ""
+"Эта библиотека используется для управления контроллером движения LinuxCNC. "
+"Она пытается скрыть второстепенные детали и добавить удобные методы для "
+"разработчиков."
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:163
 #, no-wrap
 msgid "from gladevcp.core import Action\n"
-msgstr ""
+msgstr "from gladevcp.core import Action\n"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:166
@@ -73204,17 +73748,19 @@ msgid ""
 "To instantiate the module so you can use it add this Python code to your "
 "instantiate section:"
 msgstr ""
+"Чтобы создать экземпляр модуля и использовать его, добавьте этот код Python "
+"в раздел создания экземпляра:"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:174 src/gui/qtvcp-libraries.adoc:270
 #, no-wrap
 msgid "ACTION = Action()\n"
-msgstr ""
+msgstr "ACTION = Action()\n"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:176
 msgid "To access Action commands use general syntax such as these:"
-msgstr ""
+msgstr "Для доступа к командам действий используйте общий синтаксис, например:"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:180 src/gui/qtvcp-libraries.adoc:279
@@ -73223,6 +73769,8 @@ msgid ""
 "ACTION.SET_ESTOP_STATE(state)\n"
 "ACTION.SET_MACHINE_STATE(state)\n"
 msgstr ""
+"ACTION.SET_ESTOP_STATE(state)\n"
+"ACTION.SET_MACHINE_STATE(state)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:183 src/gui/qtvcp-libraries.adoc:282
@@ -73231,13 +73779,15 @@ msgid ""
 "ACTION.SET_MACHINE_HOMING(joint)\n"
 "ACTION.SET_MACHINE_UNHOMED(joint)\n"
 msgstr ""
+"ACTION.SET_MACHINE_HOMING(joint)\n"
+"ACTION.SET_MACHINE_UNHOMED(joint)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:185 src/gui/gladevcp-libraries.adoc:191
 #: src/gui/qtvcp-libraries.adoc:284 src/gui/qtvcp-libraries.adoc:290
 #, no-wrap
 msgid "ACTION.SET_LIMITS_OVERRIDE()\n"
-msgstr ""
+msgstr "ACTION.SET_LIMITS_OVERRIDE()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:189 src/gui/qtvcp-libraries.adoc:288
@@ -73247,6 +73797,9 @@ msgid ""
 "ACTION.SET_MANUAL_MODE()\n"
 "ACTION.SET_AUTO_MODE()\n"
 msgstr ""
+"ACTION.SET_MDI_MODE()\n"
+"ACTION.SET_MANUAL_MODE()\n"
+"ACTION.SET_AUTO_MODE()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:195 src/gui/qtvcp-libraries.adoc:294
@@ -73256,12 +73809,15 @@ msgid ""
 "ACTION.CALL_MDI_WAIT(code)\n"
 "ACTION.CALL_INI_MDI(number)\n"
 msgstr ""
+"ACTION.CALL_MDI(code)\n"
+"ACTION.CALL_MDI_WAIT(code)\n"
+"ACTION.CALL_INI_MDI(number)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:197 src/gui/qtvcp-libraries.adoc:296
 #, no-wrap
 msgid "ACTION.CALL_OWORD()\n"
-msgstr ""
+msgstr "ACTION.CALL_OWORD()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:200 src/gui/qtvcp-libraries.adoc:299
@@ -73270,6 +73826,8 @@ msgid ""
 "ACTION.OPEN_PROGRAM(filename)\n"
 "ACTION.SAVE_PROGRAM(text_source, fname):\n"
 msgstr ""
+"ACTION.OPEN_PROGRAM(filename)\n"
+"ACTION.SAVE_PROGRAM(text_source, fname):\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:203 src/gui/qtvcp-libraries.adoc:302
@@ -73278,6 +73836,8 @@ msgid ""
 "ACTION.SET_AXIS_ORIGIN(axis,value)\n"
 "ACTION.SET_TOOL_OFFSET(axis,value,fixture = False)\n"
 msgstr ""
+"ACTION.SET_AXIS_ORIGIN(axis,value)\n"
+"ACTION.SET_TOOL_OFFSET(axis,value,fixture = False)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:207 src/gui/qtvcp-libraries.adoc:306
@@ -73287,6 +73847,9 @@ msgid ""
 "ACTION.ABORT()\n"
 "ACTION.PAUSE()\n"
 msgstr ""
+"ACTION.RUN()\n"
+"ACTION.ABORT()\n"
+"ACTION.PAUSE()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:212 src/gui/qtvcp-libraries.adoc:311
@@ -73297,6 +73860,10 @@ msgid ""
 "ACTION.SET_FEED_RATE(rate)\n"
 "ACTION.SET_SPINDLE_RATE(rate)\n"
 msgstr ""
+"ACTION.SET_MAX_VELOCITY_RATE(rate)\n"
+"ACTION.SET_RAPID_RATE(rate)\n"
+"ACTION.SET_FEED_RATE(rate)\n"
+"ACTION.SET_SPINDLE_RATE(rate)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:217 src/gui/qtvcp-libraries.adoc:316
@@ -73307,6 +73874,10 @@ msgid ""
 "ACTION.SET_JOG_RATE_ANGULAR(rate)\n"
 "ACTION.SET_JOG_INCR_ANGULAR(incr, text)\n"
 msgstr ""
+"ACTION.SET_JOG_RATE(rate)\n"
+"ACTION.SET_JOG_INCR(incr)\n"
+"ACTION.SET_JOG_RATE_ANGULAR(rate)\n"
+"ACTION.SET_JOG_INCR_ANGULAR(incr, text)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:222 src/gui/qtvcp-libraries.adoc:321
@@ -73317,12 +73888,16 @@ msgid ""
 "ACTION.SET_SPINDLE_SLOWER(number = 0)\n"
 "ACTION.SET_SPINDLE_STOP(number = 0)\n"
 msgstr ""
+"ACTION.SET_SPINDLE_ROTATION(direction = 1, rpm = 100, number = 0)\n"
+"ACTION.SET_SPINDLE_FASTER(number = 0)\n"
+"ACTION.SET_SPINDLE_SLOWER(number = 0)\n"
+"ACTION.SET_SPINDLE_STOP(number = 0)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:224 src/gui/qtvcp-libraries.adoc:323
 #, no-wrap
 msgid "ACTION.SET_USER_SYSTEM(system)\n"
-msgstr ""
+msgstr "ACTION.SET_USER_SYSTEM(system)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:228 src/gui/qtvcp-libraries.adoc:327
@@ -73332,6 +73907,9 @@ msgid ""
 "ACTION.ZERO_ROTATIONAL_OFFSET()\n"
 "ACTION.ZERO_G5X_OFFSET(num)\n"
 msgstr ""
+"ACTION.ZERO_G92_OFFSET()\n"
+"ACTION.ZERO_ROTATIONAL_OFFSET()\n"
+"ACTION.ZERO_G5X_OFFSET(num)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:231 src/gui/qtvcp-libraries.adoc:330
@@ -73340,12 +73918,14 @@ msgid ""
 "ACTION.RECORD_CURRENT_MODE()\n"
 "ACTION.RESTORE_RECORDED_MODE()\n"
 msgstr ""
+"ACTION.RECORD_CURRENT_MODE()\n"
+"ACTION.RESTORE_RECORDED_MODE()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:233 src/gui/qtvcp-libraries.adoc:332
 #, no-wrap
 msgid "ACTION.SET_SELECTED_AXIS(jointnum)\n"
-msgstr ""
+msgstr "ACTION.SET_SELECTED_AXIS(jointnum)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:236 src/gui/qtvcp-libraries.adoc:335
@@ -73354,6 +73934,8 @@ msgid ""
 "ACTION.DO_JOG(jointnum, direction)\n"
 "ACTION.JOG(jointnum, direction, rate, distance=0)\n"
 msgstr ""
+"ACTION.DO_JOG(jointnum, direction)\n"
+"ACTION.JOG(jointnum, direction, rate, distance=0)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:240 src/gui/qtvcp-libraries.adoc:339
@@ -73363,6 +73945,9 @@ msgid ""
 "ACTION.SET_FLOOD_ON()\n"
 "ACTION.SET_FLOOD_OFF()\n"
 msgstr ""
+"ACTION.TOGGLE_FLOOD()\n"
+"ACTION.SET_FLOOD_ON()\n"
+"ACTION.SET_FLOOD_OFF()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:244 src/gui/qtvcp-libraries.adoc:343
@@ -73372,6 +73957,9 @@ msgid ""
 "ACTION.SET_MIST_ON()\n"
 "ACTION.SET_MIST_OFF()\n"
 msgstr ""
+"ACTION.TOGGLE_MIST()\n"
+"ACTION.SET_MIST_ON()\n"
+"ACTION.SET_MIST_OFF()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:247 src/gui/qtvcp-libraries.adoc:346
@@ -73380,6 +73968,8 @@ msgid ""
 "ACTION.RELOAD_TOOLTABLE()\n"
 "ACTION.UPDATE_VAR_FILE()\n"
 msgstr ""
+"ACTION.RELOAD_TOOLTABLE()\n"
+"ACTION.UPDATE_VAR_FILE()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:251 src/gui/qtvcp-libraries.adoc:350
@@ -73389,6 +73979,9 @@ msgid ""
 "ACTION.SET_OPTIONAL_STOP_ON()\n"
 "ACTION.SET_OPTIONAL_STOP_OFF()\n"
 msgstr ""
+"ACTION.TOGGLE_OPTIONAL_STOP()\n"
+"ACTION.SET_OPTIONAL_STOP_ON()\n"
+"ACTION.SET_OPTIONAL_STOP_OFF()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:255 src/gui/qtvcp-libraries.adoc:354
@@ -73398,6 +73991,9 @@ msgid ""
 "ACTION.SET_BLOCK_DELETE_ON()\n"
 "ACTION.SET_BLOCK_DELETE_OFF()\n"
 msgstr ""
+"ACTION.TOGGLE_BLOCK_DELETE()\n"
+"ACTION.SET_BLOCK_DELETE_ON()\n"
+"ACTION.SET_BLOCK_DELETE_OFF()\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:258 src/gui/qtvcp-libraries.adoc:357
@@ -73406,12 +74002,14 @@ msgid ""
 "ACTION.RELOAD_DISPLAY()\n"
 "ACTION.SET_GRAPHICS_VIEW(view)\n"
 msgstr ""
+"ACTION.RELOAD_DISPLAY()\n"
+"ACTION.SET_GRAPHICS_VIEW(view)\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:260 src/gui/qtvcp-libraries.adoc:359
 #, no-wrap
 msgid "ACTION.UPDATE_MACHINE_LOG(text, option=None):\n"
-msgstr ""
+msgstr "ACTION.UPDATE_MACHINE_LOG(text, option=None):\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:263 src/gui/qtvcp-libraries.adoc:379
@@ -73420,12 +74018,16 @@ msgid ""
 "ACTION.SET_DISPLAY_MESSAGE(string)\n"
 "ACTION.SET_ERROR_MESSAGE(string)\n"
 msgstr ""
+"ACTION.SET_DISPLAY_MESSAGE(string)\n"
+"ACTION.SET_ERROR_MESSAGE(string)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:266
 msgid ""
 "There are some 'helper functions' - mostly used for this library's support"
 msgstr ""
+"Есть несколько 'вспомогательных функций', которые в основном используются "
+"для поддержки этой библиотеки."
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:273
@@ -73436,6 +74038,10 @@ msgid ""
 "ensure_mode(modes)\n"
 "open_filter_program(filename, filter)\n"
 msgstr ""
+"get_jog_info (num)\n"
+"jnum_check(num)\n"
+"ensure_mode(modes)\n"
+"open_filter_program(filename, filter)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:21
@@ -73445,6 +74051,11 @@ msgid ""
 "wheels, as it presents HAL Pins for the most common needs.  Please find more "
 "information in the following."
 msgstr ""
+"GMOCCAPY — это графический интерфейс для LinuxCNC, предназначенный для "
+"использования с сенсорным экраном, но его также можно использовать на "
+"обычных экранах с помощью мыши или аппаратных кнопок и маховичков РГИ, "
+"поскольку он предоставляет контакты HAL для наиболее распространенных нужд. "
+"Дополнительную информацию можно найти ниже."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:26
@@ -73455,6 +74066,11 @@ msgid ""
 "see https://wiki.linuxcnc.org/cgi-bin/wiki.pl?"
 "Gmoccapy_plasma[gmoccapy_plasma]."
 msgstr ""
+"Он предлагает возможность отображать до 9 осей, поддерживает режим токарного "
+"станка для обычного и обратного токарных станков и может быть адаптирован "
+"практически к любым потребностям, поскольку GMOCCAPY поддерживает встроенные "
+"вкладки и боковые панели. В качестве хорошего примера см. https://wiki."
+"linuxcnc.org/cgi-bin/wiki.pl?Gmoccapy_plasma[gmoccapy_plasma]."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:29
@@ -73463,6 +74079,9 @@ msgid ""
 "changed in code to support the joint / axis changes in LinuxCNC it does not "
 "work on 2.7 or 2.6 branch!"
 msgstr ""
+"GMOCCAPY 3 поддерживает до 9 осей и 9 сочленений. Поскольку код GMOCCAPY 3 "
+"был изменен для поддержки изменений сочленений/осей в LinuxCNC, он не "
+"работает в ветках 2.7 или 2.6!"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:33
@@ -73472,6 +74091,11 @@ msgid ""
 "also be used with that hardware.  GMOCCAPY offers a separate settings page "
 "to configure most settings of the GUI without editing files."
 msgstr ""
+"Он поддерживает встроенную виртуальную клавиатуру (встроенную или экранную "
+"клавиатуру), поэтому нет необходимости в аппаратной клавиатуре или мыши, но "
+"ее также можно использовать с этим оборудованием. GMOCCAPY предлагает "
+"отдельную страницу настроек для настройки большинства параметров "
+"графического интерфейса без редактирования файлов."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:39
@@ -73483,6 +74107,12 @@ msgid ""
 "translation editor Weblate]. For more information see the section <<sec:"
 "contributing-translations,Translations>>"
 msgstr ""
+"GMOCCAPY можно очень легко локализовать, поскольку соответствующие файлы "
+"отделены от файлов linuxcnc.po, поэтому нет необходимости переводить "
+"ненужный материал. Если вы хотите внести свой вклад в перевод, "
+"воспользуйтесь ссылкой: https://hosted.weblate.org/projects/linuxcnc/"
+"gmocappy/[веб-редактор переводов Weblate]. Дополнительную информацию см. в "
+"разделе <<sec:contributing-translations,Переводы>>"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:41
@@ -73490,6 +74120,8 @@ msgid ""
 "image:images/gmoccapy_5_axis_mid.png[align=\"left\",link=\"images/"
 "gmoccapy_5_axis.png\"]"
 msgstr ""
+"image:images/gmoccapy_5_axis_mid.png[align=\"left\",link=\"images"
+"/gmoccapy_5_axis.png\"]"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:51
@@ -73504,6 +74136,17 @@ msgid ""
 "showthread.php?t=78549[German CNC Ecke Forum] or https://lists.sourceforge."
 "net/lists/listinfo/emc-users[LinuxCNC users mailing list]."
 msgstr ""
+"GMOCCAPY 3 был протестирован на Debian Jessie, Debian Stretch и MINT 18 с "
+"LinuxCNC master и версией 2.8. Он полностью поддерживает изменения "
+"сочленений/осей LinuxCNC, что делает его подходящим в качестве ГИП для "
+"Scara, роботов или любой другой конфигурации с большим количеством "
+"сочленений, чем осей. Таким образом, он также поддерживает портальные "
+"конфигурации. Если вы используете другие версии, сообщите о проблемах и/или "
+"решениях на странице https://linuxcnc.org/index.php/english/forum/41-guis/"
+"26314-gmoccapy-a-new-screen-for-linuxcnc[. Форум LinuxCNC] или http://www."
+"cnecke.de/forum/showthread.php?t=78549[Немецкий форум CNC Ecke] или "
+"https://lists.sourceforge.net/lists/listinfo/emc-users[LinuxCNC список "
+"рассылки пользователей]."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:54
@@ -73512,12 +74155,16 @@ msgid ""
 "*979 x 750 Pixel*, so it should fit to every standard screen.  It is "
 "recommended to use screens with minimum resolution of 1024x748."
 msgstr ""
+"Минимальное разрешение экрана для GMOCCAPY при использовании его без боковых "
+"панелей составляет *979 x 750 пикселей*, поэтому оно должно соответствовать "
+"любому стандартному экрану. Рекомендуется использовать экраны с минимальным "
+"разрешением 1024x748."
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:55
 #, no-wrap
 msgid "How to Get GMOCCAPY"
-msgstr ""
+msgstr "Как получить GMOCCAPY"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:60
@@ -73528,6 +74175,11 @@ msgid ""
 "from the CD/DVD/USB-stick.  This allows you to receive updates with the "
 "regular Debian packages."
 msgstr ""
+"GMOCCAPY 3 включен в стандартную поставку LinuxCNC начиная с версии 2.7. "
+"Поэтому самый простой способ получить GMOCCAPY на управляющем ПК — это "
+"просто загрузить https://linuxcnc.org/downloads/[ISO] и установить его с CD/"
+"DVD/USB-накопителя. Это позволяет вам получать обновления вместе с обычными "
+"пакетами Debian."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:62
@@ -73535,6 +74187,9 @@ msgid ""
 "In the link:gmoccapy_release_notes.txt[*release notes*] aka changelist you "
 "can track the latest bugfixes and features."
 msgstr ""
+"По ссылке link:gmoccapy_release_notes.txt[*примечания к выпуску*], также "
+"известной как список изменений, вы можете отслеживать последние исправления "
+"ошибок и функции."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:64
@@ -73542,6 +74197,8 @@ msgid ""
 "You will get a similar screen to the following (the design may vary "
 "depending on your config):"
 msgstr ""
+"Вы увидите экран, похожий на следующий (дизайн может отличаться в "
+"зависимости от вашей конфигурации):"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:66
@@ -73549,17 +74206,19 @@ msgid ""
 "image:images/gmoccapy_3_axis_mid.png[align=\"left\",link=\"images/"
 "gmoccapy_3_axis.png\"]"
 msgstr ""
+"image:images/gmoccapy_3_axis_mid.png[align=\"left\",link=\"images"
+"/gmoccapy_3_axis.png\"]"
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:67
 #, no-wrap
 msgid "Basic Configuration"
-msgstr ""
+msgstr "Базовая конфигурация"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:70
 msgid "GMOCCAPY 3 supports the following command line options:"
-msgstr ""
+msgstr "GMOCCAPY 3 поддерживает следующие параметры командной строки:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:72
@@ -73567,6 +74226,8 @@ msgid ""
 "'-user_mode': If set, the setup button will be disabled, so normal machine "
 "operators are not able to edit the settings of the machine."
 msgstr ""
+"'-user_mode': если установлено, кнопка настройки будет отключена, поэтому "
+"обычные операторы станка не смогут редактировать настройки станка."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:73
@@ -73575,6 +74236,9 @@ msgid ""
 "in manual mode, this is only useful for machines with hardware buttons for "
 "jogging and increment selection."
 msgstr ""
+"'-logo <путь к файлу логотипа>': если задано, логотип скроет вкладку кнопки "
+"медленной подачи в ручном режиме. Это полезно только для машин с аппаратными "
+"кнопками для медленой подачи и выбора дистанции."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:76
@@ -73583,6 +74247,9 @@ msgid ""
 "some points you should take care off if you want to use all the features of "
 "the GUI."
 msgstr ""
+"На самом деле не так уж много нужно настроить только для запуска GMOCCAPY, "
+"но есть некоторые моменты, на которые следует обратить внимание, если вы "
+"хотите использовать все функции ГИП."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:78
@@ -73590,101 +74257,103 @@ msgid ""
 "You will find a lot of simulation configurations (INI files) included, just "
 "to show the basics:"
 msgstr ""
+"Вы найдете множество конфигураций моделирования (INI-файлов), просто чтобы "
+"показать основы:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:80
 msgid "gmoccapy.ini"
-msgstr ""
+msgstr "gmoccapy.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:81
 msgid "gmoccapy_4_axis.ini"
-msgstr ""
+msgstr "gmoccapy_4_axis.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:82
 msgid "lathe_configs/gmoccapy_lathe.ini"
-msgstr ""
+msgstr "lathe_configs/gmoccapy_lathe.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:83
 msgid "lathe_configs/gmoccapy_lathe_imperial.ini"
-msgstr ""
+msgstr "lathe_configs/gmoccapy_lathe_imperial.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:84
 msgid "gmoccapy_left_panel.ini"
-msgstr ""
+msgstr "gmoccapy_left_panel.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:85
 msgid "gmoccapy_right_panel.ini"
-msgstr ""
+msgstr "gmoccapy_right_panel.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:86
 msgid "gmoccapy_messages.ini"
-msgstr ""
+msgstr "gmoccapy_messages.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:87
 msgid "gmoccapy_pendant.ini"
-msgstr ""
+msgstr "gmoccapy_pendant.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:88
 msgid "gmoccapy_sim_hardware_button.ini"
-msgstr ""
+msgstr "gmoccapy_sim_hardware_button.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:89
 msgid "gmoccapy_tool_sensor.ini"
-msgstr ""
+msgstr "gmoccapy_tool_sensor.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:90
 msgid "gmoccapy_with_user_tabs.ini"
-msgstr ""
+msgstr "gmoccapy_with_user_tabs.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:91
 msgid "gmoccapy_XYZAB.ini"
-msgstr ""
+msgstr "gmoccapy_XYZAB.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:92
 msgid "gmoccapy_XYZAC.ini"
-msgstr ""
+msgstr "gmoccapy_XYZAC.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:93
 msgid "gmoccapy_XYZCW.ini"
-msgstr ""
+msgstr "gmoccapy_XYZCW.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:94
 msgid "gmoccapy-JA/Gantry/gantry_mm.ini"
-msgstr ""
+msgstr "gmoccapy-JA/Gantry/gantry_mm.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:95
 msgid "gmoccapy-JA/scara/scara.ini"
-msgstr ""
+msgstr "gmoccapy-JA/scara/scara.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:96
 msgid "gmoccapy-JA/table-rotary-tilting/xyzac-trt.ini"
-msgstr ""
+msgstr "gmoccapy-JA/table-rotary-tilting/xyzac-trt.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:97
 msgid "and a lot more ..."
-msgstr ""
+msgstr "и многое другое ..."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:99
 msgid "The names should explain the main intention of the different INI files."
-msgstr ""
+msgstr "Имена должны объяснять основное предназначение различных INI-файлов."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:101
@@ -73692,6 +74361,8 @@ msgid ""
 "If you use an existing configuration of your machine, just edit your INI "
 "according to this document."
 msgstr ""
+"Если вы используете существующую конфигурацию вашего станка, просто "
+"отредактируйте свой INI в соответствии с этим документом."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:103
@@ -73699,12 +74370,14 @@ msgid ""
 "So let us take a closer look at the INI file and what you need to include to "
 "use GMOCCAPY on your machine:"
 msgstr ""
+"Итак, давайте подробнее рассмотрим INI-файл и то, что вам нужно включить для "
+"использования GMOCCAPY на вашем компьютере:"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:105
 #, no-wrap
 msgid "The DISPLAY Section"
-msgstr ""
+msgstr "Раздел DISPLAY"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:118
@@ -73720,11 +74393,20 @@ msgid ""
 "BACK_TOOL_LATHE = 1\n"
 "PROGRAM_PREFIX = ../../nc_files/\n"
 msgstr ""
+"[DISPLAY]\n"
+"DISPLAY = gmoccapy\n"
+"PREFERENCE_FILE_PATH = gmoccapy_preferences\n"
+"MAX_FEED_OVERRIDE = 1.5\n"
+"MAX_SPINDLE_OVERRIDE = 1.2\n"
+"MIN_SPINDLE_OVERRIDE = 0.5\n"
+"LATHE = 1\n"
+"BACK_TOOL_LATHE = 1\n"
+"PROGRAM_PREFIX = ../../nc_files/\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:122
 msgid "_DISPLAY = gmoccapy_ - This tells LinuxCNC to use GMOCCAPY."
-msgstr ""
+msgstr "_DISPLAY = gmoccapy_ - Это говорит LinuxCNC использовать GMOCCAPY."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:126
@@ -73735,6 +74417,11 @@ msgid ""
 "and keyboard settings, etc., see <<gmoccapy:settings-page,settings page>> "
 "for more details."
 msgstr ""
+"_PREFERENCE_FILE_PATH_ - Указывает расположение и имя файла настроек, "
+"который будет использоваться. В большинстве случаев эта строка не нужна, она "
+"используется GMOCCAPY для хранения настроек графического пользовательского "
+"интерфейса, таких как темы, единицы измерения УЦИ, цвета, настройки "
+"клавиатуры и т. д., см. <<gmoccapy:settings-page,settingspage> > подробнее."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:134
@@ -73745,6 +74432,12 @@ msgid ""
 "not be mixed if you use several configs. If you only want to use one file "
 "for several machines, you need to include `PREFERENCE_FILE_PATH` in your INI."
 msgstr ""
+"Если путь или файл не указаны, GMOCCAPY будет использовать по умолчанию "
+"<your_machinename>.pref, если в вашем INI-файле не указано имя компьютера, "
+"будет использоваться gmoccapy.pref. Файл будет храниться в вашей директории "
+"с конфигами, поэтому настройки не будут смешиваться, если вы используете "
+"несколько конфигов. Если вы хотите использовать только один файл для "
+"нескольких машин, вам необходимо включить `PREFERENCE_FILE_PATH` в ваш INI."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:136
@@ -73752,11 +74445,14 @@ msgid ""
 "_MAX_FEED_OVERRIDE = 1.5_ - Sets the maximum feed override, in the example "
 "given, you will be allowed to override the feed by 150%."
 msgstr ""
+"_MAX_FEED_OVERRIDE = 1.5_ - Устанавливает максимальное переопределение "
+"подачи. В приведенном примере вам будет разрешено переопределять подачу на "
+"150%."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:139
 msgid "If no value is given, it will be set to 1.0."
-msgstr ""
+msgstr "Если значение не указано, оно будет установлено на 1,0."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:141
@@ -73764,16 +74460,18 @@ msgid ""
 "_MIN_SPINDLE_OVERRIDE = 0.5_ and _MAX_SPINDLE_OVERRIDE = 1.2_ - Will allow "
 "you to change the spindle override within a limit from 50% to 120%."
 msgstr ""
+"_MIN_SPINDLE_OVERRIDE = 0.5_ and _MAX_SPINDLE_OVERRIDE = 1.2_ - Позволит "
+"изменить переопределение шпинделя в пределах от 50% до 120%."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:144
 msgid "If no values are given, MIN will be set to 0.1 and MAX to 1.0."
-msgstr ""
+msgstr "Если значения не указаны, MIN будет установлен на 0,1, а MAX на 1,0."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:146
 msgid "_LATHE = 1_ - Set the screen layout to control a lathe."
-msgstr ""
+msgstr "_LATHE = 1_ - Установите макет экрана для управления токарным станком."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:149
@@ -73783,11 +74481,18 @@ msgid ""
 "different way.  It is allowed with GMOCCAPY to configure a lathe also with "
 "additional axes, so you may use also a XZCW config for a lathe."
 msgstr ""
+"_BACK_TOOL_LATHE = 1_ - Является необязательным и позволяет переключать ось "
+"X так, как вам нужно для токарного станка с задним инструментом. Кроме того, "
+"сочетания клавиш будут реагировать по-другому. С помощью GMOCCAPY разрешено "
+"также настраивать токарный станок с дополнительными осями, поэтому вы также "
+"можете использовать конфигурацию XZCW для токарного станка."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:152
 msgid "See also the <<gmoccapy:lathe-section,Lathe Specific Section>>."
 msgstr ""
+"См. также раздел <<gmoccapy:lathe-section,Раздел, посвященный токарным "
+"станкам>>."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:154
@@ -73795,6 +74500,8 @@ msgid ""
 "_PROGRAM_PREFIX = ../../nc_files/_ - Is the entry to tell LinuxCNC/GMOCCAPY "
 "where to look for the NGC files."
 msgstr ""
+"_PROGRAM_PREFIX = ../../nc_files/_ - Это запись сообщает LinuxCNC/GMOCCAPY "
+"где искать файлы NGC."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:158
@@ -73802,12 +74509,14 @@ msgid ""
 "If not specified, GMOCCAPY will look in the following order for NGC files: "
 "First `linuxcnc/nc_files` and then the users home directory."
 msgstr ""
+"Если не указано иное, GMOCCAPY будет искать файлы NGC в следующем порядке: "
+"сначала `linuxcnc/nc_files`, а затем домашний каталог пользователя."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:161
 #, no-wrap
 msgid "The TRAJ Section"
-msgstr ""
+msgstr "Раздел TRAJ"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:164
@@ -73815,6 +74524,8 @@ msgid ""
 "_DEFAULT_LINEAR_VELOCITY = 85.0_ - Sets the default jog velocity of the "
 "machine."
 msgstr ""
+"_DEFAULT_LINEAR_VELOCITY = 85.0_ - Устанавливает скорость перемещения станка "
+"по умолчанию."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:168
@@ -73822,6 +74533,9 @@ msgid ""
 "If not set, half of 'MAX_LINEAR_VELOCITY' will be used.  If that value is "
 "also not given, it will default to 180."
 msgstr ""
+"Если не установлено, будет использоваться половина значения "
+"'MAX_LINEAR_VELOCITY'. Если это значение также не указано, по умолчанию оно "
+"будет равно 180."
 
 #.  max. jog velocity?
 #. type: Plain text
@@ -73829,17 +74543,18 @@ msgstr ""
 msgid ""
 "_MAX_LINEAR_VELOCITY = 230.0_ - Sets the maximal velocity of the machine."
 msgstr ""
+"_MAX_LINEAR_VELOCITY = 230.0_ - Устанавливает максимальную скорость станка."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:174
 msgid "Defaults to 600 if not set."
-msgstr ""
+msgstr "По умолчанию 600, если не установлено."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:177 src/gui/qtdragon.adoc:351
 #, no-wrap
 msgid "Macro Buttons"
-msgstr ""
+msgstr "Кнопки макроса"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:183
@@ -73849,6 +74564,10 @@ msgid ""
 "mode by just pushing one button.  To do so, you first have to specify the "
 "search path for macros:"
 msgstr ""
+"Вы можете добавлять макросы в GMOCCAPY, аналогично методу Touchy. Макрос — "
+"это не что иное, как файл NGC. Вы можете выполнять полные программы ЧПУ в "
+"режиме MDI, просто нажав одну кнопку. Для этого сначала необходимо указать "
+"путь поиска макросов:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:189
@@ -73857,6 +74576,8 @@ msgid ""
 "[RS274NGC]\n"
 "SUBROUTINE_PATH = macros\n"
 msgstr ""
+"[RS274NGC]\n"
+"SUBROUTINE_PATH = macros\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:192
@@ -73864,17 +74585,19 @@ msgid ""
 "This sets the path to search for macros and other subroutines.  Several "
 "subroutine paths can be separated \":\"."
 msgstr ""
+"Это задает путь для поиска макросов и других подпрограмм. Несколько путей "
+"подпрограмм могут быть разделены знаком \":\"."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:194
 msgid "Then you just have to add a section like this:"
-msgstr ""
+msgstr "Затем вам просто нужно добавить такой раздел:"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:195
 #, no-wrap
 msgid "Configuration of Five Macros to be Shown in the MDI Button List"
-msgstr ""
+msgstr "Настройка пяти макросов для отображения в списке кнопок MDI"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:204
@@ -73887,6 +74610,12 @@ msgid ""
 "MACRO = increment xinc yinc\n"
 "MACRO = go_to_position X-pos Y-pos Z-pos\n"
 msgstr ""
+"[MACROS]\n"
+"MACRO = i_am_lost\n"
+"MACRO = hello_world\n"
+"MACRO = jog_around\n"
+"MACRO = increment xinc yinc\n"
+"MACRO = go_to_position X-pos Y-pos Z-pos\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:207
@@ -73894,6 +74623,8 @@ msgid ""
 "Then you have to provide the corresponding NGC files which have to follow "
 "these rules:"
 msgstr ""
+"Затем вам необходимо предоставить соответствующие файлы NGC, которые должны "
+"соответствовать следующим правилам:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:209
@@ -73901,6 +74632,8 @@ msgid ""
 "The name of the file need to be exactly the same as the name mentioned in "
 "the macro line, just with the \".ngc\" extension (case sensitive)."
 msgstr ""
+"Имя файла должно быть точно таким же, как имя, указанное в строке макроса, "
+"только с расширением \".ngc\" (с учетом регистра)."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:210
@@ -73908,6 +74641,8 @@ msgid ""
 "The file must contain a subroutine like '*O<i_am_lost> sub*', the name of "
 "the sub must match exactly (case sensitive) the name of the macro."
 msgstr ""
+"Файл должен содержать подпрограмму типа '*O<i_am_lost> sub*', имя "
+"подпрограммы должно точно соответствовать (с учетом регистра) имени макроса."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:211
@@ -73915,6 +74650,8 @@ msgid ""
 "The file must end with an endsub '*O<i_am_lost> endsub*' followed by an "
 "'*M2*' command."
 msgstr ""
+"Файл должен заканчиваться endsub '*O<i_am_lost> endsub*', за которым следует "
+"команда '*M2*'."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:212
@@ -73922,6 +74659,8 @@ msgid ""
 "The files need to be placed in a folder specified in your INI file by "
 "'SUBROUTINE_PATH' in the RS274NGC section"
 msgstr ""
+"Файлы необходимо поместить в папку, указанную в вашем INI-файле с помощью "
+"'SUBROUTINE_PATH' в разделе RS274NGC"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:214
@@ -73929,6 +74668,8 @@ msgid ""
 "The code between sub and endsub will be executed by pushing the "
 "corresponding macro button."
 msgstr ""
+"Код между sub и endsub будет выполнен нажатием соответствующей кнопки "
+"макроса."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:220
@@ -73939,6 +74680,11 @@ msgid ""
 "entries.  It is no error placing more than 16 macros in your INI file, they "
 "will just not be shown."
 msgstr ""
+"В графическом интерфейсе будет показано максимум 16 макросов. Из-за нехватки "
+"места вам может потребоваться нажать на стрелку, чтобы переключить страницу "
+"и отобразить скрытые кнопки макросов. Кнопки макросов будут отображаться в "
+"порядке записей INI. Размещение более 16 макросов в INI-файле не является "
+"ошибкой, они просто не будут отображаться."
 
 #. .Macros example
 #. image::images/gmoccapy_mdi_hidden_keyboard.png[align="left"]
@@ -73950,11 +74696,14 @@ msgid ""
 "be searched in the order of the given paths.  The first file found will be "
 "used."
 msgstr ""
+"Вы найдете примеры макросов в папке с именем 'macros', расположенной в папке "
+"GMOCCAPY sim. Если вы указали несколько путей к подпрограммам, они будут "
+"искаться в порядке заданных путей. Будет использован первый найденный файл."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:230
 msgid "GMOCCAPY will also accept macros asking for parameters like:"
-msgstr ""
+msgstr "GMOCCAPY также принимает макросы, запрашивающие такие параметры, как:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:234
@@ -73963,6 +74712,8 @@ msgid ""
 "[MACRO]\n"
 "MACRO = go_to_position X-pos Y-pos Z-pos\n"
 msgstr ""
+"[MACRO]\n"
+"MACRO = go_to_position X-pos Y-pos Z-pos\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:238
@@ -73970,6 +74721,8 @@ msgid ""
 "The parameters must be separated by spaces.  This example calls a file "
 "'go_to_position.ngc' with the following content:"
 msgstr ""
+"Параметры должны быть разделены пробелами. В этом примере вызывается файл "
+"'go_to_position.ngc' со следующим содержимым:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:242
@@ -73978,12 +74731,14 @@ msgid ""
 "; Test file \"go to position\"\n"
 "; will jog the machine to a given position\n"
 msgstr ""
+"; Test file \"go to position\"\n"
+"; will jog the machine to a given position\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:244
 #, no-wrap
 msgid "O<go_to_position> sub\n"
-msgstr ""
+msgstr "O<go_to_position> sub\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:253
@@ -73998,6 +74753,14 @@ msgid ""
 "G80\n"
 "G90\n"
 msgstr ""
+"G17\n"
+"G21\n"
+"G54\n"
+"G61\n"
+"G40\n"
+"G49\n"
+"G80\n"
+"G90\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:257
@@ -74007,6 +74770,9 @@ msgid ""
 ";#2 = <Y-Pos>\n"
 ";#3 = <Z-Pos>\n"
 msgstr ""
+";#1 = <X-Pos>\n"
+";#2 = <Y-Pos>\n"
+";#3 = <Z-Pos>\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:260
@@ -74015,6 +74781,8 @@ msgid ""
 "(DBG, Will now move machine to X = #1 , Y = #2 , Z = #3)\n"
 "G0 X #1 Y #2 Z #3\n"
 msgstr ""
+"(DBG, Will now move machine to X = #1 , Y = #2 , Z = #3)\n"
+"G0 X #1 Y #2 Z #3\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:263
@@ -74023,6 +74791,8 @@ msgid ""
 "O<go_to_position> endsub\n"
 "M2\n"
 msgstr ""
+"O<go_to_position> endsub\n"
+"M2\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:267
@@ -74031,6 +74801,9 @@ msgid ""
 "values for '*X-pos Y-pos Z-pos*' and the macro will only run if all values "
 "have been given."
 msgstr ""
+"После нажатия кнопки '*выполнить макрос*' вам будет предложено ввести "
+"значения для '*X-pos Y-pos Z-pos*', и макрос запустится только в том случае, "
+"если все значения были заданы."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:270
@@ -74038,12 +74811,14 @@ msgid ""
 "If you would like to use a macro without any movement, see also the notes in "
 "<<sub:NOT_ENDING_MACROS,known problems>>."
 msgstr ""
+"Если вы хотите использовать макрос без каких-либо перемещений, см. также "
+"примечания в разделе <<sub:NOT_ENDING_MACROS,известные проблемы>>."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:271
 #, no-wrap
 msgid "Macro example using the \"go to position\"-macro"
-msgstr ""
+msgstr "Пример макроса с использованием макроса \"go to position\""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:273
@@ -74051,12 +74826,14 @@ msgid ""
 "image:images/gmoccapy_getting_macro_info_mid.png[align=\"left\","
 "link=\"images/gmoccapy_getting_macro_info.png\"]"
 msgstr ""
+"image:images/gmoccapy_getting_macro_info_mid.png[align=\"left\",link=\"images"
+"/gmoccapy_getting_macro_info.png\"]"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:276
 #, no-wrap
 msgid "Embedded Tabs and Panels"
-msgstr ""
+msgstr "Встроенные вкладки и панели"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:279
@@ -74065,6 +74842,9 @@ msgid ""
 "and Gscreen.  All is done by GMOCCAPY automatically if you include a few "
 "lines in your INI file in the DISPLAY section."
 msgstr ""
+"Вы можете добавлять встроенные программы в GMOCCAPY, как в AXIS, Touchy и "
+"Gscreen. Все делается GMOCCAPY автоматически, если вы добавите несколько "
+"строк в свой INI-файл в раздел DISPLAY."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:282
@@ -74073,12 +74853,15 @@ msgid ""
 "documentation on https://linuxcnc.org/docs/2.9/html/gui/gladevcp.html[Glade "
 "VCP]."
 msgstr ""
+"Если вы никогда не использовали панель Glade, рекомендую прочитать отличную "
+"документацию по адресу https://linuxcnc.org/docs/2.9/html/gui/gladevcp.html["
+"Glade VCP]."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:283
 #, no-wrap
 msgid "Embedded Tab Example"
-msgstr ""
+msgstr "Пример встроенной вкладки"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:290
@@ -74088,6 +74871,9 @@ msgid ""
 "EMBED_TAB_LOCATION = ntb_user_tabs\n"
 "EMBED_TAB_COMMAND = gladevcp -x {XID} dro.glade\n"
 msgstr ""
+"EMBED_TAB_NAME = DRO\n"
+"EMBED_TAB_LOCATION = ntb_user_tabs\n"
+"EMBED_TAB_COMMAND = gladevcp -x {XID} dro.glade\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:294
@@ -74097,6 +74883,9 @@ msgid ""
 "EMBED_TAB_LOCATION = ntb_preview\n"
 "EMBED_TAB_COMMAND = gladevcp -x {XID} vcp_box.glade\n"
 msgstr ""
+"EMBED_TAB_NAME = Second user tab\n"
+"EMBED_TAB_LOCATION = ntb_preview\n"
+"EMBED_TAB_COMMAND = gladevcp -x {XID} vcp_box.glade\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:297
@@ -74104,6 +74893,8 @@ msgid ""
 "All you have to take care of, is that you include for every tab or side "
 "panel the mentioned three lines:"
 msgstr ""
+"Все, о чем вам нужно позаботиться, это включить для каждой вкладки или "
+"боковой панели упомянутые три строки:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:299
@@ -74111,6 +74902,8 @@ msgid ""
 "EMBED_TAB_NAME = Represents the name of the tab or side panel, it is up to "
 "you what name you use, but it must be present!"
 msgstr ""
+"EMBED_TAB_NAME = Представляет имя вкладки или боковой панели. Какое имя вы "
+"используете, зависит от вас, но оно должно присутствовать!"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:300
@@ -74119,124 +74912,155 @@ msgid ""
 "see figure <<fig:gmoccapy_emb_tab_locations,Embedded tab locations>>. Valid "
 "values are:"
 msgstr ""
+"EMBED_TAB_LOCATION = Место, где будет размещена ваша программа в ГИП, см. на "
+"рисунке <<fig:gmoccapy_emb_tab_locations,Расположение встроенных вкладок>>. "
+"Допустимые значения:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:301
 #, no-wrap
 msgid "*ntb_user_tabs*            (as main tab, covering the complete screen)\n"
 msgstr ""
+"*ntb_user_tabs*            (в качестве основной вкладки, закрывающей весь "
+"экран)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:302
 #, no-wrap
 msgid "*ntb_preview*              (as tab on the preview side *(1)*)\n"
 msgstr ""
+"*ntb_preview*              (как вкладка на стороне предварительного "
+"просмотра *(1)*)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:303
 #, no-wrap
 msgid "*hbox_jog*                 (will hide the jog buttons and introduce your glade file here *(2)*)\n"
 msgstr ""
+"*hbox_jog*                 (скроет кнопки перемещения и разместит здесь ваш "
+"файл Glade *(2)*)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:304
 #, no-wrap
 msgid "*box_left*                 (on the left, complete high of the screen)\n"
-msgstr ""
+msgstr "*box_left*                 (слева, полная высота экрана)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:305
 #, no-wrap
 msgid "*box_right*                (on the right, in between the normal screen and the button list)\n"
 msgstr ""
+"*box_right*                (справа, между обычным экраном и списком кнопок)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:306
 #, no-wrap
 msgid "*box_tool_and_code_info*   (will hide the Tool information and G-code frames and introduce your glade file here *(3)*)\n"
 msgstr ""
+"*box_tool_and_code_info*   (скроет информацию об инструменте и поля G-кода и "
+"разместит здесь ваш файл Glade. *(3)*)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:307
 #, no-wrap
 msgid "*box_tool_info*            (will hide the Tool information frame and introduce your glade file here)\n"
 msgstr ""
+"*box_tool_info*            (скроет поле информации об инструменте и "
+"разместит здесь ваш файл Glade.)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:308
 #, no-wrap
 msgid "*box_code_info*            (will hide the G-code information frame and introduce your glade file here)\n"
 msgstr ""
+"*box_code_info*            (скроет информационное поле G-кода и разместит "
+"здесь ваш файл Glade)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:309
 #, no-wrap
 msgid "*box_vel_info*             (will hide the velocity frames and introduce your glade file *(4)*)\n"
 msgstr ""
+"*box_vel_info*             (скроет поля скорости и разместит ваш Glade файл  "
+"*(4)*)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:310
 #, no-wrap
 msgid "*box_coolant_and_spindle*  (will hide the coolant and spindle frames and introduce your glade file here *(5)+(6)*)\n"
 msgstr ""
+"*box_coolant_and_spindle*  (скроет поля СОЖ и шпинделя и разместит здесь ваш "
+"файл Glade *(5)+(6)*)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:311
 #, no-wrap
 msgid "*box_cooling*              (will hide the cooling frame and introduce your glade file *(5)*)\n"
 msgstr ""
+"*box_cooling*              (скроет поле охлаждения и разместит ваш Glade "
+"файл  *(5)*)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:312
 #, no-wrap
 msgid "*box_spindle*              (will hide the spindle frame and introduce your glade file *(6)*)\n"
 msgstr ""
+"*box_spindle*              (скроет поле шпинделя и разместит ваш Glade файл "
+"*(6)*)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:313
 #, no-wrap
 msgid "*box_custom_1*             (will introduce your glade file left of vel_frame)\n"
 msgstr ""
+"*box_custom_1*             (представит ваш Glade файл слева от vel_frame)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:314
 #, no-wrap
 msgid "*box_custom_2*             (will introduce your glade file left of cooling_frame)\n"
 msgstr ""
+"*box_custom_2*             (разместит ваш файл Glade слева от cooling_frame)"
+"\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:315
 #, no-wrap
 msgid "*box_custom_3*             (will introduce your glade file left of spindle_frame)\n"
 msgstr ""
+"*box_custom_3*             (представит ваш файл Glade слева от spindle_frame)"
+"\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:316
 #, no-wrap
 msgid "*box_custom_4*             (will introduce your glade file right of spindle_frame)\n"
 msgstr ""
+"*box_custom_4*             (представит ваш Glade файл справа от "
+"spindle_frame)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:317
 #, no-wrap
 msgid "*box_dro_side*             (will introduce your glade file right of the DRO)\n"
-msgstr ""
+msgstr "*box_dro_side*             (разместит ваш Glade файл справа от УЦИ)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:320
 msgid "See also the included sample INI files to see the differences."
-msgstr ""
+msgstr "См. также прилагаемые примеры INI-файлов, чтобы увидеть различия."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:322
 msgid "EMBED_TAB_COMMAND = The command to execute, i.e."
-msgstr ""
+msgstr "EMBED_TAB_COMMAND = Команда для выполнения, т.е."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:325
 #, no-wrap
 msgid "gladevcp -x {XID} dro.glade\n"
-msgstr ""
+msgstr "gladevcp -x {XID} dro.glade\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:329
@@ -74244,12 +75068,14 @@ msgid ""
 "includes a custom glade file called dro.glade in the mentioned location.  "
 "The file must be placed in the config folder of your machine."
 msgstr ""
+"включает в себя собственный файл Glade под названием dro.glade в указанном "
+"месте. Файл необходимо поместить в папку конфигурации вашего компьютера."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:332
 #, no-wrap
 msgid "gladevcp h_buttonlist.glade\n"
-msgstr ""
+msgstr "gladevcp h_buttonlist.glade\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:336
@@ -74258,12 +75084,17 @@ msgid ""
 "difference.  This one is stand alone, and can be moved around independent "
 "from GMOCCAPY window."
 msgstr ""
+"просто откроет новое пользовательское окно под названием h_buttonlist.glade. "
+"Обратите внимание на разницу. Это автономный файл, и его можно перемещать "
+"независимо от окна GMOCCAPY."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:339
 #, no-wrap
 msgid "gladevcp -c gladevcp -u hitcounter.py -H manual-example.hal manual-example.ui\n"
 msgstr ""
+"gladevcp -c gladevcp -u hitcounter.py -H manual-example.hal manual-example."
+"ui\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:343
@@ -74272,29 +75103,32 @@ msgid ""
 "hitcounter.py and make all connections after realizing the panel according "
 "to manual-example.hal."
 msgstr ""
+"добавит панель manual-example.ui, включит собственный обработчик Python, "
+"hitcounter.py и установит все подключения после реализации панели в "
+"соответствии с manual-example.hal."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:346
 #, no-wrap
 msgid "hide\n"
-msgstr ""
+msgstr "hide\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:349
 msgid "will hide the chosen box."
-msgstr ""
+msgstr "скроет выбранное поле."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:351
 #, no-wrap
 msgid "Embedded tab locations"
-msgstr ""
+msgstr "Расположение встроенных вкладок"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:352
 #, no-wrap
 msgid "images/gmoccapy_embedded_tabs.png"
-msgstr ""
+msgstr "images/gmoccapy_embedded_tabs.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:359
@@ -74306,11 +75140,18 @@ msgid ""
 "be made in the postgui HAL file specified in your INI file, because these "
 "pins do not exist prior of realizing the GUI."
 msgstr ""
+"Если вы выполняете какие-либо подключения HAL к своей пользовательской "
+"панели Glade, вам необходимо сделать это в файле HAL, указанном в строке "
+"EMBED_TAB_COMMAND, в противном случае вы можете получить сообщение об "
+"ошибке, что контакт HAL не существует — это происходит из-за условий гонки, "
+"при загрузке HAL-файлов. Соединения с контактами GMOCCAPY HAL необходимо "
+"выполнить в файле HAL postgui, указанном в вашем INI-файле, поскольку эти "
+"контакты не существуют до реализации ГИП."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:361
 msgid "Here are some examples:"
-msgstr ""
+msgstr "Вот некоторые примеры:"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:365
@@ -74319,6 +75160,9 @@ msgid ""
 ".ntb_preview\n"
 "image:images/gmoccapy_ntb_preview_small.png[align=\"left\",link=\"images/gmoccapy_ntb_preview.png\"]"
 msgstr ""
+".ntb_preview\n"
+"image:images/gmoccapy_ntb_preview_small.png[align=\"left\",link=\"images"
+"/gmoccapy_ntb_preview.png\"]"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:368
@@ -74327,12 +75171,15 @@ msgid ""
 ".box_right - and GMOCCAPY in MDI mode\n"
 "image:images/gmoccapy_with_right_panel_in_MDI_mode_small.png[align=\"left\",link=\"images/gmoccapy_with_right_panel_in_MDI_mode.png\"]"
 msgstr ""
+".box_right - и GMOCCAPY в режиме MDI\n"
+"image:images/gmoccapy_with_right_panel_in_MDI_mode_small.png[align=\"left\""
+",link=\"images/gmoccapy_with_right_panel_in_MDI_mode.png\"]"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:371
 #, no-wrap
 msgid "User Created Messages"
-msgstr ""
+msgstr "Сообщения, созданные пользователем"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:374
@@ -74340,11 +75187,16 @@ msgid ""
 "GMOCCAPY has the ability to create HAL driven user messages.  To use them "
 "you need to introduce some lines in the [DISPLAY] section of the INI file."
 msgstr ""
+"GMOCCAPY имеет возможность создавать пользовательские сообщения на основе "
+"HAL. Чтобы их использовать, вам необходимо добавить несколько строк в раздел "
+"[DISPLAY] INI-файла."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:376
 msgid "These three lines are needed to define a user pop up message dialog:"
 msgstr ""
+"Эти три строки необходимы для определения диалогового окна всплывающего "
+"сообщения пользователя:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:381
@@ -74354,6 +75206,9 @@ msgid ""
 "MESSAGE_TYPE    = \"status\" , \"okdialog\" , \"yesnodialog\"\n"
 "MESSAGE_PINNAME = is the name of the HAL pin group to be created\n"
 msgstr ""
+"MESSAGE_TEXT    = The text to be displayed, may be pango markup formatted\n"
+"MESSAGE_TYPE    = \"status\" , \"okdialog\" , \"yesnodialog\"\n"
+"MESSAGE_PINNAME = is the name of the HAL pin group to be created\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:386
@@ -74362,29 +75217,38 @@ msgid ""
 "markup language can be found at https://developer.gnome.org/pango/stable/"
 "PangoMarkupFormat.html[Pango Markup]."
 msgstr ""
+"Сообщения поддерживают язык разметки pango. Подробную информацию о языке "
+"разметки можно найти по адресу https://developer.gnome.org/pango/stable/"
+"PangoMarkupFormat.html[Pango Markup]."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:388
 msgid "The following three dialog types are available:"
-msgstr ""
+msgstr "Доступны следующие три типа диалогов:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:390
 #, no-wrap
 msgid "*status* - Will just display a message as pop up window, using the messaging system of GMOCCAPY.\n"
 msgstr ""
+"*status* - Просто отобразит сообщение в виде всплывающего окна, используя "
+"систему обмена сообщениями GMOCCAPY.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:391
 #, no-wrap
 msgid "*okdialog* - Will hold focus on the message dialog and will activate a `-waiting` HAL pin.\n"
 msgstr ""
+"*okdialog* - Удерживает фокус на диалоговом окне сообщения и активирует "
+"контакт HAL `-waiting`.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:392
 #, no-wrap
 msgid "*yesnodialog* - Will hold focus on the message dialog and will activate a `-waiting` HAL pin and provide a `-response` HAL pin.\n"
 msgstr ""
+"*yesnodialog* - Удерживает фокус на диалоговом окне сообщения, активирует "
+"контакт HAL `-waiting` и предоставляет контакт HAL `-response`.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:394
@@ -74392,12 +75256,14 @@ msgid ""
 "For more detailed information of the pins see <<gmoccapy:user-created-"
 "message,User Created Message HAL Pins>>."
 msgstr ""
+"Для получения более подробной информации о контактах см. <<gmoccapy:user-"
+"created-message,User Created Message HAL Pins>>."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:395
 #, no-wrap
 msgid "Example of User Message Configuration"
-msgstr ""
+msgstr "Пример конфигурации сообщений пользователя"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:401
@@ -74407,6 +75273,10 @@ msgid ""
 "MESSAGE_TYPE = status\n"
 "MESSAGE_PINNAME = statustest\n"
 msgstr ""
+"MESSAGE_TEXT = This is a <span background=\"#ff0000\" foreground=\"#ffffff\""
+">info-message</span> test\n"
+"MESSAGE_TYPE = status\n"
+"MESSAGE_PINNAME = statustest\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:405
@@ -74416,6 +75286,9 @@ msgid ""
 "MESSAGE_TYPE = yesnodialog\n"
 "MESSAGE_PINNAME = yesnodialog\n"
 msgstr ""
+"MESSAGE_TEXT = This is a yes no dialog test\n"
+"MESSAGE_TYPE = yesnodialog\n"
+"MESSAGE_PINNAME = yesnodialog\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:409
@@ -74425,17 +75298,21 @@ msgid ""
 "MESSAGE_TYPE = okdialog\n"
 "MESSAGE_PINNAME = okdialog\n"
 msgstr ""
+"MESSAGE_TEXT = Text can be <small>small</small>, <big>big</big>, <b>bold</b "
+"<i>italic</i>, and even be <span color=\"red\">colored</span>.\n"
+"MESSAGE_TYPE = okdialog\n"
+"MESSAGE_PINNAME = okdialog\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:413
 msgid "Currently the formatting doesn't work."
-msgstr ""
+msgstr "На данный момент форматирование не работает."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:414 src/gui/qtdragon.adoc:238
 #, no-wrap
 msgid "Preview Control"
-msgstr ""
+msgstr "Управление предварительным просмотром"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:419
@@ -74445,6 +75322,11 @@ msgid ""
 "shown and what is hidden on the graphics screen by adding the appropriate "
 "comments from this list into your G-code:"
 msgstr ""
+"Волшебные комментарии можно использовать для управления предварительным "
+"просмотром G-кода. В очень больших программах загрузка предварительного "
+"просмотра может занять много времени. Вы можете управлять тем, что "
+"отображается и что скрыто на графическом экране, добавляя в свой G-код "
+"соответствующие комментарии из этого списка:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:424
@@ -74454,12 +75336,15 @@ msgid ""
 "<G-code to be hidden>\n"
 "(PREVIEW,show)\n"
 msgstr ""
+"(PREVIEW,hide)\n"
+"<G-code to be hidden>\n"
+"(PREVIEW,show)\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:426
 #, no-wrap
 msgid "User Command File"
-msgstr ""
+msgstr "Пользовательский командный файл"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:431
@@ -74468,6 +75353,9 @@ msgid ""
 "code just after the GUI is displayed. The details of what may be written in "
 "the `~/.gmoccapyrc` are subject to change during the development cycle."
 msgstr ""
+"Если файл `~/.gmoccapyrc` существует, его содержимое выполняется как "
+"исходный код Python сразу после отображения ГИП. Детали того, что может быть "
+"записано в `~/.gmoccapyrc`, могут быть изменены в ходе цикла разработки."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:433
@@ -74475,6 +75363,8 @@ msgid ""
 "A configuration-specific Python file may be specified with an INI file "
 "setting"
 msgstr ""
+"Файл Python для конкретной конфигурации можно указать с помощью параметра "
+"INI-файла"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:437
@@ -74483,6 +75373,8 @@ msgid ""
 "[DISPLAY]\n"
 "USER_COMMAND_FILE=filename.py\n"
 msgstr ""
+"[DISPLAY]\n"
+"USER_COMMAND_FILE=filename.py\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:440
@@ -74490,17 +75382,19 @@ msgid ""
 "If this file is specified, this file is sourced just after the GMOCCAPY GUI "
 "is displayed *instead* of `~/.gmoccapyrc`."
 msgstr ""
+"Если этот файл указан, он будет считан сразу после отображения ГИП GMOCCAPY "
+"*вместо* `~/.gmoccapyrc`."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:443
 msgid "The following example changes the size of the vertical buttons:"
-msgstr ""
+msgstr "В следующем примере изменяется размер вертикальных кнопок:"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:443
 #, no-wrap
 msgid "Example of .gmoccapyrc file"
-msgstr ""
+msgstr "Пример файла .gmoccapyrc"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:456
@@ -74517,18 +75411,28 @@ msgid ""
 "self.widgets.tbtn_user_tabs.set_size_request(*BB_SIZE)\n"
 "self.widgets.btn_exit.set_size_request(*BB_SIZE)\n"
 msgstr ""
+"self.widgets.vbtb_main.set_size_request(85,-1)\n"
+"BB_SIZE = (70, 70) # default = (90, 56)\n"
+"self.widgets.tbtn_estop.set_size_request(*BB_SIZE)\n"
+"self.widgets.tbtn_on.set_size_request(*BB_SIZE)\n"
+"self.widgets.rbt_manual.set_size_request(*BB_SIZE)\n"
+"self.widgets.rbt_mdi.set_size_request(*BB_SIZE)\n"
+"self.widgets.rbt_auto.set_size_request(*BB_SIZE)\n"
+"self.widgets.tbtn_setup.set_size_request(*BB_SIZE)\n"
+"self.widgets.tbtn_user_tabs.set_size_request(*BB_SIZE)\n"
+"self.widgets.btn_exit.set_size_request(*BB_SIZE)\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:459
 msgid ""
 "The widget names can the looked up in the /usr/share/gmoccapy.glade file"
-msgstr ""
+msgstr "Имена виджетов можно посмотреть в файле /usr/share/gmoccapy.glade"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:460
 #, no-wrap
 msgid "User CSS File"
-msgstr ""
+msgstr "Пользовательский CSS файл"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:464
@@ -74538,12 +75442,18 @@ msgid ""
 "contents are loaded into the stylesheet provider and are so being applied to "
 "the GUI."
 msgstr ""
+"Подобно командному файлу пользователя, на внешний вид можно влиять с помощью "
+"каскадных таблиц стилей (CSS). Если файл `~/.gmoccapy_css` существует, его "
+"содержимое загружается в поставщика таблицы стилей и таким образом "
+"применяется к графическому интерфейсу."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:466
 msgid ""
 "A configuration-specific CSS file may be specified with an INI file setting"
 msgstr ""
+"CSS-файл для конкретной конфигурации можно указать с помощью параметра "
+"INI-файла"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:470
@@ -74552,12 +75462,14 @@ msgid ""
 "[DISPLAY]\n"
 "USER_CSS_FILE=filename.css\n"
 msgstr ""
+"[DISPLAY]\n"
+"USER_CSS_FILE=filename.css\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:472
 msgid ""
 "If this file is specified, this file is used *instead* of `~/.gmoccapy_css`."
-msgstr ""
+msgstr "Если этот файл указан, он используется *вместо* `~/.gmoccapy_css`."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:474
@@ -74565,17 +75477,19 @@ msgid ""
 "Information what can be controlled by CSS can be found here: link:https://"
 "docs.gtk.org/gtk3/css-overview.html[Overview of CSS in GTK]"
 msgstr ""
+"Информацию о том, чем можно управлять с помощью CSS, можно найти здесь: "
+"link:https://docs.gtk.org/gtk3/css-overview.html [Обзор CSS в GTK]"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:476
 msgid "Here an example how the color of checked buttons can be set to yellow:"
-msgstr ""
+msgstr "Вот пример того, как можно установить желтый цвет отмеченных кнопок:"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:476
 #, no-wrap
 msgid "Example Yellow color for checked buttons"
-msgstr ""
+msgstr "Пример желтого цвета для отмеченных кнопок"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:482
@@ -74585,12 +75499,15 @@ msgid ""
 "    background: rgba(250,230,0,0.8);\n"
 "}\n"
 msgstr ""
+"button:checked {\n"
+"    background: rgba(250,230,0,0.8);\n"
+"}\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:485 src/gui/qtdragon.adoc:86
 #, no-wrap
 msgid "Logging"
-msgstr ""
+msgstr "Ведение журнала"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:488
@@ -74598,6 +75515,8 @@ msgid ""
 "GMOCCAPY supports specifying the level of information (log level) that will "
 "be printed to the console and to the log file."
 msgstr ""
+"GMOCCAPY поддерживает указание уровня информации (log level), которая будет "
+"выводиться на консоль и в файл журнала."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:491
@@ -127670,9 +128589,9 @@ msgid ""
 "wikipedia.org/wiki/2001:_A_Space_Odyssey_(film)[2001 Space Odyssey movie] "
 "just \"HAL\") is a software to"
 msgstr ""
-"Уровень аппаратной абстракции (или со ссылкой на link: https://en.wikipedia."
-"org/wiki/2001:_A_Space_Odyssey_(film)[фильм Космическая одиссея, 2001 г.] "
-"просто \"HAL\") — это программное обеспечение, позволяющее"
+"Уровень аппаратной абстракции (или со ссылкой на link:https://en.wikipedia."
+"org/wiki/2001:_A_Space_Odyssey_(film)[фильм Космическая одиссея 2001] просто "
+"\"HAL\") — это программное обеспечение, позволяющее"
 
 #. type: Plain text
 #: src/hal/intro.adoc:28

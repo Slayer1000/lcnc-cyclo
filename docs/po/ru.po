@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-11-01 08:44+0100\n"
-"PO-Revision-Date: 2023-11-07 20:27+0000\n"
+"PO-Revision-Date: 2023-11-10 21:46+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -13041,46 +13041,46 @@ msgstr ""
 #. type: Plain text
 #: src/config/core-components.adoc:187
 msgid "'motion.debug-bit-0' - (bit, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-bit-0' - (bit, RO) Это используется в целях отладки."
 
 #. type: Plain text
 #: src/config/core-components.adoc:188
 msgid "'motion.debug-bit-1' - (bit, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-bit-1' - (bit, RO) Это используется в целях отладки."
 
 #. type: Plain text
 #: src/config/core-components.adoc:189
 msgid ""
 "'motion.debug-float-0' - (float, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-float-0' - (float, RO) Это используется в целях отладки."
 
 #. type: Plain text
 #: src/config/core-components.adoc:190
 msgid ""
 "'motion.debug-float-1' - (float, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-float-1' - (float, RO) Это используется в целях отладки."
 
 #. type: Plain text
 #: src/config/core-components.adoc:191
 msgid ""
 "'motion.debug-float-2' - (float, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-float-2' - (float, RO) Это используется в целях отладки."
 
 #. type: Plain text
 #: src/config/core-components.adoc:192
 msgid ""
 "'motion.debug-float-3' - (float, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-float-3' - (float, RO) Это используется в целях отладки."
 
 #. type: Plain text
 #: src/config/core-components.adoc:193
 msgid "'motion.debug-s32-0' - (s32, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-s32-0' - (s32, RO) Это используется в целях отладки."
 
 #. type: Plain text
 #: src/config/core-components.adoc:194
 msgid "'motion.debug-s32-1' - (s32, RO) This is used for debugging purposes."
-msgstr ""
+msgstr "'motion.debug-s32-1' - (s32, RO) Это используется в целях отладки."
 
 #. type: Plain text
 #: src/config/core-components.adoc:198
@@ -13090,28 +13090,32 @@ msgid ""
 "speed gives the time in seconds, and can be used to determine whether the "
 "realtime motion controller is meeting its timing constraints"
 msgstr ""
+"'motion.servo.last-period' - (u32, RO) Количество циклов ЦП между вызовами "
+"сервопотока. Обычно это число, разделенное на скорость процессора, дает "
+"время в секундах и может использоваться для определения того, соответствует "
+"ли контроллер движений в реальном времени своим временным ограничениям"
 
 #. type: Plain text
 #: src/config/core-components.adoc:199
 msgid "'motion.servo.last-period-ns' - (float, RO)"
-msgstr ""
+msgstr "'motion.servo.last-period-ns' - (float, RO)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:204 man/man9/motion.9:704
 msgid ""
 "Generally, these functions are both added to the servo-thread in the order "
 "shown."
-msgstr ""
+msgstr "Обычно обе эти функции добавляются в сервопоток в указанном порядке."
 
 #. type: Plain text
 #: src/config/core-components.adoc:206
 msgid "'motion-command-handler' - Receives and processes motion commands"
-msgstr ""
+msgstr "'motion-command-handler' - Получает и обрабатывает команды движения"
 
 #. type: Plain text
 #: src/config/core-components.adoc:207
 msgid "'motion-controller' - Runs the LinuxCNC motion controller"
-msgstr ""
+msgstr "'motion-controller' - Запускает контроллер движения LinuxCNC"
 
 #. type: Plain text
 #: src/config/core-components.adoc:213
@@ -13127,7 +13131,7 @@ msgstr ""
 #: src/config/core-components.adoc:215
 #, no-wrap
 msgid "Pins(((spindle (HAL pins))))"
-msgstr "Pins(((spindle (HAL pins))))"
+msgstr "Контакты(((spindle (HAL pins))))"
 
 #. type: Plain text
 #: src/config/core-components.adoc:219
@@ -13135,16 +13139,20 @@ msgid ""
 "'spindle.__N__.at-speed' - (bit, in)  Motion will pause until this pin is "
 "TRUE, under the following conditions:"
 msgstr ""
+"'spindle.__N__.at-speed' - (bit, in)  Движение будет приостановлено до тех "
+"пор, пока этот контакт не станет TRUE, при следующих условиях:"
 
 #. type: Plain text
 #: src/config/core-components.adoc:220
 msgid "before the first feed move after each spindle start or speed change;"
 msgstr ""
+"перед первым ходом подачи после каждого запуска шпинделя или изменения "
+"скорости;"
 
 #. type: Plain text
 #: src/config/core-components.adoc:221
 msgid "before the start of every chain of spindle-synchronized moves;"
-msgstr ""
+msgstr "перед началом каждой цепочки синхронизированных со шпинделем ходов;"
 
 #. type: Plain text
 #: src/config/core-components.adoc:229
@@ -13157,6 +13165,13 @@ msgid ""
 "with the 'HAL near' component, by comparing requested and actual spindle "
 "speeds."
 msgstr ""
+"и если в режиме CSS, то при каждом быстром переходе на подачу. Этот ввод "
+"можно использовать, чтобы убедиться, что шпиндель набрал нужную скорость "
+"перед началом резки или что шпиндель токарного станка в режиме CSS "
+"замедлился после прохода снятия от большого к малому перед началом "
+"следующего прохода на большем диаметре. Многие VFD имеют выход 'at speed'. В "
+"противном случае этот сигнал легко сгенерировать с помощью компонента 'HAL "
+"near', сравнивая запрашиваемую и фактическую скорость шпинделя."
 
 #. type: Plain text
 #: src/config/core-components.adoc:230
@@ -13164,6 +13179,8 @@ msgid ""
 "'spindle.__N__.brake' - (bit, out) TRUE when the spindle brake should be "
 "applied."
 msgstr ""
+"'spindle.__N__.brake' - (bit, out) TRUE, когда следует задействовать тормоз "
+"шпинделя."
 
 #. type: Plain text
 #: src/config/core-components.adoc:231
@@ -13171,6 +13188,8 @@ msgid ""
 "'spindle.__N__.forward' - (bit, out) TRUE when the spindle should rotate "
 "forward."
 msgstr ""
+"'spindle.__N__.forward' - (bit, out) TRUE, когда шпиндель должен вращаться "
+"вперед."
 
 #. type: Plain text
 #: src/config/core-components.adoc:233
@@ -13189,11 +13208,13 @@ msgid ""
 "'spindle.__N__.inhibit' - (bit, in) When this bit is TRUE, the spindle speed "
 "is set to 0."
 msgstr ""
+"'spindle.__N__.inhibit' - (bit, in) Когда этот бит равен TRUE, скорость "
+"шпинделя установлена на 0."
 
 #. type: Plain text
 #: src/config/core-components.adoc:235
 msgid "'spindle.__N__.on' - (bit, out) TRUE when spindle should rotate."
-msgstr ""
+msgstr "'spindle.__N__.on' - (bit, out) TRUE, когда шпиндель должен вращаться."
 
 #. type: Plain text
 #: src/config/core-components.adoc:236
@@ -13201,6 +13222,8 @@ msgid ""
 "'spindle.__N__.reverse' - (bit, out) TRUE when the spindle should rotate "
 "backward"
 msgstr ""
+"'spindle.__N__.reverse' - (bit, out) TRUE, когда шпиндель должен вращаться "
+"назад"
 
 #. type: Plain text
 #: src/config/core-components.adoc:240
@@ -13211,6 +13234,11 @@ msgid ""
 "spindle-revs increases by 1.0 for each rotation of the spindle in the "
 "clockwise ('M3') direction."
 msgstr ""
+"'spindle.__N__.revs' - (float, in) Для правильной работы синхронизированных "
+"перемещений шпинделя этот сигнал должен быть подключен к контакту положения "
+"энкодера шпинделя. Положение энкодера шпинделя должно быть масштабировано "
+"таким образом, чтобы число оборотов шпинделя увеличивалось на 1,0 при каждом "
+"обороте шпинделя по часовой стрелке ('M3')."
 
 #. type: Plain text
 #: src/config/core-components.adoc:245
@@ -13222,6 +13250,12 @@ msgid ""
 "component.  If you do not have a spindle encoder, you can loop back 'spindle."
 "__N__.speed-out-rps'."
 msgstr ""
+"'spindle.__N__.speed-in' - (float, in) Обратная связь о фактической скорости "
+"шпинделя в оборотах в секунду. Это используется при движении с подачей на "
+"оборот ('G95'). Если ваш драйвер энкодера шпинделя не имеет выхода скорости, "
+"вы можете сгенерировать подходящий выход, отправив положение шпинделя через "
+"компонент 'ddt' . Если у вас нет энкодера шпинделя, вы можете сделать "
+"обратную связь с 'spindle.__N__.speed-out-rps'."
 
 #. type: Plain text
 #: src/config/core-components.adoc:247
@@ -13230,6 +13264,9 @@ msgid ""
 "rotations per minute. Positive for spindle forward ('M3'), negative for "
 "spindle reverse ('M4')."
 msgstr ""
+"'spindle.__N__.speed-out' - (float, out) Заданная скорость шпинделя в "
+"оборотах в минуту. Положительный для вращения шпинделя вперед ('M3'), "
+"отрицательный для вращения шпинделя назад ('M4')."
 
 #. type: Plain text
 #: src/config/core-components.adoc:249
@@ -13237,6 +13274,8 @@ msgid ""
 "'spindle.__N__.speed-out-abs' - (float, out) Commanded spindle speed in "
 "rotations per minute. This will always be a positive number."
 msgstr ""
+"'spindle.__N__.speed-out-abs' - (float, out) Заданная скорость шпинделя в "
+"оборотах в минуту. Это всегда будет положительное число."
 
 #. type: Plain text
 #: src/config/core-components.adoc:251
@@ -13245,6 +13284,9 @@ msgid ""
 "rotations per second. Positive for spindle forward ('M3'), negative for "
 "spindle reverse ('M4')."
 msgstr ""
+"'spindle.__N__.speed-out-rps' - (float, out) Заданная скорость шпинделя в "
+"оборотах в секунду. Положительная для вращения шпинделя вперед ('M3'), "
+"отрицательная для вращения шпинделя назад ('M4')."
 
 #. type: Plain text
 #: src/config/core-components.adoc:253
@@ -13252,6 +13294,8 @@ msgid ""
 "'spindle.__N__.speed-out-rps-abs' - (float, out) Commanded spindle speed in "
 "rotations per second. This will always be a positive number."
 msgstr ""
+"'spindle.__N__.speed-out-rps-abs' - (float, out) Заданная скорость шпинделя "
+"в оборотах в секунду. Это всегда будет положительное число."
 
 #. type: Plain text
 #: src/config/core-components.adoc:255
@@ -13260,6 +13304,9 @@ msgid ""
 "M19. Value of the M19 R word parameter plus the value of the "
 "[RS274NGC]ORIENT_OFFSET INI parameter."
 msgstr ""
+"'spindle.__N__.orient-angle' - (float,out) Желаемая ориентация шпинделя для "
+"M19. Значение параметра M19 R word плюс значение параметра [RS274NGC]"
+"ORIENT_OFFSET INI."
 
 #. type: Plain text
 #: src/config/core-components.adoc:256
@@ -13267,6 +13314,8 @@ msgid ""
 "'spindle.__N__.orient-mode' - (s32,out) Desired spindle rotation mode M19. "
 "Default 0."
 msgstr ""
+"'spindle.__N__.orient-mode' - (s32,out) Желаемый режим вращения шпинделя "
+"М19. По умолчанию 0."
 
 #. type: Plain text
 #: src/config/core-components.adoc:260
@@ -13275,6 +13324,10 @@ msgid ""
 "Set by M19. Cleared by any of M3, M4, or M5.  If spindle-orient-fault is not "
 "zero during spindle-orient true, the M19 command fails with an error message."
 msgstr ""
+"'spindle.__N__.orient' - (out,bit) Указывает на начало цикла ориентации "
+"шпинделя. Устанавливается М19. Очищается любым из M3, M4 или M5. Если "
+"spindle-orient-fault не равна нулю при spindle-orient true, команда M19 "
+"завершается сбоем с сообщением об ошибке."
 
 #. type: Plain text
 #: src/config/core-components.adoc:263
@@ -13284,6 +13337,11 @@ msgid ""
 "was asserted, the spindle-orient pin is cleared and the spindle-locked pin "
 "is asserted. Also, the spindle-brake pin is asserted."
 msgstr ""
+"'spindle.__N__.is-oriented' - (in, bit) Контакт подтверждения для spindle-"
+"orient. Завершает цикл ориентации. Если spindle-orient было true, когда стал "
+"активным spindle-is-oriented, контакт spindle-orient сбрасывается и "
+"устанавливается в активный уровень контакт spindle-locked. Также "
+"устанавливается контакт spindle-brake."
 
 #. type: Plain text
 #: src/config/core-components.adoc:265
@@ -13291,6 +13349,9 @@ msgid ""
 "'spindle.__N__.orient-fault' - (s32, in) Fault code input for orient cycle. "
 "Any value other than zero will cause the orient cycle to abort."
 msgstr ""
+"'spindle.__N__.orient-fault' - (s32, in) Ввод кода неисправности для цикла "
+"ориентации. Любое значение, отличное от нуля, приведет к прерыванию цикла "
+"ориентации."
 
 #. type: Plain text
 #: src/config/core-components.adoc:266
@@ -13298,32 +13359,34 @@ msgid ""
 "'spindle.__N__.lock' - (bit, out) Spindle orient complete pin. Cleared by "
 "any of M3, M4, or M5."
 msgstr ""
+"'spindle.__N__.lock' - (bit, out) Контакт ориентация шпинделя выполнена. "
+"Очищается любым из M3, M4 или M5."
 
 #. type: Block title
 #: src/config/core-components.adoc:267
 #, no-wrap
 msgid "HAL pin usage for M19 orient spindle"
-msgstr ""
+msgstr "Использование контакта HAL для ориентации шпинделя M19"
 
 #. type: Plain text
 #: src/config/core-components.adoc:269
 msgid "Conceptually the spindle is in one of the following modes:"
-msgstr ""
+msgstr "Концептуально шпиндель находится в одном из следующих режимов:"
 
 #. type: Plain text
 #: src/config/core-components.adoc:271
 msgid "rotation mode (the default)"
-msgstr ""
+msgstr "режим вращения (по умолчанию)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:272
 msgid "searching for desired orientation mode"
-msgstr ""
+msgstr "поиск нужного режима ориентации"
 
 #. type: Plain text
 #: src/config/core-components.adoc:273
 msgid "orientation complete mode."
-msgstr ""
+msgstr "режим завершения ориентации."
 
 #. type: Plain text
 #: src/config/core-components.adoc:278
@@ -13346,6 +13409,10 @@ msgid ""
 "logic is expected to acknowledge this by asserting the `spindle.__N__.is-"
 "oriented` pin."
 msgstr ""
+"Ожидается, что логика поддержки HAL будет реагировать на `spindle.__N__."
+"orient`, перемещая шпиндель в желаемое положение. Когда это будет завершено, "
+"ожидается, что логика HAL подтвердит это, установив активным вывод `spindle."
+"__N__.is-ориентированный`."
 
 #. type: Plain text
 #: src/config/core-components.adoc:286
@@ -13355,6 +13422,10 @@ msgid ""
 "complete' mode.  It also raises the `spindle.__N__.brake` pin. The spindle "
 "now is in 'orientation complete' mode."
 msgstr ""
+"Затем Motion подтверждает это, делая неактивным контакт  `spindle.__N__."
+"orient` и делая активным контакт `spindle.__N__.locked`, чтобы показать "
+"режим 'orientation complete'. Он также делает активным контакт `spindle.__N__"
+".brake`. Шпиндель теперь находится в режиме 'orientation complete'."
 
 #. type: Plain text
 #: src/config/core-components.adoc:292
@@ -13365,6 +13436,11 @@ msgid ""
 "code is displayed, and the motion queue is flushed.  The spindle reverts to "
 "rotation mode."
 msgstr ""
+"Если, пока `spindle.__N__.orient` является true, а `spindle.__N__.is-"
+"oriented` еще не установлен активным, контакт `spindle.__N__.orient-fault` "
+"имеет значение, отличное от нуля, команда M19 прерывается, отображается "
+"сообщение, включающее код неисправности, и очередь движений очищается. "
+"Шпиндель возвращается в режим вращения."
 
 #. type: Plain text
 #: src/config/core-components.adoc:296
@@ -13383,21 +13459,25 @@ msgid ""
 "The `spindle-orient-mode` pin reflects the M19 P word and shall be "
 "interpreted as follows:"
 msgstr ""
+"Контакт `spindle-orient-mode` отражает слово M19 P и интерпретируется "
+"следующим образом:"
 
 #. type: Plain text
 #: src/config/core-components.adoc:301
 msgid "0: rotate clockwise or counterclockwise for smallest angular movement"
 msgstr ""
+"0: вращение по часовой стрелке или против часовой стрелки для наименьшего "
+"углового перемещения"
 
 #. type: Plain text
 #: src/config/core-components.adoc:302
 msgid "1: always rotate clockwise"
-msgstr ""
+msgstr "1: всегда вращать по часовой стрелке"
 
 #. type: Plain text
 #: src/config/core-components.adoc:303
 msgid "2: always rotate counterclockwise"
-msgstr ""
+msgstr "2: всегда вращать против часовой стрелки"
 
 #. type: Plain text
 #: src/config/core-components.adoc:307
@@ -13406,6 +13486,9 @@ msgid ""
 "value based on spindle encoder position, `spindle-orient-angle` and `spindle-"
 "orient-mode`."
 msgstr ""
+"Его можно использовать с компонентом HAL `orient`, который предоставляет "
+"значение команды PID на основе положения энкодера шпинделя, угла ориентации "
+"шпинделя и режима ориентации шпинделя."
 
 #. type: Title ==
 #: src/config/core-components.adoc:308
@@ -13438,13 +13521,15 @@ msgstr ""
 #: src/config/core-components.adoc:317
 #, no-wrap
 msgid "iocontrol"
-msgstr ""
+msgstr "iocontrol"
 
 #. type: Plain text
 #: src/config/core-components.adoc:320
 msgid ""
 "iocontrol - accepts non-realtime I/O commands via NML, interacts with HAL ."
 msgstr ""
+"iocontrol - принимает команды ввода-вывода не в реальном времени через NML, "
+"взаимодействует с HAL."
 
 #. type: Plain text
 #: src/config/core-components.adoc:322
@@ -13453,7 +13538,7 @@ msgid ""
 "have strict timing requirements or simply need more I/O, consider using the "
 "realtime synchronized I/O provided by <<sec:motion,motion>> instead."
 msgstr ""
-"Контакты HAL iocontrol включаются и выключаются не в окружении реального "
+"Контакты HAL iocontrol включаются и выключаются не в режиме реального "
 "времени. Если у вас строгие требования к синхронизации или вам просто нужно "
 "больше операций ввода-вывода, рассмотрите возможность использования вместо "
 "этого синхронизированного ввода-вывода в реальном времени, предоставляемого "
@@ -13463,13 +13548,15 @@ msgstr ""
 #: src/config/core-components.adoc:323
 #, no-wrap
 msgid "Pins (((iocontrol (HAL pins))))"
-msgstr "Pins (((iocontrol (HAL pins))))"
+msgstr "Контакты(((iocontrol (HAL pins))))"
 
 #. type: Plain text
 #: src/config/core-components.adoc:326 src/config/iov2.adoc:72
 msgid ""
 "'iocontrol.0.coolant-flood' (bit, out) TRUE when flood coolant is requested."
 msgstr ""
+"'iocontrol.0.coolant-flood' (bit, out) TRUE когда запрашивается охлаждающая "
+"жидкость."
 
 #. type: Plain text
 #: src/config/core-components.adoc:327 src/config/iov2.adoc:73
@@ -13485,6 +13572,8 @@ msgid ""
 "'iocontrol.0.emc-enable-in' (bit, in) Should be driven FALSE when an "
 "external E-Stop condition exists."
 msgstr ""
+"'iocontrol.0.emc-enable-in' (bit, in) Должно быть установлено значение "
+"FALSE, когда существует внешнее условие аварийного останова."
 
 #. type: Plain text
 #: src/config/core-components.adoc:329
@@ -13499,11 +13588,13 @@ msgid ""
 "'iocontrol.0.tool-changed' (bit, in) Should be driven TRUE when a tool "
 "change is completed."
 msgstr ""
+"'iocontrol.0.tool-changed' (bit, in) Должен быть установлен в TRUE, когда "
+"смена инструмента завершена."
 
 #. type: Plain text
 #: src/config/core-components.adoc:331
 msgid "'iocontrol.0.tool-number' (s32, out) The current tool number."
-msgstr ""
+msgstr "'iocontrol.0.tool-number' (s32, out) Текущий номер инструмента."
 
 #. type: Plain text
 #: src/config/core-components.adoc:332
@@ -13511,12 +13602,16 @@ msgid ""
 "'iocontrol.0.tool-prep-number' (s32, out) The number of the next tool, from "
 "the RS274NGC T-word."
 msgstr ""
+"'iocontrol.0.tool-prep-number' (s32, out) Номер следующего инструмента из Т-"
+"слова RS274NGC."
 
 #. type: Plain text
 #: src/config/core-components.adoc:333
 msgid ""
 "'iocontrol.0.tool-prepare' (bit, out) TRUE when a tool prepare is requested."
 msgstr ""
+"'iocontrol.0.tool-prepare' (bit, out) TRUE, когда запрашивается подготовка "
+"инструмента."
 
 #. type: Plain text
 #: src/config/core-components.adoc:334 src/config/iov2.adoc:81
@@ -13524,6 +13619,8 @@ msgid ""
 "'iocontrol.0.tool-prepared' (bit, in) Should be driven TRUE when a tool "
 "prepare is completed."
 msgstr ""
+"'iocontrol.0.tool-prepared' (bit, in) Должен быть установлен в TRUE, когда "
+"подготовка инструмента завершена."
 
 #. type: Plain text
 #: src/config/core-components.adoc:335
@@ -13531,6 +13628,8 @@ msgid ""
 "'iocontrol.0.user-enable-out' (bit, out) FALSE when an internal E-Stop "
 "condition exists."
 msgstr ""
+"'iocontrol.0.user-enable-out' (bit, out) FALSE , когда существует внутреннее "
+"условие аварийного останова."
 
 #. type: Plain text
 #: src/config/core-components.adoc:336
@@ -13538,13 +13637,15 @@ msgid ""
 "'iocontrol.0.user-request-enable' (bit, out) TRUE when the user has "
 "requested that E-Stop be cleared."
 msgstr ""
+"'iocontrol.0.user-request-enable' (bit, out) TRUE, когда пользователь "
+"запросил очистку аварийного останова."
 
 #. type: Title ====
 #: src/config/core-components.adoc:337 src/gui/axis.adoc:34
 #: src/gui/qtvcp-widgets.adoc:2967
 #, no-wrap
 msgid "INI settings"
-msgstr ""
+msgstr "настройки INI"
 
 #. type: Plain text
 #: src/config/core-components.adoc:340
@@ -13555,82 +13656,82 @@ msgstr "Ряд настроек INI доступен как входные ко�
 #: src/config/core-components.adoc:341
 #, no-wrap
 msgid "Pins (((INI settings (HAL pins))))"
-msgstr "Pins (((INI settings (HAL pins))))"
+msgstr "Контакты (((INI settings (HAL pins))))"
 
 #. type: Plain text
 #: src/config/core-components.adoc:344
 msgid "_N_ refers to a joint number, _L_ refers to an axis letter."
-msgstr ""
+msgstr "_N_ обозначает номер сочленения, _L_ обозначает букву оси."
 
 #. type: Plain text
 #: src/config/core-components.adoc:346
 msgid "'ini.__N__.ferror' - (float, in) [JOINT_N]FERROR"
-msgstr ""
+msgstr "'ini.__N__.ferror' - (float, in) [JOINT_N]FERROR"
 
 #. type: Plain text
 #: src/config/core-components.adoc:347
 msgid "'ini.__N__.min_ferror' - (float, in) [JOINT_N]MIN_FERROR"
-msgstr ""
+msgstr "'ini.__N__.min_ferror' - (float, in) [JOINT_N]MIN_FERROR"
 
 #. type: Plain text
 #: src/config/core-components.adoc:348
 msgid "'ini.__N__.backlash' - (float, in) [JOINT_N]BACKLASH"
-msgstr ""
+msgstr "'ini.__N__.backlash' - (float, in) [JOINT_N]BACKLASH"
 
 #. type: Plain text
 #: src/config/core-components.adoc:349
 msgid "'ini.__N__.min_limit' - (float, in) [JOINT_N]MIN_LIMIT"
-msgstr ""
+msgstr "'ini.__N__.min_limit' - (float, in) [JOINT_N]MIN_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:350
 msgid "'ini.__N__.max_limit' - (float, in) [JOINT_N]MAX_LIMIT"
-msgstr ""
+msgstr "'ini.__N__.max_limit' - (float, in) [JOINT_N]MAX_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:351
 msgid "'ini.__N__.max_velocity' - (float, in) [JOINT_N]MAX_VELOCITY"
-msgstr ""
+msgstr "'ini.__N__.max_velocity' - (float, in) [JOINT_N]MAX_VELOCITY"
 
 #. type: Plain text
 #: src/config/core-components.adoc:352
 msgid "'ini.__N__.max_acceleration' - (float, in) [JOINT_N]MAX_ACCELERATION"
-msgstr ""
+msgstr "'ini.__N__.max_acceleration' - (float, in) [JOINT_N]MAX_ACCELERATION"
 
 #. type: Plain text
 #: src/config/core-components.adoc:353
 msgid "'ini.__N__.home' - (float, in) [JOINT_N]HOME"
-msgstr ""
+msgstr "'ini.__N__.home' - (float, in) [JOINT_N]HOME"
 
 #. type: Plain text
 #: src/config/core-components.adoc:354
 msgid "'ini.__N__.home_offset' - (float, in) [JOINT_N]HOME_OFFSET"
-msgstr ""
+msgstr "'ini.__N__.home_offset' - (float, in) [JOINT_N]HOME_OFFSET"
 
 #. type: Plain text
 #: src/config/core-components.adoc:355
 msgid "'ini.__N__.home_offset' - (s32, in) [JOINT_N]HOME_SEQUENCE"
-msgstr ""
+msgstr "'ini.__N__.home_offset' - (s32, in) [JOINT_N]HOME_SEQUENCE"
 
 #. type: Plain text
 #: src/config/core-components.adoc:356
 msgid "'ini.__L__.min_limit' - (float, in) [AXIS_L]MIN_LIMIT"
-msgstr ""
+msgstr "'ini.__L__.min_limit' - (float, in) [AXIS_L]MIN_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:357
 msgid "'ini.__L__.max_limit' - (float, in) [AXIS_L]MAX_LIMIT"
-msgstr ""
+msgstr "'ini.__L__.max_limit' - (float, in) [AXIS_L]MAX_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:358
 msgid "'ini.__L__.max_velocity' - (float, in) [AXIS_L]MAX_VELOCITY"
-msgstr ""
+msgstr "'ini.__L__.max_velocity' - (float, in) [AXIS_L]MAX_VELOCITY"
 
 #. type: Plain text
 #: src/config/core-components.adoc:359
 msgid "'ini.__L__.max_acceleration' - (float, in) [AXIS_L]MAX_ACCELERATION"
-msgstr ""
+msgstr "'ini.__L__.max_acceleration' - (float, in) [AXIS_L]MAX_ACCELERATION"
 
 #. type: Plain text
 #: src/config/core-components.adoc:369
@@ -13657,7 +13758,7 @@ msgstr ""
 #. type: Plain text
 #: src/config/core-components.adoc:371
 msgid "'ini.traj_arc_blend_enable' - (bit, in) [TRAJ]ARC_BLEND_ENABLE"
-msgstr ""
+msgstr "'ini.traj_arc_blend_enable' - (bit, in) [TRAJ]ARC_BLEND_ENABLE"
 
 #. type: Plain text
 #: src/config/core-components.adoc:372
@@ -13665,12 +13766,15 @@ msgid ""
 "'ini.traj_arc_blend_fallback_enable' - (bit, in) "
 "[TRAJ]ARC_BLEND_FALLBACK_ENABLE"
 msgstr ""
+"'ini.traj_arc_blend_fallback_enable' - (bit, in) "
+"[TRAJ]ARC_BLEND_FALLBACK_ENABLE"
 
 #. type: Plain text
 #: src/config/core-components.adoc:373
 msgid ""
 "'ini.traj_arc_blend_gap_cycles' - (float, in) [TRAJ]ARC_BLEND_GAP_CYCLES"
 msgstr ""
+"'ini.traj_arc_blend_gap_cycles' - (float, in) [TRAJ]ARC_BLEND_GAP_CYCLES"
 
 #. type: Plain text
 #: src/config/core-components.adoc:374
@@ -13678,11 +13782,13 @@ msgid ""
 "'ini.traj_arc_blend_optimization_depth' - (float, in) "
 "[TRAJ]ARC_BLEND_OPTIMIZATION_DEPTH"
 msgstr ""
+"'ini.traj_arc_blend_optimization_depth' - (float, in) "
+"[TRAJ]ARC_BLEND_OPTIMIZATION_DEPTH"
 
 #. type: Plain text
 #: src/config/core-components.adoc:375
 msgid "'ini.traj_arc_blend_ramp_freq' - (float, in) [TRAJ]ARC_BLEND_RAMP_FREQ"
-msgstr ""
+msgstr "'ini.traj_arc_blend_ramp_freq' - (float, in) [TRAJ]ARC_BLEND_RAMP_FREQ"
 
 #. type: Plain text
 #: src/config/core-components.adoc:380
@@ -13700,16 +13806,17 @@ msgstr ""
 msgid ""
 "'ini.traj_default_acceleration' - (float, in) [TRAJ]DEFAULT_ACCELERATION"
 msgstr ""
+"'ini.traj_default_acceleration' - (float, in) [TRAJ]DEFAULT_ACCELERATION"
 
 #. type: Plain text
 #: src/config/core-components.adoc:383
 msgid "'ini.traj_default_velocity' - (float, in) [TRAJ]DEFAULT_VELOCITY"
-msgstr ""
+msgstr "'ini.traj_default_velocity' - (float, in) [TRAJ]DEFAULT_VELOCITY"
 
 #. type: Plain text
 #: src/config/core-components.adoc:384
 msgid "'ini.traj_max_acceleration' - (float, in) [TRAJ]MAX_ACCELERATION"
-msgstr ""
+msgstr "'ini.traj_max_acceleration' - (float, in) [TRAJ]MAX_ACCELERATION"
 
 #. type: Title =
 #: src/config/ini-config.adoc:5
@@ -75525,11 +75632,15 @@ msgid ""
 "Default is _WARNING_, that means _WARNING_, _ERROR_ and _CRITICAL_ are "
 "printed."
 msgstr ""
+"Порядок: _VERBOSE_, _DEBUG_, _INFO_, _WARNING_, _ERROR_, _CRITICAL_. По "
+"умолчанию установлено значение _WARNING_, что означает, что печатаются "
+"_WARNING_, _ERROR_ и _CRITICAL_."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:493
 msgid "You can specify the log level in the INI file like this:"
 msgstr ""
+"Вы можете указать уровень детализации журнала в INI-файле следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:497
@@ -75538,11 +75649,13 @@ msgid ""
 "[DISPLAY]\n"
 "DISPLAY = gmoccapy <log_level_param>\n"
 msgstr ""
+"[DISPLAY]\n"
+"DISPLAY = gmoccapy <log_level_param>\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:499
 msgid "using these parameters:"
-msgstr ""
+msgstr "используя эти параметры:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:505
@@ -75554,12 +75667,17 @@ msgid ""
 "VERBOSE     -v\n"
 "ERROR       -q\n"
 msgstr ""
+"Log level   <log_level_param>\n"
+"DEBUG       -d\n"
+"INFO        -i\n"
+"VERBOSE     -v\n"
+"ERROR       -q\n"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:507
 #, no-wrap
 msgid "Example: Configure logging to print only errors"
-msgstr ""
+msgstr "Пример: Настройка ведения журнала для записи только ошибок"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:512
@@ -75568,11 +75686,13 @@ msgid ""
 "[DISPLAY]\n"
 "DISPLAY = gmoccapy -q\n"
 msgstr ""
+"[DISPLAY]\n"
+"DISPLAY = gmoccapy -q\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:515
 msgid "You can specify where to save the log file:"
-msgstr ""
+msgstr "Вы можете указать, где сохранить файл журнала:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:519
@@ -75581,12 +75701,16 @@ msgid ""
 "[DISPLAY]\n"
 "LOG_FILE = gmoccapy.log\n"
 msgstr ""
+"[DISPLAY]\n"
+"LOG_FILE = gmoccapy.log\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:521
 msgid ""
 "If `LOG_FILE` is not set, logging happens to `$HOME/<base_log_name>.log`."
 msgstr ""
+"Если `LOG_FILE` не установлен, журналирование происходит в `$HOME/"
+"<base_log_name>.log`."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:527
@@ -75595,6 +75719,10 @@ msgid ""
 "The goal is to get a GUI that may be operated in a tool shop, completely/"
 "mostly without mouse or keyboard."
 msgstr ""
+"GMOCCAPY экспортирует несколько контактов HAL, чтобы иметь возможность "
+"реагировать на аппаратные устройства. Цель состоит в том, чтобы получить "
+"ГИП, которым можно было бы управлять в магазине инструментов полностью/в "
+"основном без мыши или клавиатуры."
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:532
@@ -75603,6 +75731,9 @@ msgid ""
 "file.  When GMOCCAPY is started, it creates the HAL pins for the GUI then it "
 "executes the post-GUI HAL file named in the INI file:"
 msgstr ""
+"Все подключения к контактам GMOCCAPY вам придется выполнить в файле "
+"postgui.hal. При запуске GMOCCAPY он создает контакты HAL для ГИП, а затем "
+"выполняет post-GUI файл HAL, указанный в INI файле:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:536
@@ -75611,6 +75742,8 @@ msgid ""
 "[HAL]\n"
 "POSTGUI_HALFILE=<filename>\n"
 msgstr ""
+"[HAL]\n"
+"POSTGUI_HALFILE=<filename>\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:541
@@ -75620,12 +75753,20 @@ msgid ""
 "These commands are executed after the screen is built, guaranteeing the widget's HAL pins are available.\n"
 "You can have multiple line of `POSTGUI_HALFILE=<filename>` in the INI file. Each will be run one after the other in the order they appear."
 msgstr ""
+"Обычно `<filename>` представляет собой базовое имя конфигурации + `_postgui."
+"hal`, например. `lathe_postgui.hal`, но может быть любым допустимым именем "
+"файла.\n"
+"Эти команды выполняются после построения экрана, гарантируя доступность "
+"контактов HAL виджета.\n"
+"В INI-файле может быть несколько строк `POSTGUI_HALFILE=<filename>`. Каждый "
+"из них будет запускаться один за другим в том порядке, в котором они "
+"появляются."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:543
 #, no-wrap
 msgid "Right and Bottom Button Lists"
-msgstr ""
+msgstr "Списки правых и нижних кнопок"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:548
@@ -75635,16 +75776,21 @@ msgid ""
 "bottom button list will change very often.  The buttons are count from up to "
 "down and from left to right beginning with 0."
 msgstr ""
+"На экране есть два основных списка кнопок: один справа, другой внизу. Правые "
+"кнопки не будут меняться во время работы, но список нижних кнопок будет "
+"меняться очень часто. Кнопки отсчитываются сверху вниз и слева направо, "
+"начиная с 0."
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:551
 msgid "The pin names have changed in GMOCCAPY 2 to order them in a better way."
 msgstr ""
+"Названия контактов были изменены в GMOCCAPY 2, чтобы лучше их упорядочить."
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:553
 msgid "The pins for the right (vertical) buttons are:"
-msgstr ""
+msgstr "Контакты для правых (вертикальных) кнопок:"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:555
@@ -220967,6 +221113,11 @@ msgid ""
 "the start of every chain of spindle-synchronized moves; and if in CSS mode, "
 "at every rapid-E<gt>feed transition."
 msgstr ""
+"Движение будет приостановлено до тех пор, пока этот контакт не станет TRUE, "
+"при следующих условиях: перед первым перемещением подачи после каждого "
+"запуска шпинделя или изменения скорости; перед началом каждой цепочки "
+"синхронизированных со шпинделем движений; а если в режиме CSS, то при каждом "
+"переходе быстрой-E<gt>подачи ."
 
 #. type: TP
 #: man/man9/motion.9:590

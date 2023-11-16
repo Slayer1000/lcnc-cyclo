@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-11-01 08:44+0100\n"
-"PO-Revision-Date: 2023-11-10 21:46+0000\n"
+"PO-Revision-Date: 2023-11-16 15:13+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.2-dev\n"
+"X-Generator: Weblate 5.2\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -11284,6 +11284,17 @@ msgid ""
 "has been designed to thwart or discourage subsequent modification by readers "
 "is not Transparent. A copy that is not \"Transparent\" is called \"Opaque\"."
 msgstr ""
+"\"Прозрачная\" копия Документа означает машиночитаемую копию, представленную "
+"в формате, спецификация которого доступна широкой публике, содержание "
+"которого может быть просмотрено и отредактировано прямо и понятно с помощью "
+"обычных текстовых редакторов или (для изображений, состоящих из пикселей) "
+"общедоступных программ рисования или (для рисунков) какой-либо широко "
+"доступный редактор рисунков, который подходит для ввода в форматировщики "
+"текста или для автоматического перевода в различные форматы, подходящие для "
+"ввода в форматировщики текста. Копия, сделанная в формате файла \"Прозрачный"
+"\", разметка которого была разработана для предотвращения или избегания "
+"последующего изменения читателями, не является \"Прозрачной\". Копия, "
+"которая не является \"Прозрачной\", называется \"Непрозрачной\"."
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:102
@@ -13822,33 +13833,34 @@ msgstr "'ini.traj_max_acceleration' - (float, in) [TRAJ]MAX_ACCELERATION"
 #: src/config/ini-config.adoc:5
 #, no-wrap
 msgid "INI Configuration(((INI Configuration)))"
-msgstr ""
+msgstr "INI Конфигурация(((INI Configuration)))"
 
 #. type: Title ==
 #: src/config/ini-config.adoc:13
 #, no-wrap
 msgid "The INI File Components(((INI File,Components)))"
-msgstr ""
+msgstr "Компоненты INI-файла(((INI File,Components)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:16
 msgid "A typical INI file follows a rather simple layout that includes;"
 msgstr ""
+"Типичный INI-файл имеет довольно простую структуру, которая включает в себя:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:18
 msgid "comments"
-msgstr ""
+msgstr "комментарии"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:19
 msgid "sections"
-msgstr ""
+msgstr "разделы"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:20
 msgid "variables"
-msgstr ""
+msgstr "переменные"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:23
@@ -13856,12 +13868,14 @@ msgid ""
 "Each of these elements is separated on single lines.  Each end of line or "
 "newline character creates a new element."
 msgstr ""
+"Каждый из этих элементов разделен на отдельные строки. Каждый конец строки "
+"или символ новой строки создает новый элемент."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:24
 #, no-wrap
 msgid "Comments(((INI File,Components,Comments)))"
-msgstr ""
+msgstr "Комментарии(((INI File,Components,Comments)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:29
@@ -13871,6 +13885,10 @@ msgid ""
 "by the software.  Comments can be used to describe what an INI element will "
 "do."
 msgstr ""
+"Строка комментария начинается с ; или символа #. Когда программа чтения INI "
+"видит любую из этих меток в начале строки, остальная часть строки "
+"игнорируется программным обеспечением. Комментарии можно использовать для "
+"описания того, что будет делать элемент INI."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:34
@@ -13879,6 +13897,8 @@ msgid ""
 "; This is my mill configuration file.\n"
 "# I set it up on January 12, 2012\n"
 msgstr ""
+"; This is my mill configuration file.\n"
+"# I set it up on January 12, 2012\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:38
@@ -13886,6 +13906,8 @@ msgid ""
 "Comments can also be used to 'turn off' a variable.  This makes it easier to "
 "pick between different variables."
 msgstr ""
+"Комментарии также можно использовать для 'отключения' переменной. Это "
+"облегчает выбор между различными переменными."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:43
@@ -13894,6 +13916,8 @@ msgid ""
 "DISPLAY = axis\n"
 "# DISPLAY = touchy\n"
 msgstr ""
+"DISPLAY = axis\n"
+"# DISPLAY = touchy\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:47
@@ -13902,6 +13926,9 @@ msgid ""
 "is commented out.  If someone carelessly edits a list like this and leaves "
 "two of the lines uncommented, the first one encountered will be used."
 msgstr ""
+"В этом списке переменной DISPLAY будет присвоено значение axis, поскольку "
+"другая закомментирована. Если кто-то неосторожно отредактирует такой список "
+"и оставит две строки без комментариев, будет использована первая встреченная."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:49
@@ -13909,12 +13936,14 @@ msgid ""
 "Note that inside a variable, the \"#\" and \";\" characters do not denote "
 "comments:"
 msgstr ""
+"Обратите внимание, что внутри переменной символы «#» и «;» символы не "
+"обозначают комментарии:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:53
 #, no-wrap
 msgid "INCORRECT = value     # and a comment\n"
-msgstr ""
+msgstr "INCORRECT = value     # and a comment\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:56
@@ -13923,12 +13952,14 @@ msgid ""
 "# Correct Comment\n"
 "CORRECT = value\n"
 msgstr ""
+"# Correct Comment\n"
+"CORRECT = value\n"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:59
 #, no-wrap
 msgid "Sections(((INI File,Components,Sections)))"
-msgstr ""
+msgstr "Разделы(((INI File,Components,Sections)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:65
@@ -13938,16 +13969,19 @@ msgid ""
 "unimportant.  Sections begin at the section name and end at the next section "
 "name."
 msgstr ""
+"Связанные части файла INI разделены на разделы. Имя раздела заключено в "
+"скобки, например: `[THIS_SECTION]`. Порядок разделов неважен. Разделы "
+"начинаются с имени раздела и заканчиваются именем следующего раздела."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:67
 msgid "The following sections are used by LinuxCNC:"
-msgstr ""
+msgstr "Следующие разделы используются LinuxCNC:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:69
 msgid "<<sub:ini:sec:emc,`[EMC]`>> general information"
-msgstr ""
+msgstr "<<sub:ini:sec:emc,`[EMC]`>> общие сведения"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:70
@@ -13955,17 +13989,21 @@ msgid ""
 "<<sub:ini:sec:display,`[DISPLAY]`>> settings related to the graphical user "
 "interface"
 msgstr ""
+"<<sub:ini:sec:display,`[DISPLAY]`>> настройки, связанные с графическим "
+"интерфейсом пользователя"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:71
 msgid "<<sub:ini:sec:filter,`[FILTER]`>> settings input filter programs"
-msgstr ""
+msgstr "<<sub:ini:sec:filter,`[FILTER]`>> настройки программ входного фильтра"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:72
 msgid ""
 "<<sub:ini:sec:rs274ngc,`[RS274NGC]`>> settings used by the G-code interpreter"
 msgstr ""
+"<<sub:ini:sec:rs274ngc,`[RS274NGC]`>> настройки, используемые "
+"интерпретатором G-кода"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:73
@@ -13973,21 +14011,24 @@ msgid ""
 "<<sub:ini:sec:emcmot,`[EMCMOT]`>> settings used by the real time motion "
 "controller"
 msgstr ""
+"<<sub:ini:sec:emcmot,`[EMCMOT]`>> настройки, используемые контроллером "
+"движения в реальном времени"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:74
 msgid "<<sub:ini:sec:task,`[TASK]`>> settings used by the task controller"
 msgstr ""
+"<<sub:ini:sec:task,`[TASK]`>> настройки, используемые контроллером задач"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:75
 msgid "<<sub:ini:sec:hal,`[HAL]`>> specifies .hal files"
-msgstr ""
+msgstr "<<sub:ini:sec:hal,`[HAL]`>> указывает файлы .hal"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:76
 msgid "<<sub:ini:sec:halui,`[HALUI]`>> MDI commands used by HALUI"
-msgstr ""
+msgstr "<<sub:ini:sec:halui,`[HALUI]`>> Команды MDI, используемые HALUI"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:77
@@ -13995,6 +14036,8 @@ msgid ""
 "<<sub:ini:sec:applications,`[APPLICATIONS]`>> Other applications to be "
 "started by LinuxCNC"
 msgstr ""
+"<<sub:ini:sec:applications,`[APPLICATIONS]`>> Другие приложения, запускаемые "
+"LinuxCNC"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:78
@@ -14002,32 +14045,36 @@ msgid ""
 "<<sub:ini:sec:traj,`[TRAJ]`>> additional settings used by the real time "
 "motion controller"
 msgstr ""
+"<<sub:ini:sec:traj,`[TRAJ]`>> дополнительные настройки, используемые "
+"контроллером движения в реальном времени"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:79
 msgid "<<sub:ini:sec:joint-num,`[JOINT_n]`>> individual joint variables"
-msgstr ""
+msgstr "<<sub:ini:sec:joint-num,`[JOINT_n]`>> переменные отдельного сочленения"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:80
 msgid "<<sub:ini:sec:axis-letter,`[AXIS_l]`>> individual axis variables"
-msgstr ""
+msgstr "<<sub:ini:sec:axis-letter,`[AXIS_l]`>> переменные отдельной оси"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:81
 msgid "<<sub:ini:sec:kins,`[KINS]`>> kinematics variables"
-msgstr ""
+msgstr "<<sub:ini:sec:kins,`[KINS]`>> кинематические переменные"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:82
 msgid "<<sub:ini:sec:emcio,`[EMCIO]`>> settings used by the I/O Controller"
 msgstr ""
+"<<sub:ini:sec:emcio,`[EMCIO]`>> настройки, используемые контроллером "
+"ввода-вывода"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:84
 #, no-wrap
 msgid "Variables(((INI File,Components,Variables)))"
-msgstr ""
+msgstr "Переменные(((INI File,Components,Variables)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:90
@@ -14038,18 +14085,23 @@ msgid ""
 "string symbols if you want to or need to.  A variable name is often called a "
 "keyword."
 msgstr ""
+"Строка переменной состоит из имени переменной, знака равенства (`=`) и "
+"значения. Все, начиная с первого символа, отличного от пробела, после `=` и "
+"до конца строки, передается как значение, поэтому вы можете вставлять "
+"пробелы в строковые символы, если хотите или нуждаетесь в этом. Имя "
+"переменной часто называют ключевым словом."
 
 #. type: Block title
 #: src/config/ini-config.adoc:91
 #, no-wrap
 msgid "Variable Example"
-msgstr ""
+msgstr "Пример переменной"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:95
 #, no-wrap
 msgid "MACHINE = My Machine\n"
-msgstr ""
+msgstr "MACHINE = My Machine\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:100
@@ -14058,17 +14110,21 @@ msgid ""
 "(\\) character.  A maximum of `MAX_EXTEND_LINES` (==20) are allowed.  There "
 "must be no whitespace following the trailing backslash character."
 msgstr ""
+"Строка переменной может быть расширена до нескольких строк с помощью "
+"конечного символа обратной косой черты (\\). Разрешается максимум "
+"`MAX_EXTEND_LINES` (==20). После символа обратной косой черты не должно быть "
+"пробелов."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:102
 msgid "Section identifiers may not be extended to multiple lines."
-msgstr ""
+msgstr "Идентификаторы разделов не могут быть расширены на несколько строк."
 
 #. type: Block title
 #: src/config/ini-config.adoc:103
 #, no-wrap
 msgid "Variable with Line extends Example"
-msgstr ""
+msgstr "Пример переменной с расширенной строкой"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:113
@@ -14082,12 +14138,19 @@ msgid ""
 "ini.1.max_velocity \\\n"
 "ini.2.max_velocity\n"
 msgstr ""
+"APP = sim_pin \\\n"
+"ini.0.max_acceleration \\\n"
+"ini.1.max_acceleration \\\n"
+"ini.2.max_acceleration \\\n"
+"ini.0.max_velocity \\\n"
+"ini.1.max_velocity \\\n"
+"ini.2.max_velocity\n"
 
 #. type: Block title
 #: src/config/ini-config.adoc:115
 #, no-wrap
 msgid "Boolean Variables"
-msgstr ""
+msgstr "Логические переменные"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:118
@@ -14095,6 +14158,8 @@ msgid ""
 "Boolean values can be on one of `TRUE`, `YES` or `1` for true/enabled and "
 "one of `FALSE`, `NO` or `0` for false/disabled. The case is ignored."
 msgstr ""
+"Логические значения могут быть одним из TRUE, YES или 1 для true/enabled и "
+"одним из FALSE, NO или 0 для false/disabled. Регистр игнорируется."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:120
@@ -14102,6 +14167,8 @@ msgid ""
 "The following sections detail each section of the configuration file, using "
 "sample values for the configuration lines."
 msgstr ""
+"В следующих разделах подробно описан каждый раздел файла конфигурации с "
+"использованием примеров значений для строк конфигурации."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:122
@@ -14109,12 +14176,16 @@ msgid ""
 "Variables that are used by LinuxCNC must always use the section names and "
 "variable names as shown."
 msgstr ""
+"Переменные, используемые LinuxCNC, всегда должны использовать имена разделов "
+"и имена переменных, как показано."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:124
 #, no-wrap
 msgid "Custom Sections and Variables(((INI File,Components,Custom sections and variables)))"
 msgstr ""
+"Пользовательские разделы и переменные(((INI File,Components,Custom sections "
+"and variables)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:127
@@ -14122,6 +14193,8 @@ msgid ""
 "Most sample configurations use custom sections and variables to put all of "
 "the settings into one location for convenience."
 msgstr ""
+"В большинстве примеров конфигураций используются настраиваемые разделы и "
+"переменные, позволяющие для удобства разместить все настройки в одном месте."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:129
@@ -14129,12 +14202,16 @@ msgid ""
 "To add a custom variable to an existing LinuxCNC section, simply include the "
 "variable in that section."
 msgstr ""
+"Чтобы добавить пользовательскую переменную в существующий раздел LinuxCNC, "
+"просто включите переменную в этот раздел."
 
 #. type: Block title
 #: src/config/ini-config.adoc:130
 #, no-wrap
 msgid "Custom Variable Example, assigning the value 'LINEAR' to the variable 'TYPE', and the value '16000' to the variable 'SCALE'."
 msgstr ""
+"Пример пользовательской переменной: присвоение значения 'LINEAR' переменной "
+"'TYPE' и значения '16000' переменной 'SCALE'."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:137
@@ -14145,6 +14222,10 @@ msgid ""
 "...\n"
 "SCALE = 16000\n"
 msgstr ""
+"[JOINT_0]\n"
+"TYPE = LINEAR\n"
+"...\n"
+"SCALE = 16000\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:140
@@ -14152,12 +14233,14 @@ msgid ""
 "To introduce a custom section with its own variables, add the section and "
 "variables to the INI file."
 msgstr ""
+"Чтобы ввести пользовательский раздел с собственными переменными, добавьте "
+"раздел и переменные в INI-файл."
 
 #. type: Block title
 #: src/config/ini-config.adoc:141
 #, no-wrap
 msgid "Custom Section Example"
-msgstr ""
+msgstr "Пример пользовательского раздела"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:148
@@ -14168,6 +14251,10 @@ msgid ""
 "Z_OFFSET = 12\n"
 "Z_SAFE_DISTANCE = -10\n"
 msgstr ""
+"[PROBE]\n"
+"Z_FEEDRATE = 50\n"
+"Z_OFFSET = 12\n"
+"Z_SAFE_DISTANCE = -10\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:151
@@ -14175,12 +14262,14 @@ msgid ""
 "To use the custom variables in your HAL file, put the section and variable "
 "name in place of the value."
 msgstr ""
+"Чтобы использовать пользовательские переменные в файле HAL, поместите раздел "
+"и имя переменной вместо значения."
 
 #. type: Block title
 #: src/config/ini-config.adoc:152
 #, no-wrap
 msgid "HAL Example"
-msgstr ""
+msgstr "HAL Пример"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:157
@@ -14189,6 +14278,8 @@ msgid ""
 "setp offset.1.offset [PROBE]Z_OFFSET\n"
 "setp stepgen.0.position-scale [JOINT_0]SCALE\n"
 msgstr ""
+"setp offset.1.offset [PROBE]Z_OFFSET\n"
+"setp stepgen.0.position-scale [JOINT_0]SCALE\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:161
@@ -14196,6 +14287,8 @@ msgid ""
 "The value stored in the variable must match the type specified by the "
 "component pin."
 msgstr ""
+"Значение, хранящееся в переменной, должно соответствовать типу, указанному "
+"контактом компонента."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:164
@@ -14204,12 +14297,16 @@ msgid ""
 "`#<_ini[section]variable>`.  The following example shows a simple Z-axis "
 "touch-off routine for a router or mill using a probe plate."
 msgstr ""
+"Чтобы использовать пользовательские переменные в G-коде, используйте "
+"синтаксис глобальных переменных `#<_ini[section]variable>`. В следующем "
+"примере показана простая процедура касания оси Z для фрезерного станка с "
+"использованием зондовой пластины."
 
 #. type: Block title
 #: src/config/ini-config.adoc:165
 #, no-wrap
 msgid "G-code Example"
-msgstr ""
+msgstr "Пример G-code"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:173
@@ -14221,12 +14318,17 @@ msgid ""
 "G1 Z#5063\n"
 "G10 L20 P0 Z#<_ini[probe]z_offset>\n"
 msgstr ""
+"G91\n"
+"G38.2 Z#<_ini[probe]z_safe_distance> F#<_ini[probe]z_feedrate>\n"
+"G90\n"
+"G1 Z#5063\n"
+"G10 L20 P0 Z#<_ini[probe]z_offset>\n"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:176
 #, no-wrap
 msgid "Include Files(((INI File,Components,Include)))"
-msgstr ""
+msgstr "Вложение файлов(((INI File,Components,Include)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:179
@@ -14234,54 +14336,57 @@ msgid ""
 "An INI file may include the contents of another file by using a #INCLUDE "
 "directive."
 msgstr ""
+"Файл INI может включать содержимое другого файла с помощью директивы "
+"#INCLUDE."
 
 #. type: Block title
 #: src/config/ini-config.adoc:180
 #, no-wrap
 msgid "#INCLUDE Format"
-msgstr ""
+msgstr "#INCLUDE Формат"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:184
 #, no-wrap
 msgid "#INCLUDE filename\n"
-msgstr ""
+msgstr "#INCLUDE filename\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:187
 msgid "The filename can be specified as:"
-msgstr ""
+msgstr "Имя файла может быть указано как:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:189
 msgid "a file in the same directory as the INI file"
-msgstr ""
+msgstr "файл в том же каталоге, что и файл INI"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:190
 msgid "a file located relative to the working directory"
-msgstr ""
+msgstr "файл, расположенный относительно рабочего каталога"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:191
 msgid "an absolute file name (starts with a /)"
-msgstr ""
+msgstr "файл, расположенный относительно рабочего каталога"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:192
 msgid "a user-home-relative file name (starts with a ~)"
 msgstr ""
+"имя файла относительно-домашнего-каталога -пользователя (начинается с ~)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:194
 msgid "Multiple #INCLUDE directives are supported."
-msgstr ""
+msgstr "Поддерживается несколько директив #INCLUDE."
 
 #. type: Block title
 #: src/config/ini-config.adoc:195
 #, no-wrap
 msgid "#INCLUDE Examples"
-msgstr ""
+msgstr "#INCLUDE Примеры"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:203
@@ -14293,6 +14398,11 @@ msgid ""
 "#INCLUDE /home/myusername/myincludes/display.inc\n"
 "#INCLUDE ~/linuxcnc/myincludes/rs274ngc.inc\n"
 msgstr ""
+"#INCLUDE joint_0.inc\n"
+"#INCLUDE ../parallel/joint_1.inc\n"
+"#INCLUDE below/joint_2.inc\n"
+"#INCLUDE /home/myusername/myincludes/display.inc\n"
+"#INCLUDE ~/linuxcnc/myincludes/rs274ngc.inc\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:208
@@ -14302,18 +14412,22 @@ msgid ""
 "extension is '.inc'.  Do _not_ use a file extension of '.ini' for included "
 "files."
 msgstr ""
+"Директивы #INCLUDE поддерживаются только для одного уровня расширения — "
+"включенный файл не может включать дополнительные файлы. Рекомендуемое "
+"расширение файла — '.inc'. _Не_ используйте расширение '.ini' для включенных "
+"файлов."
 
 #. type: Title ==
 #: src/config/ini-config.adoc:210
 #, no-wrap
 msgid "INI File Sections(((INI File,Sections)))"
-msgstr ""
+msgstr "Разделы INI файла(((INI File,Sections)))"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:213
 #, no-wrap
 msgid "[EMC] Section(((INI File,Sections,[EMC] Section)))"
-msgstr ""
+msgstr "[EMC] Раздел(((INI File,Sections,[EMC] Section)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:217
@@ -14322,6 +14436,9 @@ msgid ""
 "than 1.1 will cause the configuration checker to run and try to update the "
 "configuration to the new style joint axes type of configuration."
 msgstr ""
+"`VERSION = 1.1` - Номер версии конфигурации. Любое значение, отличное от "
+"1,1, приведет к запуску средства проверки конфигурации и попытке обновления "
+"конфигурации до нового стиля сочленений типов осей конфигурации ."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:219
@@ -14330,6 +14447,9 @@ msgid ""
 "printed out at the top of most graphical interfaces.  You can put whatever "
 "you want here as long as you make it a single line long."
 msgstr ""
+"`MACHINE = My Controller` - Это имя контроллера, которое отображается в "
+"верхней части большинства графических интерфейсов. Вы можете поместить сюда "
+"все, что захотите, главное, чтобы это было в одну строку."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:221
@@ -14338,6 +14458,10 @@ msgid ""
 "is run from a <<faq:terminal,terminal>>.  Debug flags are usually only "
 "useful to developers. See src/emc/nml_intf/debugflags.h for other settings."
 msgstr ""
+"`DEBUG = 0` - Уровень отладки 0 означает, что сообщения не будут выводиться "
+"при запуске LinuxCNC из <<faq:terminal,terminal>>. Флаги отладки обычно "
+"полезны только разработчикам. Другие настройки см. в src/emc/nml_intf/"
+"debugflags.h."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:222
@@ -14345,12 +14469,15 @@ msgid ""
 "`NML_FILE = /usr/share/linuxcnc/linuxcnc.nml` - Set this if you want to use "
 "a non-default NML configuration file."
 msgstr ""
+"`NML_FILE = /usr/share/linuxcnc/linuxcnc.nml` - Установите это значение, "
+"если вы хотите использовать файл конфигурации NML, отличный от используемого "
+"по умолчанию."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:224
 #, no-wrap
 msgid "[DISPLAY] Section(((INI File,Sections,[DISPLAY] Section)))"
-msgstr ""
+msgstr "[DISPLAY] Раздел(((INI File,Sections,[DISPLAY] Section)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:231
@@ -14363,6 +14490,14 @@ msgid ""
 "connections for hardware controls.  Descriptions of the interfaces are in "
 "the Interfaces section of the User Manual."
 msgstr ""
+"Различные программы пользовательского интерфейса используют разные "
+"параметры, и не каждый параметр поддерживается каждым пользовательским "
+"интерфейсом. Существует несколько интерфейсов, таких как AXIS, GMOCCAPY, "
+"Touchy, QtVCP's QtDragon и Gscreen. AXIS — это интерфейс для использования с "
+"обычным компьютером и монитором, Touchy — для использования с сенсорными "
+"экранами. GMOCCAPY можно использовать обоими способами, а также предлагает "
+"множество соединений для управления оборудованием. Описания интерфейсов "
+"находятся в разделе Интерфейсы Руководства пользователя."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:234
@@ -14372,6 +14507,11 @@ msgid ""
 "`touchy`, `gmoccapy`, `gscreen`, `tklinuxcnc`, `qtvcp`, `qtvcp-qtdragon` or "
 "`qtvcp-qtplasmac`."
 msgstr ""
+"`DISPLAY = axis` - Имя файла исполняемого файла, предоставляющего "
+"используемый пользовательский интерфейс. Наиболее распространенными "
+"допустимыми параметрами являются (все в нижнем регистре): `axis`, `touchy`, "
+"`gmoccapy`, `gscreen`, `tklinuxcnc`, `qtvcp`, `qtvcp-qtdragon` или `qtvcp-"
+"qtplasmac`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:236
@@ -14381,6 +14521,10 @@ msgid ""
 "coordinate system reflects the G92 and G5__x__ coordinate offsets currently "
 "in effect."
 msgstr ""
+"`POSITION_OFFSET = RELATIVE` - Система координат (`RELATIVE` or `MACHINE`), "
+"которая будет отображаться на УЦИ при запуске пользовательского интерфейса. "
+"RELATIVE система координат отражает действующие в настоящее время смещения "
+"координат G92 и G5__x__."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:241
@@ -14392,6 +14536,12 @@ msgid ""
 "motors if they have feedback like most servo systems.  Typically the "
 "COMMANDED value is used."
 msgstr ""
+"`POSITION_FEEDBACK = COMMANDED` - Значение координаты (`COMMANDED` или "
+"`ACTUAL`), которое будет отображаться на УЦИ при запуске пользовательского "
+"интерфейса. В AXIS это можно изменить в меню View. COMMANDED позиция — это "
+"позиция, запрошенная LinuxCNC. ACTUAL положение — это положение обратной "
+"связи двигателей, если они имеют обратную связь, как и большинство "
+"сервосистем. Обычно используется значение COMMANDED."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:245
@@ -14404,6 +14554,13 @@ msgid ""
 "mini-language .  An error will be raised if the format can not accept a "
 "floating-point value."
 msgstr ""
+"`DRO_FORMAT_MM = %+08.6f` - Переопределить форматирование УЦИ по умолчанию в "
+"метрическом режиме (обычно 3 десятичных знака, дополненных пробелами до 6 "
+"цифр слева). В приведенном выше примере дополняются нулями, отображаются 6 "
+"десятичных цифр и принудительно отображается знак + для положительных чисел. "
+"Форматирование соответствует практике Python: https://docs.python.org/2/"
+"library/string.html#format-specification-mini-language. Если формат не может "
+"принять значение с плавающей запятой, то возникнет ошибка."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:249
@@ -68422,7 +68579,7 @@ msgstr ""
 #, no-wrap
 msgid "0 = default: left rotate, middle move,   right zoom\n"
 msgstr ""
-"0 = по умолчанию: левая поворот, средняя перемещение, правая "
+"0 = по умолчанию: левая вращение, средняя перемещение, правая "
 "масштабирование\n"
 
 #. type: Plain text
@@ -75796,108 +75953,108 @@ msgstr "Контакты для правых (вертикальных) кноп
 #: src/gui/gmoccapy.adoc:555
 #, no-wrap
 msgid "*gmoccapy.v-button.button-0* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-0* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:556
 #, no-wrap
 msgid "*gmoccapy.v-button.button-1* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-1* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:557
 #, no-wrap
 msgid "*gmoccapy.v-button.button-2* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-2* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:558
 #, no-wrap
 msgid "*gmoccapy.v-button.button-3* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-3* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:559
 #, no-wrap
 msgid "*gmoccapy.v-button.button-4* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-4* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:560
 #, no-wrap
 msgid "*gmoccapy.v-button.button-5* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-5* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:561
 #, no-wrap
 msgid "*gmoccapy.v-button.button-6* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-6* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:563
 msgid "For the bottom (horizontal) buttons they are:"
-msgstr ""
+msgstr "Для нижних (горизонтальных) кнопок это:"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:565
 #, no-wrap
 msgid "*gmoccapy.h-button.button-0* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-0* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:566
 #, no-wrap
 msgid "*gmoccapy.h-button.button-1* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-1* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:567
 #, no-wrap
 msgid "*gmoccapy.h-button.button-2* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-2* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:568
 #, no-wrap
 msgid "*gmoccapy.h-button.button-3* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-3* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:569
 #, no-wrap
 msgid "*gmoccapy.h-button.button-4* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-4* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:570
 #, no-wrap
 msgid "*gmoccapy.h-button.button-5* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-5* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:571
 #, no-wrap
 msgid "*gmoccapy.h-button.button-6* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-6* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:572
 #, no-wrap
 msgid "*gmoccapy.h-button.button-7* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-7* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:573
 #, no-wrap
 msgid "*gmoccapy.h-button.button-8* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-8* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:574
 #, no-wrap
 msgid "*gmoccapy.h-button.button-9* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-9* _(bit IN)_\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:578
@@ -75907,6 +76064,10 @@ msgid ""
 "functions.  So you don't have to take care about switching functions around "
 "in HAL, because that is done completely by GMOCCAPY!"
 msgstr ""
+"Поскольку кнопки в нижнем списке будут меняться в зависимости от режима и "
+"других воздействий, аппаратные кнопки будут активировать отображаемые "
+"функции. Таким образом, вам не нужно заботиться о переключении функций в "
+"HAL, потому что это полностью делает GMOCCAPY!"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:580
@@ -75914,12 +76075,14 @@ msgid ""
 "For a three axes XYZ machine the HAL pins will react as shown in the "
 "following three tables:"
 msgstr ""
+"Для трехосного станка XYZ контакты HAL будут реагировать, как показано в "
+"следующих трех таблицах:"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:582
 #, no-wrap
 msgid "Functional assignment of horizontal buttons (1)"
-msgstr ""
+msgstr "Функциональное назначение горизонтальных кнопок (1)"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:585 src/gui/gmoccapy.adoc:602
@@ -75927,492 +76090,492 @@ msgstr ""
 #: src/hal/parallel-port.adoc:108
 #, no-wrap
 msgid "Pin"
-msgstr ""
+msgstr "Контакт"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:585
 #, no-wrap
 msgid "Manual Mode"
-msgstr ""
+msgstr "Ручной режим"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:585
 #, no-wrap
 msgid "MDI Mode"
-msgstr ""
+msgstr "Режим MDI"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:586
 #, no-wrap
 msgid "Auto Mode"
-msgstr ""
+msgstr "Автоматический режим"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:586 src/gui/gmoccapy.adoc:603
 #: src/gui/gmoccapy.adoc:620
 #, no-wrap
 msgid "gmoccapy.h-button.button-0"
-msgstr ""
+msgstr "gmoccapy.h-button.button-0"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:586
 #, no-wrap
 msgid "open homing button"
-msgstr ""
+msgstr "открыть кнопку исходной позиции"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:586
 #, no-wrap
 msgid "macro_0 or nothing"
-msgstr ""
+msgstr "macro_0 или ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:587
 #, no-wrap
 msgid "open file"
-msgstr ""
+msgstr "открыть файл"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:587 src/gui/gmoccapy.adoc:604
 #: src/gui/gmoccapy.adoc:621
 #, no-wrap
 msgid "gmoccapy.h-button.button-1"
-msgstr ""
+msgstr "gmoccapy.h-button.button-1"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:587
 #, no-wrap
 msgid "open touch off stuff"
-msgstr ""
+msgstr "открыть меню касания"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:587
 #, no-wrap
 msgid "macro_1 or nothing"
-msgstr ""
+msgstr "macro_1 или ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:588
 #, no-wrap
 msgid "reload program"
-msgstr ""
+msgstr "перезагрузить программу"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:588 src/gui/gmoccapy.adoc:605
 #: src/gui/gmoccapy.adoc:622
 #, no-wrap
 msgid "gmoccapy.h-button.button-2"
-msgstr ""
+msgstr "gmoccapy.h-button.button-2"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:588
 #, no-wrap
 msgid "macro_2 or nothing"
-msgstr ""
+msgstr "macro_2 или ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:589
 #, no-wrap
 msgid "run"
-msgstr ""
+msgstr "запуск"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:589 src/gui/gmoccapy.adoc:606
 #: src/gui/gmoccapy.adoc:623
 #, no-wrap
 msgid "gmoccapy.h-button.button-3"
-msgstr ""
+msgstr "gmoccapy.h-button.button-3"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:589
 #, no-wrap
 msgid "open tool dialogs"
-msgstr ""
+msgstr "открыть инструментальные диалоги"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:589
 #, no-wrap
 msgid "macro_3 or nothing"
-msgstr ""
+msgstr "macro_3 или ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:590
 #, no-wrap
 msgid "stop"
-msgstr ""
+msgstr "стоп"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:590 src/gui/gmoccapy.adoc:607
 #: src/gui/gmoccapy.adoc:624
 #, no-wrap
 msgid "gmoccapy.h-button.button-4"
-msgstr ""
+msgstr "gmoccapy.h-button.button-4"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:590
 #, no-wrap
 msgid "macro_4 or nothing"
-msgstr ""
+msgstr "macro_4 или ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:591
 #, no-wrap
 msgid "pause"
-msgstr ""
+msgstr "пауза"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:591 src/gui/gmoccapy.adoc:608
 #: src/gui/gmoccapy.adoc:625
 #, no-wrap
 msgid "gmoccapy.h-button.button-5"
-msgstr ""
+msgstr "gmoccapy.h-button.button-5"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:591
 #, no-wrap
 msgid "macro_5 or nothing"
-msgstr ""
+msgstr "macro_5 или ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:592
 #, no-wrap
 msgid "step by step"
-msgstr ""
+msgstr "шаг за шагом"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:592 src/gui/gmoccapy.adoc:609
 #: src/gui/gmoccapy.adoc:626
 #, no-wrap
 msgid "gmoccapy.h-button.button-6"
-msgstr ""
+msgstr "gmoccapy.h-button.button-6"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:592
 #, no-wrap
 msgid "macro_6 or nothing"
-msgstr ""
+msgstr "macro_6 или ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:593
 #, no-wrap
 msgid "run from line if enabled in settings, otherwise Nothing"
-msgstr ""
+msgstr "запускать из строки, если это разрешено в настройках, иначе ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:593 src/gui/gmoccapy.adoc:610
 #: src/gui/gmoccapy.adoc:627
 #, no-wrap
 msgid "gmoccapy.h-button.button-7"
-msgstr ""
+msgstr "gmoccapy.h-button.button-7"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:593
 #, no-wrap
 msgid "macro_7 or nothing"
-msgstr ""
+msgstr "macro_7 или ничего"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:594
 #, no-wrap
 msgid "optional blocks"
-msgstr ""
+msgstr "опциональные блоки"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:594 src/gui/gmoccapy.adoc:611
 #: src/gui/gmoccapy.adoc:628
 #, no-wrap
 msgid "gmoccapy.h-button.button-8"
-msgstr ""
+msgstr "gmoccapy.h-button.button-8"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:594 src/gui/gmoccapy.adoc:595
 #, no-wrap
 msgid "full-size preview"
-msgstr ""
+msgstr "полноэкранный предпросмотр"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:594
 #, no-wrap
 msgid "macro_8 or switch page to additional macros"
-msgstr ""
+msgstr "macro_8 или переключить страницу на дополнительные макросы"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:595 src/gui/gmoccapy.adoc:612
 #: src/gui/gmoccapy.adoc:629
 #, no-wrap
 msgid "gmoccapy.h-button.button-9"
-msgstr ""
+msgstr "gmoccapy.h-button.button-9"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:595
 #, no-wrap
 msgid "exit if machine is off, otherwise no reaction"
-msgstr ""
+msgstr "выйти, если станок выключен, иначе никакой реакции"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:595
 #, no-wrap
 msgid "open keyboard or abort if macro is running"
-msgstr ""
+msgstr "открыть клавиатуру или прервать работу, если макрос запущен"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:596
 #, no-wrap
 msgid "edit code"
-msgstr ""
+msgstr "редактировать код"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:599
 #, no-wrap
 msgid "Functional assignment of horizontal buttons (2)"
-msgstr ""
+msgstr "Функциональное назначение горизонтальных кнопок (2)"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:602
 #, no-wrap
 msgid "Settings Mode"
-msgstr ""
+msgstr "Режим настроек"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:602
 #, no-wrap
 msgid "Homing Mode"
-msgstr ""
+msgstr "Режим исходной позиции"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:603
 #, no-wrap
 msgid "Touch off Mode"
-msgstr ""
+msgstr "Режим касания"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:603
 #, no-wrap
 msgid "delete MDI history"
-msgstr ""
+msgstr "стереть историю MDI"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:604
 #, no-wrap
 msgid "edit offsets"
-msgstr ""
+msgstr "редактировать смещения"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:604
 #, no-wrap
 msgid "home all"
-msgstr ""
+msgstr "вернуть все в исходную позицию"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:605
 #, no-wrap
 msgid "touch X"
-msgstr ""
+msgstr "касание X"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:606
 #, no-wrap
 msgid "touch Y"
-msgstr ""
+msgstr "касание Y"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:606
 #, no-wrap
 msgid "home x"
-msgstr ""
+msgstr "исходная позиция x"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:607
 #, no-wrap
 msgid "touch Z"
-msgstr ""
+msgstr "касание Z"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:607
 #, no-wrap
 msgid "open classic ladder"
-msgstr ""
+msgstr "открыть язык релейных схем"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:607
 #, no-wrap
 msgid "home y"
-msgstr ""
+msgstr "исходная позиция y"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:608
 #, no-wrap
 msgid "open HAL scope"
-msgstr ""
+msgstr "октрыть HAL scope"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:608
 #, no-wrap
 msgid "home z"
-msgstr ""
+msgstr "исходная позиция z"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:609
 #, no-wrap
 msgid "open HAL status"
-msgstr ""
+msgstr "открыть HAL status"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:610
 #, no-wrap
 msgid "zero G92"
-msgstr ""
+msgstr "обнулить G92"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:610
 #, no-wrap
 msgid "open HAL meter"
-msgstr ""
+msgstr "окрыть HAL meter"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:611
 #, no-wrap
 msgid "open HAL calibration"
-msgstr ""
+msgstr "окрыть HAL calibration"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:611
 #, no-wrap
 msgid "unhome all"
-msgstr ""
+msgstr "вывести все из исходной позиции"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:612
 #, no-wrap
 msgid "set selected"
-msgstr ""
+msgstr "установить выбранное"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:612
 #, no-wrap
 msgid "open HAL show"
-msgstr ""
+msgstr "открыть HAL show"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:612 src/gui/gmoccapy.adoc:613
 #: src/gui/gmoccapy.adoc:629 src/gui/gmoccapy.adoc:630
 #, no-wrap
 msgid "back"
-msgstr ""
+msgstr "назад"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:616
 #, no-wrap
 msgid "Functional assignment of horizontal buttons (3)"
-msgstr ""
+msgstr "Функциональное назначение горизонтальных кнопок (3)"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:619
 #, no-wrap
 msgid "Tool Mode"
-msgstr ""
+msgstr "Режим инструмента"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:619
 #, no-wrap
 msgid "Edit Mode"
-msgstr ""
+msgstr "Режим редактирования"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:620
 #, no-wrap
 msgid "Select File"
-msgstr ""
+msgstr "Выбрать файл"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:620
 #, no-wrap
 msgid "delete tool(s)"
-msgstr ""
+msgstr "удалить инструмент(ы)"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:621
 #, no-wrap
 msgid "go to home directory"
-msgstr ""
+msgstr "перейти в домашний каталог"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:621
 #, no-wrap
 msgid "new tool"
-msgstr ""
+msgstr "новый инструмент"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:621
 #, no-wrap
 msgid "reload file"
-msgstr ""
+msgstr "перезагрузить файл"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:622
 #, no-wrap
 msgid "one directory level up"
-msgstr ""
+msgstr "на один каталог выше"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:622
 #, no-wrap
 msgid "reload tool table"
-msgstr ""
+msgstr "перезагрузить таблицу инструмента"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:622
 #, no-wrap
 msgid "save"
-msgstr ""
+msgstr "сохранить"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:623
 #, no-wrap
 msgid "apply changes"
-msgstr ""
+msgstr "применить изменения"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:623
 #, no-wrap
 msgid "save as"
-msgstr ""
+msgstr "сохранить как"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:624
 #, no-wrap
 msgid "move selection left"
-msgstr ""
+msgstr "двигать выделение влево"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:624
 #, no-wrap
 msgid "change tool by number T? M6"
-msgstr ""
+msgstr "сменить инструмент под номером Т? М6"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:625
 #, no-wrap
 msgid "move selection right"
-msgstr ""
+msgstr "двигать выделение вправо"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:625
 #, no-wrap
 msgid "set tool by number without change M61 Q?"
-msgstr ""
+msgstr "установить инструмент по номеру без изменения M61 Q?"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:626
 #, no-wrap
 msgid "jump to directory as set in settings"
-msgstr ""
+msgstr "перейти в каталог, указанный в настройках"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:626
 #, no-wrap
 msgid "change tool to the selected one"
-msgstr ""
+msgstr "сменить инструмент на выбранный"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:626
@@ -76424,24 +76587,24 @@ msgstr "Новый файл"
 #: src/gui/gmoccapy.adoc:628
 #, no-wrap
 msgid "select / ENTER"
-msgstr ""
+msgstr "выбрать / ENTER"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:628
 #, no-wrap
 msgid "touch of tool in Z"
-msgstr ""
+msgstr "касание инструмента в Z"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:628
 #, no-wrap
 msgid "show keyboard"
-msgstr ""
+msgstr "показать клавиатуру"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:633
 msgid "So we have 67 reactions with only 10 HAL pins!"
-msgstr ""
+msgstr "Итак, у нас есть 67 реакций всего с 10 контактами HAL!"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:637
@@ -76451,12 +76614,17 @@ msgid ""
 "the panel.  They are available in a sample configuration like shown in the "
 "<<gmoccapy-sim-hardware-button,image below>>."
 msgstr ""
+"Эти контакты предназначены для использования экрана без сенсорной панели или "
+"для защиты его от чрезмерного использования путем размещения аппаратных "
+"кнопок вокруг панели. Они доступны в примерной конфигурации, как показано на "
+"<<gmoccapy-sim-hardware-button, изображение ниже>>."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:639
 #, no-wrap
 msgid "Sample configuration \"gmoccapy_sim_hardware_button\" showing the side buttons"
 msgstr ""
+"Пример конфигурации \"gmoccapy_sim_hardware_button\" с боковыми кнопками"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:641
@@ -76464,12 +76632,14 @@ msgid ""
 "image:images/gmoccapy_sim_hardware_button_mid.png[align=\"left\","
 "link=\"images/gmoccapy_sim_hardware_button.png\"]"
 msgstr ""
+"image:images/gmoccapy_sim_hardware_button_mid.png[align=\"left\",link="
+"\"images/gmoccapy_sim_hardware_button.png\"]"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:642
 #, no-wrap
 msgid "Velocities and Overrides"
-msgstr ""
+msgstr "Скорости и переназначения"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:645
@@ -76477,6 +76647,8 @@ msgid ""
 "All sliders from GMOCCAPY can be connected to hardware encoders or hardware "
 "potentiometers."
 msgstr ""
+"Все слайдеры от GMOCCAPY можно подключить к аппаратным энкодерам или "
+"аппаратным потенциометрам."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:649
@@ -76485,124 +76657,163 @@ msgid ""
 "implemented.  Max velocity does not exist any more, it was replaced by rapid "
 "override due to the demand of many users."
 msgstr ""
+"В GMOCCAPY 3 имена некоторых контактов HAL изменились после реализации новых "
+"элементов управления. Максимальной скорости больше не существует, она была "
+"заменена быстрым переопределением по требованию многих пользователей."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:651
 msgid "To connect encoders, the following pins are exported:"
-msgstr ""
+msgstr "Для подключения энкодеров экспортируются следующие контакты:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:653
 #, no-wrap
 msgid "*gmoccapy.jog.jog-velocity.counts*                _(s32 IN)_ - Jog velocity\n"
 msgstr ""
+"*gmoccapy.jog.jog-velocity.counts*                _(s32 IN)_ - Скорость "
+"медленной подачи\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:654
 #, no-wrap
 msgid "*gmoccapy.jog.jog-velocity.count-enable*          _(bit IN)_ - Must be True, to enable counts\n"
 msgstr ""
+"*gmoccapy.jog.jog-velocity.count-enable*          _(bit IN)_ - Должно быть "
+"True, чтобы разрешить отсчеты\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:655
 #, no-wrap
 msgid "*gmoccapy.feed.feed-override.counts*              _(s32 IN)_ - feed override\n"
 msgstr ""
+"*gmoccapy.feed.feed-override.counts*              _(s32 IN)_ - "
+"переопределение подачи\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:656
 #, no-wrap
 msgid "*gmoccapy.feed.feed-override.count-enable*        _(bit IN)_ - Must be True, to enable counts\n"
 msgstr ""
+"*gmoccapy.feed.feed-override.count-enable*        _(bit IN)_ - Должно быть "
+"True, чтобы разрешить отсчеты\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:657
 #, no-wrap
 msgid "*gmoccapy.feed.reset-feed-override*               _(bit IN)_ - reset the feed override to *0%\n"
 msgstr ""
+"*gmoccapy.feed.reset-feed-override*               _(bit IN)_ - сбросить "
+"переопределение подачи на *0%\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:658
 #, no-wrap
 msgid "*gmoccapy.spindle.spindle-override.counts*        _(s32 IN)_ - spindle override\n"
 msgstr ""
+"*gmoccapy.spindle.spindle-override.counts*        _(s32 IN)_ - "
+"переопределение шпинделя\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:659
 #, no-wrap
 msgid "*gmoccapy.spindle.spindle-override.count-enable*  _(bit IN)_ - Must be True, to enable counts\n"
 msgstr ""
+"*gmoccapy.spindle.spindle-override.count-enable*  _(bit IN)_ - Должно быть "
+"True, чтобы разрешить отсчеты\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:660
 #, no-wrap
 msgid "*gmoccapy.spindle.reset-spindle-override*         _(bit IN)_ - reset the spindle override to *0%\n"
 msgstr ""
+"*gmoccapy.spindle.reset-spindle-override*         _(bit IN)_ - сбросить "
+"переопределение шпинделя на *0%\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:661
 #, no-wrap
 msgid "*gmoccapy.rapid.rapid-override.counts*            _(s32 IN)_ - Maximal Velocity of the *chine\n"
 msgstr ""
+"*gmoccapy.rapid.rapid-override.counts*            _(s32 IN)_ - Максимальная "
+"скорость станка\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:662
 #, no-wrap
 msgid "*gmoccapy.rapid.rapid-override.count-enable*      _(bit IN)_ - Must be True, to enable counts\n"
 msgstr ""
+"*gmoccapy.rapid.rapid-override.count-enable*      _(bit IN)_ - Должно быть "
+"True, чтобы разрешить отсчеты\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:664
 msgid "To connect potentiometers, use the following pins:"
-msgstr ""
+msgstr "Для подключения потенциометров используйте следующие контакты:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:666
 #, no-wrap
 msgid "*gmoccapy.jog.jog-velocity.direct-value*          _(float IN)_ - To adjust the jog velocity slider\n"
 msgstr ""
+"*gmoccapy.jog.jog-velocity.direct-value*          _(float IN)_ - Чтобы "
+"отрегулировать ползунок скорости медленной подачи\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:667
 #, no-wrap
 msgid "*gmoccapy.jog.jog-velocity.analog-enable*         _(bit IN)_   - Must be True, to allow analog inputs\n"
 msgstr ""
+"*gmoccapy.jog.jog-velocity.analog-enable*         _(bit IN)_   - Должно быть "
+"True, чтобы разрешить аналоговые входы\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:668
 #, no-wrap
 msgid "*gmoccapy.feed.feed-override.direct-value*        _(float IN)_ - To adjust the feed override slider\n"
 msgstr ""
+"*gmoccapy.feed.feed-override.direct-value*        _(float IN)_ - Настройка "
+"ползунка коррекции подачи\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:669
 #, no-wrap
 msgid "*gmoccapy.feed.feed-override.analog-enable*       _(bit IN)_   - Must be True, to allow analog inputs\n"
 msgstr ""
+"*gmoccapy.feed.feed-override.analog-enable*       _(bit IN)_   - Должно быть "
+"True, чтобы разрешить аналоговые входы.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:670
 #, no-wrap
 msgid "*gmoccapy.spindle.spindle-override.direct-value*  _(float IN)_ - To adjust the spindle override slider\n"
 msgstr ""
+"*gmoccapy.spindle.spindle-override.direct-value*  _(float IN)_ - Чтобы "
+"отрегулировать ползунок переопределения шпинделя\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:671
 #, no-wrap
 msgid "*gmoccapy.spindle.spindle-override.analog-enable* _(bit IN)_   - Must be True, to allow analog inputs\n"
 msgstr ""
+"*gmoccapy.spindle.spindle-override.analog-enable* _(bit IN)_   - Должно быть "
+"True, чтобы разрешить аналоговые входы.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:672
 #, no-wrap
 msgid "*gmoccapy.rapid.rapid-override.direct-value*      _(float)_    - To adjust the max velocity slider\n"
 msgstr ""
+"*gmoccapy.rapid.rapid-override.direct-value*      _(float)_    - Чтобы "
+"отрегулировать ползунок максимальной скорости\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:673
 #, no-wrap
 msgid "*gmoccapy.rapid.rapid-override.analog-enable*     _(bit IN)_   - Must be True, to allow analog inputs\n"
 msgstr ""
+"*gmoccapy.rapid.rapid-override.analog-enable*     _(bit IN)_   - Должно быть "
+"True, чтобы разрешить аналоговые входы.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:678
@@ -76612,145 +76823,185 @@ msgid ""
 "decrease will be, must be set in the glade file.  In a future release it "
 "will be integrated in the settings page."
 msgstr ""
+"Кроме того, GMOCCAPY 3 предлагает дополнительные контакты HAL для управления "
+"новыми виджетами-слайдерами с помощью мгновенных переключателей. Значения "
+"того, насколько быстрым будет увеличение или уменьшение, необходимо задать в "
+"файле Glade. В будущем выпуске он будет интегрирован на страницу настроек."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:680
 #, no-wrap
 msgid "SPEED"
-msgstr ""
+msgstr "СКОРОСТЬ"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:682
 #, no-wrap
 msgid "*gmoccapy.spc_jog_vel.increase*      _(bit IN)_    - As long as True the value of the slider will increase\n"
 msgstr ""
+"*gmoccapy.spc_jog_vel.increase*      _(bit IN)_    - Пока значение True, "
+"значение ползунка будет увеличиваться\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:683
 #, no-wrap
 msgid "*gmoccapy.spc_jog_vel.decrease*      _(bit IN)_    - As long as True the value of the slider will decrease\n"
 msgstr ""
+"*gmoccapy.spc_jog_vel.decrease*      _(bit IN)_    - Пока значение True, "
+"значение ползунка будет уменьшаться\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:684
 #, no-wrap
 msgid "*gmoccapy.spc_jog_vel.scale*         _(float IN)_  - A value to scale the output value (handy to change units/min to units/sec)\n"
 msgstr ""
+"*gmoccapy.spc_jog_vel.scale*         _(float IN)_  - Значение для "
+"масштабирования выходного значения (удобно менять единицы/мин на "
+"единицы/сек).\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:685
 #, no-wrap
 msgid "*gmoccapy.spc_jog_vel.value*         _(float OUT)_ - Value of the widget\n"
-msgstr ""
+msgstr "*gmoccapy.spc_jog_vel.value*         _(float OUT)_ - Значение виджета\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:686
 #, no-wrap
 msgid "*gmoccapy.spc_jog_vel.scaled-value*  _(float OUT)_ - Scaled value of the widget\n"
 msgstr ""
+"*gmoccapy.spc_jog_vel.scaled-value*  _(float OUT)_ - Масштабированное "
+"значение виджета\n"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:686 src/plasma/qtplasmac.adoc:822
 #: src/plasma/qtplasmac.adoc:961
 #, no-wrap
 msgid "FEED"
-msgstr ""
+msgstr "ПОДАЧА"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:688
 #, no-wrap
 msgid "*gmoccapy.spc_feed.increase*         _(bit IN)_    - As long as True the value of the slider will increase\n"
 msgstr ""
+"*gmoccapy.spc_feed.increase*         _(bit IN)_    - Пока значение True, "
+"значение ползунка будет увеличиваться.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:689
 #, no-wrap
 msgid "*gmoccapy.spc_feed.decrease*         _(bit IN)_    - As long as True the value of the slider will decrease\n"
 msgstr ""
+"*gmoccapy.spc_feed.decrease*         _(bit IN)_    - Пока значение True, "
+"значение ползунка будет уменьшаться\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:690
 #, no-wrap
 msgid "*gmoccapy.spc_feed.scale*            _(float IN)_  - A value to scale the output value (handy to change units/min to units/sec)\n"
 msgstr ""
+"*gmoccapy.spc_feed.scale*            _(float IN)_  - Значение для "
+"масштабирования выходного значения (удобно менять единицы/мин на единицы/сек)"
+"\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:691
 #, no-wrap
 msgid "*gmoccapy.spc_feed.value*            _(float OUT)_ - Value of the widget\n"
-msgstr ""
+msgstr "*gmoccapy.spc_feed.value*            _(float OUT)_ - Значение виджета\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:692
 #, no-wrap
 msgid "*gmoccapy.spc_feed.scaled-value*     _(float OUT)_ - Scaled value of the widget\n"
 msgstr ""
+"*gmoccapy.spc_feed.scaled-value*     _(float OUT)_ - Масштабированное "
+"значение виджета\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:694
 #, no-wrap
 msgid "*gmoccapy.spc_spindle.increase*      _(bit IN)_    - As long as True the value of the slider will increase\n"
 msgstr ""
+"*gmoccapy.spc_spindle.increase*      _(bit IN)_    - Пока значение True, "
+"значение ползунка будет увеличиваться.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:695
 #, no-wrap
 msgid "*gmoccapy.spc_spindle.decrease*      _(bit IN)_    - As long as True the value of the slider will decrease\n"
 msgstr ""
+"*gmoccapy.spc_spindle.decrease*      _(bit IN)_    - Пока значение True, "
+"значение ползунка будет уменьшаться\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:696
 #, no-wrap
 msgid "*gmoccapy.spc_spindle.scale*         _(float IN)_  - A value to scale the output value (handy to change units/min to units/sec)\n"
 msgstr ""
+"*gmoccapy.spc_spindle.scale*         _(float IN)_  - Значение для "
+"масштабирования выходного значения (удобно менять единицы/мин на единицы/сек)"
+"\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:697
 #, no-wrap
 msgid "*gmoccapy.spc_spindle.value*         _(float OUT)_ - Value of the widget\n"
-msgstr ""
+msgstr "*gmoccapy.spc_spindle.value*         _(float OUT)_ - Значение виджета\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:698
 #, no-wrap
 msgid "*gmoccapy.spc_spindle.scaled-value*  _(float OUT)_ - Scaled value of the widget\n"
 msgstr ""
+"*gmoccapy.spc_spindle.scaled-value*  _(float OUT)_ - Масштабированное "
+"значение виджета\n"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:698
 #, no-wrap
 msgid "RAPIDS"
-msgstr ""
+msgstr "БЫСТРЫЕ ПЕРЕМЕЩЕНИЯ"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:700
 #, no-wrap
 msgid "*gmoccapy.spc_rapid.increase*        _(bit IN)_    - As long as True the value of the slider will increase\n"
 msgstr ""
+"*gmoccapy.spc_rapid.increase*        _(bit IN)_    - Пока значение True, "
+"значение ползунка будет увеличиваться\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:701
 #, no-wrap
 msgid "*gmoccapy.spc_rapid.decrease*        _(bit IN)_    - As long as True the value of the slider will decrease\n"
 msgstr ""
+"*gmoccapy.spc_rapid.decrease*        _(bit IN)_    - Пока значение True, "
+"значение ползунка будет уменьшаться.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:702
 #, no-wrap
 msgid "*gmoccapy.spc_rapid.scale*           _(float IN)_  - A value to scale the output value (handy to change units/min to units/sec)\n"
 msgstr ""
+"*gmoccapy.spc_rapid.scale*           _(float IN)_  - Значение для "
+"масштабирования выходного значения (удобно менять единицы/мин на "
+"единицы/сек).\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:703
 #, no-wrap
 msgid "*gmoccapy.spc_rapid.value*           _(float OUT)_ - Value of the widget\n"
-msgstr ""
+msgstr "*gmoccapy.spc_rapid.value*           _(float OUT)_ - Значение виджета\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:704
 #, no-wrap
 msgid "*gmoccapy.spc_rapid.scaled-value*    _(float OUT)_ - Scaled value of the widget\n"
 msgstr ""
+"*gmoccapy.spc_rapid.scaled-value*    _(float OUT)_ - Масштабированное "
+"значение виджета\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:706
@@ -76758,6 +77009,8 @@ msgid ""
 "The float pins do accept values from 0.0 to 1.0, being the percentage value "
 "you want to set the slider value."
 msgstr ""
+"Контакты типа float принимают значения от 0,0 до 1,0, что представляет собой "
+"процентное значение, которое вы хотите установить для ползунка."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:710
@@ -76766,6 +77019,9 @@ msgid ""
 "as the influences between the two has not been tested! Different sliders may "
 "be connected to the one or other HAL connection type."
 msgstr ""
+"Если вы используете оба типа подключения, не подключайте один и тот же "
+"ползунок к обоим контактам, поскольку влияние между ними не проверялось! К "
+"тому или иному типу соединения HAL могут быть подключены разные ползунки."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:715
@@ -76775,12 +77031,17 @@ msgid ""
 "rabbit).  Please take also a look at <<gmoccapy:jog-velocity,jog velocities "
 "and turtle-jog HAL pin>> for more details."
 msgstr ""
+"Имейте в виду, что скорость медленной подачи зависит от состояния кнопки-"
+"черепахи. Это приведет к разным масштабам ползунка в зависимости от режима ("
+"черепаха или кролик). Пожалуйста, взгляните также на <<gmoccapy:jog-"
+"velocity,jog velocities и Turtle-Jog HAL контакт>> для получения более "
+"подробной информации."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:716
 #, no-wrap
 msgid "Setting a slider value"
-msgstr ""
+msgstr "Установка значения ползунка"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:726
@@ -76795,12 +77056,21 @@ msgid ""
 "value to set = 20 + (120 - 20) * 0.25 +\n"
 "value to set = 45 % +\n"
 msgstr ""
+"Spindle Override Min Value =  20 % +\n"
+"Spindle Override Max Value = 120 % +\n"
+"gmoccapy.analog-enable = 1 +\n"
+"gmoccapy.spindle-override-value = 0.25 +\n"
+" +\n"
+"value to set = Min Value + (Max Value - Min Value) * gmoccapy.spindle-"
+"override-value +\n"
+"value to set = 20 + (120 - 20) * 0.25 +\n"
+"value to set = 45 % +\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:728
 #, no-wrap
 msgid "Jog HAL Pins"
-msgstr ""
+msgstr "HAL Контакты медленной подачи"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:731
@@ -76808,92 +77078,97 @@ msgid ""
 "All axes given in the INI file have a jog-plus and a jog-minus pin, so "
 "hardware momentary switches can be used to jog the axes."
 msgstr ""
+"Все оси, указанные в INI-файле, имеют контакты jog-plus и jog-minus, поэтому "
+"для медленной подачи осей можно использовать аппаратные переключатели "
+"мгновенного действия."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:734
 msgid "Naming of these HAL pins have changed in GMOCCAPY 2."
-msgstr ""
+msgstr "Именование этих контактов HAL изменилось в GMOCCAPY 2."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:736
 msgid "For the standard XYZ config following HAL pins will be available:"
-msgstr ""
+msgstr "Для стандартной конфигурации XYZ будут доступны следующие контакты HAL:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:738
 #, no-wrap
 msgid "*gmoccapy.jog.axis.jog-x-plus*  _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-x-plus*  _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:739
 #, no-wrap
 msgid "*gmoccapy.jog.axis.jog-x-minus* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-x-minus* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:740
 #, no-wrap
 msgid "*gmoccapy.jog.axis.jog-y-plus*  _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-y-plus*  _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:741
 #, no-wrap
 msgid "*gmoccapy.jog.axis.jog-y-minus* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-y-minus* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:742
 #, no-wrap
 msgid "*gmoccapy.jog.axis.jog-z-plus*  _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-z-plus*  _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:743
 #, no-wrap
 msgid "*gmoccapy.jog.axis.jog-z-minus* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-z-minus* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:745
 msgid "If you use a 4 axes configuration, there will be two additional pins:"
 msgstr ""
+"Если вы используете конфигурацию с 4 осями, тогда будет два дополнительных "
+"контакта:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:747
 #, no-wrap
 msgid "*gmoccapy.jog.jog-<your fourth axis letter >-plus*  _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-<your fourth axis letter >-plus*  _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:748
 #, no-wrap
 msgid "*gmoccapy.jog.jog-<your fourth axis letter >-minus* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-<your fourth axis letter >-minus* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:750
 msgid "For a C-axis you will see:"
-msgstr ""
+msgstr "Для оси C вы увидите:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:752
 #, no-wrap
 msgid "*gmoccapy.jog.axis.jog-c-plus*  _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-c-plus*  _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:753
 #, no-wrap
 msgid "*gmoccapy.jog.axis.jog-c-minus* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-c-minus* _(bit IN)_\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:755
 #, no-wrap
 msgid "Jog Velocities and Turtle-Jog HAL Pin"
-msgstr ""
+msgstr "Скорость медленной подачи и контакт HAL Turtle-Jog"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:763
@@ -76907,42 +77182,56 @@ msgid ""
 "velocity by default.  The used divider can be set on the <<gmoccapy:turtle-"
 "jog,settings page>>."
 msgstr ""
+"Скорость медленной подачи можно выбрать с помощью соответствующего ползунка. "
+"Масштаб ползунка будет изменен, если была переключена кнопка черепахи (та, "
+"которая показывает кролика или черепаху). Если кнопка не видна, возможно, "
+"она отключена на странице <<gmoccapy:turtle-jog,settings>>. Если на кнопке "
+"отображается значок кролика, шкала составляет от минимальной до максимальной "
+"скорости станка. Если на нем изображена черепаха, по умолчанию масштаб будет "
+"достигать только 1/20 максимальной скорости. Используемый разделитель можно "
+"настроить на странице <<gmoccapy:turtle-jog,settings>>."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:765
 msgid "So using a touch screen it is much easier to select smaller velocities."
 msgstr ""
+"Таким образом, с помощью сенсорного экрана гораздо проще выбирать меньшие "
+"скорости."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:767
 msgid ""
 "GMOCCAPY offers this HAL pin to toggle between turtle and rabbit jogging:"
 msgstr ""
+"GMOCCAPY предлагает этот контакт HAL для переключения между скоростью подачи "
+"черепахи и кролика:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:769
 #, no-wrap
 msgid "*gmoccapy.jog.turtle-jog* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.turtle-jog* _(bit IN)_\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:770
 #, no-wrap
 msgid "Jog Increment HAL Pins"
-msgstr ""
+msgstr "HAL Контакты приращения медленной подачи"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:773
 msgid "The jog increments given in the INI file like"
-msgstr ""
+msgstr "Приращения подачи, указанное в INI-файле, например"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:777
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "[DISPLAY]\n"
 "INCREMENTS = 5mm 1mm .5mm .1mm .05mm .01mm\n"
 msgstr ""
+"[DISPLAY]\n"
+"INCREMENTS = 5mm 1mm .5mm .1mm .05mm .01mm\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:781
@@ -76953,6 +77242,11 @@ msgid ""
 "INI file, they will be not reachable from the GUI as they will not be "
 "displayed."
 msgstr ""
+"выбираются через контакты HAL, поэтому для выбора используемого приращения "
+"можно использовать аппаратный переключатель выбора. Для приращений, "
+"указанных в INI-файле, будет максимум 10 контактов HAL. Если вы укажете "
+"больше приращений в своем INI-файле, они будут недоступны из графического "
+"интерфейса, поскольку не будут отображаться."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:783
@@ -76960,65 +77254,73 @@ msgid ""
 "If you have 6 increments in your INI file like in the example above, you "
 "will get *7* pins:"
 msgstr ""
+"Если у вас есть 6 приращений в вашем INI-файле, как в примере выше, вы "
+"получите *7* контактов:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:785
 #, no-wrap
 msgid "*gmoccapy.jog.jog-inc-0* _(bit IN)_ - This one is fixed and will represent continuous jogging.\n"
 msgstr ""
+"*gmoccapy.jog.jog-inc-0* _(bit IN)_ - Этот фиксированный и будет "
+"представлять собой непрерывную медленную подачу.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:786
 #, no-wrap
 msgid "*gmoccapy.jog.jog-inc-1* _(bit IN)_ - First increment given in the INI file.\n"
 msgstr ""
+"*gmoccapy.jog.jog-inc-1* _(bit IN)_ - Первое приращение указано в INI-файле."
+"\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:787
 #, no-wrap
 msgid "*gmoccapy.jog.jog-inc-2* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-2* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:788
 #, no-wrap
 msgid "*gmoccapy.jog.jog-inc-3* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-3* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:789
 #, no-wrap
 msgid "*gmoccapy.jog.jog-inc-4* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-4* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:790
 #, no-wrap
 msgid "*gmoccapy.jog.jog-inc-5* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-5* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:791
 #, no-wrap
 msgid "*gmoccapy.jog.jog-inc-6* _(bit IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-6* _(bit IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:793
 msgid "GMOCCAPY offers also a HAL pin to output the selected jog increment:"
 msgstr ""
+"GMOCCAPY также предлагает контакт HAL для вывода выбранного приращения "
+"медленной подачи:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:795
 #, no-wrap
 msgid "*gmoccapy.jog.jog-increment* _(float OUT)_\n"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-increment* _(float OUT)_\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:797
 #, no-wrap
 msgid "Hardware Unlock Pin"
-msgstr ""
+msgstr "Контакт разблокировки оборудования"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:801
@@ -77026,6 +77328,8 @@ msgid ""
 "To be able to use a key switch to unlock the settings page, the following "
 "pin is exported:"
 msgstr ""
+"Чтобы иметь возможность использовать ключевой переключатель для "
+"разблокировки страницы настроек, экспортируется следующий контакт:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:804
@@ -77034,30 +77338,42 @@ msgid ""
 "*gmoccapy.unlock-settings* _(bit IN)_ - The settings page is unlocked if the pin is high.\n"
 "To use this pin, you need to activate it on the settings page.\n"
 msgstr ""
+"*gmoccapy.unlock-settings* _(bit IN)_ - Страница настроек разблокируется, "
+"если контакт находится в активном состоянии.\n"
+"Чтобы использовать этот контакт, вам необходимо активировать его на странице "
+"настроек.\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:805
 #, no-wrap
 msgid "Error/Warning Pins"
-msgstr ""
+msgstr "Контакты ошибок/предупреждений"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:808
 #, no-wrap
 msgid "*gmoccapy.error* _(bit OUT)_ - Indicates an error, so a light can lit or even the machine may be stopped. It will be reset with the pin `gmoccapy.delete-message`.\n"
 msgstr ""
+"*gmoccapy.error* _(bit OUT)_ - Указывает на ошибку, поэтому может загореться "
+"индикатор или даже может быть остановлен станок. Он будет сброшен с помощью "
+"контакта `gmoccapy.delete-message`.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:809
 #, no-wrap
 msgid "*gmoccapy.delete-message* _(bit IN)_ - Will delete the first error and reset the `gmoccapy.error` pin to false after the last error has been cleared.\n"
 msgstr ""
+"*gmoccapy.delete-message* _(bit IN)_ - Удалит первую ошибку и сбросит "
+"контакт `gmoccapy.error` в значение false после устранения последней ошибки."
+"\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:810
 #, no-wrap
 msgid "*gmoccapy.warning-confirm* _(bit IN)_ - Confirms warning dialog like click on OK\n"
 msgstr ""
+"*gmoccapy.warning-confirm* _(bit IN)_ - Подтверждает диалоговое окно с "
+"предупреждением подобно клику на ОК.\n"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:815
@@ -77066,12 +77382,15 @@ msgid ""
 "`gmoccapy.delete-message` pin will delete the last message if no error is "
 "shown!"
 msgstr ""
+"Сообщения или информация пользователя не влияют на контакт `gmoccapy.error`, "
+"но контакт `gmoccapy.delete-message` удалит последнее сообщение, если не "
+"отображается ошибка!"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:818
 #, no-wrap
 msgid "User Created Message HAL Pins"
-msgstr ""
+msgstr "HAL Контакты созданного пользователем сообщения"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:821
@@ -77079,54 +77398,60 @@ msgid ""
 "GMOCCAPY may be configured to react to external errors, using 3 different "
 "user messages:"
 msgstr ""
+"GMOCCAPY можно настроить на реагирование на внешние ошибки, используя 3 "
+"различных сообщения пользователя:"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:822
 #, no-wrap
 msgid "status"
-msgstr ""
+msgstr "статус"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:825
 #, no-wrap
 msgid "*gmoccapy.messages.status* _(bit IN)_ - Triggers the dialog.\n"
-msgstr ""
+msgstr "*gmoccapy.messages.status* _(bit IN)_ - Запускает диалог.\n"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:826
 #, no-wrap
 msgid "okdialog"
-msgstr ""
+msgstr "okdialog"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:829
 #, no-wrap
 msgid "*gmoccapy.messages.okdialog* _(bit IN)_ - Triggers the dialog.\n"
-msgstr ""
+msgstr "*gmoccapy.messages.okdialog* _(bit IN)_ - Запускает диалог.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:830
 #, no-wrap
 msgid "*gmoccapy.messages.okdialog-waiting* _(bit OUT)_ - Will be '1' as long as the dialog is open. Closing the message will reset the this pin.\n"
 msgstr ""
+"*gmoccapy.messages.okdialog-waiting* _(bit OUT)_ - Будет '1', пока открыто "
+"диалоговое окно. Закрытие сообщения сбросит этот контакт.\n"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:831
 #, no-wrap
 msgid "yesnodialog"
-msgstr ""
+msgstr "yesnodialog"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:834
 #, no-wrap
 msgid "*gmoccapy.messages.yesnodialog* _(bit IN)_ - Triggers the dialog.\n"
-msgstr ""
+msgstr "*gmoccapy.messages.yesnodialog* _(bit IN)_ - Запускает диалог.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:835
 #, no-wrap
 msgid "*gmoccapy.messages.yesnodialog-waiting* _(bit OUT)_ - Will be '1' as long as the dialog is open. Closing the message will reset the this pin.\n"
 msgstr ""
+"*gmoccapy.messages.yesnodialog-waiting* _(bit OUT)_ - Будет '1', пока "
+"открыто диалоговое окно. Закрытие сообщения сбросит этот контакт.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:837
@@ -77135,6 +77460,11 @@ msgid ""
 "*gmoccapy.messages.yesnodialog-response* _(bit OUT)_ - This pin will change to '1' if the user clicks OK and in all other cases it will be '0'.\n"
 "This pin will remain '1' until the dialog is called again.\n"
 msgstr ""
+"*gmoccapy.messages.yesnodialog-response* _(bit OUT)_ - Этот PIN-код "
+"изменится на '1', если пользователь нажмет ОК, а во всех остальных случаях "
+"он будет равен '0'.\n"
+"Этот контакт будет оставаться '1' до тех пор, пока диалоговое окно не будет "
+"вызвано снова.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:840
@@ -77143,12 +77473,15 @@ msgid ""
 "the DISPLAY section.  See <<sub:gmocccapy-configuration-user-messages,"
 "Configuration of User Created Messages>>."
 msgstr ""
+"Чтобы добавить сообщение, созданное пользователем, вам необходимо добавить "
+"сообщение в INI-файл в разделе DISPLAY. См. <<sub:gmocccapy-configuration-"
+"user-messages,Конфигурация сообщений, созданных пользователем>>."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:841
 #, no-wrap
 msgid "User Message Example (INI file)"
-msgstr ""
+msgstr "Пример сообщения пользователя (INI-файл)"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:847
@@ -77158,6 +77491,9 @@ msgid ""
 "MESSAGE_TYPE = okdialog\n"
 "MESSAGE_PINNAME = lube-fault\n"
 msgstr ""
+"MESSAGE_TEXT = LUBE FAULT\n"
+"MESSAGE_TYPE = okdialog\n"
+"MESSAGE_PINNAME = lube-fault\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:851
@@ -77167,6 +77503,9 @@ msgid ""
 "MESSAGE_TYPE = status\n"
 "MESSAGE_PINNAME = pin\n"
 msgstr ""
+"MESSAGE_TEXT = X SHEAR PIN BROKEN\n"
+"MESSAGE_TYPE = status\n"
+"MESSAGE_PINNAME = pin\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:855
@@ -77175,12 +77514,15 @@ msgid ""
 "are some example connections which connect the message signals to some place "
 "else in the HAL file."
 msgstr ""
+"Чтобы соединить эти новые контакты, вам нужно сделать это в HAL-файле "
+"postgui. Вот несколько примеров соединений, которые соединяют сигналы "
+"сообщения с другим местом в файле HAL."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:856
 #, no-wrap
 msgid "Example Connection of User Messages (HAL file)"
-msgstr ""
+msgstr "Пример подключения сообщений пользователя (HAL файл)"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:862
@@ -77190,6 +77532,9 @@ msgid ""
 "net gmoccapy-lube-fault-waiting gmoccapy.messages.lube-fault-waiting\n"
 "net gmoccapy-pin gmoccapy.messages.pin\n"
 msgstr ""
+"net gmoccapy-lube-fault gmoccapy.messages.lube-fault\n"
+"net gmoccapy-lube-fault-waiting gmoccapy.messages.lube-fault-waiting\n"
+"net gmoccapy-pin gmoccapy.messages.pin\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:866
@@ -77197,58 +77542,70 @@ msgid ""
 "For more information about HAL files and the net command see the <<cha:basic-"
 "hal-reference,HAL Basics>>."
 msgstr ""
+"Для получения дополнительной информации о файлах HAL и команде net см. <<cha"
+":basic-hal-reference,HAL Basics>>."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:867
 #, no-wrap
 msgid "Spindle Feedback Pins"
-msgstr ""
+msgstr "Контакты обратной связи шпинделя"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:870
 msgid "There are two pins for spindle feedback:"
-msgstr ""
+msgstr "Для обратной связи шпинделя имеется два контакта:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:872
 #, no-wrap
 msgid "*gmoccapy.spindle_feedback_bar* _(float IN)_ - Pin to show the spindle speed on the spindle bar.\n"
 msgstr ""
+"*gmoccapy.spindle_feedback_bar* _(float IN)_ - Значок для отображения "
+"скорости шпинделя на шкале шпинделя.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:873
 #, no-wrap
 msgid "*gmoccapy.spindle_at_speed_led* _(bit IN)_ - Pin to lit the is-at-speed-led.\n"
 msgstr ""
+"*gmoccapy.spindle_at_speed_led* _(bit IN)_ - Контакт для включения is-at-"
+"speed-led.\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:875
 #, no-wrap
 msgid "Pins to Indicate Program Progress Information"
-msgstr ""
+msgstr "Контакты для отображения информации о ходе выполнения программы"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:878
 msgid "There are three pins giving information about the program progress:"
-msgstr ""
+msgstr "Есть три контакта, которые дают информацию о ходе программы:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:880
 #, no-wrap
 msgid "*gmoccapy.program.length* _(s32 OUT)_ - Shows the total number of lines of the program.\n"
 msgstr ""
+"*gmoccapy.program.length* _(s32 OUT)_ - Показывает общее количество строк "
+"программы.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:881
 #, no-wrap
 msgid "*gmoccapy.program.current-line* _(s32 OUT)_ - Indicates the current working line of the program.\n"
 msgstr ""
+"*gmoccapy.program.current-line* _(s32 OUT)_ - Указывает текущую рабочую "
+"строку программы.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:882
 #, no-wrap
 msgid "*gmoccapy.program.progress* _(float OUT)_ - Gives the program progress in percentage.\n"
 msgstr ""
+"*gmoccapy.program.progress* _(float OUT)_ - Показывает ход выполнения "
+"программы в процентах.\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:885
@@ -77256,18 +77613,21 @@ msgid ""
 "The values may not be very accurate if you are working with subroutines or "
 "large remap procedures.  Also loops will cause different values."
 msgstr ""
+"Значения могут быть неточными, если вы работаете с подпрограммами или "
+"большими процедурами переназначения. Также циклы будут вызывать разные "
+"значения."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:886
 #, no-wrap
 msgid "Tool Related Pins"
-msgstr ""
+msgstr "Контакты, относящиеся к инструменту"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:888
 #, no-wrap
 msgid "Tool Change Pins"
-msgstr ""
+msgstr "Контакты смены инструмента"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:892
@@ -77278,53 +77638,66 @@ msgid ""
 "description of that tool like '7.5 mm 3 flute cutter'.  The information is "
 "taken from the tool table, so it is up to you what to display."
 msgstr ""
+"Эти контакты предназначены для использования внутреннего диалога смены "
+"инструмента GMOCCAPY, аналогичного тому, который известен в AXIS, но с "
+"некоторыми модификациями. Таким образом, вы получите не только сообщение о "
+"смене инструмента на 'инструмент номер 3', но и описание этого инструмента, "
+"например 'фреза с канавками 7,5 мм 3'. Информация берется из таблицы "
+"инструментов, поэтому вам решать, что отображать."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:893
 #, no-wrap
 msgid "GMOCCAPY tool change dialog"
-msgstr ""
+msgstr "Диалоговое окно смены инструмента GMOCCAPY"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/gmoccapy.adoc:894
 #, no-wrap
 msgid "Manual tool change"
-msgstr ""
+msgstr "Ручная смена инструмента"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:894
 #, no-wrap
 msgid "images/gmoccapy_manual_toolchange.png"
-msgstr ""
+msgstr "images/gmoccapy_manual_toolchange.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:897
 #, no-wrap
 msgid "*gmoccapy.toolchange-number*  _(s32 IN)_ - The number of the tool to be changed\n"
 msgstr ""
+"*gmoccapy.toolchange-number*  _(s32 IN)_ - Номер инструмента, подлежащего "
+"замене\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:898
 #, no-wrap
 msgid "*gmoccapy.toolchange-change*  _(bit IN)_ - Indicates that a tool has to be changed\n"
 msgstr ""
+"*gmoccapy.toolchange-change*  _(bit IN)_ - Указывает на необходимость замены "
+"инструмента\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:899
 #, no-wrap
 msgid "*gmoccapy.toolchange-changed* _(bit OUT)_ - Indicates tool has been changed\n"
 msgstr ""
+"*gmoccapy.toolchange-changed* _(bit OUT)_ - Указывает на то, что инструмент "
+"был изменен\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:900
 #, no-wrap
 msgid "*gmoccapy.toolchange-confirm* _(bit IN)_ - Confirms tool change\n"
 msgstr ""
+"*gmoccapy.toolchange-confirm* _(bit IN)_ - Подтверждает смену инструмента\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:902
 msgid "Usually they are connected like this for a manual tool change:"
-msgstr ""
+msgstr "Обычно для ручной смены инструмента их подключают так:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:909
@@ -77335,6 +77708,11 @@ msgid ""
 "net tool-prep-number gmoccapy.toolchange-number <= iocontrol.0.tool-prep-number\n"
 "net tool-prep-loop iocontrol.0.tool-prepare <= iocontrol.0.tool-prepared\n"
 msgstr ""
+"net tool-change gmoccapy.toolchange-change <= iocontrol.0.tool-change\n"
+"net tool-changed gmoccapy.toolchange-changed <= iocontrol.0.tool-changed\n"
+"net tool-prep-number gmoccapy.toolchange-number <= iocontrol.0.tool-prep-"
+"number\n"
+"net tool-prep-loop iocontrol.0.tool-prepare <= iocontrol.0.tool-prepared\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:913
@@ -77342,12 +77720,14 @@ msgid ""
 "Please take care, that this connections have to be done in the postgui HAL "
 "file."
 msgstr ""
+"Пожалуйста, обратите внимание, что эти соединения должны быть выполнены в "
+"HAL-файле postgui."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:914
 #, no-wrap
 msgid "Tool Offset Pins"
-msgstr ""
+msgstr "Контакты смещения инструмента"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:917
@@ -77356,36 +77736,39 @@ msgid ""
 "the tool information frame.  You should know that they are only active after "
 "G43 has been sent."
 msgstr ""
+"Эти контакты позволяют отображать активные значения коррекции инструмента по "
+"X и Z в информационном поле инструмента. Вы должны знать, что они активны "
+"только после отправки G43."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:918
 #, no-wrap
 msgid "Tool information area"
-msgstr ""
+msgstr "Область информации об инструменте"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/gmoccapy.adoc:919
 #, no-wrap
 msgid "Tool information"
-msgstr ""
+msgstr "Информация об инструменте"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:919
 #, no-wrap
 msgid "images/gmoccapy_tool_info.png"
-msgstr ""
+msgstr "images/gmoccapy_tool_info.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:922
 #, no-wrap
 msgid "*gmoccapy.tooloffset-x* _(float IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.tooloffset-x* _(float IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:923
 #, no-wrap
 msgid "*gmoccapy.tooloffset-z* _(float IN)_\n"
-msgstr ""
+msgstr "*gmoccapy.tooloffset-z* _(float IN)_\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:926
@@ -77393,6 +77776,8 @@ msgid ""
 "The tooloffset-x line is not needed on a mill, and will not be displayed on "
 "a mill with trivial kinematics."
 msgstr ""
+"Линия tooloffset-x не требуется на фрезерном станке и не будет отображаться "
+"на фрезерном станке с тривиальной кинематикой."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:928
@@ -77400,6 +77785,8 @@ msgid ""
 "To display the current offsets, the pins have to be connected like this in "
 "the postgui HAL file:"
 msgstr ""
+"Чтобы отобразить текущие смещения, контакты должны быть соединены следующим "
+"образом в файле HAL postgui:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:933
@@ -77408,6 +77795,8 @@ msgid ""
 "net tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\n"
 "net tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n"
 msgstr ""
+"net tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\n"
+"net tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:938
@@ -77416,12 +77805,16 @@ msgid ""
 "Please note, that GMOCCAPY takes care of its own to update the offsets, sending an G43 after any tool change, *but not in auto mode!*\n"
 "So writing a program makes you responsible to include an G43 after each tool change!"
 msgstr ""
+"Обратите внимание, что GMOCCAPY самостоятельно обновляет смещения, отправляя "
+"G43 после любой смены инструмента, *но не в автоматическом режиме!*\n"
+"Таким образом, написание программы возлагает на вас ответственность включать "
+"G43 после каждой смены инструмента!"
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:940 src/gui/qtdragon.adoc:858
 #, no-wrap
 msgid "Auto Tool Measurement"
-msgstr ""
+msgstr "Автоматическое измерение инструмента"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:944
@@ -77430,6 +77823,10 @@ msgid ""
 "you will need to do some additional settings and you may want to use the "
 "offered HAL pin to get values in your own NGC remap procedure."
 msgstr ""
+"GMOCCAPY предлагает интегрированное автоматическое измерение инструмента. "
+"Чтобы использовать эту функцию, вам потребуется выполнить некоторые "
+"дополнительные настройки, и вы можете использовать предлагаемый контакт HAL "
+"для получения значений в вашей собственной процедуре переназначения NGC."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:948
@@ -77438,6 +77835,9 @@ msgid ""
 "probe velocities on the settings page! See <<gmoccapy:tool-measurement,"
 "Settings Page Tool Measurement>>."
 msgstr ""
+"Перед началом первого теста не забудьте ввести высоту и скорость зонда на "
+"странице настроек! См. <<gmoccapy:tool-measurement, Страница настроек "
+"Измерение инструмента."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:951
@@ -77445,6 +77845,9 @@ msgid ""
 "It might be also a good idea to take a look at the tool measurement video: "
 "see <<gmoccapy:tool-measurement-videos,tool measurement related videos>>."
 msgstr ""
+"Возможно, было бы также неплохо взглянуть на видео об измерениях "
+"инструментов: см. <<gmoccapy:tool-measurement-videos,видео, посвященное "
+"измерению инструментов>>."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:954
@@ -77452,11 +77855,13 @@ msgid ""
 "Tool Measurement in GMOCCAPY is done a little bit different to many other "
 "GUIs.  You should follow these steps:"
 msgstr ""
+"Измерение инструментов в GMOCCAPY немного отличается от многих других ГИПов. "
+"Вам следует выполнить следующие шаги:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:956 src/gui/qtdragon.adoc:869
 msgid "Touch off your workpiece in X and Y."
-msgstr ""
+msgstr "Коснитесь заготовки по X и Y."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:957
@@ -77464,33 +77869,35 @@ msgid ""
 "Measure the height of your block from the base where your tool switch is "
 "located, to the upper face of the block (including chuck etc.)."
 msgstr ""
+"Измерьте высоту вашего блока от основания, где расположен переключатель "
+"инструмента, до верхней поверхности блока (включая патрон и т. д.)."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:958
 msgid "Push the button block height and enter the measured value."
-msgstr ""
+msgstr "Нажмите кнопку высоты блока и введите измеренное значение."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:959 src/gui/qtdragon.adoc:873
 msgid "Go to auto mode and start your program."
-msgstr ""
+msgstr "Перейдите в автоматический режим и запустите программу."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:961
 msgid "Here is a small sketch:"
-msgstr ""
+msgstr "Вот небольшой эскиз:"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:962
 #, no-wrap
 msgid "Tool measurement data"
-msgstr ""
+msgstr "Данные измерений инструмента"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:963 src/gui/qtdragon.adoc:879
 #, no-wrap
 msgid "images/sketch_auto_tool_measurement.png"
-msgstr ""
+msgstr "images/sketch_auto_tool_measurement.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:967
@@ -77499,6 +77906,9 @@ msgid ""
 "will be set automatically to fit the block height.  The advantage of the "
 "GMOCCAPY way is, that you do not need a reference tool."
 msgstr ""
+"При первой смене инструмента инструмент будет измерен, и смещение будет "
+"установлено автоматически в соответствии с высотой блока. Преимущество "
+"метода GMOCCAPY в том, что вам не нужен калибровочный инструмент."
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:973
@@ -77508,12 +77918,16 @@ msgid ""
 "height has changed.  There are several videos showing the way to do that on "
 "YouTube."
 msgstr ""
+"Ваша программа должна содержать смену инструмента в начале! Инструмент будет "
+"измерен, даже если он уже использовался ранее, поэтому нет никакой "
+"опасности, если высота блока изменится. На YouTube есть несколько "
+"видеороликов, показывающих, как это сделать."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:976
 #, no-wrap
 msgid "Provided Pins"
-msgstr ""
+msgstr "Предоставленные контакты"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:980
@@ -77522,53 +77936,63 @@ msgid ""
 "mostly used to be read from a G-code subroutine, so the code can react to "
 "different values."
 msgstr ""
+"GMOCCAPY предлагает пять контактов для измерения инструмента. Эти контакты в "
+"основном используются для чтения из подпрограммы G-кода, поэтому код может "
+"реагировать на разные значения."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:982
 #, no-wrap
 msgid "*gmoccapy.toolmeasurement* _(bit OUT)_ - Enable or not tool measurement\n"
 msgstr ""
+"*gmoccapy.toolmeasurement* _(bit OUT)_ - Разрешить или нет измерение "
+"инструмента\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:983
 #, no-wrap
 msgid "*gmoccapy.blockheight* _(float OUT)_ - The measured value of the top face of the workpiece\n"
 msgstr ""
+"*gmoccapy.blockheight* _(float OUT)_ - Измеренное значение верхней части "
+"заготовки\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:984
 #, no-wrap
 msgid "*gmoccapy.probeheight* _(float OUT)_ - The probe switch height\n"
-msgstr ""
+msgstr "*gmoccapy.probeheight* _(float OUT)_ - Высота переключения зонда\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:985
 #, no-wrap
 msgid "*gmoccapy.searchvel* _(float OUT)_ - The velocity to search for the tool probe switch\n"
 msgstr ""
+"*gmoccapy.searchvel* _(float OUT)_ - Скорость поиска переключения датчика "
+"инструмента\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:986
 #, no-wrap
 msgid "*gmoccapy.probevel* _(float OUT)_ - The velocity to probe tool length\n"
 msgstr ""
+"*gmoccapy.probevel* _(float OUT)_ - Скорость измерения длины инструмента\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:987
 #, no-wrap
 msgid "INI File Modifications"
-msgstr ""
+msgstr "Изменения INI-файла"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:990
 msgid "Modify your INI file to include the following sections."
-msgstr ""
+msgstr "Измените свой INI-файл, включив в него следующие разделы."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:991
 #, no-wrap
 msgid "The RS274NGC Section"
-msgstr ""
+msgstr "Раздел RS274NGC"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:997
@@ -77578,6 +78002,10 @@ msgid ""
 "# is the sub, with is called when a error during tool change happens, not needed on every machine configuration\n"
 "ON_ABORT_COMMAND=O <on_abort> call\n"
 msgstr ""
+"[RS274NGC]\n"
+"# is the sub, with is called when a error during tool change happens, not "
+"needed on every machine configuration\n"
+"ON_ABORT_COMMAND=O <on_abort> call\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1000
@@ -77586,6 +78014,8 @@ msgid ""
 "# The remap code\n"
 "REMAP=M6  modalgroup=6 prolog=change_prolog ngc=change epilog=change_epilog\n"
 msgstr ""
+"# The remap code\n"
+"REMAP=M6  modalgroup=6 prolog=change_prolog ngc=change epilog=change_epilog\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1003
@@ -77593,12 +78023,14 @@ msgid ""
 "Make sure INI_VARS and HAL_PIN_VARS are not set to 0. They are set to 1 by "
 "default."
 msgstr ""
+"Убедитесь, что для INI_VARS и HAL_PIN_VARS не установлено значение 0. По "
+"умолчанию для них установлено значение 1."
 
 #. type: Title ====
 #: src/gui/gmoccapy.adoc:1004 src/gui/qtdragon.adoc:1010
 #, no-wrap
 msgid "The Tool Sensor Section"
-msgstr ""
+msgstr "Раздел Датчик инструмента"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1007
@@ -77607,6 +78039,9 @@ msgid ""
 "movement, all values are absolute coordinates, except MAXPROBE, which must "
 "be given in relative movement."
 msgstr ""
+"Положение датчика инструмента и начальное положение измерительного движения, "
+"все значения являются абсолютными координатами, кроме MAXPROBE, которое "
+"должно быть задано в относительном движении."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1015
@@ -77618,12 +78053,17 @@ msgid ""
 "Z = -20\n"
 "MAXPROBE = -20\n"
 msgstr ""
+"[TOOLSENSOR]\n"
+"X = 10\n"
+"Y = 10\n"
+"Z = -20\n"
+"MAXPROBE = -20\n"
 
 #. type: Title ====
 #: src/gui/gmoccapy.adoc:1017 src/gui/qtdragon.adoc:1044
 #, no-wrap
 msgid "The Change Position Section"
-msgstr ""
+msgstr "Раздел Изменить позицию"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1020
@@ -77632,6 +78072,10 @@ msgid ""
 "and will interfere otherwise.* The position to move the machine before "
 "giving the change tool command. All values are in absolute coordinates."
 msgstr ""
+"Это имя не называется TOOL_CHANGE_POSITION намеренно — *canon использует это "
+"имя и в противном случае будет мешать.* Позиция перемещения станка перед "
+"подачей команды смены инструмента. Все значения указаны в абсолютных "
+"координатах."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1027 src/gui/qtdragon.adoc:1057
@@ -77642,17 +78086,21 @@ msgid ""
 "Y = 10\n"
 "Z = -2\n"
 msgstr ""
+"[CHANGE_POSITION]\n"
+"X = 10\n"
+"Y = 10\n"
+"Z = -2\n"
 
 #. type: Title ====
 #: src/gui/gmoccapy.adoc:1029 src/gui/qtdragon.adoc:1059
 #, no-wrap
 msgid "The Python Section"
-msgstr ""
+msgstr "Раздел Python"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1031
 msgid "The Python plug ins serves interpreter and task."
-msgstr ""
+msgstr "Плагины Python служат интерпретатором и задачами."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1039
@@ -77664,12 +78112,17 @@ msgid ""
 "# The start point for all.\n"
 "TOPLEVEL = python/toplevel.py\n"
 msgstr ""
+"[PYTHON]\n"
+"# The path to start a search for user modules\n"
+"PATH_PREPEND = python\n"
+"# The start point for all.\n"
+"TOPLEVEL = python/toplevel.py\n"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1041
 #, no-wrap
 msgid "Needed Files"
-msgstr ""
+msgstr "Необходимые файлы"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1045
@@ -77678,36 +78131,39 @@ msgid ""
 "`<your_linuxcnc-dev_directory>/configs/sim/gmoccapy/python` copy the "
 "following files into the just created `config_dir/python` folder:"
 msgstr ""
+"Сначала создайте каталог \"python\" в папке конфигурации. Из `<your_linuxcnc-"
+"dev_directory>/configs/sim/gmoccapy/python` скопируйте следующие файлы в "
+"только что созданную папку `config_dir/python`:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1047
 msgid "`toplevel.py`"
-msgstr ""
+msgstr "`toplevel.py`"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1048
 msgid "`remap.py`"
-msgstr ""
+msgstr "`remap.py`"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1049
 msgid "`stdglue.py`"
-msgstr ""
+msgstr "`stdglue.py`"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1051
 msgid "From `<your_linuxcnc-dev_directory>/configs/sim/gmoccapy/macros` copy"
-msgstr ""
+msgstr "Из копии `<your_linuxcnc-dev_directory>/configs/sim/gmoccapy/macros`"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1053
 msgid "`on_abort.ngc`"
-msgstr ""
+msgstr "`on_abort.ngc`"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1054
 msgid "`change.ngc`"
-msgstr ""
+msgstr "`change.ngc`"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1056
@@ -77715,6 +78171,8 @@ msgid ""
 "to the directory specified as `SUBROUTINE_PATH`, see <<gmocappy:rs274ngc,"
 "RS274NGC Section>>."
 msgstr ""
+"в каталог, указанный как `SUBROUTINE_PATH`, см. <<gmocappy:rs274ngc,Раздел "
+"RS274NGC>>."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1058
@@ -77722,6 +78180,8 @@ msgid ""
 "Open `change.ngc` with a editor and uncomment the following lines (49 and "
 "50):"
 msgstr ""
+"Откройте `change.ngc` в редакторе и раскомментируйте следующие строки (49 и "
+"50):"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1064
@@ -77730,44 +78190,48 @@ msgid ""
 "F #<_hal[gmoccapy.probevel]>\n"
 "G38.2 Z-4\n"
 msgstr ""
+"F #<_hal[gmoccapy.probevel]>\n"
+"G38.2 Z-4\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1067
 msgid "You may want to modify this file to fit more your needs."
 msgstr ""
+"Возможно, вы захотите изменить этот файл, чтобы он больше соответствовал "
+"вашим потребностям."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1068
 #, no-wrap
 msgid "Needed HAL Connections"
-msgstr ""
+msgstr "Необходимые соединения HAL"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1071
 msgid "Connect the tool probe in your HAL file like so:"
-msgstr ""
+msgstr "Подключите датчик инструмента к вашему файлу HAL следующим образом:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1075 src/gui/qtdragon.adoc:1080
 #, no-wrap
 msgid "net probe  motion.probe-input <= <your_input_pin>\n"
-msgstr ""
+msgstr "net probe  motion.probe-input <= <your_input_pin>\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1078
 msgid "The line might look like this:"
-msgstr ""
+msgstr "Строка может выглядеть так:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1083
 #, no-wrap
 msgid "net probe  motion.probe-input <= parport.0.pin-15-in\n"
-msgstr ""
+msgstr "net probe  motion.probe-input <= parport.0.pin-15-in\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1086
 msgid "In your postgui.hal file add the following lines:"
-msgstr ""
+msgstr "В файле postgui.hal добавьте следующие строки:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1094
@@ -77779,6 +78243,11 @@ msgid ""
 "unlinkp iocontrol.0.tool-prep-number\n"
 "unlinkp iocontrol.0.tool-prepared\n"
 msgstr ""
+"# The next lines are only needed if the pins had been connected before\n"
+"unlinkp iocontrol.0.tool-change\n"
+"unlinkp iocontrol.0.tool-changed\n"
+"unlinkp iocontrol.0.tool-prep-number\n"
+"unlinkp iocontrol.0.tool-prepared\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1100
@@ -77790,12 +78259,19 @@ msgid ""
 "net tool-prep-number gmoccapy.toolchange-number <= iocontrol.0.tool-prep-number\n"
 "net tool-prep-loop iocontrol.0.tool-prepare <= iocontrol.0.tool-prepared\n"
 msgstr ""
+"# link to GMOCCAPY toolchange, so you get the advantage of tool description "
+"on change dialog\n"
+"net tool-change gmoccapy.toolchange-change <= iocontrol.0.tool-change\n"
+"net tool-changed gmoccapy.toolchange-changed <= iocontrol.0.tool-changed\n"
+"net tool-prep-number gmoccapy.toolchange-number <= iocontrol.0.tool-prep-"
+"number\n"
+"net tool-prep-loop iocontrol.0.tool-prepare <= iocontrol.0.tool-prepared\n"
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:1103
 #, no-wrap
 msgid "The Settings Page"
-msgstr ""
+msgstr "Страница настроек"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1107
@@ -77806,46 +78282,51 @@ msgid ""
 "edit the hidden preference file, see <<gmoccapy:display-section,the display "
 "section>> for details."
 msgstr ""
+"Чтобы войти на страницу, вам нужно будет нажать на image:images/"
+"gmoccapy_settings_button.png[align=\"left\"] и ввести код разблокировки, "
+"который по умолчанию равен *123*. Если вы хотите изменить его сейчас, вам "
+"придется отредактировать скрытый файл настроек, подробности см. в разделе "
+"<<gmoccapy:display-section,the displaysection>>."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1109
 msgid "The page is separated in three main tabs:"
-msgstr ""
+msgstr "Страница разделена на три основные вкладки:"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1110
 #, no-wrap
 msgid "Appearance"
-msgstr ""
+msgstr "Внешний вид"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1112
 #, no-wrap
 msgid "GMOCCAPY settings page Appearance"
-msgstr ""
+msgstr "Страница настроек GMOCCAPY Внешний вид"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/gmoccapy.adoc:1113
 #, no-wrap
 msgid "Configuration page"
-msgstr ""
+msgstr "Страница конфигурации"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:1113
 #, no-wrap
 msgid "images/gmoccapy_settings_appearance.png"
-msgstr ""
+msgstr "images/gmoccapy_settings_appearance.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1116
 msgid "On this tab you will find the following options:"
-msgstr ""
+msgstr "На этой вкладке вы найдете следующие опции:"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1117
 #, no-wrap
 msgid "Main Window"
-msgstr ""
+msgstr "Главное окно"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1122
@@ -77854,16 +78335,19 @@ msgid ""
 "was the wish to get an easy way for the user to set the starting options "
 "without the need to touch code.  You have three options:"
 msgstr ""
+"Здесь вы можете выбрать способ запуска ГИП. Основной причиной этого было "
+"желание предоставить пользователю простой способ установки параметров "
+"запуска без необходимости изменения кода. У вас есть три варианта:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1124
 msgid "_Start as full screen_"
-msgstr ""
+msgstr "_Start as full screen_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1125
 msgid "_Start maximized_"
-msgstr ""
+msgstr "_Start maximized_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1128
@@ -77874,6 +78358,11 @@ msgid ""
 "change the size and position using the mouse, but that will not have any "
 "influence on the settings."
 msgstr ""
+"_Start as window_ - Если вы выберете start as window, поля прокрутки для "
+"установки положения и размера станут активными. Будучи установленным, ГИП "
+"будет запускаться каждый раз на том же месте и с выбранным размером. Тем не "
+"менее, пользователь может изменить размер и положение с помощью мыши, но это "
+"не окажет никакого влияния на настройки."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1129
@@ -77881,6 +78370,8 @@ msgid ""
 "_Window decorated_ - Allows the title bar to be hidden. (default: title bar "
 "visible)"
 msgstr ""
+"_Window decorated_ - Позволяет скрыть строку заголовка. (по умолчанию: "
+"строка заголовка видна)"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1130
@@ -77888,17 +78379,19 @@ msgid ""
 "_hide cursor_ - Does allow to hide the cursor, what is very useful if you "
 "use a touch screen."
 msgstr ""
+"_hide cursor_ - Позволяет скрыть курсор, что очень полезно, если вы "
+"пользуетесь сенсорным экраном."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1131
 msgid "_hide tooltips_ - Hides the tool tips."
-msgstr ""
+msgstr "_hide tooltips_ - Скрывает подсказки инструментов."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1132
 #, no-wrap
 msgid "Keyboard"
-msgstr ""
+msgstr "Клавиатура"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1138
@@ -77910,11 +78403,17 @@ msgid ""
 "settings, so you are able to show or hide the keyboard by pressing the "
 "button.  The default behavior will be set by the checkboxes."
 msgstr ""
+"Флажки позволяют пользователю выбрать, хочет ли он, чтобы встроенная "
+"клавиатура отображалась немедленно при входе в режим MDI, при входе на "
+"страницу смещения, в виджет редактирования инструментов или при открытии "
+"программы в режиме РЕДАКТИРОВАНИЯ. Эти настройки не повлияют на кнопку "
+"клавиатуры в нижнем списке кнопок, поэтому вы можете показать или скрыть "
+"клавиатуру, нажав кнопку. Поведение по умолчанию будет установлено флажками."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1140
 msgid "Default are :"
-msgstr ""
+msgstr "По умолчанию:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1143
@@ -77922,31 +78421,33 @@ msgid ""
 "If this section is not sensitive, you have not installed a virtual keyboard, "
 "supported ones are _onboard_ and _matchbox-keyboard_."
 msgstr ""
+"Если этот раздел не является изменяемым, у вас не установлена виртуальная "
+"клавиатура, поддерживаются только _onboard_ и _matchbox-keyboard_."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1145
 msgid "_Show keyboard on offset_"
-msgstr ""
+msgstr "_Show keyboard on offset_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1146
 msgid "_Show keyboard on tooledit_"
-msgstr ""
+msgstr "_Show keyboard on tooledit_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1147
 msgid "_Show keyboard on MDI_"
-msgstr ""
+msgstr "_Show keyboard on MDI_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1148
 msgid "_Show keyboard on EDIT_"
-msgstr ""
+msgstr "_Show keyboard on EDIT_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1149
 msgid "_Show keyboard on load file_"
-msgstr ""
+msgstr "_Show keyboard on load file_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1152
@@ -77955,6 +78456,10 @@ msgid ""
 "layout has not been set properly, related to your locale settings.  For "
 "onboard it can be solved with a small batch file with the following content:"
 msgstr ""
+"Если раскладка клавиатуры неправильная (т. е. нажатие Y дает Z, значит "
+"раскладка установлена неправильно в соответствии с настройками вашего "
+"региона). Для встроенной системы это можно решить с помощью небольшого "
+"командного файла следующего содержания:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1156
@@ -77963,6 +78468,8 @@ msgid ""
 "#!/bin/bash\n"
 "setxkbmap -model pc105 -layout de -variant basic\n"
 msgstr ""
+"#!/bin/bash\n"
+"setxkbmap -model pc105 -layout de -variant basic\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1160
@@ -77971,17 +78478,21 @@ msgid ""
 "your locale settings.  Just execute this file before starting LinuxCNC, it "
 "can be done also adding a starter to your local folder."
 msgstr ""
+"Буквы \"de\" обозначают немецкий язык, вам придется установить их в "
+"соответствии с настройками вашего региона. Просто запустите этот файл перед "
+"запуском LinuxCNC, это также можно сделать, добавив стартер в локальную "
+"папку."
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1163
 #, no-wrap
 msgid "./config/autostart\n"
-msgstr ""
+msgstr "./config/autostart\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1166
 msgid "So that the layout is set automatically on starting."
-msgstr ""
+msgstr "Чтобы макет устанавливался автоматически при запуске."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1168
@@ -77989,12 +78500,14 @@ msgid ""
 "For matchbox-keyboard you will have to make your own layout, for a German "
 "layout ask in the forum."
 msgstr ""
+"Для миниатюрной клавиатуры придется делать свою раскладку, для немецкой "
+"раскладки спрашивайте на форуме."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1169
 #, no-wrap
 msgid "GMOCCAPY with Onboard keyboard in edit mode"
-msgstr ""
+msgstr "GMOCCAPY со встроенной клавиатурой в режиме редактирования"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1171
@@ -78002,12 +78515,14 @@ msgid ""
 "image:images/gmoccapy_keyboard_edit_mode_mid.png[\"Onboard keyboard\","
 "align=\"left\",link=\"images/gmoccapy_keyboard_edit_mode.png\"]"
 msgstr ""
+"image:images/gmoccapy_keyboard_edit_mode_mid.png[\"Onboard keyboard\",align="
+"\"left\",link=\"images/gmoccapy_keyboard_edit_mode.png\"]"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1172
 #, no-wrap
 msgid "On Touch Off"
-msgstr ""
+msgstr "Включить касание"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1175
@@ -78016,22 +78531,25 @@ msgid ""
 "when you enter the touch off mode by clicking the corresponding bottom "
 "button."
 msgstr ""
+"Это дает возможность выбрать, показывать ли вкладку предварительного "
+"просмотра или вкладку страницы смещения когда вы входите в режим касания "
+"путем нажатия соответствующей нижней кнопки."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1177
 msgid "_show preview_"
-msgstr ""
+msgstr "_show preview_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1178
 msgid "_show offsets_"
-msgstr ""
+msgstr "_show offsets_"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1179
 #, no-wrap
 msgid "DRO Options"
-msgstr ""
+msgstr "Варианты УЦИ"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1182
@@ -78040,43 +78558,46 @@ msgid ""
 "states.  So users suffering from protanopia (red/green weakness) are able to "
 "select proper colors."
 msgstr ""
+"У вас есть возможность выбрать цвета фона для различных состояний УЦИ. Таким "
+"образом, пользователи, страдающие протанопией (слабостью красного и зеленого)"
+", могут выбирать правильные цвета."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1184
 msgid "By default, the background colors are:"
-msgstr ""
+msgstr "По умолчанию цвета фона:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1186
 msgid "Relative mode = black"
-msgstr ""
+msgstr "Относительный режим = черный"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1187
 msgid "Absolute mode = blue"
-msgstr ""
+msgstr "Абсолютный режим = синий"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1188
 msgid "Distance to go = yellow"
-msgstr ""
+msgstr "Оставшееся расстояние = желтый"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1190
 msgid "The foreground color of the DRO can be selected with:"
-msgstr ""
+msgstr "Цвет переднего плана УЦИ можно выбрать с помощью:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1192
 #, no-wrap
 msgid "homed color   = green\n"
-msgstr ""
+msgstr "цвет исходной позиции = зеленый\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1193
 #, no-wrap
 msgid "unhomed color = red\n"
-msgstr ""
+msgstr "цвет вне исходной позиции = красный\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1198
@@ -78087,6 +78608,11 @@ msgid ""
 "easier to set the value, as you will not need to go over the touch off "
 "bottom button."
 msgstr ""
+"Вы можете переключать режимы УЦИ (абсолютный, относительный, оставшееся "
+"расстояние), щелкая номер на УЦИ! Если вы щелкните левую букву УЦИ, появится "
+"всплывающее окно, которое позволит вам установить значение осей, что "
+"упростит установку значения, поскольку вам не нужно будет нажимать на нижнюю "
+"кнопку отключения касания."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1202
@@ -78095,17 +78621,21 @@ msgid ""
 "screen you may want to increase the size up to 56.  If you do use 4 axes, "
 "the DRO font size will be 3/4 of the value, because of space reason."
 msgstr ""
+"Позволяет установить размер шрифта УЦИ, по умолчанию — 28. Если вы "
+"используете экран большего размера, вы можете увеличить размер до 56. Если "
+"вы используете 4 оси, размер шрифта УЦИ будет составлять 3/4 значения, по "
+"соображениям пространства."
 
 #. type: Labeled list
 #: src/gui/gmoccapy.adoc:1202
 #, no-wrap
 msgid "digits"
-msgstr ""
+msgstr "digits"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1204
 msgid "Sets the number of digits of the DRO from 1 to 5."
-msgstr ""
+msgstr "Устанавливает количество цифр УЦИ от 1 до 5."
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:1209
@@ -78114,12 +78644,15 @@ msgid ""
 "machine units and set the digit value to 1, you will get no digit at all in "
 "metric."
 msgstr ""
+"Имперская система покажет на одну цифру больше, чем метрическая. Таким "
+"образом, если вы используете имперские станочные единицы и установили "
+"цифровое значение на 1, вы вообще не получите цифр в метрических единицах."
 
 #. type: Labeled list
 #: src/gui/gmoccapy.adoc:1210
 #, no-wrap
 msgid "toggle DRO mode"
-msgstr ""
+msgstr "toggle DRO mode"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1214
@@ -78129,12 +78662,18 @@ msgid ""
 "By default this checkbox is active, so every click on any DRO will toggle the DRO readout from actual to relative to DTG (distance to go).\n"
 "Neverthereless a click on the axis letter will open the popup dialog to set the axis value."
 msgstr ""
+"Если не активен, щелчок мышью по УЦИ не приведет к каким-либо действиям.\n"
+"По умолчанию этот флажок активен, поэтому каждый щелчок по любому УЦИ будет "
+"переключать показания УЦИ с фактического на относительное от DTG (оставшееся "
+"расстояние).\n"
+"Тем не менее, щелчок по букве оси откроет всплывающее диалоговое окно для "
+"установки значения оси."
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1215 src/plasma/qtplasmac.adoc:1257
 #, no-wrap
 msgid "Preview"
-msgstr ""
+msgstr "Предварительный просмотр"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1220
@@ -78143,11 +78682,15 @@ msgid ""
 "size *has to be set in inches*, even if your machine units are metric.  We "
 "do hope to fix that in a future release."
 msgstr ""
+"_Grid Size_ - Устанавливает размер сетки окна предварительного просмотра. К "
+"сожалению, размер *должен быть установлен в дюймах*, даже если единицы "
+"измерения на вашем станке метрические. Мы надеемся исправить это в будущем "
+"выпуске."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1222
 msgid "The grid will not be shown in perspective view."
-msgstr ""
+msgstr "Сетка не будет отображаться в режиме перспективы."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1224
@@ -78155,6 +78698,9 @@ msgid ""
 "_Show DRO_ - Will show the a DRO also in the preview pane, it will be always "
 "shown in fullsize preview."
 msgstr ""
+"_Show DRO_ - УЦИ также будет отображаться на панели предварительного "
+"просмотра, он всегда будет отображаться в полноразмерном предварительном "
+"просмотре."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1225
@@ -78162,6 +78708,9 @@ msgid ""
 "_Show DTG_ - Will show the DTG (direct distance to end point) in the preview "
 "pane if Show DRO is active. Otherwise only in full size preview."
 msgstr ""
+"_Show DTG_ - Будет показывать DTG (прямое расстояние до конечной точки) на "
+"панели предварительного просмотра, если параметр Show DRO активен. В "
+"противном случае только в полноразмерном просмотре."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1226
@@ -78169,6 +78718,9 @@ msgid ""
 "_Show Offsets_ - Will show the offsets in the preview pane when Show DRO is "
 "active. Otherwise only in full size preview."
 msgstr ""
+"_Show Offsets_ - Отображает смещения на панели предварительного просмотра, "
+"когда активен параметр Show DRO. В противном случае только в полноразмерном "
+"просмотре."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1227
@@ -78176,46 +78728,52 @@ msgid ""
 "_Mouse Button Mode_ - This combobox allows you to select the button behavior "
 "of the mouse to rotate, move or zoom within the preview:"
 msgstr ""
+"_Mouse Button Mode_ - Это поле со списком позволяет выбрать поведение кнопок "
+"мыши для вращения, перемещения или масштабирования в пределах "
+"предварительного просмотра:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1229
 msgid "left rotate, middle move, right zoom"
-msgstr ""
+msgstr "левая вращение, средняя перемещение, правая масштабирование"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1230
 msgid "left zoom, middle move, right rotate"
-msgstr ""
+msgstr "левая масштабирование , средняя перемещение, правая вращение"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1231
 msgid "left move, middle rotate, right zoom"
-msgstr ""
+msgstr "левая перемещение, средняя вращение, правая масштабирование"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1232
 msgid "left zoom, middle rotate, right move"
-msgstr ""
+msgstr "левая масштабирование, средняя вращение, правая перемещение"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1233
 msgid "left move, middle zoom, right rotate"
-msgstr ""
+msgstr "левая перемещение, средняя масштабирование, правая вращение"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1234
 msgid "left rotate, middle zoom, right move"
-msgstr ""
+msgstr "левая вращение, средняя масштабирование, правая перемещение"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1236
 msgid "Default is left move, middle zoom, right rotate."
 msgstr ""
+"По умолчанию — левая перемещение, средняя масштабирование, правая вращение."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1238
 msgid "The mouse wheel will still zoom the preview in every mode."
 msgstr ""
+"Колесо мыши по-прежнему будет масштабировать предварительный просмотр в "
+"каждом режиме."
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:1243
@@ -78224,12 +78782,15 @@ msgid ""
 "as rotation center point and in auto mode the corresponding code line will "
 "be highlighted."
 msgstr ""
+"Если вы выберете элемент в предварительном просмотре, выбранный элемент "
+"будет считаться центром вращения и в автоматическом режиме будет выделена "
+"соответствующая строка кода."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1245
 #, no-wrap
 msgid "File to load on start up"
-msgstr ""
+msgstr "Файл для загрузки при запуске"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1250
@@ -78238,6 +78799,9 @@ msgid ""
 "can be set by pressing the current button.  To avoid that any program is "
 "loaded at start up, just press the None button."
 msgstr ""
+"Выберите файл, который вы хотите загрузить при запуске. Если файл загружен, "
+"его можно установить, нажав текущую кнопку. Чтобы избежать загрузки какой-"
+"либо программы при запуске, просто нажмите кнопку None."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1254
@@ -78246,12 +78810,15 @@ msgid ""
 "if there aren't any filters given, you will only see *NGC files*.  The path "
 "will be set according to the INI settings in `[DISPLAY] PROGRAM_PREFIX`."
 msgstr ""
+"На экране выбора файла будут использоваться фильтры, которые вы установили в "
+"файле INI. Если фильтры не заданы, вы увидите только *файлы NGC*. Путь будет "
+"установлен в соответствии с настройками INI в `[DISPLAY] PROGRAM_PREFIX`."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1255
 #, no-wrap
 msgid "Jump to dir"
-msgstr ""
+msgstr "Перейти в каталог"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1258
@@ -78259,13 +78826,15 @@ msgid ""
 "You can set here the directory to jump to if you press the corresponding "
 "button in the file selection dialog."
 msgstr ""
+"Здесь вы можете указать каталог, в который будет осуществляться переход при "
+"нажатии соответствующей кнопки в диалоге выбора файла."
 
 #.  image::images/gmoccapy_file_selection_dialog_with_keyboard.png["Directory selection",align="left"]
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1261
 #, no-wrap
 msgid "Themes and Sounds"
-msgstr ""
+msgstr "Темы и звуки"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1265
@@ -78273,6 +78842,9 @@ msgid ""
 "This lets the user select what desktop theme to apply and what error and "
 "messages sounds should be played.  By default \"Follow System Theme\" is set."
 msgstr ""
+"Это позволяет пользователю выбрать, какую тему рабочего стола применить и "
+"какие звуки ошибок и сообщений следует воспроизводить. По умолчанию "
+"установлено \"Follow System Theme\"."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1268
@@ -78280,21 +78852,23 @@ msgid ""
 "It further allows to change the icon theme.  Currently there are three "
 "themes available:"
 msgstr ""
+"Кроме того, он позволяет изменить тему значков. На данный момент доступны "
+"три темы:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1270
 msgid "classic"
-msgstr ""
+msgstr "classic"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1271
 msgid "material"
-msgstr ""
+msgstr "material"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1272
 msgid "material light"
-msgstr ""
+msgstr "material light"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1274
@@ -78302,30 +78876,32 @@ msgid ""
 "To create custom icon themes, see section <<gmoccapy:icon-theme-section,Icon "
 "Theme>> for details."
 msgstr ""
+"Чтобы создать собственные темы значков, подробности см. в разделе <<gmoccapy"
+":icon-theme-section,Icon Theme>>."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1275
 #, no-wrap
 msgid "Hardware"
-msgstr ""
+msgstr "Оборудование"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/gmoccapy.adoc:1277
 #, no-wrap
 msgid "Hardware settings"
-msgstr ""
+msgstr "Настройки оборудования"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:1277
 #, no-wrap
 msgid "images/gmoccapy_settings_hardware.png"
-msgstr ""
+msgstr "images/gmoccapy_settings_hardware.png"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1279
 #, no-wrap
 msgid "Hardware MPG Scale"
-msgstr ""
+msgstr "Масштаб аппаратного РГИ"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1287
@@ -78340,23 +78916,33 @@ msgid ""
 "50 to 120 % so he goes from min to max within 70 impulses, meaning not even "
 "1/4 turn."
 msgstr ""
+"Для различных контактов HAL для подключения маховичков РГИ вы можете выбрать "
+"отдельные масштабы, которые будут применяться. Основной причиной этого был "
+"мой собственный тест по решению этой проблемы через соединения HAL, в "
+"результате которого получился очень сложный файл HAL. Представьте себе "
+"пользователя, у которого есть маховичок РГИ со 100 имп/об и он хочет "
+"замедлить мак. скорость от 14000 до 2000 мм/мин, что требует 12000 "
+"импульсов, что соответствует 120 оборотам колеса! Или другой пользователь, у "
+"которого есть маховичок РГИ с 500 имп/об, и он хочет установить коррекцию "
+"шпинделя с пределами от 50 до 120%, чтобы он переходил от минимального до "
+"максимального значения за 70 импульсов, то есть даже не за 1/4 оборота."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1289
 msgid "By default all scales are set using the calculation:"
-msgstr ""
+msgstr "По умолчанию все масштабы задаются с помощью расчета:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1292
 #, no-wrap
 msgid "(MAX - MIN)/100\n"
-msgstr ""
+msgstr "(MAX - MIN)/100\n"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1294
 #, no-wrap
 msgid "Keyboard shortcuts"
-msgstr ""
+msgstr "Горячие клавиши"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1299
@@ -78365,6 +78951,10 @@ msgid ""
 "Some users want to jog there machine using the keyboard buttons and there are others that will never allow this. So everybody can select whether to use them or not.\n"
 "Keyboard shortcuts are disabled by default."
 msgstr ""
+"Некоторые пользователи хотят управлять станком с помощью кнопок клавиатуры, "
+"а есть другие, которые никогда этого не позволят. Таким образом, каждый "
+"может выбрать, использовать их или нет.\n"
+"По умолчанию сочетания клавиш отключены."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1302
@@ -78372,6 +78962,8 @@ msgid ""
 "It is not recommended to use keyboard jogging, as it represents a serious "
 "risk for operator and machine."
 msgstr ""
+"Не рекомендуется использовать клавиатуру для медленной подачи, так как это "
+"представляет серьезную опасность для оператора и станка."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1305
@@ -78379,131 +78971,137 @@ msgid ""
 "Please take care if you use a lathe, then the shortcuts will be different, "
 "see the <<gmoccapy:lathe-section,Lathe Specific Section>>."
 msgstr ""
+"Пожалуйста, будьте осторожны, если вы используете токарный станок, тогда "
+"сочетания клавиш будут другими, см. <<gmoccapy:lathe-section,Lathe Specific "
+"Section>>."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1309
 msgid ""
 "_F1_ - Trigger Estop (will work even if keyboard shortcuts are disabled)"
 msgstr ""
+"_F1_ - Триггер Estop (будет работать, даже если сочетания клавиш отключены)"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1310
 msgid "_F2_ - Toggle machine on/off"
-msgstr ""
+msgstr "_F2_ - Включить/выключить станок"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1311
 msgid "_F3_ - Manual mode"
-msgstr ""
+msgstr "_F3_ - Ручной режим"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1312
 msgid "_F5_ - MDI mode"
-msgstr ""
+msgstr "_F5_ - MDI режим"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1313
 msgid "_ESC_ - Abort"
-msgstr ""
+msgstr "_ESC_ - Прервать"
 
 #. type: Labeled list
 #: src/gui/gmoccapy.adoc:1314
 #, no-wrap
 msgid "In Manual Mode"
-msgstr ""
+msgstr "В ручном режиме"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1317
 msgid "_Arrow_Left_ or _NumPad_Left_ - Jog X minus"
-msgstr ""
+msgstr "_Arrow_Left_ или _NumPad_Left_ - Медленная подача X минус"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1318
 msgid "_Arrow_Right_ or _NumPad_Right_ - Jog X plus"
-msgstr ""
+msgstr "_Arrow_Right_ или _NumPad_Right_ - Медленная подача X плюс"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1319
 msgid "_Arrow_up_ or _NumPad_Up_ - Jog Y plus"
-msgstr ""
+msgstr "_Arrow_up_ или _NumPad_Up_ - Медленная подача Y плюс"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1320
 msgid "_Arrow_Down_ or _NumPad_Down_ - Jog Y minus"
-msgstr ""
+msgstr "_Arrow_Down_ или _NumPad_Down_ - Медленная подача Y минус"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1321
 msgid "_Page_Up_ or _NumPad_Page_Up_ - Jog Z plus"
-msgstr ""
+msgstr "_Page_Up_ или _NumPad_Page_Up_ - Медленная подача Z плюс"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1322
 msgid "_Page_Down_ or _NumPad_Page_Down_ - Jog Z minus"
-msgstr ""
+msgstr "_Page_Down_ или _NumPad_Page_Down_ - Медленная подача Z минус"
 
 #. type: Labeled list
 #: src/gui/gmoccapy.adoc:1323
 #, no-wrap
 msgid "In Auto Mode"
-msgstr ""
+msgstr "В автоматическом режиме"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1326
 msgid "_R_ or _r_ - Run program"
-msgstr ""
+msgstr "_R_ или _r_ - Запустить программу"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1327
 msgid "_P_ or _p_ - Pause program"
-msgstr ""
+msgstr "_P_ или _p_ - Приостановить программу"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1328
 msgid "_S_ or _s_ - Resume program"
-msgstr ""
+msgstr "_S_ или _s_ - Возобновить программу"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1329
 msgid "_Control + R_ or _Control + r_ - Reload the loaded file"
-msgstr ""
+msgstr "_Control + R_ или _Control + r_ - Перезагрузить загруженный файл"
 
 #. type: Labeled list
 #: src/gui/gmoccapy.adoc:1330
 #, no-wrap
 msgid "Message handling (see <<gmoccapy:message-behavior,Message behavior and appearance>>)"
 msgstr ""
+"Обработка сообщений (см. <<gmoccapy:message-behavior,Поведение и внешний вид "
+"сообщения>>)"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1333
 msgid "_WINDOWS_ - Delete last message"
-msgstr ""
+msgstr "_WINDOWS_ - Удалить последнее сообщение"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1334
 msgid "_Control + Space_ - Delete all messages"
-msgstr ""
+msgstr "_Control + Space_ - Удалить все сообщения"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1335
 #, no-wrap
 msgid "Unlock options"
-msgstr ""
+msgstr "Параметры разблокировки"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1338
 msgid "There are three options to unlock the settings page:"
-msgstr ""
+msgstr "Есть три варианта разблокировки страницы настроек:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1340
 msgid "_Use unlock code_ - The user must give a code to get in."
-msgstr ""
+msgstr "_Use unlock code_ - Пользователь должен ввести код для входа."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1341
 msgid "_Do not use unlock code_ - There will be no security check."
-msgstr ""
+msgstr "_Do not use unlock code_ - Никакой проверки безопасности не будет."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1342
@@ -78511,11 +79109,14 @@ msgid ""
 "_Use HAL pin to unlock_ - Hardware pin must be high to unlock the settings, "
 "see <<gmoccapy:hardware-unlock, hardware unlock pin>>."
 msgstr ""
+"_Use HAL pin to unlock_ - Аппаратный контакт должен иметь высокий уровень, "
+"чтобы разблокировать настройки, см. <<gmoccapy:hardware-unlock, аппаратный "
+"разблокирующий контакт>>."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1344
 msgid "Default is _use unlock code_ (default = *123*)."
-msgstr ""
+msgstr "По умолчанию _use unlock code_ (по умолчанию = *123*)."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1347
@@ -78523,6 +79124,8 @@ msgid ""
 "_Starting RPM_ - Sets the rpm to be used if the spindle is started and no S "
 "value has been set."
 msgstr ""
+"_Starting RPM_ - Устанавливает частоту вращения, которая будет "
+"использоваться, если шпиндель запущен и значение S не установлено."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1351
@@ -78532,6 +79135,10 @@ msgid ""
 "settings page, that value will be default from that moment, your INI file "
 "will not be modified."
 msgstr ""
+"Это значение будет задано в соответствии с вашими настройками в `[DISPLAY] "
+"DEFAULT_SPINDLE_SPEED` вашего INI-файла. Если вы измените настройки на "
+"странице настроек, с этого момента это значение будет использоваться по "
+"умолчанию, ваш INI-файл не будет изменен."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1353
@@ -78539,6 +79146,8 @@ msgid ""
 "_Spindle bar min_ and _Spindle bar max_ - Sets the limits of the spindle bar "
 "shown in the INFO frame on the main screen."
 msgstr ""
+"_Spindle bar min_ и _Spindle bar max_ - Устанавливает пределы шпинделя, "
+"отображаемые в рамке INFO на главном экране."
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:1358
@@ -78548,6 +79157,9 @@ msgid ""
 "MIN = 0\n"
 "MAX = 6000"
 msgstr ""
+"Значения по умолчанию:\n"
+"MIN = 0\n"
+"MAX = 6000"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1363
@@ -78556,17 +79168,20 @@ msgid ""
 "spindle makes 4000 rpm, only the bar level will be wrong on higher speeds "
 "than 2000 rpm."
 msgstr ""
+"Это не ошибка, дающая неверные значения. Если вы дадите максимум 2000, а ваш "
+"шпиндель делает 4000 об/мин, то только показания шкалы будут неверными на "
+"скоростях выше 2000 об/мин."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1366
 #, no-wrap
 msgid "Turtle Jog"
-msgstr ""
+msgstr "Очень медленная подача"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1368
 msgid "This settings will have influence on the jog velocities."
-msgstr ""
+msgstr "Эти настройки будут влиять на скорость медленной подачи."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1373
@@ -78576,6 +79191,11 @@ msgid ""
 "is activated, otherwise you will not be able to jog faster than the turtle "
 "jog velocity, which is calculated using the turtle jog factor."
 msgstr ""
+"_Hide turtle jog button_ - Скроет кнопку справа от ползунка скорости "
+"медленной подачи. Если вы скроете эту кнопку, позаботьтесь о том, чтобы был "
+"активирован \"режим кролика\", иначе вы не сможете подавать быстрее, чем "
+"скорость очень медленной (черепашей) подачи, которая рассчитывается с "
+"использованием коэффициента очень медленной подачи."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1375
@@ -78584,6 +79204,10 @@ msgid ""
 "pressed, showing the turtle).  If you set a factor of 20, the turtle max. "
 "jog velocity will be 1/20 of the max. velocity of the machine."
 msgstr ""
+"_Turtle jog factor_ - Устанавливает масштаб, применяемый для режима очень "
+"медленной (черепашей) подачи (нажатие кнопки показывает черепаху). Если вы "
+"установите коэффициент 20, скорость очень медленной подачи будет составлять "
+"1/20 от максимальной. скорости станка."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1378
@@ -78591,35 +79215,39 @@ msgid ""
 "This button can be controlled using the <<gmoccapy:jog-velocity,Turtle-Jog "
 "HAL Pin>>."
 msgstr ""
+"Этой кнопкой можно управлять с помощью контакта <<gmoccapy:jog-velocity"
+",Turtle-Jog HAL>>."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1380
 #, no-wrap
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Расширенные настройки"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/gmoccapy.adoc:1382
 #, no-wrap
 msgid "Advanced settings"
-msgstr ""
+msgstr "Расширенные настройки"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:1382
 #, no-wrap
 msgid "images/gmoccapy_settings_advanced.png"
-msgstr ""
+msgstr "images/gmoccapy_settings_advanced.png"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1385
 #, no-wrap
 msgid "Tool Measurement"
-msgstr ""
+msgstr "Измерение инструмента"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1388
 msgid "Please check <<gmoccapy:auto-tool-measurement,Auto Tool Measurement>>"
 msgstr ""
+"Пожалуйста, проверьте <<gmoccapy:auto-tool-measurement,автоматическое "
+"измерение инструмента>>"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1391
@@ -78627,6 +79255,8 @@ msgid ""
 "If this part is not sensitive, you do not have a valid INI file "
 "configuration to use tool measurement."
 msgstr ""
+"Если эта часть не редактируема, у вас нет допустимой конфигурации INI-файла "
+"для использования измерения инструмента."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1394
@@ -78635,12 +79265,15 @@ msgid ""
 "measurement will be done, the result will be stored in the tool table and a "
 "G43 will be executed after the change."
 msgstr ""
+"_Use auto tool measurement_ - Если этот флажок установлен, после каждой "
+"смены инструмента будет выполняться измерение инструмента, результат будет "
+"сохранен в таблице инструментов, а после замены будет выполняться G43."
 
 #. type: Labeled list
 #: src/gui/gmoccapy.adoc:1396
 #, no-wrap
 msgid "Probe Information"
-msgstr ""
+msgstr "Информация о зонде"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1400
@@ -78648,16 +79281,18 @@ msgid ""
 "The following information is taken from your INI file and must be given in "
 "absolute coordinates."
 msgstr ""
+"Следующая информация взята из вашего INI-файла и должна быть указана в "
+"абсолютных координатах."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1402
 msgid "_X Pos._ - The X position of the tool switch."
-msgstr ""
+msgstr "_X Pos._ - Положение X переключателя инструмента."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1403
 msgid "_Y Pos._ - The Y position of the tool switch."
-msgstr ""
+msgstr "_Y Pos._ - Положение Y переключателя инструмента."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1404
@@ -78665,6 +79300,8 @@ msgid ""
 "_Z Pos._ - The Z position of the tool switch, we will go as rapid move to "
 "this coordinate."
 msgstr ""
+"_Z Pos._ - Положение Z переключателя инструмента, мы будем быстро "
+"перемещаться по этой координате."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1406
@@ -78674,6 +79311,10 @@ msgid ""
 "relative coordinates, beginning the move from Z Pos., so you have to give a "
 "negative value to go down!"
 msgstr ""
+"_Max. Probe_ Расстояние для поиска контакта, будет ошибка, если в этом "
+"диапазоне не будет задан ни один контакт. Расстояние должно быть задано в "
+"относительных координатах, начиная движение от позиции Z, поэтому вам нужно "
+"указать отрицательное значение, чтобы идти вниз!"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1409
@@ -78683,12 +79324,16 @@ msgid ""
 "Then make a tool change and watch the tool_offset_z value, that is the "
 "height you must enter here."
 msgstr ""
+"_Probe Height_ - Вы можете измерить высоту вашего переключателя щупа. Просто "
+"коснитесь основания, где расположен щуп датчика, и установите его на ноль. "
+"Затем замените инструмент и посмотрите значение tool_offset_z, то есть "
+"высоту, которую вы должны ввести здесь."
 
 #. type: Labeled list
 #: src/gui/gmoccapy.adoc:1410
 #, no-wrap
 msgid "Probe velocities"
-msgstr ""
+msgstr "Скорости зонда"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1415
@@ -78697,6 +79342,9 @@ msgid ""
 "the tool will go up again and then goes towards the probe again with probe "
 "vel, so you will get better results."
 msgstr ""
+"_Search Vel._ - Скорость поиска переключателя инструмента. После контакта "
+"инструмент снова поднимется вверх, а затем снова пойдет к датчику с "
+"увеличением скорости датчика, так что вы получите лучшие результаты."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1418
@@ -78706,6 +79354,10 @@ msgid ""
 "commented out in macros/change.ngc, otherwise the user would have to click "
 "twice on the probe button."
 msgstr ""
+"_Probe Vel._ - Скорость второго движения к переключателю. Это должно быть "
+"медленнее, чтобы получить лучшие результаты касания. В режиме моделирования "
+"это закомментировано в файле macros/change.ngc, иначе пользователю придется "
+"дважды нажать кнопку проверки."
 
 #.  TODO: check if this option is accidentally gone in 2.9
 #.  Tool Changer::
@@ -78730,18 +79382,20 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:1442
 #, no-wrap
 msgid "Reload Tool"
-msgstr ""
+msgstr "Перезагрузка инструмента"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1445
 msgid "_Reload Tool on Start_ - Loads the last tool on start after homing."
 msgstr ""
+"_Reload Tool on Start_ - Загружает последний инструмент при запуске после "
+"возврата в исходное положение."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1446
 #, no-wrap
 msgid "Run From Line Option"
-msgstr ""
+msgstr "Вариант запуска с линии"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1451
@@ -78750,6 +79404,9 @@ msgid ""
 "corresponding button insensitive (grayed out), so the user will not be able "
 "to use this option.  The default is disable run from line."
 msgstr ""
+"Вы можете разрешить или запретить запуск с линии. Это сделает "
+"соответствующую кнопку нечувствительной (серой) и пользователь не сможет "
+"использовать эту опцию. По умолчанию запуск с линии отключен ."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1455
@@ -78758,12 +79415,15 @@ msgid ""
 "any previous lines in the code before the starting line.  So errors or "
 "crashes are fairly likely."
 msgstr ""
+"Не рекомендуется использовать запуск со строки, поскольку LinuxCNC не будет "
+"обрабатывать предыдущие строки кода перед начальной строкой. Поэтому ошибки "
+"или сбои вполне вероятны."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1457
 #, no-wrap
 msgid "Message Behavior And Appearance"
-msgstr ""
+msgstr "Поведение и внешний вид сообщения"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1462
@@ -78774,11 +79434,16 @@ msgid ""
 "the `WINDOWS` key on your keyboard, or delete all messages at once with "
 "`Control + Space`."
 msgstr ""
+"При этом отобразятся небольшие всплывающие окна с сообщением или текстом "
+"ошибки, подобные тем, которые известны в AXIS. Вы можете удалить конкретное "
+"сообщение, нажав на его кнопку закрытия. Если вы хотите удалить последнее, "
+"просто нажмите клавишу `WINDOWS` на клавиатуре или удалите все сообщения "
+"одновременно с помощью `Control + Space`."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1464
 msgid "You are able to set some options:"
-msgstr ""
+msgstr "Вы можете установить некоторые параметры:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1466
@@ -78786,6 +79451,8 @@ msgid ""
 "_X Pos_ - The position of the top left corner of the message in X counted in "
 "pixel from the top left corner of the screen."
 msgstr ""
+"_X Pos_ - Положение верхнего левого угла сообщения по оси X считается в "
+"пикселях от верхнего левого угла экрана."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1467
@@ -78793,11 +79460,13 @@ msgid ""
 "_Y Pos_ - The position of the top left corner of the message in Y counted in "
 "pixel from the top left corner of the screen."
 msgstr ""
+"_Y Pos_ - Положение верхнего левого угла сообщения по оси Y считается в "
+"пикселях от верхнего левого угла экрана."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1468
 msgid "_Width_ - The width of the message box."
-msgstr ""
+msgstr "_Width_ - Ширина окна сообщения."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1470
@@ -78806,11 +79475,16 @@ msgid ""
 "you set this to 10, the 11^th^ message will delete the first one, so you "
 "will only see the last 10."
 msgstr ""
+"_Max Messages_ - Максимальное количество сообщений, которые вы хотите видеть "
+"одновременно. Если вы установите значение 10, 11^е^ сообщение удалит первое, "
+"поэтому вы увидите только последние 10."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1471
 msgid "_Font_ - The font and size you want to use to display the messages."
 msgstr ""
+"_Font_ - Шрифт и размер, которые вы хотите использовать для отображения "
+"сообщений."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1473
@@ -78819,6 +79493,9 @@ msgid ""
 "in a frame, so it is much easier to distinguish the messages. But you will "
 "need a little bit more space."
 msgstr ""
+"_Use frames_ - Если вы активируете флажок, каждое сообщение будет "
+"отображаться в рамке, поэтому различать сообщения будет намного проще. Но "
+"вам понадобится немного больше места."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1474
@@ -78826,28 +79503,30 @@ msgid ""
 "_Launch test message_-button - It will show a message, so you can see the "
 "changes of your settings without the need to generate an error."
 msgstr ""
+"_Launch test message_-button - Появится сообщение, так что вы сможете "
+"увидеть изменения ваших настроек без необходимости генерировать ошибку."
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:1476
 #, no-wrap
 msgid "Icon Theme"
-msgstr ""
+msgstr "Тема иконок"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1479
 msgid ""
 "Icon themes are used to customize the look and feel of GMOCCAPY's icons."
-msgstr ""
+msgstr "Темы иконок используются для настройки внешнего вида иконок GMOCCAPY."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1481
 msgid "GMOCCAPY ships with three different icon themes:"
-msgstr ""
+msgstr "GMOCCAPY поставляется с тремя различными темами иконок:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1483
 msgid "_classic_ - The classic GMOCCAPY icons."
-msgstr ""
+msgstr "_classic_ - Классические иконки GMOCCAPY."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1484
@@ -78855,6 +79534,9 @@ msgid ""
 "_material_ - A modern icon theme inspired by Google's Material Icons that "
 "automatically adopts its coloring from the selected desktop theme."
 msgstr ""
+"_material_ - Современная тема значков, вдохновленная иконками материалов "
+"Google, которая автоматически принимает цвет из выбранной темы рабочего "
+"стола."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1485
@@ -78862,6 +79544,8 @@ msgid ""
 "_material-light_ - Derived from material but optimized for light desktop "
 "themes."
 msgstr ""
+"_material-light_ - Создано на основе материала, но оптимизировано для легких "
+"тем рабочего стола."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1488
@@ -78870,27 +79554,31 @@ msgid ""
 "freedestktop icon theme specification.  Thus every valid GTK icon theme can "
 "be used as GMOCCAPY icon theme as long as it contains the required icons."
 msgstr ""
+"Тема иконок, используемая в GMOCCAPY, представляет собой обычную тему иконок "
+"GTK, соответствующую спецификации темы иконок freedestktop. Таким образом, "
+"любую действующую тему иконок GTK можно использовать в качестве темы иконок "
+"GMOCCAPY, если она содержит необходимые иконки."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1490
 msgid "GMOCCAPY scans the following directories for icon themes:"
-msgstr ""
+msgstr "GMOCCAPY сканирует следующие каталоги на предмет тем иконок:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1492
 msgid "linuxcnc/share/gmoccapy/icons"
-msgstr ""
+msgstr "linuxcnc/share/gmoccapy/icons"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1493
 msgid "~/.icons"
-msgstr ""
+msgstr "~/.icons"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1494
 #, no-wrap
 msgid "Custom Icon Theme"
-msgstr ""
+msgstr "Пользовательская тема значков"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1499
@@ -78901,6 +79589,11 @@ msgid ""
 "specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest."
 "html[Freedesktop Icon Theme Specification]."
 msgstr ""
+"Создать собственную тему иконок довольно просто. Все, что вам нужно, это "
+"текстовый редактор и, конечно же, нужные иконки в виде пиксельной или "
+"векторной графики. Подробную информацию о том, как именно создается тема "
+"иконок, можно найти в https://specifications.freedesktop.org/icon-theme-spec/"
+"icon-theme-spec-latest.html [Спецификация темы значков Freedesktop]."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1504
@@ -78911,11 +79604,16 @@ msgid ""
 "the required metadata for the theme.  That's a simple text file with at "
 "least the following sections:"
 msgstr ""
+"Начните с создания пустого каталога с именем темы иконок. Поместите каталог "
+"в один из каталогов тем иконок GMOCCAPY. Затем нам нужен файл index.theme в "
+"корневой папке нашей темы иконок, который содержит необходимые метаданные "
+"для темы. Это простой текстовый файл, содержащий как минимум следующие "
+"разделы:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1506
 msgid "[Icon Theme]"
-msgstr ""
+msgstr "[Icon Theme]"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1514
@@ -78927,16 +79625,22 @@ msgid ""
 "Inherits=hicolor\n"
 "Directories=16x16/actions,24x24/actions,32x32/actions,48x48/actions,scalable/actions\n"
 msgstr ""
+"[Icon Theme]\n"
+"Name=YOUR_THEME_NAME\n"
+"Comment=A DESCRIPTION OF YOUR THEME\n"
+"Inherits=hicolor\n"
+"Directories=16x16/actions,24x24/actions,32x32/actions,48x48/actions,scalable/"
+"actions\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1517
 msgid "Name: The name of your icon theme."
-msgstr ""
+msgstr "Name: Имя вашей темы иконок."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1518
 msgid "Comment: A description of your icon theme."
-msgstr ""
+msgstr "Comment: Описание темы иконок."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1519
@@ -78944,6 +79648,8 @@ msgid ""
 "Inherits: A icon theme can derive from another icon theme, the default is "
 "hicolor."
 msgstr ""
+"Inherits: Тема иконок может быть производной от другой темы иконок, по "
+"умолчанию используется hicolor."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1525
@@ -78953,12 +79659,24 @@ msgid ""
 "Each directory usually contains all the icons of the theme in a specific size, for example 16x16/actions should contain all icons with the category \"actions\" in the size 16x16 pixels as pixel-graphics (e.g. png files). A special case is the directory called \"scalable/actions\", this contains scalable icons not tied to a specific size (e.g. svg files).\n"
 "By supplying different sized versions of the icons, we can guarantee a nice looking icon if different sizes and we also have the ability to change the icon according to its size, for example a 64x64 px sized icon may contain more details than its 16x16 px version."
 msgstr ""
+"Directories: Разделенный запятыми список всех каталогов вашей темы значков.\n"
+"Каждый каталог обычно содержит все значки темы определенного размера, "
+"например 16x16/actions должен содержать все значки категории \"actions\" "
+"размером 16x16 пикселей в виде пиксельной графики (например, файлы png). "
+"Особым случаем является каталог под названием \"scalable/actions\", он "
+"содержит масштабируемые значки, не привязанные к определенному размеру ("
+"например, файлы svg).\n"
+"Предоставляя версии значков разного размера, мы можем гарантировать красивый "
+"вид значка, если размеры разные, а также у нас есть возможность изменять "
+"значок в соответствии с его размером, например, значок размером 64x64 "
+"пикселей может содержать больше деталей, чем его версия 16x16 пикселей. ."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1527
 msgid ""
 "For each directory we also have to write a section in the index.theme file:"
 msgstr ""
+"Для каждого каталога нам также нужно написать раздел в файле index.theme:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1533
@@ -78969,6 +79687,10 @@ msgid ""
 "Type=Fixed\n"
 "Context=Actions\n"
 msgstr ""
+"[16x16/actions]\n"
+"Size=16\n"
+"Type=Fixed\n"
+"Context=Actions\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1538
@@ -78979,32 +79701,36 @@ msgid ""
 "Type=Scalable\n"
 "Context=Actions\n"
 msgstr ""
+"[scalable/actions]\n"
+"Size=48\n"
+"Type=Scalable\n"
+"Context=Actions\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1541
 msgid "Size: Nominal icon size in this directory"
-msgstr ""
+msgstr "Size: Номинальный размер значка в этом каталоге"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1542
 msgid "Type: Fixed, Threshold or Scalable"
-msgstr ""
+msgstr "Type: Фиксированный, пороговый или масштабируемый"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1543
 msgid "Context: Intended \"category\" of icons"
-msgstr ""
+msgstr "Context: Предполагаемая \"категория\" иконок"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1545
 msgid "Basically that's everything needed to create a custom icon theme."
-msgstr ""
+msgstr "По сути, это все, что нужно для создания пользовательской темы иконок."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1546
 #, no-wrap
 msgid "Symbolic Icons"
-msgstr ""
+msgstr "Символические иконки"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1552
@@ -79016,12 +79742,19 @@ msgid ""
 "that's not always the best option, that's why a dedicated \"material-light\" "
 "theme exists)."
 msgstr ""
+"Символические иконки — это особый тип иконок, обычно монохромное "
+"изображение. Особенностью символических иконок является то, что во время "
+"выполнения иконки автоматически окрашиваются в соответствии с темой рабочего "
+"стола. Таким образом, можно создавать темы иконок, которые хорошо сочетаются "
+"как с темными, так и со светлыми темами рабочего стола (на самом деле, это "
+"не всегда лучший вариант, поэтому существует специальная тема \"material-"
+"light\")."
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:1553
 #, no-wrap
 msgid "images/gmoccapy_icon_theme_symbolic.png"
-msgstr ""
+msgstr "images/gmoccapy_icon_theme_symbolic.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1557
@@ -79030,6 +79763,9 @@ msgid ""
 "symbolic.$ext (where $ext is the regular file extension like png) for "
 "example \"power_on.symbolic.png\"."
 msgstr ""
+"Чтобы использовать символическую функцию, файл иконки должен иметь суффикс ."
+"symbolic.$ext (где $ext — это обычное расширение файла, например png), "
+"например \"power_on.symbolic.png\"."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1560
@@ -79037,90 +79773,98 @@ msgid ""
 "With that name, GTK treats this image as symbolic icon and applies some "
 "recoloring when loading the icon.  There are only four colors allowed to use:"
 msgstr ""
+"С таким именем GTK рассматривает это изображение как символическую иконку и "
+"применяет некоторую перекраску при загрузке иконки. Разрешено использовать "
+"только четыре цвета:"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1563 src/plasma/qtplasmac.adoc:3107
 #, no-wrap
 msgid "Color"
-msgstr ""
+msgstr "Цвет"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1563
 #, no-wrap
 msgid "Hex Code"
-msgstr ""
+msgstr "Hex Код"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1564 src/gui/pyvcp.adoc:314
 #, no-wrap
 msgid "black"
-msgstr ""
+msgstr "черный"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1564
 #, no-wrap
 msgid "#000000"
-msgstr ""
+msgstr "#000000"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1565
 #, no-wrap
 msgid "Primary color, gets changed to match the desktop themes primary color."
 msgstr ""
+"Основной цвет изменяется в соответствии с основным цветом темы рабочего "
+"стола."
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1565
 #, no-wrap
 msgid "red"
-msgstr ""
+msgstr "красный"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1565
 #, no-wrap
 msgid "#ff0000"
-msgstr ""
+msgstr "#ff0000"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1566
 #, no-wrap
 msgid "Success: this color indicates \"success\" (usually something green'ish)."
 msgstr ""
+"Успех: этот цвет указывает на \"успех\" (обычно что-то зеленоватого цвета)."
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1566
 #, no-wrap
 msgid "green"
-msgstr ""
+msgstr "зеленый"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1566
 #, no-wrap
 msgid "#00ff00"
-msgstr ""
+msgstr "#00ff00"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1567
 #, no-wrap
 msgid "Warning: this color indicates \"warning\"  (usually something yellow/orange'ish)."
 msgstr ""
+"Предупреждение: этот цвет означает \"предупреждение\" (обычно что-то "
+"желтое/оранжевое)."
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1567
 #, no-wrap
 msgid "blue"
-msgstr ""
+msgstr "синий"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1567
 #, no-wrap
 msgid "#0000ff"
-msgstr ""
+msgstr "#0000ff"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:1568
 #, no-wrap
 msgid "Error: this color indicates \"error\" (usually something red'ish)."
-msgstr ""
+msgstr "Ошибка: этот цвет указывает на \"ошибку\" (обычно красный)."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1572
@@ -79128,12 +79872,14 @@ msgid ""
 "Examples of symbolic icons can be found at `linuxcnc/share/gmoccapy/icons/"
 "material`."
 msgstr ""
+"Примеры символических иконок можно найти по адресу `linuxcnc/share/gmoccapy/"
+"icons/material`."
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:1575
 #, no-wrap
 msgid "Lathe Specific Section"
-msgstr ""
+msgstr "Специальный раздел для токарных станков"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1579
@@ -79142,30 +79888,33 @@ msgid ""
 "to the special needs for a lathe.  Mainly the Y axis will be hidden and the "
 "jog buttons will be arranged in a different order."
 msgstr ""
+"Если в INI-файле указано `LATHE = 1`, ГИП изменит свой внешний вид в "
+"соответствии с особыми потребностями токарного станка. В основном ось Y "
+"будет скрыта, а кнопки перемещения будут расположены в другом порядке."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1580
 #, no-wrap
 msgid "Normal Lathe"
-msgstr ""
+msgstr "Обычный токарный станок"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:1581
 #, no-wrap
 msgid "images/gmoccapy_lathe.png"
-msgstr ""
+msgstr "images/gmoccapy_lathe.png"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1583
 #, no-wrap
 msgid "Back Tool Lathe"
-msgstr ""
+msgstr "Задний инструмент токарного станка"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:1584
 #, no-wrap
 msgid "images/gmoccapy_back_tool_lathe.png"
-msgstr ""
+msgstr "images/gmoccapy_back_tool_lathe.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1589
@@ -79174,6 +79923,9 @@ msgid ""
 "will change according to the active G-code G7 or G8.  The active mode is "
 "visible by the black background, meaning in the shown images G8 is active."
 msgstr ""
+"Как вы видите, R УЦИ имеет черный фон, а D УЦИ — серый. Это будет меняться в "
+"зависимости от активного G-кода G7 или G8. Активный режим виден по черному "
+"фону, что означает, что на показанных изображениях G8 активен."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1593
@@ -79183,51 +79935,54 @@ msgid ""
 "X+ and X- buttons changes there places according to normal or back tool "
 "lathe."
 msgstr ""
+"Следующее отличие от стандартного экрана — расположение кнопок поворота. X и "
+"Z поменялись местами, а Y исчезла. Вы заметите, что кнопки X+ и X- меняются "
+"местами в зависимости от обычного или токарного станка с задним инструментом."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1595
 msgid "Also the keyboard behavior will change:"
-msgstr ""
+msgstr "Также изменится поведение клавиатуры:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1597
 msgid "Normal Lathe:"
-msgstr ""
+msgstr "Обычный токарный станок:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1599 src/gui/gmoccapy.adoc:1606
 msgid "_Arrow_Left_ or _NumPad_Left_ - Jog Z minus"
-msgstr ""
+msgstr "_Arrow_Left_ или _NumPad_Left_ - Медленная подача Z минус"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1600 src/gui/gmoccapy.adoc:1607
 msgid "_Arrow_Right_ or _NumPad_Right_ - Jog Z plus"
-msgstr ""
+msgstr "_Arrow_Right_ или _NumPad_Right_ - Медленная подача Z плюс"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1601
 msgid "_Arrow_up_ or _NumPad_Up_ - Jog X minus"
-msgstr ""
+msgstr "_Arrow_up_ или _NumPad_Up_ - Медленная подача X минус"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1602
 msgid "_Arrow_Down_ or _NumPad_Down_ - Jog X plus"
-msgstr ""
+msgstr "_Arrow_Down_ или _NumPad_Down_ - Медленная подача X плюс"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1604
 msgid "Back Tool Lathe:"
-msgstr ""
+msgstr "Токарный станок с задним инструментом:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1608
 msgid "_Arrow_up_ or _NumPad_Up_ - Jog X plus"
-msgstr ""
+msgstr "_Arrow_up_ или _NumPad_Up_ - Медленная подача X плюс"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1609
 msgid "_Arrow_Down_ or _NumPad_Down_ - Jog X minus"
-msgstr ""
+msgstr "_Arrow_Down_ или _NumPad_Down_ - Медленная подача X минус"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1611
@@ -79235,24 +79990,27 @@ msgid ""
 "The tool information frame will show not only the Z offset, but also the X "
 "offset and the tool table is showing all lathe relevant information."
 msgstr ""
+"В окне информации об инструменте будет отображаться не только смещение по "
+"оси Z, но и смещение по оси X, а в таблице инструментов отображается вся "
+"информация, относящаяся к токарному станку."
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:1612
 #, no-wrap
 msgid "Plasma Specific Section"
-msgstr ""
+msgstr "Специальный раздел плазмы"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/gmoccapy.adoc:1614
 #, no-wrap
 msgid "Plasma GUI"
-msgstr ""
+msgstr "Плазма ГИП"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:1614
 #, no-wrap
 msgid "images/gmoccapy_plasma.png"
-msgstr ""
+msgstr "images/gmoccapy_plasma.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1618
@@ -79261,12 +80019,15 @@ msgid ""
 "see https://wiki.linuxcnc.org/cgi-bin/wiki.pl?Gmoccapy_plasma[Plasma wiki "
 "page]."
 msgstr ""
+"Существует очень хорошая WIKI, которая постоянно растет и поддерживается "
+"Мариусом, см. https://wiki.linuxcnc.org/cgi-bin/wiki.pl?Gmoccapy_plasma "
+"[вики-страница Plasma]."
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:1619
 #, no-wrap
 msgid "Videos on YouTube"
-msgstr ""
+msgstr "Видео на YouTube"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1625
@@ -79276,116 +80037,126 @@ msgid ""
 "it will still be the same as in the current version.  I will update the "
 "videos as soon as possible."
 msgstr ""
+"Ниже представлена серия видеороликов, показывающих GMOCCAPY в действии. К "
+"сожалению, в этих видеороликах не показана последняя версия GMOCCAPY, но "
+"способ ее использования останется таким же, как и в текущей версии. Я буду "
+"обновлять видео как можно скорее."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1626
 #, no-wrap
 msgid "Basic Usage"
-msgstr ""
+msgstr "Базовое использование"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1629
 msgid "https://youtu.be/O5B-s3uiI6g"
-msgstr ""
+msgstr "https://youtu.be/O5B-s3uiI6g"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1630
 #, no-wrap
 msgid "Simulated Jog Wheels"
-msgstr ""
+msgstr "Имитация маховичков медленной подачи"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1633
 msgid "https://youtu.be/ag34SGxt97o"
-msgstr ""
+msgstr "https://youtu.be/ag34SGxt97o"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1634
 #, no-wrap
 msgid "Settings Page"
-msgstr ""
+msgstr "Страница настроек"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1637
 msgid "https://youtu.be/AuwhSHRJoiI"
-msgstr ""
+msgstr "https://youtu.be/AuwhSHRJoiI"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1638
 #, no-wrap
 msgid "Simulated Hardware Button"
-msgstr ""
+msgstr "Имитированная аппаратная кнопка"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1641
 msgid "German: https://youtu.be/DTqhY-MfzDE"
-msgstr ""
+msgstr "German: https://youtu.be/DTqhY-MfzDE"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1643
 msgid "English: https://youtu.be/ItVWJBK9WFA"
-msgstr ""
+msgstr "English: https://youtu.be/ItVWJBK9WFA"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1644
 #, no-wrap
 msgid "User Tabs"
-msgstr ""
+msgstr "Пользовательские вкладки"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1647
 msgid "https://youtu.be/rG1zmeqXyZI"
-msgstr ""
+msgstr "https://youtu.be/rG1zmeqXyZI"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1649
 #, no-wrap
 msgid "Tool Measurement Videos"
-msgstr ""
+msgstr "Видео об измерениях инструментов"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1652
 msgid "Auto Tool Measurement Simulation: https://youtu.be/rrkMw6rUFdk"
 msgstr ""
+"Моделирование автоматического измерения инструмента: https://youtu.be/"
+"rrkMw6rUFdk"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1654
 msgid "Auto Tool Measurement Screen: https://youtu.be/Z2ULDj9dzvk"
 msgstr ""
+"Экран автоматического измерения инструмента: https://youtu.be/Z2ULDj9dzvk"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1656
 msgid "Auto Tool Measurement Machine: https://youtu.be/1arucCaDdX4"
 msgstr ""
+"Автоматический станок для измерения инструментов: https://youtu.be/"
+"1arucCaDdX4"
 
 #. type: Title ==
 #: src/gui/gmoccapy.adoc:1657
 #, no-wrap
 msgid "Known problems"
-msgstr ""
+msgstr "Известные проблемы"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1659
 #, no-wrap
 msgid "Strange numbers in the info area"
-msgstr ""
+msgstr "Странные числа в информационной зоне"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1662
 msgid "If you get strange numbers in the info area of GMOCCAPY like:"
 msgstr ""
+"Если вы получаете странные числа в информационной области GMOCCAPY, например:"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/gmoccapy.adoc:1663
 #, no-wrap
 msgid "Strange numbers"
-msgstr ""
+msgstr "Странные числа"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:1663
 #, no-wrap
 msgid "images/strange_numbers.png"
-msgstr ""
+msgstr "images/strange_numbers.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1668
@@ -79394,23 +80165,26 @@ msgid ""
 "has made a wrong entry in the INI file under the [TRAJ] named "
 "MAX_LINEAR_VELOCITY = xxx.  Change that entry to MAX_VELOCITY = xxx."
 msgstr ""
+"Вы создали файл конфигурации, используя более старую версию StepConfWizard. "
+"Он сделал неверную запись в файле INI под [TRAJ] с именем "
+"MAX_LINEAR_VELOCITY = xxx. Измените эту запись на MAX_VELOCITY = xxx."
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:1670
 #, no-wrap
 msgid "Not ending macro"
-msgstr ""
+msgstr "Не завершающийся макрос"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1673
 msgid "If you use a macro without movement, like this one:"
-msgstr ""
+msgstr "Если вы используете макрос без движения, например этот:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1678 src/gui/gmoccapy.adoc:1697
 #, no-wrap
 msgid " o<zeroxy> sub\n"
-msgstr ""
+msgstr " o<zeroxy> sub\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1682 src/gui/gmoccapy.adoc:1701
@@ -79420,12 +80194,15 @@ msgid ""
 "G92.2\n"
 "G40\n"
 msgstr ""
+"G92.1\n"
+"G92.2\n"
+"G40\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1684 src/gui/gmoccapy.adoc:1703
 #, no-wrap
 msgid "G10 L20 P0 X0 Y0\n"
-msgstr ""
+msgstr "G10 L20 P0 X0 Y0\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1687 src/gui/gmoccapy.adoc:1708
@@ -79434,6 +80211,8 @@ msgid ""
 "o<zeroxy> endsub\n"
 "m2\n"
 msgstr ""
+"o<zeroxy> endsub\n"
+"m2\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1693
@@ -79443,12 +80222,16 @@ msgid ""
 "a new state.  To avoid that just add a G4 P0.1 line to get the needed "
 "signal.  The correct macro would be:"
 msgstr ""
+"GMOCCAPY не увидит конец макроса, потому что интерпретатору необходимо "
+"изменить свое состояние на IDLE, но макрос даже не переводит интерпретатор в "
+"новое состояние. Чтобы избежать этого, просто добавьте линию G4 P0.1, чтобы "
+"получить необходимый сигнал. Правильный макрос будет такой:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1705
 #, no-wrap
 msgid "G4 P0.1\n"
-msgstr ""
+msgstr "G4 P0.1\n"
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:18
@@ -79459,6 +80242,12 @@ msgid ""
 "click.  Gscreen combines this with Python programming to create a GUI screen "
 "for running a CNC machine."
 msgstr ""
+"Gscreen — это инфраструктура для отображения пользовательского экрана для "
+"управления LinuxCNC. Gscreen во многом заимствует у GladeVCP. GladeVCP "
+"использует редактор виджетов GTK GLADE для создания виртуальных панелей "
+"управления (VCP) методом укажи и кликни. Gscreen объединяет это с "
+"программированием на Python для создания экрана ГИП для работы на станке с "
+"ЧПУ."
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:23

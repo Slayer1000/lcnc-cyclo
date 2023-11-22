@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-11-01 08:44+0100\n"
-"PO-Revision-Date: 2023-11-16 15:13+0000\n"
+"PO-Revision-Date: 2023-11-22 09:08+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -14572,6 +14572,12 @@ msgid ""
 "html#format-specification-mini-language .  An error will be raised if the "
 "format can not accept a floating-point value."
 msgstr ""
+"`DRO_FORMAT_IN = % 4.1f` - Переопределить форматирование УЦИ по умолчанию в "
+"имперском режиме (обычно 4 десятичных знака, дополненных пробелами до 6 цифр "
+"слева). В приведенном выше примере будет отображаться только одна десятичная "
+"цифра. Форматирование соответствует практике Python: https://docs.python.org/"
+"2/library/string.html#format-specification-mini-language. Если формат не "
+"может принять значение с плавающей запятой, то возникнет ошибка."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:250
@@ -14579,6 +14585,8 @@ msgid ""
 "`CONE_BASESIZE = .25` - Override the default cone/tool base size of .5 in "
 "the graphics display."
 msgstr ""
+"`CONE_BASESIZE = .25` - Переопределите размер по умолчанию конуса/базового "
+"размера инструмента .5 на графическом дисплее."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:252
@@ -14586,6 +14594,9 @@ msgid ""
 "`MAX_FEED_OVERRIDE = 1.2` - The maximum feed override the user may select.  "
 "1.2 means 120% of the programmed feed rate."
 msgstr ""
+"`MAX_FEED_OVERRIDE = 1.2` - Максимальное переопределение подачи, которое "
+"может выбрать пользователь. 1.2 означает 120% от запрограммированной "
+"скорости подачи."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:254
@@ -14594,6 +14605,9 @@ msgid ""
 "select.  0.5 means 50% of the programmed spindle speed. (This is used to set "
 "the minimum spindle speed.)"
 msgstr ""
+"`MIN_SPINDLE_OVERRIDE = 0.5` - Минимальное переопределение шпинделя, которое "
+"может выбрать пользователь. 0,5 означает 50% от запрограммированной скорости "
+"шпинделя. (Это используется для установки минимальной скорости шпинделя.)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:257
@@ -14604,6 +14618,11 @@ msgid ""
 "entries for each spindle number. Only used by the QtVCP based user "
 "interfaces."
 msgstr ""
+"`MIN_SPINDLE_0_OVERRIDE = 0.5` - Минимальное переопределение шпинделя, "
+"которое может выбрать пользователь. 0,5 означает 50% от запрограммированной "
+"скорости шпинделя. (Это используется для установки минимальной скорости "
+"шпинделя.) На многошпиндельном станке будут записи для каждого номера "
+"шпинделя. Используется только пользовательскими интерфейсами на основе QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:258
@@ -14611,6 +14630,9 @@ msgid ""
 "`MAX_SPINDLE_OVERRIDE = 1.0` - The maximum spindle override the user may "
 "select. 1.0 means 100% of the programmed spindle speed."
 msgstr ""
+"`MAX_SPINDLE_OVERRIDE = 1.0` - Максимальное переопределение шпинделя, "
+"которое может выбрать пользователь. 1,0 означает 100% запрограммированной "
+"скорости шпинделя."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:261
@@ -14620,6 +14642,10 @@ msgid ""
 "machine there will be entries for each spindle number. Only used by the "
 "QtVCP based user interfaces."
 msgstr ""
+"`MAX_SPINDLE_0_OVERRIDE = 1.0` - Максимальное переопределение подачи, "
+"которое может выбрать пользователь. 1.2 означает 120% от запрограммированной "
+"скорости подачи. На многошпиндельном станке будут записи для каждого номера "
+"шпинделя. Используется только пользовательскими интерфейсами на основе QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:263
@@ -14628,11 +14654,14 @@ msgid ""
 "started in manual mode.  If this setting is not present, this defaults to 1 "
 "RPM for AXIS and 300 RPM for GMOCCAPY."
 msgstr ""
+"`DEFAULT_SPINDLE_SPEED = 100` - Число оборотов шпинделя по умолчанию, когда "
+"шпиндель запускается в ручном режиме. Если этот параметр отсутствует, по "
+"умолчанию он равен 1 об/мин для AXIS и 300 об/мин для GMOCCAPY."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:264
 msgid "_deprecated_ - use the [SPINDLE_n] section instead"
-msgstr ""
+msgstr "_deprecated_ - вместо этого используйте раздел [SPINDLE_n]"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:266
@@ -14641,12 +14670,16 @@ msgid ""
 "is started in manual mode.  On multi spindle machine there will be entries "
 "for each spindle number. Only used by the QtVCP-based user interfaces."
 msgstr ""
+"`DEFAULT_SPINDLE_0_SPEED = 100` - Число оборотов шпинделя по умолчанию, "
+"когда шпиндель запускается в ручном режиме. На многошпиндельном станке будут "
+"записи для каждого номера шпинделя. Используется только пользовательскими "
+"интерфейсами на основе QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:267 src/config/ini-config.adoc:269
 #: src/config/ini-config.adoc:272 src/config/ini-config.adoc:275
 msgid "_deprecated_ - use the [SPINDLE_n] section instead."
-msgstr ""
+msgstr "_deprecated_ - вместо этого используйте раздел [SPINDLE_n]."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:268
@@ -14654,6 +14687,9 @@ msgid ""
 "`SPINDLE_INCREMENT = 200` - The increment used when clicking increase/"
 "decrease buttons. Only used by the QtVCP based user interfaces."
 msgstr ""
+"`SPINDLE_INCREMENT = 200` - Приращение, используемое при нажатии кнопок "
+"увеличения/уменьшения. Используется только пользовательскими интерфейсами на "
+"основе QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:271
@@ -14662,6 +14698,9 @@ msgid ""
 "selected.  On multi spindle machine there will be entries for each spindle "
 "number. Only used by the QtVCP-based user interfaces."
 msgstr ""
+"`MIN_SPINDLE_0_SPEED = 1000` - Минимальная частота вращения, которую можно "
+"выбрать вручную. На многошпиндельном станке будут записи для каждого номера "
+"шпинделя. Используется только пользовательскими интерфейсами на основе QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:274
@@ -14670,6 +14709,10 @@ msgid ""
 "selected.  On multi spindle machine there will be entries for each spindle "
 "number. Only used by the QtVCP-based user interfaces."
 msgstr ""
+"`MAX_SPINDLE_0_SPEED = 20000` - Максимальное число оборотов в минуту, "
+"которое можно выбрать вручную. На многошпиндельном станке будут записи для "
+"каждого номера шпинделя. Используется только пользовательскими интерфейсами "
+"на основе QtVCP."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:277
@@ -14679,17 +14722,21 @@ msgid ""
 "directory is searched before the directories listed in "
 "`[RS274]SUBROUTINE_PATH` and `[RS274]USER_M_PATH`."
 msgstr ""
+"`PROGRAM_PREFIX = ~/linuxcnc/nc_files` - Каталог по умолчанию для файлов G-"
+"кода, именованных подпрограмм и определяемых пользователем M-кодов. Каталог "
+"`PROGRAM_PREFIX` ищется перед каталогами, перечисленными в "
+"`[RS274]SUBROUTINE_PATH` и `[RS274]USER_M_PATH`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:278
 msgid "`INTRO_GRAPHIC = emc2.gif` - The image shown on the splash screen."
-msgstr ""
+msgstr "`INTRO_GRAPHIC = emc2.gif` - Изображение, показанное на заставке."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:279
 msgid ""
 "`INTRO_TIME = 5` - The maximum time to show the splash screen, in seconds."
-msgstr ""
+msgstr "`INTRO_TIME = 5` - Максимальное время отображения заставки в секундах."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:286
@@ -14702,6 +14749,14 @@ msgid ""
 "s) may be useable.  An under powered CPU may see improvement with a longer "
 "setting.  Usually the default is fine."
 msgstr ""
+"`CYCLE_TIME = 100` - Время цикла ГИП. В зависимости от экрана это может быть "
+"в секундах или мс (предпочтительно мс). Зачастую это частота обновления, а "
+"не время ожидания между обновлениями. Если время обновления установлено "
+"неправильно, экран может перестать отвечать на запросы или сильно дергаться. "
+"Значение 100 мс (0,1 с) является общепринятой настройкой, хотя можно "
+"использовать диапазон 50–200 мс (0,05–0,2 с). Процессор с недостаточной "
+"мощностью может работать лучше при более длительной настройке. Обычно "
+"подходит значение по умолчанию."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:287
@@ -14709,6 +14764,8 @@ msgid ""
 "`PREVIEW_TIMEOUT = 5` - Timeout (in seconds) for loading graphical preview "
 "of G-code. Currently AXIS only."
 msgstr ""
+"`PREVIEW_TIMEOUT = 5` - Таймаут (в секундах) для загрузки графического "
+"предварительного просмотра G-кода. На данный момент только в AXIS."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:288
@@ -14718,6 +14775,10 @@ msgid ""
 "message is equivalent to pressing the \"Home All\" button(or the Ctrl-HOME "
 "key)."
 msgstr ""
+"`HOMING_PROMPT = TRUE` - Показывать сообщение с запросом на приведение в "
+"исходное положение при нажатии кнопки включения питания в графическом "
+"интерфейсе AXIS. Нажатие кнопки \"ОК\" в подсказке эквивалентно нажатию "
+"кнопки \"Home All\" (или клавиш Ctrl-HOME)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:292
@@ -14726,11 +14787,14 @@ msgid ""
 "<<gladevcp:embedding-tab,embedding a tab>> section of the GladeVCP Chapter "
 "or the <<cha:pyvcp,PyVCP Chapter>> for more information."
 msgstr ""
+"Следующие элементы [DISPLAY] используются GladeVCP и PyVCP, дополнительную "
+"информацию см. в разделе <<gladevcp:embedding-tab,embedding a tab>> главы "
+"GladeVCP или в главе <<cha:pyvcp,PyVCP>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:294
 msgid "`EMBED_TAB_NAME = GladeVCP demo`"
-msgstr ""
+msgstr "`EMBED_TAB_NAME = GladeVCP demo`"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:295
@@ -14738,6 +14802,8 @@ msgid ""
 "`EMBED_TAB_COMMAND = halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x "
 "\\{XID\\} -u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui`"
 msgstr ""
+"`EMBED_TAB_COMMAND = halcmd loadusr -Wn gladevcp gladevcp -c gladevcp -x \\{"
+"XID\\} -u ./gladevcp/hitcounter.py ./gladevcp/manual-example.ui`"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:301
@@ -14747,6 +14813,11 @@ msgid ""
 "document for AXIS details.  See <<cha:gmoccapy,GMOCCAPY>> document for "
 "GMOCCAPY details."
 msgstr ""
+"Различные программы пользовательского интерфейса используют разные "
+"параметры, и не каждый параметр поддерживается каждым пользовательским "
+"интерфейсом. Подробную информацию об AXIS см. в документе <<cha:axis-"
+"gui,AXIS GUI>>. Подробности о GMOCCAPY см. в документе "
+"<<cha:gmoccapy,GMOCCAPY>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:304
@@ -14754,11 +14825,15 @@ msgid ""
 "`DEFAULT_LINEAR_VELOCITY = .25` - The default velocity for linear jogs, in "
 "<<sub:ini:sec:traj,machine units>> per second."
 msgstr ""
+"`DEFAULT_LINEAR_VELOCITY = .25` - Скорость по умолчанию для линейной "
+"медленной подачи в <<sub:ini:sec:traj,machine unit>> в секунду."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:305
 msgid "`MIN_VELOCITY = .01` - The approximate lowest value the jog slider."
 msgstr ""
+"`MIN_VELOCITY = .01` - Примерное минимальное значение шага ползунка "
+"медленной подачи."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:306
@@ -14766,12 +14841,16 @@ msgid ""
 "`MAX_LINEAR_VELOCITY = 1.0` - The maximum velocity for linear jogs, in "
 "machine units per second."
 msgstr ""
+"`MAX_LINEAR_VELOCITY = 1.0` - Максимальная скорость для линейной медленной "
+"подачи, в единицах станка в секунду."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:307
 msgid ""
 "`MIN_LINEAR_VELOCITY = .01` - The approximate lowest value the jog slider."
 msgstr ""
+"`MIN_LINEAR_VELOCITY = .01` - Примерное минимальное значение шага ползунка "
+"медленной подачи."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:308
@@ -14779,6 +14858,8 @@ msgid ""
 "`DEFAULT_ANGULAR_VELOCITY = .25` - The default velocity for angular jogs, in "
 "machine units per second."
 msgstr ""
+"`DEFAULT_ANGULAR_VELOCITY = .25` - Скорость по умолчанию для угловой "
+"медленной подачи в единицах станка в секунду."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:309
@@ -14786,6 +14867,8 @@ msgid ""
 "`MIN_ANGULAR_VELOCITY = .01` - The approximate lowest value the angular jog "
 "slider."
 msgstr ""
+"`MIN_ANGULAR_VELOCITY = .01` - Примерное минимальное значение углового шага "
+"ползунка медленной подачи."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:310
@@ -14793,6 +14876,8 @@ msgid ""
 "`MAX_ANGULAR_VELOCITY = 1.0` - The maximum velocity for angular jogs, in "
 "machine units per second."
 msgstr ""
+"`MAX_ANGULAR_VELOCITY = 1.0` - Максимальная скорость угловой медленной "
+"подачи, в единицах станка в секунду."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:315
@@ -14805,6 +14890,14 @@ msgid ""
 "distances may be mixed: INCREMENTS = 1 inch, 1 mil, 1 cm, 1 mm, 1 µm is a "
 "valid entry."
 msgstr ""
+"`INCREMENTS = 1 mm, .5 in, ...` - Определяет приращения, доступные для "
+"дискретной медленной подачи. INCREMENTS можно использовать для "
+"переопределения значения по умолчанию. Значения могут быть десятичными ("
+"например, 0,1000) или натуральными дробями (например, 1/16), за которыми "
+"необязательно следует единица измерения (cm, mm, um, inch, in или mil). Если "
+"единица измерения не указана, подразумевается единица измерения станка. "
+"Метрические и имперские расстояния могут быть смешанными: INCREMENTS = 1 "
+"inch, 1 mil, 1 cm, 1 mm, 1 µm — допустимые значения."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:317
@@ -14812,6 +14905,8 @@ msgid ""
 "`GRIDS = 10 mm, 1 in, ...` - Defines the preset values for grid lines.  The "
 "value is interpreted the same way as `INCREMENTS`."
 msgstr ""
+"`GRIDS = 10 mm, 1 in, ...` - Определяет предустановленные значения для линий "
+"сетки. Значение интерпретируется так же, как `INCREMENTS`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:320
@@ -14821,6 +14916,10 @@ msgid ""
 "start up.  GMOCCAPY will not use this setting, as it offers a corresponding "
 "entry on its settings page."
 msgstr ""
+"`OPEN_FILE = /full/path/to/file.ngc` - Файл, который будет отображаться на "
+"заставке при запуске AXIS. При использовании пустой строки \"\" при запуске "
+"файл не будет загружен. GMOCCAPY не будет использовать этот параметр, "
+"поскольку предлагает соответствующую запись на своей странице настроек."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:324
@@ -14830,6 +14929,11 @@ msgid ""
 "work.  Another valid entry is `gnome-terminal -e vim`.  This entry does not "
 "apply to GMOCCAPY, as GMOCCAPY has an integrated editor."
 msgstr ""
+"`EDITOR = gedit` - Редактор, используемый при выборе File > Edit для "
+"редактирования G-кода из меню AXIS. Этот параметр необходимо настроить, "
+"чтобы работал этот пункт меню. Другая допустимая запись — `gnome-terminal -e "
+"vim`. Эта запись не относится к GMOCCAPY, поскольку GMOCCAPY имеет "
+"встроенный редактор."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:328
@@ -14839,6 +14943,10 @@ msgid ""
 "valid entries are `gedit`, `gnome-terminal -e vim`, and `gvim`.  This entry "
 "does not apply to GMOCCAPY, as GMOCCAPY has an integrated editor."
 msgstr ""
+"`TOOL_EDITOR = tooledit` - Редактор, используемый при редактировании таблицы "
+"инструментов (например, выбрав \"File > Edit tool table...\" в AXIS). Другие "
+"допустимые записи: `gedit`, `gnome-terminal -e vim`, and `gvim`. Эта запись "
+"не относится к GMOCCAPY, поскольку GMOCCAPY имеет встроенный редактор."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:330
@@ -14846,6 +14954,8 @@ msgid ""
 "`PYVCP = /filename.xml` - The PyVCP panel description file.  See the <<cha:"
 "pyvcp,PyVCP Chapter>>for more information."
 msgstr ""
+"`PYVCP = /filename.xml` - Файл описания панели PyVCP. Дополнительную "
+"информацию см. в разделе <<cha:pyvcp,PyVCP>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:333
@@ -14855,6 +14965,10 @@ msgid ""
 "right side.  The only valid alternative is `BOTTOM`. See the <<cha:pyvcp,"
 "PyVCP Chapter>> for more information."
 msgstr ""
+"`PYVCP_POSITION = BOTTOM` - Размещение панели PyVCP в пользовательском "
+"интерфейсе AXIS. Если эта переменная опущена, панель по умолчанию будет "
+"располагаться справа. Единственная допустимая альтернатива — `BOTTOM`. "
+"Дополнительную информацию см. в главе <<cha:pyvcp,PyVCP>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:334
@@ -14862,6 +14976,8 @@ msgid ""
 "`LATHE = 1` - Any non-empty value (including \"0\") causes axis to use "
 "\"lathe mode\" with a top view and with Radius and Diameter on the DRO."
 msgstr ""
+"`LATHE = 1` - Любое непустое значение (включая \"0\") заставляет AXIS "
+"использовать \"lathe mode\" с видом сверху и радиусом и диаметром на УЦИ."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:335
@@ -14869,6 +14985,8 @@ msgid ""
 "`BACK_TOOL_LATHE = 1` - Any non-empty value (including \"0\") causes axis to "
 "use \"back tool lathe mode\" with inverted X axis."
 msgstr ""
+"`BACK_TOOL_LATHE = 1` - Любое непустое значение (включая «0») заставляет "
+"AXIS использовать \"back tool lathe mode\" с инвертированной осью X."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:336
@@ -14876,6 +14994,8 @@ msgid ""
 "`FOAM = 1` - Any non-empty value (including \"0\") causes axis to change the "
 "display for foam-cutter mode."
 msgstr ""
+"`FOAM = 1` - Любое непустое значение (включая \"0\") приводит к тому, что "
+"AXIS переключает отображение на режим резака вспенненых материалов."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:338
@@ -14884,28 +15004,33 @@ msgid ""
 "This item consists of a sequence of axis letters and control characters, "
 "optionally preceded with a \"-\" sign:"
 msgstr ""
+"`GEOMETRY = XYZABCUVW` - Управляет *preview* и *backplot* движения. Этот "
+"элемент состоит из последовательности букв оси и управляющих символов, "
+"которым может предшествовать знак \"-\":"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:340
 msgid "The letters X, Y, Z specify translation along the named coordinate."
-msgstr ""
+msgstr "Буквы X, Y, Z обозначают перемещение вдоль названной координаты."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:341
 msgid ""
 "The letters A, B, C specify rotation about the corresponding axes X, Y, Z."
-msgstr ""
+msgstr "Буквы A, B, C обозначают вращение вокруг соответствующих осей X, Y, Z."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:342
 msgid "The letters U, V, W specify translation along the related axes X, Y, Z."
-msgstr ""
+msgstr "Буквы U, V, W обозначают перемещение по соответствующим осям X, Y, Z."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:343
 msgid ""
 "Each letter specified must occur in `[TRAJ]COORDINATES` to have an effect."
 msgstr ""
+"Каждая указанная буква должна встречаться в `[TRAJ]COORDINATES`, чтобы иметь "
+"эффект."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:344
@@ -14913,6 +15038,7 @@ msgid ""
 "A \"*-*\" character preceding any letter inverts the direction of the "
 "operation."
 msgstr ""
+"Символ \"*-*\", предшествующий любой букве, инвертирует направление операции."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:347
@@ -14922,6 +15048,10 @@ msgid ""
 "followed by Z, Y, X translations.  The ordering of consecutive translation "
 "letters is immaterial."
 msgstr ""
+"Операции перемещения и вращения оцениваются *right-to-left*. Таким образом, "
+"использование `GEOMETRY=XYZBC` задает вращение C, за которым следует "
+"вращение B, за которым следуют перемещения Z, Y, X. Порядок последовательно "
+"следующих букв не имеет значения."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:350
@@ -14930,6 +15060,9 @@ msgid ""
 "kinematics used to control it.  The order of the letters is important.  For "
 "example, rotating around C then B is different than rotating around B then C."
 msgstr ""
+"Правильная строка GEOMETRY зависит от конфигурации станка и кинематики, "
+"используемой для его управления. Порядок букв важен. Например, вращение "
+"вокруг C, а затем B отличается от вращения вокруг B, а затем C."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:352
@@ -14938,6 +15071,9 @@ msgid ""
 "Example: `GEOMETRY=CXYZ` first translates the control point to X, Y, Z and "
 "then performs a C rotation about the Z axis centered at the machine origin."
 msgstr ""
+"Повороты по умолчанию применяются относительно исходной точки станка. Пример:"
+" `GEOMETRY=CXYZ` сначала переводит контрольную точку в X, Y, Z, а затем "
+"выполняет вращение C вокруг оси Z с центром в начале координат станка."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:353
@@ -14946,6 +15082,9 @@ msgid ""
 "coordinate system of the tool and XYZ to move in the coordinate system of "
 "the material."
 msgstr ""
+"Пример перемещения UVW: `GEOMETRY=XYZUVW` заставляет UVW перемещаться в "
+"системе координат инструмента, а XYZ перемещаться в системе координат "
+"материала."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:355
@@ -14955,6 +15094,11 @@ msgid ""
 "mode.  A future version may define what \";\" means, but if it does \"XY;"
 "UV\" will mean the same as the current foam default."
 msgstr ""
+"Для станка резки вспененных материалов (`FOAM = 1`) необходимо указать \"XY;"
+"UV\" или оставить значение пустым, даже если это значение в настоящее время "
+"игнорируется в режиме резки вспененных материалов. В будущей версии может "
+"быть определено, что означает \";\" но если это так, «XY;UV» будет означать "
+"то же самое, что и текущие вспененные материалы по умолчанию."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:360
@@ -14968,6 +15112,15 @@ msgid ""
 "indicated by #<_task> == 1.  If nonzero offsets exist at startup due to "
 "persistence, offsets should be zeroed and preview reloaded."
 msgstr ""
+"Экспериментально: если в строку GEOMETRY включен символ восклицательного "
+"знака (`!`), точки отображения для поворотов A, B, C учитывают смещения X, "
+"Y, Z, установленные кодами G5x, G92. Пример: использование `GEOMETRY = !CXZ` "
+"для станка с `[TRAJ]COORDINATES=XZC`. Это положение применимо только к живым "
+"графикам — предварительный просмотр G-кода должен выполняться с нулевыми "
+"смещениями G5x, G92. Этому можно способствовать, устанавливая смещения в "
+"программах только тогда, когда задача выполняется, как указано #<_task> == "
+"1. Если при запуске существуют ненулевые смещения из-за постоянства, "
+"смещения следует обнулить и перезагрузить предварительный просмотр."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:364
@@ -14975,6 +15128,8 @@ msgid ""
 "If no `[DISPLAY]GEOMETRY` is included in the INI file, a default is provided "
 "by the `[DISPLAY]DISPLAY` GUI program (typically \"XYZABCUVW\")."
 msgstr ""
+"Если в INI-файле нет `[DISPLAY]GEOMETRY`, значение по умолчанию "
+"предоставляется `[DISPLAY]DISPLAY` программой ГИП (обычно \"XYZABCUVW\")."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:370
@@ -14987,6 +15142,15 @@ msgid ""
 "faster display.  The default value of 64 means a circle of up to 3 inches "
 "will be displayed to within 1 mil (.03%)."
 msgstr ""
+"`ARCDIVISION = 64` - Установите качество предварительного просмотра дуг. "
+"Дуги предварительно просматриваются путем разделения их на несколько прямых "
+"линий; полукруг разделен на части *ARCDIVISION*. Большие значения "
+"обеспечивают более точный предварительный просмотр, но загрузка занимает "
+"больше времени и приводит к более медленному отображению. Меньшие значения "
+"дают менее точный предварительный просмотр, но загрузка занимает меньше "
+"времени и может привести к более быстрому отображению. Значение по умолчанию "
+"64 означает, что круг размером до 3 дюймов будет отображаться с точностью до "
+"1 мил (0,03%)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:373
@@ -14996,6 +15160,10 @@ msgid ""
 "user`s home directory.  This is useful if you have multiple configurations "
 "on one computer."
 msgstr ""
+"`MDI_HISTORY_FILE =` - Имя локального файла истории MDI. Если это не "
+"указано, AXIS сохранит историю MDI в *.axis_mdi_history* в домашнем каталоге "
+"пользователя. Это полезно, если у вас есть несколько конфигураций на одном "
+"компьютере."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:376
@@ -15006,6 +15174,11 @@ msgid ""
 "the fourth.  If unspecified, the default is determined from the "
 "`[TRAJ]COORDINATES`, `[DISPLAY]LATHE` and `[DISPLAY]FOAM` values."
 msgstr ""
+"`JOG_AXES =` - Порядок, в котором клавиши медленной подачи назначаются "
+"буквам осей. Стрелки влево и вправо соответствуют первой букве оси, вверх и "
+"вниз — второй, page up/page down — третьей, а левая и правая скобки — "
+"четвертой. Если не указано, значение по умолчанию определяется значениями "
+"`[TRAJ]COORDINATES`, `[DISPLAY]LATHE` и `[DISPLAY]FOAM`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:378
@@ -15013,6 +15186,9 @@ msgid ""
 "`JOG_INVERT =` - For each axis letter, the jog direction is inverted.  The "
 "default is \"X\" for lathes and blank otherwise."
 msgstr ""
+"`JOG_INVERT =` - Для каждой буквы оси направление перемещения инвертируется. "
+"По умолчанию для токарных станков установлено значение \"X\", в противном "
+"случае поле пустое."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:382
@@ -15023,6 +15199,13 @@ msgid ""
 "jog keys are assigned in a fixed sequence: left/right: joint0, up/down: "
 "joint1, page up/page down: joint2, left/right bracket: joint3"
 msgstr ""
+"Настройки для `JOG_AXES` и `JOG_INVERT` применяются к медленной подаче в "
+"глобальном режиме по букве координаты оси и действуют в глобальном режиме "
+"после успешного приведения в исходное положение. При работе в режиме "
+"сочленения до приведения в исходное положение клавиши перемещения на "
+"клавиатуре назначаются в фиксированной последовательности: стрелки "
+"влево/вправо: сочленение 0, стрелки вверх/вниз: сочленение 1, page up/page "
+"down: сочленение 2, левая/правая скобка: сочленение 3"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:384
@@ -15031,23 +15214,27 @@ msgid ""
 "specific Python file sourced by the AXIS GUI instead of the user-specific "
 "file `~/.axisrc`."
 msgstr ""
+"`USER_COMMAND_FILE = mycommands.py` - Имя дополнительного файла Python, "
+"зависящего от конфигурации, полученного из графического интерфейса AXIS "
+"вместо пользовательского файла `~/.axisrc`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:387
 msgid ""
 "The following `[DISPLAY]` item is used by the TKLinuxCNC interface only."
 msgstr ""
+"Следующий элемент `[DISPLAY]` используется только интерфейсом TKLinuxCNC."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:389
 msgid "`HELP_FILE = tklinucnc.txt` - Path to help file."
-msgstr ""
+msgstr "`HELP_FILE = tklinucnc.txt` - Путь к файлу справки."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:391
 #, no-wrap
 msgid "[FILTER] Section(((INI File,Sections,[FILTER] Section)))"
-msgstr ""
+msgstr "[FILTER] Раздел(((INI File,Sections,[FILTER] Section)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:401
@@ -15063,11 +15250,23 @@ msgid ""
 "code to standard output.  This output is what will be displayed in the text "
 "area, previewed in the display area, and executed by LinuxCNC when Run."
 msgstr ""
+"AXIS и GMOCCAPY имеют возможность отправлять загруженные файлы через "
+"программу-фильтр. Этот фильтр может выполнять любую желаемую задачу: что-то "
+"простое, например, проверка того, что файл заканчивается на M2, или что-то "
+"более сложное, например, определение того, являются ли входные данные "
+"образом глубины, и генерируют G-код для фрезерования определяемой им формы. "
+"Раздел `[FILTER]` INI-файла управляет работой фильтров. Сначала для каждого "
+"типа файла напишите строку PROGRAM_EXTENSION. Затем укажите программу, "
+"которая будет выполняться для каждого типа файла. Этой программе "
+"присваивается имя входного файла в качестве первого аргумента, и она должна "
+"записать код RS274NGC в стандартный вывод. Этот вывод будет отображаться в "
+"текстовой области, просматриваться в области отображения и выполняться "
+"LinuxCNC при запуске."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:403
 msgid "`PROGRAM_EXTENSION = .extension Description`"
-msgstr ""
+msgstr "`PROGRAM_EXTENSION = .extension Description`"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:405
@@ -15075,12 +15274,14 @@ msgid ""
 "If your post processor outputs files in all caps you might want to add the "
 "following line:"
 msgstr ""
+"Если ваш постпроцессор выводит файлы заглавными буквами, вы можете добавить "
+"следующую строку:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:409
 #, no-wrap
 msgid "PROGRAM_EXTENSION = .NGC XYZ Post Processor\n"
-msgstr ""
+msgstr "PROGRAM_EXTENSION = .NGC XYZ Post Processor\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:412
@@ -15088,6 +15289,8 @@ msgid ""
 "The following lines add support for the image-to-G-code converter included "
 "with LinuxCNC."
 msgstr ""
+"Следующие строки добавляют поддержку конвертера изображение-в-G-код, "
+"включенного в LinuxCNC."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:419
@@ -15098,12 +15301,18 @@ msgid ""
 "  gif = image-to-gcode\n"
 "  jpg = image-to-gcode\n"
 msgstr ""
+"PROGRAM_EXTENSION = .png,.gif,.jpg # Greyscale Depth Image\n"
+"  png = image-to-gcode\n"
+"  gif = image-to-gcode\n"
+"  jpg = image-to-gcode\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:422
 msgid ""
 "An example of a custom G-code converter located in the linuxcnc directory."
 msgstr ""
+"Пример пользовательского конвертера G-кода, расположенного в каталоге "
+"linuxcnc."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:427
@@ -15112,6 +15321,8 @@ msgid ""
 "PROGRAM_EXTENSION = .gcode 3D Printer\n"
 "  gcode = /home/mill/linuxcnc/convert.py\n"
 msgstr ""
+"PROGRAM_EXTENSION = .gcode 3D Printer\n"
+"  gcode = /home/mill/linuxcnc/convert.py\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:430
@@ -15119,12 +15330,14 @@ msgid ""
 "The program file associated with an extension must have either the full path "
 "to the program or be located in a directory that is on the system path."
 msgstr ""
+"Программный файл, связанный с расширением, должен иметь либо полный путь к "
+"программе, либо находиться в каталоге, расположенном на системном пути."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:432 src/gui/axis.adoc:828
 #: src/gui/filter-programs.adoc:40
 msgid "It is also possible to specify an interpreter:"
-msgstr ""
+msgstr "Также возможно указать интерпретатор:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:437
@@ -15133,6 +15346,8 @@ msgid ""
 "PROGRAM_EXTENSION = .py Python Script\n"
 "  py = python\n"
 msgstr ""
+"PROGRAM_EXTENSION = .py Python Script\n"
+"  py = python\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:443
@@ -15143,12 +15358,19 @@ msgid ""
 "of a circle.  Many more G-code generators are on the LinuxCNC Wiki site "
 "https://wiki.linuxcnc.org/[https://wiki.linuxcnc.org/]."
 msgstr ""
+"Таким образом, любой скрипт Python может быть открыт, а его выходные данные "
+"обрабатываются как G-код. Один из таких примеров скрипта доступен в nc_files/"
+"holecircle.py. Этот скрипт создает G-код для сверления серии отверстий по "
+"окружности. Многие другие генераторы G-кода находятся на вики-сайте LinuxCNC "
+"https://wiki.linuxcnc.org/[https://wiki.linuxcnc.org/]."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:445
 msgid ""
 "Python filters should use the print function to output the result to AXIS."
 msgstr ""
+"Фильтры Python должны использовать функцию печати для вывода результата в "
+"AXIS."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:448
@@ -15156,6 +15378,8 @@ msgid ""
 "This example program filters a file and adds a W axis to match the Z axis.  "
 "It depends on there being a space between each axis word to work."
 msgstr ""
+"Этот пример программы фильтрует файл и добавляет ось W, соответствующую оси "
+"Z. Работа зависит от наличия пробела между каждым словом оси."
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:452 src/gui/filter-programs.adoc:103
@@ -15166,19 +15390,19 @@ msgstr ""
 #: src/gui/qtvcp-vismach.adoc:113 src/gui/vismach.adoc:41
 #, no-wrap
 msgid "#!/usr/bin/env python3\n"
-msgstr ""
+msgstr "#!/usr/bin/env python3\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:454
 #, no-wrap
 msgid "import sys\n"
-msgstr ""
+msgstr "import sys\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:456
 #, no-wrap
 msgid "def main(argv):\n"
-msgstr ""
+msgstr "def main(argv):\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:460
@@ -15188,6 +15412,9 @@ msgid ""
 "  file_in = openfile.readlines()\n"
 "  openfile.close()\n"
 msgstr ""
+"  openfile = open(argv[0], 'r')\n"
+"  file_in = openfile.readlines()\n"
+"  openfile.close()\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:479
@@ -15212,6 +15439,25 @@ msgid ""
 "  for item in file_out:\n"
 "    print(\"%s\" % item)\n"
 msgstr ""
+"  file_out = []\n"
+"  for line in file_in:\n"
+"    # print(line)\n"
+"    if line.find('Z') != -1:\n"
+"      words = line.rstrip('\\n"
+"')\n"
+"      words = words.split(' ')\n"
+"      newword = ''\n"
+"      for i in words:\n"
+"        if i[0] == 'Z':\n"
+"          newword = 'W'+ i[1:]\n"
+"      if len(newword) > 0:\n"
+"        words.append(newword)\n"
+"        newline = ' '.join(words)\n"
+"        file_out.append(newline)\n"
+"    else:\n"
+"      file_out.append(line)\n"
+"  for item in file_out:\n"
+"    print(\"%s\" % item)\n"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:482
@@ -15220,6 +15466,8 @@ msgid ""
 "if __name__ == \"__main__\":\n"
 "  main(sys.argv[1:])\n"
 msgstr ""
+"if __name__ == \"__main__\":\n"
+"  main(sys.argv[1:])\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:487
@@ -15228,12 +15476,17 @@ msgid ""
 "`FILTER_PROGRESS=%d`\n"
 "If the environment variable AXIS_PROGRESS_BAR is set, then lines written to stderr of the form above sets the AXIS progress bar to the given percentage. This feature should be used by any filter that runs for a long time."
 msgstr ""
+"`FILTER_PROGRESS=%d`\n"
+"Если установлена переменная среды AXIS_PROGRESS_BAR, то строки, записанные в "
+"stderr формы выше, устанавливают индикатор выполнения AXIS в заданный "
+"процент. Эту функцию следует использовать любому фильтру, работающему в "
+"течение длительного времени."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:489
 #, no-wrap
 msgid "[RS274NGC] Section(((INI File,Sections,[RS274NGC] Section)))"
-msgstr ""
+msgstr "[RS274NGC] Раздел(((INI File,Sections,[RS274NGC] Section)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:493
@@ -15242,6 +15495,9 @@ msgid ""
 "the same directory as the INI file which contains the parameters used by the "
 "interpreter (saved between runs)."
 msgstr ""
+"`PARAMETER_FILE = myfile.var` - (((PARAMETER FILE)))  Файл, расположенный в "
+"том же каталоге, что и файл INI, содержащий параметры, используемые "
+"интерпретатором (сохраняемые между запусками)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:496
@@ -15250,6 +15506,10 @@ msgid ""
 "parameter of an <<mcode:m19,M19 Orient Spindle>> operation.  Used to define "
 "an arbitrary zero position regardless of encoder mount orientation."
 msgstr ""
+"`ORIENT_OFFSET = 0` - (((ORIENT OFFSET)))  Значение с плавающей запятой, "
+"добавленное к параметру слова R операции <<mcode:m19,M19 Orient Spindle>>. "
+"Используется для определения произвольного нулевого положения независимо от "
+"ориентации крепления энкодера."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:500
@@ -15261,6 +15521,11 @@ msgid ""
 "machines differ, and may be changed by G-code interpreted earlier in the "
 "session."
 msgstr ""
+"`RS274NGC_STARTUP_CODE = G17 G20 G40 G49 G64 P0.001 G80 G90 G92.1 G94 G97 "
+"G98` - (((RS274NGC STARTUP CODE)))  Строка кодов ЧПУ, с помощью которой "
+"инициализируется интерпретатор. Это не заменяет указание модальных G-кодов в "
+"верхней части каждого файла NGC, поскольку модальные коды станков "
+"различаются и могут быть изменены G-кодом, интерпретированным ранее в сеансе."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:507
@@ -15276,16 +15541,26 @@ msgid ""
 "for the INI file or as absolute paths.  The list must contain no intervening "
 "whitespace."
 msgstr ""
+"`SUBROUTINE_PATH = ncsubroutines:/tmp/testsubs:lathesubs:millsubs` - ((("
+"SUBROUTINE PATH)))  Указывает список до 10 каталогов, разделенных "
+"двоеточиями (:), в которых осуществляется поиск, если в G-коде указаны "
+"однофайловые подпрограммы. Поиск в этих каталогах осуществляется после "
+"поиска `[DISPLAY]PROGRAM_PREFIX` (если он указан) и перед поиском "
+"`[WIZARD]WIZARD_ROOT` (если он указан). Пути ищутся в том порядке, в котором "
+"они перечислены. Используется первый соответствующий файл подпрограммы, "
+"найденный при поиске. Каталоги указываются относительно текущего каталога "
+"для INI-файла или как абсолютные пути. Список не должен содержать "
+"промежуточных пробелов."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:508
 msgid "`CENTER_ARC_RADIUS_TOLERANCE_INCH =` _n_ (Default: 0.00005)"
-msgstr ""
+msgstr "`CENTER_ARC_RADIUS_TOLERANCE_INCH =` _n_ (по умолчанию: 0.00005)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:509
 msgid "`CENTER_ARC_RADIUS_TOLERANCE_MM =` _n_ (Default: 0.00127)"
-msgstr ""
+msgstr "`CENTER_ARC_RADIUS_TOLERANCE_MM =` _n_ (по умолчанию: 0.00127)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:513
@@ -15296,6 +15571,10 @@ msgid ""
 "the INI file or as absolute paths.  The list must contain no intervening "
 "whitespace."
 msgstr ""
+"`USER_M_PATH = myfuncs:/tmp/mcodes:experimentalmcodes` - (((USER M PATH)))  "
+"Указывает список каталогов, разделенных двоеточием (:), для пользовательских "
+"функций. Каталоги указываются относительно текущего каталога для INI-файла "
+"или как абсолютные пути. Список не должен содержать промежуточных пробелов."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:515
@@ -15303,11 +15582,13 @@ msgid ""
 "A search is made for each possible user defined function, typically (M100-"
 "M199). The search order is:"
 msgstr ""
+"Поиск производится для каждой возможной определяемой пользователем функции, "
+"обычно (M100-M199). Порядок поиска следующий:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:517
 msgid "`[DISPLAY]PROGRAM_PREFIX` (if specified)"
-msgstr ""
+msgstr "`[DISPLAY]PROGRAM_PREFIX` (если указан)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:518
@@ -15315,17 +15596,22 @@ msgid ""
 "If `[DISPLAY]PROGRAM_PREFIX` is not specified, search the default location: "
 "nc_files"
 msgstr ""
+"Если `[DISPLAY]PROGRAM_PREFIX` не указан, выполните поиск в папке по "
+"умолчанию: nc_files"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:519
 msgid "Then search each directory in the list `[RS274NGC]USER_M_PATH`."
 msgstr ""
+"Затем выполните поиск в каждом каталоге в списке `[RS274NGC]USER_M_PATH`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:521
 msgid ""
 "The first executable M1__xx__ found in the search is used for each M1__xx__."
 msgstr ""
+"Первый исполняемый M1__xx__, найденный при поиске, используется для каждого "
+"M1__xx__."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:525
@@ -15333,6 +15619,8 @@ msgid ""
 "The maximum number of `USER_M_PATH` directories is defined at compile time "
 "(typ: `USER_DEFINED_FUNCTION_MAX_DIRS == 5`)."
 msgstr ""
+"Максимальное количество каталогов `USER_M_PATH` определяется во время "
+"компиляции (тип: `USER_DEFINED_FUNCTION_MAX_DIRS == 5`)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:529
@@ -15341,6 +15629,9 @@ msgid ""
 "`INI_VARS = 1` (Default: 1)\n"
 "Allows G-code programs to read values from the INI file using the format #<_ini[section]name>. See <<sec:overview-parameters,G-code Parameters>>."
 msgstr ""
+"`INI_VARS = 1` (Default: 1)\n"
+"Позволяет программам G-кода считывать значения из файла INI в формате "
+"#<_ini[section]name>. См. <<sec:overview-parameters,Параметры G-кода>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:533
@@ -15362,6 +15653,10 @@ msgid ""
 "`RETAIN_G43 = 0` (Default: 0)\n"
 "When set, you can  turn on G43 after loading the first tool, and then not worry about it through the program. When you finally unload the last tool, G43 mode is canceled."
 msgstr ""
+"`RETAIN_G43 = 0` (Default: 0)\n"
+"Когда установлен, вы можете включить G43 после загрузки первого инструмента "
+"и потом не беспокоиться о нем в программе. Когда вы наконец выгрузите "
+"последний инструмент, режим G43 отменяется."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:538
@@ -15370,6 +15665,10 @@ msgid ""
 "`OWORD_NARGS = 0` (Default: 0)\n"
 "If this feature is enabled then a called subroutine can determine the number of actual positional parameters passed by inspecting the +#<n_args>+ parameter."
 msgstr ""
+"`OWORD_NARGS = 0` (по умолчанию: 0)\n"
+"Если эта функция включена, то вызываемая подпрограмма может определить "
+"количество переданных фактических позиционных параметров, проверив параметр "
+"+#<n_args>+."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:540
@@ -15378,6 +15677,10 @@ msgid ""
 "`NO_DOWNCASE_OWORD = 0` (Default: 0)\n"
 "Preserve case in O-word names within comments if set, enables reading of mixed-case HAL items in structured comments like `(debug, #<_hal[MixedCaseItem])`."
 msgstr ""
+"`NO_DOWNCASE_OWORD = 0` (по умолчанию: 0)\n"
+"Сохранять регистр в именах O-слов в комментариях, если этот параметр "
+"установлен, разрешает читать элементы HAL со смешанным регистром в "
+"структурированных комментариях, например `(debug, #<_hal[MixedCaseItem])`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:542
@@ -15386,6 +15689,8 @@ msgid ""
 "`OWORD_WARNONLY = 0` (Default: 0)\n"
 "Warn rather than error in case of errors in O-word subroutines."
 msgstr ""
+"`OWORD_WARNONLY = 0` (по умолчанию: 0)\n"
+"Скорее предупреждение, чем ошибка, в случае ошибок в подпрограммах O-слов."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:544
@@ -15393,6 +15698,8 @@ msgid ""
 "`DISABLE_G92_PERSISTENCE = 0` (Default: 0)  Allow to clear the G92 offset "
 "automatically when config start-up."
 msgstr ""
+"`DISABLE_G92_PERSISTENCE = 0` (по умолчанию: 0)  Разрешить автоматическую "
+"очистку смещения G92 при запуске конфигурации."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:546
@@ -15400,6 +15707,8 @@ msgid ""
 "`DISABLE_FANUC_STYLE_SUB = 0` (Default: 0)  If there is reason to disable "
 "Fanuc subroutines set it to 1."
 msgstr ""
+"`DISABLE_FANUC_STYLE_SUB = 0` (по умолчанию: 0)  Если есть причина запретить "
+"подпрограммы Fanuc, установите значение 1."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:548
@@ -15408,6 +15717,9 @@ msgid ""
 "imperial machine: .050 inches)  Chip breaking back-off distance in machine "
 "units"
 msgstr ""
+"'PARAMETER_G73_PECK_CLEARANCE = .020' (по умолчанию: метрическая система: 1 "
+"мм, имперская система: 0,050 дюйма) Расстояние отступа при стружкодроблении "
+"в единицах станка"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:550
@@ -15416,6 +15728,9 @@ msgid ""
 "imperial machine: .050 inches)  Clearance distance from last feed depth when "
 "machine rapids back to bottom of hole, in machine units."
 msgstr ""
+"'PARAMETER_G83_PECK_CLEARANCE = .020' (по умолчанию: Метрическая система: 1 "
+"мм, имперская система: 0,050 дюйма) Расстояние от последней глубины подачи, "
+"когда станок возвращается к дну отверстия, в единицах станка."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:556
@@ -15424,6 +15739,9 @@ msgid ""
 "The above six options were controlled by the `FEATURES` bitmask in versions of LinuxCNC prior to 2.8. This INI tag will no longer work.\n"
 "For reference:"
 msgstr ""
+"Вышеупомянутые шесть опций контролировались битовой маской `FEATURES` в "
+"версиях LinuxCNC до 2.8. Этот тег INI больше не будет работать.\n"
+"Для справки:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:563
@@ -15436,6 +15754,12 @@ msgid ""
 "FEATURES & 0x10 -> NO_DOWNCASE_OWORD\n"
 "FEATURES & 0x20 -> OWORD_WARNONLY\n"
 msgstr ""
+"FEATURES & 0x1  -> RETAIN_G43\n"
+"FEATURES & 0x2  -> OWORD_NARGS\n"
+"FEATURES & 0x4  -> INI_VARS\n"
+"FEATURES & 0x8  -> HAL_PIN_VARS\n"
+"FEATURES & 0x10 -> NO_DOWNCASE_OWORD\n"
+"FEATURES & 0x20 -> OWORD_WARNONLY\n"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:568
@@ -15443,12 +15767,14 @@ msgid ""
 "`[WIZARD]WIZARD_ROOT` is a valid search path but the Wizard has not been "
 "fully implemented and the results of using it are unpredictable."
 msgstr ""
+"`[WIZARD]WIZARD_ROOT` является допустимым путем поиска, но Wizard не "
+"реализован полностью, и результаты его использования непредсказуемы."
 
 #. FIXME: Inconsistent
 #. type: delimited block =
 #: src/config/ini-config.adoc:571
 msgid "`LOG_LEVEL = 0` Specify the log_level (default: 0)"
-msgstr ""
+msgstr "`LOG_LEVEL = 0` Укажите log_level (по умолчанию: 0)"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:574
@@ -15457,6 +15783,8 @@ msgid ""
 "`LOG_FILE = file-name.log`\n"
 "For specify the file used for log the data."
 msgstr ""
+"`LOG_FILE = file-name.log`\n"
+"Для указания файла, используемого для записи данных."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:576
@@ -15464,6 +15792,8 @@ msgid ""
 "`REMAP=M400 modalgroup=10 argspec=Pq ngc=myprocedure` See <<cha:remap,Remap "
 "Extending G-code>> chapter for details."
 msgstr ""
+"`REMAP=M400 modalgroup=10 argspec=Pq ngc=myprocedure` Подробности см. в "
+"главе <<cha:remap,Remap Extending G-code>>."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:578
@@ -15471,12 +15801,14 @@ msgid ""
 "`ON_ABORT_COMMAND=O <on_abort> call` See <<cha:remap,Remap Extending G-"
 "code>> chapter for details."
 msgstr ""
+"`ON_ABORT_COMMAND=O <on_abort> call` Подробности см. в главе <<cha:"
+"remap,Remap Extending G-code>>."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:580
 #, no-wrap
 msgid "[EMCMOT] Section(((INI File,Sections,[EMCMOT] Section)))"
-msgstr ""
+msgstr "[EMCMOT] Раздел(((INI File,Sections,[EMCMOT] Section)))"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:585
@@ -15486,22 +15818,26 @@ msgid ""
 "For more information on the motion controller see the <<sec:motion,Motion>> "
 "section."
 msgstr ""
+"Этот раздел является настраиваемым и не используется LinuxCNC напрямую. В "
+"большинстве конфигураций значения из этого раздела используются для загрузки "
+"контроллера движений. Дополнительную информацию о контроллере движения см. в "
+"разделе <<sec:motion,Motion>>."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:587
 msgid "`EMCMOT = motmod` - the motion controller name is typically used here."
-msgstr ""
+msgstr "`EMCMOT = motmod` - здесь обычно используется имя контроллера движения."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:588
 msgid "`BASE_PERIOD = 50000` - the 'Base' task period in nanoseconds."
-msgstr ""
+msgstr "`BASE_PERIOD = 50000` - период выполнения задачи 'Base' в наносекундах."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:589
 msgid ""
 "`SERVO_PERIOD = 1000000` - This is the \"Servo\" task period in nanoseconds."
-msgstr ""
+msgstr "`SERVO_PERIOD = 1000000` - Это период задачи \"Servo\" в наносекундах."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:590
@@ -15509,6 +15845,8 @@ msgid ""
 "`TRAJ_PERIOD = 100000` - This is the 'Trajectory Planner' task period in "
 "nanoseconds."
 msgstr ""
+"`TRAJ_PERIOD = 100000` - Это период задачи 'Trajectory Planner' в "
+"наносекундах."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:591
@@ -15517,6 +15855,10 @@ msgid ""
 "part of the motion controller) to acknowledge receipt of messages from Task "
 "(the non-realtime part of the motion controller)."
 msgstr ""
+"`COMM_TIMEOUT = 1.0` - Количество секунд ожидания, пока Motion (часть "
+"контроллера движения, работающая в режиме реального времени) подтвердит "
+"получение сообщений от Task (часть контроллера движения, работающая не в "
+"реальном времени)."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:595
@@ -15527,12 +15869,18 @@ msgid ""
 "included if supported by the named module.  The setting may be overridden "
 "from the command line using the -m option ($ linuxcnc -h)."
 msgstr ""
+"`HOMEMOD =` _alternate_homing_module_ [home_parms=value] Переменная HOMEMOD "
+"является необязательной. Если указана, используйте указанный (созданный "
+"пользователем) модуль вместо модуля по умолчанию (homemod). Параметры модуля "
+"(home_parms) могут быть включены, если они поддерживаются указанным модулем. "
+"Эту настройку можно переопределить из командной строки с помощью опции -m ($ "
+"linuxcnc -h)."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:597
 #, no-wrap
 msgid "[TASK] Section(((INI File,Sections,[TASK] Section)))"
-msgstr ""
+msgstr "[TASK] Раздел(((INI File,Sections,[TASK] Section)))"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:602
@@ -15540,22 +15888,26 @@ msgid ""
 "`TASK = milltask` - Specifies the name of the 'task' executable.  The 'task' "
 "executable does various things, such as"
 msgstr ""
+"`TASK = milltask` - Указывает имя исполняемой 'task'. Исполняемый файл "
+"'task' выполняет различные действия, например:"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:603
 msgid "communicate with the UIs over NML,"
-msgstr ""
+msgstr "общаться с пользовательскими интерфейсами через NML,"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:604
 msgid ""
 "communicate with the realtime motion planner over non-HAL shared memory, and"
 msgstr ""
+"взаимодействовать с планировщиком движений в реальном времени через общую "
+"память, отличную от HAL, и"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:605
 msgid "interpret G-code."
-msgstr ""
+msgstr "интерпретировать G-код."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:606
@@ -15563,6 +15915,8 @@ msgid ""
 "Currently there is only one task executable that makes sense for 99.9% of "
 "users, milltask."
 msgstr ""
+"В настоящее время существует только один исполняемый файл задачи, который "
+"имеет смысл для 99,9% пользователей — milltask."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:610
@@ -15572,17 +15926,21 @@ msgid ""
 "when executing a pause instruction, and when accepting a command from a user "
 "interface.  There is usually no need to change this number."
 msgstr ""
+"`CYCLE_TIME = 0.010` - Период в секундах, в течение которого будет "
+"выполняться TASK. Этот параметр влияет на интервал опроса при ожидании "
+"завершения движения, при выполнении инструкции паузы и при принятии команды "
+"из пользовательского интерфейса. Обычно нет необходимости менять это число."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:612
 #, no-wrap
 msgid "[HAL] section(((INI File,Sections,[HAL] Section)))"
-msgstr ""
+msgstr "[HAL] Раздел(((INI File,Sections,[HAL] Section)))"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:615
 msgid "`HALFILE = example.hal` - Execute the file 'example.hal' at start up."
-msgstr ""
+msgstr "`HALFILE = example.hal` - Запустите файл 'example.hal' при запуске."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:621
@@ -15596,6 +15954,14 @@ msgid ""
 "configuration ('core_stepper.hal') and one which specifies the machine pin "
 "out ('xxx_pinout.hal')."
 msgstr ""
+"Если `HALFILE` указан несколько раз, файлы интерпретируются в том порядке, в "
+"котором они появляются в INI-файле. Файлы HAL являются описательными, "
+"выполнение того, что описано в файлах HAL, инициируется потоками, в которые "
+"встроены функции, а не чтением файла HAL. Почти все конфигурации будут иметь "
+"по крайней мере один HALFILE, а в шаговых системах обычно есть два таких "
+"файла, то есть один, который определяет общую конфигурацию шагового привода "
+"('core_stepper.hal'), и другой, который определяет расположение контактов "
+"станка ('xxx_pinout.hal')."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:625
@@ -15605,6 +15971,10 @@ msgid ""
 "used.  If the named file is not found in this INI file directory, a search "
 "is made using a system library of HAL files."
 msgstr ""
+"Файлы HAL, указанные в переменной `HALFILES`, находятся с помощью поиска. "
+"Если указанный файл найден в каталоге, содержащем файл INI, он используется. "
+"Если указанный файл не найден в этом каталоге файлов INI, поиск выполняется "
+"с использованием системной библиотеки файлов HAL."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:628
@@ -15614,6 +15984,10 @@ msgid ""
 "described above so that _dirname_ is searched first.  The \"`-H` _dirname_\" "
 "option may be specified more than once, directories are prepended in order."
 msgstr ""
+"Если LinuxCNC запускается со сценарием `linuxcnc` с использованием опции \""
+"`-H` _dirname_\", указанное имя каталога добавляется к описанному выше "
+"поиску, так что сначала выполняется поиск _dirname_. Опцию \"`-H` _dirname_\""
+" можно указать несколько раз, каталоги добавляются по порядку."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:631
@@ -15622,6 +15996,9 @@ msgid ""
 "with a '/' character).  Absolute paths are not recommended as their use may "
 "limit relocation of configurations."
 msgstr ""
+"HALFILE также может быть указан как абсолютный путь (когда имя начинается с "
+"символа '/'). Абсолютные пути использовать не рекомендуется, поскольку их "
+"использование может ограничить перемещение конфигураций."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:635
@@ -15631,6 +16008,11 @@ msgid ""
 "a .tcl suffix are processed as above but use haltcl for processing.  See the "
 "<<cha:haltcl,HALTCL Chapter>> for more information."
 msgstr ""
+"`HALFILE = texample.tcl` [_arg1_ [_arg2_] ...] - Выполните файл tcl "
+"'texample.tcl' при запуске с arg1, arg2 и т. д. в качестве списка argv. "
+"Файлы с суффиксом .tcl обрабатываются, как указано выше, но для обработки "
+"используется остановка. Дополнительную информацию смотрите в <<cha:"
+"haltcl,HALTCL Chapter>>."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:637
@@ -15639,6 +16021,9 @@ msgid ""
 "_sys_example.hal_ at start up.  Explicit use of the LIB: prefix causes use "
 "of the system library HALFILE without searching the INI file directory."
 msgstr ""
+"`HALFILE = LIB:sys_example.hal` - Запустите файл системной библиотеки "
+"_sys_example.hal_ при запуске. Явное использование префикса LIB: приводит к "
+"использованию системной библиотеки HALFILE без поиска в каталоге файлов INI."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:639
@@ -15648,6 +16033,10 @@ msgid ""
 "prefix causes use of the system library HALFILE without searching the INI "
 "file directory."
 msgstr ""
+"`HALFILE = LIB:sys_texample.tcl` [_arg1_ [_arg2_ ...]] - Запустите файл "
+"системной библиотеки _sys_texample.tcl_ при запуске. Явное использование "
+"префикса LIB: приводит к использованию системной библиотеки HALFILE без "
+"поиска в каталоге файлов INI."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:642
@@ -15665,11 +16054,13 @@ msgid ""
 "omission of the addf statement needed to add a component's function(s) to a "
 "thread,"
 msgstr ""
+"отсутствие оператора addf, необходимого для добавления функции(й) компонента "
+"в поток,"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:645
 msgid "incomplete signal (net) specifiers."
-msgstr ""
+msgstr "неполные спецификаторы сигнала (net)."
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:649
@@ -15679,12 +16070,16 @@ msgid ""
 "are not strictly required).  A system library file is provided to make "
 "checks for these conditions and report to stdout and in a pop-up GUI:"
 msgstr ""
+"Пропуск необходимых операторов addf почти всегда является ошибкой. Сигналы "
+"обычно включают одно или несколько входных соединений и один выход (но оба "
+"не являются строго обязательными). Для проверки этих условий предоставляется "
+"файл системной библиотеки и отчет на stdout и во всплывающий ГИП:"
 
 #. type: delimited block -
 #: src/config/ini-config.adoc:653
 #, no-wrap
 msgid "HALFILE = LIB:halcheck.tcl [nopopup]\n"
-msgstr ""
+msgstr "HALFILE = LIB:halcheck.tcl [nopopup]\n"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:659
@@ -15693,6 +16088,10 @@ msgid ""
 "'nopopup' option to suppress the popup message and allow immediate "
 "starting.  Connections made using a POSTGUI_HALFILE are not checked."
 msgstr ""
+"Строка LIB:halcheck.tcl должна быть последней [HAL]HALFILE. Укажите опцию "
+"'nopopup', чтобы подавить всплывающее сообщение и разрешить немедленный "
+"запуск. Соединения, выполненные с использованием POSTGUI_HALFILE, не "
+"проверяются."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:666
@@ -15707,6 +16106,15 @@ msgid ""
 "second pass (pass1), the HALFILES are reread and all commands except the "
 "previously executed load commands are executed."
 msgstr ""
+"`TWOPASS = ON` - Используйте двухпроходную обработку для загрузки "
+"компонентов HAL. При обработке TWOPASS строки файлов, указанные в "
+"`[HAL]HALFILE`, обрабатываются за два прохода. На первом проходе (pass0) "
+"считываются все HALFILES и накапливаются множественные появления команд "
+"loadrt и loadusr. Эти накопленные команды загрузки выполняются в конце "
+"pass0. Такое накопление позволяет указывать строки нагрузки более одного "
+"раза для данного компонента (предоставляет names= имена уникальны при каждом "
+"использовании). На втором проходе (pass1) HALFILES считываются заново и "
+"выполняются все команды, кроме ранее выполненных команд загрузки."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:669
@@ -15716,11 +16124,17 @@ msgid ""
 "verbose keyword causes printing of details to stdout.  The nodelete keyword "
 "preserves temporary files in /tmp."
 msgstr ""
+"`TWOPASS = nodelete verbose` - Функцию `TWOPASS` можно активировать с "
+"помощью любой ненулевой строки, включая ключевые слова verbose и nodelete. "
+"Ключевое слово verbose вызывает вывод сведений на stdout. Ключевое слово "
+"nodelete сохраняет временные файлы в /tmp."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:671
 msgid "For more information see the <<cha:hal-twopass,HAL TWOPASS>> chapter."
 msgstr ""
+"Для получения дополнительной информации см. главу <<cha:hal-twopass,HAL "
+"TWOPASS>>."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:675
@@ -15730,6 +16144,10 @@ msgid ""
 "they appear in the INI file.  `HALCMD`-lines are executed after all "
 "`HALFILE`-lines."
 msgstr ""
+"`HALCMD =` _command_ - Выполните _command_ как одну команду HAL. Если "
+"`HALCMD` указан несколько раз, команды выполняются в том порядке, в котором "
+"они появляются в INI-файле. Строки `HALCMD` выполняются после всех строк "
+"`HALFILE`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:679
@@ -15741,6 +16159,13 @@ msgid ""
 "the case of a computer crash), it is not a replacement for a proper physical "
 "e-stop chain or other protections against software failure."
 msgstr ""
+"`SHUTDOWN = shutdown.hal` - Запустите файл 'shutdown.hal' при выходе "
+"LinuxCNC. В зависимости от используемых драйверов оборудования это может "
+"позволить установить выходные значения на определенные значения при обычном "
+"выходе LinuxCNC. Однако, поскольку нет никакой гарантии, что этот файл будет "
+"выполнен (например, в случае сбоя компьютера), он не заменяет правильную "
+"физическую цепочку аварийного останова или другие средства защиты от сбоя "
+"программного обеспечения."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:683
@@ -15766,7 +16191,7 @@ msgstr ""
 #: src/config/ini-config.adoc:687
 #, no-wrap
 msgid "[HALUI] section(((INI File,Sections,[HALUI] Section)))"
-msgstr ""
+msgstr "[HALUI] Раздел(((INI File,Sections,[HALUI] Section)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:692

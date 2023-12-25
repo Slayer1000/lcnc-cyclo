@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-12-21 16:35+0100\n"
-"PO-Revision-Date: 2023-11-22 22:12+0000\n"
+"PO-Revision-Date: 2023-12-25 02:25+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.2.1-rc\n"
+"X-Generator: Weblate 5.4-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -18584,11 +18584,13 @@ msgid ""
 "Load (loadrt) the moveoff component (using the name mv) with a personality "
 "set to accommodate all axes identified in the INI file"
 msgstr ""
+"Last (loadrt) moveoff-komponenten (ved å bruke navnet mv) med et "
+"personlighetssett for å ta hensyn til alle aksene identifisert i INI-filen"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:113
 msgid "Add (addf) the moveoff component functions in the required sequence"
-msgstr ""
+msgstr "Legg til (addf) moveoff-komponentens funksjoner i nødvendig sekvens"
 
 #. type: Plain text
 #: src/config/moveoff.adoc:115
@@ -49132,11 +49134,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gcode/o-code.adoc:224
-#, fuzzy, no-wrap
-#| msgid ""
-#| "o1 (Example 1)    ; Main program 1, \"Example 1\"\n"
-#| "M98 P100          ; Call subprogram 100\n"
-#| "M30               ; End main program\n"
+#, no-wrap
 msgid ""
 "o1                             ; Main program 1\n"
 "  #1 = 0\n"
@@ -49145,9 +49143,12 @@ msgid ""
 "  (PRINT,X MAIN END:  1=#1)\n"
 "M30                            ; End main program\n"
 msgstr ""
-"o1 (Eksempel 1)    ; Hovedprogram 1, \"Eksempel 1\"\n"
-"M98 P100          ; Anrom underprogram 100\n"
-"M30               ; Avslutt hovedprogram\n"
+"o1                             ; Hovedprogram 1\n"
+"  #1 = 0\n"
+"  (PRINT,X MAIN BEGIN:  1=#1)\n"
+"  M98 P100 L5                  ; Anrop underprogram 100\n"
+"  (PRINT,X MAIN END:  1=#1)\n"
+"M30                            ; Avslutt hovedprogram\n"
 
 #. type: delimited block -
 #: src/gcode/o-code.adoc:230
@@ -49866,10 +49867,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/overview.adoc:66
-#, fuzzy
-#| msgid "comments"
 msgid "comments."
-msgstr "kommentarer"
+msgstr "kommentarer."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:67
@@ -55168,10 +55167,9 @@ msgstr ""
 
 #. type: Title =
 #: src/getting-started/getting-linuxcnc.adoc:6
-#, fuzzy, no-wrap
-#| msgid "Invoking LinuxCNC"
+#, no-wrap
 msgid "Getting LinuxCNC"
-msgstr "LinuxCNC-oppstart"
+msgstr "Skaffe LinuxCNC"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:13
@@ -55206,33 +55204,33 @@ msgstr ""
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:28
 msgid "The outline of the process looks like this:"
-msgstr ""
+msgstr "Rammen for prosessen ser slik ut:"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:30
 msgid "Download the Live/Install Image."
-msgstr ""
+msgstr "Last ned kjørtbart/installeringsavtrykk."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:31
 msgid "Write the image to a USB storage device or DVD."
-msgstr ""
+msgstr "Skriv avtrykket til en USB-lagringsenhet eller DVD."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:32
 msgid "Boot the Live system to test out LinuxCNC."
-msgstr ""
+msgstr "Start opp det kjørbare systemet for å teste ut LinuxCNC."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:33
 msgid "Boot the Installer to install LinuxCNC."
-msgstr ""
+msgstr "Start opp installasjonen for å installere LinuxCNC."
 
 #. type: Title ==
 #: src/getting-started/getting-linuxcnc.adoc:35
 #, no-wrap
 msgid "Download the image"
-msgstr ""
+msgstr "Last ned avtrykket"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:39
@@ -55244,7 +55242,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:41
 #, no-wrap
 msgid "Normal Download"
-msgstr ""
+msgstr "Normal nedlasting"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:44
@@ -55254,23 +55252,23 @@ msgstr ""
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:46
 msgid "https://www.linuxcnc.org/iso/linuxcnc_2.9.1-amd64.hybrid.iso"
-msgstr ""
+msgstr "https://www.linuxcnc.org/iso/linuxcnc_2.9.1-amd64.hybrid.iso"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:48
 msgid "For the Raspberry Pi a complete SD card image is available here:"
-msgstr ""
+msgstr "For Raspberry PI-en så er et komplett SD-kort-avtrykk tilgjengelig her:"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:50
 msgid "https://www.linuxcnc.org/iso/linuxcnc-2.9.1-bookworm-rpi4.img.xz"
-msgstr ""
+msgstr "https://www.linuxcnc.org/iso/linuxcnc-2.9.1-bookworm-rpi4.img.xz"
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:51
 #, no-wrap
 msgid "Download using zsync"
-msgstr ""
+msgstr "Last ned med zsync"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:58
@@ -55285,7 +55283,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:59
 #, no-wrap
 msgid "zsync in Linux"
-msgstr ""
+msgstr "zsync i Linux"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:62
@@ -55293,30 +55291,31 @@ msgid ""
 "Install zsync using Synaptic or, by running the following in a <<faq:"
 "terminal,terminal>>"
 msgstr ""
+"Installer zsync med Synaptic eller, ved å kjøre følgende i en "
+"<<faq:terminal,terminal>>"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:65
-#, fuzzy, no-wrap
-#| msgid "sudo apt install mesaflash\n"
+#, no-wrap
 msgid "sudo apt-get install zsync\n"
-msgstr "sudo apt install mesaflash\n"
+msgstr "sudo apt-get install zsync\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:67
 msgid "Then run this command to download the iso to your computer"
-msgstr ""
+msgstr "Kjør så denne kommandoen for å laste ned iso-en til din datamaskin"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:70
 #, no-wrap
 msgid "zsync https://www.linuxcnc.org/iso/linuxcnc_2.9.1-amd64.hybrid.iso\n"
-msgstr ""
+msgstr "zsync https://www.linuxcnc.org/iso/linuxcnc_2.9.1-amd64.hybrid.iso\n"
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:72
 #, no-wrap
 msgid "zsync in Windows"
-msgstr ""
+msgstr "zsync på Windows"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:76
@@ -55324,45 +55323,49 @@ msgid ""
 "There is a Windows port of zsync. It works as a console application. It can "
 "be downloaded from:"
 msgstr ""
+"Det finnes en Windows-utgave av zsync. Den virker som et konsoll-program. "
+"Den kan lastes ned fra:"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:78
 msgid "https://www.assembla.com/spaces/zsync-windows/documents"
-msgstr ""
+msgstr "https://www.assembla.com/spaces/zsync-windows/documents"
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:79
 #, no-wrap
 msgid "Verify the image"
-msgstr ""
+msgstr "Kontroller avtrykket"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:82
 msgid "(This step is unnecessary if you used zsync)"
-msgstr ""
+msgstr "(Dette steget er ikke nødvendig hvis du bruker zsync)"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:84
 msgid ""
 "After downloading, verify the checksum of the image to ensure integrity."
 msgstr ""
+"Etter nedlasting, kontroller sjekksummen til avtrykket for å sikre dets "
+"integritet."
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:87
 #, no-wrap
 msgid "md5sum linuxcnc-2.9.1-amd64.iso\n"
-msgstr ""
+msgstr "md5sum linuxcnc-2.9.1-amd64.iso\n"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:93
 #, no-wrap
 msgid "sha256sum linuxcnc-2.9.1-amd64.iso\n"
-msgstr ""
+msgstr "sha256sum linuxcnc-2.9.1-amd64.iso\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:95
 msgid "Then compare to these checksums"
-msgstr ""
+msgstr "Sammenlign deretter disse sjekksummene"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:103
@@ -55375,12 +55378,19 @@ msgid ""
 "md5sum: 4547e8a72433efb033f0a5cf166a5cd2\n"
 "sha256sum: ff3ba9b8dfb93baf1e2232746655f8521a606bc0fab91bffc04ba74cc3be6bf0 \n"
 msgstr ""
+"amd64 (PC)\n"
+"md5sum: 1815aceaac0e7861747aa34d61846e79\n"
+"sha256sum: 08b3f59233e47c91cf1c9a85c41df48542c97b134efefa7446d3060c9a3e644b\n"
+"arm64 (Pi)\n"
+"md5sum: 4547e8a72433efb033f0a5cf166a5cd2\n"
+"sha256sum: ff3ba9b8dfb93baf1e2232746655f8521a606bc0fab91bffc04ba74cc3be6bf0 "
+"\n"
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:105
 #, no-wrap
 msgid "Verify md5sum on Windows or Mac"
-msgstr ""
+msgstr "Kontroller md5sum på Windows eller Mac"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:110
@@ -55394,7 +55404,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:111
 #, no-wrap
 msgid "Write the image to a bootable device"
-msgstr ""
+msgstr "Skriv avtrykket til en startbar enhet"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:116
@@ -55408,7 +55418,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:117
 #, no-wrap
 msgid "Raspberry Pi Image"
-msgstr ""
+msgstr "Raspberry Pi-avtrykk"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:121
@@ -57300,6 +57310,8 @@ msgid ""
 "To update without a network connection you need to download the .deb then "
 "install it with dpkg. The .debs can be found in https://linuxcnc.org/dists/ ."
 msgstr ""
+"For å oppdatere uten nettverksforbindelse så må du laste ned .deb-en og så "
+"installere den med dpkg. .dep-ene kan finnes i https://linuxcnc.org/dists/ ."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:161

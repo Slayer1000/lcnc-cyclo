@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-12-21 16:35+0100\n"
-"PO-Revision-Date: 2023-12-21 10:17+0000\n"
+"PO-Revision-Date: 2023-12-25 18:06+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.3\n"
+"X-Generator: Weblate 5.4-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -16172,6 +16172,11 @@ msgid ""
 "print all (-1). Use this to select RCS debug messages. See src/libnml/rcs/"
 "rcs_print.hh for all MODE flags."
 msgstr ""
+"`RCS_DEBUG = 1` RCS Debug-Nachrichten anzeigen. Gibt standardmäßig nur "
+"Fehler (1) aus, wenn EMC_DEBUG_RCS und EMC_DEBUG_RCS-Bits in `DEBUG` nicht "
+"vorhanden sind, ansonsten werden alle ausgegeben (-1). Verwenden Sie dies, "
+"um RCS Debug-Nachrichten auszuwählen. Siehe src/libnml/rcs/rcs_print.hh für "
+"alle MODE-Flags."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:224
@@ -16179,6 +16184,8 @@ msgid ""
 "`RCS_DEBUG_DEST = STDOUT` - how to output RCS_DEBUG messages (NULL, STDOUT, "
 "STDERR, FILE, LOGGER, MSGBOX)."
 msgstr ""
+"`RCS_DEBUG_DEST = STDOUT` - bestimmt wohin RCS_DEBUG Nachrichten ausgegeben "
+"werden (NULL, STDOUT, STDERR, FILE, LOGGER, MSGBOX)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:225
@@ -16186,6 +16193,8 @@ msgid ""
 "`RCS_MAX_ERR = -1` - Number after which RCS errors are not reported anymore "
 "(-1 = infinite)."
 msgstr ""
+"`RCS_MAX_ERR = -1` - Anzahl Fehler, nach der weitere RCS-Fehler nicht mehr "
+"gemeldet werden (-1 = unendlich)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:226
@@ -20128,6 +20137,15 @@ msgid ""
 "By default the increment is 100 RPM.\n"
 "You change these default by setting the following INI variables:"
 msgstr ""
+"Die _<num>_ spezifiziert die Spindelnummer 0 ... (num_spindles-1)\n"
+"Der Wert von _num_spindles_ wird durch `[TRAJ]SPINDLES=` gesetzt.\n"
+"Standardmäßig beträgt die maximale Geschwindigkeit der Spindel nach vorne "
+"und hinten ca. 2147483000 RPM.\n"
+"Standardmäßig ist die Mindestgeschwindigkeit der Spindel nach vorne und "
+"umgekehrt 0 RPM.\n"
+"Standardmäßig beträgt das Inkrement 100 RPM.\n"
+"Sie ändern diese Standardeinstellung, indem Sie die folgenden INI-Variablen "
+"festlegen:"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1317
@@ -20135,6 +20153,9 @@ msgid ""
 "These settings are for the motion controller component.  Control screens can "
 "limit these settings further."
 msgstr ""
+"Diese Einstellungen sind für die Bewegungssteuerung (engl. motion controler) "
+"verantwortlich Komponente. Kontrollschirme können diese Einstellungen weiter "
+"begrenzen."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1321
@@ -22542,17 +22563,12 @@ msgstr "EMCIO = iov2 -support-start-change "
 
 #. type: Plain text
 #: src/config/iov2.adoc:57
-#, fuzzy, no-wrap
-#| msgid ""
-#| "You need to explicitly enable the start-change protocol by adding the \n"
-#| "-support-start-change option; otherwise the start-change pin remains\n"
-#| "low and   start-change-ack is ignored. The reason for this is better\n"
-#| "backwards compatibility.\n"
+#, no-wrap
 msgid "You need to explicitly enable the start-change protocol by adding the -support-start-change option; otherwise the start-change pin remains low and   start-change-ack is ignored. The reason for this is better backwards compatibility.\n"
 msgstr ""
-"Sie müssen das Start-Change-Protokoll explizit aktivieren, indem Sie die\n"
-"-support-start-change-Option hinzufügen; andernfalls bleibt der start-change-Pin\n"
-"low und start-change-ack wird ignoriert. Der Grund dafür ist eine besser\n"
+"Sie müssen das Start-Change-Protokoll explizit aktivieren, indem Sie die "
+"-support-start-change-Option hinzufügen; andernfalls bleibt der start-change-"
+"Pin low und start-change-ack wird ignoriert. Der Grund dafür ist eine besser "
 "Abwärtskompatibilität.\n"
 
 #. type: Block title
@@ -39819,6 +39835,8 @@ msgid ""
 "'hal_gpio.read' - Add this to the base thread to update the HAL pin values "
 "to match the physical input values."
 msgstr ""
+"'hal_gpio_gpio.read' - Fügen Sie dies dem _base thread_ hinzu, um die HAL-"
+"Pin-Werte zu aktualisieren und physikalische Eingangswerte anzupassen."
 
 #. type: Plain text
 #: src/drivers/hal_gpio.adoc:94
@@ -61733,7 +61751,7 @@ msgstr "Hardware-Einstellungen"
 #. type: Plain text
 #: src/gcode/overview.adoc:65
 msgid "subroutine codes, and"
-msgstr ""
+msgstr "Unterprogramm Codes, und"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:66
@@ -61858,6 +61876,8 @@ msgid ""
 "Line numbers are not recommended. See <<gcode:best-practices,Best "
 "Practices>>."
 msgstr ""
+"Zeilennummern werden nicht empfohlen. Siehe <gcode:best-practices,Best "
+"Practices>."
 
 #. type: Title ===
 #: src/gcode/overview.adoc:107
@@ -62043,6 +62063,8 @@ msgstr "N"
 #, no-wrap
 msgid "Line number (not recommended, see <<gcode:best-practices, Best Practices>>)"
 msgstr ""
+"Zeilennummer (nicht empfohlen, siehe <<gcode:best-practices, Best "
+"Practices>>)"
 
 #. type: Table
 #: src/gcode/overview.adoc:134 src/gui/axis.adoc:638
@@ -62055,7 +62077,7 @@ msgstr "O"
 #: src/gcode/overview.adoc:135
 #, no-wrap
 msgid "o-codes for program flow control (See <<cha:o-codes,o-Codes>>)"
-msgstr ""
+msgstr "o-Codes für die Programmflusssteuerung (siehe <<cha:o-Codes,o-Codes>>)"
 
 #. type: Table
 #: src/gcode/overview.adoc:136
@@ -62142,6 +62164,8 @@ msgid ""
 "Parameters are identified with a \"#\" symbol in front of them. See <<sec:"
 "overview-parameters, Parameters Section>> below."
 msgstr ""
+"Parameter werden mit einem \"#\"-Symbol vor ihnen identifiziert. Siehe den "
+"<<sec:Übersicht-Parameter, Abschnitt zu Parametern>."
 
 #. type: Title ====
 #: src/gcode/overview.adoc:154
@@ -62158,11 +62182,15 @@ msgid ""
 "codes,o-Codes>> and also below in <<sub:subroutine-parameters,Subroutine "
 "Codes and Parameters.>>"
 msgstr ""
+"Auch als \"o-Codes\" bezeichnet, werden diese Programm-Kontrollfluss "
+"Kommandos (wie z.B. if-else logic und callable subroutines) angeboten und "
+"auf der Seite zu <<<cha:o-Codes,o-Codes>>> und auch unten im Abschnitt <<sub"
+":subroutine-Parameter,Subroutine-Codes und Parameter>> beschrieben."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:159
 msgid "o-codes are sometimes also called o-words."
-msgstr ""
+msgstr "o-Codes werden manchmal auch o-Worte genannt."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:163
@@ -62171,12 +62199,16 @@ msgid ""
 "of a line using a semi-colon. There are also 'active' comments like MSG, "
 "DEBUG, etc. See the <<gcode:comments,section on comments>>."
 msgstr ""
+"Kommentare können in eine Zeile mit Klammern () oder für den Rest einer "
+"Zeile mit einem Semikolon eingebettet werden. Es gibt auch \"aktive\" "
+"Kommentare wie MSG, DEBUG, usw. Siehe die <<gcode:comments,Abschnitt zu den "
+"Bemerkungen>>."
 
 #. type: Title ===
 #: src/gcode/overview.adoc:164
 #, no-wrap
 msgid "End of Line Marker(((End of Line Marker)))"
-msgstr ""
+msgstr "Markierung des Zeilenendes(((End of Line Marker)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:167
@@ -62908,11 +62940,15 @@ msgid ""
 "called Subroutine codes because they can also form called subroutines (as in "
 "sub-endsub)."
 msgstr ""
+"Subroutine-Codes oder o-Codes (manchmal auch o-words genannt), sorgen für "
+"Logik und Flusssteuerung in NGC-Programmen (wie in if-else-Logik). Sie "
+"werden Subroutine-Codes genannt, weil sie auch Subroutinen (wie in sub-"
+"endsub) bilden können."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:402
 msgid "See the chapter on <<cha:o-codes,o-Codes>>."
-msgstr ""
+msgstr "Siehe Kapitel über <<cha:o-Codes,o-Codes>>."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:404
@@ -62922,6 +62958,11 @@ msgid ""
 "and volatile. (Again, see <<cha:o-codes,o-Codes>> for fuller treatment and "
 "examples.)"
 msgstr ""
+"Werden o-Codes zur Bildung von Subroutinen verwendet, so können o-Codes auch "
+"solche Subroutinen aufrufen und bis zu 30 Parameter angeben, die der "
+"Subroutine lokal zur Verfügung stehen und flüchtig sind. (Siehe den "
+"Abschnitt zu <<cha:o-Codes,o-Codes>> für eine vollständigere Beschreibung "
+"und Beispiele.)"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:406
@@ -62929,6 +62970,9 @@ msgid ""
 "While both lower and upper case o- are valid, best practice is using lower "
 "case \"o-\" because it disambiguates 0 (zero) and O (capital o)."
 msgstr ""
+"Während sowohl der untere als auch der obere Fall o- gültig sind, verwendet "
+"die beste Praxis den unteren Fall \"o-\", weil sie 0 (Null) und O (großes o) "
+"hilft zu unterscheiden."
 
 #. type: Title ===
 #: src/gcode/overview.adoc:408
@@ -68140,34 +68184,19 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:18
-#, fuzzy
-#| msgid ""
-#| "LinuxCNC requires a special kernel with real-time extensions.  There are "
-#| "three possibilities here: preempt-rt, RTAI or Xenomai. In addition there "
-#| "are two versions of LinuxCNC which work with these kernels.  See the "
-#| "table below for details."
 msgid ""
 "LinuxCNC requires a special kernel with real-time extensions. There are "
 "three possibilities here: preempt-rt, RTAI or Xenomai. In addition there are "
 "two versions of LinuxCNC which work with these kernels. See the table below "
 "for details."
 msgstr ""
-"LinuxCNC benötigt einen speziellen Kernel mit Echtzeit-Erweiterungen.  Hier "
+"LinuxCNC benötigt einen speziellen Kernel mit Echtzeit-Erweiterungen. Hier "
 "gibt es drei Möglichkeiten: preempt-rt, RTAI oder Xenomai. Darüber hinaus "
-"gibt es zwei Versionen von LinuxCNC, die mit diesen Kerneln arbeiten.  Siehe "
-"die Tabelle unten für Details."
+"gibt es zwei Versionen von LinuxCNC, die mit diesen Kerneln arbeiten. Siehe "
+"die nachfolgende Tabelle für Details."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:26
-#, fuzzy
-#| msgid ""
-#| "Fresh installs of LinuxCNC are most easily created using the Live/Install "
-#| "Image.  This is a hybrid ISO filesystem image that can be written to a "
-#| "USB storage device or a DVD and used to boot a computer.  At boot time "
-#| "you will be given a choice of booting the \"Live\" system (to run "
-#| "LinuxCNC without making any permanent changes to your computer) or "
-#| "booting the Installer (to install LinuxCNC and its operating system onto "
-#| "your computer's hard drive)."
 msgid ""
 "Fresh installs of LinuxCNC are most easily created using the Live/Install "
 "Image. This is a hybrid ISO filesystem image that can be written to a USB "
@@ -68177,9 +68206,9 @@ msgid ""
 "install LinuxCNC and its operating system onto your computer's hard drive)."
 msgstr ""
 "Neue Installationen von LinuxCNC werden am einfachsten mit dem Live/Install "
-"Image erstellt.  Dies ist ein hybrides ISO-Dateisystem-Image, das auf ein "
-"USB-Speichergerät oder eine DVD geschrieben und zum Booten eines Computers "
-"verwendet werden kann.  Beim Booten haben Sie die Wahl, das \"Live\"-System "
+"Image erstellt. Dies ist ein hybrides ISO-Dateisystem-Image, das auf ein USB-"
+"Speichergerät oder eine DVD geschrieben und zum Booten eines Computers "
+"verwendet werden kann. Beim Booten haben Sie die Wahl, das \"Live\"-System "
 "zu starten (um LinuxCNC auszuführen, ohne irgendwelche dauerhaften "
 "Änderungen an Ihrem Computer vorzunehmen) oder den Installer zu starten (um "
 "LinuxCNC und sein Betriebssystem auf der Festplatte Ihres Computers zu "
@@ -68252,10 +68281,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:50
-#, fuzzy
-#| msgid "zsync https://linuxcnc.org/iso/linuxcnc-2.8.1-pi4.zip.zsync\n"
 msgid "https://www.linuxcnc.org/iso/linuxcnc-2.9.1-bookworm-rpi4.img.xz"
-msgstr "zsync https://www.linuxcnc.org/iso/linuxcnc-2.8.1-pi4.zip.zsync\n"
+msgstr "https://www.linuxcnc.org/iso/linuxcnc-2.9.1-bookworm-rpi4.img.xz"
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:51
@@ -68389,6 +68416,13 @@ msgid ""
 "md5sum: 4547e8a72433efb033f0a5cf166a5cd2\n"
 "sha256sum: ff3ba9b8dfb93baf1e2232746655f8521a606bc0fab91bffc04ba74cc3be6bf0 \n"
 msgstr ""
+"amd64 (PC)\n"
+"md5sum: 1815aceaac0e7861747aa34d61846e79\n"
+"sha256sum: 08b3f59233e47c91cf1c9a85c41df48542c97b134efefa7446d3060c9a3e644b\n"
+"arm64 (Pi)\n"
+"md5sum: 4547e8a72433efb033f0a5cf166a5cd2\n"
+"sha256sum: ff3ba9b8dfb93baf1e2232746655f8521a606bc0fab91bffc04ba74cc3be6bf0 "
+"\n"
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:105
@@ -68434,7 +68468,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:117
 #, no-wrap
 msgid "Raspberry Pi Image"
-msgstr ""
+msgstr "Raspberry Pi Image"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:121
@@ -68456,7 +68490,7 @@ msgstr ""
 #: src/getting-started/getting-linuxcnc.adoc:122
 #, no-wrap
 msgid "AMD-64 (x86-64, PC) Image using GUI tools"
-msgstr ""
+msgstr "AMD-64 (x86-64, PC) Festplatten-Image mit GUI-Tools"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:126
@@ -68464,6 +68498,9 @@ msgid ""
 "Download and install [Balena Etcher](https://etcher.balena.io/#download-"
 "etcher)  (Linux, Windows, Mac) and write the downloaded image to a USB drive."
 msgstr ""
+"Downloaden und installieren Sie [Balena Etcher](https://etcher.balena.io/"
+"#download-etcher) (Linux, Windows, Mac) und schreiben Sie das "
+"heruntergeladene Bild auf ein USB-Laufwerk."
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:127
@@ -69018,13 +69055,6 @@ msgstr "Preempt-RT-Kernel"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:273
-#, fuzzy
-#| msgid ""
-#| "The Preempt-rt kernels are available for Debian from the regular debian."
-#| "org archive.  The preempt-rt kernel for RaspBerry Pi is available from "
-#| "the LinuxCNC repository.  The package is called `linux-image-rt-*`.  "
-#| "Simply install the package in the same way as any other package from the "
-#| "Synaptic Package manager or with `apt-get` at the command-line."
 msgid ""
 "The Preempt-rt kernels are available for Debian from the regular debian.org "
 "archive. The package is called `linux-image-rt-*` Simply install the package "
@@ -69032,10 +69062,9 @@ msgid ""
 "with apt-get at the command-line."
 msgstr ""
 "Die Preempt-rt-Kernel sind für Debian aus dem regulären debian.org-Archiv "
-"verfügbar. Der preempt-rt Kernel für RaspBerry Pi ist im LinuxCNC Repository "
-"verfügbar.  Das Paket heißt `linux-image-rt-*` Installieren Sie das Paket "
-"einfach wie jedes andere Paket über den Synaptic-Paketmanager oder mit `apt-"
-"get` über die Kommandozeile."
+"verfügbar. Das Paket heißt `linux-image-rt-*` Installieren Sie das Paket "
+"einfach wie jedes andere Paket über den Synaptic-Paketmanager oder mit apt-"
+"get über die Kommandozeile."
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:274
@@ -69163,11 +69192,14 @@ msgid ""
 "this will install an old pre-release version, and is not recommended at this "
 "time."
 msgstr ""
+"Es ist möglich, eine Version von LinuxCNC direkt von Debian herunterzuladen, "
+"aber dies wird eine alte Pre-Release-Version installieren und wird zu diesem "
+"Zeitpunkt nicht empfohlen."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:312
 msgid "Install the Preempt-RT kernel and modules"
-msgstr "Install the Preempt-RT kernel and modules"
+msgstr "Installieren Sie den Preempt-RT kernel and Module"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:315
@@ -69237,24 +69269,28 @@ msgid ""
 "LinuxCNC installer script](https://www.linuxcnc.org/linuxcnc-install.sh)  "
 "You will need to make the script executable to run it:"
 msgstr ""
+"Fügen Sie den LinuxCNC Archive Signing Key zu Ihrem apt keyring hinzu, indem "
+"Sie [das LinuxCNC Installationsskript] herunterladen(https://www.linuxcnc."
+"org/linuxcnc-install.sh). Sie müssen das Skript ausführbar machen, um es "
+"auszuführen:"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:341
 #, no-wrap
 msgid "chmod +x linuxcnc-install.sh\n"
-msgstr ""
+msgstr "chmod +x linuxcnc-install.sh\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:343
 #, no-wrap
 msgid "  Then you can run the installer:\n"
-msgstr ""
+msgstr "Dann können Sie den Installer ausführen:\n"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:345
 #, no-wrap
 msgid "sudo ./linuxcnc-install.sh\n"
-msgstr ""
+msgstr "sudo ./linuxcnc-install.sh\n"
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:348
@@ -69286,6 +69322,10 @@ msgid ""
 "downloading and running the installer script as decribed above. If an RTAI "
 "kernel is detected it will stop before installing any packages."
 msgstr ""
+"Sie können die unterzeichnenden Schlüssel- und Repository-Informationen des "
+"LinuxCNC-Archivs hinzufügen, indem Sie das Installationsskript wie oben "
+"beschrieben herunterladen und ausführen. Wenn ein RTAI-Kernel erkannt wird, "
+"wird es vor der Installation von Paketen stoppen."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:358
@@ -69338,6 +69378,9 @@ msgid ""
 "Download a stock Raspbian image to an SD card and install using the "
 "[Raspberry Pi Imager App](https://www.raspberrypi.com/software/)"
 msgstr ""
+"Laden Sie ein Archiv Raspbian-Bild (engl. image) auf eine SD-Karte herunter "
+"und installieren Sie die [Raspberry Pi Imager App](https://www.raspberrypi."
+"com/software/)"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:376
@@ -69345,6 +69388,8 @@ msgid ""
 "Boot the Pi and open a terminal. Download and run the linuxcnc installer "
 "script as described above."
 msgstr ""
+"Starten Sie den Pi und öffnen Sie ein Terminal. Laden Sie das LinuxCNC "
+"installer Skript wie oben beschrieben herunter und führen Sie es aus."
 
 #. type: Title =
 #: src/getting-started/running-linuxcnc.adoc:5
@@ -70542,7 +70587,7 @@ msgstr ""
 #: src/getting-started/updating-linuxcnc.adoc:105
 #, no-wrap
 msgid "OS / Realtime Version"
-msgstr ""
+msgstr "Betriebssystem / Echtzeitversion"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:106
@@ -106200,25 +106245,21 @@ msgstr "Einstellungen"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:78
-#, fuzzy, no-wrap
-#| msgid ""
-#| "To keep track of preferences, QtDragon looks for a preference text file.\n"
-#| "Add the following entry under the `[DISPLAY]` heading. +\n"
-#| "It can use `~` for home directory or `WORKINGFOLDER` or `CONFIGFOLDER`\n"
-#| " to represent QtVCP's idea of those directories: +\n"
-#| "This example will save the file in the config folder of the launch screen.\n"
-#| "(Other options are possible see the QtVCP's screenoption widget docs.)\n"
+#, no-wrap
 msgid ""
 "To keep track of preferences, QtDragon looks for a preference text file. Add the following entry under the `[DISPLAY]` heading.\n"
 "It can use `~` for home directory or `WORKINGFOLDER` or `CONFIGFOLDER` to represent QtVCP's idea of those directories:\n"
 "This example will save the file in the config folder of the launch screen. (Other options are possible see the QtVCP's screenoption widget docs.)"
 msgstr ""
-"Um den Überblick über die Einstellungen zu behalten, sucht QtDragon nach einer Einstellungs-Textdatei.\n"
-"Fügen Sie den folgenden Eintrag unter der Überschrift `[DISPLAY]` hinzu.\n"
-"Es kann `~` für das Heimverzeichnis (engl. home directory) oder `WORKINGFOLDER` oder `CONFIGFOLDER` verwenden,\n"
-"um QtVCPs zu diesen Verzeichnisse zu lenken:\n"
-"Dadurch wird die Datei im config-Ordner des Startbildschirms gespeichert.\n"
-"(Andere Optionen sind möglich, siehe die QtVCP's screenoption Widget Dokumentation.)\n"
+"Um den Überblick über die Einstellungen zu behalten, sucht QtDragon nach "
+"einer Einstellungs-Textdatei. Fügen Sie den folgenden Eintrag unter der "
+"Überschrift `[DISPLAY]` hinzu.\n"
+"Es kann `~` für das Heimverzeichnis (engl. home directory) oder "
+"`WORKINGFOLDER` oder `CONFIGFOLDER` verwenden, um QtVCPs zu diesen "
+"Verzeichnisse zu lenken:\n"
+"Dadurch wird die Datei im config-Ordner des Startbildschirms gespeichert. ("
+"Andere Optionen sind möglich, siehe die QtVCP's screenoption Widget "
+"Dokumentation.)"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:83
@@ -111169,6 +111210,16 @@ msgid ""
 "    except Exception as e:\n"
 "        print(e)\n"
 msgstr ""
+"# Spezielle Funktion, die aufgerufen wird, bevor die HAL-Komponente bereit "
+"ist.\n"
+"# Here we used the function to add a bit input pin with a callback\n"
+"def after_override__(self):\n"
+"    try:\n"
+"        pin = hdlr.QHAL.newpin(\"new_pin\", hdlr.QHAL.HAL_BIT, hdlr.QHAL."
+"HAL_IN)\n"
+"        pin.value_changed.connect(new_pin_changed)\n"
+"    except Exception as e:\n"
+"        print(e)\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:340
@@ -119545,6 +119596,9 @@ msgid ""
 "ACTION.TOUCHPLATE_TOUCHOFF(search_vel, probe_vel, max_probe,\n"
 "       z_offset, retract_distance, z_safe_travel, rtn_method=None, error_rtn = None)\n"
 msgstr ""
+"ACTION.TOUCHPLATE_TOUCHOFF(search_vel, probe_vel, max_probe,\n"
+"       z_offset, retract_distance, z_safe_travel, rtn_method=None, error_rtn "
+"= None)\n"
 
 #. type: Title ==
 #: src/gui/qtvcp-libraries.adoc:384
@@ -125708,6 +125762,10 @@ msgid ""
 "This widget is used to indicate level or value, usually of a HAL s32/float pin.\n"
 "you can also disable the HAL pin and use Qt signals or python commands to change the level. +"
 msgstr ""
+"Dieses Widget wird verwendet, um einen Pegel (engl. level) oder einen Wert "
+"anzuzeigen, in der Regel von einem HAL s32/float Pin.\n"
+"Sie können auch den HAL-Pin deaktivieren und verwenden Qt-Signale oder "
+"Python-Befehle, um den Level zu ändern. +"
 
 #. type: Title ====
 #: src/gui/qtvcp-widgets.adoc:178
@@ -125741,6 +125799,8 @@ msgstr "'backgroundColor': eine QColor Definition der Hintergrundfarbe."
 #: src/gui/qtvcp-widgets.adoc:184
 msgid "'setMaximum': an integer that defines the maximum level of indication."
 msgstr ""
+"'setMaximum': eine ganze Zahl, die den maximalen Indikationsgrad (engl. "
+"level of indication) definiert."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:185
@@ -125777,16 +125837,12 @@ msgstr "`FLOAT` A Float Pin wird hinzugefügt"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:194
-#, fuzzy
-#| msgid ""
-#| "Option string to be used as the HAL pin name.\n"
-#| "If set to an empty string the widget name will be used."
 msgid ""
 "'pinName': to change the *HAL pin name* otherwise the widget base name is "
 "used."
 msgstr ""
-"Optionsstring, der als HAL-Pin-Name verwendet werden soll.\n"
-"Bei einem leeren String wird der Name des Widgets verwendet."
+"'pinName': Um den *HAL-Pinnamen* zu ändern, sonst wird der Widget-Basisname "
+"verwendet."
 
 #. type: Title ====
 #: src/gui/qtvcp-widgets.adoc:195
@@ -144267,50 +144323,7 @@ msgstr "HAL-API-Aufrufe"
 
 #. type: delimited block .
 #: src/hal/components.adoc:379
-#, fuzzy, no-wrap
-#| msgid ""
-#| "hal_add_funct_to_thread.3hal\n"
-#| "hal_bit_t.3hal\n"
-#| "hal_create_thread.3hal\n"
-#| "hal_del_funct_from_thread.3hal\n"
-#| "hal_exit.3hal\n"
-#| "hal_export_funct.3hal\n"
-#| "hal_float_t.3hal\n"
-#| "hal_get_lock.3hal\n"
-#| "hal_init.3hal\n"
-#| "hal_link.3hal\n"
-#| "hal_malloc.3hal\n"
-#| "hal_param_bit_new.3hal\n"
-#| "hal_param_bit_newf.3hal\n"
-#| "hal_param_float_new.3hal\n"
-#| "hal_param_float_newf.3hal\n"
-#| "hal_param_new.3hal\n"
-#| "hal_param_s32_new.3hal\n"
-#| "hal_param_s32_newf.3hal\n"
-#| "hal_param_u32_new.3hal\n"
-#| "hal_param_u32_newf.3hal\n"
-#| "hal_parport.3hal\n"
-#| "hal_pin_bit_new.3hal\n"
-#| "hal_pin_bit_newf.3hal\n"
-#| "hal_pin_float_new.3hal\n"
-#| "hal_pin_float_newf.3hal\n"
-#| "hal_pin_new.3hal\n"
-#| "hal_pin_s32_new.3hal\n"
-#| "hal_pin_s32_newf.3hal\n"
-#| "hal_pin_u32_new.3hal\n"
-#| "hal_pin_u32_newf.3hal\n"
-#| "hal_ready.3hal\n"
-#| "hal_s32_t.3hal\n"
-#| "hal_set_constructor.3hal\n"
-#| "hal_set_lock.3hal\n"
-#| "hal_signal_delete.3hal\n"
-#| "hal_signal_new.3hal\n"
-#| "hal_start_threads.3hal\n"
-#| "hal_type_t.3hal\n"
-#| "hal_u32_t.3hal\n"
-#| "hal_unlink.3hal\n"
-#| "intro.3hal\n"
-#| "undocumented.3hal\n"
+#, no-wrap
 msgid ""
 "hal_add_funct_to_thread.3hal\n"
 "hal_bit_t.3hal\n"
@@ -144362,6 +144375,7 @@ msgstr ""
 "hal_del_funct_from_thread.3hal\n"
 "hal_exit.3hal\n"
 "hal_export_funct.3hal\n"
+"hal_export_functf.3hal\n"
 "hal_float_t.3hal\n"
 "hal_get_lock.3hal\n"
 "hal_init.3hal\n"
@@ -179839,10 +179853,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/plasma/qtplasmac.adoc:79
-#, fuzzy, no-wrap
-#| msgid "`deb https://linuxcnc.org bookworm base 2.9-uspace`"
+#, no-wrap
 msgid "deb     http://buildbot2.highlab.com/ bookworm 2.9-uspace\n"
-msgstr "`deb https://linuxcnc.org bookworm base 2.9-uspace`"
+msgstr "deb     http://buildbot2.highlab.com/ bookworm 2.9-uspace\n"
 
 #. type: Title ===
 #: src/plasma/qtplasmac.adoc:81
@@ -194040,7 +194053,7 @@ msgstr "qtplasmac.ext_laser_touchoff"
 #: src/plasma/qtplasmac.adoc:3778
 #, no-wrap
 msgid "Toggle qtplasmac.laser_on pin"
-msgstr "Toggle qtplasmac.laser_on pin"
+msgstr "Umsprung/Wechsel des qtplasmac.laser_on Pin"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:3778

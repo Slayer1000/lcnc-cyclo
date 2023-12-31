@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-12-21 16:35+0100\n"
-"PO-Revision-Date: 2023-12-25 18:06+0000\n"
+"PO-Revision-Date: 2023-12-30 09:53+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -16125,21 +16125,15 @@ msgstr "[EMC] Abschnitt(((INI-Datei,Abschnitte,[EMC] Abschnitt)))"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:217
-#, fuzzy
-#| msgid ""
-#| "`VERSION = 1.1` - The version number for the configuration.  Any value "
-#| "other than 1.1 will cause the configuration checker to run and try to "
-#| "update the configuration to the new style joint axes type of "
-#| "configuration."
 msgid ""
 "`VERSION = 1.1` - The format version of this configuration.  Any value other "
 "than 1.1 will cause the configuration checker to run and try to update the "
 "configuration to the new style joint axes type of configuration."
 msgstr ""
-"`VERSION = 1.1` - Die Versionsnummer für die Konfiguration. Jeder andere "
-"Wert als 1.1 führt dazu, dass die Konfigurationsprüfung ausgeführt wird und "
-"versucht, die Konfiguration auf den neuen Typ der Gelenkachsen-Konfiguration "
-"zu aktualisieren."
+"`VERSION = 1.1` - Die Versionsnummer des Formats für diese Konfiguration. "
+"Ein anderer Wert als 1.1 führt dazu, dass die Konfigurationsprüfung "
+"ausgeführt wird und versucht wird, die Konfiguration auf den neuen Typ der "
+"Gelenkachsen-Konfiguration zu aktualisieren."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:219
@@ -20159,20 +20153,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1321
-#, fuzzy
-#| msgid ""
-#| "`MAX_FORWARD_VELOCITY = 20000` The maximum spindle speed (in rpm) for the "
-#| "specified spindle. Optional.  This will also set MIN_FORWARD_VELOCITY to "
-#| "the negative value unless overridden."
 msgid ""
 "`MAX_FORWARD_VELOCITY = 20000` The maximum spindle speed (in rpm) for the "
 "specified spindle. Optional.  This will also set MAX_REVERSE_VELOCITY to the "
 "negative value unless overridden."
 msgstr ""
 "`MAX_FORWARD_VELOCITY = 20000` Die maximale Spindeldrehzahl (in U/min) für "
-"die angegebene Spindel. Optional.  Dies wir auch die maximale "
-"Spindeldrehzahl für negative Werte sein, sofern diese nicht an anderer "
-"Stelle anders angegeben ist."
+"die angegebene Spindel. Optional.  Dies wird auch die MAX_REVERSE_VELOCITY "
+"festlegen, sofern diese nicht an anderer Stelle anders angegeben ist."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1325
@@ -39860,11 +39848,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/drivers/hal_gpio.adoc:98
-#, fuzzy
-#| msgid ""
-#| "Typically the 'read' function will be early in the call list, before any "
-#| "encoder counters and the 'write' function will be later in the call list, "
-#| "after stepgen.make-pulses."
 msgid ""
 "Typically the 'read' function will be early in the call list, before any "
 "encoder counters and the 'write' function will be later in the call list, "
@@ -39872,7 +39855,7 @@ msgid ""
 msgstr ""
 "Typischerweise wird die 'read' Funktion früh in der Callliste (engl. call "
 "list) stehen, vor irgendwelchen Encoder-Zählern, und die 'write' Funktion "
-"nachfolgend in der call list, wohl auch nach 'stepgen.make-pulses'."
+"nachfolgend in der call list, wohl auch nach `stepgen.make-pulses`."
 
 #. type: Title ==
 #: src/drivers/hal_gpio.adoc:100
@@ -60121,12 +60104,6 @@ msgstr "Verwendung von O-Codes"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:19
-#, fuzzy
-#| msgid ""
-#| "O-codes provide for flow control in NC programs. Each block has an "
-#| "associated number, which is the number used after O. Care must be taken "
-#| "to properly match the O-numbers. O codes use the letter 'O' not the "
-#| "number zero as the first character in the number like O100 or o100."
 msgid ""
 "O-codes provide for flow control in NC programs. Each block has an "
 "associated number, which is the number used after O. Care must be taken to "
@@ -60138,7 +60115,8 @@ msgstr ""
 "zugehörige Nummer, die nach dem O verwendet wird. Es muss darauf geachtet "
 "werden, dass die O-Nummern richtig zugeordnet werden. O-Codes verwenden den "
 "Buchstaben 'O' und nicht die Zahl Null als erstes Zeichen in der Nummer wie "
-"O100 oder o100."
+"O100 oder o100. o-Codes werden auch manchmal o-Worte genannt und diese "
+"Begriffe sind austauschbar."
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:24
@@ -60160,11 +60138,9 @@ msgstr "Nummerierung"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:28
-#, fuzzy
-#| msgid "Numbered O codes must have a unique number for each subroutine,"
 msgid "Numbered o-codes must have a unique number for each subroutine,"
 msgstr ""
-"Nummerierte O-Codes müssen für jedes Unterprogramm eine eindeutige Nummer "
+"Nummerierte o-Codes müssen für jedes Unterprogramm eine eindeutige Nummer "
 "haben,"
 
 #. type: Block title
@@ -60210,15 +60186,11 @@ msgstr "Kommentare(((Kommentare)))"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:50
-#, fuzzy
-#| msgid ""
-#| "Comments on the same line as the O word should not be used as the "
-#| "behavior can change in the future."
 msgid ""
 "Comments on the same line as the o-word should not be used as the behavior "
 "can change in the future."
 msgstr ""
-"Kommentare in der gleichen Zeile wie das O-Wort sollten nicht verwendet "
+"Kommentare in der gleichen Zeile wie das o-Wort sollten nicht verwendet "
 "werden, da sich das Verhalten in Zukunft ändern kann."
 
 #. type: Plain text
@@ -60233,17 +60205,13 @@ msgstr "Die gleiche Nummer für mehr als einen Block verwendet wird."
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:55
-#, fuzzy
-#| msgid "Other words are used on a line with an O- word."
 msgid "Other words are used on a line with an o-word."
-msgstr "Andere Wörter in einer Zeile mit einem O-Wort verwendet werden."
+msgstr "Andere Wörter in einer Zeile mit einem o-Wort verwendet werden."
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:56
-#, fuzzy
-#| msgid "Comments are used on a line with an O-word."
 msgid "Comments are used on a line with an o-word."
-msgstr "Kommentare in einer Zeile mit einem O-Wort verwendet werden."
+msgstr "Kommentare in einer Zeile mit einem o-Wort verwendet werden."
 
 #. type: Title ==
 #: src/gcode/o-code.adoc:59
@@ -60253,20 +60221,14 @@ msgstr "Unterprogramme (engl. subroutines)(((Unterprogramme)))"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:64
-#, fuzzy
-#| msgid ""
-#| "Subroutines starts at 'Onnn sub' and ends at 'Onnn endsub'. The lines "
-#| "between 'Onnn sub' and 'Onnn endsub' are not executed until the "
-#| "subroutine is called with 'Onnn call'. Each subroutine must use a unique "
-#| "number."
 msgid ""
 "Subroutines starts at 'oNNN sub' and ends at 'oNNN endsub'. The lines "
 "between 'oNNN sub' and 'oNNN endsub' are not executed until the subroutine "
 "is called with 'oNNN call'. Each subroutine must use a unique number."
 msgstr ""
-"Unterroutinen beginnen mit 'Onnn sub' und enden mit 'Onnn endsub'. Die "
-"Zeilen zwischen 'Onnn sub' und 'Onnn endsub' werden nicht ausgeführt, bis "
-"das Unterprogramm mit 'Onnn call' aufgerufen wird. Jede Subroutine muss eine "
+"Unterroutinen beginnen mit 'oNNN sub' und enden mit 'oNNN endsub'. Die "
+"Zeilen zwischen 'oNNNsub' und 'oNNN endsub' werden nicht ausgeführt, bis das "
+"Unterprogramm mit 'oNNN call' aufgerufen wird. Jede Subroutine muss eine "
 "eindeutige Nummer verwenden."
 
 #. type: Block title
@@ -60316,16 +60278,12 @@ msgstr "O- Return (engl. für Rücksprung oder Rückkehr)"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:82
-#, fuzzy
-#| msgid ""
-#| "Inside a subroutine, 'O- return' can be executed. This immediately "
-#| "returns to the calling code, just as though 'O- endsub' was encountered."
 msgid ""
 "Inside a subroutine, 'o- return' can be executed. This immediately returns "
 "to the calling code, just as though 'o- endsub' was encountered."
 msgstr ""
-"Innerhalb einer Subroutine kann 'O- return' ausgeführt werden. Damit kehrt "
-"man sofort zum aufrufenden Code zurück, so als wäre man auf 'O- endsub' "
+"Innerhalb einer Subroutine kann 'o- return' ausgeführt werden. Damit kehrt "
+"man sofort zum aufrufenden Code zurück, so als wäre man auf 'o- endsub' "
 "gestoßen."
 
 #. type: Block title
@@ -60375,14 +60333,6 @@ msgstr "O- Call (engl. für Aufruf)"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:107
-#, fuzzy
-#| msgid ""
-#| "'O- Call' takes up to 30 optional arguments, which are passed to the "
-#| "subroutine as '#1', '#2' , ..., #N. Parameters from #N+1 to #30 have the "
-#| "same value as in the calling context.  On return from the subroutine, the "
-#| "values of parameters #1 through #30 (regardless of the number of "
-#| "arguments) will be restored to the values they had before the call. "
-#| "Parameters #1 - #30 are local to the subroutine."
 msgid ""
 "'o- Call' takes up to 30 optional arguments, which are passed to the "
 "subroutine as '#1', '#2' , ..., #N. Parameters from #N+1 to #30 have the "
@@ -60391,7 +60341,7 @@ msgid ""
 "will be restored to the values they had before the call. Parameters #1 - #30 "
 "are local to the subroutine."
 msgstr ""
-"'O- Call' nimmt bis zu 30 optionale Argumente auf, die als '#1', '#2' , ..., "
+"'o- Call' nimmt bis zu 30 optionale Argumente auf, die als '#1', '#2' , ..., "
 "#N an das Unterprogramm übergeben werden. Die Parameter von #N+1 bis #30 "
 "haben den gleichen Wert wie im aufrufenden Kontext.  Bei der Rückkehr aus "
 "dem Unterprogramm werden die Werte der Parameter #1 bis #30 (unabhängig von "
@@ -60610,18 +60560,13 @@ msgstr "'O-' Beginn der Unterprogrammdefinition"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:185
-#, fuzzy
-#| msgid ""
-#| "Marks the start of a numbered subprogram definition.  The block `O100` is "
-#| "similar to `o100 sub`, except that it must be placed later in the file "
-#| "than the `M98 P100` calling block."
 msgid ""
 "Marks the start of a numbered subprogram definition.  The block `o100` is "
 "similar to `o100 sub`, except that it must be placed later in the file than "
 "the `M98 P100` calling block."
 msgstr ""
 "Markiert den Beginn einer nummerierten Unterprogrammdefinition.  Der Block "
-"`O100` ist ähnlich wie `o100 sub`, außer dass er später in der Datei "
+"`o100` ist ähnlich wie `o100 sub`, außer dass er später in der Datei "
 "platziert werden muss als der aufrufende Block `M98 P100`."
 
 #. type: Block title
@@ -60643,16 +60588,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:194
-#, fuzzy
-#| msgid ""
-#| "The `M98` subprogram call differs from rs274ngc `O call` in the following "
-#| "ways:"
 msgid ""
 "The `M98` subprogram call differs from rs274ngc `o call` in the following "
 "ways:"
 msgstr ""
-"Der Unterprogrammaufruf \"M98\" unterscheidet sich vom \"O\"-Aufruf von "
-"rs274ngc in folgender Weise:"
+"Der Unterprogrammaufruf `M98` unterscheidet sich vom rs274ngc `o call`in "
+"folgender Weise:"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:197
@@ -60723,14 +60664,7 @@ msgstr "Vollständiges Beispiel für ein nummeriertes Unterprogramm"
 
 #. type: delimited block -
 #: src/gcode/o-code.adoc:224
-#, fuzzy, no-wrap
-#| msgid ""
-#| "O1                             ; Main program 1\n"
-#| "  #1 = 0\n"
-#| "  (PRINT,X MAIN BEGIN:  1=#1)\n"
-#| "  M98 P100 L5                  ; Call subprogram 100\n"
-#| "  (PRINT,X MAIN END:  1=#1)\n"
-#| "M30                            ; End main program\n"
+#, no-wrap
 msgid ""
 "o1                             ; Main program 1\n"
 "  #1 = 0\n"
@@ -60739,7 +60673,7 @@ msgid ""
 "  (PRINT,X MAIN END:  1=#1)\n"
 "M30                            ; End main program\n"
 msgstr ""
-"O1 ; Hauptprogramm 1\n"
+"o1 ; Hauptprogramm 1\n"
 "  #1 = 0\n"
 "  (PRINT,X MAIN BEGIN: 1=#1)\n"
 "  M98 P100 L5 ; Unterprogramm 100 aufrufen\n"
@@ -60748,13 +60682,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gcode/o-code.adoc:230
-#, fuzzy, no-wrap
-#| msgid ""
-#| "O100                           ; Subprogram 100\n"
-#| "  #1 = [#1 + 1]\n"
-#| "  M98 P200 L5                  ; Call subprogram 200\n"
-#| "  (PRINT,>> O100:  #1)\n"
-#| "M99                            ; Return from Subprogram 100\n"
+#, no-wrap
 msgid ""
 "o100                           ; Subprogram 100\n"
 "  #1 = [#1 + 1]\n"
@@ -60762,60 +60690,46 @@ msgid ""
 "  (PRINT,>> o100:  #1)\n"
 "M99                            ; Return from Subprogram 100\n"
 msgstr ""
-"O100 ; Unterprogramm 100\n"
+"o100 ; Unterprogramm 100\n"
 "  #1 = [#1 + 1]\n"
 "  M98 P200 L5 ; Aufruf des Unterprogramms 200\n"
-"  (PRINT,>> O100: #1)\n"
+"  (PRINT,>> o100: #1)\n"
 "M99 ; Rückkehr aus Unterprogramm 100\n"
 
 #. type: delimited block -
 #: src/gcode/o-code.adoc:235
-#, fuzzy, no-wrap
-#| msgid ""
-#| "O200                           ; Subprogram 200\n"
-#| "  #1 = [#1 + 0.01]\n"
-#| "  (PRINT,>>>> O200:  #1)\n"
-#| "M99                            ; Return from Subprogram 200\n"
+#, no-wrap
 msgid ""
 "o200                           ; Subprogram 200\n"
 "  #1 = [#1 + 0.01]\n"
 "  (PRINT,>>>> o200:  #1)\n"
 "M99                            ; Return from Subprogram 200\n"
 msgstr ""
-"O200 ; Unterprogramm 200\n"
+"o200 ; Unterprogramm 200\n"
 "  #1 = [#1 + 0.01]\n"
-"  (PRINT,>>>>> O200: #1)\n"
+"  (PRINT,>>>>> o200: #1)\n"
 "M99 ; Rückkehr aus Unterprogramm 200\n"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:241
-#, fuzzy
-#| msgid ""
-#| "In this example, parameter `#1` is initialized to `0`.  Subprogram `O100` "
-#| "is called five times in a loop.  Nested within each call to `O100`, "
-#| "subprogram `O200` is called five times in a loop, for 25 times total."
 msgid ""
 "In this example, parameter `#1` is initialized to `0`.  Subprogram `o100` is "
 "called five times in a loop.  Nested within each call to `o100`, subprogram "
 "`o200` is called five times in a loop, for 25 times total."
 msgstr ""
 "In diesem Beispiel wird der Parameter `#1` auf `0` initialisiert.  Das "
-"Unterprogramm \"O100\" wird fünfmal in einer Schleife aufgerufen.  Innerhalb "
-"jedes Aufrufs von \"O100\" wird das Unterprogramm \"O200\" fünfmal in einer "
+"Unterprogramm `o100` wird fünfmal in einer Schleife aufgerufen.  Innerhalb "
+"jedes Aufrufs von \"`o100` wird das Unterprogramm `o200` fünfmal in einer "
 "Schleife aufgerufen, also insgesamt 25-mal."
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:244
-#, fuzzy
-#| msgid ""
-#| "Note that parameter `#1` is global.  At the end of the main program, "
-#| "after updates within `O100` and `O200`, its value will equal `5.25`."
 msgid ""
 "Note that parameter `#1` is global.  At the end of the main program, after "
 "updates within `o100` and `o200`, its value will equal `5.25`."
 msgstr ""
 "Beachten Sie, dass der Parameter `#1` global ist.  Am Ende des "
-"Hauptprogramms, nach den Aktualisierungen innerhalb von `O100` und `O200`, "
+"Hauptprogramms, nach den Aktualisierungen innerhalb von `o100` und `o200`, "
 "wird sein Wert gleich `5.25` sein."
 
 #. type: Title ==
@@ -60912,20 +60826,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:291
-#, fuzzy
-#| msgid ""
-#| "Inside a while loop, 'O- break' immediately exits the loop, and 'O- "
-#| "continue' immediately skips to the next evaluation of the 'while' "
-#| "condition. If it is still true, the loop begins again at the top. If it "
-#| "is false, it exits the loop."
 msgid ""
 "Inside a while loop, 'o- break' immediately exits the loop, and 'o- "
 "continue' immediately skips to the next evaluation of the 'while' condition. "
 "If it is still true, the loop begins again at the top. If it is false, it "
 "exits the loop."
 msgstr ""
-"Innerhalb einer while-Schleife wird mit 'O- break' die Schleife sofort "
-"verlassen, und mit 'O- continue' wird sofort zur nächsten Auswertung der "
+"Innerhalb einer while-Schleife wird mit 'o- break' die Schleife sofort "
+"verlassen, und mit 'o- continue' wird sofort zur nächsten Auswertung der "
 "'while' Bedingung übergegangen. Wenn sie immer noch wahr ist, beginnt die "
 "Schleife wieder von vorne. Wenn sie falsch ist, wird die Schleife verlassen."
 
@@ -61045,18 +60953,7 @@ msgstr "If elseif else endif-Beispiel"
 
 #. type: delimited block -
 #: src/gcode/o-code.adoc:349
-#, fuzzy, no-wrap
-#| msgid ""
-#| "(if parameter #2 is greater than 5 set F100)\n"
-#| "O102 if [#2 GT 5]\n"
-#| "  F100\n"
-#| "(else if parameter #2 less than 2 set F200)\n"
-#| "O102 elseif [#2 LT 2]\n"
-#| "  F20\n"
-#| "(parameter #2 is between 2 and 5)\n"
-#| "O102 else\n"
-#| "  F200\n"
-#| "O102 endif\n"
+#, no-wrap
 msgid ""
 "(if parameter #2 is greater than 5 set F100)\n"
 "o102 if [#2 GT 5]\n"
@@ -61070,15 +60967,15 @@ msgid ""
 "o102 endif\n"
 msgstr ""
 "(wenn Parameter #2 größer als 5 ist, F100 einstellen)\n"
-"O102 wenn [#2 GT 5]\n"
+"o102 wenn [#2 GT 5]\n"
 "  F100\n"
 "(wenn Parameter #2 kleiner als 2 ist, wird F200 gesetzt)\n"
-"O102 elseif [#2 LT 2]\n"
+"o102 elseif [#2 LT 2]\n"
 "  F20\n"
 "(Parameter #2 liegt zwischen 2 und 5)\n"
-"O102 else\n"
+"o102 else\n"
 "  F200\n"
-"O102 endif\n"
+"o102 endif\n"
 
 #. type: Title ==
 #: src/gcode/o-code.adoc:352
@@ -61132,11 +61029,9 @@ msgstr "Indirektion(((Indirektion)))"
 
 #. type: Plain text
 #: src/gcode/o-code.adoc:375
-#, fuzzy
-#| msgid "The O-number may be given by a parameter and/or calculation."
 msgid "The o-number may be given by a parameter and/or calculation."
 msgstr ""
-"Die O-Zahl kann durch einen Parameter und/oder eine Berechnung angegeben "
+"Die o-Zahl kann durch einen Parameter und/oder eine Berechnung angegeben "
 "werden."
 
 #. type: Block title
@@ -61601,10 +61496,9 @@ msgstr ""
 
 #. type: Title =
 #: src/gcode/overview.adoc:6
-#, fuzzy, no-wrap
-#| msgid "G-code Programming"
+#, no-wrap
 msgid "Overview of G-Code Programming"
-msgstr "G-Code Programmierung"
+msgstr "Überblick zur G-Code Programmierung"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:22
@@ -61621,18 +61515,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/overview.adoc:34
-#, fuzzy
-#| msgid ""
-#| "A typical line of code consists of an optional line number at the "
-#| "beginning followed by one or more 'words'. A word consists of a letter "
-#| "followed by a number (or something that evaluates to a number). A word "
-#| "may either give a command or provide an argument to a command. For "
-#| "example, 'G1 X3' is a valid line of code with two words. 'G1' is a "
-#| "command meaning 'move in a straight line at the programmed feed rate to "
-#| "the programmed end point', and 'X3' provides an argument value (the value "
-#| "of X should be 3 at the end of the move).  Most LinuxCNC G-code commands "
-#| "start with either G or M (for General and Miscellaneous). The words for "
-#| "these commands are called 'G codes' and 'M-codes'."
 msgid ""
 "A typical line of code consists of an optional line number at the beginning "
 "followed by one or more 'words'. A word consists of a letter followed by a "
@@ -61656,7 +61538,9 @@ msgstr ""
 "Endpunkt', und 'X3' liefert einen Argumentwert (der Wert von X sollte am "
 "Ende der Bewegung 3 sein).  Die meisten LinuxCNC G-Code Befehle beginnen "
 "entweder mit G oder M (für General und Miscellaneous). Die Wörter für diese "
-"Befehle werden 'G-Codes' und 'M-Codes' genannt."
+"Befehle werden 'G-Codes' und 'M-Codes' genannt. Häufig sind auch "
+"Unterprogrammcodes, die mit 'o-' beginnen, die als 'o-Codes' bezeichnet "
+"werden."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:47
@@ -61729,24 +61613,18 @@ msgstr "eine optionale Zeilennummer."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:62
-#, fuzzy
-#| msgid "A number consists of:"
 msgid "Any number of:"
-msgstr "Eine Nummer besteht aus:"
+msgstr "Irgendeine Anzahl an:"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:63
-#, fuzzy
-#| msgid "`words`"
 msgid "words,"
-msgstr "`words`"
+msgstr "Wörtern,"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:64
-#, fuzzy
-#| msgid "Hardware settings"
 msgid "parameter settings,"
-msgstr "Hardware-Einstellungen"
+msgstr "Parameter-Einstellungen,"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:65
@@ -61755,10 +61633,8 @@ msgstr "Unterprogramm Codes, und"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:66
-#, fuzzy
-#| msgid "comments"
 msgid "comments."
-msgstr "Kommentare"
+msgstr "Kommentaren."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:67
@@ -61846,10 +61722,9 @@ msgstr "image:../gui/images/tool_blockdelete.png[]"
 
 #. type: Title ===
 #: src/gcode/overview.adoc:95
-#, fuzzy, no-wrap
-#| msgid "Line Number(((Line Number)))"
+#, no-wrap
 msgid "Optional Line Number(((Optional Line Number)))"
-msgstr "Zeilennummer(((Zeilennummer)))"
+msgstr "Optionale Zeilennummer(((Optionale Zeilennummer)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:104
@@ -61881,35 +61756,25 @@ msgstr ""
 
 #. type: Title ===
 #: src/gcode/overview.adoc:107
-#, fuzzy, no-wrap
-#| msgid "Subroutine Parameters(((Subroutine Parameters)))"
+#, no-wrap
 msgid "Words, Parameters, Subroutines, Comments"
-msgstr "Unterprogramm-Parameter(((Unterprogramm-Parameter)))"
+msgstr "Wörter, Parameter, Unterroutinen, Kommentare"
 
 #. type: Title ====
 #: src/gcode/overview.adoc:109
-#, fuzzy, no-wrap
-#| msgid "Word(((Words)))"
+#, no-wrap
 msgid "Words(((Words)))"
-msgstr "Wort(((Wörter)))"
+msgstr "Wörter(((Wörter)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:112
-#, fuzzy
-#| msgid "A word is a letter other than N followed by a real value."
 msgid "A word is a letter other than N or O (\"o\") followed by a real value."
-msgstr "Ein Wort ist ein Buchstabe außer N, gefolgt von einer Gleitkommazahl."
+msgstr ""
+"Ein Wort ist ein Buchstabe außer N oder O (\"o\"), gefolgt von einer "
+"Gleitkommazahl."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:115
-#, fuzzy
-#| msgid ""
-#| "Words may begin with any of the letters shown in the following Table.  "
-#| "The table includes N for completeness, even though, as defined above, "
-#| "line numbers are not words. Several letters (I, J, K, L, P, R) may have "
-#| "different meanings in different contexts.  Letters which refer to axis "
-#| "names are not valid on a machine which does not have the corresponding "
-#| "axis."
 msgid ""
 "Words may begin with any of the letters shown in the following Table.  The "
 "table includes N and O for completeness, even though, as defined above, line "
@@ -61919,11 +61784,12 @@ msgid ""
 "corresponding axis."
 msgstr ""
 "Wörter können mit jedem der in der folgenden Tabelle aufgeführten Buchstaben "
-"beginnen.  Die Tabelle enthält der Vollständigkeit halber auch N, obwohl "
-"Zeilennummern, wie oben definiert, keine Wörter sind. Mehrere Buchstaben (I, "
-"J, K, L, P, R) können in verschiedenen Zusammenhängen unterschiedliche "
-"Bedeutungen haben.  Buchstaben, die sich auf Achsennamen beziehen, gelten "
-"nicht für eine Maschine, die nicht über die entsprechende Achse verfügt."
+"beginnen.  Die Tabelle enthält der Vollständigkeit halber auch N und O, "
+"obwohl Zeilennummern und Programmfluss Parameter, wie oben definiert, keine "
+"Wörter sind. Mehrere Buchstaben (I, J, K, L, P, R) können in verschiedenen "
+"Zusammenhängen unterschiedliche Bedeutungen haben.  Buchstaben, die sich auf "
+"Achsennamen beziehen, gelten nicht für eine Maschine, die nicht über die "
+"entsprechende Achse verfügt."
 
 #. type: Block title
 #: src/gcode/overview.adoc:116
@@ -62169,10 +62035,9 @@ msgstr ""
 
 #. type: Title ====
 #: src/gcode/overview.adoc:154
-#, fuzzy, no-wrap
-#| msgid "Subroutines(((Subroutines)))"
+#, no-wrap
 msgid "Subroutine Codes(((Subroutine Codes)))"
-msgstr "Unterprogramme (engl. subroutines)(((Unterprogramme)))"
+msgstr "Unterprogramm Codes (engl. subroutine codes)(((Unterprogramm Codes)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:157
@@ -62212,11 +62077,10 @@ msgstr "Markierung des Zeilenendes(((End of Line Marker)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:167
-#, fuzzy
-#| msgid "an end of line marker (carriage return or line feed or both)."
 msgid "This is any combination of carriage return or line feed."
 msgstr ""
-"eine Zeilenende-Markierung (Wagenrücklauf oder Zeilenvorschub oder beides)."
+"Dies ist eine beliebige Kombination der Zeichen für Wagenrücklauf (engl. "
+"carriage return) oder Zeilenvorschub (engl. line feed)."
 
 #. type: Title ==
 #: src/gcode/overview.adoc:169
@@ -62464,16 +62328,6 @@ msgstr "Persistenz"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:253
-#, fuzzy
-#| msgid ""
-#| "When LinuxCNC is shut down, volatile parameters lose their values. All "
-#| "parameters except numbered parameters in the current persistent range "
-#| "footnoteref:[persistent_range,The range of persistent parameters may "
-#| "change as development progresses. This range is currently 5161- 5390. It "
-#| "is defined in the '_required_parameters array' in file the src/emc/"
-#| "rs274ngc/interp_array.cc .] are volatile.  Persistent parameters are "
-#| "saved in the .var file and restored to their previous values when "
-#| "LinuxCNC is started again. Volatile numbered parameters are reset to zero."
 msgid ""
 "When LinuxCNC is shut down, volatile parameters lose their values. All "
 "parameters except numbered parameters in the current persistent range "
@@ -62486,14 +62340,13 @@ msgid ""
 msgstr ""
 "Wenn LinuxCNC heruntergefahren wird, verlieren die flüchtigen Parameter ihre "
 "Werte. Alle Parameter mit Ausnahme der nummerierten Parameter im aktuellen "
-"persistenten Bereich footnoteref:[persistent_range,Der Bereich der "
-"persistenten Parameter kann sich mit fortschreitender Entwicklung ändern. "
-"Dieser Bereich liegt derzeit zwischen 5161 und 5390. Er ist im Array "
-"'_required_parameters' in der Datei src/emc/rs274ngc/interp_array.cc "
-"definiert.] sind flüchtig.  Persistente Parameter werden in der .var-Datei "
-"gespeichert und auf ihre vorherigen Werte zurückgesetzt, wenn LinuxCNC "
-"erneut gestartet wird. Flüchtige nummerierte Parameter werden auf Null "
-"zurückgesetzt."
+"persistenten Bereich footnote:[persistent_range,Der Bereich der persistenten "
+"Parameter kann sich mit fortschreitender Entwicklung ändern. Dieser Bereich "
+"liegt derzeit zwischen 5161 und 5390. Er ist im Array '_required_parameters' "
+"in der Datei src/emc/rs274ngc/interp_array.cc definiert.] sind flüchtig.  "
+"Persistente Parameter werden in der .var-Datei gespeichert und auf ihre "
+"vorherigen Werte zurückgesetzt, wenn LinuxCNC erneut gestartet wird. "
+"Flüchtige nummerierte Parameter werden auf Null zurückgesetzt."
 
 #. type: Labeled list
 #: src/gcode/overview.adoc:254
@@ -62927,10 +62780,10 @@ msgstr ""
 
 #. type: Title ===
 #: src/gcode/overview.adoc:397
-#, fuzzy, no-wrap
-#| msgid "Subroutine Parameters(((Subroutine Parameters)))"
+#, no-wrap
 msgid "Subroutine Codes and Parameters(((Subroutine Codes and Parameters)))"
-msgstr "Unterprogramm-Parameter(((Unterprogramm-Parameter)))"
+msgstr ""
+"Unterprogramm-Codes und -Parameter(((Unterprogramm-Codes und -Parameter)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:400
@@ -63886,32 +63739,23 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/overview.adoc:597
-#, fuzzy
-#| msgid ""
-#| "'#<_value>' - Return value from the last O-word 'return' or 'endsub'. "
-#| "Default value 0 if no expression after 'return' or 'endsub'. Initialized "
-#| "to 0 on program start."
 msgid ""
 "'#<_value>' - Return value from the last O-code 'return' or 'endsub'. "
 "Default value 0 if no expression after 'return' or 'endsub'. Initialized to "
 "0 on program start."
 msgstr ""
-"'#<_value>' - Rückgabewert des letzten O-Wortes 'return' oder 'endsub'. "
+"'#<_value>' - Rückgabewert des letzten O-Codes 'return' oder 'endsub'. "
 "Standardwert 0, wenn kein Ausdruck nach 'return' oder 'endsub'. Wird beim "
 "Programmstart auf 0 initialisiert."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:599
-#, fuzzy
-#| msgid ""
-#| "'#<_value_returned>' - 1.0 if the last O-word 'return' or 'endsub' "
-#| "returned a value, 0 otherwise. Cleared by the next O-word call."
 msgid ""
 "'#<_value_returned>' - 1.0 if the last O-code 'return' or 'endsub' returned "
 "a value, 0 otherwise. Cleared by the next O-code call."
 msgstr ""
-"'#<_value_returned>' - 1.0 wenn das letzte O-Wort 'return' oder 'endsub' "
-"einen Wert zurückgegeben hat, sonst 0. Wird durch den nächsten O-Wort-Aufruf "
+"'#<_value_returned>' - 1.0 wenn der letzte O-Code 'return' oder 'endsub' "
+"einen Wert zurückgegeben hat, sonst 0. Wird durch den nächsten O-Code-Aufruf "
 "gelöscht."
 
 #. type: Plain text
@@ -63931,14 +63775,10 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/overview.adoc:605
-#, fuzzy
-#| msgid ""
-#| "'#<_call_level>' - current nesting level of O-word procedures. For "
-#| "debugging."
 msgid ""
 "'#<_call_level>' - current nesting level of O-code procedures. For debugging."
 msgstr ""
-"'#<_call_level>' - aktuelle Verschachtelungsebene der O-Wort-Prozeduren. Für "
+"'#<_call_level>' - aktuelle Verschachtelungsebene der O-Code-Prozeduren. Für "
 "die Fehlersuche."
 
 #. type: Plain text
@@ -65316,15 +65156,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1033
-#, fuzzy
-#| msgid ""
-#| "Inline comments on O-words should not be used see the O-code <<ocode:"
-#| "comments,comments>> section for more information."
 msgid ""
 "Inline comments on O-codes should not be used see the O-code <<ocode:"
 "comments,comments>> section for more information."
 msgstr ""
-"Inline-Kommentare zu O-Wörtern sollten nicht verwendet werden, siehe den "
+"Inline-Kommentare zu O-Codes sollten nicht verwendet werden, siehe den "
 "Abschnitt O-Code <<ocode:comments,Kommentare>> für weitere Informationen."
 
 #. type: Title ==
@@ -65689,15 +65525,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1168
-#, fuzzy
-#| msgid ""
-#| "O-word commands (optionally followed by a comment but no other words "
-#| "allowed on the same line)"
 msgid ""
 "O-code commands (optionally followed by a comment but no other words allowed "
 "on the same line)"
 msgstr ""
-"O-Wort-Befehle (optional gefolgt von einem Kommentar, aber keine anderen "
+"O-Code-Befehle (optional gefolgt von einem Kommentar, aber keine anderen "
 "Wörter in der gleichen Zeile erlaubt)"
 
 #. type: Plain text
@@ -68155,20 +67987,12 @@ msgstr ""
 
 #. type: Title =
 #: src/getting-started/getting-linuxcnc.adoc:6
-#, fuzzy, no-wrap
-#| msgid "Testing LinuxCNC"
+#, no-wrap
 msgid "Getting LinuxCNC"
-msgstr "LinuxCNC ausprobieren"
+msgstr "Beziehen von LinuxCNC"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:13
-#, fuzzy
-#| msgid ""
-#| "This section describes the recommended way to download and make a fresh "
-#| "install of LinuxCNC.  There are also <<sec:_alternate_install_methods,"
-#| "Alternate Install Methods>> for the adventurous.  If you have an existing "
-#| "install that you want to upgrade, go to the <<cha:updating-linuxcnc,"
-#| "Updating LinuxCNC>> section instead."
 msgid ""
 "This section describes the recommended way to download and make a fresh "
 "install of LinuxCNC.  There are also <<_alternate_install_methods,Alternate "
@@ -68177,8 +68001,8 @@ msgid ""
 "section instead."
 msgstr ""
 "Dieser Abschnitt beschreibt den empfohlenen Weg zum Herunterladen und zur "
-"Neuinstallation von LinuxCNC. Für die Abenteuerlustigen gibt es auch <<sec:"
-"_alternate_install_methods,alternative Installationsmethoden>> . Wenn Sie "
+"Neuinstallation von LinuxCNC. Für die Abenteuerlustigen gibt es auch "
+"<<_alternate_install_methods,alternative Installationsmethoden>> . Wenn Sie "
 "eine bestehende Installation haben, die Sie aktualisieren möchten, gehen Sie "
 "stattdessen zum Abschnitt <<cha:updating-linuxcnc,LinuxCNC aktualisieren>>."
 
@@ -68268,10 +68092,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:46
-#, fuzzy
-#| msgid "https://linuxcnc.org/iso/linuxcnc-2.8.4-buster.iso"
 msgid "https://www.linuxcnc.org/iso/linuxcnc_2.9.1-amd64.hybrid.iso"
-msgstr "https://linuxcnc.org/iso/linuxcnc-2.8.4-buster.iso"
+msgstr "https://www.linuxcnc.org/iso/linuxcnc_2.9.1-amd64.hybrid.iso"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:48
@@ -68292,13 +68114,6 @@ msgstr "Herunterladen mit zsync"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:58
-#, fuzzy
-#| msgid ""
-#| "zsync is a download application that efficiently resumes interrupted "
-#| "downloads and efficiently transfers large files with small modifications "
-#| "(if you have an older local copy).  Use zsync if you have trouble "
-#| "downloading the image using the <<sec:_normal_download,Normal Download>> "
-#| "method."
 msgid ""
 "zsync is a download application that efficiently resumes interrupted "
 "downloads and efficiently transfers large files with small modifications (if "
@@ -68308,8 +68123,8 @@ msgstr ""
 "zsync ist eine Download-Anwendung, die unterbrochene Downloads wieder "
 "aufnimmt und große Dateien mit kleinen Änderungen effizient überträgt (wenn "
 "Sie eine ältere lokale Kopie haben). Verwenden Sie zsync, wenn Sie Probleme "
-"beim Herunterladen des Abbildes mit der Methode <<sec:_normal_download,"
-"Normales Herunterladen>> haben."
+"beim Herunterladen des Abbildes mit der Methode <<_normal_download,Normales "
+"Herunterladen>> haben."
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:59
@@ -68341,10 +68156,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:70
-#, fuzzy, no-wrap
-#| msgid "zsync https://linuxcnc.org/iso/linuxcnc-2.8.4-buster.iso\n"
+#, no-wrap
 msgid "zsync https://www.linuxcnc.org/iso/linuxcnc_2.9.1-amd64.hybrid.iso\n"
-msgstr "zsync https://linuxcnc.org/iso/linuxcnc-2.8.4-buster.iso\n"
+msgstr "zsync https://www.linuxcnc.org/iso/linuxcnc_2.9.1-amd64.hybrid.iso\n"
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:72
@@ -68388,17 +68202,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:87
-#, fuzzy, no-wrap
-#| msgid "md5sum linuxcnc-2.8.4-buster.iso\n"
+#, no-wrap
 msgid "md5sum linuxcnc-2.9.1-amd64.iso\n"
-msgstr "md5sum linuxcnc-2.8.4-buster.iso\n"
+msgstr "md5sum linuxcnc-2.9.1-amd64.iso\n"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:93
-#, fuzzy, no-wrap
-#| msgid "sha256sum linuxcnc-2.8.4-buster.iso\n"
+#, no-wrap
 msgid "sha256sum linuxcnc-2.9.1-amd64.iso\n"
-msgstr "sha256sum linuxcnc-2.8.4-buster.iso\n"
+msgstr "sha256sum linuxcnc-2.9.1-amd64.iso\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:95
@@ -68449,11 +68261,6 @@ msgstr "Das Abbild auf ein bootfähiges Gerät schreiben"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:116
-#, fuzzy
-#| msgid ""
-#| "The LinuxCNC Live/Install ISO Image is a hybrid ISO image which can be "
-#| "written directly to a USB storage device (flash drive) or a DVD and used "
-#| "to boot a computer. The image is too large to fit on a CD."
 msgid ""
 "The LinuxCNC Live/Install ISO Image is a hybrid ISO image which can be "
 "written directly to a USB storage device (flash drive) or a DVD and used to "
@@ -68472,19 +68279,14 @@ msgstr "Raspberry Pi Image"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:121
-#, fuzzy
-#| msgid ""
-#| "The Raspberry Pi image is a completes SD card image and should be written "
-#| "to an SD card in https://www.raspberrypi.org/documentation/installation/"
-#| "installing-images/README.md[the normal way]."
 msgid ""
 "The Raspbery Pi image is a completes SD card image and should be written to "
 "an SD card with the [Raspberry Pi Imager App](https://www.raspberrypi.com/"
 "software/)"
 msgstr ""
-"Das Raspbery Pi-Image ist ein komplettes SD-Karten-Image und sollte auf dem "
-"https://www.raspberrypi.org/documentation/installation/installing-images/"
-"README.md[üblichen Weg] auf eine SD-Karte geschrieben werden."
+"Das Raspbery Pi-Image ist ein komplettes SD-Karten-Image und sollte mit dem "
+"https://www.raspberrypi.com/software/[Raspberry Pi Imager App] auf eine SD-"
+"Karte geschrieben werden."
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:122
@@ -68504,10 +68306,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:127
-#, fuzzy, no-wrap
-#| msgid "Command Line Options"
+#, no-wrap
 msgid "Command line - Linux"
-msgstr "Kommandozeilen-Optionen"
+msgstr "Linux Kommandozeile (engl. command line)"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:131
@@ -68542,17 +68343,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:140
-#, fuzzy, no-wrap
-#| msgid "dd if=linuxcnc-2.8.4-buster.iso of=/dev/sde\n"
+#, no-wrap
 msgid "dd if=linuxcnc_2.9.1-amd64.hybrid.iso of=/dev/sde\n"
-msgstr "dd if=linuxcnc-2.8.4-buster.iso of=/dev/sde\n"
+msgstr "dd if=linuxcnc_2.9.1-amd64.hybrid.iso of=/dev/sde\n"
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:142
-#, fuzzy, no-wrap
-#| msgid "Command Line"
+#, no-wrap
 msgid "Command line - MacOS"
-msgstr "Befehlszeile"
+msgstr "Kommandozeile- MacOS"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:148
@@ -68570,10 +68369,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:153
-#, fuzzy
-#| msgid ""
-#| "unmount the USB. The number found above should be substituted in place of "
-#| "the N"
 msgid ""
 "unmount the USB. The number found above should be substitued in place of the "
 "N"
@@ -68589,10 +68384,6 @@ msgstr "diskutil unmountDisk /dev/diskN\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:159
-#, fuzzy
-#| msgid ""
-#| "Transfer the data with dd, as for Linux above. Note that the disk name "
-#| "has an added \"r\" at the beginning"
 msgid ""
 "Transfer the data with dd, as for Linux above. Note that the disk name has "
 "an added \"r\" at the begining"
@@ -68602,10 +68393,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:162
-#, fuzzy, no-wrap
-#| msgid "sudo dd if=/path-to.iso of=/dev/rdiskN bs=1m\n"
+#, no-wrap
 msgid "sudo dd if=/linuxcnc_2.9.1-amd64.hybrid.iso of=/dev/rdiskN bs=1m\n"
-msgstr "sudo dd if=/path-to.iso of=/dev/rdiskN bs=1m\n"
+msgstr "sudo dd if=/linuxcnc_2.9.1-amd64.hybrid.iso of=/dev/rdiskN bs=1m\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:165
@@ -68693,23 +68483,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:184
-#, fuzzy
-#| msgid ""
-#| "Open Infra Recorder, and select the 'Actions' menu, then 'Burn image'."
 msgid "Open Infra Recorder, and select the"
-msgstr ""
-"Öffnen Sie Infra Recorder, wählen Sie das Menü \"Aktionen\" und dann \"Bild "
-"brennen\"."
+msgstr "Öffnen Sie Infra Recorder, wählen Sie"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:185
-#, fuzzy
-#| msgid ""
-#| "Open Infra Recorder, and select the 'Actions' menu, then 'Burn image'."
 msgid "'Actions' menu, then 'Burn image'."
-msgstr ""
-"Öffnen Sie Infra Recorder, wählen Sie das Menü \"Aktionen\" und dann \"Bild "
-"brennen\"."
+msgstr "das Menü \"Aktionen\" und dann \"Bild brennen\"."
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:186

@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-12-21 16:35+0100\n"
-"PO-Revision-Date: 2023-12-25 02:26+0000\n"
+"PO-Revision-Date: 2023-12-31 11:59+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -142252,12 +142252,13 @@ msgstr ""
 #, no-wrap
 msgid "ClassicLadder Programming(((ClassicLadder Programming,CL Programming)))"
 msgstr ""
+"ClassicLadder Программирование(((ClassicLadder Programming,CL Programming)))"
 
 #. type: Title ==
 #: src/ladder/classic-ladder.adoc:13
 #, no-wrap
 msgid "Ladder Concepts"
-msgstr ""
+msgstr "Концепции языка релейных схем"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:19
@@ -142270,6 +142271,13 @@ msgid ""
 "an electrical circuit.  It is important to know how ladder programs are "
 "evaluated when running."
 msgstr ""
+"ClassicLadder — это тип языка программирования, первоначально реализованный "
+"в промышленных ПЛК (он называется языком релейных схем). Он основан на "
+"концепции контактов и катушек реле и может использоваться для построения "
+"логических проверок и функций способом, знакомым многим системным "
+"интеграторам. Лестница состоит из ступенек, которые могут иметь ответвления "
+"и напоминают электрическую цепь. Важно знать, как оцениваются лестничные "
+"программы при запуске."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:22
@@ -142278,21 +142286,24 @@ msgid ""
 "next line down, etc., but it doesn't work this way in ladder logic.  Ladder "
 "logic 'scans' the ladder rungs 3 times to change the state of the outputs."
 msgstr ""
+"Кажется естественным, что каждая строка будет оцениваться слева направо, "
+"затем следующая строка вниз и т. д., но в лестничной логике это не работает. "
+"Релейная логика 'scans' ступеньки 3 раза, чтобы изменить состояние выходов."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:24
 msgid "the inputs are read and updated"
-msgstr ""
+msgstr "входные данные считываются и обновляются"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:25
 msgid "the logic is figured out"
-msgstr ""
+msgstr "выясняется логика"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:26
 msgid "the outputs are set"
-msgstr ""
+msgstr "выходы настроены"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:29
@@ -142301,6 +142312,9 @@ msgid ""
 "input of a another rung.  There will be one scan before the second input "
 "becomes true after the output is set."
 msgstr ""
+"Поначалу это может сбить с толку, если выходные данные одной строки "
+"считываются входными данными другой цепочки. Будет одно сканирование, прежде "
+"чем второй вход станет true после установки выхода."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:32
@@ -142309,12 +142323,15 @@ msgid ""
 "you have the same output in different locations of your ladder the state of "
 "the last one will be what the output is set to."
 msgstr ""
+"Еще одна ошибка при программировании лестниц — правило \"Last One Wins\". "
+"Если у вас есть один и тот же выход в разных местах вашей лестницы, "
+"состояние последнего будет таким, как установлено для выхода."
 
 #. type: Title ==
 #: src/ladder/classic-ladder.adoc:33 src/user/user-intro.adoc:192
 #, no-wrap
 msgid "Languages"
-msgstr ""
+msgstr "Языки"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:37
@@ -142322,21 +142339,24 @@ msgid ""
 "The most common language used when working with ClassicLadder is 'ladder'.  "
 "ClassicLadder also supports Sequential Function Chart (Grafcet)."
 msgstr ""
+"Наиболее распространенным языком, используемым при работе с ClassicLadder, "
+"является 'ladder'. ClassicLadder также поддерживает Sequential Function "
+"Chart (Grafcet)."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:41
 msgid "There are two components to ClassicLadder."
-msgstr ""
+msgstr "В ClassicLadder есть два компонента."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:43
 msgid "The realtime module classicladder_rt"
-msgstr ""
+msgstr "Модуль реального времени classicladder_rt"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:44
 msgid "The non-realtime module (including a GUI) classicladder"
-msgstr ""
+msgstr "Модуль не в реальном времени (включая ГИП) classicladder"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:49
@@ -142345,17 +142365,20 @@ msgid ""
 "working from a Stepconf generated configuration.  These must not be placed "
 "in the custom_postgui.hal file or the Ladder Editor menu will be grayed out."
 msgstr ""
+"Обычно компоненты ClassicLadder помещаются в файл custom.hal, если вы "
+"работаете с конфигурацией, созданной Stepconf. Их нельзя размещать в файле "
+"custom_postgui.hal, иначе меню Ladder Editor будет неактивно."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:51
 msgid "Ladder files (.clp) must not contain any blank spaces in the name."
-msgstr ""
+msgstr "Файлы релейных диаграмм (.clp) не должны содержать пробелов в имени."
 
 #. type: Title ===
 #: src/ladder/classic-ladder.adoc:52
 #, no-wrap
 msgid "Realtime Module"
-msgstr ""
+msgstr "Модуль реального времени"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:57
@@ -142366,6 +142389,11 @@ msgid ""
 "classicladder.0.refresh to the servo thread.  This line makes ClassicLadder "
 "update at the servo thread rate."
 msgstr ""
+"Загрузка модуля реального времени ClassicLadder (classicladder_rt) возможна "
+"из файла HAL или напрямую с помощью инструкции halcmd. Первая строка "
+"загружает в реальном времени модуль ClassicLadder. Вторая строка добавляет "
+"функцию classicladder.0.refresh в servo thread. Эта строка заставляет "
+"ClassicLadder обновляться со скоростью servo thread."
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:62 src/ladder/ladder-examples.adoc:68
@@ -142374,6 +142402,8 @@ msgid ""
 "loadrt classicladder_rt\n"
 "addf classicladder.0.refresh servo-thread\n"
 msgstr ""
+"loadrt classicladder_rt\n"
+"addf classicladder.0.refresh servo-thread\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:71
@@ -142389,12 +142419,23 @@ msgid ""
 "scan time is longer than one millisecond you may want to shorten the ladder "
 "or put it in a slower thread."
 msgstr ""
+"Скорость потока, в котором работает ClassicLadder, напрямую влияет на "
+"скорость реагирования на входные и выходные данные. Если вы можете включать "
+"и выключать переключатель быстрее, чем ClassicLadder это заметит, возможно, "
+"вам придется ускорить поток. Максимальное время, с которым ClassicLadder "
+"может обновлять ступени, составляет одну миллисекунду. Вы можете поместить "
+"его в более быстрый поток, но он не будет обновляться быстрее. Если вы "
+"поместите его в поток медленнее одной миллисекунды, ClassicLadder будет "
+"обновлять ступени медленнее. На дисплее секции будет отображаться текущее "
+"время сканирования, оно округляется до микросекунд. Если время сканирования "
+"превышает одну миллисекунду, вы можете сократить лестницу или поместить ее в "
+"более медленный поток."
 
 #. type: Title ===
 #: src/ladder/classic-ladder.adoc:72
 #, no-wrap
 msgid "Variables"
-msgstr ""
+msgstr "Переменные"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:76
@@ -142403,234 +142444,238 @@ msgid ""
 "loading the ClassicLadder real time module.  If you do not configure the "
 "number of ladder objects ClassicLadder will use the default values."
 msgstr ""
+"При загрузке модуля реального времени ClassicLadder можно настроить "
+"количество объектов релейной логики каждого типа. Если вы не настроите "
+"количество объектов релейной логики, ClassicLadder будет использовать "
+"значения по умолчанию."
 
 #. type: Block title
 #: src/ladder/classic-ladder.adoc:78
 #, no-wrap
 msgid "Default Variable Count"
-msgstr ""
+msgstr "Количество переменных по умолчанию"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:82
 #, no-wrap
 msgid "Object Name"
-msgstr ""
+msgstr "Имя объекта"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:82
 #, no-wrap
 msgid "Variable Name"
-msgstr ""
+msgstr "Имя переменной"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:83
 #, no-wrap
 msgid "Default Value"
-msgstr ""
+msgstr "Значение по умолчанию"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:83
 #, no-wrap
 msgid "Number of rungs"
-msgstr ""
+msgstr "Количество ступенек"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:83
 #, no-wrap
 msgid "(numRungs)"
-msgstr ""
+msgstr "(numRungs)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:84
 #, no-wrap
 msgid "100"
-msgstr ""
+msgstr "100"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:84
 #, no-wrap
 msgid "Number of bits"
-msgstr ""
+msgstr "Количество бит"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:84
 #, no-wrap
 msgid "(numBits)"
-msgstr ""
+msgstr "(numBits)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:85
 #, no-wrap
 msgid "Number of word variables"
-msgstr ""
+msgstr "Количество word переменных"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:85
 #, no-wrap
 msgid "(numWords)"
-msgstr ""
+msgstr "(numWords)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:86
 #, no-wrap
 msgid "Number of timers"
-msgstr ""
+msgstr "Количество таймеров"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:86
 #, no-wrap
 msgid "(numTimers)"
-msgstr ""
+msgstr "(numTimers)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:87
 #, no-wrap
 msgid "Number of timers IEC"
-msgstr ""
+msgstr "Количество таймеров IEC"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:87
 #, no-wrap
 msgid "(numTimersIec)"
-msgstr ""
+msgstr "(numTimersIec)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:88
 #, no-wrap
 msgid "Number of monostables"
-msgstr ""
+msgstr "Количество monostables"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:88
 #, no-wrap
 msgid "(numMonostables)"
-msgstr ""
+msgstr "(numMonostables)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:89
 #, no-wrap
 msgid "Number of counters"
-msgstr ""
+msgstr "Количество счетчиков"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:89
 #, no-wrap
 msgid "(numCounters)"
-msgstr ""
+msgstr "(numCounters)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:90
 #, no-wrap
 msgid "Number of HAL inputs bit pins"
-msgstr ""
+msgstr "Количество контактов битовых входов HAL"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:90
 #, no-wrap
 msgid "(numPhysInputs)"
-msgstr ""
+msgstr "(numPhysInputs)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:91
 #, no-wrap
 msgid "Number of HAL output bit pins"
-msgstr ""
+msgstr "Количество контактов выходных битов HAL"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:91
 #, no-wrap
 msgid "(numPhysOutputs)"
-msgstr ""
+msgstr "(numPhysOutputs)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:92
 #, no-wrap
 msgid "Number of arithmetic expressions"
-msgstr ""
+msgstr "Количество арифметических выражений"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:92
 #, no-wrap
 msgid "(numArithmExpr)"
-msgstr ""
+msgstr "(numArithmExpr)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:93 src/remap/remap.adoc:1867
 #, no-wrap
 msgid "50"
-msgstr ""
+msgstr "50"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:93
 #, no-wrap
 msgid "Number of Sections"
-msgstr ""
+msgstr "Количество секций"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:93
 #, no-wrap
 msgid "(numSections)"
-msgstr ""
+msgstr "(numSections)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:94
 #, no-wrap
 msgid "Number of Symbols"
-msgstr ""
+msgstr "Количество символов"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:94
 #, no-wrap
 msgid "(numSymbols)"
-msgstr ""
+msgstr "(numSymbols)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:95
 #, no-wrap
 msgid "Number of S32 inputs"
-msgstr ""
+msgstr "Количество входов S32"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:95
 #, no-wrap
 msgid "(numS32in)"
-msgstr ""
+msgstr "(numS32in)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:96
 #, no-wrap
 msgid "Number of S32 outputs"
-msgstr ""
+msgstr "Количество выходов S32"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:96
 #, no-wrap
 msgid "(numS32out)"
-msgstr ""
+msgstr "(numS32out)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:97
 #, no-wrap
 msgid "Number of Float inputs"
-msgstr ""
+msgstr "Количество входов с плавающей запятой"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:97
 #, no-wrap
 msgid "(numFloatIn)"
-msgstr ""
+msgstr "(numFloatIn)"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:98
 #, no-wrap
 msgid "Number of Float outputs"
-msgstr ""
+msgstr "Число выходов с плавающей запятой"
 
 #. type: Table
 #: src/ladder/classic-ladder.adoc:98
 #, no-wrap
 msgid "(numFloatOut)"
-msgstr ""
+msgstr "(numFloatOut)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:102
@@ -142638,6 +142683,8 @@ msgid ""
 "Objects of most interest are numPhysInputs, numPhysOutputs, numS32in, and "
 "numS32out."
 msgstr ""
+"Наибольший интерес представляют объекты numPhysInputs, numPhysOutputs, "
+"numS32in и numS32out."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:106
@@ -142647,11 +142694,16 @@ msgid ""
 "available.  numS32in and numS32out control how many HAL signed integers (+- "
 "integer range) pins are available."
 msgstr ""
+"Изменение этих чисел приведет к изменению количества доступных битовых "
+"контактов HAL. numPhysInputs и numPhysOutputs управляют количеством "
+"доступных битовых контактов  HAL (вкл./выкл.). numS32in и numS32out "
+"управляют количеством доступных контактов HAL целых чисел со знаком ("
+"диапазон целых чисел +-)."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:108
 msgid "For example (you don't need all of these to change just a few):"
-msgstr ""
+msgstr "Например (вам не нужно все это, чтобы изменить лишь немного):"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:115
@@ -142662,23 +142714,27 @@ msgid ""
 "numPhysOutputs=10 numArithmExpr=100 numSections=4 numSymbols=200\n"
 "numS32in=5 numS32out=5\n"
 msgstr ""
+"loadrt classicladder_rt numRungs=12 numBits=100 numWords=10\n"
+"numTimers=10 numMonostables=10 numCounters=10 numPhysInputs=10\n"
+"numPhysOutputs=10 numArithmExpr=100 numSections=4 numSymbols=200\n"
+"numS32in=5 numS32out=5\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:118
 msgid "To load the default number of objects:"
-msgstr ""
+msgstr "Чтобы загрузить количество объектов по умолчанию:"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:122 src/ladder/classic-ladder.adoc:907
 #, no-wrap
 msgid "loadrt classicladder_rt\n"
-msgstr ""
+msgstr "loadrt classicladder_rt\n"
 
 #. type: Title ==
 #: src/ladder/classic-ladder.adoc:124
 #, no-wrap
 msgid "Loading the ClassicLadder non-realtime module"
-msgstr ""
+msgstr "Загрузка ClassicLadder модуля не в реальном времени"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:128
@@ -142687,17 +142743,20 @@ msgid ""
 "item Ladder Editor will not function.  If you used the Stepper Config Wizard "
 "place any ClassicLadder HAL commands in the custom.hal file."
 msgstr ""
+"Команды ClassicLadder HAL должны выполняться до загрузки ГИП, иначе пункт "
+"меню Ladder Editor не будет работать. Если вы использовали мастер настройки "
+"Stepper, поместите все команды ClassicLadder HAL в файл custom.hal."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:130
 msgid "To load the non-realtime module:"
-msgstr ""
+msgstr "Чтобы загрузить модуль не в реальном времени:"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:134
 #, no-wrap
 msgid "loadusr classicladder\n"
-msgstr ""
+msgstr "loadusr classicladder\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:137
@@ -142705,22 +142764,24 @@ msgid ""
 "Only one .clp file can be loaded. If you need to divide your ladder then use "
 "sections."
 msgstr ""
+"Можно загрузить только один файл .clp. Если вам нужно разделить лестницу, "
+"используйте секции."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:139
 msgid "To load a ladder file:"
-msgstr ""
+msgstr "Чтобы загрузить файл релейной логики:"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:143
 #, no-wrap
 msgid "loadusr classicladder myladder.clp\n"
-msgstr ""
+msgstr "loadusr classicladder myladder.clp\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:146
 msgid "ClassicLadder Loading Options"
-msgstr ""
+msgstr "Параметры загрузки ClassicLadder"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:149
@@ -142728,11 +142789,13 @@ msgid ""
 "'--nogui' - (loads without the ladder editor) normally used after debugging "
 "is finished."
 msgstr ""
+"'--nogui' - (загружается без ladder editor), обычно используется после "
+"завершения отладки."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:150
 msgid "'--modbus_port=port' - (loads the modbus port number)"
-msgstr ""
+msgstr "'--modbus_port=port' - (загружает номер порта Modbus)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:152
@@ -142740,11 +142803,14 @@ msgid ""
 "'--modmaster' - (initializes MODBUS master) should load the ladder program "
 "at the same time or the TCP is default port."
 msgstr ""
+"'--modmaster' - (инициализирует ведущее устройство MODBUS) должен "
+"одновременно загрузить программу релейной логики, иначе TCP является портом "
+"по умолчанию."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:153
 msgid "'--modslave' - (initializes MODBUS slave) only TCP"
-msgstr ""
+msgstr "'--modslave' - (инициализирует ведомое устройство MODBUS) только TCP"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:155
@@ -145847,13 +145913,13 @@ msgstr ""
 #: src/ladder/ladder-intro.adoc:5
 #, no-wrap
 msgid "ClassicLadder Introduction"
-msgstr ""
+msgstr "ClassicLadder введение"
 
 #. type: Title ==
 #: src/ladder/ladder-intro.adoc:7
 #, no-wrap
 msgid "History"
-msgstr ""
+msgstr "История"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:11
@@ -145861,11 +145927,13 @@ msgid ""
 "ClassicLadder is a free implementation of a ladder interpreter, released "
 "under the LGPL. It was written by Marc Le Douarain."
 msgstr ""
+"ClassicLadder — это бесплатная реализация интерпретатора языка релейных "
+"схем, выпущенная под лицензией LGPL. Он был написан Марком Ле Дуарен."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:13
 msgid "He describes the beginning of the project on his website:"
-msgstr ""
+msgstr "Он описывает начало проекта на своем сайте:"
 
 #. type: delimited block _
 #: src/ladder/ladder-intro.adoc:23
@@ -145878,6 +145946,14 @@ msgid ""
 "calculating a rung with minimal elements and displaying dynamically it under "
 "Gtk, to see if my first idea to realize all this works."
 msgstr ""
+"Я решил программировать язык релейных схем только в целях тестирования на "
+"старте, в феврале 2001 года. Планировалось, что мне придется заняться новым "
+"продуктом после ухода с предприятия, на котором я тогда работал. И я "
+"подумал, что неплохо было бы рассмотреть возможность использования в этих "
+"продуктах языка релейных схем. Итак, я начал писать первые строки кода для "
+"расчета ступени с минимальным количеством элементов и ее динамического "
+"отображения под Gtk, чтобы проверить, работает ли моя первая идея "
+"реализовать все это."
 
 #. type: delimited block _
 #: src/ladder/ladder-intro.adoc:26
@@ -145885,6 +145961,8 @@ msgid ""
 "And as quickly I've found that it advanced quite well, I've continued with "
 "more complex elements: timer, multiples rungs, etc..."
 msgstr ""
+"И как только я обнаружил, что продвинулся достаточно хорошо, я продолжил "
+"работу с более сложными элементами: таймером, множественными ступенями и т.д."
 
 #. type: delimited block _
 #: src/ladder/ladder-intro.adoc:29
@@ -145892,11 +145970,13 @@ msgid ""
 "Voila, here is this work... and more: I've continued to add features since "
 "then."
 msgstr ""
+"Вуаля, вот эта работа... и еще: с тех пор я продолжаю добавлять новые "
+"функции."
 
 #. type: delimited block _
 #: src/ladder/ladder-intro.adoc:31
 msgid "Marc Le Douarain, from \"Genesis\" at the ClassicLadder website"
-msgstr ""
+msgstr "Марк Ле Дуарен из \"Genesis\" на сайте ClassicLadder"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:36
@@ -145905,6 +145985,9 @@ msgid ""
 "being distributed along with LinuxCNC. If there are issues/problems/bugs "
 "please report them to the LinuxCNC project."
 msgstr ""
+"ClassicLadder адаптирован для работы с HAL LinuxCNC и в настоящее время "
+"распространяется вместе с LinuxCNC. Если есть проблемы/проблемы/ошибки, "
+"сообщите о них в проект LinuxCNC."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:48
@@ -145919,6 +146002,15 @@ msgid ""
 "the top and bottom of the page while the rungs are drawn vertically from "
 "left to right."
 msgstr ""
+"Лестничная логика или язык программирования Ladder — это метод рисования "
+"электрических логических схем. Сейчас это графический язык, очень популярный "
+"для программирования программируемых логических контроллеров (ПЛК). "
+"Первоначально он был изобретен для описания логики, состоящей из реле. "
+"Название основано на наблюдении, что программы на этом языке напоминают "
+"лестницы с двумя вертикальными 'рельсами' и рядом горизонтальных 'ступенек' "
+"между ними. В Германии и других странах Европы принято рисовать направляющие "
+"горизонтально вверху и внизу страницы, а перекладины — вертикально слева "
+"направо."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:53
@@ -145928,6 +146020,10 @@ msgid ""
 "variety of engineers and technicians can understand and use it without much "
 "additional training because of the resemblance."
 msgstr ""
+"Программа в релейной логике, также называемая лестничной схемой, аналогична "
+"схеме набора релейных схем. Лестничная логика полезна, поскольку из-за "
+"сходства ее могут понять и использовать самые разные инженеры и техники без "
+"особого дополнительного обучения."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:59
@@ -145938,6 +146034,12 @@ msgid ""
 "circuits. As programmable logic controllers became more sophisticated it has "
 "also been used in very complex automation systems."
 msgstr ""
+"Релейная логика широко используется для программирования ПЛК, где требуется "
+"последовательное управление процессом или производственной операцией. "
+"Лестничная логика полезна для простых, но важных систем управления или для "
+"переделки старых проводных релейных схем. Поскольку программируемые "
+"логические контроллеры стали более сложными, они также стали использоваться "
+"в очень сложных системах автоматизации."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:68
@@ -145951,26 +146053,34 @@ msgid ""
 "times per second, the effect of simultaneous and immediate execution is "
 "obtained."
 msgstr ""
+"Лестничную логику можно рассматривать как язык, основанный на правилах, а не "
+"как процедурный язык. 'Ступенька' лестницы представляет собой правило. При "
+"реализации с помощью реле и других электромеханических устройств различные "
+"правила 'исполняются' одновременно и немедленно. При реализации в "
+"программируемом логическом контроллере правила обычно выполняются "
+"программным обеспечением последовательно, в цикле. При достаточно быстром "
+"выполнении цикла, обычно много раз в секунду, достигается эффект "
+"одновременного и немедленного выполнения."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:70
 msgid "Ladder logic follows these general steps for operation."
-msgstr ""
+msgstr "Лестничная логика следует этим общим шагам работы."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:72
 msgid "Read Inputs"
-msgstr ""
+msgstr "Чтение входов"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:73
 msgid "Solve Logic"
-msgstr ""
+msgstr "Решить логику"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:74
 msgid "Update Outputs"
-msgstr ""
+msgstr "Обновление выходов"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:80
@@ -145978,21 +146088,24 @@ msgid ""
 "The most common components of ladder are contacts (inputs), these usually "
 "are either NC (normally closed) or NO (normally open), and coils (outputs)."
 msgstr ""
+"Наиболее распространенными компонентами лестничной схемы являются контакты "
+"(входы), обычно это NC (нормально замкнутый) или NO (нормально разомкнутый) "
+"и coils (катушки) (выходы)."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:82
 msgid "the NO contact image:images/ladder_action_load.png[]"
-msgstr ""
+msgstr "NO контакт image:images/ladder_action_load.png[]"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:83
 msgid "the NC contact image:images/ladder_action_loadbar.png[]"
-msgstr ""
+msgstr "NC контакт image:images/ladder_action_loadbar.png[]"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:84
 msgid "the coil (output) image:images/ladder_action_out.png[]"
-msgstr ""
+msgstr "coil (катушка) (выход) image:images/ladder_action_out.png[]"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:87
@@ -146000,6 +146113,8 @@ msgid ""
 "Of course there are many more components to a full ladder language, but "
 "understanding these will help you grasp the overall concept."
 msgstr ""
+"Конечно, в полном языке релейной логики есть еще много компонентов, но "
+"понимание их поможет вам понять общую концепцию."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:91
@@ -146008,17 +146123,21 @@ msgid ""
 "(representing wires), with components on them (inputs, outputs and other), "
 "which get evaluated left to right."
 msgstr ""
+"Лестница состоит из одной или нескольких ступеней. Эти ступеньки "
+"представляют собой горизонтальные дорожки (представляющие провода) с "
+"расположенными на них компонентами (входы, выходы и т. д.), которые "
+"оцениваются слева направо."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:93
 msgid "This example is the simplest rung:"
-msgstr ""
+msgstr "Этот пример представляет собой простейшую ступеньку:"
 
 #. type: Target for macro image
 #: src/ladder/ladder-intro.adoc:94
 #, no-wrap
 msgid "images/example_link_contact_coil.png"
-msgstr ""
+msgstr "images/example_link_contact_coil.png"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:104
@@ -146031,12 +146150,19 @@ msgid ""
 "will turn from 0/off/false to 1/on/true.  If the user releases B0, the Q0 "
 "output quickly returns to 0/off/false."
 msgstr ""
+"Вход слева, B0, нормально разомкнутый контакт, подключен к катушке (выходу) "
+"справа, Q0. Теперь представьте, что напряжение подается на самый левый "
+"конец, потому что вход B0 становится true (например, вход активирован или "
+"пользователь нажал размыкающий контакт). Напряжение имеет прямой путь к "
+"катушке (выходу) справа, Q0. Как следствие, катушка Q0 (выход) изменится с 0/"
+"выкл/false на 1/вкл/true. Если пользователь отпускает B0, выход Q0 быстро "
+"возвращается в состояние 0/выкл/false."
 
 #. type: Title ==
 #: src/ladder/ladder-intro.adoc:105
 #, no-wrap
 msgid "Basic Latching On-Off Circuit"
-msgstr ""
+msgstr "Базовая схема включения-выключения с фиксацией"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:113
@@ -146047,6 +146173,12 @@ msgid ""
 "several small auxiliary contacts in addition to the large 3-phase contacts "
 "that are the primary feature of the contactor."
 msgstr ""
+"Опираясь на приведенный выше пример, предположим, что мы добавим "
+"переключатель, который замыкается всякий раз, когда катушка Q0 активна. Это "
+"будет иметь место в реле, где катушка может активировать контакты "
+"переключателя; или в контакторе, где помимо больших трехфазных контактов, "
+"которые являются основной особенностью контактора, часто имеется несколько "
+"небольших вспомогательных контактов."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:120
@@ -146058,17 +146190,24 @@ msgid ""
 "this auxiliary contact Q0 and connect it across the B0 'pushbutton' contact "
 "from our earlier example."
 msgstr ""
+"Поскольку в нашем предыдущем примере этот вспомогательный переключатель "
+"приводится в действие катушкой Q0, мы присвоим ему тот же номер, что и "
+"катушке, которая им управляет. Это стандартная практика, которой следуют при "
+"любом лестничном программировании, хотя поначалу может показаться странным "
+"видеть переключатель, помеченный так же, как катушка. Итак, давайте назовем "
+"этот вспомогательный контакт Q0 и подключим его к контакту 'pushbutton' B0 "
+"из нашего предыдущего примера."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:122
 msgid "Let's take a look at it:"
-msgstr ""
+msgstr "Давайте посмотрим на это:"
 
 #. type: Target for macro image
 #: src/ladder/ladder-intro.adoc:123
 #, no-wrap
 msgid "images/example_link_contact_coil2.png"
-msgstr ""
+msgstr "images/example_link_contact_coil2.png"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:132
@@ -146080,6 +146219,13 @@ msgid ""
 "pushbutton pressed. So we see that switch Q0 is still holding coil Q0 on "
 "after the 'start' pushbutton has been released."
 msgstr ""
+"Как и раньше, когда пользователь нажимает кнопку B0, включается катушка Q0. "
+"И когда включается катушка Q0, включается переключатель Q0. Теперь "
+"происходит самое интересное. Когда пользователь отпускает кнопку B0, катушка "
+"Q0 не останавливается, как это было раньше. Это связано с тем, что "
+"переключатель Q0 этой схемы фактически удерживает кнопку пользователя "
+"нажатой. Итак, мы видим, что переключатель Q0 все еще удерживает катушку Q0 "
+"включенной после того, как кнопка 'start' была отпущена."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:138
@@ -146089,6 +146235,10 @@ msgid ""
 "with. It is also occasionally called a 'seal' contact, and when it is active "
 "it is said that the circuit is 'sealed'."
 msgstr ""
+"Этот тип контакта на катушке или реле, используемый таким образом, часто "
+"называют 'holding contact', поскольку он 'holds on' катушку, с которой "
+"связан. Его также иногда называют 'seal' контактом, и когда он активен, "
+"говорят, что цепь 'sealed'."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:145
@@ -146099,17 +146249,22 @@ msgid ""
 "fix. All we need is a way to interrupt the power to coil Q0. So let's add a "
 "normally-closed (NC) pushbutton just ahead of coil Q0."
 msgstr ""
+"К сожалению, наша схема пока имеет мало практического применения, поскольку, "
+"хотя у нас есть кнопка 'on' или 'start' в виде кнопки B0, у нас нет "
+"возможности отключить эту схему после ее запуска. Но это легко исправить. "
+"Все, что нам нужно, это способ отключить питание катушки Q0. Итак, давайте "
+"добавим нормально замкнутую (NC) кнопку непосредственно перед катушкой Q0."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:147
 msgid "Here's how that would look:"
-msgstr ""
+msgstr "Вот как это будет выглядеть:"
 
 #. type: Target for macro image
 #: src/ladder/ladder-intro.adoc:148
 #, no-wrap
 msgid "images/example_link_contact_coil3.png"
-msgstr ""
+msgstr "images/example_link_contact_coil3.png"
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:158
@@ -146121,6 +146276,13 @@ msgid ""
 "releases the 'stop' pushbutton, contact is restored from the rung to coil "
 "Q0, but the rung has gone dead, so the coil doesn't come back on."
 msgstr ""
+"Теперь мы добавили кнопку 'off' или 'stop' B1. Если пользователь нажимает на "
+"нее, контакт между перекладиной и катушкой нарушается. Когда катушка Q0 "
+"теряет питание, оно падает до 0/выкл/false. Когда катушка Q0 отключается, "
+"отключается и переключатель Q0, поэтому 'holding contact' разрывается или "
+"цепь 'unsealed'. Когда пользователь отпускает кнопку 'stop', контакт между "
+"ступенькой и катушкой Q0 восстанавливается, но ступенька отключается, "
+"поэтому катушка не включается снова."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:165
@@ -146131,6 +146293,11 @@ msgid ""
 "in that if 'start' and 'stop' are both pressed at the same time, the 'stop' "
 "function always wins."
 msgstr ""
+"Эта схема десятилетиями использовалась практически на каждой машине, имеющей "
+"трехфазный двигатель, управляемый контактором, поэтому было неизбежно, что "
+"она будет принята на вооружение программистами лестничных цепей и ПЛК. Это "
+"также очень безопасная схема: если кнопки 'start' и 'stop' нажаты "
+"одновременно, функция 'stop' всегда выигрывает."
 
 #. type: Plain text
 #: src/ladder/ladder-intro.adoc:169
@@ -146139,6 +146306,9 @@ msgid ""
 "are new to it, you would do well to make sure that you understand how this "
 "circuit operates."
 msgstr ""
+"Это основной строительный блок большей части лестничного программирования, "
+"поэтому, если вы новичок в этом, вам следует убедиться, что вы понимаете, "
+"как работает эта схема."
 
 #. type: Title =
 #: src/lathe/lathe-user.adoc:5
@@ -154743,6 +154913,8 @@ msgid ""
 "If the coordinates= parameter is omitted, the default joint-letter identity "
 "assignments are joint0==x,joint1=y,..."
 msgstr ""
+"Если параметр coordinates= опущен, по умолчанию буква-сочленение "
+"присваиваемых идентификаторов будут joint0==x,joint1=y,..."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:95
@@ -154754,6 +154926,12 @@ msgid ""
 "kinematics (like genserkins, pumakins, genhexkins, etc.)  where there is no "
 "simple relationship between joints and coordinates."
 msgstr ""
+"Назначения сочленений, предусмотренные для кинематики *identity* при "
+"использовании параметра координат, идентичны тем, которые предусмотрены для "
+"модуля trivkins. Однако дублирование букв осей для назначения нескольких "
+"сочленений  букве координат обычно не применимо для последовательной или "
+"параллельной кинематики (например, genserkins, pumakins, genhexkins и т. д.)"
+", где нет простой взаимосвязи между сочленениями и координатами."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:101
@@ -154763,12 +154941,16 @@ msgid ""
 "applications for duplicate coordinates are gantry machines where two motors "
 "(joints)  are used for the transverse axis."
 msgstr ""
+"Дублирование букв координат осей поддерживается в модулях кинематики xyzac-"
+"trt-kins, xyzbc-trt-kins и 5axiskins (bridgemill). Типичным применением "
+"дублирующихся координат являются портальные станки, в которых для поперечной "
+"оси используются два двигателя (сочленения)."
 
 #. type: Title ===
 #: src/motion/switchkins.adoc:102
 #, no-wrap
 msgid "Backwards compatibility"
-msgstr ""
+msgstr "Обратная совместимость"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:108
@@ -154778,6 +154960,10 @@ msgid ""
 "not connected -- as in legacy configurations -- only the default kinematics "
 "type is available."
 msgstr ""
+"Переключаемая кинематика инициализируется с помощью motion.switchkins-"
+"type==0, реализующего одноименный метод кинематики. Если контакт типа "
+"motion.switchkins не подключен (как в устаревших конфигурациях), доступен "
+"только тип кинематики по умолчанию."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:116
@@ -154787,6 +154973,11 @@ msgid ""
 "integer and used to select one of the provided kinematics types.  The zero "
 "startup value selects the type0 default kinematics type."
 msgstr ""
+"Переключение кинематики контролируется входным контактом HAL модуля движения "
+"*motion.switchkins-type*. Значение вывода с плавающей запятой усекается до "
+"целого числа и используется для выбора одного из предоставленных типов "
+"кинематики. Нулевое значение запуска выбирает тип кинематики по умолчанию "
+"type0."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:122
@@ -154795,6 +154986,10 @@ msgid ""
 "facilitate connections to motion module output pins like motion.analog-"
 "out-0n that are controllable by standard M-codes (typically M68EnL0)."
 msgstr ""
+"Входной контакт типа motion.switchkins имеет тип числа с плавающей запятой, "
+"чтобы облегчить подключение к выходным контактам модуля движения, таким как "
+"motion.analog-out-0n, которые управляются стандартными M-кодами (обычно "
+"M68EnL0)."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:127
@@ -154804,36 +154999,40 @@ msgid ""
 "programs to enable or disable program behavior in accordance with the active "
 "kinematics type."
 msgstr ""
+"Выходные контакты HAL предназначены для информирования ГИП о текущем типе "
+"кинематики. Эти контакты также можно подключить к цифровым входам, которые "
+"считываются программами G-кода для включения или отключения поведения "
+"программы в соответствии с активным типом кинематики."
 
 #. type: Title ===
 #: src/motion/switchkins.adoc:128
 #, no-wrap
 msgid "HAL Pin Summary"
-msgstr ""
+msgstr "Сводная информация о контактах HAL"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:131
 #, no-wrap
 msgid "*motion.switchkins-type*  Input  (float)\n"
-msgstr ""
+msgstr "*motion.switchkins-type*  Input  (float)\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:132
 #, no-wrap
 msgid "*kinstype.is-0*           Output (bit)\n"
-msgstr ""
+msgstr "*kinstype.is-0*           Output (bit)\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:133
 #, no-wrap
 msgid "*kinstype.is-1*           Output (bit)\n"
-msgstr ""
+msgstr "*kinstype.is-1*           Output (bit)\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:134
 #, no-wrap
 msgid "*kinstype.is-2*           Output (bit)\n"
-msgstr ""
+msgstr "*kinstype.is-2*           Output (bit)\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:143
@@ -154842,6 +155041,10 @@ msgid ""
 "Typically, this pin is sourced by an analog output pin like motion.analog-"
 "out-03 so that it can be set by M68 commands.  Example:"
 msgstr ""
+"Функциональность switchkins разрешается контактом *motion.switchkins-type*. "
+"Обычно этот контакт подключается к аналоговому выходному контакту, например "
+"motion.analog-out-03, поэтому его можно установить с помощью команд M68. "
+"Пример:"
 
 #. type: delimited block -
 #: src/motion/switchkins.adoc:148
@@ -154850,17 +155053,21 @@ msgid ""
 "net :kinstype-select <= motion.analog-out-03\n"
 "net :kinstype-select => motion.switchkins-type\n"
 msgstr ""
+"net :kinstype-select <= motion.analog-out-03\n"
+"net :kinstype-select => motion.switchkins-type\n"
 
 #. type: Title ===
 #: src/motion/switchkins.adoc:150
 #, no-wrap
 msgid "G-/M-code commands"
-msgstr ""
+msgstr "Команды G-/M-кода"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:153
 msgid "Kinstype selection is managed using G-code sequences like:"
 msgstr ""
+"Выбор типа кинематики осуществляется с помощью подобных последовательностей "
+"G-кода:"
 
 #. type: delimited block -
 #: src/motion/switchkins.adoc:165
@@ -154876,6 +155083,15 @@ msgid ""
 "M66 E0 L0 ;sync interp-motion\n"
 "...\n"
 msgstr ""
+"...\n"
+"M68 E3 Q1 ;update analog-out-03 to select kinstype 1\n"
+"M66 E0 L0 ;sync interp-motion\n"
+"...\n"
+"...       ;user G-code\n"
+"...\n"
+"M68 E3 Q0 ;update analog-out-03 to select kinstype 0\n"
+"M66 E0 L0 ;sync interp-motion\n"
+"...\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:172
@@ -154884,6 +155100,9 @@ msgid ""
 "value of this variable is needed for subsequent purposes, it should be "
 "copied to an additional variable before invoking M66."
 msgstr ""
+"Команда M66 'wait-on-input' обновляет переменную #5399. Если текущее "
+"значение этой переменной необходимо для последующих целей, его следует "
+"скопировать в дополнительную переменную перед вызовом M66."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:175
@@ -154891,51 +155110,53 @@ msgid ""
 "These G-code command sequences are typically implemented in G-code "
 "subroutines as remapped M-codes or with conventional M-code scripts."
 msgstr ""
+"Эти последовательности команд G-кода обычно реализуются в подпрограммах G-"
+"кода как переназначенные M-коды или с помощью обычных сценариев M-кода."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:177
 msgid "Suggested codes (as used in sim configs) are:"
-msgstr ""
+msgstr "Предлагаемые коды (используемые в конфигурациях sim):"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:179
 msgid "Conventional User M-codes:"
-msgstr ""
+msgstr "Обычные пользовательские M-коды:"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:181
 msgid "M128 Select kinstype 0 (startup default kinematics)"
-msgstr ""
+msgstr "M128 Выбор kinstype 0 (кинематика по умолчанию при запуске)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:182
 msgid "M129 Select kinstype 1 (typically identity kinematics)"
-msgstr ""
+msgstr "M129 Выбирает kinstype 1 (обычно идентичная кинематика)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:183
 msgid "M130 Select kinstype 2 (user-provided kinematics)"
-msgstr ""
+msgstr "M130 Выбирает kinstype 2 (кинематика, предоставляемая пользователем)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:185
 msgid "Remapped M-codes:"
-msgstr ""
+msgstr "Переназначенные М-коды:"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:187
 msgid "M428 Select kinstype 0 (startup default kinematics)"
-msgstr ""
+msgstr "M428 Выбор kinstype 0 (кинематика по умолчанию при запуске)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:188
 msgid "M429 Select kinstype 1 (typically identity kinematics)"
-msgstr ""
+msgstr "M429 Выберите kinstype 1 (обычно идентичная кинематика)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:189
 msgid "M430 Select kinstype 2 (user-provided kinematics)"
-msgstr ""
+msgstr "M430 Выбор kinstype 2 (кинематика, предоставляемая пользователем)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:195
@@ -154944,12 +155165,16 @@ msgid ""
 "Remapped M-codes (in the range M200 to M999) can specify a modalgroup.  See "
 "the remap documentation for additional information."
 msgstr ""
+"Обычные пользовательские М-коды (в диапазоне от M100 до M199) находятся в "
+"модальной группе 10. Переназначенные M-коды (в диапазоне от M200 до M999) "
+"могут указывать модальную группу. Дополнительную информацию см. в "
+"документации по переназначению."
 
 #. type: Title ===
 #: src/motion/switchkins.adoc:196
 #, no-wrap
 msgid "INI file limit settings"
-msgstr ""
+msgstr "Настройки ограничений INI-файла"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:202
@@ -154958,6 +155183,9 @@ msgid ""
 "and acceleration for each applicable coordinate letter specified in the "
 "configuration INI file.  Example for letter L (in the set 'XYZABCUVW'):"
 msgstr ""
+"При планировании траектории LinuxCNC используются ограничения на положение ("
+"мин, максимум), скорость и ускорение для каждой применимой буквы координат, "
+"указанной в INI-файле конфигурации. Пример буквы L (в наборе 'XYZABCUVW'):"
 
 #. type: delimited block -
 #: src/motion/switchkins.adoc:210
@@ -154969,6 +155197,11 @@ msgid ""
 "MAX_VELOCITY =\n"
 "MIN_ACCELERATION =\n"
 msgstr ""
+"[AXIS_L]\n"
+"MIN_LIMIT =\n"
+"MAX_LIMIT =\n"
+"MAX_VELOCITY =\n"
+"MIN_ACCELERATION =\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:218
@@ -154979,6 +155212,12 @@ msgid ""
 "synchronization is required when switching kinematics, INI-HAL pins can be "
 "used to setup limits for a pending kinematics type."
 msgstr ""
+"Указанные ограничения файла INI применяются к типу кинематики по умолчанию "
+"типа 0, который активируется при запуске. Эти ограничения могут *не* "
+"применяться при переключении на альтернативную кинематику. Однако, поскольку "
+"при переключении кинематики требуется синхронизация движения интерпретатора, "
+"контакты INI-HAL можно использовать для установки пределов для ожидающего "
+"типа кинематики."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:223
@@ -154987,11 +155226,14 @@ msgid ""
 "synchronization (queue-buster) command is issued.  See the milltask manpage "
 "for more information ($ man milltask)"
 msgstr ""
+"Контакты INI-HAL обычно не распознаются во время работы программы G-кода, "
+"если не выдана команда синхронизации (queue-buster). Дополнительную "
+"информацию см. на странице руководства milltask ($ man milltask)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:225
 msgid "The relevant INI-HAL pins for a joint number (N) are:"
-msgstr ""
+msgstr "Соответствующие контакты INI-HAL для номера сочленения (N):"
 
 #. type: delimited block -
 #: src/motion/switchkins.adoc:232
@@ -155002,11 +155244,15 @@ msgid ""
 "ini.N.max_acceleration\n"
 "ini.N.max_velocity\n"
 msgstr ""
+"ini.N.min_limit\n"
+"ini.N.max_limit\n"
+"ini.N.max_acceleration\n"
+"ini.N.max_velocity\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:235
 msgid "The relevant INI-HAL pins for an axis coordinate (_L_) are:"
-msgstr ""
+msgstr "Соответствующие контакты INI-HAL для координаты оси (_L_):"
 
 #. type: delimited block -
 #: src/motion/switchkins.adoc:242
@@ -155017,6 +155263,10 @@ msgid ""
 "ini.L.max_velocity\n"
 "ini.L.max_acceleration\n"
 msgstr ""
+"ini.L.min_limit\n"
+"ini.L.max_limit\n"
+"ini.L.max_velocity\n"
+"ini.L.max_acceleration\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:250
@@ -155026,6 +155276,11 @@ msgid ""
 "modules especially those that implement identity kinematics (trivkins).  See "
 "the kins man page for more information ($ man kins)"
 msgstr ""
+"В общем, не существует фиксированных сопоставлений между номерами сочленений "
+"и буквами координат осей. Для некоторых модулей кинематики могут "
+"существовать специальные сопоставления, особенно для тех, которые реализуют "
+"идентичную кинематику (trivkins). Дополнительную информацию смотрите на "
+"странице руководства kins ($ man kins)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:256
@@ -155035,6 +155290,11 @@ msgid ""
 "interpreter and motionparts of LinuxCNC.  As an example, a bash script "
 "invoking halcmd can be 'hardcoded' to set any number of HAL pins:"
 msgstr ""
+"Предоставленный пользователем M-код может изменить любые или все пределы "
+"координат оси перед изменением контакта типа motion.switchkins и "
+"синхронизацией интерпретатора и движущихся частей LinuxCNC. Например, скрипт "
+"bash, вызывающий halcmd, может быть 'hardcoded' для установки любого "
+"количества контактов HAL:"
 
 #. type: delimited block -
 #: src/motion/switchkins.adoc:264
@@ -155047,6 +155307,12 @@ msgid ""
 "# ... repeat for other limit parameters\n"
 "EOF\n"
 msgstr ""
+"#!/bin/bash\n"
+"halcmd -f <<EOF\n"
+"setp ini.x.min_limit -100\n"
+"setp ini.x.max_limit  100\n"
+"# ... repeat for other limit parameters\n"
+"EOF\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:271
@@ -155056,6 +155322,10 @@ msgid ""
 "forces an interp-motion sync.  Typically, separate scripts would be used for "
 "each kinstype (0,1,2)."
 msgstr ""
+"Подобные скрипты могут быть вызваны как пользовательский M-код и "
+"использованы *перед* M-кодом переключения kins, который обновляет контакт "
+"HAL типа motion.switchkins и вызывает принудительную синхронизацию interp-"
+"motion. Обычно для каждого kinstype (0,1,2) используются отдельные скрипты."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:282
@@ -155070,17 +155340,27 @@ msgid ""
 "(type1) kinematics.  To address this use case, the user M-code scripts can "
 "be designed as follows:"
 msgstr ""
+"Когда identity kinematics предоставляется в качестве средства управления "
+"отдельными сочленениями, может быть удобно устанавливать или восстанавливать "
+"пределы, указанные в системном INI-файле. Например, робот стартует со "
+"сложной (non-identity) кинематикой (type0) после возврата в исходное "
+"положение. Система настроена так, что ее можно переключить на identity "
+"kinematics (type1) для манипулирования отдельными сочленениями с помощью "
+"обычных букв из набора 'XYZABCUVW'. Настройки INI-файла ([AXIS_L]) *не* "
+"применимы при работе с identity (type1) kinematics. Для решения этого "
+"варианта использования пользовательские скрипты M-кода могут быть "
+"разработаны следующим образом:"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:284
 #, no-wrap
 msgid "*M129* (Switch to identity type1)\n"
-msgstr ""
+msgstr "*M129* (Переключение на identity type1)\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:286 src/motion/switchkins.adoc:295
 msgid "read and parse INI file"
-msgstr ""
+msgstr "прочитать и разобрать INI-файл"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:289
@@ -155088,22 +155368,25 @@ msgid ""
 "HAL: setp the INI-HAL limit pins for each axis letter ([AXIS_L])  according "
 "to the 'identity-referenced' joint number INI file setting ([JOINT_N])"
 msgstr ""
+"HAL: setp ограничительные контакты INI-HAL для каждой буквы оси ([AXIS_L]) в "
+"соответствии с настройкой ([JOINT_N]) 'identity-referenced' номера "
+"сочленения INI файла"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:290
 msgid "HAL: setp motion.switchkins-type 1"
-msgstr ""
+msgstr "HAL: setp motion.switchkins-type 1"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:291 src/motion/switchkins.adoc:299
 msgid "MDI: execute a syncing G-code (M66E0L0)"
-msgstr ""
+msgstr "MDI: выполните синхронизирующий G-код (M66E0L0)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:293
 #, no-wrap
 msgid "*M128* (restore robot default kinematics type 0)\n"
-msgstr ""
+msgstr "*M128* (восстановить по умолчанию robot kinematics type 0)\n"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:297
@@ -155111,11 +155394,13 @@ msgid ""
 "HAL: setp the INI-HAL limit pins for each axis letter ([AXIS_L])  according "
 "to the appropriate INI file setting ([AXIS_L])"
 msgstr ""
+"HAL: setp ограничительные контакты INI-HAL для каждой буквы оси ([AXIS_L]) в "
+"соответствии с соответствующей настройкой INI-файла ([AXIS_L])"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:298
 msgid "HAL: setp motion.switchkins-type 0"
-msgstr ""
+msgstr "HAL: setp motion.switchkins-type 0"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:303
@@ -155123,12 +155408,14 @@ msgid ""
 "The vismach simulation configurations for a puma robot demonstrate M-code "
 "scripts (M128,M129,M130) for this example use case."
 msgstr ""
+"Конфигурации моделирования vismach для робота Puma демонстрируют сценарии M-"
+"кода (M128, M129, M130) для этого примера использования."
 
 #. type: Title ===
 #: src/motion/switchkins.adoc:304
 #, no-wrap
 msgid "Offset considerations"
-msgstr ""
+msgstr "Рекомендации по смещению"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:312
@@ -155139,12 +155426,17 @@ msgid ""
 "either reset all offsets prior to switching or update offsets based on "
 "system-specific requirements."
 msgstr ""
+"Как и настройки предельных значений INI-файла, смещения системы координат ("
+"G92, G10L2, G10L20, G43 и т. д.) обычно применимы только для type 0 типа "
+"kinematics при запуске по умолчанию. При переключении типов кинематики может "
+"быть *важно* либо сбросить все смещения перед переключением, либо обновить "
+"смещения в соответствии с требованиями конкретной системы."
 
 #. type: Title ==
 #: src/motion/switchkins.adoc:313 src/tooldatabase/tooldatabase.adoc:187
 #, no-wrap
 msgid "Simulation configs"
-msgstr ""
+msgstr "Конфигурации моделирования"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:318
@@ -155152,47 +155444,49 @@ msgid ""
 "Simulation configs (requiring no hardware) are provided with illustrative "
 "vismach displays in subdirectories of configs/sim/axis/vismach/ ."
 msgstr ""
+"Конфигурации моделирования (не требующие аппаратного обеспечения) снабжены "
+"иллюстративными дисплеями vismach в подкаталогах configs/sim/axis/vismach/ ."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:320
 msgid "5axis/table-rotary-tilting/xyzac-trt.ini (xyzac-trt-kins)"
-msgstr ""
+msgstr "5axis/table-rotary-tilting/xyzac-trt.ini (xyzac-trt-kins)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:321
 msgid "5axis/table-rotary-tilting/xyzbc-trt.ini (xyzac-trt-kins)"
-msgstr ""
+msgstr "5axis/table-rotary-tilting/xyzbc-trt.ini (xyzac-trt-kins)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:322
 msgid "5axis/bridgemill/5axis.ini (5axiskins)"
-msgstr ""
+msgstr "5axis/bridgemill/5axis.ini (5axiskins)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:323
 msgid "scara/scara.ini (scarakins)"
-msgstr ""
+msgstr "scara/scara.ini (scarakins)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:324
 msgid "puma/puma560.ini (genserkins)"
-msgstr ""
+msgstr "puma/puma560.ini (genserkins)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:325
 msgid "puma/puma.ini (pumakins)"
-msgstr ""
+msgstr "puma/puma.ini (pumakins)"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:326
 msgid "hexapod-sim/hexapod.ini (genhexkins)"
-msgstr ""
+msgstr "hexapod-sim/hexapod.ini (genhexkins)"
 
 #. type: Title ==
 #: src/motion/switchkins.adoc:327
 #, no-wrap
 msgid "User kinematics provisions"
-msgstr ""
+msgstr "Условия пользовательской кинематики"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:334
@@ -155202,6 +155496,11 @@ msgid ""
 "distribution.  This file can be copied/renamed to a user directory and "
 "edited to supply custom kinematics with kinstype==2."
 msgstr ""
+"Пользовательскую кинематику можно закодировать и протестировать в сборках "
+"Run-In-Place (RIP). В раздаче имеется файл шаблона src/emc/kinematics/"
+"userkfuncs.c. Этот файл можно скопировать/переименовать в пользовательский "
+"каталог и отредактировать для предоставления пользовательской кинематики с "
+"kinstype==2."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:339
@@ -155210,23 +155509,26 @@ msgid ""
 "locations for rt-preempt implementations or by replacing the in-tree "
 "template file (src/emc/kinematics/userkfuncs.c) for rtai systems."
 msgstr ""
+"Пользовательский файл кинематики можно скомпилировать из исходных "
+"расположений вне дерева для реализаций rt-preempt или путем замены файла "
+"шаблона в дереве (src/emc/kinematics/userkfuncs.c) для систем rtai."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:341
 msgid "Preempt-rt make example:"
-msgstr ""
+msgstr "Preempt-rt make пример:"
 
 #. type: delimited block -
 #: src/motion/switchkins.adoc:344
 #, no-wrap
 msgid "$ userkfuncs=/home/myname/kins/mykins.c make && sudo make setuid\n"
-msgstr ""
+msgstr "$ userkfuncs=/home/myname/kins/mykins.c make && sudo make setuid\n"
 
 #. type: Title ==
 #: src/motion/switchkins.adoc:346
 #, no-wrap
 msgid "Warnings"
-msgstr ""
+msgstr "Предупреждения"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:351
@@ -155235,6 +155537,9 @@ msgid ""
 "with an incompatible kinematics type.  Unwanted behavior can be circumvented "
 "in G-code programs by:"
 msgstr ""
+"Неожиданное поведение может возникнуть, если программа G-кода случайно "
+"запускается с несовместимым типом кинематики. Нежелательное поведение можно "
+"обойти в программах G-кода следующим образом:"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:354
@@ -155242,12 +155547,14 @@ msgid ""
 "Connecting appropriate kinstype.is.N HAL pins to digital input pins (like "
 "motion.digital-in-0m)."
 msgstr ""
+"Подключение соответствующих контактов HAL kinstype.is.N к контактам "
+"цифрового входа (например, motion.digital-in-0m)."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:356
 msgid ""
 "Reading the digital input pin (M66 E0 Pm) at the start of the G-code program"
-msgstr ""
+msgstr "Чтение контакта цифрового входа (M66 E0 Pm) в начале программы G-кода"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:358
@@ -155255,6 +155562,8 @@ msgid ""
 "Aborting (M2) the G-code program with a message (DEBUG, problem_message)  if "
 "the kinstype is not suitable."
 msgstr ""
+"Прерывание (M2) программы G-кода с сообщением (DEBUG, problem_message), если "
+"kinstype не подходит."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:362
@@ -155263,6 +155572,9 @@ msgid ""
 "caution is required.  Guis should include indicators to display the current "
 "kinematics type."
 msgstr ""
+"При интерактивном использовании возможностей медленной подачи или команд MDI "
+"оператору требуется соблюдать осторожность. В ГИП должны быть индикаторы для "
+"отображения текущего типа кинематики."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:369
@@ -155272,6 +155584,11 @@ msgid ""
 "coordinate offsets, tool compensation, and INI file limits may require "
 "complicated and non-standard operating protocols."
 msgstr ""
+"Переключаемая кинематика может привести к существенным эксплуатационным "
+"изменениям, требующим тщательного проектирования, тестирования и подготовки "
+"к развертыванию. Управление смещениями координат, компенсацией инструмента и "
+"ограничениями файлов INI может потребовать сложных и нестандартных рабочих "
+"протоколов."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:378
@@ -155282,6 +155599,11 @@ msgid ""
 "(optional) module command-line parameters (coordinates, sparm) and passes "
 "them to the module-provided function switchkinsSetup()."
 msgstr ""
+"Кинематические модули, обеспечивающие функциональность switchkins, связаны с "
+"объектом switchkins.o (switchkins.c), который предоставляет 'main' программу "
+"модуля (rtapi_app_main()) и связанные с ней функции. Эта 'main' программа "
+"считывает (необязательные) параметры командной строки модуля (coordinates, "
+"sparm) и передает их в функцию switchkinsSetup(), предоставляемую модулем."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:383
@@ -155290,6 +155612,9 @@ msgid ""
 "and the functions for forward an inverse calculation for each kinstype "
 "(0,1,2) and sets a number of configuration settings."
 msgstr ""
+"Функция switchkinsSetup() идентифицирует kinstype специфичные процедуры "
+"настройки и функции для прямого и обратного расчета для каждого kinstype "
+"(0,1,2) и устанавливает ряд настроек конфигурации."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:387
@@ -155298,6 +155623,9 @@ msgid ""
 "parameters, creates a HAL component, and then invokes the setup routine "
 "identified for each kinstype (0,1,2)."
 msgstr ""
+"После вызова switchkinsSetup() rtapi_app_main() проверяет предоставленные "
+"параметры, создает компонент HAL, а затем вызывает процедуру установки, "
+"определенную для каждого типа kinstype (0,1,2)."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:392
@@ -155306,6 +155634,10 @@ msgid ""
 "them to default values.  When all setup routines finish, rtapi_app_main() "
 "issues hal_ready() for the component to complete creation of the module."
 msgstr ""
+"Каждая kinstype (0,1,2) процедура настройки может (опционально) создавать "
+"контакты HAL и устанавливать для них значения по умолчанию. Когда все "
+"процедуры установки завершаются, rtapi_app_main() устанавливает hal_ready(), "
+"чтобы компонент завершил создание модуля."
 
 #. type: Title =
 #: src/motion/tweaking-steppers.adoc:5

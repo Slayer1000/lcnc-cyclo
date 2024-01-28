@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2023-12-21 16:35+0100\n"
-"PO-Revision-Date: 2024-01-21 22:36+0000\n"
+"PO-Revision-Date: 2024-01-27 08:01+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -62053,9 +62053,10 @@ msgid ""
 "Codes and Parameters.>>"
 msgstr ""
 "Auch als \"o-Codes\" bezeichnet, werden diese Programm-Kontrollfluss "
-"Kommandos (wie z.B. if-else logic und callable subroutines) angeboten und "
-"auf der Seite zu <<<cha:o-Codes,o-Codes>>> und auch unten im Abschnitt <<sub"
-":subroutine-Parameter,Subroutine-Codes und Parameter>> beschrieben."
+"Kommandos (wie z.B. if-else logic und aufrufbare Unterprogramme (engl. "
+"callable subroutines)) angeboten und auf der Seite zu <<<cha:o-Codes,o-"
+"Codes>>> und auch unten im Abschnitt <<sub:subroutine-Parameter,Subroutine-"
+"Codes und Parameter>> beschrieben."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:159
@@ -122686,6 +122687,17 @@ msgid ""
 "If you want to hide both, use a comma between them with no spaces.\n"
 "The '-a' option will make the panel always-on-top of all windows."
 msgstr ""
+"Kleines Bedienfeld, um *Schnellauf Handsteuerungen* für simulierte "
+"Konfigurationen *zu simulieren*.\n"
+"Das Handsteuergerät (engl. kurz MPG), Auswahltasten und Steuertasten "
+"exportieren HAL-Pins, um sich mit linuxcnc zu verbinden.\n"
+"Die Auswahl- und Kontrollgruppen-Boxen können durch die Option '-o hide=' "
+"verdeckt werden.\n"
+"'groupBoxControl' und 'groupBoxSelection' sind die Widget-Namen, die "
+"versteckt werden können.\n"
+"Wenn Sie beide verbergen möchten, verwenden Sie eine Komma zwischen ihnen "
+"ohne Leerzeichen.\n"
+"Die Option '-a' verhindert ein Verdecken des Panels durch andere Fenster."
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:242
@@ -125466,6 +125478,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:185
 msgid "'setMinimum': an integer that defines the lowest level of indication."
 msgstr ""
+"'setMinimum': eine ganze Zahl, die den niedrigsten Indikationsgrad festlegt."
 
 #. type: Title ====
 #: src/gui/qtvcp-widgets.adoc:186
@@ -127940,19 +127953,17 @@ msgstr "*`_view`* _(string)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:870
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Sets the _default view orientation_ on GUI load.\n"
-#| "Valid choices for a lathe are p, y, y2. For other screens, valid choices are p, x, y, z, z2.\n"
-#| "The following shows an example of how to set this property:"
+#, no-wrap
 msgid ""
 "Sets the _default view orientation_ on GUI load.\n"
 "Valid choices for a lathe are p, y, y2. For other screens, valid choices are p, x, y, z, z2.\n"
 "The following shows an example of how to set this property (referenced using the widget user selected name):"
 msgstr ""
 "Legt die _Standardausrichtung der Ansicht_ beim Laden der GUI fest.\n"
-"Gültige Auswahlmöglichkeiten für eine Drehmaschine sind p, y, y2. Für andere Bildschirme gelten die Optionen p, x, y, z, z2.\n"
-"Im Folgenden wird ein Beispiel für die Einstellung dieser Eigenschaft gezeigt:"
+"Gültige Auswahlmöglichkeiten für eine Drehmaschine sind p, y, y2. Für andere "
+"Bildschirme gelten die Optionen p, x, y, z, z2.\n"
+"Im Folgenden wird ein Beispiel für die Einstellung dieser Eigenschaft "
+"gezeigt (referenziert über den durch den widget-Anwender ausgewählten Namen):"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:876
@@ -159169,7 +159180,7 @@ msgstr "Digital DM860T v3.0 80VAC/110VDC 7.2A"
 #: src/integrator/stepper-timing.adoc:85
 #, no-wrap
 msgid "https://www.omc-stepperonline.com/download/DM860T_V3.0.pdf"
-msgstr ""
+msgstr "https://www.omc-stepperonline.com/download/DM860T_V3.0.pdf"
 
 #. type: Table
 #: src/integrator/stepper-timing.adoc:86 src/integrator/stepper-timing.adoc:87
@@ -179486,6 +179497,8 @@ msgid ""
 "A package installation (Buildbot) uses prebuilt packages from the http://"
 "buildbot2.highlab.com[LinuxCNC Buildbot]."
 msgstr ""
+"Eine Paketinstallation (Buildbot) verwendet vorgefertigte Pakete des "
+"http://buildbot2.highlab.com[LinuxCNC Buildbot]."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:74
@@ -179493,6 +179506,8 @@ msgid ""
 "Add the GPG keys and add the repository to the sources list to suit the "
 "Debian version."
 msgstr ""
+"Fügen Sie die GPG-Schlüssel hinzu und tragen Sie das Repository in der "
+"sources.list Datei ein, um die Debian-Version anzupassen."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:76
@@ -182171,22 +182186,25 @@ msgstr "*MASCHINEN* Darstellung"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:812
-#, fuzzy, no-wrap
-#| msgid ""
-#| "If ESTOP_TYPE = 0 in the _<machine_name>_.prefs file, this button becomes an indicator of the hardware E-stop's status only. +\n"
-#| "If ESTOP_TYPE = 1 in the _<machine_name>_.prefs file, this button will not be visible. +\n"
-#| "If ESTOP_TYPE = 2 in the _<machine_name>_.prefs file, this button will act as a GUI E-stop. +\n"
-#| "If ESTOP_TYPE is omitted from the _<machine_name>_.prefs file, this button will default to being an indicator of the hardware E-stop's status only."
+#, no-wrap
 msgid ""
 "Adding the option ESTOP_TYPE = 0 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will change this button to an indicator of the hardware E-stop's status only. +\n"
 "Adding the option ESTOP_TYPE = 1 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will hide this button. +\n"
 "Adding the option ESTOP_TYPE = 2 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will enable this button to act as a GUI E-stop. +\n"
 "If the ESTOP_TYPE option is omitted from the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, this button will default to being an indicator of the hardware E-stop's status only."
 msgstr ""
-"Wenn ESTOP_TYPE = 0 in der Datei _<machine_name>_.prefs ist, zeigt diese Schaltfläche nur den Status des Hardware Notaus (engl. E-stops) an. +\n"
-"Wenn ESTOP_TYPE = 1 in der Datei _<machine_name>_.prefs, ist diese Schaltfläche nicht sichtbar. +\n"
-"Wenn ESTOP_TYPE = 2 in der Datei _<machine_name>_.prefs, fungiert diese Schaltfläche als GUI E-stop. +\n"
-"Wenn ESTOP_TYPE in der Datei _<machine_name>_.prefs weggelassen wird, dient diese Schaltfläche standardmäßig nur zur Anzeige des Notaus-Status der Hardware."
+"Wenn ESTOP_TYPE = 0 in der *[GUI_OPTIONS]* Sektion der Datei "
+"_<machine_name>_.prefs hinzugefügt wird, zeigt diese Schaltfläche nur den "
+"Status des Hardware Notaus (engl. E-stops) an. +\n"
+"Wenn ESTOP_TYPE = 1 in der *[GUI_OPTIONS]* Sektion der Datei "
+"_<machine_name>_.prefs hinzugefügt wird, wird diese Schaltfläche nicht "
+"angezeigt. +\n"
+"Wenn ESTOP_TYPE = 2 in der *[GUI_OPTIONS]* Sektion der Datei "
+"_<machine_name>_.prefs hinzugefügt wird, fungiert diese Schaltfläche als GUI "
+"E-stop. +\n"
+"Wenn ESTOP_TYPE in der *[GUI_OPTIONS]* Sektion der Datei "
+"_<machine_name>_.prefs weggelassen wird, dient diese Schaltfläche "
+"standardmäßig nur zur Anzeige des Notaus-Status der Hardware."
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:812 src/plasma/qtplasmac.adoc:3773

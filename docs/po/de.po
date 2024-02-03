@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-01-28 10:43+0100\n"
-"PO-Revision-Date: 2024-01-31 16:42+0000\n"
+"PO-Revision-Date: 2024-02-03 03:48+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -3836,6 +3836,17 @@ msgid ""
 "executables are available in /usr/bin and /usr/lib just like other regular "
 "software of the sytem."
 msgstr ""
+"Beim Erstellen von Debian-Paketen werden die LinuxCNC-Programme anhand des "
+"Quellcodes kompiliert und dann in einem Debian-Paket gespeichert, komplett "
+"mit Abhängigkeitsinformationen. Dieser Prozess beinhaltet standardmäßig auch "
+"das Erstellen der Dokumentation, was aufgrund der ganzen I/O-Vorgänge für "
+"die vielen Sprachen seine Zeit dauert, aber das kann übersprungen werden. "
+"LinuxCNC wird dann als Teil dieser Pakete auf denselben Rechner oder auf "
+"jedem Rechner derselben Architektur installiert, auf welchen die .deb-"
+"Dateien kopiert wurden. LinuxCNC kann nicht ausgeführt werden, bis die "
+"Debian-Pakete auf dem gewünschen Rechner installiert sind und dann die "
+"ausführbaren Dateien in /usr/bin und /usr/lib verfügbar sind, genau wie "
+"andere reguläre Software des Systems."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:190
@@ -3913,20 +3924,18 @@ msgstr ""
 
 #. type: delimited block =
 #: src/code/building-linuxcnc.adoc:221
-#, fuzzy
-#| msgid ""
-#| "The `debian/configure` script needs different arguments depending on the "
-#| "platform you're building on/for, see the <<debian-configure-arguments, "
-#| "`debian/configure` arguments>> section."
 msgid ""
 "The `debian/configure` accepts arguments depending on the platform you are "
 "building on/for, see the <<debian-configure-arguments, `debian/configure` "
 "arguments>> section.  It defaults to LinuxCNC running in user space "
 "(\"uspace\"), expecting the preempt_rt kernel to minimize latencies."
 msgstr ""
-"Das `debian/configure` Skript benötigt verschiedene Argumente, abhängig von "
-"der Plattform, auf der/für die Sie bauen, siehe den <<debian-configure-"
-"arguments, `debian/configure` Argumente>> Abschnitt."
+"Das `debian/configure` Skript akzeptiert verschiedene Argumente, abhängig "
+"von der Plattform, auf der/für die Sie bauen, siehe den <<debian-configure-"
+"arguments, `debian/configure` Argumente>> Abschnitt. Ohne weitere Angaben "
+"ist er für die Variante von LinuxCNC im user space (\"uspace\") "
+"voreingestellt, einen preempt_rt Kernel erwartend um die Latenzen zu "
+"minimieren."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:224
@@ -4147,6 +4156,10 @@ msgid ""
 "your build system.  First, go to the source tree of LinuxCNC and initiate "
 "its default self-configuration, if not already performed:"
 msgstr ""
+"Sie können diese Meta-Daten verwenden, um die benötigten Pakete aufzulisten, "
+"die aus Ihrem Build-System fehlt. Gehen Sie zunächst zum Quellbaum von "
+"LinuxCNC und starten Sie seine Standard-Selbstkonfiguration, wenn nicht "
+"bereits ausgeführt:"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:298
@@ -4155,6 +4168,11 @@ msgid ""
 "packages to create with the runtime dependencies for those packages and for "
 "our cause also the build-dependencies for those to-be-created packages."
 msgstr ""
+"Dies bereitet die Datei debian/control vor, die Listen von zu erstellenden "
+"Debian-Paketen enthält mit den Angaben von weiteren Paketen, die zur "
+"Laufzeit von LinuxCNC benötigt werden und für unseren Zweck auch eine Liste "
+"für die Pakete, die für die Kompilierung von LinuxCNC benötigt werden (engl. "
+"Build-Dependencies)."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:301
@@ -4162,6 +4180,8 @@ msgid ""
 "The most straightforward way to get all build-dependencies installed is to "
 "just execute (from the same directory):"
 msgstr ""
+"Der einfachste Weg, um alle Build-Dependencies installiert ist folgendes "
+"auszuführen (aus demselben Verzeichnis):"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:304
@@ -4180,12 +4200,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:318
-#, fuzzy
-#| msgid ""
-#| "Debian systems provide a program called `dpkg-checkbuilddeps` that parses "
-#| "the package meta-data and compares the packages listed as build "
-#| "dependencies against the list of installed packages, and tells you what's "
-#| "missing."
 msgid ""
 "The remainder of this section describes a semi-manual approach.  The list of "
 "dependencies in debian/control is long and it is tedious to compare the "
@@ -4194,10 +4208,13 @@ msgid ""
 "compares the packages listed as build dependencies against the list of "
 "installed packages, and tells you what's missing."
 msgstr ""
-"Debian-Systeme bieten ein Programm namens `dpkg-checkbuilddeps`, das die "
-"Paket-Metadaten analysiert und die als Build-Abhängigkeiten aufgelisteten "
-"Pakete mit der Liste der installierten Pakete vergleicht und Ihnen sagt, was "
-"fehlt."
+"Der Rest dieses Abschnitts beschreibt einen halbmanuellen Ansatz. Die Liste "
+"der Abhängigkeiten in debian/control ist lang und es ist mühsam, den "
+"aktuellen Zustand der Installation mit den bereits installierten Paketen mit "
+"dieser Liste zu vergleichen.  Debian-Systeme bieten ein Programm namens "
+"`dpkg-checkbuilddeps`, das die Paket-Metadaten analysiert und die als Build-"
+"Abhängigkeiten aufgelisteten Pakete mit der Liste der installierten Pakete "
+"vergleicht und Ihnen sagt, was fehlt."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:320
@@ -12212,18 +12229,13 @@ msgstr "Python"
 
 #. type: Plain text
 #: src/common/glossary.adoc:278
-#, fuzzy
-#| msgid ""
-#| "General-purpose, very high-level programming language. Used in LinuxCNC "
-#| "for the Axis GUI, the Stepconf configuration tool, and several G-code "
-#| "programming scripts."
 msgid ""
 "General-purpose, very high-level programming language. Used in LinuxCNC for "
 "the Axis GUI, the StepConf configuration tool, and several G-code "
 "programming scripts."
 msgstr ""
 "Allzweck-, sehr High-Level-Programmiersprache. Wird in LinuxCNC verwendet "
-"für die Axis GUI, das Stepconf Konfigurationswerkzeug, und mehrere G-Code-"
+"für die Axis GUI, das StepConf Konfigurationswerkzeug, und mehrere G-Code-"
 "Programmierung Skripte."
 
 #. type: Labeled list
@@ -12455,10 +12467,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/common/glossary.adoc:337
-#, fuzzy, no-wrap
-#| msgid "Stepconf"
+#, no-wrap
 msgid "StepConf"
-msgstr "Stepconf"
+msgstr "StepConf"
 
 #. type: Plain text
 #: src/common/glossary.adoc:342
@@ -21777,11 +21788,6 @@ msgstr "Installiert"
 
 #. type: Plain text
 #: src/config/integrator-concepts.adoc:17
-#, fuzzy
-#| msgid ""
-#| "If your running LinuxCNC from the LiveCD or you installed via a .deb and "
-#| "use the configuration picker 'LinuxCNC' from the menu LinuxCNC looks in "
-#| "the following directories:"
 msgid ""
 "If your running LinuxCNC from the Live CD or you installed via a .deb and "
 "use the configuration picker 'LinuxCNC' from the menu LinuxCNC looks in the "
@@ -24124,11 +24130,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/pncconf.adoc:11
-#, fuzzy
-#| msgid ""
-#| "It can configure closed loop servo systems or hardware stepper systems.  "
-#| "It uses a similar 'wizard' approach as Stepconf (used for software "
-#| "stepping, parallel port driven systems)."
 msgid ""
 "It can configure closed loop servo systems or hardware stepper systems.  It "
 "uses a similar 'wizard' approach as StepConf (used for software stepping, "
@@ -24136,7 +24137,7 @@ msgid ""
 msgstr ""
 "Es kann Servo-Systeme mit geschlossenem Regelkreis oder Hardware-"
 "Schrittmachersysteme konfigurieren.  Es verwendet einen ähnlichen "
-"'Assistenten' Ansatz wie Stepconf (verwendet für Software-Stepping, parallel "
+"'Assistenten' Ansatz wie StepConf (verwendet für Software-Stepping, parallel "
 "portgesteuerte Systeme)."
 
 #. type: Plain text
@@ -33056,12 +33057,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:61
-#, fuzzy
-#| msgid ""
-#| "Any of the above can cause the real-time pulsing to not be able to keep "
-#| "up the requested step rate. This can happen if you didn't run the latency "
-#| "test long enough to get a good number to plug into the Stepconf Wizard, "
-#| "or if you set the Maximum Velocity or Maximum Acceleration too high."
 msgid ""
 "Any of the above can cause the real-time pulsing to not be able to keep up "
 "the requested step rate. This can happen if you didn't run the latency test "
@@ -33071,7 +33066,7 @@ msgstr ""
 "Jeder der oben genannten Punkte kann dazu führen, dass das Echtzeit-Pulsing "
 "nicht in der Lage ist, die geforderte Schrittrate einzuhalten. Dies kann "
 "passieren, wenn Sie den Latenztest nicht lange genug durchgeführt haben, um "
-"einen guten Wert für den Stepconf Wizard zu erhalten, oder wenn Sie die "
+"einen guten Wert für den StepConf Wizard zu erhalten, oder wenn Sie die "
 "maximale Geschwindigkeit oder die maximale Beschleunigung zu hoch "
 "eingestellt haben."
 
@@ -33111,17 +33106,6 @@ msgstr "RTAPI: ERROR: Unerwartete Echtzeitverzögerung bei Aufgabe n (engl. Unex
 
 #. type: Plain text
 #: src/config/stepper-diagnostics.adoc:86
-#, fuzzy
-#| msgid ""
-#| "This error is generated by rtapi based on an indication from RTAI that a "
-#| "deadline was missed. It is usually an indication that the BASE_PERIOD in "
-#| "the [EMCMOT] section of the ini file is set too low. You should run the "
-#| "Latency Test for an extended period of time to see if you have any delays "
-#| "that would cause this problem. If you used the Stepconf Wizard, run it "
-#| "again, and test the Base Period Jitter again, and adjust the Base Period "
-#| "Maximum Jitter on the Basic Machine Information page. You might have to "
-#| "leave the test running for an extended period of time to find out if some "
-#| "hardware causes intermittent problems."
 msgid ""
 "This error is generated by rtapi based on an indication from RTAI that a "
 "deadline was missed. It is usually an indication that the BASE_PERIOD in the "
@@ -33138,7 +33122,7 @@ msgstr ""
 "darauf, dass die BASE_PERIOD im Abschnitt [EMCMOT] der ini-Datei zu niedrig "
 "eingestellt ist. Sie sollten den Latenztest über einen längeren Zeitraum "
 "durchführen, um festzustellen, ob bei Ihnen Verzögerungen auftreten, die "
-"dieses Problem verursachen könnten. Wenn Sie den Stepconf-Assistenten "
+"dieses Problem verursachen könnten. Wenn Sie den StepConf-Assistenten "
 "verwendet haben, führen Sie ihn erneut aus, testen Sie den Basisperioden-"
 "Jitter erneut und passen Sie den maximalen Basisperioden-Jitter auf der "
 "Seite mit den grundlegenden Maschineninformationen an. Möglicherweise müssen "
@@ -33274,12 +33258,6 @@ msgstr "Stepper Schnellstart"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:11
-#, fuzzy
-#| msgid ""
-#| "This section assumes you have done a standard install from the Live CD. "
-#| "After installation it is recommended that you connect the computer to the "
-#| "Internet and wait for the update manager to pop up and get the latest "
-#| "updates for LinuxCNC and Ubuntu before continuing."
 msgid ""
 "This section assumes you have done a standard install from the Live CD.  "
 "After installation it is recommended that you connect the computer to the "
@@ -33742,17 +33720,13 @@ msgstr "Verstärker Aktivieren"
 
 #. type: Plain text
 #: src/config/stepper-quickstart.adoc:77
-#, fuzzy
-#| msgid ""
-#| "Note any pins not used should be set to Unused in the drop down box.  "
-#| "These can always be changed later by running Stepconf again."
 msgid ""
 "Note any pins not used should be set to Unused in the drop down box.  These "
 "can always be changed later by running StepConf again."
 msgstr ""
 "Beachten Sie, dass alle nicht verwendeten Pins in der Dropdown-Box auf "
 "Unused gesetzt werden sollten.  Diese können später jederzeit geändert "
-"werden, indem Stepconf erneut ausgeführt wird."
+"werden, indem StepConf erneut ausgeführt wird."
 
 #. type: Title ==
 #: src/config/stepper-quickstart.adoc:78
@@ -37219,11 +37193,6 @@ msgstr "Zweck"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:12
-#, fuzzy
-#| msgid ""
-#| "This driver allows the use of the Rapberry Pi GPIO pins in a way "
-#| "analagous to the parallel port driver on x86 PCs. It can use the same "
-#| "step generators, encoder counters and similar components."
 msgid ""
 "This driver allows the use of the Rapberry Pi GPIO pins in a way analagous "
 "to the parallel port driver on x86 PCs.  It can use the same step "
@@ -53595,20 +53564,14 @@ msgstr "G71 G72 Schruppzyklen auf der Drehmaschine(((G71 G72 Schruppzyklen auf d
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1714
-#, fuzzy
-#| msgid ""
-#| "Issues and pull requests (abbreviated PRs) are welcome on GitHub: https://"
-#| "github.com/LinuxCNC/linuxcnc/issues https://github.com/LinuxCNC/linuxcnc/"
-#| "pulls"
 msgid ""
 "The G71 and G72 cycles are currently somewhat fragile.  See issues https://"
 "github.com/LinuxCNC/linuxcnc/issues/707[#707] and https://github.com/"
 "LinuxCNC/linuxcnc/issues/1146[#1146]."
 msgstr ""
-"Problem-Meldungen (engl. _issues_) und Anforderungen zur Integration eigener "
-"Änderungen (genannt _pull requests_, kurz: PR) sind auf GitHub willkommen: "
-"https://github.com/LinuxCNC/linuxcnc/issues https://github.com/LinuxCNC/"
-"linuxcnc/pulls"
+"Die G71 und G72 Zyklen sind derzeit etwas fragil. Siehe Problem-Meldungen ("
+"engl. _issues_) https://github.com/LinuxCNC/linuxcnc/issues/707[#707] und "
+"https://github.com/LinuxCNC/linuxcnc/issues/1146[#1146]."
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:1723
@@ -68442,17 +68405,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:86
-#, fuzzy, no-wrap
-#| msgid "md5sum linuxcnc-2.9.1-amd64.iso\n"
+#, no-wrap
 msgid "md5sum linuxcnc-2.9.2-amd64.iso\n"
-msgstr "md5sum linuxcnc-2.9.1-amd64.iso\n"
+msgstr "md5sum linuxcnc-2.9.2-amd64.iso\n"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:92
-#, fuzzy, no-wrap
-#| msgid "sha256sum linuxcnc-2.9.1-amd64.iso\n"
+#, no-wrap
 msgid "sha256sum linuxcnc-2.9.2-amd64.iso\n"
-msgstr "sha256sum linuxcnc-2.9.1-amd64.iso\n"
+msgstr "sha256sum linuxcnc-2.9.2-amd64.iso\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:94
@@ -68520,11 +68481,6 @@ msgstr "Raspberry Pi Image"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:120
-#, fuzzy
-#| msgid ""
-#| "The Raspbery Pi image is a completes SD card image and should be written "
-#| "to an SD card with the [Raspberry Pi Imager App](https://www.raspberrypi."
-#| "com/software/)"
 msgid ""
 "The Raspbery Pi image is a completes SD card image and should be written to "
 "an SD card with the [Raspberry Pi Imager App](https://www.raspberrypi.com/"
@@ -68597,10 +68553,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:142
-#, fuzzy, no-wrap
-#| msgid "dd if=linuxcnc_2.9.1-amd64.hybrid.iso of=/dev/sde\n"
+#, no-wrap
 msgid "dd if=linuxcnc_2.9.2-amd64.hybrid.iso of=/dev/sde\n"
-msgstr "dd if=linuxcnc_2.9.1-amd64.hybrid.iso of=/dev/sde\n"
+msgstr "dd if=linuxcnc_2.9.2-amd64.hybrid.iso of=/dev/sde\n"
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:144
@@ -68648,10 +68603,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:164
-#, fuzzy, no-wrap
-#| msgid "sudo dd if=/linuxcnc_2.9.1-amd64.hybrid.iso of=/dev/rdiskN bs=1m\n"
+#, no-wrap
 msgid "sudo dd if=/linuxcnc_2.9.2-amd64.hybrid.iso of=/dev/rdiskN bs=1m\n"
-msgstr "sudo dd if=/linuxcnc_2.9.1-amd64.hybrid.iso of=/dev/rdiskN bs=1m\n"
+msgstr "sudo dd if=/linuxcnc_2.9.2-amd64.hybrid.iso of=/dev/rdiskN bs=1m\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:167
@@ -68790,10 +68744,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:203
-#, fuzzy
-#| msgid ""
-#| "If the system does not boot from the DVD or USB stick it might be "
-#| "necesary to change the boot order in the PC BIOS."
 msgid ""
 "If the system does not boot from the DVD or USB stick, it may be necessary "
 "to change the boot order in the PC BIOS."
@@ -68841,19 +68791,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:221
-#, fuzzy
-#| msgid ""
-#| "At the time of writing the Live-Image is only available with the preempt-"
-#| "rt kernel and a matching LinuxCNC. On some hardware this might not offer "
-#| "good enough latency. There is an experimental version available using the "
-#| "RTAI realtime kernel which will often give better latency."
 msgid ""
 "At the time of writing the Live Image is only available with the preempt-rt "
 "kernel and a matching LinuxCNC. On some hardware this might not offer good "
 "enough latency. There is an experimental version available using the RTAI "
 "realtime kernel which will often give better latency."
 msgstr ""
-"Zum Zeitpunkt des Schreibens der Live-Image ist nur mit dem preempt-rt "
+"Zum Zeitpunkt des Schreibens des Live-Image ist nur mit dem preempt-rt "
 "Kernel und einem passenden LinuxCNC verfügbar. Auf mancher Hardware bietet "
 "dies möglicherweise keine ausreichende Latenzzeit. Es gibt eine "
 "experimentelle Version, die den RTAI-Echtzeit-Kernel verwendet, der oft eine "
@@ -68867,15 +68811,11 @@ msgstr "LinuxCNC installieren"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:225
-#, fuzzy
-#| msgid ""
-#| "To install LinuxCNC from the LiveCD select 'Install (Graphical)' at "
-#| "bootup."
 msgid ""
 "To install LinuxCNC from the Live CD select 'Install (Graphical)' at bootup."
 msgstr ""
-"Um LinuxCNC von der Live-CD zu installieren, wählen Sie beim Booten "
-"\"Install (Graphical)\"."
+"Um LinuxCNC von der Live-CD zu installieren, wählen Sie beim Booten \"Install"
+" (Graphical)\"."
 
 #. type: Title ==
 #: src/getting-started/getting-linuxcnc.adoc:226
@@ -68930,14 +68870,6 @@ msgstr "Alternative Methoden für eine Installation"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:248
-#, fuzzy
-#| msgid ""
-#| "The easiest, preferred way to install LinuxCNC is to use the Live/Install "
-#| "Image as described above.  That method is as simple and reliable as we "
-#| "can make it, and is suitable for novice users and experienced users "
-#| "alike.  However, this will typically replace any existing operating "
-#| "system. If you have files on the target PC that you want to keep, then "
-#| "use one of the methods in this section."
 msgid ""
 "The easiest, preferred way to install LinuxCNC is to use the Live/Install "
 "Image as described above.  That method is as simple and reliable as we can "
@@ -68946,13 +68878,13 @@ msgid ""
 "have files on the target PC that you want to keep, then use one of the "
 "methods described in this section."
 msgstr ""
-"Der einfachste und bevorzugte Weg, LinuxCNC zu installieren, ist die "
+"4Der einfachste und bevorzugte Weg, LinuxCNC zu installieren, ist die "
 "Verwendung des Live/Install Image wie oben beschrieben. Diese Methode ist so "
 "einfach und zuverlässig wie wir sie machen können und eignet sich für "
 "Anfänger und erfahrene Benutzer gleichermaßen. Jedoch wird in der Regel "
 "diese alle vorhandenen Betriebssysteme auf Ihrer Festplatte überschreiben. "
 "Wenn Sie Dateien auf Ihrem Ziel-PC haben, die Sie noch behalten möchten, so "
-"wählen eine der Methoden aus diesem Abschnitt."
+"wählen eine der in diesem Abschnitt beschriebenen Methoden."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:252
@@ -69086,12 +69018,6 @@ msgstr "Preempt-RT-Kernel"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:271
-#, fuzzy
-#| msgid ""
-#| "The Preempt-rt kernels are available for Debian from the regular debian."
-#| "org archive. The package is called `linux-image-rt-*` Simply install the "
-#| "package in the same way as any other package from the Synaptic Package "
-#| "manager or with apt-get at the command-line."
 msgid ""
 "The Preempt-rt kernels are available for Debian from the regular debian.org "
 "archive.  The package is called `linux-image-rt-*`.  Simply install the "
@@ -69222,13 +69148,6 @@ msgstr "sudo apt-get install linux-image-rt-amd64\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:321
-#, fuzzy
-#| msgid ""
-#| "Re-boot, and select the Linux 6.1.0-10-rt-amd64 kernel (the exact kernel "
-#| "version might be different, look for the \"-rt\" suffix. This might be "
-#| "hidden in the \"Advanced options for Debian Bookworm\" sub-menu in Grub.  "
-#| "When you log in, verify that `PREEMPT RT`is reported by the following "
-#| "command."
 msgid ""
 "Re-boot, and select the Linux 6.1.0-10-rt-amd64 kernel. The exact kernel "
 "version might be different, look for the \"-rt\" suffix. This might be "
@@ -69976,18 +69895,6 @@ msgstr "Mindestanforderungen"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:19
-#, fuzzy
-#| msgid ""
-#| "The minimum system to run LinuxCNC and Debian / Ubuntu may vary depending "
-#| "on the exact usage. Stepper systems in general require faster threads to "
-#| "generate step pulses than servo systems. You can use the Live-CD to test "
-#| "the software before committing to a permanent installation on a "
-#| "computer.  Keep in mind that the Latency Test numbers are more important "
-#| "than the processor speed for software step generation. More information "
-#| "on the Latency Test is <<sec:latency-test,here>>.  In addition LinuxCNC "
-#| "needs to be run on an operating system that uses a specially modified "
-#| "kernel, see <<sec:kernel_and_version_requirements,Kernel and Version "
-#| "Requirements>>."
 msgid ""
 "The minimum system to run LinuxCNC and Debian / Ubuntu may vary depending on "
 "the exact usage. Stepper systems in general require faster threads to "
@@ -70043,14 +69950,10 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:30
-#, fuzzy
-#| msgid ""
-#| "To run LinuxCNC 2.8 and Debian Buster from the LiveCD the system should "
-#| "be 64-bit capable."
 msgid "LinuxCNC 2.8 or later from the Live CD expects a 64-bit capable system."
 msgstr ""
-"Um LinuxCNC 2.8 und Debian Buster von der LiveCD auszuführen, sollte das "
-"System 64-Bit-fähig sein."
+"LinuxCNC 2.8 und neuere Releases der Live CD erwarten ein 64 bit fähiges "
+"System."
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:31
@@ -70064,11 +69967,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:34
-#, fuzzy
-#| msgid ""
-#| "Graphics card capable of at least 1024x768 resolution, which is not using "
-#| "the NVidia or ATI fglrx proprietary drivers. Modern onboard graphic "
-#| "chipsets seem to generally be OK."
 msgid ""
 "Graphics card capable of at least 1024x768 resolution, which is not using "
 "the NVidia or ATI fglrx proprietary drivers.  Modern onboard graphic "
@@ -70080,27 +69978,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:35
-#, fuzzy
-#| msgid ""
-#| "A network or Internet connection (not strictly needed, but very useful "
-#| "for updates and for communicating with the LinuxCNC community)"
 msgid ""
 "Internet connection (not strictly needed, but very useful for updates and "
 "for communicating with the LinuxCNC community)"
 msgstr ""
-"Eine Netzwerk- oder Internetverbindung (nicht unbedingt erforderlich, aber "
-"sehr nützlich für Updates und für die Kommunikation mit der LinuxCNC-"
-"Community)"
+"Internetverbindung (nicht unbedingt erforderlich, aber sehr nützlich für "
+"Updates und für die Kommunikation mit der LinuxCNC-Community)"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:40
-#, fuzzy
-#| msgid ""
-#| "Minimum hardware requirements change as Linux distributions evolve so "
-#| "check the https://www.debian.org/releases/stable/amd64/ch02.en."
-#| "html[Debian] web site for details on the LiveCD you're using. Older "
-#| "hardware may benefit from selecting an older version of the LiveCD when "
-#| "available."
 msgid ""
 "Minimum hardware requirements change as Linux distributions evolve so check "
 "the https://www.debian.org/releases/stable/amd64/ch02.en.html[Debian] web "
@@ -70134,14 +70020,6 @@ msgstr "Kernel- und Versionsanforderungen"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:56
-#, fuzzy
-#| msgid ""
-#| "LinuxCNC requires a kernel modified for realtime use to control real "
-#| "machine hardware. It can, however run on a standard kernel in simulation "
-#| "mode for purposes such as checking G-code, testing config files and "
-#| "learning the system.  To work with these kernel versions there are two "
-#| "versions of LinuxCNC distributed. The package names are \"linuxcnc\" and "
-#| "\"linuxcnc-uspace\"."
 msgid ""
 "LinuxCNC requires a kernel modified for realtime use to control real machine "
 "hardware.  It can, however run on a standard kernel in simulation mode for "
@@ -70271,10 +70149,6 @@ msgstr "RTAI mit 'linuxcnc-uspace'-Paket"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:102
-#, fuzzy
-#| msgid ""
-#| "It is also possible to run LinuxCNC with RTAI in user-space mode. As with "
-#| "Xenomai you will need to compile from source to do this."
 msgid ""
 "It is also possible to run LinuxCNC with RTAI in user-space mode.  As with "
 "Xenomai you will need to compile from source to do this."
@@ -70296,11 +70170,6 @@ msgstr "Laptops"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:109
-#, fuzzy
-#| msgid ""
-#| "Laptops are not generally suited to real time software step generation. "
-#| "Again a Latency Test run for an extended time will give you the info you "
-#| "need to determine suitability."
 msgid ""
 "Laptops are not generally suited to real time software step generation.  "
 "Again a Latency Test run for an extended time will give you the info you "
@@ -70361,18 +70230,13 @@ msgstr "Upgrade auf die neue Version"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:24
-#, fuzzy
-#| msgid ""
-#| "This section describes how to upgrade LinuxCNC from version 2.8 to the "
-#| "new 2.9.1 version.  It assumes that you have an existing 2.8 install that "
-#| "you want to update."
 msgid ""
 "This section describes how to upgrade LinuxCNC from version 2.8.x to a 2.9.y "
 "version.  It assumes that you have an existing 2.8 install that you want to "
 "update."
 msgstr ""
-"Dieser Abschnitt beschreibt, wie Sie LinuxCNC von Version 2.8 auf die neue "
-"Version 2.9.1 aktualisieren.  Es wird davon ausgegangen, dass Sie eine "
+"Dieser Abschnitt beschreibt, wie Sie LinuxCNC von Version 2.8.x auf eine "
+"Version 2.9.y aktualisieren.  Es wird davon ausgegangen, dass Sie eine "
 "bestehende 2.8 Installation haben, die Sie aktualisieren möchten."
 
 #. type: Plain text
@@ -70455,11 +70319,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:56
-#, fuzzy
-#| msgid ""
-#| "You should be running on Debian Buster, Bullseye or Bookworm or Ubuntu "
-#| "20.04 \"Focal Fossa\" or newer. LinuxCNC 2.9.x will not run on older "
-#| "distributions than these."
 msgid ""
 "You should be running on Debian Buster, Bullseye or Bookworm or Ubuntu 20.04 "
 "\"Focal Fossa\" or newer.  LinuxCNC 2.9.y will not run on older "
@@ -70515,10 +70374,6 @@ msgstr "Apt Sources Konfiguration"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:77
-#, fuzzy
-#| msgid ""
-#| "Open the `Software Sources` window. The process for doing this differs "
-#| "slightly on the three supported platforms:"
 msgid ""
 "Open the `Software Sources` window.  The process for doing this differs "
 "slightly on the three supported platforms:"
@@ -70653,10 +70508,9 @@ msgstr "Debian Buster - preempt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:97
-#, fuzzy, no-wrap
-#| msgid "`deb https://linuxcnc.org buster base 2.9-rtpreempt`"
+#, no-wrap
 msgid "deb https://linuxcnc.org buster base 2.9-rtpreempt"
-msgstr "`deb https://linuxcnc.org buster base 2.9-rtpreempt`"
+msgstr "deb https://linuxcnc.org buster base 2.9-rtpreempt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:97
@@ -70666,10 +70520,9 @@ msgstr "Debian-Knacker - RTAI"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:98
-#, fuzzy, no-wrap
-#| msgid "`deb https://linuxcnc.org buster base 2.9-rt`"
+#, no-wrap
 msgid "deb https://linuxcnc.org buster base 2.9-rt"
-msgstr "`deb https://linuxcnc.org buster base 2.9-rt`"
+msgstr "deb https://linuxcnc.org buster base 2.9-rt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:98
@@ -140366,19 +140219,15 @@ msgstr "r\"\\fI-Beispiel\\fB\"\n"
 
 #. type: Plain text
 #: src/hal/comp.adoc:199
-#, fuzzy
-#| msgid ""
-#| "'TYPE' - One of the HAL types: 'bit', 'signed', 'unsigned', or 'float'.  "
-#| "The old names 's32' and 'u32' may also be used, but 'signed' and "
-#| "'unsigned' are preferred."
 msgid ""
 "'TYPE' - One of the HAL types: 'bit', 's32', 'u32', 's64', 'u64' or "
 "'float'.  The names 'signed' and 'unsigned' may also be used for 's32' and "
 "'u32' but 's32' and 'u32' are preferred."
 msgstr ""
-"'TYPE' - Einer der HAL-Typen: 'bit', 'signed', 'unsigned' oder 'float'. Die "
-"alten Namen \"s32\" und \"u32\" können ebenfalls verwendet werden, aber "
-"\"signiert\" und \"unsigniert\" werden bevorzugt."
+"'TYPE' - Einer der HAL-Typen: 'bit', 's32', 'u32', 's64', 'u64' or 'float'. "
+"Die Namen 'signed' (engl. für \"mit Vorzeichen\") und 'unsigned' können "
+"ebenfalls verwendet werden statt 's32' oder 'u32', aber letzteres wird  "
+"lieber gesehen."
 
 #. type: Plain text
 #: src/hal/comp.adoc:201
@@ -210138,17 +209987,12 @@ msgstr "Hinweise zur LinuxCNC-Dokumentation"
 
 #. type: Plain text
 #: README.adoc:27
-#, fuzzy
-#| msgid ""
-#| "The main LinuxCNC makefile can optionally build the documentation and "
-#| "other files in this directory tree. Use \"--enable-build-documentation\" "
-#| "when invoking src/configure, and run \"make\" from src."
 msgid ""
 "The main LinuxCNC Makefile can optionally build the documentation and other "
 "files in this directory tree. Use \"--enable-build-documentation\" when "
 "invoking src/configure, and run \"make\" from src."
 msgstr ""
-"Das LinuxCNC-Haupt-Makefile kann optional die Dokumentation und andere "
+"Der oberste LinuxCNC Makefile kann optional die Dokumentation und andere "
 "Dateien in diesem Verzeichnisbaum erstellen. Verwenden Sie \"--enable-build-"
 "documentation\" beim Aufruf von src/configure, und führen Sie \"make\" von "
 "src aus."
@@ -256638,13 +256482,6 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/motion.9:8
-#, fuzzy
-#| msgid ""
-#| "B<loadrt motmod [base_period_nsec=>I<period>B<] [base_thread_fp=>I<0 or "
-#| "1>B<] [servo_period_nsec=>I<period>B<] [traj_period_nsec=>I<period>B<] "
-#| "[num_joints=>I<[1-16]>B<] [num_dio=>I<[1-64]>B<] [num_aio=>I<[1-64]>B<] "
-#| "[num_misc_error=>I<[0-64]>B<] [num_spindles=>I<[1-8]>B<]> "
-#| "B<[unlock_joints_mask=>I<jointmask>B<]> B<[num_extrajoints=>I<[0-16]>B<]>"
 msgid ""
 "B<loadrt motmod [base_period_nsec=>I<period>B<] [base_thread_fp=>I<0 or "
 "1>B<] [servo_period_nsec=>I<period>B<] [traj_period_nsec=>I<period>B<] "
@@ -256655,9 +256492,11 @@ msgid ""
 "[num_spindles=>I<[1-8]>B<]> B<[unlock_joints_mask=>I<jointmask>B<]> "
 "B<[num_extrajoints=>I<[0-16]>B<]>"
 msgstr ""
-"B<loadrt motmod [base_period_nsec=>I<period>B<] [base_thread_fp=>I<0 or "
-"1>B<] [servo_period_nsec=>I<period>B<] [traj_period_nsec=>I<period>B<] "
-"[num_joints=>I<[1-16]>B<] [num_dio=>I<[1-64]>B<] [num_aio=>I<[1-64]>B<] "
+"B<loadrt motmod [base_period_nsec=>I<period>B<] [base_thread_fp=>I<0 or 1>B<]"
+" [servo_period_nsec=>I<period>B<] [traj_period_nsec=>I<period>B<] "
+"[num_joints=>I<[1-16]>B<] [num_dio=>I<[1-64]>B< | names_dout=>I<name[,...]"
+">B< names_din=>I<name[,...]>B<] [num_aio=>I<[1-64]>B< | "
+"names_aout=>I<name[,...]>B< names_ain=>I<name[,...]>B<] "
 "[num_misc_error=>I<[0-64]>B<] [num_spindles=>I<[1-8]>B<]> "
 "B<[unlock_joints_mask=>I<jointmask>B<]> B<[num_extrajoints=>I<[0-16]>B<]>"
 

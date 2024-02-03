@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-01-28 10:43+0100\n"
-"PO-Revision-Date: 2024-01-17 19:36+0000\n"
+"PO-Revision-Date: 2024-02-02 22:12+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -3976,13 +3976,6 @@ msgstr "Удовлетворение зависимостей сборки"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:283
-#, fuzzy
-#| msgid ""
-#| "On Debian-based platforms we provide packaging meta-data that knows what "
-#| "external software packages need to be installed in order to build "
-#| "LinuxCNC.  This is called the Build Dependencies of LinuxCNC.  You can "
-#| "use this meta-data to easily list the required packages missing from your "
-#| "build system."
 msgid ""
 "On Debian-based platforms we provide packaging meta-data that knows what "
 "external software packages need to be installed in order to build LinuxCNC.  "
@@ -3991,9 +3984,9 @@ msgid ""
 msgstr ""
 "На платформах на основе Debian мы предоставляем метаданные о пакетах , "
 "которые знают, какие внешние программные пакеты необходимо установить для "
-"сборки LinuxCNC. Это называется зависимостями сборки LinuxCNC. Вы можете "
-"использовать эти метаданные, чтобы легко составить список необходимых "
-"пакетов, отсутствующих в вашей системе сборки."
+"сборки LinuxCNC. Это называется _зависимостями сборки_ LinuxCNC. Они "
+"называются _зависимостями сборки_ LinuxCNC, т.е. теми пакетами, которые "
+"должны быть доступны"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:284
@@ -4234,13 +4227,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:418
-#, fuzzy, no-wrap
-#| msgid ""
-#| "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-dev\n"
-#| "$ cd linuxcnc-dev/src\n"
-#| "$ ./autogen.sh\n"
-#| "$ ./configure --with-realtime=uspace\n"
-#| "$ make\n"
+#, no-wrap
 msgid ""
 "(venv) ~/src $ git clone https://github.com/LinuxCNC/linuxcnc.git\n"
 "(venv) ~/src $ cd linuxcnc\n"
@@ -4249,11 +4236,12 @@ msgid ""
 "(venv) ~/src $ ./configure --enable-non-distributable=yes\n"
 "(venv) ~/src $ make\n"
 msgstr ""
-"$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-dev\n"
-"$ cd linuxcnc-dev/src\n"
-"$ ./autogen.sh\n"
-"$ ./configure --with-realtime=uspace\n"
-"$ make\n"
+"(venv) ~/src $ git clone https://github.com/LinuxCNC/linuxcnc.git\n"
+"(venv) ~/src $ cd linuxcnc\n"
+"(venv) ~/src $ cd src\n"
+"(venv) ~/src $ ./autogen.sh\n"
+"(venv) ~/src $ ./configure --enable-non-distributable=yes\n"
+"(venv) ~/src $ make\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:423
@@ -60806,11 +60794,11 @@ msgstr "Debian:"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:79
-#, fuzzy
-#| msgid "Click on `Applications Menu`, then `System`, then"
 msgid ""
 "Click on `Applications Menu`, then `System`, then `Synaptic Package Manager`."
-msgstr "Нажмите `Applications Menu`, затем `System`, затем"
+msgstr ""
+"Нажмите `Applications Menu`, затем `System`, затем `Synaptic Package "
+"Manager`."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:80
@@ -61299,16 +61287,12 @@ msgstr "Обновление файлов конфигурации (для 2.9.x
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:207
-#, fuzzy
-#| msgid ""
-#| "No changes should be necessary to configuration files when moving from "
-#| "2.8 to 2.9"
 msgid ""
 "No changes should be necessary to configuration files when moving from 2.8.x "
 "to 2.9.y."
 msgstr ""
-"При переходе с версии 2.8 на версию 2.9 никаких изменений в файлах "
-"конфигурации не требуется"
+"При переходе с версии 2.8.x на версию 2.9.y никаких изменений в файлах "
+"конфигурации не требуется."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:208
@@ -98389,17 +98373,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:263
-#, fuzzy, no-wrap
-#| msgid ""
-#| "def get_handlers(halcomp,builder,useropts):\n"
-#| "    return [HandlerClass(halcomp,builder,useropts)]\n"
+#, no-wrap
 msgid ""
 "# return our subclassed handler object to QtVCP\n"
 "def get_handlers(halcomp, widgets, paths):\n"
 "    return [UserHandlerClass(halcomp, widgets, paths)]\n"
 msgstr ""
-"def get_handlers(halcomp,builder,useropts):\n"
-"    return [HandlerClass(halcomp,builder,useropts)]\n"
+"# return our subclassed handler object to QtVCP\n"
+"def get_handlers(halcomp, widgets, paths):\n"
+"    return [UserHandlerClass(halcomp, widgets, paths)]\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:268
@@ -109011,17 +108993,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:504
-#, fuzzy, no-wrap
-#| msgid ""
-#| "def get_handlers(halcomp,builder,useropts):\n"
-#| "    return [HandlerClass(halcomp,builder,useropts)]\n"
+#, no-wrap
 msgid ""
 "# return our subclassed handler object to Qtvcp\n"
 "def get_handlers(halcomp, widgets, paths):\n"
 "    return [UserHandlerClass(halcomp, widgets, paths)]\n"
 msgstr ""
-"def get_handlers(halcomp,builder,useropts):\n"
-"    return [HandlerClass(halcomp,builder,useropts)]\n"
+"# return our subclassed handler object to Qtvcp\n"
+"def get_handlers(halcomp, widgets, paths):\n"
+"    return [UserHandlerClass(halcomp, widgets, paths)]\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:508
@@ -144687,23 +144667,25 @@ msgid ""
 "To find out if word variable #1 is less than 2 times the current value of "
 "counter #0 the syntax would be:"
 msgstr ""
+"Чтобы понять, меньше ли в два раза word переменная #1 текущего значения "
+"счетчика #0, синтаксис будет:"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:443
 #, no-wrap
 msgid "%W1<2*%C0.V\n"
-msgstr ""
+msgstr "%W1<2*%C0.V\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:446
 msgid "To find out if S32in bit 2 is equal to 10 the syntax would be:"
-msgstr ""
+msgstr "Чтобы узнать, равен ли 2-й бит S32in 10-и, синтаксис будет следующим:"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:449
 #, no-wrap
 msgid "%IW2=10\n"
-msgstr ""
+msgstr "%IW2=10\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:452
@@ -144711,12 +144693,14 @@ msgid ""
 "Note: Compare uses the arithmetic equals not the double equals that "
 "programmers are used to."
 msgstr ""
+"Примечание. В функции сравнения используются арифметические равенства, а не "
+"двойные равенства, к которым привыкли программисты."
 
 #. type: Title ===
 #: src/ladder/classic-ladder.adoc:453
 #, no-wrap
 msgid "VARIABLE ASSIGNMENT"
-msgstr ""
+msgstr "НАЗНАЧЕНИЕ ПЕРЕМЕННОЙ"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:457
@@ -144726,6 +144710,11 @@ msgid ""
 "variable for maximum (0x80000000) and minimum values (0x07FFFFFFF) (think "
 "signed values) and keeps them from going beyond."
 msgstr ""
+"Для присвоения переменных, например. присвойте это число (или оцененное "
+"число) этой переменной %xxx, есть две математические функции MINI и MAXI, "
+"которые проверяют переменную на максимальное (0x80000000) и минимальное "
+"значения (0x07FFFFFFF) (подумайте о знаковых значениях) и не позволяют им "
+"выйти за пределы."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:459
@@ -144733,6 +144722,8 @@ msgid ""
 "When a new variable assignment block is opened be sure to delete the `#` "
 "symbol when you enter an assignment."
 msgstr ""
+"При открытии нового блока назначения переменных обязательно удалите символ "
+"`#` при вводе назначения."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:461
@@ -144740,23 +144731,25 @@ msgid ""
 "To assign a value of 10 to the timer preset of IEC Timer 0 the syntax would "
 "be:"
 msgstr ""
+"Чтобы присвоить значение 10 предустановке таймера IEC Timer 0, синтаксис "
+"будет следующим:"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:464
 #, no-wrap
 msgid "%TM0.P=10\n"
-msgstr ""
+msgstr "%TM0.P=10\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:467
 msgid "To assign the value of 12 to s32out bit 3 the syntax would be:"
-msgstr ""
+msgstr "Чтобы присвоить значение 12 биту 3 s32out, синтаксис будет следующим:"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:470
 #, no-wrap
 msgid "%QW3=12\n"
-msgstr ""
+msgstr "%QW3=12\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:475
@@ -144765,6 +144758,10 @@ msgid ""
 "value is retained until you assign a new value using the variable assignment "
 "block.  The last value assigned will be restored when LinuxCNC is started."
 msgstr ""
+"Когда вы присваиваете значение переменной с помощью блока присвоения "
+"переменных, это значение сохраняется до тех пор, пока вы не присвоите новое "
+"значение с помощью блока присвоения переменных. Последнее назначенное "
+"значение будет восстановлено при запуске LinuxCNC."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:479
@@ -144775,54 +144772,59 @@ msgid ""
 "`classicladder.0.s32in-00` is 0 the HAL pin `classicladder.0.out-00` will be "
 "set to True."
 msgstr ""
+"На следующем рисунке показан пример назначения и сравнения. %QW0 — это бит "
+"S32out, а %IW0 — это бит S32in. В этом случае для контакта HAL `classicladder"
+".0.s32out-00` будет установлено значение 5, а когда вывод HAL `classicladder."
+"0.s32in-00` равен 0, вывод HAL `classicladder.0.out-00` будет установлено "
+"значение True."
 
 #. type: Block title
 #: src/ladder/classic-ladder.adoc:481
 #, no-wrap
 msgid "Assign/Compare Ladder Example"
-msgstr ""
+msgstr "Пример релейной логики назначения/сравнения"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/classic-ladder.adoc:482
 #, no-wrap
 msgid "Assign/Compare Example"
-msgstr ""
+msgstr "Пример назначения/сравнения"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:482
 #, no-wrap
 msgid "images/AssignCompare-Ladder.png"
-msgstr ""
+msgstr "images/AssignCompare-Ladder.png"
 
 #. type: Block title
 #: src/ladder/classic-ladder.adoc:484
 #, no-wrap
 msgid "Assignment Expression Example"
-msgstr ""
+msgstr "Пример выражения присваивания"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:485
 #, no-wrap
 msgid "images/Assignment_Expression.png"
-msgstr ""
+msgstr "images/Assignment_Expression.png"
 
 #. type: Block title
 #: src/ladder/classic-ladder.adoc:487
 #, no-wrap
 msgid "Comparison Expression Example"
-msgstr ""
+msgstr "Пример сравнительного выражения"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:488
 #, no-wrap
 msgid "images/Comparison_Expression.png"
-msgstr ""
+msgstr "images/Comparison_Expression.png"
 
 #. type: Title ===
 #: src/ladder/classic-ladder.adoc:490
 #, no-wrap
 msgid "COILS"
-msgstr ""
+msgstr "КАТУШКИ"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:493
@@ -144830,6 +144832,8 @@ msgid ""
 "Coils represent relay coils. They are controlled by the variable letter and "
 "number assigned to them."
 msgstr ""
+"Катушки представляют собой катушки реле. Они управляются присвоенной им "
+"буквой и номером переменной."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:497
@@ -144839,6 +144843,11 @@ msgid ""
 "energized then HAL pin classicladder.0.out-15 will be true.  B coils are "
 "internal coils used to control program flow."
 msgstr ""
+"Буква переменной может быть B или Q, а число может состоять из трех цифр, "
+"например, %Q3 или %B123. Катушки Q управляют выходными контактами HAL, "
+"например. если %Q15 находится под напряжением, то контакт HAL classicladder.0"
+".out-15 будет true. Катушки B — это внутренние катушки, используемые для "
+"управления потоком программы."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:499
@@ -144847,6 +144856,9 @@ msgid ""
 "normally open (short: N.O.) will be closed (turned on, true, etc.) and the "
 "current may pass."
 msgstr ""
+"'N.O. COIL' -Катушка реле: когда катушка находится под напряжением, ее "
+"контакт, который обычно нормально разомкнутый (сокращенно: Н.Р.), будет "
+"замкнут (включен, true и т. д.), и ток может пройти."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:501
@@ -144855,6 +144867,9 @@ msgid ""
 "energized, then its contact that is normally closed (short: N.C.) will be "
 "opened (turned off, false, etc) and the current flow is interrupted."
 msgstr ""
+"'N.C. COIL' - Катушка реле которое инвертирует свои контакты: когда на "
+"катушку подается напряжение, ее нормально замкнутый контакт (сокращенно: НЗ) "
+"размыкается (выключается, false и т. д.), и ток прерывается."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:503
@@ -144862,6 +144877,8 @@ msgid ""
 "'SET COIL' - A relay coil with latching contacts: When coil is energized "
 "then its N.O. contact will be latched closed."
 msgstr ""
+"'SET COIL' - Катушка реле с фиксирующими контактами: когда катушка находится "
+"под напряжением, ее Н.Р контакт будет зафиксирован замкнутым."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:505
@@ -144869,6 +144886,8 @@ msgid ""
 "'RESET COIL' - A relay coil with latching contacts: When coil is energized "
 "then its N.O. contact will be latched open."
 msgstr ""
+"'RESET COIL' - Катушка реле с фиксирующими контактами: когда катушка "
+"находится под напряжением, ее Н.Р. контакт будет зафиксирован разомкнутым."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:508
@@ -144877,6 +144896,10 @@ msgid ""
 "jumps to a rung (in the CURRENT section) - jump points are designated by a "
 "rung label.  (Add rung labels in the section display, top left label box.)"
 msgstr ""
+"'JUMP COIL' - Катушка 'goto': когда катушка находится под напряжением, "
+"программа релейной логики переходит на ступень (в разделе CURRENT) - точки "
+"перехода обозначаются меткой ступени. (Добавьте метки ступеней в поле меток "
+"в верхнем левом углу отображения раздела.)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:510
@@ -144885,6 +144908,10 @@ msgid ""
 "to a subroutine section designated by a subroutine number - subroutines are "
 "designated SR0 to SR9 (designate them in the section manager)."
 msgstr ""
+"'CALL COIL' - Катушка 'gosub': когда на катушку подается напряжение, "
+"программа переходит к разделу подпрограммы, обозначенному номером "
+"подпрограммы - подпрограммы обозначаются от SR0 до SR9 (назначьте их в "
+"диспетчере разделов)."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:513
@@ -144893,12 +144920,15 @@ msgid ""
 "coil is energized the contact will be closed) but that is really hard to "
 "follow!"
 msgstr ""
+"Если вы используете НЗ контакт с НЗ катушкой, логика будет работать (когда "
+"катушка находится под напряжением, контакт будет замкнут), но за этим "
+"действительно трудно уследить!"
 
 #. type: Title ====
 #: src/ladder/classic-ladder.adoc:514
 #, no-wrap
 msgid "JUMP COIL"
-msgstr ""
+msgstr "КАТУШКА ПЕРЕХОДА"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:517
@@ -144906,6 +144936,8 @@ msgid ""
 "A JUMP COIL is used to 'JUMP' to another section, like a goto in BASIC "
 "programming language."
 msgstr ""
+"JUMP COIL используется для 'JUMP' в другой раздел, как переход в языке "
+"программирования BASIC."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:520
@@ -144914,6 +144946,10 @@ msgid ""
 "small label box and a longer comment box beside it.  Now go to Editor→Modify "
 "then go back to the little box, type in a name."
 msgstr ""
+"Если вы посмотрите в верхний левый угол окна отображения разделов, вы "
+"увидите небольшое поле с меткой и более длинное поле для комментариев рядом "
+"с ним. Теперь перейдите в Editor→Modify, затем вернитесь в маленькое поле и "
+"введите имя."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:523
@@ -144921,6 +144957,9 @@ msgid ""
 "Go ahead and add a comment in the comment section.  This label name is the "
 "name of this rung only and is used by the JUMP COIL to identify where to go."
 msgstr ""
+"Продолжайте и добавьте комментарий в разделе комментариев. Это имя метки "
+"является именем только этой ступени и используется JUMP COIL для определения "
+"того, куда идти."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:525
@@ -144928,12 +144967,14 @@ msgid ""
 "When placing a JUMP COIL, add it in the rightmost position and change the "
 "label to the rung you want to JUMP to."
 msgstr ""
+"Размещая JUMP COIL, добавьте ее в крайнее правое положение и измените метку "
+"на ступеньку, на которую вы хотите JUMP."
 
 #. type: Title ====
 #: src/ladder/classic-ladder.adoc:526
 #, no-wrap
 msgid "CALL COIL"
-msgstr ""
+msgstr "КАТУШКА ВЫЗОВА"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:529
@@ -144941,6 +144982,8 @@ msgid ""
 "A CALL COIL is used to go to a subroutine section then return, like a gosub "
 "in BASIC programming language."
 msgstr ""
+"CALL COIL используется для перехода к разделу подпрограммы и последующего "
+"возврата, как gosub в языке программирования BASIC."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:532
@@ -144949,6 +144992,9 @@ msgid ""
 "can name this section, select what language it will use (ladder or "
 "sequential), and select what type (main or subroutine)."
 msgstr ""
+"Если вы перейдете в окно менеджера разделов, нажмите кнопку add section. Вы "
+"можете назвать этот раздел, выбрать, какой язык он будет использовать ("
+"лестничный или последовательный), и выбрать тип (основной или подпрограмма)."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:535
@@ -144956,6 +145002,8 @@ msgid ""
 "Select a subroutine number (SR0 for example).  An empty section will be "
 "displayed and you can build your subroutine."
 msgstr ""
+"Выберите номер подпрограммы (например, SR0). Появится пустой раздел, и вы "
+"сможете создать свою подпрограмму."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:537
@@ -144963,6 +145011,8 @@ msgid ""
 "When you've done that, go back to the section manager and click on the your "
 "main section (default name prog1)."
 msgstr ""
+"Когда вы это сделаете, вернитесь к менеджеру разделов и щелкните свой "
+"основной раздел (имя по умолчанию prog1)."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:539
@@ -144970,17 +145020,20 @@ msgid ""
 "Now you can add a CALL COIL to your program. CALL COILs are to be placed at "
 "the rightmost position in the rung."
 msgstr ""
+"Теперь вы можете добавить CALL COIL в свою программу. CALL COIL должны быть "
+"размещены в крайнем правом положении ступеньки."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:541
 msgid "Remember to change the label to the subroutine number you chose before."
 msgstr ""
+"Не забудьте изменить метку на номер подпрограммы, который вы выбрали ранее."
 
 #. type: Title ==
 #: src/ladder/classic-ladder.adoc:542
 #, no-wrap
 msgid "ClassicLadder Variables"
-msgstr ""
+msgstr "Переменные ClassicLadder"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:545
@@ -144989,31 +145042,34 @@ msgid ""
 "change specs of, ladder objects such as changing a counter preset, or seeing "
 "if a timer is done running."
 msgstr ""
+"Эти переменные используются в COMPARE или OPERATE для получения информации "
+"или изменения характеристик объектов релейной логики, например, для "
+"изменения предустановки счетчика или проверки завершения работы таймера."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:547
 msgid "List of variables :"
-msgstr ""
+msgstr "Список переменных:"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:549
 msgid "`%B`__xxx__ - Bit memory _xxx_ (Boolean)"
-msgstr ""
+msgstr "`%B`__xxx__ - Битовая память _xxx_ (Boolean)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:550
 msgid "`%W`__xxx__ - Word memory _xxx_ (32 bits signed integer)"
-msgstr ""
+msgstr "`%W`__xxx__ - Память слов (word) _xxx_ (32 бита целое число со знаком)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:551
 msgid "`%IW`__xxx__ - Word memory _xxx_ (S32 in pin)"
-msgstr ""
+msgstr "`%IW`__xxx__ - Память слов (word) _xxx_ (S32 входной контакт)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:552
 msgid "`%QW`__xxx__ - Word memory _xxx_ (S32 out pin)"
-msgstr ""
+msgstr "`%QW`__xxx__ - Память слов (word) _xxx_ (S32 выходной контакт)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:553
@@ -145021,6 +145077,8 @@ msgid ""
 "`%IF`__xx__ - Word memory _xx_ (Float in pin) (*converted to S32 in "
 "ClassicLadder*)"
 msgstr ""
+"`%IF`__xx__ - Память слов(word)_xx_ (Вещественный входной контакт) (*"
+"преобразован в S32 в ClassicLadder*)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:554
@@ -145028,97 +145086,113 @@ msgid ""
 "`%QF`__xx__ - Word memory _xx_ (Float out pin) (*converted to S32 in "
 "ClassicLadder*)"
 msgstr ""
+"`%QF`__xx__ - Память слов (word) _xx_ (Вещественный выходной контакт) (*"
+"преобразован в S32 в ClassicLadder*)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:555
 msgid "`%T`__xx__`.R` - Timer _xx_ running (Boolean, user read only)"
 msgstr ""
+"`%T`__xx__`.R` - Таймер _xx_ запущен (Boolean, только для чтения "
+"пользователем)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:556
 msgid "`%T`__xx__`.D` - Timer _xx_ done (Boolean, user read only)"
 msgstr ""
+"`%T`__xx__`.D` - Таймер _xx_ завершен (Boolean, только для чтения "
+"пользователем)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:557
 msgid "`%T`__xx__`.V` - Timer _xx_ current value (integer, user read only)"
 msgstr ""
+"`%T`__xx__`.V` - Таймер_xx_ текущее значение (целое число, только для чтения "
+"пользователем)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:558
 msgid "`%T`__xx__`.P` - Timer _xx_ preset (integer)"
-msgstr ""
+msgstr "`%T`__xx__`.P` - Таймер_xx_ предустановка (целое число)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:559
 msgid "`%TM`__xxx__`.Q` - Timer _xxx_ done (Boolean, read write)"
-msgstr ""
+msgstr "`%TM`__xxx__`.Q` - Таймер_xxx_ готов(Boolean, чтение запись)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:560
 msgid "`%TM`__xxx__`.P` - Timer _xxx_ preset (integer, read write)"
 msgstr ""
+"`%TM`__xxx__`.P` - Таймер_xxx_ предустановка (целое число, чтение запись)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:561
 msgid "`%TM`__xxx__`.V` - Timer _xxx_ value (integer, read write)"
-msgstr ""
+msgstr "`%TM`__xxx__`.V` - Таймер_xxx_ значение (целое число, чтение запись)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:562
 msgid "`%M`__xx__`.R` - Monostable _xx_ running (Boolean)"
-msgstr ""
+msgstr "`%M`__xx__`.R` - Моностабильный_xx_ запущен (Boolean)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:563
 msgid ""
 "`%M`__xx__`.V` - Monostable _xx_ current value (integer, user read only)"
 msgstr ""
+"`%M`__xx__`.V` - Моностабильный_xx_ текущее значение (целое число, только "
+"для чтения пользователем)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:564
 msgid "`%M`__xx__`.P` - Monostable _xx_ preset (integer)"
-msgstr ""
+msgstr "`%M`__xx__`.P` - Моностабильный_xx_ предустановка (целое число)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:565
 msgid "`%C`__xx__`.D` - Counter _xx_ done (Boolean, user read only)"
 msgstr ""
+"`%C`__xx__`.D` - Счетчик_xx_ готов (Boolean, только для чтения пользователем)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:566
 msgid "`%C`__xx__`.E` - Counter _xx_ empty overflow (Boolean, user read only)"
 msgstr ""
+"`%C`__xx__`.E` - Счетчик_xx_ пустое переполнение(Boolean, только для чтения "
+"пользователем)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:567
 msgid "`%C`__xx__`.F` - Counter _xx_ full overflow (Boolean, user read only)"
 msgstr ""
+"`%C`__xx__`.F` - Счетчик_xx_ полное переполнение (Boolean, только для чтения "
+"пользователем)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:568
 msgid "`%C`__xx__`.V` - Counter _xx_ current value (integer)"
-msgstr ""
+msgstr "`%C`__xx__`.V` - Счетчик_xx_ текущее значение (целое число)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:569
 msgid "`%C`__xx__`.P` - Counter _xx_ preset (integer)"
-msgstr ""
+msgstr "`%C`__xx__`.P` - Счетчик_xx_ предустановка (целое число)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:570
 msgid "`%I`__xxx__ - Physical input _xxx_ (Boolean) (HAL input bit)"
-msgstr ""
+msgstr "`%I`__xxx__ - Физический ввод_xxx_ (Boolean) (HAL входной бит)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:571
 msgid "`%Q`__xxx__ - Physical output _xxx_ (Boolean) (HAL output bit)"
-msgstr ""
+msgstr "`%Q`__xxx__ - Физический вывод_xxx_ (Boolean) (HAL выходной бит)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:572
 msgid "`%X`__xxx__ - Activity of step _xxx_ (sequential language)"
-msgstr ""
+msgstr "`%X`__xxx__ - Активность шага_xxx_ (последовательный язык)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:573
@@ -145126,11 +145200,13 @@ msgid ""
 "`%X`__xxx__`.V` - Time of activity in seconds of step _xxx_ (sequential "
 "language)"
 msgstr ""
+"`%X`__xxx__`.V` - Время активности в секундах шага _xxx_ (последовательный "
+"язык)"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:574
 msgid "`%E`__xx__ - Errors (Boolean, read write(will be overwritten))"
-msgstr ""
+msgstr "`%E`__xx__ - Ошибки (Boolean, чтение запись (будет перезаписан))"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:577
@@ -145139,6 +145215,9 @@ msgid ""
 "variable.  Some might call this vectored variables.  Example: `%W0[%W4]` => "
 "if %W4 equals 23 it corresponds to %W23"
 msgstr ""
+"'Indexed or vectored variables' - Это переменные, индексированные другой "
+"переменной. Некоторые могут назвать это векторными переменными. Пример: "
+"`%W0[%W4]` => если %W4 равно 23, это соответствует %W23"
 
 #. type: Title ==
 #: src/ladder/classic-ladder.adoc:578
@@ -172356,10 +172435,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4112
-#, fuzzy, no-wrap
-#| msgid "Diameter of the tool, in machine units."
+#, no-wrap
 msgid "Gouge Distance: Distance of gouge to travel in machine units"
-msgstr "Диаметр инструмента в единицах измерения станка."
+msgstr "Расстояние долбежки: расстояние долбежки для прохода в единицах станка"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4113
@@ -172381,10 +172459,9 @@ msgstr ""
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4114
-#, fuzzy, no-wrap
-#| msgid "Diameter of the tool, in machine units."
+#, no-wrap
 msgid "Creep Distance: Distance of creep to travel in machine units"
-msgstr "Диаметр инструмента в единицах измерения станка."
+msgstr "Creep Distance: расстояние утечки для перемещения в единицах станка"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4115
@@ -172445,10 +172522,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4130
-#, fuzzy
-#| msgid "The above example would create the following pins."
 msgid "For example lets us assume the following:"
-msgstr "В приведенном выше примере будут созданы следующие контакты."
+msgstr "Например, предположим следующее:"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4132

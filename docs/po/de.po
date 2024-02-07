@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-01-28 10:43+0100\n"
-"PO-Revision-Date: 2024-02-06 01:53+0000\n"
+"PO-Revision-Date: 2024-02-07 14:53+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -4375,6 +4375,10 @@ msgid ""
 "a disktop profile.  This project uses the Tk Widget Set, asciidoc, and has "
 "some other dependencies.  They should be installed as root:"
 msgstr ""
+"Bauen auf Gentoo ist möglich, aber nicht unterstützt. Achten Sie darauf, "
+"dass Sie ein Disktop-Profil ausführen. Dieses Projekt verwendet das Tk "
+"Widget Set, Asciidoc und hat einige andere Abhängigkeiten. Sie sollten als "
+"root installiert werden:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:396
@@ -4386,6 +4390,12 @@ msgid ""
 "~ # emerge -a dev-python/pygobject dev-python/pyopengl dev-python/numpy\n"
 "~ # emerge -a app-text/asciidoc app-shells/bash-completion\n"
 msgstr ""
+"~ # euse -E tk imagequant\n"
+"~ # emerge -uDNa world\n"
+"~ # emerge -a dev-libs/libmodbus dev-lang/tk dev-tcltk/bwidget dev-tcltk/"
+"tclx\n"
+"~ # emerge -a dev-python/pygobject dev-python/pyopengl dev-python/numpy\n"
+"~ # emerge -a app-text/asciidoc app-shells/bash-completion\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:401
@@ -4394,6 +4404,9 @@ msgid ""
 "install.  As that user, create a virtual environment for pip, then install "
 "the pip packages:"
 msgstr ""
+"Sie können wieder zu einem normalen Benutzer für den überwiegenden "
+"restlichen Teil der Installation wechseln. Als dieser Benutzer erstellen Sie "
+"eine virtuelle Umgebung für pip, dann installieren Sie die pip Pakete:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:407
@@ -68329,6 +68342,10 @@ msgid ""
 "shipped with your RPi starter kit - that will not have the real-time kernel "
 "and you cannot migrate from Raspbian to Debian's kernel image."
 msgstr ""
+"Verwenden Sie nicht die regelmäßige Raspbian-Distribution für LinuxCNC, die "
+"Sie möglicherweise zusammen mit Ihrem RPi Starter-Kit erhalten haben - das "
+"wird nicht den Echtzeit-Kernel nutzen und Sie können nicht von Raspbian auf "
+"Debians Kernel migrieren."
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:51
@@ -68530,6 +68547,9 @@ msgid ""
 "It looks more complicated but seems to be more compatible with various "
 "BIOSes."
 msgstr ""
+"Wenn Ihr Bild nicht bootet, versuchen Sie bitte auch https://rufus.ie/[Rufus]"
+". Es sieht komplizierter aus, scheint aber mit verschiedenen BIOSen "
+"kompatibel zu sein."
 
 #. type: Title ===
 #: src/getting-started/getting-linuxcnc.adoc:129
@@ -69309,6 +69329,11 @@ msgid ""
 "them yourself following the scripts provided https://github.com/rodw-au/rpi-"
 "img-builder-lcnc[online]."
 msgstr ""
+"Tuen Sie das nicht. Die Latenzen sind zu schlecht mit dem Standard-Kernel "
+"und der PREEMPT_RT (die RT ist wichtig) Kernel von Debian bootet nicht auf "
+"der Pi (Stand: 1/2024). Bitte beachten Sie die online zur Verfügung "
+"gestellten Bilder. Sie können sie selbst gemäß den unter https://github.com/"
+"rodw-au/rpi-img-builder-lcnc[online] verfügbaren Skripten erstellen."
 
 #. type: Title =
 #: src/getting-started/running-linuxcnc.adoc:5
@@ -69975,12 +70000,13 @@ msgstr ""
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:31
 msgid "512 MB of RAM, 4 GB with GUI to avoid surprises"
-msgstr ""
+msgstr "512 MB RAM, 4 GB mit GUI, um Überraschungen zu vermeiden"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:32
 msgid "No hard disk for Live CD, 8 GB or more for permanent installation"
 msgstr ""
+"Keine Festplatte für Live CD, 8 GB oder mehr für dauerhafte Installation"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:34
@@ -70504,6 +70530,10 @@ msgstr ""
 #, no-wrap
 msgid "Tabular overview on variants of the Operating System and the corresponding configuration of the repository. The configuration can be performed in the GUI of the package manager or in the file /etc/apt/sources.list."
 msgstr ""
+"Eine tabuläre Übersicht über Varianten des Betriebssystems und die "
+"entsprechende Konfiguration des Projektarchivs. Die Konfiguration kann in "
+"der GUI des Paketmanagers oder in der Datei /etc/apt/sources.list "
+"spezifiziert werden."
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:95
@@ -110899,6 +110929,8 @@ msgstr ""
 #: src/gui/qtvcp.adoc:243
 msgid "Here is a sample to add X axis jog pins to a screen like Qtdragon: +"
 msgstr ""
+"Hier ist ein Beispiel, um X-Achse Jogstifte zu einem Bildschirm wie QtDragon "
+"hinzuzufügen: +"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:252
@@ -110911,6 +110943,12 @@ msgid ""
 "QHAL = Qhal()\n"
 "ACTION = Action()\n"
 msgstr ""
+"import sys\n"
+"import importlib\n"
+"from qtvcp.core import Path, Qhal, Action\n"
+"PATH = Path()\n"
+"QHAL = Qhal()\n"
+"ACTION = Action()\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:259
@@ -110923,6 +110961,13 @@ msgid ""
 "sys.path.remove(PATH.SCREENDIR)\n"
 "HandlerClass = mod.HandlerClass\n"
 msgstr ""
+"# besorge Referenz zu Original Handler Datei, um sie zu spezialisieren ("
+"engl. subclass)\n"
+"sys.path.insert(0, PATH.SCREENDIR)\n"
+"module = \"{}.{}_handler\".format(PATH.BASEPATH,PATH.BASEPATH)\n"
+"mod = importlib.import_module(module, PATH.SCREENDIR)\n"
+"sys.path.remove(PATH.SCREENDIR)\n"
+"HandlerClass = mod.HandlerClass\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:263
@@ -110954,6 +110999,9 @@ msgid ""
 "        # call original handler init_pins function\n"
 "        super().init_pins()\n"
 msgstr ""
+"    def init_pins(self):\n"
+"        # Aufruf der original Handler init_pins Funktionen\n"
+"        super().init_pins()\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:276
@@ -110963,6 +111011,11 @@ msgid ""
 "        pin = QHAL.newpin(\"jog.axis.jog-x-plus\", QHAL.HAL_BIT, QHAL.HAL_IN)\n"
 "        pin.value_changed.connect(lambda s: self.kb_jog(s, 0, 1, fast = False, linear = True))\n"
 msgstr ""
+"        # Hinzufügen Schnellauf pins X axis\n"
+"        pin = QHAL.newpin(\"jog.axis.jog-x-plus\", QHAL.HAL_BIT, QHAL.HAL_IN)"
+"\n"
+"        pin.value_changed.connect(lambda s: self.kb_jog(s, 0, 1, fast = "
+"False, linear = True))\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:279
@@ -111000,6 +111053,9 @@ msgid ""
 "Handler patching is a better way to add changes - instance patching is black "
 "magic voodoo - this is here for legacy reasons."
 msgstr ""
+"Handler Patching ist ein besserer Weg, um Änderungen hinzuzufügen - Instanz-"
+"Patching ist schwarzer magischer voodoo - dies ist hier nur der Nostalgie "
+"halber dokumentiert."
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:292
@@ -180110,6 +180166,8 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:76
 msgid "The below stanza would add the 2.9 Bullseye repository."
 msgstr ""
+"Der nachfolgende Absatz würde das Repository für LinuxCNC 2.9 für Debian "
+"Bullseye hinzufügen."
 
 #. type: delimited block -
 #: src/plasma/qtplasmac.adoc:79
@@ -196286,7 +196344,7 @@ msgstr "Einstichhöhe (engl. pierce height)"
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4187
 msgid "Cut height delay is 1 second"
-msgstr ""
+msgstr "Schnitthöhen Verzögerung (engl. cut height delay) liegt bei 1 Sekunde"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4188

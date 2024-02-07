@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-01-28 10:43+0100\n"
-"PO-Revision-Date: 2024-02-03 03:48+0000\n"
+"PO-Revision-Date: 2024-02-06 01:53+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -4120,13 +4120,6 @@ msgstr "Erfüllen von Build-Abhängigkeiten"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:283
-#, fuzzy
-#| msgid ""
-#| "On Debian-based platforms we provide packaging meta-data that knows what "
-#| "external software packages need to be installed in order to build "
-#| "LinuxCNC.  This is called the Build Dependencies of LinuxCNC.  You can "
-#| "use this meta-data to easily list the required packages missing from your "
-#| "build system."
 msgid ""
 "On Debian-based platforms we provide packaging meta-data that knows what "
 "external software packages need to be installed in order to build LinuxCNC.  "
@@ -4135,9 +4128,8 @@ msgid ""
 msgstr ""
 "Auf Debian-basierenden Plattformen bieten wir Paketierungs-Metadaten, die "
 "wissen, welche externen Softwarepakete installiert werden müssen, um "
-"LinuxCNC zu bauen.  Dies wird Build-Abhängigkeiten von LinuxCNC genannt.  "
-"Sie können diese Metadaten verwenden, um die erforderlichen Pakete direkt "
-"einzusehen, die in Ihrem Build-System fehlen."
+"LinuxCNC zu bauen.  Dies wird Build-Abhängigkeiten von LinuxCNC genannt, "
+"d.h. heißt solche Pakete, die installiert sein müssen, damit"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:284
@@ -4412,6 +4404,10 @@ msgid ""
 "(venv) ~/src $ pip install yapps2\n"
 "(venv) ~/src $\n"
 msgstr ""
+"~/src $ python -m venv   --system-site-packages ~/src/venv\n"
+"~/src $ . ~/src/venv/bin/activate\n"
+"(venv) ~/src $ pip install yapps2\n"
+"(venv) ~/src $\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:410
@@ -4443,6 +4439,10 @@ msgid ""
 "\"dialout\" group.  To start linuxcnc, you must be in the Python Virtual "
 "Environment, and set up the linuxcnc environment:"
 msgstr ""
+"Es gibt keine Notwendigkeit zur Ausführung von \"make suid\", nur stellen "
+"Sie sicher, dass Ihr Benutzer in der \"dialout\" Gruppe ist. Um linuxcnc zu "
+"starten, müssen Sie in der Python Virtual Environment sein und die linuxcnc "
+"Umgebung einrichten:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:428
@@ -4452,6 +4452,9 @@ msgid ""
 "(venv) ~ $ . ~/src/linuxcnc/scripts/rip-environment\n"
 "(venv) ~ $ ~/src/linuxcnc $ scripts/linuxcnc\n"
 msgstr ""
+"~ $ . ~/src/venv/bin/activate\n"
+"(venv) ~ $ . ~/src/linuxcnc/scripts/rip-environment\n"
+"(venv) ~ $ ~/src/linuxcnc $ scripts/linuxcnc\n"
 
 #. type: Title ==
 #: src/code/building-linuxcnc.adoc:431
@@ -37236,12 +37239,20 @@ msgid ""
 "pins that should be configured as output, and analogously for all pins that "
 "should be excluded according to the following table."
 msgstr ""
+"Um den Wert der Maskierungeen zu ermitteln, summieren Sie die (Hexa-)"
+"Dezimalwerte für alle Pins, die als Ausgabe konfiguriert werden sollen, und "
+"analog für alle Pins, die gemäß der folgenden Tabelle ausgeschlossen werden "
+"sollten."
 
 #. type: Block title
 #: src/drivers/hal_pi_gpio.adoc:25
 #, no-wrap
 msgid "GPIO masks - mapping of GPIO numbers (leftmost column) to physical pin numbers as printed on the Raspberry Pi board (rightmost column) and the decimal/hexadecimal values that contribute to the value of the mask."
 msgstr ""
+"GPIO Maskierungen - Zuordnung (engl. mapping) von GPIO-Nummern (linkste "
+"Spalte) zu physikalischen Pin-Nummern, wie auf dem Raspberry Pi-Board ("
+"rechtsste Spalte) gedruckt und die Dezimal-/Hexadezimalwerte, die zum Wert "
+"der Maske beitragen."
 
 #. type: Table
 #: src/drivers/hal_pi_gpio.adoc:28
@@ -68297,6 +68308,10 @@ msgid ""
 "image for Intel/AMD PCs, the URL will resemble https://www.linuxcnc.org/iso/"
 "linuxcnc_2.9.2-amd64.hybrid.iso."
 msgstr ""
+"Software für LinuxCNC zum Download wird auf der Website des Projekts "
+"https://linuxcnc.org/downloads/[Downloads-Seite] vorgestellt. Die meisten "
+"Benutzer werden für das Festplattenbild für Intel/AMD-PCs zielen, die URL "
+"ähnelt https://www.linuxcnc.org/iso/linuxcnc_2.9.2-amd64.hybrid.iso."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:46
@@ -68304,6 +68319,8 @@ msgid ""
 "For the Raspberry Pi, multiple images are provided to address differences "
 "between the RPi4 and RPi5."
 msgstr ""
+"Für den Raspberry Pi werden mehrere Bilder bereitgestellt, um Unterschieden "
+"zwischen RPi4 und RPi5 gerecht zu werden."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:50
@@ -70565,6 +70582,8 @@ msgstr "deb https://linuxcnc.org bookworm base 2.9-rt"
 #, no-wrap
 msgid "Figure with a screenshot of the repository configuration of the synaptic package manager."
 msgstr ""
+"Abbildung mit einem Screenshot der Repository Einstellung für den Synaptic "
+"Paket Manager."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/getting-started/updating-linuxcnc.adoc:104
@@ -107102,6 +107121,15 @@ msgid ""
 "Encoder or VFD feedback could be used, as long as the feedback is in revolutions per second (RPS). +\n"
 "If no feedback is available you can have the display show the requested speed by connecting pins like so:\n"
 msgstr ""
+"Die Anzeige der Spindelgeschwindigkeit und die LED \"Spindel auf "
+"Geschwindigkeit\" (engl. spindle-at-speed) von QtDragon erfordern,\n"
+"dass `spindle.0.speed-in` mit dem Rückmeldesignal der Spindelgeschwindigkeit "
+"verbunden wird. +\n"
+"Als Rückmeldung kann ein Encoder oder VFD Feedback verwendet werden, solange "
+"das Feedback in Umdrehungen pro Sekunde (RPS) erfolgt. +\n"
+"Wenn keine Rückmeldung verfügbar ist, können Sie die Anzeige so einrichten, "
+"dass sie die angeforderte Geschwindigkeit zeigt, indem Sie die Pins wie "
+"folgt verbinden:\n"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:494
@@ -108391,6 +108419,9 @@ msgid ""
 "Rapid EDGE WIDTH distance away from corner at the same time moving XY "
 "CLEARANCE away from edge. So this is a slightly diagonal move."
 msgstr ""
+"Rapid EDGE WIDTH (engl. für Schneller KANTENBREITE) Abstand von der Ecke "
+"sich entfernend, gleichzeitig XY CLEARANCE (engl. für XY-FREIRAUM) sich von "
+"der Kante weg bewegend. Dies ist also eine leicht diagonale Bewegung."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:839
@@ -109516,6 +109547,9 @@ msgid ""
 "Camview xscale = 100\n"
 "Camview yscale = 100\n"
 msgstr ""
+"[CUSTOM_FORM_ENTRIES]\n"
+"Camview xscale = 100\n"
+"Camview yscale = 100\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1184
@@ -109524,6 +109558,9 @@ msgid ""
 "These are in percent, usually the range will be 100 - 200 in one axis.\n"
 "The preference file can only be edited when QtDragon is not running."
 msgstr ""
+"Diese Angaben sind in Prozent, normalerweise wird der Bereich in einer Achse "
+"100 - 200 betragen.\n"
+"Die Einstellungsdatei kann nur bearbeitet werden, wenn QtDragon nicht läuft."
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:1185
@@ -110846,13 +110883,17 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:241
-#, fuzzy, no-wrap
-#| msgid "There should be a folder in the config folder; for screens: named '<CONFIG FOLDER>/qtvcp/screens/' for panels: named '<CONFIG FOLDER>/qtvcp/panels/' add the folders if they are missing and copy your folder/files in it."
+#, no-wrap
 msgid ""
 "There should be a folder in the config folder; for screens: named '<CONFIG FOLDER>/qtvcp/screens/<SCREEN NAME>/'\n"
 "add the handle patch file there, named like so <ORIGINAL SCREEN NAME>_handler.py\n"
 "ie for Qtdragon the file would be called 'qtdragon_handler.py' +"
-msgstr "Es sollte einen Ordner im Konfigurationsordner geben; für Bildschirme: mit dem Namen '<CONFIG FOLDER>/qtvcp/screens/' für Panels: mit dem Namen '<CONFIG FOLDER>/qtvcp/panels/' fügen Sie die Ordner hinzu, wenn sie fehlen, und kopieren Sie Ihre Ordner/Dateien hinein."
+msgstr ""
+"Es sollte einen Ordner im Konfigurationsordner geben; für Bildschirme: "
+"benannt als '<KONFIGURATIONSORDNER>/qtvcp/screens/<BILDSCHIRMNAME>/'\n"
+"Fügen Sie dort die Handler-Patch-Datei hinzu, benannt wie folgt <ORIGINAL "
+"BILDSCHIRMNAME>_handler.py,\n"
+"z.B. würde für QtDragon die Datei 'qtdragon_handler.py' genannt werden +"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:243
@@ -110930,6 +110971,10 @@ msgid ""
 "        pin = QHAL.newpin(\"jog.axis.jog-x-minus\", QHAL.HAL_BIT, QHAL.HAL_IN)\n"
 "        pin.value_changed.connect(lambda s: self.kb_jog(s, 0, -1, fast = False, linear = True))\n"
 msgstr ""
+"        pin = QHAL.newpin(\"jog.axis.jog-x-minus\", QHAL.HAL_BIT, QHAL."
+"HAL_IN)\n"
+"        pin.value_changed.connect(lambda s: self.kb_jog(s, 0, -1, fast = "
+"False, linear = True))\n"
 
 #. type: Title ====
 #: src/gui/qtvcp.adoc:281
@@ -123676,6 +123721,11 @@ msgid ""
 "from PyQt5.QtCore import Qt\n"
 "from qtvcp.core import Path\n"
 msgstr ""
+"import sys\n"
+"import os\n"
+"import importlib\n"
+"from PyQt5.QtCore import Qt\n"
+"from qtvcp.core import Path\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:500
@@ -123690,6 +123740,15 @@ msgid ""
 "sys.path.remove(PATH.PANELDIR)\n"
 "HandlerClass = mod.HandlerClass\n"
 msgstr ""
+"# erhalte Referenz zu original Handler Datei, um sie zu spezialisieren (eine "
+"Unterklasse zu bilden, engl. to subclass)\n"
+"sys.path.insert(0, PATH.PANELDIR)\n"
+"panel = os.path.splitext(os.path.basename(os.path.basename(__file__)))[0]\n"
+"base = panel.replace('_handler','')\n"
+"module = \"{}.{}\".format(base,panel)\n"
+"mod = importlib.import_module(module, PATH.PANELDIR)\n"
+"sys.path.remove(PATH.PANELDIR)\n"
+"HandlerClass = mod.HandlerClass\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:504
@@ -123711,6 +123770,11 @@ msgid ""
 "class UserHandlerClass(HandlerClass):\n"
 "    print('Custom subclassed panel handler loaded\\n')\n"
 msgstr ""
+"# spezialisiert (engl. subclassed) von HandlerClass die zuvor importiert "
+"wurde\n"
+"class UserHandlerClass(HandlerClass):\n"
+"    print('Custom subclassed panel handler loaded\\n"
+"')\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:512
@@ -123731,6 +123795,8 @@ msgid ""
 "        # add our customization\n"
 "        self.w.camview.circle_color = Qt.green\n"
 msgstr ""
+"        # hinzufügen der eigenen Anpassung\n"
+"        self.w.camview.circle_color = Qt.green\n"
 
 #. type: Title =
 #: src/gui/qtvcp-vismach.adoc:5
@@ -127621,13 +127687,7 @@ msgstr "*`ini_mdi_key`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:602
-#, fuzzy, no-wrap
-#| msgid ""
-#| "A reference to the _INI file_ `[MDI_COMMAND_LIST]` section.\n"
-#| "Set an integer of select one line under the INI`s `[MDI_COMMAND]` line starting at 0.\n"
-#| "Then in the INI file, under the heading `[MDI_COMMAND_LIST]` add appropriate lines.\n"
-#| "The commands are separated by the `;`.\n"
-#| "The `label` is set after the comma, and `\\n` symbol adds a line break."
+#, no-wrap
 msgid ""
 "(prefered way)\n"
 "A reference to the _INI file_ `[MDI_COMMAND_LIST]` section.\n"
@@ -127636,11 +127696,15 @@ msgid ""
 "Commands separated by the `;` will be run one after another\n"
 "The button label text can be set with any text after a comma, the `\\n` symbol adds a line break."
 msgstr ""
-"Ein Verweis auf den Abschnitt `[MDI_COMMAND_LIST]` der _INI-Datei.\n"
-"Setzen Sie einen Integer, der eine Zeile unter der INI-Zeile `[MDI_COMMAND]` auswählt, beginnend bei 0.\n"
-"Fügen Sie dann in der INI-Datei unter der Überschrift `[MDI_COMMAND_LIST]` entsprechende Zeilen hinzu.\n"
-"Die Befehle werden durch das `;` getrennt.\n"
-"Das `Label` wird nach dem Komma gesetzt, und das Symbol `\\n` fügt einen Zeilenumbruch hinzu."
+"(bevorzugte Weise)\n"
+"Ein Verweis auf den Abschnitt `[MDI_COMMAND_LIST]` in der _INI-Datei_.\n"
+"Diese Zeichenkette wird zu 'MDI_COMMAND_' hinzugefügt, um einen Eintrag zu "
+"bilden, nach dem\n"
+"in der INI-Datei unter der Überschrift `[MDI_COMMAND_LIST]` gesucht wird.\n"
+"Durch `;` getrennte Befehle werden nacheinander ausgeführt.\n"
+"Der Text des Schaltflächenetiketts kann mit beliebigem Text nach einem Komma "
+"gesetzt werden, das Symbol `\\n"
+"` fügt einen Zeilenumbruch hinzu."
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:607
@@ -182191,7 +182255,7 @@ msgstr "Datei zum Speichern der Materialeinstellungen aus dem Abschnitt MATERIAL
 #: src/plasma/qtplasmac.adoc:625
 #, no-wrap
 msgid "update_log.txt"
-msgstr ""
+msgstr "update_log.txt"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:627
@@ -192936,6 +193000,9 @@ msgid ""
 "press.  The button text may also alternate each button press and the "
 "indicator light may be optionally enabled."
 msgstr ""
+"Dual Code ermöglicht den Betrieb von zwei Code-Schnipseln abwechselnd bei "
+"jedem Tastendruck. Der Schaltflächentext kann auch jedem Tastendruck "
+"wechseln und das Anzeigelicht kann optional aktiviert werden."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3371
@@ -192943,6 +193010,9 @@ msgid ""
 "It is mandatory to specify \"dual-code\", the first code, the alternate "
 "button text, and the second code separated by double semicolons."
 msgstr ""
+"Es ist zwingend erforderlich \"Dual-Code\" anzugeben, sowie den ersten Code, "
+"den alternativen Buttontext und den zweiten Code, jeweils durch Doppel-"
+"Semicolons getrennt."
 
 #. type: Labeled list
 #: src/plasma/qtplasmac.adoc:3371
@@ -192961,7 +193031,7 @@ msgstr "Erstellen Sie den Hauptteil des Kopfes."
 #: src/plasma/qtplasmac.adoc:3376
 #, no-wrap
 msgid "n Code = dual-code ;; code1 ;; name1 ;; code2 ;; true\n"
-msgstr ""
+msgstr "n Code = dual-code ;; code1 ;; name1 ;; code2 ;; true\n"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3379
@@ -192969,6 +193039,9 @@ msgid ""
 "On the first button press, code1 will be run, the button text will change to "
 "name1, and if \"true\" is specified the indicator will light."
 msgstr ""
+"Beim ersten Drücken der Schaltfläche, wird Code1 ausgeführt, der "
+"Schaltflächentext wird auf den Namen 1 geändert, und wenn \"wahr\" angegeben "
+"wird, wird die Anzeige erhellt."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3381
@@ -192976,6 +193049,8 @@ msgid ""
 "On the second button press, code2 will be run, the button text will change "
 "to n Name, and the indicator will extinguish if lit."
 msgstr ""
+"Beim zweiten Drücken wird Code2 ausgeführt, der Buttontext wird auf Name n "
+"geändert, und Anzeige wird wieder dunkel, sofern zuvor beleuchtet."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3383
@@ -193003,6 +193078,8 @@ msgid ""
 "n Name = X+10\n"
 "n Code = dual-code ;; G91\\G0X10\\G90 ;; X-10 ;; G91\\G0X-10\\G90\n"
 msgstr ""
+"n Name = X+10\n"
+"n Code = dual-code ;; G91\\G0X10\\G90 ;; X-10 ;; G91\\G0X-10\\G90\n"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3394
@@ -193069,6 +193146,11 @@ msgid ""
 "specify the alternate text, use a double semicolon followed by the required "
 "text. This must be the last item in the button code."
 msgstr ""
+"Es ist auch möglich, dass der Benutzer einen alternativen Text angibt, der "
+"auf der Schaltfläche angezeigt wird, während er je im eingerasteten Zustand "
+"ist. Um den alternativen Text anzugeben, verwenden Sie ein Doppelsemikolon, "
+"gefolgt von dem gewünschten Text. Dies muss der letzte Element im Button-"
+"Code sein."
 
 #. type: delimited block -
 #: src/plasma/qtplasmac.adoc:3418
@@ -195852,12 +195934,14 @@ msgstr "601"
 #, no-wrap
 msgid "Pierce Type: 0=Normal, 1=Wiggle, 2=Ramp"
 msgstr ""
+"Duchstech-Typ: 0=Normal, 1=Wackelnd (engl. wiggle), 2=Aufsteigend (engl. "
+"ramp)"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4108
 #, no-wrap
 msgid "0,1,2"
-msgstr ""
+msgstr "0,1,2"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4108
@@ -196016,7 +196100,7 @@ msgstr "Lassen Sie uns zum Beispiel das Folgende annehmen:"
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4132
 msgid "A feed rate of 1080mm/min (i.e. 18mm/sec)"
-msgstr ""
+msgstr "Vorschubgeschwindigkeit von 1080 mm/min (d.h. 18 mm/sec)"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4133
@@ -196077,7 +196161,7 @@ msgstr ""
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4150
 msgid "Consider:"
-msgstr ""
+msgstr "Betrachten Sie:"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4152
@@ -196139,6 +196223,14 @@ msgid ""
 "m159 p607 q245\n"
 "m159 p608 q3\n"
 msgstr ""
+"m159 p601 q2\n"
+"m159 p602 q50\n"
+"m159 p603 q2.5\n"
+"m159 p604 q1\n"
+"m159 p605 q980\n"
+"m159 p606 q5\n"
+"m159 p607 q245\n"
+"m159 p608 q3\n"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4177
@@ -219651,6 +219743,8 @@ msgid ""
 "B<inivar> B<-var> I<variable> [B<-sec> I<section>] [B<-num> "
 "I<occurrence_number>] [B<-tildeexpand>] [B<-ini> I<FILE>]"
 msgstr ""
+"B<inivar> B<-var> I<variable> [B<-sec> I<section>] [B<-num> "
+"I<occurrence_number>] [B<-tildeexpand>] [B<-ini> I<FILE>]"
 
 #. type: Plain text
 #: man/man1/inivar.1:38
@@ -219692,6 +219786,8 @@ msgid ""
 "The variable to search for, if multiple matches exists and B<-num> is not "
 "specified, the first match is returned\\&."
 msgstr ""
+"Die zu suchende Variable, wenn mehrere Treffer vorhanden sind und B<-num> "
+"nicht spezifiziert ist, wird der erste Treffer zurückgegeben\\&."
 
 #. type: Plain text
 #: man/man1/inivar.1:50
@@ -219702,6 +219798,8 @@ msgstr "B<-sec> I<section>"
 #: man/man1/inivar.1:52
 msgid "The section to search in, if omitted, all sections are searched\\&."
 msgstr ""
+"Der zu durchsuchende Abschnitt. Falls unbestimmt werden alle Abschnitte "
+"durchsucht."
 
 #. type: Plain text
 #: man/man1/inivar.1:55
@@ -219719,7 +219817,7 @@ msgstr ""
 #. type: Plain text
 #: man/man1/inivar.1:63
 msgid "B<-tildeexpand>"
-msgstr ""
+msgstr "B<-tildeexpand>"
 
 #. type: Plain text
 #: man/man1/inivar.1:69
@@ -219727,6 +219825,8 @@ msgid ""
 "Replace the tilde (~) with the home directory path (equivalent to "
 "B<$(HOME)>) in the value obtained from I<variable> in I<FILE>\\&."
 msgstr ""
+"Ersetzt die Tilde (~) mit dem Heimverzeichnispfad (entspricht B<$(HOME)>) in "
+"dem Wert, der aus I<variable> in I<Datei> gewonnen wird\\& ."
 
 #. type: Plain text
 #: man/man1/inivar.1:72
@@ -219736,37 +219836,37 @@ msgstr "B<-ini> I<Datei>"
 #. type: Plain text
 #: man/man1/inivar.1:75
 msgid "The INI file to search in, defaults to I<emc\\&.ini>\\&."
-msgstr ""
+msgstr "Die zu durchsuchende INI Datei ist voreingestellt auf I<emc\\&.ini>\\&."
 
 #. type: Plain text
 #: man/man1/inivar.1:79
 msgid "B<0>"
-msgstr ""
+msgstr "B<0>"
 
 #. type: Plain text
 #: man/man1/inivar.1:81
 msgid "Success\\&."
-msgstr ""
+msgstr "Erfolg\\&."
 
 #. type: Plain text
 #: man/man1/inivar.1:84
 msgid "B<1>"
-msgstr ""
+msgstr "B<1>"
 
 #. type: Plain text
 #: man/man1/inivar.1:87
 msgid "I<variable> was not found\\&."
-msgstr ""
+msgstr "I<variable> wurde nicht gefunden\\&."
 
 #. type: Plain text
 #: man/man1/inivar.1:90
 msgid "B<-1>"
-msgstr ""
+msgstr "B<-1>"
 
 #. type: Plain text
 #: man/man1/inivar.1:92
 msgid "Failure\\&."
-msgstr ""
+msgstr "Fehlschlag\\&."
 
 #. type: Plain text
 #: man/man1/inivar.1:96

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-02-07 16:17+0100\n"
-"PO-Revision-Date: 2024-02-06 13:03+0000\n"
+"PO-Revision-Date: 2024-02-13 06:30+0000\n"
 "Last-Translator: Petter Reinholdtsen <pere-weblate@hungry.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nb\n"
@@ -57147,6 +57147,9 @@ msgid ""
 "version.  It assumes that you have an existing 2.8 install that you want to "
 "update."
 msgstr ""
+"Dette avsnittet beskriver hvordan oppgradere LinuxCNC fra versjon 2.8.x til "
+"en 2.9.y-versjon. Den antar at du har en eksisterende 2.8-installasjon som "
+"du ønsker å oppdatere."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:28
@@ -57156,6 +57159,10 @@ msgid ""
 "your old install to 2.8], then follow these instructions to upgrade to the "
 "new version."
 msgstr ""
+"For å oppgradere LinuxCNC fra en versjon eldre enn 2.8 så må du først "
+"https://linuxcnc.org/docs/2.8/html/getting-started/updating-linuxcnc.html["
+"oppgradere din gamle installasjon til 2.8] og så følge disse instruksjonene "
+"for å oppgradere til den nye versjonen."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:32
@@ -57164,6 +57171,9 @@ msgid ""
 "off making a fresh install of the new version as described in the section "
 "<<cha:getting-linuxcnc,Getting LinuxCNC>>."
 msgstr ""
+"Hvis du ikke har en gammel versjon av LinuxCNC å oppgradere så er det bedre "
+"tjent med å installere en ny versjon som beskrevet i avsnittet <<cha:getting-"
+"linuxcnc,Skaffe LinuxCNC>>."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:40
@@ -57175,6 +57185,13 @@ msgid ""
 "respectively.  If you are running on Ubuntu Lucid then you will have to do "
 "this, as Lucid is no longer supported by LinuxCNC (it was EOL in 2013)."
 msgstr ""
+"I tillegg, hvis du kjører Ubuntu Precise eller Debian Wheezy så er det "
+"absolutt verdt å vurdere å ta en sikkerhetskopi av «linuxcnc»-mappen til "
+"flyttbart medie og gjennomføre en <<cha:getting-linuxcnc,installasjon fra "
+"bunnen av med nyere OS og LinuxCNC-versjon>>, da disse utgivelsene nådde sin "
+"levetid i henholdsvis 2017 og 2018. Hvis du kjører Ubuntu Lucid så må du "
+"dette, da Lucid ikke lenger støttes av LinuxCNC (den nådde sin levetid i "
+"2013)."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:44
@@ -57184,6 +57201,10 @@ msgid ""
 "file /etc/apt/sources.list and add a new linuxcnc.org apt source for 2.9, "
 "then upgrade LinuxCNC."
 msgstr ""
+"For å oppgradere hovedversjoner som 2.8 til 2.9 når du har en "
+"nettforbindelse på maskinen, så må du koble ut de gamle linuxcnc.org-apt-"
+"kildene i filen /etc/apt/sources.list og legge til en ny linuxcnc.org-apt-"
+"kilde for 2.9 for så å oppgradere LinuxCNC."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:47
@@ -57191,6 +57212,9 @@ msgid ""
 "The details will depend on which platform you're running on.  Open a <<faq:"
 "terminal,terminal>> then type `lsb_release -ic` to find this information out:"
 msgstr ""
+"Detaljene avhenger av hvilken platform du kjører på. Åpne en <<faq:"
+"terminal,terminal>>, skriv så `lsb_release -ic`for å finne informasjon om "
+"dette:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:52
@@ -57200,6 +57224,9 @@ msgid ""
 "Distributor ID: Debian\n"
 "Codename:       Buster\n"
 msgstr ""
+"lsb_release -ic\n"
+"Distributor ID: Debian\n"
+"Codename:       Buster\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:56
@@ -57208,11 +57235,14 @@ msgid ""
 "\"Focal Fossa\" or newer.  LinuxCNC 2.9.y will not run on older "
 "distributions than these."
 msgstr ""
+"Du bør kjøre på Debian Buster, Bullseye eller Bookworm eller Ubuntu 20.04 "
+"\"Focal Fossa\" eller nyere. LinuxCNC 2.9.y kjører ikke på eldre "
+"distribusjoner enn disse."
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:58
 msgid "You will also need to check which realtime kernel is being used:"
-msgstr ""
+msgstr "Du må også sjekke hvilken sanntidskjerne som brukes:"
 
 #. type: delimited block -
 #: src/getting-started/updating-linuxcnc.adoc:62
@@ -57221,6 +57251,8 @@ msgid ""
 "uname -r\n"
 "6.1.0-10-rt-amd64\n"
 msgstr ""
+"uname -r\n"
+"6.1.0-10-rt-amd64\n"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:67
@@ -57235,23 +57267,20 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:71
-#, fuzzy
-#| msgid ""
-#| "If you see `-rtai-` in the kernel name then you are running RTAI "
-#| "realtime. See below for the LinuxCNC version to install."
 msgid ""
 "If you see `-rtai-` in the kernel name then you are running RTAI realtime. "
 "See below for the LinuxCNC version to install. RTAI packages are available "
 "for Bookworm and Buster but not currently for Bullseye."
 msgstr ""
 "Hvis du ser `-rtai-` i kjernenavnet så kjører du med RTAI-sanntidssystem. Se "
-"under om hvilken LinuxCNC-versjon å installere."
+"under om hvilken LinuxCNC-versjon å installere. RTAI-pakkene er for tiden "
+"tilgjengelig for Bookworm og Buster, men ikke Bullseye."
 
 #. type: Title ===
 #: src/getting-started/updating-linuxcnc.adoc:73
 #, no-wrap
 msgid "Apt Sources Configuration"
-msgstr ""
+msgstr "Apt-kildeoppsett"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:77
@@ -57259,11 +57288,13 @@ msgid ""
 "Open the `Software Sources` window.  The process for doing this differs "
 "slightly on the three supported platforms:"
 msgstr ""
+"Åpne `Software Sources`-vinduet. Prosessen for å gjøre dette varierer litt "
+"på de tre støttede platformene:"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:78
 msgid "Debian:"
-msgstr ""
+msgstr "Debian:"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:79
@@ -57281,7 +57312,7 @@ msgstr ""
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:81
 msgid "Ubuntu Precise:"
-msgstr ""
+msgstr "Ubuntu Precise:"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:82
@@ -57306,7 +57337,7 @@ msgstr ""
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:86
 msgid "Ubuntu Lucid:"
-msgstr ""
+msgstr "Ubuntu Lucid:"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:87
@@ -57351,7 +57382,7 @@ msgstr ""
 #: src/getting-started/updating-linuxcnc.adoc:95
 #, no-wrap
 msgid "OS / Realtime Version"
-msgstr ""
+msgstr "OS / Sanntidsversjon"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:96
@@ -57363,63 +57394,61 @@ msgstr "Depot"
 #: src/getting-started/updating-linuxcnc.adoc:96
 #, no-wrap
 msgid "Debian Buster - preempt"
-msgstr ""
+msgstr "Debian Buster - preempt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:97
 #, no-wrap
 msgid "deb https://linuxcnc.org buster base 2.9-rtpreempt"
-msgstr ""
+msgstr "deb https://linuxcnc.org buster base 2.9-rtpreempt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:97
-#, fuzzy, no-wrap
-#| msgid "Debian Buster"
+#, no-wrap
 msgid "Debian Buster - RTAI"
-msgstr "Debian Buster"
+msgstr "Debian Buster - RTAI"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:98
 #, no-wrap
 msgid "deb https://linuxcnc.org buster base 2.9-rt"
-msgstr ""
+msgstr "deb https://linuxcnc.org buster base 2.9-rt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:98
 #, no-wrap
 msgid "Debian Bullseye - preempt"
-msgstr ""
+msgstr "Debian Bullseye - preempt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:99
 #, no-wrap
 msgid "deb https://linuxcnc.org bullseye base 2.9-uspace"
-msgstr ""
+msgstr "deb https://linuxcnc.org bullseye base 2.9-uspace"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:99
 #, no-wrap
 msgid "Debian Bookworm - preempt"
-msgstr ""
+msgstr "Debian Bookworm - preempt"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:100
 #, no-wrap
 msgid "deb https://linuxcnc.org bookworm base 2.9-uspace"
-msgstr ""
+msgstr "deb https://linuxcnc.org bookworm base 2.9-uspace"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:100
-#, fuzzy, no-wrap
-#| msgid "Debian Bookworm"
+#, no-wrap
 msgid "Debian Bookworm - RTAI"
-msgstr "Debian Bookworm"
+msgstr "Debian Bookworm - RTAI"
 
 #. type: Table
 #: src/getting-started/updating-linuxcnc.adoc:101
 #, no-wrap
 msgid "deb https://linuxcnc.org bookworm base 2.9-rt"
-msgstr ""
+msgstr "deb https://linuxcnc.org bookworm base 2.9-rt"
 
 #. type: Block title
 #: src/getting-started/updating-linuxcnc.adoc:103
@@ -57431,14 +57460,13 @@ msgstr "Figur med et skjermbilde av depotoppsettet til pakkebestyreren Synaptic.
 #: src/getting-started/updating-linuxcnc.adoc:104
 #, no-wrap
 msgid "Setting apt sources"
-msgstr ""
+msgstr "Fastsette apt-kilder"
 
 #. type: Target for macro image
 #: src/getting-started/updating-linuxcnc.adoc:104
-#, fuzzy, no-wrap
-#| msgid "images/spinbutton.png"
+#, no-wrap
 msgid "images/upgrading-to-2.9.png"
-msgstr "images/spinbutton.png"
+msgstr "images/upgrading-to-2.9.png"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:109
@@ -57464,13 +57492,13 @@ msgstr ""
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:116
 msgid "The process again differs depending on your platform."
-msgstr ""
+msgstr "Igjen så er prosessen annerledes avhengig av platformen din."
 
 #. type: Title ====
 #: src/getting-started/updating-linuxcnc.adoc:117
 #, no-wrap
 msgid "Debian Buster, Bullseye and Bookworm"
-msgstr ""
+msgstr "Debian Buster, Bullseye og Bookworm"
 
 #. type: Plain text
 #: src/getting-started/updating-linuxcnc.adoc:120
@@ -217723,10 +217751,9 @@ msgstr ""
 
 #. type: TP
 #: man/man9/plasmac.9:444
-#, fuzzy, no-wrap
-#| msgid "B<plasmac.ok-sample-threshold> float in (default: I<10>)"
+#, no-wrap
 msgid "B<plasmac.creep-speed> float in (default: I<0>)"
-msgstr "B<plasmac.ok-sample-threshold> float inn (forvalgt: I<10>)"
+msgstr "B<plasmac.creep-speed> float inn (forvalgt: I<0>)"
 
 #. type: Plain text
 #: man/man9/plasmac.9:447

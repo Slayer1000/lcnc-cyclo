@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-02-07 16:17+0100\n"
-"PO-Revision-Date: 2024-03-07 12:26+0000\n"
+"PO-Revision-Date: 2024-03-09 08:02+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -146517,12 +146517,21 @@ msgid ""
 "requested in one read/write then the variable number are sequential after "
 "the first one."
 msgstr ""
+"(старшие и младшие байты объединяются для создания 16-битного значения, а "
+"затем передаются в переменную ClassicLadder.) Регистры чтения могут быть "
+"сопоставлены с %W или %QW (внутренняя память или выходные контакты HAL). "
+"Регистры записи могут быть сопоставлены с %W, %QW или %IW (внутренняя "
+"память, выходные контакты HAL или входные контакты HAL). Номер переменной "
+"будет начинаться с номера, введенного в столбце страницы настройки реестра "
+"ввода-вывода Modbus:  'First variable mapped'. Если за одно чтение/запись "
+"запрашивается несколько регистров, то номера переменных идут последовательно "
+"после первого."
 
 #. type: Title ===
 #: src/ladder/classic-ladder.adoc:877
 #, no-wrap
 msgid "MODBUS Bugs"
-msgstr ""
+msgstr "Ошибки MODBUS"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:880
@@ -146530,6 +146539,8 @@ msgid ""
 "In compare blocks the function %W=ABS(%W1-%W2) is accepted but does not "
 "compute properly. only %W0=ABS(%W1) is currently legal."
 msgstr ""
+"В блоках сравнения функция %W=ABS(%W1-%W2) принимается, но не вычисляется "
+"должным образом. в настоящее время разрешен только %W0=ABS(%W1)."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:882
@@ -146538,6 +146549,9 @@ msgid ""
 "ClassicLadder to initialize Modbus.  You must initialize Modbus when you "
 "first load the GUI by adding '--modmaster'."
 msgstr ""
+"При загрузке программы релейной логики она загружает информацию Modbus, но "
+"не говорит ClassicLadder инициализировать Modbus. Вы должны инициализировать "
+"Modbus при первой загрузке ГИП, добавив --modmaster."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:883
@@ -146545,6 +146559,9 @@ msgid ""
 "If the section manager is placed on top of the section display, across the "
 "scroll bar and exit is clicked the non-realtime program crashes."
 msgstr ""
+"Если менеджер разделов расположен в верхней части экрана раздела, поперек "
+"полосы прокрутки и при нажатии кнопки exit, программа, работающая не в "
+"режиме реального времени, аварийно завершает работу."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:884
@@ -146552,17 +146569,21 @@ msgid ""
 "When using '--modmaster' you must load the ladder program at the same time "
 "or else only TCP will work."
 msgstr ""
+"При использовании '--modmaster' вы должны одновременно загрузить программу "
+"релейной логики, иначе будет работать только TCP."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:885
 msgid "reading/writing multiple registers in Modbus has checksum errors."
 msgstr ""
+"чтение/запись нескольких регистров в Modbus приводит к ошибкам контрольной "
+"суммы."
 
 #. type: Title ==
 #: src/ladder/classic-ladder.adoc:886
 #, no-wrap
 msgid "Setting up ClassicLadder"
-msgstr ""
+msgstr "Настройка ClassicLadder"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:890
@@ -146571,6 +146592,10 @@ msgid ""
 "StepConf Wizard generated config.  On the advanced Configuration Options "
 "page of StepConf Wizard check off \"Include ClassicLadder PLC\"."
 msgstr ""
+"В этом разделе мы рассмотрим шаги, необходимые для добавления ClassicLadder "
+"в конфигурацию, созданную мастером StepConf. На странице дополнительных "
+"параметров конфигурации мастера StepConf установите флажок \"Include "
+"ClassicLadder PLC\"."
 
 #. type: Block title
 #: src/ladder/classic-ladder.adoc:892
@@ -146582,25 +146607,27 @@ msgstr "StepConf ClassicLadder"
 #: src/ladder/classic-ladder.adoc:893
 #, no-wrap
 msgid "Stepconf ClassicLadder"
-msgstr ""
+msgstr "Stepconf ClassicLadder"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:893
 #, no-wrap
 msgid "images/stepconf_ladder.png"
-msgstr ""
+msgstr "images/stepconf_ladder.png"
 
 #. type: Title ===
 #: src/ladder/classic-ladder.adoc:895
 #, no-wrap
 msgid "Add the Modules"
-msgstr ""
+msgstr "Добавление модулей"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:898
 msgid ""
 "If you used the StepConf Wizard to add ClassicLadder you can skip this step."
 msgstr ""
+"Если вы использовали мастер StepConf для добавления ClassicLadder, вы можете "
+"пропустить этот шаг."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:901
@@ -146608,28 +146635,30 @@ msgid ""
 "To manually add ClassicLadder you must first add the modules.  This is done "
 "by adding a couple of lines to the custom.hal file."
 msgstr ""
+"Чтобы добавить ClassicLadder вручную, вам необходимо сначала добавить "
+"модули. Это делается добавлением пары строк в файл custom.hal."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:903
 msgid "This line loads the real time module:"
-msgstr ""
+msgstr "Эта строка загружает модуль реального времени:"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:910
 msgid "This line adds the ClassicLadder function to the servo thread:"
-msgstr ""
+msgstr "Эта строка добавляет функцию ClassicLadder в поток сервопривода:"
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:914
 #, no-wrap
 msgid "addf classicladder.0.refresh servo-thread\n"
-msgstr ""
+msgstr "addf classicladder.0.refresh servo-thread\n"
 
 #. type: Title ===
 #: src/ladder/classic-ladder.adoc:916
 #, no-wrap
 msgid "Adding Ladder Logic"
-msgstr ""
+msgstr "Добавление лестничной логики"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:928
@@ -146644,47 +146673,58 @@ msgid ""
 "it is possible to have more than one circuit in a run the results are not "
 "predictable."
 msgstr ""
+"Теперь запустите свою конфигурацию и выберите \"File/Ladder Editor\", чтобы "
+"открыть графический интерфейс ClassicLadder. Вы должны увидеть пустое окно "
+"Section Display и Sections Manager, как показано выше. В окне Section "
+"Display откройте Редактор. В окне редактора выберите Modify. Теперь "
+"появляется окно Properties , и в Section Display отображается сетка. Сетка — "
+"это одна ступенька лестницы. Ступенька может содержать ветви. Простая "
+"ступенька имеет один вход, соединительную линию и один выход. Ступенька "
+"может иметь до шести горизонтальных ветвей. Несмотря на то, что в одной "
+"ступеньке можно использовать более одной трассы, результаты непредсказуемы."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/classic-ladder.adoc:930 src/ladder/classic-ladder.adoc:931
 #, no-wrap
 msgid "Section Display with Grid"
-msgstr ""
+msgstr "Section Display с сеткой"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:931
 #, no-wrap
 msgid "images/Section_Display_Grid.png"
-msgstr ""
+msgstr "images/Section_Display_Grid.png"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:934
 msgid "Now click on the N.O. input in the Editor Window."
-msgstr ""
+msgstr "Теперь нажмите на Н.Р. вход в окне редактора."
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:937
 #, no-wrap
 msgid "images/Editor_NO_Input.png"
-msgstr ""
+msgstr "images/Editor_NO_Input.png"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:940
 msgid ""
 "Now click in the upper left grid to place the N.O. Input into the ladder."
 msgstr ""
+"Теперь щелкните в верхней левой сетке, чтобы разместить Н.Р. Войдите в "
+"лестницу."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/classic-ladder.adoc:942 src/ladder/classic-ladder.adoc:943
 #, no-wrap
 msgid "Section Display with Input"
-msgstr ""
+msgstr "Section Display с вводом"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:943
 #, no-wrap
 msgid "images/Section_Display_Build01.png"
-msgstr ""
+msgstr "images/Section_Display_Build01.png"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:947
@@ -146693,18 +146733,22 @@ msgid ""
 "the Horizontal Connection to connect the two.  It should look like the "
 "following. If not, use the Eraser to remove unwanted sections."
 msgstr ""
+"Повторите вышеуказанные шаги, чтобы добавить Н.Р. выход в верхнюю правую "
+"сетку и используйте горизонтальное соединение, чтобы соединить их. Это "
+"должно выглядеть следующим образом. Если нет, используйте Eraser, чтобы "
+"удалить ненужные участки."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/classic-ladder.adoc:949 src/ladder/classic-ladder.adoc:950
 #, no-wrap
 msgid "Section Display with Rung"
-msgstr ""
+msgstr "Section Display со ступенькой"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:950
 #, no-wrap
 msgid "images/Section_Display_Build02.png"
-msgstr ""
+msgstr "images/Section_Display_Build02.png"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:954
@@ -146712,18 +146756,20 @@ msgid ""
 "Now click on the OK button in the Editor window.  Now your Section Display "
 "should look like this:"
 msgstr ""
+"Теперь нажмите кнопку ОК в окне Editor. Теперь ваш Section Display должен "
+"выглядеть так:"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/classic-ladder.adoc:956 src/ladder/classic-ladder.adoc:957
 #, no-wrap
 msgid "Section Display Finished"
-msgstr ""
+msgstr "Section Display завершен"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:957
 #, no-wrap
 msgid "images/Section_Display_Build03.png"
-msgstr ""
+msgstr "images/Section_Display_Build03.png"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:962
@@ -146732,18 +146778,21 @@ msgid ""
 "extension will be added automatically.  It should default to the running "
 "config directory as the place to save it."
 msgstr ""
+"Чтобы сохранить новый файл, выберите 'Save As' и дайте ему имя. Расширение ."
+"clp будет добавлено автоматически. По умолчанию в качестве места для его "
+"сохранения должен использоваться текущий каталог конфигурации."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/classic-ladder.adoc:964 src/ladder/classic-ladder.adoc:965
 #, no-wrap
 msgid "Save As Dialog"
-msgstr ""
+msgstr "Диалог Save As"
 
 #. type: Target for macro image
 #: src/ladder/classic-ladder.adoc:965
 #, no-wrap
 msgid "images/SaveAs.png"
-msgstr ""
+msgstr "images/SaveAs.png"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:968
@@ -146751,6 +146800,8 @@ msgid ""
 "Again if you used the StepConf Wizard to add ClassicLadder you can skip this "
 "step."
 msgstr ""
+"Опять же, если вы использовали мастер StepConf для добавления ClassicLadder, "
+"вы можете пропустить этот шаг."
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:971
@@ -146759,12 +146810,15 @@ msgid ""
 "that will load your ladder file.  Close your LinuxCNC session and add this "
 "line to your custom.hal file."
 msgstr ""
+"Чтобы вручную добавить лестницу, вам нужно добавить в файл custom.hal "
+"строку, которая будет загружать ваш файл лестницы. Закройте сеанс LinuxCNC и "
+"добавьте эту строку в файл custom.hal."
 
 #. type: delimited block -
 #: src/ladder/classic-ladder.adoc:975
 #, no-wrap
 msgid "loadusr -w classicladder --nogui MyLadder.clp\n"
-msgstr ""
+msgstr "loadusr -w classicladder --nogui MyLadder.clp\n"
 
 #. type: Plain text
 #: src/ladder/classic-ladder.adoc:979
@@ -146773,19 +146827,22 @@ msgid ""
 "as well.  If you select \"File/Ladder Editor\", the program you created will "
 "show up in the Section Display window."
 msgstr ""
+"Теперь, если вы запустите конфигурацию LinuxCNC, ваша лестничная программа "
+"также будет работать. Если вы выберете \"File/Ladder Editor\", созданная "
+"вами программа появится в окне Section Display."
 
 #. type: Title =
 #: src/ladder/ladder-examples.adoc:5
 #, no-wrap
 msgid "ClassicLadder Examples"
-msgstr ""
+msgstr "ClassicLadder примеры"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/ladder-examples.adoc:13 src/ladder/ladder-examples.adoc:25
 #: src/ladder/ladder-examples.adoc:26
 #, no-wrap
 msgid "Wrapping Counter"
-msgstr ""
+msgstr "Счетчик с предустановкой"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:24
@@ -146799,18 +146856,28 @@ msgid ""
 "triggered and the value is now 0.  The underflow output %Q2 will set the "
 "counter value at the preset when counting backwards."
 msgstr ""
+"Чтобы иметь счетчик, который 'зацикливается', вам необходимо использовать "
+"вывод предустановки и вывод сброса. Когда вы создаете счетчик, установите "
+"предустановку на число, которого вы хотите достичь, прежде чем обнулить ее "
+"до 0. Логика заключается в том, что если значение счетчика превышает "
+"предустановленное значение, то счетчик сбрасывается, и если "
+"антипереполнение, счетчик устанавливается на предустановленное значение. Как "
+"вы можете видеть в примере, когда значение счетчика больше, чем заданное "
+"значение счетчика, срабатывает сброс счетчика, и значение теперь равно 0. "
+"Выход нижнего уровня %Q2 установит значение счетчика на заданное значение "
+"при обратном счете."
 
 #. type: Target for macro image
 #: src/ladder/ladder-examples.adoc:26
 #, no-wrap
 msgid "images/wrapping-counter.png"
-msgstr ""
+msgstr "images/wrapping-counter.png"
 
 #. type: Title ==
 #: src/ladder/ladder-examples.adoc:28
 #, no-wrap
 msgid "Reject Extra Pulses"
-msgstr ""
+msgstr "Отклонить дополнительные импульсы"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:38
@@ -146823,24 +146890,32 @@ msgid ""
 "Using a normally closed contact %TM0.Q the output of the timer blocks any "
 "further inputs from reaching our output until it times out."
 msgstr ""
+"В этом примере показано, как отклонить лишние импульсы на входе. "
+"Предположим, что входной импульс %I0 имеет раздражающую привычку давать "
+"дополнительный импульс, который портит нашу логику. TOF (задержка выключения "
+"таймера) предотвращает попадание дополнительного импульса на наш очищенный "
+"выход %Q0. Это работает так: когда таймер получает входной сигнал, выход "
+"таймера включается на время, установленное в настройках времени. Используя "
+"нормально закрытый контакт %TM0.Q, выход таймера блокирует любые дальнейшие "
+"входы от достижения нашего выхода до тех пор, пока не истечет время ожидания."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/ladder-examples.adoc:39 src/ladder/ladder-examples.adoc:40
 #, no-wrap
 msgid "Reject Extra Pulse"
-msgstr ""
+msgstr "Отклонить дополнительный импульс"
 
 #. type: Target for macro image
 #: src/ladder/ladder-examples.adoc:40
 #, no-wrap
 msgid "images/extra-pulse-reject.png"
-msgstr ""
+msgstr "images/extra-pulse-reject.png"
 
 #. type: Title ==
 #: src/ladder/ladder-examples.adoc:42
 #, no-wrap
 msgid "External E-Stop"
-msgstr ""
+msgstr "Внешний аварийный останов"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:46
@@ -146848,6 +146923,8 @@ msgid ""
 "The External E-Stop example is in the /config/classicladder/cl-estop folder. "
 "It uses a PyVCP panel to simulate the external components."
 msgstr ""
+"Пример внешнего аварийного останова находится в папке /config/classicladder/"
+"cl-estop. Он использует панель PyVCP для моделирования внешних компонентов."
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:50
@@ -146856,6 +146933,9 @@ msgid ""
 "work together with the internal E-Stop requires a couple of connections "
 "through ClassicLadder."
 msgstr ""
+"Для подключения внешнего аварийного останова к LinuxCNC и совместной работы "
+"внешнего аварийного останова с внутренним аварийным остановом требуется "
+"несколько подключений через ClassicLadder."
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:54
@@ -146863,6 +146943,9 @@ msgid ""
 "First we have to open the E-Stop loop in the main HAL file by commenting out "
 "by adding the pound sign as shown or removing the following lines."
 msgstr ""
+"Сначала нам нужно открыть цикл аварийного останова в основном файле HAL, "
+"закомментировав его, добавив знак решетки, как показано, или удалив "
+"следующие строки."
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:59
@@ -146871,40 +146954,47 @@ msgid ""
 "# net estop-out <= iocontrol.0.user-enable-out\n"
 "# net estop-out => iocontrol.0.emc-enable-in\n"
 msgstr ""
+"# net estop-out <= iocontrol.0.user-enable-out\n"
+"# net estop-out => iocontrol.0.emc-enable-in\n"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:63
 msgid ""
 "Next we add ClassicLadder to our custom.hal file by adding these two lines:"
 msgstr ""
+"Затем мы добавляем ClassicLadder в наш файл custom.hal, добавляя эти две "
+"строки:"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:71
 msgid "Next we run our config and build the ladder as shown here."
 msgstr ""
+"Далее мы запускаем нашу конфигурацию и строим лестницу, как показано здесь."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/ladder-examples.adoc:73 src/ladder/ladder-examples.adoc:74
 #, no-wrap
 msgid "E-Stop Section Display"
-msgstr ""
+msgstr "E-Stop Section Display"
 
 #. type: Target for macro image
 #: src/ladder/ladder-examples.adoc:74
 #, no-wrap
 msgid "images/EStop_Section_Display.png"
-msgstr ""
+msgstr "images/EStop_Section_Display.png"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:78
 msgid ""
 "After building the ladder select Save As and save the ladder as estop.clp"
 msgstr ""
+"После построения лестницы выберите Save As и сохраните лестницу как estop."
+"clp."
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:80
 msgid "Now add the following line to your custom.hal file."
-msgstr ""
+msgstr "Теперь добавьте следующую строку в файл custom.hal."
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:85
@@ -146913,36 +147003,38 @@ msgid ""
 "# Load the ladder\n"
 "loadusr classicladder --nogui estop.clp\n"
 msgstr ""
+"# Load the ladder\n"
+"loadusr classicladder --nogui estop.clp\n"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:88
 msgid "I/O assignments"
-msgstr ""
+msgstr "I/O назначения"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:90
 msgid "%I0 = Input from the PyVCP panel simulated E-Stop (the checkbox)"
-msgstr ""
+msgstr "%I0 = Ввод с панели PyVCP, имитирующий аварийный останов (флажок)"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:91
 msgid "%I1 = Input from LinuxCNC's E-Stop"
-msgstr ""
+msgstr "%I1 = Ввод от аварийного останова LinuxCNC"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:92
 msgid "%I2 = Input from LinuxCNC's E-Stop Reset Pulse"
-msgstr ""
+msgstr "%I2 = Ввод импульса сброса аварийного останова LinuxCNC"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:93
 msgid "%I3 = Input from the PyVCP panel reset button"
-msgstr ""
+msgstr "%I3 = Ввод от кнопки сброса панели PyVCP"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:94
 msgid "%Q0 = Output to LinuxCNC to enable"
-msgstr ""
+msgstr "%Q0 = Вывод в LinuxCNC для разрешения"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:96
@@ -146950,17 +147042,19 @@ msgid ""
 "%Q1 = Output to external driver board enable pin (use a N/C output if your "
 "board had a disable pin)"
 msgstr ""
+"%Q1 = Выход на контакт включения внешней платы драйвера (используйте выход "
+"Н.З., если на вашей плате есть контакт запрета)"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:98
 msgid "Next we add the following lines to the custom_postgui.hal file"
-msgstr ""
+msgstr "Затем мы добавляем следующие строки в файл custom_postgui.hal."
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:102
 #, no-wrap
 msgid "# E-Stop example using PyVCP buttons to simulate external components\n"
-msgstr ""
+msgstr "# E-Stop example using PyVCP buttons to simulate external components\n"
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:105
@@ -146969,6 +147063,8 @@ msgid ""
 "# The PyVCP checkbutton simulates a normally closed external E-Stop\n"
 "net ext-estop classicladder.0.in-00 <= pyvcp.py-estop\n"
 msgstr ""
+"# The PyVCP checkbutton simulates a normally closed external E-Stop\n"
+"net ext-estop classicladder.0.in-00 <= pyvcp.py-estop\n"
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:108
@@ -146977,6 +147073,8 @@ msgid ""
 "# Request E-Stop Enable from LinuxCNC\n"
 "net estop-all-ok iocontrol.0.emc-enable-in <= classicladder.0.out-00\n"
 msgstr ""
+"# Request E-Stop Enable from LinuxCNC\n"
+"net estop-all-ok iocontrol.0.emc-enable-in <= classicladder.0.out-00\n"
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:111
@@ -146985,6 +147083,8 @@ msgid ""
 "# Request E-Stop Enable from PyVCP or external source\n"
 "net ext-estop-reset classicladder.0.in-03 <= pyvcp.py-reset\n"
 msgstr ""
+"# Request E-Stop Enable from PyVCP or external source\n"
+"net ext-estop-reset classicladder.0.in-03 <= pyvcp.py-reset\n"
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:114
@@ -146993,6 +147093,9 @@ msgid ""
 "# This line resets the E-Stop from LinuxCNC\n"
 "net emc-reset-estop iocontrol.0.user-request-enable => classicladder.0.in-02\n"
 msgstr ""
+"# This line resets the E-Stop from LinuxCNC\n"
+"net emc-reset-estop iocontrol.0.user-request-enable => classicladder.0.in-"
+"02\n"
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:117
@@ -147001,6 +147104,8 @@ msgid ""
 "# This line enables LinuxCNC to unlatch the E-Stop in ClassicLadder\n"
 "net emc-estop iocontrol.0.user-enable-out => classicladder.0.in-01\n"
 msgstr ""
+"# This line enables LinuxCNC to unlatch the E-Stop in ClassicLadder\n"
+"net emc-estop iocontrol.0.user-enable-out => classicladder.0.in-01\n"
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:120
@@ -147009,6 +147114,8 @@ msgid ""
 "# This line turns on the green indicator when out of E-Stop\n"
 "net estop-all-ok => pyvcp.py-es-status\n"
 msgstr ""
+"# This line turns on the green indicator when out of E-Stop\n"
+"net estop-all-ok => pyvcp.py-es-status\n"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:124
@@ -147016,6 +147123,9 @@ msgid ""
 "Next we add the following lines to the panel.xml file. Note you have to open "
 "it with the text editor not the default html viewer."
 msgstr ""
+"Затем мы добавляем следующие строки в файл Panel.xml. Обратите внимание, что "
+"вам нужно открыть его с помощью текстового редактора, а не средства "
+"просмотра HTML по умолчанию."
 
 #. type: delimited block -
 #: src/ladder/ladder-examples.adoc:146
@@ -147041,23 +147151,42 @@ msgid ""
 "</button>\n"
 "</pyvcp>\n"
 msgstr ""
+"<pyvcp>\n"
+"<vbox>\n"
+"<label><text>\"E-Stop Demo\"</text></label>\n"
+"<led>\n"
+"<halpin>\"py-es-status\"</halpin>\n"
+"<size>50</size>\n"
+"<on_color>\"green\"</on_color>\n"
+"<off_color>\"red\"</off_color>\n"
+"</led>\n"
+"<checkbutton>\n"
+"<halpin>\"py-estop\"</halpin>\n"
+"<text>\"E-Stop\"</text>\n"
+"</checkbutton>\n"
+"</vbox>\n"
+"<button>\n"
+"<halpin>\"py-reset\"</halpin>\n"
+"<text>\"Reset\"</text>\n"
+"</button>\n"
+"</pyvcp>\n"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:149
 msgid "Now start up your config and it should look like this."
-msgstr ""
+msgstr "Теперь запустите свою конфигурацию, и она должна выглядеть так."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/ladder-examples.adoc:151 src/ladder/ladder-examples.adoc:152
 #, no-wrap
 msgid "AXIS E-Stop"
-msgstr ""
+msgstr "AXIS E-Stop"
 
 #. type: Target for macro image
 #: src/ladder/ladder-examples.adoc:152
 #, no-wrap
 msgid "images/axis_cl-estop.png"
-msgstr ""
+msgstr "images/axis_cl-estop.png"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:159
@@ -147068,13 +147197,19 @@ msgid ""
 "must press it again to clear it. You cannot reset from the external after "
 "you do an E-Stop in AXIS."
 msgstr ""
+"Обратите внимание, что в этом примере, как и в реальной жизни, вы должны "
+"очистить удаленный аварийный останов (имитируемый флажком), прежде чем "
+"аварийный останов AXIS или внешний сброс переведут вас в режим ВЫКЛ. Если "
+"кнопка аварийного останова на экране AXIS была нажата, вам придется нажать "
+"ее еще раз, чтобы очистить ее. Вы не можете выполнить сброс с внешнего "
+"устройства после выполнения аварийного останова в AXIS."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/ladder/ladder-examples.adoc:160 src/ladder/ladder-examples.adoc:166
 #: src/ladder/ladder-examples.adoc:167
 #, no-wrap
 msgid "Timer/Operate Example"
-msgstr ""
+msgstr "Timer/Operate пример"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:164
@@ -147082,12 +147217,14 @@ msgid ""
 "In this example we are using the Operate block to assign a value to the "
 "timer preset based on if an input is on or off."
 msgstr ""
+"В этом примере мы используем блок Operate для присвоения значения "
+"предустановке таймера в зависимости от того, включен или выключен вход."
 
 #. type: Target for macro image
 #: src/ladder/ladder-examples.adoc:167
 #, no-wrap
 msgid "images/Tmr_Section_Display.png"
-msgstr ""
+msgstr "images/Tmr_Section_Display.png"
 
 #. type: Plain text
 #: src/ladder/ladder-examples.adoc:171
@@ -147095,6 +147232,9 @@ msgid ""
 "In this case %I0 is true so the timer preset value is 10. If %I0 was false "
 "the timer preset would be 5."
 msgstr ""
+"В этом случае %I0 имеет значение true, поэтому предустановленное значение "
+"таймера равно 10. Если %I0 было ложным, предустановленное значение таймера "
+"будет равно 5."
 
 #. type: Title =
 #: src/ladder/ladder-intro.adoc:5

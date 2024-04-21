@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-04-08 19:26+0200\n"
-"PO-Revision-Date: 2024-03-11 16:39+0000\n"
+"PO-Revision-Date: 2024-04-21 04:54+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -4371,19 +4371,13 @@ msgstr "Kompilieren (bauen) für Gentoo"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:389
-#, fuzzy
-#| msgid ""
-#| "Building on Gentoo is possible, but not supported.  Be sure you are "
-#| "running a disktop profile.  This project uses the Tk Widget Set, "
-#| "asciidoc, and has some other dependencies.  They should be installed as "
-#| "root:"
 msgid ""
 "Building on Gentoo is possible, but not supported.  Be sure you are running "
 "a desktop profile.  This project uses the Tk Widget Set, asciidoc, and has "
 "some other dependencies.  They should be installed as root:"
 msgstr ""
 "Bauen auf Gentoo ist möglich, aber nicht unterstützt. Achten Sie darauf, "
-"dass Sie ein Disktop-Profil ausführen. Dieses Projekt verwendet das Tk "
+"dass Sie ein Desktop-Profil ausführen. Dieses Projekt verwendet das Tk "
 "Widget Set, Asciidoc und hat einige andere Abhängigkeiten. Sie sollten als "
 "root installiert werden:"
 
@@ -62075,10 +62069,10 @@ msgstr "G"
 
 #. type: Table
 #: src/gcode/overview.adoc:127
-#, fuzzy, no-wrap
-#| msgid "General function (See table  <<cap:modal-groups,Modal Groups>>)"
+#, no-wrap
 msgid "General function (See table  <<cap:modal-groups,G-code Modal Groups>>)"
-msgstr "Allgemeine Funktion (siehe Tabelle <cap:modal-groups,Modale Gruppen>>)"
+msgstr ""
+"Allgemeine Funktion (siehe Tabelle <cap:modal-groups,G-Code Modale Gruppen>>)"
 
 #. type: Table
 #: src/gcode/overview.adoc:128
@@ -62149,10 +62143,11 @@ msgstr "M"
 
 #. type: Table
 #: src/gcode/overview.adoc:134
-#, fuzzy, no-wrap
-#| msgid "Miscellaneous function (See table  <<cap:modal-groups,Modal Groups>>)"
+#, no-wrap
 msgid "Miscellaneous function (See table  <<tbl:mcodes-modal-groups,M-code Modal Groups>>)"
-msgstr "Verschiedene Funktionen (siehe Tabelle <cap:modal-groups,Modal Groups>>)"
+msgstr ""
+"Verschiedene Funktionen (siehe Tabelle <cap:modal-groups,M-Code Modale "
+"Gruppen>>)"
 
 #. type: Table
 #: src/gcode/overview.adoc:134
@@ -62563,16 +62558,6 @@ msgstr "Persistenz"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:253
-#, fuzzy
-#| msgid ""
-#| "When LinuxCNC is shut down, volatile parameters lose their values. All "
-#| "parameters except numbered parameters in the current persistent range "
-#| "footnote:[persistent_range,The range of persistent parameters may change "
-#| "as development progresses. This range is currently 5161- 5390. It is "
-#| "defined in the '_required_parameters array' in file the src/emc/rs274ngc/"
-#| "interp_array.cc .] are volatile.  Persistent parameters are saved in the ."
-#| "var file and restored to their previous values when LinuxCNC is started "
-#| "again. Volatile numbered parameters are reset to zero."
 msgid ""
 "When LinuxCNC is shut down, volatile parameters lose their values. All "
 "parameters except numbered parameters in the current persistent range "
@@ -62587,8 +62572,8 @@ msgstr ""
 "Werte. Alle Parameter mit Ausnahme der nummerierten Parameter im aktuellen "
 "persistenten Bereich footnote:[persistent_range,Der Bereich der persistenten "
 "Parameter kann sich mit fortschreitender Entwicklung ändern. Dieser Bereich "
-"liegt derzeit zwischen 5161 und 5390. Er ist im Array '_required_parameters' "
-"in der Datei src/emc/rs274ngc/interp_array.cc definiert.] sind flüchtig.  "
+"liegt derzeit zwischen 5161 und 5390. Die im Array 'required_parameters' in "
+"der Datei src/emc/rs274ngc/interp_array.cc definiert.] sind flüchtig.  "
 "Persistente Parameter werden in der .var-Datei gespeichert und auf ihre "
 "vorherigen Werte zurückgesetzt, wenn LinuxCNC erneut gestartet wird. "
 "Flüchtige nummerierte Parameter werden auf Null zurückgesetzt."
@@ -62756,19 +62741,14 @@ msgstr "'5181-5189' - \"G30\" Home für X, Y, Z, A, B, C, U, V & W. Persistent."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:314
-#, fuzzy
-#| msgid ""
-#| "'5210' - 1 if \"G52\" or \"G92\" offset is currently applied, 0 "
-#| "otherwise.  Volatile by default; persistent if 'DISABLE_G92_PERSISTENCE = "
-#| "1' in the '[RS274NGC]' section of the INI file."
 msgid ""
 "'5210' - 1 if \"G52\" or \"G92\" offset is currently applied, 0 otherwise.  "
 "Persistent by default; volatile if 'DISABLE_G92_PERSISTENCE = 1' in the "
 "'[RS274NGC]' section of the INI file."
 msgstr ""
 "'5210' - 1, wenn \"G52\"- oder \"G92\"-Offset derzeit angewendet wird, sonst "
-"0.  Standardmäßig flüchtig; beständig, wenn 'DISABLE_G92_PERSISTENCE = 1' im "
-"Abschnitt '[RS274NGC]' der INI-Datei."
+"0.  Standardmäßig persistent, flüchtig wenn 'DISABLE_G92_PERSISTENCE = 1' im "
+"Abschnitt '[RS274NGC]' der INI-Datei gesetzt."
 
 #. type: Plain text
 #: src/gcode/overview.adoc:318
@@ -65200,10 +65180,9 @@ msgstr "M0, M1, M2, M30, M60"
 
 #. type: Table
 #: src/gcode/overview.adoc:967
-#, fuzzy, no-wrap
-#| msgid "Units (Group 6)"
+#, no-wrap
 msgid "I/O Pins (Group 5)"
-msgstr "Einheiten (Gruppe 6)"
+msgstr "E/A (engl. I/O) Pins (Gruppe 5)"
 
 #. type: Table
 #: src/gcode/overview.adoc:969
@@ -65215,10 +65194,9 @@ msgstr ""
 
 #. type: Table
 #: src/gcode/overview.adoc:969
-#, fuzzy, no-wrap
-#| msgid "Toolchange ('Group 6')"
+#, no-wrap
 msgid "Toolchange (Group 6)"
-msgstr "Werkzeugwechsel ('Gruppe 6')"
+msgstr "Werkzeugwechsel (Gruppe 6)"
 
 #. type: Table
 #: src/gcode/overview.adoc:970
@@ -69084,10 +69062,9 @@ msgstr "LinuxCNC direkt nach der Installation"
 
 #. type: Table
 #: src/getting-started/getting-linuxcnc.adoc:262
-#, fuzzy, no-wrap
-#| msgid "simulation only"
+#, no-wrap
 msgid "simulation ONLY"
-msgstr "nur Simulation"
+msgstr "NUR Simulation"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:265
@@ -109591,24 +109568,23 @@ msgstr "Camview-Registerkarte"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1175
-#, fuzzy, no-wrap
-#| msgid ""
-#| "If the recognized webcam is connected, this tab will display the video image overlaid with a cross-hair, circle and degree readout. This can be adjusted to suit a part feature for such things as touchoff. The underlying library uses openCV Python module to connect to the webcam.\n"
-#| "To adjust the X or Y size aspect ratio, look in the preference file for: +"
+#, no-wrap
 msgid ""
 "If the recognized webcam is connected, this tab will display the video image overlaid with a cross-hair, circle and degree readout. This can be adjusted to suit a part feature for such things as touchoff. The underlying library uses openCV Python module to connect to the webcam.\n"
 "To adjust the X or Y size aspect ratio, or camera number, look in the preference file for: +"
 msgstr ""
-"Wenn die erkannte Webcam angeschlossen ist, wird auf dieser Registerkarte das Videobild mit einem Fadenkreuz überlagert angezeigt einem Kreis und einer Gradanzeige überlagert. Dies kann angepasst werden, um ein Teilmerkmal für solche Dinge wie Touchoff anzupassen. Die zugrunde liegende Bibliothek verwendet das openCV-Python-Modul, um eine Verbindung zur Webcam herzustellen.\n"
-"Um das X- oder Y-Größe-Aspektverhältnis anzupassen, schauen Sie in der Präferenzdatei für: +"
+"Wenn die erkannte Webcam angeschlossen ist, wird auf dieser Registerkarte "
+"das Videobild mit einem Fadenkreuz überlagert angezeigt einem Kreis und "
+"einer Gradanzeige überlagert. Dies kann angepasst werden, um ein Teilmerkmal "
+"für solche Dinge wie Touchoff anzupassen. Die zugrunde liegende Bibliothek "
+"verwendet das openCV-Python-Modul, um eine Verbindung zur Webcam "
+"herzustellen.\n"
+"Um das X- oder Y-Größe-Aspektverhältnis anzupassen, oder die Nummer der "
+"Kamea, schauen Sie in der Präferenzdatei nach: +"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:1181
-#, fuzzy, no-wrap
-#| msgid ""
-#| "[CUSTOM_FORM_ENTRIES]\n"
-#| "Camview xscale = 100\n"
-#| "Camview yscale = 100\n"
+#, no-wrap
 msgid ""
 "[CUSTOM_FORM_ENTRIES]\n"
 "Camview xscale = 100\n"
@@ -109618,6 +109594,7 @@ msgstr ""
 "[CUSTOM_FORM_ENTRIES]\n"
 "Camview xscale = 100\n"
 "Camview yscale = 100\n"
+"Camview cam number = 0\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1186
@@ -123057,10 +123034,9 @@ msgstr "Alle \"<Optionen>\" müssen vor \"<Bildschirmname>\" stehen."
 
 #. type: Block title
 #: src/gui/qtvcp-vcp-panels.adoc:204
-#, fuzzy, no-wrap
-#| msgid "Options"
+#, no-wrap
 msgid "Qtvcp Options"
-msgstr "Optionen"
+msgstr "QtVCP Optionen"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:208
@@ -123120,16 +123096,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:221
-#, fuzzy
-#| msgid ""
-#| "You can add window width and height size, rotation increment, and camera "
-#| "number from the INI with -o options."
 msgid ""
 "For instance you can add window width and height size, rotation increment, "
 "and camera number from the INI with -o options."
 msgstr ""
-"Sie können Breite und Höhe des Fensters, Drehung und Kameranummer in der INI "
-"mit der Option -o hinzufügen."
+"Zu Beispiel können Breite und Höhe des Fensters, Drehung und Kameranummer in "
+"der INI mit der Option -o hinzugefügt werden."
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:223
@@ -123204,19 +123176,17 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtvcp-vcp-panels.adoc:243
-#, fuzzy, no-wrap
-#| msgid ""
-#| "[MDI_COMMAND_LIST]\n"
-#| "MDI_COMMAND=G10 L20 P1 X0 Y0,Set XY\\nOrigin\n"
-#| "MDI_COMMAND=G0 X0 Y0,Go To\\nOrigin\n"
+#, no-wrap
 msgid ""
 "[MDI_COMMAND_LIST]\n"
 "MDI_COMMAND_CAM_ALIGN1=G10 L20 P1 X0 Y0,Set XY\\nOrigin\n"
 "MDI_COMMAND_CAM_ALIGN2=G0 X0 Y0,Go To\\nOrigin\n"
 msgstr ""
 "[MDI_COMMAND_LIST]\n"
-"MDI_COMMAND=G10 L20 P1 X0 Y0,Set XY\\nOrigin\n"
-"MDI_COMMAND=G0 X0 Y0,Go To\\nOrigin\n"
+"MDI_COMMAND_CAM_ALIGN1=G10 L20 P1 X0 Y0,Set XY\\n"
+"Origin\n"
+"MDI_COMMAND_CAM_ALIGN2=G0 X0 Y0,Go To\\n"
+"Origin\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:247
@@ -143562,10 +143532,9 @@ msgstr "link:../man/man9/div2.9.html[div2]"
 
 #. type: Table
 #: src/hal/components.adoc:206
-#, fuzzy, no-wrap
-#| msgid "Quotient of two floating point input"
+#, no-wrap
 msgid "Quotient of two floating point inputs."
-msgstr "Quotient aus zwei Fließkomma-Eingaben"
+msgstr "Quotient aus zwei Fließkomma-Eingaben."
 
 #. type: Table
 #: src/hal/components.adoc:207
@@ -228703,10 +228672,9 @@ msgstr ""
 
 #. type: TP
 #: man/man1/wj200_vfd.1:22
-#, fuzzy, no-wrap
-#| msgid "B<wj200-vfd.>I<N>B<.reverse> bit in "
+#, no-wrap
 msgid "B<wj200-vfd.>I<N>B<.motor-reverse> bit out "
-msgstr "B<wj200-vfd.>I<N>B<.reverse> bit in "
+msgstr "B<wj200-vfd.>I<N>B<.motor-reverse> bit out "
 
 #. type: Plain text
 #: man/man1/wj200_vfd.1:25
@@ -228750,10 +228718,9 @@ msgstr "B<wj200-vfd.>I<N>B<.is-at-speed> bit out "
 
 #. type: TP
 #: man/man1/wj200_vfd.1:40
-#, fuzzy, no-wrap
-#| msgid "B<wj200-vfd.>I<N>B<.is-at-speed> bit out "
+#, no-wrap
 msgid "B<wj200-vfd.>I<N>B<.is-stopped> bit out "
-msgstr "B<wj200-vfd.>I<N>B<.is-at-speed> bit out "
+msgstr "B<wj200-vfd.>I<N>B<.is-stopped> bit out "
 
 #. type: Plain text
 #: man/man1/wj200_vfd.1:43
@@ -228798,10 +228765,9 @@ msgstr "B<wj200-vfd.>I<N>B<.mbslaveaddr> u32 rw "
 
 #. type: TP
 #: man/man1/wj200_vfd.1:62
-#, fuzzy, no-wrap
-#| msgid "B<near.>I<N>B<.scale> float rw (default: I<1>)"
+#, no-wrap
 msgid "B<wj200-vfd.>I<N>B<.frequency-scale> float rw (default: I<1>)"
-msgstr "B<near.>I<N>B<.scale> float rw (Standard: I<1>)"
+msgstr "B<wj200-vfd.>I<N>B<.frequency-scale> float rw (Voreinstellung: I<1>)"
 
 #. type: Plain text
 #: man/man1/wj200_vfd.1:65
@@ -238102,16 +238068,12 @@ msgstr "bitslice - Konvertiert eine vorzeichenlose 32-Eingabe in einzelne Bits"
 
 #. type: Plain text
 #: man/man9/bitslice.9:16
-#, fuzzy
-#| msgid ""
-#| "B<loadrt bitslice [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-#| "[personality=>I<P,P,...>B<]>"
 msgid ""
 "B<loadrt bitslice [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
 "[personality=>I<P1,P2,...>B<]>"
 msgstr ""
 "B<loadrt bitslice [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-"[personality=>I<P,P,...>B<]>"
+"[personality=>I<P1,P2,...>B<]>"
 
 #. type: Plain text
 #: man/man9/bitslice.9:22
@@ -242391,16 +242353,12 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/demux.9:16
-#, fuzzy
-#| msgid ""
-#| "B<loadrt demux [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-#| "[personality=>I<P,P,...>B<]>"
 msgid ""
 "B<loadrt demux [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
 "[personality=>I<P1,P2,...>B<]>"
 msgstr ""
 "B<loadrt demux [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-"[personality=>I<P,P,...>B<]>"
+"[personality=>I<P1,P2,...>B<]>"
 
 #. type: Plain text
 #: man/man9/demux.9:27
@@ -242471,10 +242429,8 @@ msgstr "B<demux.>I<N>B<.bargraph> bit rw (Standard: I<0>)"
 
 #. type: Plain text
 #: man/man9/demux.9:47
-#, fuzzy
-#| msgid "B<select8.>I<N>"
 msgid "B<select8>(9)"
-msgstr "B<select8.>I<N>"
+msgstr "B<select8>(9)"
 
 #. type: TH
 #: man/man9/differential.9:9
@@ -244287,16 +244243,12 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/gantry.9:16
-#, fuzzy
-#| msgid ""
-#| "B<loadrt gantry [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-#| "[personality=>I<P,P,...>B<]>"
 msgid ""
 "B<loadrt gantry [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
 "[personality=>I<P1,P2,...>B<]>"
 msgstr ""
 "B<loadrt gantry [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-"[personality=>I<P,P,...>B<]>"
+"[personality=>I<P1,P2,...>B<]>"
 
 #. type: Plain text
 #: man/man9/gantry.9:20
@@ -248825,17 +248777,6 @@ msgstr "(Nicht zu verwechseln mit dem Smart Serial Interface)"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:433
-#, fuzzy
-#| msgid ""
-#| "One pin is created for each SSI instance regardless of data format: (bit, "
-#| "in) hm2_XXXX.NN.ssi.MM.data-incomplete.  This pin will be set \"True\" if "
-#| "the module was still transferring data when the value was read.  When "
-#| "this problem exists there will also be a limited number of error messages "
-#| "printed to the UI.  This pin should be used to monitor whether the "
-#| "problem has been addressed by config changes.  Solutions to the problem "
-#| "dpend on whether the encoder read is being triggered by the hm2dpll phase-"
-#| "locked-loop timer (described above) or by the trigger-encoders function "
-#| "(described below)."
 msgid ""
 "One pin is created for each SSI instance regardless of data format: (bit, "
 "in) hm2_XXXX.NN.ssi.MM.data-incomplete.  This pin will be set \"True\" if "
@@ -248853,8 +248794,8 @@ msgstr ""
 "Fehlermeldungen auf der Benutzeroberfläche ausgegeben.  Dieser Pin sollte "
 "verwendet werden, um zu überwachen, ob das Problem durch "
 "Konfigurationsänderungen behoben wurde.  Die Lösung des Problems hängt davon "
-"ab, ob das Lesen des Encoders durch den hm2dpll-Phase-Locked-Loop-Timer "
-"(oben beschrieben) oder durch die Trigger-Encoders-Funktion (unten "
+"ab, ob das Lesen des Encoders durch den hm2dpll-Phase-Locked-Loop-Timer ("
+"oben beschrieben) oder durch die Trigger-Encoders-Funktion (unten "
 "beschrieben) ausgelöst wird."
 
 #. type: Plain text
@@ -249182,16 +249123,6 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/hostmot2.9:536
-#, fuzzy
-#| msgid ""
-#| "(bit, in) hm2_XXXX.NN.biss.MM.data-incomplete This pin will be set "
-#| "\"True\" if the module was still transferring data when the value was "
-#| "read.  When this problem exists there will also be a limited number of "
-#| "error messages printed to the UI.  This pin should be used to monitor "
-#| "whether the problem has been addressed by config changes.  Solutions to "
-#| "the problem dpend on whether the encoder read is being triggered by the "
-#| "hm2dpll phase-locked-loop timer (described above) or by the trigger-"
-#| "encoders function (described below)."
 msgid ""
 "(bit, in) hm2_XXXX.NN.biss.MM.data-incomplete This pin will be set \"True\" "
 "if the module was still transferring data when the value was read.  When "
@@ -249208,8 +249139,8 @@ msgstr ""
 "Fehlermeldungen auf der Benutzeroberfläche ausgegeben. Dieser Pin sollte "
 "verwendet werden, um zu überwachen, ob das Problem durch "
 "Konfigurationsänderungen behoben wurde.  Die Lösung des Problems hängt davon "
-"ab, ob das Lesen des Encoders durch den hm2dpll-Phase-Locked-Loop-Timer "
-"(oben beschrieben) oder durch die Trigger-Encoders-Funktion (unten "
+"ab, ob das Lesen des Encoders durch den hm2dpll-Phase-Locked-Loop-Timer ("
+"oben beschrieben) oder durch die Trigger-Encoders-Funktion (unten "
 "beschrieben) ausgelöst wird."
 
 #. type: Plain text
@@ -249408,20 +249339,6 @@ msgstr "(bit, in)  joint-pos-fb"
 
 #. type: Plain text
 #: man/man9/hostmot2.9:604
-#, fuzzy
-#| msgid ""
-#| "The Mesa resolver driver has the capability of emulating an absolute "
-#| "encoder using a position file (see the INI-config section of the manual)  "
-#| "and the single-turn absolute operation of resolvers.  At startup, and "
-#| "only if the B<use-position-file> parameter is set to \"True\", the "
-#| "resolver driver will wait for a value to be written by the system to the "
-#| "axis.N.joint-pos-fb pin (which must be netted to this resolver pin)  and "
-#| "will calculate the number of full turns that best matches the current "
-#| "reolver position.  It will then pre-load the driver output with this "
-#| "offset.  This should only be used on systems where axis movement in the "
-#| "unpowered state is unlikely.  This feature will only work properly if the "
-#| "machine is initially homed to \"index\" and if the axis home positions "
-#| "are exactly zero."
 msgid ""
 "The Mesa resolver driver has the capability of emulating an absolute encoder "
 "using a position file (see the INI-config section of the manual)  and the "
@@ -249445,9 +249362,9 @@ msgstr ""
 "Resolverposition passt. Dann wird der Treiberausgang mit diesem Offset "
 "vorbelastet. Dies sollte nur bei Systemen verwendet werden, bei denen eine "
 "Achsenbewegung im stromlosen Zustand unwahrscheinlich ist. Diese Funktion "
-"funktioniert nur dann ordnungsgemäß, wenn die Maschine anfänglich auf "
-"\"Index\" referenziert wird und wenn die Referenzpositionen der Achsen genau "
-"Null sind."
+"funktioniert nur dann ordnungsgemäß, wenn die Maschine anfänglich auf \"Index"
+"\" referenziert wird und wenn die Referenzpositionen der Achsen genau Null "
+"sind."
 
 #. type: TP
 #: man/man9/hostmot2.9:605
@@ -254874,16 +254791,12 @@ msgstr "lincurve - eindimensionale lookup-Tabelle"
 
 #. type: Plain text
 #: man/man9/lincurve.9:16
-#, fuzzy
-#| msgid ""
-#| "B<loadrt lincurve [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-#| "[personality=>I<P,P,...>B<]>"
 msgid ""
 "B<loadrt lincurve [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
 "[personality=>I<P1,P2,...>B<]>"
 msgstr ""
 "B<loadrt lincurve [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-"[personality=>I<P,P,...>B<]>"
+"[personality=>I<P1,P2,...>B<]>"
 
 #. type: Plain text
 #: man/man9/lincurve.9:23
@@ -256286,16 +256199,12 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/max31855.9:16
-#, fuzzy
-#| msgid ""
-#| "B<loadrt max31855 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-#| "[personality=>I<P,P,...>B<]>"
 msgid ""
 "B<loadrt max31855 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
 "[personality=>I<P1,P2,...>B<]>"
 msgstr ""
 "B<loadrt max31855 [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-"[personality=>I<P,P,...>B<]>"
+"[personality=>I<P1,P2,...>B<]>"
 
 #. type: Plain text
 #: man/man9/max31855.9:19
@@ -259194,16 +259103,12 @@ msgstr "moveoff - Komponente für HAL-only Offsets"
 
 #. type: Plain text
 #: man/man9/moveoff.9:16
-#, fuzzy
-#| msgid ""
-#| "B<loadrt moveoff [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-#| "[personality=>I<P,P,...>B<]>"
 msgid ""
 "B<loadrt moveoff [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
 "[personality=>I<P1,P2,...>B<]>"
 msgstr ""
 "B<loadrt moveoff [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]] "
-"[personality=>I<P,P,...>B<]>"
+"[personality=>I<P1,P2,...>B<]>"
 
 #. type: Plain text
 #: man/man9/moveoff.9:28
@@ -263201,10 +263106,8 @@ msgstr "I<VERSION:>"
 
 #. type: Plain text
 #: man/man9/plasmac.9:25
-#, fuzzy
-#| msgid "00"
 msgid "005"
-msgstr "00"
+msgstr "005"
 
 #. type: Plain text
 #: man/man9/plasmac.9:27
@@ -264555,10 +264458,9 @@ msgstr "Brennerimpulszeit (Sekunden)"
 
 #. type: TP
 #: man/man9/plasmac.9:384
-#, fuzzy, no-wrap
-#| msgid "B<plasmac.thc-auto> bit in "
+#, no-wrap
 msgid "B<plasmac.tube-cut> bit in "
-msgstr "B<plasmac.thc-auto> bit in "
+msgstr "B<plasmac.tube-cut> bit in "
 
 #. type: Plain text
 #: man/man9/plasmac.9:387
@@ -265051,10 +264953,9 @@ msgstr "Anzahl Einstechversuche (Brennerstarts)"
 
 #. type: TP
 #: man/man9/plasmac.9:510
-#, fuzzy, no-wrap
-#| msgid "B<plasmac.arc-ok-out> bit out "
+#, no-wrap
 msgid "B<plasmac.probe-out> bit out "
-msgstr "B<plasmac.arc-ok-out> bit out "
+msgstr "B<plasmac.probe-out> bit out "
 
 #. type: Plain text
 #: man/man9/plasmac.9:513
@@ -265885,10 +265786,8 @@ msgstr "B<sample-hold.>I<N>B<.out> s32 out "
 
 #. type: Plain text
 #: man/man9/sample_hold.9:34
-#, fuzzy
-#| msgid "B<raster>(9),"
 msgid "B<tristate>(9)"
-msgstr "B<raster>(9),"
+msgstr "B<tristate>(9)"
 
 #. type: TH
 #: man/man9/sampler.9:26
@@ -266207,10 +266106,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/select8.9:33
-#, fuzzy
-#| msgid "B<pid>(9)"
 msgid "B<demux>(9)"
-msgstr "B<pid>(9)"
+msgstr "B<demux>(9)"
 
 #. type: TH
 #: man/man9/serport.9:9
@@ -269810,11 +269707,6 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/sserial.9:54
-#, fuzzy
-#| msgid ""
-#| "Any other parameters than the ones above are created by the card istelf "
-#| "from data in the remote firmware.  They may be set in the HAL file using "
-#| "\"setp\" in the usual way."
 msgid ""
 "Any other parameters than the ones above are created by the card itself from "
 "data in the remote firmware.  They may be set in the HAL file using \"setp\" "
@@ -269909,18 +269801,6 @@ msgstr "(float in) angle"
 
 #. type: Plain text
 #: man/man9/sserial.9:84
-#, fuzzy
-#| msgid ""
-#| "The rotor angle of the motor in fractions of a full B<phase> revolution.  "
-#| "An angle of 0.5 indicates that the motor is half a turn / 180 degrees / "
-#| "\\[*p] radians from the zero position.  The zero position is taken to be "
-#| "the position that the motor adopts under no load with a poitive voltage "
-#| "applied to the A (or U) phase and both B and C (or V and W) connected to -"
-#| "V or 0 V.  A 6 pole motor will have 3 zero positions per physical "
-#| "rotation.  Note that the 8I20 drive automatically adds the phase lead/lag "
-#| "angle, and that this pin should see the raw rotor angle.  There is a HAL "
-#| "module (bldc) which handles the complexity of differing motor and drive "
-#| "types."
 msgid ""
 "The rotor angle of the motor in fractions of a full B<phase> revolution.  An "
 "angle of 0.5 indicates that the motor is half a turn / 180 degrees / \\[*p] "
@@ -269933,15 +269813,15 @@ msgid ""
 "handles the complexity of differing motor and drive types."
 msgstr ""
 "Der Rotorwinkel des Motors in Bruchteilen einer vollen B<Phase> Umdrehung. "
-"Ein Winkel von 0,5 bedeutet, dass der Motor eine halbe Umdrehung / 180 "
-"Grad / \\[*p] Bogenmaß von der Nullposition entfernt ist. Die Nullstellung "
-"ist die Stellung, die der Motor im Leerlauf einnimmt, wenn an der Phase A "
-"(oder U) eine positive Spannung anliegt und sowohl B als auch C (oder V und "
-"W) an -V oder 0V angeschlossen sind. Ein 6-poliger Motor hat 3 "
-"Nullstellungen pro physikalischer Umdrehung. Beachten Sie, dass der 8I20-"
-"Antrieb automatisch den Phasenvor- und -rücklaufwinkel hinzufügt und dass "
-"dieser Pin den Rohrotorwinkel anzeigen sollte. Es gibt ein HAL-Modul (bldc), "
-"das die Komplexität der verschiedenen Motor- und Antriebstypen handhabt."
+"Ein Winkel von 0,5 bedeutet, dass der Motor eine halbe Umdrehung / 180 Grad /"
+" \\[*p] Bogenmaß von der Nullposition entfernt ist. Die Nullstellung ist die "
+"Stellung, die der Motor im Leerlauf einnimmt, wenn an der Phase A (oder U) "
+"eine positive Spannung anliegt und sowohl B als auch C (oder V und W) an -V "
+"oder 0V angeschlossen sind. Ein 6-poliger Motor hat 3 Nullstellungen pro "
+"physikalischer Umdrehung. Beachten Sie, dass der 8I20-Antrieb automatisch "
+"den Phasenvor- und -rücklaufwinkel hinzufügt und dass dieser Pin den "
+"Rohrotorwinkel anzeigen sollte. Es gibt ein HAL-Modul (bldc), das die "
+"Komplexität der verschiedenen Motor- und Antriebstypen handhabt."
 
 #. type: TP
 #: man/man9/sserial.9:85

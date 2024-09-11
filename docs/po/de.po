@@ -8,14 +8,14 @@
 # Steffen Möller <smoesmoesmoe@gmail.com>, 2022.
 # mk00002 <codo1983@gmail.com>, 2022.
 # Petter Reinholdtsen <pere-weblate@hungry.com>, 2022, 2023, 2024.
-# Hans Unzner <hansunzner@gmail.com>, 2022, 2023.
+# Hans Unzner <hansunzner@gmail.com>, 2022, 2023, 2024.
 # FireplayerDB <FireplayerDB@onlinehome.de>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-08-05 09:41+0200\n"
-"PO-Revision-Date: 2024-08-18 01:48+0000\n"
+"PO-Revision-Date: 2024-09-10 17:40+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7\n"
+"X-Generator: Weblate 5.8-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -4079,12 +4079,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:241
-#, fuzzy
-#| msgid ""
-#| "This build mode is primarily useful when packaging the software for "
-#| "delivery to end users, and when building the software for a machine that "
-#| "does not have the build environment installed, or that does not have "
-#| "internet access."
 msgid ""
 "To build packages is primarily useful when packaging the software for "
 "delivery to end users.  Developers among themselves exchange only the source "
@@ -4093,10 +4087,12 @@ msgid ""
 "environment installed, or that doesn't have internet access, one happily "
 "accepts a prebuilt package."
 msgstr ""
-"Diese Art des Bauens ist vor allem dann nützlich, wenn die Software für die "
-"Auslieferung an Endbenutzer verpackt werden soll und wenn die Software für "
-"einen Rechner erstellt werden soll, auf dem die Build-Umgebung nicht "
-"installiert ist oder der keinen Internetzugang hat."
+"Pakete zu Bauens ist vor allem dann nützlich für eine Auslieferung der "
+"Software an Endbenutzer. Entwickler unter sich tauschen nur den Quellcode "
+"aus, der wahrscheinlich vom unten referierten LinuxCNC GitHub-Repository "
+"unterstützt wird. Auch wenn die Software für einen Rechner erstellt werden "
+"soll, auf dem die Build-Umgebung nicht installiert ist oder der keinen "
+"Internetzugang hat, werden fertig gebaute Pakete gerne akzeptiert."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:245
@@ -4216,16 +4212,16 @@ msgstr "$ dpkg-buildpackage -b -uc\n"
 
 #. type: delimited block =
 #: src/code/building-linuxcnc.adoc:285
-#, fuzzy, no-wrap
-#| msgid ""
-#| "`dpkg-buildpackage` needs to run from the `linuxcnc-source-dir` directory, *not* from `linuxcnc-source-dir/debian`.\n"
-#| "`dpkg-buildpackage` takes an optional argument ``-j``_N_ (where _N_ is a number). This enables to run multiple jobs simultaneously."
+#, no-wrap
 msgid ""
 "`dpkg-buildpackage` needs to run from the root of the source tree, which you mave have named `linuxcnc-source-dir`, *not* from within `linuxcnc-source-dir/debian`.\n"
 "`dpkg-buildpackage` takes an optional argument ``-j``_N_ (where _N_ is a number). This enables to run multiple jobs simultaneously."
 msgstr ""
-"`dpkg-buildpackage` muss aus dem Verzeichnis heraus `linuxcnc-source-dir` gestartet werden, *nicht* aus `linuxcnc-source-dir/debian`.\n"
-"`dpkg-buildpackage` akzeptiert ein optionales Argument ``-j``_N_ (wobei _N_ eine Zahl ist). Dies ermöglicht es, mehrere jobs gleichzeitig auszuführen."
+"`dpkg-buildpackage` muss aus der Wurzel (engl. root) des Verzeichnisses mit "
+"dem Quellcode heraus gestartet werden, dass Sie möglicherweise `linuxcnc-"
+"source-dir` genannt haben, *nicht* aus `linuxcnc-source-dir/debian` heraus.\n"
+"`dpkg-buildpackage` akzeptiert ein optionales Argument ``-j``_N_ (wobei _N_ "
+"eine Zahl ist). Dies ermöglicht es, mehrere jobs gleichzeitig auszuführen."
 
 #. type: Title ====
 #: src/code/building-linuxcnc.adoc:288
@@ -4755,13 +4751,6 @@ msgstr "Installieren selbst-gebauter Debian-Pakete"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:439
-#, fuzzy
-#| msgid ""
-#| "A Debian package can be recognised by its .deb extension.  The tool "
-#| "installing it, `dpkg` is part of every Debian installation.  The .deb "
-#| "files created by `dpkg-buildpackage` are found in the directoy above the "
-#| "linuxcnc-source-dir, i.e. in `..`.  To see what files are provided in a "
-#| "package, run"
 msgid ""
 "A Debian package can be recognised by its .deb extension.  The tool "
 "installing it, `dpkg` is part of every Debian installation.  The .deb files "
@@ -4769,7 +4758,7 @@ msgid ""
 "source-dir, i.e. in `..`.  To see what files are provided in a package, run"
 msgstr ""
 "Ein Debian-Paket kann durch dessen .deb-Erweiterung im Dateinamen erkannt "
-"werden. Das Tool, das es installiert heißt`dpkg` und ist Teil jeder Debian-"
+"werden. Das Tool, das es installiert heißt `dpkg` und ist Teil jeder Debian-"
 "Installation. Die .deb-Dateien, die von `dpkg-buildpackage` erstellt wurden, "
 "finden sich im Verzeichnis über dem linuxcnc-source-dir, d.h. in `..`. Um zu "
 "sehen, welche Dateien in einem Paket bereitgestellt werden, führen Sie aus"
@@ -4797,17 +4786,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:450
-#, fuzzy
-#| msgid "one lists all the parameters."
 msgid "To install the packages, run"
-msgstr "eine listet alle Parameter auf,"
+msgstr "Um das Paket zu installieren, führen Sie aus"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:453
-#, fuzzy, no-wrap
-#| msgid "sudo dpkg -i linuxcnc_2.9.2.deb\n"
+#, no-wrap
 msgid "sudo dpkg -i ../linuxcnc*.deb\n"
-msgstr "sudo dpkg -i linuxcnc_2.9.2.deb\n"
+msgstr "sudo dpkg -i ../linuxcnc*.deb\n"
 
 #. type: Title ==
 #: src/code/building-linuxcnc.adoc:456
@@ -4833,12 +4819,6 @@ msgstr "Erhöhen Sie das Limit für den gesperrten Speicher"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:465
-#, fuzzy
-#| msgid ""
-#| "LinuxCNC tries to improve its realtime latency by locking the memory it "
-#| "uses into RAM.  It does this in order to prevent the operating system "
-#| "from swapping LinuxCNC out to disk, which would have bad effects on "
-#| "latency."
 msgid ""
 "LinuxCNC tries to improve its realtime latency by locking the memory it uses "
 "into RAM.  It does this in order to prevent the operating system from "
@@ -4847,9 +4827,12 @@ msgid ""
 "places a strict limit on how much memory a user is allowed to have locked."
 msgstr ""
 "LinuxCNC versucht, seine Echtzeit-Latenz zu verbessern, indem es den "
-"Speicher, den es verwendet, im RAM sperrt.  Es tut dies, um zu verhindern, "
-"dass das Betriebssystem von Swapping LinuxCNC auf der Festplatte, die "
-"schlechte Auswirkungen auf die Latenz haben würde."
+"verwendeten Speicher im RAM sperrt.  Es tut dies, um zu verhindern, dass das "
+"Betriebssystem von den RAM LinuxCNC auf die Festplatte auslagert (slang: "
+"swap), was sich sehr stark negativ auf die Latenz auswirken würde. "
+"Normalerweise wird das Sperren des Speichers in RAM ungern gesehen, und das "
+"Betriebssystem legt eine strenge Grenze fest, wie viel Speicher ein Benutzer "
+"gesperrt haben darf."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:468
@@ -5045,10 +5028,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:546
-#, fuzzy, no-wrap
-#| msgid "Fork us on Github"
+#, no-wrap
 msgid "Fork us on GitHub"
-msgstr "Forken Sie uns auf Github"
+msgstr "Forken Sie uns auf GitHub"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:553
@@ -5088,12 +5070,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:559
-#, fuzzy
-#| msgid ""
-#| "We of the LinuxCNC project hope that you will share your changes with us, "
-#| "so that the community can benefit from your work.  GitHub makes this "
-#| "sharing very easy: After you polish your changes and push them to your "
-#| "github fork, send us a Pull Request."
 msgid ""
 "We of the LinuxCNC project hope that you will share your changes with us, so "
 "that the community can benefit from your work.  GitHub makes this sharing "
@@ -5103,7 +5079,7 @@ msgstr ""
 "Wir vom LinuxCNC-Projekt hoffen, dass Sie Ihre Änderungen mit uns teilen "
 "werden, damit die Gemeinschaft von Ihrer Arbeit profitieren kann.  GitHub "
 "macht dieses Teilen sehr einfach: Nachdem Sie Ihre Änderungen aufpoliert und "
-"in Ihren Github-Fork gepusht haben, schicken Sie uns einen Pull Request."
+"in Ihren GitHub-Fork gepusht haben, schicken Sie uns einen Pull Request."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:5 src/motion/switchkins.adoc:369
@@ -15000,7 +14976,7 @@ msgstr ""
 "Schrittabstände erforderlich sind, beträgt die absolut maximale Schrittrate "
 "einen Schritt pro 'base_period_nsec'. Somit ergibt die oben gezeigte "
 "'base_period_nsec' eine absolute maximale Schrittrate von 20.000 Schritten "
-"pro Sekunde. 50.000 ns (50 us) ist ein recht konservativer Wert.  Der "
+"pro Sekunde. 50.000 ns (50 µs) ist ein recht konservativer Wert.  Der "
 "kleinste brauchbare Wert hängt mit dem Ergebnis des Latenztests, der "
 "erforderlichen Schrittlänge und der Prozessorgeschwindigkeit zusammen.  Die "
 "Wahl einer zu niedrigen 'base_period_nsec' kann zu der Meldung \"Unerwartete "
@@ -66073,7 +66049,7 @@ msgstr ""
 #: src/gcode/overview.adoc:1060
 #, no-wrap
 msgid "Logging(((Logging)))"
-msgstr "Protokollierung (engl. logging)(((Protokollierung)))"
+msgstr "Protokollierung (engl. logging)(((Logging)))"
 
 #. type: Plain text
 #: src/gcode/overview.adoc:1064
@@ -69250,29 +69226,21 @@ msgstr "diskutil list\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:153
-#, fuzzy
-#| msgid ""
-#| "Insert the USB and note the name of the new disk that appears, eg /dev/"
-#| "disk5"
 msgid ""
 "Insert the USB and note the name of the new disk that appears, e.g. /dev/"
 "disk5."
 msgstr ""
 "Stecken Sie den USB-Stick ein und notieren Sie sich den Namen der neuen "
-"Festplatte, die angezeigt wird, z. B. /dev/disk5"
+"Festplatte, die angezeigt wird, z. B. /dev/disk5."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:154
-#, fuzzy
-#| msgid ""
-#| "unmount the USB. The number found above should be substituted in place of "
-#| "the N"
 msgid ""
 "Unmount the USB. The number found above should be substituted in place of "
 "the N."
 msgstr ""
-"trennen Sie den USB-Anschluss. Die oben gefundene Zahl sollte anstelle des N "
-"ersetzt werden"
+"Trennen Sie den USB-Anschluss. Die oben gefundene Zahl sollte anstelle des N "
+"ersetzt werden."
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:157
@@ -69282,16 +69250,12 @@ msgstr "diskutil unmountDisk /dev/diskN\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:160
-#, fuzzy
-#| msgid ""
-#| "Transfer the data with dd, as for Linux above. Note that the disk name "
-#| "has an added \"r\" at the beginning"
 msgid ""
 "Transfer the data with dd, as for Linux above.  Note that the disk name has "
 "an added \"r\" at the beginning."
 msgstr ""
 "Übertragen Sie die Daten mit dd, wie oben für Linux beschrieben. Beachten "
-"Sie, dass der Datenträgername ein \"r\" am Anfang hat"
+"Sie, dass der Datenträgername ein \"r\" am Anfang hat."
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:163
@@ -69366,17 +69330,13 @@ msgstr "Schreiben des Abbilds auf eine DVD unter Windows"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:182
-#, fuzzy
-#| msgid ""
-#| "Download and install Infra Recorder, a free and open source image burning "
-#| "program: http://infrarecorder.org/"
 msgid ""
 "Download and install Infra Recorder, a free and open source image burning "
 "program: http://infrarecorder.org/ ."
 msgstr ""
-"Laden Sie Infra Recorder, ein kostenloses und quelloffenes "
-"Bildbrennprogramm, herunter und installieren Sie es: http://infrarecorder."
-"org/"
+"Downloaden und installieren Sie Infra Recorder, ein kostenloses und "
+"quelloffenes Programm zum Brennen von Images (slang für Festplattenabbilder)"
+", herunter und installieren Sie es: http://infrarecorder.org/."
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:184
@@ -69389,10 +69349,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:185
-#, fuzzy
-#| msgid "Open Infra Recorder, and select the"
 msgid "Open Infra Recorder, and select the 'Actions' menu, then 'Burn image'."
-msgstr "Öffnen Sie Infra Recorder, wählen Sie"
+msgstr ""
+"Öffnen Sie Infra Recorder, wählen Sie das 'Actions' Menü, dann 'Burn image'."
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:186
@@ -71097,10 +71056,9 @@ msgstr ""
 
 #. type: Title ==
 #: src/getting-started/hardware-interface.adoc:34
-#, fuzzy, no-wrap
-#| msgid "Parallel Port Setup Page"
+#, no-wrap
 msgid "Parallel Port Software Interface"
-msgstr "Parallel Port Software Interface"
+msgstr "Parallel-Port Software Schnittstelle"
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:36
@@ -71205,7 +71163,7 @@ msgstr "http://www.imshome.com/im483.html"
 #: src/getting-started/hardware-interface.adoc:60
 #, no-wrap
 msgid "Mesa Ethernet"
-msgstr ""
+msgstr "Mesa Ethernet"
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:62
@@ -71231,21 +71189,18 @@ msgstr ""
 #: src/getting-started/hardware-interface.adoc:67
 #, no-wrap
 msgid "Remora Ethernet"
-msgstr ""
+msgstr "Remora Ethernet"
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:69
-#, fuzzy
-#| msgid ""
-#| "Realtime requirements are offloaded onto a controller board. https://"
-#| "remora-docs.readthedocs.io"
 msgid ""
 "Realtime requirements are offloaded onto a controller board. Multiple "
 "different controller boards are supported - see https://remora-docs."
 "readthedocs.io[Remora docs]."
 msgstr ""
-"Echtzeit-Anforderungen werden auf eine Steuerungsplatine abgeladen. https://"
-"remora-docs.readthedocs.io"
+"Echtzeit-Anforderungen werden auf eine Steuerungsplatine (engl. controller "
+"boards) abgegeben. Mehrere verschidene Steuerungsplatinen werden "
+"unterstützt, siehe https://remora-docs.readthedocs.io[Remora docs]."
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:71
@@ -71255,6 +71210,10 @@ msgid ""
 "firmware, which has been developed by the LinuxCNC community. The "
 "manufacturer does not support LinuxCNC."
 msgstr ""
+"Beachten Sie, dass einige dieser Controller-Boards (z.B. NVEM, EC300, EC500) "
+"für den Einsatz mit Mach3 konzipiert/verkauft werden. Die Verwendung mit "
+"LinuxCNC erfordert das Flashen neuer Firmware, die von der LinuxCNC-"
+"Community entwickelt wurde. Der Hersteller unterstützt LinuxCNC nicht."
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:73
@@ -71278,18 +71237,26 @@ msgstr "Stand März 2024: ``` STM32-basierende controller boards"
 #, no-wrap
 msgid "    NVEM - an STM32F207 based board with Ethernet PHY chip, originally intended for Mach3. [No longer in production, Legacy Support - no new features]\n"
 msgstr ""
+"    NVEM - ein STM32F207-basiertes Board mit Ethernet PHY Chip, das "
+"ursprünglich für Mach3 bestimmt war. [Wird nicht mehr produziert, Legacy "
+"Support - keine neuen Features]\n"
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:83
 #, no-wrap
 msgid "    EC500 - an STM32F407 based board with Ethernet PHY chip, originally intended for Mach3. [No longer in production, Legacy Support - no new features]\n"
 msgstr ""
+"    EC500 - ein STM32F407-basiertes Board mit Ethernet PHY Chip, das "
+"ursprünglich für Mach3 bestimmt war. [Wird nicht mehr produziert, Legacy "
+"Support - keine neuen Features]\n"
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:85
 #, no-wrap
 msgid "    Expatria Technologies Flexi-HAL with uFlexiNET Ethernet adapter - an STM32F446 based board with W5500 Ethernet SPI adapter designed for Remora\n"
 msgstr ""
+"    Expatria Technologies Flexi-HAL mit uFlexiNET Ethernet Adapter - ein "
+"STM32F446-basiertes Board mit W5500 Ethernet SPI Adapter für Remora\n"
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:87
@@ -71301,6 +71268,8 @@ msgstr "iMX RT1052-basierende controller boards"
 #, no-wrap
 msgid "    NVEM, EC300 & EC500 - iMXRT1052 based controller boards with Ethernet PHY chip, originally intended for Mach3. [In active development]\n"
 msgstr ""
+"    NVEM, EC300 & EC500 - iMXRT1052-basierte Controller-Boards mit Ethernet "
+"PHY-Chip, ursprünglich für Mach3 bestimmt. [In aktiver Entwicklung]\n"
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:91
@@ -71312,6 +71281,8 @@ msgstr "RP2040-basierende controller boards"
 #, no-wrap
 msgid "    WIZnet W5500-EVB-Pico - Raspberry Pi RP2040 based development board with on-board W5500 Ethernet SPI adapter\n"
 msgstr ""
+"    WIZnet W5500-EVB-Pico - Raspberry Pi RP2040 basiertes Entwicklungsboard "
+"mit on-board W5500 Ethernet SPI Adapter\n"
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:96
@@ -71320,6 +71291,9 @@ msgid ""
 "    Expatria Technologies PicoBOB-DLX - Raspberry Pi RP2040 based board with on-board W5500 Ethernet SPI adapter designed for Remora\n"
 "```\n"
 msgstr ""
+"    Expatria Technologies PicoBOB-DLX - Raspberry Pi RP2040 basiertes Board "
+"mit on-board W5500 Ethernet SPI Adapter für Remora\n"
+"`` `\n"
 
 #. type: Title ===
 #: src/getting-started/hardware-interface.adoc:97
@@ -71349,6 +71323,11 @@ msgid ""
 "modification is required to enable use for inputs. Soldering required. "
 "Output buffers can be replaced with an input buffer."
 msgstr ""
+"Colorlight 5A-75B und 5A-75E-Karten sind als LED-Empfängerkarte konzipiert - "
+"mit Ausgabe auf LED-Matrix-Panels. Diese Karten haben nur Ausgänge - "
+"Hardware-Änderungen sind erforderlich, um auch Eingaben zu ermöglichen. "
+"Hierzu muss gelötet werden. Ausgangspuffer können durch einen Eingangspuffer "
+"ersetzt werden."
 
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:103
@@ -71433,7 +71412,7 @@ msgstr ""
 #. type: Plain text
 #: src/getting-started/hardware-interface.adoc:127
 msgid "Multiple daughter / expansion cards are available"
-msgstr ""
+msgstr "Mehrere Tochter (engl. daughter) / Erweiterungskarten sind verfügbar"
 
 #. type: Title ==
 #: src/getting-started/hardware-interface.adoc:130
@@ -87303,7 +87282,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:67
 #, no-wrap
 msgid "Basic Configuration"
-msgstr "Basiseinstellung"
+msgstr "Grundeinstellungen"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:70
@@ -87470,7 +87449,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:105
 #, no-wrap
 msgid "The DISPLAY Section"
-msgstr "Die DISPLAY-Sektion"
+msgstr "Der DISPLAY-Abschnitt"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:118
@@ -87618,7 +87597,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:158
 #, no-wrap
 msgid "The TRAJ Section"
-msgstr "Der TRAJ Abschnitt"
+msgstr "Der TRAJ-Abschnitt"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:161
@@ -88260,7 +88239,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:367
 #, no-wrap
 msgid "User Created Messages"
-msgstr "Vom Benutzer erstellte Nachrichten"
+msgstr "Benutzerdefinierte Mitteilungen"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:370
@@ -88417,7 +88396,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:421
 #, no-wrap
 msgid "User Command File"
-msgstr "Benutzer-Befehlsdatei"
+msgstr "Benutzerdefinierte Befehlsdatei"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:426
@@ -88437,8 +88416,8 @@ msgid ""
 "A configuration-specific Python file may be specified with an INI file "
 "setting"
 msgstr ""
-"Eine konfigurationsspezifische Python-Datei kann mit einer INI-Datei-"
-"Einstellung angegeben werden"
+"Eine konfigurationsspezifische Python-Datei kann in der INI-Datei angegeben "
+"werden"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:432
@@ -88509,7 +88488,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:455
 #, no-wrap
 msgid "User CSS File"
-msgstr "Benutzer CSS Datei"
+msgstr "Benutzerdefinierte CSS-Datei"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:459
@@ -89452,7 +89431,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:637
 #, no-wrap
 msgid "Velocities and Overrides"
-msgstr "Geschwindigkeiten und Neufestsetzungen/Übersteuerungen (engl. overrides)"
+msgstr "Geschwindigkeiten Übersteuerungen (overrides)"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:640
@@ -89911,7 +89890,7 @@ msgstr "*gmoccapy.jog.axis.jog-c-minus* _(bit IN)_\n"
 #: src/gui/gmoccapy.adoc:750
 #, no-wrap
 msgid "Jog Velocities and Turtle-Jog HAL Pin"
-msgstr "Jog-Geschwindigkeiten und Turtle-Jog HAL Pin"
+msgstr "Jog-Geschwindigkeiten und Turtle-Jog HAL-Pin"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:758
@@ -89961,7 +89940,7 @@ msgstr "*gmoccapy.jog.turtle-jog* _(bit IN)_\n"
 #: src/gui/gmoccapy.adoc:765
 #, no-wrap
 msgid "Jog Increment HAL Pins"
-msgstr "Jog Increment HALPins"
+msgstr "Jog-Schrittweiten HAL-Pins"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:768
@@ -90121,7 +90100,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:813
 #, no-wrap
 msgid "User Created Message HAL Pins"
-msgstr "Vom Benutzer erstellte HAL-Pins für Nachrichten"
+msgstr "Benutzerdefinierte HAL-Pins für Mitteilungen"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:816
@@ -90297,7 +90276,7 @@ msgstr "*gmoccapy.spindle_at_speed_led* _(bit IN)_ - Pin zum Beleuchten der is-a
 #: src/gui/gmoccapy.adoc:870
 #, no-wrap
 msgid "Pins to Indicate Program Progress Information"
-msgstr "Pins zur Anzeige von Informationen zum Programmfortschritt"
+msgstr "Pins zur Anzeige vom Programmfortschritt"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:873
@@ -90336,7 +90315,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:881
 #, no-wrap
 msgid "Tool Related Pins"
-msgstr "Werkzeug-bezogene Pins"
+msgstr "Werkzeugbezogene Pins"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:883
@@ -90521,7 +90500,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:935 src/gui/qtdragon.adoc:938
 #, no-wrap
 msgid "Auto Tool Measurement"
-msgstr "Automatische Werkzeugmessung"
+msgstr "Automatische Werkzeugvermessung"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:939
@@ -92288,7 +92267,7 @@ msgstr "~/.icons"
 #: src/gui/gmoccapy.adoc:1489
 #, no-wrap
 msgid "Custom Icon Theme"
-msgstr "Benutzerdefiniertes Symboldesign (eigentlich engl. icon theme)"
+msgstr "Benutzerdefiniertes Symboldesign (Icon Theme)"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1494
@@ -92761,7 +92740,7 @@ msgstr "https://youtu.be/O5B-s3uiI6g"
 #: src/gui/gmoccapy.adoc:1625
 #, no-wrap
 msgid "Simulated Jog Wheels"
-msgstr "Simulierte Jog-Wheels"
+msgstr "Simulierte Jog-Drehgeber"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1628
@@ -109852,16 +109831,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:878
-#, fuzzy, no-wrap
-#| msgid ""
-#| "This bit pin is an output to the spindle control to pause it.\n"
-#| "You would connect it to `spindle.0.inhibit`."
+#, no-wrap
 msgid ""
 "This can be used to inhibit the spindle when the probe is loaded.\n"
 "You would connect it to spindle.0.inhibit"
 msgstr ""
-"Dieser Bit-Pin ist ein Ausgang für die Spindelsteuerung, um sie anzuhalten.\n"
-"Sie verbinden ihn mit `spindle.0.inhibit`."
+"Dieser kann genutzt werden, die Spindel anzualten, wenn eine Sonde "
+"aufgenommen wird.\n"
+"Sie verbinden ihn mit spindle.0.inhibit."
 
 #. type: Title ====
 #: src/gui/qtdragon.adoc:884
@@ -110171,10 +110148,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:961
-#, fuzzy
-#| msgid "These include:"
 msgid "Setup steps include: +"
-msgstr "Diese beinhalten:"
+msgstr "Einrichtungsschritte beinhalten: +"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:965
@@ -110253,24 +110228,17 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:984
-#, fuzzy
-#| msgid ""
-#| "Your program must contain a tool change at the beginning.  The tool will "
-#| "be measured, even it has been used before, so there is no danger if the "
-#| "block height has changed.  There are several videos on you tube that "
-#| "demonstrate the technique using GMOCCAPY.  The GMOCCAPY screen pioneered "
-#| "the technique."
 msgid ""
 "Your program must contain a tool change at the beginning. The tool will be "
 "measured, even it has been used before, so there is no danger if the block "
 "height has changed. There are several videos on you tube that demonstrate "
 "the technique using GMOCCAPY. The GMOCCAPY screen pioneered the technique."
 msgstr ""
-"Ihr Programm muss am Anfang einen Werkzeugwechsel enthalten.  Das Werkzeug "
+"Ihr Programm muss am Anfang einen Werkzeugwechsel enthalten. Das Werkzeug "
 "wird gemessen, auch wenn es schon vorher verwendet wurde, so dass keine "
-"Gefahr besteht, wenn sich die Blockhöhe geändert hat.  Es gibt mehrere "
-"Videos auf you tube, die diese Technik mit GMOCCAPY demonstrieren.  Der "
-"GMOCCAPY-Bildschirm war der Wegbereiter dieser Technik."
+"Gefahr besteht, wenn sich die Blockhöhe geändert hat. Es gibt mehrere Videos "
+"auf you tube, die diese Technik mit GMOCCAPY demonstrieren. Der GMOCCAPY-"
+"Bildschirm war der Wegbereiter dieser Technik."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:986
@@ -110351,13 +110319,18 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1002
-#, fuzzy, no-wrap
-#| msgid "The [TOOL_CHANGE] Z position should be high enough so the tool will not hit the tool probe when moving to the [VERSA_TOOLSETTER] X and Y position.  MAXPROBE distance needs to be high enough for the tool to touch the probe."
+#, no-wrap
 msgid ""
 "The [TOOL_CHANGE] Z position should be high enough so the tool will not hit the tool probe when moving to the [VERSA_TOOLSETTER] X and Y position. + \n"
 "  +\n"
 "MAXPROBE distance needs to be high enough for the tool to touch the probe. \n"
-msgstr "Die [TOOL_CHANGE] Z-Position sollte hoch genug sein, damit das Werkzeug beim Verschieben auf die [VERSA_TOOLSETTER] X und Y Position nicht auf die Werkzeugsonde trifft. Der MAXPROBE Abstand muss hoch genug sein, um die Sonde zu berühren."
+msgstr ""
+"Die [TOOL_CHANGE] Z-Position sollte hoch genug sein, damit das Werkzeug beim "
+"Verschieben auf die [VERSA_TOOLSETTER] X und Y Position nicht auf die "
+"Werkzeugsonde trifft. +\n"
+"  +\n"
+" Der MAXPROBE Abstand muss hoch genug sein, damit das Werkzeug die Sonde "
+"berühren kann. \n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:1003
@@ -110896,13 +110869,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1153
-#, fuzzy, no-wrap
-#| msgid ""
-#| "The position of the tool sensor and the start position of the probing movement.\n"
-#| "All values are absolute (G53) coordinates, except MAXPROBE, which is expressed in relative movement.\n"
-#| "All values are in machine native units.\n"
-#| "X,Y,Z set the tool setter probe location.\n"
-#| "auto probe action sequence (this could be changed with a modified ngc remap file): +"
+#, no-wrap
 msgid ""
 "The position of the tool sensor and the start position of the probing movement.\n"
 "All values are absolute (G53) coordinates, except MAXPROBE, which is expressed as an absolute length of movement.\n"
@@ -110910,10 +110877,11 @@ msgid ""
 "X, Y, & Z set the tool setter probe location. +"
 msgstr ""
 "Die Position des Werkzeugsensors und die Startposition der Antastbewegung.\n"
-"Alle Werte sind absolute (G53) Koordinaten, mit Ausnahme von MAXPROBE, das in relativer Bewegung angegeben wird.\n"
+"Alle Werte sind absolute (G53) Koordinaten, mit Ausnahme von MAXPROBE, das "
+"als absolute Länge der Bewegung angegeben wird.\n"
 "Alle Werte sind in maschineneigenen Einheiten.\n"
-"X,Y,Z setzen die Lokalisation der Sonde für den Werkzeug-Einsteller (engl. tool setter probe location).\n"
-"Auto-Sonde-Action-Sequenz (dies könnte mit einer modifizierten ngc remap-Datei geändert werden): +"
+"X,Y,Z setzen die Lokalisation der Sonde für den Werkzeug-Einsteller (engl. "
+"tool setter probe location). +"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1155
@@ -110933,12 +110901,10 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1158
-#, fuzzy
-#| msgid "generate a rapid move to TOOL_CHANGE_POSITION if so set in INI"
 msgid "rapid move to the INI's [CHANGE_POSITION] X & Y position."
 msgstr ""
-"eine schnelle Bewegung zur TOOL_CHANGE_POSITION erzeugen, wenn dies in der "
-"INI eingestellt ist"
+"schnelle (engl. rapid) Bewegung zur X & Y Position der [CHANGE_POSITION] aus "
+"der INI Datei."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1159
@@ -111002,10 +110968,8 @@ msgstr "bewegen zur VERSA_TOOLSETTER Z Position."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1173
-#, fuzzy
-#| msgid "Jumper settings"
 msgid "Example settings:"
-msgstr "Jumper-Einstellungen"
+msgstr "Beispiel-Einstellungen:"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:1181
@@ -111987,14 +111951,7 @@ msgstr "Um das DRO-Display-Schrift- und Anzeigeformat zu ändern:"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:1481
-#, fuzzy, no-wrap
-#| msgid ""
-#| "DROLabel {\n"
-#| "    font: 25pt \"Lato Heavy\";\n"
-#| "    qproperty-imperial_template: '%9.5f';\n"
-#| "    qproperty-metric_template: '%10.4f';\n"
-#| "    qproperty-angular_template: '%11.2f';\n"
-#| "}\n"
+#, no-wrap
 msgid ""
 "DROLabel {\n"
 "    font: 25pt \"Lato Heavy\";\n"
@@ -112007,7 +111964,6 @@ msgstr ""
 "    qproperty-imperial_template: '%9.5f';\n"
 "    qproperty-metric_template: '%10.4f';\n"
 "    qproperty-angular_template: '%11.2f';\n"
-"}\n"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:1490
@@ -113089,12 +113045,10 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:243
-#, fuzzy
-#| msgid "Here is a sample to add X axis jog pins to a screen like QtDragon: +"
 msgid "Here is a sample to add X axis jog pins to a screen like QtDragon:"
 msgstr ""
-"Hier ist ein Beispiel, um X-Achse Jogstifte zu einem Bildschirm wie QtDragon "
-"hinzuzufügen: +"
+"Hier ist ein Beispiel, um X-Achse Jog-Pins zu einem Bildschirm wie QtDragon "
+"hinzuzufügen:"
 
 #. type: delimited block -
 #: src/gui/qtvcp.adoc:252
@@ -121915,14 +121869,8 @@ msgstr "Attribute"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:393
-#, fuzzy
-#| msgid ""
-#| "There are three libraries of functions that can be used to help program "
-#| "GladeVCP."
 msgid "These are the functions that can be called on the Qhal object:"
-msgstr ""
-"Es gibt drei Bibliotheken mit Funktionen, die zur Programmierung von "
-"GladeVCP verwendet werden können."
+msgstr "Dies sind Funktionen zur Anwendung auf Qhal Objekte:"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:394
@@ -122061,10 +122009,9 @@ msgstr "*HAL_RW*\n"
 
 #. type: Title ===
 #: src/gui/qtvcp-libraries.adoc:415 src/gui/qtvcp-libraries.adoc:439
-#, fuzzy, no-wrap
-#| msgid "Reference:"
+#, no-wrap
 msgid "References"
-msgstr "Referenz:"
+msgstr "Referenzen"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:417 src/gui/qtvcp-libraries.adoc:441
@@ -122123,10 +122070,10 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:431
-#, fuzzy, no-wrap
-#| msgid "  B<signal connected to a writable pin>\n"
+#, no-wrap
 msgid "the pin is (un)connected to a driving pin\n"
-msgstr "  B<Signal, das mit einem beschreibbaren Pin verbunden ist>\n"
+msgstr ""
+"der Pin ist (nicht) verbunden mit einem treibenden (engl. driving) Pin\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:434
@@ -128172,10 +128119,8 @@ msgstr "*`diameter`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:69
-#, fuzzy
-#| msgid "Diameter of the LED."
 msgid "Diameter of the LED. defaults to 15)"
-msgstr "Durchmesser der LED."
+msgstr "Durchmesser der LED. (Voreingestellt auf 15)"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:69 src/gui/qtvcp-widgets.adoc:1795
@@ -128185,10 +128130,10 @@ msgstr "*`color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:71
-#, fuzzy
-#| msgid "Color of the LED when on."
 msgid "Color of the LED when on. (defaults to green)"
-msgstr "Farbe der LED im eingeschalteten Zustand."
+msgstr ""
+"Farbe der LED im eingeschalteten Zustand (Voreingestellg auf \"green\" ("
+"engl. für grün) )."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:71 src/gui/qtvcp-widgets.adoc:1797
@@ -128199,10 +128144,10 @@ msgstr "*`off_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:73
-#, fuzzy
-#| msgid "Color of the LED when off."
 msgid "Color of the LED when off. (defaults to black)"
-msgstr "Farbe der LED im ausgeschalteten Zustand."
+msgstr ""
+"Farbe der LED im ausgeschalteten Zustand. (Voreingestellt auf black (engl. "
+"für schwarz) )"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:73
@@ -128225,10 +128170,10 @@ msgstr "*`on_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:77
-#, fuzzy
-#| msgid "Color of the LED when on."
 msgid "Color highlight of the LED when on. (defaults to white)"
-msgstr "Farbe der LED im eingeschalteten Zustand."
+msgstr ""
+"Farbe der LED im eingeschalteten Zustand. (Voreingestellt auf white (engl. "
+"für weiß) )"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:77
@@ -128239,10 +128184,10 @@ msgstr "*`off_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:79
-#, fuzzy
-#| msgid "Color of the LED when off."
 msgid "Color highlight of the LED when off. (defaults to white)"
-msgstr "Farbe der LED im ausgeschalteten Zustand."
+msgstr ""
+"Farbe der LED im ausgeschalteten Zustand. (Voreingestellt auf white (engl. "
+"für weiß) )"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:79 src/gui/qtvcp-widgets.adoc:1799
@@ -128578,10 +128523,8 @@ msgstr "*`false_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:168
-#, fuzzy
-#| msgid "The author of the module"
 msgid "The color of the gauge."
-msgstr "Der Autor des Moduls"
+msgstr "Farbe der Mess-Anzeige (engl. gauge)."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:168
@@ -130702,10 +130645,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:706
-#, fuzzy
-#| msgid "The states are selectable via these properties:"
 msgid "These are the click-and-hold menu properties: +"
-msgstr "Die Zustände sind über diese Eigenschaften wählbar:"
+msgstr ""
+"Dies sind die Klicke-und-halte (engl. click-and-hold) Menü Eigenschaften: +"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:707 src/gui/qtvcp-widgets.adoc:783
@@ -130858,12 +130800,13 @@ msgstr "`DROLabel` - Widget zur Anzeige der Achsenposition"
 #. TODO DROLabel widget capture/example
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:760
-#, fuzzy, no-wrap
-#| msgid "This will *display the current position of an axis*."
+#, no-wrap
 msgid ""
 "This will *display the current position of an axis*.\n"
 "You can also click on the label and see a list of actions. +"
-msgstr "Damit wird die *aktuelle Position einer Achse angezeigt*."
+msgstr ""
+"Damit wird die *aktuelle Position einer Achse angezeigt*.\n"
+"Sie können auch auf das Label klicken und sehen eine Liste von Aktionen. +"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:761
@@ -131038,14 +130981,7 @@ msgstr "Es gibt auch andere Optionen."
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:813
-#, fuzzy, no-wrap
-#| msgid ""
-#| "DROLabel {\n"
-#| "    font: 25pt \"Lato Heavy\";\n"
-#| "    qproperty-imperial_template: '%9.4f';\n"
-#| "    qproperty-metric_template: '%10.3f';\n"
-#| "    qproperty-angular_template: '%11.2f';\n"
-#| "}\n"
+#, no-wrap
 msgid ""
 "DROLabel {\n"
 "    font: 25pt \"Lato Heavy\";\n"
@@ -131058,7 +130994,6 @@ msgstr ""
 "    qproperty-imperial_template: '%9.4f';\n"
 "    qproperty-metric_template: '%10.3f';\n"
 "    qproperty-angular_template: '%11.2f';\n"
-"}\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:822
@@ -138742,10 +138677,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3165
-#, fuzzy
-#| msgid "There are function calls to display values:"
 msgid "There are function calls"
-msgstr "Es gibt Funktionsaufrufe zur Anzeige von Werten:"
+msgstr "Dies sind Funktionsaufrufe"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:3170
@@ -170732,16 +170665,11 @@ msgstr "Copyright (c) 2020 andypugh\\&."
 #: src/man/man1/xhc-hb04-accels.1.adoc:41 src/man/man1/xhc-whb04b-6.1.adoc:596
 #: src/man/man1/xyzab-tdr-gui.1.adoc:41 src/man/man1/xyzac-trt-gui.1.adoc:39
 #: src/man/man1/xyzbc-trt-gui.1.adoc:39 src/man/man9/sampler.9.adoc:96
-#, fuzzy
-#| msgid ""
-#| "This is free software; see the source for copying conditions.  There is "
-#| "NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR "
-#| "PURPOSE."
 msgid ""
 "This is free software; see the source for copying conditions. There is NO "
 "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
 msgstr ""
-"Dies ist freie Software; die Kopierbedingungen finden Sie in der Quelle.  Es "
+"Dies ist freie Software; die Kopierbedingungen finden Sie in der Quelle. Es "
 "gibt KEINE Garantie; nicht einmal für die MARKTREIFE oder die EIGNUNG FÜR "
 "EINEN BESTIMMTEN ZWECK."
 
@@ -171140,14 +171068,11 @@ msgstr "Gemeinsame Optionen:"
 
 #. type: delimited block _
 #: src/man/man1/elbpcom.1.adoc:13
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*elbpcom* *[--ip=*_IP_*]* *[--port=*_PORT_*]* *[--timeout=*_TIMEOUT_*]*\n"
-#| "*[--space=*_MEMSPACE_*]* *[--size=*_TRANSFER_SIZE_*]*\n"
+#, no-wrap
 msgid "*elbpcom* [**--ip=**_IP_] [**--port=**_PORT_] [**--timeout=**_TIMEOUT_] [**--space=**_MEMSPACE_] [**--size=**_TRANSFER_SIZE_]\n"
 msgstr ""
-"*elbpcom* *[--ip=*_IP_*]* *[--port=*_PORT_*]* *[--timeout=*_TIMEOUT_*]*\n"
-"*[--space=*_MEMSPACE_*]* *[--size=*_TRANSFER_SIZE_*]*\n"
+"*elbpcom* [**--ip=**_IP_] [**--port=**_PORT_] [**--timeout=**_TIMEOUT_] "
+"[**--space=**_MEMSPACE_] [**--size=**_TRANSFER_SIZE_]\n"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:16
@@ -171156,14 +171081,11 @@ msgstr "Daten auslesen:"
 
 #. type: delimited block _
 #: src/man/man1/elbpcom.1.adoc:19
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*elbpcom* *[*_common options_*]* *[--info]* *--address=*_ADDRESS_\n"
-#| "*--read=*_LENGTH_\n"
+#, no-wrap
 msgid "*elbpcom* [_common options_]* [*--info*] **--address=**_ADDRESS_ **--read=**_LENGTH_\n"
 msgstr ""
-"*elbpcom* *[*_common options_*]* *[--info]* *--address=*_ADDRESS_\n"
-"*--read=*_LENGTH_\n"
+"*elbpcom* [_common options_]* [*--info*] **--address=**_ADDRESS_ **--read=**"
+"_LENGTH_\n"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:22
@@ -171172,14 +171094,10 @@ msgstr "Daten schreiben:"
 
 #. type: delimited block _
 #: src/man/man1/elbpcom.1.adoc:25
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*elbpcom* *[*_common options_*]* *--address=*_ADDRESS_\n"
-#| "*--write=*_HEXDATA_\n"
+#, no-wrap
 msgid "*elbpcom* [_common options_] **--address=**_ADDRESS_ **--write=**_HEXDATA_\n"
 msgstr ""
-"*elbpcom* *[*_common options_*]* *--address=*_ADDRESS_\n"
-"*--write=*_HEXDATA_\n"
+"*elbpcom* [_common options_] **--address=**_ADDRESS_ **--write=**_HEXDATA_\n"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:28
@@ -171207,29 +171125,16 @@ msgstr "*elbpcom* *[*_common options_*]* _HEXDATA_\n"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:44
-#, fuzzy
-#| msgid ""
-#| "Read or write data from a Mesa ethernet card that uses the LBP16 "
-#| "protocol, such as the 7I80.  This can be useful for performing certain "
-#| "low-level tasks."
 msgid ""
 "Read or write data from a Mesa ethernet card that uses the LBP16 protocol, "
 "such as the 7I80. This can be useful for performing certain low-level tasks."
 msgstr ""
 "Lesen oder Schreiben von Daten von einer Mesa-Ethernet-Karte, die das LBP16-"
-"Protokoll verwendet, wie z. B. die 7I80.  Dies kann für die Durchführung "
+"Protokoll verwendet, wie z. B. die 7I80. Dies kann für die Durchführung "
 "bestimmter Aufgaben auf niedriger Ebene nützlich sein."
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:51
-#, fuzzy
-#| msgid ""
-#| "For more information about the meaning of each address space, see the "
-#| "card documentation.  Incorrect use of this utility can have negative "
-#| "effects such as changing the board's IP address or even corrupting the "
-#| "FPGA bitfile in the eeprom.  For some tasks, such as updating FPGA "
-#| "bitfiles and setting IP addresses, B<mesaflash>(1)  is a more appropriate "
-#| "tool."
 msgid ""
 "For more information about the meaning of each address space, see the card "
 "documentation. Incorrect use of this utility can have negative effects such "
@@ -171238,11 +171143,11 @@ msgid ""
 "addresses, *mesaflash*(1) is a more appropriate tool."
 msgstr ""
 "Weitere Informationen über die Bedeutung der einzelnen Adressräume finden "
-"Sie in der Dokumentation der Karte.  Die falsche Verwendung dieses "
+"Sie in der Dokumentation der Karte. Die falsche Verwendung dieses "
 "Dienstprogramms kann negative Auswirkungen haben, wie z. B. die Änderung der "
 "IP-Adresse der Karte oder sogar die Beschädigung der FPGA-Bitdatei im "
-"Eeprom.  Für einige Aufgaben, wie das Aktualisieren von FPGA-Bitfiles und "
-"das Setzen von IP-Adressen, ist B<mesaflash>(1) ein geeigneteres Werkzeug."
+"EEPROM. Für einige Aufgaben, wie das Aktualisieren von FPGA-Bitfiles und das "
+"Setzen von IP-Adressen, ist *mesaflash*(1) ein geeigneteres Werkzeug."
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:53
@@ -171251,13 +171156,10 @@ msgstr "Wenn nicht angegeben, sind die Standardwerte"
 
 #. type: delimited block _
 #: src/man/man1/elbpcom.1.adoc:56
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*--ip=*_192.168.1.121_ *--port=*_27181_ *--timeout=*_.2_ *--space=*_0_\n"
-#| "*--size=*_0_\n"
+#, no-wrap
 msgid "*--ip=*_192.168.1.121_ *--port=*_27181_ *--timeout=*_.2_ *--space=*_0_ *--size=*_0_\n"
 msgstr ""
-"*--ip=*_192.168.1.121_ *--port=*_27181_ *--timeout=*_.2_ *--space=*_0_\n"
+"*--ip=*_192.168.1.121_ *--port=*_27181_ *--timeout=*_.2_ *--space=*_0_ "
 "*--size=*_0_\n"
 
 #. type: Plain text
@@ -171304,20 +171206,14 @@ msgstr ""
 
 #. type: delimited block _
 #: src/man/man1/elbpcom.1.adoc:77
-#, fuzzy
-#| msgid ""
-#| "First the request is shown in hex.  Then the response (if any) is shown "
-#| "in hex.  Finally, the response is shown in ASCII, with \".\" replacing "
-#| "any non-ASCII characters.  This is similar to the following invocations "
-#| "of mesaflash:"
 msgid ""
 "First the request is shown in hex. Then the response (if any) is shown in "
 "hex. Finally, the response is shown in ASCII, with \".\" replacing any non-"
 "ASCII characters. This is similar to the following invocations of mesaflash:"
 msgstr ""
-"Zuerst wird die Anfrage in Hexadezimal dargestellt.  Dann wird die Antwort "
-"(falls vorhanden) in Hex dargestellt.  Schließlich wird die Antwort in ASCII "
-"angezeigt, wobei \".\" alle Nicht-ASCII-Zeichen ersetzt.  Dies ist ähnlich "
+"Zuerst wird die Anfrage in Hexadezimal dargestellt. Dann wird die Antwort ("
+"falls vorhanden) in Hex dargestellt. Schließlich wird die Antwort in ASCII "
+"angezeigt, wobei \".\" alle Nicht-ASCII-Zeichen ersetzt. Dies ist ähnlich "
 "wie bei den folgenden Aufrufen von mesaflash:"
 
 #. type: delimited block .
@@ -171342,18 +171238,12 @@ msgstr ""
 
 #. type: delimited block _
 #: src/man/man1/elbpcom.1.adoc:92
-#, fuzzy
-#| msgid ""
-#| "*mesaflash*(1), *hostmot2*(9), *hm2_eth*(9),\n"
-#| "http://www.mesanet.com[Mesa's documentation for the Anything I/O\n"
-#| "boards].\n"
 msgid ""
 "mesaflash(1), hostmot2(9), hm2_eth(9), http://www.mesanet.com[Mesa's "
 "documentation for the Anything I/O boards]."
 msgstr ""
-"*mesaflash*(1), *hostmot2*(9), *hm2_eth*(9),\n"
-"http://www.mesanet.com[Mesa's Dokumentation für die Anything I/O\n"
-"Boards].\n"
+"mesaflash(1), hostmot2(9), hm2_eth(9), http://www.mesanet.com[Mesa's "
+"Dokumentation für die Anything I/O Boards]."
 
 #. type: Title =
 #: src/man/man1/gladevcp.1.adoc:1
@@ -171377,14 +171267,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/gladevcp.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*gladevcp* [-g _WxH+X+Y_] [-c _component-name_] [-u _handler_] [-U\n"
-#| "_useroption_] [-H _HAL-file_] [-d] _myfile.ui_\n"
+#, no-wrap
 msgid "*gladevcp* [*-g* _WxH+X+Y_] [*-c* _component-name_] [*-u* _handler_] [*-U* _useroption_] [*-H* _HAL-file_] [*-d*] _myfile.ui_\n"
 msgstr ""
-"*gladevcp* [-g _WxH+X+Y_] [-c _component-name_] [-u _handler_] [-U\n"
-"_useroption_] [-H _HAL-file_] [-d] _myfile.ui_\n"
+"*gladevcp* [*-g* _WxH+X+Y_] [*-c* _component-name_] [*-u* _handler_] [*-U* "
+"_useroption_] [*-H* _HAL-file_] [*-d*] _myfile.ui_\n"
 
 #. type: Labeled list
 #: src/man/man1/gladevcp.1.adoc:14 src/man/man1/pyvcp.1.adoc:13
@@ -171395,19 +171282,14 @@ msgstr "B<-g> I<WxH+X+Y>"
 
 #. type: Plain text
 #: src/man/man1/gladevcp.1.adoc:18 src/man/man1/pyvcp.1.adoc:17
-#, fuzzy
-#| msgid ""
-#| "This sets the initial geometry of the root window.  Use 'WxH' for just "
-#| "size, '+X+Y' for just position, or 'WxH+X+Y' for both.  Size / position "
-#| "use pixel units. Position is referenced from top left."
 msgid ""
 "This sets the initial geometry of the root window. Use 'WxH' for just size, "
 "'+X+Y' for just position, or 'WxH+X+Y' for both. Size / position use pixel "
 "units. Position is referenced from top left."
 msgstr ""
-"Hiermit wird die anfängliche Geometrie des Stammfensters festgelegt.  "
+"Hiermit wird die anfängliche Geometrie des Stammfensters festgelegt. "
 "Verwenden Sie 'WxH' für nur Größe, '+X+Y' für nur Position oder 'WxH+X+Y' "
-"für beides.  Größe/Position verwenden Pixel-Einheiten. Die Position wird von "
+"für beides. Größe/Position verwenden Pixel-Einheiten. Die Position wird von "
 "links oben referenziert."
 
 #. type: Labeled list
@@ -171419,15 +171301,11 @@ msgstr "B<-c> I<Komponentenname>"
 
 #. type: Plain text
 #: src/man/man1/gladevcp.1.adoc:21
-#, fuzzy
-#| msgid ""
-#| "Use I<component-name> as the HAL component name.  If the component name "
-#| "is not specified, the basename of the ui file is used."
 msgid ""
 "Use _component-name_ as the HAL component name. If the component name is not "
 "specified, the basename of the ui file is used."
 msgstr ""
-"Verwenden Sie I<Komponentenname> als Namen der HAL-Komponente.  Wenn der "
+"Verwenden Sie _Komponentenname_ als Namen der HAL-Komponente. Wenn der "
 "Komponentenname nicht angegeben wird, dann wird der Basisname der UI-Datei "
 "verwendet."
 
@@ -171563,17 +171441,12 @@ msgstr "B<-m> I<MAXIMUM>"
 
 #. type: Plain text
 #: src/man/man1/gladevcp.1.adoc:44
-#, fuzzy
-#| msgid ""
-#| "force panel window to maximize.  Together with the I<-g geometry> option "
-#| "one can move the panel to a second monitor and force it to use all of the "
-#| "screen"
 msgid ""
 "force panel window to maximize. Together with the _-g geometry_ option one "
 "can move the panel to a second monitor and force it to use all of the screen"
 msgstr ""
-"Panel-Fenster zur Maximalgröße zwingen.  Zusammen mit der Option I<-g "
-"geometry> kann man das Panel auf einen zweiten Monitor verschieben und es "
+"Panel-Fenster zur Maximalgröße zwingen. Zusammen mit der Option _-g "
+"geometry_ kann man das Panel auf einen zweiten Monitor verschieben und es "
 "zwingen, den gesamten Bildschirm zu nutzen"
 
 #. type: Labeled list
@@ -171636,9 +171509,9 @@ msgstr "*gladevcp_demo* Bedienfelder (engl. control panels)\n"
 
 #. type: Plain text
 #: src/man/man1/gladevcp_demo.1.adoc:14
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "*gladevcp_demo* is a sample GladeVCP handler\n"
-msgstr "*gladevcp_demo* ist ein Beispiel für einen GladeVCP-Handler"
+msgstr "*gladevcp_demo* ist ein Beispiel für einen GladeVCP-Handler\n"
 
 #. type: Plain text
 #: src/man/man1/gladevcp_demo.1.adoc:18
@@ -171667,13 +171540,13 @@ msgstr "*gmoccapy* _-ini_ _<INI Datei>_\n"
 
 #. type: Plain text
 #: src/man/man1/gmoccapy.1.adoc:15
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "*GMOCCAPY* is one of the Graphical User Interfaces (GUI) for LinuxCNC.\n"
 "It gets run by the runscript usually.\n"
 msgstr ""
 "*GMOCCAPY* ist eine der grafischen Benutzeroberflächen (GUI) für LinuxCNC.\n"
-"Es wird normalerweise vom Runscript ausgeführt."
+"Es wird normalerweise vom Runscript ausgeführt.\n"
 
 #. type: Labeled list
 #: src/man/man1/gmoccapy.1.adoc:18 src/man/man1/touchy.1.adoc:18
@@ -171784,10 +171657,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/gremlin_view.1.adoc:24
-#, fuzzy, no-wrap
-#| msgid "Defining radio button groups in Glade:"
+#, no-wrap
 msgid "Optional radiobutton group names"
-msgstr "Definieren von Optionsschaltflächengruppen in Glade:"
+msgstr "Optionale Radiobutton Gruppennamen"
 
 #. type: Plain text
 #: src/man/man1/gremlin_view.1.adoc:26
@@ -172096,14 +171968,6 @@ msgstr "B<-R,\\ --braking-resistor>"
 
 #. type: Plain text
 #: src/man/man1/gs2_vfd.1.adoc:67
-#, fuzzy
-#| msgid ""
-#| "This argument should be used when a braking resistor is installed on the "
-#| "GS2 VFD (see Appendix A of the GS2 manual).  It disables deceleration "
-#| "over-voltage stall prevention (see GS2 modbus Parameter 6.05), allowing "
-#| "the VFD to keep braking even in situations where the motor is "
-#| "regenerating high voltage.  The regenerated voltage gets safely dumped "
-#| "into the braking resistor.  B<\\&\\&>"
 msgid ""
 "This argument should be used when a braking resistor is installed on the GS2 "
 "VFD (see Appendix A of the GS2 manual). It disables deceleration over-"
@@ -172113,11 +171977,11 @@ msgid ""
 "resistor."
 msgstr ""
 "Dieses Argument sollte verwendet werden, wenn ein Bremswiderstand am GS2-VFD "
-"installiert ist (siehe Anhang A des GS2-Handbuchs).  Es deaktiviert die "
+"installiert ist (siehe Anhang A des GS2-Handbuchs). Es deaktiviert die "
 "Überspannungsverzögerung (siehe GS2 Modbus-Parameter 6.05), so dass der "
 "Frequenzumrichter auch in Situationen, in denen der Motor hohe Spannungen "
-"zurückspeist, weiter bremsen kann.  Die rückgespeiste Spannung wird sicher "
-"in den Bremswiderstand abgeleitet.  B<\\&\\&>"
+"zurückspeist, weiter bremsen kann. Die rückgespeiste Spannung wird sicher in "
+"den Bremswiderstand abgeleitet."
 
 #. type: SH
 #: src/man/man1/gs2_vfd.1.adoc:68 src/man/man1/hal_manualtoolchange.1.adoc:35
@@ -172765,21 +172629,26 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid "I<loadusr> B<hal_input> I<[-KRAL] inputspec ...>"
+#, no-wrap
 msgid "*loadusr*_ *hal_input* [*-KRAL*] _inputspec_ ...\n"
-msgstr "I<loadusr> B<hal_input> I<[-KRAL] inputspec ...>"
+msgstr "*loadusr*_ *hal_input* [*-KRAL*] _inputspec_ ...\n"
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:18
-#, fuzzy, no-wrap
-#| msgid "hal_input is an interface between HAL and any Linux input device, including USB HID devices.  For each device named, B<hal_input> creates pins corresponding to its keys, absolute axes, and LEDs.  At a fixed rate of approximately 10ms, it synchronizes the device and the HAL pins."
+#, no-wrap
 msgid ""
 "*hal_input* is an interface between HAL and any Linux input device,\n"
 "including USB HID devices. For each device named, *hal_input* creates\n"
 "pins corresponding to its keys, absolute axes, and LEDs. At a fixed rate\n"
 "of approximately 10 ms, it synchronizes the device and the HAL pins.\n"
-msgstr "hal_input ist eine Schnittstelle zwischen HAL und jedem Linux-Eingabegerät, einschließlich USB-HID-Geräten.  Für jedes benannte Gerät erzeugt B<hal_input> Pins, die seinen Tasten, absoluten Achsen und LEDs entsprechen.  Mit einer festen Rate von ca. 10ms synchronisiert es das Gerät und die HAL-Pins."
+msgstr ""
+"*hal_input* ist eine Schnittstelle zwischen HAL und jedem Linux-Eingabegerät,"
+"\n"
+"einschließlich USB-HID-Geräten. Für jedes benannte Gerät erzeugt *hal_input* "
+"Pins,\n"
+"die seinen Tasten, absoluten Achsen und LEDs entsprechen.\n"
+"Mit einer festen Rate von ca. 10 ms synchronisiert es das Gerät und die HAL-"
+"Pins.\n"
 
 #. type: Title ==
 #: src/man/man1/hal_input.1.adoc:19
@@ -172803,14 +172672,6 @@ msgstr "Eine Zeichenkette I<S>"
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:36
-#, fuzzy
-#| msgid ""
-#| "A substring or shell-style pattern match will be tested against the "
-#| "\"name\" of the device, the \"phys\" (which gives information about how "
-#| "it is connected), and the \"id\", which is a string of the form \"Bus=... "
-#| "Vendor=... Product=...  Version=...\".  You can view the name, phys, and "
-#| "id of attached devices by executing B<less /proc/bus/input/devices>.  "
-#| "Examples:"
 msgid ""
 "A substring or shell-style pattern match will be tested against the \"name\" "
 "of the device, the \"phys\" (which gives information about how it is "
@@ -172823,8 +172684,9 @@ msgstr ""
 "\"Namen\" des Geräts, die \"phys\" (die Informationen über den Anschluss des "
 "Geräts enthält) und die \"id\", eine Zeichenfolge der Form \"Bus=.... "
 "Hersteller=... Produkt=...  Version=...\".  Sie können den Namen, phys und "
-"id der angeschlossenen Geräte anzeigen, indem Sie B<less /proc/bus/input/"
-"devices> ausführen.  Beispiele:"
+"id der angeschlossenen Geräte anzeigen, indem Sie *less /proc/bus/input/"
+"devices* ausführen.  Beispiele: + SpaceBall + \"Vendor=001f Product=0001\" + "
+"serio*/input0"
 
 #. type: Labeled list
 #: src/man/man1/hal_input.1.adoc:37
@@ -172835,29 +172697,18 @@ msgstr "Eine Zahl I<N>"
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:42
-#, fuzzy
-#| msgid ""
-#| "This opens B</dev/input/event>I<N>.  Except for devices that are always "
-#| "attached to the system, this number may change over reboots or when the "
-#| "device is removed.  For this reason, using an integer is not recommended."
 msgid ""
 "This opens */dev/input/event*_N_. Except for devices that are always "
 "attached to the system, this number may change over reboots or when the "
 "device is removed. For this reason, using an integer is not recommended."
 msgstr ""
-"Dadurch wird B</dev/input/event>I<N> geöffnet.  Außer bei Geräten, die immer "
-"an das System angeschlossen sind, kann sich diese Zahl bei einem Neustart "
-"oder beim Entfernen des Geräts ändern.  Aus diesem Grund wird die Verwendung "
-"einer Ganzzahl nicht empfohlen."
+"Dadurch wird */dev/input/event*_N_ geöffnet. Außer bei Geräten, die immer an "
+"das System angeschlossen sind, kann sich diese Zahl bei einem Neustart oder "
+"beim Entfernen des Geräts ändern. Aus diesem Grund wird die Verwendung einer "
+"Ganzzahl nicht empfohlen."
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:47
-#, fuzzy
-#| msgid ""
-#| "When several devices are identified by the same string, add \"B<:>I<N>\" "
-#| "where I<N> is the index of the desired device.  For example, if B<Mouse> "
-#| "matches B<input3> and B<input10>, then B<Mouse> and B<Mouse:0> select "
-#| "B<input3>.  Specifying B<mouse:1> selects input10."
 msgid ""
 "When several devices are identified by the same string, add \"*:*_N_\" where "
 "_N_ is the index of the desired device. For example, if *Mouse* matches "
@@ -172865,20 +172716,13 @@ msgid ""
 "Specifying *mouse:1* selects input10."
 msgstr ""
 "Wenn mehrere Geräte durch dieselbe Zeichenfolge identifiziert werden, fügen "
-"Sie \"B<:>I<N>\" hinzu, wobei I<N> der Index des gewünschten Geräts ist.  "
-"Wenn zum Beispiel B<Maus> mit B<Eingang3> und B<Eingang10> übereinstimmt, "
-"dann wählen B<Maus> und B<Maus:0> B<Eingang3> aus.  Die Angabe von B<Maus:1> "
-"wählt Eingang10 aus."
+"Sie \"*:*I_N_\" hinzu, wobei _N_ der Index des gewünschten Geräts ist. Wenn "
+"zum Beispiel *Mouse* (engl. für Maus) mit *input3* und *input10* "
+"übereinstimmt, dann wählen *mouse* und *mouse:0* den *input3* aus. Die "
+"Angabe von *maus:1* legt *input10* fest."
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:53
-#, fuzzy
-#| msgid ""
-#| "For devices that appear as multiple entries in /dev/input, these indices "
-#| "are likely to stay the same every time.  For multiple identical devices, "
-#| "these indices are likely to depend on the insertion order, but stay the "
-#| "same across reboots as long as the devices are not moved to different "
-#| "ports or unplugged while the machine is booted."
 msgid ""
 "For devices that appear as multiple entries in /dev/input, these indices are "
 "likely to stay the same every time. For multiple identical devices, these "
@@ -172887,7 +172731,7 @@ msgid ""
 "unplugged while the machine is booted."
 msgstr ""
 "Bei Geräten, die als mehrere Einträge in /dev/input erscheinen, bleiben "
-"diese Indizes wahrscheinlich jedes Mal gleich.  Bei mehreren identischen "
+"diese Indizes wahrscheinlich jedes Mal gleich. Bei mehreren identischen "
 "Geräten hängen diese Indizes wahrscheinlich von der Reihenfolge des "
 "Einfügens ab, bleiben aber bei jedem Neustart gleich, solange die Geräte "
 "nicht an andere Ports verschoben oder während des Hochfahrens des Rechners "
@@ -172895,41 +172739,30 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:57
-#, fuzzy
-#| msgid ""
-#| "If the first character of the I<inputspec> is a \"+\", then B<hal_input> "
-#| "requests exclusive access to the device.  The first device matching an "
-#| "I<inputspec> is used.  Any number of I<inputspec>s may be used."
 msgid ""
 "If the first character of the _inputspec_ is a \"+\", then *hal_input* "
 "requests exclusive access to the device. The first device matching an "
 "_inputspec_ is used. Any number of __inputspec__s may be used."
 msgstr ""
-"Wenn das erste Zeichen von I<inputspec> ein \"+\" ist, fordert B<hal_input> "
-"exklusiven Zugriff auf das Gerät an.  Das erste Gerät, das einem "
-"I<inputspec> entspricht, wird verwendet.  Es können beliebig viele "
-"I<inputspec>s verwendet werden."
+"Wenn das erste Zeichen von _inputspec_ ein \"+\" ist, fordert *hal_input* "
+"exklusiven Zugriff auf das Gerät an. Das erste Gerät, das einem I<inputspec> "
+"entspricht, wird verwendet. Es können beliebig viele __inputspec__s "
+"verwendet werden."
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:62
-#, fuzzy
-#| msgid ""
-#| "A I<subset option may precede each inputspec>.  The subset option begins "
-#| "with a dash.  Each letter in the subset option specifies a device feature "
-#| "to B<include>.  Features that are not specified are excluded.  For "
-#| "instance, to export keyboard LEDs to HAL without exporting keys, use"
 msgid ""
 "A _subset option may precede each inputspec_. The subset option begins with "
 "a dash. Each letter in the subset option specifies a device feature to "
 "*include*. Features that are not specified are excluded. For instance, to "
 "export keyboard LEDs to HAL without exporting keys, use"
 msgstr ""
-"Jeder Eingabespezifikation kann eine I<Teilmengenoption> vorangestellt "
-"werden.  Die Subset-Option beginnt mit einem Bindestrich.  Jeder Buchstabe "
-"in der Teilmengenoption gibt ein Gerätemerkmal an, das B<einzubeziehen> "
-"ist.  Merkmale, die nicht angegeben sind, werden ausgeschlossen.  Um zum "
-"Beispiel Tastatur-LEDs nach HAL zu exportieren, ohne Tasten zu exportieren, "
-"verwenden Sie"
+"Jeder _Eingabespezifikation kann eine Teilmengen (engl. subset)-Option> "
+"vorangestellt werden_. Die Subset-Option beginnt mit einem Bindestrich. "
+"Jeder Buchstabe in der Subset-Option gibt ein Gerätemerkmal an, das "
+"*einzubeziehen* ist. Merkmale, die nicht angegeben sind, werden "
+"ausgeschlossen. Um zum Beispiel Tastatur-LEDs nach HAL zu exportieren, ohne "
+"Tasten zu exportieren, verwenden Sie"
 
 #. type: delimited block _
 #: src/man/man1/hal_input.1.adoc:65
@@ -172949,28 +172782,22 @@ msgstr "UNTERSTÜTZTE GERÄTEFUNKTIONEN"
 #, fuzzy
 #| msgid "EV_KEY (buttons and keys).  Subset -K"
 msgid "EV_KEY (buttons and keys). Subset -K"
-msgstr "EV_KEY (Buttons und Tasten).  Teilmenge (engl. subset) -K"
+msgstr "EV_KEY (buttons and keys). Subset -K"
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:71
-#, fuzzy
-#| msgid "EV_ABS (absolute analog inputs).  Subset -A"
 msgid "EV_ABS (absolute analog inputs). Subset -A"
-msgstr "EV_ABS (absolute analoge Eingänge).  Teilmenge -A"
+msgstr "EV_ABS (absolute analoge Eingänge). Subset -A"
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:72
-#, fuzzy
-#| msgid "EV_REL (relative analog inputs).  Subset -R"
 msgid "EV_REL (relative analog inputs). Subset -R"
-msgstr "EV_REL (relative analoge Eingänge).  Teilmenge -R"
+msgstr "EV_REL (relative analoge Eingänge). Subset -R"
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:73
-#, fuzzy
-#| msgid "EV_LED (LED outputs).  Subset -L"
 msgid "EV_LED (LED outputs). Subset -L"
-msgstr "EV_LED (LED-Ausgänge).  Teilmenge -L"
+msgstr "EV_LED (LED-Ausgänge). Subset -L"
 
 #. type: Title ==
 #: src/man/man1/hal_input.1.adoc:74
@@ -173304,10 +173131,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/hal_input.1.adoc:171
-#, fuzzy
-#| msgid "*udev(8)*, *udev(7)*\n"
 msgid "udev(8), udev(7)"
-msgstr "*udev(8)*, *udev(7)*\n"
+msgstr "udev(8), udev(7)"
 
 #. type: Title =
 #: src/man/man1/hal_manualtoolchange.1.adoc:1
@@ -173332,19 +173157,6 @@ msgstr "loadusr hal_manualtoolchange"
 
 #. type: Plain text
 #: src/man/man1/hal_manualtoolchange.1.adoc:25
-#, fuzzy
-#| msgid ""
-#| "hal_manualtoolchange is a LinuxCNC non-realtime component that allows "
-#| "users with machines lacking automatic tool changers to make manual tool "
-#| "changes.  In use when a M6 tool change is encountered, the motion "
-#| "component will stop the spindle and pause the program.  The "
-#| "hal_manualtoolchange component will then receive a signal from the motion "
-#| "component causing it to display a tool change window prompting the user "
-#| "which tool number to load based on the last T- number programmed.  The "
-#| "dialog will stay active until the \"continue\" button is pressed.  When "
-#| "the \"continue\" button is pressed, hal_manualtoolchange will then signal "
-#| "the motion component that the tool change is complete thus allowing "
-#| "motion to turn the spindle back on and resume program execution."
 msgid ""
 "hal_manualtoolchange is a LinuxCNC non-realtime component that allows users "
 "with machines lacking automatic tool changers to make manual tool changes. "
@@ -173362,11 +173174,11 @@ msgstr ""
 "Benutzer mit Maschinen ohne automatische Werkzeugwechsler, um manuelle "
 "Werkzeugwechsel machen können. Wird im Einsatz ein M6-Werkzeugwechsel "
 "vorgenommen, dann wird die Bewegungskomponente die Spindel stoppen und das "
-"Programm pausieren.  Die Komponente hal_manualtoolchange empfängt dann ein "
+"Programm pausieren. Die Komponente hal_manualtoolchange empfängt dann ein "
 "Signal von der Bewegungskomponente und zeigt ein Werkzeugwechsel-Fenster an, "
 "das den Benutzer auffordert, die Werkzeugnummer zu laden, die auf der "
-"zuletzt programmierten T-Nummer basiert.  Der Dialog bleibt aktiv, bis die "
-"Schaltfläche \"Weiter\" gedrückt wird.  Wenn die Schaltfläche \"Weiter\" "
+"zuletzt programmierten T-Nummer basiert. Der Dialog bleibt aktiv, bis die "
+"Schaltfläche \"Weiter\" gedrückt wird. Wenn die Schaltfläche \"Weiter\" "
 "gedrückt wird, signalisiert hal_manualtoolchange der Motion-Komponente, dass "
 "der Werkzeugwechsel abgeschlossen ist, so dass die Motion-Komponente die "
 "Spindel wieder einschalten und die Programmausführung fortsetzen kann."
@@ -173494,13 +173306,6 @@ msgstr "B<net tool-change iocontrol.0.tool-change =E<gt> hal_manualtoolchange.ch
 
 #. type: Plain text
 #: src/man/man1/hal_manualtoolchange.1.adoc:62
-#, fuzzy
-#| msgid ""
-#| "When an M6 code is run, motion sets I< iocontrol.0.tool-change > to high "
-#| "indicating a tool change.  This pin should be netted to I< "
-#| "hal_manualtoolchange.change>.  This causes the Tool change dialog to be "
-#| "displayed on screen and wait for the user to either click the continue "
-#| "button on the dialog or press an externally connected button."
 msgid ""
 "When an M6 code is run, motion sets `iocontrol.0.tool-change` to high "
 "indicating a tool change. This pin should be netted to `hal_manualtoolchange."
@@ -173508,9 +173313,9 @@ msgid ""
 "wait for the user to either click the continue button on the dialog or press "
 "an externally connected button."
 msgstr ""
-"Wenn ein M6-Code ausgeführt wird, setzt Motion I< iocontrol.0.tool-change > "
-"auf High und zeigt damit einen Werkzeugwechsel an.  Dieser Pin sollte mit I< "
-"hal_manualtoolchange.change> verbunden werden.  Dies bewirkt, dass der "
+"Wenn ein M6-Code ausgeführt wird, setzt Motion `iocontrol.0.tool-change` auf "
+"High und zeigt damit einen Werkzeugwechsel an. Dieser Pin sollte mit "
+"`hal_manualtoolchange.change` verbunden werden. Dies bewirkt, dass der "
 "Werkzeugwechsel-Dialog auf dem Bildschirm angezeigt wird und der Benutzer "
 "darauf wartet, dass er entweder auf die Schaltfläche \"Weiter\" im Dialog "
 "klickt oder eine extern angeschlossene Taste drückt."
@@ -173554,13 +173359,6 @@ msgstr "B<net tool-number iocontrol.0.tool-prep-number =E<gt> hal_manualtoolchan
 
 #. type: Plain text
 #: src/man/man1/hal_manualtoolchange.1.adoc:74
-#, fuzzy
-#| msgid ""
-#| "When a T- command is executed in a G-code program, the tool number will "
-#| "held in the I<iocontrol.0.tool-prep-number>.  This pin should be netted "
-#| "to I<hal_manualtoolchange.number>.  The value of this pin, the tool "
-#| "number is displayed in the tool change dialog to let the user know which "
-#| "tool should be loaded."
 msgid ""
 "When a `T-` command is executed in a G-code program, the tool number will "
 "held in the `iocontrol.0.tool-prep-number`. This pin should be netted to "
@@ -173568,47 +173366,35 @@ msgid ""
 "displayed in the tool change dialog to let the user know which tool should "
 "be loaded."
 msgstr ""
-"Wenn ein T-Befehl in einem G-Code-Programm ausgeführt wird, dann wird die "
-"Werkzeugnummer in I<iocontrol.0.tool-prep-number> gehalten.  Dieser Pin "
-"sollte mit I<hal_manualtoolchange.number> verknüpft werden.  Der Wert dieses "
-"Pins, die Werkzeugnummer, wird im Werkzeugwechsel-Dialog angezeigt, damit "
-"der Benutzer weiß, welches Werkzeug geladen werden soll."
+"Wenn ein `T`-Befehl in einem G-Code-Programm ausgeführt wird, dann wird die "
+"Werkzeugnummer in `iocontrol.0.tool-prep-number` gehalten. Dieser Pin sollte "
+"mit `hal_manualtoolchange.number` verknüpft werden. Der Wert dieses Pins, "
+"die Werkzeugnummer, wird im Werkzeugwechsel-Dialog angezeigt, damit der "
+"Benutzer weiß, welches Werkzeug geladen werden soll."
 
 #. type: Labeled list
 #: src/man/man1/hal_manualtoolchange.1.adoc:74
-#, fuzzy, no-wrap
-#| msgid "net tool-prepare-loopback iocontrol.0.tool-prepare => iocontrol.0.tool-prepared\n"
+#, no-wrap
 msgid "net tool-prepare-loopback iocontrol.0.tool-prepare => iocontrol.0.tool-prepared"
-msgstr "net tool-prepare-loopback iocontrol.0.tool-prepare => iocontrol.0.tool-prepared\n"
+msgstr ""
+"net tool-prepare-loopback iocontrol.0.tool-prepare => iocontrol.0.tool-"
+"prepared"
 
 #. type: Plain text
 #: src/man/man1/hal_manualtoolchange.1.adoc:79
-#, fuzzy
-#| msgid ""
-#| "The I< iocontrol.0.tool-prepare > pin will go true when a TI<n> tool "
-#| "prepare is requested.  Since there is not automated tool changer this pin "
-#| "should be netted to I< iocontrol.0.tool-prepared > to indocate that the "
-#| "tool has been prepared."
 msgid ""
 "The `iocontrol.0.tool-prepare` pin will go true when a T__n__ tool prepare "
 "is requested. Since there is not automated tool changer this pin should be "
 "netted to `iocontrol.0.tool-prepared` to indocate that the tool has been "
 "prepared."
 msgstr ""
-"Der Pin I< iocontrol.0.tool-prepare > wird auf true gesetzt, wenn eine TI<n>-"
-"Werkzeugvorbereitung angefordert wird.  Da es keinen automatischen "
-"Werkzeugwechsler gibt, sollte dieser Pin auf I< iocontrol.0.tool-prepared > "
+"Der Pin `iocontrol.0.tool-prepare` wird auf true gesetzt, wenn eine T__n__-"
+"Werkzeugvorbereitung angefordert wird. Da es keinen automatischen "
+"Werkzeugwechsler gibt, sollte dieser Pin auf `iocontrol.0.tool-prepared` "
 "gesetzt werden, um zu signalisieren, dass das Werkzeug vorbereitet wurde."
 
 #. type: Plain text
 #: src/man/man1/hal_manualtoolchange.1.adoc:85
-#, fuzzy
-#| msgid ""
-#| "If you wish to use an external button to signal the hal_manualtoolchange "
-#| "component that the tool change is complete simply bring the button into "
-#| "HAL (via a parport input pin or a hostmot2 gpio input or similar), and "
-#| "wire it directly to the I< hal_manualtoolchange.change_button > pin.  For "
-#| "Example:"
 msgid ""
 "If you wish to use an external button to signal the hal_manualtoolchange "
 "component that the tool change is complete simply bring the button into HAL "
@@ -173619,19 +173405,15 @@ msgstr ""
 "hal_manualtoolchange zu signalisieren, dass der Werkzeugwechsel "
 "abgeschlossen ist, bringen Sie den Taster einfach in HAL ein (über einen "
 "Parport-Eingangspin oder einen Hostmot2-Gpio-Eingang o.ä.) und verdrahten "
-"ihn direkt mit dem I< hal_manualtoolchange.change_button > Pin.  Zum "
-"Beispiel:"
+"ihn direkt mit dem `hal_manualtoolchange.change_button` Pin. Zum Beispiel:"
 
 #. type: delimited block -
 #: src/man/man1/hal_manualtoolchange.1.adoc:88
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*net tool-changed-btn hal_manualtoolchange.change_button <=\n"
-#| "parport.0.pin-15-in*\n"
+#, no-wrap
 msgid "net tool-changed-btn hal_manualtoolchange.change_button <= parport.0.pin-15-in\n"
 msgstr ""
-"*net tool-changed-btn hal_manualtoolchange.change_button <=\n"
-"parport.0.pin-15-in*\n"
+"net tool-changed-btn hal_manualtoolchange.change_button <= parport.0.pin-15-"
+"in\n"
 
 #. type: Plain text
 #: src/man/man1/hal_manualtoolchange.1.adoc:92
@@ -173670,21 +173452,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:21
-#, fuzzy
-#| msgid ""
-#| "If the B<readline> library is available when LinuxCNC is compiled, then "
-#| "B<halcmd> offers commandline editing and completion when running "
-#| "interactively.  Use the up arrow to recall previous commands, and press "
-#| "tab to complete the names of items such as pins and signals."
 msgid ""
 "If the *readline* library is available when LinuxCNC is compiled, then "
 "*halcmd* offers commandline editing and completion when running "
 "interactively. Use the up arrow to recall previous commands, and press tab "
 "to complete the names of items such as pins and signals."
 msgstr ""
-"Wenn die Bibliothek B<readline> verfügbar ist, wenn LinuxCNC kompiliert "
-"wird, dann bietet B<halcmd> die Bearbeitung und Vervollständigung von "
-"Befehlszeilen, wenn es interaktiv ausgeführt wird.  Verwenden Sie den Pfeil "
+"Wenn die Bibliothek *readline* verfügbar ist, wenn LinuxCNC kompiliert wird, "
+"dann bietet *halcmd* die Bearbeitung und Vervollständigung von "
+"Befehlszeilen, wenn es interaktiv ausgeführt wird. Verwenden Sie den Pfeil "
 "nach oben, um vorherige Befehle aufzurufen, und drücken Sie Tab, um die "
 "Namen von Elementen wie Pins und Signale zu vervollständigen."
 
@@ -173696,19 +173472,14 @@ msgstr "*-I*"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:28
-#, fuzzy
-#| msgid ""
-#| "Before tearing down the realtime environment, run an interactive halcmd.  "
-#| "B<halrun> only.  If B<-I> is used, it must precede all other commandline "
-#| "arguments."
 msgid ""
 "Before tearing down the realtime environment, run an interactive halcmd. "
 "*halrun* only. If *-I* is used, it must precede all other commandline "
 "arguments."
 msgstr ""
 "Bevor Sie die Echtzeitumgebung abbauen, führen Sie einen interaktiven halcmd "
-"aus.  Nur B<halrun>.  Wenn B<-I> verwendet wird, muss es vor allen anderen "
-"Befehlszeilenargumenten stehen."
+"aus. Gilt nur für *halrun*. Wenn *-I* verwendet wird, muss es vor allen "
+"anderen Befehlszeilenargumenten stehen."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:28
@@ -173718,16 +173489,12 @@ msgstr "*-f* [_<Datei>_]"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:31
-#, fuzzy
-#| msgid ""
-#| "Ignore commands on command line, take input from I<file> instead.  If "
-#| "I<file> is not specified, take input from I<stdin>."
 msgid ""
 "Ignore commands on command line, take input from _file_ instead. If _file_ "
 "is not specified, take input from _stdin_."
 msgstr ""
 "Ignoriert Befehle auf der Kommandozeile, nimmt stattdessen Eingaben aus "
-"I<Datei>.  Wenn I<Datei> nicht angegeben ist, wird die Eingabe von I<stdin> "
+"_Datei_. Wenn _Datei_ nicht angegeben ist, wird die Eingabe von _stdin_ "
 "übernommen."
 
 #. type: Labeled list
@@ -173739,16 +173506,12 @@ msgstr "B<INI-Datei>"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:34
-#, fuzzy
-#| msgid ""
-#| "Use variables from the specified I<INI file> for substitutions.  See "
-#| "B<SUBSTITUTION> below."
 msgid ""
 "Use variables from the specified _INI file_ for substitutions. See "
 "*SUBSTITUTION* below."
 msgstr ""
-"Verwendet Variablen aus der angegebenen I<INI-Datei> für Ersetzungen.  Siehe "
-"B<SUBSTITUTION> unten."
+"Verwendet Variablen aus der angegebenen _INI-Datei_ für Ersetzungen. Siehe "
+"*SUBSTITUTION* weiter unten."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:34
@@ -173758,15 +173521,11 @@ msgstr "*-k*"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:37
-#, fuzzy
-#| msgid ""
-#| "Keep going after failed command(s).  The default is to stop and return "
-#| "failure if any command fails."
 msgid ""
 "Keep going after failed command(s). The default is to stop and return "
 "failure if any command fails."
 msgstr ""
-"Nach fehlgeschlagenem(n) Befehl(en) weitermachen.  Standardmäßig wird bei "
+"Nach fehlgeschlagenem(n) Befehl(en) weitermachen. Standardmäßig wird bei "
 "einem fehlgeschlagenen Befehl angehalten und ein Fehler zurückgegeben."
 
 #. type: Labeled list
@@ -173799,16 +173558,6 @@ msgstr "*-s*"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:50
-#, fuzzy
-#| msgid ""
-#| "Script-friendly mode.  In this mode, I<show> will not output titles for "
-#| "the items shown.  Also, module names will be printed instead of ID codes "
-#| "in pin, param, and funct listings.  Threads are printed on a single line, "
-#| "with the thread period, FP usage and name first, followed by all of the "
-#| "functions in the thread, in execution order.  Signals are printed on a "
-#| "single line, with the type, value, and signal name first, followed by a "
-#| "list of pins connected to the signal, showing both the direction and the "
-#| "pin name."
 msgid ""
 "Script-friendly mode. In this mode, _show_ will not output titles for the "
 "items shown. Also, module names will be printed instead of ID codes in pin, "
@@ -173818,27 +173567,23 @@ msgid ""
 "the type, value, and signal name first, followed by a list of pins connected "
 "to the signal, showing both the direction and the pin name."
 msgstr ""
-"Skript-freundlicher Modus.  In diesem Modus gibt I<show> keine Titel für die "
-"angezeigten Elemente aus.  Außerdem werden Modulnamen anstelle von ID-Codes "
-"in Pin-, Param- und Funktionsauflistungen gedruckt.  Threads werden auf "
-"einer einzigen Zeile gedruckt, mit der Thread-Periode, der FP-Verwendung und "
-"dem Thread-Namen an erster Stelle, gefolgt von allen Funktionen des Threads "
-"in der Reihenfolge ihrer Ausführung.  Signale werden in einer einzigen Zeile "
+"Skript-freundlicher Modus  In diesem Modus gibt _show_ keine Titel für die "
+"angezeigten Elemente aus. Außerdem werden Modulnamen anstelle von ID-Codes "
+"in Pin-, Param- und Funktionsauflistungen gedruckt. Threads werden auf einer "
+"einzigen Zeile gedruckt, mit der Thread-Periode, der FP-Verwendung und dem "
+"Thread-Namen an erster Stelle, gefolgt von allen Funktionen des Threads in "
+"der Reihenfolge ihrer Ausführung. Signale werden in einer einzigen Zeile "
 "gedruckt, mit Typ, Wert und Signalname zuerst, gefolgt von einer Liste der "
 "mit dem Signal verbundenen Pins, die sowohl die Richtung als auch den Pin-"
 "Namen anzeigen."
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:53
-#, fuzzy
-#| msgid ""
-#| "Release the HAL mutex.  This is useful for recovering when a HAL "
-#| "component has crashed while holding the HAL mutex."
 msgid ""
 "Release the HAL mutex. This is useful for recovering when a HAL component "
 "has crashed while holding the HAL mutex."
 msgstr ""
-"Freigabe des HAL-Mutex.  Dies ist nützlich für die Wiederherstellung, wenn "
+"Freigabe des HAL-Mutex. Dies ist nützlich für die Wiederherstellung, wenn "
 "eine HAL-Komponente abgestürzt ist, während sie den HAL-Mutex hielt."
 
 #. type: Labeled list
@@ -174041,19 +173786,22 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:100
-#, fuzzy, no-wrap
-#| msgid "to wait for the component to become ready. The component is assumed to have the same name as the first argument of the command."
+#, no-wrap
 msgid ""
 "*-W* to wait for the component to become ready.\n"
 "The component is assumed to have the same name as the first argument of the command.\n"
-msgstr "um auf die Bereitschaft der Komponente zu warten. Es wird davon ausgegangen, dass die Komponente denselben Namen hat wie das erste Argument des Befehls."
+msgstr ""
+"*-W* um auf die Bereitschaft der Komponente zu warten.\n"
+"Es wird davon ausgegangen, dass die Komponente denselben Namen hat wie das "
+"erste Argument des Befehls.\n"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:101
-#, fuzzy, no-wrap
-#| msgid "B<-Wn name> to wait for the component, which will have the given name."
+#, no-wrap
 msgid "*-Wn name* to wait for the component, which will have the given name.\n"
-msgstr "B<-Wn name> um auf die Komponente zu warten, die den angegebenen Name haben wird."
+msgstr ""
+"*-Wn name* um auf die Komponente zu warten, die den angegebenen Name haben "
+"wird.\n"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:102
@@ -174330,15 +174078,6 @@ msgstr "B<linkpp> I<pinname1> [I<arrow>] I<pinname2>"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:158
-#, fuzzy
-#| msgid ""
-#| "(OBSOLETE - use B<net> instead) (I<link> I<p>in to I<p>in)\n"
-#| "Shortcut for B<linkps> that creates the signal (named like the\n"
-#| "first pin), then links them both to that signal.  B<halcmd> treats\n"
-#| "this just as if it were:\n"
-#| "   B<halcmd> B<newsig> pinname1\n"
-#| "   B<halcmd> B<linksp> pinname1 pinname1\n"
-#| "   B<halcmd> B<linksp> pinname1 pinname2\n"
 msgid ""
 "(OBSOLETE - use *net* instead) (_link_ __p__in to __p__in) Shortcut for "
 "*linkps* that creates the signal (named like the first pin), then links them "
@@ -174346,14 +174085,12 @@ msgid ""
 "*newsig* pinname1 *halcmd* *linksp* pinname1 pinname1 *halcmd* *linksp* "
 "pinname1 pinname2"
 msgstr ""
-"(VERALTET - stattdessen B<net> verwenden) (I<link> I<p>in to I<p>in)\n"
-"Abkürzung für B<linkps>, was das Signal erzeugt (benannt wie die\n"
-"ersten Pin), verbindet sie dann beide mit diesem Signal. B<halcmd> "
-"behandelt\n"
-"dies so, als wäre es:\n"
-"   B<halcmd> B<newsig> pinname1\n"
-"   B<halcmd> B<linksp> Pinname1 Pinname1\n"
-"   B<halcmd> B<linksp> Pinname1 Pinname2\n"
+"(VERALTET - stattdessen *net* verwenden) (_link_ __p__in to __p__in) "
+"Abkürzung für *linkps*, was das Signal erzeugt (benannt nach dem ersten Pin)"
+", verbindet sie dann beide mit diesem Signal. *halcmd* behandelt dies so, "
+"als wäre es: *halcmd* treats this just as if it were: *halcmd* *newsig* "
+"pinname1 *halcmd* *linksp* pinname1 pinname1 *halcmd* *linksp* pinname1 "
+"pinname2"
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:158
@@ -174384,10 +174121,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:163
-#, fuzzy, no-wrap
-#| msgid "unlinkp <pin-name>\n"
+#, no-wrap
 msgid "*unlinkp* _pinname_"
-msgstr "unlinkp <Pin-Name>\n"
+msgstr "*unlinkp* _pinname_"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:167
@@ -174836,18 +174572,6 @@ msgstr "B<alias> I<type> I<name> I<alias>"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:258
-#, fuzzy
-#| msgid ""
-#| "Assigns \"B<alias>\" as a second name for the pin or parameter\n"
-#| "\"name\".  For most operations, an alias provides a second\n"
-#| "name that can be used to refer to a pin or parameter, both the\n"
-#| "original name and the alias will work.\n"
-#| "   \"type\" must be B<pin> or B<param>.\n"
-#| "   \"name\" must be an existing name or B<alias> of the specified type.\n"
-#| "Note that the \"show\" command will only show the aliased name, but the\n"
-#| "original name is still valid to use in HAL. The original names can still\n"
-#| "be seen with \"show all\" or \"show alias\"\n"
-#| "Existing nets will be preserved when a pin name is aliased.\n"
 msgid ""
 "Assigns \"*alias*\" as a second name for the pin or parameter \"name\".  For "
 "most operations, an alias provides a second name that can be used to refer "
@@ -174858,19 +174582,16 @@ msgid ""
 "original names can still be seen with \"show all\" or \"show alias\" "
 "Existing nets will be preserved when a pin name is aliased."
 msgstr ""
-"Weist \"B<alias>\" als zweiten Namen für den Pin oder Parameter zu\n"
-"\"Name\".  Für die meisten Operationen bietet ein Alias einen zweiten\n"
-"einen zweiten Namen, der verwendet werden kann, um auf einen Pin oder "
-"Parameter zu verweisen, sowohl\n"
-"Originalname und der Alias funktionieren.\n"
-"   \"type\" muss B<pin> oder B<param> sein.\n"
-"   \"name\" muss ein bestehender Name oder B<alias> des angegebenen Typs "
-"sein.\n"
-"Beachten Sie, dass der Befehl \"show\" nur den Aliasnamen anzeigt, aber der\n"
-"Der ursprüngliche Name ist weiterhin gültig und kann in HAL verwendet "
-"werden. Die ursprünglichen Namen können weiterhin\n"
-"mit \"show all\" oder \"show alias\" angezeigt werden.\n"
-"Bestehende Netze bleiben erhalten, wenn ein Pin-Name aliasiert wird.\n"
+"Weist *alias* als zweiten Namen für den Pin oder Parameter für \"Name\" zu.  "
+"Für die meisten Operationen bietet ein Alias einen zweiten einen zweiten "
+"Namen, der verwendet werden kann, um auf einen Pin oder Parameter zu "
+"verweisen, sowohl der Originalname und der Alias funktionieren. \"type\" "
+"muss B<pin> oder B<param> sein. \"name\" muss ein bestehender Name oder "
+"B<alias> des angegebenen Typs sein. Beachten Sie, dass der Befehl \"show\" "
+"nur den Aliasnamen anzeigt, aber der ursprüngliche Name ist weiterhin gültig "
+"und kann in HAL verwendet werden. Die ursprünglichen Namen können weiterhin "
+"mit \"show all\" oder \"show alias\" angezeigt werden. Bestehende Netze "
+"bleiben erhalten, wenn ein Pin-Name aliasiert wird."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:258
@@ -174881,19 +174602,13 @@ msgstr "B<unalias> I<type> I<alias>"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:262
-#, fuzzy
-#| msgid ""
-#| "Removes any alias from the pin or parameter alias.\n"
-#| "  \"type\" must be B<pin> or B<param>\n"
-#| "  \"alias\" must be an existing name or B<alias> of the specified type.\n"
 msgid ""
 "Removes any alias from the pin or parameter alias. \"type\" must be *pin* or "
 "*param* \"alias\" must be an existing name or *alias* of the specified type."
 msgstr ""
-"Entfernt jeden Alias aus dem Pin- oder Parameter-Alias.\n"
-"  \"Typ\" muss B<Pin> oder B<Param> sein\n"
-"  \"alias\" muss ein vorhandener Name oder B<alias> des angegebenen Typs "
-"sein.\n"
+"Entfernt jeden Alias aus dem Pin- oder Parameter-Alias. \"Typ\" muss *pin* "
+"oder *param* sein, \"alias\" muss ein vorhandener Name oder *alias* des "
+"angegebenen Typs sein."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:262
@@ -174904,18 +174619,6 @@ msgstr "B<list> I<type> [I<pattern>]"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:271
-#, fuzzy
-#| msgid ""
-#| "  Prints the names of HAL items of the specified type.\n"
-#| "  'type' is 'B<comp>', 'B<pin>', 'B<sig>', 'B<param>', 'B<funct>', or\n"
-#| "  'B<thread>'.  If 'pattern' is specified it prints only\n"
-#| "  those names that match the pattern, which may be a\n"
-#| "  'shell glob'.\n"
-#| "  For 'B<sig>', 'B<pin>' and 'B<param>', the first pattern may be\n"
-#| "  -tB<datatype> where datatype is the data type (e.g., 'float')\n"
-#| "  in this case, the listed pins, signals, or parameters\n"
-#| "  are restricted to the given data type\n"
-#| "  Names are printed on a single line, space separated.\n"
 msgid ""
 "Prints the names of HAL items of the specified type. 'type' is '*comp*', "
 "'*pin*', '*sig*', '*param*', '*funct*', or '*thread*'. If 'pattern' is "
@@ -174925,16 +174628,14 @@ msgid ""
 "the listed pins, signals, or parameters are restricted to the given data "
 "type Names are printed on a single line, space separated."
 msgstr ""
-"  Gibt die Namen von HAL-Elementen des angegebenen Typs aus.\n"
-"  'type' ist 'B<comp>', 'B<pin>', 'B<sig>', 'B<param>', 'B<funct>', oder\n"
-"  'B<thread>'. Wenn 'Muster' angegeben ist, wird nur gedruckt\n"
-"  die Namen, die mit dem Muster übereinstimmen, z. B. a\n"
-"  'Muschelkugel'.\n"
-"  Für 'B<sig>', 'B<pin>' und 'B<param>' kann das erste Muster sein\n"
-"  -tB<Datentyp> wobei Datentyp der Datentyp ist (z. B. „float“)\n"
-"  in diesem Fall die aufgelisteten Pins, Signale oder Parameter\n"
-"  sind auf den angegebenen Datentyp beschränkt\n"
-"  Namen werden auf einer einzelnen Zeile gedruckt, Leerzeichen getrennt.\n"
+"Gibt die Namen von HAL-Elementen des angegebenen Typs aus. 'type' ist '*comp*"
+"', '*pin*', '*sig*', '*param*', '*funct*', oder '*thread*'. Wenn 'Muster' "
+"angegeben ist, wird nur gedruckt die Namen, die mit dem Muster "
+"übereinstimmen, z. B. a 'Muschelkugel'. Für '*sig*', '*pin*' und '*param*' "
+"kann das erste Muster sein -t*Datentyp* wobei Datentyp der Datentyp ist (z. "
+"B. „float“) in diesem Fall die aufgelisteten Pins, Signale oder Parameter "
+"sind auf den angegebenen Datentyp beschränkt. Namen werden auf einer "
+"einzelnen Zeile gedruckt, Leerzeichen getrennt."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:271
@@ -174945,17 +174646,13 @@ msgstr "B<print> [I<message>]"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:274
-#, fuzzy
-#| msgid ""
-#| "  Prints the filename, linenumber and an optional message.\n"
-#| "  wrap the message in quotes if it has spaces.\n"
 msgid ""
 "Prints the filename, linenumber and an optional message. wrap the message in "
 "quotes if it has spaces."
 msgstr ""
-"  Druckt den Dateinamen, die Leinennummer und eine optionale Nachricht.\n"
-"  Die Nachricht wird in Anführungszeichen eingeschlossen, wenn sie "
-"Leerzeichen enthält.\n"
+"Druckt den Dateinamen, die Leinennummer und eine optionale Nachricht. Die "
+"Nachricht wird in Anführungszeichen eingeschlossen, wenn sie Leerzeichen "
+"enthält."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:274
@@ -174966,20 +174663,12 @@ msgstr "B<lock> [I<all>|I<tune>|I<none>]"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:277
-#, fuzzy
-#| msgid ""
-#| "  Locks HAL to some degree.\n"
-#| "  none - no locking done.\n"
-#| "  tune - some tuning is possible (B<setp> & such).\n"
-#| "  all  - HAL completely locked.\n"
 msgid ""
 "Locks HAL to some degree. none - no locking done. tune - some tuning is "
 "possible (*setp* & such). all - HAL completely locked."
 msgstr ""
-"  Sperrt HAL bis zu einem gewissen Grad.\n"
-"  none - keine Sperre.\n"
-"  tune - einige Einstellungen sind möglich (B<setp> & so).\n"
-"  all - HAL vollständig gesperrt.\n"
+"Sperrt HAL bis zu einem gewissen Grad. none - keine Sperre. tune - einige "
+"Einstellungen sind möglich (*setp* und so). all - HAL vollständig gesperrt."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:277
@@ -174990,18 +174679,12 @@ msgstr "B<unlock> [I<all>|I<tune>]"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:280
-#, fuzzy
-#| msgid ""
-#| "  Unlocks HAL to some degree.\n"
-#| "  tune - some tuning is possible (B<setp> & such).\n"
-#| "  all  - HAL completely unlocked.\n"
 msgid ""
 "Unlocks HAL to some degree. tune - some tuning is possible (*setp* & such). "
 "all - HAL completely unlocked."
 msgstr ""
-"  Schaltet HAL bis zu einem gewissen Grad frei.\n"
-"  tune - einige Einstellungen sind möglich (B<setp> & so).\n"
-"  all - HAL komplett freigeschaltet.\n"
+"Schaltet HAL bis zu einem gewissen Grad frei. tune - einige Einstellungen "
+"sind möglich (*setp* und so). all - HAL komplett freigeschaltet."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:280
@@ -175012,18 +174695,12 @@ msgstr "B<status> [I<type>]"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:283
-#, fuzzy
-#| msgid ""
-#| "  Prints status info about HAL.\n"
-#| "  'type' is 'B<lock>', 'B<mem>', or 'B<all>'.\n"
-#| "  If 'type' is omitted, it assumes 'B<all>'.\n"
 msgid ""
 "Prints status info about HAL. 'type' is '*lock*', '*mem*', or '*all*'.  If "
 "'type' is omitted, it assumes '*all*'."
 msgstr ""
-"  Druckt Statusinformationen über HAL.\n"
-"  Typ' ist 'B<lock>', 'B<mem>', oder 'B<all>'.\n"
-"  Wenn 'type' weggelassen wird, dann wird 'B<all>' angenommen.\n"
+"Druckt Statusinformationen über HAL. Typ' ist '*lock*', '*mem*', oder '*all*"
+"'. Wenn 'type' weggelassen wird, dann wird '*all*' angenommen."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:283
@@ -175034,10 +174711,8 @@ msgstr "B<debug> [I<level>]"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:285
-#, fuzzy
-#| msgid "  Sets the rtapi messaging level (see man3 rtapi_set_msg_level).\n"
 msgid "Sets the rtapi messaging level (see man3 rtapi_set_msg_level)."
-msgstr "  Setzt den rtapi-Messaging-Level (siehe man3 rtapi_set_msg_level).\n"
+msgstr "Setzt den rtapi-Messaging-Level (siehe man3 rtapi_set_msg_level)."
 
 #. type: Labeled list
 #: src/man/man1/halcmd.1.adoc:285
@@ -175048,17 +174723,12 @@ msgstr "B<help> [I<command>]"
 
 #. type: Plain text
 #: src/man/man1/halcmd.1.adoc:288
-#, fuzzy
-#| msgid ""
-#| "  Give help information for command.\n"
-#| "  If 'command' is omitted, list command and brief description.\n"
 msgid ""
 "Give help information for command. If 'command' is omitted, list command and "
 "brief description."
 msgstr ""
-"  Gibt Hilfeinformationen zum Befehl.\n"
-"  Wenn 'Befehl' weggelassen wird, dann wird der Befehl mit einer kurzen "
-"Beschreibung aufgelistet.\n"
+"Gibt Hilfeinformationen zum Befehl. Wenn 'Befehl' weggelassen wird, dann "
+"wird der Befehl mit einer kurzen Beschreibung aufgelistet."
 
 #. type: Title ==
 #: src/man/man1/halcmd.1.adoc:289
@@ -175088,17 +174758,15 @@ msgstr "Umgebungsvariablen haben die folgenden Formate:"
 
 #. type: delimited block _
 #: src/man/man1/halcmd.1.adoc:300
-#, fuzzy, no-wrap
-#| msgid "B<$ENVVAR> followed by end-of-line or whitespace"
+#, no-wrap
 msgid "*$ENVVAR* followed by end-of-line or whitespace\n"
-msgstr "B<$ENVVAR> gefolgt von einem Zeilenende oder Leerzeichen"
+msgstr "*$ENVVAR* gefolgt von einem Zeilenende oder Leerzeichen\n"
 
 #. type: delimited block _
 #: src/man/man1/halcmd.1.adoc:302
-#, fuzzy, no-wrap
-#| msgid "B<$(ENVVAR)>"
+#, no-wrap
 msgid "*$(ENVVAR)*\n"
-msgstr "B<$(ENVVAR)>"
+msgstr "*$(ENVVAR)*\n"
 
 #. type: Title ===
 #: src/man/man1/halcmd.1.adoc:304
@@ -175121,17 +174789,15 @@ msgstr ""
 
 #. type: delimited block _
 #: src/man/man1/halcmd.1.adoc:311
-#, fuzzy, no-wrap
-#| msgid "B<[SECTION]VAR> followed by end-of-line or whitespace"
+#, no-wrap
 msgid "*[SECTION]VAR* followed by end-of-line or whitespace\n"
-msgstr "B<[SECTION]VAR> gefolgt von einem Zeilenende oder Leerzeichen"
+msgstr "*[SECTION]VAR* gefolgt von einem Zeilenende oder Leerzeichen\n"
 
 #. type: delimited block _
 #: src/man/man1/halcmd.1.adoc:313
-#, fuzzy, no-wrap
-#| msgid "B<[SECTION](VAR)>"
+#, no-wrap
 msgid "*[SECTION](VAR)*\n"
-msgstr "B<[ABSCHNITT](VAR)>"
+msgstr "*[SECTION](VAR)*\n"
 
 #. type: Title ==
 #: src/man/man1/halcmd.1.adoc:315
@@ -175206,30 +174872,26 @@ msgstr "halcmd_twopass - kurze Beschreibung"
 
 #. type: Plain text
 #: src/man/man1/halcmd_twopass.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<{name}>"
+#, no-wrap
 msgid "*\\{name}*\n"
-msgstr "B<{Name}>"
+msgstr "*\\{name}*\n"
 
 #. type: Plain text
 #: src/man/man1/halcmd_twopass.1.adoc:15
-#, fuzzy, no-wrap
-#| msgid "B<halcmd_twopass> is a utility script used when parsing HAL files.  It is of little relevance to normal users and is used internally by the system."
+#, no-wrap
 msgid ""
 "*halcmd_twopass* is a utility script used when parsing HAL files.\n"
 "It is of little relevance to normal users and is used internally by the system.\n"
-msgstr "B<halcmd_twopass> ist ein Hilfsskript, das beim Parsen von HAL-Dateien verwendet wird.  Es ist für normale Benutzer von geringer Bedeutung und wird intern vom System verwendet."
+msgstr ""
+"*halcmd_twopass* ist ein Hilfsskript, das beim Parsen von HAL-Dateien "
+"verwendet wird.\n"
+"Es ist für normale Benutzer von geringer Bedeutung und wird intern vom "
+"System verwendet.\n"
 
 #. type: Plain text
 #: src/man/man1/halcmd_twopass.1.adoc:19
-#, fuzzy
-#| msgid ""
-#| " B<http://linuxcnc.org/docs/html/hal/twopass.html>\n"
-#| " B<LinuxCNC(1)>\n"
 msgid "linuxcnc(1), http://linuxcnc.org/docs/html/hal/twopass.html"
-msgstr ""
-" B<http://linuxcnc.org/docs/html/hal/twopass.html>\n"
-" B<LinuxCNC(1)>\n"
+msgstr "linuxcnc(1), http://linuxcnc.org/docs/html/hal/twopass.html"
 
 #. type: Title =
 #: src/man/man1/halcompile.1.adoc:1
@@ -175247,10 +174909,11 @@ msgstr ""
 
 #. type: delimited block _
 #: src/man/man1/halcompile.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid "B<halcompile> [B<--compile>|B<--preprocess>|B<--document>|B<--view-doc>] compfile..."
+#, no-wrap
 msgid "*halcompile* [**--compile**|**--preprocess**|**--document**|**--view-doc**] compfile...\n"
-msgstr "B<halcompile> [B<--compile>|B<--preprocess>|B<--document>|B<--view-doc>] compfile..."
+msgstr ""
+"*halcompile* [**--compile**|**--preprocess**|**--document**|**--view-doc**] "
+"compfile...\n"
 
 #. type: Plain text
 #: src/man/man1/halcompile.1.adoc:14
@@ -175261,10 +174924,9 @@ msgstr "I<sudo> B<halcompile> [B<--install>|B<--install-doc>] compfile..."
 
 #. type: delimited block _
 #: src/man/man1/halcompile.1.adoc:17
-#, fuzzy, no-wrap
-#| msgid "B<halcompile> B<--compile> B<--userspace> cfile..."
+#, no-wrap
 msgid "*halcompile* *--compile* *--userspace* cfile...\n"
-msgstr "B<halcompile> B<--compile> B<--userspace> cfile..."
+msgstr "*halcompile* *--compile* *--userspace* cfile...\n"
 
 #. type: Plain text
 #: src/man/man1/halcompile.1.adoc:20
@@ -175305,24 +174967,16 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halcompile.1.adoc:33
-#, fuzzy
-#| msgid ""
-#| "By default, the maximum number of personalities is 64.  To alter this\n"
-#| "limit, use the B<--personalities=> option with halcompile.  For example,\n"
-#| "to set the maximum of  personality items to 4:\n"
-#| "   [sudo] B<halcompile --personalities=4> --install ...\n"
 msgid ""
 "By default, the maximum number of personalities is 64. To alter this limit, "
 "use the *--personalities=* option with halcompile. For example, to set the "
 "maximum of personality items to 4: [sudo] *halcompile --personalities=4* --"
 "install ..."
 msgstr ""
-"Standardmäßig beträgt die maximale Anzahl von Persönlichkeiten 64.  Um diese "
-"Grenze zu ändern\n"
+"Standardmäßig beträgt die maximale Anzahl von Persönlichkeiten 64. Um diese "
 "Grenze zu ändern, verwenden Sie die Option B<--personalities=> mit "
-"halcompile.  Zum Beispiel,\n"
-"um die maximale Anzahl der Persönlichkeitselemente auf 4 zu setzen:\n"
-"   [sudo] B<halcompile --personalities=4> --install ...\n"
+"halcompile. Zum Beispiel, um die maximale Anzahl der Persönlichkeitselemente "
+"auf 4 zu setzen: [sudo] B<halcompile --personalities=4> --install ..."
 
 #. type: Plain text
 #: src/man/man1/halcompile.1.adoc:35
@@ -175331,10 +174985,9 @@ msgstr "Verwenden Sie nicht [sudo] für die RIP-Installation."
 
 #. type: Plain text
 #: src/man/man1/halcompile.1.adoc:39
-#, fuzzy, no-wrap
-#| msgid "B<halcompile> performs many different functions:"
+#, no-wrap
 msgid "*halcompile* performs many different functions:\n"
-msgstr "B<halcompile> erfüllt viele verschiedene Funktionen:"
+msgstr "*halcompile* erfüllt viele verschiedene Funktionen:\n"
 
 #. type: Plain text
 #: src/man/man1/halcompile.1.adoc:42
@@ -175470,10 +175123,9 @@ msgstr "B<pydoc, HAL> und I<Erstellen von Nicht-Echtzeit-Python-Komponenten> in 
 
 #. type: Title =
 #: src/man/man1/halmeter.1.adoc:1
-#, fuzzy, no-wrap
-#| msgid "halmeter\n"
+#, no-wrap
 msgid "halmeter(1)"
-msgstr "halmeter\n"
+msgstr "halmeter(1)"
 
 #. type: Plain text
 #: src/man/man1/halmeter.1.adoc:6
@@ -175482,10 +175134,11 @@ msgstr "halmeter - HAL-Pins, Signale und Parameter beobachten"
 
 #. type: Plain text
 #: src/man/man1/halmeter.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<halmeter> [B<-s>] [B<pin>|B<sig>|B<param> I<name>] [B<-g> I<X-position Y-position [Width]>]"
+#, no-wrap
 msgid "*halmeter* [*-s*] [**pin**|**sig**|**param** _name_] [*-g* _X-position Y-position_ [_Width_]]\n"
-msgstr "B<halmeter> [B<-s>] [B<pin>|B<sig>|B<param> I<name>] [B<-g> I<X-position Y-position [Width]>]"
+msgstr ""
+"*halmeter* [*-s*] [**pin**|**sig**|**param** _name_] [*-g* _X-position Y-"
+"position_ [_Width_]]\n"
 
 #. type: Plain text
 #: src/man/man1/halmeter.1.adoc:16
@@ -175643,10 +175296,9 @@ msgstr "BEISPIEL"
 
 #. type: Labeled list
 #: src/man/man1/halmeter.1.adoc:53
-#, fuzzy, no-wrap
-#| msgid "halmeter\n"
+#, no-wrap
 msgid "*halmeter*"
-msgstr "halmeter\n"
+msgstr "*halmeter*"
 
 #. type: Plain text
 #: src/man/man1/halmeter.1.adoc:57
@@ -175666,10 +175318,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halmeter.1.adoc:57
-#, fuzzy, no-wrap
-#| msgid "halmeter &\n"
+#, no-wrap
 msgid "*halmeter &*"
-msgstr "halmeter &\n"
+msgstr "*halmeter &*"
 
 #. type: Plain text
 #: src/man/man1/halmeter.1.adoc:61
@@ -175806,17 +175457,15 @@ msgstr "halreport - erstellt einen Bericht über den Status des HAL"
 
 #. type: Plain text
 #: src/man/man1/halreport.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<halreport [outfilename]>"
+#, no-wrap
 msgid "*halreport* [_outfilename_]\n"
-msgstr "B<halreport [outfilename]>"
+msgstr "*halreport* [_outfilename_]\n"
 
 #. type: Plain text
 #: src/man/man1/halreport.1.adoc:14
-#, fuzzy, no-wrap
-#| msgid "Halreport"
+#, no-wrap
 msgid "*halreport*\n"
-msgstr "Halreport"
+msgstr "*halreport*\n"
 
 #. type: Plain text
 #: src/man/man1/halreport.1.adoc:16
@@ -175873,21 +175522,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halreport.1.adoc:25
-#, fuzzy
-#| msgid ""
-#| " Identificaion of functions used according to pin name.\n"
-#| " Default handling works for components that:\n"
-#| " 1) use names=|count= (.comp components created with halcompile)\n"
-#| " 2) have a *single* function\n"
 msgid ""
 "Identificaion of functions used according to pin name. Default handling "
 "works for components that:"
 msgstr ""
-" Identifizierung der verwendeten Funktionen anhand des Pinnamens.\n"
-" Die Standardbehandlung funktioniert für Komponenten, die:\n"
-" 1) names=|count= verwenden (.comp-Komponenten, die mit halcompile erstellt "
-"wurden)\n"
-" 2) eine *einzige* Funktion haben\n"
+"Identifizierung der verwendeten Funktionen anhand des Pinnamens. Die "
+"Standardbehandlung funktioniert für Komponenten, die:"
 
 #. type: Plain text
 #: src/man/man1/halreport.1.adoc:26
@@ -175923,10 +175563,12 @@ msgstr "halrmt - Fernsteuerungs-Schnittstelle für LinuxCNC"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<halrmt> [--port E<lt>port numberE<gt>] [--name E<lt>server nameE<gt>] [--connectpw E<lt>passwordE<gt>] [--enablepw E<lt>passwordE<gt>] [--sessions E<lt>max sessionsE<gt>] [-ini E<lt>INI fileE<gt>]"
+#, no-wrap
 msgid "*halrmt* [*--port* _<port number>_] [*--name* _<server name>_] [*--connectpw* _<password>_] [*--enablepw* _<password>_] [*--sessions* _<max sessions>_] [*-ini* _<INI file>_]\n"
-msgstr "B<halrmt> [--port E<lt>port numberE<gt>] [--name E<lt>server nameE<gt>] [--connectpw E<lt>passwordE<gt>] [--enablepw E<lt>passwordE<gt>] [--sessions E<lt>max sessionsE<gt>] [-ini E<lt>INI fileE<gt>]"
+msgstr ""
+"*halrmt* [*--port* _<port number>_] [*--name* _<server name>_] [*--connectpw*"
+" _<password>_] [*--enablepw* _<password>_] [*--sessions* _<max sessions>_] "
+"[*-ini* _<INI file>_]\n"
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:13
@@ -176140,10 +175782,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:51
-#, fuzzy, no-wrap
-#| msgid "B<HAL sub-commands:>"
+#, no-wrap
 msgid "*HAL sub-commands:*\n"
-msgstr "B<HAL Unterbefehle:>"
+msgstr "*HAL sub-commands:*\n"
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:52
@@ -176154,23 +175795,14 @@ msgstr "B<echo {on|off}>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:55
-#, fuzzy
-#| msgid ""
-#| "  echo on | off\n"
-#| "With get will return the current echo state, with set, sets the echo "
-#| "state.\n"
-#| "When echo is on, all commands will be echoed upon receipt.\n"
-#| "This state is local to each connection.\n"
 msgid ""
 "With get will return the current echo state, with set, sets the echo state. "
 "When echo is on, all commands will be echoed upon receipt. This state is "
 "local to each connection."
 msgstr ""
-"  echo ein | aus\n"
 "Mit get wird der aktuelle Echostatus zurückgegeben, mit set wird der "
-"Echostatus Zustand.\n"
-"Wenn echo on ist, werden alle Befehle beim Empfang geechot.\n"
-"Dieser Zustand ist für jede Verbindung lokal.\n"
+"Echostatus Zustand. Wenn echo on ist, werden alle Befehle beim Empfang "
+"geechot. Dieser Zustand ist für jede Verbindung lokal."
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:56
@@ -176181,15 +175813,6 @@ msgstr "B<verbose {on|off}>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:61
-#, fuzzy
-#| msgid ""
-#| "  verbose on | off\n"
-#| "With get will return the current verbose state, with set, sets the "
-#| "verbose state.\n"
-#| "When in verbose mode is on, all set commands return positive "
-#| "acknowledgement in the form SET E<lt>COMMANDE<gt> ACK.\n"
-#| "In addition, text error messages will be issued when in verbose mode.\n"
-#| "This state is local to each connection.\n"
 msgid ""
 "With get will return the current verbose state, with set, sets the verbose "
 "state. When in verbose mode is on, all set commands return positive "
@@ -176197,14 +175820,12 @@ msgid ""
 "messages will be issued when in verbose mode. This state is local to each "
 "connection."
 msgstr ""
-"  verbose (engl. für ausführlich)  on |off\n"
 "Mit get wird der aktuelle ausführliche Zustand zurückgegeben, mit set wird "
-"der ausführliche Zustand festgelegt.\n"
-"Wenn im ausführlichen Modus aktiviert ist, geben alle set-Befehle eine "
-"positive Bestätigung im Format SET E<lt>COMMANDE<gt> ACK zurück.\n"
-"Darüber hinaus werden Textfehlermeldungen ausgegeben, wenn Sie sich im "
-"ausführlichen Modus befinden.\n"
-"Dieser Status ist lokal für jede Verbindung.\n"
+"der ausführliche Zustand festgelegt. Wenn im ausführlichen Modus aktiviert "
+"ist, geben alle set-Befehle eine positive Bestätigung im Format SET <BEFEHL> "
+"ACK zurück. Darüber hinaus werden Textfehlermeldungen ausgegeben, wenn Sie "
+"sich im ausführlichen Modus befinden. Dieser Status ist lokal für jede "
+"Verbindung."
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:62
@@ -176215,28 +175836,17 @@ msgstr "B<enable {E<lt>passwdE<gt>|off}>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:67
-#, fuzzy
-#| msgid ""
-#| "  enable E<lt>pwdE<gt> | off\n"
-#| "With get will return On or Off to indicate whether the current connection "
-#| "is enabled to perform control functions.\n"
-#| "With set and a valid password, the current connection is enabled for "
-#| "control functions.\n"
-#| "\"OFF\" may not be used as a password and disables control functions for "
-#| "this connection.\n"
 msgid ""
 "With get will return On or Off to indicate whether the current connection is "
 "enabled to perform control functions. With set and a valid password, the "
 "current connection is enabled for control functions. \"OFF\" may not be used "
 "as a password and disables control functions for this connection."
 msgstr ""
-"  enable E<lt>pwdE<gt> | off\n"
 "Mit get wird On oder Off zurückgegeben, um anzuzeigen, ob die aktuelle "
-"Verbindung freigegeben ist, um Kontrollfunktionen auszuführen.\n"
-"Mit set und einem gültigen Passwort, ist die aktuelle Verbindung für "
-"Kontrollfunktionen freigegeben.\n"
-"\"OFF\" darf nicht als Passwort verwendet werden und deaktiviert die "
-"Kontrollfunktionen für diese Verbindung.\n"
+"Verbindung freigegeben ist, um Kontrollfunktionen auszuführen. Mit set und "
+"einem gültigen Passwort, ist die aktuelle Verbindung für Kontrollfunktionen "
+"freigegeben. \"OFF\" darf nicht als Passwort verwendet werden und "
+"deaktiviert die Kontrollfunktionen für diese Verbindung."
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:68
@@ -176247,20 +175857,13 @@ msgstr "B<comm_mode {ascii|binary}>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:71
-#, fuzzy
-#| msgid ""
-#| "  comm_mode ascii | binary\n"
-#| "With get, will return the current communications mode.\n"
-#| "With set, will set the communications mode to the specified mode.\n"
-#| "The binary protocol is TBD.\n"
 msgid ""
 "With get, will return the current communications mode. With set, will set "
 "the communications mode to the specified mode. The binary protocol is TBD."
 msgstr ""
-"  comm_mode ascii | binär\n"
-"Mit get wird der aktuelle Kommunikationsmodus zurückgegeben.\n"
-"Mit set wird der Kommunikationsmodus auf den angegebenen Modus gesetzt.\n"
-"Das binäre Protokoll ist TBD.\n"
+"Mit get wird der aktuelle Kommunikationsmodus zurückgegeben. Mit set wird "
+"der Kommunikationsmodus auf den angegebenen Modus gesetzt. Das binäre "
+"Protokoll ist TBD."
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:72
@@ -176271,33 +175874,22 @@ msgstr "B<comm_prot E<lt>versionE<gt>>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:75
-#, fuzzy
-#| msgid ""
-#| "  comm_prot E<lt>version noE<gt>\n"
-#| "With get, returns the current protocol version used by the server,\n"
-#| "with set, sets the server to use the specified protocol version,\n"
-#| "provided it is lower than or equal to the highest version number "
-#| "supported by the server implementation.\n"
 msgid ""
 "With get, returns the current protocol version used by the server, with set, "
 "sets the server to use the specified protocol version, provided it is lower "
 "than or equal to the highest version number supported by the server "
 "implementation."
 msgstr ""
-"  comm_prot E<lt>version noE<gt>\n"
 "Gibt mit get die aktuelle Protokollversion zurück, die vom Server verwendet "
-"wird,\n"
-"mit set wird der Server so eingestellt, dass er die angegebene "
-"Protokollversion verwendet,\n"
-"vorausgesetzt, sie ist kleiner oder gleich der höchsten Versionsnummer, die "
-"von der Server-Implementierung unterstützt wird.\n"
+"wird, mit set wird der Server so eingestellt, dass er die angegebene "
+"Protokollversion verwendet, vorausgesetzt, sie ist kleiner oder gleich der "
+"höchsten Versionsnummer, die von der Server-Implementierung unterstützt wird."
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:76
-#, fuzzy, no-wrap
-#| msgid "  Comps [E<lt>substringE<gt>]\n"
+#, no-wrap
 msgid "Comps [<substring>]"
-msgstr "  Comps [E<lt>TeilstringE<gt>]\n"
+msgstr "Comps [<Teilstring>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:79
@@ -176311,10 +175903,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:80
-#, fuzzy, no-wrap
-#| msgid "  Pins [E<lt>substringE<gt>]\n"
+#, no-wrap
 msgid "Pins [<substring>]"
-msgstr "  Pins [E<lt>TeilstringE<gt>]\n"
+msgstr "Pins [<Teilstring>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:84
@@ -176333,10 +175924,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:85
-#, fuzzy, no-wrap
-#| msgid "  PinVals [E<lt>substringE<gt>]\n"
+#, no-wrap
 msgid "PinVals [<substring>]"
-msgstr "  PinVals [E<lt>TeilstringE<gt>]\n"
+msgstr "PinVals [<Teilstring>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:89
@@ -176355,10 +175945,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:90
-#, fuzzy, no-wrap
-#| msgid "  Signals [E<lt>substringE<gt>]\n"
+#, no-wrap
 msgid "Signals [<substring>]"
-msgstr "  Signals [E<lt>TeilstringE<gt>]\n"
+msgstr "Signals [<Teilstring>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:94
@@ -176378,10 +175967,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:95
-#, fuzzy, no-wrap
-#| msgid "  SigVals [E<lt>substringE<gt>]\n"
+#, no-wrap
 msgid "SigVals [<substring>]"
-msgstr "  SigVals [E<lt>substringE<gt>]\n"
+msgstr "SigVals [<Teilstring>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:99
@@ -176401,10 +175989,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:100
-#, fuzzy, no-wrap
-#| msgid "  Params [E<lt>substringE<gt>]\n"
+#, no-wrap
 msgid "Params [<substring>]"
-msgstr "  Params [E<lt>substringE<gt>]\n"
+msgstr "Params [<Teilstring>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:104
@@ -176424,10 +176011,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:105
-#, fuzzy, no-wrap
-#| msgid "  ParamVals [E<lt>substringE<gt>]\n"
+#, no-wrap
 msgid "ParamVals [<substring>]"
-msgstr "  ParamVals [E<lt>substringE<gt>]\n"
+msgstr "ParamVals [<Teilstring>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:109
@@ -176447,10 +176033,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:110
-#, fuzzy, no-wrap
-#| msgid "  Functs [E<lt>substringE<gt>]\n"
+#, no-wrap
 msgid "Functs [<substring>]"
-msgstr "  Functs [E<lt>substringE<gt>]\n"
+msgstr "Functs [<Teilstring>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:114
@@ -176513,10 +176098,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:124
-#, fuzzy, no-wrap
-#| msgid "  PinVal E<lt>nameE<gt>\n"
+#, no-wrap
 msgid "PinVal <name>"
-msgstr "  PinVal E<lt>nameE<gt>\n"
+msgstr "PinVal <name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:126
@@ -176534,10 +176118,9 @@ msgstr "B<sig> I<name>"
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:130
-#, fuzzy, no-wrap
-#| msgid "  SigVal E<lt>nameE<gt>\n"
+#, no-wrap
 msgid "SigVal <name>"
-msgstr "  SigVal E<lt>nameE<gt>\n"
+msgstr "SigVal <name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:132
@@ -176551,10 +176134,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:133
-#, fuzzy, no-wrap
-#| msgid "  ParamVal E<lt>nameE<gt>\n"
+#, no-wrap
 msgid "Param <name>"
-msgstr "  ParamVal E<lt>nameE<gt>\n"
+msgstr "Param <name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:135 src/man/man1/halrmt.1.adoc:142
@@ -176567,10 +176149,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:136
-#, fuzzy, no-wrap
-#| msgid "  ParamVal E<lt>nameE<gt>\n"
+#, no-wrap
 msgid "ParamVal <name>"
-msgstr "  ParamVal E<lt>nameE<gt>\n"
+msgstr "ParamVal <name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:138
@@ -176606,10 +176187,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:147
-#, fuzzy, no-wrap
-#| msgid "  LoadRt E<lt>nameE<gt>\n"
+#, no-wrap
 msgid "LoadRt <name>"
-msgstr "  LoadRt E<lt>nameE<gt>\n"
+msgstr "LoadRt <name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:149
@@ -176633,10 +176213,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:153
-#, fuzzy, no-wrap
-#| msgid "  LoadUsr E<lt>nameE<gt>\n"
+#, no-wrap
 msgid "LoadUsr <name>"
-msgstr "  LoadUsr E<lt>nameE<gt>\n"
+msgstr "LoadUsr <name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:155
@@ -176647,10 +176226,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:156
-#, fuzzy, no-wrap
-#| msgid "linkps <pin-name> <signal-name>\n"
+#, no-wrap
 msgid "Linkps <pin name> <signal name>"
-msgstr "linkps <Pin-Name> <Signal-Name>\n"
+msgstr "Linkps <pin name> <signal name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:158
@@ -176660,10 +176238,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:159
-#, fuzzy, no-wrap
-#| msgid "linksp <signal-name> <pin-name>\n"
+#, no-wrap
 msgid "Linksp <signal name> <pin name>"
-msgstr "linksp <signal-name> <pin-name>\n"
+msgstr "Linksp <signal name> <pin name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:161
@@ -176672,10 +176249,9 @@ msgstr "Nur zuweisen, verknüpft das angegebene Signal mit dem angegebenen Pin."
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:162
-#, fuzzy, no-wrap
-#| msgid "  Linkpp E<lt>pin name 1E<gt> E<lt>pin name 2E<gt>\n"
+#, no-wrap
 msgid "Linkpp <pin name 1> <pin name 2>"
-msgstr "  Linkpp E<lt>pin name 1E<gt> E<lt>pin name 2E<gt>\n"
+msgstr "Linkpp <pin name 1> <pin name 2>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:164
@@ -176687,10 +176263,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:165
-#, fuzzy, no-wrap
-#| msgid "  Net E<lt>net listE<gt>\n"
+#, no-wrap
 msgid "Net <net list>"
-msgstr "  Net E<lt>net listE<gt>\n"
+msgstr "Net <net list>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:167
@@ -176699,10 +176274,9 @@ msgstr "Nur zuweisen, vernetzt die angegebene Netzliste."
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:168
-#, fuzzy, no-wrap
-#| msgid "  Unlinkp E<lt>pin name 1E<gt> E<lt>pin name 2E<gt>\n"
+#, no-wrap
 msgid "Unlinkp <pin name 1> <pin name 2>"
-msgstr "  Unlinkp E<lt>pin name 1E<gt> E<lt>pin name 2E<gt>\n"
+msgstr "Unlinkp <pin name 1> <pin name 2>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:170
@@ -176711,17 +176285,15 @@ msgstr "Nur zuweisen, hebt die Verknüpfung der angegebenen Pins auf."
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:171
-#, fuzzy, no-wrap
-#| msgid "  Lock\n"
+#, no-wrap
 msgid "Lock"
-msgstr "  Lock\n"
+msgstr "Lock"
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:173
-#, fuzzy, no-wrap
-#| msgid "  Unlock\n"
+#, no-wrap
 msgid "Unlock"
-msgstr "  Unlock\n"
+msgstr "Unlock"
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:175
@@ -176740,10 +176312,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:180
-#, fuzzy, no-wrap
-#| msgid "  DelSig E<lt>nameE<gt>\n"
+#, no-wrap
 msgid "DelSig <name>"
-msgstr "  DelSig E<lt>nameE<gt>\n"
+msgstr "DelSig <name>"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:182
@@ -176783,10 +176354,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:191
-#, fuzzy, no-wrap
-#| msgid "  AddF E<lt>nameE<gt> E<lt>threadE<gt> [E<lt>parametersE<gt>]\n"
+#, no-wrap
 msgid "AddF <name> <thread> [<parameters>]"
-msgstr "  AddF E<lt>nameE<gt> E<lt>threadE<gt> [E<lt>parametersE<gt>]\n"
+msgstr "AddF <name> <thread> [<parameters>]"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:194
@@ -176856,17 +176426,15 @@ msgstr "halrun -U\n"
 
 #. type: Plain text
 #: src/man/man1/halrun.1.adoc:12
-#, fuzzy, no-wrap
-#| msgid "B<halrun [>I<-I>] [I<halcmd_opts>] [I<filename[.hal|.tcl]>]"
+#, no-wrap
 msgid "*halrun [*-I*] [_halcmd_opts_] [_filename[.hal|.tcl]_]\n"
-msgstr "B<halrun [>I<-I>] [I<halcmd_opts>] [I<filename[.hal|.tcl]>]"
+msgstr "*halrun [*-I*] [_halcmd_opts_] [_filename[.hal|.tcl]_]\n"
 
 #. type: Plain text
 #: src/man/man1/halrun.1.adoc:14
-#, fuzzy, no-wrap
-#| msgid "B<halrun >I<-T> [I<halcmd_opts>] [I<filename[.hal|.tcl]>]"
+#, no-wrap
 msgid "*halrun -T* [_halcmd_opts_] [_filename[.hal|.tcl]_]\n"
-msgstr "B<halrun >I<-T> [I<halcmd_opts>] [I<filename[.hal|.tcl]>]"
+msgstr "*halrun -T* [_halcmd_opts_] [_filename[.hal|.tcl]_]\n"
 
 #. type: Plain text
 #: src/man/man1/halrun.1.adoc:16
@@ -176886,81 +176454,50 @@ msgstr "B<halrun> ist ein praktisches Skript, das verwendet wird, um die HAL (Ha
 
 #. type: Plain text
 #: src/man/man1/halrun.1.adoc:25
-#, fuzzy
-#| msgid ""
-#| "    Sets up the realtime environment.\n"
-#| "    Executes a command interpreter (B<halcmd> or B<haltcl>).\n"
-#| "    (Optionally) runs an interactive session.\n"
-#| "    Tears down the realtime environment.\n"
 msgid ""
 "Sets up the realtime environment. Executes a command interpreter (*halcmd* "
 "or *haltcl*). (Optionally) runs an interactive session. Tears down the "
 "realtime environment."
 msgstr ""
-"    Richtet die Echtzeitumgebung ein.\n"
-"    Führt einen Befehlsinterpreter (B<halcmd> oder B<haltcl>) aus.\n"
-"    Führt (optional) eine interaktive Sitzung aus.\n"
-"    Baut die Echtzeitumgebung ab.\n"
+"Richtet die Echtzeitumgebung ein. Führt einen Befehlsinterpreter (*halcmd* "
+"oder *haltcl*) aus. Führt (optional) eine interaktive Sitzung aus. Baut die "
+"Echtzeitumgebung ab."
 
 #. type: Plain text
 #: src/man/man1/halrun.1.adoc:29
-#, fuzzy
-#| msgid ""
-#| "    If no filename is specified, an interactive session is started.\n"
-#| "    The session will use B<halcmd>(1) unless -T is specified in\n"
-#| "    which case B<haltcl>(1) will be used.\n"
 msgid ""
 "If no filename is specified, an interactive session is started. The session "
 "will use *halcmd*(1) unless -T is specified in which case *haltcl*(1) will "
 "be used."
 msgstr ""
-"    Wenn kein Dateiname angegeben wird, dann wird eine interaktive Sitzung "
-"gestartet.\n"
-"    Die Sitzung verwendet B<halcmd>(1), es sei denn, es wird -T angegeben.\n"
-"    In diesem Fall wird B<haltcl>(1) verwendet.\n"
+"Wenn kein Dateiname angegeben wird, dann wird eine interaktive Sitzung "
+"gestartet. Die Sitzung verwendet B<halcmd>(1), es sei denn, es wird -T "
+"angegeben. In diesem Fall wird B<haltcl>(1) verwendet."
 
 #. type: Plain text
 #: src/man/man1/halrun.1.adoc:34
-#, fuzzy
-#| msgid ""
-#| "    If a filename is specified and neither the -I nor the -T option\n"
-#| "    is included, the filename will be processed by the command\n"
-#| "    interpreter corresponding to the filename extension (B<halcmd>\n"
-#| "    or B<haltcl>).  After processing, the realtime environment\n"
-#| "    will be torn down.\n"
 msgid ""
 "If a filename is specified and neither the -I nor the -T option is included, "
 "the filename will be processed by the command interpreter corresponding to "
 "the filename extension (*halcmd* or *haltcl*). After processing, the "
 "realtime environment will be torn down."
 msgstr ""
-"    Wenn ein Dateiname angegeben wird und weder die Option -I noch die "
-"Option -T\n"
-"    enthalten ist, wird der Dateiname von dem Befehlsinterpreter "
-"verarbeitet, welcher\n"
-"    der Dateinamenerweiterung entspricht (B<halcmd>\n"
-"    oder B<haltcl>).  Nach der Verarbeitung wird die Echtzeitumgebung\n"
-"    abgebaut.\n"
+"Wenn ein Dateiname angegeben wird und weder die Option -I noch die Option -T "
+"enthalten ist, wird der Dateiname von dem Befehlsinterpreter verarbeitet, "
+"welcher der Dateinamenerweiterung entspricht (*halcmd* oder *haltcl*). Nach "
+"der Verarbeitung wird die Echtzeitumgebung abgebaut."
 
 #. type: Plain text
 #: src/man/man1/halrun.1.adoc:39
-#, fuzzy
-#| msgid ""
-#| "    If a filename is specified and the -I or -T option is included,\n"
-#| "    the file is processed by the appropriate command interpreter and\n"
-#| "    then an interactive session is started for B<halcmd> or\n"
-#| "    B<haltcl> according to the -I or -T option.\n"
 msgid ""
 "If a filename is specified and the -I or -T option is included, the file is "
 "processed by the appropriate command interpreter and then an interactive "
 "session is started for *halcmd* or *haltcl* according to the -I or -T option."
 msgstr ""
-"    Wenn ein Dateiname angegeben wird und die Option -I oder -T enthalten "
-"ist,\n"
-"    wird die Datei von dem entsprechenden Befehlsinterpreter verarbeitet "
-"und\n"
-"    dann wird eine interaktive Sitzung für B<halcmd> oder\n"
-"    B<haltcl> entsprechend der Option -I oder -T gestartet.\n"
+"Wenn ein Dateiname angegeben wird und die Option -I oder -T enthalten ist, "
+"wird die Datei von dem entsprechenden Befehlsinterpreter verarbeitet und "
+"dann wird eine interaktive Sitzung für *halcmd* oder *haltcl* entsprechend "
+"der Option -I oder -T gestartet."
 
 #. type: Labeled list
 #: src/man/man1/halrun.1.adoc:42
@@ -177322,10 +176859,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halsampler.1.adoc:81
-#, fuzzy
-#| msgid "*streamer*(9) *sampler*(9) *halsampler*(1)\n"
 msgid "sampler(9), streamer(9), halstreamer(1)"
-msgstr "*streamer*(9) *sampler*(9) *halsampler*(1)\n"
+msgstr "sampler(9), streamer(9), halstreamer(1)"
 
 #. type: Plain text
 #: src/man/man1/halsampler.1.adoc:94 src/man/man1/halstreamer.1.adoc:92
@@ -177349,17 +176884,15 @@ msgstr "halscope - Kurzbeschreibung"
 
 #. type: Plain text
 #: src/man/man1/halscope.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "Halscope"
+#, no-wrap
 msgid "*halscope*\n"
-msgstr "Halscope"
+msgstr "*halscope*\n"
 
 #. type: Plain text
 #: src/man/man1/halscope.1.adoc:14
-#, fuzzy, no-wrap
-#| msgid "B<halscope> Software oscilloscope for LinuxCNC/HAL"
+#, no-wrap
 msgid "*halscope* Software oscilloscope for LinuxCNC/HAL\n"
-msgstr "B<halscope> Software-Oszilloskop für LinuxCNC/HAL"
+msgstr "*halscope* Software-Oszilloskop für LinuxCNC/HAL\n"
 
 #. type: Plain text
 #: src/man/man1/halscope.1.adoc:16
@@ -177383,10 +176916,9 @@ msgstr "halshow - HAL-Parameter, Pins und Signale anzeigen"
 
 #. type: Plain text
 #: src/man/man1/halshow.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<halshow [Options] [watchfile]>"
+#, no-wrap
 msgid "*halshow* [_options_] [_watchfile_]\n"
-msgstr "B<halshow [Optionen] [watchfile]>"
+msgstr "*halshow* [_options_] [_watchfile_]\n"
 
 #. type: Labeled list
 #: src/man/man1/halshow.1.adoc:13
@@ -177462,10 +176994,9 @@ msgstr "GESCHICHTE"
 
 #. type: Labeled list
 #: src/man/man1/halshow.1.adoc:37
-#, fuzzy, no-wrap
-#| msgid "LinuxCNC 2.9:"
+#, no-wrap
 msgid "LinuxCNC 2.9"
-msgstr "LinuxCNC 2.9:"
+msgstr "LinuxCNC 2.9"
 
 #. type: Plain text
 #: src/man/man1/halshow.1.adoc:39
@@ -177663,10 +177194,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:77
-#, fuzzy
-#| msgid "*streamer*(9) *sampler*(9) *halsampler*(1)\n"
 msgid "streamer(9), sampler(9), halsampler(1)"
-msgstr "*streamer*(9) *sampler*(9) *halsampler*(1)\n"
+msgstr "streamer(9), sampler(9), halsampler(1)"
 
 #. type: Plain text
 #: src/man/man1/halstreamer.1.adoc:96 src/man/man1/inivar.1.adoc:71
@@ -177696,10 +177225,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/haltcl.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<haltcl [>I<-i E<lt>INI fileE<gt>>] [I<filename>\\]"
+#, no-wrap
 msgid "*haltcl* [*-i* _<INI file>_] [_filename_]\n"
-msgstr "B<haltcl [>I<-i E<lt>INI fileE<gt>>] [I<filename>\\]"
+msgstr "*haltcl* [*-i* _<INI file>_] [_filename_]\n"
 
 #. type: Plain text
 #: src/man/man1/haltcl.1.adoc:17
@@ -177883,10 +177411,9 @@ msgstr "halui - beobachten HAL-Pins und Befehl LinuxCNC durch NML"
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<halui> [B<-ini E<lt>path-to-INIE<gt>>]"
+#, no-wrap
 msgid "*halui* [*-ini* _<path-to-INI>_]\n"
-msgstr "B<halui> [B<-ini E<lt>path-to-INIE<gt>>]"
+msgstr "*halui* [*-ini* _<path-to-INI>_]\n"
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:15
@@ -178100,10 +177627,9 @@ msgstr "B<halui.spindle.N.brake-is-on> bit out "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:68
-#, fuzzy, no-wrap
-#| msgid "status pin that tells us if brake is on"
+#, no-wrap
 msgid "status pin that tells us if brake is on\n"
-msgstr "Status-Pin, der uns sagt, ob die Bremse eingeschaltet ist"
+msgstr "Status-Pin, der uns sagt, ob die Bremse eingeschaltet ist\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:68
@@ -178114,10 +177640,9 @@ msgstr "B<halui.spindle.N.brake-off> bit in "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:70
-#, fuzzy, no-wrap
-#| msgid "pin for deactivating the spindle brake"
+#, no-wrap
 msgid "pin for deactivating the spindle brake\n"
-msgstr "Pin zum Deaktivieren der Spindelbremse"
+msgstr "Pin zum Deaktivieren der Spindelbremse\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:70
@@ -178128,10 +177653,9 @@ msgstr "B<halui.spindle.N.brake-on> bit in "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:72
-#, fuzzy, no-wrap
-#| msgid "pin for activating the spindle brake"
+#, no-wrap
 msgid "pin for activating the spindle brake\n"
-msgstr "Stift zum Aktivieren der Spindelbremse"
+msgstr "Stift zum Aktivieren der Spindelbremse\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:72
@@ -178142,10 +177666,11 @@ msgstr "B<halui.spindle.N.decrease> bit in "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:74
-#, fuzzy, no-wrap
-#| msgid "a rising edge on this pin decreases the current spindle speed by 100"
+#, no-wrap
 msgid "a rising edge on this pin decreases the current spindle speed by 100\n"
-msgstr "eine steigende Flanke an diesem Pin verringert die aktuelle Spindeldrehzahl um 100"
+msgstr ""
+"eine steigende Flanke an diesem Pin verringert die aktuelle Spindeldrehzahl "
+"um 100\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:74
@@ -178156,10 +177681,10 @@ msgstr "B<halui.spindle.N.forward> bit in "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:76
-#, fuzzy, no-wrap
-#| msgid "a rising edge on this pin makes the spindle go forward"
+#, no-wrap
 msgid "a rising edge on this pin makes the spindle go forward\n"
-msgstr "eine steigende Flanke an diesem Stift lässt die Spindel vorwärts laufen"
+msgstr ""
+"eine steigende Flanke an diesem Stift lässt die Spindel vorwärts laufen\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:76
@@ -178170,10 +177695,11 @@ msgstr "B<halui.spindle.N.increase> bit in "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:78
-#, fuzzy, no-wrap
-#| msgid "a rising edge on this pin increases the current spindle speed by 100"
+#, no-wrap
 msgid "a rising edge on this pin increases the current spindle speed by 100\n"
-msgstr "eine steigende Flanke an diesem Pin erhöht die aktuelle Spindeldrehzahl um 100"
+msgstr ""
+"eine steigende Flanke an diesem Pin erhöht die aktuelle Spindeldrehzahl um "
+"100\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:78
@@ -178184,10 +177710,9 @@ msgstr "B<halui.spindle.N.is-on> bit out "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:80
-#, fuzzy, no-wrap
-#| msgid "status pin telling if the spindle is on"
+#, no-wrap
 msgid "status pin telling if the spindle is on\n"
-msgstr "Status-Pin, der anzeigt, ob die Spindel eingeschaltet ist"
+msgstr "Status-Pin, der anzeigt, ob die Spindel eingeschaltet ist\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:80
@@ -178198,10 +177723,10 @@ msgstr "B<halui.spindle.N.reverse> bit in "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:82
-#, fuzzy, no-wrap
-#| msgid "a rising edge on this pin makes the spindle go reverse"
+#, no-wrap
 msgid "a rising edge on this pin makes the spindle go reverse\n"
-msgstr "eine steigende Flanke an diesem Pin lässt die Spindel rückwärts laufen"
+msgstr ""
+"eine steigende Flanke an diesem Pin lässt die Spindel rückwärts laufen\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:82
@@ -178212,10 +177737,9 @@ msgstr "B<halui.spindle.N.runs-backward> bit out "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:84
-#, fuzzy, no-wrap
-#| msgid "status pin telling if the spindle is running backward"
+#, no-wrap
 msgid "status pin telling if the spindle is running backward\n"
-msgstr "Status-Pin, der anzeigt, ob die Spindel rückwärts läuft"
+msgstr "Status-Pin, der anzeigt, ob die Spindel rückwärts läuft\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:84
@@ -178226,10 +177750,9 @@ msgstr "B<halui.spindle.N.runs-forward> bit out "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:86
-#, fuzzy, no-wrap
-#| msgid "status pin telling if the spindle is running forward"
+#, no-wrap
 msgid "status pin telling if the spindle is running forward\n"
-msgstr "Status-Pin, der anzeigt, ob die Spindel vorwärts läuft"
+msgstr "Status-Pin, der anzeigt, ob die Spindel vorwärts läuft\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:86
@@ -178240,10 +177763,9 @@ msgstr "B<halui.spindle.N.start> bit in "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:88
-#, fuzzy, no-wrap
-#| msgid "a rising edge on this pin starts the spindle"
+#, no-wrap
 msgid "a rising edge on this pin starts the spindle\n"
-msgstr "eine steigende Flanke an diesem Pin startet die Spindel"
+msgstr "eine steigende Flanke an diesem Pin startet die Spindel\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:88
@@ -178254,10 +177776,9 @@ msgstr "B<halui.spindle.N.stop> bit in "
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:90
-#, fuzzy, no-wrap
-#| msgid "a rising edge on this pin stops the spindle"
+#, no-wrap
 msgid "a rising edge on this pin stops the spindle\n"
-msgstr "eine steigende Flanke an diesem Pin stoppt die Spindel"
+msgstr "eine steigende Flanke an diesem Pin stoppt die Spindel\n"
 
 #. type: Labeled list
 #: src/man/man1/halui.1.adoc:93
@@ -178688,10 +178209,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:174
-#, fuzzy, no-wrap
-#| msgid "Nets connecting the `halui.mdi-command-NN` pins provided by halui."
+#, no-wrap
 msgid "halui.mdi-command-XX pins will be exported by halui.\n"
-msgstr "Netze zum Verbinden der von halui bereitgestellten `halui.mdi-command-NN`-Pins."
+msgstr "halui.mdi-command-XX Pins werden von halui exportiert.\n"
 
 #. type: Title ===
 #: src/man/man1/halui.1.adoc:175
@@ -180125,10 +179645,11 @@ msgstr "hbmgui - Vismach Virtuelle Maschine GUI"
 
 #. type: Plain text
 #: src/man/man1/hbmgui.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<hbmgui> is one of the sample B<Vismach> GUIs for LinuxCNC, simulating a Horizontal Boring Machine."
+#, no-wrap
 msgid "*hbmgui* is one of the sample *Vismach* GUIs for LinuxCNC, simulating a Horizontal Boring Machine.\n"
-msgstr "B<hbmgui> ist eine der B<Vismach> GUIs für LinuxCNC, die ein Horizontal-Bohrwerk simuliert."
+msgstr ""
+"*hbmgui* ist eine der *Vismach* GUIs für LinuxCNC, die ein Horizontal-"
+"Bohrwerk simuliert.\n"
 
 #. type: Title =
 #: src/man/man1/hexagui.1.adoc:1
@@ -180139,10 +179660,11 @@ msgstr "hexagui"
 
 #. type: Plain text
 #: src/man/man1/hexagui.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<hexagui> is one of the sample B<Vismach> GUIs for LinuxCNC, simulating a Horizontal Boring Machine."
+#, no-wrap
 msgid "*hexagui* is one of the sample *Vismach* GUIs for LinuxCNC, simulating a Horizontal Boring Machine.\n"
-msgstr "B<hexagui> ist eine der B<Vismach>-GUIs für LinuxCNC, die ein Horizontal-Bohrwerk simuliert."
+msgstr ""
+"*hexagui* ist eine der Beispiel-*Vismach*-GUIs für LinuxCNC, die ein "
+"Horizontal-Bohrwerk simuliert.\n"
 
 #. type: Plain text
 #: src/man/man1/hexagui.1.adoc:39
@@ -181523,13 +181045,22 @@ msgstr "B<-x,\\ --register\\ PDnnn=mmm\\ E<lt>nE<gt>>"
 
 #. type: Plain text
 #: src/man/man1/hy_vfd.1.adoc:173
-#, fuzzy, no-wrap
-#| msgid "Set a specific register to a new value. Can be used to set up to 10 registers. Parameters will \"stick\" (but only after hy_vfd.enable has been set true) so to set more than ten parameters it is possible to repeatedly load the driver with a set of registers to set then enable (setp hy_vfd.enable 1) and unload (unload hy_vfd) the driver at a halrun(1) prompt.  For example:"
+#, no-wrap
 msgid ""
 "Set a specific register to a new value. Can be used to set up to 10 registers. Parameters will \"stick\" (but only after hy_vfd.enable has been set true) so to set more than ten parameters it is possible to repeatedly load the driver with a set of registers to set then enable (setp hy_vfd.enable 1) and unload (unload hy_vfd) the driver at a halrun(1) prompt. For example:\n"
 "loadusr -W hy_vfd -d /ttyUSB0 --register PD014=30 --register PD015=30\n"
 "Will set both ramp1 times to 3 seconds. The values should be scaled according to the manual data. The example above uses values with a resolution of 0.1 seconds, so the numbers are 10x larger than the required value."
-msgstr "Setzt ein bestimmtes Register auf einen neuen Wert. Kann zum Setzen von bis zu 10 Registern verwendet werden. Um also mehr als zehn Parameter zu setzen, ist es möglich, den Treiber wiederholt mit einer Reihe von Registern zu laden und dann zu aktivieren (setp hy_vfd.enable 1) und zu entladen (unload hy_vfd), wenn eine halrun(1)-Eingabeaufforderung erfolgt.  Zum Beispiel:"
+msgstr ""
+"Setzt ein bestimmtes Register auf einen neuen Wert. Kann zum Setzen von bis "
+"zu 10 Registern verwendet werden. Um also mehr als zehn Parameter zu setzen, "
+"ist es möglich, den Treiber wiederholt mit einer Reihe von Registern zu "
+"laden und dann zu aktivieren (setp hy_vfd.enable 1) und zu entladen (unload "
+"hy_vfd), wenn eine halrun(1)-Eingabeaufforderung erfolgt. Zum Beispiel:\n"
+"loadusr -W hy_vfd -d /ttyUSB0 --register PD014=30 --register PD015=30\n"
+"Setzt beide ramp1 Zeiten auf 3 Sekunden. Die Werte sollten nach den "
+"manuellen Daten skaliert werden. Das obige Beispiel verwendet Werte mit "
+"einer Auflösung von 0,1 Sekunden, so dass die Zahlen 10x größer als der "
+"jeweils angeforderte Wert sind."
 
 #. type: Labeled list
 #: src/man/man1/hy_vfd.1.adoc:176
@@ -181913,10 +181444,9 @@ msgstr "image-to-gcode - konvertiert Bitmap-Bilder in G-Code"
 
 #. type: Plain text
 #: src/man/man1/image-to-gcode.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<image-to-gcode>"
+#, no-wrap
 msgid "*image-to-gcode*\n"
-msgstr "B<image-to-gcode>"
+msgstr "*image-to-gcode*\n"
 
 #. type: Plain text
 #: src/man/man1/image-to-gcode.1.adoc:15
@@ -181948,10 +181478,11 @@ msgstr "inivar - Abfragen einer INI-Datei"
 
 #. type: Plain text
 #: src/man/man1/inivar.1.adoc:12
-#, fuzzy, no-wrap
-#| msgid "B<inivar> B<-var> I<variable> [B<-sec> I<section>] [B<-num> I<occurrence_number>] [B<-tildeexpand>] [B<-ini> I<FILE>]"
+#, no-wrap
 msgid "*inivar* *-var* _variable_ [*-sec* _section_] [*-num* _occurrence_number_] [*-tildeexpand*] [*-ini* _FILE_]\n"
-msgstr "B<inivar> B<-var> I<variable> [B<-sec> I<section>] [B<-num> I<occurrence_number>] [B<-tildeexpand>] [B<-ini> I<FILE>]"
+msgstr ""
+"*inivar* *-var* _variable_ [*-sec* _section_] [*-num* _occurrence_number_] "
+"[*-tildeexpand*] [*-ini* _FILE_]\n"
 
 #. type: Plain text
 #: src/man/man1/inivar.1.adoc:17
@@ -182166,19 +181697,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/io.1.adoc:24
-#, fuzzy
-#| msgid ""
-#| "iocontrol is a non-realtime process - if you have strict timing "
-#| "requirements or simply need more I/O, consider using the realtime "
-#| "synchronized I/O provided by B<motion>(9) instead."
 msgid ""
 "iocontrol is a non-realtime process - if you have strict timing requirements "
 "or simply need more I/O, consider using the realtime synchronized I/O "
 "provided by *motion*(9) instead."
 msgstr ""
-"iocontrol ist ein Nicht-Echtteit-Prozess - wenn Sie strenge Timing-"
-"Anforderungen haben oder einfach mehr E/A benötigen, sollten Sie stattdessen "
-"die von B<motion>(9) bereitgestellte echtzeit-synchronisierte E/A verwenden."
+"iocontrol ist kein Echtzeit-Prozess - wenn Sie strenge Timing-Anforderungen "
+"haben oder einfach mehr E/A benötigen, sollten Sie stattdessen die von "
+"*motion*(9) bereitgestellte Echtzeit-synchronisierte E/A verwenden."
 
 #. type: Plain text
 #: src/man/man1/io.1.adoc:27
@@ -182279,10 +181805,9 @@ msgstr "Aktuelle Werkzeugnummer einstellen"
 
 #. type: Labeled list
 #: src/man/man1/io.1.adoc:42 src/man/man1/iov2.1.adoc:38
-#, fuzzy, no-wrap
-#| msgid "*iocontrol.0.tool-prep-number* = 0\n"
+#, no-wrap
 msgid "*iocontrol.0.tool-prep-number* (s32, Out)"
-msgstr "*iocontrol.0.tool-prep-number* = 0\n"
+msgstr "*iocontrol.0.tool-prep-number* (s32, Out)"
 
 #. type: Plain text
 #: src/man/man1/io.1.adoc:44 src/man/man1/iov2.1.adoc:40
@@ -182293,10 +181818,9 @@ msgstr "(s32, Out) Die Nummer des nächsten Werkzeugs, aus dem RS274NGC T-Wort."
 
 #. type: Labeled list
 #: src/man/man1/io.1.adoc:44 src/man/man1/iov2.1.adoc:40
-#, fuzzy, no-wrap
-#| msgid "*iocontrol.0.tool-prep-pocket*\n"
+#, no-wrap
 msgid "*iocontrol.0.tool-prep-pocket* (s32, Out)"
-msgstr "*iocontrol.0.tool-prep-pocket*\n"
+msgstr "*iocontrol.0.tool-prep-pocket* (s32, Out)"
 
 #. type: Plain text
 #: src/man/man1/io.1.adoc:47 src/man/man1/iov2.1.adoc:43
@@ -182374,10 +181898,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/io.1.adoc:55
-#, fuzzy, no-wrap
-#| msgid "*iocontrol.0.tool-prep-index*\n"
+#, no-wrap
 msgid "*iocontrol.0.tool-prep-index* (s32, Out)"
-msgstr "*iocontrol.0.tool-prep-index*\n"
+msgstr "*iocontrol.0.tool-prep-index* (s32, Out)"
 
 #. type: Plain text
 #: src/man/man1/io.1.adoc:62
@@ -182805,10 +182328,13 @@ msgstr "latency-histogram - stellt ein Histogramm der Maschinenlatenz dar"
 
 #. type: Plain text
 #: src/man/man1/latency-histogram.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<latency-histogram> [B<-?|--help>] [B<--base> I<ns>] [B<--servo> I<ns>] [B<--bbinsize> I<ns>] [B<--sbinsize> I<ns>] [B<--bbins> I<ns>] [B<--sbins> I<ns>] [B<--logscale> I<0|1>] [B<--text> I<note>] [B<--show>] [B<--nobase>] [B<--verbose>] [B<--nox>]"
+#, no-wrap
 msgid "*latency-histogram* [*-?*|*--help*] [*--base* _ns_] [*--servo* _ns_] [*--bbinsize* _ns_] [*--sbinsize* _ns_] [*--bbins* _ns_] [*--sbins* _ns_] [*--logscale* 0|1] [*--text* _note_] [*--show*] [*--nobase*] [*--verbose*] [*--nox*]\n"
-msgstr "B<latency-histogram> [B<-?|--help>] [B<--base> I<ns>] [B<--servo> I<ns>] [B<--bbinsize> I<ns>] [B<--sbinsize> I<ns>] [B<--bbins> I<ns>] [B<--sbins> I<ns>] [B<--logscale> I<0|1>] [B<--text> I<note>] [B<--show>] [B<--nobase>] [B<--verbose>] [B<--nox>]"
+msgstr ""
+"*latency-histogram* [*-?*|*--help*] [*--base* _ns_] [*--servo* _ns_] "
+"[*--bbinsize* _ns_] [*--sbinsize* _ns_] [*--bbins* _ns_] [*--sbins* _ns_] "
+"[*--logscale* 0|1] [*--text* _note_] [*--show*] [*--nobase*] [*--verbose*] "
+"[*--nox*]\n"
 
 #. type: Plain text
 #: src/man/man1/latency-histogram.1.adoc:17
@@ -183054,10 +182580,12 @@ msgstr "Latenzplot - eine weitere Möglichkeit, Latenzzahlen zu betrachten"
 
 #. type: Plain text
 #: src/man/man1/latency-plot.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<latency-plot> [B<-?|--help>] [B<-H|--hal>] [B<-b|--base> I<nS>] [B<-s|--servo> I<nS>] [B<-t|--time> I<mS>] [B<--relative>] [B<--actual>]"
+#, no-wrap
 msgid "*latency-plot* [ *-?* | *--help* ] [ *-H* | *--hal* ] [ *-b* | *--base* *_ns_* ] [ *-s* | *--servo* *_ns_* ] [ *-t* | *--time* *_ms_* ] [ *--relative* ] [ *--actual* ]\n"
-msgstr "B<latency-plot> [B<-?|--help>] [B<-H|--hal>] [B<-b|--base> I<nS>] [B<-s|--servo> I<nS>] [B<-t|--time> I<mS>] [B<--relative>] [B<--actual>]"
+msgstr ""
+"*latency-plot* [ *-?* | *--help* ] [ *-H* | *--hal* ] [ *-b* | *--base* "
+"*_ns_* ] [ *-s* | *--servo* *_ns_* ] [ *-t* | *--time* *_ms_* ] [ "
+"*--relative* ] [ *--actual* ]\n"
 
 #. type: Plain text
 #: src/man/man1/latency-plot.1.adoc:16
@@ -183151,17 +182679,15 @@ msgstr "tatsächliche Uhrzeit"
 
 #. type: Plain text
 #: src/man/man1/latency-plot.1.adoc:40
-#, fuzzy, no-wrap
-#| msgid "B<latency-histogram>(1), B<latency-test>(1), B<linuxcnc>(1)"
+#, no-wrap
 msgid "*latency-histogram*(1), *latency-test*(1), *linuxcnc*(1)\n"
-msgstr "B<latency-histogram>(1), B<latency-test>(1), B<linuxcnc>(1)"
+msgstr "*latency-histogram*(1), *latency-test*(1), *linuxcnc*(1)\n"
 
 #. type: Title =
 #: src/man/man1/latency-test.1.adoc:1
-#, fuzzy, no-wrap
-#| msgid "latency-test\n"
+#, no-wrap
 msgid "latency-test(1)"
-msgstr "latency-test\n"
+msgstr "latency-test(1)"
 
 #. type: Plain text
 #: src/man/man1/latency-test.1.adoc:6
@@ -183170,17 +182696,15 @@ msgstr "latency-test - testet die Latenz des Systems in Echtzeit"
 
 #. type: Plain text
 #: src/man/man1/latency-test.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<latency-test [base-period [servo-period]]>"
+#, no-wrap
 msgid "*latency-test* [*--help*] [_base-period_ [_servo-period_]]\n"
-msgstr "B<latency-test [base-period [servo-period]]>"
+msgstr "*latency-test* [*--help*] [_base-period_ [_servo-period_]]\n"
 
 #. type: Plain text
 #: src/man/man1/latency-test.1.adoc:14
-#, fuzzy, no-wrap
-#| msgid "latency-test - standard test"
+#, no-wrap
 msgid "*latency-test* runs a simple latency test.\n"
-msgstr "latency-test - Standard-Test zur Bestimmung der Latenz"
+msgstr "*latency-test* startet einen einfachen Latenz-Test.\n"
 
 #. type: Plain text
 #: src/man/man1/latency-test.1.adoc:16
@@ -183245,10 +182769,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/linuxcnc_info.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<linuxcnc_info>"
+#, no-wrap
 msgid "*linuxcnc_info*\n"
-msgstr "B<linuxcnc_info>"
+msgstr "*linuxcnc_info*\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcnc_info.1.adoc:15
@@ -183279,10 +182802,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/linuxcnc_module_helper.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<linuxcnc_module_helper>"
+#, no-wrap
 msgid "*linuxcnc_module_helper*\n"
-msgstr "B<linuxcnc_module_helper>"
+msgstr "*linuxcnc_module_helper*\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcnc_module_helper.1.adoc:15
@@ -183307,10 +182829,9 @@ msgstr "linuxcnc_var - ruft LinuxCNC-Variablen ab"
 
 #. type: Plain text
 #: src/man/man1/linuxcnc_var.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<linuxcnc_var> [ varname | all ]"
+#, no-wrap
 msgid "*linuxcnc_var* [ _varname_ | all ]\n"
-msgstr "B<linuxcnc_var> [ varname | all ]"
+msgstr "*linuxcnc_var* [ _varname_ | all ]\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcnc_var.1.adoc:14
@@ -183324,26 +182845,12 @@ msgstr "Die Option 'all' liefert varname=value für alle unterstützten varnames
 
 #. type: Plain text
 #: src/man/man1/linuxcnc_var.1.adoc:21
-#, fuzzy
-#| msgid ""
-#| "Varnames supported:\n"
-#| "    LINUXCNCVERSION\n"
-#| "    LINUXCNC_AUX_GLADEVCP\n"
-#| "    LINUXCNC_AUX_EXAMPLES\n"
-#| "    REALTIME\n"
-#| "    RTS\n"
-#| "    HALLIB_DIR\n"
 msgid ""
 "Varnames supported: LINUXCNCVERSION LINUXCNC_AUX_GLADEVCP "
 "LINUXCNC_AUX_EXAMPLES REALTIME RTS HALLIB_DIR"
 msgstr ""
-"Unterstützte Varnamen:\n"
-"    LINUXCNCVERSION\n"
-"    LINUXCNC_AUX_GLADEVCP\n"
-"    LINUXCNC_AUX_EXAMPLES\n"
-"    REALTIME\n"
-"    RTS\n"
-"    HALLIB_DIR\n"
+"Unterstützte Varnamen: LINUXCNCVERSION LINUXCNC_AUX_GLADEVCP "
+"LINUXCNC_AUX_EXAMPLES REALTIME RTS HALLIB_DIR"
 
 #. type: Title =
 #: src/man/man1/linuxcnclcd.1.adoc:1
@@ -183361,10 +182868,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/linuxcnclcd.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<linuxcnclcd> I<-ini> I<E<lt>INI fileE<gt>>"
+#, no-wrap
 msgid "*linuxcnclcd* *-ini* _<INI file>_\n"
-msgstr "B<linuxcnclcd> I<-ini> I<E<lt>INI-DateiE<gt>>"
+msgstr "*linuxcnclcd* *-ini* _<INI Datei>_\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcnclcd.1.adoc:16
@@ -183422,17 +182928,17 @@ msgstr "linuxcncmkdesktop - Desktop-Icon für LinuxNC anlegen"
 
 #. type: Plain text
 #: src/man/man1/linuxcncmkdesktop.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<linuxcncmkdesktop>"
+#, no-wrap
 msgid "*linuxcncmkdesktop*\n"
-msgstr "B<linuxcncmkdesktop>"
+msgstr "*linuxcncmkdesktop*\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcncmkdesktop.1.adoc:14
-#, fuzzy, no-wrap
-#| msgid "B<linuxcncmkdesktop> Script used by pickconfig to create a desktop icon for LinuxCNC."
+#, no-wrap
 msgid "*linuxcncmkdesktop* Script used by pickconfig to create a desktop icon for LinuxCNC.\n"
-msgstr "B<linuxcncmkdesktop> Script verwendet von pickconfig, um ein Desktop-Symbol für LinuxCNC zu erstellen."
+msgstr ""
+"*linuxcncmkdesktop* Script verwendet von pickconfig, um ein Desktop-Symbol "
+"für LinuxCNC zu erstellen.\n"
 
 #. type: Title =
 #: src/man/man1/linuxcncrsh.1.adoc:1
@@ -183451,10 +182957,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid "B<linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]>"
+#, no-wrap
 msgid "*linuxcncrsh* [OPTIONS] [-- LINUXCNC_OPTIONS]\n"
-msgstr "B<linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]>"
+msgstr "*linuxcncrsh* [OPTIONS] [-- LINUXCNC_OPTIONS]\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:18
@@ -183637,10 +183142,9 @@ msgstr "[DISPLAY]\n"
 
 #. type: delimited block -
 #: src/man/man1/linuxcncrsh.1.adoc:62
-#, fuzzy, no-wrap
-#| msgid "B<DISPLAY=linuxcncrsh>"
+#, no-wrap
 msgid "*DISPLAY=linuxcncrsh*\n"
-msgstr "B<DISPLAY=linuxcncrsh>"
+msgstr "*DISPLAY=linuxcncrsh*\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:66
@@ -183661,10 +183165,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/man/man1/linuxcncrsh.1.adoc:71
-#, fuzzy, no-wrap
-#| msgid "B<loadusr linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]>"
+#, no-wrap
 msgid "loadusr linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]\n"
-msgstr "B<loadusr linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]>"
+msgstr "loadusr linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:74
@@ -183675,10 +183178,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/man/man1/linuxcncrsh.1.adoc:77
-#, fuzzy, no-wrap
-#| msgid "B<linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]>"
+#, no-wrap
 msgid "linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]\n"
-msgstr "B<linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]>"
+msgstr "linuxcncrsh [OPTIONS] [-- LINUXCNC_OPTIONS]\n"
 
 #. type: Title ==
 #: src/man/man1/linuxcncrsh.1.adoc:79
@@ -184016,10 +183518,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:171
-#, fuzzy, no-wrap
-#| msgid "  config [TBD]\n"
+#, no-wrap
 msgid "*config* [TBD]"
-msgstr "  config [TBD]\n"
+msgstr "*config* [TBD]"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:173
@@ -184888,10 +184389,9 @@ msgstr "Wenn gesetzt, wird die Programm- oder MDI-Ausführung abgebrochen."
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:368
-#, fuzzy, no-wrap
-#| msgid "stepconf\n"
+#, no-wrap
 msgid "*step*"
-msgstr "stepconf\n"
+msgstr "*step*"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:370
@@ -184971,10 +184471,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:387
-#, fuzzy, no-wrap
-#| msgid "B<joint_units [E<lt>jointE<gt>]>"
+#, no-wrap
 msgid "*joint_units* [__<joint>__]"
-msgstr "B<joint_units [E<lt>jointE<gt>]>"
+msgstr "*joint_units* [__<joint>__]"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:394
@@ -185020,10 +184519,9 @@ msgstr "Synonym für program_linear_units."
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:398
-#, fuzzy, no-wrap
-#| msgid "B<program_linear_units>"
+#, no-wrap
 msgid "*program_linear_units*"
-msgstr "B<program_linear_units>"
+msgstr "*program_linear_units*"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:401
@@ -185036,10 +184534,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:402
-#, fuzzy, no-wrap
-#| msgid "B<program_angular_units>"
+#, no-wrap
 msgid "*program_angular_units*"
-msgstr "B<program_angular_units>"
+msgstr "*program_angular_units*"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:405
@@ -185052,10 +184549,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:406
-#, fuzzy, no-wrap
-#| msgid "B<user_linear_units>"
+#, no-wrap
 msgid "*user_linear_units*"
-msgstr "B<user_linear_units>"
+msgstr "*user_linear_units*"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:412
@@ -185083,10 +184579,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:413
-#, fuzzy, no-wrap
-#| msgid "B<user_angular_units>"
+#, no-wrap
 msgid "*user_angular_units*"
-msgstr "B<user_angular_units>"
+msgstr "*user_angular_units*"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:417
@@ -185106,10 +184601,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:418
-#, fuzzy, no-wrap
-#| msgid "B<display_linear_units>"
+#, no-wrap
 msgid "*display_linear_units*"
-msgstr "B<display_linear_units>"
+msgstr "*display_linear_units*"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:422
@@ -185437,10 +184931,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/linuxcncsvr.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<linuxcncsvr>"
+#, no-wrap
 msgid "*linuxcncsvr*\n"
-msgstr "B<linuxcncsvr>"
+msgstr "*linuxcncsvr*\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcncsvr.1.adoc:14
@@ -185461,10 +184954,9 @@ msgstr "linuxcnctop - Live-LinuxCNC-Statusbeschreibung"
 
 #. type: Plain text
 #: src/man/man1/linuxcnctop.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<linuxcnctop> I<-ini> I<INIFILE>"
+#, no-wrap
 msgid "*linuxcnctop* *-ini* _INIFILE_\n"
-msgstr "B<linuxcnctop> I<-ini> I<INIFILE>"
+msgstr "*linuxcnctop* *-ini* _INIFILE_\n"
 
 #. type: Plain text
 #: src/man/man1/linuxcnctop.1.adoc:15
@@ -185559,10 +185051,9 @@ msgstr "B<mb2hal> - HAL Nicht-Echtzeit-Komponente für Modbus"
 
 #. type: Labeled list
 #: src/man/man1/mb2hal.1.adoc:9
-#, fuzzy, no-wrap
-#| msgid "Default component name:"
+#, no-wrap
 msgid "Default component name"
-msgstr "Standard-Komponentenname:"
+msgstr "Standard-Komponentenname"
 
 #. type: Plain text
 #: src/man/man1/mb2hal.1.adoc:11
@@ -185610,10 +185101,9 @@ msgstr "fnct_01_read_coils:"
 
 #. type: Plain text
 #: src/man/man1/mb2hal.1.adoc:27 src/man/man1/mb2hal.1.adoc:32
-#, fuzzy, no-wrap
-#| msgid "B<mb2hal.m.n.bit> bit out"
+#, no-wrap
 msgid "*mb2hal.m.n.bit bit out* +\n"
-msgstr "B<mb2hal.m.n.bit> bit out"
+msgstr "*mb2hal.m.n.bit bit out* +\n"
 
 #. type: Labeled list
 #: src/man/man1/mb2hal.1.adoc:27 src/man/man1/mb2hal.1.adoc:32
@@ -185636,10 +185126,9 @@ msgstr "fnct_03_read_holding_registers:"
 
 #. type: Plain text
 #: src/man/man1/mb2hal.1.adoc:37 src/man/man1/mb2hal.1.adoc:42
-#, fuzzy, no-wrap
-#| msgid "B<mb2hal.m.n.float> float out"
+#, no-wrap
 msgid "*mb2hal.m.n.float float out* +\n"
-msgstr "B<mb2hal.m.n.float> float out"
+msgstr "*mb2hal.m.n.float float out* +\n"
 
 #. type: Labeled list
 #: src/man/man1/mb2hal.1.adoc:37 src/man/man1/mb2hal.1.adoc:42
@@ -185669,11 +185158,8 @@ msgstr "B<mb2hal.m.n.bit> bit in"
 
 #. type: Plain text
 #: src/man/man1/mb2hal.1.adoc:48
-#, fuzzy
-#| msgid " NELEMENTS needs to be 1 or PIN_NAMES must contain just one name.\n"
 msgid "NELEMENTS needs to be 1 or PIN_NAMES must contain just one name."
-msgstr ""
-" NELEMENTS muss 1 sein oder PIN_NAMES darf nur einen Namen enthalten.\n"
+msgstr "NELEMENTS muss 1 sein oder PIN_NAMES darf nur einen Namen enthalten."
 
 #. type: Title ===
 #: src/man/man1/mb2hal.1.adoc:49
@@ -185683,10 +185169,9 @@ msgstr "fnct_06_write_single_register:"
 
 #. type: Plain text
 #: src/man/man1/mb2hal.1.adoc:52 src/man/man1/mb2hal.1.adoc:64
-#, fuzzy, no-wrap
-#| msgid "B<mb2hal.m.n.float> float in"
+#, no-wrap
 msgid "*mb2hal.m.n.float float in* +\n"
-msgstr "B<mb2hal.m.n.float> float in"
+msgstr "*mb2hal.m.n.float float in* +\n"
 
 #. type: Labeled list
 #: src/man/man1/mb2hal.1.adoc:52 src/man/man1/mb2hal.1.adoc:64
@@ -185740,10 +185225,9 @@ msgstr "Jede Transaktion"
 
 #. type: Plain text
 #: src/man/man1/mb2hal.1.adoc:71
-#, fuzzy, no-wrap
-#| msgid "B<mb2hal.m.num_errors> u32 in"
+#, no-wrap
 msgid "*mb2hal.m.num_errors u32 in* Error counter\n"
-msgstr "B<mb2hal.m.num_errors> u32 in"
+msgstr "*mb2hal.m.num_errors u32 in* Fehler Zähler\n"
 
 #. type: Plain text
 #: src/man/man1/mb2hal.1.adoc:77
@@ -185775,10 +185259,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/mdi.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid "*mdi*"
+#, no-wrap
 msgid "*mdi*\n"
-msgstr "*mdi*"
+msgstr "*mdi*\n"
 
 #. type: Plain text
 #: src/man/man1/mdi.1.adoc:17
@@ -185856,10 +185339,9 @@ msgstr "B<scaragui> ist eine der Beispiel-B<Vismach>-GUIs für LinuxCNC, die ein
 
 #. type: Plain text
 #: src/man/man1/melfagui.1.adoc:19
-#, fuzzy, no-wrap
-#| msgid "B<linuxcncsvr>"
+#, no-wrap
 msgid "*linuxcnc(1)*\n"
-msgstr "B<linuxcncsvr>"
+msgstr "*linuxcnc(1)*\n"
 
 #. type: Plain text
 #: src/man/man1/melfagui.1.adoc:38 src/man/man1/millturn.1.adoc:38
@@ -186430,10 +185912,9 @@ msgstr "B<VFD INTERNE PARAMETER: >"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:40
-#, fuzzy, no-wrap
-#| msgid "B<PARAMETER 79> - 1 or 0"
+#, no-wrap
 msgid "*PARAMETER 79* - 1 or 0\n"
-msgstr "B<PARAMETER 79> - 1 oder 0"
+msgstr "*PARAMETER 79* - 1 or 0\n"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:43
@@ -186550,14 +186031,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:84
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].run> (bit, in)::\n"
-#| "      run/stop pin\n"
+#, no-wrap
 msgid "*[VFD NAME].run* (bit, in)"
-msgstr ""
-"B<[VFD NAME].run> (bit, in)::\n"
-"      run/stop pin\n"
+msgstr "*[VFD NAME].run* (bit, in)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:85
@@ -186566,14 +186042,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:85
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].debug> (bit, in)::\n"
-#| "      set debug mode pin\n"
+#, no-wrap
 msgid "*[VFD NAME].debug* (bit, in)"
-msgstr ""
-"B<[VFD-NAME].debug> (bit, in)::\n"
-"      Debug-Modus-Pin setzen\n"
+msgstr "*[VFD NAME].debug* (bit, in)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:87
@@ -186653,14 +186124,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:95
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].alarm> (bit, out)::\n"
-#| "      alarm status pin\n"
+#, no-wrap
 msgid "*[VFD NAME].alarm* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].alarm> (bit, out)::\n"
-"      Alarmstatus-Pin\n"
+msgstr "*[VFD NAME].alarm* (bit, out)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:96
@@ -186682,14 +186148,9 @@ msgstr "Die angeforderte Motordrehzahl in U/min."
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:100
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].motor-power> (float, out)::\n"
-#| "      The motor power\n"
+#, no-wrap
 msgid "*[VFD NAME].motor-fb* (float, out)"
-msgstr ""
-"B<[VFD-NAME].motor-power> (float, out)::\n"
-"      Die Motorleistung\n"
+msgstr "*[VFD NAME].motor-fb* (float, out)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:102
@@ -186704,14 +186165,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:102
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].motor-power> (float, out)::\n"
-#| "      The motor power\n"
+#, no-wrap
 msgid "*[VFD NAME].motor-amps* (float, out)"
-msgstr ""
-"B<[VFD-NAME].motor-power> (float, out)::\n"
-"      Die Motorleistung\n"
+msgstr "*[VFD NAME].motor-amps* (float, out)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:103
@@ -186722,14 +186178,9 @@ msgstr "Ausgangsstrom in Ampere"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:103
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].motor-power> (float, out)::\n"
-#| "      The motor power\n"
+#, no-wrap
 msgid "*[VFD NAME].motor-power* (float, out)"
-msgstr ""
-"B<[VFD-NAME].motor-power> (float, out)::\n"
-"      Die Motorleistung\n"
+msgstr "*[VFD NAME].motor-power* (float, out)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:104
@@ -186758,14 +186209,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:112
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].stat-bit-0> (bit, out)::\n"
-#| "      raw status bit\n"
+#, no-wrap
 msgid "*[VFD NAME].stat-bit-0* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].stat-bit-0> (bit, out)::\n"
-"      rohes Statusbit\n"
+msgstr "*[VFD NAME].stat-bit-0* (bit, out)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:113 src/man/man1/mitsub_vfd.1.adoc:114
@@ -186776,36 +186222,21 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:113
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].stat-bit-1> (bit, out)::\n"
-#| "      raw status bit\n"
+#, no-wrap
 msgid "*[VFD NAME].stat-bit-1* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].stat-bit-1> (bit, out)::\n"
-"      rohes Statusbit\n"
+msgstr "*[VFD NAME].stat-bit-1* (bit, out)"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:114
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].stat-bit-2> (bit, out)::\n"
-#| "      raw status bit\n"
+#, no-wrap
 msgid "*[VFD NAME].stat-bit-2* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].stat-bit-2> (bit, out)::\n"
-"      rohes Statusbit\n"
+msgstr "*[VFD NAME].stat-bit-2* (bit, out)"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:115
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].stat-bit-0> (bit, out)::\n"
-#| "      raw status bit\n"
+#, no-wrap
 msgid "*[VFD NAME].stat-bit-3* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].stat-bit-0> (bit, out)::\n"
-"      rohes Statusbit\n"
+msgstr "*[VFD NAME].stat-bit-3* (bit, out)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:117
@@ -186823,47 +186254,27 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:117
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].stat-bit-4> (bit, out)::\n"
-#| "      raw status bit\n"
+#, no-wrap
 msgid "*[VFD NAME].stat-bit-4* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].stat-bit-4> (bit, out)::\n"
-"      rohes Statusbit\n"
+msgstr "*[VFD NAME].stat-bit-4* (bit, out)"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:118
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].stat-bit-5> (bit, out)::\n"
-#| "      raw status bit\n"
+#, no-wrap
 msgid "*[VFD NAME].stat-bit-5* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].stat-bit-5> (bit, out)::\n"
-"      rohes Statusbit\n"
+msgstr "*[VFD NAME].stat-bit-5* (bit, out)"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:119
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].stat-bit-6> (bit, out)::\n"
-#| "      raw status bit\n"
+#, no-wrap
 msgid "*[VFD NAME].stat-bit-6* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].stat-bit-6> (bit, out)::\n"
-"      rohes Statusbit\n"
+msgstr "*[VFD NAME].stat-bit-6* (bit, out)"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:120
-#, fuzzy, no-wrap
-#| msgid ""
-#| "B<[VFD NAME].stat-bit-0> (bit, out)::\n"
-#| "      raw status bit\n"
+#, no-wrap
 msgid "*[VFD NAME].stat-bit-7* (bit, out)"
-msgstr ""
-"B<[VFD-NAME].stat-bit-0> (bit, out)::\n"
-"      rohes Statusbit\n"
+msgstr "*[VFD NAME].stat-bit-7* (bit, out)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:122
@@ -186976,10 +186387,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/monitor-xhc-hb04.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid "B<monitor-xhc-hb04>"
+#, no-wrap
 msgid "*monitor-xhc-hb04*\n"
-msgstr "B<monitor-xhc-hb04>"
+msgstr "*monitor-xhc-hb04*\n"
 
 #. type: Plain text
 #: src/man/man1/monitor-xhc-hb04.1.adoc:17
@@ -187026,10 +186436,9 @@ msgstr "motion-logger - log motion Befehle von LinuxCNC's Task-Modul gesendet"
 
 #. type: Plain text
 #: src/man/man1/motion-logger.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<motion-logger>"
+#, no-wrap
 msgid "*motion-logger*\n"
-msgstr "B<motion-logger>"
+msgstr "*motion-logger*\n"
 
 #. type: Plain text
 #: src/man/man1/motion-logger.1.adoc:15
@@ -187061,17 +186470,15 @@ msgstr "moveoff_gui - ein GUI für die moveoff-Komponente"
 
 #. type: Plain text
 #: src/man/man1/moveoff_gui.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<moveoff_gui [--help | -- -h | -?]>"
+#, no-wrap
 msgid "*moveoff_gui *[--help* | -- -h | -?]*\n"
-msgstr "B<moveoff_gui [--help | -- -h | -?]>"
+msgstr "*moveoff_gui *[--help* | -- -h | -?]*\n"
 
 #. type: Plain text
 #: src/man/man1/moveoff_gui.1.adoc:12
-#, fuzzy, no-wrap
-#| msgid "B<moveoff_gui [options>]"
+#, no-wrap
 msgid "*moveoff_gui [*options*]*\n"
-msgstr "B<moveoff_gui [options>]"
+msgstr "*moveoff_gui [*options*]*\n"
 
 #. type: Plain text
 #: src/man/man1/moveoff_gui.1.adoc:18
@@ -187291,10 +186698,9 @@ msgstr "Verwendung von Resume-Inhibit zur Steuerung der Benutzeroberfläche deak
 
 #. type: Labeled list
 #: src/man/man1/moveoff_gui.1.adoc:71
-#, fuzzy, no-wrap
-#| msgid "B<-no_pause_requirement>"
+#, no-wrap
 msgid "*-no_pause_requirement*"
-msgstr "B<-no_pause_requirement>"
+msgstr "*-no_pause_requirement*"
 
 #. type: Plain text
 #: src/man/man1/moveoff_gui.1.adoc:75
@@ -187358,12 +186764,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/moveoff_gui.1.adoc:92
-#, fuzzy, no-wrap
-#| msgid "The moveoff component must be loaded with the name 'mv' as:"
+#, no-wrap
 msgid ""
 "The moveoff component must be loaded with the name 'mv' as:\n"
 "*loadrt moveoff names=mv personality=number_of_axes*"
-msgstr "Die Moveoff-Komponente muss mit dem Namen 'mv' geladen werden als:"
+msgstr ""
+"Die Moveoff-Komponente muss mit dem Namen 'mv' geladen werden als:\n"
+"*loadrt moveoff names=mv personality=number_of_axes*"
 
 #. type: Plain text
 #: src/man/man1/moveoff_gui.1.adoc:97
@@ -187598,17 +187005,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/ngcgui.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid "B<ngcgui>"
+#, no-wrap
 msgid "*ngcgui*\n"
-msgstr "B<ngcgui>"
+msgstr "*ngcgui*\n"
 
 #. type: Plain text
 #: src/man/man1/ngcgui.1.adoc:15
-#, fuzzy, no-wrap
-#| msgid "B<ngcgui> details: http://linuxcnc.org/docs/html/gui/ngcgui.html"
+#, no-wrap
 msgid "*ngcgui* details: http://linuxcnc.org/docs/html/gui/ngcgui.html\n"
-msgstr "B<ngcgui> Details: http://linuxcnc.org/docs/html/gui/ngcgui.html"
+msgstr "*ngcgui* Details: http://linuxcnc.org/docs/html/gui/ngcgui.html\n"
 
 #. type: Title =
 #: src/man/man1/panelui.1.adoc:1
@@ -187627,7 +187032,7 @@ msgstr "panelui - Buttons als Schnittstelle zu LinuxCNC oder HAL"
 #, fuzzy, no-wrap
 #| msgid "B<panelui>"
 msgid "*panelui*\n"
-msgstr "B<panelui>"
+msgstr "*panelui*\n"
 
 #. type: Plain text
 #: src/man/man1/panelui.1.adoc:19
@@ -187701,18 +187106,12 @@ msgstr "Prüfen Sie RS485, um die Kommunikation herzustellen."
 
 #. type: Plain text
 #: src/man/man1/pmx485-test.1.adoc:25
-#, fuzzy
-#| msgid ""
-#| "Changing MODE, CURRENT, or PRESSURE will change the corresponding value "
-#| "on the\n"
-#| " Powermax and the new value will be reported back to the test panel.\n"
 msgid ""
 "Changing MODE, CURRENT, or PRESSURE will change the corresponding value on "
 "the Powermax and the new value will be reported back to the test panel."
 msgstr ""
 "Wenn Sie MODE, CURRENT oder PRESSURE ändern, wird der entsprechende Wert auf "
-"dem\n"
-" Powermax, und der neue Wert wird an die Prüftafel zurückgemeldet.\n"
+"dem Powermax, und der neue Wert wird an das Test-Panel zurückgemeldet."
 
 #. type: Plain text
 #: src/man/man1/pmx485-test.1.adoc:27
@@ -187771,10 +187170,9 @@ msgstr ""
 
 #. type: Title =
 #: src/man/man1/pncconf.1.adoc:1
-#, fuzzy, no-wrap
-#| msgid "pncconf\n"
+#, no-wrap
 msgid "pncconf(1)"
-msgstr "pncconf\n"
+msgstr "pncconf(1)"
 
 #. type: Plain text
 #: src/man/man1/pncconf.1.adoc:6
@@ -187790,10 +187188,11 @@ msgstr "pncconf\n"
 
 #. type: Plain text
 #: src/man/man1/pncconf.1.adoc:14
-#, fuzzy, no-wrap
-#| msgid "B<pncconf> is used to configure systems that use Mesa cards."
+#, no-wrap
 msgid "*pncconf* is used to configure systems that use Mesa cards.\n"
-msgstr "B<pncconf> wird verwendet, um Systeme zu konfigurieren, die Mesa-Karten verwenden."
+msgstr ""
+"*pncconf* wird verwendet, um Systeme zu konfigurieren, die Mesa-Karten "
+"verwenden.\n"
 
 #. type: Plain text
 #: src/man/man1/pncconf.1.adoc:16
@@ -187863,10 +187262,9 @@ msgstr "pyngcgui - Python-Implementierung von NGCGUI"
 
 #. type: Plain text
 #: src/man/man1/pyngcgui.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "B<pyngcgui>"
+#, no-wrap
 msgid "*pyngcgui*\n"
-msgstr "B<pyngcgui>"
+msgstr "*pyngcgui*\n"
 
 #. type: Plain text
 #: src/man/man1/pyngcgui.1.adoc:15
@@ -190579,10 +189977,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/vfdb_vfd.1.adoc:26
-#, fuzzy, no-wrap
-#| msgid "Switch the VFD-B to Modbus RTU frame format:"
+#, no-wrap
 msgid "Switch the VFD-B to Modbus RTU frame format"
-msgstr "Schalten Sie den VFD-B auf das Modbus-RTU-Rahmenformat um:"
+msgstr "Schalten Sie den VFD-B auf das Modbus-RTU-Rahmenformat um"
 
 #. type: delimited block _
 #: src/man/man1/vfdb_vfd.1.adoc:30
@@ -190602,10 +189999,11 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/vfdb_vfd.1.adoc:30
-#, fuzzy, no-wrap
-#| msgid "Set the frequency control source to be Modbus, not the keypad:"
+#, no-wrap
 msgid "Set the frequency control source to be Modbus, not the keypad"
-msgstr "Stellen Sie die Frequenzsteuerungsquelle auf Modbus und nicht auf das Tastenfeld ein:"
+msgstr ""
+"Stellen Sie die Frequenzsteuerungsquelle auf Modbus und nicht auf das "
+"Tastenfeld ein"
 
 #. type: delimited block _
 #: src/man/man1/vfdb_vfd.1.adoc:33
@@ -190618,10 +190016,11 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/vfdb_vfd.1.adoc:33
-#, fuzzy, no-wrap
-#| msgid "Set the run/stop control source to be Modbus, not the keypad:"
+#, no-wrap
 msgid "Set the run/stop control source to be Modbus, not the keypad"
-msgstr "Stellen Sie als Steuerquelle für den Betrieb/Stopp den Modbus ein, nicht das Tastenfeld:"
+msgstr ""
+"Stellen Sie als Steuerquelle für den Betrieb/Stopp den Modbus ein, nicht das "
+"Tastenfeld"
 
 #. type: delimited block _
 #: src/man/man1/vfdb_vfd.1.adoc:36
@@ -198318,16 +197717,13 @@ msgstr "I<typestring>"
 
 #. type: Plain text
 #: src/man/man3/hal_stream.3hal.adoc:162
-#, fuzzy
-#| msgid ""
-#| "A typestring is a case-insensitive string which consists of one or more "
-#| "of the following type characters:"
 msgid ""
 "A typestring is a case-insensitive string which consists of one or more of "
 "the following type characters: + [upperalpha, start=2]"
 msgstr ""
 "Ein Typstring ist eine von der Groß- und Kleinschreibung unabhängige "
-"Zeichenkette, die aus einem oder mehreren der folgenden Typzeichen besteht:"
+"Zeichenkette, die aus einem oder mehreren der folgenden Typzeichen besteht: +"
+" [upperalpha, start=2]"
 
 #. type: Plain text
 #: src/man/man3/hal_stream.3hal.adoc:163
@@ -199944,17 +199340,6 @@ msgstr "B<hal.h> definiert die API und Datenstrukturen, die von der HAL verwende
 
 #. type: Plain text
 #: src/man/man3/hal.3hal.adoc:29
-#, fuzzy
-#| msgid ""
-#| "The HAL is a very modular approach to the low level parts of a motion "
-#| "control system.  The goal of the HAL is to allow a systems integrator to "
-#| "connect a group of software components together to meet whatever I/O "
-#| "requirements he (or she) needs.  This includes realtime and non-realtime "
-#| "I/O, as well as basic motor control up to and including a PID position "
-#| "loop.  What these functions have in common is that they all process "
-#| "signals.  In general, a signal is a data item that is updated at regular "
-#| "intervals.  For example, a PID loop gets position command and feedback "
-#| "signals, and produces a velocity command signal."
 msgid ""
 "The HAL is a very modular approach to the low level parts of a motion "
 "control system. The goal of the HAL is to allow a systems integrator to "
@@ -199967,14 +199352,14 @@ msgid ""
 "command signal."
 msgstr ""
 "HAL ist ein sehr modularer Ansatz für die unteren Teile (nahe der Hardware) "
-"eines Bewegungssteuerungssystems.  Das Ziel von HAL ist es, einem "
+"eines Bewegungssteuerungssystems. Das Ziel von HAL ist es, einem "
 "Systemintegrator die Möglichkeit zu geben, eine Gruppe von "
 "Softwarekomponenten miteinander zu verbinden, um alle E/A-Anforderungen zu "
-"erfüllen, die er (oder sie) benötigt.  Dazu gehören Echtzeit- und Nicht-"
-"Echtzeit-E/A sowie die grundlegende Motorsteuerung bis hin zu einer PID-"
-"Positionsschleife.  Was diese Funktionen gemeinsam haben, ist, dass sie alle "
-"Signale verarbeiten.  Im Allgemeinen handelt es sich bei einem Signal um ein "
-"Datenelement, das in regelmäßigen Abständen aktualisiert wird.  Eine PID-"
+"erfüllen, die er (oder sie) benötigt. Dazu gehören Echtzeit- und "
+"Nicht-Echtzeit-E/A sowie die grundlegende Motorsteuerung bis hin zu einer "
+"PID-Positionsschleife. Was diese Funktionen gemeinsam haben, ist, dass sie "
+"alle Signale verarbeiten. Im Allgemeinen handelt es sich bei einem Signal um "
+"ein Datenelement, das in regelmäßigen Abständen aktualisiert wird. Eine PID-"
 "Schleife erhält beispielsweise Positionsbefehls- und Rückkopplungssignale "
 "und erzeugt ein Signal zur Steuerung der Geschwindigkeit."
 
@@ -200057,17 +199442,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man3/hal.3hal.adoc:61
-#, fuzzy
-#| msgid ""
-#| "There are three approaches to writing a HAL component.  Those that do not "
-#| "require hard realtime performance can be written as a regular non-"
-#| "realtime process.  Components that need hard realtime performance but "
-#| "have simple configuration and init requirements can be done as a single "
-#| "realtime component, using either pre-defined init info, or load-time "
-#| "parameters.  Finally, complex components may use both a realtime "
-#| "component for the realtime part, and a non-realtime process to handle INI "
-#| "file access, user interface (possibly including GUI features), and other "
-#| "details."
 msgid ""
 "There are three approaches to writing a HAL component. Those that do not "
 "require hard realtime performance can be written as a regular non-realtime "
@@ -200078,17 +199452,16 @@ msgid ""
 "realtime part, and a non-realtime process to handle INI file access, user "
 "interface (possibly including GUI features), and other details."
 msgstr ""
-"Es gibt drei Ansätze für das Schreiben einer HAL-Komponente.  Komponenten, "
+"Es gibt drei Ansätze für das Schreiben einer HAL-Komponente. Komponenten, "
 "die keine harte Echtzeitleistung erfordern, können als regulärer Nicht-"
-"Echtzeit-Prozess geschrieben werden.  Komponenten, die harte "
-"Echtzeitleistung benötigen, aber einfache Konfigurations- und "
-"Initialisierungsanforderungen haben, können als einzelne Echtzeitkomponente "
-"geschrieben werden, wobei entweder vordefinierte "
-"Initialisierungsinformationen oder Ladezeitparameter verwendet werden.  "
-"Komplexe Komponenten schließlich können sowohl eine Echtzeitkomponente für "
-"den Echtzeitteil als auch einen Nicht-Echtzeitprozess für den Zugriff auf "
-"INI-Dateien, die Benutzeroberfläche (möglicherweise einschließlich GUI-"
-"Funktionen) und andere Details verwenden."
+"Echtzeit-Prozess geschrieben werden. Komponenten, die harte Echtzeitleistung "
+"benötigen, aber einfache Konfigurations- und Initialisierungsanforderungen "
+"haben, können als einzelne Echtzeitkomponente geschrieben werden, wobei "
+"entweder vordefinierte Initialisierungsinformationen oder Ladezeitparameter "
+"verwendet werden. Komplexe Komponenten schließlich können sowohl eine "
+"Echtzeitkomponente für den Echtzeitteil als auch einen Nicht-Echtzeitprozess "
+"für den Zugriff auf INI-Dateien, die Benutzeroberfläche (möglicherweise "
+"einschließlich GUI-Funktionen) und andere Details verwenden."
 
 #. type: Plain text
 #: src/man/man3/hal.3hal.adoc:71
@@ -200657,16 +200030,6 @@ msgstr "Die erforderliche Speicherordnungssemantik."
 
 #. type: Plain text
 #: src/man/man3/rtapi_atomic.3rtapi.adoc:42
-#, fuzzy
-#| msgid ""
-#| "This header provides at least the subset of C11's E<lt>stdatomic.hE<gt> "
-#| "given above.  When there is an ordering requirement for multiple values "
-#| "read or written in RTAPI shared memory areas by other threads of "
-#| "execution, including the values of HAL pins and parameters, these "
-#| "functions (or function-like macros) are the only way to ensure the "
-#| "ordering requirement is obeyed.  Otherwise, according to architecture-"
-#| "specific rules, loads and stores may be reordered from their normal "
-#| "source code order."
 msgid ""
 "This header provides at least the subset of C11's +<+stdatomic.h+>+ given "
 "above. When there is an ordering requirement for multiple values read or "
@@ -200677,12 +200040,12 @@ msgid ""
 "stores may be reordered from their normal source code order."
 msgstr ""
 "Dieser Header bietet zumindest die oben genannte Teilmenge von C11's "
-"E<lt>stdatomic.hE<gt>.  Wenn es eine Ordnungsanforderung für mehrere Werte "
-"gibt, die von anderen Ausführungssträngen in gemeinsam genutzte RTAPI-"
+"+<+stdatomic.hE+>+. Wenn es eine Ordnungsanforderung für mehrere Werte gibt, "
+"die von anderen Ausführungssträngen in gemeinsam genutzte RTAPI-"
 "Speicherbereiche gelesen oder geschrieben werden, einschließlich der Werte "
 "von HAL-Pins und -Parametern, sind diese Funktionen (oder funktionsähnliche "
 "Makros) die einzige Möglichkeit, um sicherzustellen, dass die "
-"Ordnungsanforderung befolgt wird.  Andernfalls können Lade- und "
+"Ordnungsanforderung befolgt wird. Andernfalls können Lade- und "
 "Speicheroperationen nach architekturspezifischen Regeln von ihrer normalen "
 "Quellcode-Reihenfolge abweichen."
 
@@ -201322,15 +200685,19 @@ msgstr "rtapi_firmware.h - RTAPI-Wrapper für Linux-Kernelfunktionen"
 
 #. type: delimited block .
 #: src/man/man3/rtapi_firmware.3rtapi.adoc:15
-#, fuzzy, no-wrap
-#| msgid "int rtapi_request_firmware(const struct rtapi_firmware **fw, const char *name, struct rtapi_device *device);"
+#, no-wrap
 msgid ""
 "#include <rtapi_firmware.h>\n"
 "struct rtapi_firmware;\n"
 "int rtapi_request_firmware(const struct rtapi_firmware **fw, const char\n"
 "                           *name, struct rtapi_device *device);\n"
 "void rtapi_release_firmware(const struct rtapi_firmware *fw);\n"
-msgstr "int rtapi_request_firmware(const struct rtapi_firmware **fw, const char *name, struct rtapi_device *device);"
+msgstr ""
+"#include <rtapi_firmware.h>\n"
+"struct rtapi_firmware;\n"
+"int rtapi_request_firmware(const struct rtapi_firmware **fw, const char\n"
+"                           *name, struct rtapi_device *device);\n"
+"void rtapi_release_firmware(const struct rtapi_firmware *fw);\n"
 
 #. type: Title =
 #: src/man/man3/rtapi_get_time.3.adoc:3
@@ -206266,12 +205633,13 @@ msgstr "Grundkonfiguration"
 
 #. type: Plain text
 #: src/man/man9/hal_parport.9.adoc:180
-#, fuzzy, no-wrap
-#| msgid "This will use the first parallel port Linux detects:"
+#, no-wrap
 msgid ""
 "This will use the first parallel port Linux detects:\n"
 "*loadrt hal_parport cfg=\"0\"*"
-msgstr "Dies wird den ersten parallelen Port verwenden, den Linux erkennt:"
+msgstr ""
+"Dies wird den ersten parallelen Port verwenden, den Linux erkennt:\n"
+"*loadrt hal_parport cfg=\"0\"*"
 
 #. type: Labeled list
 #: src/man/man9/hal_parport.9.adoc:181
@@ -206355,12 +205723,14 @@ msgstr "Beispiel mit zwei parallelen Anschlüssen"
 
 #. type: Plain text
 #: src/man/man9/hal_parport.9.adoc:204
-#, fuzzy, no-wrap
-#| msgid "This will enable two system-detected parallel ports, the first in output mode and the second in input mode:"
+#, no-wrap
 msgid ""
 "This will enable two system-detected parallel ports, the first in output mode and the second in input mode:\n"
 "*loadrt hal_parport cfg=\"0 out 1 in\"*"
-msgstr "Dadurch werden zwei vom System erkannte parallele Schnittstellen aktiviert, die erste im Ausgabemodus und die zweite im Eingabemodus:"
+msgstr ""
+"Dadurch werden zwei vom System erkannte parallele Schnittstellen aktiviert, "
+"die erste im Ausgabemodus und die zweite im Eingabemodus:\n"
+"*loadrt hal_parport cfg=\"0 out 1 in\"*"
 
 #. type: Labeled list
 #: src/man/man9/hal_parport.9.adoc:205
@@ -208509,15 +207879,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:67
-#, fuzzy
-#| msgid ""
-#| "All IO pins have some HAL presence, whether they belong to an active "
-#| "module instance or are full GPIOs.  GPIOs can be changed (at run-time) "
-#| "between inputs, normal outputs, and open drains, and have a flexible HAL "
-#| "interface.  IO pins that belong to active Module instances are "
-#| "constrained by the requirements of the owning Module, and have a more "
-#| "limited interface in HAL.  This is described in the General Purpose I/O "
-#| "section below."
 msgid ""
 "All IO pins have some HAL presence, whether they belong to an active module "
 "instance or are full GPIOs. GPIOs can be changed (at run-time)  between "
@@ -208527,12 +207888,12 @@ msgid ""
 "This is described in the General Purpose I/O section below."
 msgstr ""
 "Alle IO-Pins haben eine gewisse HAL-Präsenz, unabhängig davon, ob sie zu "
-"einer aktiven Modulinstanz gehören oder vollständige GPIOs sind.  GPIOs "
+"einer aktiven Modulinstanz gehören oder vollständige GPIOs sind. GPIOs "
 "können (während der Laufzeit) zwischen Eingängen, normalen Ausgängen und "
-"Open Drains umgeschaltet werden und haben eine flexible HAL-Schnittstelle.  "
+"Open Drains umgeschaltet werden und haben eine flexible HAL-Schnittstelle. "
 "IO-Pins, die zu aktiven Modulinstanzen gehören, sind durch die Anforderungen "
 "des eigenen Moduls eingeschränkt und haben eine begrenztere Schnittstelle in "
-"HAL.  Dies wird im Abschnitt Allgemeine E/A weiter unten beschrieben."
+"HAL. Dies wird im Abschnitt Allgemeine E/A weiter unten beschrieben."
 
 #. type: Title ===
 #: src/man/man9/hostmot2.9.adoc:68
@@ -210744,15 +210105,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:614
-#, fuzzy
-#| msgid ""
-#| "The names of the pins created by the BiSS module will depend entirely on "
-#| "the format string for each channel specified in the loadrt command line "
-#| "and follow closely the format defined above for SSI.  Currently data "
-#| "packets of up to 96 bits are supported by the LinuxCNC driver, although "
-#| "the Mesa Hostmot2 module can handle 512 bit packets.  It should be "
-#| "possible to extend the number of packets supported by the driver if there "
-#| "is a requirement to do so."
 msgid ""
 "The names of the pins created by the BiSS module will depend entirely on the "
 "format string for each channel specified in the loadrt command line and "
@@ -210764,11 +210116,11 @@ msgid ""
 msgstr ""
 "Die Namen der Pins, die vom BiSS-Modul erzeugt werden, hängen vollständig "
 "von dem Formatstring für jeden Kanal ab, der in der loadrt-Befehlszeile "
-"angegeben ist, und folgen genau dem oben für SSI definierten Format.  "
-"Derzeit Datenpakete von bis zu 96 Bit werden von der LinuxCNC-Treiber "
-"unterstützt, obwohl die Mesa Hostmot2 Modul kann 512 Bit-Pakete zu "
-"behandeln. Es sollte möglich sein, die Anzahl der vom Treiber unterstützten "
-"Pakete zu erweitern, wenn ein Bedarf dafür besteht."
+"angegeben ist, und folgen genau dem oben für SSI definierten Format. Derzeit "
+"Datenpakete von bis zu 96 Bit werden von der LinuxCNC-Treiber unterstützt, "
+"obwohl die Mesa Hostmot2 Modul kann 512 Bit-Pakete zu behandeln. Es sollte "
+"möglich sein, die Anzahl der vom Treiber unterstützten Pakete zu erweitern, "
+"wenn ein Bedarf dafür besteht."
 
 #. type: Title ===
 #: src/man/man9/hostmot2.9.adoc:615
@@ -213175,14 +212527,6 @@ msgstr "Allzweck-E/A (engl. und Fachsprache: General Purpose I/O)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1208
-#, fuzzy
-#| msgid ""
-#| "I/O pins on the board which are not used by a module instance are "
-#| "exported to HAL as \"full\" GPIO pins.  Full GPIO pins can be configured "
-#| "at run-time to be inputs, outputs, or open drains, and have a HAL "
-#| "interface that exposes this flexibility.  I/O pins that are owned by an "
-#| "active module instance are constrained by the requirements of the owning "
-#| "module, and have a restricted HAL interface."
 msgid ""
 "I/O pins on the board which are not used by a module instance are exported "
 "to HAL as \"full\" GPIO pins. Full GPIO pins can be configured at run-time "
@@ -213192,12 +212536,12 @@ msgid ""
 "HAL interface."
 msgstr ""
 "I/O-Pins auf der Platine, wenn nicht von einer Modulinstanz verwendet, "
-"werden als \"volle\" GPIO-Pins nach HAL exportiert. Vollständige GPIO-Pins "
-"können zur Laufzeit als Eingänge, Ausgänge oder offene Abflüsse konfiguriert "
-"werden und verfügen über eine HAL-Schnittstelle, die diese Flexibilität "
-"ermöglicht. I/O-Pins, die einer aktiven Modulinstanz gehören, sind durch die "
-"Anforderungen des besitzenden Moduls eingeschränkt und verfügen über eine "
-"eingeschränkte HAL-Schnittstelle."
+"werden als \"volle\" GPIO-Pins nach HAL exportiert. Vollständige (engl. full)"
+" GPIO-Pins können zur Laufzeit als Eingänge, Ausgänge oder offene Abflüsse "
+"konfiguriert werden und verfügen über eine HAL-Schnittstelle, die diese "
+"Flexibilität ermöglicht. I/O-Pins, die einer aktiven Modulinstanz gehören, "
+"sind durch die Anforderungen des besitzenden Moduls eingeschränkt und "
+"verfügen über eine eingeschränkte HAL-Schnittstelle."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1213
@@ -214868,10 +214212,9 @@ msgstr "Beispiel: loadrt B<trivkins>"
 
 #. type: Labeled list
 #: src/man/man9/kins.9.adoc:59
-#, fuzzy, no-wrap
-#| msgid "Assigns all axis letters to joint numbers in sequence:"
+#, no-wrap
 msgid "Assigns all axis letters to joint numbers in sequence"
-msgstr "Weist alle Achsenbuchstaben der Reihe nach den Gelenknummern zu:"
+msgstr "Weist alle Achsenbuchstaben der Reihe nach den Gelenknummern zu"
 
 #. type: Plain text
 #: src/man/man9/kins.9.adoc:63
@@ -214962,10 +214305,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/kins.9.adoc:92
-#, fuzzy, no-wrap
-#| msgid "The kinematics type can be set with the B<kinstype=> parameter:"
+#, no-wrap
 msgid "The kinematics type can be set with the *kinstype=* parameter"
-msgstr "Der Kinematik-Typ kann mit dem Parameter B<kinstype=> eingestellt werden:"
+msgstr "Der Kinematik-Typ kann mit dem Parameter *kinstype=* eingestellt werden"
 
 #. type: Labeled list
 #: src/man/man9/kins.9.adoc:95
@@ -215088,10 +214430,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/kins.9.adoc:133
-#, fuzzy, no-wrap
-#| msgid "B<NOTES> for B<duplicated> coordinates:"
+#, no-wrap
 msgid "*NOTES* for *duplicated* coordinates:\n"
-msgstr "B<ANMERKUNGEN> zu B<duplizierte> Koordinaten:"
+msgstr "*ANMERKUNGEN* zu *duplizierten* Koordinaten\n"
 
 #. type: Plain text
 #: src/man/man9/kins.9.adoc:151
@@ -215747,10 +215088,8 @@ msgstr "pumakins - Kinematik für pumaähnliche Roboter"
 
 #. type: Plain text
 #: src/man/man9/kins.9.adoc:299
-#, fuzzy
-#| msgid "Kinematics for a puma-style robot with 6 joints"
 msgid "Kinematics for a puma-style robot with 6 joints:"
-msgstr "Kinematik für einen pumaähnlichen Roboter mit 6 Gelenken"
+msgstr "Kinematik für einen puma-ähnlichen Roboter mit 6 Gelenken:"
 
 #. type: Labeled list
 #: src/man/man9/kins.9.adoc:300
@@ -220679,16 +220018,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:43
-#, fuzzy
-#| msgid ""
-#| "(bit, in) .sserial.port-N.run: Enables the specific Smart Serial module.  "
-#| "Setting this pin low will disable all boards on the port and puts the "
-#| "port in a pass-through mode where device parameter setting is possible.  "
-#| "It is necessary to toggle the state of this pin if there is a requirement "
-#| "to alter a remote parameter on a live system.  This pin defaults to TRUE "
-#| "and can be left unconnected.  However, toggling the pin low-to-high will "
-#| "re-enable a faulted drive so the pin could usefully be connected to the "
-#| "iocontrol.0.user-enable-out pin."
 msgid ""
 "Enables the specific Smart Serial module.  Setting this pin low will disable "
 "all boards on the port and puts the port in a pass-through mode where device "
@@ -220698,16 +220027,16 @@ msgid ""
 "pin low-to-high will re-enable a faulted drive so the pin could usefully be "
 "connected to the iocontrol.0.user-enable-out pin."
 msgstr ""
-"(bit, in) .sserial.port-N.run: Aktiviert das spezifische Smart Serial "
-"Modul.  Wenn dieser Pin auf low gesetzt wird, werden alle Karten am "
-"Anschluss deaktiviert und der Anschluss wird in einen Pass-Through-Modus "
-"versetzt, in dem die Einstellung der Geräteparameter möglich ist. Der Status "
-"dieses Pins muss umgeschaltet werden, wenn ein Remote-Parameter in einem "
-"laufenden System geändert werden soll.  Dieser Pin ist standardmäßig auf "
-"TRUE eingestellt und kann unbeschaltet bleiben. Das Umschalten des Pins von "
-"Low auf High schaltet jedoch einen fehlerhaften Antrieb wieder frei, so dass "
-"der Pin sinnvollerweise mit dem iocontrol.0.user-enable-out-Pin verbunden "
-"werden kann."
+"Aktiviert das spezifische Smart Serial Modul. Wenn dieser Pin auf low "
+"gesetzt wird, werden alle Karten am Anschluss deaktiviert und der Anschluss "
+"wird in einen Pass-Through-Modus versetzt, in dem die Einstellung der "
+"Geräteparameter möglich ist. Der Status dieses Pins muss umgeschaltet "
+"werden, wenn ein Remote-Parameter in einem laufenden System geändert werden "
+"soll. Dieser Pin ist standardmäßig auf TRUE eingestellt und kann "
+"unbeschaltet bleiben. Das Umschalten des Pins von Low auf High schaltet "
+"jedoch einen fehlerhaften Antrieb wieder frei, so dass der Pin "
+"sinnvollerweise mit dem iocontrol.0.user-enable-out-Pin verbunden werden "
+"kann."
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:44
@@ -221116,23 +220445,18 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:148
-#, fuzzy, no-wrap
-#| msgid "Parameters:"
+#, no-wrap
 msgid "*Parameters:*"
-msgstr "Parameter:"
+msgstr "*Parameter:*"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:151
-#, fuzzy
-#| msgid ""
-#| "The following parameters are exported.  See the PDF documentation "
-#| "downloadable from Mesa for further details."
 msgid ""
 "The following parameters are exported. See the PDF documentation "
 "downloadable from Mesa for further details:"
 msgstr ""
 "Die folgenden Parameter werden exportiert. Weitere Einzelheiten finden Sie "
-"in der PDF-Dokumentation, die Sie von Mesa herunterladen können."
+"in der PDF-Dokumentation, die Sie von Mesa herunterladen können:"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:164
@@ -249604,17 +248928,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4257
-#, fuzzy
-#| msgid ""
-#| "It is important to note that <<plasma:velocity-reduction,Velocity "
-#| "Reduction>> affects the Velocity Based THC in the following ways:"
 msgid ""
 "It is important to note that accelerations and decelerations are omitted "
 "from the following calculations."
 msgstr ""
-"Es ist wichtig zu beachten, dass <<plasma:velocity-reduction,"
-"Geschwindigkeits-Reduktion>> die geschwindigkeitsbasierte THC auf folgende "
-"Weise beeinflusst:"
+"Es ist wichtig zu beachten dass Beschleunigungen und Verzögerungen "
+"ausgelassen wurden bei den folgenden Berechnungen."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4259
@@ -286067,6 +285386,10 @@ msgstr "B<loadrt toggle [count=>I<N>B<|names=>I<name1>B<[,>I<name2...>B<]]>"
 #: man/man9/toggle.9:20
 msgid "\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u2510]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u250C]\\[u2500]\\[u2500]\\[u2510]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u250C]\\[u2500]\\[u2500]\\[u2510]"
 msgstr ""
+"\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u2510]\\[u00A0]\\[u00A0]\\"
+"[u00A0]\\[u00A0]\\[u00A0]\\[u250C]\\[u2500]\\[u2500]\\[u2510]\\[u00A0]\\"
+"[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u250C]\\"
+"[u2500]\\[u2500]\\[u2510]"
 
 #. type: Plain text
 #: man/man9/toggle.9:22
@@ -286074,11 +285397,18 @@ msgid ""
 "in\\[u00A0]:"
 "\\[u00A0]\\[u2514]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2518]\\[u00A0]\\[u00A0]\\[u2514]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2518]\\[u00A0]\\[u00A0]\\[u2514]\\[u2500]\\[u2500]"
 msgstr ""
+"in\\[u00A0]:\\[u00A0]\\[u2514]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\"
+"[u2518]\\[u00A0]\\[u00A0]\\[u2514]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\"
+"[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2518]\\[u00A0]\\[u00A0]\\[u2514]\\"
+"[u2500]\\[u2500]"
 
 #. type: Plain text
 #: man/man9/toggle.9:24
 msgid "\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u2510]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u250C]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2510]"
 msgstr ""
+"\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u2510]\\[u00A0]\\[u00A0]\\"
+"[u00A0]\\[u00A0]\\[u00A0]\\[u250C]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\"
+"[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2510]"
 
 #. type: Plain text
 #: man/man9/toggle.9:26
@@ -286086,6 +285416,10 @@ msgid ""
 "out:"
 "\\[u00A0]\\[u2514]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2518]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u2514]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]"
 msgstr ""
+"out:\\[u00A0]\\[u2514]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\[u2518]"
+"\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\[u00A0]\\"
+"[u00A0]\\[u00A0]\\[u00A0]\\[u2514]\\[u2500]\\[u2500]\\[u2500]\\[u2500]\\"
+"[u2500]"
 
 #. type: TP
 #: man/man9/toggle.9:28
@@ -286483,8 +285817,9 @@ msgid ""
 "     halcompile utility but it is not accessible to kinematics functions.\n"
 msgstr ""
 "B<ANMERKUNGEN:>\n"
-"  1 Ein \"Dummy\"-Pin ist erforderlich, um die Anforderungen des\n"
-"     Dienstprogramms halcompile zu erfüllen, aber er ist nicht zugänglich für Kinematik-Funktionen.\n"
+"  1 Der B<fpin>-Pin ist erforderlich, um die Anforderungen des\n"
+"     Dienstprogramms halcompile zu erfüllen, aber er ist nicht zugänglich "
+"für Kinematik-Funktionen.\n"
 
 #. type: Plain text
 #: man/man9/userkins.9:64

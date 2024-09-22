@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-09-13 08:39+0200\n"
-"PO-Revision-Date: 2024-09-19 02:24+0000\n"
+"PO-Revision-Date: 2024-09-21 13:02+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -27950,10 +27950,9 @@ msgstr "hal.set_p(\"pinname\",\"10\")\n"
 
 #. type: Labeled list
 #: src/config/python-hal-interface.adoc:223
-#, fuzzy, no-wrap
-#| msgid "*set_p* "
+#, no-wrap
 msgid "*set_s* "
-msgstr "*set_p* "
+msgstr "*set_s* "
 
 #. type: Plain text
 #: src/config/python-hal-interface.adoc:225
@@ -27964,10 +27963,9 @@ msgstr "Einstellen eines Pin-Wertes eines beliebigen Pins im HAL-System."
 
 #. type: delimited block -
 #: src/config/python-hal-interface.adoc:229
-#, fuzzy, no-wrap
-#| msgid "hal.set_p(\"pinname\",\"10\")\n"
+#, no-wrap
 msgid "hal.set_s(\"signalname\",\"10\")\n"
-msgstr "hal.set_p(\"pinname\",\"10\")\n"
+msgstr "hal.set_s(\"signalname\",\"10\")\n"
 
 #. type: Title =
 #: src/config/python-interface.adoc:5
@@ -108711,20 +108709,7 @@ msgstr "Automatisches Anheben der Z-Achse bei Pausieren der Spindel"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:617
-#, fuzzy, no-wrap
-#| msgid ""
-#| "QtDragon can be set up to automatically raise and lower the Z axis when the spindle is paused.\n"
-#| "When a program is paused, then you press the 'Spindle Pause' button to stop the spindle and raise it in Z.\n"
-#| "Press the button again to start spindle and lower it, then unpause the program.\n"
-#| "If you have the HAL pin `spindle.0.at-speed` connected to a driving pin, the spindle will not lower until the pin is true\n"
-#| "You typically connect this to a timer or logic that detects the speed of the spindle.\n"
-#| "If that pin is not connected to a driving pin, a dialog will pop up to warn you to wait for the spindle response.\n"
-#| "The spindle will lower when you close that dialog.\n"
-#| "The amount to raise is set in the 'Settings' tab under the heading 'SPINDLE RAISE'.\n"
-#| "This line edit box can only be directly set when not in Auto mode.\n"
-#| "The up/down buttons can be used to adjust the raise amount at any time, including when the spindle is already raised.\n"
-#| "The button increments are 1 inch or 5 mm (depending on the units the machine is based on)\n"
-#| "This optional behaviour requires additions to the INI and the qtdragon_post_gui HAL file."
+#, no-wrap
 msgid ""
 "QtDragon can be set up to automatically raise and lower the Z axis and stop the spindle, when the program is paused.\n"
 "You toggle the 'SPINDLE LIFT' or 'NO LIFT' button to select the option to raise the spindle in Z when paused.\n"
@@ -108739,18 +108724,33 @@ msgid ""
 "The up/down buttons can be used to adjust the raise amount at any time, including when the spindle is already raised.\n"
 "The button increments are 1 inch or 5 mm (depending on the units the machine is based on) +"
 msgstr ""
-"QtDragon kann so eingestellt werden, dass die Z-Achse automatisch angehoben und abgesenkt wird, wenn die Spindel angehalten wird.\n"
-"Wenn ein Programm angehalten wird, drücken Sie die Schaltfläche \"Spindelpause\", um die Spindel anzuhalten und sie in Z anzuheben.\n"
-"Drücken Sie die Taste erneut, um die Spindel zu starten und abzusenken, und heben Sie dann die Unterbrechung des Programms auf.\n"
-"Wenn Sie den HAL-Pin `spindle.0.at-speed` mit einem Treiber-Pin verbunden haben, wird die Spindel erst dann abgesenkt, wenn der Pin wahr ist\n"
-"Normalerweise verbinden Sie diesen Pin mit einem Timer oder einer Logik, welche die Geschwindigkeit der Spindel erkennt.\n"
-"Wenn dieser Pin nicht mit einem Antriebsstift verbunden ist, wird ein Dialogfeld angezeigt, in dem Sie darauf hingewiesen werden, dass Sie auf die Reaktion der Spindel warten müssen.\n"
+"QtDragon kann eingerichtet werden, um die Z-Achse automatisch zu erhöhen und "
+"zu senken und die Spindel zu stoppen, wenn das Programm angehalten wird ("
+"engl. paused).\n"
+"Sie schalten die Taste 'SPINDLE LIFT' oder 'NO LIFT' im Wechsel um die "
+"Option die Spindel in Z zu erhöhen, wenn angehalten wurde.\n"
+"Wenn Sie dann die Taste \"PAUSE\" drücken, wird die Spindel den Betrag auf "
+"der Registerkarte \"Einstellungen\" angehoben und die Spindel wird anhalten."
+"\n"
+"Das Drücken von 'RESUME' wird die Spindel wieder starten und senkt die "
+"Spindel.\n"
+"Wenn Sie den HAL-Pin `spindle.0.at-speed` mit einem Treiber-Pin verbunden "
+"haben, wird die Spindel erst dann abgesenkt, wenn der Pin wahr ist\n"
+"Normalerweise verbinden Sie diesen Pin mit einem Timer oder einer Logik, "
+"welche die Geschwindigkeit der Spindel erkennt.\n"
+"Wenn dieser Pin nicht mit einem Antriebsstift verbunden ist, wird ein "
+"Dialogfeld angezeigt, in dem Sie darauf hingewiesen werden, dass Sie auf ein "
+"Erreichen der Geschwindigkeit der Spindel warten müssen.\n"
 "Die Spindel wird abgesenkt, wenn Sie dieses Dialogfeld schließen.\n"
-"Der Betrag, um den die Spindel angehoben werden soll, wird auf der Registerkarte \"Einstellungen\" unter der Überschrift \"SPINDELERHÖHUNG\" festgelegt.\n"
-"Dieses Zeilen-Eingabefeld kann nur direkt eingestellt werden, wenn es sich nicht im Auto-Modus befindet.\n"
-"Mit den Auf-/Ab-Tasten kann der Anhebungsbetrag jederzeit eingestellt werden, auch wenn die Spindel bereits angehoben ist.\n"
-"Die Tastenschritte sind 1 Zoll oder 5 mm (je nach den Einheiten, auf denen die Maschine basiert).\n"
-"Dieses optionale Verhalten erfordert Ergänzungen in der INI- und der qtdragon_post_gui HAL-Datei."
+"Der Betrag, um den die Spindel angehoben werden soll, wird auf der "
+"Registerkarte \"Einstellungen\" unter der Überschrift \"SPINDELERHÖHUNG\" "
+"festgelegt.\n"
+"Dieses Zeilen-Eingabefeld kann nur direkt eingestellt werden, wenn es sich "
+"nicht im Auto-Modus befindet.\n"
+"Mit den Auf-/Ab-Tasten kann der Anhebungsbetrag jederzeit eingestellt "
+"werden, auch wenn die Spindel bereits angehoben ist.\n"
+"Die Tastenschritte sind 1 Zoll oder 5 mm (je nach den Einheiten, auf denen "
+"die Maschine basiert). +"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:624
@@ -109554,13 +109554,18 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:815
-#, fuzzy, no-wrap
-#| msgid "Versaprobe offers 5 output pins for tool measurement purpose.  The pins are used to be read from a remap G-code subroutine, so the code can react to different values."
+#, no-wrap
 msgid ""
 "Versaprobe offers 5 output pins for tool measurement purpose and one that can be used to inhibit the spindle when the probe is loaded.\n"
 "The 5 pins are used to be read from a remap G-code subroutine, so the code can react to different values.\n"
 "Currently the probe tool number is only editable in the preference file: +"
-msgstr "Versaprobe bietet 5 Ausgabepins für die Werkzeugmessung. Die Pins werden von einem Remap-G-Code-Unterprogramm gelesen, so dass der Code auf verschiedene Werte reagieren kann."
+msgstr ""
+"Versaprobe bietet 5 Ausgabepins für die Werkzeugmessung und einen um die "
+"Spindel zu unterbrechen während die Sonde geladen wird.\n"
+"Die Pins werden von einem Remap-G-Code-Unterprogramm gelesen, so dass der "
+"Code auf verschiedene Werte reagieren kann.\n"
+"Derzeit kann die Sonden-Werkzeugnummer (engl. probe tool number) nur in der "
+"Einstellungs-Datei verändert werden: +"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:819
@@ -109858,8 +109863,9 @@ msgid ""
 "This can be used to inhibit the spindle when the probe is loaded.\n"
 "You would connect it to spindle.0.inhibit"
 msgstr ""
-"Dieser kann genutzt werden, die Spindel anzualten, wenn eine Sonde aufgenommen wird.\n"
-"Sie verbinden ihn mit spindle.0.inhibit."
+"Dieser kann genutzt werden, die Spindel anzualten, wenn eine Sonde "
+"aufgenommen wird.\n"
+"Sie verbinden ihn mit `spindle.0.inhibit`."
 
 #. type: Title ====
 #: src/gui/qtdragon.adoc:884
@@ -111931,10 +111937,9 @@ msgstr "Mit Hilfe von Stylesheets lassen sich zahlreiche Anpassungen vornehmen, 
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/qtdragon.adoc:1462
-#, fuzzy, no-wrap
-#| msgid "Show stylesheet editor."
+#, no-wrap
 msgid "QtDragon stylesheet editor"
-msgstr "Stylesheet-Editor anzeigen."
+msgstr "QtDragon Stylesheet Editor"
 
 #. type: Target for macro image
 #: src/gui/qtdragon.adoc:1462
@@ -125257,14 +125262,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:125
-#, fuzzy
-#| msgid ""
-#| "STATUS_PIN= If TRUE, a HAL pin will be added that reflects the current "
-#| "state of button."
 msgid "A HAL pin will be created that follows the button state"
-msgstr ""
-"STATUS_PIN= Wenn TRUE, wird ein HAL-Pin hinzugefügt, der den aktuellen "
-"Zustand des Button wiedergibt."
+msgstr "Ein HAL-Pin wird erstellt, der dem Zustand des Buttons folgt"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:126
@@ -128080,10 +128079,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:55 src/gui/qtvcp-widgets.adoc:470
-#, fuzzy
-#| msgid "It is based on PyQt's _QLabel_."
 msgid "It is based on PyQt's QTabWidget"
-msgstr "Es basiert auf PyQts _QLabel_."
+msgstr "Es basiert auf PyQts QTabWidget"
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:57
@@ -130685,10 +130682,9 @@ msgstr "*`Qjoint_number`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:718
-#, fuzzy
-#| msgid "Set the joint number."
 msgid "Should be set to the appropriate joint number"
-msgstr "Legt die Gelenknummer fest."
+msgstr ""
+"Sollte auf die entsprechende Gelenknummer (engl. joint number) gesetzt werden"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:718
@@ -130964,10 +130960,8 @@ msgstr "*`circle_diameter`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:798 src/gui/qtvcp-widgets.adoc:800
-#, fuzzy
-#| msgid "'D': Toggle display of dimensions."
 msgid "Toggles display option"
-msgstr "'D': Anzeige der Abmessungen umschalten."
+msgstr "Wechsel-Schalter der Anzeige (engl. display)-Option"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:798
@@ -135000,10 +134994,8 @@ msgstr "*`Color`*"
 #: src/gui/qtvcp-widgets.adoc:1980 src/gui/qtvcp-widgets.adoc:1982
 #: src/gui/qtvcp-widgets.adoc:1984 src/gui/qtvcp-widgets.adoc:1986
 #: src/gui/qtvcp-widgets.adoc:1988 src/gui/qtvcp-widgets.adoc:1990
-#, fuzzy
-#| msgid "Select the screen and destination folder in the dialog"
 msgid "Optional color the screen designer can use in their design."
-msgstr "Wählen Sie den Bildschirm und den Zielordner im Dialog"
+msgstr "Optionale Farbe die Screen Designer in nutzen können."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:1972
@@ -160814,15 +160806,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/install/latency-test.adoc:96
-#, fuzzy
-#| msgid ""
-#| "In the example above, latency-test only ran for a few seconds.  You "
-#| "should run the test for at least several minutes; sometimes the worst "
-#| "case latency doesn't happen very often, or only happens when you do some "
-#| "particular action. For instance, one Intel motherboard worked pretty well "
-#| "most of the time, but every 64 seconds it had a very bad 300 us latency. "
-#| "Fortunately that was fixable, see https://wiki.linuxcnc.org/cgi-bin/wiki."
-#| "pl?FixingSMIIssues"
 msgid ""
 "In the example above, latency-test only ran for a few seconds.  You should "
 "run the test for at least several minutes; sometimes the worst case latency "
@@ -160837,8 +160820,8 @@ msgstr ""
 "die schlimmste Latenz nicht sehr oft auf oder nur, wenn Sie eine bestimmte "
 "Aktion durchführen. Eine Intel-Hauptplatine funktionierte beispielsweise die "
 "meiste Zeit recht gut, aber alle 64 Sekunden hatte sie eine sehr schlechte "
-"300&#8239;µs-Latenz. Glücklicherweise war das behebbar, siehe https://wiki."
-"linuxcnc.org/cgi-bin/wiki.pl?FixingSMIIssues"
+"300&thinsp;µs-Latenz. Glücklicherweise war das behebbar, siehe https://wiki."
+"linuxcnc.org/cgi-bin/wiki.pl?FixingSMIIssues."
 
 #. type: Plain text
 #: src/install/latency-test.adoc:108
@@ -160903,17 +160886,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/install/latency-test.adoc:121
-#, fuzzy
-#| msgid ""
-#| "*Additional command line tools are available for examining latency\n"
-#| "when LinuxCNC is not running.*\n"
 msgid ""
 "Additional command line tools are available for examining latency when "
 "LinuxCNC is not running."
 msgstr ""
-"*Zusätzliche Kommandozeilen-Tools sind für die Untersuchung der Latenz "
-"verfügbar\n"
-"wenn LinuxCNC nicht läuft.*\n"
+"Zusätzliche Kommandozeilen-Tools sind für die Untersuchung der Latenz "
+"verfügbar wenn LinuxCNC nicht läuft."
 
 #. type: Title ===
 #: src/install/latency-test.adoc:122
@@ -170690,10 +170668,8 @@ msgstr "MELDEN VON FEHLERN"
 #: src/man/man1/update_ini.1.adoc:37 src/man/man1/xhc-hb04-accels.1.adoc:34
 #: src/man/man1/xyzac-trt-gui.1.adoc:32 src/man/man1/xyzbc-trt-gui.1.adoc:32
 #: src/man/man9/sampler.9.adoc:89 src/man/man9/streamer.9.adoc:87
-#, fuzzy
-#| msgid "Report bugs at https://github.com/LinuxCNC/linuxcnc/issues"
 msgid "Report bugs at https://github.com/LinuxCNC/linuxcnc/issues."
-msgstr "Fehler melden unter https://github.com/LinuxCNC/linuxcnc/issues"
+msgstr "Fehler melden unter https://github.com/LinuxCNC/linuxcnc/issues."
 
 #. type: Title ==
 #: src/man/man1/5axisgui.1.adoc:34 src/man/man1/axis-remote.1.adoc:53
@@ -171914,16 +171890,12 @@ msgstr "B<-d,\\ --device\\ E<lt>pathE<gt>>"
 
 #. type: Plain text
 #: src/man/man1/gs2_vfd.1.adoc:25
-#, fuzzy
-#| msgid ""
-#| "(default /dev/ttyS0) Set the path to the file representing the serial "
-#| "device to use."
 msgid ""
 "Set the path to the file representing the serial device to use. (default /"
 "dev/ttyS0)"
 msgstr ""
-"(Standard /dev/ttyS0) Legt den Pfad zu der Datei fest, die das zu "
-"verwendende serielle Gerät darstellt."
+"Legt den Pfad zu der Datei fest, die das zu verwendende serielle Gerät "
+"darstellt (Standard /dev/ttyS0)."
 
 #. type: Labeled list
 #: src/man/man1/gs2_vfd.1.adoc:26
@@ -171970,18 +171942,13 @@ msgstr "B<-n,\\ --name\\ E<lt>stringE<gt>>"
 
 #. type: Plain text
 #: src/man/man1/gs2_vfd.1.adoc:36
-#, fuzzy
-#| msgid ""
-#| "(default hy_vfd) Set the name of the HAL module. The HAL comp name will "
-#| "be set to E<lt>stringE<gt>, and all pin and parameter names will begin "
-#| "with E<lt>stringE<gt>."
 msgid ""
 "Set the name of the HAL module. The HAL comp name will be set to <string>, "
 "and all pin and parameter names will begin with <string>. (default gs2_vfd)"
 msgstr ""
-"(Standardwert hy_vfd) Setzt den Namen des HAL-Moduls. Der HAL-Comp-Name wird "
-"auf E<lt>stringE<gt> gesetzt, und alle Pin- und Parameternamen beginnen mit "
-"E<lt>stringE<gt>."
+"Setzt den Namen des HAL-Moduls. Der HAL-Comp-Name wird auf _string_ gesetzt, "
+"und alle Pin- und Parameternamen beginnen mit _string_ (Standardwert "
+"gs2_vfd)."
 
 #. type: Labeled list
 #: src/man/man1/gs2_vfd.1.adoc:37 src/man/man1/hy_vfd.1.adoc:104
@@ -193182,25 +193149,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:41
-#, fuzzy
-#| msgid ""
-#| "*-H*\n"
-#| "Run xhc-whb04b-6 in HAL-mode instead of interactive mode.\n"
-#| "When in HAL mode commands from device will be exposed to HAL's shred "
-#| "memory.\n"
-#| "Interactive mode is useful for testing device connectivity and "
-#| "debugging.\n"
 msgid ""
 "Run xhc-whb04b-6 in HAL-mode instead of interactive mode.  When in HAL mode "
 "commands from device will be exposed to HAL's shred memory.  Interactive "
 "mode is useful for testing device connectivity and debugging."
 msgstr ""
-"*-H*\n"
-"Führt xhc-whb04b-6 im HAL-Modus statt im interaktiven Modus aus.\n"
-"Im HAL-Modus werden die Befehle des Geräts in den Shred-Speicher des HAL "
-"übertragen.\n"
-"Der interaktive Modus ist nützlich zum Testen der Gerätekonnektivität und "
-"zur Fehlersuche.\n"
+"Führt xhc-whb04b-6 im HAL-Modus statt im interaktiven Modus aus.  Im HAL-"
+"Modus werden die Befehle des Geräts in den Shred-Speicher des HAL "
+"übertragen.  Der interaktive Modus ist nützlich zum Testen der "
+"Gerätekonnektivität und zur Fehlersuche."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:42
@@ -193220,9 +193177,8 @@ msgid ""
 "Lead + jogwheel changes the spindle override speed.  Each tick will increase/"
 "decrease the spindle override."
 msgstr ""
-"*-s*\n"
-"Blei + Jogwheel ändert die Spindel-Override-Drehzahl.\n"
-"Jeder Tick erhöht/verringert den Spindel-Override.\n"
+"Lead(? FIXME) + Jogwheel ändert die Spindel-Override-Drehzahl.  Jeder Tick "
+"erhöht/verringert den Spindel-Override.\n"
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:45
@@ -193232,18 +193188,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:47
-#, fuzzy
-#| msgid ""
-#| "*-f*\n"
-#| "MPG + jogwheel changes the feed override.\n"
-#| "Each tick will increment/decrement the feed override.\n"
 msgid ""
 "MPG + jogwheel changes the feed override.  Each tick will increment/"
 "decrement the feed override."
 msgstr ""
-"*-f*\n"
-"MPG + Jogwheel ändert den Vorschub-Override.\n"
-"Mit jedem Häkchen wird der Vorschub-Override erhöht/verringert.\n"
+"MPG + Handrad (engl. jogwheel) ändert den Vorschub-Override.  Mit jedem Tick "
+"wird der Vorschub-Override erhöht/verringert."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:48
@@ -193270,18 +193220,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:52
-#, fuzzy
-#| msgid ""
-#| "*-t*\n"
-#| "Wait with timeout for USB device then proceed, exit otherwise.\n"
-#| "Without -t the timeout is implicitly infinite.\n"
 msgid ""
 "Wait with timeout for USB device then proceed, exit otherwise.  Without -t "
 "the timeout is implicitly infinite."
 msgstr ""
-"*-t*\n"
-"Mit Timeout auf USB-Gerät warten und dann fortfahren, sonst beenden.\n"
-"Ohne -t ist die Zeitüberschreitung implizit unendlich.\n"
+"Mit Timeout auf USB-Gerät warten und dann fortfahren, sonst beenden.  Ohne -"
+"t ist die Zeitüberschreitung implizit unendlich."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:53
@@ -193292,20 +193236,12 @@ msgstr "B<--quit>, B<-q>"
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:55
-#, fuzzy
-#| msgid ""
-#| "*-u, -U*\n"
-#| "Show received data from device.\n"
-#| "With -U received and transmitted data will be printed. Output is prefixed "
-#| "with \"usb\".\n"
 msgid ""
 "Show received data from device.  With -U received and transmitted data will "
 "be printed. Output is prefixed with \"usb\"."
 msgstr ""
-"*-u, -U*\n"
-"Zeigt die vom Gerät empfangenen Daten an.\n"
-"Mit -U werden empfangene und gesendete Daten gedruckt. Die Ausgabe wird mit "
-"dem Präfix \"usb\" versehen.\n"
+"Zeigt die vom Gerät empfangenen Daten an.  Mit -U werden empfangene und "
+"gesendete Daten gedruckt. Die Ausgabe wird mit dem Präfix \"usb\" versehen."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:56
@@ -193315,16 +193251,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:57
-#, fuzzy
-#| msgid ""
-#| "*-p*\n"
-#| "Show HAL pins and HAL related messages. Output is prefixed with \"hal\".\n"
 msgid ""
 "Show HAL pins and HAL related messages. Output is prefixed with \"hal\"."
 msgstr ""
-"*-p*\n"
 "Zeigt HAL-Pins und HAL-bezogene Meldungen an. Der Ausgabe ist ein \"hal\" "
-"vorangestellt.\n"
+"vorangestellt."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:58
@@ -193334,20 +193265,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:61
-#, fuzzy
-#| msgid ""
-#| "*-e*\n"
-#| "Show captured events such as button pressed/released, jog dial, axis "
-#| "rotary button, and feed rotary button event.\n"
-#| "Output is prefixed with \"event\".\n"
 msgid ""
 "Show captured events such as button pressed/released, jog dial, axis rotary "
 "button, and feed rotary button event.  Output is prefixed with \"event\"."
 msgstr ""
-"*-e*\n"
 "Zeigt erfasste Ereignisse an, z. B. Taste gedrückt/freigegeben, Jog-Dial, "
-"Achsendrehknopf und Vorschubdrehknopf-Ereignis.\n"
-"Der Ausgabe wird ein \"event\" vorangestellt.\n"
+"Achsendrehknopf und Vorschubdrehknopf-Ereignis. Der Ausgabe wird ein \"event"
+"\" vorangestellt."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:62
@@ -193357,14 +193281,9 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:63
-#, fuzzy
-#| msgid ""
-#| "*-a*\n"
-#| "Enable all logging facilities without explicitly specifying each.\n"
 msgid "Enable all logging facilities without explicitly specifying each."
 msgstr ""
-"*-a*\n"
-"Aktiviert alle Protokollierungsmöglichkeiten, ohne sie explizit anzugeben.\n"
+"Aktiviert alle Protokollierungsmöglichkeiten, ohne sie explizit anzugeben."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:64
@@ -193374,23 +193293,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:66
-#, fuzzy
-#| msgid ""
-#| "*-c*\n"
-#| "Enable checksum output which is necessary for debugging the checksum "
-#| "generator function.\n"
-#| "Do not rely on this feature since it will be removed once the generator "
-#| "is implemented.\n"
 msgid ""
 "Enable checksum output which is necessary for debugging the checksum "
 "generator function.  Do not rely on this feature since it will be removed "
 "once the generator is implemented."
 msgstr ""
-"*-c*\n"
 "Aktiviert die Ausgabe von Prüfsummen, die für die Fehlersuche in der "
-"Funktion des Prüfsummengenerators erforderlich ist.\n"
-"Verlassen Sie sich nicht auf diese Funktion, da sie entfernt wird, sobald "
-"der Generator implementiert ist.\n"
+"Funktion des Prüfsummengenerators erforderlich ist.  Verlassen Sie sich "
+"nicht auf diese Funktion, da sie entfernt wird, sobald der Generator "
+"implementiert ist."
 
 #. type: Labeled list
 #: src/man/man1/xhc-whb04b-6.1.adoc:67
@@ -193400,18 +193311,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:69
-#, fuzzy
-#| msgid ""
-#| "*-n*\n"
-#| "Force being silent and not printing any output except of errors.\n"
-#| "This will also inhibit messages prefixed with \"init\".\n"
 msgid ""
 "Force being silent and not printing any output except of errors.  This will "
 "also inhibit messages prefixed with \"init\"."
 msgstr ""
-"*-n*\n"
-"Erzwingt Stillschweigen und gibt außer bei Fehlern keine Ausgaben aus.\n"
-"Dadurch werden auch Meldungen mit dem Präfix \"init\" verhindert.\n"
+"Erzwingt Stillschweigen und gibt außer bei Fehlern keine Ausgaben aus.  "
+"Dadurch werden auch Meldungen mit dem Präfix \"init\" verhindert."
 
 #. type: Plain text
 #: src/man/man1/xhc-whb04b-6.1.adoc:77

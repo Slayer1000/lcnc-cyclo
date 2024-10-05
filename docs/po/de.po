@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2024-09-13 08:39+0200\n"
-"PO-Revision-Date: 2024-10-02 04:50+0000\n"
+"PO-Revision-Date: 2024-10-05 10:05+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -206169,18 +206169,13 @@ msgstr "SCHNITTSTELLENKONFIGURATION"
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:36
-#, fuzzy
-#| msgid ""
-#| "hm2_eth should be used on a dedicated network interface, with only a "
-#| "cable between the PC and the board.  Wireless and USB network interfaces "
-#| "are not suitable."
 msgid ""
 "hm2_eth should be used on a dedicated network interface, with only a cable "
 "between the PC and the board. Wireless and USB network interfaces are not "
 "suitable."
 msgstr ""
 "hm2_eth sollte an einer dedizierten Netzwerkschnittstelle verwendet werden, "
-"mit nur einem Kabel zwischen dem PC und der Karte.  Drahtlose und USB-"
+"mit nur einem Kabel zwischen dem PC und der Karte. Drahtlose und USB-"
 "Netzwerkschnittstellen sind nicht geeignet."
 
 #. type: Plain text
@@ -206244,11 +206239,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:57
-#, fuzzy
-#| msgid ""
-#| "Use of the dedicated ethernet interface while LinuxCNC is running can "
-#| "cause violation of realtime guarantees.  hm2_eth will automatically "
-#| "mitigate most accidental causes of interference."
 msgid ""
 "Use of the dedicated ethernet interface while LinuxCNC is running can cause "
 "violation of realtime guarantees. hm2_eth will automatically mitigate most "
@@ -206295,16 +206285,6 @@ msgstr "PAKETVERLUST"
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:80
-#, fuzzy
-#| msgid ""
-#| "While ethernet is fairly resistant to electrical noise, many systems will "
-#| "not have 100% perfect packet reception.  The hm2_eth driver has a limited "
-#| "ability to deal with lost packets.  Packet loss is detected by "
-#| "transmitting an expected read or write packet count with each request, "
-#| "and checking the value with each read response.  When a lost packet is "
-#| "detected, the B<packet-error> pin is asserted in that cycle, the B<packet-"
-#| "error-level> pin is increased, and if it reaches a threshold then a "
-#| "permanent low-level I/O error is signaled."
 msgid ""
 "While ethernet is fairly resistant to electrical noise, many systems will "
 "not have 100% perfect packet reception. The hm2_eth driver has a limited "
@@ -206316,24 +206296,17 @@ msgid ""
 "error is signaled."
 msgstr ""
 "Obwohl Ethernet ziemlich resistent gegen elektrisches Rauschen ist, werden "
-"viele Systeme keinen 100% perfekten Paketempfang haben.  Der hm2_eth-Treiber "
-"hat eine begrenzte Fähigkeit, mit verlorenen Paketen umzugehen.  "
+"viele Systeme keinen 100% perfekten Paketempfang haben. Der hm2_eth-Treiber "
+"hat eine begrenzte Fähigkeit, mit verlorenen Paketen umzugehen. "
 "Paketverluste werden erkannt, indem bei jeder Anfrage eine erwartete Anzahl "
 "von Lese- oder Schreibpaketen übertragen wird und der Wert bei jeder "
-"Leseantwort überprüft wird.  Wenn ein verlorenes Paket erkannt wird, dann "
-"wird der B<packet-error>-Pin in diesem Zyklus aktiviert, der B<packet-error-"
-"level>-Pin wird erhöht, und wenn er einen Schwellenwert erreicht, wird ein "
+"Leseantwort überprüft wird. Wenn ein verlorenes Paket erkannt wird, dann "
+"wird der `packet-error`-Pin in diesem Zyklus aktiviert, der `packet-error-"
+"level`-Pin wird erhöht, und wenn er einen Schwellenwert erreicht, wird ein "
 "permanenter Low-Level-I/O-Fehler signalisiert."
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:86
-#, fuzzy
-#| msgid ""
-#| "However, not all hm2 special functions know how to properly recover from "
-#| "lost packets.  For instance, the encoder special function does not "
-#| "properly manage the index feature when packets are lost.  The author "
-#| "believes that this can lead to rare failures in home-to-index, which can "
-#| "have severe consequences."
 msgid ""
 "However, not all hm2 special functions know how to properly recover from "
 "lost packets. For instance, the encoder special function does not properly "
@@ -206342,10 +206315,10 @@ msgid ""
 "consequences."
 msgstr ""
 "Allerdings wissen nicht alle hm2-Sonderfunktionen, wie sie sich von "
-"verlorenen Paketen erholen können.  Zum Beispiel verwaltet die Encoder-"
-"Spezialfunktion die Indexfunktion nicht richtig, wenn Pakete verloren "
-"gehen.  Der Autor ist der Meinung, dass dies zu seltenen Fehlern beim Home-"
-"to-Index führen kann, die schwerwiegende Folgen haben können."
+"verlorenen Paketen erholen können. Zum Beispiel verwaltet die Encoder-"
+"Spezialfunktion die Indexfunktion nicht richtig, wenn Pakete verloren gehen. "
+"Der Autor ist der Meinung, dass dies zu seltenen Fehlern beim Home-to-Index "
+"führen kann, die schwerwiegende Folgen haben können."
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:95
@@ -206381,23 +206354,18 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:100
-#, fuzzy
-#| msgid ""
-#| "In addition to the pins documented in B<hostmot2(9)>, B<hm2_eth(9)> "
-#| "creates additional pins:"
 msgid ""
 "In addition to the pins documented in *hostmot2(9)*, *hm2_eth(9)* creates "
 "additional pins:"
 msgstr ""
-"Zusätzlich zu den in B<hostmot2(9)> dokumentierten Pins werden mit "
-"B<hm2_eth(9)> weitere Pins erzeugt:"
+"Zusätzlich zu den in *hostmot2(9)* dokumentierten Pins werden mit "
+"*hm2_eth(9)* weitere Pins erzeugt:"
 
 #. type: Labeled list
 #: src/man/man9/hm2_eth.9.adoc:101
-#, fuzzy, no-wrap
-#| msgid "(bit, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error"
+#, no-wrap
 msgid "(bit, out) hm2__<BoardType>_._<BoardNum>_.packet-error"
-msgstr "(bit, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error"
+msgstr "(bit, out) hm2__<BoardType>_._<BoardNum>_.packet-error"
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:104
@@ -206410,33 +206378,26 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hm2_eth.9.adoc:104
-#, fuzzy, no-wrap
-#| msgid "(s32, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-level"
+#, no-wrap
 msgid "(s32, out) hm2__<BoardType>_._<BoardNum>_.packet-error-level"
-msgstr "(s32, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-level"
+msgstr "(s32, out) hm2__<BoardType>_._<BoardNum>_.packet-error-level"
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:108
-#, fuzzy
-#| msgid ""
-#| "This pin shows the current error level, with higher numbers indicating a "
-#| "greater number of recent detected errors.  The error level is always in "
-#| "the range from 0 to packet-error-limit, inclusive."
 msgid ""
 "This pin shows the current error level, with higher numbers indicating a "
 "greater number of recent detected errors. The error level is always in the "
 "range from 0 to packet-error-limit, inclusive."
 msgstr ""
 "Dieser Pin zeigt den aktuellen Fehlerpegel an, wobei höhere Zahlen eine "
-"größere Anzahl von kürzlich erkannten Fehlern anzeigen.  Der Fehlerpegel "
+"größere Anzahl von kürzlich erkannten Fehlern anzeigen. Der Fehlerpegel "
 "liegt immer im Bereich von 0 bis einschließlich packet-error-limit."
 
 #. type: Labeled list
 #: src/man/man9/hm2_eth.9.adoc:108
-#, fuzzy, no-wrap
-#| msgid "(bit, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-exceeded"
+#, no-wrap
 msgid "(bit, out) hm2__<BoardType>_._<BoardNum>_.packet-error-exceeded"
-msgstr "(bit, out) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-exceeded"
+msgstr "(bit, out) hm2__<BoardType>_._<BoardNum>_.packet-error-exceeded"
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:111
@@ -206449,80 +206410,60 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:116
-#, fuzzy
-#| msgid ""
-#| "In addition to the parameters documented in B<hostmot2(9)>, B<hm2_eth(9)> "
-#| "creates additional parameters:"
 msgid ""
 "In addition to the parameters documented in *hostmot2(9)*, *hm2_eth(9)* "
 "creates additional parameters:"
 msgstr ""
-"Zusätzlich zu den in B<hostmot2(9)> dokumentierten Parametern erzeugt "
-"B<hm2_eth(9)> weitere Parameter:"
+"Zusätzlich zu den in *hostmot2(9)* dokumentierten Parametern erzeugt "
+"*hm2_eth(9)* weitere Parameter:"
 
 #. type: Labeled list
 #: src/man/man9/hm2_eth.9.adoc:117
-#, fuzzy, no-wrap
-#| msgid "(s32, rw) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-decrement"
+#, no-wrap
 msgid "hm2__<BoardType>_._<BoardNum>_.packet-error-decrement (s32, rw)"
-msgstr "(s32, rw) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-decrement"
+msgstr "hm2__<BoardType>_._<BoardNum>_.packet-error-decrement (s32, rw)"
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:120
-#, fuzzy
-#| msgid ""
-#| "The amount deducted from I<packet-error-level> in a cycle without "
-#| "detected read or write errors, without going below zero."
 msgid ""
 "The amount deducted from _packet-error-level_ in a cycle without detected "
 "read or write errors, without going below zero."
 msgstr ""
-"Der Betrag, der von I<packet-error-level> in einem Zyklus ohne erkannte "
-"Lese- oder Schreibfehler abgezogen wird, ohne unter Null zu gehen."
+"Der Betrag, der von `packet-error-level` in einem Zyklus ohne erkannte Lese- "
+"oder Schreibfehler abgezogen wird, ohne unter Null zu gehen."
 
 #. type: Labeled list
 #: src/man/man9/hm2_eth.9.adoc:120
-#, fuzzy, no-wrap
-#| msgid "(s32, rw) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-increment"
+#, no-wrap
 msgid "hm2__<BoardType>_._<BoardNum>_.packet-error-increment (s32, rw)"
-msgstr "(s32, rw) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-increment"
+msgstr "hm2___<BoardType>__.__<BoardNum>__.packet-error-increment (s32, rw)"
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:123
-#, fuzzy
-#| msgid ""
-#| "The amount added to I<packet-error-level> in a cycle without detected "
-#| "read or write errors, without going above packet-error-limit."
 msgid ""
 "The amount added to _packet-error-level_ in a cycle without detected read or "
 "write errors, without going above packet-error-limit."
 msgstr ""
-"Der Betrag, der zu I<Paketfehler-Level> in einem Zyklus ohne erkannte Lese- "
-"oder Schreibfehler hinzugefügt wird, ohne dass die Paketfehlergrenze "
-"überschritten wird."
+"Der Betrag, der zu _packet-error-level_ in einem Zyklus ohne erkannte Lese- "
+"oder Schreibfehler hinzugefügt wird, ohne dass die packet-error-limit "
+"(Paketfehlergrenze) überschritten wird."
 
 #. type: Labeled list
 #: src/man/man9/hm2_eth.9.adoc:123
-#, fuzzy, no-wrap
-#| msgid "(s32, rw) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-limit"
+#, no-wrap
 msgid "hm2__<BoardType>_._<BoardNum>_.packet-error-limit (s32, rw)"
-msgstr "(s32, rw) hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.packet-error-limit"
+msgstr "hm2__<BoardType>_._<BoardNum>_.packet-error-limit (s32, rw)"
 
 #. type: Plain text
 #: src/man/man9/hm2_eth.9.adoc:127
-#, fuzzy
-#| msgid ""
-#| "The level at which a detected read or write error is treated as a "
-#| "permanent error.  When this error level is reached, the board's I<io-"
-#| "error> pin becomes TRUE and the condition must be manually reset."
 msgid ""
 "The level at which a detected read or write error is treated as a permanent "
 "error. When this error level is reached, the board's _io-error_ pin becomes "
 "TRUE and the condition must be manually reset."
 msgstr ""
 "Der Pegel, bei dem ein erkannter Lese- oder Schreibfehler als permanenter "
-"Fehler behandelt wird.  Wenn diese Fehlerstufe erreicht wird, dann wird der "
-"I<io-error>-Pin der Karte TRUE und der Zustand muss manuell zurückgesetzt "
+"Fehler behandelt wird. Wenn diese Fehlerstufe erreicht wird, dann wird der "
+"`io-error`-Pin der Karte TRUE und der Zustand muss manuell zurückgesetzt "
 "werden."
 
 #. type: Labeled list
@@ -208832,17 +208773,15 @@ msgstr ""
 #: src/man/man9/sserial.9.adoc:233 src/man/man9/sserial.9.adoc:299
 #: src/man/man9/sserial.9.adoc:354 src/man/man9/sserial.9.adoc:403
 #: src/man/man9/sserial.9.adoc:443 src/man/man9/sserial.9.adoc:505
-#, fuzzy, no-wrap
-#| msgid "Parameters:\n"
+#, no-wrap
 msgid "*Parameters:*\n"
-msgstr "Parameter:\n"
+msgstr "*Parameter:*\n"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:413
-#, fuzzy, no-wrap
-#| msgid "B<thc.vel-scale> float rw "
+#, no-wrap
 msgid "scale (float r/w)"
-msgstr "B<thc.vel-scale> float rw "
+msgstr "scale (float r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:415
@@ -208851,31 +208790,25 @@ msgstr "Konvertiert von \"Zähleinheiten\" in \"Positionseinheiten\"."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:415 src/man/man9/hostmot2.9.adoc:1070
-#, fuzzy, no-wrap
-#| msgid ".index-invert"
+#, no-wrap
 msgid "index-invert (bit r/w)"
-msgstr ".index-invert"
+msgstr "index-invert (bit r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:419
-#, fuzzy
-#| msgid ""
-#| "If set to True, the rising edge of the Index input pin triggers the Index "
-#| "event (if index-enable is True).  If set to False, the falling edge "
-#| "triggers."
 msgid ""
 "If set to True, the rising edge of the Index input pin triggers the Index "
 "event (if index-enable is True). If set to False, the falling edge triggers."
 msgstr ""
 "Bei True löst die steigende Flanke des Index-Eingangs-Pins das Index-"
-"Ereignis aus (wenn Index-Enable True ist).  Bei False löst die fallende "
+"Ereignis aus (wenn Index-Enable True ist). Bei False löst die fallende "
 "Flanke das Ereignis aus."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:419
 #, no-wrap
 msgid "index-mask (bit r/w)"
-msgstr ""
+msgstr "index-mask (bit r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:423
@@ -208889,10 +208822,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:423
-#, fuzzy, no-wrap
-#| msgid "(bit r/w) index-mask-invert"
+#, no-wrap
 msgid "index-mask-invert (bit r/w)"
-msgstr "(bit r/w) index-mask-invert"
+msgstr "index-mask-invert (bit r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:426
@@ -208906,29 +208838,24 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:426
-#, fuzzy, no-wrap
-#| msgid ".counter-mode"
+#, no-wrap
 msgid "counter-mode (bit r/w)"
-msgstr ".counter-mode"
+msgstr "counter-mode (bit r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:429
-#, fuzzy
-#| msgid ""
-#| "Set to False (the default) for Quadrature.  Set to True for Step/Dir (in "
-#| "which case Step is on the A pin and Dir is on the B pin)."
 msgid ""
 "Set to False (the default) for Quadrature. Set to True for Step/Dir (in "
 "which case Step is on the A pin and Dir is on the B pin)."
 msgstr ""
-"Für Quadratur auf False (Standard) setzen.  Für Step/Dir auf True setzen (in "
-"diesem Fall liegt Step auf dem A-Pin und Dir auf dem B-Pin)."
+"Für Quadratur auf False (Voreinstellung) setzen. Für Step/Dir auf True "
+"setzen (in diesem Fall liegt Step auf dem A-Pin und Dir auf dem B-Pin)."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:429
 #, no-wrap
 msgid "filter (bit r/w)"
-msgstr ""
+msgstr "filter (bit r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:437
@@ -208946,22 +208873,12 @@ msgstr "Bei der Einstellung True (Standardeinstellung) benötigt der Quadraturz�
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:437
-#, fuzzy, no-wrap
-#| msgid "B<E<lt>nameE<gt>.loop-time\\ (float,\\ RW)>"
+#, no-wrap
 msgid "vel-timeout (float r/w)"
-msgstr "B<E<lt>nameE<gt>.loop-time\\ (float,\\ RW)>"
+msgstr "vel-timeout (float r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:445
-#, fuzzy
-#| msgid ""
-#| "When the encoder is moving slower than one pulse for each time that the "
-#| "driver reads the count from the FPGA (in the hm2_read() function), the "
-#| "velocity is harder to estimate.  The driver can wait several iterations "
-#| "for the next pulse to arrive, all the while reporting the upper bound of "
-#| "the encoder velocity, which can be accurately guessed.  This parameter "
-#| "specifies how long to wait for the next pulse, before reporting the "
-#| "encoder stopped.  This parameter is in seconds."
 msgid ""
 "When the encoder is moving slower than one pulse for each time that the "
 "driver reads the count from the FPGA (in the hm2_read() function), the "
@@ -208973,29 +208890,21 @@ msgid ""
 msgstr ""
 "Wenn sich der Encoder langsamer bewegt als ein Impuls für jedes Mal, wenn "
 "der Treiber den Zählerstand aus dem FPGA liest (in der Funktion hm2_read()), "
-"ist die Geschwindigkeit schwieriger zu schätzen.  Der Treiber kann mehrere "
+"ist die Geschwindigkeit schwieriger zu schätzen. Der Treiber kann mehrere "
 "Iterationen abwarten, bis der nächste Impuls eintrifft, während er "
 "gleichzeitig die obere Grenze der Encoder-Geschwindigkeit meldet, die genau "
-"abgeschätzt werden kann.  Dieser Parameter gibt an, wie lange auf den "
+"abgeschätzt werden kann. Dieser Parameter gibt an, wie lange auf den "
 "nächsten Impuls gewartet werden soll, bevor der Encoder gestoppt wird.  "
 "Dieser Parameter wird in Sekunden angegeben."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:445
-#, fuzzy, no-wrap
-#| msgid "(s32 r/w) hm2_XXXX.N.encoder.timer-number (default: -1)"
+#, no-wrap
 msgid "hm2_XXXX.N.encoder.timer-number (default: -1) (s32 r/w)"
-msgstr "(s32 r/w) hm2_XXXX.N.encoder.timer-number (Standard: -1)"
+msgstr "hm2_XXXX.N.encoder.timer-number (Voreinstellung: -1) (s32 r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:451
-#, fuzzy
-#| msgid ""
-#| "Sets the hm2dpll timer instance to be used to latch encoder counts.  A "
-#| "setting of -1 does not latch encoder counts.  A setting of 0 latches at "
-#| "the same time as the main hostmot2 read.  A setting of 1..4 uses a time "
-#| "offset from the main hostmot2 read according to the dpll's timer-us "
-#| "setting."
 msgid ""
 "Sets the hm2dpll timer instance to be used to latch encoder counts. A "
 "setting of -1 does not latch encoder counts. A setting of 0 latches at the "
@@ -209003,20 +208912,14 @@ msgid ""
 "from the main hostmot2 read according to the dpll's timer-us setting."
 msgstr ""
 "Legt die hm2dpll-Timer-Instanz fest, die zur Verriegelung von Encoder-"
-"Zählungen verwendet werden soll.  Bei einer Einstellung von -1 werden keine "
-"Encoderzählungen gespeichert.  Bei einer Einstellung von 0 erfolgt die "
-"Verriegelung zur gleichen Zeit wie das Hauptlesen von hostmot2.  Bei einer "
+"Zählungen verwendet werden soll. Bei einer Einstellung von -1 werden keine "
+"Encoderzählungen gespeichert. Bei einer Einstellung von 0 erfolgt die "
+"Verriegelung zur gleichen Zeit wie das Hauptlesen von hostmot2. Bei einer "
 "Einstellung von 1..4 wird ein Zeitversatz zum Haupt-Hostmot2-Lesevorgang "
 "entsprechend der Timer-µs-Einstellung der dpll verwendet."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:456 src/man/man9/hostmot2.9.adoc:1150
-#, fuzzy
-#| msgid ""
-#| "Typically, timer-us should be a negative number with a magnitude larger "
-#| "than the largest latency (e.g., -100 for a system with mediocre latency, "
-#| "-50 for a system with good latency).  A negative number specifies "
-#| "latching the specified time before the nominal hostmot2 read time."
 msgid ""
 "Typically, timer-us should be a negative number with a magnitude larger than "
 "the largest latency (e.g., -100 for a system with mediocre latency, -50 for "
@@ -209025,7 +208928,7 @@ msgid ""
 msgstr ""
 "Normalerweise sollte timer-us eine negative Zahl sein, deren Betrag größer "
 "ist als die größte Latenz (z. B. -100 für ein System mit mittelmäßiger "
-"Latenz, -50 für ein System mit guter Latenz).  Eine negative Zahl gibt an, "
+"Latenz, -50 für ein System mit guter Latenz). Eine negative Zahl gibt an, "
 "dass die angegebene Zeit vor der nominalen hostmot2-Lesezeit verriegelt wird."
 
 #. type: Plain text
@@ -209039,15 +208942,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:462 src/man/man9/hostmot2.9.adoc:1156
-#, fuzzy
-#| msgid ""
-#| "When available, this feature should typically be enabled.  Doing so "
-#| "generally reduces following errors."
 msgid ""
 "When available, this feature should typically be enabled. Doing so generally "
 "reduces following errors."
 msgstr ""
-"Wenn verfügbar, sollte diese Funktion in der Regel aktiviert sein.  Dadurch "
+"Wenn verfügbar, sollte diese Funktion in der Regel aktiviert sein. Dadurch "
 "werden im Allgemeinen folgende Fehler reduziert."
 
 #. type: Title ===
@@ -209063,17 +208962,6 @@ msgstr "(Nicht zu verwechseln mit dem Smart Serial Interface)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:476
-#, fuzzy
-#| msgid ""
-#| "One pin is created for each SSI instance regardless of data format: (bit, "
-#| "in) hm2_XXXX.NN.ssi.MM.data-incomplete.  This pin will be set \"True\" if "
-#| "the module was still transferring data when the value was read.  When "
-#| "this problem exists there will also be a limited number of error messages "
-#| "printed to the UI.  This pin should be used to monitor whether the "
-#| "problem has been addressed by config changes.  Solutions to the problem "
-#| "depend on whether the encoder read is being triggered by the hm2dpll "
-#| "phase-locked-loop timer (described above) or by the trigger-encoders "
-#| "function (described below)."
 msgid ""
 "One pin is created for each SSI instance regardless of data format: (bit, "
 "in) hm2_XXXX.NN.ssi.MM.data-incomplete. This pin will be set \"True\" if the "
@@ -209085,23 +208973,18 @@ msgid ""
 "(described above) or by the trigger-encoders function (described below)."
 msgstr ""
 "Für jede SSI-Instanz wird unabhängig vom Datenformat ein Pin angelegt: (bit, "
-"in) hm2_XXXX.NN.ssi.MM.data-incomplete.  Dieser Pin wird auf \"True\" "
-"gesetzt, wenn das Modul beim Lesen des Wertes noch Daten übertragen hat.  "
+"in) hm2_XXXX.NN.ssi.MM.data-incomplete. Dieser Pin wird auf \"True\" "
+"gesetzt, wenn das Modul beim Lesen des Wertes noch Daten übertragen hat. "
 "Wenn dieses Problem besteht, wird auch eine begrenzte Anzahl von "
-"Fehlermeldungen auf der Benutzeroberfläche ausgegeben.  Dieser Pin sollte "
+"Fehlermeldungen auf der Benutzeroberfläche ausgegeben. Dieser Pin sollte "
 "verwendet werden, um zu überwachen, ob das Problem durch "
-"Konfigurationsänderungen behoben wurde.  Die Lösung des Problems hängt davon "
-"ab, ob das Lesen des Encoders durch den hm2dpll-Phase-Locked-Loop-Timer "
-"(oben beschrieben) oder durch die Trigger-Encoders-Funktion (unten "
+"Konfigurationsänderungen behoben wurde. Die Lösung des Problems hängt davon "
+"ab, ob das Lesen des Encoders durch den hm2dpll-Phase-Locked-Loop-Timer ("
+"oben beschrieben) oder durch die Trigger-Encoders-Funktion (unten "
 "beschrieben) ausgelöst wird."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:480
-#, fuzzy
-#| msgid ""
-#| "The names of the pins created by the SSI module will depend entirely on "
-#| "the format string for each channel specified in the loadrt command line.  "
-#| "A typical format string might be B<ssi_chan_0=error%1bposition%24g>."
 msgid ""
 "The names of the pins created by the SSI module will depend entirely on the "
 "format string for each channel specified in the loadrt command line.  A "
@@ -209110,15 +208993,10 @@ msgstr ""
 "Die Namen der Pins, die vom SSI-Modul erzeugt werden, hängen vollständig von "
 "der Formatstring für jeden Kanal ab, der in der loadrt-Befehlszeile "
 "angegeben ist. Ein typischer Formatstring könnte sein  "
-"B<ssi_chan_0=error%1bPosition%24g>."
+"*ssi_chan_0=error%1bPosition%24g*."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:484
-#, fuzzy
-#| msgid ""
-#| "This would interpret the LSB of the bit-stream as a bit-type pin named "
-#| "\"error\" and the next 24 bits as a Gray-coded encoder counter.  The "
-#| "encoder-related HAL pins would all begin with \"position\"."
 msgid ""
 "This would interpret the LSB of the bit-stream as a bit-type pin named "
 "\"error\" and the next 24 bits as a Gray-coded encoder counter. The encoder-"
@@ -209139,12 +209017,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:492
-#, fuzzy
-#| msgid ""
-#| "The format consists of a string of alphanumeric characters that will form "
-#| "the HAL pin names, followed by a % symbol, a bit-count and a data type.  "
-#| "All bits in the packet must be defined, even if they are not used.  There "
-#| "is a limit of 64 bits in total."
 msgid ""
 "The format consists of a string of alphanumeric characters that will form "
 "the HAL pin names, followed by a % symbol, a bit-count and a data type. All "
@@ -209166,19 +209038,15 @@ msgstr "Die gültigen Formatzeichen und die von ihnen erzeugten Pins sind:"
 #: src/man/man9/hostmot2.9.adoc:495 src/man/man9/hostmot2.9.adoc:570
 #, no-wrap
 msgid "p: (Pad)"
-msgstr ""
+msgstr "p: (Pad)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:497
-#, fuzzy
-#| msgid ""
-#| "p: (Pad). Does not create any pins, used to ignore sections of the bit "
-#| "stream that are not required."
 msgid ""
 "Does not create any pins, used to ignore sections of the bit stream that are "
 "not required."
 msgstr ""
-"p: (Pad). Erzeugt keine Pins, wird verwendet, um Abschnitte des Bitstroms zu "
+"Erzeugt keine Pins, wird verwendet, um Abschnitte des Bitstroms zu "
 "ignorieren, die nicht benötigt werden."
 
 #. type: Labeled list
@@ -209189,24 +209057,16 @@ msgstr "b: (Boolesch)."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:502
-#, fuzzy
-#| msgid ""
-#| "  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. If any bits in the "
-#| "designated field width are non-zero then the HAL pin will be \"True\".\n"
-#| "  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-not. An inverted version of "
-#| "the above, the HAL pin will be \"True\" if all bits in the field are "
-#| "zero.\n"
 msgid ""
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>. If any bits in the designated field "
 "width are non-zero then the HAL pin will be \"True\". (bit, out)  hm2_XXXX.N."
 "ssi.MM.<name>-not. An inverted version of the above, the HAL pin will be "
 "\"True\" if all bits in the field are zero."
 msgstr ""
-"  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>. Wenn irgendwelche Bits in der "
-"angegebenen Feldbreite nicht Null sind, ist der HAL-Pin \"True\".\n"
-"  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>-not. Eine negierte Version des "
-"obigen Beispiels, der HAL-Pin ist \"True\", wenn alle Bits im Feld Null "
-"sind.\n"
+"(bit, out) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>. Wenn irgendwelche Bits in der "
+"angegebenen Feldbreite nicht Null sind, ist der HAL-Pin \"True\".  (bit, out)"
+" hm2_XXXX.N.ssi.MM.<name>-not. Eine negierte Version des obigen Beispiels, "
+"der HAL-Pin ist \"True\", wenn alle Bits im Feld Null sind."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:502 src/man/man9/hostmot2.9.adoc:574
@@ -209216,13 +209076,6 @@ msgstr "u: (ohne Vorzeichen)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:508
-#, fuzzy
-#| msgid ""
-#| "  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. The value of the bits "
-#| "interpreted as an unsigned integer then scaled such that the pin value "
-#| "will equal the scalemax parameter value when all bits are high. (for "
-#| "example if the field is 8 bits wide and the scalmax parameter was 20 then "
-#| "a value of 255 would return 20, and 0 would return 0.\n"
 msgid ""
 "(float, out) hm2_XXXX.N.ssi.MM.<name>. The value of the bits interpreted as "
 "an unsigned integer then scaled such that the pin value will equal the "
@@ -209230,12 +209083,12 @@ msgid ""
 "is 8 bits wide and the scalmax parameter was 20 then a value of 255 would "
 "return 20, and 0 would return 0."
 msgstr ""
-"  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. Der Wert der Bits, "
-"interpretiert als Ganzzahl ohne Vorzeichen interpretiert und dann so "
-"skaliert, dass der Wert des Pins gleich dem Wert des scalemax Parameterwert "
-"entspricht, wenn alle Bits hoch sind. (z.B. wenn das Feld 8 Bits breit ist "
-"und der scalmax-Parameter 20 ist, würde bei einem Wert von 255 die 20 "
-"zurückgeben und bei 0 würde 0 zurückgeben.\n"
+"(float, out) hm2_XXXX.N.ssi.MM.name. Der Wert der Bits, interpretiert als "
+"Ganzzahl ohne Vorzeichen interpretiert und dann so skaliert, dass der Wert "
+"des Pins gleich dem Wert des scalemax Parameterwert entspricht, wenn alle "
+"Bits hoch sind. (z.B. wenn das Feld 8 Bits breit ist und der scalmax-"
+"Parameter 20 ist, würde bei einem Wert von 255 die 20 zurückgeben und bei 0 "
+"würde 0 zurückgeben."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:508 src/man/man9/hostmot2.9.adoc:577
@@ -209245,19 +209098,14 @@ msgstr "s: (mit Vorzeichen)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:512
-#, fuzzy
-#| msgid ""
-#| "  (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>. The value of the bits "
-#| "interpreted as a 2s complement signed number then scaled similarly to the "
-#| "unsigned variant, except symmetrical around zero.\n"
 msgid ""
 "(float, out) hm2_XXXX.N.ssi.MM.<name>. The value of the bits interpreted as "
 "a 2s complement signed number then scaled similarly to the unsigned variant, "
 "except symmetrical around zero."
 msgstr ""
-"  (float, out) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>. Der Wert der Bits, "
-"interpretiert als vorzeichenbehaftete Zahl im Zweierkomplement, dann ähnlich "
-"skaliert wie die vorzeichenlose Variante, außer symmetrisch um Null.\n"
+"(float, out) hm2_XXXX.N.ssi.MM.name. Der Wert der Bits, interpretiert als "
+"vorzeichenbehaftete Zahl im Zweierkomplement, dann ähnlich skaliert wie die "
+"vorzeichenlose Variante, außer symmetrisch um Null."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:512 src/man/man9/hostmot2.9.adoc:580
@@ -209267,24 +209115,16 @@ msgstr "f: (BitFeld)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:517
-#, fuzzy
-#| msgid ""
-#| "  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-NN. The value of each "
-#| "individual bit in the data field. NN starts at 00 up to the number of "
-#| "bits in the field.\n"
-#| "  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-NN-not. An inverted version "
-#| "of the individual bit values.\n"
 msgid ""
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN. The value of each individual bit in "
 "the data field. NN starts at 00 up to the number of bits in the field. (bit, "
 "out) hm2_XXXX.N.ssi.MM.<name>-NN-not. An inverted version of the individual "
 "bit values."
 msgstr ""
-"  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-NN. Der Wert jedes einzelnen "
-"Bits im Datenfeld. NN beginnt bei 00 und reicht bis zur Anzahl der Bits im "
-"Feld.\n"
-"  (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-NN-not. Eine invertierte "
-"Version der einzelnen Bit-Werte.\n"
+"(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN. Der Wert jedes einzelnen Bits im "
+"Datenfeld. NN beginnt bei 00 und reicht bis zur Anzahl der Bits im Feld. ("
+"bit, out) hm2_XXXX.N.ssi.MM.<name>-NN-not. Eine invertierte Version der "
+"einzelnen Bit-Werte."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:517 src/man/man9/hostmot2.9.adoc:582
@@ -209360,13 +209200,6 @@ msgstr "h: (Split-Encoder, Bits höherer Ordnung)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:541
-#, fuzzy
-#| msgid ""
-#| "Some encoders (Including Fanuc) place the encoder part-turn counts and "
-#| "full-turn counts in separate, non-contiguous fields.  This tag defines "
-#| "the high-order bits of such an encoder module.  There can be only one h "
-#| "and one l tag per channel, the behaviour with multiple such channels will "
-#| "be undefined."
 msgid ""
 "Some encoders (Including Fanuc) place the encoder part-turn counts and full-"
 "turn counts in separate, non-contiguous fields. This tag defines the high-"
@@ -209392,40 +209225,28 @@ msgstr "Bits niedriger Ordnung (siehe \"h\")"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:543
-#, fuzzy, no-wrap
-#| msgid "e: (Encoder)"
+#, no-wrap
 msgid "g: (Gray-code)"
-msgstr "e: (Encoder)"
+msgstr "g: (Gray-code)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:545
-#, fuzzy
-#| msgid ""
-#| "g: (Gray-code). This is a modifier that indicates that the following "
-#| "format string is gray-code encoded."
 msgid ""
 "This is a modifier that indicates that the following format string is gray-"
 "code encoded.  This is only valid for encoders (e, h l) and unsigned (u) "
 "data types."
 msgstr ""
-"g: (Grauer Code). Dies ist ein Modifizierer, der angibt, dass die folgende "
-"Formatzeichenfolge im Gray-code kodiert ist."
+"Dies ist ein Modifizierer, der angibt, dass die folgende Formatzeichenfolge "
+"im Gray-code kodiert ist."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:545
 #, no-wrap
 msgid "m: (Multi-turn)"
-msgstr ""
+msgstr "m: (Multi-turn)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:553
-#, fuzzy
-#| msgid ""
-#| "format string is a multi-turn encoder. This is only valid for encoders "
-#| "(e, h l).  A jump in encoder position of more than half the full scale is "
-#| "interpreted as a full turn and the counts are wrapped.  With a multi-turn "
-#| "encoder this is only likely to be a data glitch and will lead to a "
-#| "permanent offset.  This flag endures that such encoders will never wrap."
 msgid ""
 "This is a modifier that indicates that the following format string is a "
 "multi-turn encoder. This is only valid for encoders (e, h l). A jump in "
@@ -209434,33 +209255,30 @@ msgid ""
 "likely to be a data glitch and will lead to a permanent offset. This flag "
 "endures that such encoders will never wrap."
 msgstr ""
-"Formatzeichenfolge ist ein Multiturn-Encoder. Dies gilt nur für Drehgeber "
-"(e, h l).  Ein Sprung in der Encoderposition von mehr als der Hälfte des "
-"vollen Skalenendwerts wird als volle Umdrehung interpretiert und die "
-"Zählungen werden umgebrochen. Bei einem Multiturn-Encoder ist dies "
-"wahrscheinlich nur ein Datenfehler und führt zu einem permanenten Offset. "
-"Dieses Flag besteht darin, dass solche Encoder niemals umgebrochen werden."
+"Dies ist ein Modifizierer, der angibt, dass die folgenden Formatzeichenfolge "
+"ein Multiturn-Encoder ist. Dies gilt nur für Drehgeber (e, h l). Ein Sprung "
+"in der Encoderposition von mehr als der Hälfte des vollen Skalenendwerts "
+"wird als volle Umdrehung interpretiert und die Zählungen werden umgebrochen. "
+"Bei einem Multiturn-Encoder ist dies wahrscheinlich nur ein Datenfehler und "
+"führt zu einem permanenten Offset. Dieses Flag besteht darin, dass solche "
+"Encoder niemals umgebrochen werden."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:555
-#, fuzzy, no-wrap
-#| msgid "Parameters:\n"
+#, no-wrap
 msgid "*Parameters*\n"
-msgstr "Parameter:\n"
+msgstr "*Parameter*\n"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:557
-#, fuzzy
-#| msgid "Two parameters is universally created for all SSI instances"
 msgid "Two parameters are universally created for all SSI instances"
 msgstr "Zwei Parameter werden universell für alle SSI-Instanzen erstellt"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:558
-#, fuzzy, no-wrap
-#| msgid "(float r/w) hm2_XXXX.N.ssi.MM.frequency-khz"
+#, no-wrap
 msgid "hm2_XXXX.N.ssi.MM.frequency-khz (float r/w)"
-msgstr "(float r/w) hm2_XXXX.N.ssi.MM.frequency-khz"
+msgstr "hm2_XXXX.N.ssi.MM.frequency-khz (float r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:561
@@ -209473,20 +209291,12 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:561
-#, fuzzy, no-wrap
-#| msgid "(s32 r/w) hm2_XXXX.N.ssi.timer-number-num"
+#, no-wrap
 msgid "hm2_XXXX.N.ssi.timer-number-num (s32 r/w)"
-msgstr "(s32 r/w) hm2_XXXX.N.ssi.timer-number-num"
+msgstr "hm2_XXXX.N.ssi.timer-number-num (s32 r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:567
-#, fuzzy
-#| msgid ""
-#| "This parameter allocates the SSI module to a specific hm2dpll timer "
-#| "instance.  This pin is only of use in firmwares which contain a hm2dpll "
-#| "function and will default to 1 in cases where there is such a function, "
-#| "and 0 if there is not.  The pin can be used to disable reads of the "
-#| "encoder, by setting to a nonexistent timer number, or to 0."
 msgid ""
 "This parameter allocates the SSI module to a specific hm2dpll timer "
 "instance. This pin is only of use in firmwares which contain a hm2dpll "
@@ -209495,9 +209305,9 @@ msgid ""
 "setting to a nonexistent timer number, or to 0."
 msgstr ""
 "Dieser Parameter ordnet das SSI-Modul einer bestimmten hm2dpll-"
-"Zeitgeberinstanz zu.  Dieser Pin ist nur in Firmwares von Nutzen, die eine "
+"Zeitgeberinstanz zu. Dieser Pin ist nur in Firmwares von Nutzen, die eine "
 "hm2dpll-Funktion enthalten, und wird standardmäßig auf 1 gesetzt, wenn es "
-"eine solche Funktion gibt, und auf 0, wenn es sie nicht gibt.  Der Pin kann "
+"eine solche Funktion gibt, und auf 0, wenn es sie nicht gibt. Der Pin kann "
 "verwendet werden, um Lesevorgänge des Encoders zu deaktivieren, indem er auf "
 "eine nicht existierende Timer-Nummer oder auf 0 gesetzt wird."
 
@@ -209511,37 +209321,28 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:572 src/man/man9/hostmot2.9.adoc:574
-#, fuzzy
-#| msgid "Parameters"
 msgid "No Parameters."
-msgstr "Parameter"
+msgstr "Keine Parameter."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:572
-#, fuzzy, no-wrap
-#| msgid "b: (Boolean)."
+#, no-wrap
 msgid "b: (Boolean)"
-msgstr "b: (Boolesch)."
+msgstr "b: (Boolesch)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:577 src/man/man9/hostmot2.9.adoc:580
-#, fuzzy
-#| msgid ""
-#| "(float, r/w) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-scalemax. The scaling "
-#| "factor for the channel."
 msgid ""
 "(float, r/w) hm2_XXXX.N.ssi.MM.<name>-scalemax.  The scaling factor for the "
 "channel."
 msgstr ""
-"(float, r/w) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>-scalemax. Der "
-"Skalierungsfaktor für den Kanal."
+"(float, r/w) hm2_XXXX.N.ssi.MM.<name>-scalemax.  Der Skalierungsfaktor für "
+"den Kanal."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:582
-#, fuzzy
-#| msgid "GPIO parameters"
 msgid "No parameters."
-msgstr "GPIO-Parameter"
+msgstr "Keine Parameter."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:592
@@ -209605,20 +209406,10 @@ msgstr ""
 #: src/man/man9/hostmot2.9.adoc:600
 #, no-wrap
 msgid "hm2_XXXX.NN.biss.MM.data-incomplete (bit, in)"
-msgstr ""
+msgstr "hm2_XXXX.NN.biss.MM.data-incomplete (bit, in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:606
-#, fuzzy
-#| msgid ""
-#| "(bit, in) hm2_XXXX.NN.biss.MM.data-incomplete This pin will be set "
-#| "\"True\" if the module was still transferring data when the value was "
-#| "read.  When this problem exists there will also be a limited number of "
-#| "error messages printed to the UI.  This pin should be used to monitor "
-#| "whether the problem has been addressed by config changes.  Solutions to "
-#| "the problem depend on whether the encoder read is being triggered by the "
-#| "hm2dpll phase-locked-loop timer (described above) or by the trigger-"
-#| "encoders function (described below)."
 msgid ""
 "This pin will be set \"True\" if the module was still transferring data when "
 "the value was read.  When this problem exists there will also be a limited "
@@ -209628,14 +209419,13 @@ msgid ""
 "hm2dpll phase-locked-loop timer (described above) or by the trigger-encoders "
 "function (described below)."
 msgstr ""
-"(bit, in) hm2_XXXX.NN.biss.MM.data-incomplete Dieser Pin wird auf \"True\" "
-"gesetzt, wenn das Modul beim Lesen des Wertes noch Daten übertragen hat. "
-"Wenn dieses Problem besteht, wird auch eine begrenzte Anzahl von "
-"Fehlermeldungen auf der Benutzeroberfläche ausgegeben. Dieser Pin sollte "
-"verwendet werden, um zu überwachen, ob das Problem durch "
+"Dieser Pin wird auf \"True\" gesetzt, wenn das Modul beim Lesen des Wertes "
+"noch Daten übertragen hat. Wenn dieses Problem besteht, wird auch eine "
+"begrenzte Anzahl von Fehlermeldungen auf der Benutzeroberfläche ausgegeben. "
+"Dieser Pin sollte verwendet werden, um zu überwachen, ob das Problem durch "
 "Konfigurationsänderungen behoben wurde.  Die Lösung des Problems hängt davon "
-"ab, ob das Lesen des Encoders durch den hm2dpll-Phase-Locked-Loop-Timer "
-"(oben beschrieben) oder durch die Trigger-Encoders-Funktion (unten "
+"ab, ob das Lesen des Encoders durch den hm2dpll-Phase-Locked-Loop-Timer ("
+"oben beschrieben) oder durch die Trigger-Encoders-Funktion (unten "
 "beschrieben) ausgelöst wird."
 
 #. type: Plain text
@@ -209671,38 +209461,39 @@ msgid ""
 "provided. A modparam of fanuc_chan_N=AA64 (case sensitive) will configure "
 "the channel for a Fanuc Aa64 encoder. The pins created are:"
 msgstr ""
+"Die Pins und Format-Spezifizierer für dieses Modul sind mit dem oben "
+"beschriebenen SSI-Modul identisch, mit dem Unterschied, dass mindestens ein "
+"vorkonfiguriertes Format vorgesehen ist. Ein Modparam von fanuc_chan_N=AA64 "
+"(Groß-/Kleinschreibung beachten) wird den Kanal für einen Fanuc Aa64 Encoder "
+"konfigurieren. Die erstellten Pins sind:"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:622
 #, no-wrap
 msgid "hm2_XXXX.N.fanuc.MM.batt"
-msgstr ""
+msgstr "hm2_XXXX.N.fanuc.MM.batt"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:623
-#, fuzzy
-#| msgid "indicates that the component is active"
 msgid "indicates battery state"
-msgstr "zeigt an, dass die Komponente aktiv ist"
+msgstr "Anzeige des Batterie-Zustands"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:623
 #, no-wrap
 msgid "hm2_XXXX.N.fanuc.MM.batt-not"
-msgstr ""
+msgstr "hm2_XXXX.N.fanuc.MM.batt-not"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:624
-#, fuzzy
-#| msgid "Inverted version of pin-1-in"
 msgid "inverted version of above"
-msgstr "Invertierte Version von pin-1-in"
+msgstr "invertierte Version von oben"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:624
 #, no-wrap
 msgid "hm2_XXXX.N.fanuc.MM.comm"
-msgstr ""
+msgstr "hm2_XXXX.N.fanuc.MM.comm"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:625
@@ -209713,36 +209504,34 @@ msgstr ""
 #: src/man/man9/hostmot2.9.adoc:625
 #, no-wrap
 msgid "hm2_XXXX.N.fanuc.MM.crc"
-msgstr ""
+msgstr "hm2_XXXX.N.fanuc.MM.crc"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:626
 msgid "The CRC checksum. Currently HAL has no way to use this"
-msgstr ""
+msgstr "Die CRC-Prüfsumme. Derzeit hat HAL keine Möglichkeit, dies zu verwenden"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:626
 #, no-wrap
 msgid "hm2_XXXX.N.fanuc.MM.encoder.count"
-msgstr ""
+msgstr "hm2_XXXX.N.fanuc.MM.encoder.count"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:627
-#, fuzzy
-#| msgid "Encoder Functions"
 msgid "Encoder counts"
-msgstr "Encoder-Funktionen"
+msgstr "Encoder Zählung"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:627
 #, no-wrap
 msgid "hm2_XXXX.N.fanuc.MM.encoder.index-enable"
-msgstr ""
+msgstr "hm2_XXXX.N.fanuc.MM.encoder.index-enable"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:628
 msgid "Simulated index. Set by counts-per-rev parameter"
-msgstr ""
+msgstr "Simulierter Index. Gesetzt durch counts-per-rev parameter"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:628
@@ -210480,24 +210269,6 @@ msgstr "3ppwmgen"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:825
-#, fuzzy
-#| msgid ""
-#| "Three-Phase PWM generators (3pwmgens) are intended for controlling the "
-#| "high-side and low-side gates in a 3-phase motor driver.  The function is "
-#| "included to support the Mesa motor controller daughter-cards but can be "
-#| "used to control an IGBT or similar driver directly.  3pwmgens have names "
-#| "like \"hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.3pwmgen."
-#| "I<E<lt>InstanceE<gt>>\" where E<lt>InstanceE<gt> is a 2-digit number.  "
-#| "There will be num_3pwmgens instances, starting at 00.  Each instance "
-#| "allocates 7 output and one input pins on the Mesa card connectors.  "
-#| "Outputs are: PWM A, PWM B, PWM C, /PWM A, /PWM B, /PWM C, Enable.  The "
-#| "first three pins are the high side drivers, the second three are their "
-#| "complementary low-side drivers.  The enable bit is intended to control "
-#| "the servo amplifier.  The input bit is a fault bit, typically wired to "
-#| "over-current detection.  When set the PWM generator is disabled.  The "
-#| "three phase duty-cycles are individually controllable from -Scale to "
-#| "+Scale.  Note that 0 corresponds to a 50% duty cycle and this is the "
-#| "initialization value."
 msgid ""
 "Three-Phase PWM generators (3pwmgens) are intended for controlling the high-"
 "side and low-side gates in a 3-phase motor driver. The function is included "
@@ -210518,52 +210289,38 @@ msgstr ""
 "und Low-Side-Gates in einem 3-Phasen-Motortreiber vorgesehen. Die Funktion "
 "ist zur Unterstützung der Mesa-Motor-Controller-Tochterkarten enthalten, "
 "kann aber auch zur direkten Steuerung eines IGBT- oder ähnlichen Treibers "
-"verwendet werden.  3pwmgen haben Namen wie \"hm2_I<E<lt>BoardTypeE<gt>>."
-"I<E<lt>BoardNumE<gt>>.3pwmgen.I<E<lt>InstanzE<gt>>\", wobei "
-"E<lt>InstanzE<gt> eine zweistellige Zahl ist. Es wird num_3pwmgens Instanzen "
-"geben, beginnend bei 00.  Jede Instanz weist 7 Ausgangs- und einen "
-"Eingangspin auf den Anschlüssen der Mesa-Karte zu.  Die Ausgänge sind: PWM "
-"A, PWM B, PWM C, /PWM A, /PWM B, /PWM C, Enable. Die ersten drei Pins sind "
-"die High-Side-Treiber, die zweiten drei sind ihre komplementären Low-Side-"
-"Treiber. Das Freigabe-Bit dient zur Steuerung des Servoverstärkers.  Das "
-"Input-Bit ist ein Fehler-Bit, das typischerweise mit der Überstromerkennung "
-"verdrahtet ist. Wenn es gesetzt ist, dann ist der PWM-Generator "
-"deaktiviert.  Die drei Phasen-Tastverhältnisse sind einzeln von -Scale bis "
-"+Scale steuerbar.  Beachten Sie, dass 0 einem Tastverhältnis von 50% "
-"entspricht und dies der Initialisierungswert ist."
+"verwendet werden. 3pwmgen haben Namen wie \"hm2___<BoardTyp>__.__<BoardNum>__"
+".3pwmgen.__<Instanz>__\", wobei __<Instanz>__ eine zweistellige Zahl ist. Es "
+"wird num_3pwmgens Instanzen geben, beginnend bei 00. Jede Instanz weist 7 "
+"Ausgangs- und einen Eingangspin auf den Anschlüssen der Mesa-Karte zu. Die "
+"Ausgänge sind: PWM A, PWM B, PWM C, /PWM A, /PWM B, /PWM C, Enable. Die "
+"ersten drei Pins sind die High-Side-Treiber, die zweiten drei sind ihre "
+"komplementären Low-Side-Treiber. Das Freigabe-Bit dient zur Steuerung des "
+"Servoverstärkers. Das Input-Bit ist ein Fehler-Bit, das typischerweise mit "
+"der Überstromerkennung verdrahtet ist. Wenn es gesetzt ist, dann ist der PWM-"
+"Generator deaktiviert. Die drei Phasen-Tastverhältnisse sind einzeln von -"
+"Scale bis +Scale steuerbar. Beachten Sie, dass 0 einem Tastverhältnis von "
+"50% entspricht und dies der Initialisierungswert ist."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:828
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "A-value, B-value, C-value (float input)"
-msgstr ""
+msgstr "A-value, B-value, C-value (float input)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:832
-#, fuzzy
-#| msgid ""
-#| "(float input) A-value, B-value, C-value: The PWM command value for each "
-#| "phase, limited to +/- \"scale\".  Defaults to zero which is 50% duty "
-#| "cycle on high-side and low-sidepins (but see the \"deadtime\" parameter)."
 msgid ""
 "The PWM command value for each phase, limited to +/- \"scale\". Defaults to "
 "zero which is 50% duty cycle on high-side and low-sidepins (but see the "
 "\"deadtime\" parameter)."
 msgstr ""
-"(Float-Eingang) A-Wert, B-Wert, C-Wert: Der PWM-Befehlswert für jede Phase, "
-"begrenzt auf +/- \"scale\". Standardwert ist Null, was einem Tastverhältnis "
-"von 50 % auf den High-Side- und Low-Side-Pins entspricht (siehe jedoch den "
-"Parameter \"deadtime\")."
+"Der PWM-Befehlswert für jede Phase, begrenzt auf +/- \"scale\". Standardwert "
+"ist Null, was einem Tastverhältnis von 50 % auf den High-Side- und Low-Side-"
+"Pins entspricht (siehe jedoch den Parameter \"deadtime\")."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:839
-#, fuzzy
-#| msgid ""
-#| "When high the PWM is enabled as long as the fault bit is not set by the "
-#| "external fault input pin.  When low the PWM is disabled, with both high- "
-#| "side and low-side drivers low.  This is not the same as 0 output (50% "
-#| "duty cycle on both sets of pins) or negative full scale (where the low "
-#| "side drivers are \"on\" 100% of the time)."
 msgid ""
 "When high the PWM is enabled as long as the fault bit is not set by the "
 "external fault input pin. When low the PWM is disabled, with both high- side "
@@ -210580,10 +210337,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:839
-#, fuzzy, no-wrap
-#| msgid "(bit output) fault"
+#, no-wrap
 msgid "fault (bit output)"
-msgstr "(bit output) fault"
+msgstr "fault (bit output)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:842
@@ -210664,12 +210420,6 @@ msgstr "B<fault-in> ist wahr"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:866
-#, fuzzy
-#| msgid ""
-#| "Sets the polarity of the fault input pin.  A value of 1 means that a "
-#| "fault is triggered with the pin high, and 0 means that a fault it "
-#| "triggered when the pin is pulled low.  Default 0, fault = low so that the "
-#| "PWM works with the fault pin unconnected."
 msgid ""
 "Sets the polarity of the fault input pin. A value of 1 means that a fault is "
 "triggered with the pin high, and 0 means that a fault it triggered when the "
@@ -210678,28 +210428,24 @@ msgid ""
 msgstr ""
 "Legt die Polarität des Fehlereingangs-Pins fest. Ein Wert von 1 bedeutet, "
 "dass ein Fehler mit dem Pin hoch ausgelöst wird, und 0 bedeutet, dass ein "
-"Fehler ausgelöst wird, wenn der Pin niedrig gezogen wird. Standard 0, Fehler "
-"niedrig, so dass das PWM mit dem Fehlerpin nicht verbunden arbeitet."
+"Fehler ausgelöst wird, wenn der Pin niedrig gezogen wird. Voreinstellung 0, "
+"Fehler niedrig, so dass das PWM mit dem Fehler-Pin nicht verbunden arbeitet."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:866
 #, no-wrap
 msgid "sample-time (u32 rw)"
-msgstr ""
+msgstr "sample-time (u32 rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:870
-#, fuzzy
-#| msgid ""
-#| "Sets the time during the cycle when an ADC pulse is generated.  0 = start "
-#| "of PWM cycle and 1 = end. Not currently useful to LinuxCNC. Default 0.5."
 msgid ""
 "Sets the time during the cycle when an ADC pulse is generated. 0 = start of "
 "PWM cycle and 1 = end. Not currently useful to LinuxCNC.  Default is 0.5."
 msgstr ""
 "Legt den Zeitpunkt während des Zyklus fest, zu dem ein ADC-Impuls erzeugt "
-"wird.  0 = Beginn des PWM-Zyklus und 1 = Ende. Derzeit nicht nützlich für "
-"LinuxCNC. Voreinstellung 0.5."
+"wird. 0 = Beginn des PWM-Zyklus und 1 = Ende. Derzeit nicht nützlich für "
+"LinuxCNC. Voreinstellung ist 0.5."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:873
@@ -210714,7 +210460,7 @@ msgstr ""
 #: src/man/man9/hostmot2.9.adoc:874
 #, no-wrap
 msgid "frequency (u32 rw)"
-msgstr ""
+msgstr "frequency (u32 rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:877
@@ -210733,18 +210479,6 @@ msgstr "oneshot"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:890
-#, fuzzy
-#| msgid ""
-#| "The oneshot is a hardware one-shot device suitable for various timing, "
-#| "delay, signal conditioning, PWM generation, and watchdog functions.  The "
-#| "oneshot module includes 2 timers to allow variable pulse delays for "
-#| "applications like phase control.  Trigger sources can be software, "
-#| "external inputs, the DPLL timer, a built in rate generator or the other "
-#| "timer.  Oneshots have names like \"hm2_I<E<lt>BoardTypeE<gt>>."
-#| "I<E<lt>BoardNumE<gt>>.oneshot.I<E<lt>InstanceE<gt>>\" where "
-#| "E<lt>InstanceE<gt> is a 2-digit number.  There will be num_oneshots "
-#| "instances, starting at 00. Each instance allocates up to two input and "
-#| "two output pins."
 msgid ""
 "The oneshot is a hardware one-shot device suitable for various timing, "
 "delay, signal conditioning, PWM generation, and watchdog functions. The "
@@ -210762,17 +210496,16 @@ msgstr ""
 "Impulsverzögerungen für Anwendungen wie Phasensteuerung ermöglichen.  "
 "Triggerquellen können Software, externe Eingänge, der DPLL-Timer, ein "
 "eingebauter Ratengenerator oder der andere Timer sein.  Oneshots haben Namen "
-"wie \"hm2_I<E<lt>BoardTypeE<gt>>.I<E<lt>BoardNumE<gt>>.oneshot."
-"I<E<lt>InstanzE<gt>>\", wobei E<lt>InstanzE<gt> eine zweistellige Zahl ist. "
-"Es wird num_oneshots Instanzen geben, beginnend mit 00. Jede Instanz weist "
-"bis zu zwei Eingangs- und zwei Ausgangspins zu."
+"wie \"hm2___<BoardType>__.__<BoardNum>__.oneshot.__<Instanz>__\", wobei "
+"__<Instanz>__ eine zweistellige Zahl ist. Es wird num_oneshots Instanzen "
+"geben, beginnend mit 00. Jede Instanz weist bis zu zwei Eingangs- und zwei "
+"Ausgangspins zu."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:893
-#, fuzzy, no-wrap
-#| msgid "(float rw) rate"
+#, no-wrap
 msgid "width1 (float rw)"
-msgstr "(float rw) rate"
+msgstr "width1 (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:895
@@ -210782,10 +210515,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:895
-#, fuzzy, no-wrap
-#| msgid "(float rw) rate"
+#, no-wrap
 msgid "width2 (float rw)"
-msgstr "(float rw) rate"
+msgstr "width2 (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:897
@@ -210795,10 +210527,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:897
-#, fuzzy, no-wrap
-#| msgid "(float rw) rate"
+#, no-wrap
 msgid "filter1 (float rw)"
-msgstr "(float rw) rate"
+msgstr "filter1 (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:901
@@ -210814,10 +210545,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:901
-#, fuzzy, no-wrap
-#| msgid "(float rw) rate"
+#, no-wrap
 msgid "filter2 (float rw)"
-msgstr "(float rw) rate"
+msgstr "filter2 (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:905
@@ -210833,10 +210563,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:905 src/man/man9/hostmot2.9.adoc:1002
-#, fuzzy, no-wrap
-#| msgid "`feedrate(float)`"
+#, no-wrap
 msgid "rate (float rw)"
-msgstr "`feedrate(float)`"
+msgstr "rate (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:907
@@ -210845,21 +210574,16 @@ msgstr "Legt die Frequenz des eingebauten Ratengenerators fest (in Hz)"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:907
-#, fuzzy, no-wrap
-#| msgid "(u32 rw) trigger_select1,trigger_select2"
+#, no-wrap
 msgid "trigger_select1,trigger_select2 (u32 rw)"
-msgstr "(u32 rw) trigger_select1,trigger_select2"
+msgstr "trigger_select1,trigger_select2 (u32 rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:909
-#, fuzzy
-#| msgid ""
-#| "Sets the trigger source for timer1,timer2 respectively.  Trigger sources "
-#| "are:"
 msgid ""
 "Sets the trigger source for timer1,timer2 respectively. Trigger sources are:"
 msgstr ""
-"Legt die Triggerquelle für Timer1 bzw. Timer2 fest.  Triggerquellen sind:"
+"Legt die Triggerquelle für Timer1 bzw. Timer2 fest. Triggerquellen sind:"
 
 #. type: delimited block .
 #: src/man/man9/hostmot2.9.adoc:918
@@ -210883,10 +210607,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:920
-#, fuzzy, no-wrap
-#| msgid "(bit rw) trigger_on_rise1,trigger_on_rise2"
+#, no-wrap
 msgid "trigger_on_rise1,trigger_on_rise2 (bit rw)"
-msgstr "(bit rw) trigger_on_rise1,trigger_on_rise2"
+msgstr "trigger_on_rise1,trigger_on_rise2 (bit rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:923
@@ -210899,10 +210622,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:923
-#, fuzzy, no-wrap
-#| msgid "(bit rw) trigger_on_fall1,trigger_on_fall2"
+#, no-wrap
 msgid "trigger_on_fall1,trigger_on_fall2 (bit rw)"
-msgstr "(bit rw) trigger_on_fall1,trigger_on_fall2"
+msgstr "trigger_on_fall1, trigger_on_fall2 (bit rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:926
@@ -210915,19 +210637,12 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:926
-#, fuzzy, no-wrap
-#| msgid "(bit rw) retriggerable1,retriggerable2"
+#, no-wrap
 msgid "retriggerable1,retriggerable2 (bit rw)"
-msgstr "(bit rw) retriggerable1,retriggerable2"
+msgstr "retriggerable1, retriggerable2 (bit rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:931
-#, fuzzy
-#| msgid ""
-#| "When true, the associated timer is retriggerable, meaning the timer will "
-#| "reset to full time on a trigger event even during the output pulse "
-#| "period.  When false the timer is not retriggerable, meaning it will "
-#| "ignore trigger events during the output pulse period."
 msgid ""
 "When true, the associated timer is retriggerable, meaning the timer will "
 "reset to full time on a trigger event even during the output pulse period. "
@@ -210936,15 +210651,14 @@ msgid ""
 msgstr ""
 "Bei true ist der zugehörige Timer retriggerbar, d. h. der Timer wird bei "
 "einem Triggerereignis auch während der Ausgangsimpulsperiode auf die volle "
-"Zeit zurückgesetzt.  Bei false ist der Zeitgeber nicht retriggerbar, d. h. "
-"er ignoriert Triggerereignisse während der Ausgangsimpulsperiode."
+"Zeit zurückgesetzt. Bei false ist der Zeitgeber nicht erneut triggerbar, d. "
+"h. er ignoriert Triggerereignisse während der Ausgangsimpulsperiode."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:931
-#, fuzzy, no-wrap
-#| msgid "B<E<lt>nameE<gt>.enable\\ (bit,\\ in)>"
+#, no-wrap
 msgid "enable1,enable2 (bit rw)"
-msgstr "B<E<lt>nameE<gt>.enable\\ (bit,\\ in)>"
+msgstr "enable1, enable2 (bit rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:933
@@ -210955,7 +210669,7 @@ msgstr "Triggerfreigabe für timer1 bzw. timer2, True zum Aktivieren."
 #: src/man/man9/hostmot2.9.adoc:933
 #, no-wrap
 msgid "reset1,reset2 (bit rw)"
-msgstr ""
+msgstr "reset1, reset2 (bit rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:936
@@ -210970,7 +210684,7 @@ msgstr ""
 #: src/man/man9/hostmot2.9.adoc:936
 #, no-wrap
 msgid "out1,out2 (bit ro)"
-msgstr ""
+msgstr "out1, out2 (bit ro)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:938
@@ -210979,35 +210693,27 @@ msgstr "Impulsausgangs-Statusbits für timer 1 und timer2."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:938
-#, fuzzy, no-wrap
-#| msgid "(bit ro) exttrigger1,exttrigger2"
+#, no-wrap
 msgid "exttrigger1,exttrigger2 (bit ro)"
-msgstr "(bit ro) exttrigger1,exttrigger2"
+msgstr "exttrigger1, exttrigger2 (bit ro)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:941
-#, fuzzy
-#| msgid ""
-#| "External trigger input status bits for timer1 and timer2.  These monitor "
-#| "the filtered inputs."
 msgid ""
 "External trigger input status bits for timer1 and timer2. These monitor the "
 "filtered inputs."
 msgstr ""
-"Externe Trigger-Eingangsstatusbits für timer 1 und timer2.  Diese überwachen "
+"Externe Trigger-Eingangsstatusbits für timer 1 und timer2. Diese überwachen "
 "die gefilterten Eingänge."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:941
-#, fuzzy, no-wrap
-#| msgid "(bit rw) swtrigger1,swtrigger2"
+#, no-wrap
 msgid "swtrigger1,swtrigger2 (bit rw)"
-msgstr "(bit rw) swtrigger1,swtrigger2"
+msgstr "swtrigger1, swtrigger2 (bit rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:943
-#, fuzzy
-#| msgid "software trigger inputs to trigger timer1 and timer2."
 msgid "Software trigger inputs to trigger timer1 and timer2."
 msgstr "Software-Trigger-Eingänge zum Auslösen von timer1 und timer2."
 
@@ -211030,10 +210736,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:952
-#, fuzzy, no-wrap
-#| msgid "*hy_gt_vfd.period* (float, in)"
+#, no-wrap
 msgid "period_us (float r)"
-msgstr "*hy_gt_vfd.period* (float, in)"
+msgstr "period_us (float r)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:954
@@ -211044,7 +210749,7 @@ msgstr "Eingabe der Periode in Mikrosekunden."
 #: src/man/man9/hostmot2.9.adoc:954
 #, no-wrap
 msgid "width_us (float r)"
-msgstr ""
+msgstr "width_us (float r)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:956
@@ -211055,7 +210760,7 @@ msgstr "Breite des Eingansimpulses in Mikrosekunden (µs)."
 #: src/man/man9/hostmot2.9.adoc:956
 #, no-wrap
 msgid "duty_cycle (float r)"
-msgstr ""
+msgstr "duty_cycle (float r)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:958
@@ -211066,10 +210771,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:958
-#, fuzzy, no-wrap
-#| msgid "B<thc.vel-scale> float rw "
+#, no-wrap
 msgid "duty_cycle_scale (float rw)"
-msgstr "B<thc.vel-scale> float rw "
+msgstr "duty_cycle_scale (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:960
@@ -211080,10 +210784,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:960
-#, fuzzy, no-wrap
-#| msgid "B<thc.scale-offset> float rw "
+#, no-wrap
 msgid "duty_cycle_offset (float rw)"
-msgstr "B<thc.scale-offset> float rw "
+msgstr "duty_cycle_offset (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:963
@@ -211095,10 +210798,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:963
-#, fuzzy, no-wrap
-#| msgid "`feedrate(float)`"
+#, no-wrap
 msgid "averages (float rw)"
-msgstr "`feedrate(float)`"
+msgstr "averages (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:967
@@ -211112,10 +210814,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:967
-#, fuzzy, no-wrap
-#| msgid "B<E<lt>nameE<gt>.frequency-out\\ (float,\\ out)>"
+#, no-wrap
 msgid "frequency (float r)"
-msgstr "B<E<lt>nameE<gt>.frequency-out\\ (float,\\ out)>"
+msgstr "frequency (float r)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:969
@@ -211124,10 +210825,9 @@ msgstr "Eingangsfrequenz in Hz."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:969
-#, fuzzy, no-wrap
-#| msgid "B<E<lt>nameE<gt>.frequency-out\\ (float,\\ out)>"
+#, no-wrap
 msgid "minimum_frequency (float w)"
-msgstr "B<E<lt>nameE<gt>.frequency-out\\ (float,\\ out)>"
+msgstr "minimum_frequency (float w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:972
@@ -211142,7 +210842,7 @@ msgstr ""
 #: src/man/man9/hostmot2.9.adoc:972
 #, no-wrap
 msgid "filtertc_us (float w)"
-msgstr ""
+msgstr "filtertc_us (float w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:977
@@ -211158,10 +210858,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:977
-#, fuzzy, no-wrap
-#| msgid "(bit, out)"
+#, no-wrap
 msgid "valid (bit out)"
-msgstr "(bit, out)"
+msgstr "valid (bit out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:980
@@ -211174,10 +210873,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:980
-#, fuzzy, no-wrap
-#| msgid "(bit, in)"
+#, no-wrap
 msgid "invert (bit in)"
-msgstr "(bit, in)"
+msgstr "invert (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:984
@@ -211193,10 +210891,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:984
-#, fuzzy, no-wrap
-#| msgid "B<thc.vel-status> bit out "
+#, no-wrap
 msgid "input_status (bit out)"
-msgstr "B<thc.vel-status> bit out "
+msgstr "input_status (bit out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:987
@@ -211250,23 +210947,18 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1005
-#, fuzzy
-#| msgid ""
-#| "Sets the master RC PWM frequency. Maximum is 1 kHz, minimum is .01 Hz. "
-#| "Defaults to 50 Hz."
 msgid ""
 "Sets the master RC PWM frequency. Maximum is 1 kHz, minimum is 0.01 Hz.  "
 "Defaults to 50 Hz."
 msgstr ""
 "Stellt die Master-RC-PWM-Frequenz ein. Maximum ist 1 kHz, Minimum ist 0,01 "
-"Hz. Die Standardeinstellung ist 50 Hz."
+"Hz. Die Voreinstellung ist 50 Hz."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1005
-#, fuzzy, no-wrap
-#| msgid "(float rw) rate"
+#, no-wrap
 msgid "width (float rw)"
-msgstr "(float rw) rate"
+msgstr "width (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1007
@@ -211275,17 +210967,12 @@ msgstr "Einstellung der Impulsbreite pro Kanal in (ms/Skala)."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1007
-#, fuzzy, no-wrap
-#| msgid "B<thc.scale-offset> float rw "
+#, no-wrap
 msgid "offset (float rw)"
-msgstr "B<thc.scale-offset> float rw "
+msgstr "offset (float rw)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1010
-#, fuzzy
-#| msgid ""
-#| "Sets the per channel pulse width offset in ms.  This would be set to 1.5 "
-#| "ms for 1-2 ms servos for a 0 center position."
 msgid ""
 "Sets the per channel pulse width offset in ms. This would be set to 1.5 ms "
 "for 1-2 ms servos for a 0 center position."
@@ -211295,12 +210982,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1015
-#, fuzzy
-#| msgid ""
-#| "Sets the per channel pulse width scaling.  For example, setting the scale "
-#| "to 90 and the offset to 1.5 ms would result in a position range of +-45 "
-#| "degrees and scale in degrees for 1-2 ms servos with a full motion range "
-#| "of 90 degrees."
 msgid ""
 "Sets the per channel pulse width scaling. For example, setting the scale to "
 "90 and the offset to 1.5 ms would result in a position range of +-45 degrees "
@@ -211339,12 +211020,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1026
-#, fuzzy
-#| msgid ""
-#| "So, for example, the HAL pin that has the current position feedback from "
-#| "the first stepgen of the second 5I22 board is: hm2_5i22.1.stepgen.00."
-#| "position-fb (this assumes that the firmware in that board is configured "
-#| "so that this HAL object is available)."
 msgid ""
 "So, for example, the HAL pin that has the current position feedback from the "
 "first stepgen of the second 5I22 board is: `hm2_5i22.1.stepgen.00.position-"
@@ -211352,22 +211027,18 @@ msgid ""
 "HAL object is available)."
 msgstr ""
 "So ist zum Beispiel der HAL-Pin, der die aktuelle Position Rückmeldung vom "
-"ersten Stepgen der zweiten 5I22-Karte hat, ist: hm2_5i22.1.stepgen.00."
-"position-fb (dies setzt voraus, dass die Firmware in dieser Karte so "
+"ersten Stepgen der zweiten 5I22-Karte hat, ist: `hm2_5i22.1.stepgen.00."
+"position-fb` (dies setzt voraus, dass die Firmware in dieser Karte so "
 "konfiguriert ist, dass dieses HAL-Objekt verfügbar ist)."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1029
-#, fuzzy
-#| msgid ""
-#| "Each stepgen uses between 2 and 8 IO pins.  The signals on these pins "
-#| "depends on the step_type parameter (described below)."
 msgid ""
 "Each stepgen uses between 2 and 8 I/O pins. The signals on these pins "
 "depends on the step_type parameter (described below)."
 msgstr ""
-"Jedes Stepgen verwendet zwischen 2 und 8 IO-Pins. Die Signale an diesen Pins "
-"hängen vom dem Parameter step_type ab (siehe unten)."
+"Jedes stepgen verwendet zwischen 2 und 8 I/O-Pins. Die Signale an diesen "
+"Pins hängen vom dem Parameter step_type ab (siehe unten)."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1032
@@ -211380,18 +211051,12 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1035
-#, fuzzy, no-wrap
-#| msgid "B<gantry.>I<N>B<.position-cmd> float in "
+#, no-wrap
 msgid "position-cmd (float input)"
-msgstr "B<gantry.>I<N>B<.position-cmd> float in "
+msgstr "position-cmd (float input)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1039
-#, fuzzy
-#| msgid ""
-#| "Target position of stepper motion, in arbitrary position units.  This pin "
-#| "is only used when the stepgen is in position control mode (control-"
-#| "type=0)."
 msgid ""
 "Target position of stepper motion, in arbitrary position units. This pin is "
 "only used when the stepgen is in position control mode (control-type=0)."
@@ -211402,18 +211067,12 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1039
-#, fuzzy, no-wrap
-#| msgid ".velocity-cmd"
+#, no-wrap
 msgid "velocity-cmd (float input)"
-msgstr ".velocity-cmd"
+msgstr "velocity-cmd (float input)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1043
-#, fuzzy
-#| msgid ""
-#| "Target velocity of stepper motion, in arbitrary position units per "
-#| "second.  This pin is only used when the stepgen is in velocity control "
-#| "mode (control-type=1)."
 msgid ""
 "Target velocity of stepper motion, in arbitrary position units per second. "
 "This pin is only used when the stepgen is in velocity control mode (control-"
@@ -211425,10 +211084,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1043
-#, fuzzy, no-wrap
-#| msgid "_<Prefix>_`.counts` (s32 out)"
+#, no-wrap
 msgid "counts (s32 output)"
-msgstr "_<Prefix>_`.counts` (s32 out)"
+msgstr "counts (s32 output)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1045
@@ -211437,38 +211095,28 @@ msgstr "Rückmeldeposition in Zählungen (Anzahl der Schritte)."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1045
-#, fuzzy, no-wrap
-#| msgid "B<stepgen.>I<N>B<.position-fb> float out"
+#, no-wrap
 msgid "position-fb (float output)"
-msgstr "B<stepgen.>I<N>B<.position-fb> float out"
+msgstr "position-fb (float output)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1048
-#, fuzzy
-#| msgid ""
-#| "Feedback position in scaled position units.  This is similar to \"counts/"
-#| "position_scale\", but has finer than step resolution."
 msgid ""
 "Feedback position in scaled position units. This is similar to \"counts/"
 "position_scale\", but has finer than step resolution."
 msgstr ""
-"Rückmeldung der Position in skalierten Positionseinheiten.  Dies ist ähnlich "
+"Rückmeldung der Position in skalierten Positionseinheiten. Dies ist ähnlich "
 "wie \"counts/position_scale\", hat aber eine feinere Auflösung als "
 "Schrittauflösung."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1048
-#, fuzzy, no-wrap
-#| msgid "B<encoder.>I<N>B<.position-latched> float out"
+#, no-wrap
 msgid "position-latched (float output)"
-msgstr "B<encoder.>I<N>B<.position-latched> float out"
+msgstr "position-latched (float output)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1051
-#, fuzzy
-#| msgid ""
-#| "latched-position in scaled position units.  This is similar to \"counts/"
-#| "position_scale\", but has finer than step resolution."
 msgid ""
 "latched-position in scaled position units. This is similar to \"counts/"
 "position_scale\", but has finer than step resolution."
@@ -211479,10 +211127,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1051
-#, fuzzy, no-wrap
-#| msgid "Number of Float outputs"
+#, no-wrap
 msgid "velocity-fb (float output)"
-msgstr "Anzahl der Float-Ausgänge"
+msgstr "velocity-fb (float output)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1053
@@ -211492,57 +211139,41 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1059
-#, fuzzy
-#| msgid ""
-#| "This pin enables the step generator instance.  When True, the stepgen "
-#| "instance works as expected.  When False, no steps are generated and "
-#| "velocity-fb goes immediately to 0.  If the stepgen is moving when enable "
-#| "goes False it stops immediately, without obeying the maxaccel limit."
 msgid ""
 "This pin enables the step generator instance. When True, the stepgen "
 "instance works as expected. When False, no steps are generated and velocity-"
 "fb goes immediately to 0. If the stepgen is moving when enable goes False it "
 "stops immediately, without obeying the maxaccel limit."
 msgstr ""
-"Dieser Pin aktiviert die Schrittgeneratorinstanz.  Bei True funktioniert die "
-"stepgen-Instanz wie erwartet.  Wenn False, werden keine Schritte generiert "
-"und velocity-fb geht sofort auf 0.  Wenn sich der Schritt bewegt, wenn "
-"enable auf False gesetzt wird, stoppt er sofort, ohne das maxaccel limit "
+"Dieser Pin aktiviert die Schrittgeneratorinstanz. Bei True funktioniert die "
+"stepgen-Instanz wie erwartet. Wenn False, werden keine Schritte generiert "
+"und velocity-fb geht sofort auf 0. Wenn sich der Schritt bewegt, wenn enable "
+"auf False gesetzt wird, stoppt er sofort, ohne das maxaccel limit "
 "einzuhalten."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1059
-#, fuzzy, no-wrap
-#| msgid "B<E<lt>nameE<gt>.err-reset\\ (bit,\\ in)>"
+#, no-wrap
 msgid "position-reset (bit input)"
-msgstr "B<E<lt>nameE<gt>.err-reset\\ (bit,\\ in)>"
+msgstr "position-reset (bit input)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1062
-#, fuzzy
-#| msgid ""
-#| "Resets position to 0 when True.  Useful for step/dir controlled spindles "
-#| "when switching between spindle and joint modes."
 msgid ""
 "Resets position to 0 when True. Useful for step/dir controlled spindles when "
 "switching between spindle and joint modes."
 msgstr ""
-"Setzt die Position auf 0 zurück, wenn True.  Nützlich für schritt-/"
+"Setzt die Position auf 0 zurück, wenn True. Nützlich für schritt-/"
 "kreisgesteuerte Spindeln beim Wechsel zwischen Spindel- und Gelenkmodus."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1062
-#, fuzzy, no-wrap
-#| msgid ".control-type"
+#, no-wrap
 msgid "control-type (bit input)"
-msgstr ".control-type"
+msgstr "control-type (bit input)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1065
-#, fuzzy
-#| msgid ""
-#| "Switches between position control mode (0) and velocity control mode "
-#| "(1).  Defaults to position control (0)."
 msgid ""
 "Switches between position control mode (0) and velocity control mode (1). "
 "Defaults to position control (0)."
@@ -211564,34 +211195,23 @@ msgid ""
 "enable is reset to zero to indicate that the pulse has occurred."
 msgstr ""
 "Wenn dieser Pin auf True gesetzt ist, wird die Schrittzahl (und damit auch "
-"die Position) beim nächsten Schrittindeximpuls auf Null zurückgesetzt.  "
+"die Position) beim nächsten Schrittindeximpuls auf Null zurückgesetzt. "
 "Gleichzeitig wird die Indexaktivierung auf Null zurückgesetzt, um "
 "anzuzeigen, dass der Impuls aufgetreten ist."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1074
-#, fuzzy
-#| msgid ""
-#| "If set to True, the rising edge of the index input pin triggers the "
-#| "position clear event (if index-enable is True).  If set to False, the "
-#| "falling edge triggers."
 msgid ""
 "If set to True, the rising edge of the index input pin triggers the position "
 "clear event (if index-enable is True).  If set to False, the falling edge "
 "triggers."
 msgstr ""
 "Wenn auf True gesetzt, löst die steigende Flanke des Index Eingangspins das "
-"Ereignis \"Position clear\" aus (wenn \"index-enable\" True ist).  Bei False "
+"Ereignis \"Position clear\" aus (wenn \"index-enable\" True ist). Bei False "
 "löst die fallende Flanke das Ereignis aus."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1079
-#, fuzzy
-#| msgid ""
-#| "When this pin is set to True, the step count (and therefore also "
-#| "position) are latched on the the next stepgen probe active edge.  At the "
-#| "same time, probe-enable is reset to zero to indicate that a latch event "
-#| "has occurred."
 msgid ""
 "When this pin is set to True, the step count (and therefore also position) "
 "are latched on the the next stepgen probe active edge.  At the same time, "
@@ -211604,11 +211224,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1083
-#, fuzzy
-#| msgid ""
-#| "If set to True, the rising edge of the probe input pin triggers the latch "
-#| "event (if probe-enable is True).  If set to False, the falling edge "
-#| "triggers."
 msgid ""
 "If set to True, the rising edge of the probe input pin triggers the latch "
 "event (if probe-enable is True).  If set to False, the falling edge triggers."
@@ -211619,17 +211234,12 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1086
-#, fuzzy, no-wrap
-#| msgid "B<stepgen.>I<N>B<.position-scale> float rw"
+#, no-wrap
 msgid "position-scale (float r/w)"
-msgstr "B<stepgen.>I<N>B<.position-scale> float rw"
+msgstr "position-scale (float r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1089
-#, fuzzy
-#| msgid ""
-#| "Converts from counts to position units.  position = counts / "
-#| "position_scale"
 msgid ""
 "Converts from counts to position units. position = counts / position_scale"
 msgstr ""
@@ -211638,48 +211248,32 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1089
-#, fuzzy, no-wrap
-#| msgid "`maxvel(float)`"
+#, no-wrap
 msgid "maxvel (float r/w)"
-msgstr "`maxvel(float)`"
+msgstr "maxvel (float r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1094
-#, fuzzy
-#| msgid ""
-#| "Maximum speed, in position units per second.  If set to 0, the driver "
-#| "will always use the maximum possible velocity based on the current step "
-#| "timings and position-scale.  The max velocity will change if the step "
-#| "timings or position-scale changes.  Defaults to 0."
 msgid ""
 "Maximum speed, in position units per second. If set to 0, the driver will "
 "always use the maximum possible velocity based on the current step timings "
 "and position-scale. The max velocity will change if the step timings or "
 "position-scale changes. Defaults to 0."
 msgstr ""
-"Maximale Geschwindigkeit, in Positionseinheiten pro Sekunde.  Wenn auf 0 "
+"Maximale Geschwindigkeit, in Positionseinheiten pro Sekunde. Wenn auf 0 "
 "gesetzt, verwendet der Fahrer immer die maximal mögliche Geschwindigkeit, "
-"die auf den aktuellen Schrittzeiten und der Positionsskala basiert.  Die "
+"die auf den aktuellen Schrittzeiten und der Positionsskala basiert. Die "
 "maximale Geschwindigkeit ändert sich, wenn sich die Schrittzeiten oder die "
-"Positionsskala ändern.  Der Standardwert ist 0."
+"Positionsskala ändern. Der Standardwert ist 0."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1094
-#, fuzzy, no-wrap
-#| msgid "`maxvel(float)`"
+#, no-wrap
 msgid "maxaccel (float r/w)"
-msgstr "`maxvel(float)`"
+msgstr "maxaccel (float r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:1101
-#, fuzzy
-#| msgid ""
-#| "Maximum acceleration, in position units per second per second.  Defaults "
-#| "to 1.0.  If set to 0, the driver will not limit its acceleration at all.  "
-#| "This requires that the position-cmd or velocity-cmd pin is driven in a "
-#| "way that does not exceed the machine's capabilities.  This is probably "
-#| "what you want if you are going to be using the LinuxCNC trajectory "
-#| "planner to jog or run G-code."
 msgid ""
 "Maximum acceleration, in position units per second per second.  Defaults to "
 "1.0. If set to 0, the driver will not limit its acceleration at all. This "
@@ -211690,11 +211284,11 @@ msgid ""
 msgstr ""
 "Maximale Beschleunigung, in Positionseinheiten pro Sekunde pro Sekunde. Der "
 "Standardwert ist 1.0. Bei einer Einstellung auf 0 begrenzt der Fahrer seine "
-"Beschleunigung überhaupt nicht - dies erfordert, dass der Positions-cmd- "
-"oder Geschwindigkeits-cmd-Stift so angetrieben wird, dass die Fähigkeiten "
-"der Maschine nicht überschritten werden. Dies ist wahrscheinlich das, was "
-"Sie wollen, wenn Sie den LinuxCNC-Trajektorienplaner zum Joggen oder "
-"Ausführen von G-Code verwenden."
+"Beschleunigung überhaupt nicht - dies erfordert, dass der `position-cmd`- "
+"oder `velocity-cmd`-Pin so angetrieben wird, dass die Fähigkeiten der "
+"Maschine nicht überschritten werden. Dies ist wahrscheinlich das, was Sie "
+"wollen, wenn Sie den LinuxCNC-Trajektorienplaner zum Joggen oder Ausführen "
+"von G-Code verwenden."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:1101
@@ -249352,6 +248946,17 @@ msgid ""
 "submitting a PR then attaching the code changes on a https://forum.linuxcnc."
 "org/plasmac[LinuxCNC Forum] thread is an acceptable method."
 msgstr ""
+"Bugfixes und Verbesserungen an QtPlasmaC sind immer willkommen. Die "
+"bevorzugte Methode, Code beizutragen, besteht darin, eine Pull-Anforderung ("
+"engl. pull request, PR) für einen einzigen Commit zum LinuxCNC GitHub-"
+"Repository einzureichen. Weitere Informationen zur Erstellung eines PR "
+"finden Sie in der http://linuxcnc.org/docs/html/code/code/contributing-to-"
+"linuxcnc.html[LinuxCNC Dokumentation]. Die einzige Voraussetzung ist, dass "
+"Sie ein https://github.com/[GitHub Konto anlegen]. Alle PRs werden überprüft "
+"und dann von einem der Entwickler akzeptiert. Wenn Sie mit der Einreichung "
+"eines PR noch nicht vertraut sind oder sich unwohl fühlen, so können Sie "
+"alternativ die Codeänderungen in einem https://forum.linuxcnc.org/plasmac["
+"LinuxCNC Forum] Thread vorstellen."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4635
@@ -249361,11 +248966,16 @@ msgid ""
 "submit a PR for the latest released branch as it will be merged into master "
 "branch by a developer."
 msgstr ""
+"Bugfixes werden sowohl für den neusten freigegebenen Entwicklungszweig ("
+"engl. und beinahe eingedeutscht: branch) als auch für den master branch "
+"akzeptiert. Wenn ein Bugfix für beide branches gilt, so ist nur der PR für "
+"den branch der neuesten release einzureichen, da sie von einem Entwickler "
+"für den master branch angepasst wird."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4637
 msgid "Enhancements are accepted for master branch only."
-msgstr ""
+msgstr "Verbesserungen werden nur für den Hauptzweig akzeptiert."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4640
@@ -249374,6 +248984,10 @@ msgid ""
 "that the appropriate version number is incremented and also that the version "
 "history is updated.  Version numbers are located in the following locations:"
 msgstr ""
+"Jede PR, mit Ausnahme von Änderungen der QtPlasmaC-Dokumentation, erfordert, "
+"dass die entsprechende Versionsnummer erhöht wird und auch die "
+"Versionshistorie aktualisiert wird. Die Versionsnummern befinden sich an "
+"folgenden Stellen:"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4643
@@ -249400,13 +249014,13 @@ msgstr "increment (engl. für Zunahme)"
 #: src/plasma/qtplasmac.adoc:4644
 #, no-wrap
 msgid "src/hal/components/plasmac.comp"
-msgstr ""
+msgstr "src/hal/components/plasmac.comp"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4644
 #, no-wrap
 msgid "nnn"
-msgstr ""
+msgstr "nnn"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4645
@@ -249425,7 +249039,7 @@ msgstr "share/qtvcp/screens/qtplasmac/qtplasmac_handler.py"
 #: src/plasma/qtplasmac.adoc:4645
 #, no-wrap
 msgid "nnn._nnn_"
-msgstr ""
+msgstr "nnn._nnn_"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:4647
@@ -249441,6 +249055,8 @@ msgid ""
 "The version history is located at share/qtvcp/screens/qtplasmac/versions."
 "html."
 msgstr ""
+"Die Versionshistorie befindet sich bei share/qtvcp/screens/qtplasmac/versions"
+".html."
 
 #. type: Title ==
 #: src/plasma/qtplasmac.adoc:4651
@@ -262963,7 +262579,7 @@ msgstr "B<wj200-vfd.>I<N>B<.motor-current> float out "
 #. type: Plain text
 #: man/man1/wj200_vfd.1:22
 msgid "Motor's actual frequency (scaled to RPM)"
-msgstr ""
+msgstr "der Motors tatsächliche Frequenz (skaliert zu RPM)"
 
 #. type: TP
 #: man/man1/wj200_vfd.1:22
@@ -263020,7 +262636,7 @@ msgstr "B<wj200-vfd.>I<N>B<.is-stopped> bit out "
 #. type: Plain text
 #: man/man1/wj200_vfd.1:43
 msgid "1 when stopped"
-msgstr ""
+msgstr "1 bei Stillstand"
 
 #. type: TP
 #: man/man1/wj200_vfd.1:43
@@ -263067,7 +262683,7 @@ msgstr "B<wj200-vfd.>I<N>B<.frequency-scale> float rw (Voreinstellung: I<1>)"
 #. type: Plain text
 #: man/man1/wj200_vfd.1:65
 msgid "RPM / frequency, default 1"
-msgstr ""
+msgstr "U/min / Frequenz, Voreinstellung 1"
 
 #. type: TH
 #: man/man9/abs.9:9
@@ -271496,63 +271112,43 @@ msgstr "B<matrix_kb.>I<N>"
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:59
-#, fuzzy
-#| msgid ""
-#| "Perform all requested functions.  Should be run in a slow thread for "
-#| "effective debouncing."
 msgid ""
 "Perform all requested functions\\&. Should be run in a slow thread for "
 "effective debouncing\\&."
 msgstr ""
-"Führt alle angeforderten Funktionen aus. Sollte in einem langsamen Thread "
-"ausgeführt werden, um eine effektive Entprellung zu erreichen."
+"Führt alle angeforderten Funktionen aus\\&.. Sollte in einem langsamen "
+"Thread ausgeführt werden, um eine effektive Entprellung zu erreichen\\&.."
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:63
-#, fuzzy
-#| msgid "B<matrix_kb.>I<N>B<.col->I<CC>B<-in> bit in"
 msgid "B<matrix_kb\\&.>I<N>B<\\&.col->I<CC>B<-in> bit in*"
-msgstr "B<matrix_kb.>I<N>B<.col->I<CC>B<-in> bit in"
+msgstr "B<matrix_kb\\&.>I<N>B<\\&.col->I<CC>B<-in> bit in*"
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:65
-#, fuzzy
-#| msgid "The input pin corresponding to column C."
 msgid "The input pin corresponding to column C\\&."
-msgstr "Der Eingabepin, der Spalte C entspricht."
+msgstr "Der Eingabepin der Spalte C entspricht\\&.."
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:68
-#, fuzzy
-#| msgid "B<matrix_kb.>I<N>B<.key.r>I<R>B<c>I<C> bit out"
 msgid "B<matrix_kb\\&.>I<N>B<\\&.key\\&.r>I<R>B<c>I<C> bit out*"
-msgstr "B<matrix_kb.>I<N>B<.key.r>I<R>B<c>I<C> bit out"
+msgstr "B<matrix_kb\\&.>I<N>B<\\&.key\\&.r>I<R>B<c>I<C> bit out*"
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:70
-#, fuzzy
-#| msgid "The pin corresponding to the key at row R column C of the matrix."
 msgid "The pin corresponding to the key at row R column C of the matrix\\&."
 msgstr ""
 "Der Pin, der dem Schlüssel (engl. key) in Zeile R Spalte C der Matrix "
-"entspricht."
+"entspricht\\&.."
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:73
-#, fuzzy
-#| msgid "B<matrix_kb.>I<N>B<.keycode> unsigned in or out depending on mode."
 msgid ""
 "B<matrix_kb\\&.>I<N>B<\\&.keycode> unsigned in or out, depending on mode"
-msgstr "B<matrix_kb.>I<N>B<.keycode> unsigned in oder out je nach Modus."
+msgstr "B<matrix_kb\\&..>I<N>B<.\\&.keycode> unsigned in oder out je nach Modus"
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:75
-#, fuzzy
-#| msgid ""
-#| "This pin should be connected to the scancode generator if hardware such "
-#| "as a 7I73 is being used.  In this mode it is an input pin. In the "
-#| "internally-generated scanning mode this pin is an output, but will not "
-#| "normally be connected."
 msgid ""
 "This pin should be connected to the scancode generator if hardware such as a "
 "7I73 is being used\\&. In this mode it is an input pin\\&. In the internally-"
@@ -271560,52 +271156,35 @@ msgid ""
 "connected\\&."
 msgstr ""
 "Dieser Pin sollte mit dem Scancode-Generator verbunden werden, wenn eine "
-"Hardware wie z.B. ein 7I73 verwendet wird. In diesem Modus ist er ein "
-"Eingangspin. Im intern generierten Scanning-Modus ist dieser Pin ein "
-"Ausgang, wird aber normalerweise nicht angeschlossen."
+"Hardware wie z.B. ein 7I73 verwendet wird\\&.. In diesem Modus ist er ein "
+"Eingangspin\\&.. Im intern generierten Scanning-Modus ist dieser Pin ein "
+"Ausgang, wird aber normalerweise nicht angeschlossen\\&.."
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:78
-#, fuzzy
-#| msgid "B<matrix_kb.>I<N>B<.row->I<RR>B<-out bit out>"
 msgid "B<matrix_kb\\&.>I<N>B<\\&.row->I<RR>B<-out> bit out*"
-msgstr "B<matrix_kb.>I<N>B<.row->I<RR>B<-out bit out>"
+msgstr "B<matrix_kb\\&.>I<N>B<\\&.row->I<RR>B<-out> bit out*"
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:80
-#, fuzzy
-#| msgid ""
-#| "The row scan drive pins.  Should be connected to external hardware pins "
-#| "connected to the keypad.  The row scan drive pins.Should be connected to "
-#| "external hardware pins connected to the keypad."
 msgid ""
 "The row scan drive pins\\&. Should be connected to external hardware pins "
 "connected to the keypad\\&. The row scan drive pins\\&.Should be connected "
 "to external hardware pins connected to the keypad\\&."
 msgstr ""
-"Die Pins für die Zeilenabtastung.  Sollten an externe Hardwarepins "
-"angeschlossen werden, die mit dem Tastenfeld verbunden sind.  Die Pins für "
-"die Zeilenabtastung sollten mit externen Hardware-Pins verbunden werden, die "
-"mit dem Tastenfeld verbunden sind."
+"Die Pins für die Zeilenabtastung\\&. Sollten an externe Hardwarepins "
+"angeschlossen werden, die mit dem Tastenfeld verbunden sind\\&.. Die Pins "
+"für die Zeilenabtastung sollten mit externen Hardware-Pins verbunden werden, "
+"die mit dem Tastenfeld verbunden sind\\&.."
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:84
-#, fuzzy
-#| msgid "B<matrix_kb.>I<N>B<.key_rollover> unsigned r/w (default 2)"
 msgid "B<matrix_kb\\&.>I<N>B<\\&.key_rollover>* unsigned r/w (default 2)"
-msgstr "B<matrix_kb.>I<N>B<.key_rollover> unsigned r/w (Voreinstellung 2)"
+msgstr ""
+"B<matrix_kb\\&.>I<N>B<.\\&key_rollover>* unsigned r/w (Voreinstellung 2)"
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:86
-#, fuzzy
-#| msgid ""
-#| "With most matrix keyboards the scancodes are only unambiguous with 1 or 2 "
-#| "keys pressed.  With more keys pressed phantom keystrokes can appear.  "
-#| "Some keyboards are optimised to reduce this problem, and some have "
-#| "internal diodes so that any number of keys may be pressed "
-#| "simultaneously.  Increase the value of this parameter if such a keyboard "
-#| "is connected, or if phantom keystrokes are more acceptable than only two "
-#| "keys being active at one time."
 msgid ""
 "With most matrix keyboards the scancodes are only unambiguous with 1 or 2 "
 "keys pressed\\&. With more keys pressed phantom keystrokes can appear\\&. "
@@ -271616,33 +271195,25 @@ msgid ""
 "time\\&."
 msgstr ""
 "Bei den meisten Matrixtastaturen sind die Scancodes nur bei 1 oder 2 "
-"gedrückten Tasten eindeutig. Bei mehr gedrückten Tasten können "
-"Phantomtastenanschläge auftreten. Einige Tastaturen sind optimiert, um "
+"gedrückten Tasten eindeutig\\&. Bei mehr gedrückten Tasten können "
+"Phantomtastenanschläge auftreten\\&. Einige Tastaturen sind optimiert, um "
 "dieses Problem zu verringern, und einige haben interne Dioden, so dass eine "
-"beliebige Anzahl von Tasten gleichzeitig gedrückt werden kann. Erhöhen Sie "
-"den Wert dieses Parameters, wenn eine solche Tastatur angeschlossen ist, "
+"beliebige Anzahl von Tasten gleichzeitig gedrückt werden kann\\&. Erhöhen "
+"Sie den Wert dieses Parameters, wenn eine solche Tastatur angeschlossen ist, "
 "oder wenn Phantomtastenanschläge akzeptabler sind als nur zwei gleichzeitig "
-"aktive Tasten."
+"aktive Tasten\\&."
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:89
-#, fuzzy
-#| msgid ""
-#| "B<matrix_kb.>I<N>B<.negative-logic> bit r/w (default 1) only in scan mode"
 msgid ""
 "B<matrix_kb\\&.>I<N>B<\\&.negative-logic> bit r/w (default 1), only in scan "
 "mode"
 msgstr ""
-"B<matrix_kb.>I<N>B<.negative-logic> bit r/w (Standard 1) nur im Scan-Modus"
+"B<matrix_kb\\&.>I<N>B<.\\&negative-logic> bit r/w (Standard 1) nur im Scan-"
+"Modus"
 
 #. type: Plain text
 #: man/man9/matrix_kb.9:91
-#, fuzzy
-#| msgid ""
-#| "When no keys are pressed a typical digital input will float high.  The "
-#| "input will then be pulled low by the keypad when the corresponding poll "
-#| "line is low.  Set this parameter to 0 if the IO in use requires one row "
-#| "at a time to be high, and a high input corresponds to a button press."
 msgid ""
 "When no keys are pressed a typical digital input will float high\\&. The "
 "input will then be pulled low by the keypad when the corresponding poll line "
@@ -271650,10 +271221,10 @@ msgid ""
 "time to be high, and a high input corresponds to a button press\\&."
 msgstr ""
 "Wenn keine Tasten gedrückt werden, wird ein typischer digitaler Eingang auf "
-"High gesetzt. Der Eingang wird dann von der Tastatur auf low gezogen, wenn "
-"die entsprechende Poll-Leitung low ist.  Setzen Sie diesen Parameter auf 0, "
-"wenn das verwendete IO jeweils nur eine Zeile auf High setzen muss und ein "
-"High-Eingang einem Tastendruck entspricht."
+"High gesetzt\\&. Der Eingang wird dann von der Tastatur auf low gezogen, "
+"wenn die entsprechende Poll-Leitung low ist\\&. Setzen Sie diesen Parameter "
+"auf 0, wenn das verwendete IO jeweils nur eine Zeile auf High setzen muss "
+"und ein High-Eingang einem Tastendruck entspricht\\&."
 
 #. type: TH
 #: man/man9/max31855.9:9
@@ -273940,69 +273511,50 @@ msgstr "mux_generic - einen von mehreren Eingangswerten wählen"
 
 #. type: Plain text
 #: man/man9/mux_generic.9:35
-#, fuzzy
-#| msgid "B<loadrt mux_generic config=\"bb8,fu12....\">"
 msgid "B<loadrt mux_generic config=\">bb8,fu12\\&...\\&.B<\">"
-msgstr "B<loadrt mux_generic config=\"bb8,fu12....\">"
+msgstr "B<loadrt mux_generic config=\">bb8,fu12\\&...\\&.B<\">"
 
 #. type: Plain text
 #: man/man9/mux_generic.9:38
-#, fuzzy
-#| msgid ""
-#| "B<mux-gen.>I<NN> Depending on the data types can run in either a floating "
-#| "point or non-floating point thread."
 msgid ""
 "B<mux-gen\\&.>I<NN> Depending on the data types can run in either a floating "
 "point or non-floating point thread\\&."
 msgstr ""
-"B<mux-gen.>I<NN> Abhängig von den Datentypen kann entweder ein Fließkomma- "
-"oder ein Nicht-Fließkomma-Thread laufen."
+"B<mux-gen\\&.>I<NN> Abhängig von den Datentypen kann entweder ein Fließkomma-"
+" oder ein Nicht-Fließkomma-Thread laufen\\&."
 
 #. type: Plain text
 #: man/man9/mux_generic.9:41
-#, fuzzy
-#| msgid "B<mux-gen.>I<NN>B<.suppress-no-input> bit in "
 msgid "B<mux-gen\\&.>I<NN>B<\\&.suppress-no-input> bit in"
-msgstr "B<mux-gen.>I<NN>B<.suppress-no-input> bit in "
+msgstr "B<mux-gen\\&.>I<NN>B<\\&.suppress-no-input> bit in"
 
 #. type: Plain text
 #: man/man9/mux_generic.9:43
-#, fuzzy
-#| msgid ""
-#| "This suppresses changing the output if all select lines are false.  This "
-#| "stops unwanted jumps in output between transitions of input but makes "
-#| "in00 unavailable."
 msgid ""
 "This suppresses changing the output if all select lines are false\\&. This "
 "stops unwanted jumps in output between transitions of input but makes in00 "
 "unavailable\\&."
 msgstr ""
 "Dies unterdrückt die Änderung der Ausgabe, wenn alle ausgewählten Zeilen "
-"falsch sind.  Dies verhindert unerwünschte Sprünge in der Ausgabe zwischen "
-"den Übergängen der Eingabe, macht aber in00 nicht verfügbar."
+"falsch sind\\&. Dies verhindert unerwünschte Sprünge in der Ausgabe zwischen "
+"den Übergängen der Eingabe, macht aber in00 nicht verfügbar\\&."
 
 #. type: Plain text
 #: man/man9/mux_generic.9:46
-#, fuzzy
-#| msgid "B<mux-gen.>I<NN>B<.debounce-us> unsigned in "
 msgid "B<mux-gen\\&.>I<NN>*B<\\&.debounce-us> unsigned in"
-msgstr "B<mux-gen.>I<NN>B<.debounce-us> unsigned in "
+msgstr "B<mux-gen\\&.>I<NN>*B<\\&.debounce-us> unsigned in"
 
 #. type: Plain text
 #: man/man9/mux_generic.9:50
-#, fuzzy
-#| msgid ""
-#| "sets debounce time in microseconds, e.g. 100000 = a tenth of a second.  "
-#| "The selection inputs must be stable this long before the output changes.  "
-#| "This helps to ignore 'noisy' switches."
 msgid ""
 "sets debounce time in microseconds, e\\&.g\\&. 100000 = a tenth of a "
 "second\\&. The selection inputs must be stable this long before the output "
 "changes\\&. This helps to ignore I<noisy> switches\\&."
 msgstr ""
 "legt die Entkopplungszeit in Mikrosekunden fest, z. B. 100000 = eine "
-"Zehntelsekunde.  Die Auswahleingänge müssen so lange stabil sein, bevor sich "
-"der Ausgang ändert.  Dies hilft, \"verrauschte\" Schalter zu ignorieren."
+"Zehntelsekundex\\&  Die Auswahleingänge müssen so lange stabil sein, bevor "
+"sich der Ausgang ändert\\&. Dies hilft, \"verrauschte\" Schalter zu "
+"ignorieren\\&."
 
 #. type: Plain text
 #: man/man9/mux_generic.9:53
@@ -275512,6 +275064,9 @@ msgid ""
 ".RS 4\n"
 ".\\}\n"
 msgstr ""
+".if  n \\{\\\n"
+".RS 4\n"
+".\\}\n"
 
 #. type: Plain text
 #: man/man9/pid.9:122
@@ -275561,6 +275116,9 @@ msgid ""
 ".RE\n"
 ".\\}\n"
 msgstr ""
+".if  n \\{\\\n"
+".RE\n"
+".\\}\n"
 
 #. type: Plain text
 #: man/man9/pid.9:128
@@ -277190,7 +276748,7 @@ msgstr "B<plasmac.debug-print> bit in "
 #. type: Plain text
 #: man/man9/plasmac.9:138
 msgid "perfom a dry run without probing"
-msgstr ""
+msgstr "führe Probelauf durch ohne Tasten (engl. probing)"
 
 #. type: TP
 #: man/man9/plasmac.9:138

@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-07-11 21:45+0100\n"
-"PO-Revision-Date: 2025-07-30 13:45+0000\n"
+"PO-Revision-Date: 2025-08-04 15:02+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -2268,6 +2268,13 @@ msgid ""
 "pause, resume, and step accelerators are 'r', 'p', 's', and 'a', "
 "respectively, lower or upper case."
 msgstr ""
+"No fundo do ecrã principal está uma etiqueta que mostra o programa atual, ou "
+"o último programa carregado. Abaixo disto está uma linha com botões de "
+"comando para Abrir, Correr, Pausar, Retomar, ou avançar um Passo no "
+"programa. O botão de Abrir é idêntico ao menu Ficheiro->Abrir... no topo, "
+"assim como o acelerador 'o' ou 'O'. Os aceleradores de correr, pausar, "
+"retomar, e passo são 'r', 'p', 's', e 'a', respetivamente, em minúsculas ou "
+"maiúsculas."
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:236
@@ -2276,6 +2283,9 @@ msgid ""
 "program. The display window is moved through the program so that the "
 "currently executing line is always at the top."
 msgstr ""
+"A janela no fundo mostra algumas linhas de texto do programa actual "
+"carregado. A janela de mostrador é movida pelo programa para que a linha "
+"actual em execução fique sempre no topo."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:237
@@ -2321,6 +2331,41 @@ msgid ""
 "b       take spindle brake off\n"
 "Alt-b   put spindle brake on\n"
 msgstr ""
+"Escape  aborta movimento                        <-|\n"
+"F1      comuta estado estop/estop reset        |\n"
+"F2      comuta estado de máquina desligada/ligada   |- também funciona em "
+"modo MDI\n"
+"F3      Modo manual                           |\n"
+"F4      Modo auto                            |\n"
+"F5      Modo MDI                            <-|\n"
+"F6      reinicia o interpretador\n"
+"F7      comuta névoa ligada/desligada\n"
+"F8      comuta inundar ligado/esligado\n"
+"F9      comuta fuso avançar/desligado\n"
+"F10     comuta fuso reverter/desligado\n"
+"F11     abranda velocidade do fuso              <-|- também funciona em modo "
+"MDI\n"
+"F12     aumenta velocidade do fuso              <-|\n"
+"x       seleciona eixo X\n"
+"y       seleciona eixo Y\n"
+"z       seleciona eixo Z\n"
+"Seta Esquerda, Direita  move eixo X\n"
+"Seta Cima, Baixo     move eixo Y\n"
+"Page Up, Down      move eixo Z\n"
+"Home    posição inicial do eixo selecionado\n"
+"<, >    reduz ou aumenta velocidade do eixo\n"
+"c/C     seleciona movimento contínuo\n"
+"i/I     seleciona movimento incremental, e comuta entre incrementos\n"
+"1-9,0   define sobreposição de alimentação para 10%-90%, 0 é 100%\n"
+"@       comuta mostrador de posição comandada/atual\n"
+"#       comuta mostrador de posição absoluta/relativa\n"
+"o/O     abre um programa\n"
+"r/R     corre um programa aberto\n"
+"p/P     pausa um programa em execução\n"
+"s/S     retoma um programa em pausa\n"
+"a/A     passo de uma linha em programa em pausa\n"
+"b       destrava o fuso\n"
+"Alt-b   trava o fuso\n"
 
 #. type: Plain text
 #: help/tklinuxcnc.adoc:278
@@ -2329,6 +2374,9 @@ msgid ""
 "that can be typed in. F1-F5 work in MDI, as do the spindle speed change keys "
 "F11 and F12."
 msgstr ""
+"Note que o modo MDI desativa a maioria das teclas, pois elas são símbolos "
+"válidos que podem ser escritos, F1-F5 funcionam em MDI, assim como as teclas "
+"de mudança de velocidade do fuso F11 e F12."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:279
@@ -2344,12 +2392,16 @@ msgid ""
 "Sciences (NCMS) on the Next Generation Controller (NGC)  project. The "
 "dialect is similar to the Fanuc series of CNCs."
 msgstr ""
+"O EMC corre um dialeto de \"códigos-G\" RS-274 que originaram de Allen-"
+"Bradley como parte do seu trabalho para o National Center for Manufacturing "
+"Sciences (NCMS) no projeto Next Generation Controller (NGC). O dialeto é "
+"semelhante às séries Fanuc dos CNCs."
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:286 src/remap/remap.adoc:262
 #, no-wrap
 msgid "G-codes"
-msgstr ""
+msgstr "Códigos-G"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:289 help/tklinuxcnc.adoc:339 src/gcode/g-code.adoc:60
@@ -2420,7 +2472,7 @@ msgstr "G02 X Y Z I J"
 #: help/tklinuxcnc.adoc:293
 #, no-wrap
 msgid "clockwise circular feed (helical with Z)"
-msgstr ""
+msgstr "alimentação circular no sentido do relógio (helicoidal com Z)"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:293
@@ -2432,7 +2484,7 @@ msgstr "G03 X Y Z I J"
 #: help/tklinuxcnc.adoc:294
 #, no-wrap
 msgid "counterclockwise circular feed (helical with Z)"
-msgstr ""
+msgstr "alimentação circular no sentido contrário do relógio (helicoidal com Z)"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:294
@@ -2444,7 +2496,7 @@ msgstr "G04 P<#>"
 #: help/tklinuxcnc.adoc:295
 #, no-wrap
 msgid "dwell # of seconds"
-msgstr ""
+msgstr "habitar # de segundos"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:295
@@ -2469,7 +2521,7 @@ msgstr "G17"
 #: help/tklinuxcnc.adoc:297
 #, no-wrap
 msgid "XY plane circular interpolation"
-msgstr ""
+msgstr "Interpolação circular de plano XY"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:297 src/gcode/overview.adoc:494
@@ -2482,7 +2534,7 @@ msgstr "G18"
 #: help/tklinuxcnc.adoc:298
 #, no-wrap
 msgid "ZX plane circular interpolation"
-msgstr ""
+msgstr "Interpolação circular de plano ZX"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:298 src/gcode/overview.adoc:495
@@ -2495,7 +2547,7 @@ msgstr "G19"
 #: help/tklinuxcnc.adoc:299
 #, no-wrap
 msgid "YZ plane circular interpolation"
-msgstr ""
+msgstr "Interpolação circular de plano YZ"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:299 src/remap/remap.adoc:1849
@@ -2533,7 +2585,7 @@ msgstr "G40"
 #: help/tklinuxcnc.adoc:302
 #, no-wrap
 msgid "cancel cutter compensation"
-msgstr ""
+msgstr "cancela compensação do cortador"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:302
@@ -2545,7 +2597,7 @@ msgstr "G41 D<#>"
 #: help/tklinuxcnc.adoc:303
 #, no-wrap
 msgid "cutter compensation for tool <#>, tool on left"
-msgstr ""
+msgstr "compensação de corte para ferramenta <#>, ferramenta na esquerda"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:303
@@ -2557,7 +2609,7 @@ msgstr "G42 D<#>"
 #: help/tklinuxcnc.adoc:304
 #, no-wrap
 msgid "cutter compensation for tool <#>, tool on right"
-msgstr ""
+msgstr "compensação de corte para ferramenta <#>, ferramenta na direita"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:304
@@ -2621,7 +2673,7 @@ msgstr "G55"
 #: help/tklinuxcnc.adoc:309
 #, no-wrap
 msgid "\"\" for system #2, from G10 L2 P2"
-msgstr ""
+msgstr "\"\" para sistema #2, de G10 L2 P2"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:309 src/gcode/coordinates.adoc:162
@@ -2635,7 +2687,7 @@ msgstr "G56"
 #: help/tklinuxcnc.adoc:310
 #, no-wrap
 msgid "\"\" for system #3, from G10 L2 P3"
-msgstr ""
+msgstr "\"\" para sistema #3, de G10 L2 P3"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:310 src/gcode/coordinates.adoc:162
@@ -2649,7 +2701,7 @@ msgstr "G57"
 #: help/tklinuxcnc.adoc:311
 #, no-wrap
 msgid "\"\" for system #4, from G10 L2 P4"
-msgstr ""
+msgstr "\"\" para sistema #4, de G10 L2 P4"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:311 src/gcode/coordinates.adoc:162
@@ -2663,7 +2715,7 @@ msgstr "G58"
 #: help/tklinuxcnc.adoc:312
 #, no-wrap
 msgid "\"\" for system #5, from G10 L2 P5"
-msgstr ""
+msgstr "\"\" para sistema #5, de G10 L2 P5"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:312 src/gcode/coordinates.adoc:162
@@ -2677,7 +2729,7 @@ msgstr "G59"
 #: help/tklinuxcnc.adoc:313
 #, no-wrap
 msgid "\"\" for system #6, from G10 L2 P6"
-msgstr ""
+msgstr "\"\" para sistema #6, de G10 L2 P6"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:313 src/gcode/coordinates.adoc:162
@@ -2691,7 +2743,7 @@ msgstr "G59.1"
 #: help/tklinuxcnc.adoc:314
 #, no-wrap
 msgid "\"\" for system #7, G10 L2 P7"
-msgstr ""
+msgstr "\"\" para sistema #7, G10 L2 P7"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:314 src/gcode/coordinates.adoc:162
@@ -2731,7 +2783,7 @@ msgstr "G61"
 #: help/tklinuxcnc.adoc:317 src/gcode/machining-center.adoc:257
 #, no-wrap
 msgid "exact stop mode"
-msgstr ""
+msgstr "modo de paragem exata"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:317 src/remap/remap.adoc:1917
@@ -2743,7 +2795,7 @@ msgstr "G64"
 #: help/tklinuxcnc.adoc:318
 #, no-wrap
 msgid "cutting mode"
-msgstr ""
+msgstr "modo de cortar"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:318 src/gcode/overview.adoc:475
@@ -2955,7 +3007,7 @@ msgstr ""
 #: help/tklinuxcnc.adoc:336 src/remap/remap.adoc:265
 #, no-wrap
 msgid "M-codes"
-msgstr ""
+msgstr "códigos-M"
 
 #. type: Index entry
 #: help/tklinuxcnc.adoc:340 src/gcode/m-code.adoc:42
@@ -2967,7 +3019,7 @@ msgstr "M0"
 #: help/tklinuxcnc.adoc:341
 #, no-wrap
 msgid "optional program stop"
-msgstr ""
+msgstr "parar programa opcional"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:341
@@ -2979,7 +3031,7 @@ msgstr "M1"
 #: help/tklinuxcnc.adoc:342
 #, no-wrap
 msgid "program stop"
-msgstr ""
+msgstr "parar o programa"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:342
@@ -3003,7 +3055,7 @@ msgstr "M3"
 #: help/tklinuxcnc.adoc:344
 #, no-wrap
 msgid "turn spindle clockwise, e.g., S1000 M3 for 1000 rpm"
-msgstr ""
+msgstr "roda fuso no sentido do relógio, ex. S1000 M3 para 1000 rpm"
 
 #. type: Index entry
 #: help/tklinuxcnc.adoc:344 src/gcode/m-code.adoc:97
@@ -3015,7 +3067,7 @@ msgstr "M4"
 #: help/tklinuxcnc.adoc:345
 #, no-wrap
 msgid "turn spindle counterclockwise"
-msgstr ""
+msgstr "roda fuso ao contrário do relógio"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:345
@@ -3027,7 +3079,7 @@ msgstr "M5"
 #: help/tklinuxcnc.adoc:346
 #, no-wrap
 msgid "turn spindle off"
-msgstr ""
+msgstr "desliga fuso"
 
 #. type: Title ====
 #: help/tklinuxcnc.adoc:346 src/code/code-notes.adoc:1198
@@ -3051,7 +3103,7 @@ msgstr "M7"
 #: help/tklinuxcnc.adoc:348
 #, no-wrap
 msgid "mist coolant on"
-msgstr ""
+msgstr "névoa refrigerante ligada"
 
 #. type: Index entry
 #: help/tklinuxcnc.adoc:348 src/gcode/m-code.adoc:194
@@ -3063,7 +3115,7 @@ msgstr "M8"
 #: help/tklinuxcnc.adoc:349
 #, no-wrap
 msgid "flood coolant on"
-msgstr ""
+msgstr "inundação de refrigerante ligada"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:349
@@ -3075,7 +3127,7 @@ msgstr "M9"
 #: help/tklinuxcnc.adoc:350
 #, no-wrap
 msgid "all coolant off"
-msgstr ""
+msgstr "todo o refrigerante desligado"
 
 #. type: Index entry
 #: help/tklinuxcnc.adoc:350 src/gcode/m-code.adoc:256
@@ -3165,7 +3217,7 @@ msgstr ".."
 #: help/tklinuxcnc.adoc:358
 #, no-wrap
 msgid "digital IO control"
-msgstr ""
+msgstr "controle IO digital"
 
 #. type: Table
 #: help/tklinuxcnc.adoc:358
@@ -3188,13 +3240,13 @@ msgstr "comandos definidos pelo utilizador"
 #. type: Plain text
 #: help/tklinuxcnc.adoc:363
 msgid "(check the user manual for details)."
-msgstr ""
+msgstr "(veja o manual de utilizador para detalhes)."
 
 #. type: Title ==
 #: help/tklinuxcnc.adoc:364
 #, no-wrap
 msgid "Frequently Asked Questions (FAQ)"
-msgstr ""
+msgstr "Perguntas Frequentes (FAQ)"
 
 #. type: Labeled list
 #: help/tklinuxcnc.adoc:367
@@ -3289,6 +3341,8 @@ msgid ""
 "$ linuxcnc_var LINUXCNC_AUX_EXAMPLES\n"
 "/usr/share/linuxcnc/aux_examples\n"
 msgstr ""
+"$ linuxcnc_var LINUXCNC_AUX_EXAMPLES\n"
+"/usr/share/linuxcnc/aux_examples\n"
 
 #. type: Plain text
 #: src/code/adding-configs.adoc:19
@@ -3305,7 +3359,7 @@ msgstr ""
 #: src/code/adding-configs.adoc:22
 #, no-wrap
 msgid "export LINUXCNC_AUX_CONFIGS=~/myconfigs:/opt/otherconfigs\n"
-msgstr ""
+msgstr "export LINUXCNC_AUX_CONFIGS=~/myconfigs:/opt/otherconfigs\n"
 
 #. type: Title =
 #: src/code/building-linuxcnc.adoc:4
@@ -3425,6 +3479,7 @@ msgstr ""
 #, no-wrap
 msgid "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
 msgstr ""
+"$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:62
@@ -3467,7 +3522,7 @@ msgstr ""
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:75
 msgid "For the impatient, try this:"
-msgstr ""
+msgstr "Para os impacientes, tentem isto:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:82
@@ -3479,6 +3534,11 @@ msgid ""
 "$ ./configure --with-realtime=uspace\n"
 "$ make\n"
 msgstr ""
+"$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
+"$ cd linuxcnc-source-dir/src\n"
+"$ ./autogen.sh\n"
+"$ ./configure --with-realtime=uspace\n"
+"$ make\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:87
@@ -3529,7 +3589,7 @@ msgstr ""
 #: src/code/building-linuxcnc.adoc:105
 #, no-wrap
 msgid "Supported Platforms"
-msgstr ""
+msgstr "Plataformas Suportadas"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:109
@@ -5913,7 +5973,7 @@ msgstr ""
 #: src/code/code-notes.adoc:792
 #, no-wrap
 msgid "LinkedList"
-msgstr ""
+msgstr "LinkedList"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:797
@@ -5926,7 +5986,7 @@ msgstr ""
 #: src/code/code-notes.adoc:798
 #, no-wrap
 msgid "LinkedListNode"
-msgstr ""
+msgstr "LinkedListNode"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:803
@@ -5944,7 +6004,7 @@ msgstr ""
 #: src/code/code-notes.adoc:806
 #, no-wrap
 msgid "SharedMemory"
-msgstr ""
+msgstr "SharedMemory"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:811
@@ -5971,7 +6031,7 @@ msgstr ""
 #: src/code/code-notes.adoc:818
 #, no-wrap
 msgid "Timer"
-msgstr ""
+msgstr "Timer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:824
@@ -6022,7 +6082,7 @@ msgstr ""
 #: src/code/code-notes.adoc:849
 #, no-wrap
 msgid "CMS"
-msgstr ""
+msgstr "CMS"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:859
@@ -6051,7 +6111,7 @@ msgstr ""
 #: src/code/code-notes.adoc:867
 #, no-wrap
 msgid "CMS_buffer.png"
-msgstr ""
+msgstr "CMS_buffer.png"
 
 #. type: Block title
 #: src/code/code-notes.adoc:869
@@ -6112,7 +6172,7 @@ msgstr ""
 #. type: Plain text
 #: src/code/code-notes.adoc:895
 msgid "'name' - is the identifier of the buffer."
-msgstr ""
+msgstr "'name' - é o identificador do buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:896
@@ -6165,7 +6225,7 @@ msgstr ""
 #: src/code/code-notes.adoc:905
 #, no-wrap
 msgid "Type specific configs"
-msgstr ""
+msgstr "Configurações específicas do tipo"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:911
@@ -6871,12 +6931,12 @@ msgstr ""
 #: src/code/code-notes.adoc:1176
 #, no-wrap
 msgid "G-codes affecting tools"
-msgstr ""
+msgstr "Ferramentas que afetam códigos-G"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1179
 msgid "The G-codes that use or affect tool information are:"
-msgstr ""
+msgstr "Os códigos-G que usam ou afetam informação de ferramenta são:"
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1180
@@ -7069,7 +7129,7 @@ msgstr "G10 L1/L10/L11"
 #. type: Plain text
 #: src/code/code-notes.adoc:1239
 msgid "Modifies the tool table."
-msgstr ""
+msgstr "Modifica a tabela da ferramenta."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1241
@@ -7101,7 +7161,7 @@ msgstr ""
 #. type: Plain text
 #: src/code/code-notes.adoc:1247
 msgid "Figures out what the new offsets should be."
-msgstr ""
+msgstr "Descobre o que os novos desvios devem ser."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1248
@@ -7512,7 +7572,7 @@ msgstr ""
 #: src/code/code-notes.adoc:1379
 #, no-wrap
 msgid "`status.motion.traj.axes` (removed)"
-msgstr ""
+msgstr "`status.motion.traj.axes` (removido)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1381
@@ -7524,7 +7584,7 @@ msgstr ""
 #: src/code/code-notes.adoc:1382
 #, no-wrap
 msgid "`status.motion.traj.joints`"
-msgstr ""
+msgstr "`status.motion.traj.joints`"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1386
@@ -7604,7 +7664,7 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:4
 #, no-wrap
 msgid "Contributing to LinuxCNC"
-msgstr ""
+msgstr "Contribuir para o LinuxCNC"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:17
@@ -7639,6 +7699,8 @@ msgid ""
 "Via IRC, at irc://irc.libera.chat/%23linuxcnc-devel[#linuxcnc-devel] on "
 "https://libera.chat/[Libera.chat]."
 msgstr ""
+"Via IRC, em irc://irc.libera.chat/%23linuxcnc-devel[#linuxcnc-devel] em "
+"https://libera.chat/[Libera.chat]."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:28
@@ -7651,7 +7713,7 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:29
 #, no-wrap
 msgid "The LinuxCNC Source Forge project"
-msgstr ""
+msgstr "O projeto LinuxCNC Source Forge"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:33
@@ -7677,7 +7739,7 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:39
 #, no-wrap
 msgid "LinuxCNC official Git repo"
-msgstr ""
+msgstr "Repositório Git oficial do LinuxCNC"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:42
@@ -7694,7 +7756,7 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:47
 #, no-wrap
 msgid "git clone https://github.com/linuxcnc/linuxcnc linuxcnc-dev\n"
-msgstr ""
+msgstr "git clone https://github.com/linuxcnc/linuxcnc linuxcnc-dev\n"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:51
@@ -7850,7 +7912,7 @@ msgstr ""
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:114
 msgid "Clone the git repo."
-msgstr ""
+msgstr "Clonar o repositório git."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:115
@@ -7939,6 +8001,8 @@ msgid ""
 "git config --global user.name \"Your full name\"\n"
 "git config --global user.email \"you@example.com\"\n"
 msgstr ""
+"git config --global user.name \"Seu nome completo\"\n"
+"git config --global user.email \"você@exemplo.com\"\n"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:137
@@ -7950,13 +8014,13 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:138
 #, no-wrap
 msgid "Effective use of git"
-msgstr ""
+msgstr "Uso efetivo do git"
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:140
 #, no-wrap
 msgid "Commit contents"
-msgstr ""
+msgstr "Cometer conteúdos"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:144
@@ -7969,7 +8033,7 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:145
 #, no-wrap
 msgid "Write good commit messages"
-msgstr ""
+msgstr "Escreva boas mensagens de cometer"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:149
@@ -7990,7 +8054,7 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:154
 #, no-wrap
 msgid "Commit to the proper branch"
-msgstr ""
+msgstr "Cometa para o ramo apropriado"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:159
@@ -8100,7 +8164,7 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:208
 #, no-wrap
 msgid "Make sure every commit builds"
-msgstr ""
+msgstr "Certifique que tudo o que foi cometido compila"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:216
@@ -8213,7 +8277,7 @@ msgstr ""
 #: src/code/contributing-to-linuxcnc.adoc:268
 #, no-wrap
 msgid "Other ways to contribute"
-msgstr ""
+msgstr "Outras maneiras de contribuir"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:272
@@ -8235,13 +8299,13 @@ msgstr ""
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:276
 msgid "Helping test experimental features"
-msgstr ""
+msgstr "Ajudar a testar funcionalidades experimentais"
 
 #. type: Title =
 #: src/code/nml-messages.adoc:5
 #, no-wrap
 msgid "NML Messages"
-msgstr ""
+msgstr "Mensagens NML"
 
 #. type: Plain text
 #: src/code/nml-messages.adoc:9
@@ -8250,6 +8314,8 @@ msgid ""
 "List of NML messages.\n"
 "For details see `src/emc/nml_intf/emc.hh`."
 msgstr ""
+"Lista de mensagens NML.\n"
+"Para detalhes veja `src/emc/nml_intf/emc.hh`."
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:11
@@ -67508,7 +67574,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1618
 #, no-wrap
 msgid "images/combi_dro.png"
-msgstr ""
+msgstr "images/combi_dro.png"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1624
@@ -67523,7 +67589,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1627
 #, no-wrap
 msgid "IconView (File Select)"
-msgstr ""
+msgstr "IconView (Seleção de Ficheiro)"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1630
@@ -67531,6 +67597,8 @@ msgid ""
 "This is a touch screen friendly widget to select a file and to change "
 "directories."
 msgstr ""
+"Esta é uma widget amiga de ecrã de toque para selecionar um ficheiro e mudar "
+"de directórios."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1634
@@ -67541,7 +67609,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1635
 #, no-wrap
 msgid "icon_size"
-msgstr ""
+msgstr "icon_size"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1639
@@ -67556,7 +67624,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1639
 #, no-wrap
 msgid "start_dir"
-msgstr ""
+msgstr "start_dir"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1643
@@ -67571,7 +67639,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1643
 #, no-wrap
 msgid "jump_to_dir"
-msgstr ""
+msgstr "jump_to_dir"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1647
@@ -67586,7 +67654,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1647
 #, no-wrap
 msgid "filetypes"
-msgstr ""
+msgstr "filetypes"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1651
@@ -67601,7 +67669,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1651
 #, no-wrap
 msgid "sortorder"
-msgstr ""
+msgstr "sortorder"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1654
@@ -67757,11 +67825,13 @@ msgid ""
 "`buttonname` is one of `btn_home`, `btn_dir_up`, `btn_sel_prev`, "
 "`btn_sel_next`, `btn_jump_to` or `btn_select`."
 msgstr ""
+"`buttonname` é um de `btn_home`, `btn_dir_up`, `btn_sel_prev`, `btn_sel_next`"
+", `btn_jump_to` ou `btn_select`."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1724
 msgid "`state` is a boolean and will be True or False."
-msgstr ""
+msgstr "`state` é um booleano e será True ou False."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1727
@@ -67776,19 +67846,19 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1728
 #, no-wrap
 msgid "Iconview Example"
-msgstr ""
+msgstr "Exemplo de Vista de Ícones"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1729
 #, no-wrap
 msgid "images/iconview.png"
-msgstr ""
+msgstr "images/iconview.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1732
 #, no-wrap
 msgid "Calculator widget"
-msgstr ""
+msgstr "Widget de calculadora"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1736
@@ -67807,7 +67877,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1741
 #, no-wrap
 msgid "is_editable"
-msgstr ""
+msgstr "is_editable"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1743
@@ -67819,7 +67889,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1865
 #, no-wrap
 msgid "font"
-msgstr ""
+msgstr "font"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1745
@@ -67863,7 +67933,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1766
 msgid "`[widget name].set_editable(True)` +"
-msgstr ""
+msgstr "`[widget name].set_editable(True)` +"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1768
@@ -67928,7 +67998,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1791
 msgid "Show lathe format"
-msgstr ""
+msgstr "Mostra formato do torno"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:1800
@@ -68049,13 +68119,13 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1839
 #, no-wrap
 msgid "Tooleditor Example"
-msgstr ""
+msgstr "Exemplo de Tooleditor"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1840
 #, no-wrap
 msgid "images/gtk-tooledit.png"
-msgstr ""
+msgstr "images/gtk-tooledit.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1843
@@ -68076,7 +68146,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1857
 msgid "Display in metrice units"
-msgstr ""
+msgstr "Mostrador em unidades métricas"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1861
@@ -68228,13 +68298,13 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1915
 #, no-wrap
 msgid "Offsetpage Example"
-msgstr ""
+msgstr "Exemplo de Offsetpage"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1916
 #, no-wrap
 msgid "images/offsetpage.png"
-msgstr ""
+msgstr "images/offsetpage.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1919
@@ -68258,7 +68328,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1928
 msgid "Search for text, undo and redo changes."
-msgstr ""
+msgstr "Procura por texto, desfaz e refaz alterações."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1929
@@ -68344,19 +68414,19 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1956
 #, no-wrap
 msgid "Sourceview Example"
-msgstr ""
+msgstr "Exemplo de Sourceview"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:1957
 #, no-wrap
 msgid "images/hal_sourceview.png"
-msgstr ""
+msgstr "images/hal_sourceview.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:1960
 #, no-wrap
 msgid "MDI history"
-msgstr ""
+msgstr "História de MDI"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1964
@@ -68370,7 +68440,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1967
 #, no-wrap
 msgid "font_size_tree"
-msgstr ""
+msgstr "font_size_tree"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1970
@@ -68384,7 +68454,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1970
 #, no-wrap
 msgid "font_size_entry"
-msgstr ""
+msgstr "font_size_entry"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1973
@@ -68398,7 +68468,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1973
 #, no-wrap
 msgid "use_double_click"
-msgstr ""
+msgstr "use_double_click"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:1976
@@ -68444,7 +68514,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:1994
 #, no-wrap
 msgid "images/small-screenshot.png"
-msgstr ""
+msgstr "images/small-screenshot.png"
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:1996
@@ -68517,13 +68587,13 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2018
 #, no-wrap
 msgid "Action Widgets"
-msgstr ""
+msgstr "Widgets de Acção"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:2019
 #, no-wrap
 msgid "images/vcp-actions.png"
-msgstr ""
+msgstr "images/vcp-actions.png"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2022
@@ -68534,7 +68604,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2023
 #, no-wrap
 msgid "VCP Action Widgets"
-msgstr ""
+msgstr "Widgets de Acção VCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2027
@@ -68614,7 +68684,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2046
 msgid "There are options to"
-msgstr ""
+msgstr "Existem opções para"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2048
@@ -68798,13 +68868,13 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2114
 #, no-wrap
 msgid "Action_MDI Simple Example"
-msgstr ""
+msgstr "Exemplo Simples de Action_MDI"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:2115
 #, no-wrap
 msgid "images/whoareyou.png"
-msgstr ""
+msgstr "images/whoareyou.png"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2119
@@ -68868,13 +68938,13 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2134
 #, no-wrap
 msgid "Action_MDI Parameter Passing Example"
-msgstr ""
+msgstr "Exemplo de Passar Parâmetro de Action_MDI"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:2135
 #, no-wrap
 msgid "images/speed.png"
-msgstr ""
+msgstr "images/speed.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2137
@@ -68901,13 +68971,13 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2145
 #, no-wrap
 msgid "Action_MDI Advanced Example"
-msgstr ""
+msgstr "Exemplo Avançado de Action_MDI"
 
 #. type: Target for macro image
 #: src/gui/gladevcp.adoc:2146
 #, no-wrap
 msgid "images/oword.png"
-msgstr ""
+msgstr "images/oword.png"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2148
@@ -69013,7 +69083,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2196
 msgid "state-related:"
-msgstr ""
+msgstr "relacionado-com-estado:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2197
@@ -69038,7 +69108,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2201
 msgid "mode-related:"
-msgstr ""
+msgstr "relacionado-com-modo:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2202
@@ -69065,37 +69135,37 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2206
 msgid "`interp-run`"
-msgstr ""
+msgstr "`interp-run`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2207
 msgid "`interp-idle`"
-msgstr ""
+msgstr "`interp-idle`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2208
 msgid "`interp-paused`"
-msgstr ""
+msgstr "`interp-paused`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2209
 msgid "`interp-reading`"
-msgstr ""
+msgstr "`interp-reading`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2210
 msgid "`interp-waiting`"
-msgstr ""
+msgstr "`interp-waiting`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2211
 msgid "`file-loaded`"
-msgstr ""
+msgstr "`file-loaded`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2212
 msgid "`line-changed`"
-msgstr ""
+msgstr "`line-changed`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2213
@@ -69105,24 +69175,24 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2214
 msgid "`all-homed`"
-msgstr ""
+msgstr "`all-homed`"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2215
 msgid "`not-all-homed`"
-msgstr ""
+msgstr "`not-all-homed`"
 
 #. type: Title ==
 #: src/gui/gladevcp.adoc:2217
 #, no-wrap
 msgid "GladeVCP Programming"
-msgstr ""
+msgstr "Programação em GladeVCP"
 
 #. type: Title ===
 #: src/gui/gladevcp.adoc:2219
 #, no-wrap
 msgid "User Defined Actions"
-msgstr ""
+msgstr "Acções Definidas pelo Utilizador"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2223
@@ -69166,7 +69236,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2233
 #, no-wrap
 msgid "Core Library"
-msgstr ""
+msgstr "Biblioteca do Núcleo"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2236
@@ -69267,6 +69337,11 @@ msgid ""
 "    nhits += 1\n"
 "    gtkobj.set_label(\"hits: %d\" % nhits)\n"
 msgstr ""
+"nhits = 0\n"
+"def on_button_press(gtkobj,data=None):\n"
+"    global nhits\n"
+"    nhits += 1\n"
+"    gtkobj.set_label(\"hits: %d\" % nhits)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2284
@@ -69349,12 +69424,12 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2309
 #, no-wrap
 msgid "Programming model"
-msgstr ""
+msgstr "Modelo de programação"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2312
 msgid "The overall approach is as follows:"
-msgstr ""
+msgstr "A abordagem geral é como se segue:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2314
@@ -69483,7 +69558,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2366
 #, no-wrap
 msgid "GladeVCP-specific signals"
-msgstr ""
+msgstr "Sinais específicos de GladeVCP"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2374
@@ -69540,7 +69615,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2402
 msgid "The arguments are:"
-msgstr ""
+msgstr "Os argumentos são:"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2404
@@ -69583,7 +69658,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2414
 #, no-wrap
 msgid "Initialization sequence"
-msgstr ""
+msgstr "Sequência de inicialização"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2419
@@ -69881,6 +69956,10 @@ msgid ""
 "self.d = True\n"
 "self.c = \"a string\"\n"
 msgstr ""
+"self.nhits = 0\n"
+"self.a = 1.67\n"
+"self.d = True\n"
+"self.c = \"a string\"\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2536
@@ -69916,7 +69995,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2543
 msgid "Create an INI file with default values."
-msgstr ""
+msgstr "Cria um ficheiro INI com valores predefinidos."
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2543
@@ -69974,6 +70053,10 @@ msgid ""
 "def on_destroy(self,obj,data=None):\n"
 "    self.ini.save_state(self)\n"
 msgstr ""
+"import gtk\n"
+"...\n"
+"def on_destroy(self,obj,data=None):\n"
+"    self.ini.save_state(self)\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2564
@@ -70161,6 +70244,10 @@ msgid ""
 "import hal\n"
 "import hal_glib\n"
 msgstr ""
+"import linuxcnc\n"
+"import os\n"
+"import hal\n"
+"import hal_glib\n"
 
 #. type: delimited block -
 #: src/gui/gladevcp.adoc:2662 src/gui/gstat.adoc:108 src/gui/gstat.adoc:152
@@ -70240,6 +70327,8 @@ msgid ""
 "import hal_glib\n"
 "import hal\n"
 msgstr ""
+"import hal_glib\n"
+"import hal\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2699
@@ -70298,7 +70387,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2725
 #, no-wrap
 msgid "FAQ"
-msgstr ""
+msgstr "FAQ"
 
 #. type: Labeled list
 #: src/gui/gladevcp.adoc:2729
@@ -70413,7 +70502,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2767
 #, no-wrap
 msgid "Troubleshooting"
-msgstr ""
+msgstr "Resolução de problemas"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2771
@@ -70510,7 +70599,7 @@ msgstr ""
 #: src/gui/gladevcp.adoc:2801
 #, no-wrap
 msgid "Auxiliary GladeVCP Applications"
-msgstr ""
+msgstr "Aplicações GladeVCP Auxiliares"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2804
@@ -70530,6 +70619,10 @@ msgid ""
 "$ linuxcnc_var LINUXCNC_AUX_EXAMPLES\n"
 "/usr/share/linuxcnc/aux_examples\n"
 msgstr ""
+"$ linuxcnc_var LINUXCNC_AUX_GLADEVCP\n"
+"/usr/share/linuxcnc/aux_gladevcp\n"
+"$ linuxcnc_var LINUXCNC_AUX_EXAMPLES\n"
+"/usr/share/linuxcnc/aux_examples\n"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2814
@@ -70604,17 +70697,17 @@ msgstr ""
 #: src/gui/gladevcp-libraries.adoc:16
 #, no-wrap
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:19
 msgid "Info is a library to collect and filters data from the INI file."
-msgstr ""
+msgstr "Info é uma biblioteca para recolher e filtrar dados do ficheiro INI."
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:21
 msgid "The available data and defaults:"
-msgstr ""
+msgstr "Os dados disponíveis e predefinições:"
 
 #. TODO convert to definition list ?
 #. type: delimited block -
@@ -71259,92 +71352,92 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:80
 msgid "gmoccapy.ini"
-msgstr ""
+msgstr "gmoccapy.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:81
 msgid "gmoccapy_4_axis.ini"
-msgstr ""
+msgstr "gmoccapy_4_axis.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:82
 msgid "lathe_configs/gmoccapy_lathe.ini"
-msgstr ""
+msgstr "lathe_configs/gmoccapy_lathe.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:83
 msgid "lathe_configs/gmoccapy_lathe_imperial.ini"
-msgstr ""
+msgstr "lathe_configs/gmoccapy_lathe_imperial.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:84
 msgid "gmoccapy_left_panel.ini"
-msgstr ""
+msgstr "gmoccapy_left_panel.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:85
 msgid "gmoccapy_right_panel.ini"
-msgstr ""
+msgstr "gmoccapy_right_panel.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:86
 msgid "gmoccapy_messages.ini"
-msgstr ""
+msgstr "gmoccapy_messages.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:87
 msgid "gmoccapy_pendant.ini"
-msgstr ""
+msgstr "gmoccapy_pendant.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:88
 msgid "gmoccapy_sim_hardware_button.ini"
-msgstr ""
+msgstr "gmoccapy_sim_hardware_button.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:89
 msgid "gmoccapy_tool_sensor.ini"
-msgstr ""
+msgstr "gmoccapy_tool_sensor.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:90
 msgid "gmoccapy_with_user_tabs.ini"
-msgstr ""
+msgstr "gmoccapy_with_user_tabs.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:91
 msgid "gmoccapy_XYZAB.ini"
-msgstr ""
+msgstr "gmoccapy_XYZAB.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:92
 msgid "gmoccapy_XYZAC.ini"
-msgstr ""
+msgstr "gmoccapy_XYZAC.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:93
 msgid "gmoccapy_XYZCW.ini"
-msgstr ""
+msgstr "gmoccapy_XYZCW.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:94
 msgid "gmoccapy-JA/Gantry/gantry_mm.ini"
-msgstr ""
+msgstr "gmoccapy-JA/Gantry/gantry_mm.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:95
 msgid "gmoccapy-JA/scara/scara.ini"
-msgstr ""
+msgstr "gmoccapy-JA/scara/scara.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:96
 msgid "gmoccapy-JA/table-rotary-tilting/xyzac-trt.ini"
-msgstr ""
+msgstr "gmoccapy-JA/table-rotary-tilting/xyzac-trt.ini"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:97
 msgid "and a lot more ..."
-msgstr ""
+msgstr "e muitos mais..."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:99
@@ -71369,7 +71462,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:105
 #, no-wrap
 msgid "The DISPLAY Section"
-msgstr ""
+msgstr "A secção DISPLAY"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:119
@@ -71503,7 +71596,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:164
 #, no-wrap
 msgid "The TRAJ Section"
-msgstr ""
+msgstr "A secção TRAJ"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:167
@@ -71535,7 +71628,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:180 src/gui/qtdragon.adoc:397
 #, no-wrap
 msgid "Macro Buttons"
-msgstr ""
+msgstr "Botões de Macro"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:186
@@ -71553,6 +71646,8 @@ msgid ""
 "[RS274NGC]\n"
 "SUBROUTINE_PATH = macros\n"
 msgstr ""
+"[RS274NGC]\n"
+"SUBROUTINE_PATH = macros\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:195
@@ -71951,7 +72046,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:335
 #, no-wrap
 msgid "gladevcp h_buttonlist.glade\n"
-msgstr ""
+msgstr "gladevcp h_buttonlist.glade\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:339
@@ -72002,7 +72097,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:355
 #, no-wrap
 msgid "images/gmoccapy_embedded_tabs_small.png"
-msgstr ""
+msgstr "images/gmoccapy_embedded_tabs_small.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:362
@@ -72018,7 +72113,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:364
 msgid "Here are some examples:"
-msgstr ""
+msgstr "Aqui estão alguns exemplos:"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:368
@@ -72074,7 +72169,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:390
 msgid "The following three dialog types are available:"
-msgstr ""
+msgstr "Os seguintes tipos de diálogo em árvore estão disponíveis:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:392
@@ -72108,7 +72203,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:397
 #, no-wrap
 msgid "Example of User Message Configuration"
-msgstr ""
+msgstr "Exemplo de Configuração de Mensagem de Utilizador"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:403
@@ -72127,6 +72222,9 @@ msgid ""
 "MESSAGE_TYPE = yesnodialog\n"
 "MESSAGE_PINNAME = yesnodialog\n"
 msgstr ""
+"MESSAGE_TEXT = Isto é um teste de diálogo sim ou não\n"
+"MESSAGE_TYPE = yesnodialog\n"
+"MESSAGE_PINNAME = yesnodialog\n"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:411
@@ -72140,7 +72238,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:415
 msgid "Currently the formatting doesn't work."
-msgstr ""
+msgstr "Atualmente a formatação não funciona."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:421
@@ -72164,7 +72262,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:428
 #, no-wrap
 msgid "User Command File"
-msgstr ""
+msgstr "Ficheiro de Comando de Utilizador"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:433
@@ -72229,7 +72327,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:462
 #, no-wrap
 msgid "User CSS File"
-msgstr ""
+msgstr "Ficheiro CSS de Utilizador"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:466
@@ -72282,6 +72380,9 @@ msgid ""
 "    background: rgba(250,230,0,0.8);\n"
 "}\n"
 msgstr ""
+"button:checked {\n"
+"    background: rgba(250,230,0,0.8);\n"
+"}\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:490
@@ -72297,6 +72398,9 @@ msgid ""
 "Default is _WARNING_, that means _WARNING_, _ERROR_ and _CRITICAL_ are "
 "printed."
 msgstr ""
+"A ordem é _VERBOSE_, _DEBUG_, _INFO_, _WARNING_, _ERROR_, _CRITICAL_.  "
+"Predefinição é _WARNING_, que significa _WARNING_, _ERROR_ e _CRITICAL_ são "
+"escritos."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:495
@@ -72314,7 +72418,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:501
 msgid "using these parameters:"
-msgstr ""
+msgstr "usando estes parâmetros:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:507
@@ -72421,37 +72525,37 @@ msgstr ""
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:557
 msgid "*gmoccapy.v-button.button-0* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-0* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:558
 msgid "*gmoccapy.v-button.button-1* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-1* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:559
 msgid "*gmoccapy.v-button.button-2* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-2* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:560
 msgid "*gmoccapy.v-button.button-3* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-3* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:561
 msgid "*gmoccapy.v-button.button-4* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-4* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:562
 msgid "*gmoccapy.v-button.button-5* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-5* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:563
 msgid "*gmoccapy.v-button.button-6* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.v-button.button-6* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:565
@@ -72461,52 +72565,52 @@ msgstr ""
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:567
 msgid "*gmoccapy.h-button.button-0* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-0* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:568
 msgid "*gmoccapy.h-button.button-1* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-1* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:569
 msgid "*gmoccapy.h-button.button-2* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-2* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:570
 msgid "*gmoccapy.h-button.button-3* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-3* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:571
 msgid "*gmoccapy.h-button.button-4* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-4* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:572
 msgid "*gmoccapy.h-button.button-5* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-5* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:573
 msgid "*gmoccapy.h-button.button-6* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-6* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:574
 msgid "*gmoccapy.h-button.button-7* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-7* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:575
 msgid "*gmoccapy.h-button.button-8* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-8* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:576
 msgid "*gmoccapy.h-button.button-9* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.h-button.button-9* _(bit IN)_"
 
 #. type: delimited block =
 #: src/gui/gmoccapy.adoc:580
@@ -72542,26 +72646,26 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:587
 #, no-wrap
 msgid "Manual Mode"
-msgstr ""
+msgstr "Modo Manual"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:587
 #, no-wrap
 msgid "MDI Mode"
-msgstr ""
+msgstr "Modo MDI"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:588
 #, no-wrap
 msgid "Auto Mode"
-msgstr ""
+msgstr "Modo Automático"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:588 src/gui/gmoccapy.adoc:605
 #: src/gui/gmoccapy.adoc:622
 #, no-wrap
 msgid "gmoccapy.h-button.button-0"
-msgstr ""
+msgstr "gmoccapy.h-button.button-0"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:588
@@ -72579,14 +72683,14 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:589
 #, no-wrap
 msgid "open file"
-msgstr ""
+msgstr "abre ficheiro"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:589 src/gui/gmoccapy.adoc:606
 #: src/gui/gmoccapy.adoc:623
 #, no-wrap
 msgid "gmoccapy.h-button.button-1"
-msgstr ""
+msgstr "gmoccapy.h-button.button-1"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:589
@@ -72604,14 +72708,14 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:590
 #, no-wrap
 msgid "reload program"
-msgstr ""
+msgstr "recarrega programa"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:590 src/gui/gmoccapy.adoc:607
 #: src/gui/gmoccapy.adoc:624
 #, no-wrap
 msgid "gmoccapy.h-button.button-2"
-msgstr ""
+msgstr "gmoccapy.h-button.button-2"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:590
@@ -72623,20 +72727,20 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:591
 #, no-wrap
 msgid "run"
-msgstr ""
+msgstr "correr"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:591 src/gui/gmoccapy.adoc:608
 #: src/gui/gmoccapy.adoc:625
 #, no-wrap
 msgid "gmoccapy.h-button.button-3"
-msgstr ""
+msgstr "gmoccapy.h-button.button-3"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:591
 #, no-wrap
 msgid "open tool dialogs"
-msgstr ""
+msgstr "abre diálogos de ferramenta"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:591
@@ -72649,14 +72753,14 @@ msgstr ""
 #: src/man/man3/hal_stream.3.adoc:136
 #, no-wrap
 msgid "stop"
-msgstr ""
+msgstr "parar"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:592 src/gui/gmoccapy.adoc:609
 #: src/gui/gmoccapy.adoc:626
 #, no-wrap
 msgid "gmoccapy.h-button.button-4"
-msgstr ""
+msgstr "gmoccapy.h-button.button-4"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:592
@@ -72668,14 +72772,14 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:593
 #, no-wrap
 msgid "pause"
-msgstr ""
+msgstr "pausa"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:593 src/gui/gmoccapy.adoc:610
 #: src/gui/gmoccapy.adoc:627
 #, no-wrap
 msgid "gmoccapy.h-button.button-5"
-msgstr ""
+msgstr "gmoccapy.h-button.button-5"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:593
@@ -72687,14 +72791,14 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:594
 #, no-wrap
 msgid "step by step"
-msgstr ""
+msgstr "passo a passo"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:594 src/gui/gmoccapy.adoc:611
 #: src/gui/gmoccapy.adoc:628
 #, no-wrap
 msgid "gmoccapy.h-button.button-6"
-msgstr ""
+msgstr "gmoccapy.h-button.button-6"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:594
@@ -72713,7 +72817,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:629
 #, no-wrap
 msgid "gmoccapy.h-button.button-7"
-msgstr ""
+msgstr "gmoccapy.h-button.button-7"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:595
@@ -72732,7 +72836,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:630
 #, no-wrap
 msgid "gmoccapy.h-button.button-8"
-msgstr ""
+msgstr "gmoccapy.h-button.button-8"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:596 src/gui/gmoccapy.adoc:597
@@ -72751,7 +72855,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:631
 #, no-wrap
 msgid "gmoccapy.h-button.button-9"
-msgstr ""
+msgstr "gmoccapy.h-button.button-9"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:597
@@ -73240,7 +73344,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:682
 #, no-wrap
 msgid "SPEED"
-msgstr ""
+msgstr "VELOCIDADE"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:684
@@ -73280,7 +73384,7 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:859
 #, no-wrap
 msgid "FEED"
-msgstr ""
+msgstr "ALIMENTAÇÃO"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:691
@@ -73351,7 +73455,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:703
 #, no-wrap
 msgid "RAPIDS"
-msgstr ""
+msgstr "RÁPIDOS"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:705
@@ -73455,32 +73559,32 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:743
 msgid "*gmoccapy.jog.axis.jog-x-plus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-x-plus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:744
 msgid "*gmoccapy.jog.axis.jog-x-minus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-x-minus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:745
 msgid "*gmoccapy.jog.axis.jog-y-plus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-y-plus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:746
 msgid "*gmoccapy.jog.axis.jog-y-minus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-y-minus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:747
 msgid "*gmoccapy.jog.axis.jog-z-plus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-z-plus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:748
 msgid "*gmoccapy.jog.axis.jog-z-minus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-z-minus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:750
@@ -73490,12 +73594,12 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:752
 msgid "*gmoccapy.jog.jog-<your fourth axis letter >-plus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-<your fourth axis letter >-plus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:753
 msgid "*gmoccapy.jog.jog-<your fourth axis letter >-minus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-<your fourth axis letter >-minus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:755
@@ -73505,12 +73609,12 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:757
 msgid "*gmoccapy.jog.axis.jog-c-plus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-c-plus* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:758
 msgid "*gmoccapy.jog.axis.jog-c-minus* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.axis.jog-c-minus* _(bit IN)_"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:760
@@ -73545,7 +73649,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:774
 msgid "*gmoccapy.jog.turtle-jog* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.turtle-jog* _(bit IN)_"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:775
@@ -73599,27 +73703,27 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:792
 msgid "*gmoccapy.jog.jog-inc-2* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-2* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:793
 msgid "*gmoccapy.jog.jog-inc-3* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-3* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:794
 msgid "*gmoccapy.jog.jog-inc-4* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-4* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:795
 msgid "*gmoccapy.jog.jog-inc-5* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-5* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:796
 msgid "*gmoccapy.jog.jog-inc-6* _(bit IN)_"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-inc-6* _(bit IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:798
@@ -73629,7 +73733,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:800
 msgid "*gmoccapy.jog.jog-increment* _(float OUT)_"
-msgstr ""
+msgstr "*gmoccapy.jog.jog-increment* _(float OUT)_"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:802
@@ -73715,7 +73819,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:831
 #, no-wrap
 msgid "okdialog"
-msgstr ""
+msgstr "okdialog"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:834
@@ -73733,7 +73837,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:836
 #, no-wrap
 msgid "yesnodialog"
-msgstr ""
+msgstr "yesnodialog"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:839
@@ -73918,7 +74022,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:899
 #, no-wrap
 msgid "images/gmoccapy_manual_toolchange.png"
-msgstr ""
+msgstr "images/gmoccapy_manual_toolchange.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:902
@@ -73985,29 +74089,29 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:923
 #, no-wrap
 msgid "Tool information area"
-msgstr ""
+msgstr "Área de informação de ferramenta"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/gmoccapy.adoc:924
 #, no-wrap
 msgid "Tool information"
-msgstr ""
+msgstr "Informação de ferramenta"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:924
 #, no-wrap
 msgid "images/gmoccapy_tool_info.png"
-msgstr ""
+msgstr "images/gmoccapy_tool_info.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:927
 msgid "*gmoccapy.tooloffset-x* _(float IN)_"
-msgstr ""
+msgstr "*gmoccapy.tooloffset-x* _(float IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:928
 msgid "*gmoccapy.tooloffset-z* _(float IN)_"
-msgstr ""
+msgstr "*gmoccapy.tooloffset-z* _(float IN)_"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:931
@@ -74030,6 +74134,8 @@ msgid ""
 "net tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\n"
 "net tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n"
 msgstr ""
+"net tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\n"
+"net tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:943
@@ -74100,19 +74206,19 @@ msgstr ""
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:966
 msgid "Here is a small sketch:"
-msgstr ""
+msgstr "Aqui está um pequeno rascunho:"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:967
 #, no-wrap
 msgid "Tool measurement data"
-msgstr ""
+msgstr "Dados de medição de ferramenta"
 
 #. type: Target for macro image
 #: src/gui/gmoccapy.adoc:968 src/gui/qtdragon.adoc:1046
 #, no-wrap
 msgid "images/sketch_auto_tool_measurement.png"
-msgstr ""
+msgstr "images/sketch_auto_tool_measurement.png"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:972
@@ -74178,7 +74284,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:992
 #, no-wrap
 msgid "INI File Modifications"
-msgstr ""
+msgstr "Modificações no Ficheiro INI"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:995
@@ -74189,7 +74295,7 @@ msgstr ""
 #: src/gui/gmoccapy.adoc:996
 #, no-wrap
 msgid "The RS274NGC Section"
-msgstr ""
+msgstr "A secção RS274NGC"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:1002
@@ -74239,6 +74345,11 @@ msgid ""
 "Z = -20\n"
 "MAXPROBE = -20\n"
 msgstr ""
+"[TOOLSENSOR]\n"
+"X = 10\n"
+"Y = 10\n"
+"Z = -20\n"
+"MAXPROBE = -20\n"
 
 #. type: Title ====
 #: src/gui/gmoccapy.adoc:1022 src/gui/qtdragon.adoc:1254
@@ -74263,6 +74374,10 @@ msgid ""
 "Y = 10\n"
 "Z = -2\n"
 msgstr ""
+"[CHANGE_POSITION]\n"
+"X = 10\n"
+"Y = 10\n"
+"Z = -2\n"
 
 #. type: Title ====
 #: src/gui/gmoccapy.adoc:1034 src/gui/qtdragon.adoc:1269
@@ -85265,7 +85380,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:411
 #, no-wrap
 msgid "Round LED"
-msgstr ""
+msgstr "LED Redondo"
 
 #. type: delimited block -
 #: src/gui/pyvcp.adoc:421
@@ -85283,7 +85398,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:425
 #, no-wrap
 msgid "Round LED Example"
-msgstr ""
+msgstr "Exemplo de LED Redondo"
 
 #. type: Target for macro image
 #: src/gui/pyvcp.adoc:426
@@ -85822,13 +85937,13 @@ msgstr ""
 #: src/gui/pyvcp.adoc:656
 #, no-wrap
 msgid "Simple Bar Example"
-msgstr ""
+msgstr "Exemplo de Barra Simples"
 
 #. type: Target for macro image
 #: src/gui/pyvcp.adoc:657
 #, no-wrap
 msgid "images/pyvcp_bar.png"
-msgstr ""
+msgstr "images/pyvcp_bar.png"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:661
@@ -85866,7 +85981,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:682
 #, no-wrap
 msgid "images/pyvcp_meter.png"
-msgstr ""
+msgstr "images/pyvcp_meter.png"
 
 #. type: Title ===
 #: src/gui/pyvcp.adoc:684
@@ -85916,7 +86031,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:710
 #, no-wrap
 msgid "images/pyvcp_spinbox.png"
-msgstr ""
+msgstr "images/pyvcp_spinbox.png"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:712 src/plasma/qtplasmac.adoc:2788
@@ -85974,7 +86089,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:749
 #, no-wrap
 msgid "images/pyvcp_scale.png"
-msgstr ""
+msgstr "images/pyvcp_scale.png"
 
 #. type: delimited block =
 #: src/gui/pyvcp.adoc:755
@@ -86031,7 +86146,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:786
 #, no-wrap
 msgid "images/pyvcp_dial.png"
-msgstr ""
+msgstr "images/pyvcp_dial.png"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:793
@@ -86044,7 +86159,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/pyvcp.adoc:795
 msgid "Optional tags:"
-msgstr ""
+msgstr "Separadores opcionais:"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:796
@@ -86093,13 +86208,13 @@ msgstr ""
 #: src/gui/pyvcp.adoc:813
 #, no-wrap
 msgid "images/pyvcp_jogwheel.png"
-msgstr ""
+msgstr "images/pyvcp_jogwheel.png"
 
 #. type: Title ===
 #: src/gui/pyvcp.adoc:815
 #, no-wrap
 msgid "Images"
-msgstr ""
+msgstr "Imagens"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:820
@@ -86151,7 +86266,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:839 src/gui/pyvcp.adoc:866
 #, no-wrap
 msgid "images/pyvcp_image01.png"
-msgstr ""
+msgstr "images/pyvcp_image01.png"
 
 #. type: Block title
 #: src/gui/pyvcp.adoc:841
@@ -86163,7 +86278,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:842 src/gui/pyvcp.adoc:869
 #, no-wrap
 msgid "images/pyvcp_image02.png"
-msgstr ""
+msgstr "images/pyvcp_image02.png"
 
 #. type: Block title
 #: src/gui/pyvcp.adoc:844
@@ -86208,7 +86323,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:863
 #, no-wrap
 msgid "images/pyvcp_image_u32_01.png"
-msgstr ""
+msgstr "images/pyvcp_image_u32_01.png"
 
 #. type: Block title
 #: src/gui/pyvcp.adoc:865
@@ -86254,7 +86369,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:884
 #, no-wrap
 msgid "'<relief>_type_</relief>'"
-msgstr ""
+msgstr "'<relief>_type_</relief>'"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:886
@@ -86265,7 +86380,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:887
 #, no-wrap
 msgid "'<bd>_n_</bd>'"
-msgstr ""
+msgstr "'<bd>_n_</bd>'"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:889
@@ -86315,7 +86430,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:924
 #, no-wrap
 msgid "images/pyvcp_borders.png"
-msgstr ""
+msgstr "images/pyvcp_borders.png"
 
 #. type: Block title
 #: src/gui/pyvcp.adoc:926
@@ -86398,7 +86513,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:953
 #, no-wrap
 msgid "Hbox"
-msgstr ""
+msgstr "Hbox"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:956
@@ -86430,7 +86545,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:972
 #, no-wrap
 msgid "images/pyvcp_hbox.png"
-msgstr ""
+msgstr "images/pyvcp_hbox.png"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:977
@@ -86529,13 +86644,13 @@ msgstr ""
 #: src/gui/pyvcp.adoc:1025
 #, no-wrap
 msgid "images/pyvcp_labelframe.png"
-msgstr ""
+msgstr "images/pyvcp_labelframe.png"
 
 #. type: Block title
 #: src/gui/pyvcp.adoc:1027
 #, no-wrap
 msgid "Table"
-msgstr ""
+msgstr "Tabela"
 
 #. type: Plain text
 #: src/gui/pyvcp.adoc:1033
@@ -86594,7 +86709,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:1066
 #, no-wrap
 msgid "images/pyvcp_table.png"
-msgstr ""
+msgstr "images/pyvcp_table.png"
 
 #. type: Block title
 #: src/gui/pyvcp.adoc:1068
@@ -86659,7 +86774,7 @@ msgstr ""
 #: src/gui/pyvcp.adoc:1107
 #, no-wrap
 msgid "Simple Tabs Example"
-msgstr ""
+msgstr "Exemplo de Separadores Simples"
 
 #. type: Target for macro image
 #: src/gui/pyvcp.adoc:1108
@@ -86740,6 +86855,8 @@ msgid ""
 "loadusr -Wn btnpanel pyvcp -c btnpanel panel1.xml\n"
 "loadusr -Wn sppanel pyvcp -c sppanel panel2.xml\n"
 msgstr ""
+"loadusr -Wn btnpanel pyvcp -c btnpanel panel1.xml\n"
+"loadusr -Wn sppanel pyvcp -c sppanel panel2.xml\n"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:45
@@ -86802,7 +86919,7 @@ msgstr ""
 #: src/gui/pyvcp-examples.adoc:65
 #, no-wrap
 msgid "images/xyz_ACO.png"
-msgstr ""
+msgstr "images/xyz_ACO.png"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:70
@@ -86870,6 +86987,23 @@ msgid ""
 "      </button>\n"
 "      </hbox>\n"
 msgstr ""
+"      <!-- the X jog buttons -->\n"
+"      <hbox>\n"
+"      <relief>RAISED</relief>\n"
+"      <bd>3</bd>\n"
+"      <button>\n"
+"        <font>(\"Helvetica\",20)</font>\n"
+"        <width>3</width>\n"
+"        <halpin>\"x-plus\"</halpin>\n"
+"        <text>\"X+\"</text>\n"
+"      </button>\n"
+"      <button>\n"
+"        <font>(\"Helvetica\",20)</font>\n"
+"        <width>3</width>\n"
+"        <halpin>\"x-minus\"</halpin>\n"
+"        <text>\"X-\"</text>\n"
+"      </button>\n"
+"      </hbox>\n"
 
 #. type: delimited block -
 #: src/gui/pyvcp-examples.adoc:123
@@ -86962,7 +87096,7 @@ msgstr "Imagem de Botões de Deslocamento"
 #: src/gui/pyvcp-examples.adoc:170
 #, no-wrap
 msgid "images/xyz_buttons.png"
-msgstr ""
+msgstr "images/xyz_buttons.png"
 
 #. type: Title ===
 #: src/gui/pyvcp-examples.adoc:172
@@ -87025,7 +87159,7 @@ msgstr ""
 #: src/gui/pyvcp-examples.adoc:200
 #, no-wrap
 msgid "Port Tester"
-msgstr ""
+msgstr "Testador de Porto"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:204
@@ -87123,7 +87257,7 @@ msgstr ""
 #: src/gui/pyvcp-examples.adoc:273
 #, no-wrap
 msgid "images/ptest.png"
-msgstr ""
+msgstr "images/ptest.png"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:277
@@ -87252,7 +87386,7 @@ msgstr ""
 #: src/gui/pyvcp-examples.adoc:351
 #, no-wrap
 msgid "The Panel"
-msgstr ""
+msgstr "O Painel"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:354
@@ -87381,13 +87515,13 @@ msgstr ""
 #: src/gui/pyvcp-examples.adoc:442
 #, no-wrap
 msgid "images/gs2_panel.png"
-msgstr ""
+msgstr "images/gs2_panel.png"
 
 #. type: Title ===
 #: src/gui/pyvcp-examples.adoc:444
 #, no-wrap
 msgid "The Connections"
-msgstr ""
+msgstr "As Ligações"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:448
@@ -87458,7 +87592,7 @@ msgstr ""
 #: src/gui/pyvcp-examples.adoc:479
 #, no-wrap
 msgid "images/pyvcp-rth.png"
-msgstr ""
+msgstr "images/pyvcp-rth.png"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:483
@@ -87492,7 +87626,7 @@ msgstr ""
 #: src/gui/pyvcp-examples.adoc:500
 #, no-wrap
 msgid "PYVCP = rth.xml\n"
-msgstr ""
+msgstr "PYVCP = rth.xml\n"
 
 #. type: Plain text
 #: src/gui/pyvcp-examples.adoc:504
@@ -87548,13 +87682,13 @@ msgstr ""
 #: src/user/user-intro.adoc:139
 #, no-wrap
 msgid "QtDragon"
-msgstr ""
+msgstr "QtDragon"
 
 #. type: Title =
 #: src/gui/qtdragon.adoc:6
 #, no-wrap
 msgid "QtDragon GUI"
-msgstr ""
+msgstr "GUI do QtDragon"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:23
@@ -87641,7 +87775,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:47
 #, no-wrap
 msgid "images/qtdragon_hd.png"
-msgstr ""
+msgstr "images/qtdragon_hd.png"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:51
@@ -87728,7 +87862,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:83 src/gui/touchy.adoc:89
 #, no-wrap
 msgid "Preferences"
-msgstr ""
+msgstr "Preferências"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:90
@@ -87791,7 +87925,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:123
 #, no-wrap
 msgid "Spindle controls"
-msgstr ""
+msgstr "Controles do fuso"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:126
@@ -88135,6 +88269,13 @@ msgid ""
 "jpg = image-to-gcode\n"
 "py = python\n"
 msgstr ""
+"[FILTER]\n"
+"PROGRAM_EXTENSION = .png,.gif,.jpg Greyscale Depth Image\n"
+"PROGRAM_EXTENSION = .py Python Script\n"
+"png = image-to-gcode\n"
+"gif = image-to-gcode\n"
+"jpg = image-to-gcode\n"
+"py = python\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:332
@@ -88182,7 +88323,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:349
 #, no-wrap
 msgid "Abort detection"
-msgstr ""
+msgstr "Detecção de abortar"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:354
@@ -88214,7 +88355,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:368 src/remap/remap.adoc:976
 #, no-wrap
 msgid "o<on_abort> sub\n"
-msgstr ""
+msgstr "o<on_abort> sub\n"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:380
@@ -88286,6 +88427,14 @@ msgid ""
 "MDI_COMMAND_MACRO0 = G0 Z25;X0 Y0;Z0, Goto\\nUser\\nZero\n"
 "MDI_COMMAND_MACRO1 = G53 G0 Z0;G53 G0 X0 Y0,Goto\\nMachn\\nZero\n"
 msgstr ""
+"[MDI_COMMAND_LIST]\n"
+"# para botões de macro\n"
+"MDI_COMMAND_MACRO0 = G0 Z25;X0 Y0;Z0, Goto\\n"
+"User\\n"
+"Zero\n"
+"MDI_COMMAND_MACRO1 = G53 G0 Z0;G53 G0 X0 Y0,Goto\\n"
+"Machn\\n"
+"Zero\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:416
@@ -88316,6 +88465,9 @@ msgid ""
 "POSTGUI_HALFILE = qtdragon_hd_postgui.hal\n"
 "POSTGUI_HALFILE = qtdragon_hd_debugging.hal\n"
 msgstr ""
+"[HAL]\n"
+"POSTGUI_HALFILE = qtdragon_hd_postgui.hal\n"
+"POSTGUI_HALFILE = qtdragon_hd_debugging.hal\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:430
@@ -88347,6 +88499,10 @@ msgid ""
 "POSTGUI_HALCMD = loadusr qtvcp test_led\n"
 "POSTGUI_HALCMD = loadusr halmeter\n"
 msgstr ""
+"[HAL]\n"
+"POSTGUI_HALCMD = loadusr qtvcp test_probe\n"
+"POSTGUI_HALCMD = loadusr qtvcp test_led\n"
+"POSTGUI_HALCMD = loadusr halmeter\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:445
@@ -88366,7 +88522,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:450
 #, no-wrap
 msgid "Key Bindings"
-msgstr ""
+msgstr "Vínculos de Teclas"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:455
@@ -88418,7 +88574,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtdragon.adoc:480
 msgid "go into AUTO mode"
-msgstr ""
+msgstr "vá para modo AUTO"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:482
@@ -88494,6 +88650,11 @@ msgid ""
 "qtdragon.spindle-fault\n"
 "qtdragon.spindle-volts\n"
 msgstr ""
+"qtdragon.spindle-modbus-connection\n"
+"qtdragon.spindle-modbus-errors\n"
+"qtdragon.spindle-amps\n"
+"qtdragon.spindle-fault\n"
+"qtdragon.spindle-volts\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:527
@@ -88534,7 +88695,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:548
 #, no-wrap
 msgid "qtdragon.btn-laser-on\n"
-msgstr ""
+msgstr "qtdragon.btn-laser-on\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:551
@@ -88574,11 +88735,13 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:575
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "qtdragon.slider-jogspeed-linear\n"
 "qtdragon.slider-jogspeed-angular\n"
 msgstr ""
+"qtdragon.slider-jogspeed-linear\n"
+"qtdragon.slider-jogspeed-angular\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:578
@@ -88594,6 +88757,10 @@ msgid ""
 "qtdragon.slider-override-rapid\n"
 "qtdragon.slider-override-spindle\n"
 msgstr ""
+"qtdragon.slider-override-feed\n"
+"qtdragon.slider-override-maxv\n"
+"qtdragon.slider-override-rapid\n"
+"qtdragon.slider-override-spindle\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:589
@@ -88614,6 +88781,12 @@ msgid ""
 "qtversaprobe.searchvel\n"
 "qtversaprobe.backoffdist\n"
 msgstr ""
+"qtversaprobe.enable\n"
+"qtversaprobe.blockheight\n"
+"qtversaprobe.probeheight\n"
+"qtversaprobe.probevel\n"
+"qtversaprobe.searchvel\n"
+"qtversaprobe.backoffdist\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:602
@@ -88688,7 +88861,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:638
 #, no-wrap
 msgid "Manual Tool Changes"
-msgstr ""
+msgstr "Mudanças de Ferramenta Manual"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:643
@@ -88811,6 +88984,8 @@ msgid ""
 "setp axis.z.eoffset-enable 1\n"
 "setp axis.z.eoffset-scale 1.0\n"
 msgstr ""
+"setp axis.z.eoffset-enable 1\n"
+"setp axis.z.eoffset-scale 1.0\n"
 
 #. type: Title ==
 #: src/gui/qtdragon.adoc:711
@@ -89024,6 +89199,11 @@ msgid ""
 "net eoffset-total          axis.z.eoffset\n"
 "setp axis.z.eoffset-enable True\n"
 msgstr ""
+"net eoffset-clear    axis.z.eoffset-clear\n"
+"net eoffset-counts   axis.z.eoffset-counts\n"
+"setp axis.z.eoffset-scale .001\n"
+"net eoffset-total          axis.z.eoffset\n"
+"setp axis.z.eoffset-enable True\n"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:791
@@ -89036,6 +89216,14 @@ msgid ""
 "net spindle-pause              qtdragon.spindle-inhibit        =>  spindle.0.inhibit\n"
 "net eoffset-state              qtdragon.eoffset-is-active      <=  motion.eoffset-active\n"
 msgstr ""
+"# desvios externos para função de pausa do fuso\n"
+"########################################################################\n"
+"net eoffset-clear              qtdragon.eoffset-clear\n"
+"net eoffset-spindle-count   <= qtdragon.eoffset-spindle-count\n"
+"net spindle-pause              qtdragon.spindle-inhibit        =>  spindle.0."
+"inhibit\n"
+"net eoffset-state              qtdragon.eoffset-is-active      <=  motion"
+".eoffset-active\n"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:800
@@ -89050,6 +89238,20 @@ msgid ""
 "net z_compensation_on       z_level_compensation.enable-in  <= qtdragon.comp-on\n"
 "net eoffset-zlevel-count    z_level_compensation.counts     => qtdragon.eoffset-zlevel-count\n"
 msgstr ""
+"## compensação nível Z\n"
+"####################################################\n"
+"net eoffset-clr2            z_level_compensation.clear      => logic-and.in-"
+"01\n"
+"net xpos-cmd                z_level_compensation.x-pos      <= axis.x.pos-"
+"cmd\n"
+"net ypos-cmd                z_level_compensation.y-pos      <= axis.y.pos-"
+"cmd\n"
+"net zpos-cmd                z_level_compensation.z-pos      <= axis.z.pos-"
+"cmd\n"
+"net z_compensation_on       z_level_compensation.enable-in  <= qtdragon.comp-"
+"on\n"
+"net eoffset-zlevel-count    z_level_compensation.counts     => qtdragon"
+".eoffset-zlevel-count\n"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:806
@@ -89128,7 +89330,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:836
 #, no-wrap
 msgid "Versa Probe"
-msgstr ""
+msgstr "Prova Versa"
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:838
@@ -89140,14 +89342,14 @@ msgstr ""
 #: src/gui/qtdragon.adoc:839 src/gui/qtdragon.adoc:886
 #, no-wrap
 msgid "QtDragon Probe"
-msgstr ""
+msgstr "Prova QtDragon"
 
 #. type: Target for macro image
 #: src/gui/qtdragon.adoc:839 src/gui/qtvcp-widgets.adoc:2501
 #: src/gui/qtvcp-widgets.adoc:2825
 #, no-wrap
 msgid "images/qtvcp_versaProbe.png"
-msgstr ""
+msgstr "images/qtvcp_versaProbe.png"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:843
@@ -89166,7 +89368,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:846
 #, no-wrap
 msgid "'DIAMETER'"
-msgstr ""
+msgstr "'DIAMETER'"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:847
@@ -89179,7 +89381,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:847
 #, no-wrap
 msgid "'TRAVEL'"
-msgstr ""
+msgstr "'TRAVEL'"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:848
@@ -89194,7 +89396,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:848
 #, no-wrap
 msgid "'LATCH RTN'"
-msgstr ""
+msgstr "'LATCH RTN'"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:849
@@ -89211,7 +89413,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:849
 #, no-wrap
 msgid "'SEARCH'"
-msgstr ""
+msgstr "'SEARCH'"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:850
@@ -89383,6 +89585,8 @@ msgid ""
 "[VERSA_PROBE_OPTIONS]\n"
 "ps_probe_tool = 1\n"
 msgstr ""
+"[VERSA_PROBE_OPTIONS]\n"
+"ps_probe_tool = 1\n"
 
 #. type: Labeled list
 #: src/gui/qtdragon.adoc:875 src/gui/qtdragon.adoc:1170
@@ -89468,7 +89672,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:883
 #, no-wrap
 msgid "Basic probe"
-msgstr ""
+msgstr "Prova básica"
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:885
@@ -89480,7 +89684,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:886 src/gui/qtvcp-widgets.adoc:763
 #, no-wrap
 msgid "images/qtvcp_basicProbe.png"
-msgstr ""
+msgstr "images/qtvcp_basicProbe.png"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:890
@@ -89518,7 +89722,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtdragon.adoc:897
 msgid "Calibration"
-msgstr ""
+msgstr "Calibração"
 
 #. type: Labeled list
 #: src/gui/qtdragon.adoc:900
@@ -89579,7 +89783,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:905
 #, no-wrap
 msgid "'Step Off'"
-msgstr ""
+msgstr "'Step Off'"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:906
@@ -89923,7 +90127,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:982
 #, no-wrap
 msgid "Touch plate"
-msgstr ""
+msgstr "Placa de toque"
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:984
@@ -89941,7 +90145,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:985
 #, no-wrap
 msgid "images/qtdragon_touchplate.png"
-msgstr ""
+msgstr "images/qtdragon_touchplate.png"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:990
@@ -90030,7 +90234,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1022
 #, no-wrap
 msgid "Workflow Overview"
-msgstr ""
+msgstr "Visão Geral do Fluxo de Trabalho"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1025
@@ -90477,7 +90681,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1143
 #, no-wrap
 msgid "START button"
-msgstr ""
+msgstr "Botão ARRANCAR"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1145
@@ -90506,7 +90710,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1149
 #, no-wrap
 msgid "ABORT button"
-msgstr ""
+msgstr "Botão ABORTAR"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1151
@@ -90517,12 +90721,12 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1152
 #, no-wrap
 msgid "HELP button"
-msgstr ""
+msgstr "Botão AJUDA"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1154
 msgid "displays this help file."
-msgstr ""
+msgstr "mostra este ficheiro de ajuda."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1157
@@ -90586,7 +90790,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1181
 #, no-wrap
 msgid "The PROBE section"
-msgstr ""
+msgstr "A secção PROVA"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1185
@@ -90599,7 +90803,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1193
 #, no-wrap
 msgid "The RS274NGC section"
-msgstr ""
+msgstr "A secção RS274NGC"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1197
@@ -90609,6 +90813,9 @@ msgid ""
 "<<sub:remap:sec:remap-statement, Remap Statement Details>>\n"
 "<<sub:remap:sec:error-handling, Remap Abort Details>>"
 msgstr ""
+"<<sub:ini:sec:rs274ngc, RS274NGC Section Details>>\n"
+"<<sub:remap:sec:remap-statement, Remap Statement Details>>\n"
+"<<sub:remap:sec:error-handling, Remap Abort Details>>"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1201
@@ -90623,7 +90830,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1205 src/lathe/lathe-user.adoc:38
 #, no-wrap
 msgid "[RS274NGC]\n"
-msgstr ""
+msgstr "[RS274NGC]\n"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:1210
@@ -90700,12 +90907,12 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1233
 msgid "fast probe"
-msgstr ""
+msgstr "prova rápida"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1234
 msgid "slow probe"
-msgstr ""
+msgstr "prova lenta"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1238
@@ -90733,7 +90940,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1244
 msgid "Example settings:"
-msgstr ""
+msgstr "Exemplo de definições:"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:1252
@@ -90746,6 +90953,12 @@ msgid ""
 "Z_MAX_CLEAR = -2\n"
 "MAXPROBE =  -20\n"
 msgstr ""
+"[VERSA_TOOLSETTER]\n"
+"X = 10\n"
+"Y = 10\n"
+"Z = -20\n"
+"Z_MAX_CLEAR = -2\n"
+"MAXPROBE =  -20\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1260
@@ -90830,7 +91043,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1312
 #, no-wrap
 msgid "Tabs Description"
-msgstr ""
+msgstr "Descrição dos Separadores"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1318
@@ -90848,7 +91061,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1319
 #, no-wrap
 msgid "Main tab"
-msgstr ""
+msgstr "Separador Principal"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1323
@@ -90893,7 +91106,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1333
 #, no-wrap
 msgid "File Tab"
-msgstr ""
+msgstr "Separador de Ficheiro"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1338
@@ -90907,7 +91120,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1339
 #, no-wrap
 msgid "Offsets Tab"
-msgstr ""
+msgstr "Separador de Desvios"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1343
@@ -90920,7 +91133,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1344
 #, no-wrap
 msgid "Tool Tab"
-msgstr ""
+msgstr "Separador de Ferramenta"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1351
@@ -90962,7 +91175,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1358
 #, no-wrap
 msgid "Status Tab"
-msgstr ""
+msgstr "Separador de Estado"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1362
@@ -90976,7 +91189,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1363
 #, no-wrap
 msgid "Probe Tab"
-msgstr ""
+msgstr "Separador de Provas"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1369
@@ -90991,7 +91204,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1370
 #, no-wrap
 msgid "Camview Tab"
-msgstr ""
+msgstr "Separador de Vista de Câmera"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1376
@@ -91024,7 +91237,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1388
 #, no-wrap
 msgid "G-codes Tab"
-msgstr ""
+msgstr "Separador de Códigos-G"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1392
@@ -91037,7 +91250,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1393
 #, no-wrap
 msgid "Setup Tab"
-msgstr ""
+msgstr "Separador de Configuração"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1400
@@ -91106,19 +91319,19 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1415
 #, no-wrap
 msgid "QtDragon Setup Tab"
-msgstr ""
+msgstr "Separador de Configuração do QtDragon"
 
 #. type: Target for macro image
 #: src/gui/qtdragon.adoc:1415
 #, no-wrap
 msgid "images/qtdragon_setup_page.png"
-msgstr ""
+msgstr "images/qtdragon_setup_page.png"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:1417
 #, no-wrap
 msgid "Settings Tab"
-msgstr ""
+msgstr "Separador de Definições"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1420
@@ -91131,7 +91344,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1421
 #, no-wrap
 msgid "Utilities Tab"
-msgstr ""
+msgstr "Separador de Utilitários"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1424
@@ -91171,7 +91384,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1431
 #, no-wrap
 msgid "User Tab"
-msgstr ""
+msgstr "Separador de Utilizador"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1435
@@ -91185,7 +91398,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1436
 #, no-wrap
 msgid "Styles"
-msgstr ""
+msgstr "Estilos"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1442
@@ -91207,13 +91420,13 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1444
 #, no-wrap
 msgid "QtDragon styles"
-msgstr ""
+msgstr "Estilos do QtDragon"
 
 #. type: Target for macro image
 #: src/gui/qtdragon.adoc:1444
 #, no-wrap
 msgid "images/style-comparison.png"
-msgstr ""
+msgstr "images/style-comparison.png"
 
 #. type: Title ==
 #: src/gui/qtdragon.adoc:1446 src/plasma/qtplasmac.adoc:4191
@@ -91300,7 +91513,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1475 src/plasma/qtplasmac.adoc:4219
 #, no-wrap
 msgid "sudo apt install qttools5-dev-tools pyqt5-dev-tools\n"
-msgstr ""
+msgstr "sudo apt install qttools5-dev-tools pyqt5-dev-tools\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1478 src/plasma/qtplasmac.adoc:4222
@@ -91311,7 +91524,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1480
 #, no-wrap
 msgid "cd ~/linuxcnc-dev/share/qtvcp/screens/qtdragon/languages\n"
-msgstr ""
+msgstr "cd ~/linuxcnc-dev/share/qtvcp/screens/qtdragon/languages\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1483 src/plasma/qtplasmac.adoc:4227
@@ -91324,7 +91537,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1485
 #, no-wrap
 msgid "pyuic5 ../qtdragon.ui > qtdragon.py\n"
-msgstr ""
+msgstr "pyuic5 ../qtdragon.ui > qtdragon.py\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1490
@@ -91345,7 +91558,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1494 src/plasma/qtplasmac.adoc:4238
 #, no-wrap
 msgid "./langfile xx\n"
-msgstr ""
+msgstr "./langfile xx\n"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1498
@@ -91417,7 +91630,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1521
 #, no-wrap
 msgid "Customization"
-msgstr ""
+msgstr "Personalização"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1524
@@ -91452,7 +91665,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1533
 #, no-wrap
 msgid "images/qtdragon_stylesheet_editor.png"
-msgstr ""
+msgstr "images/qtdragon_stylesheet_editor.png"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1536
@@ -91716,7 +91929,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:5 src/user/user-intro.adoc:184
 #, no-wrap
 msgid "QtVCP"
-msgstr ""
+msgstr "QtVCP"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:15
@@ -91911,7 +92124,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:65 src/gui/qtvcp-widgets.adoc:5
 #, no-wrap
 msgid "QtVCP Widgets"
-msgstr ""
+msgstr "Widgets do QtVCP"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:68
@@ -92178,7 +92391,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:161
 #, no-wrap
 msgid "Libraries Modules"
-msgstr ""
+msgstr "Módulos Bibliotecas"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:165
@@ -92199,47 +92412,47 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp.adoc:170
 msgid "Such libraries include:"
-msgstr ""
+msgstr "Tais bibliotecas incluem:"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:172
 msgid "`audio_player`"
-msgstr ""
+msgstr "`audio_player`"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:173
 msgid "`aux_program_loader`"
-msgstr ""
+msgstr "`aux_program_loader`"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:174
 msgid "`keybindings`"
-msgstr ""
+msgstr "`keybindings`"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:175
 msgid "`message`"
-msgstr ""
+msgstr "`message`"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:176
 msgid "`preferences`"
-msgstr ""
+msgstr "`preferences`"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:177
 msgid "`notify`"
-msgstr ""
+msgstr "`notify`"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:178
 msgid "`virtual_keyboard`"
-msgstr ""
+msgstr "`virtual_keyboard`"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:179
 msgid "`machine_log`"
-msgstr ""
+msgstr "`machine_log`"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:183
@@ -92315,17 +92528,17 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp.adoc:208
 msgid "`<screen_name>.ui`,"
-msgstr ""
+msgstr "`<screen_name>.ui`,"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:209
 msgid "`<screen_name>_handler.py`, and"
-msgstr ""
+msgstr "`<screen_name>_handler.py`, e"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:210
 msgid "`<screen_name>.qss`."
-msgstr ""
+msgstr "`<screen_name>.qss`."
 
 #. type: Title ===
 #: src/gui/qtvcp.adoc:212
@@ -92734,7 +92947,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:407 src/gui/qtvcp-vcp-panels.adoc:34
 #, no-wrap
 msgid "qtvcp copy\n"
-msgstr ""
+msgstr "qtvcp copy\n"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:410
@@ -92772,7 +92985,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:416
 #, no-wrap
 msgid "VCP Panels"
-msgstr ""
+msgstr "Painéis VCP"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:419
@@ -92783,7 +92996,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:420
 #, no-wrap
 msgid "Builtin Panels"
-msgstr ""
+msgstr "Painéis Embutidos"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:423 src/gui/qtvcp-vcp-panels.adoc:19
@@ -92799,7 +93012,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:426
 #, no-wrap
 msgid "*`test_panel`*"
-msgstr ""
+msgstr "*`test_panel`*"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:427
@@ -92824,7 +93037,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:431
 #, no-wrap
 msgid "*`cam_align`*"
-msgstr ""
+msgstr "*`cam_align`*"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:432
@@ -92835,7 +93048,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:436
 #, no-wrap
 msgid "*`sim_panel`*"
-msgstr ""
+msgstr "*`sim_panel`*"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:439
@@ -92855,13 +93068,13 @@ msgstr ""
 #: src/gui/qtvcp.adoc:441 src/gui/qtvcp-vcp-panels.adoc:273
 #, no-wrap
 msgid "images/qtvcp_sim_panel.png"
-msgstr ""
+msgstr "images/qtvcp_sim_panel.png"
 
 #. type: Labeled list
 #: src/gui/qtvcp.adoc:443
 #, no-wrap
 msgid "*`vismach_mill_xyz`*"
-msgstr ""
+msgstr "*`vismach_mill_xyz`*"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:444
@@ -92879,7 +93092,7 @@ msgstr ""
 #: src/gui/qtvcp-vismach.adoc:17
 #, no-wrap
 msgid "images/qtvismach.png"
-msgstr ""
+msgstr "images/qtvismach.png"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:449
@@ -92903,7 +93116,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:460
 #, no-wrap
 msgid "loadusr -Wn test_panel qtvcp test_panel\n"
-msgstr ""
+msgstr "loadusr -Wn test_panel qtvcp test_panel\n"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:462
@@ -92933,7 +93146,7 @@ msgstr ""
 #: src/gui/qtvcp.adoc:471 src/gui/qtvcp-vcp-panels.adoc:387
 #, no-wrap
 msgid "halrun -I -f my_panel.hal\n"
-msgstr ""
+msgstr "halrun -I -f my_panel.hal\n"
 
 #. type: Block title
 #: src/gui/qtvcp.adoc:473 src/gui/qtvcp-vcp-panels.adoc:389
@@ -96396,6 +96609,8 @@ msgid ""
 "#!/usr/bin/env python3\n"
 "from time import sleep\n"
 msgstr ""
+"#!/usr/bin/env python3\n"
+"from time import sleep\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:823
@@ -96406,6 +96621,10 @@ msgid ""
 "socket.bind(\"tcp://127.0.0.1:5690\")\n"
 "topic = b'QtVCP'\n"
 msgstr ""
+"context = zmq.Context()\n"
+"socket = context.socket(zmq.PUB)\n"
+"socket.bind(\"tcp://127.0.0.1:5690\")\n"
+"topic = b'QtVCP'\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:832
@@ -96473,7 +96692,7 @@ msgstr ""
 #: src/gui/qtvcp-code-snippets.adoc:859
 #, no-wrap
 msgid "ZMQ Messages Writing"
-msgstr ""
+msgstr "Escrita de Mensagens ZMQ"
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:862
@@ -96593,13 +96812,13 @@ msgstr ""
 #: src/gui/qtvcp-code-snippets.adoc:933
 #, no-wrap
 msgid "Status bar usage example"
-msgstr ""
+msgstr "Exemplo de utilização da barra de estado"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:937
 #, no-wrap
 msgid "self.w.statusbar.showMessage(message, timeout * 1000)\n"
-msgstr ""
+msgstr "self.w.statusbar.showMessage(message, timeout * 1000)\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:940
@@ -96626,13 +96845,13 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:948
 msgid "There are several options:"
-msgstr ""
+msgstr "Existem várias opções:"
 
 #. type: Labeled list
 #: src/gui/qtvcp-code-snippets.adoc:950
 #, no-wrap
 msgid "*`STATUS.TEMPORARY_MESSAGE`*"
-msgstr ""
+msgstr "*`STATUS.TEMPORARY_MESSAGE`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:951
@@ -96643,25 +96862,25 @@ msgstr ""
 #: src/gui/qtvcp-code-snippets.adoc:951
 #, no-wrap
 msgid "*`STATUS.OPERATOR_ERROR`*"
-msgstr ""
+msgstr "*`STATUS.OPERATOR_ERROR`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-code-snippets.adoc:952
 #, no-wrap
 msgid "*`STATUS.OPERATOR_TEXT`*"
-msgstr ""
+msgstr "*`STATUS.OPERATOR_TEXT`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-code-snippets.adoc:953
 #, no-wrap
 msgid "*`STATUS.NML_ERROR`*"
-msgstr ""
+msgstr "*`STATUS.NML_ERROR`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-code-snippets.adoc:954
 #, no-wrap
 msgid "*`STATUS.NML_TEXT`*"
-msgstr ""
+msgstr "*`STATUS.NML_TEXT`*"
 
 #.  end definition list
 #. type: Block title
@@ -96691,6 +96910,8 @@ msgid ""
 "ACTION.SET_DISPLAY_MESSAGE('MESSAGE')\n"
 "ACTION.SET_ERROR_MESSAGE('MESSAGE')\n"
 msgstr ""
+"ACTION.SET_DISPLAY_MESSAGE('MESSAGE')\n"
+"ACTION.SET_ERROR_MESSAGE('MESSAGE')\n"
 
 #. type: Title ==
 #: src/gui/qtvcp-code-snippets.adoc:973
@@ -96806,7 +97027,7 @@ msgstr ""
 #: src/gui/qtvcp-code-snippets.adoc:1028
 #, no-wrap
 msgid "    def initialized__(self):\n"
-msgstr ""
+msgstr "    def initialized__(self):\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:1031
@@ -97043,7 +97264,7 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:44
 #, no-wrap
 msgid "Initialization Process"
-msgstr ""
+msgstr "Processo de inicialização"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:48
@@ -97055,7 +97276,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:50
 msgid "This includes:"
-msgstr ""
+msgstr "Isto inclui:"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:52
@@ -97153,7 +97374,7 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:77
 #, no-wrap
 msgid "cleanup process"
-msgstr ""
+msgstr "processo de limpeza"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:80
@@ -97203,7 +97424,7 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:94
 #, no-wrap
 msgid "In the 'Imports' section"
-msgstr ""
+msgstr "Na secção 'Importações'"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:96 src/gui/qtvcp-custom-widgets.adoc:247
@@ -97226,17 +97447,17 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:111
 msgid "In this case we need access to:"
-msgstr ""
+msgstr "Neste caso precisamos de acesso a:"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:113
 msgid "PyQt's QtWidgets library,"
-msgstr ""
+msgstr "Biblioteca QtWidgets do PyQt,"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:114
 msgid "LinuxCNC's HAL library, and"
-msgstr ""
+msgstr "Biblioteca HAL do LinuxCNC, e"
 
 #. TODO explain `_HalToggleBase` and `_HalScaleBase` too
 #. type: Plain text
@@ -97251,7 +97472,7 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:120
 #, no-wrap
 msgid "In the 'WIDGET' section"
-msgstr ""
+msgstr "Na secção 'WIDGET'"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:122
@@ -97281,6 +97502,9 @@ msgid ""
 "# WIDGET\n"
 "######################\n"
 msgstr ""
+"######################\n"
+"# WIDGET\n"
+"######################\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:137
@@ -97294,7 +97518,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:140
 msgid "Line by Line:"
-msgstr ""
+msgstr "Linha por Linha:"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:149
@@ -97410,6 +97634,10 @@ msgid ""
 "                data = not data\n"
 "            self.change_state(data)\n"
 msgstr ""
+"    def _flip_state(self, data):\n"
+"            if self.invert_state:\n"
+"                data = not data\n"
+"            self.change_state(data)\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:211 src/gui/qtvcp-custom-widgets.adoc:396
@@ -97419,6 +97647,11 @@ msgid ""
 "    # Qt Designer properties setter/getters/resetters\n"
 "    ########################################################################\n"
 msgstr ""
+"    #########################################################################"
+"\n"
+"    # Qt Designer properties setter/getters/resetters\n"
+"    ########################################################################"
+"\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:219 src/gui/qtvcp-custom-widgets.adoc:404
@@ -97432,6 +97665,13 @@ msgid ""
 "    def reset_invert_state(self):\n"
 "        self.invert_state = False\n"
 msgstr ""
+"    # invert status\n"
+"    def set_invert_state(self, data):\n"
+"        self.invert_state = data\n"
+"    def get_invert_state(self):\n"
+"        return self.invert_state\n"
+"    def reset_invert_state(self):\n"
+"        self.invert_state = False\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:227 src/gui/qtvcp-custom-widgets.adoc:412
@@ -97445,6 +97685,13 @@ msgid ""
 "    def reset_is_estopped(self):\n"
 "        self.is_estopped = False\n"
 msgstr ""
+"    # machine is estopped status\n"
+"    def set_is_estopped(self, data):\n"
+"        self.is_estopped = data\n"
+"    def get_is_estopped(self):\n"
+"        return self.is_estopped\n"
+"    def reset_is_estopped(self):\n"
+"        self.is_estopped = False\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:235 src/gui/qtvcp-custom-widgets.adoc:420
@@ -97458,6 +97705,13 @@ msgid ""
 "    def reset_is_on(self):\n"
 "        self.is_on = False\n"
 msgstr ""
+"    # machine is on status\n"
+"    def set_is_on(self, data):\n"
+"        self.is_on = data\n"
+"    def get_is_on(self):\n"
+"        return self.is_on\n"
+"    def reset_is_on(self):\n"
+"        self.is_on = False\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:242 src/gui/qtvcp-custom-widgets.adoc:435
@@ -97475,7 +97729,7 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:244
 #, no-wrap
 msgid "In The 'Imports' Section"
-msgstr ""
+msgstr "Na secção 'Importações'"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:258
@@ -97492,7 +97746,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:261
 msgid "We import"
-msgstr ""
+msgstr "Nós importamos"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:263
@@ -97748,12 +98002,12 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:442
 msgid "is the _text used in Qt Designer_,"
-msgstr ""
+msgstr "é o _texto usando no Qt Designer_,"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:443
 msgid "_cannot be the same as the attributes_ they represent."
-msgstr ""
+msgstr "_não pode ser o mesmo que os atributos_ que representam."
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:445
@@ -97770,6 +98024,8 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:449
 msgid "Here is an example of a widget that sets the user reference system."
 msgstr ""
+"Aqui está um exemplo duma widget que define o sistema de referência do "
+"utilizador."
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:451
@@ -97793,6 +98049,8 @@ msgid ""
 "import os\n"
 "import hal\n"
 msgstr ""
+"import os\n"
+"import hal\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:463
@@ -97882,6 +98140,16 @@ msgid ""
 "        STATUS.connect('interp-paused', lambda w: self.setEnabled(True))\n"
 "        STATUS.connect('user-system-changed', self._set_user_system_text)\n"
 msgstr ""
+"        STATUS.connect('state-off', lambda w: self.setEnabled(False))\n"
+"        STATUS.connect('state-estop', lambda w: self.setEnabled(False))\n"
+"        STATUS.connect('interp-idle', lambda w: "
+"self.setEnabled(homed_on_test()))\n"
+"        STATUS.connect('interp-run', lambda w: self.setEnabled(False))\n"
+"        STATUS.connect('all-homed', lambda w: self.setEnabled(True))\n"
+"        STATUS.connect('not-all-homed', lambda w, data: "
+"self.setEnabled(False))\n"
+"        STATUS.connect('interp-paused', lambda w: self.setEnabled(True))\n"
+"        STATUS.connect('user-system-changed', self._set_user_system_text)\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:511
@@ -98089,6 +98357,12 @@ msgid ""
 "    color: red;\n"
 "}\n"
 msgstr ""
+"HomeLabel[homed=true] {\n"
+"    color: green;\n"
+"}\n"
+"HomeLabel[homed=false] {\n"
+"    color: red;\n"
+"}\n"
 
 #. type: Title ==
 #: src/gui/qtvcp-custom-widgets.adoc:617
@@ -98137,7 +98411,7 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:644
 #, no-wrap
 msgid "Widget Plugins"
-msgstr ""
+msgstr "Plugins de Widget"
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:647
@@ -98160,7 +98434,7 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:656
 #, no-wrap
 msgid "Gridlayout Example"
-msgstr ""
+msgstr "Exemplo de Gridlayout"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:667
@@ -98281,11 +98555,12 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:751
 msgid "This can do things such as selecting options in a more convenient way."
 msgstr ""
+"Isto pode fazer coisas como selecionar opções numa maneira mais conveniente."
 
 #. type: Plain text
 #: src/gui/qtvcp-custom-widgets.adoc:753
 msgid "This is the plugin used for _action buttons_."
-msgstr ""
+msgstr "Este é o plugin usado para _botões de acção_."
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:766
@@ -98471,7 +98746,7 @@ msgstr ""
 #: src/gui/qtvcp-custom-widgets.adoc:848
 #, no-wrap
 msgid "      self.widget = widget\n"
-msgstr ""
+msgstr "      self.widget = widget\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:850
@@ -98562,6 +98837,8 @@ msgid ""
 "    def preferredEditAction(self):\n"
 "        return self.editStateAction\n"
 msgstr ""
+"    def preferredEditAction(self):\n"
+"        return self.editStateAction\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:890
@@ -98570,6 +98847,8 @@ msgid ""
 "    def taskActions(self):\n"
 "        return [self.editStateAction]\n"
 msgstr ""
+"    def taskActions(self):\n"
+"        return [self.editStateAction]\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:894
@@ -98579,6 +98858,9 @@ msgid ""
 "        dialog = ActionButtonDialog(self.widget)\n"
 "        dialog.exec_()\n"
 msgstr ""
+"    def updateOptions(self):\n"
+"        dialog = ActionButtonDialog(self.widget)\n"
+"        dialog.exec_()\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-custom-widgets.adoc:898
@@ -98612,7 +98894,7 @@ msgstr ""
 #: src/gui/qtvcp-development.adoc:5
 #, no-wrap
 msgid "QtVCP Development"
-msgstr ""
+msgstr "Desenvolvimento de QtVCP"
 
 #. type: Plain text
 #: src/gui/qtvcp-development.adoc:10
@@ -98703,7 +98985,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-development.adoc:40
 msgid "Inside the folder would be:"
-msgstr ""
+msgstr "Dentro da pasta deverá estar:"
 
 #. type: Plain text
 #: src/gui/qtvcp-development.adoc:42
@@ -98779,7 +99061,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-development.adoc:60
 msgid "Installs an event filter."
-msgstr ""
+msgstr "Instala um filtro de evento."
 
 #. type: Plain text
 #: src/gui/qtvcp-development.adoc:63
@@ -99580,13 +99862,13 @@ msgstr ""
 #: src/gui/qtvcp-libraries.adoc:363
 #, no-wrap
 msgid "ACTION.CALL_DIALOG(command):\n"
-msgstr ""
+msgstr "ACTION.CALL_DIALOG(command):\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:365
 #, no-wrap
 msgid "ACTION.HIDE_POINTER(state):\n"
-msgstr ""
+msgstr "ACTION.HIDE_POINTER(state):\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:374
@@ -99601,6 +99883,14 @@ msgid ""
 "ACTION.PLAY_LOGOUT():\n"
 "ACTION.SPEAK(speech):\n"
 msgstr ""
+"ACTION.PLAY_SOUND(path):\n"
+"ACTION.PLAY_ERROR():\n"
+"ACTION.PLAY_DONE():\n"
+"ACTION.PLAY_READY():\n"
+"ACTION.PLAY_ATTENTION():\n"
+"ACTION.PLAY_LOGIN():\n"
+"ACTION.PLAY_LOGOUT():\n"
+"ACTION.SPEAK(speech):\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:378
@@ -99610,6 +99900,9 @@ msgid ""
 "ACTION.BEEP_RING():\n"
 "ACTION.BEEP_START():\n"
 msgstr ""
+"ACTION.BEEP():\n"
+"ACTION.BEEP_RING():\n"
+"ACTION.BEEP_START():\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:384
@@ -99623,7 +99916,7 @@ msgstr ""
 #: src/gui/qtvcp-libraries.adoc:388
 #, no-wrap
 msgid "Qhal"
-msgstr ""
+msgstr "Qhal"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:391
@@ -99636,7 +99929,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:608
 #, no-wrap
 msgid "Attributes"
-msgstr ""
+msgstr "Atributos"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:395
@@ -99652,7 +99945,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:397
 msgid "Set cycle rate in ms"
-msgstr ""
+msgstr "Define taxa de ciclo em milissegundos"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:397
@@ -99733,88 +100026,88 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:404
 msgid "kills the component"
-msgstr ""
+msgstr "Mata o componente"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:407
 msgid "Here are the available constants:"
-msgstr ""
+msgstr "Aqui estão as constantes disponíveis:"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:409 src/man/man3/hal_type_t.3.adoc:31
 #, no-wrap
 msgid "*HAL_BIT*"
-msgstr ""
+msgstr "*HAL_BIT*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:410 src/man/man3/hal_type_t.3.adoc:33
 #, no-wrap
 msgid "*HAL_FLOAT*"
-msgstr ""
+msgstr "*HAL_FLOAT*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:411 src/man/man3/hal_type_t.3.adoc:35
 #, no-wrap
 msgid "*HAL_S32*"
-msgstr ""
+msgstr "*HAL_S32*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:412 src/man/man3/hal_type_t.3.adoc:37
 #, no-wrap
 msgid "*HAL_U32*"
-msgstr ""
+msgstr "*HAL_U32*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:414
 msgid "*HAL_IN*"
-msgstr ""
+msgstr "*HAL_IN*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:415
 msgid "*HAL_OUT*"
-msgstr ""
+msgstr "*HAL_OUT*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:416
 msgid "*HAL_IO*"
-msgstr ""
+msgstr "*HAL_IO*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:417
 msgid "*HAL_RO*"
-msgstr ""
+msgstr "*HAL_RO*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:418
 msgid "*HAL_RW*"
-msgstr ""
+msgstr "*HAL_RW*"
 
 #. type: Title ===
 #: src/gui/qtvcp-libraries.adoc:419 src/gui/qtvcp-libraries.adoc:444
 #, no-wrap
 msgid "References"
-msgstr ""
+msgstr "Referências"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:421 src/gui/qtvcp-libraries.adoc:446
 msgid "Available object references:"
-msgstr ""
+msgstr "Referências de objeto disponíveis:"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:423
 msgid "*comp* the component object"
-msgstr ""
+msgstr "*comp* o objeto componente"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:424 src/gui/qtvcp-libraries.adoc:448
 msgid "*hal* the hal library object"
-msgstr ""
+msgstr "*hal* o objeto biblioteca do hal"
 
 #. type: Title ==
 #: src/gui/qtvcp-libraries.adoc:426
 #, no-wrap
 msgid "QPin"
-msgstr ""
+msgstr "QPin"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:428
@@ -99824,7 +100117,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:431
 msgid "There are 3 Qt signals that the QPin pin can be connect to:"
-msgstr ""
+msgstr "Existem 3 sinais Qt a que o pin QPin pode ligar:"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:433
@@ -99855,22 +100148,22 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:439
 msgid "These are the functions that can be called on a QPin object:"
-msgstr ""
+msgstr "Estas são as funções que podem ser chamadas num objeto QPin:"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:441
 msgid "*<Pin object>.get()* returns the current value of the pin object"
-msgstr ""
+msgstr "*<Pin object>.get()* retorna o valor atual do objeto pin"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:442
 msgid "*<Pin object>.set(X)* sets the value of the pin object to the value X"
-msgstr ""
+msgstr "*<Pin object>.set(X)* define o valor do objeto pin para o valor X"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:443
 msgid "*<Pin object>.text()* returns the pin name string"
-msgstr ""
+msgstr "*<Pin object>.text()* retorna a cadeia do nome do pin"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:456
@@ -99879,6 +100172,8 @@ msgid ""
 "from qtvcp.core import Qhal\n"
 "QHAL = Qhal()\n"
 msgstr ""
+"from qtvcp.core import Qhal\n"
+"QHAL = Qhal()\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:468
@@ -99892,6 +100187,15 @@ msgid ""
 "    self.pin_button_in.pinValuechanged.connect(self.buttonChanged)\n"
 "    self.pin_button_in.isDrivenChanged.connect(lambda p,s: self.buttonDriven(p,s))\n"
 msgstr ""
+"# neste ponto:\n"
+"# as widgets estão instânciadas.\n"
+"# os pins do HAL estão compilados mas o HAL não está definido como pronto\n"
+"def initialized__(self):\n"
+"    self.pin_button_in = QHAL.newpin('cycle-start-in',QHAL.HAL_BIT, "
+"QHAL.HAL_IN)\n"
+"    self.pin_button_in.pinValuechanged.connect(self.buttonChanged)\n"
+"    self.pin_button_in.isDrivenChanged.connect(lambda p,s: "
+"self.buttonDriven(p,s))\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:471
@@ -99900,6 +100204,9 @@ msgid ""
 "def buttonChanged(self, pinObject, value):\n"
 "    print('Pin name:{} changed value to {}'.format(pinObject.text(), value))\n"
 msgstr ""
+"def buttonChanged(self, pinObject, value):\n"
+"    print('Pin name:{} changed value to {}'.format(pinObject.text(), value))"
+"\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:477
@@ -99916,12 +100223,13 @@ msgstr ""
 #: src/gui/qtvcp-libraries.adoc:479
 #, no-wrap
 msgid "`Tool`"
-msgstr ""
+msgstr "`Tool`"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:482
 msgid "This library *handles tool offset file changes*."
 msgstr ""
+"Esta biblioteca *lida com alterações no ficheiro de desvio da ferramenta*."
 
 #. TODO Tool: Usage
 #. type: Plain text
@@ -99929,12 +100237,14 @@ msgstr ""
 msgid ""
 "*LinuxCNC doesn't handle third party manipulation of the tool file well.*"
 msgstr ""
+"*O LinuxCNC não lida muito bem com manipulação do ficheiro de ferramenta por "
+"terceiros.*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:491
 #, no-wrap
 msgid "*`GET_TOOL_INFO(_toolnumber_)`*"
-msgstr ""
+msgstr "*`GET_TOOL_INFO(_numeroferramenta_)`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:493
@@ -99947,7 +100257,7 @@ msgstr ""
 #: src/gui/qtvcp-libraries.adoc:494
 #, no-wrap
 msgid "*`GET_TOOL_ARRAY()`*"
-msgstr ""
+msgstr "*`GET_TOOL_ARRAY()`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:496
@@ -99964,6 +100274,8 @@ msgstr ""
 #, no-wrap
 msgid "*`ADD_TOOL(_newtool_ = [_-99, 0,'0','0','0','0','0','0','0','0','0','0','0','0', 0,'New Tool'_])`*"
 msgstr ""
+"*`ADD_TOOL(_novaferramenta_ = [_-99, "
+"0,'0','0','0','0','0','0','0','0','0','0','0','0', 0,'Nova Ferramenta'_])`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:501
@@ -99975,7 +100287,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:503
 msgid "*`[0]`* will be _real tools information_"
-msgstr ""
+msgstr "*`[0]`* será _informação de ferramentas reais_"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:504
@@ -99996,12 +100308,12 @@ msgstr ""
 #: src/gui/qtvcp-libraries.adoc:509
 #, no-wrap
 msgid "*`DELETE_TOOLS(_toolnumber_)`*"
-msgstr ""
+msgstr "*`DELETE_TOOLS(_numeroferramenta_)`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:511
 msgid "*Delete the numbered tool*."
-msgstr ""
+msgstr "*Apaga a ferramenta numerada*."
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:512
@@ -100032,7 +100344,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:521
 msgid "It will return True if there was an error."
-msgstr ""
+msgstr "Irá retornar True se existiu um erro."
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:522
@@ -111282,7 +111594,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1967
 #, no-wrap
 msgid "*`halCompBaseName`*"
-msgstr ""
+msgstr "*`halCompBaseName`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1973
@@ -111299,7 +111611,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1973
 #, no-wrap
 msgid "*`notify_option`*"
-msgstr ""
+msgstr "*`notify_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1975
@@ -111310,7 +111622,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1975
 #, no-wrap
 msgid "*`notify_max_messages`*"
-msgstr ""
+msgstr "*`notify_max_messages`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1977
@@ -111321,7 +111633,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1977
 #, no-wrap
 msgid "*`catch_close_option`*"
-msgstr ""
+msgstr "*`catch_close_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1979
@@ -111332,7 +111644,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1979
 #, no-wrap
 msgid "*`close_overlay_color`*"
-msgstr ""
+msgstr "*`close_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1981
@@ -111343,7 +111655,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1981
 #, no-wrap
 msgid "*`catch_error_option`*"
-msgstr ""
+msgstr "*`catch_error_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1984
@@ -111357,18 +111669,18 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1984
 #, no-wrap
 msgid "*`play_sounds_option`*"
-msgstr ""
+msgstr "*`play_sounds_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1986
 msgid "Playing sounds using `beep`, `espeak` and the system sound."
-msgstr ""
+msgstr "Tocas sons usando `beep`, `espeak` e o sistema de som."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:1986
 #, no-wrap
 msgid "*`use_pref_file_option`*"
-msgstr ""
+msgstr "*`use_pref_file_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1989
@@ -111382,7 +111694,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1989
 #, no-wrap
 msgid "*`use_send_zmq_option`*"
-msgstr ""
+msgstr "*`use_send_zmq_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1991
@@ -111393,7 +111705,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1991
 #, no-wrap
 msgid "*`use_receive_zmq_messages`*"
-msgstr ""
+msgstr "*`use_receive_zmq_messages`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1995
@@ -111407,7 +111719,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1995
 #, no-wrap
 msgid "*`embedded_program_option`*"
-msgstr ""
+msgstr "*`embedded_program_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1997
@@ -111418,7 +111730,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:1997
 #, no-wrap
 msgid "*`default_embed_tab`*"
-msgstr ""
+msgstr "*`default_embed_tab`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2000
@@ -111432,7 +111744,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2000
 #, no-wrap
 msgid "*`focusOverlay_option`*"
-msgstr ""
+msgstr "*`focusOverlay_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2002
@@ -111445,29 +111757,30 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2002
 #, no-wrap
 msgid "*`messageDialog_option`*"
-msgstr ""
+msgstr "*`messageDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2004
 msgid "Sets up the message dialog - used for general messages."
-msgstr ""
+msgstr "Define o diálogo de mensagem - usado para mensagens gerais."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2004
 #, no-wrap
 msgid "*`message_overlay_color`*"
-msgstr ""
+msgstr "*`message_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2006
 msgid "Color of transparent layer shown when the message dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo de mensagem é mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2006
 #, no-wrap
 msgid "*`closeDialog_option`*"
-msgstr ""
+msgstr "*`closeDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2008
@@ -111478,18 +111791,18 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2008
 #, no-wrap
 msgid "*`entryDialog_option`*"
-msgstr ""
+msgstr "*`entryDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2010
 msgid "Sets up the numerical entry dialog."
-msgstr ""
+msgstr "Define o diálogo de entrada numérica."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2010
 #, no-wrap
 msgid "*`entryDialogSoftKey_option`*"
-msgstr ""
+msgstr "*`entryDialogSoftKey_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2012
@@ -111500,7 +111813,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2012
 #, no-wrap
 msgid "*`entry_overlay_color`*"
-msgstr ""
+msgstr "*`entry_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2014
@@ -111511,29 +111824,32 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2014
 #, no-wrap
 msgid "*`toolDialog_option`*"
-msgstr ""
+msgstr "*`toolDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2016
 msgid "Sets up the manual tool change dialog, including HAL pin."
 msgstr ""
+"Define o diálogo de mudança de ferramenta manual, incluindo o pin do HAL."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2016
 #, no-wrap
 msgid "*`tool_overlay_color`*"
-msgstr ""
+msgstr "*`tool_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2018
 msgid "Color of transparent layer shown when the tool dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo de ferramenta é "
+"mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2018
 #, no-wrap
 msgid "*`ToolUseDesktopNotify`*"
-msgstr ""
+msgstr "*`ToolUseDesktopNotify`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2020
@@ -111544,40 +111860,41 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2020
 #, no-wrap
 msgid "*`ToolFrameless`*"
-msgstr ""
+msgstr "*`ToolFrameless`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2022
 msgid "Frameless dialogs can not be easily moved by users."
-msgstr ""
+msgstr "Diálogos sem moldura não podem movidos facilmente pelos utilizadores."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2022
 #, no-wrap
 msgid "*`fileDialog_option`*"
-msgstr ""
+msgstr "*`fileDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2024
 msgid "Sets up the file choosing dialog."
-msgstr ""
+msgstr "Define o diálogo de escolha de ficheiro."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2024
 #, no-wrap
 msgid "*`file_overlay_color`*"
-msgstr ""
+msgstr "*`file_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2026
 msgid "Color of transparent layer shown when the file dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo de ficheiro é mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2026
 #, no-wrap
 msgid "*`keyboardDialog_option`*"
-msgstr ""
+msgstr "*`keyboardDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2028
@@ -111588,18 +111905,19 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2028
 #, no-wrap
 msgid "*`keyboard_overlay_color`*"
-msgstr ""
+msgstr "*`keyboard_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2030
 msgid "Color of transparent layer shown when the keyboard dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo de teclado é mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2030
 #, no-wrap
 msgid "*`vesaProbe_option`*"
-msgstr ""
+msgstr "*`vesaProbe_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2032
@@ -111610,62 +111928,65 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2032
 #, no-wrap
 msgid "*`versaProbe_overlay_color`*"
-msgstr ""
+msgstr "*`versaProbe_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2034
 msgid "Color of transparent layer shown when the `versaProbe` dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo `versaProbe` é mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2034
 #, no-wrap
 msgid "*`macroTabDialog_option`*"
-msgstr ""
+msgstr "*`macroTabDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2036
 msgid "Sets up the macro selection dialog."
-msgstr ""
+msgstr "Define o diálogo de seleção de macro."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2036
 #, no-wrap
 msgid "*`macroTab_overlay_color`*"
-msgstr ""
+msgstr "*`macroTab_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2038
 msgid "Color of transparent layer shown when the `macroTab` dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo `macroTab` é mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2038
 #, no-wrap
 msgid "*`camViewDialog_option`*"
-msgstr ""
+msgstr "*`camViewDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2040
 msgid "Sets up the camera alignment dialog."
-msgstr ""
+msgstr "Define o diálogo de alinhamento da câmera."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2040
 #, no-wrap
 msgid "*`camView_overlay_color`*"
-msgstr ""
+msgstr "*`camView_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2042
 msgid "Color of transparent layer shown when the `camView` dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo `camView` é mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2042
 #, no-wrap
 msgid "*`toolOffset_option`*"
-msgstr ""
+msgstr "*`toolOffset_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2044
@@ -111676,18 +111997,19 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2044
 #, no-wrap
 msgid "*`toolOffset_overlay_color`*"
-msgstr ""
+msgstr "*`toolOffset_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2046
 msgid "Color of transparent layer shown when the `toolOffset` dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo `toolOffset` é mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2046
 #, no-wrap
 msgid "*`originOffset_option`*"
-msgstr ""
+msgstr "*`originOffset_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2048
@@ -111698,30 +112020,32 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2048
 #, no-wrap
 msgid "*`originOffset_overlay_color`*"
-msgstr ""
+msgstr "*`originOffset_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2050
 msgid ""
 "Color of transparent layer shown when the `originOffset` dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo `originOffset` é "
+"mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2050
 #, no-wrap
 msgid "*`calculatorDialog_option`*"
-msgstr ""
+msgstr "*`calculatorDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2052
 msgid "Sets up the calculator entry dialog."
-msgstr ""
+msgstr "Define o diálogo de entrada do calculador."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2052
 #, no-wrap
 msgid "*`calculator_overlay_color`*"
-msgstr ""
+msgstr "*`calculator_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2054
@@ -111732,7 +112056,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2054
 #, no-wrap
 msgid "*`machineLogDialog_option`*"
-msgstr ""
+msgstr "*`machineLogDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2056
@@ -111743,18 +112067,19 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2056
 #, no-wrap
 msgid "*`machineLog_overlay_color`*"
-msgstr ""
+msgstr "*`machineLog_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2058
 msgid "Color of transparent layer shown when the `machineLog` dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo `machineLog` é mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2058
 #, no-wrap
 msgid "*`runFromLineDialog_option`*"
-msgstr ""
+msgstr "*`runFromLineDialog_option`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2060
@@ -111767,13 +112092,15 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2060
 #, no-wrap
 msgid "*`runFromLine_overlay_color`*"
-msgstr ""
+msgstr "*`runFromLine_overlay_color`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2062
 msgid ""
 "Color of transparent layer shown when the `runFromLine` dialog is shown."
 msgstr ""
+"Cor da camada transparente mostrada quando o diálogo `runFromLine` é "
+"mostrado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2062
@@ -111881,6 +112208,10 @@ msgid ""
 "self.w.screen_options.setProperty('close_overlay_color', color)\n"
 "self.w.screen_options.setProperty('play_sounds_option',False)\n"
 msgstr ""
+"# red,green,blue,alpha 0-255\n"
+"color = QtGui.QColor(0, 255, 0, 191)\n"
+"self.w.screen_options.setProperty('close_overlay_color', color)\n"
+"self.w.screen_options.setProperty('play_sounds_option',False)\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2102
@@ -111934,19 +112265,19 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2122
 #, no-wrap
 msgid "*`[SCREEN_OPTIONS]`*"
-msgstr ""
+msgstr "*`[OPÇÕES_DO_ECRÃ]`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2123
 #, no-wrap
 msgid "*`catch_errors`* _(bool)_"
-msgstr ""
+msgstr "*`catch_errors`* _(booleano)_"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2124
 #, no-wrap
 msgid "*`desktop_notify`* _(bool)_"
-msgstr ""
+msgstr "*`desktop_notify`* _(booleano)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2126
@@ -111958,164 +112289,166 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2126
 #, no-wrap
 msgid "*`notify_max_msgs`* _(int)_"
-msgstr ""
+msgstr "*`notify_max_msgs`* _(inteiro)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2128
 #, no-wrap
 msgid "Number of displayed errors at one time.\n"
-msgstr ""
+msgstr "Numero de erros mostrados de uma vez.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2128
 #, no-wrap
 msgid "*`shutdown_check`* _(bool)_"
-msgstr ""
+msgstr "*`shutdown_check`* _(booleano)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2130
 #, no-wrap
 msgid "Whether to pop a confirmation dialog.\n"
-msgstr ""
+msgstr "Se deve-se mostrar um diálogo de confirmação.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2130
 #, no-wrap
 msgid "*`sound_player_on`* _(bool)_"
-msgstr ""
+msgstr "*`sound_player_on`* _(booleano)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2132
 #, no-wrap
 msgid "Turns all sounds on or off.\n"
-msgstr ""
+msgstr "Liga e desliga todos s sons.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2132
 #, no-wrap
 msgid "*`[MCH_MSG_OPTIONS]`*"
-msgstr ""
+msgstr "*`[OPÇÕES_MSG_MCH]`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2133
 #, no-wrap
 msgid "*`mchnMsg_play_sound`* _(bool)_"
-msgstr ""
+msgstr "*`mchnMsg_play_sound`* _(booleano)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2135 src/gui/qtvcp-widgets.adoc:2144
 #, no-wrap
 msgid "To play alert sound when dialog pops.\n"
-msgstr ""
+msgstr "Para tocar som de alerta quando diálogo aparece.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2135
 #, no-wrap
 msgid "*`mchnMsg_speak_errors`* _(bool)_"
-msgstr ""
+msgstr "*`mchnMsg_speak_errors`* _(booleano)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2137
 #, no-wrap
 msgid "To use Espeak to speak error messages.\n"
-msgstr ""
+msgstr "Para usar Espeak para falar as mensagens de erro.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2137
 #, no-wrap
 msgid "*`mchnMsg_speak_text`* _(bool)_"
-msgstr ""
+msgstr "*`mchnMsg_speak_text`* _(booleano)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2139
 #, no-wrap
 msgid "To use Espeak to speak all other messages.\n"
-msgstr ""
+msgstr "Para usar Espeak para falar todas as outras mensagens.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2139
 #, no-wrap
 msgid "*`mchnMsg_sound_type`* _(str)_"
-msgstr ""
+msgstr "*`mchnMsg_sound_type`* _(cadeia)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2141 src/gui/qtvcp-widgets.adoc:2151
 #: src/gui/qtvcp-widgets.adoc:2153
 #, no-wrap
 msgid "Sound to play when messages displayed. See notes below.\n"
-msgstr ""
+msgstr "Som a tocar quando são mostradas mensagens. Veja notas em baixo.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2141
 #, no-wrap
 msgid "*`[USER_MSG_OPTIONS]`*"
-msgstr ""
+msgstr "*`[OPÇÕES_MSG_UTILIZADOR]`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2142
 #, no-wrap
 msgid "*`usermsg_play_sound`* _(bool)_"
-msgstr ""
+msgstr "*`usermsg_play_sound`* _(booleano)_"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2144
 #, no-wrap
 msgid "*`userMsg_sound_type`* _(str)_"
-msgstr ""
+msgstr "*`userMsg_sound_type`* _(cadeia)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2146
 #, no-wrap
 msgid "Sound to play when user messages displayed. See notes below.\n"
 msgstr ""
+"Som a tocar quando são mostradas mensagens de utilizador. Veja notas em "
+"baixo.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2146
 #, no-wrap
 msgid "*`userMsg_use_focusOverlay`* _(bool)_"
-msgstr ""
+msgstr "*`userMsg_use_focusOverlay`* _(booleano)_"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2147
 #, no-wrap
 msgid "*`[SHUTDOWN_OPTIONS]`*"
-msgstr ""
+msgstr "*`[OPÇÕES_DE_ENCERRAMENTO]`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2148
 #, no-wrap
 msgid "*`shutdown_play_sound`* _(bool)_"
-msgstr ""
+msgstr "*`shutdown_play_sound`* _(booleano)_"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2149
 #, no-wrap
 msgid "*`shutdown_alert_sound_type`* _(str)_"
-msgstr ""
+msgstr "*`shutdown_alert_sound_type`* _(cadeia)_"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2151
 #, no-wrap
 msgid "*`shutdown_exit_sound_type`* _(str)_"
-msgstr ""
+msgstr "*`shutdown_exit_sound_type`* _(cadeia)_"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2153
 #, no-wrap
 msgid "*`shutdown_msg_title`* _(str)_"
-msgstr ""
+msgstr "*`shutdown_msg_title`* _(cadeia)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2155
 #, no-wrap
 msgid "Short title string to display in dialog.\n"
-msgstr ""
+msgstr "Cadeia de título curto para mostrar em diálogo.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2155
 #, no-wrap
 msgid "*`shutdown_msg_focus_text`* _(str)_"
-msgstr ""
+msgstr "*`shutdown_msg_focus_text`* _(cadeia)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2157
@@ -112127,25 +112460,25 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2157
 #, no-wrap
 msgid "*`shutdown_msg_detail`* _(str)_"
-msgstr ""
+msgstr "*`shutdown_msg_detail`* _(cadeia)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2159
 #, no-wrap
 msgid "Longer descriptive string to display in dialog.\n"
-msgstr ""
+msgstr "Cadeia descritiva longa para mostrar em diálogo.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2159
 #, no-wrap
 msgid "*`NOTIFY_OPTIONS`*"
-msgstr ""
+msgstr "*`OPÇÕES_DE_NOTIFICAÇÃO`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2160
 #, no-wrap
 msgid "*`notify_start_greeting`* _(bool)_"
-msgstr ""
+msgstr "*`notify_start_greeting`* _(booleano)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2162
@@ -112157,7 +112490,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2162
 #, no-wrap
 msgid "*`notify_start_title`* _(str)_"
-msgstr ""
+msgstr "*`notify_start_title`* _(cadeia)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2165
@@ -112171,31 +112504,31 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2165
 #, no-wrap
 msgid "*`notify_start_detail`* _(str)_"
-msgstr ""
+msgstr "*`notify_start_detail`* _(cadeia)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2167
 #, no-wrap
 msgid "Longer description string.\n"
-msgstr ""
+msgstr "Cadeia de descrição mais longa.\n"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2167
 #, no-wrap
 msgid "*`notify_start_timeout`* _(int)_"
-msgstr ""
+msgstr "*`notify_start_timeout`* _(inteiro)_"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2169
 #, no-wrap
 msgid "Time in seconds to display before closing.\n"
-msgstr ""
+msgstr "Tempo em segundos para mostrar antes de fechar.\n"
 
 #. type: Block title
 #: src/gui/qtvcp-widgets.adoc:2170
 #, no-wrap
 msgid "`*_sound_type` entries"
-msgstr ""
+msgstr "entradas `*_sound_type`"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2174
@@ -112208,12 +112541,12 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2183
 msgid "`BELL`"
-msgstr ""
+msgstr "`CAMPAINHA`"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2186
 msgid "These Sound options require `python3-gst1.0` installed."
-msgstr ""
+msgstr "Estas opções de Som requerem o `python3-gst1.0` instalado."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2190
@@ -112260,7 +112593,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2211 src/gui/qtvcp-widgets.adoc:2352
 msgid "The widget can adjust:"
-msgstr ""
+msgstr "A widget pode ajustar:"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2213 src/gui/qtvcp-widgets.adoc:2354
@@ -112270,17 +112603,17 @@ msgstr "Taxa de deslocamento"
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2214 src/gui/qtvcp-widgets.adoc:2355
 msgid "Angular jog rate"
-msgstr ""
+msgstr "Taxa de deslocamento angular"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2216 src/gui/qtvcp-widgets.adoc:2357
 msgid "Spindle override rate"
-msgstr ""
+msgstr "Taxa de sobreposição do fuso"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2217 src/gui/qtvcp-widgets.adoc:2358
 msgid "Rapid override rate"
-msgstr ""
+msgstr "Taxa de sobreposição rápida"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2221
@@ -112434,7 +112767,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2271
 msgid "It is based on PyQt's _QSlider_."
-msgstr ""
+msgstr "É baseado no _QSlider_ do PyQt."
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:2273
@@ -112452,12 +112785,12 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2279
 #, no-wrap
 msgid "States"
-msgstr ""
+msgstr "Estados"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2281
 msgid "The state options are:"
-msgstr ""
+msgstr "As opções de estado são:"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2282
@@ -112609,17 +112942,17 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2314
 msgid "Diameter of the LED."
-msgstr ""
+msgstr "Diâmetro do LED."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2316
 msgid "Color of the LED when on."
-msgstr ""
+msgstr "Cor do LED quando ligado."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2318
 msgid "Color of the LED when off."
-msgstr ""
+msgstr "Cor do LED quando desligado."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2320
@@ -112891,7 +113224,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2447
 #, no-wrap
 msgid "*`text_dialog_code_string`*"
-msgstr ""
+msgstr "*`text_dialog_code_string`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2455
@@ -112902,7 +113235,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2455
 #, no-wrap
 msgid "*`styleCodeSelected`*"
-msgstr ""
+msgstr "*`styleCodeSelected`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2457
@@ -112916,11 +113249,13 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:2464
-#, no-wrap
+#, fuzzy, no-wrap
 msgid ""
 "self.w.tooloffsetview.setProperty('dialog_code','CALCULATOR')\n"
 "self.w.tooloffsetview.setProperty('metric_template','%10.3f')\n"
 msgstr ""
+"self.w.tooloffsetview.setProperty('dialog_code','CALCULATOR')\n"
+"self.w.tooloffsetview.setProperty('metric_template','%10.3f')\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2467
@@ -112936,6 +113271,10 @@ msgid ""
 "  qproperty-styleColorSelected: #444;\n"
 "}\n"
 msgstr ""
+"ToolOffsetView{\n"
+"  qproperty-styleColorHighlist: lightblue;\n"
+"  qproperty-styleColorSelected: #444;\n"
+"}\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2478
@@ -112948,7 +113287,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2479
 #, no-wrap
 msgid "*`add_tool()`*"
-msgstr ""
+msgstr "*`add_tool()`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2481
@@ -112959,7 +113298,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2481
 #, no-wrap
 msgid "*`delete_tools()`*"
-msgstr ""
+msgstr "*`delete_tools()`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2483
@@ -112970,7 +113309,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2483
 #, no-wrap
 msgid "*`get_checked_list()`*"
-msgstr ""
+msgstr "*`get_checked_list()`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2485
@@ -112981,7 +113320,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2485
 #, no-wrap
 msgid "*`set_all_unchecked()`*"
-msgstr ""
+msgstr "*`set_all_unchecked()`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2487
@@ -113003,6 +113342,10 @@ msgid ""
 "toolList = self.w.tooloffsetview.get_checked_list()\n"
 "self.w.tooloffsetview.set_all_unchecked()\n"
 msgstr ""
+"self.w.tooloffsetview.add_tool()\n"
+"self.w.tooloffsetview.delete_tools()\n"
+"toolList = self.w.tooloffsetview.get_checked_list()\n"
+"self.w.tooloffsetview.set_all_unchecked()\n"
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:2498
@@ -113085,7 +113428,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2531
 #, no-wrap
 msgid "`NAME`"
-msgstr ""
+msgstr "`NAME`"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2532
@@ -113096,7 +113439,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2532
 #, no-wrap
 msgid "`ID`"
-msgstr ""
+msgstr "`ID`"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2533
@@ -113107,7 +113450,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2533
 #, no-wrap
 msgid "`TITLE`"
-msgstr ""
+msgstr "`TITLE`"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2534
@@ -113194,51 +113537,51 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2577
 #, no-wrap
 msgid "*`MESSAGE`*"
-msgstr ""
+msgstr "*`MESSAGE`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2578
 msgid "Title message text in bold."
-msgstr ""
+msgstr "Texto de mensagem de título em negrito."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2578
 #, no-wrap
 msgid "*`MORE`*"
-msgstr ""
+msgstr "*`MORE`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2579
 msgid "Standard text under the heading."
-msgstr ""
+msgstr "Texto standard sob o cabeçalho."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2579
 #, no-wrap
 msgid "*`DETAILS`*"
-msgstr ""
+msgstr "*`DETAILS`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2580
 msgid "Initial hidden text."
-msgstr ""
+msgstr "Texto escondido inicial."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2580
 #, no-wrap
 msgid "*`TYPE`* _(`OK`|`YESNO`|`OKCANCEL`)_"
-msgstr ""
+msgstr "*`TYPE`* _(`OK`|`YESNO`|`OKCANCEL`)_"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2581
 #, no-wrap
 msgid "*`ICON`* (`QUESTION`|`INFO`|`CRITICAL`|`WARNING`)"
-msgstr ""
+msgstr "*`ICON`* (`QUESTION`|`INFO`|`CRITICAL`|`WARNING`)"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2584
 msgid "Not implemented yet."
-msgstr ""
+msgstr "Ainda não implementado."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2584
@@ -113255,7 +113598,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2586
 #, no-wrap
 msgid "*`FOCUSCOLOR`* (`QColor(_R, G, B, A_)`)"
-msgstr ""
+msgstr "*`FOCUSCOLOR`* (`QColor(_R, G, B, A_)`)"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2588
@@ -113266,7 +113609,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2588
 #, no-wrap
 msgid "*`PLAYALERT`*"
-msgstr ""
+msgstr "*`PLAYALERT`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2590
@@ -113350,7 +113693,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2616
 #, no-wrap
 msgid "images/qtvcp_fileDialog.png"
-msgstr ""
+msgstr "images/qtvcp_fileDialog.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2619
@@ -113375,19 +113718,19 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2626
 #, no-wrap
 msgid "*`EXTENSIONS`*"
-msgstr ""
+msgstr "*`EXTENSIONS`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2627
 #, no-wrap
 msgid "*`FILENAME`*"
-msgstr ""
+msgstr "*`FILENAME`*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:2628
 #, no-wrap
 msgid "*`DIRECTORY`*"
-msgstr ""
+msgstr "*`DIRECTORY`*"
 
 #.  end definition list
 #. type: Plain text
@@ -113410,7 +113753,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2644
 msgid "And for a _save dialog_"
-msgstr ""
+msgstr "E para um _diálogo_de_gravar_"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:2653
@@ -113489,7 +113832,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2675
 #, no-wrap
 msgid "images/qtvcp_toolOffset.png"
-msgstr ""
+msgstr "images/qtvcp_toolOffset.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2678
@@ -113520,7 +113863,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2689
 #, no-wrap
 msgid "images/qtvcp_toolChooser.png"
-msgstr ""
+msgstr "images/qtvcp_toolChooser.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2692
@@ -113569,7 +113912,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2706
 #, no-wrap
 msgid "images/qtvcp_machinelog_plain.png"
-msgstr ""
+msgstr "images/qtvcp_machinelog_plain.png"
 
 #. type: Block title
 #: src/gui/qtvcp-widgets.adoc:2709
@@ -113581,7 +113924,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2710
 #, no-wrap
 msgid "images/qtvcp_machinelog.png"
-msgstr ""
+msgstr "images/qtvcp_machinelog.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2713
@@ -113641,7 +113984,7 @@ msgstr ""
 #: src/gui/qtvcp-widgets.adoc:2730
 #, no-wrap
 msgid "Clearing the Log"
-msgstr ""
+msgstr "Limpar o Relatório"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2733

@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-07-11 21:45+0100\n"
-"PO-Revision-Date: 2025-08-19 22:19+0000\n"
+"PO-Revision-Date: 2025-09-04 11:16+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.13\n"
+"X-Generator: Weblate 5.13.1-rc\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -4208,6 +4208,8 @@ msgid ""
 "Once the Debian package scripts and meta-data are configured, build the "
 "package by running `dpkg-buildpackage`:"
 msgstr ""
+"Asim que os scripts de pacote Debian e metadados estejam configurados, "
+"compile o pacote ao correr `dpkg-buildpackage`:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:277
@@ -4222,12 +4224,17 @@ msgid ""
 "`dpkg-buildpackage` needs to run from the root of the source tree, which you mave have named `linuxcnc-source-dir`, *not* from within `linuxcnc-source-dir/debian`.\n"
 "`dpkg-buildpackage` takes an optional argument ``-j``_N_ (where _N_ is a number). This enables to run multiple jobs simultaneously."
 msgstr ""
+"`dpkg-buildpackage` precisa correr a partir da raiz da árvore fonte, a qual "
+"você nomeou `linuxcnc-source-dir`, *não* de dentro de `linuxcnc-source-dir/"
+"debian`.\n"
+"`dpkg-buildpackage` recebe um argumento opcional ``-j``_N_ (onde _N_ é um "
+"número). Isso permite executar vários trabalhos em simultâneo."
 
 #. type: Title ====
 #: src/code/building-linuxcnc.adoc:286
 #, no-wrap
 msgid "LinuxCNC's `debian/configure` arguments"
-msgstr ""
+msgstr "Argumentos `debian/configure` do LinuxCNC"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:291
@@ -4238,6 +4245,12 @@ msgid ""
 "instructions for the regular Debian packaging utilities and must thus be run "
 "prior to `dpkg-checkbuilddeps` or `dpkg-buildpackage`."
 msgstr ""
+"A árvore fonte do LinuxCNC tem um diretório debian com todas as informações "
+"sobre como o pacote Debian deve ser compilado, mas alguns ficheiros chave "
+"dentro são distribuídos apenas como modelos. O script `debian/configure` lê "
+"essas instruções de compilação para os utilitários regulares de "
+"empacotamento Debian e assim deve ser corrido antes de `dpkg-checkbuilddeps` "
+"ou `dpkg-buildpackage`."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:294
@@ -4246,6 +4259,9 @@ msgid ""
 "underlying realtime or non-realtime platform to build for.  The regular "
 "values for this argument are:"
 msgstr ""
+"O script `debian/configure` recebe um único argumento que especifica a "
+"plataforma de tempo real ou não de tempo real subjacente para compilar.  Os "
+"valores regulares para este argumento são:"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:295
@@ -4270,6 +4286,8 @@ msgid ""
 "Configure the Debian package for Preempt-RT realtime or for non-realtime "
 "(these two are compatible)."
 msgstr ""
+"Configura o pacote Debian para Preempt-RT de tempo real ou para não de tempo "
+"real (estes dois são compatíveis)."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:301
@@ -4297,6 +4315,10 @@ msgid ""
 "after `uspace` to enable support for these RTOSes.  Or, to disable "
 "autodetection, specify `noauto`."
 msgstr ""
+"Normalmente, as listas de RTOSes para o uspace de tempo real para o suporte "
+"são detectadas automaticamente.  No entanto, se desejar, você pode "
+"especificar um ou mais destes após `uspace` para activar o suporte para "
+"essas RTOSes.  Ou, para desativar a auto detecção, especifique `noauto`."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:309
@@ -4304,6 +4326,8 @@ msgid ""
 "If you want just the traditional RTAI \"kernel module\" realtime, use `-r` "
 "or `$KERNEL_VERSION` instead."
 msgstr ""
+"Se você quiser apenas o tradicional RTAI \"módulo de kernel\" de tempo real, "
+"use `-r` ou `$KERNEL_VERSION` em vez disso."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:310
@@ -4318,6 +4342,9 @@ msgid ""
 "modules\", or if the first such package listed by apt-cache search is not "
 "the desired one, then explicitly specify the package name."
 msgstr ""
+"Se o pacote de desenvolvimento para RTAI, lxrt, não começar com "
+"\"rtai-modules\", ou se o primeiro tal pacote listado por pesquisa apt-cache "
+"não é o desejado, então especifique explicitamente o nome do pacote."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:315
@@ -4331,6 +4358,9 @@ msgid ""
 "Configure the Debian package for the currently running RTAI kernel.  You "
 "must be running an RTAI kernel on your build machine for this to work!"
 msgstr ""
+"Configura o pacote Debian para o kernel RTAI atualmente em execução.  Você "
+"tem de estar a correr um kernel RTAI na sua máquina de compilação para que "
+"isso funcione!"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:319
@@ -4348,12 +4378,19 @@ msgid ""
 "are not running the matching RTAI kernel you will not be able to _run_ "
 "LinuxCNC, including the test suite."
 msgstr ""
+"Configura o pacote Debian para a versão de kernel RTAI especificada (por "
+"exemplo, \"3.4.9-rtai-686-pae\").  O pacote Debian de cabeçalhos do kernel "
+"correspondente tem de ser instalado na sua máquina de compilação, ex, "
+"\"linux-headers-3.4.9-rtai-686-pae\".  Note que você pode _compilar_ o "
+"LinuxCNC nesta configuração, mas se você não estiver a correr o kernel RTAI "
+"correspondente, você não será capaz de _correr_ o LinuxCNC, incluindo a "
+"suite de testes."
 
 #. type: Title ====
 #: src/code/building-linuxcnc.adoc:326
 #, no-wrap
 msgid "Satisfying Build Dependencies"
-msgstr ""
+msgstr "Satisfazer Dependências de Compilação"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:332
@@ -4363,16 +4400,21 @@ msgid ""
 "These are referred to as the _build dependencies_ of LinuxCNC, i.e. those "
 "packages that need to be available such that"
 msgstr ""
+"Em plataformas baseadas em Debian, fornecemos metadados empacotados que "
+"sabem quais pacotes de software externos precisam ser instalados de modo a "
+"compilar o LinuxCNC.  Estes são referidos como as _dependências de "
+"compilação_ do LinuxCNC, ou seja, os pacotes que precisam estar disponíveis "
+"como tal"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:334
 msgid "the build succeeds and"
-msgstr ""
+msgstr "a compilação tem sucesso e"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:335
 msgid "the build can be built reproducibly."
-msgstr ""
+msgstr "a compilação pode ser compilada reprodutivamente."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:339
@@ -4381,6 +4423,9 @@ msgid ""
 "your build system.  First, go to the source tree of LinuxCNC and initiate "
 "its default self-configuration, if not already performed:"
 msgstr ""
+"Você pode usar estes metadados para listar facilmente os pacotes necessários "
+"em falta no seu sistema de compilação.  Primeiro, vá para a árvore-fonte do "
+"LinuxCNC e inicie sua auto-configuração predefinida, se não foi já efetuada:"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:348
@@ -4389,6 +4434,10 @@ msgid ""
 "packages to create with the runtime dependencies for those packages and for "
 "our cause also the build-dependencies for those to-be-created packages."
 msgstr ""
+"Isso irá preparar o ficheiro debian/controle que contém listas de pacotes "
+"Debian para criar com as dependências de tempo de execução para esses "
+"pacotes e para a nossa causa também as dependências de compilação para "
+"aqueles pacotes a-serem-criados."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:351
@@ -4396,6 +4445,8 @@ msgid ""
 "The most straightforward way to get all build-dependencies installed is to "
 "just execute (from the same directory):"
 msgstr ""
+"A maneira mais direta de obter todas as dependências de compilação "
+"instaladas é simplesmente executar (a partir do mesmo diretório):"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:354
@@ -4411,6 +4462,11 @@ msgid ""
 "retrieve the dependencies for the source tree at hand, not for dependencies "
 "of another package.  This completes the installation of build-dependencies."
 msgstr ""
+"o que irá instalar todas as dependências necessárias, ainda não instaladas, "
+"mas disponíveis.  O '.' faz parte da linha de comando, ou seja, uma "
+"instrução para recuperar as dependências para a árvore fonte à mão, não para "
+"dependências de outro pacote.  Isso completa a instalação das dependências "
+"de compilação."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:368
@@ -4422,6 +4478,12 @@ msgid ""
 "compares the packages listed as build dependencies against the list of "
 "installed packages, and tells you what's missing."
 msgstr ""
+"O restante desta secção descreve uma abordagem semi-manual.  A lista de "
+"dependências em debian/control é longa e é tedioso comparar o estado atual "
+"dos pacotes já instalados com ele.  Os sistemas Debian fornecem um programa "
+"chamado `dpkg-checkbuilddeps` que analisa os metadados do pacote e compara "
+"os pacotes listados como dependências de compilação contra a lista de "
+"pacotes instalados e diz o que está em falta."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:370
@@ -4443,6 +4505,12 @@ msgid ""
 "You may decide to manually inspecting those files if you have a good "
 "understanding what is already installed."
 msgstr ""
+"Isso gera o ficheiro `debian/control` num formato yaml legível pelo "
+"utilizador que lista as dependências de compilação próximas do topo.  Você "
+"pode usar estes metadados para listar facilmente os pacotes necessários em "
+"falta no seu sistema de compilação.  Você pode decidir inspecionar "
+"manualmente esses ficheiros se você tiver uma boa compreensão do que já tem "
+"instalado."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:386
@@ -4456,6 +4524,15 @@ msgid ""
 "(if any).  If you are new to Linux and git version management, a clean start "
 "may be preferable to avoid complications."
 msgstr ""
+"Em alternativa, os sistemas Debian fornecem um programa chamado `dpkg-"
+"checkbuilddeps` que analisa os metadados do pacote e compara os pacotes "
+"listados como dependências de compilação contra a lista de pacotes "
+"instalados e diz-lhe o que está a faltar.  Além disso, `o dpkg-buildpackage` "
+"iria informá-lo sobre o que está a faltar, e deve ficar bem.  No entanto, "
+"ele reporta dependências de compilação em falta somente após as patches no "
+"diretório `debian/patches` serem aplicadas automaticamente (se houver).  Se "
+"você é novo no Linux e na gestão de versão git, um começo limpo pode ser "
+"preferível para evitar complicações."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:389
@@ -4465,6 +4542,10 @@ msgid ""
 "job (note that it needs to run from the `linuxcnc-source-dir` directory, "
 "*not* from `linuxcnc-source-dir/debian`):"
 msgstr ""
+"O programa `dpkg-checkbuilddeps` (também do pacote dpkg-dev que é instalado "
+"como parte das dependências essenciais de compilação) pode ser solicitado a "
+"fazer o seu trabalho (note que ele precisa de correr a partir do diretório "
+"`linuxcnc-source-dir`, *não* de `linuxcnc-source-dir/debian`):"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:392
@@ -4479,6 +4560,9 @@ msgid ""
 "system but are not installed, yet.  You can now install missing build-"
 "dependencies"
 msgstr ""
+"Irá emitir uma lista de pacotes que são necessários para compilar o LinuxCNC "
+"no seu sistema, mas ainda não estão instalados.  Agora você pode instalar as "
+"dependências de compilação em falta"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:397
@@ -4493,6 +4577,10 @@ msgid ""
 "names.  You can rerun `dpkg-checkbuilddeps` any time you want, to list any "
 "missing packages, which has no effect on the source tree."
 msgstr ""
+"Instalar todos com `sudo apt-get install`, seguido pelos nomes dos pacotes.  "
+"Você pode re-correr `dpkg-checkbuilddeps` a qualquer momento que você "
+"quiser, para listar quaisquer pacotes ausentes, o que não tem efeito na "
+"árvore de origem."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:400
@@ -4503,7 +4591,7 @@ msgstr "automatizado"
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:401
 msgid "Run `sudo apt build-dep .` ."
-msgstr ""
+msgstr "Correr `sudo apt build-dep .` ."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:403
@@ -4511,6 +4599,9 @@ msgid ""
 "If in doubt about what a particular package of a build-dep may be providing, "
 "check out the package's description with ``apt-cache show`` _packagename_."
 msgstr ""
+"Se em dúvida sobre o que um pacote particular de uma dependência de "
+"compilação pode estar a fornecer, verifique a descrição do pacote com ``apt-"
+"cache show` _nome-do-pacote_."
 
 #. type: Title ====
 #: src/code/building-linuxcnc.adoc:404
@@ -4526,6 +4617,10 @@ msgid ""
 "options passed to it.  Like for all good Linux tools, the man page has all "
 "the details with `man dpkg-buildpackage`."
 msgstr ""
+"Para um pacote Debian típico compilar, você iria correr dpkg-buildpackage "
+"sem quaisquer argumentos.  Como introduzido acima, o comando tem duas opções "
+"extras passadas para ele.  Como para todas as boas ferramentas de Linux, o "
+"manual tem todos os detalhes com `man dpkg-buildpackage`."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:410
@@ -4541,6 +4636,10 @@ msgid ""
 "to others. Having that option not set and then failing to sign the package "
 "would not affect the .deb file."
 msgstr ""
+"Não assina digitalmente os binários resultantes. Você iria querer assinar os "
+"seus pacotes com uma chave GPG sua apenas se você quiser distribuí-los para "
+"outros. Ter essa opção não definida e depois falhar ao assinar o pacote não "
+"iria afetar o ficheiro .deb."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:412
@@ -4556,6 +4655,10 @@ msgid ""
 "hardware-independent. For LinuxCNC this is the documentation, which is "
 "available online anyway."
 msgstr ""
+"Apenas compila os pacotes dependentes da arquitetura (como os binários e "
+"GUIs do `linuxcnc`).  Isso é muito útil para evitar compilar o que é "
+"independente do hardware. Para LinuxCNC isto é a documentação, que está "
+"disponível online de qualquer maneira."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:416
@@ -4563,6 +4666,7 @@ msgid ""
 "If you happen to run into difficulties while compiling, check the LinuxCNC "
 "forum online."
 msgstr ""
+"Se você tiver dificuldades ao compilar, verifique o fórum LinuxCNC online."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:419
@@ -4570,6 +4674,8 @@ msgid ""
 "Currently emerging is the support for the DEB_BUILD_OPTIONS environment "
 "variable.  Set it to"
 msgstr ""
+"Atualmente a emergir é o suporte para a variável ambiente "
+"DEB_BUILD_OPTIONS.  Defina-a para"
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:420
@@ -4583,6 +4689,8 @@ msgid ""
 "to skip building the documentation, preferably instead use the `-B` flag to "
 "dpkg-buildpackage."
 msgstr ""
+"para saltar a compilação da documentação, é preferível usar a bandeira `-B` "
+"para o dpkg-buildpackage."
 
 #. type: Labeled list
 #: src/code/building-linuxcnc.adoc:422
@@ -4600,6 +4708,13 @@ msgid ""
 "are running into mere technical difficulties with the test-specific software "
 "dependencies."
 msgstr ""
+"para saltar os autotestes do processo de compilação do LinuxCNC.  Isso "
+"economiza algum tempo e reduz a exigência por alguns pacotes de software que "
+"podem não estar disponíveis para o seu sistema, ou seja, o xvfb em "
+"particular.  Você não deve definir essa opção para ganhar alguma confiança "
+"extra na sua compilação para efetuar como esperado a menos que você esteja "
+"correndo contra meras dificuldades técnicas com as dependências de software "
+"específicas de teste."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:427
@@ -4607,6 +4722,8 @@ msgid ""
 "An environment variable can be set together with the execution of the "
 "command, e.g."
 msgstr ""
+"Uma variável de ambiente pode ser definida em conjunto com a execução do "
+"comando, por exemplo."
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:429
@@ -4633,6 +4750,11 @@ msgid ""
 "created by `dpkg-buildpackage` are found in the directory above the linuxcnc-"
 "source-dir, i.e. in `..`.  To see what files are provided in a package, run"
 msgstr ""
+"Um pacote Debian pode ser reconhecido pela sua extensão .deb.  A ferramenta "
+"que a instala, `dpkg` é parte de cada instalação Debian.  Os ficheiros .deb "
+"criados por `dpkg-buildpackage` são encontrados no diretório acima do "
+"linuxcnc-source-dir, ou seja, em `..`.  Para ver quais ficheiros são "
+"fornecidos num pacote, corra"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:441
@@ -4649,6 +4771,11 @@ msgid ""
 "command to have its output passed through a so-called \"pager\".  Quit with "
 "\"q\"."
 msgstr ""
+"A versão do LinuxCNC fará parte do nome do ficheiro, que é destinado a ser "
+"combinado pelo asterisco.  Pode haver muitos ficheiros na lista para caberem "
+"no seu ecrã.  Se você não puder deslocar para cima no seu terminal, então "
+"adicione `| more` a esse comando para ter sua saída passada através de um "
+"chamado \"paginador\".  Terminar com \"q\"."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:449
@@ -4673,6 +4800,8 @@ msgid ""
 "This section describes the special steps needed to set up a machine to run "
 "the LinuxCNC programs, including the tests."
 msgstr ""
+"Esta secção descreve os passos especiais necessários para configurar uma "
+"máquina para correr os programas LinuxCNC, incluindo os testes."
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:459
@@ -4689,6 +4818,12 @@ msgid ""
 "Normally, locking memory into RAM is frowned upon, and the operating system "
 "places a strict limit on how much memory a user is allowed to have locked."
 msgstr ""
+"O LinuxCNC tenta melhorar sua latência de tempo real ao bloquear a memória "
+"que usa em RAM.  Faz isso para evitar que o sistema operativo mude o "
+"LinuxCNC para a memória virtual no disco, o que teria mau efeito na "
+"latência.  Normalmente, bloquear a memória em RAM é desaprovado, e o sistema "
+"operativo coloca um limite estrito sobre a quantidade de memória que um "
+"utilizador pode bloquear."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:467
@@ -4698,6 +4833,10 @@ msgid ""
 "realtime platform it does not have enough privilege, and the user must raise "
 "the memory lock limit."
 msgstr ""
+"Quando usa a plataforma de tempo real Preempt-RT o LinuxCNC corre com "
+"privilégios suficientes para aumentar o seu limite de bloqueio de memória.  "
+"Quando usa a plataforma RTAI de tempo real não tem privilégios suficientes, "
+"e o utilizador tem de aumentar o limite de bloqueio de memória."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:469
@@ -4705,6 +4844,8 @@ msgid ""
 "If LinuxCNC displays the following message on startup, the problem is your "
 "system's configured limit on locked memory:"
 msgstr ""
+"Se o LinuxCNC mostrar a seguinte mensagem no arranque, o problema é o limite "
+"configurado no seu sistema em memória bloqueada:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:473
@@ -4713,6 +4854,8 @@ msgid ""
 "RTAPI: ERROR: failed to map shmem\n"
 "RTAPI: Locked memory limit is 32KiB, recommended at least 20480KiB.\n"
 msgstr ""
+"RTAPI: ERRO: falhou ao mapear shmem\n"
+"RTAPI: Limite de memória trancada é 32KiB, recomendado pelo menos 20480KiB.\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:479
@@ -4721,6 +4864,10 @@ msgid ""
 "(as root) with your favorite text editor (e.g., `sudo gedit /etc/security/"
 "limits.d/linuxcnc.conf`).  The file should contain the following line:"
 msgstr ""
+"Para corrigir esse problema, adicione um ficheiro chamado `/etc/security/"
+"limits.d/linuxcnc.conf` (como root) com seu editor de texto favorito (ex, `"
+"sudo gedit /etc/security/limits.d/linuxcnc.conf`).  O ficheiro deve conter a "
+"seguinte linha:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:482
@@ -4734,6 +4881,8 @@ msgid ""
 "Log out and log back in to make the changes take effect.  Verify that the "
 "memory lock limit is raised using the following command:"
 msgstr ""
+"Termine sessão e faça novo login para as alterações terem efeito.  Verifique "
+"que o limite de bloqueio de memória foi elevado usando o seguinte comando:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:489
@@ -4754,6 +4903,10 @@ msgid ""
 "a desktop profile.  This project uses the Tk Widget Set, asciidoc, and has "
 "some other dependencies.  They should be installed as root:"
 msgstr ""
+"Compilar em Gentoo é possível, mas não suportado.  Certifique que está a "
+"correr um perfil de ambiente de trabalho.  Este projeto usa o Conjunto "
+"Widget Tk, asciidoc, e tem algumas outras dependências.  Elas devem ser "
+"instalados como root:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:503
@@ -4779,6 +4932,9 @@ msgid ""
 "install.  As that user, create a virtual environment for pip, then install "
 "the pip packages:"
 msgstr ""
+"Você pode voltar a ser um utilizador normal para a maioria do resto da "
+"instalação.  Com esse utilizador, crie um ambiente virtual para o pip, "
+"depois instale os pacotes pip:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:514
@@ -4824,6 +4980,9 @@ msgid ""
 "\"dialout\" group.  To start linuxcnc, you must be in the Python Virtual "
 "Environment, and set up the linuxcnc environment:"
 msgstr ""
+"Não há necessidade de correr \"make suid\", apenas certifique de que seu "
+"utilizador está no grupo \"dialout\".  Para iniciar o linuxcnc, você tem de "
+"estar no Ambiente Virtual Python e configurar o ambiente do linuxcnc:"
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:535
@@ -4841,7 +5000,7 @@ msgstr ""
 #: src/code/building-linuxcnc.adoc:538
 #, no-wrap
 msgid "Options for checking out the git repo"
-msgstr ""
+msgstr "Opções para verificar o repositório git"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:544
@@ -4851,12 +5010,16 @@ msgid ""
 "quickest, easiest way to get started.  However, there are other options to "
 "consider."
 msgstr ""
+"As instruções <<Quick-Start,Arranque Rápido> no topo deste documento clonam "
+"o nosso repositório git em https://github.com/LinuxCNC/linuxcnc.git.  Esta é "
+"a maneira mais rápida e fácil de começar.  No entanto, há outras opções a "
+"considerar."
 
 #. type: Title ===
 #: src/code/building-linuxcnc.adoc:545
 #, no-wrap
 msgid "Fork us on GitHub"
-msgstr ""
+msgstr "Bifurque-nos no GitHub"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:552
@@ -4868,6 +5031,13 @@ msgid ""
 "use that fork of yours to track and publish your changes, receive comments "
 "to your changes and accept patches from the community.  ."
 msgstr ""
+"O repositório git do projeto LinuxCNC está em https://github.com/LinuxCNC/"
+"linuxcnc.  GitHub é um serviço de hospedagem git popular e site de partilha "
+"de código.  Você pode facilmente (e sem custos) criar uma bifurcação (uma "
+"segunda instância que contém uma cópia que você controla) do repositório git "
+"do LinuxCNC no GitHub.  Você pode então usar essa bifurcação para seguir e "
+"publicar as suas alterações, receber comentários para suas alterações e "
+"aceitar patches da comunidade.  ."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:555
@@ -4875,6 +5045,8 @@ msgid ""
 "After creating your own GitHub fork of LinuxCNC, clone it to your "
 "development machine and proceed with your hacking as usual."
 msgstr ""
+"Após criar a sua própria bifurcação GitHub do LinuxCNC, clone-a para sua "
+"máquina de desenvolvimento e prossiga com seu hacking como de costume."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:558
@@ -4884,6 +5056,10 @@ msgid ""
 "very easy: after you polish your changes and push them to your GitHub fork, "
 "send us a Pull Request."
 msgstr ""
+"Nós do projeto LinuxCNC esperamos que você partilhe suas alterações conosco, "
+"para que a comunidade possa beneficiar do seu trabalho.  GitHub torna esta "
+"partilha muito fácil: depois de polir suas alterações e enviá-las para a sua "
+"bifurcação GitHub, envie-nos um Pedido de Puxar."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:5 src/motion/switchkins.adoc:381
@@ -4906,6 +5082,12 @@ msgid ""
 "curious about how LinuxCNC works. Much of this information is now outdated "
 "and has never been reviewed for accuracy."
 msgstr ""
+"Este documento é uma coleção de notas sobre o funcionamento interno do "
+"LinuxCNC. É principalmente de interesse para desenvolvedores, no entanto, "
+"grande parte da informação aqui também pode ser de interesse para "
+"integradores de sistemas e outros que são simplesmente curiosos sobre como o "
+"LinuxCNC funciona. Grande parte desta informação está agora desatualizada e "
+"nunca foi revista para precisão."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:21
@@ -4920,6 +5102,9 @@ msgid ""
 "well as chapter(s) covering how they work together. This document is very "
 "much a work in progress, and its layout may change in the future."
 msgstr ""
+"Haverá um capítulo para cada um dos principais componentes do LinuxCNC, "
+"assim como capítulos que abrangem como eles trabalham juntos. Este documento "
+"é muito um trabalho em progresso, e a sua disposição pode mudar no futuro."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:27
@@ -4949,6 +5134,25 @@ msgid ""
 "always follow this distinction, but the internals of the motion controller "
 "do."
 msgstr ""
+"\"AXIS\" - Um eixo é um dos nove graus de liberdade que define uma posição "
+"de ferramenta no espaço cartesiano tridimensional. Esses nove eixos são "
+"referidos como X, Y, Z, A, B, C, U, V e W. As coordenadas ortogonais "
+"lineares X, Y e Z determinam onde a ponta da ferramenta está posicionada. As "
+"coordenadas angulares A, B e C determinam a orientação da ferramenta. Um "
+"segundo conjunto de coordenadas ortogonais lineares U, V e W permite "
+"movimento de ferramenta (tipicamente para ações de corte) em relação aos "
+"eixos previamente compensados e girados. Infelizmente \"axis\" é também ás "
+"vezes usado para significar um grau de liberdade da própria máquina, tais "
+"como a sela, tabela ou quilha de uma máquina de moagem tipo Bridgeport. Num "
+"Bridgeport isso não causa confusão, uma vez que o movimento da tabela "
+"corresponde diretamente ao movimento ao longo do eixo X. No entanto, as "
+"articulações de ombro e cotovelo de um braço de robô e os atuadores lineares "
+"de um hexapod não correspondem ao movimento ao longo de qualquer eixo "
+"cartesiano, e em geral é importante fazer a distinção entre os eixos "
+"cartesianos e os graus de liberdade da máquina. Neste documento, o último "
+"será chamado de \"articulações\", não eixos. As GUIs e algumas outras partes "
+"do código podem nem sempre seguir esta distinção, mas os internos do "
+"controlador de movimento fazem."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:67
@@ -4970,6 +5174,24 @@ msgid ""
 "addition, the INI file uses the term 'axis' for data that would more "
 "accurately be described as joint data, such as input and output scaling, etc."
 msgstr ""
+"'JOINT' - Uma articulação é uma das partes móveis da máquina. As "
+"articulações são distintas dos eixos, embora os dois termos sejam às vezes "
+"(mal) utilizados para significar a mesma coisa. No LinuxCNC, uma articulação "
+"é uma coisa física que pode ser movida, não uma coordenada no espaço. Por "
+"exemplo, a quilha, joelho, sela e mesa de um moinho Bridgeport são todas "
+"juntas. O ombro, cotovelo e pulso de um braço de robô são articulações, "
+"assim como os atuadores lineares de um hexapod. Cada articulação tem um "
+"motor ou atuador de algum tipo associado a ele. As articulações não "
+"correspondem necessariamente aos eixos X, Y e Z, embora para máquinas com "
+"cinemática trivial que pode ser o caso. Mesmo nessas máquinas, posição "
+"conjunta e posição do eixo são coisas fundamentalmente diferentes. Neste "
+"documento, os termos \"articulação\" e \"eixo\" são usados cuidadosamente "
+"para respeitar seus significados distintos. Infelizmente, isso não é "
+"necessariamente verdade em todo o lado. Em particular, GUIs para máquinas "
+"com cinemática trivial pode encobrir ou esconder completamente a distinção "
+"entre articulações e eixos. Além disso, o ficheiro INI usa o termo \"axis\" "
+"para dados que seriam descritos com mais precisão como dados conjuntos, como "
+"dimensionamento de entrada e saída, etc."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:74
@@ -4981,6 +5203,12 @@ msgid ""
 "update script has been provided to transform old INI files to the new axes/"
 "joints configuration."
 msgstr ""
+"Esta distinção foi feita na versão 2.8 do LinuxCNC.  O ficheiro INI tem uma "
+"nova secção [JOINT_<numero>]. Muitos dos parâmetros anteriormente adequados "
+"à secção [AXIS_<letra>] estão agora na nova secção. Outras secções, como a "
+"[KINS], também recebem novos parâmetros para corresponde a isso.  Foi "
+"fornecido um script de atualização para transformar ficheiros INI antigos "
+"para a nova configuração de eixos/articulações."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:79
@@ -4990,6 +5218,10 @@ msgid ""
 "structure, containing six linear coordinates (X, Y, Z, U, V, and W) and "
 "three angular ones (A, B, and C)."
 msgstr ""
+"'POSE' - Uma pose é uma posição totalmente especificada no espaço 3D "
+"Cartesiano. No controlador de movimento do LinuxCNC, quando nos referimos a "
+"uma pose queremos dizer uma estrutura EmcPose, contendo seis coordenadas "
+"lineares (X, Y, Z, U, V e W) e três angulares (A, B e C)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:85
@@ -5001,6 +5233,13 @@ msgid ""
 "the commands are translated by the kinematics to drive each joint into the "
 "joint space as needed."
 msgstr ""
+"'coord', ou modo coordenado, significa que todas as articulações são "
+"sincronizadas e se movem juntas como direcionado pelo código de nível "
+"superior. É o modo normal quando se está a maquinar.  No modo coordenado, os "
+"comandos são assumidos para serem dados no quadro de referência Cartesiano, "
+"e se a máquina não for Cartesiana, os comandos são traduzidos pela "
+"cinemática para dirigir cada articulação para o espaço articulado conforme "
+"necessário."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:91
@@ -5011,6 +5250,12 @@ msgid ""
 "mode; in fact, machines with non-trivial kinematics must be homed before "
 "they can go into coord or teleop mode."
 msgstr ""
+"\"livre\" significa que os comandos são interpretados no espaço articulado.  "
+"É usado para mover manualmente (jog) articulações individuais, embora não os "
+"impeça de mover múltiplas articulações de uma só vez (eu acho).  O "
+"posicionamento inicial (ou Homing) também é feito em modo livre; de facto, "
+"as máquinas com cinemática não trivial devem ser posicionadas no ponto de "
+"partida antes que possam entrar em modo coordenado ou de teleop."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:97
@@ -5021,6 +5266,12 @@ msgid ""
 "along a cartesian axis in particular, you must operate more than one joint.  "
 "That's what 'teleop' is for."
 msgstr ""
+"'teleop' é o modo que você provavelmente precisa se está mexer com um "
+"hexapod. Os comandos de deslocar implementados pelo controlador de movimento "
+"são articulados, que funcionam em modo livre. Mas se você quiser mover uma "
+"máquina hexapod ou semelhante ao longo de um eixo cartesiano em particular, "
+"você tem de operar mais de uma articulação.  É para isso que serve o "
+"\"teleop\"."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:98
@@ -5038,6 +5289,13 @@ msgid ""
 "from the design point of view and from the developers point of view (where "
 "to find needed data, how to easily extend/modify things, etc.)."
 msgstr ""
+"Existem quatro componentes contidos na Arquitetura do LinuxCNC: um "
+"controlador de movimento (EMCMOT), um controlador de IO discreto (EMCIO), um "
+"executor de tarefas que os coordena (EMCTASK) e várias Interfaces de "
+"Utilizador gráficas e de modo texto. Cada um deles será descrito no "
+"documento atual, tanto do ponto de vista do projeto quanto do ponto de vista "
+"dos desenvolvedores (onde encontrar dados necessários, como facilmente "
+"estender/modificar as coisas, etc.)."
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:108
@@ -5064,6 +5322,15 @@ msgid ""
 "which are interpreted by the task controller into NML messages and sent to "
 "the motion."
 msgstr ""
+"No nível mais grosseiro, o LinuxCNC é uma hierarquia de três controladores: "
+"o manipulador de comando de nível de tarefa e o interpretador de programas, "
+"o controlador de movimento e o controlador I/O discreto. O controlador I/O "
+"discreto é implementado como uma hierarquia de controladores, neste caso "
+"para fuso, refrigerante e subsistemas auxiliares (ex, estop). O controlador "
+"de tarefas coordena as ações dos controladores de movimento e I/O discreto. "
+"As suas ações são programadas em programas de controle numérico convencional "
+"\"código G e M\", que são interpretados pelo controlador de tarefas em "
+"mensagens NML e enviadas para o movimento."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:122
@@ -5081,6 +5348,13 @@ msgid ""
 "happens via a message-passing IPC mechanism using shared memory, and via the "
 "Hardware Abstraction Layer (HAL)."
 msgstr ""
+"O controlador de movimento é um componente de tempo real.  Ele recebe "
+"comandos de controle de movimento das partes não tempo real do LinuxCNC (ou "
+"seja, o interpretador de código G/Task, GUIs, etc) e executa esses comandos "
+"dentro de seu contexto de tempo real.  A comunicação do contexto não tempo "
+"real para o contexto de tempo real acontece através dum mecanismo de IPC de "
+"passagem de mensagem usando memória partilhada e através da Camada de "
+"Abstração de Hardware (HAL)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:127
@@ -5088,6 +5362,9 @@ msgid ""
 "The status of the motion controller is made available to the rest of "
 "LinuxCNC through the same message-passing shared memory IPC, and through HAL."
 msgstr ""
+"O estado do controlador de movimento é disponibilizado para o resto do "
+"LinuxCNC através da mesma memória partilhada de passagem de mensagem IPC, e "
+"através do HAL."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:129
@@ -5095,6 +5372,8 @@ msgid ""
 "The motion controller interacts with the motor controllers and other "
 "realtime and non-realtime hardware using HAL."
 msgstr ""
+"O controlador de movimento interage com os controladores de motor e outros "
+"hardware de tempo real e tempo não real usando o HAL."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:136
@@ -5105,6 +5384,11 @@ msgid ""
 "document will eventually go into the internals of the HAL itself, but in "
 "this chapter, we only use the HAL API as defined in src/hal/hal.h."
 msgstr ""
+"Este documento assume que o leitor tem uma compreensão básica do HAL, e usa "
+"termos como pinos HAL, sinais HAL, etc, sem explicá-los. Para obter mais "
+"informações sobre o HAL, consulte o Manual do HAL. Outro capítulo deste "
+"documento irá eventualmente entrar nos internos do próprio HAL, mas neste "
+"capítulo, usamos apenas a API do HAL como definida em src/hal/hal.h."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:137
@@ -5119,21 +5403,25 @@ msgid ""
 "realtime modules -- userspace shared objects for Preempt-RT systems or "
 "kernel modules for some kernel-mode realtime implementations such as RTAI:"
 msgstr ""
+"As funções de tempo real do controlador de movimento são implementadas com "
+"módulos de tempo real -- objetos compartilhados do espaço de utilizador para "
+"sistemas Preempt-RT ou módulos do kernel para algumas implementações de "
+"tempo real do modo kernel, tais como RTAI:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:142
 msgid "'tpmod' - trajectory planning"
-msgstr ""
+msgstr "'tpmod' - planeamento de trajetória"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:143
 msgid "'homemod' - homing functions"
-msgstr ""
+msgstr "'homemod' - funções de posição inicial"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:144
 msgid "'motmod' - processes NML commands and controls hardware via HAL"
-msgstr ""
+msgstr "'motmod' - processa comandos NML e controla hardware via HAL"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:145
@@ -5141,6 +5429,8 @@ msgid ""
 "'kinematics module' - performs forward (joints-->coordinates) and inverse "
 "(coordinates->joints) kinematics calculations"
 msgstr ""
+"'kinematics module' - executa cálculos de cinemática de avançar "
+"(articulações->coordenadas) e inverter (coordenadas->articulações)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:152
@@ -5151,6 +5441,11 @@ msgid ""
 "kinematics and motion modules according to settings in halfiles specified by "
 "the INI file."
 msgstr ""
+"O LinuxCNC é arrancado por um script *linuxcnc* que lê um ficheiro INI de "
+"configuração e inicia todos os processos necessários.  Para controle de "
+"movimento de tempo real, o script primeiro carrega os módulos predefinidos "
+"tpmod e homemod e depois carrega os módulos de cinemática e movimento de "
+"acordo com as definições em meios ficheiros especificados pelo ficheiro INI."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:158
@@ -5160,6 +5455,12 @@ msgid ""
 "Custom modules must implement all functions used by the default modules.  "
 "The halcompile utility can be used to create a custom module."
 msgstr ""
+"Módulos personalizados (compilados por utilizador) de posicionamento inicial "
+"ou de planeamento de trajetória podem ser usados em lugar dos módulos "
+"predefinidos via configurações do ficheiro INI ou opções de linha de "
+"comando.  Os módulos personalizados têm de implementar todas as funções "
+"usadas pelos módulos predefinidos.  O utilitário halcompile pode ser usado "
+"para criar um módulo personalizado."
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:159
@@ -5183,6 +5484,13 @@ msgid ""
 "structure are visible in the block diagram, such as coarse_pos, pos_cmd, and "
 "motor_pos_fb."
 msgstr ""
+"A figura seguinte é um diagrama de blocos de um controlador de articulação. "
+"Há um controlador de articulação por cada articulação. Os controladores de "
+"articulação funcionam a um nível mais baixo do que os cinemáticos, um nível "
+"onde todas as articulações são completamente independentes. Todos os dados "
+"para uma articulação estão em uma única estrutura de articulação. Alguns "
+"membros dessa estrutura são visíveis no diagrama do blocos, como coarse_pos, "
+"pos_cmd e motor_pos_fb."
 
 #. type: Block title
 #: src/code/code-notes.adoc:171
@@ -5203,6 +5511,9 @@ msgid ""
 "form the main data flow through the motion controller. The seven forms of "
 "position data are as follows:"
 msgstr ""
+"A figura em cima mostra cinco dos sete conjuntos de informações de posição "
+"que formam o fluxo de dados principal através do controlador de movimento. "
+"As sete formas de dados de posição são as seguintes:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:184
@@ -5213,6 +5524,11 @@ msgid ""
 "by the traj planner? In free mode, it is either copied from actualPos, or "
 "generated by applying forward kins to (2) or (3)."
 msgstr ""
+"'emcmotStatus\\->carte_pos_cmd' - Esta é a posição desejada, em coordenadas "
+"Cartesianas. É atualizada na taxa de traj, não a taxa de servo. No modo "
+"coord, é determinado pelo planeador traj. No modo de teleop, é determinado "
+"pelo planeador traj? Em modo livre, ele é copiado de actualPos, ou gerado ao "
+"aplicar avançar dos kins para (2) ou (3)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:189
@@ -5223,6 +5539,11 @@ msgid ""
 "to (1) In teleop mode, it is generated by applying inverse kins to (1) In "
 "free mode, it is copied from (3), I think."
 msgstr ""
+"'emcmotStatus\\->joints[n].coarse_pos' - Esta é a posição desejada, em "
+"coordenadas de articulação, mas antes da interpolação. É atualizada na taxa "
+"de traj, não a taxa de servo. No modo coord, é gerado ao aplicar kins "
+"inversos a (1) No modo de teleop, é gerado ao aplicar kins inversos a (1) No "
+"modo livre, é copiado de (3), acho eu."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:195
@@ -5233,6 +5554,12 @@ msgid ""
 "In teleop mode, it is generated from (2) by the interpolator. In free mode, "
 "it is generated by the free mode traj planner."
 msgstr ""
+"'emcmotStatus\\->joints[n].pos_cmd - Esta é a posição desejada, em "
+"coordenadas de articulação, após a interpolação. Um novo conjunto dessas "
+"coordenadas é gerado a cada período servo. No modo coord, é gerado a partir "
+"de (2)  pelo interpolador. No modo de teleop, é gerado a partir de (2) pelo "
+"interpolador. No modo livre, é gerado pelo planeador de trajetória de modo "
+"livre."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:200
@@ -5243,6 +5570,12 @@ msgid ""
 "generated the same way regardless of the mode, and is the output to the PID "
 "loop or other position loop."
 msgstr ""
+"'emcmotStatus\\->joints[n].motor_pos_cmd' - Esta é a posição desejada, em "
+"coordenadas de motor. As coordenadas do motor são geradas adicionando "
+"compensação de reação adversa, compensação de erro de parafuso de chumbo, e "
+"desvio (para posição inicial) para (3). É gerado da mesma maneira "
+"independentemente do modo, e é a saída para ciclo PID ou outro ciclo de "
+"posição."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:204
@@ -5252,6 +5585,10 @@ msgid ""
 "from virtual encoders on open loop machines). It is \"generated\" by reading "
 "the feedback device."
 msgstr ""
+"'emcmotStatus\\->joints[n].motor_pos_fb' - Esta é a posição atual, em "
+"coordenadas de motor. É a entrada de codificadores ou outro dispositivo de "
+"resposta (ou de codificadores virtuais em máquinas de ciclo aberto). É "
+"\"gerado\" ao ler o dispositivo de resposta."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:208
@@ -5261,6 +5598,10 @@ msgid ""
 "compensation, and backlash compensation from (5). It is generated the same "
 "way regardless of the operating mode."
 msgstr ""
+"'emcmotStatus\\->joints[n].pos_fb' - Esta é a posição atual, em coordenadas "
+"de articulação. É gerado por subtração do desvio, compensação de erro de "
+"parafuso de chumbo, e compensação de reação adversa de (5). Ele é gerado da "
+"mesma maneira independentemente do modo de operação."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:221
@@ -5278,6 +5619,19 @@ msgid ""
 "case do (B). If no forward kins, do (A), since otherwise actualPos would "
 "_never_ get updated."
 msgstr ""
+"'emcmotStatus\\->carte_pos_fb' - Esta é a posição atual, em coordenadas "
+"cartesianas. É atualizada na taxa de trajetória, não a taxa de servo.  "
+"Idealmente, a Posição atual seria sempre calculada aplicando cinemática para "
+"a frente a (6). No entanto, a cinemática para a frente pode não estar "
+"disponível, ou pode não ser utilizável porque um ou mais eixos não sabem a "
+"posição inicial. Nesse caso, as opções são: A) fingi-lo copiando (1), ou B) "
+"admitir que não sabemos realmente as coordenadas cartesianas, e simplesmente "
+"não atualizar a Posição atual. Seja qual for a abordagem usada, não consigo "
+"ver nenhuma razão para não fazê-lo da mesma maneira independentemente do "
+"modo de operação. Proponho o seguinte: Se houver kins encaminhados, use-os, "
+"a menos que eles não trabalhem por causa de eixos sem posição inicial ou "
+"outros problemas, nesse caso (B). Se não existirem kins encaminhados, faça "
+"(A), pois caso contrário a Posição atual _nunca_ iria ser atualizada."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:222 src/config/ini-config.adoc:1066
@@ -5285,13 +5639,13 @@ msgstr ""
 #: src/user/user-concepts.adoc:179
 #, no-wrap
 msgid "Homing"
-msgstr ""
+msgstr "Posicionamento inicial"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:224
 #, no-wrap
 msgid "Homing state diagram"
-msgstr ""
+msgstr "Diagrama do estado de posicionamento inicial"
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:226
@@ -5303,7 +5657,7 @@ msgstr "homing.svg"
 #: src/code/code-notes.adoc:228
 #, no-wrap
 msgid "Another homing diagram"
-msgstr ""
+msgstr "Outro diagrama de posicionamento inicial"
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:230
@@ -5326,6 +5680,12 @@ msgid ""
 "called cmd_code_t. (Note that in the code, each command name starts with "
 "'EMCMOT_', which is omitted here.)"
 msgstr ""
+"Esta secção simplesmente lista todos os comandos que podem ser enviados para "
+"o módulo de movimento, juntamente com explicações detalhadas do que eles "
+"fazem. Os nomes de comando são definidos numa grande enumeração de tipo de "
+"definição em {linuxcnc}/src/emc/motion/motion.h, chamado cmd_code_t. (Note "
+"que no código, cada nome de comando começa com 'EMCMOT_', o que é omitido "
+"aqui.)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:243
@@ -5334,12 +5694,16 @@ msgid ""
 "emcmotCommandHandler(), which is called at the servo rate.  More on that "
 "function later."
 msgstr ""
+"Os comandos são implementados por uma declaração de comutação grande na "
+"função emcmotCommandHandler(), que é chamada na taxa de servo.  Mais sobre "
+"essa função mais tarde."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:246
 msgid ""
 "There are approximately 44 commands - this list is still under construction."
 msgstr ""
+"Existem aproximadamente 44 comandos - esta lista ainda está em construção."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:252
@@ -5350,6 +5714,11 @@ msgid ""
 "c. Maybe they are obsolete.  The SET_TELEOP_VECTOR command only appears in "
 "motion-logger.c, with no effect other than its own log."
 msgstr ""
+"A enumeração cmd_code_t, em motion.h, contém 73 comandos, mas a instrução do "
+"interruptor no comando.c contempla apenas 70 comandos (a partir de 6/5/2020)"
+".  Os comandos ENABLE_WATCHDOG / DISABLE_WATCHDOG estão em motion-logger.c. "
+"Talvez estejam obsoletos.  O comando SET_TELEOP_VECTOR só aparece em motion-"
+"logger.c, sem nenhum efeito para além do seu próprio relatório."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:253
@@ -5391,7 +5760,7 @@ msgstr "Requirimentos"
 #. type: Plain text
 #: src/code/code-notes.adoc:270
 msgid "None. The command is always accepted and acted on immediately."
-msgstr ""
+msgstr "Nenhum. O comando é sempre aceite e atuado imediatamente."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:271 src/code/code-notes.adoc:303
@@ -5421,6 +5790,14 @@ msgid ""
 "don't know the exact result of this, but will document it when I figure it "
 "out."
 msgstr ""
+"Em modo livre, os planejadores de trajetória de modo livre são desativados. "
+"Isso resulta em cada paragem de articulação tão rápida quanto seu limite de "
+"aceleração (desaceleração) permite. A paragem não é coordenada. No modo "
+"teleop, a velocidade Cartesiana comandada é definida para zero. Eu não sei "
+"exatamente o tipo de resultados de paragem (coordenado, descoordenado, etc), "
+"mas vou descobrir eventualmente. No modo coordenado, é dito ao planeador de "
+"trajetória de modo coordenado para abortar o movimento atual. Mais uma vez, "
+"eu não sei o resultado exato disto, mas irei documentá-lo quando descobrir."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:282

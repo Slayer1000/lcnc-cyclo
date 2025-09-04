@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-07-11 21:45+0100\n"
-"PO-Revision-Date: 2025-08-19 22:19+0000\n"
+"PO-Revision-Date: 2025-09-04 11:16+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13\n"
+"X-Generator: Weblate 5.13.1-rc\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -11324,6 +11324,16 @@ msgid ""
 "INi text files are usually used for the common machine controller settings, while text based preference files  are used for more GUI related properties (such as sounds, size, colors).\n"
 "There can be other files used for translations, stylizing and function customization. These are highly dependent  on the underlying widget toolkit."
 msgstr ""
+"Derzeit verwenden die meisten Bildschirme eine Kombination aus INI-Dateien "
+"und Einträgen in den Einstellungsdateien, um ihre Funktionen zu "
+"konfigurieren.\n"
+"INI-Textdateien werden in der Regel für die allgemeinen "
+"Maschineneinstellungsparameter verwendet, während textbasierte "
+"Einstellungsdateien für GUI-bezogene Eigenschaften (wie Töne, Größe, Farben) "
+"zuständig sind.\n"
+"Es können auch andere Dateien für Übersetzungen, Stilgebung und "
+"Funktionsanpassungen verwendet werden. Diese sind stark vom zugrunde "
+"liegenden Widget-Toolkit abhängig."
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:35
@@ -11418,6 +11428,11 @@ msgid ""
 "If these functions are available in the screen here is how to specify the path to use.\n"
 "These should reference from the current INI file, or allow '~' for the home folder, or allow use of absolute paths."
 msgstr ""
+"Wenn diese Funktionen im Bildschirm verfügbar sind, wird hier beschrieben, "
+"wie der zu verwendende Pfad angegeben wird.\n"
+"Dabei sollte entweder von der aktuellen INI-Datei aus referenziert werden, "
+"oder das Zeichen „~“ (Tilde) für das Home-Verzeichnis bzw. absolute Pfade "
+"erlaubt sein."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:71
@@ -11479,6 +11494,11 @@ msgid ""
 "The screen often needs to be adjusted based on machine type. Lathes have different controls and display DROs  differently. Foam machine display the plot differently.\n"
 "The old way to do this was adding switches LATHE = 1, FOAM = 1 etc"
 msgstr ""
+"Der Bildschirm muss häufig an den Maschinentyp angepasst werden. "
+"Drehmaschinen haben andere Steuerungen und zeigen die DROs anders an. "
+"Schaumstoffmaschinen stellen den Plot unterschiedlich dar.\n"
+"Die alte Methode bestand darin, Schalter wie LATHE = 1, FOAM = 1 usw. "
+"hinzuzufügen."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:93
@@ -11499,6 +11519,10 @@ msgid ""
 "Overrides allows the user to adjust feed rate or spindle speed on the fly. Usually a slider or dial is used.\n"
 "These settings are in percent."
 msgstr ""
+"Override (Übersteuerung) ermöglicht es dem Benutzer, Vorschub oder "
+"Spindeldrehzahl während des Betriebs anzupassen. In der Regel wird dafür ein "
+"Schieberegler oder Drehknopf verwendet.\n"
+"Diese Einstellungen werden in Prozent angegeben."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:104
@@ -11526,6 +11550,12 @@ msgid ""
 "These settings should be specified in machine units per minute for linear and degrees per minute for angular\n"
 "'Default' refers to the starting rate when the screen is first loaded."
 msgstr ""
+"Die meisten Bildschirme verfügen über Schieberegler, um die lineare und die "
+"winkelbezogene Manuelles Verfahren (Jog)-Geschwindigkeit einzustellen.\n"
+"Diese Einstellungen sollten in Maschineneinheiten pro Minute für lineare "
+"Bewegungen und in Grad pro Minute für Winkelbewegungen angegeben werden.\n"
+"„Voreinstellung“ bezeichnet die Anfangsgeschwindigkeit, wenn der Bildschirm "
+"erstmals geladen wird."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:116
@@ -11565,6 +11595,12 @@ msgid ""
 "You can set limits that are less then the what the machine controller can utilize by setting these entries.\n"
 "If your screen is capable of running multiple spindles, then should accept entries higher then the shown '_0_'"
 msgstr ""
+"Manuelle Steuerung (Manual controls) für die Spindelsteuerung können aus ("
+"einer Kombination von) Tasten, Schiebereglern oder Drehknöpfen bestehen.\n"
+"Sie können durch das Setzen dieser Einträge Grenzen festlegen, die unterhalb "
+"dessen liegen, was der Maschinencontroller nutzen kann.\n"
+"Wenn Ihr Bildschirm mehrere Spindeln steuern kann, sollten auch Werte "
+"akzeptiert werden, die über dem angezeigten '_0_' liegen."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:133
@@ -11595,6 +11631,11 @@ msgid ""
 "NGC commands separated by colons are run to completion before the next.\n"
 "The optional comma separates text for the button from the NGC code."
 msgstr ""
+"Einige Bildschirme verwenden Tasten, um 'Makro' NGC-Befehle auszuführen.\n"
+"Sie können wie in diesen kompakten Beispielen angegeben werden.\n"
+"NGC-Befehle, die durch Doppelpunkte getrennt sind, werden vollständig "
+"ausgeführt, bevor der nächste startet.\n"
+"Ein optionales Komma trennt den Text der Taste vom NGC-Code."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:146
@@ -11628,6 +11669,14 @@ msgid ""
 "The filter program definitions are such:\n"
 "filter extension = program to run"
 msgstr ""
+"In diesem Abschnitt können Sie festlegen, welche Dateien im "
+"Dateiauswahlfenster angezeigt werden und welche Filterprogramme deren "
+"Ausgabe vor der Übergabe an LinuxCNC vorverarbeiten.\n"
+"Die Dateiendungen folgen diesem Muster:\n"
+"PROGRAM_EXTENSION = .endung,.endung2[Leerzeichen]Beschreibung der Endungen ("
+"engl. extension)\n"
+"Die Definitionen der Filterprogramme lauten wie folgt:\n"
+"filter endung = auszuführendes Programm"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:163
@@ -11674,6 +11723,8 @@ msgid ""
 "Most screens will need some HAL pins. They need to be connected after the "
 "screen creates them.+"
 msgstr ""
+"Die meisten Bildschirme werden HAL Pins benötigen. Diese müssen verbunden "
+"werden nachdem der Bildschirm diese angelegt hat."
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:174
@@ -11687,6 +11738,8 @@ msgid ""
 "These files should be run one after another in order, after all the GUI HAL "
 "pins have been made."
 msgstr ""
+"Diese Dateien sollten eine nach der anderen in dieser Reihenfolge ausgeführt "
+"werden, nachdem alle GUI HAL Pins angelegt wurden."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:182
@@ -11712,6 +11765,8 @@ msgid ""
 "These files should be run one after another in order, after all the POSTGUI "
 "files have been run."
 msgstr ""
+"Diese Dateien sollte nacheinander unter Bewahrung der Reienfolge ausgeführt "
+"werden, nachdem alle POSTGUI Dateien ausgeführt wurden."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:192
@@ -11745,6 +11800,15 @@ msgid ""
 "Usually these are embedded in tabs or side panel widgets.\n"
 "This is how to describe the optional title, loading command and location widget name: +"
 msgstr ""
+"Es ist eine gängige und sehr nützliche Anpassung, dass Benutzer kleine "
+"Panels unabhängig erstellen können, die in den Hauptbildschirm eingebettet "
+"werden können. Manche Bildschirme erlauben die Einbettung von "
+"Fremdprogrammen von Drittanbietern, andere nur Panels, die auf dem nativen "
+"Widget-Toolkit basieren.\n"
+"Üblicherweise werden diese in Registerkarten oder seitlichen Panel-Widgets "
+"eingebettet.\n"
+"So beschreiben Sie den optionalen Titel, den Ladebefehl und den Namen des "
+"Positions-Widgets: +"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:208
@@ -11772,6 +11836,12 @@ msgid ""
 "Some stay up till the problem is fixed, some require acknowledgement, others a yes/no choice.\n"
 "A HAL I/O pin would pop up the dialog, the dialog would reset the I/O pin and set any response output pins."
 msgstr ""
+"Benutzerdialogs werden verwendet, um wichtige Informationen (in der Regel "
+"Fehler) anzuzeigen, die der Benutzer als relevant einstuft.\n"
+"Einige bleiben sichtbar, bis das Problem behoben ist, andere erfordern eine "
+"Bestätigung, wieder andere eine Ja-/Nein-Auswahl.\n"
+"Ein HAL-I/O-Pin kann den Dialog aufrufen; der Dialog setzt den I/O-Pin "
+"zurück und legt ggf. Ausgangspins für die Antwort fest."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:223
@@ -11800,6 +11870,10 @@ msgid ""
 "This style gives multiple messages defined by a number.\n"
 "This example shows 3 possible messages based around a VFD error nuumber."
 msgstr ""
+"Dieser Stil liefert mehrere Nachrichten, die durch eine Nummer definiert "
+"sind.\n"
+"Dieses Beispiel zeigt 3 mögliche Nachrichten, die sich auf eine VFD-"
+"Fehlernummer beziehen."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:232 src/gui/qtdragon.adoc:201
@@ -12176,6 +12250,13 @@ msgid ""
 "e.g. if your test depends on config.h having `#define HAVE_TK_H 1` and `#define HAVE_LIBMODBUS3 yes`, add a line with\n"
 "`TK_H` and a line with `LIBMODBUS3` to this file.\n"
 msgstr ""
+"Diese Datei kann eine Liste von Voraussetzungen aus der Datei config.h "
+"enthalten (eine pro Zeile). Wird eine Voraussetzung nicht erfüllt, wird der "
+"Test übersprungen.\n"
+"Beispiel: Wenn Ihr Test davon abhängt, dass in config.h #define HAVE_TK_H 1 "
+"und #define HAVE_LIBMODBUS3 yes definiert sind, fügen Sie dieser Datei eine "
+"Zeile mit\n"
+"`TK_H` und eine Zeile mit `LIBMODBUS3` hinzu.\n"
 
 #. type: Title ==
 #: src/code/writing-tests.adoc:87
@@ -29150,6 +29231,9 @@ msgid ""
 "'(returns tuple of integers)' - Active G-codes for each modal group.\n"
 "The integer values reflect the nominal G-code numbers multiplied by 10. (Examples: 10 = 'G1', 430 = 'G43', 923 = 'G92.3')"
 msgstr ""
+"'(liefert ein Tupel von Ganzzahlen)' – Aktive G-Codes für jede Modalgruppe.\n"
+"Die Ganzzahlen entsprechen den nominalen G-Code-Nummern multipliziert mit "
+"10. (Beispiele: 10 = 'G1', 430 = 'G43', 923 = 'G92.3')"
 
 #. type: Labeled list
 #: src/config/python-interface.adoc:193 src/config/python-interface.adoc:450
@@ -29911,7 +29995,7 @@ msgstr ""
 #: src/config/python-interface.adoc:393
 #, no-wrap
 msgid "  produces the output:\n"
-msgstr ""
+msgstr "  liefert die Ausgabe:\n"
 
 #. type: delimited block -
 #: src/config/python-interface.adoc:395
@@ -30383,6 +30467,11 @@ msgid ""
 "'(returns float)' - spindle speed value, rpm, > 0: clockwise, < 0: counterclockwise.\n"
 "With G96 active this reflects the maximum speed set by the optional G96 'D'-word or, if the 'D'-word was missing, the default values +/-1e30"
 msgstr ""
+"'(liefert Gleitkommazahl)' – Spindeldrehzahl in U/min. > 0: im "
+"Uhrzeigersinn, < 0: gegen den Uhrzeigersinn.\n"
+"Bei aktivem G96 entspricht der Wert der maximalen Drehzahl, die durch das "
+"optionale 'D'-Wort von G96 festgelegt wird, oder – falls das 'D'-Wort fehlt –"
+" den Standardwerten ±1e30."
 
 #. type: Title ==
 #: src/config/python-interface.adoc:537
@@ -32020,7 +32109,7 @@ msgstr ""
 #. type: Index entry
 #: src/config/stepconf.adoc:101
 msgid "Base Period Maximum Jitter"
-msgstr ""
+msgstr "Maximaler Jitter der Basisperiode"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:101
@@ -32600,7 +32689,7 @@ msgstr ""
 #. type: Index entry
 #: src/config/stepconf.adoc:233
 msgid "Pulse rate at max speed"
-msgstr ""
+msgstr "Impulsrate bei Maximalgeschwindigkeit"
 
 #. type: Plain text
 #: src/config/stepconf.adoc:233
@@ -56677,7 +56766,7 @@ msgstr ""
 #. type: Index entry
 #: src/gcode/g-code.adoc:2384
 msgid "G83 Peck Drilling"
-msgstr ""
+msgstr "G83 Stufenbohren"
 
 #. type: Title ==
 #: src/gcode/g-code.adoc:2384
@@ -56799,7 +56888,7 @@ msgstr ""
 #. type: Index entry
 #: src/gcode/g-code.adoc:2452
 msgid "G85 Boring"
-msgstr ""
+msgstr "G85 Ausbohren"
 
 #. type: Index entry
 #: src/gcode/g-code.adoc:2452 src/gcode/g-code.adoc:2507
@@ -73046,6 +73135,9 @@ msgid ""
 "of the INI rather than in the [TOUCHY] section. This is part of a process of "
 "commonising the INI setting between GUIs."
 msgstr ""
+"Touchy: Die Touchy-MACRO-Einträge gehören nun in den Abschnitt [MACROS] der "
+"INI anstelle von [TOUCHY]. Dies ist Teil der Vereinheitlichung der INI-"
+"Einstellungen zwischen den GUIs."
 
 #. type: Title =
 #: src/gui/axis.adoc:5
@@ -74801,6 +74893,12 @@ msgid ""
 "enabled for an axis, the title bar of the touch off window will indicate "
 "*(system ACTUAL)*."
 msgstr ""
+"In der .INI-Datei kann für eine Achse eingestellt werden, dass ihr Ist-"
+"Positionswert in die Antast-Berechnung einbezogen wird, wahlweise addierend "
+"oder subtrahierend. Dies ist vor allem für Maschinen mit einer nicht "
+"motorisierten Achse (z. B. Pinole mit Encoder) nützlich. Wenn diese Funktion "
+"für eine Achse aktiviert ist, zeigt die Titelleiste des Antast-Fensters *("
+"system ACTUAL)* an."
 
 #. type: Plain text
 #: src/gui/axis.adoc:519
@@ -76400,6 +76498,13 @@ msgid ""
 "movement.  This allows AXIS to provide a DRO display for such an axis with "
 "working touch off capability."
 msgstr ""
+"Die Funktion zum Nullpunkt-Setzen (Touch Off) kann optional den Ist-"
+"Positionswert der Achse in die Berechnung des Offsets einbeziehen. Dies wird "
+"vor allem in Fällen genutzt, in denen eine nicht motorisierte Achse, wie z. "
+"B. die Pinole einer Fräsmaschine, über einen Encoder Rückmeldung an LinuxCNC "
+"liefert, aber kein Motor zur Bewegungskontrolle vorhanden ist. So kann die "
+"Achse (AXIS) für eine solche Achse eine DRO-Anzeige bereitstellen, die eine "
+"funktionierende Funktion zum Nullpunkt-Setzen (Touch Off) bietet."
 
 #. type: Plain text
 #: src/gui/axis.adoc:999
@@ -76409,6 +76514,11 @@ msgid ""
 "value to 'PLUS' or 'MINUS' depending on how you want to apply the actual "
 "position to the offset."
 msgstr ""
+"Diese Funktion wird für eine Achse aktiviert, indem der entsprechende "
+"Abschnitt '[AXIS_x]' in der .INI-Datei geändert wird. Fügen Sie eine Option "
+"mit dem Namen 'TOUCHOFF_ACTUAL' hinzu und setzen Sie den Wert auf 'PLUS' "
+"oder 'MINUS', je nachdem, wie der Ist-Positionswert auf das Offset "
+"angewendet werden soll."
 
 #. type: delimited block -
 #: src/gui/axis.adoc:1006
@@ -76427,6 +76537,10 @@ msgid ""
 "offset, meaning it does not work properly because non-motorized axes are "
 "never commanded to move and thus their commanded position is always 0."
 msgstr ""
+"Normalerweise wird nur die Soll-Position einer Achse verwendet, um dieses "
+"Offset zu setzen, was dazu führt, dass die Funktion nicht korrekt arbeitet, "
+"da nicht motorisierte Achsen nie bewegt werden und ihre Soll-Position daher "
+"immer 0 ist."
 
 #. type: Plain text
 #: src/gui/axis.adoc:1011
@@ -76437,6 +76551,11 @@ msgid ""
 "position value from the value entered in the dialog, depending on how it is "
 "configured."
 msgstr ""
+"Die Funktion zum Nullpunkt-Setzen (Touch Off) sendet einen 'G10 L20'-Befehl "
+"an das MDI, um den neuen Offset-Wert zu setzen. Normalerweise wird dabei "
+"einfach der im Dialogfeld eingegebene Wert verwendet. Wenn diese Funktion "
+"aktiviert ist, wird je nach Konfiguration der aktuelle Positionswert zum im "
+"Dialogfeld eingegebenen Wert addiert oder davon subtrahiert."
 
 #. type: Index entry
 #: src/gui/axis.adoc:1013
@@ -88377,6 +88496,10 @@ msgid ""
 "\"Starting RPM\">> if value not present in preferences file or file is not "
 "present. Will have no effect with valid preferences file."
 msgstr ""
+"_DEFAULT_SPINDLE_SPEED_ – Startwert für <<gmoccapy-settings-spindle,"
+"\"Starting RPM\">>, falls der Wert nicht in der Einstellungsdatei vorhanden "
+"ist oder die Datei fehlt. Hat keine Wirkung, wenn eine gültige "
+"Einstellungsdatei vorhanden ist."
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:160
@@ -97356,11 +97479,16 @@ msgid ""
 "'returns python dict (message), python dict (options)' Intended for a screen/panel to get status/log messages from widgets, but can be used generally.\n"
 "The listening object is expected to look for and handle at least these entries: +"
 msgstr ""
+"'liefert Python-Dict (message), Python-Dict (options)' Vorgesehen für einen "
+"Bildschirm/Panel, um Status- oder Protokollmeldungen von Widgets abzurufen, "
+"kann aber allgemein verwendet werden.\n"
+"Das hörende Objekt sollte mindestens nach den folgenden Einträgen suchen und "
+"diese verarbeiten: +"
 
 #. type: Plain text
 #: src/gui/gstat.adoc:495
 msgid "The message dict would include: +"
-msgstr ""
+msgstr "Das message dict würde beinhalten: +"
 
 #. type: Plain text
 #: src/gui/gstat.adoc:497
@@ -97380,7 +97508,7 @@ msgstr "DETAILS: (string)"
 #. type: Plain text
 #: src/gui/gstat.adoc:501
 msgid "The options dict would include: +"
-msgstr ""
+msgstr "Das options dict würde beinhalten: +"
 
 #. type: Plain text
 #: src/gui/gstat.adoc:503
@@ -97401,6 +97529,12 @@ msgid ""
 "LOG indicates whether the message should be logged to a file/page if available.\n"
 "LOG messages would be assumed to use the DETAILS entry. +"
 msgstr ""
+"Das lauschende Objekt kann dies verwenden, um Informationen in einer "
+"Textzeile oder einem Meldungsdialog anzuzeigen.\n"
+"LEVEL gibt die Dringlichkeit an: 0 = STANDARD, 1 = WARNUNG, 2 = KRITISCH\n"
+"LOG gibt an, ob die Meldung – falls verfügbar – in eine Datei/Seite "
+"protokolliert werden soll.\n"
+"Es wird angenommen, dass LOG-Meldungen den DETAILS-Eintrag verwenden. +"
 
 #. type: Plain text
 #: src/gui/gstat.adoc:511
@@ -97417,6 +97551,12 @@ msgid ""
 "opt = {'LOG':True,'LEVEL':2}\n"
 "STATUS.emit('status-message',mess,opt)\n"
 msgstr ""
+"mess = {'SHORTTEXT':'File Copy Failed',\n"
+"        'TITLE':'FileManager',\n"
+"        'DETAILS':'Es ist nicht genug Platz auf der Platte, um die Datei zu "
+"kopieren'}\n"
+"opt = {'LOG':True,'LEVEL':2}\n"
+"STATUS.emit('status-message',mess,opt)\n"
 
 #. type: Plain text
 #: src/gui/gstat.adoc:522
@@ -97430,6 +97570,10 @@ msgid ""
 "# tell STATUS we want to respond to any sent 'status-message' messages.\n"
 "STATUS.connect('status-message', lambda w, d, o: self.add_external_status(m,o))\n"
 msgstr ""
+"# STATUS mitteilen was wir antworten möchten zu irgendwelchen gesendeten "
+"'status-message' Nachrichten.\n"
+"STATUS.connect('status-message', lambda w, d, o: "
+"self.add_external_status(m,o))\n"
 
 #. type: delimited block -
 #: src/gui/gstat.adoc:529
@@ -97448,6 +97592,12 @@ msgid ""
 "        mess = message.get('SHORTTEXT', '')\n"
 "        logtext = message.get('DETAILS', '')\n"
 msgstr ""
+"        # Extrahiere und fange (engl. trap) Fehler für erwartete Einträge\n"
+"        level = option.get('LEVEL', STATUS.DEFAULT) \n"
+"        log = option.get(\"LOG\", True)\n"
+"        title = message.get('TITLE', '')\n"
+"        mess = message.get('SHORTTEXT', '')\n"
+"        logtext = message.get('DETAILS', '')\n"
 
 #. type: delimited block -
 #: src/gui/gstat.adoc:539
@@ -97456,6 +97606,9 @@ msgid ""
 "        # call a function to print the message on a statusbar:\n"
 "        self.add_status(mess, level, noLog=True)\n"
 msgstr ""
+"        # Rufe Funktion auf zur Anzage der Nachricht auf der Zustands-"
+"Anzeige (entl. status bar):\n"
+"        self.add_status(mess, level, noLog=True)\n"
 
 #. type: delimited block -
 #: src/gui/gstat.adoc:543
@@ -97465,6 +97618,10 @@ msgid ""
 "        if log:\n"
 "            STATUS.emit('update-machine-log', \"{}\\n{}\".format(title, logtext), 'TIME')\n"
 msgstr ""
+"        # Verlange Update der Log-Datei\n"
+"        if log:\n"
+"            STATUS.emit('update-machine-log', \"{}\\n"
+"{}\".format(title, logtext), 'TIME')\n"
 
 #. type: Labeled list
 #: src/gui/gstat.adoc:546
@@ -108818,6 +108975,13 @@ msgid ""
 "'mm' and 'in' are used to specify units.\n"
 "The grid selection box is shown when clicking the 'OPTN' button  on the graphics display."
 msgstr ""
+"Legt die verfügbaren optionalen Rastergrößen für die Grafikdarstellung fest."
+"\n"
+"Dies überschreibt die Standardgrößen.\n"
+"Zur Angabe der Einheiten werden 'mm' und 'in' (engl. kurz für Zoll) "
+"verwendet.\n"
+"Das Auswahlfeld für das Raster wird angezeigt, wenn im Grafikfenster die "
+"Taste 'OPTN' angeklickt wird."
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:160
@@ -108902,6 +109066,8 @@ msgstr ""
 #: src/gui/qtdragon.adoc:196
 msgid "Multimessages use an s32 HAL pin to pop multiple defined messages."
 msgstr ""
+"Multimessages verwenden einen s32-HAL-Pin, um mehrere vordefinierte "
+"Meldungen auszugeben."
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:217
@@ -109868,6 +110034,8 @@ msgstr "qtdragon.external-pause\n"
 #: src/gui/qtdragon.adoc:625
 msgid "You can externally operate dialog responses on most qtdragon dialogs."
 msgstr ""
+"Die meisten Qtdragon-Dialoge können extern über Dialogantworten gesteuert "
+"werden."
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:630
@@ -111046,7 +111214,7 @@ msgstr "Die Geschwindigkeit der zweiten \"Feinsuche\" in Maschineneinheiten"
 #: src/gui/qtdragon.adoc:905
 #, no-wrap
 msgid "'Step Off'"
-msgstr ""
+msgstr "'Step Off'"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:906
@@ -111057,7 +111225,7 @@ msgstr "Zurückziehen und erneutes Abtasten der Entfernung"
 #: src/gui/qtdragon.adoc:906
 #, no-wrap
 msgid "'Max XY Distance'"
-msgstr ""
+msgstr "'Max XY Distance'"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:907
@@ -111086,7 +111254,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:908
 #, no-wrap
 msgid "'XY Clearance'"
-msgstr ""
+msgstr "'XY Clearance'"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:909
@@ -111275,7 +111443,7 @@ msgstr "Abstand von der Sonde zur Oberseite des Materials,"
 #: src/gui/qtdragon.adoc:945
 #, no-wrap
 msgid "EXTRA DEPTH"
-msgstr ""
+msgstr "EXTRA DEPTH"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:946
@@ -111418,12 +111586,12 @@ msgstr ""
 #: src/gui/qtdragon.adoc:970
 #, no-wrap
 msgid "Customizing Probe Screen Widget"
-msgstr ""
+msgstr "Anpassen des Probe-Screen-Widgets"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:972
 msgid "It is possible to load a customized version of the probe widget. +"
-msgstr ""
+msgstr "Es ist möglich, eine angepasste Version des Antast-Widgets zu laden. +"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:979
@@ -111436,6 +111604,16 @@ msgid ""
 "If these files are found they will be used instead of the originals.\n"
 "You can modify the files to change behaviour. +"
 msgstr ""
+"Es sollte im Konfigurationsordner einen Ordner für Bildschirme geben: "
+"benannt <CONFIG FOLDER>/qtvcp/.\n"
+"Darin kann (oder kann hinzugefügt werden) ein Ordner 'lib/' und 'widgets/' "
+"sein.\n"
+"Im Ordner 'widgets' können Sie 'basic_probe.py' (oder 'versa_probe.py') und "
+"'probe_subprog.py' kopieren.\n"
+"Im Ordner 'lib' kopieren Sie 'touchoff_subprogram.py'.\n"
+"Wenn diese Dateien gefunden werden, werden sie anstelle der Originale "
+"verwendet.\n"
+"Sie können die Dateien ändern, um das Verhalten anzupassen. +"
 
 #. type: Title ==
 #: src/gui/qtdragon.adoc:982
@@ -111623,6 +111801,8 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1031
 msgid "Enabling \"Use Tool Sensor\" under Settings."
 msgstr ""
+"Aktivieren von \"Nutzen des Werkzeug Sensors\" (engl. use tool sensor) bei "
+"Einstellungen (engl. settings)."
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:1036
@@ -113726,6 +113906,7 @@ msgstr ""
 #: src/gui/qtdragon.adoc:1689
 msgid "Some widget customization is available for basic probe and versa probe."
 msgstr ""
+"Einige Widget Anpassungen sind verfügbar für basic probe und versa probe."
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:1690
@@ -116680,11 +116861,7 @@ msgstr "*`class_patch__(self):`*"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:980
-#, fuzzy, no-wrap
-#| msgid ""
-#| "_Class patching_, also known as _monkey patching_, allows to *override function calls in an imported module*.\n"
-#| "Class patching must be done _before the module is instantiated_, and it _modifies all instances_ made after that.\n"
-#| "An example might be patching button calls from the G-code editor to call functions in the handler file instead. +"
+#, no-wrap
 msgid ""
 "_Class patching_, also known as _monkey patching_, allows to *override function calls in an imported module*.\n"
 "Class patching must be done _before the module is instantiated_, and it _modifies all instances_ made after that.\n"
@@ -116693,9 +116870,19 @@ msgid ""
 "the patched class instance. This can make access to the patched class function/variables more difficult.\n"
 "When class patching outside of the HandlerClass class, the function call will use the patched class instance as 'self'. "
 msgstr ""
-"_Class patching_, auch bekannt als _monkey patching_, erlaubt es, *Funktionsaufrufe in einem importierten Modul zu überschreiben*.\n"
-"Klassen-Patching muss _vor der Instanziierung des Moduls_ durchgeführt werden und _verändert alle danach erstellten Instanzen_.\n"
-"Ein Beispiel wäre das Patchen von Schaltflächenaufrufen aus dem G-Code-Editor, um stattdessen Funktionen in der Handler-Datei aufzurufen. +"
+"*Class patching* (Klassen-Patching), auch bekannt als *monkey patching*, "
+"erlaubt es, *Funktionsaufrufe in einem importierten Modul zu überschreiben*."
+"\n"
+"Class patching muss _vor der Instanziierung des Moduls_ erfolgen und _ändert "
+"alle Instanzen_, die danach erstellt werden.\n"
+"Ein Beispiel wäre das Patchen von Button-Aufrufen aus dem G-Code-Editor, "
+"sodass stattdessen Funktionen in der Handler-Datei aufgerufen werden.\n"
+"Hier neu definierte Class-Patching-Funktionen werden mit der HandlerClass-"
+"Instanz als 'self' aufgerufen, nicht mit der Instanz der gepatchten Klasse. "
+"Dies kann den Zugriff auf Funktionen oder Variablen der gepatchten Klasse "
+"erschweren.\n"
+"Beim Class Patching außerhalb der HandlerClass-Klasse verwendet der "
+"Funktionsaufruf die Instanz der gepatchten Klasse als 'self'. "
 
 #. type: Labeled list
 #: src/gui/qtvcp.adoc:981
@@ -118002,6 +118189,10 @@ msgid ""
 "This is to allow access to *QtVCP's HAL component*. <<cha:qtvcp:Qhal,For more info: Qhal>>\n"
 "Qhal's newPin function returns a QPin object. <<cha:qtvcp:QPin,For more info: QPin>>"
 msgstr ""
+"Dies dient dem Zugriff auf *QtVCPs HAL-Komponente*. <<cha:qtvcp:Qhal,Weitere "
+"Informationen: Qhal>>\n"
+"Die newPin-Funktion von Qhal gibt ein QPin-Objekt zurück. <<cha:qtvcp:"
+"QPin,Weitere Informationen: QPin>>"
 
 #. type: Block title
 #: src/gui/qtvcp-code-snippets.adoc:271
@@ -118138,7 +118329,7 @@ msgstr ""
 #: src/gui/qtvcp-code-snippets.adoc:319
 #, no-wrap
 msgid "Read/Write System HAL Pins Directly"
-msgstr ""
+msgstr "Direktes Lesen/Schreiben von System HAL Pins"
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:322
@@ -118147,6 +118338,9 @@ msgid ""
 "connecting to it, is more work then required. You can read it directly "
 "without connecting to it."
 msgstr ""
+"Manchmal muss ein System-Pin ausgelesen werden, und dafür extra einen HAL-"
+"Pin zu erstellen und zu verbinden, ist mehr Aufwand als nötig. Sie können "
+"ihn direkt auslesen, ohne eine Verbindung herzustellen."
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:324
@@ -118159,7 +118353,7 @@ msgstr ""
 #: src/gui/qtvcp-code-snippets.adoc:328
 #, no-wrap
 msgid "self.h.hal.get_value('spindle.0.at-speed')\n"
-msgstr ""
+msgstr "self.h.hal.get_value('spindle.0.at-speed')\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:331
@@ -118168,11 +118362,15 @@ msgid ""
 "# or use the Qhal library like this:\n"
 "QHAL.getValue('spindle.0.at-speed')\n"
 msgstr ""
+"# oder Sie nutzen die Qhal Bibliothek wie folgt\n"
+"QHAL.getValue('spindle.0.at-speed')\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:334
 msgid "Here is how to write to an unconnected pin or a non driven signal:"
 msgstr ""
+"So schreiben Sie in einen nicht verbundenen Pin oder ein nicht gesteuertes "
+"Signal:"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:339
@@ -118181,6 +118379,8 @@ msgid ""
 "self.h.hal.set_p('componentName.pinName','10')\n"
 "self.h.hal.set_s('componentName.signalName','10')\n"
 msgstr ""
+"self.h.hal.set_p('componentName.pinName','10')\n"
+"self.h.hal.set_s('componentName.signalName','10')\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:343
@@ -118190,6 +118390,9 @@ msgid ""
 "QHAL.setPin('componentName.pinName', '10')\n"
 "QHAL.setSignal('componentName.signalName', '10')\n"
 msgstr ""
+"# oder Sie nutzen die Qhal Biblithek wie folgt:\n"
+"QHAL.setPin('componentName.pinName', '10')\n"
+"QHAL.setSignal('componentName.signalName', '10')\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:347
@@ -118198,6 +118401,9 @@ msgid ""
 "Using 'self.h.hal' or 'QHAL.hal' allows access to the HAL python module functions:\n"
 " <<cha:python-hal-interface, Python HAL Interface>>\n"
 msgstr ""
+"Die Verwendung von 'self.h.hal' oder 'QHAL.hal' ermöglicht den Zugriff auf "
+"die Funktionen des HAL-Python-Moduls:\n"
+"<<cha:python-hal-interface, Python HAL Interface>>\n"
 
 #. type: Title ==
 #: src/gui/qtvcp-code-snippets.adoc:348
@@ -118475,6 +118681,13 @@ msgid ""
 "The File manager widget is designed to load a selected program in LinuxCNC.\n"
 "But maybe you want to print the file name first."
 msgstr ""
+"Class Patching (Monkey Patching) ist ein bisschen wie _schwarze Magie_ – "
+"verwenden Sie es also _nur bei Bedarf_. Das Hauptproblem besteht darin, dass "
+"die Funktionen der Widget-Bibliothek während der Entwicklung geändert werden "
+"können und die Funktionen dadurch fehlschlagen können.\n"
+"Das File-Manager-Widget ist dafür vorgesehen, ein ausgewähltes Programm in "
+"LinuxCNC zu laden.\n"
+"Vielleicht möchten Sie jedoch zuerst den Dateinamen ausgeben."
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:464
@@ -118489,6 +118702,17 @@ msgid ""
 "Here we show an inside the HandlerClass example:\n"
 "In the `IMPORT SECTION` add:"
 msgstr ""
+"Wir können die Bibliothek \"class patchen\", um den _Funktionsaufruf "
+"umzuleiten_.\n"
+"Sie können dieses Class Patching innerhalb oder außerhalb der HandlerClass-"
+"Instanz durchführen.\n"
+"Dies ändert, was 'self' in der Funktion repräsentiert.\n"
+"Außerhalb der HandlerClass ist 'self' die Instanz der gepatchten Klasse.\n"
+"Innerhalb der HandlerClass ist 'self' die HandlerClass-Instanz.\n"
+"Dies wirkt sich darauf aus, welche Funktionen/Variablen Sie in der Funktion "
+"aufrufen können.\n"
+"Hier zeigen wir ein Beispiel innerhalb der HandlerClass:\n"
+"Fügen Sie im `IMPORT SECTION` Folgendes hinzu:"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:468
@@ -120094,7 +120318,7 @@ msgstr ""
 #: src/gui/qtvcp-code-snippets.adoc:1062
 #, no-wrap
 msgid "Gcode to read qt preferences"
-msgstr ""
+msgstr "G-Code zum Lesen von Qt Einstellungen"
 
 #. type: Plain text
 #: src/gui/qtvcp-code-snippets.adoc:1067
@@ -120105,6 +120329,12 @@ msgid ""
 "This uses 'Python hot comment' to communicate with the embedded python instance.\n"
 "See the Remap section of the Documents for a description."
 msgstr ""
+"So erstellen Sie ein O-Word-Programm, um einen Eintrag aus einer QtDragon-"
+"Einstellungsdatei auszulesen und als G-Code-Parameter hinzuzufügen.\n"
+"Beim Aufruf dieses O-Word wird der Parameter 'toolToLoad' aktualisiert.\n"
+"Dabei wird ein 'Python Hot Comment' verwendet, um mit der eingebetteten "
+"Python-Instanz zu kommunizieren.\n"
+"Eine Beschreibung finden Sie im Abschnitt „Remap“ der Dokumentation."
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:1072 src/remap/remap.adoc:1155
@@ -120124,6 +120354,9 @@ msgid ""
 ";py,import os\n"
 ";py,from qtvcp.lib.preferences import Access\n"
 msgstr ""
+";py,from interpreter import *\n"
+";py,import os\n"
+";py,from qtvcp.lib.preferences import Access\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:1082 src/remap/remap.adoc:1165
@@ -120135,6 +120368,11 @@ msgid ""
 ";py,PREFFILE = os.path.join(CONFPATH,'qtdragon.pref')\n"
 ";py,print(PREFFILE)\n"
 msgstr ""
+"; Finde und gebe aus den Pfad für die Einstellungs-Datei\n"
+";py,CONFPATH = os.environ.get('CONFIG_DIR', '/dev/null')\n"
+"; Nimm eine Anpassung für den Namen Deiner Einstellungsdatei vor\n"
+";py,PREFFILE = os.path.join(CONFPATH,'qtdragon.pref')\n"
+";py,print(PREFFILE)\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:1085 src/remap/remap.adoc:1168
@@ -120143,6 +120381,8 @@ msgid ""
 "; get an preference instance\n"
 ";py,Pref = Access(PREFFILE)\n"
 msgstr ""
+"; Erhalte Instanz für Einstellungen\n"
+";py,Pref = Access(PREFFILE)\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:1089 src/remap/remap.adoc:1172
@@ -120152,6 +120392,10 @@ msgid ""
 ";py,this.params['toolToLoad']=Pref.getpref('Tool to load', 0, int,'CUSTOM_FORM_ENTRIES')\n"
 ";py,print('Tool to load->:',this.params['toolToLoad'])\n"
 msgstr ""
+"; Lade eine Einstellung und gebe sie aus\n"
+";py,this.params['toolToLoad']=Pref.getpref('Tool to load', 0, "
+"int,'CUSTOM_FORM_ENTRIES')\n"
+";py,print('Tool to load->:',this.params['toolToLoad'])\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-code-snippets.adoc:1093 src/remap/remap.adoc:1176
@@ -120161,6 +120405,9 @@ msgid ""
 "o<myofile> endsub [#<toolToLoad>]\n"
 "M2\n"
 msgstr ""
+"; Liefere den Wert zurück\n"
+"o<myofile> endsub [#<toolToLoad>]\n"
+"M2\n"
 
 #. type: Title =
 #: src/gui/qtvcp-custom-widgets.adoc:5
@@ -123548,12 +123795,12 @@ msgstr "Dies sind Funktionen zur Anwendung auf Qhal Objekte:"
 #: src/gui/qtvcp-libraries.adoc:396
 #, no-wrap
 msgid "*`setUpdateRate(cyclerate)`*"
-msgstr ""
+msgstr "*`setUpdateRate(cyclerate)`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:397
 msgid "Set cycle rate in ms"
-msgstr ""
+msgstr "Zyklusrate in ms festlegen"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:397
@@ -125060,6 +125307,8 @@ msgstr "_gesteuert durch HAL-Pins_."
 msgid ""
 "Use this style if you need independent HAL pins for each dialog message."
 msgstr ""
+"Verwenden Sie diesen Stil, wenn für jede Dialognachricht unabhängige HAL-"
+"Pins benötigt werden."
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:988
@@ -125133,7 +125382,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:996 src/gui/qtvcp-libraries.adoc:1089
 msgid "*nonedialog* - specifically does not show a dialog. +"
-msgstr ""
+msgstr "*nonedialog* - legt ausdrücklich fest, keinen Dialog zu zeigen. +"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:998
@@ -125193,7 +125442,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1011
 msgid "*'closepromptdialog'* - _requiring the user to select_"
-msgstr ""
+msgstr "*'closepromptdialog'* - _verlangt eine Auswahl des Anwenders_"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1014 src/gui/qtvcp-libraries.adoc:1101
@@ -125202,6 +125451,10 @@ msgid ""
 "By default, `STATUS` messages for `focus_overlay` and alert sound will be sent when the dialog shows.\n"
 "This allows screen 'focus' dimming/blurring and sounds to be added to alerts."
 msgstr ""
+"Standardmäßig werden `STATUS`-Meldungen für `focus_overlay` und den "
+"Warnsound gesendet, sobald der Dialog angezeigt wird.\n"
+"So können dem Bildschirm „Fokus“-Abdunkelung/Unschärfe und Töne zu Warnungen "
+"hinzugefügt werden."
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1017
@@ -125214,7 +125467,7 @@ msgstr "Die Callback-Funktionen würden dieses Muster verwenden:"
 #: src/gui/qtvcp-libraries.adoc:1018
 #, no-wrap
 msgid "*_<SCREEN BASENAME>.<PINNAME>_*"
-msgstr ""
+msgstr "*_<SCREEN BASENAME>.<PINNAME>_*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1019 src/gui/qtvcp-libraries.adoc:1076
@@ -125225,18 +125478,18 @@ msgstr "invoking s32 pin"
 #: src/gui/qtvcp-libraries.adoc:1019
 #, no-wrap
 msgid "*_<SCREEN BASENAME>.<PINNAME>-waiting_*"
-msgstr ""
+msgstr "*_<SCREEN BASENAME>.<PINNAME>-waiting_*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1020 src/gui/qtvcp-libraries.adoc:1077
 msgid "'Waiting for the user's response' output bit pin"
-msgstr ""
+msgstr "\"Warten auf Reaktion des Anwendes\"-Ausgabe bit Pin"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:1020
 #, no-wrap
 msgid "*_<SCREEN BASENAME>.<PINNAME>-response_*"
-msgstr ""
+msgstr "*_<SCREEN BASENAME>.<PINNAME>-response_*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1021 src/gui/qtvcp-libraries.adoc:1078
@@ -125247,7 +125500,7 @@ msgstr "'Die Anwender-Reaktion' output bit pin"
 #: src/gui/qtvcp-libraries.adoc:1021
 #, no-wrap
 msgid "*_<SCREEN BASENAME>.<PINNAME>-response-s32_*"
-msgstr ""
+msgstr "*_<SCREEN BASENAME>.<PINNAME>-response-s32_*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1022 src/gui/qtvcp-libraries.adoc:1079
@@ -125351,6 +125604,8 @@ msgstr "_gesteuert durch einen s32 HAL-Pin per definierter ID_."
 #: src/gui/qtvcp-libraries.adoc:1070
 msgid "_each message is called by a corresponding number on the s32 pin._"
 msgstr ""
+"_jede Nachricht (engl. message) wird aufgerufen durch einen "
+"korrespondierende Zahl auf dem s32 Pin._"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1074
@@ -125359,30 +125614,34 @@ msgid ""
 "Use this style of user messages for instance when a VFD sends error messages encoded as numbers.\n"
 "It uses common invoke/response/wait HAL pins for all (per ID name) multimessage dialogs. The HAL pin names would use these patterns:"
 msgstr ""
+"Verwenden Sie diesen Stil von Benutzerinformationen beispielsweise, wenn ein "
+"VFD Fehlermeldungen als Zahlen kodiert sendet.\n"
+"Er verwendet gemeinsame Invoke/Response/Wait-HAL-Pins für alle (pro ID-Name) "
+"Multimessage-Dialoge. Die HAL-Pin-Namen würden diese Muster verwenden:"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:1075
 #, no-wrap
 msgid "*_<SCREEN BASENAME>.<ID NAME>_*"
-msgstr ""
+msgstr "*_<SCREEN BASENAME>.<ID NAME>_*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:1076
 #, no-wrap
 msgid "*_<SCREEN BASENAME>.<ID NAME>-waiting_*"
-msgstr ""
+msgstr "*_<SCREEN BASENAME>.<ID NAME>-waiting_*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:1077
 #, no-wrap
 msgid "*_<SCREEN BASENAME>.<ID NAME>-response_*"
-msgstr ""
+msgstr "*_<SCREEN BASENAME>.<ID NAME>-response_*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:1078
 #, no-wrap
 msgid "*_<SCREEN BASENAME>.<ID NAME>-response-s32_*"
-msgstr ""
+msgstr "*_<SCREEN BASENAME>.<ID NAME>-response-s32_*"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:1082 src/gui/qtvcp-widgets.adoc:2576
@@ -125401,6 +125660,8 @@ msgid ""
 "Specifies type of message the user sees (can have dialog and status options "
 "together):"
 msgstr ""
+"Gibt den Typ der Nachricht an, den der Benutzer sieht (Dialog- und "
+"Statusoptionen können kombiniert werden):"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1091
@@ -127375,16 +127636,18 @@ msgstr "QtVCP Optionen"
 #: src/gui/qtvcp-vcp-panels.adoc:210
 msgid "`-d` Debugging on. or remove for no minimum output"
 msgstr ""
+"`-d` Debugging aktiviert. Oder entfernen, um keine minimale Ausgabe zu "
+"erhalten"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:211
 msgid "`-x {XID}` used for embedding into AXIS or Gmoccapy"
-msgstr ""
+msgstr "`-x {XID}` wird für die Einbettung in AXIS oder Gmoccapy verwendet"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:212
 msgid "`-o <option>` Options passed to cam_align"
-msgstr ""
+msgstr "`-o <option>` Optionen, die an cam_align übergeben werden"
 
 #. type: Block title
 #: src/gui/qtvcp-vcp-panels.adoc:213
@@ -127405,7 +127668,7 @@ msgstr "`imagesize=300,300` Größe des Bildes im Fenster (Breite, Höhe)"
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:218
 msgid "`rotincr=5` Sets the increment of the crosshair rotation. (degrees)"
-msgstr ""
+msgstr "`rotincr=5` Legt die Inkrementgröße der Fadenkreuzrotation fest (Grad)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:219
@@ -128144,6 +128407,9 @@ msgid ""
 "You may still need to use the handler copy dialog to copy the original "
 "handler file to decide how to patch it."
 msgstr ""
+"Möglicherweise müssen Sie weiterhin den Handler-Kopierdialog verwenden, um "
+"die Originaldatei des Handlers zu kopieren und zu entscheiden, wie Sie sie "
+"patchen."
 
 #. type: Plain text
 #: src/gui/qtvcp-vcp-panels.adoc:500
@@ -128598,6 +128864,8 @@ msgid ""
 "You can select between the two options in the functions that take these "
 "entries:"
 msgstr ""
+"Sie können zwischen den beiden Optionen in den Funktionen wählen, die diese "
+"Einträge verwenden:"
 
 #. type: Labeled list
 #: src/gui/qtvcp-vismach.adoc:138 src/gui/qtvcp-vismach.adoc:251
@@ -128632,6 +128900,9 @@ msgid ""
 "The _name of the BIT HAL IN pin_ that will change the color.\n"
 "if hal_comp is 'None' then this must be the full name of a system pin otherwise this is the pin name excluding the component name"
 msgstr ""
+"Der _Name des BIT-HAL-IN-Pins_, der die Farbe ändern wird.\n"
+"Wenn hal_comp 'None' ist, muss dies der vollständige Name eines Systempins "
+"sein, andernfalls ist dies der Pin-Name ohne den Komponenten-Namen."
 
 #. type: Title ==
 #: src/gui/qtvcp-vismach.adoc:144 src/gui/vismach.adoc:70
@@ -128726,12 +128997,14 @@ msgstr ""
 #: src/gui/qtvcp-vismach.adoc:175
 #, no-wrap
 msgid "*`assembly = collction([part1,part2,part3])`*"
-msgstr ""
+msgstr "*`assembly = collction([part1,part2,part3])`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:177
 msgid "Collection is a general container of related parts"
 msgstr ""
+"Collection ist ein allgemeiner Container von miteinander in Beziehung "
+"stehenden (endl. related)Teilen (engl. parts)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:179
@@ -129242,6 +129515,8 @@ msgid ""
 "box = Box(component, x1, y1, 'Zstart', x2, y2, z2)\n"
 "box = Box(x1, y1, 'componentName.Zstart', x2, y2, z2)\n"
 msgstr ""
+"box = Box(component, x1, y1, 'Zstart', x2, y2, z2)\n"
+"box = Box(x1, y1, 'componentName.Zstart', x2, y2, z2)\n"
 
 #. type: Title ==
 #: src/gui/qtvcp-vismach.adoc:321
@@ -129489,7 +129764,7 @@ msgstr ""
 #: src/gui/qtvcp-vismach.adoc:401
 #, no-wrap
 msgid "HALColorFlip"
-msgstr ""
+msgstr "HALColorFlip"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:403
@@ -129604,7 +129879,7 @@ msgstr ""
 #: src/gui/qtvcp-vismach.adoc:441
 #, no-wrap
 msgid "HAL Heads Up Display"
-msgstr ""
+msgstr "HAL Heads-Up Display"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:443
@@ -129648,22 +129923,22 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:461
 msgid "Some of the available HalHUD function: +"
-msgstr ""
+msgstr "Einige der verfügbaren HalHUD Funktionen: +"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:463
 msgid "set_background_color(red, green, blue, alpha)"
-msgstr ""
+msgstr "set_background_color(red, green, blue, alpha)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:464
 msgid "add_pin(text, format, pinname)"
-msgstr ""
+msgstr "add_pin(text, format, pinname)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:465
 msgid "set_text_color(red, green, blue)"
-msgstr ""
+msgstr "set_text_color(red, green, blue)"
 
 #. type: Title ===
 #: src/gui/qtvcp-vismach.adoc:466
@@ -129678,6 +129953,9 @@ msgid ""
 "HideCollection is a container that uses a HAL pin to control display of the contained parts. +\n"
 "A logic high on the HAL pin will hide the contained parts.\n"
 msgstr ""
+"HideCollection ist ein Container, der einen HAL-Pin verwendet, um die "
+"Anzeige der enthaltenen Teile zu steuern. +\n"
+"Eine Logik hoch auf dem HAL-Pin verbirgt die enthaltenen Teile.\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-vismach.adoc:478
@@ -129689,6 +129967,12 @@ msgid ""
 "# also can be used like this\n"
 "chuckassembly = HideCollection([chuckassembly],None,'myvismach.hide-chuck') \n"
 msgstr ""
+"comp.newpin(\"hide-chuck\", hal.HAL_BIT, hal.HAL_IN)\n"
+"# <snip make a machine with an A axis chuck assembly>\n"
+"chuckassembly = HideCollection([chuckassembly],comp,'hide-chuck')\n"
+"# kann auch so genutzt werden\n"
+"chuckassembly = HideCollection([chuckassembly],None,'myvismach.hide-chuck') "
+"\n"
 
 #. type: Title ===
 #: src/gui/qtvcp-vismach.adoc:480
@@ -129729,6 +130013,10 @@ msgid ""
 "        #v.setColorsAttribute('FEED',(0,1,0))\n"
 "        #print(v.colors)\n"
 msgstr ""
+"        # auskommentieren, um die feed Farbe zu ändern und alle Farben auf "
+"dem Terminal ausgegeben zu sehen\n"
+"        #v.setColorsAttribute('FEED',(0,1,0))\n"
+"        #print(v.colors)\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:503
@@ -129736,6 +130024,8 @@ msgid ""
 "You can set DEFAULT, FEED, TRAVERSE, ARC, PROBE, ROTARYINDEX, TOOLCHANGE "
 "colors with setColorsAttribute()"
 msgstr ""
+"Du kannst Farben zu DEFAULT, FEED, TRAVERSE, ARC, PROBE, ROTARYINDEX, "
+"TOOLCHANGE setzen mit setColorsAttribute()"
 
 #. type: Title ===
 #: src/gui/qtvcp-vismach.adoc:504
@@ -129821,7 +130111,7 @@ msgstr ""
 #: src/gui/qtvcp-vismach.adoc:519
 #, no-wrap
 msgid "`_hud_`"
-msgstr ""
+msgstr "`_hud_`"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:520
@@ -130049,6 +130339,9 @@ msgid ""
 "        # update plot color based on motion type\n"
 "        STATUS.connect('motion-type-changed', lambda w, data: v.choosePlotColor(data))\n"
 msgstr ""
+"        # update plot Farbe basierenden auf motion Typ\n"
+"        STATUS.connect('motion-type-changed', lambda w, data: "
+"v.choosePlotColor(data))\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-vismach.adoc:608
@@ -130809,11 +131102,14 @@ msgstr ""
 msgid ""
 "'setVertical': bool switch for choosing vertical or horizontal indicator."
 msgstr ""
+"'setVerticals: boolean Schalter zur Auswahl einer vertikalen oder "
+"horizontalen Anzeige."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:196
 msgid "'setInverted': bool switch for choosing inverted direction."
 msgstr ""
+"'setInverteds: boolean Schalter zur Festlegung einer invertierten Richtung."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:197
@@ -131738,14 +132034,21 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:466
-#, fuzzy, no-wrap
-#| msgid "The `LED` properties can be defined in a _stylesheet_ with the following code added to the `.qss` file, `name_of_led` being the widget name defined in Qt Designer's editor:"
+#, no-wrap
 msgid ""
 "The `TabWidget` properties can be defined in a _stylesheet_ with the following code added to the `.qss` file.\n"
 "`name_of_tab` being the widget name defined in Qt Designer's editor.\n"
 "If you omit the '#name_of_tab' text, all TabWidgets tab height will be set.\n"
 "This shows how to set a particular widget's tab height:"
-msgstr "Die `LED`-Eigenschaften können in einem _stylesheet_ mit folgendem Code definiert werden, welcher der `.qss`-Datei hinzugefügt wird, wobei `name_of_led` der im Qt Designer-Editor definierte Widget-Name ist:"
+msgstr ""
+"Die `TabWidget`-Eigenschaften können in einem _Stylesheet_ definiert werden, "
+"indem der folgende Code zur `.qss`-Datei hinzugefügt wird.\n"
+"`name_of_tab` bezeichnet den im Qt Designer-Editor definierten Widget-Namen."
+"\n"
+"Wenn Sie den Text '#name_of_tab' weglassen, wird die Tab-Höhe aller "
+"`TabWidget`s festgelegt.\n"
+"Dieses Beispiel zeigt, wie die Tab-Höhe eines bestimmten Widgets eingestellt "
+"wird:"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:472
@@ -131755,6 +132058,9 @@ msgid ""
 "  qproperty-tabsize: 1.5;\n"
 "}\n"
 msgstr ""
+"TabWidget #name_des_tab{\n"
+"  qproperty-tabsize: 1.5;\n"
+"}\n"
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:477
@@ -132883,29 +133189,29 @@ msgstr "*`showDivide`*"
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:732 src/gui/qtvcp-widgets.adoc:817
 msgid "show the 'Divide by 2' action"
-msgstr ""
+msgstr "zeige die 'Teile durch 2' Aktion"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:732 src/gui/qtvcp-widgets.adoc:817
 #, no-wrap
 msgid "*`showGotoOrigin`*"
-msgstr ""
+msgstr "*`showGotoOrigin`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:734 src/gui/qtvcp-widgets.adoc:819
 msgid "show the 'Go to G53/G5x origin' action"
-msgstr ""
+msgstr "zeige die 'Gehe zu G53/G5x Ursprung' Aktion"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:734 src/gui/qtvcp-widgets.adoc:819
 #, no-wrap
 msgid "*`showZeroOrigin`*"
-msgstr ""
+msgstr "*`showZeroOrigin`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:736 src/gui/qtvcp-widgets.adoc:821
 msgid "show the 'Zero Origin' action"
-msgstr ""
+msgstr "zeige die 'Null Ursprung' Aktion"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:736 src/gui/qtvcp-widgets.adoc:821
@@ -132916,7 +133222,7 @@ msgstr "*`showSetOrigin`*"
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:738 src/gui/qtvcp-widgets.adoc:823
 msgid "show the 'Set Origin' action"
-msgstr ""
+msgstr "zeige die 'Setze Ursprung' Aktion"
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:738 src/gui/qtvcp-widgets.adoc:1701
@@ -132956,6 +133262,15 @@ msgid ""
 "    qproperty-dialog_code_string: CALCULATOR;\n"
 "}\n"
 msgstr ""
+"AxisToolButton {\n"
+"    /* Modify all the menu options */\n"
+"    qproperty-showLast: false;\n"
+"    qproperty-showDivide : true;\n"
+"    qproperty-showGotoOrigin: true;\n"
+"    qproperty-showZeroOrigin: true;\n"
+"    qproperty-showSetOrigin: false;\n"
+"    qproperty-dialog_code_string: CALCULATOR;\n"
+"}\n"
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:760
@@ -133124,7 +133439,7 @@ msgstr "*`display_as_per_m7m8`*"
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:807
 msgid "Toggles display option. Will follow the current M7/8 mode"
-msgstr ""
+msgstr "Wechselt Anzeige-Option. Wird dem aktuellen M7/8 Modus folgen."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:807
@@ -133138,6 +133453,9 @@ msgid ""
 "Toggles display option. Will follow the STATUS message reference mode, i.e. "
 "you can use Action buttons to set how it is currently displayed."
 msgstr ""
+"Schaltet die Anzeigeoption ein oder aus. Folgt dem Referenzmodus der STATUS-"
+"Nachricht, d. h. Sie können Aktionsschaltflächen verwenden, um festzulegen, "
+"wie sie derzeit angezeigt wird."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:812
@@ -133226,6 +133544,14 @@ msgid ""
 "    qproperty-dialogName: CALCULATOR;\n"
 "}\n"
 msgstr ""
+"    /* Modify all the menu options */\n"
+"    qproperty-showLast: true;\n"
+"    qproperty-showDivide : true;\n"
+"    qproperty-showGotoOrigin: true;\n"
+"    qproperty-showZeroOrigin: true;\n"
+"    qproperty-showSetOrigin: true;\n"
+"    qproperty-dialogName: CALCULATOR;\n"
+"}\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:856
@@ -134694,6 +135020,14 @@ msgid ""
 "If you use the word `buttontrue` or `buttonfalse` in the list, a `*Checkable Pushbutton*` will be shown.\n"
 "If the default has a decimal, macroTab assumes you want a float value otherwise an integer."
 msgstr ""
+"Wenn Sie das Wort `radiotrue`, `radiofalse`, `true` oder `false` in der "
+"Liste verwenden, wird ein `*radiobutton*' angezeigt.\n"
+"Wenn Sie das Wort `checktrue` oder `checkfalse` in der Liste verwenden, wird "
+"eine `*checkbox*` angezeigt.\n"
+"Wenn Sie das Wort `buttontrue` oder `buttonfalse` in der Liste verwenden, "
+"wird ein `*Checkable Pushbutton* ` angezeigt.\n"
+"Wenn die Voreinstellung einen Dezimalpunkt hat, geht Makro Tab davon aus, "
+"dass Sie eine Gleitkommazahl wünschen, ansonsten eine ganze Zahl."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1373
@@ -134701,6 +135035,8 @@ msgid ""
 "When using radiobuttons, only set one radiobutton as true. Radio button are "
 "used for exclusive choices."
 msgstr ""
+"Wenn Sie Radiobuttons nutzen, setzen Sie nur einen Radiobutton auf true. "
+"Radiobuttons werden für sich gegenseitig ausschließende Optionen genutzt."
 
 #. type: Block title
 #: src/gui/qtvcp-widgets.adoc:1374
@@ -134897,7 +135233,7 @@ msgstr "Zeigt einen Button zum Speichern an.\n"
 #: src/gui/qtvcp-widgets.adoc:1429
 #, no-wrap
 msgid "*`DEFAULT:ThisMacroData.txt`*"
-msgstr ""
+msgstr "*`DEFAULT:ThisMacroData.txt`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1432
@@ -134906,12 +135242,15 @@ msgid ""
 "Sets the default preselected filename when loading/saving data for this macro.\n"
 "It can be any valid filename but must end in '.txt'"
 msgstr ""
+"Legt den standardmäßig vorausgewählten Dateinamen fest, wenn Daten für "
+"dieses Makro geladen oder gespeichert werden.\n"
+"Der Name kann beliebig gültig sein, muss jedoch auf '.txt' enden."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:1432
 #, no-wrap
 msgid "*`PATH:~/linuxcnc/nc_files/mySavedMacrosData`*"
-msgstr ""
+msgstr "*`PATH:~/linuxcnc/nc_files/mySavedMacrosData`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1434
@@ -134919,6 +135258,8 @@ msgid ""
 "Sets the default directory folder to preselect when loading/saving data for "
 "this macro."
 msgstr ""
+"Setzt das voreingestellte Verzeichnis zur Vorauswahl wenn Daten für dieses "
+"Makro geladen oder gespeichert werden."
 
 #. type: Title ====
 #: src/gui/qtvcp-widgets.adoc:1435
@@ -134967,6 +135308,9 @@ msgid ""
 "    font: 24pt \"Lato Heavy\";\n"
 "}\n"
 msgstr ""
+"MacroTab QLabel {\n"
+"    font: 24pt \"Lato Heavy\";\n"
+"}\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:1458
@@ -134976,6 +135320,9 @@ msgid ""
 "    font: 12pt \"Lato Heavy\";\n"
 "}\n"
 msgstr ""
+"TouchSpinBox  LineEdit {\n"
+"    font: 12pt \"Lato Heavy\";\n"
+"}\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:1463
@@ -135008,12 +135355,19 @@ msgid ""
 "`dialog_keyboard_option`.  To change which type of dialog is presented, edit "
 "the `dialog_code_option`."
 msgstr ""
+"Der Bediener gibt Werte in dieses Widget ein, die auf eine Vorlage "
+"angewendet und optional entweder sofort an das MDI gesendet oder zu einem "
+"späteren Zeitpunkt verwendet werden. Das Widget unterstützt die optionale "
+"Einblendung eines Taschenrechners, einer Tastatur oder eines "
+"Werkzeugauswahldialogs für eine touchfreundliche Eingabe, indem die "
+"`dialog_keyboard_option` gesetzt wird. Um zu ändern, welcher Dialogtyp "
+"angezeigt wird, bearbeiten Sie die `dialog_code_option`."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/qtvcp-widgets.adoc:1469
 #, no-wrap
 msgid "QtVCP OperatorValueLine"
-msgstr ""
+msgstr "QtVCP OperatorValueLine"
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:1469
@@ -135036,6 +135390,12 @@ msgid ""
 "value should appear.  The formatting property is called "
 "`mdi_command_format_option`, e.g.:"
 msgstr ""
+"Das Widget unterstützt eine Formatierungsoption, die an Pythons String-"
+"Methode `format()` übergeben wird, um die endgültige Ausgabe für den MDI-"
+"Befehl zu erzeugen. Das spezielle Token `{value}` kann an beliebiger Stelle "
+"in dieser Formatzeichenkette eingefügt werden, an welcher der Wert "
+"erscheinen soll. Die Formatierungseigenschaft heißt "
+"`mdi_command_format_option`, z. B.:"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:1476
@@ -135081,6 +135441,9 @@ msgid ""
 "        self.w.lineSpindleSpeed.issue_mdi()\n"
 "        ACTION.SET_MANUAL_MODE()\n"
 msgstr ""
+"    def setSpindleSpeed(self, event):\n"
+"        self.w.lineSpindleSpeed.issue_mdi()\n"
+"        ACTION.SET_MANUAL_MODE()\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:1491
@@ -135090,6 +135453,9 @@ msgid ""
 "        self.w.lineToolNumber.issue_mdi()\n"
 "        ACTION.SET_MANUAL_MODE()\n"
 msgstr ""
+"    def setToolNumber(self, event):\n"
+"        self.w.lineToolNumber.issue_mdi()\n"
+"        ACTION.SET_MANUAL_MODE()\n"
 
 #. type: Title ====
 #: src/gui/qtvcp-widgets.adoc:1493
@@ -135112,6 +135478,9 @@ msgid ""
 "The following style sheet excerpt will highlight the entry widget with a "
 "cyan background when values are pending and have not been applied."
 msgstr ""
+"Im folgenden Stylesheet-Auszug wird das Eingabe-Widget mit einem Cyan-"
+"Hintergrund hervorgehoben, wenn Werte anhängig (engl. pendig) sind und "
+"bislang nicht angewendet wurden."
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:1504
@@ -135122,6 +135491,10 @@ msgid ""
 "    background: cyan;\n"
 "}\n"
 msgstr ""
+"#lineSpindleSpeed[isPendingValue=true],\n"
+"#lineToolNumber[isPendingValue=true] {\n"
+"    background: cyan;\n"
+"}\n"
 
 #. type: delimited block -
 #: src/gui/qtvcp-widgets.adoc:1509
@@ -135132,6 +135505,10 @@ msgid ""
 "    background: none;\n"
 "}\n"
 msgstr ""
+"#lineSpindleSpeed[isPendingValue=false],\n"
+"#lineToolNumber[isPendingValue=false] {\n"
+"    background: none;\n"
+"}\n"
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:1512
@@ -139386,17 +139763,18 @@ msgstr "images/qtvcp_machinelog.png"
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2713
 msgid "Two distinct types of logs may be displayed:"
-msgstr ""
+msgstr "Es können zwei verschiedene Arten von Protokollen angezeigt werden:"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2715
 msgid "machine log (plain text or severity highlighted)"
 msgstr ""
+"maschine log (einfache Text-Darstellung, oder Scheweregrad hervorgehoben)"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2716
 msgid "integrator log (plain text only)"
-msgstr ""
+msgstr "integrator log (nur einfache Text-Darstellung)"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2718
@@ -139406,6 +139784,11 @@ msgid ""
 "the appropriate log will be displayed.  These options will display plain "
 "styled logs in a Qt `QTextEdit` widget."
 msgstr ""
+"Der vom Widget angezeigte Logtyp wird durch die Optionseigenschaften des "
+"Widgets gesteuert. Durch die Auswahl von `machine_log_option` oder "
+"`integrator_log_option` wird das entsprechende Log angezeigt. Diese Optionen "
+"werden in einem Qt `QTextEdit` Widget mit einfachen Stilprotokollen "
+"angezeigt."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2720
@@ -139415,12 +139798,17 @@ msgid ""
 "the severity of the message, by using a `QTableWidget`.  The colors may be "
 "configured with the properties of the widget."
 msgstr ""
+"Zusätzlich gibt es eine Eigenschaft `machine_log_severity_option`, die "
+"gewählt werden kann, über die das Maschinenprotokoll in einer Vielzahl von "
+"Farben je nach Schwere der Nachricht anzeigen wird, indem ein `QTableWidget` "
+"verwendet wird. Die Farben können mit den Eigenschaften des Widgets "
+"konfiguriert werden."
 
 #. type: Title ====
 #: src/gui/qtvcp-widgets.adoc:2721
 #, no-wrap
 msgid "Emitting Log messages with Severity"
-msgstr ""
+msgstr "Abgeben von Log Meldungen mit Schweregrad"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2724
@@ -187691,7 +188079,7 @@ msgstr ""
 #: src/man/man1/mitsub_vfd.1.adoc:16
 #, no-wrap
 msgid "name__N__=number__N__"
-msgstr ""
+msgstr "name__N__=number__N__"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:17
@@ -187702,7 +188090,7 @@ msgstr "kann für mehrere miteinander verbundene VFDs wiederholt werden."
 #: src/man/man1/mitsub_vfd.1.adoc:17
 #, no-wrap
 msgid "*--baud* _baudrate_"
-msgstr ""
+msgstr "*--baud* _Baudrate_"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:18
@@ -187774,7 +188162,7 @@ msgstr "*PARAMETER 79*"
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:35
 msgid "1 or 0"
-msgstr ""
+msgstr "1 oder 0"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:36
@@ -187923,12 +188311,12 @@ msgstr ""
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:66
 msgid "This driver assumes certain other VFD settings:"
-msgstr ""
+msgstr "Dieser Treiber geht von einigen andere VFD-Einstellungen aus:"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:68
 msgid "That the motor frequency status is set to show Hertz."
-msgstr ""
+msgstr "Dass die Motor-Frequenz Status-Anzeige Hertz anzeigt."
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:69
@@ -187962,7 +188350,7 @@ msgstr "_VFD_NAME_**.fwd** (bit, in)"
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:78
 msgid "Forward/reverse pin"
-msgstr ""
+msgstr "Vorwärts/rückwärts Pin"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:78
@@ -187973,7 +188361,7 @@ msgstr "_VFD_NAME_**.run** (bit, in)"
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:79
 msgid "Run/stop pin"
-msgstr ""
+msgstr "Ausführen/Stop Pin"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:79
@@ -188044,7 +188432,7 @@ msgstr "_VFD_NAME_**.alarm** (bit, out)"
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:88
 msgid "Alarm status pin"
-msgstr ""
+msgstr "Alarm Status Pin"
 
 #. type: Labeled list
 #: src/man/man1/mitsub_vfd.1.adoc:88
@@ -188210,6 +188598,31 @@ msgid ""
 "setp coolant.monitor 1\n"
 "net estop-out coolant.estop\n"
 msgstr ""
+"loadusr -Wn coolant mitsub_vfd --port /dev/ttyUSB0 spindle=02 coolant=01\n"
+"# **************** Spindle VFD setup slave 2 ****************\n"
+"net spindle-vel-cmd spindle.motor-cmd\n"
+"net spindle-cw spindle.fwd\n"
+"net spindle-on spindle.run\n"
+"net spindle-at-speed spindle.up-to-speed\n"
+"net estop-out spindle.estop\n"
+"# cmd skaliert zu to U/min (belt/gearbox driven)\n"
+"setp spindle.scale-cmd .135\n"
+"# feedback ist in U/min (recipicale of command)\n"
+"setp spindle.scale-fb 7.411\n"
+"# Monitoring eingeschaltet, damit der Feedback funktioniert\n"
+"setp spindle.monitor 1\n"
+"net spindle-speed-indicator spindle.motor-fb\n"
+"# *************** Coolant VFD setup slave 1 *****************\n"
+"net coolant-flood coolant.run\n"
+"net coolant-is-on coolant.up-to-speed\n"
+"# cmd and feedback skaliert zu Hertz\n"
+"setp coolant.scale-cmd 1\n"
+"setp coolant.scale-fb 1\n"
+"# Befiehlt volle Geschwindigkeit\n"
+"setp coolant.motor-cmd 60\n"
+"# Gestattet uns den Status zu sehen\n"
+"setp coolant.monitor 1\n"
+"net estop-out coolant.estop\n"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:137
@@ -188231,7 +188644,7 @@ msgstr "modcompile(1)"
 #. type: Plain text
 #: src/man/man1/modcompile.1.adoc:6
 msgid "modcompile - Utility for compiling Modbus drivers"
-msgstr ""
+msgstr "modcompile - Utility zum Kompilieren von Modbus Treibern"
 
 #. type: Plain text
 #: src/man/man1/modcompile.1.adoc:10
@@ -188241,12 +188654,12 @@ msgstr "*modcompile -h*"
 #. type: Plain text
 #: src/man/man1/modcompile.1.adoc:12
 msgid "*modcompile* [*-k*] [*-n*] [*-v*] all"
-msgstr ""
+msgstr "*modcompile* [*-k*] [*-n*] [*-v*] all"
 
 #. type: Plain text
 #: src/man/man1/modcompile.1.adoc:14
 msgid "*modcompile* [*-k*] [*-n*] [*-v*] module.mod ..."
-msgstr ""
+msgstr "*modcompile* [*-k*] [*-n*] [*-v*] module.mod ..."
 
 #. type: Plain text
 #: src/man/man1/modcompile.1.adoc:19
@@ -188271,7 +188684,7 @@ msgstr "*-h*, *--help*"
 #. type: Plain text
 #: src/man/man1/modcompile.1.adoc:28
 msgid "Brief help message."
-msgstr ""
+msgstr "Kurze Nachricht mit Hilfe."
 
 #. type: Labeled list
 #: src/man/man1/modcompile.1.adoc:28
@@ -188285,6 +188698,9 @@ msgid ""
 "Keep the temporary files. The program will print a line where these are "
 "located. You will be responsible for deleting them."
 msgstr ""
+"Aufbewahren der temporärer Dateien. Das Programm wird in einer Zeile "
+"ausgeben, wo sich diese befinden. Sie werden dann selber dafür "
+"verantwortlich, diese zu löschen."
 
 #. type: Labeled list
 #: src/man/man1/modcompile.1.adoc:31
@@ -188298,11 +188714,16 @@ msgid ""
 "Do not run the install step for the compiled module. This option is probably "
 "only useful if you also use the *--keep* option."
 msgstr ""
+"Den Schritt zur Installation für das kompilierte Modul nicht ausführen. "
+"Diese Option ist vermtulich nur nützlichen, wenn Sie auch die *--keep*-"
+"Option setzen."
 
 #. type: Plain text
 #: src/man/man1/modcompile.1.adoc:36
 msgid "Do a verbose build, showing all steps detailed while being performed."
 msgstr ""
+"Bauen mit ausführlichen Angaben (engl. verbose), zeigt detailiert alle "
+"Schritte sobald sie ausgeführt werden."
 
 #. type: Title =
 #: src/man/man1/monitor-xhc-hb04.1.adoc:1
@@ -188795,6 +189216,11 @@ msgid ""
 "OFFSET_MAX_LIMIT =\n"
 "OFFSET_MIN_LIMIT =\n"
 msgstr ""
+"[AXIS_m]\n"
+"OFFSET_MAX_VELOCITY =\n"
+"OFFSET_MAX_ACCELERATION =\n"
+"OFFSET_MAX_LIMIT =\n"
+"OFFSET_MIN_LIMIT =\n"
 
 #. type: Plain text
 #: src/man/man1/moveoff_gui.1.adoc:138
@@ -189113,7 +189539,7 @@ msgstr "ngcgui(1), linuxcnc(1)"
 #: src/man/man1/pyui.1.adoc:1
 #, no-wrap
 msgid "pyui(1)"
-msgstr ""
+msgstr "pyui(1)"
 
 #. type: Plain text
 #: src/man/man1/pyui.1.adoc:6
@@ -189277,6 +189703,8 @@ msgid ""
 "*qtplasmac_gcode* is used by qtplasmac and is not intended to be used "
 "standalone."
 msgstr ""
+"*qtplasmac_gcode* wird genutzt von qtplasmac und ist nicht dafür vorgesehen, "
+"nur für sich ausgeführt zu werden."
 
 #. type: Plain text
 #: src/man/man1/qtplasmac_gcode.1.adoc:13
@@ -189343,7 +189771,7 @@ msgstr ""
 #: src/man/man1/qtvcp.1.adoc:23
 #, no-wrap
 msgid "*-a*"
-msgstr ""
+msgstr "*-a*"
 
 #. type: Plain text
 #: src/man/man1/qtvcp.1.adoc:25
@@ -189390,7 +189818,7 @@ msgstr ""
 #: src/man/man1/qtvcp.1.adoc:37
 #, no-wrap
 msgid "*-H* [_<FILE>_]"
-msgstr ""
+msgstr "*-H* [_<Datei>_]"
 
 #. type: Plain text
 #: src/man/man1/qtvcp.1.adoc:39
@@ -189405,7 +189833,7 @@ msgstr ""
 #: src/man/man1/qtvcp.1.adoc:39
 #, no-wrap
 msgid "*-i*"
-msgstr ""
+msgstr "*-i*"
 
 #. type: Plain text
 #: src/man/man1/qtvcp.1.adoc:41
@@ -189416,7 +189844,7 @@ msgstr "Infoausgabe aktivieren."
 #: src/man/man1/qtvcp.1.adoc:41
 #, no-wrap
 msgid "*-m*"
-msgstr ""
+msgstr "*-m*"
 
 #. type: Plain text
 #: src/man/man1/qtvcp.1.adoc:43
@@ -189427,7 +189855,7 @@ msgstr "Maximierung des Bedienfeldfensters erzwingen."
 #: src/man/man1/qtvcp.1.adoc:43
 #, no-wrap
 msgid "*-f*"
-msgstr ""
+msgstr "*-f*"
 
 #. type: Plain text
 #: src/man/man1/qtvcp.1.adoc:45
@@ -189521,7 +189949,7 @@ msgstr ""
 #: src/man/man1/rs274.1.adoc:1
 #, no-wrap
 msgid "rs274(1)"
-msgstr ""
+msgstr "rs274(1)"
 
 #. type: Plain text
 #: src/man/man1/rs274.1.adoc:6
@@ -189571,7 +189999,7 @@ msgstr "-t"
 #. type: Plain text
 #: src/man/man1/rs274.1.adoc:21
 msgid "Specify the .tbl (tool table) file to use"
-msgstr ""
+msgstr "Angeben der zu nutzenden .tbl (Werkzeug-Tabelle) Datei"
 
 #. type: Labeled list
 #: src/man/man1/rs274.1.adoc:21
@@ -189582,7 +190010,7 @@ msgstr "-v"
 #. type: Plain text
 #: src/man/man1/rs274.1.adoc:22
 msgid "Specify the .var (parameter) file to use"
-msgstr ""
+msgstr "Angeben der zu nutzenden .var (Einstellungen) Datei"
 
 #. type: Plain text
 #: src/man/man1/rs274.1.adoc:26
@@ -189614,7 +190042,7 @@ msgstr "-s"
 #. type: Plain text
 #: src/man/man1/rs274.1.adoc:28
 msgid "Toggle the 'print stack' flag (default: OFF)"
-msgstr ""
+msgstr "Ein-/Ausschalten des 'print stack' (Voreinstellung: OFF (aus))"
 
 #. type: Labeled list
 #: src/man/man1/rs274.1.adoc:28
@@ -189625,12 +190053,12 @@ msgstr "-g"
 #. type: Plain text
 #: src/man/man1/rs274.1.adoc:29
 msgid "Toggle the 'go (batch mode)' flag (default: OFF)"
-msgstr ""
+msgstr "Ein-/Ausschalten des 'go (batch Modus)' (Voreinstellung: OFF (aus))"
 
 #. type: Plain text
 #: src/man/man1/rs274.1.adoc:30
 msgid "specify the .ini file (default: no ini file)"
-msgstr ""
+msgstr "Angabe der .ini-Datei (Voreinstellung: keine INI-Datei)"
 
 #. type: Labeled list
 #: src/man/man1/rs274.1.adoc:30
@@ -189745,7 +190173,7 @@ msgstr ""
 #: src/man/man1/schedrmt.1.adoc:13
 #, no-wrap
 msgid "With -- --port"
-msgstr ""
+msgstr "Mit -- --port"
 
 #. type: Plain text
 #: src/man/man1/schedrmt.1.adoc:15
@@ -189753,6 +190181,8 @@ msgid ""
 "Waits for socket connections (Telnet) on specified socket, without port uses "
 "default port 5007."
 msgstr ""
+"Wartet auf eine Netzwerk Socket-Verbindung (Telnet) auf einem angegeben "
+"Socket, ohne die Port-Einstellung nutzt des den voreingestelten Port 5007."
 
 #. type: Labeled list
 #: src/man/man1/schedrmt.1.adoc:15
@@ -189803,7 +190233,7 @@ msgstr ""
 #: src/man/man1/schedrmt.1.adoc:24
 #, no-wrap
 msgid "With -- --path"
-msgstr ""
+msgstr "Mit -- --path"
 
 #. type: Plain text
 #: src/man/man1/schedrmt.1.adoc:26
@@ -189811,6 +190241,9 @@ msgid ""
 "Sets the base path to program (G-Code) files, default is \"../../nc_files/"
 "\". Make sure to include the final slash (/)."
 msgstr ""
+"Setzt den Basis-Pfad zu Programm (G-Code)-Dateien, vorgeinstellt ist "
+"\"../../nc_files/\". Stellen Sie sicher, den finalen Schrägstrich (/) des "
+"Verzeichnisses mit anzugeben."
 
 #. type: Labeled list
 #: src/man/man1/schedrmt.1.adoc:26
@@ -190090,6 +190523,7 @@ msgstr ""
 #, no-wrap
 msgid "QMode _<mode>_ stop | run | pause | resume (Set only) | error (Get only)"
 msgstr ""
+"QMode _<Modus>_ stop | run | pause | resume (nur setzen) | error (nur lesen)"
 
 #. type: Plain text
 #: src/man/man1/schedrmt.1.adoc:93
@@ -190131,7 +190565,7 @@ msgstr ""
 #: src/man/man1/schedrmt.1.adoc:102
 #, no-wrap
 msgid "AutoTagId _<Start Id>_"
-msgstr ""
+msgstr "AutoTagId _<Start Id>_"
 
 #. type: Plain text
 #: src/man/man1/schedrmt.1.adoc:105
@@ -190150,6 +190584,8 @@ msgstr ""
 #, no-wrap
 msgid "PgmAdd _<priority>_ _<tag id>_ _<x>_ _<y>_ _<z>_ _<zone>_ _<file name>_ _<feed override>_ _<spindle override>_ _<tool>_"
 msgstr ""
+"PgmAdd _<priority>_ _<tag id>_ _<x>_ _<y>_ _<z>_ _<zone>_ _<file name>_ "
+"_<feed override>_ _<spindle override>_ _<tool>_"
 
 #. type: Plain text
 #: src/man/man1/schedrmt.1.adoc:114
@@ -191488,6 +191924,8 @@ msgstr ""
 #: src/man/man1/tool_watch.1.adoc:11
 msgid "*tool_watch* is not intended to be invoked by the user."
 msgstr ""
+"*tool_watch* ist nicht dafür vorgesehen, durch den Anwender ausgelöst zu "
+"werden."
 
 #. type: Plain text
 #: src/man/man1/tool_watch.1.adoc:15
@@ -191568,7 +192006,7 @@ msgstr ""
 #: src/man/man1/update_ini.1.adoc:1
 #, no-wrap
 msgid "update_ini(1)"
-msgstr ""
+msgstr "update_ini(1)"
 
 #. type: Plain text
 #: src/man/man1/update_ini.1.adoc:6
@@ -192798,7 +193236,7 @@ msgstr "im HAL-Echtzeitmodus laufen (Voreingestellt ist der Simulationsmodus)"
 #: src/man/man1/xhc-hb04.1.adoc:62
 #, no-wrap
 msgid "*-x*"
-msgstr ""
+msgstr "*-x*"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:63
@@ -192829,6 +193267,8 @@ msgstr ""
 #: src/man/man1/xhc-hb04.1.adoc:71
 msgid "The stepsize selected is always multiplied by 0.001."
 msgstr ""
+"Die ausgewählte Schrittgröße (engl. stepsize) wird immer multipliziert mit "
+"0,001 (durch 1000 geteilt)."
 
 #. type: Title ==
 #: src/man/man1/xhc-hb04.1.adoc:72
@@ -199934,6 +200374,8 @@ msgid ""
 "FalseStart bit Status, 1 = false start bit detected Bit 1 = OverRun Status, "
 "1 = overrun condition detected (no valid stop bit)"
 msgstr ""
+"FalseStart Bit Status, 1 = falsches Start-Bit erkannt Bit 1 = OverRun Status "
+"(Überlauf), 1 = Überlauf erkannt (kein gültiges Stop-Bit)"
 
 #. type: Plain text
 #: src/man/man3/hm2_uart_setup.3.adoc:41
@@ -199949,6 +200391,8 @@ msgid ""
 "LostDataError, indicates that data was received with no room in FIFO, "
 "therefore lost"
 msgstr ""
+"LostDataError, gibt an, dass Daten empfangen wurden ohne Platz im FIFO, "
+"daher verloren"
 
 #. type: Plain text
 #: src/man/man3/hm2_uart_setup.3.adoc:43
@@ -206890,7 +207334,7 @@ msgstr "Teiler"
 #: src/man/man9/hm2_rpspi.9.adoc:119
 #, no-wrap
 msgid "spiclk_rate (kHz)"
-msgstr ""
+msgstr "spiclk_rate (kHz)"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:121
@@ -206908,31 +207352,31 @@ msgstr "62500"
 #: src/man/man9/hm2_rpspi.9.adoc:123
 #, no-wrap
 msgid "62.500&#8239;MHz"
-msgstr ""
+msgstr "62.500&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:123
 #, no-wrap
 msgid "41667"
-msgstr ""
+msgstr "41667"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:125
 #, no-wrap
 msgid "41.667&#8239;MHz"
-msgstr ""
+msgstr "41.667&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:125
 #, no-wrap
 msgid "31250"
-msgstr ""
+msgstr "31250"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:127
 #, no-wrap
 msgid "31.250&#8239;MHz"
-msgstr ""
+msgstr "31.250&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:127
@@ -206944,55 +207388,55 @@ msgstr "25000"
 #: src/man/man9/hm2_rpspi.9.adoc:129
 #, no-wrap
 msgid "25.000&#8239;MHz"
-msgstr ""
+msgstr "25.000&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:129
 #, no-wrap
 msgid "20834"
-msgstr ""
+msgstr "20834"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:131
 #, no-wrap
 msgid "20.833&#8239;MHz"
-msgstr ""
+msgstr "20.833&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:131
 #, no-wrap
 msgid "17858"
-msgstr ""
+msgstr "17858"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:133
 #, no-wrap
 msgid "17.857&#8239;MHz"
-msgstr ""
+msgstr "17.857&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:133
 #, no-wrap
 msgid "15625"
-msgstr ""
+msgstr "15625"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:135
 #, no-wrap
 msgid "15.625&#8239;MHz"
-msgstr ""
+msgstr "15.625&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:135
 #, no-wrap
 msgid "13889"
-msgstr ""
+msgstr "13889"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:137
 #, no-wrap
 msgid "13.889&#8239;MHz"
-msgstr ""
+msgstr "13.889&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:137
@@ -207004,43 +207448,43 @@ msgstr "12500"
 #: src/man/man9/hm2_rpspi.9.adoc:139
 #, no-wrap
 msgid "12.500&#8239;MHz"
-msgstr ""
+msgstr "12.500&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:139
 #, no-wrap
 msgid "11364"
-msgstr ""
+msgstr "11364"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:141
 #, no-wrap
 msgid "11.364&#8239;MHz"
-msgstr ""
+msgstr "11.364&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:141
 #, no-wrap
 msgid "10417"
-msgstr ""
+msgstr "10417"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:143
 #, no-wrap
 msgid "10.417&#8239;MHz"
-msgstr ""
+msgstr "10.417&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:143
 #, no-wrap
 msgid "9616"
-msgstr ""
+msgstr "9616"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:145
 #, no-wrap
 msgid "9.615&#8239;MHz"
-msgstr ""
+msgstr "9.615&#8239;MHz"
 
 #. type: Table
 #: src/man/man9/hm2_rpspi.9.adoc:145
@@ -207052,7 +207496,7 @@ msgstr "14+"
 #: src/man/man9/hm2_rpspi.9.adoc:146
 #, no-wrap
 msgid "...."
-msgstr ""
+msgstr "...."
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:153
@@ -207155,6 +207599,8 @@ msgstr "NOTE"
 msgid ""
 "This driver has been superseded for most purposes by the hm2_spix driver."
 msgstr ""
+"Dieser Treiber ist nun überholt, für die meisten Zwecke ist der hm2_spix "
+"Treiber vorzuziehen."
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:192 src/man/man9/hm2_spi.9.adoc:63
@@ -217868,67 +218314,67 @@ msgstr ""
 #: src/man/man9/sserial.9.adoc:146
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.angle-maxlim"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.angle-maxlim"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:147
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.angle-minlim"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.angle-minlim"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:148
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.angle-scalemax"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.angle-scalemax"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:149
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.current-maxlim"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.current-maxlim"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:150
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.current-minlim"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.current-minlim"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:151
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.current-scalemax"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.current-scalemax"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:152
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.nvbrakeoffv"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.nvbrakeoffv"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:153
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.nvbrakeonv"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.nvbrakeonv"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:154
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.nvbusoverv"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.nvbusoverv"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:155
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.nvbusundervmax"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.nvbusundervmax"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:156
 #, no-wrap
 msgid "hm2_5i25.0.8i20.0.1.nvbusundervmin"
-msgstr ""
+msgstr "hm2_5i25.0.8i20.0.1.nvbusundervmin"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:157
@@ -232429,7 +232875,7 @@ msgstr "Zeigt an, dass der Abreißsensor des Brenners aktiviert ist."
 #: src/plasma/qtplasmac.adoc:817
 #, no-wrap
 msgid "*THC*"
-msgstr ""
+msgstr "*THC*"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:823
@@ -234164,7 +234610,10 @@ msgstr "Rastergröß"
 #: src/plasma/qtplasmac.adoc:1172
 #, no-wrap
 msgid "This allows a user to change the size of the grid in the Preview Window on the <<plasma:main-tab,MAIN Tab>>. Grid size of 0.0 will disable the grid."
-msgstr "Auf diese Weise kann ein Benutzer die Größe des Rasters im Vorschaufenster auf der Registerkarte <<plasma:main MAIN ändern>>. Bei einer Rastergröße von 0,0 wird das Raster deaktiviert."
+msgstr ""
+"Auf diese Weise kann ein Benutzer die Größe des Rasters im Vorschaufenster "
+"auf der <<plasma:main-tab,Registerkarte MAIN>> ändern. Bei einer Rastergröße "
+"von 0,0 wird das Raster deaktiviert."
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:1172
@@ -234176,7 +234625,10 @@ msgstr "Kegelgröße"
 #: src/plasma/qtplasmac.adoc:1173
 #, no-wrap
 msgid "This allows a user to change the size of the cone (which represents the current tool) in the Preview Window on the <<plasma:main-tab,MAIN Tab>>."
-msgstr "Auf diese Weise kann ein Benutzer die Größe des Kegels (der das aktuelle Werkzeug darstellt) im Vorschaufenster auf der Registerkarte <<plasma:main,MAIN >> ändern."
+msgstr ""
+"Auf diese Weise kann ein Benutzer die Größe des Kegels (der das aktuelle "
+"Werkzeug darstellt) im Vorschaufenster auf der <<plasma:main-"
+"tab,Registerkarte MAIN>> ändern."
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:1173
@@ -234188,7 +234640,10 @@ msgstr "Tabellen-Zoom"
 #: src/plasma/qtplasmac.adoc:1174
 #, no-wrap
 msgid "This allows a user to change the default zoom level for the top down full table view in the Preview Window on the <<plasma:main-tab,MAIN Tab>>."
-msgstr "Damit kann der Benutzer die Standard-Zoomstufe für die vollständige Tabellenansicht von oben nach unten im Vorschaufenster auf der Registerkarte <<plasma:main-tab,MAIN>> ändern."
+msgstr ""
+"Damit kann der Benutzer die Standard-Zoomstufe für die vollständige "
+"Tabellenansicht von oben nach unten im Vorschaufenster auf der <<plasma:main-"
+"tab,Registerkarte MAIN>> ändern."
 
 #. type: Block title
 #: src/plasma/qtplasmac.adoc:1177
@@ -238041,11 +238496,11 @@ msgid ""
 "tab,SETTINGS Tab>>, or a custom user button is specified as a <<plasma:"
 "button-mancut,manual cut>> button."
 msgstr ""
-"Für den manuellen Einzelschnitt muss entweder <<plama:keyboard-shortcuts,"
-"Tastaturkürzel>> im Abschnitt GUI SETTINGS der Registerkarte <<plasma:"
-"settings-tab,EINSTELLUNGEN>> aktiviert sein, oder eine benutzerdefinierte "
-"Schaltfläche muss als <<plasma:button-mancut,Manueller Schnitt>>-"
-"Schaltfläche angegeben sein."
+"Für den manuellen Einzelschnitt muss entweder <<plama:keyboard-"
+"shortcuts,Tastaturkürzel>> im Abschnitt GUI SETTINGS der <<plasma:settings-"
+"tab,Registerkarte EINSTELLUNGEN>> aktiviert sein, oder eine "
+"benutzerdefinierte Schaltfläche muss als <<plasma:button-mancut,Manueller "
+"Schnitt>>-Schaltfläche angegeben sein."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2197
@@ -240181,6 +240636,7 @@ msgstr ""
 #: src/plasma/qtplasmac.adoc:2684
 msgid "Note that LinuxCNC does not allow multiple *P* words on the same line."
 msgstr ""
+"Bemerke, dass LinuxCNC nicht mehrere *P* Wörter auf derselben Zeile erlaubt."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2686
@@ -243348,8 +243804,8 @@ msgid ""
 "Manual Cut functions identically to the *F9* button to begin or end a "
 "<<plasma:manual-single-cut,manual cut>>."
 msgstr ""
-"Manueller Schnitt funktioniert genauso wie die Taste *F9*, um einen <<plasma:"
-"manuellen Einzelschnitt>> zu beginnen oder zu beenden."
+"Manueller Schnitt funktioniert genauso wie die Taste *F9*, um einen <<plasma"
+":manual-single-cut,manuellen Einzelschnitt>> zu beginnen oder zu beenden."
 
 #. type: delimited block -
 #: src/plasma/qtplasmac.adoc:3628
@@ -267607,7 +268063,7 @@ msgstr "B<mean>"
 #. type: Plain text
 #: man/man9/histobins.9:195
 msgid "The method input pin selects an alternate variance calculation\\&."
-msgstr ""
+msgstr "Der method Eingangs-Pin wählt eine alternative Varianz-Berechnung\\&."
 
 #. type: Plain text
 #: man/man9/histobins.9:197
@@ -268292,17 +268748,17 @@ msgstr "(total effective bins = 2 * maxbinnumber + 1)"
 #. type: Plain text
 #: man/man9/latencybins.9:57
 msgid "Set B<nsbinsize> pin for the binsize (ns)\\&."
-msgstr ""
+msgstr "Setzt B<nsbinsize> Pin für die binsize (ns)\\&."
 
 #. type: Plain text
 #: man/man9/latencybins.9:73
 msgid "Set B<index> pin to a bin number: 0 ≤ B<index> ≤ maxbinnumber\\&."
-msgstr ""
+msgstr "Setzt B<index> Pin zu einer bin Nummer: 0 ≤ B<index> ≤ maxbinnumber\\&."
 
 #. type: Plain text
 #: man/man9/latencybins.9:86
 msgid "Read check pin and verify that check pin == B<index> pin\\&."
-msgstr ""
+msgstr "Liest check Pin und überprüft, dass check Pin == B<index> pin\\&."
 
 #. type: Plain text
 #: man/man9/latencybins.9:97
@@ -268317,17 +268773,17 @@ msgstr "B<pbinvalue> ist Zähler für bin = +B<index>"
 #. type: Plain text
 #: man/man9/latencybins.9:120
 msgid "B<nbinvalue> is count for bin = -B<index>"
-msgstr ""
+msgstr "B<nbinvalue> ist Zähler für bin = -B<index>"
 
 #. type: Plain text
 #: man/man9/latencybins.9:133
 msgid "B<pextra> is count for all bins E<gt> B<maxbinnumber>"
-msgstr ""
+msgstr "B<pextra> ist Zähler für alle bins E<gt> B<maxbinnumber>"
 
 #. type: Plain text
 #: man/man9/latencybins.9:146
 msgid "B<nextra> is count for all bins E<lt> B<maxbinnumber>"
-msgstr ""
+msgstr "B<nextra> ist Zähler für alle bins E<lt> B<maxbinnumber>"
 
 #. type: Plain text
 #: man/man9/latencybins.9:158
@@ -270232,7 +270688,7 @@ msgstr ""
 #. type: Plain text
 #: man/man9/mesa_pktgyro_test.9:54
 msgid "In order to compile and install do:"
-msgstr ""
+msgstr "Um zu kompilieren und zu installieren machen Sie folgendes:"
 
 #. type: Plain text
 #: man/man9/mesa_pktgyro_test.9:60
@@ -270342,6 +270798,8 @@ msgstr ""
 #: man/man9/message.9:43
 msgid "Allows HAL pins to trigger a message\\&. Example hal commands:"
 msgstr ""
+"Gestattet HAL Pins, eine Nachricht (engl. message) auszulösen\\&. Beispiel "
+"für HAL Befehle:"
 
 #. type: Plain text
 #: man/man9/message.9:52

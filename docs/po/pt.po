@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-07-11 21:45+0100\n"
-"PO-Revision-Date: 2025-10-01 20:52+0000\n"
+"PO-Revision-Date: 2025-10-03 15:31+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -6940,6 +6940,11 @@ msgid ""
 "without gaining the semaphore. The constructor will create a semaphore or "
 "attach to an existing one if the ID is already in use."
 msgstr ""
+"A classe Semaphore fornece um método de exclusões mútuas para acesso a um "
+"recurso partilhado. A função para obter um semáforo pode ou bloquear até o "
+"acesso estar disponível, retornar após um tempo limite, ou retornar "
+"imediatamente com ou sem ganhar o semáforo. O construtor irá criar um "
+"semáforo ou anexar a um existente se o ID já estiver em uso."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:848
@@ -6974,6 +6979,12 @@ msgid ""
 "will be covered later). The following figure is an internal view of the "
 "buffer space."
 msgstr ""
+"O buffer é alocado dinamicamente em tempo de execução para permitir maior "
+"flexibilidade do subsistema CMS/NML. O tamanho do buffer deve ser grande "
+"suficiente para acomodar a mensagem maior, uma pequena quantidade para uso "
+"interno e permitir que a mensagem seja codificada se esta opção for "
+"escolhida (os dados codificados serão cobertos mais tarde). A figura "
+"seguinte é uma visão interna do espaço do buffer."
 
 #. type: Target for macro image
 #: src/code/code-notes.adoc:867
@@ -6985,7 +6996,7 @@ msgstr "CMS_buffer.png"
 #: src/code/code-notes.adoc:869
 #, no-wrap
 msgid "CMS buffer"
-msgstr ""
+msgstr "Buffer CMS"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:872
@@ -6993,6 +7004,8 @@ msgid ""
 "The CMS base class is primarily responsible for creating the communications "
 "pathways and interfacing to the operating system."
 msgstr ""
+"A classe base CMS é principalmente responsável por criar as vias de "
+"comunicação e interfaces para o sistema operativo."
 
 #
 #
@@ -7013,17 +7026,19 @@ msgid ""
 "NML configuration consists of two types of line formats. One for Buffers, "
 "and a second for Processes that connect to the buffers."
 msgstr ""
+"A configuração NML consiste em dois tipos de formatos de linha. Um para "
+"buffers, e um segundo para Processos que se ligam aos buffers."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:888
 #, no-wrap
 msgid "Buffer line"
-msgstr ""
+msgstr "Linha de buffer"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:891
 msgid "The original NIST format of the buffer line is:"
-msgstr ""
+msgstr "O formato NIST original da linha de buffer é:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:893
@@ -7031,6 +7046,8 @@ msgid ""
 "'B name type host size neut RPC# buffer# max_procs key [type specific "
 "configs]'"
 msgstr ""
+"'B name type host size neut RPC# buffer# max_procs key "
+"[configurações especificas do tipo]'"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:894

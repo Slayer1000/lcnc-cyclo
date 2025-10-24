@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-10-03 19:36+0100\n"
-"PO-Revision-Date: 2025-10-03 15:31+0000\n"
+"PO-Revision-Date: 2025-10-24 15:30+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 5.14.1-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -3540,16 +3540,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:68
-#, fuzzy
-#| msgid ""
-#| "GitHub is an infrastructure on its own and explained in depth elsewhere. "
-#| "Just to get you motivated if you do not know it already.offers to perform "
-#| "a clone for you and have that instance made publicly available.  GitHub "
-#| "refers to such an additional instance of another repository as a "
-#| "\"fork\".  You can easily (and at no cost) create a fork of the LinuxCNC "
-#| "git repository at GitHub, and use that to track and publish your "
-#| "changes.  After creating your own GitHub fork of LinuxCNC, clone it to "
-#| "your development machine and proceed with your hacking as usual."
 msgid ""
 "GitHub is an infrastructure on its own and explained in depth elsewhere.  "
 "Just to get you motivated if you do not know it already.offers to perform a "
@@ -3561,11 +3551,11 @@ msgid ""
 "proceed with your hacking as usual."
 msgstr ""
 "GitHub é uma infraestrutura por si própria e explicada profundamente algures "
-"noutro lado. Só para o motivar se você não o souber já, oferece para efetuar "
-"um clone para si e ter essa instância disponível publicamente,  O GitHub "
-"refere-se a tais instâncias adicionais como uma bifurcação ou \"fork\".  "
-"Você pode facilmente (e sem custos) criar uma bifurcação do repositório git "
-"do LinuxCNC no GitHub, e usá-lo para acompanhar e publicar as suas "
+"noutro lado.  Só para o motivar se você não o souber já, oferece para "
+"efetuar um clone para si e ter essa instância disponível publicamente,  O "
+"GitHub refere-se a tais instâncias adicionais como uma bifurcação ou \"fork\""
+".  Você pode facilmente (e sem custos) criar uma bifurcação do repositório "
+"git do LinuxCNC no GitHub, e usá-lo para acompanhar e publicar as suas "
 "alterações.  Após criar a sua própria bifurcação no GitHub do LinuxCNC, "
 "clone-a para a sua máquina de desenvolvimento e prossiga com as suas "
 "modificações como normal."
@@ -4065,13 +4055,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:245
-#, fuzzy, no-wrap
-#| msgid ""
-#| "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
-#| "$ cd linuxcnc-source-dir/src\n"
-#| "$ ./autogen.sh\n"
-#| "$ ./configure --with-realtime=uspace\n"
-#| "$ make\n"
+#, no-wrap
 msgid ""
 "$ sudo apt-get install build-essential\n"
 "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
@@ -4080,11 +4064,12 @@ msgid ""
 "$ sudo apt-get build-dep .\n"
 "$ DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -uc -B\n"
 msgstr ""
+"$ sudo apt-get install build-essential\n"
 "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
 "$ cd linuxcnc-source-dir/src\n"
-"$ ./autogen.sh\n"
-"$ ./configure --with-realtime=uspace\n"
-"$ make\n"
+"$ ./debian/configure\n"
+"$ sudo apt-get build-dep .\n"
+"$ DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -uc -B\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:250
@@ -6901,6 +6886,17 @@ msgid ""
 "    delete timer;\n"
 "}\n"
 msgstr ""
+"main()\n"
+"{\n"
+"    timer = new Timer(5.0);    /* Inicializa um temporizador com um ciclo de "
+"5 segundos */\n"
+"    while(0) {\n"
+"        /* Faz alguns processos */\n"
+"        timer.wait();    /* Espera até ao próximo intervalo de 5 segundos */"
+"\n"
+"    }\n"
+"    delete timer;\n"
+"}\n"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:838
@@ -6945,6 +6941,14 @@ msgid ""
 "shared memory block accessed by other CMS/NML processes, or a local and "
 "private buffer for data being transferred by network or serial interfaces."
 msgstr ""
+"No coração de libnml está a classe CMS, contém a maioria das funções usadas "
+"por libnml e, em última análise, NML. Muitas das funções internas são "
+"sobrecarregadas para permitir métodos específicos dependentes de hardware da "
+"passagem de dados. Em última análise, tudo gira em torno de um bloco central "
+"de memória (referido como o \"message buffer\" ou apenas \"buffer\"). Este "
+"buffer pode existir como um bloco de memória partilhado acedido por outros "
+"processos CMS/NML, ou um buffer local e privado para dados que estão sendo "
+"transferidos por interfaces de rede ou série."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:866
@@ -7029,7 +7033,7 @@ msgstr ""
 #. type: Plain text
 #: src/code/code-notes.adoc:894
 msgid "'B' - identifies this line as a Buffer configuration."
-msgstr ""
+msgstr "'B' - identifica esta linha como uma configuração do Buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:895
@@ -7042,11 +7046,13 @@ msgid ""
 "'type' - describes the buffer type - SHMEM, LOCMEM, FILEMEM, PHANTOM, or "
 "GLOBMEM."
 msgstr ""
+"'type' - descreve o tipo de buffer - SHMEM, LOCMEM, FILEMEM, PHANTOM ou "
+"GLOBMEM."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:897
 msgid "'host' - is either an IP address or host name for the NML server"
-msgstr ""
+msgstr "'host' - ou é um endereço IP ou é nome de máquina para o servidor NML"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:898
@@ -7059,29 +7065,37 @@ msgid ""
 "'neut' - a boolean to indicate if the data in the buffer is encoded in a "
 "machine independent format, or raw."
 msgstr ""
+"'neut' - um booleano para indicar se os dados no buffer são codificados em "
+"um formato independente da máquina, ou em cru."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:901
 msgid ""
 "'RPC#' - Obsolete - Place holder retained for backward compatibility only."
 msgstr ""
+"'RPC#' - Obsoleto - Espaço reservado mantido apenas para compatibilidade com "
+"versões antigas."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:902
 msgid ""
 "'buffer#' - A unique ID number used if a server controls multiple buffers."
 msgstr ""
+"'buffer#' - Um número de ID único usado se um servidor controlar múltiplos "
+"buffers."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:903
 msgid ""
 "'max_procs' - is the maximum processes allowed to connect to this buffer."
 msgstr ""
+"'max_procs' - é o máximo de processos permitidos a se ligarem a este buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:904
 msgid "'key' - is a numerical identifier for a shared memory buffer"
 msgstr ""
+"'key' - é um identificador numérico para um buffer de memória partilhada"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:905
@@ -7097,6 +7111,10 @@ msgid ""
 "published documentation in to a coherent format, only the *SHMEM* buffer "
 "type will be covered."
 msgstr ""
+"O tipo de buffer implica opções de configuração adicionais enquanto o "
+"sistema operativo da máquina impede certas combinações. Na tentativa de "
+"destilar a documentação publicada num formato coerente, apenas o tipo de "
+"buffer *SHMEM* será coberto."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:913
@@ -7104,21 +7122,23 @@ msgid ""
 "'mutex=os_sem' - default mode for providing semaphore locking of the buffer "
 "memory."
 msgstr ""
+"'mutex=os_sem' - modo predefinido para fornecer tranca de semáforo da "
+"memória do buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:914
 msgid "'mutex=none' - Not used"
-msgstr ""
+msgstr "'mutex=none' - Não usado"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:915
 msgid "'mutex=no_interrupts' - not applicable on a Linux system"
-msgstr ""
+msgstr "'mutex=no_interrupts' - não aplicável num sistema Linux"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:916
 msgid "'mutex=no_switching' - not applicable on a Linux system"
-msgstr ""
+msgstr "'mutex=no_switching' - não aplicável num sistema Linux"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:919
@@ -7127,26 +7147,29 @@ msgid ""
 "process to access part of the buffer whilst a second process is writing to "
 "another part."
 msgstr ""
+"'mutex=mao split' - Divide o buffer em metade (ou mais) e permite que um "
+"processo aceder a parte do buffer enquanto um segundo processo está a "
+"escrever para outra parte."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:920
 msgid "'TCP=(port number)' - Specifies which network port to use."
-msgstr ""
+msgstr "'TCP=(número de porto)' - Especifica qual porto de rede usar."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:921
 msgid "'UDP=(port number)' - ditto"
-msgstr ""
+msgstr "'UDP=(número de porto)' - dito"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:922
 msgid "'STCP=(port number)' - ditto"
-msgstr ""
+msgstr "«STCP=(número de porto)» - dito"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:923
 msgid "'serialPortDevName=(serial port)' - Undocumented."
-msgstr ""
+msgstr "'SerialPortDevName=(porta série)' - Não documentado."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:925
@@ -7154,6 +7177,8 @@ msgid ""
 "'passwd=file_name.pwd' - Adds a layer of security to the buffer by requiring "
 "each process to provide a password."
 msgstr ""
+"'passwd=file_name.pwd' - Adiciona uma camada de segurança ao buffer ao "
+"requerer que cada processo forneça uma palavra passe."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:927
@@ -7161,21 +7186,23 @@ msgid ""
 "'bsem' - NIST documentation implies a key for a blocking semaphore, and if "
 "bsem=-1, blocking reads are prevented."
 msgstr ""
+"'bsem' - documentação NIST implica uma chave para um semáforo de bloqueio, e "
+"se bsem=-1, leituras de bloqueio são prevenidas."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:928
 msgid "'queue' - Enables queued message passing."
-msgstr ""
+msgstr "'queue' - Activa passagem de mensagem de fila de espera."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:929
 msgid "'ascii' - Encode messages in a plain text format"
-msgstr ""
+msgstr "'ascii' - Codifica mensagens num formato de texto simples"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:930
 msgid "'disp' - Encode messages in a format suitable for display (???)"
-msgstr ""
+msgstr "'disp' - Codifica mensagens num formato adequado para mostrador (???)"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:931
@@ -7183,12 +7210,16 @@ msgid ""
 "'xdr' - Encode messages in External Data Representation. (see rpc/xdr.h for "
 "details)."
 msgstr ""
+"'xdr' - Codifica mensagens na Representação de Dados Externos. "
+"(veja rpc/xdr.h para detalhes)."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:932
 msgid ""
 "'diag' - Enables diagnostics stored in the buffer (timings and byte counts ?)"
 msgstr ""
+"'diag' - Activa diagnósticos armazenados no buffer "
+"(tempos e contagens de bytes ?)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:933
@@ -7207,11 +7238,13 @@ msgid ""
 "*P name buffer type host ops server timeout master c_num [type specific "
 "configs]*"
 msgstr ""
+"*P name buffer type host ops server timeout master c_num "
+"[configurações específicas do tipo]*"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:940
 msgid "'P' - identifies this line as a Process configuration."
-msgstr ""
+msgstr "'P' - identifica esta linha como uma configuração de Processo."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:941
@@ -7222,6 +7255,8 @@ msgstr "'name' - é o identificador do processo."
 #: src/code/code-notes.adoc:942
 msgid "'buffer' - is one of the buffers defined elsewhere in the config file."
 msgstr ""
+"'buffer' - é um dos buffers definidos noutro lugar no ficheiro de "
+"configuração."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:943
@@ -7234,7 +7269,7 @@ msgstr ""
 #. type: Plain text
 #: src/code/code-notes.adoc:944
 msgid "'host' - specifies where on the network this process is running."
-msgstr ""
+msgstr "'host' - especifica onde na rede este processo está a correr."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:945
@@ -7242,12 +7277,16 @@ msgid ""
 "'ops' - gives the process read only, write only, or read/write access to the "
 "buffer."
 msgstr ""
+"'ops' - dá o processo acesso de só leitura, só escrita, ou ler/escrever no "
+"buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:946
 msgid ""
 "'server' - specifies if this process will running a server for this buffer."
 msgstr ""
+"'servidor' - especifica se este processo irá correr um servidor para este "
+"buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:947
@@ -7262,6 +7301,8 @@ msgid ""
 "'master' - indicates if this process is responsible for creating and "
 "destroying the buffer."
 msgstr ""
+"'master' - indica se este processo é responsável por criar e destruir o "
+"buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:949
@@ -7284,6 +7325,13 @@ msgid ""
 "offers limited performance advantages over SHMEM. This leaves SHMEM as the "
 "only buffer type to use with LinuxCNC."
 msgstr ""
+"Algumas das combinações de configuração são inválidas, enquanto outras "
+"implicam certas restrições. Num sistema Linux, o GLOBMEM é obsoleto, "
+"enquanto o PHANTOM é apenas realmente útil na fase de testes de uma "
+"aplicação, da mesma forma para o FILEMEM. LOCMEM é de pouco uso para uma "
+"aplicação multi-processo, e só oferece vantagens de desempenho limitadas "
+"sobre SHMEM. Isso deixa o SHMEM como o único tipo de buffer a usar com o "
+"LinuxCNC."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:965
@@ -7293,6 +7341,11 @@ msgid ""
 "likelihood of seeing a system of this type outside of a museum or research "
 "establishment is remote and is only relevant to GLOBMEM buffers."
 msgstr ""
+"A opção neut é apenas de uso num sistema multi-processador onde diferentes "
+"arquiteturas (e incompatíveis) estão a partilhar um bloco de memória. A "
+"probabilidade de ver um sistema deste tipo fora de um museu ou "
+"estabelecimento de pesquisa é remota e é apenas relevante para buffers "
+"GLOBMEM."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:968
@@ -7300,6 +7353,8 @@ msgid ""
 "The RPC number is documented as being obsolete and is retained only for "
 "compatibility reasons."
 msgstr ""
+"O número RPC é documentado como sendo obsoleto e é mantido apenas por razões "
+"de compatibilidade."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:973
@@ -7309,6 +7364,9 @@ msgid ""
 "field at first appears to be redundant, and it could be derived from the "
 "buffer name."
 msgstr ""
+"Com um nome de buffer único, ter uma identidade numérica parece ser inútil. "
+"Precisa rever o código para identificar a lógica. Da mesma forma, o campo "
+"chave no início parece ser redundante, e pode ser derivado do nome do buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:978
@@ -7318,6 +7376,10 @@ msgid ""
 "source code. Allowing unspecified multiple processes to connect to a buffer "
 "is no more difficult to implement."
 msgstr ""
+"O objetivo de limitar o número de processos autorizados a a ligarem a "
+"qualquer buffer não é claro a partir da documentação existente e do código "
+"fonte original. Permitir que múltiplos processos não especificados se liguem "
+"a um buffer não é mais difícil de implementar."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:983
@@ -7326,6 +7388,10 @@ msgid ""
 "split\". Most of the NML messages are relatively short and can be copied to "
 "or from the buffer with minimal delays, so split reads are not essential."
 msgstr ""
+"Os tipos de mutex fervem até um dos dois, o predefinido \"os_sem\" ou "
+"\"mao split\". A maioria das mensagens NML são relativamente curtas e podem "
+"ser copiadas para ou do buffer com atrasos mínimos, então leituras divididas "
+"não são essenciais."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:988
@@ -7335,6 +7401,10 @@ msgid ""
 "diagnostics or for passing data to an embedded system that does not "
 "implement NML."
 msgstr ""
+"A codificação de dados só é relevante quando transmitida para um processo "
+"remoto - Usar TCP ou UDP implica codificação XDR. Enquanto a codificação "
+"ASCII pode ter algum uso em diagnósticos ou para passar dados para um "
+"sistema embebido que não implementa NML."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:991
@@ -7342,6 +7412,9 @@ msgid ""
 "UDP protocols have fewer checks on data and allows a percentage of packets "
 "to be dropped. TCP is more reliable, but is marginally slower."
 msgstr ""
+"Os protocolos UDP têm menos verificações sobre dados e permitem que uma "
+"percentagem de pacotes seja descartada. O TCP é mais fiável, mas é "
+"marginalmente mais lento."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:997
@@ -7351,6 +7424,11 @@ msgid ""
 "the Internet would be for remote diagnostics - This can be achieved far more "
 "securely using other means, perhaps by a web interface."
 msgstr ""
+"Se o LinuxCNC dever ser ligado a uma rede, espera-se que seja local e atrás "
+"de uma firewall. Acerca da única razão para permitir o acesso ao LinuxCNC "
+"através da Internet seria para diagnósticos remotos - Isto pode ser "
+"conseguido com muito mais segurança usando outros meios, talvez por uma "
+"interface web."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1002
@@ -7360,6 +7438,10 @@ msgid ""
 "However, buried in the source code of rcslib, it is apparent that the "
 "following applies:"
 msgstr ""
+"O comportamento exato quando o tempo limite é definido para zero ou um valor "
+"negativo não é claro nos documentos NIST. Apenas INF e valores positivos são "
+"mencionados. No entanto, enterrado no código fonte do rcslib, é evidente que "
+"o seguinte se aplica:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1005
@@ -7367,6 +7449,8 @@ msgid ""
 "timeout > 0 Blocking access until the timeout interval is reached or access "
 "to the buffer is available."
 msgstr ""
+"timeout > 0 Bloquear o acesso até que o intervalo de tempo limite seja "
+"alcançado ou o acesso ao buffer esteja disponível."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1008
@@ -7374,11 +7458,14 @@ msgid ""
 "timeout = 0 Access to the buffer is only possible if no other process is "
 "reading or writing at the time."
 msgstr ""
+"timeout = 0 O acesso ao buffer só é possível se nenhum outro processo "
+"estiver a ler ou escrever nesse momento."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1010
 msgid "timeout < 0 or INF Access is blocked until the buffer is available."
 msgstr ""
+"timeout < 0 ou INF O acesso é bloqueado até que o buffer esteja disponível."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:1011
@@ -7393,11 +7480,13 @@ msgid ""
 "Expand on the lists and the relationship between NML, NMLmsg, and the lower "
 "level cms classes."
 msgstr ""
+"Expande nas listas e as relações entre NML, NMLmsg e as classes cms de nível "
+"inferior."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1019
 msgid "Not to be confused with NMLmsg, RCS_STAT_MSG, or RCS_CMD_MSG."
-msgstr ""
+msgstr "Não deve ser confundido com NMLmsg, RCS_STAT_MSG, ou RCS_CMD_MSG."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1023
@@ -7406,21 +7495,24 @@ msgid ""
 "and is the mechanism for routing messages to the correct buffer(s). To do "
 "this, NML creates several lists for:"
 msgstr ""
+"NML é responsável por analisar o ficheiro de configuração, configurando os "
+"buffers cms e é o mecanismo de rotear de mensagens para o buffer correto. "
+"Para fazer isso, NML cria várias listas para:"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1025
 msgid "cms buffers created or connected to."
-msgstr ""
+msgstr "buffers cms criados ou ligado a eles."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1026
 msgid "processes and the buffers they connect to"
-msgstr ""
+msgstr "processos e os buffers a que eles se ligam"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1027
 msgid "a long list of format functions for each message type"
-msgstr ""
+msgstr "uma lista longa de funções de formato para cada tipo de mensagem"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1039
@@ -7437,6 +7529,16 @@ msgid ""
 "reasons for messing with the code. The question is, which set of reasons are "
 "overriding?"
 msgstr ""
+"Este último item é provavelmente o nódulo de grande parte do alinhamento de "
+"libnml/rcslib e NML em geral. Cada mensagem que é passada via NML requer uma "
+"certa quantidade de informação a ser anexada além dos dados reais. Para "
+"fazer isso, várias funções de formatação são chamadas em sequência para "
+"montar fragmentos da mensagem geral. As funções de formato incluem NML_TYPE, "
+"MSG_TYPE, além dos dados declarados em classes NMLmsg derivadas. Alterações "
+"na ordem em que as funções de formatação são chamadas e também as variáveis "
+"passadas irão quebrar a compatibilidade com o rcslib se não estiverem bem - "
+"Há razões para manter a compatibilidade do rcslib e boas razões para mexer "
+"com o código. A pergunta é: qual é o conjunto de razões vocês sobrescrevem?"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1040
@@ -7459,6 +7561,10 @@ msgid ""
 "maintain a list of the cms objects and the processes associated with each "
 "buffer."
 msgstr ""
+"NML::NML() analisa o ficheiro de configuração e armazena-o em uma lista "
+"vinculada a ser passada para construtores de cms em linhas únicas. É a "
+"função do construtor NML chamar o construtor cms relevante para cada buffer "
+"e manter uma lista dos objetos cms e os processos associados a cada buffer."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1052
@@ -7466,6 +7572,8 @@ msgid ""
 "It is from the pointers stored in the lists that NML can interact with cms "
 "and why Doxygen fails to show the real relationships involved."
 msgstr ""
+"É a partir dos ponteiros armazenados nas listas que NML consegue interagir "
+"com cms e porque o Doxygen não mostra as relações reais envolvidas."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1060
@@ -7477,12 +7585,18 @@ msgid ""
 "constructor - This would eliminate string handling and reduce duplicate code "
 "in cms..."
 msgstr ""
+"A configuração é armazenada em memória antes de passar um ponteiro para uma "
+"linha específica para o construtor cms. O construtor de cms então analisa a "
+"linha novamente para extrair um par de variáveis... Fazia mais sentido fazer "
+"TODA a análise e salvar as variáveis numa estrutura que era passado para o "
+"construtor cms - Isso iria eliminar o manusear da string e reduzi o código "
+"duplicado em cms..."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1061
 #, no-wrap
 msgid "NML read/write"
-msgstr ""
+msgstr "NML leitura/escrita"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1066
@@ -7491,6 +7605,9 @@ msgid ""
 "processing the message - The only real variation is in the direction of data "
 "flow."
 msgstr ""
+"Chamadas para NML::read e NML::write ambas executam tarefas semelhantes "
+"tanto quanto ao processar da mensagem - A única variação real está na "
+"direção do fluxo de dados."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1075
@@ -10565,19 +10682,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:129
-#, fuzzy, no-wrap
-#| msgid ""
-#| "DEFAULT_ANGULAR_VELOCITY = \n"
-#| "MIN_ANGULAR_VELOCITY = \n"
-#| "MAX_ANGULAR_VELOCITY = \n"
+#, no-wrap
 msgid ""
 "DEFAULT_ANGULAR_VELOCITY =\n"
 "MIN_ANGULAR_VELOCITY =\n"
 "MAX_ANGULAR_VELOCITY =\n"
 msgstr ""
-"DEFAULT_ANGULAR_VELOCITY = \n"
-"MIN_ANGULAR_VELOCITY = \n"
-"MAX_ANGULAR_VELOCITY = \n"
+"DEFAULT_ANGULAR_VELOCITY =\n"
+"MIN_ANGULAR_VELOCITY =\n"
+"MAX_ANGULAR_VELOCITY =\n"
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:131
@@ -13934,10 +14047,8 @@ msgstr ""
 
 #. type: Index entry
 #: src/config/core-components.adoc:96
-#, fuzzy
-#| msgid "HAL Pins"
 msgid "motion:HAL pins"
-msgstr "Pinos do HAL"
+msgstr "movimento: pinos do HAL"
 
 #. type: Title ==
 #: src/config/core-components.adoc:96 src/drivers/ax5214h.adoc:40
@@ -32537,10 +32648,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:76
-#, fuzzy
-#| msgid "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
 msgid "hal_pi_gpio.read.tmax-increased"
-msgstr "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
+msgstr "hal_pi_gpio.read.tmax-increased"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:77
@@ -32560,17 +32669,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:82
-#, fuzzy
-#| msgid "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
 msgid "hal_pi_gpio.read.time"
-msgstr "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
+msgstr "hal_pi_gpio.read.time"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:83
-#, fuzzy
-#| msgid "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
 msgid "hal_pi_gpio.write.time"
-msgstr "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
+msgstr "hal_pi_gpio.write.time"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:88
@@ -44653,10 +44758,9 @@ msgstr ""
 
 #. type: Block title
 #: src/gcode/g-code.adoc:1483
-#, fuzzy, no-wrap
-#| msgid "G53 Example"
+#, no-wrap
 msgid "G43.2 H__n__ Example"
-msgstr "Exemplo de G53"
+msgstr "Exemplo de G43.2 H__n__"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:1491
@@ -57880,10 +57984,9 @@ msgstr "Depois corra este comando para descarregar o iso para o seu computador"
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:72
-#, fuzzy, no-wrap
-#| msgid "zsync https://www.linuxcnc.org/iso/linuxcnc_2.9.4-amd64.hybrid.iso\n"
+#, no-wrap
 msgid "zsync http://www.linuxcnc.org/iso/linuxcnc_2.9.4-amd64.hybrid.iso\n"
-msgstr "zsync https://www.linuxcnc.org/iso/linuxcnc_2.9.4-amd64.hybrid.iso\n"
+msgstr "zsync http://www.linuxcnc.org/iso/linuxcnc_2.9.4-amd64.hybrid.iso\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:77
@@ -89969,16 +90072,13 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:458
-#, fuzzy, no-wrap
-#| msgid ""
-#| "[HAL]\n"
-#| "HALUI = halui\n"
+#, no-wrap
 msgid ""
 "[HAL]\n"
 "HALBRIDGE= hal_bridge -d\n"
 msgstr ""
 "[HAL]\n"
-"HALUI = halui\n"
+"HALBRIDGE= hal_bridge -d\n"
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:460
@@ -117221,17 +117321,15 @@ msgstr ""
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/qtvcp-widgets.adoc:3245 src/gui/qtvcp-widgets.adoc:3257
-#, fuzzy, no-wrap
-#| msgid "QtVCP NGCGUI: Shown from QtDragon"
+#, no-wrap
 msgid "QtVCP Facing: Shown from QtDragon"
-msgstr "QtVCP NGCGUI: Exibido a partir do QtDragon"
+msgstr "QtVCP Facing: Exibido a partir do QtDragon"
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3245
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_machinelog.png"
+#, no-wrap
 msgid "images/qtvcp_facing.png"
-msgstr "images/qtvcp_machinelog.png"
+msgstr "images/qtvcp_facing.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3247
@@ -117246,17 +117344,15 @@ msgstr ""
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/qtvcp-widgets.adoc:3251
-#, fuzzy, no-wrap
-#| msgid "QtVCP NGCGUI: Shown from QtDragon"
+#, no-wrap
 msgid "QtVCP BHC: Shown from QtDragon"
-msgstr "QtVCP NGCGUI: Exibido a partir do QtDragon"
+msgstr "QtVCP BHC: Exibido a partir do QtDragon"
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3251
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_toolChooser.png"
+#, no-wrap
 msgid "images/qtvcp_boltholecircle.png"
-msgstr "images/qtvcp_toolChooser.png"
+msgstr "images/qtvcp_boltholecircle.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3253
@@ -117271,10 +117367,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3257
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_versaProbe.png"
+#, no-wrap
 msgid "images/qtvcp_holeenlarge.png"
-msgstr "images/qtvcp_versaProbe.png"
+msgstr "images/qtvcp_holeenlarge.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3259
@@ -144932,10 +145027,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:9
-#, fuzzy, no-wrap
-#| msgid "VCP options"
+#, no-wrap
 msgid "Common options"
-msgstr "Opções de VCP"
+msgstr "Opções comuns"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:10
@@ -154580,10 +154674,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:282
-#, fuzzy, no-wrap
-#| msgid "`load_tool_table()`"
+#, no-wrap
 msgid "*load_tool_table* _<file>_"
-msgstr "`load_tool_table()`"
+msgstr "*load_tool_table* _<ficheiro>_"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:284
@@ -180556,10 +180649,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:44
-#, fuzzy, no-wrap
-#| msgid "run_state (u32, ro)::"
+#, no-wrap
 msgid ".run_state (u32, ro)"
-msgstr "run_state (u32, ro)::"
+msgstr ".run_state (u32, ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:46
@@ -180571,10 +180663,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:47
-#, fuzzy, no-wrap
-#| msgid "error-count (u32, ro)::"
+#, no-wrap
 msgid ".error-count (u32, ro)"
-msgstr "error-count (u32, ro)::"
+msgstr ".error-count (u32, ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:48
@@ -180782,15 +180873,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:136
-#, fuzzy
-#| msgid ""
-#| "The following parameters are exported.  See the PDF documentation "
-#| "downloadable from Mesa for further details:"
 msgid ""
 "The following parameters are exported. See the PDF documentation "
 "downloadable from Mesa for further details:"
 msgstr ""
-"Os seguintes parâmetros são exportados.  Veja a documentação PDF "
+"Os seguintes parâmetros são exportados. Veja a documentação PDF "
 "descarregável de MESA para mais detalhes:"
 
 #. type: Labeled list
@@ -181164,10 +181251,9 @@ msgstr "Indica a taxa vbaud. Isto provavelmente não deve ser alterado."
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:219
-#, fuzzy, no-wrap
-#| msgid ".7i70.0.0.nvunitnumber (u32 ro)"
+#, no-wrap
 msgid ".7i76.0.0.nvunitnumber (u32 ro)"
-msgstr ".7i70.0.0.nvunitnumber (u32 ro)"
+msgstr ".7i76.0.0.nvunitnumber (u32 ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:221
@@ -181340,15 +181426,11 @@ msgstr ".7i77.0.0.spinout (float in)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:250
-#, fuzzy
-#| msgid ""
-#| "This controls the analog output of the 7I77.  This is intended as a speed "
-#| "control signal for a VFD."
 msgid ""
 "This controls the analog output of the 7I77. This is intended as a speed "
 "control signal for a VFD."
 msgstr ""
-"Isto controla a saída analógica do 7177.   Isto pretende ser um sinal de "
+"Isto controla a saída analógica do 7177. Isto pretende ser um sinal de "
 "controle de velocidade para um VFD."
 
 #. type: Labeled list
@@ -184841,17 +184923,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:54
-#, fuzzy
-#| msgid "**axis.**_L_**.eoffset-enable** IN BIT"
 msgid "*axis._L_.eoffset-enable* Input(bit): enable"
-msgstr "**axis.**_L_**.eoffset-enable** ENTRADA BIT"
+msgstr "*axis._L_.eoffset-enable* Entrada(bit): activa"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:55
-#, fuzzy
-#| msgid "**axis.**_L_**.eoffset-scale** IN FLOAT"
 msgid "*axis._L_.eoffset-scale* Input(float): scale factor"
-msgstr "**axis.**_L_**.eoffset-scale** ENTRADA FLOAT"
+msgstr "*axis._L_.eoffset-scale* Entrada(float): factor de escala"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:56
@@ -227110,10 +227188,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/plasmac.9:41
-#, fuzzy
-#| msgid "00-09"
 msgid "009"
-msgstr "00-09"
+msgstr "009"
 
 #. type: SS
 #: man/man9/plasmac.9:41

@@ -13,15 +13,16 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-10-03 19:36+0100\n"
-"PO-Revision-Date: 2025-09-25 10:46+0000\n"
+"PO-Revision-Date: 2025-10-09 10:07+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural="
+"(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? "
+"1 : 2);\n"
 "X-Generator: Weblate 5.14-dev\n"
 
 #.  vim: set syntax=asciidoc:
@@ -3414,16 +3415,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:68
-#, fuzzy
-#| msgid ""
-#| "GitHub is an infrastructure on its own and explained in depth elsewhere. "
-#| "Just to get you motivated if you do not know it already.offers to perform "
-#| "a clone for you and have that instance made publicly available.  GitHub "
-#| "refers to such an additional instance of another repository as a "
-#| "\"fork\".  You can easily (and at no cost) create a fork of the LinuxCNC "
-#| "git repository at GitHub, and use that to track and publish your "
-#| "changes.  After creating your own GitHub fork of LinuxCNC, clone it to "
-#| "your development machine and proceed with your hacking as usual."
 msgid ""
 "GitHub is an infrastructure on its own and explained in depth elsewhere.  "
 "Just to get you motivated if you do not know it already.offers to perform a "
@@ -3435,7 +3426,7 @@ msgid ""
 "proceed with your hacking as usual."
 msgstr ""
 "GitHub — это инфраструктура сама по себе, и подробно она описана в другом "
-"месте. Просто чтобы мотивировать вас, если вы еще этого не знаете, "
+"месте.  Просто чтобы мотивировать вас, если вы еще этого не знаете, "
 "предлагается выполнить клонирование для вас и сделать этот экземпляр "
 "общедоступным. GitHub называет такой дополнительный экземпляр другого "
 "репозитория \"fork\". Вы можете легко (и бесплатно) создать форк репозитория "
@@ -3936,13 +3927,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:245
-#, fuzzy, no-wrap
-#| msgid ""
-#| "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
-#| "$ cd linuxcnc-source-dir/src\n"
-#| "$ ./autogen.sh\n"
-#| "$ ./configure --with-realtime=uspace\n"
-#| "$ make\n"
+#, no-wrap
 msgid ""
 "$ sudo apt-get install build-essential\n"
 "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
@@ -3951,11 +3936,12 @@ msgid ""
 "$ sudo apt-get build-dep .\n"
 "$ DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -uc -B\n"
 msgstr ""
+"$ sudo apt-get install build-essential\n"
 "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
 "$ cd linuxcnc-source-dir/src\n"
-"$ ./autogen.sh\n"
-"$ ./configure --with-realtime=uspace\n"
-"$ make\n"
+"$ ./debian/configure\n"
+"$ sudo apt-get build-dep .\n"
+"$ DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -uc -B\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:250
@@ -10653,19 +10639,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:129
-#, fuzzy, no-wrap
-#| msgid ""
-#| "DEFAULT_ANGULAR_VELOCITY = \n"
-#| "MIN_ANGULAR_VELOCITY = \n"
-#| "MAX_ANGULAR_VELOCITY = \n"
+#, no-wrap
 msgid ""
 "DEFAULT_ANGULAR_VELOCITY =\n"
 "MIN_ANGULAR_VELOCITY =\n"
 "MAX_ANGULAR_VELOCITY =\n"
 msgstr ""
-"DEFAULT_ANGULAR_VELOCITY = \n"
-"MIN_ANGULAR_VELOCITY = \n"
-"MAX_ANGULAR_VELOCITY = \n"
+"DEFAULT_ANGULAR_VELOCITY =\n"
+"MIN_ANGULAR_VELOCITY =\n"
+"MAX_ANGULAR_VELOCITY =\n"
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:131
@@ -14241,10 +14223,8 @@ msgstr "unlock_joints_mask=0x38 выбирает сочленения 3,4,5\n"
 
 #. type: Index entry
 #: src/config/core-components.adoc:96
-#, fuzzy
-#| msgid "motion (HAL pins"
 msgid "motion:HAL pins"
-msgstr "движение (контакты HAL)"
+msgstr "motion:HAL pins"
 
 #. type: Title ==
 #: src/config/core-components.adoc:96 src/drivers/ax5214h.adoc:40
@@ -14530,13 +14510,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:155
-#, fuzzy
-#| msgid ""
-#| "'motion.requested-vel' - (float, out)  The current requested velocity in "
-#| "user units per second.  This value is the F-word setting from the G-code "
-#| "file, possibly reduced to accommodate machine velocity and acceleration "
-#| "limits.  The value on this pin does not reflect the feed override or any "
-#| "other adjustments."
 msgid ""
 "'motion.requested-vel' - (float, out) The current requested velocity in user "
 "units per second.  This value is the F-word setting from the G-code file, "
@@ -14544,7 +14517,7 @@ msgid ""
 "The value on this pin does not reflect the feed override or any other "
 "adjustments."
 msgstr ""
-"'motion.requested-vel' - (float, out) Текущая запрошенная скорость в "
+"'motion.requested-vel' - (float, out)  Текущая запрошенная скорость в "
 "пользовательских единицах в секунду. Это значение представляет собой "
 "настройку F-слова из файла G-кода, возможно, уменьшенную для соответствия "
 "пределам скорости и ускорения станка. Значение на этом контакте не отражает "
@@ -14649,12 +14622,6 @@ msgstr "'motion.debug-s32-1' - (s32, RO) Это используется в це
 
 #. type: Plain text
 #: src/config/core-components.adoc:179
-#, fuzzy
-#| msgid ""
-#| "'motion.servo.last-period' - (u32, RO) The number of CPU cycles between "
-#| "invocations of the servo thread. Typically, this number divided by the "
-#| "CPU speed gives the time in seconds, and can be used to determine whether "
-#| "the realtime motion controller is meeting its timing constraints"
 msgid ""
 "'motion.servo.last-period' - (u32, RO) The number of CPU cycles between "
 "invocations of the servo thread.  Typically, this number divided by the CPU "
@@ -14662,7 +14629,7 @@ msgid ""
 "realtime motion controller is meeting its timing constraints"
 msgstr ""
 "'motion.servo.last-period' - (u32, RO) Количество циклов ЦП между вызовами "
-"сервопотока. Обычно это число, разделенное на скорость процессора, дает "
+"сервопотока.  Обычно это число, разделенное на скорость процессора, дает "
 "время в секундах и может использоваться для определения того, соответствует "
 "ли контроллер движений в реальном времени своим временным ограничениям"
 
@@ -15101,10 +15068,6 @@ msgstr "iocontrol"
 
 #. type: Plain text
 #: src/config/core-components.adoc:301
-#, fuzzy
-#| msgid ""
-#| "iocontrol - accepts non-realtime I/O commands via NML, interacts with "
-#| "HAL ."
 msgid ""
 "iocontrol - accepts non-realtime I/O commands via NML, interacts with HAL."
 msgstr ""
@@ -46648,11 +46611,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1208
-#, fuzzy
-#| msgid ""
-#| "'motion.probe-input' - (bit, in)  'G38.n' uses the value on this pin to "
-#| "determine when the probe has made contact.  TRUE for probe contact closed "
-#| "(touching), FALSE for probe contact open."
 msgid ""
 "You will not be able to use a probe move until your machine has been set up "
 "to provide a probe input signal.  The probe input signal must be connected "
@@ -46660,9 +46618,12 @@ msgid ""
 "determine when the probe has made (or lost) contact.  TRUE for probe contact "
 "closed (touching), FALSE for probe contact open."
 msgstr ""
-"'motion.probe-input' - (bit, in) 'G38.n' использует значение на этом "
-"контакте, чтобы определить, когда щуп установил контакт. TRUE для замкнутого "
-"контакта щупа (касается), FALSE для разомкнутого контакта щупа."
+"Вы не сможете использовать перемещение датчика, пока ваш станок не будет "
+"настроен на подачу входного сигнала датчика. Входной сигнал датчика должен "
+"быть подключен к параметру 'motion.probe-input' в файле .hal. G38._n_ "
+"использует motion.probe-input для определения момента установления "
+"(или потери) контакта датчика. TRUE — контакт датчика замкнут (касание), "
+"FALSE — контакт датчика разомкнут."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1216
@@ -47232,10 +47193,9 @@ msgstr ""
 
 #. type: Block title
 #: src/gcode/g-code.adoc:1483
-#, fuzzy, no-wrap
-#| msgid "G43.2 Hn Example"
+#, no-wrap
 msgid "G43.2 H__n__ Example"
-msgstr "G43.2 Hn Пример"
+msgstr "G43.2 H__n__ Пример"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:1491
@@ -53779,10 +53739,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:717
-#, fuzzy
-#| msgid "The signal-name does not exist"
 msgid "The specified User Defined Command does not exist."
-msgstr "Имя сигнала не существует"
+msgstr "Имя сигнала не существует."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:718
@@ -53791,10 +53749,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:719
-#, fuzzy
-#| msgid "The original name of the pin."
 msgid "The file name has an extension."
-msgstr "Первоначальное название контакта."
+msgstr "Имя файла имеет расширение."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:720
@@ -60418,13 +60374,6 @@ msgstr "Загрузка с помощью zsync"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:60
-#, fuzzy
-#| msgid ""
-#| "zsync is a download application that efficiently resumes interrupted "
-#| "downloads and efficiently transfers large files with small modifications "
-#| "(if you have an older local copy).  Use zsync if you have trouble "
-#| "downloading the image using the <<_normal_download,Normal Download>> "
-#| "method."
 msgid ""
 "zsync is a download application that efficiently resumes interrupted "
 "downloads and efficiently transfers large files with small modifications (if "
@@ -60433,10 +60382,10 @@ msgid ""
 "<<_normal_download,Normal Download>> method is frequently interrupted."
 msgstr ""
 "zsync — это приложение для загрузки, которое эффективно возобновляет "
-"прерванную загрузку и эффективно передает большие файлы с небольшими "
-"изменениями (если у вас есть более старая локальная копия). Используйте "
-"zsync, если у вас возникли проблемы с загрузкой образа методом "
-"<<_normal_download,Normal Download>>."
+"прерванные загрузки и эффективно переносит большие файлы с небольшими "
+"изменениями (если у вас есть старая локальная копия). Обратите внимание: "
+"требуется протокол http, а не https. Используйте zsync, если загрузка "
+"изображения методом <<_normal_download,Normal Download>> часто прерывается."
 
 #. type: Block title
 #: src/getting-started/getting-linuxcnc.adoc:61
@@ -60466,10 +60415,9 @@ msgstr "Затем запустите эту команду, чтобы загр
 
 #. type: delimited block -
 #: src/getting-started/getting-linuxcnc.adoc:72
-#, fuzzy, no-wrap
-#| msgid "zsync https://www.linuxcnc.org/iso/linuxcnc_2.9.4-amd64.hybrid.iso\n"
+#, no-wrap
 msgid "zsync http://www.linuxcnc.org/iso/linuxcnc_2.9.4-amd64.hybrid.iso\n"
-msgstr "zsync https://www.linuxcnc.org/iso/linuxcnc_2.9.4-amd64.hybrid.iso\n"
+msgstr "zsync http://www.linuxcnc.org/iso/linuxcnc_2.9.4-amd64.hybrid.iso\n"
 
 #. type: Plain text
 #: src/getting-started/getting-linuxcnc.adoc:77
@@ -66101,14 +66049,6 @@ msgstr "Использование AXIS в режиме токарного ст�
 
 #. type: Plain text
 #: src/gui/axis.adoc:762
-#, fuzzy
-#| msgid ""
-#| "By including the line 'LATHE = 1' in the [DISPLAY] section of the INI "
-#| "file, AXIS selects lathe mode. The 'Y' axis is not shown in coordinate "
-#| "readouts, the view is changed to show the Z axis extending to the right "
-#| "and the X axis extending towards the bottom of the screen, and several "
-#| "controls (such as those for preset views) are removed.  The coordinate "
-#| "readouts for X are replaced with diameter and radius."
 msgid ""
 "By including the line 'LATHE = 1' in the [DISPLAY] section of the INI file, "
 "AXIS selects lathe mode.  The 'Y' axis is not shown in coordinate readouts, "
@@ -66118,11 +66058,11 @@ msgid ""
 "replaced with diameter and radius."
 msgstr ""
 "Включив строку 'LATHE = 1' в раздел [DISPLAY] INI-файла, AXIS выбирает режим "
-"токарного станка. Ось 'Y' не отображается в показаниях координат, вид "
+"токарного станка.  Ось 'Y' не отображается в показаниях координат, вид "
 "изменяется, чтобы показать ось Z, уходящую вправо, и ось X, уходящую к "
-"нижней части экрана, а некоторые элементы управления (например, для "
-"предустановленных видов) удалены. Показания координат для X заменяются "
-"диаметром и радиусом."
+"нижней части экрана, а некоторые элементы управления "
+"(например, для предустановленных видов) удалены. Показания координат для X "
+"заменяются диаметром и радиусом."
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/axis.adoc:763 src/gui/axis.adoc:764
@@ -80527,16 +80467,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:659
-#, fuzzy
-#| msgid ""
-#| "*gmoccapy.feed.reset-feed-override* _(bit IN)_ - reset the feed override "
-#| "to *0%"
 msgid ""
 "*gmoccapy.feed.reset-feed-override* _(bit IN)_ - reset the feed override to "
 "0%"
 msgstr ""
 "*gmoccapy.feed.reset-feed-override* _(bit IN)_ - сбросить переопределение "
-"подачи на *0%"
+"подачи на 0%"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:660
@@ -80557,23 +80493,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:662
-#, fuzzy
-#| msgid ""
-#| "*gmoccapy.spindle.reset-spindle-override* _(bit IN)_ - reset the spindle "
-#| "override to *0%"
 msgid ""
 "*gmoccapy.spindle.reset-spindle-override* _(bit IN)_ - reset the spindle "
 "override to 0%"
 msgstr ""
 "*gmoccapy.spindle.reset-spindle-override* _(bit IN)_ - сбросить "
-"переопределение шпинделя на *0%"
+"переопределение шпинделя на 0%"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:663
-#, fuzzy
-#| msgid ""
-#| "*gmoccapy.rapid.rapid-override.counts* _(s32 IN)_ - Maximal Velocity of "
-#| "the *chine"
 msgid ""
 "*gmoccapy.rapid.rapid-override.counts* _(s32 IN)_ - Maximal velocity of the "
 "machine"
@@ -97599,10 +97527,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:444
-#, fuzzy, no-wrap
-#| msgid "HAL Bit"
+#, no-wrap
 msgid "HAL Bridge"
-msgstr "HAL Bit"
+msgstr "HAL Bridge"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:447
@@ -97644,16 +97571,13 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:458
-#, fuzzy, no-wrap
-#| msgid ""
-#| "[HAL]\n"
-#| "HALUI = halui\n"
+#, no-wrap
 msgid ""
 "[HAL]\n"
 "HALBRIDGE= hal_bridge -d\n"
 msgstr ""
 "[HAL]\n"
-"HALUI = halui\n"
+"HALBRIDGE= hal_bridge -d\n"
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:460
@@ -109811,12 +109735,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:657
-#, fuzzy, no-wrap
-#| msgid "*Instantiate `VCPWindow` module*+ Add this Python code to your instantiate section:"
+#, no-wrap
 msgid ""
 "*Instantiate `VCPWindow` module*\n"
 "Add this Python code to your instantiate section:"
-msgstr "*Чтобы создать экземпляр `VCPWindow` модуля* + добавьте этот код Python в раздел создания экземпляра:"
+msgstr ""
+"*Чтобы создать экземпляр `VCPWindow` модуля*\n"
+"добавьте этот код Python в раздел создания экземпляра:"
 
 #. type: delimited block -
 #: src/gui/qtvcp-libraries.adoc:665
@@ -114360,10 +114285,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:484
-#, fuzzy
-#| msgid "add this at the top of the file:"
 msgid "Add this at the top of the file:"
-msgstr "добавьте это в начало файла:"
+msgstr "Добавьте это в начало файла:"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:492
@@ -117172,10 +117095,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:725
-#, fuzzy
-#| msgid "Should be driven TRUE when a tool prepare is completed."
 msgid "Should be set to the appropriate axis letter."
-msgstr "Должен быть установлен в TRUE, когда подготовка инструмента завершена."
+msgstr "Необходимо установить соответствующую букву оси."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:727
@@ -124609,10 +124530,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3245
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_machinelog.png"
+#, no-wrap
 msgid "images/qtvcp_facing.png"
-msgstr "images/qtvcp_machinelog.png"
+msgstr "images/qtvcp_facing.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3247
@@ -124633,10 +124553,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3251
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_toolChooser.png"
+#, no-wrap
 msgid "images/qtvcp_boltholecircle.png"
-msgstr "images/qtvcp_toolChooser.png"
+msgstr "images/qtvcp_boltholecircle.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3253
@@ -124651,10 +124570,9 @@ msgstr ""
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3257
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_machinelog.png"
+#, no-wrap
 msgid "images/qtvcp_holeenlarge.png"
-msgstr "images/qtvcp_machinelog.png"
+msgstr "images/qtvcp_holeenlarge.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3259
@@ -132805,14 +132723,13 @@ msgstr "link:../man/man9/limit2.9.html[limit2]"
 
 #. type: Table
 #: src/hal/components.adoc:242
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Limits the output signal to fall between min and max.  Limit its slew rate to less than maxv per second.\n"
-#| "footnote:[When the input is a position, this means that 'position' and 'velocity' are limited.]"
+#, no-wrap
 msgid "Limits the output signal to fall between min and max.  Limit its slew rate to less than maxv per second.  footnote:[When the input is a position, this means that 'position' and 'velocity' are limited.]"
 msgstr ""
-"Ограничивает выходной сигнал между минимальным и максимальным значениями. Ограничьте скорость нарастания ниже maxv в секунду.\n"
-"footnote: [Когда входными данными является положение, это означает, что 'положение' и 'скорость' ограничены.]"
+"Ограничивает выходной сигнал между минимальным и максимальным значениями. "
+"Ограничьте скорость нарастания ниже maxv в секунду. footnote: [Когда "
+"входными данными является положение, это означает, что 'положение' и "
+"'скорость' ограничены.]"
 
 #. type: Table
 #: src/hal/components.adoc:243
@@ -132822,18 +132739,16 @@ msgstr "link:../man/man9/limit3.9.html[limit3]"
 
 #. type: Table
 #: src/hal/components.adoc:244
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Limit the output signal to fall between min and max.\n"
-#| "Limit its slew rate to less than maxv per second. Limit its second derivative to less than MaxA per second squared footnote:[When\n"
-#| "the input is a position, this means that 'position', 'velocity', and 'acceleration' are limited.]."
+#, no-wrap
 msgid ""
 "Limit the output signal to fall between min and max.\n"
 "Limit its slew rate to less than maxv per second. Limit its second derivative to less than MaxA per second squared footnote:[When the input is a position, this means that 'position', 'velocity', and 'acceleration' are limited.]."
 msgstr ""
 "Ограничить выходной сигнал между минимальным и максимальным значениями.\n"
-"Ограничить скорость нарастания ниже maxv в секунду. Ограничить его вторую производную значением менее MaxA на секунду в квадрате, footnote: [Когда \n"
-"входные данные — это позиция, это означает, что 'положение', 'скорость' и 'ускорение' ограничены.]."
+"Ограничить скорость нарастания ниже maxv в секунду. Ограничить его вторую "
+"производную значением менее MaxA на секунду в квадрате, footnote: [Когда "
+"входные данные — это позиция, это означает, что 'положение', 'скорость' и "
+"'ускорение' ограничены.]."
 
 #. type: Table
 #: src/hal/components.adoc:245
@@ -156571,10 +156486,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:9
-#, fuzzy, no-wrap
-#| msgid "Common options: "
+#, no-wrap
 msgid "Common options"
-msgstr "Распространенные варианты: "
+msgstr "Распространенные варианты"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:10
@@ -156585,10 +156499,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "Reading data: "
+#, no-wrap
 msgid "Reading data"
-msgstr "Чтение данных: "
+msgstr "Чтение данных"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:11
@@ -156599,10 +156512,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid "Reading data: "
+#, no-wrap
 msgid "Writing data"
-msgstr "Чтение данных: "
+msgstr "Запись данных"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:12
@@ -166289,10 +166201,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:270
-#, fuzzy, no-wrap
-#| msgid "*machine* { on | off }"
+#, no-wrap
 msgid "*brake* { on | off } {_<spindle>_}"
-msgstr "*machine* { on | off }"
+msgstr "*brake* { on | off } {_<spindle>_}"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:275
@@ -166320,10 +166231,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:282
-#, fuzzy, no-wrap
-#| msgid "*load_tool_table* <file>"
+#, no-wrap
 msgid "*load_tool_table* _<file>_"
-msgstr "*load_tool_table* <file>"
+msgstr "*load_tool_table* _<file>_"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:284
@@ -172726,10 +172636,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:273
-#, fuzzy
-#| msgid "It is an object available in Glade"
 msgid "The settings available include:"
-msgstr "Это объект, доступный в Glade"
+msgstr "Доступны следующие настройки:"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:274
@@ -172738,10 +172646,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:275
-#, fuzzy
-#| msgid "(*L* is the axis letter, one of: *x y z a b c u v w*)"
 msgid "select axes (up to 4 axes from set of x y z a b c u v w),"
-msgstr "(*L* буква оси, одна из: *x y z a b c u v w*)"
+msgstr "выберите оси (до 4 осей из набора x y z a b c u v w),"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:276
@@ -172755,10 +172661,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:278
-#, fuzzy
-#| msgid "parameter settings,"
 msgid "implement per-axis scale settings,"
-msgstr "настройки параметров,"
+msgstr "реализовать настройки масштаба по осям,"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:279
@@ -178066,16 +177970,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man3/hm2_uart_setup.3.adoc:24
-#, fuzzy
-#| msgid ""
-#| "*hm2_uart_setup* Setup the bitrate for the UART named \"name\".  \"name\" "
-#| "is a unique string given to each UART during hostmot2 setup.  The names "
-#| "of the available UARTs are printed to standard output during the driver "
-#| "loading process and take the form: hm2___<board name>__.__<board index>__."
-#| "uart.__<index>__, for example `hm2_5i23.0.uart.0`.  The minimum bitrate "
-#| "is approximately 50 bps, and the maximum around the FPGA frequency, 48 "
-#| "MHz for a 5I23.  The UART function allows different RX and TX bitrates, "
-#| "but that is not currently supported by this driver"
 msgid ""
 "*hm2_uart_setup* Setup the bitrate for the UART named \"name\".  \"name\" is "
 "a unique string given to each UART during hostmot2 setup.  The names of the "
@@ -178089,11 +177983,11 @@ msgstr ""
 "*hm2_uart_setup* Установите битрейт для UART с именем \"name\". \"name\" — "
 "уникальная строка, присваиваемая каждому UART во время настройки hostmot2. "
 "Имена доступных UART выводятся на стандартный вывод во время процесса "
-"загрузки драйвера и имеют вид: hm2___<имя платы>__.__<индекс платы>__.uart."
-"__<индекс>__, например, `hm2_5i23.0.uart.0`. Минимальный битрейт составляет "
-"приблизительно 50 бит/с, а максимальный — около частоты FPGA, 48 МГц для "
-"5I23. Функция UART допускает разные битрейты RX и TX, но в настоящее время "
-"этот драйвер не поддерживает это"
+"загрузки драйвера и имеют вид: hm2___<имя платы>__.__<индекс "
+"платы>__.uart.__<индекс>__, например, `hm2_5i23.0.uart.0`. Минимальный "
+"битрейт составляет приблизительно 50 бит/с, а максимальный — около частоты "
+"FPGA, 48 МГц для 5I23. Функция UART допускает разные битрейты RX и TX, но в "
+"настоящее время этот драйвер не поддерживает этого."
 
 #. type: Plain text
 #: src/man/man3/hm2_uart_setup.3.adoc:26
@@ -184845,16 +184739,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:137
-#, fuzzy
-#| msgid ""
-#| "The requested firmware _F_ is fetched by udev, which searches for the "
-#| "firmware in the system's firmware search path, usually /lib/firmware.  "
-#| "_F_ typically has the form \"hm2/<BoardType>/file.bit\"; a typical value "
-#| "for _F_ might be \"hm2/5i20/SVST8_4.BIT\".  The hostmot2 firmware files "
-#| "are supplied by the hostmot2-firmware packages, available from https:://"
-#| "linuxcnc.org[linuxcnc.org] and can normally be installed by entering the "
-#| "command \"sudo apt-get install hostmot2-firmware-5i23\" to install the "
-#| "support files for the 5I23 for example."
 msgid ""
 "The requested firmware _F_ is fetched by udev, which searches for the "
 "firmware in the system's firmware search path, usually /lib/firmware.  _F_ "
@@ -184867,11 +184751,12 @@ msgid ""
 msgstr ""
 "Запрошенную прошивку _F_получает программа udev, которая ищет прошивку в "
 "системном пути поиска прошивки, обычно /lib/firmware. _F_обычно имеет форму "
-"\"hm2/<BoardType>/file.bit\"; типичное значение _F_может быть \"hm2/5i20/"
-"SVST8_4.BIT\". Файлы прошивки hostmot2 поставляются с пакетами прошивки "
-"hostmot2, доступными на https:://linuxcnc.org[linuxcnc.org] , и обычно их "
-"можно установить, введя команду \"sudo apt-get install hostmot2-"
-"firmware-5i23\", чтобы установить файлы поддержки, например, для 5I23."
+"\"hm2/<BoardType>/file.bit\"; типичное значение _F_может быть "
+"\"hm2/5i20/SVST8_4.BIT\". Файлы прошивки hostmot2 поставляются с пакетами "
+"прошивки hostmot2, доступными на https://linuxcnc.org[linuxcnc.org] , и "
+"обычно их можно установить, введя команду "
+"\"sudo apt-get install hostmot2-firmware-5i23\", чтобы установить файлы "
+"поддержки, например, для 5I23."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:142
@@ -185472,24 +185357,17 @@ msgstr "position-interpolated (float out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:334
-#, fuzzy
-#| msgid ""
-#| "Encoder interpolated position in position units (count / scale). Only "
-#| "valid when velocity is approximately constant and the time between counts "
-#| "is less than the velocity timeout parameter value. Do not use for "
-#| "position control. Useful for spindle synchronized moves with low "
-#| "resolution encoders."
 msgid ""
 "Encoder interpolated position in position units (count / scale).  Only valid "
 "when velocity is approximately constant and the time between counts is less "
 "than the velocity timeout parameter value.  Do not use for position control. "
 "Useful for spindle synchronized moves with low resolution encoders."
 msgstr ""
-"Интерполированное положение энкодера в единицах положения (count / scale). "
+"Интерполированное положение энкодера в единицах положения (count / scale).  "
 "Действует только тогда, когда скорость приблизительно постоянна, а время "
-"между отсчетами меньше значения параметра тайм-аута скорости. Не используйте "
-"для контроля положения. Полезно для синхронизированных перемещений шпинделя "
-"с энкодерами низкого разрешения."
+"между отсчетами меньше значения параметра тайм-аута скорости.  Не "
+"используйте для контроля положения. Полезно для синхронизированных "
+"перемещений шпинделя с энкодерами низкого разрешения."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:334
@@ -185533,19 +185411,13 @@ msgstr "reset (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:343
-#, fuzzy
-#| msgid ""
-#| "When this pin is True, the count and position pins are set to 0 (the "
-#| "value of the velocity pin is not affected by this). The driver does not "
-#| "reset this pin to FALSE after resetting the count to 0, that is the "
-#| "user's job."
 msgid ""
 "When this pin is True, the count and position pins are set to 0 (the value "
 "of the velocity pin is not affected by this).  The driver does not reset "
 "this pin to FALSE after resetting the count to 0, that is the user's job."
 msgstr ""
 "Когда этот контакт имеет значение True, контакты отсчета и положения "
-"устанавливаются на 0 (на значение контакта скорости это не влияет). Драйвер "
+"устанавливаются на 0 (на значение контакта скорости это не влияет).  Драйвер "
 "не сбрасывает этот контакт на FALSE после сброса отсчета на 0, это задача "
 "пользователя."
 
@@ -185557,12 +185429,6 @@ msgstr "index-enable (bit in/out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:347
-#, fuzzy
-#| msgid ""
-#| "When this pin is set to True, (and no-clear-on-index is false)  the count "
-#| "(and therefore also position) are reset to zero on the next Index (Phase-"
-#| "Z) pulse. At the same time, index-enable is reset to zero to indicate "
-#| "that the pulse has occurred."
 msgid ""
 "When this pin is set to True, (and no-clear-on-index is false)  the count "
 "(and therefore also position) are reset to zero on the next Index (Phase-Z) "
@@ -185571,7 +185437,7 @@ msgid ""
 msgstr ""
 "Когда этот контакт установлен в значение True, (и no-clear-on-index false)  "
 "отсчет (и, следовательно, также положение) сбрасывается в ноль при следующем "
-"импульсе Index (Phase-Z). В то же время index-enable сбрасывается в ноль, "
+"импульсе Index (Phase-Z).  В то же время index-enable сбрасывается в ноль, "
 "указывая на то, что импульс был."
 
 #. type: Labeled list
@@ -185582,22 +185448,16 @@ msgstr "no-clear-on-index (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:350
-#, fuzzy
-#| msgid ""
-#| "When this pin is set to True, the count (and therefore also position)  "
-#| "are NOT reset to zero on the next Index (Phase\\-Z) pulse.  On an index "
-#| "event the latched count and position will be set to indicate the count "
-#| "and position where the index occured."
 msgid ""
 "When this pin is set to True, the count (and therefore also position) are "
 "NOT reset to zero on the next Index (Phase\\-Z) pulse.  On an index event "
 "the latched count and position will be set to indicate the count and "
 "position where the index occured."
 msgstr ""
-"Когда этот контакт установлен в состояние True, счётчик (и, следовательно, "
-"позиция) НЕ сбрасывается на ноль при следующем импульсе индекса (Phase\\-Z). "
-"При событии индекса фиксируемые счётчик и позиция будут установлены, чтобы "
-"указать счётчик и позицию, где был получен индекс."
+"Когда этот контакт установлен в состояние True, счётчик "
+"(и, следовательно, позиция)  НЕ сбрасывается на ноль при следующем импульсе "
+"индекса (Phase\\-Z). При событии индекса фиксируемые счётчик и позиция будут "
+"установлены, чтобы указать счётчик и позицию, где был получен индекс."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:350 src/man/man9/hostmot2.9.adoc:992
@@ -185607,22 +185467,17 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:354
-#, fuzzy
-#| msgid ""
-#| "When this pin is set to True, the encoder count (and therefore also "
-#| "position) are latched on the the next probe active edge. At the same "
-#| "time, probe-enable is reset to zero to indicate that latch event has "
-#| "occurred. (only present if supported by firmware)"
 msgid ""
 "When this pin is set to True, the encoder count (and therefore also "
 "position) are latched on the the next probe active edge.  At the same time, "
 "probe-enable is reset to zero to indicate that latch event has occurred.  "
 "(only present if supported by firmware)"
 msgstr ""
-"Когда этот контакт установлен в значение True, отсчет энкодера (и, "
-"следовательно, также положение) фиксируется на следующем активном фронте "
-"датчика. В то же время probe-enable сбрасывается в ноль, что указывает на "
-"то, что произошло событие фиксации"
+"Когда этот вывод установлен в состояние True, счётчик энкодера "
+"(и, следовательно, положение) фиксируется по следующему активному фронту "
+"сигнала датчика. При этом сигнал разрешения датчика сбрасывается в ноль, "
+"указывая на то, что произошло событие фиксации. "
+"(присутствует только в том случае, если поддерживается прошивкой)."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:354 src/man/man9/hostmot2.9.adoc:997
@@ -185632,20 +185487,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:357
-#, fuzzy
-#| msgid ""
-#| "If set to True, the rising edge of the probe input pin triggers the latch "
-#| "event (if probe-enable is True). If set to False, the falling edge "
-#| "triggers. (only present if supported by firmware)"
 msgid ""
 "If set to True, the rising edge of the probe input pin triggers the latch "
 "event (if probe-enable is True).  If set to False, the falling edge "
 "triggers. (only present if supported by firmware)"
 msgstr ""
 "Если установлено значение True, фронт входного контакта датчика запускает "
-"событие фиксации (если для параметра probe-enable установлено значение "
-"True). Если установлено значение False, запускает срез сигнала (присутствует "
-"только если поддерживается прошивкой)"
+"событие фиксации (если для параметра probe-enable установлено значение True)"
+".  Если установлено значение False, запускает срез сигнала "
+"(присутствует только если поддерживается прошивкой)"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:357
@@ -185719,16 +185569,12 @@ msgstr "quad-error-enable (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:370
-#, fuzzy
-#| msgid ""
-#| "When this pin is True quadrature error reporting is enabled. When False, "
-#| "existing quadrature errors are cleared and error reporting is disabled."
 msgid ""
 "When this pin is True quadrature error reporting is enabled.  When False, "
 "existing quadrature errors are cleared and error reporting is disabled."
 msgstr ""
 "Когда этот вывод находится в состоянии True, отчет об ошибках квадратуры "
-"включен. Когда установлено значение False, существующие квадратурные ошибки "
+"включен.  Когда установлено значение False, существующие квадратурные ошибки "
 "удаляются, а отчеты об ошибках отключаются."
 
 #. type: Labeled list
@@ -185807,13 +185653,6 @@ msgstr "hm2_XXXX.N.encoder.hires-timestamp (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:389
-#, fuzzy
-#| msgid ""
-#| "When this pin is True the encoder timestamp counter frequency is ca. 10 "
-#| "MHz when False the timestamp counter frequency is ca. 2&#8201;MHz.  This "
-#| "should be set True for frequency counting applications to improve the "
-#| "resolution.  It should be set False when servo thread periods longer than "
-#| "1&#8201;ms are used."
 msgid ""
 "When this pin is True the encoder timestamp counter frequency is ca. 10 "
 "MHz.  When False the timestamp counter frequency is ca. 2&#8201;MHz.  This "
@@ -185822,7 +185661,7 @@ msgid ""
 "1&#8201;ms are used."
 msgstr ""
 "Когда этот вывод имеет значение True, частота счетчика меток времени "
-"энкодера составляет приблизительно 10МГц, когда значение False, частота "
+"энкодера составляет приблизительно 10МГц. Когда значение False, частота "
 "счетчика меток времени составляет приблизительно 2&#8201;МГц. Это значение "
 "должно быть установлено в True для приложений подсчета частоты, чтобы "
 "улучшить разрешение. Его следует установить в значение False, если "
@@ -185925,14 +185764,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:415
-#, fuzzy
-#| msgid ""
-#| "If set to True (the default), the quadrature counter needs 15 sample "
-#| "clocks to register a change on any of the three input lines (any pulse "
-#| "shorter than this is rejected as noise). If set to False, the quadrature "
-#| "counter needs only 3 clocks to register a change. The default encoder "
-#| "sample clock runs at approximately 25 to 33 MHz but can be changed "
-#| "globally with the sample-frequency or muxed-sample-frequency pin."
 msgid ""
 "If set to True (the default), the quadrature counter needs 15 sample clocks "
 "to register a change on any of the three input lines (any pulse shorter than "
@@ -185946,8 +185777,8 @@ msgstr ""
 "входных линий (любой импуль короче этого отклоняется как шум). Если "
 "установлено значение False квадратурному счетчику требуется всего 3 такта "
 "для регистрации изменения. Стандартная частота выборки энкодера работает "
-"примерно на частоте от 25 до 33 МГц но ее можно изменить глобально с помощью "
-"контакта sample-frequency или muxed-sample-frequency."
+"примерно на частоте от 25 до 33&#8201;МГц но ее можно изменить глобально с "
+"помощью контакта sample-frequency или muxed-sample-frequency."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:415
@@ -186149,14 +185980,19 @@ msgstr "b: (Boolean)."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:476
-#, fuzzy, no-wrap
-#| msgid "(bit, out) hm2_XXXX.N.ssi.MM.<name>.  If any bits in the designated field width are non-zero then the HAL pin will be \"True\".  (bit, out) hm2_XXXX.N.ssi.MM.<name>-not. An inverted version of the above, the HAL pin will be \"True\" if all bits in the field are zero."
+#, no-wrap
 msgid ""
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>.\n"
 "If any bits in the designated field width are non-zero then the HAL pin will be \"True\".\n"
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>-not.\n"
 "An inverted version of the above, the HAL pin will be \"True\" if all bits in the field are zero."
-msgstr "(bit, out) hm2_XXXX.N.ssi.MM.<name>. Если какие-либо биты в назначенной ширине поля не равны нулю, то на контакте HAL будет \"True\".  (bit, out) hm2_XXXX.N.ssi.MM.<name>-not. Инвертированная версия вышеприведенного: контакт HAL будет иметь значение \"True\", если все биты в поле равны нулю."
+msgstr ""
+"(bit, out) hm2_XXXX.N.ssi.MM.<name>.\n"
+"Если какие-либо биты в назначенной ширине поля не равны нулю, то на контакте "
+"HAL будет \"True\".\n"
+"(bit, out) hm2_XXXX.N.ssi.MM.<name>-not.\n"
+"Инвертированная версия вышеприведенного: контакт HAL будет иметь значение "
+"\"True\", если все биты в поле равны нулю."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:477 src/man/man9/hostmot2.9.adoc:536
@@ -186187,12 +186023,15 @@ msgstr "s: (Signed)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:487
-#, fuzzy, no-wrap
-#| msgid "(float, out) hm2_XXXX.N.ssi.MM.<name>.  The value of the bits interpreted as a 2s complement signed number then scaled similarly to the unsigned variant, except symmetrical around zero."
+#, no-wrap
 msgid ""
 "(float, out) hm2_XXXX.N.ssi.MM.<name>.\n"
 "The value of the bits interpreted as a 2s complement signed number then scaled similarly to the unsigned variant, except symmetrical around zero."
-msgstr "(float, out) hm2_XXXX.N.ssi.MM.<name>.  Значение битов интерпретируется как знаковое число, дополняемое до 2, затем масштабируется аналогично беззнаковому варианту, за исключением симметричности относительно нуля."
+msgstr ""
+"(float, out) hm2_XXXX.N.ssi.MM.<name>.\n"
+"Значение битов интерпретируется как знаковое число, дополняемое до 2, затем "
+"масштабируется аналогично беззнаковому варианту, за исключением "
+"симметричности относительно нуля."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:488 src/man/man9/hostmot2.9.adoc:542
@@ -186202,14 +186041,18 @@ msgstr "f: (bitField)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:493
-#, fuzzy, no-wrap
-#| msgid "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN.  The value of each individual bit in the data field. NN starts at 00 up to the number of bits in the field. (bit, out) hm2_XXXX.N.ssi.MM.<name>-NN-not. An inverted version of the individual bit values."
+#, no-wrap
 msgid ""
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN.\n"
 "The value of each individual bit in the data field. NN starts at 00 up to the number of bits in the field.\n"
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN-not.\n"
 "An inverted version of the individual bit values."
-msgstr "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN.  Значение каждого отдельного бита в поле данных. NN начинается с 00 и до количества битов в поле. (bit, out) hm2_XXXX.N.ssi.MM.<name>-NN-not. Инвертированная версия значений отдельных битов."
+msgstr ""
+"(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN.\n"
+"Значение каждого отдельного бита в поле данных. NN начинается с 00 и до "
+"количества битов в поле.\n"
+"(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN-not.\n"
+"Инвертированная версия значений отдельных битов."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:494 src/man/man9/hostmot2.9.adoc:543
@@ -186219,26 +186062,7 @@ msgstr "e: (Encoder)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:504
-#, fuzzy, no-wrap
-#| msgid ""
-#| "(s32, out) hm2_XXXX.N.ssi.MM.<name>.count.\n"
-#| "The lower 32 bits of the\n"
-#| " total encoder counts. This value is reset both by the ...reset and the\n"
-#| " ...index-enable pins. (s32, out) hm2_XXXX.N.ssi.MM.<name>.rawcounts.\n"
-#| " The lower 32 bits of the total encoder counts. The pin is not affected\n"
-#| " by reset and index. (float, out) hm2_XXXX.N.ssi.MM.<name>.position.\n"
-#| " The encoder position in machine units. This is calculated from the\n"
-#| " full 64-bit buffers so will show a True value even after the counts\n"
-#| " pins have wrapped. It is zeroed by reset and index enable. (bit, IO)\n"
-#| " hm2_XXXX.N.ssi.MM.<name>.index-enable. When this pin is set \"True\" the\n"
-#| " module will wait until the raw encoder counts next passes through an\n"
-#| " integer multiple of the number of counts specified by counts-per-rev\n"
-#| " parameter and then it will zero the counts and position pins, and set\n"
-#| " the index-enable pin back to \"False\" as a signal to the system that\n"
-#| " \"index\" has been passed. this pin is used for spindle-synchronised\n"
-#| " motion and index-homing. (bit, in) (bit, out)\n"
-#| " hm2_XXXX.N.ssi.MM.<name>.reset. When this pin is set high the counts\n"
-#| " and position pins are zeroed.\n"
+#, no-wrap
 msgid ""
 "(s32, out) hm2_XXXX.N.ssi.MM.<name>.count.\n"
 "The lower 32 bits of the total encoder counts. This value is reset both by the ...reset and the ...index-enable pins.\n"
@@ -186251,24 +186075,26 @@ msgid ""
 "(bit, in) (bit, out) hm2_XXXX.N.ssi.MM.<name>.reset.\n"
 "When this pin is set high the counts and position pins are zeroed."
 msgstr ""
-"(s32, выход) hm2_XXXX.N.ssi.MM.<name>.count.\n"
-"Младшие 32 бита\n"
-" общего количества счётчиков энкодера. Это значение сбрасывается как ...сбросом, так и\n"
-" ...выводом разрешения индекса. (s32, выход) hm2_XXXX.N.ssi.MM.<name>.rawcounts.\n"
-"Нижние 32 бита общего количества счётчиков энкодера. Вывод не зависит\n"
-" от сброса и индекса. (float, выход) hm2_XXXX.N.ssi.MM.<name>.position.\n"
-" Положение энкодера в машинных единицах. Рассчитывается из\n"
-" полных 64-битных буферов, поэтому будет отображать значение True даже после того, как счётчики\n"
-" выводов будут завершены. Обнуляется сбросом и разрешением индекса. (bit, вход/выход)\n"
-" hm2_XXXX.N.ssi.MM.<name>.index-enable. Когда этот контакт установлен в состояние «True»,\n"
-" модуль будет ждать, пока необработанные отсчёты энкодера не пройдут через\n"
-" целое число, кратное числу отсчётов, заданному параметром «количество отсчётов на оборот»,\n"
-" а затем обнулит выводы отсчёта и положения и установит\n"
-" вывод разрешения индексации обратно в состояние «False», сигнализируя системе, что\n"
-" \"индекс\" пройден. Этот вывод используется для синхронизированного со шпинделем\n"
-" движения и индексного возврата в исходное положение. (бит, вход) (бит, выход)\n"
-" hm2_XXXX.N.ssi.MM.<имя>.сброс. Когда этот вывод установлен в состояние высокого уровня, выводы отсчёта\n"
-" и положения обнуляются.\n"
+"(s32, out) hm2_XXXX.N.ssi.MM.<name>.count.\n"
+"Младшие 32 бита общего количества импульсов энкодера. Это значение "
+"сбрасывается как контактами ...reset, так и контактами ...index-enable.\n"
+"(s32, out) hm2_XXXX.N.ssi.MM.<name>.rawcounts.\n"
+"Младшие 32 бита от общего числа отсчётов энкодеров. Контакт не подвержен "
+"влиянию reset и index.\n"
+"(float, out) hm2_XXXX.N.ssi.MM.<name>.position.\n"
+"Положение энкодера в единицах станка. Рассчитывается на основе полных 64-"
+"битных буферов, поэтому будет показывать значение True даже после "
+"закольцевания контактов отсчётов. Обнуляется сбросом и разрешением индекса.\n"
+"(bit, IO) hm2_XXXX.N.ssi.MM.<name>.index-enable.\n"
+"Если этот контакт установлен в \"True\", модуль будет ждать, пока "
+"необработанные отсчеты энкодера не пройдут через целое число, кратное числу "
+"отсчетов, заданному параметром counts-per-rev, а затем он обнуляет контакты "
+"отсчётов и позиции , а также устанавливает вывод разрешения индексации "
+"обратно в \"False\" в качестве сигнала системе о том, что \"index\" пройден. "
+"Этот контакт используется для spindle-synchronised движения и index-homing.\n"
+"(bit, in) (bit, out) hm2_XXXX.N.ssi.MM.<name>.reset.\n"
+"Когда этот контакт установлен в высокий уровень, контакты отсчетов и "
+"положения обнуляются."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:504
@@ -186278,13 +186104,6 @@ msgstr "h: (Split encoder, high-order bits)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:508
-#, fuzzy
-#| msgid ""
-#| "Some encoders (Including Fanuc) place the encoder part-turn counts and "
-#| "full-turn counts in separate, non-contiguous fields. This tag defines the "
-#| "high-order bits of such an encoder module. There can be only one h and "
-#| "one l tag per channel, the behaviour with multiple such channels will be "
-#| "undefined."
 msgid ""
 "Some encoders (Including Fanuc) place the encoder part-turn counts and full-"
 "turn counts in separate, non-contiguous fields.  This tag defines the high-"
@@ -186292,8 +186111,8 @@ msgid ""
 "per channel, the behaviour with multiple such channels will be undefined."
 msgstr ""
 "Некоторые энкодеры (включая Fanuc) размещают отсчеты неполных и полных "
-"оборотов энкодера в отдельных несмежных полях. Этот тег определяет старшие "
-"биты такого модуля энкодера. На канале может быть только один тег h и один "
+"оборотов энкодера в отдельных несмежных полях.  Этот тег определяет старшие "
+"биты такого модуля энкодера.  На канале может быть только один тег h и один "
 "тег l, поведение с несколькими такими каналами будет неопределенным."
 
 #. type: Labeled list
@@ -186332,14 +186151,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:518
-#, fuzzy
-#| msgid ""
-#| "This is a modifier that indicates that the following format string is a "
-#| "multi-turn encoder. This is only valid for encoders (e, h l). A jump in "
-#| "encoder position of more than half the full scale is interpreted as a "
-#| "full turn and the counts are wrapped. With a multi-turn encoder this is "
-#| "only likely to be a data glitch and will lead to a permanent offset. This "
-#| "flag endures that such encoders will never wrap."
 msgid ""
 "This is a modifier that indicates that the following format string is a "
 "multi-turn encoder.  This is only valid for encoders (e, h l).  A jump in "
@@ -186349,11 +186160,11 @@ msgid ""
 "endures that such encoders will never wrap."
 msgstr ""
 "Это модификатор, указывающий, что следующая строка формата является "
-"многооборотным энкодером.Это справедливо только для энкодеров (e, h l). "
+"многооборотным энкодером. Это справедливо только для энкодеров (e, h l).  "
 "Скачок положения энкодера более чем на половину полной шкалы "
-"интерпретируется как полный оборот и отсчеты переносятся. В случае "
+"интерпретируется как полный оборот и отсчеты переносятся.  В случае "
 "многооборотного энкодера это может быть всего лишь сбой данных и приведет к "
-"необратимому смещению. Этот флаг гарантирует, что такие энкодеры никогда не "
+"необратимому смещению.  Этот флаг гарантирует, что такие энкодеры никогда не "
 "будут выполнять перенос."
 
 #. type: Plain text
@@ -186389,13 +186200,6 @@ msgstr "hm2_XXXX.N.ssi.timer-number-num (s32 r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:531
-#, fuzzy
-#| msgid ""
-#| "This parameter allocates the SSI module to a specific hm2dpll timer "
-#| "instance. This pin is only of use in firmwares which contain a hm2dpll "
-#| "function and will default to 1 in cases where there is such a function, "
-#| "and 0 if there is not. The pin can be used to disable reads of the "
-#| "encoder, by setting to a nonexistent timer number, or to 0."
 msgid ""
 "This parameter allocates the SSI module to a specific hm2dpll timer "
 "instance.  This pin is only of use in firmwares which contain a hm2dpll "
@@ -186403,11 +186207,11 @@ msgid ""
 "0 if there is not. The pin can be used to disable reads of the encoder, by "
 "setting to a nonexistent timer number, or to 0."
 msgstr ""
-"Этот параметр назначает модуль SSI определенному экземпляру таймера hm2dpll. "
-"Этот вывод используется только в прошивках, содержащих функцию hm2dpll, и по "
-"умолчанию он имеет значение 1 в случаях, когда такая функция есть, и 0, если "
-"ее нет. Вывод можно использовать для отключения чтения энкодера, установив "
-"несуществующий номер таймера или установив его на 0."
+"Этот параметр назначает модуль SSI определенному экземпляру таймера "
+"hm2dpll.  Этот контакт используется только в прошивках, содержащих функцию "
+"hm2dpll, и по умолчанию он имеет значение 1 в случаях, когда такая функция "
+"есть, и 0, если ее нет. Контакт можно использовать для отключения чтения "
+"энкодера, установив несуществующий номер таймера или установив его на 0."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:533
@@ -186771,18 +186575,13 @@ msgstr "rawcounts (s32, out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:621
-#, fuzzy
-#| msgid ""
-#| "This is identical to the counts pin, except it is not reset by the "
-#| "\"index\" or \"reset\" pins. This is the pin which would be linked to the "
-#| "bldc HAL component if the resolver was being used to commutate a motor."
 msgid ""
 "This is identical to the counts pin, except it is not reset by the \"index\" "
 "or \"reset\" pins.  This is the pin which would be linked to the bldc HAL "
 "component if the resolver was being used to commutate a motor."
 msgstr ""
 "Это идентично контактам отсчетов, за исключением отсутствия сброса от "
-"контактов «index» или «reset». Это контакт, который был бы связан с "
+"контактов «index» или «reset».  Это контакт, который был бы связан с "
 "компонентом HAL bldc, если бы резольвер использовался для коммутации "
 "двигателя."
 
@@ -186840,12 +186639,6 @@ msgstr "index-enable (bit, in/out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:638
-#, fuzzy
-#| msgid ""
-#| "When this pin is set high the position and counts pins will be reset the "
-#| "next time the resolver passes through the zero position. At the same time "
-#| "the pin is driven low to indicate to connected modules that the index has "
-#| "been seen, and that the counters have been reset."
 msgid ""
 "When this pin is set high the position and counts pins will be reset the "
 "next time the resolver passes through the zero position.  At the same time "
@@ -186854,9 +186647,9 @@ msgid ""
 msgstr ""
 "Если на этом контакте установлен высокий уровень, контакты положения и "
 "отсчетов будут сброшены в следующий раз, когда резольвер пройдет через "
-"нулевое положение. В то же время на контакте устанавливается низкий уровень, "
-"чтобы указать подключенным модулям, что индекс был виден и что счетчики были "
-"сброшены."
+"нулевое положение.  В то же время на контакте устанавливается низкий "
+"уровень, чтобы указать подключенным модулям, что индекс был виден и что "
+"счетчики были сброшены."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:638
@@ -186866,15 +186659,11 @@ msgstr "error (bit, out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:641
-#, fuzzy
-#| msgid ""
-#| "Indicates an error in the particular channel. If this value is \"True\" "
-#| "then the reported position and velocity are invalid."
 msgid ""
 "Indicates an error in the particular channel.  If this value is \"True\" "
 "then the reported position and velocity are invalid."
 msgstr ""
-"Указывает на ошибку в конкретном канале. Если это значение \"True\", то "
+"Указывает на ошибку в конкретном канале.  Если это значение \"True\", то "
 "сообщаемые положение и скорость недействительны."
 
 #. type: Labeled list
@@ -186942,16 +186731,6 @@ msgstr "excitation-khz (float, read/write)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:665
-#, fuzzy
-#| msgid ""
-#| "This pin sets the excitation frequency for the resolver. This pin is "
-#| "module-level rather than instance-level as all resolvers share the same "
-#| "excitation frequency. Valid values are 10 (ca. 10 kHz), 5 (ca. 5 kHz)  "
-#| "and 2.5 (ca. 2.5 kHz). The actual frequency depends on the FPGA "
-#| "frequency, and they correspond to CLOCK_LOW/5000, CLOCK_LOW/10000 and "
-#| "CLOCK_LOW/20000 respectively. The parameter will be set to the closest "
-#| "available of the three frequencies. A value of -1 (the default)  "
-#| "indicates that the current setting should be retained."
 msgid ""
 "This pin sets the excitation frequency for the resolver.  This pin is module-"
 "level rather than instance-level as all resolvers share the same excitation "
@@ -186962,13 +186741,13 @@ msgid ""
 "three frequencies.  A value of -1 (the default) indicates that the current "
 "setting should be retained."
 msgstr ""
-"Этот контакт устанавливает частоту возбуждения резольвера. Этот контакт "
+"Этот контакт устанавливает частоту возбуждения резольвера.  Этот контакт "
 "скорее находится на уровне модуля, а не на уровне экземпляра, поскольку все "
-"резольверы имеют одну и ту же частоту возбуждения. Допустимые значения: 10 "
-"(~10 кГц), 5 (~5 кГц) и 2,5 (~2,5 кГц). Фактическая частота зависит от "
+"резольверы имеют одну и ту же частоту возбуждения.  Допустимые значения: 10 "
+"(~10 кГц), 5 (~5 кГц) и 2,5 (~2,5 кГц).  Фактическая частота зависит от "
 "частоты FPGA и соотносится CLOCK_LOW/5000, CLOCK_LOW/10000 и CLOCK_LOW/20000 "
-"соответственно. Параметр будет установлен на ближайшую доступную из трех "
-"частот. Значение -1 (по умолчанию) указывает, что текущая настройка должна "
+"соответственно.  Параметр будет установлен на ближайшую доступную из трех "
+"частот.  Значение -1 (по умолчанию) указывает, что текущая настройка должна "
 "быть сохранена."
 
 #. type: Labeled list
@@ -193963,10 +193742,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:44
-#, fuzzy, no-wrap
-#| msgid "run_state (u32, ro)::"
+#, no-wrap
 msgid ".run_state (u32, ro)"
-msgstr "run_state (u32, ro)::"
+msgstr ".run_state (u32, ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:46
@@ -193978,10 +193756,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:47
-#, fuzzy, no-wrap
-#| msgid "error-count (u32, ro)::"
+#, no-wrap
 msgid ".error-count (u32, ro)"
-msgstr "error-count (u32, ro)::"
+msgstr ".error-count (u32, ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:48
@@ -194564,10 +194341,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:219
-#, fuzzy, no-wrap
-#| msgid ".7i76.0.0.spinena-invert (bit rw)"
+#, no-wrap
 msgid ".7i76.0.0.nvunitnumber (u32 ro)"
-msgstr ".7i76.0.0.spinena-invert (bit rw)"
+msgstr ".7i76.0.0.nvunitnumber (u32 ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:221
@@ -198258,10 +198034,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:52
-#, fuzzy
-#| msgid "_L_ = axis letter (xyzabcuvw)"
 msgid "For each axis letter (*_L_* in xyzabcuvw)"
-msgstr "_L_ = буква оси (xyzabcuvw)"
+msgstr "Для каждой буквы оси (*_L_* в xyzabcuvw)"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:54
@@ -234785,16 +234559,12 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/gantry.9:42
-#, fuzzy
-#| msgid ""
-#| "To specify a gantry with non-identity kinematics: use trivkins with the "
-#| "kinstype parameter set for KINEMATICS_BOTH. Example:"
 msgid ""
 "To specify a gantry with non-identity kinematics: use trivkins with the "
 "kinstype parameter set for KINEMATICS_BOTH\\&. Example:"
 msgstr ""
 "Чтобы указать портал с неидентичной кинематикой: используйте trivkins с "
-"параметром kinstype, установленным для KINEMATICS_BOTH. Пример:"
+"параметром kinstype, установленным для KINEMATICS_BOTH\\&. Пример:"
 
 #. type: Plain text
 #: man/man9/gantry.9:44
@@ -241163,10 +240933,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/plasmac.9:41
-#, fuzzy
-#| msgid "100"
 msgid "009"
-msgstr "100"
+msgstr "009"
 
 #. type: SS
 #: man/man9/plasmac.9:41

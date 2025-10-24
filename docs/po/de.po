@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-10-03 19:36+0100\n"
-"PO-Revision-Date: 2025-09-14 21:47+0000\n"
+"PO-Revision-Date: 2025-10-24 16:28+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 5.14.1-dev\n"
 
 #.  vim: set syntax=asciidoc:
 #. type: Attribute :lang:
@@ -3578,16 +3578,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:68
-#, fuzzy
-#| msgid ""
-#| "GitHub is an infrastructure on its own and explained in depth elsewhere. "
-#| "Just to get you motivated if you do not know it already.offers to perform "
-#| "a clone for you and have that instance made publicly available.  GitHub "
-#| "refers to such an additional instance of another repository as a "
-#| "\"fork\".  You can easily (and at no cost) create a fork of the LinuxCNC "
-#| "git repository at GitHub, and use that to track and publish your "
-#| "changes.  After creating your own GitHub fork of LinuxCNC, clone it to "
-#| "your development machine and proceed with your hacking as usual."
 msgid ""
 "GitHub is an infrastructure on its own and explained in depth elsewhere.  "
 "Just to get you motivated if you do not know it already.offers to perform a "
@@ -3602,13 +3592,13 @@ msgstr ""
 "Sie motiviert zu bekommen, wenn Sie es nicht schon wissen, GitHub bietet an "
 "einen Klon des LinuxCNC in einem allein Ihnen zugeordneten Bereich anzulegen "
 "und diese Instanz öffentlich zugänglich zu machen. GitHub nennt eine solche "
-"zusätzliche Instanz eines anderen Repositorys einen \"Fork\" (engl. für "
-"\"Abzweigung\", wird aber auch im Deutschen genutzt). Sie können leicht (und "
-"ohne Kosten) einen solchen Fork des LinuxCNC git Repository bei GitHub "
-"erstellen und diesen verwenden, um Ihre Änderungen zu verfolgen und zu "
-"veröffentlichen. Nach der Erstellung Ihres eigenen GitHub Fork von LinuxCNC, "
-"klonen Sie diesen auf Ihrem Entwicklungs-Rechner und fahren Sie mit Ihrer "
-"Entwicklungsarbeit fort wie gewohnt."
+"zusätzliche Instanz eines anderen Repositorys einen \"Fork\" "
+"(engl. für \"Abzweigung\", wird aber auch im Deutschen genutzt). Sie können "
+"leicht (und ohne Kosten) einen solchen Fork des LinuxCNC git Repository bei "
+"GitHub erstellen und diesen verwenden, um Ihre Änderungen zu verfolgen und "
+"zu veröffentlichen. Nach der Erstellung Ihres eigenen GitHub Fork von "
+"LinuxCNC, klonen Sie diesen auf Ihrem Entwicklungs-Rechner und fahren Sie "
+"mit Ihrer Entwicklungsarbeit fort wie gewohnt."
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:71
@@ -4111,13 +4101,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:245
-#, fuzzy, no-wrap
-#| msgid ""
-#| "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
-#| "$ cd linuxcnc-source-dir/src\n"
-#| "$ ./autogen.sh\n"
-#| "$ ./configure --with-realtime=uspace\n"
-#| "$ make\n"
+#, no-wrap
 msgid ""
 "$ sudo apt-get install build-essential\n"
 "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
@@ -4126,11 +4110,12 @@ msgid ""
 "$ sudo apt-get build-dep .\n"
 "$ DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -uc -B\n"
 msgstr ""
+"$ sudo apt-get install build-essential\n"
 "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
 "$ cd linuxcnc-source-dir/src\n"
-"$ ./autogen.sh\n"
-"$ ./configure --with-realtime=uspace\n"
-"$ make\n"
+"$ ./debian/configure\n"
+"$ sudo apt-get build-dep .\n"
+"$ DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -uc -B\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:250
@@ -11268,23 +11253,21 @@ msgstr "GUI Entwicklungs-Referenz"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:18
-#, fuzzy, no-wrap
-#| msgid ""
-#| "This document attempts to be a 'best practices' reference for general use screen development. +\n"
-#| "While it's possible to program just about anything to work with linuxcnc, using common frame work,\n"
-#| " language and configuration requirements allows easier transition between screens and more developers \n"
-#| "to maintain them. +\n"
-#| "That said, nothing in this document is written in stone.\n"
+#, no-wrap
 msgid ""
 "This document attempts to be a 'best practices' reference for general use screen development.\n"
 "While it is possible to program just about anything to work with LinuxCNC, using a common frame work, language and configuration requirements allows easier transition between screens and more developers to maintain them.\n"
 "That said, nothing in this document is written in stone."
 msgstr ""
-"Dieses Dokument strebt an, eine Referenz für die 'besten Praktiken' zur allgemeinen Entwicklung von Bildschirmoberflächen zusammenzustellen und zu repräsentieren.\n"
-"Während es möglich ist, so ziemlich alles vielerlei etablierten Frame Works zu programmieren und mit LinuxCNC zum Laufen zu bringen,\n"
-"unterstützt die Einhaltung bestimmter Programmiersprachen und Konfigurations-Einstellungen dabei, den Übergang zwischen Bildschirmmasken \n"
-"und Entwicklern für den Support zu vereinfachen. +\n"
-"Das vorweg, doch ist nichts in diesem Dokument in Stein gemeißelt.\n"
+"Dieses Dokument strebt an, eine Referenz für die 'besten Praktiken' zur "
+"allgemeinen Entwicklung von Bildschirmoberflächen zusammenzustellen und zu "
+"repräsentieren.\n"
+"Während es möglich ist, so ziemlich alles in vielerlei etablierten Frame "
+"Works zu programmieren und mit LinuxCNC zum Laufen zu bringen, unterstützt "
+"die Einhaltung bestimmter Programmiersprachen und Konfigurations-"
+"Einstellungen dabei, den Übergang zwischen Bildschirmmasken und Entwicklern "
+"für den Support zu vereinfachen. +\n"
+"Das vorweg, doch ist nichts in diesem Dokument in Stein gemeißelt."
 
 #. type: Title ==
 #: src/gui/gui-dev-reference.adoc:19
@@ -11294,13 +11277,7 @@ msgstr "Sprache"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:26
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Python is currently the preferred language of linuxcnc's screen code.\n"
-#| "Python has a low entry bar for new users to modify the screens to suit them.\n"
-#| "Python has a rich array of documentation, tutorials and libraries to pull from. +  It is already used and integrated into linuxcnc's system requirements.\n"
-#| "While C or C\\++ could be used, it severely limits who can maintain and develop them.\n"
-#| "It would be better to extend python with C/C++ modules for whatever function that requires it."
+#, no-wrap
 msgid ""
 "Python is currently the preferred language of LinuxCNC's screen code.\n"
 "Python has a low entry bar for new users to modify the screens to suit them.\n"
@@ -11309,17 +11286,24 @@ msgid ""
 "While C or C\\++ could be used, it severely limits who can maintain and develop them.\n"
 "It would be better to extend Python with C/C++ modules for whatever function that requires it."
 msgstr ""
-"Python ist derzeit die bevorzugte Sprache für Bildschirm-Masken von LinuxCNC.\n"
-"Python verfügt über eine niedrige Eingangsleiste für neue Benutzer, um die Bildschirme zu ändern, um sie anzupassen.\n"
-"Python verfügt über eine reiche Auswahl an Dokumentationen, Tutorials und Bibliotheken. +  Es wird bereits verwendet und in die Systemanforderungen von LinuxCNC integriert.\n"
-"Während C oder C\\++ verwendet werden konnte, grenzt es zu sehr ein, wer damit pflegen und entwickeln könnte.\n"
-"Es wäre besser, Python mit C/C++-Modulen für jede Funktion zu erweitern, die es erfordert."
+"Python ist derzeit die bevorzugte Sprache für Bildschirm-Masken von LinuxCNC."
+"\n"
+"Python verfügt über eine niedrige Eingangsleiste für neue Benutzer, um die "
+"Bildschirme zu ändern, um sie anzupassen.\n"
+"Python verfügt über eine reiche Auswahl an Dokumentationen, Tutorials und "
+"Bibliotheken.\n"
+"Es wird bereits verwendet und in die Systemanforderungen von LinuxCNC "
+"integriert.\n"
+"Während C oder C\\++ verwendet werden könnte, grenzt es zu sehr ein, wer "
+"damit pflegen und entwickeln könnte.\n"
+"Es wäre besser, Python mit C/C++-Modulen für jede Funktion zu erweitern, die "
+"es erfordert."
 
 #. type: Title ==
 #: src/gui/gui-dev-reference.adoc:27
 #, no-wrap
 msgid "Localization of float numbers in GUIs"
-msgstr ""
+msgstr "Anpassung von Gleitkommazahlen an Ländereinstellungen in GUIs"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:33
@@ -11331,6 +11315,14 @@ msgid ""
 "ambiguity rather than on \"correctness\" in any specific locale)  are "
 "suggested if parsing float to string and vice-versa:"
 msgstr ""
+"Unterschiedliche Gebietsschemata (engl. locale) verwenden unterschiedliche "
+"Dezimal- und Tausendertrennzeichen. Gebietsschemaabhängige String-zu-Float-"
+"Funktionen sollten vermieden werden, da sie unerwartete Ergebnisse liefern "
+"können. (Zum Beispiel wird die Textzeichenkette „1.58“ im Gebietsschema "
+"*de_DE* von `atof()` in 158 umgewandelt.) Die folgenden Richtlinien – die "
+"auf der Vermeidung von Mehrdeutigkeit statt auf der „Korrektheit“ in einem "
+"bestimmten Gebietsschema basieren – werden beim Parsen von Float nach String "
+"und umgekehrt empfohlen:"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:35
@@ -11339,6 +11331,10 @@ msgid ""
 "separator, but reject any input that has more than one of either. Space "
 "should be accepted but not required as a thousands separator."
 msgstr ""
+"Bei der Eingabe sollte sowohl das Komma (,) als auch der Punkt (.) als "
+"Dezimaltrennzeichen erlaubt sein, jedoch muss jede Eingabe abgelehnt werden, "
+"die mehr als eines von beiden enthält. Leerzeichen dürfen als "
+"Tausendertrennzeichen akzeptiert, aber nicht zwingend erforderlich sein."
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:36
@@ -11347,6 +11343,9 @@ msgid ""
 "localisation format consistently. The emphasis here being on "
 "\"consistently\"."
 msgstr ""
+"Bei der Anzeige sollte entweder durchgängig der Punkt (.) verwendet werden "
+"oder konsequent das aktuelle Lokalisierungsformat. Der Betonung liegt hier "
+"auf *durchgängig*."
 
 #. type: Title ==
 #: src/gui/gui-dev-reference.adoc:37 src/gui/gmoccapy.adoc:67
@@ -11356,19 +11355,22 @@ msgstr "Grundeinstellungen"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:43
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Currently, most screens use a combination of INI file and preference file entries to configure their functions.\n"
-#| "INi text files are usually used for the common machine controller settings, while text based preference files  are used for more GUI related properties (such as sounds, size, colors).\n"
-#| "There can be other files used for translations, stylizing and function customization. These are highly dependent  on the underlying widget toolkit."
+#, no-wrap
 msgid ""
 "Currently, most screens use a combination of INI file and preference file entries to configure their functions.\n"
 "INI text files are usually used for the common machine controller settings, while text based preference files are used for more GUI related properties (such as sounds, size, colors).\n"
 "There can be other files used for translations, stylizing and function customization. These are highly dependent on the underlying widget toolkit."
 msgstr ""
-"Derzeit verwenden die meisten Bildschirme eine Kombination aus INI-Dateien und Einträgen in den Einstellungsdateien, um ihre Funktionen zu konfigurieren.\n"
-"INI-Textdateien werden in der Regel für die allgemeinen Maschineneinstellungsparameter verwendet, während textbasierte Einstellungsdateien für GUI-bezogene Eigenschaften (wie Töne, Größe, Farben) zuständig sind.\n"
-"Es können auch andere Dateien für Übersetzungen, Stilgebung und Funktionsanpassungen verwendet werden. Diese sind stark vom zugrunde liegenden Widget-Toolkit abhängig."
+"Derzeit verwenden die meisten Bildschirme eine Kombination aus INI-Dateien "
+"und Einträgen in den Einstellungsdateien, um ihre Funktionen zu "
+"konfigurieren.\n"
+"INI-Textdateien werden in der Regel für die allgemeinen "
+"Maschineneinstellungsparameter verwendet, während textbasierte "
+"Einstellungsdateien für GUI-bezogene Eigenschaften (wie Töne, Größe, Farben) "
+"zuständig sind.\n"
+"Es können auch andere Dateien für Übersetzungen, Stilgebung und "
+"Funktionsanpassungen verwendet werden. Diese sind stark vom zugrunde "
+"liegenden Widget-Toolkit abhängig."
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:44
@@ -11393,19 +11395,18 @@ msgstr "Anzeige (engl. display)"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:51
-#, fuzzy, no-wrap
-#| msgid ""
-#| "The most important of is specifying the name of the screen that the linuxcnc script will use to load.\n"
-#| "The screen program usually recognizes switches such as to set full screen.\n"
-#| "Title is for the window title and icon is used for iconizing the window."
+#, no-wrap
 msgid ""
 "The most important of is specifying the name of the screen that the LinuxCNC script will use to load.\n"
 "The screen program usually recognizes switches such as to set full screen.\n"
 "Title is for the window title and icon is used for iconizing the window."
 msgstr ""
-"Am wichtigsten ist die Angabe des Namens des Bildschirms, mit dem das linuxcnc-Skript geladen wird.\n"
-"Das Bildschirmprogramm (engl. screen program) erkennt in der Regel Schalter wie zum Setzen von Vollbildschirm.\n"
-"\"title\" ist für den Fenster-Titel und \"icon\" wird für die Symbolisierung des Fensters verwendet."
+"Am wichtigsten ist die Angabe des Namens des Bildschirms, mit dem das "
+"LinuxCNC-Skript geladen wird.\n"
+"Das Bildschirmprogramm (engl. screen program) erkennt in der Regel Schalter "
+"wie zum Setzen von Vollbildschirm.\n"
+"\"title\" ist für den Fenster-Titel und \"icon\" wird für die Symbolisierung "
+"des Fensters verwendet."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:58
@@ -11515,16 +11516,16 @@ msgstr "Maschinen-Typ Hinweis (engl. hint)"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:98
-#, fuzzy, no-wrap
-#| msgid ""
-#| "The screen often needs to be adjusted based on machine type. Lathes have different controls and display DROs  differently. Foam machine display the plot differently.\n"
-#| "The old way to do this was adding switches LATHE = 1, FOAM = 1 etc"
+#, no-wrap
 msgid ""
 "The screen often needs to be adjusted based on machine type. Lathes have different controls and display DROs differently. Foam machine display the plot differently.\n"
 "The old way to do this was adding switches LATHE = 1, FOAM = 1 etc"
 msgstr ""
-"Der Bildschirm muss häufig an den Maschinentyp angepasst werden. Drehmaschinen haben andere Steuerungen und zeigen die DROs anders an. Schaumstoffmaschinen stellen den Plot unterschiedlich dar.\n"
-"Die alte Methode bestand darin, Schalter wie LATHE = 1, FOAM = 1 usw. hinzuzufügen."
+"Der Bildschirm muss häufig an den Maschinentyp angepasst werden. "
+"Drehmaschinen haben andere Steuerungen und zeigen die DROs anders an. "
+"Schaumstoffmaschinen stellen den Plot unterschiedlich dar.\n"
+"Die alte Methode bestand darin, Schalter wie LATHE = 1, FOAM = 1 usw. "
+"hinzuzufügen."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:102
@@ -11592,19 +11593,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:129
-#, fuzzy, no-wrap
-#| msgid ""
-#| "DEFAULT_ANGULAR_VELOCITY = \n"
-#| "MIN_ANGULAR_VELOCITY = \n"
-#| "MAX_ANGULAR_VELOCITY = \n"
+#, no-wrap
 msgid ""
 "DEFAULT_ANGULAR_VELOCITY =\n"
 "MIN_ANGULAR_VELOCITY =\n"
 "MAX_ANGULAR_VELOCITY =\n"
 msgstr ""
-"DEFAULT_ANGULAR_VELOCITY = \n"
-"MIN_ANGULAR_VELOCITY = \n"
-"MAX_ANGULAR_VELOCITY = \n"
+"DEFAULT_ANGULAR_VELOCITY =\n"
+"MIN_ANGULAR_VELOCITY =\n"
+"MAX_ANGULAR_VELOCITY =\n"
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:131
@@ -11614,19 +11611,18 @@ msgstr "Spindel Handsteuerung"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:135
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Manual controls for spindle control could be, (or a combinations of) buttons, sliders or dials\n"
-#| "You can set limits that are less then the what the machine controller can utilize by setting these entries.\n"
-#| "If your screen is capable of running multiple spindles, then should accept entries higher then the shown '_0_'"
+#, no-wrap
 msgid ""
 "Manual controls for spindle control could be, (or a combinations of) buttons, sliders or dials\n"
 "You can set limits that are less then the what the machine controller can utilize by setting these entries.\n"
 "If your screen is capable of running multiple spindles, then should accept entries higher then the shown '_0_'."
 msgstr ""
-"Manuelle Steuerung (Manual controls) für die Spindelsteuerung können aus (einer Kombination von) Tasten, Schiebereglern oder Drehknöpfen bestehen.\n"
-"Sie können durch das Setzen dieser Einträge Grenzen festlegen, die unterhalb dessen liegen, was der Maschinencontroller nutzen kann.\n"
-"Wenn Ihr Bildschirm mehrere Spindeln steuern kann, sollten auch Werte akzeptiert werden, die über dem angezeigten '_0_' liegen."
+"Manuelle Steuerung (Manual controls) für die Spindelsteuerung können aus "
+"(einer Kombination von) Tasten, Schiebereglern oder Drehknöpfen bestehen.\n"
+"Sie können durch das Setzen dieser Einträge Grenzen festlegen, die unterhalb "
+"dessen liegen, was der Maschinencontroller nutzen kann.\n"
+"Wenn Ihr Bildschirm mehrere Spindeln steuern kann, sollten auch Werte "
+"akzeptiert werden, die über dem angezeigten '_0_' liegen."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:142
@@ -11682,13 +11678,7 @@ msgstr "INI [FILTER]"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:164
-#, fuzzy, no-wrap
-#| msgid ""
-#| "This section allows setting of what files are shown in the file chooser and  what filter programs will preprocess its output before sending it to linuxcnc.\n"
-#| "The extensions follow this pattern:\n"
-#| "PROGRAM_EXTENSION = .extension,.extension2[space]Description of extensions\n"
-#| "The filter program definitions are such:\n"
-#| "filter extension = program to run"
+#, no-wrap
 msgid ""
 "This section allows setting of what files are shown in the file chooser and what filter programs will preprocess its output before sending it to LinuxCNC.\n"
 "The extensions follow this pattern:\n"
@@ -11696,21 +11686,18 @@ msgid ""
 "The filter program definitions are such:\n"
 "filter extension = program to run"
 msgstr ""
-"In diesem Abschnitt können Sie festlegen, welche Dateien im Dateiauswahlfenster angezeigt werden und welche Filterprogramme deren Ausgabe vor der Übergabe an LinuxCNC vorverarbeiten.\n"
+"In diesem Abschnitt können Sie festlegen, welche Dateien im "
+"Dateiauswahlfenster angezeigt werden und welche Filterprogramme deren "
+"Ausgabe vor der Übergabe an LinuxCNC vorverarbeiten.\n"
 "Die Dateiendungen folgen diesem Muster:\n"
-"PROGRAM_EXTENSION = .endung,.endung2[Leerzeichen]Beschreibung der Endungen (engl. extension)\n"
+"PROGRAM_EXTENSION = .endung,.endung2[Leerzeichen]Beschreibung der Endungen "
+"(engl. extension)\n"
 "Die Definitionen der Filterprogramme lauten wie folgt:\n"
 "filter endung = auszuführendes Programm"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:172
-#, fuzzy, no-wrap
-#| msgid ""
-#| "[FILTER]\n"
-#| "# Controls what programs are shown in the file manager\n"
-#| "PROGRAM_EXTENSION = .ngc,.nc,.tap G-Code File (*.ngc,*.nc,*.tap)\n"
-#| "PROGRAM_EXTENSION = .png,.gif,.jpg Greyscale Depth Image\n"
-#| "PROGRAM_EXTENSION = .py Python Script\n"
+#, no-wrap
 msgid ""
 "[FILTER]\n"
 "# Controls what programs are shown in the file manager:\n"
@@ -11719,20 +11706,14 @@ msgid ""
 "PROGRAM_EXTENSION = .py Python Script\n"
 msgstr ""
 "[FILTER]\n"
-"# Controls what programs are shown in the file manager\n"
+"# Bestimmt, welche Programme im Dateimanager gezeigt werden:\n"
 "PROGRAM_EXTENSION = .ngc,.nc,.tap G-Code File (*.ngc,*.nc,*.tap)\n"
 "PROGRAM_EXTENSION = .png,.gif,.jpg Greyscale Depth Image\n"
 "PROGRAM_EXTENSION = .py Python Script\n"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:178
-#, fuzzy, no-wrap
-#| msgid ""
-#| "# specifies what special 'filter' programs runs based on program ending\n"
-#| "png = image-to-gcode\n"
-#| "gif = image-to-gcode\n"
-#| "jpg = image-to-gcode\n"
-#| "py = python3\n"
+#, no-wrap
 msgid ""
 "# Maps data/source code file extensions to a special 'filter' program for the display/execution:\n"
 "png = image-to-gcode\n"
@@ -11740,7 +11721,8 @@ msgid ""
 "jpg = image-to-gcode\n"
 "py = python3\n"
 msgstr ""
-"# Zuordnung spezieller 'filter'-Programme basierend auf der Dateierweiterung\n"
+"# Zuordnung spezieller 'filter'-Programme basierend auf der "
+"Dateierweiterung\n"
 "png = image-to-gcode\n"
 "gif = image-to-gcode\n"
 "jpg = image-to-gcode\n"
@@ -11754,10 +11736,6 @@ msgstr "INI [HAL]"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:182
-#, fuzzy
-#| msgid ""
-#| "Most screens will need some HAL pins. They need to be connected after the "
-#| "screen creates them.+"
 msgid ""
 "Most screens will need some HAL pins. They need to be connected after the "
 "screen creates them."
@@ -11833,19 +11811,21 @@ msgstr "GUI Elemente einbetten"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:211
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Allowing users to build small panels independently, that can be embedded into the main screen  is a common and very useful customization. Some screens allow embedding of 3rd party foreign programs,  others only the native widget toolkit based panels.\n"
-#| "Usually these are embedded in tabs or side panel widgets.\n"
-#| "This is how to describe the optional title, loading command and location widget name: +"
+#, no-wrap
 msgid ""
 "Allowing users to build small panels independently, that can be embedded into the main screen is a common and very useful customization. Some screens allow embedding of 3rd party foreign programs, others only the native widget toolkit based panels.\n"
 "Usually these are embedded in tabs or side panel widgets.\n"
 "This is how to describe the optional title, loading command and location widget name: +"
 msgstr ""
-"Es ist eine gängige und sehr nützliche Anpassung, dass Benutzer kleine Panels unabhängig erstellen können, die in den Hauptbildschirm eingebettet werden können. Manche Bildschirme erlauben die Einbettung von Fremdprogrammen von Drittanbietern, andere nur Panels, die auf dem nativen Widget-Toolkit basieren.\n"
-"Üblicherweise werden diese in Registerkarten oder seitlichen Panel-Widgets eingebettet.\n"
-"So beschreiben Sie den optionalen Titel, den Ladebefehl und den Namen des Positions-Widgets: +"
+"Es ist eine gängige und sehr nützliche Anpassung, dass Benutzer kleine "
+"Panels unabhängig erstellen können, die in den Hauptbildschirm eingebettet "
+"werden können. Manche Bildschirme erlauben die Einbettung von "
+"Fremdprogrammen von Drittanbietern, andere nur Panels, die auf dem nativen "
+"Widget-Toolkit basieren.\n"
+"Üblicherweise werden diese in Registerkarten oder seitlichen Panel-Widgets "
+"eingebettet.\n"
+"So beschreiben Sie den optionalen Titel, den Ladebefehl und den Namen des "
+"Positions-Widgets: +"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:217
@@ -11899,16 +11879,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:236
-#, fuzzy, no-wrap
-#| msgid ""
-#| "This style gives multiple messages defined by a number.\n"
-#| "This example shows 3 possible messages based around a VFD error nuumber."
+#, no-wrap
 msgid ""
 "This style gives multiple messages defined by a number.\n"
 "This example shows 3 possible messages based around a VFD error number."
 msgstr ""
-"Dieser Stil liefert mehrere Nachrichten, die durch eine Nummer definiert sind.\n"
-"Dieses Beispiel zeigt 3 mögliche Nachrichten, die sich auf eine VFD-Fehlernummer beziehen."
+"Dieser Stil liefert mehrere Nachrichten, die durch eine Nummer definiert "
+"sind.\n"
+"Dieses Beispiel zeigt 3 mögliche Nachrichten, die sich auf eine VFD-"
+"Fehlernummer beziehen."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:241 src/gui/qtdragon.adoc:201
@@ -15992,10 +15971,8 @@ msgstr "unlock_joints_mask=0x38 wählt die Gelenke 3,4,5 aus\n"
 
 #. type: Index entry
 #: src/config/core-components.adoc:96
-#, fuzzy
-#| msgid "Pins(((motion (HAL pins))))"
 msgid "motion:HAL pins"
-msgstr "Pins(((Bewegung (HAL-Pins))))"
+msgstr "motion:HAL Pins"
 
 #. type: Title ==
 #: src/config/core-components.adoc:96 src/drivers/ax5214h.adoc:40
@@ -16294,13 +16271,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:155
-#, fuzzy
-#| msgid ""
-#| "'motion.requested-vel' - (float, out)  The current requested velocity in "
-#| "user units per second.  This value is the F-word setting from the G-code "
-#| "file, possibly reduced to accommodate machine velocity and acceleration "
-#| "limits.  The value on this pin does not reflect the feed override or any "
-#| "other adjustments."
 msgid ""
 "'motion.requested-vel' - (float, out) The current requested velocity in user "
 "units per second.  This value is the F-word setting from the G-code file, "
@@ -16417,12 +16387,6 @@ msgstr "'motion.debug-s32-1' - (s32, RO) Dies wird zur Fehlersuche verwendet."
 
 #. type: Plain text
 #: src/config/core-components.adoc:179
-#, fuzzy
-#| msgid ""
-#| "'motion.servo.last-period' - (u32, RO) The number of CPU cycles between "
-#| "invocations of the servo thread. Typically, this number divided by the "
-#| "CPU speed gives the time in seconds, and can be used to determine whether "
-#| "the realtime motion controller is meeting its timing constraints"
 msgid ""
 "'motion.servo.last-period' - (u32, RO) The number of CPU cycles between "
 "invocations of the servo thread.  Typically, this number divided by the CPU "
@@ -16882,14 +16846,10 @@ msgstr "iocontrol"
 
 #. type: Plain text
 #: src/config/core-components.adoc:301
-#, fuzzy
-#| msgid ""
-#| "iocontrol - accepts non-realtime I/O commands via NML, interacts with "
-#| "HAL ."
 msgid ""
 "iocontrol - accepts non-realtime I/O commands via NML, interacts with HAL."
 msgstr ""
-"iocontrol - nimmt nicht-Echtzeit-E/A-Befehle via NML entgegen, interagiert "
+"iocontrol - nimmt Nicht-Echtzeit-E/A-Befehle via NML entgegen, interagiert "
 "mit HAL."
 
 #. type: Plain text
@@ -19072,6 +19032,8 @@ msgid ""
 "`G64_DEFAULT_TOLERANCE =` _n_ (Default: 0)  Default P value for G64 if P is "
 "not called out."
 msgstr ""
+"`G64_DEFAULT_TOLERANCE =` _n_ (Voreinstellung: 0)  Voreingestellter Wert für "
+"P bei G64 wenn P nicht explizit angegeben ist."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:521
@@ -19079,6 +19041,8 @@ msgid ""
 "`G64_DEFAULT_NAIVETOLERANCE =` _n_ (Default: 0)  Default Q value for G64 if "
 "Q is not called out."
 msgstr ""
+"`G64_DEFAULT_NAIVETOLERANCE =` _n_ (Voreinstellung: 0)  Voreingestellter "
+"Wert für Q bei G64 wenn Q nicht explizit angegeben ist."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:522
@@ -28732,11 +28696,6 @@ msgstr "Den Statuskanal abfragen, entweder regelmäßig oder nach Bedarf."
 
 #. type: Plain text
 #: src/config/python-interface.adoc:44
-#, fuzzy
-#| msgid ""
-#| "Before sending a command, determine from status whether it is in fact OK "
-#| "to do so (for instance, there is no point in sending a 'Run' command if "
-#| "task is in the ESTOP state, or the interpreter is not idle)"
 msgid ""
 "Before sending a command, determine from status whether it is in fact OK to "
 "do so (for instance, there is no point in sending a 'Run' command if task is "
@@ -29845,13 +29804,7 @@ msgstr "*settings*"
 
 #. type: Plain text
 #: src/config/python-interface.adoc:328
-#, fuzzy, no-wrap
-#| msgid ""
-#| "'(returns tuple of floats)' - current interpreter settings:\n"
-#| "settings[0] = sequence number,\n"
-#| "settings[1] = feed rate, settings[2] = speed,\n"
-#| "settings[3] = `G64 P` blend tolerance,\n"
-#| "settings[4] = `G64 Q` naive CAM tolerance."
+#, no-wrap
 msgid ""
 "'(returns tuple of floats)' - current interpreter settings:\n"
 "settings[0] = sequence number,\n"
@@ -39021,88 +38974,67 @@ msgstr "Abhängig von den \"dir\" und Ausschluss (engl. exclude) Maskierungen."
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:73
-#, fuzzy
-#| msgid ""
-#| "Only the standard timing parameters which are created for all components "
-#| "exist."
 msgid ""
 "Only the standard timing parameters which are created for all components "
 "exist:"
 msgstr ""
 "Es existieren nur die Standard-Takt (engl. timing)-Parameter, die für alle "
-"Komponenten erstellt werden."
+"Komponenten erstellt werden:"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:75
 msgid "hal_pi_gpio.read.tmax"
-msgstr ""
+msgstr "hal_pi_gpio.read.tmax"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:76
-#, fuzzy
-#| msgid "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
 msgid "hal_pi_gpio.read.tmax-increased"
-msgstr "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
+msgstr "hal_pi_gpio.read.tmax-increased"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:77
 msgid "hal_pi_gpio.write.tmax"
-msgstr ""
+msgstr "hal_pi_gpio.write.tmax"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:78
 msgid "hal_pi_gpio.write.tmax-increased"
-msgstr ""
+msgstr "hal_pi_gpio.write.tmax-increased"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:80
-#, fuzzy
-#| msgid ""
-#| "For unknown reasons the driver also creates HAL _pins_ to indicate timing"
 msgid ""
 "For unknown reasons the driver also creates HAL _pins_ to indicate timing:"
 msgstr ""
 "Aus unbekannten Gründen erstellt der Treiber auch HAL _pins_, um Timing "
-"anzuzeigen"
+"anzuzeigen:"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:82
-#, fuzzy
-#| msgid "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
 msgid "hal_pi_gpio.read.time"
-msgstr "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
+msgstr "hal_pi_gpio.read.time"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:83
-#, fuzzy
-#| msgid "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
 msgid "hal_pi_gpio.write.time"
-msgstr "*hal_pi_gpio.read.time *hal_pi_gpio.write.time"
+msgstr "hal_pi_gpio.write.time"
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:88
-#, fuzzy
-#| msgid ""
-#| "'hal_pi_gpio.read' - Add this to the base thread to update the HAL pin "
-#| "values to match the physical input values."
 msgid ""
 "`hal_pi_gpio.read` - Add this to the base thread to update the HAL pin "
 "values to match the physical input values."
 msgstr ""
-"'hal_pi_gpio.read' - Fügen Sie dies dem _base thread_ hinzu, um die HAL-Pin-"
+"`hal_pi_gpio.read` - Fügen Sie dies dem _base thread_ hinzu, um die HAL-Pin-"
 "Werte zu aktualisieren und physikalische Eingangswerte anzupassen."
 
 #. type: Plain text
 #: src/drivers/hal_pi_gpio.adoc:89
-#, fuzzy
-#| msgid ""
-#| "'hal_pi_gpio.write' - Add this to the base thread to update the physical "
-#| "pins to match the HAL values."
 msgid ""
 "`hal_pi_gpio.write` - Add this to the base thread to update the physical "
 "pins to match the HAL values."
 msgstr ""
-"'hal_pi_gpio.write' - Fügen Sie dies dem _base thread_ hinzu, um die "
+"`hal_pi_gpio.write` - Fügen Sie dies dem _base thread_ hinzu, um die "
 "physikalischen Pins zu aktualisieren indem sie sich den HAL-Werten anpassen."
 
 #. type: Plain text
@@ -49142,11 +49074,11 @@ msgstr ""
 #. type: Plain text
 #: src/gcode/coordinates.adoc:152
 msgid "[source,{ngc}]"
-msgstr ""
+msgstr "[source,{ngc}]"
 
 #. type: delimited block -
 #: src/gcode/coordinates.adoc:162
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "G54\tuses parameters of coordinate system 1\n"
 "G55\tuses parameters of coordinate system 2\n"
@@ -50451,10 +50383,9 @@ msgstr "Werkzeuglängenversatz abbrechen"
 
 #. type: Table
 #: src/gcode/g-code.adoc:90
-#, fuzzy, no-wrap
-#| msgid "<<gcode:g0,G0>>"
+#, no-wrap
 msgid "<<gcode:,>>"
-msgstr "<<gcode:g0,G0>>"
+msgstr "<<gcode:,>>"
 
 #. type: Table
 #: src/gcode/g-code.adoc:91
@@ -52414,16 +52345,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:805
-#, fuzzy
-#| msgid ""
-#| "If a 'G52' local offset or 'G92' origin offset was in effect before 'G10 "
-#| "L2', it will continue to be in effect afterwards."
 msgid ""
 "If a '' local offset or 'G92' origin offset was in effect before 'G10 L2', "
 "it will continue to be in effect afterwards."
 msgstr ""
-"Wenn ein 'G52' lokaler Offset oder ein 'G92'-offset zum Ursprung vor \"G10 "
-"L2\" in Kraft war, bleibt er auch danach in Kraft."
+"Wenn ein 'lokaler Offset' oder ein 'G92'-offset zum Ursprung vor \"G10 L2\" "
+"in Kraft war, bleibt er auch danach in Kraft."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:807
@@ -53292,10 +53219,9 @@ msgstr "G38.n Sonde (engl. probe)"
 
 #. type: Title ==
 #: src/gcode/g-code.adoc:1186
-#, fuzzy, no-wrap
-#| msgid "G38.n Straight Probe"
+#, no-wrap
 msgid "G38._n_ Straight Probe"
-msgstr "G38.n Gerade Sonde (engl. straight probe)"
+msgstr "G38._n_ Gerade Sonde (engl. straight probe)"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:1191
@@ -53332,13 +53258,6 @@ msgstr "'G38.5' - Sonde weg vom Werkstück, Stopp bei Kontaktverlust"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1208
-#, fuzzy
-#| msgid ""
-#| "You will not be able to use a probe move until your machine has been set "
-#| "up to provide a probe input signal.  The probe input signal must be "
-#| "connected to 'motion.probe-input' in a .hal file.  G38.n uses motion."
-#| "probe-input to determine when the probe has made (or lost) contact.  TRUE "
-#| "for probe contact closed (touching), FALSE for probe contact open."
 msgid ""
 "You will not be able to use a probe move until your machine has been set up "
 "to provide a probe input signal.  The probe input signal must be connected "
@@ -53349,20 +53268,13 @@ msgstr ""
 "Sie können eine Tasterbewegung erst dann verwenden, wenn Ihre Maschine so "
 "eingerichtet ist, dass sie ein Taster-Eingangssignal liefert.  Das Taster-"
 "Eingangssignal muss mit 'motion.probe-input' in einer .hal-Datei verbunden "
-"sein.  G38.n verwendet motion.probe-input, um festzustellen, wann der "
+"sein.  G38._n_ verwendet motion.probe-input, um festzustellen, wann der "
 "Messtaster den Kontakt hergestellt (oder verloren) hat.  TRUE für einen "
 "geschlossenen (sich berührenden) Tasterkontakt, FALSE für einen offenen "
 "Tasterkontakt."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1216
-#, fuzzy
-#| msgid ""
-#| "Program 'G38.n axes' to perform a straight probe operation.  The axis "
-#| "words are optional, except that at least one of them must be used.  The "
-#| "axis words together define the destination point that the probe will move "
-#| "towards, starting from the current location.  If the probe is not tripped "
-#| "before the destination is reached G38.2 and G38.4 will signal an error."
 msgid ""
 "Program 'G38._n_ axes' to perform a straight probe operation.  The axis "
 "words are optional, except that at least one of them must be used.  The axis "
@@ -53370,7 +53282,7 @@ msgid ""
 "towards, starting from the current location.  If the probe is not tripped "
 "before the destination is reached G38.2 and G38.4 will signal an error."
 msgstr ""
-"Programmieren Sie 'G38.n Achsen', um einen geraden Messtasterbetrieb "
+"Programmieren Sie 'G38._n_ Achsen', um einen geraden Messtasterbetrieb "
 "durchzuführen.  Die Achsenwörter sind optional, außer dass mindestens eines "
 "von ihnen verwendet werden muss.  Die Achsenwörter definieren zusammen den "
 "Zielpunkt, den der Messtaster ausgehend von der aktuellen Position anfahren "
@@ -53892,23 +53804,17 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1409
-#, fuzzy
-#| msgid ""
-#| "'G43' without an H word uses the currently loaded tool from the last 'Tn "
-#| "M6'."
 msgid ""
 "'G43' without an H word uses the currently loaded tool from the last 'T__n__ "
 "M6'."
 msgstr ""
-"'G43' ohne H-Wort verwendet das aktuell geladene Tool aus dem letzten 'Tn "
-"M6'."
+"'G43' ohne H-Wort verwendet das aktuell geladene Tool aus dem letzten "
+"'T__n__ M6'."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1411
-#, fuzzy
-#| msgid "'G43 Hn' uses the offset for tool n."
 msgid "'G43 H__n__' uses the offset for tool _n_."
-msgstr "'G43 Hn' verwendet den Offset für Werkzeug n."
+msgstr "'G43 H__n__' verwendet den Offset für Werkzeug _n_."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1414
@@ -54057,10 +53963,6 @@ msgstr "'H' - Werkzeugnummer"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1480
-#, fuzzy
-#| msgid ""
-#| "'G43.2 Hn' - applies an additional simultaneous tool offset to subsequent "
-#| "motions by adding the offset(s) of tool n."
 msgid ""
 "'G43.2 H__n__' - applies an additional simultaneous tool offset to "
 "subsequent motions by adding the offset(s) of tool _n_."
@@ -54081,10 +53983,9 @@ msgstr ""
 
 #. type: Block title
 #: src/gcode/g-code.adoc:1483
-#, fuzzy, no-wrap
-#| msgid "G43.2 Hn Example"
+#, no-wrap
 msgid "G43.2 H__n__ Example"
-msgstr "G43.2 Hn Beispiel"
+msgstr "G43.2 H__n__ Beispiel"
 
 #. type: delimited block -
 #: src/gcode/g-code.adoc:1491
@@ -54954,18 +54855,15 @@ msgstr "'Q' - naive Nockentoleranz"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1635
-#, fuzzy
-#| msgid ""
-#| "'G64' - best possible speed. Without P means to keep the best speed "
-#| "possible, no matter how far away from the programmed point you end up."
 msgid ""
 "'G64' - best possible speed. Without P (Or a default value in <<sub:ini:sec:"
 "rs274ngc,RS274NGC>>) means to keep the best speed possible, no matter how "
 "far away from the programmed point you end up."
 msgstr ""
-"'G64' - bestmögliche Geschwindigkeit. Ohne P bedeutet es, die bestmögliche "
-"Geschwindigkeit zu halten, egal wie weit man vom programmierten Punkt "
-"entfernt ist."
+"'G64' - bestmögliche Geschwindigkeit. Ohne P "
+"(oder einen voreingestellten Wert in <<sub:ini:sec:rs274ngc,RS274NGC>>) "
+"bedeutet es, die bestmögliche Geschwindigkeit zu halten, egal wie weit man "
+"vom programmierten Punkt entfernt ist."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1636
@@ -55852,19 +55750,14 @@ msgstr "\"E-\" ist größer als die halbe Länge der Antriebslinie."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1946
-#, fuzzy
-#| msgid ""
-#| "The pins 'spindle.N.at-speed' and the 'encoder.n.phase-Z' for the spindle "
-#| "must be connected in your HAL file before G76 will work.  See the <<sec:"
-#| "motion-pins,spindle>> pins in the Motion section for more information."
 msgid ""
 "The pins 'spindle.N.at-speed' and the 'encoder._n_.phase-Z' for the spindle "
 "must be connected in your HAL file before G76 will work.  See the <<sec:"
 "motion-pins,spindle>> pins in the Motion section for more information."
 msgstr ""
-"Die Pins 'spindle.N.at-speed' und 'encoder.n.phase-Z' für die Spindel müssen "
-"in Ihrer HAL-Datei angeschlossen sein, damit G76 funktioniert.  Siehe die "
-"<<sec:motion-pins,Spindel>>-Pins im Abschnitt Bewegung für weitere "
+"Die Pins 'spindle._N_.at-speed' und 'encoder._n_.phase-Z' für die Spindel "
+"müssen in Ihrer HAL-Datei angeschlossen sein, damit G76 funktioniert.  Siehe "
+"die <<sec:motion-pins,Spindel>>-Pins im Abschnitt Bewegung für weitere "
 "Informationen."
 
 #. type: Plain text
@@ -57575,15 +57468,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2658
-#, fuzzy
-#| msgid ""
-#| "'G95' - is Units per Revolution Mode In units per revolution mode, an F-"
-#| "word is interpreted to mean the controlled point should move a certain "
-#| "number of inches per revolution of the spindle, depending on what length "
-#| "units are being used and which axis or axes are moving.  `G95` is not "
-#| "suitable for threading, for threading use `G33` or `G76`.  `G95` requires "
-#| "that `spindle.N.speed-in` to be connected.  The actual spindle to which "
-#| "the feed is synchronised is chosen by the `$` parameter."
 msgid ""
 "'G95' - is Units per Revolution Mode.  In units per revolution mode, an F-"
 "word is interpreted to mean the controlled point should move a certain "
@@ -57598,9 +57482,9 @@ msgstr ""
 "Punkt um eine bestimmte Anzahl von Zoll pro Spindelumdrehung bewegen soll, "
 "je nachdem, welche Längeneinheiten verwendet werden und welche Achse oder "
 "Achsen bewegen sich. G95 ist nicht zum Gewindeschneiden geeignet, zum "
-"Gewindeschneiden `G33` oder `G76` verwenden. `G95` erfordert, dass `spindle`."
-"_N_.`speed-in` verbunden ist. Durch den $-Parameter wird die tatsächliche "
-"Spindel ausgewählt, auf die der Vorschub synchronisiert wird."
+"Gewindeschneiden `G33` oder `G76` verwenden. `G95` erfordert, dass "
+"`spindle`._N_.`speed-in` verbunden ist. Durch den $-Parameter wird die "
+"tatsächliche Spindel ausgewählt, auf die der Vorschub synchronisiert wird."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:2662
@@ -61880,14 +61764,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:704
-#, fuzzy
-#| msgid ""
-#| "Execution of the G-code file pauses until the external program exits.  If "
-#| "the external program exits with exit code other than '0' gcode program "
-#| "execution is stopped.  Any valid executable file can be used. The file "
-#| "must be located in the search path specified in the INI file "
-#| "configuration.  See the <<sub:ini:sec:display,Display>> section for more "
-#| "information on search paths."
 msgid ""
 "Execution of the G-code file pauses until the external program exits.  If "
 "the external program exits with exit code other than '0' G-code program "
@@ -61905,18 +61781,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:707
-#, fuzzy
-#| msgid ""
-#| "After creating a new M1nn program, the GUI should be restarted so that "
-#| "the new program is taken into account, otherwise a 'Unknown M-code' error "
-#| "will occur."
 msgid ""
 "After creating a new M1__nn__ program, the GUI should be restarted so that "
 "the new program is taken into account, otherwise a 'Unknown M-code' error "
 "will occur."
 msgstr ""
-"Nach dem Erstellen eines neuen M1nn-Programms sollte die GUI neu gestartet "
-"werden, damit das neue Programm berücksichtigt wird, da sonst ein "
+"Nach dem Erstellen eines neuen M1__nn__-Programms sollte die GUI neu "
+"gestartet werden, damit das neue Programm berücksichtigt wird, da sonst ein "
 "'Unbekantner M-Code'-Fehler auftritt."
 
 #. type: Plain text
@@ -61943,41 +61814,30 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:717
-#, fuzzy
-#| msgid "The specified User Defined Command does not exist"
 msgid "The specified User Defined Command does not exist."
-msgstr "Der angegebene benutzerdefinierte Befehl existiert nicht"
+msgstr "Der angegebene benutzerdefinierte Befehl existiert nicht."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:718
-#, fuzzy
-#| msgid "The file is not an executable file"
 msgid "The file is not an executable file."
-msgstr "Die Datei ist keine ausführbare Datei"
+msgstr "Die Datei ist keine ausführbare Datei."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:719
-#, fuzzy
-#| msgid "The file name has an extension"
 msgid "The file name has an extension."
-msgstr "Der Dateiname hat eine Erweiterung"
+msgstr "Der Dateiname hat eine Erweiterung."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:720
-#, fuzzy
-#| msgid ""
-#| "The file name does not follow this format Mnnn where nnn = 100 through 199"
 msgid ""
 "The file name does not follow this format Mnnn where nnn = 100 through 199."
 msgstr ""
-"Der Dateiname entspricht nicht diesem Format Mnnn, wobei nnn = 100 bis 199"
+"Der Dateiname entspricht nicht diesem Format Mnnn, wobei nnn = 100 bis 199."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:721
-#, fuzzy
-#| msgid "The file name used a lower case M"
 msgid "The file name used a lower case M."
-msgstr "Der Dateiname enthielt ein kleines M"
+msgstr "Der Dateiname enthielt ein kleines M."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:727
@@ -90666,29 +90526,21 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:662
-#, fuzzy
-#| msgid ""
-#| "*gmoccapy.spindle.reset-spindle-override* _(bit IN)_ - reset the spindle "
-#| "override to *0%"
 msgid ""
 "*gmoccapy.spindle.reset-spindle-override* _(bit IN)_ - reset the spindle "
 "override to 0%"
 msgstr ""
 "*gmoccapy.spindle.reset-spindle-override* _(bit IN)_ - setzt den Spindel-"
-"Override auf *0% zurück"
+"Override auf 0% zurück"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:663
-#, fuzzy
-#| msgid ""
-#| "*gmoccapy.rapid.rapid-override.counts* _(s32 IN)_ - Maximal Velocity of "
-#| "the *chine"
 msgid ""
 "*gmoccapy.rapid.rapid-override.counts* _(s32 IN)_ - Maximal velocity of the "
 "machine"
 msgstr ""
 "*gmoccapy.rapid.rapid-override.counts* _(s32 IN)_ - Maximale Geschwindigkeit "
-"der *Chine"
+"der Maschine"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:664
@@ -109784,10 +109636,12 @@ msgstr ""
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:436
-#, fuzzy, no-wrap
-#| msgid "Sample with typical files in INI file to load modules after the GUI is available. Adjusti these to match your actual requirements."
+#, no-wrap
 msgid "Sample with typical files in INI file to load modules after the GUI is available. Adjust these to match your actual requirements."
-msgstr "Beispiel mit typischen Dateien in der INI-Datei zum Laden von Modulen, nachdem die GUI verfügbar ist. Passen Sie diese an Ihre tatsächlichen Anforderungen an."
+msgstr ""
+"Beispiel mit typischen Dateien in der INI-Datei zum Laden von Modulen, "
+"nachdem die GUI verfügbar ist. Passen Sie diese an Ihre tatsächlichen "
+"Anforderungen an."
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:443
@@ -109805,10 +109659,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:444
-#, fuzzy, no-wrap
-#| msgid "HAL Bit"
+#, no-wrap
 msgid "HAL Bridge"
-msgstr "HAL Bit"
+msgstr "HAL Bridge"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:447
@@ -109817,6 +109670,9 @@ msgid ""
 "Hal Bridge is similar to HALUI - it has HAL pins that communicate with QtDragon.\n"
 "These pins could be used with HALUI to built a more frendly control panel. +"
 msgstr ""
+"Hal Bridge ähnelt HALUI - es hat HAL Pins, die mit QtDragon kommunizieren.\n"
+"Diese Pins können mit HALUI genutzt werden, um ein benutzerfreundlicheres "
+"Kontrollfeld zu erstellen. +"
 
 #. type: Plain text
 #: src/gui/qtdragon.adoc:449
@@ -109843,31 +109699,30 @@ msgid ""
 "If there are macros defined in the INI, there will be pins available the "
 "initiate them. +"
 msgstr ""
+"Wenn Makros in der INI definiert sind, so werden auch Pins verfügbar, um "
+"diese zu initiieren. + "
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:453
 #, no-wrap
 msgid "Sample entry. remove '-d' to quiet debugging messages"
-msgstr ""
+msgstr "Beispiel-Eintrag. Entferne '-d' zur Vermeidung des Debug-Outputs."
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:458
-#, fuzzy, no-wrap
-#| msgid ""
-#| "[HAL]\n"
-#| "HALUI = halui\n"
+#, no-wrap
 msgid ""
 "[HAL]\n"
 "HALBRIDGE= hal_bridge -d\n"
 msgstr ""
 "[HAL]\n"
-"HALUI = halui\n"
+"HALBRIDGE= hal_bridge -d\n"
 
 #. type: Block title
 #: src/gui/qtdragon.adoc:460
 #, no-wrap
 msgid "Typical HAL pins avaialble:"
-msgstr ""
+msgstr "Typische verfügbare HAL Pins:"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:480
@@ -109892,6 +109747,24 @@ msgid ""
 "    29  bit   IN                  FALSE  bridge.macro-cmd-MACRO0\n"
 "    29  bit   IN                  FALSE  bridge.macro-cmd-MACRO1\n"
 msgstr ""
+"Component Pins:\n"
+"Owner   Typ   Richtung             Wert   Name\n"
+"    38  s32   OUT                     0  base-thread.time\n"
+"    29  bit   OUT                 FALSE  bridge.axis-x-is-selected\n"
+"    29  bit   IN                  FALSE  bridge.axis-x-select\n"
+"    29  bit   OUT                 FALSE  bridge.axis-y-is-selected\n"
+"    29  bit   IN                  FALSE  bridge.axis-y-select\n"
+"    29  bit   OUT                 FALSE  bridge.axis-z-is-selected\n"
+"    29  bit   IN                  FALSE  bridge.axis-z-select\n"
+"    29  bit   IN                  FALSE  bridge.cycle-pause-in\n"
+"    29  bit   IN                  FALSE  bridge.cycle-start-in\n"
+"    29  float OUT                     0  bridge.jog-increment\n"
+"    29  float OUT                     0  bridge.jog-increment-angular\n"
+"    29  float OUT                    15  bridge.jog-rate\n"
+"    29  float OUT                   360  bridge.jog-rate-angular\n"
+"    29  s32   OUT                    -1  bridge.joint-selected\n"
+"    29  bit   IN                  FALSE  bridge.macro-cmd-MACRO0\n"
+"    29  bit   IN                  FALSE  bridge.macro-cmd-MACRO1\n"
 
 #. type: Title ===
 #: src/gui/qtdragon.adoc:482
@@ -114940,10 +114813,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:237
-#, fuzzy
-#| msgid ""
-#| "You may still need to use the handler copy dialog to copy the original "
-#| "handler file to decide how to patch it.  See 'custom handler file'"
 msgid ""
 "You may still need to use the handler copy dialog to copy the original "
 "handler file to decide how to patch it.  See 'custom handler file'."
@@ -115139,13 +115008,7 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:309
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Only local functions and local attributes* can be referenced.\n"
-#| "Global libraries defined in the screen's handler file can be referenced by importing the handler file.\n"
-#| "These are usually seen as all capital words with no preceding self.\n"
-#| "'self' references the window class functions\n"
-#| "'self.w' typically references the widgets"
+#, no-wrap
 msgid ""
 "*Only local functions and local attributes* can be referenced.\n"
 "Global libraries defined in the screen's handler file can be referenced by importing the handler file.\n"
@@ -115154,10 +115017,14 @@ msgid ""
 "'self.w' typically references the widgets."
 msgstr ""
 "*Nur lokale Funktionen und lokale Attribute* können referenziert werden. +\n"
-"Globale Bibliotheken, die in der Handler-Datei des Bildschirms definiert sind, können referenziert werden durch Importieren der handler-Datei.\n"
-"Diese werden normalerweise vollständig mit Großbuchstaben ohne vorangestelltes 'self' dargestellt. +\n"
-"'self' verweist auf Funktionen der window (engl. für Fenster) Klasse (engl. class) +\n"
-"'self.w' verweist typischerweise auf die Widgets (engl. Kunstwort für Fenster-Elemente)"
+"Globale Bibliotheken, die in der Handler-Datei des Bildschirms definiert "
+"sind, können referenziert werden durch Importieren der handler-Datei.\n"
+"Diese werden normalerweise vollständig mit Großbuchstaben ohne "
+"vorangestelltes 'self' dargestellt. +\n"
+"'self' verweist auf Funktionen der window (engl. für Fenster) Klasse "
+"(engl. class). +\n"
+"'self.w' verweist typischerweise auf die Widgets "
+"(engl. Kunstwort für Fenster-Elemente)."
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:311
@@ -117094,14 +116961,7 @@ msgstr "*`class_patch__(self):`*"
 
 #. type: Plain text
 #: src/gui/qtvcp.adoc:980
-#, fuzzy, no-wrap
-#| msgid ""
-#| "_Class patching_, also known as _monkey patching_, allows to *override function calls in an imported module*.\n"
-#| "Class patching must be done _before the module is instantiated_, and it _modifies all instances_ made after that.\n"
-#| "An example might be patching button calls from the G-code editor to call functions in the handler file instead.\n"
-#| "Class patching function redefined here, will be called with the HandlerClass instance as 'self' rather then\n"
-#| "the patched class instance. This can make access to the patched class function/variables more difficult.\n"
-#| "When class patching outside of the HandlerClass class, the function call will use the patched class instance as 'self'. "
+#, no-wrap
 msgid ""
 "_Class patching_, also known as _monkey patching_, allows to *override function calls in an imported module*.\n"
 "Class patching must be done _before the module is instantiated_, and it _modifies all instances_ made after that.\n"
@@ -117109,11 +116969,19 @@ msgid ""
 "Class patching function redefined here, will be called with the HandlerClass instance as 'self' rather than the patched class instance. This can make access to the patched class function/variables more difficult.\n"
 "When class patching outside of the HandlerClass class, the function call will use the patched class instance as 'self'. "
 msgstr ""
-"*Class patching* (Klassen-Patching), auch bekannt als *monkey patching*, erlaubt es, *Funktionsaufrufe in einem importierten Modul zu überschreiben*.\n"
-"Class patching muss _vor der Instanziierung des Moduls_ erfolgen und _ändert alle Instanzen_, die danach erstellt werden.\n"
-"Ein Beispiel wäre das Patchen von Button-Aufrufen aus dem G-Code-Editor, sodass stattdessen Funktionen in der Handler-Datei aufgerufen werden.\n"
-"Hier neu definierte Class-Patching-Funktionen werden mit der HandlerClass-Instanz als 'self' aufgerufen, nicht mit der Instanz der gepatchten Klasse. Dies kann den Zugriff auf Funktionen oder Variablen der gepatchten Klasse erschweren.\n"
-"Beim Class Patching außerhalb der HandlerClass-Klasse verwendet der Funktionsaufruf die Instanz der gepatchten Klasse als 'self'. "
+"*Class patching* (Klassen-Patching), auch bekannt als *monkey patching*, "
+"erlaubt es, *Funktionsaufrufe in einem importierten Modul zu überschreiben*."
+"\n"
+"Class patching muss _vor der Instanziierung des Moduls_ erfolgen und _ändert "
+"alle Instanzen_, die danach erstellt werden.\n"
+"Ein Beispiel wäre das Patchen von Button-Aufrufen aus dem G-Code-Editor, "
+"sodass stattdessen Funktionen in der Handler-Datei aufgerufen werden.\n"
+"Hier neu definierte Class-Patching-Funktionen werden mit der HandlerClass-"
+"Instanz als 'self' aufgerufen, nicht mit der Instanz der gepatchten Klasse. "
+"Dies kann den Zugriff auf Funktionen oder Variablen der gepatchten Klasse "
+"erschweren.\n"
+"Beim Class Patching außerhalb der HandlerClass-Klasse verwendet der "
+"Funktionsaufruf die Instanz der gepatchten Klasse als 'self'. "
 
 #. type: Labeled list
 #: src/gui/qtvcp.adoc:981
@@ -124037,14 +123905,12 @@ msgstr "*`getValue(name)`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:400
-#, fuzzy
-#| msgid "returns the named pin's value, use the full component/pin name."
 msgid ""
 "returns the named pin, signal, or parameter's value, use the full component."
 "pin name."
 msgstr ""
 "Gibt den Wert des angegebenen Pins zurück. Nutzt den vollständigen "
-"Komponenten-/Pin-Namen."
+"Komponenten.pin-Namen."
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:400
@@ -124859,13 +124725,12 @@ msgstr "from qtvcp.qt_makegui import VCPWindow\n"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:657
-#, fuzzy, no-wrap
-#| msgid "*Instantiate `VCPWindow` module*+ Add this Python code to your instantiate section:"
+#, no-wrap
 msgid ""
 "*Instantiate `VCPWindow` module*\n"
 "Add this Python code to your instantiate section:"
 msgstr ""
-"*VCPWindow-Modul instanziieren* +\n"
+"*VCPWindow-Modul instanziieren*\n"
 "Fügen Sie diesen Python-Code in Ihren instantiate-Abschnitt ein:"
 
 #. type: delimited block -
@@ -125607,10 +125472,8 @@ msgstr "Ein HAL-Pin, um den Dialog zu starten, und"
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1000
-#, fuzzy
-#| msgid "One to signify it's waiting for response."
 msgid "one to signify it is waiting for a response."
-msgstr "Einen, um anzuzeigen, dass auf eine Antwort gewartet wird."
+msgstr "einen, um anzuzeigen, dass auf eine Antwort gewartet wird."
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1002
@@ -125661,10 +125524,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1017
-#, fuzzy
-#| msgid "The callback functions would use this pattern:"
 msgid "The HAL pin names would use these patterns:"
-msgstr "Die Callback-Funktionen würden dieses Muster verwenden:"
+msgstr "Die HAL Pin Namen würden dieses Muster verwenden:"
 
 #. type: Labeled list
 #: src/gui/qtvcp-libraries.adoc:1018
@@ -125876,10 +125737,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1093
-#, fuzzy
-#| msgid "One to signify it's waiting for response."
 msgid "one to signify it's waiting for response."
-msgstr "Einen, um anzuzeigen, dass auf eine Antwort gewartet wird."
+msgstr "einen, um anzuzeigen, dass auf eine Antwort gewartet wird."
 
 #. type: Plain text
 #: src/gui/qtvcp-libraries.adoc:1095
@@ -129706,15 +129565,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:313
-#, fuzzy, no-wrap
-#| msgid ""
-#| "This example creates a _rectangular prism with opposite corners_ at the specified positions and edges parallel to the XYZ axes.\n"
-#| "the Z start coordinate will be controlled by the HAL pin 'Zstart'"
+#, no-wrap
 msgid ""
 "This example creates a _rectangular prism with opposite corners_ at the specified positions and edges parallel to the XYZ axes.\n"
 "The Z start coordinate will be controlled by the HAL pin 'Zstart'."
 msgstr ""
-"Erzeugt ein _rechteckiges Prisma mit gegenüberliegenden Ecken_ an den angegebenen Positionen und Kanten parallel zu den XYZ-Achsen.\n"
+"Erzeugt ein _rechteckiges Prisma mit gegenüberliegenden Ecken_ an den "
+"angegebenen Positionen und Kanten parallel zu den XYZ-Achsen.\n"
 "Die Z Start-Koordinate wird kontrolliert durch den HAL-Pin 'Zstart'."
 
 #. type: delimited block -
@@ -130002,16 +129859,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:413
-#, fuzzy, no-wrap
-#| msgid ""
-#| "The _name of the BIT HAL IN pin_ that will change the color.\n"
-#| "if hal_comp is 'None' then this must be the full name of a system pin other wise this is the pin name excluding the component name"
+#, no-wrap
 msgid ""
 "The _name of the BIT HAL IN pin_ that will change the color.\n"
 "if hal_comp is 'None' then this must be the full name of a system pin other wise this is the pin name excluding the component name."
 msgstr ""
 "Der _Name des BIT HAL IN-Pins_, der die Farbe ändern wird.\n"
-"Wenn `hal_comp` auf `None` gesetzt ist, dann muss dies der vollständige Name eines System-Pins sein, andernfalls ist dies der Pin-Name ohne den Komponentennamen."
+"Wenn `hal_comp` auf `None` gesetzt ist, dann muss dies der vollständige Name "
+"eines System-Pins sein, andernfalls ist dies der Pin-Name ohne den "
+"Komponentennamen."
 
 #. type: Title ===
 #: src/gui/qtvcp-vismach.adoc:414
@@ -130045,16 +129901,15 @@ msgstr "*`part = HALColorRGB([_part_], hal_comp, hal_pin, alpha=1.0)`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:428
-#, fuzzy, no-wrap
-#| msgid ""
-#| "The _name of the U32 HAL IN pin_ that will change the color.\n"
-#| "if hal_comp is 'None' then this must be the full name of a system pin other wise this is the pin name excluding the component name +"
+#, no-wrap
 msgid ""
 "The _name of the U32 HAL IN pin_ that will change the color.\n"
 "if hal_comp is 'None' then this must be the full name of a system pin other wise this is the pin name excluding the component name. +"
 msgstr ""
 "Der _Name des U32-HAL-Eingangspins_, der die Farbe ändert.\n"
-"Wenn `hal_comp` auf 'None' gesetzt ist, muss dies der vollständige Name eines Systempins sein, andernfalls ist es der Pin-Name ohne den Komponentennamen. +"
+"Wenn `hal_comp` auf 'None' gesetzt ist, muss dies der vollständige Name "
+"eines Systempins sein, andernfalls ist es der Pin-Name ohne den "
+"Komponentennamen. +"
 
 #. type: Labeled list
 #: src/gui/qtvcp-vismach.adoc:428
@@ -130197,30 +130052,23 @@ msgstr ""
 
 #. type: Title ===
 #: src/gui/qtvcp-vismach.adoc:480
-#, fuzzy, no-wrap
-#| msgid "Plot Color Based on Mtotion Type"
+#, no-wrap
 msgid "Plot Color Based on Motion Type"
-msgstr "Plot-Farbe basierend auf Bewegungstyp"
+msgstr "Plot-Farbe basierend auf Bewegungstyp (engl. motion type)"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:482
-#, fuzzy
-#| msgid ""
-#| "If you wish to plot different colors for different motions you need to "
-#| "add some more python code. +"
 msgid ""
 "If you wish to plot different colors for different motions you need to add "
 "some more Python code."
 msgstr ""
 "Wenn Sie verschiedene Bewegungen (engl. motions) in unterschiedlichen Farben "
-"darstellen möchten, müssen Sie zusätzlichen Python-Code hinzufügen. +"
+"darstellen möchten, müssen Sie zusätzlichen Python-Code hinzufügen."
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:484
-#, fuzzy
-#| msgid "add this at the top of the file:"
 msgid "Add this at the top of the file:"
-msgstr "fügen Sie dies am Anfang der Datei hinzu:"
+msgstr "Fügen Sie dies am Anfang der Datei hinzu:"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:492
@@ -130247,16 +130095,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:503
-#, fuzzy
-#| msgid ""
-#| "You can set DEFAULT, FEED, TRAVERSE, ARC, PROBE, ROTARYINDEX, TOOLCHANGE "
-#| "colors with setColorsAttribute()"
 msgid ""
 "You can set DEFAULT, FEED, TRAVERSE, ARC, PROBE, ROTARYINDEX, TOOLCHANGE "
 "colors with setColorsAttribute()."
 msgstr ""
 "Du kannst Farben zu DEFAULT, FEED, TRAVERSE, ARC, PROBE, ROTARYINDEX, "
-"TOOLCHANGE setzen mit setColorsAttribute()"
+"TOOLCHANGE setzen mit setColorsAttribute()."
 
 #. type: Title ===
 #: src/gui/qtvcp-vismach.adoc:504
@@ -130573,12 +130417,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/qtvcp-vismach.adoc:608
-#, fuzzy, no-wrap
-#| msgid ""
-#| "        # uncomment to change feed color\n"
-#| "        #v.setColorsAttribute('FEED',(0,1,0))\n"
-#| "        #  and to see all colors printed to the terminal\n"
-#| "        #print(v.colors)\n"
+#, no-wrap
 msgid ""
 "        # uncomment to change feed color\n"
 "        #v.setColorsAttribute('FEED',(0,1,0))\n"
@@ -131315,13 +131154,11 @@ msgstr "'backgroundColor': eine QColor Definition der Hintergrundfarbe."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:192
-#, fuzzy
-#| msgid "'backgroundColor': a QColor definition of the background color."
 msgid ""
 "'indicatorColor': a QColor definition of the optional single color current "
 "value bar."
 msgstr ""
-"'indicatorColor': eine QColor Definition der optinalen alleinigen Farbwert "
+"'indicatorColor': eine QColor Definition der optoinalen alleinigen Farbwert "
 "der bar."
 
 #. type: Plain text
@@ -132274,8 +132111,6 @@ msgstr "`TabWidget` - Tab Widget"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:461
-#, fuzzy
-#| msgid "This widget allows the tab height to be adjusted with stylesheets"
 msgid "This widget allows the tab height to be adjusted with stylesheets."
 msgstr ""
 "Dieses Widget ermöglicht es, die Tabulatorhöhe mit Stylesheets anzupassen."
@@ -133392,11 +133227,10 @@ msgstr "*`joint_number`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:723
-#, fuzzy
-#| msgid "Should be set to the appropriate joint number"
 msgid "Should be set to the appropriate joint number."
 msgstr ""
-"Sollte auf die entsprechende Gelenknummer (engl. joint number) gesetzt werden"
+"Sollte auf die entsprechende Gelenknummer (engl. joint number) gesetzt "
+"werden."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:723
@@ -133406,8 +133240,6 @@ msgstr "*`axis_letter`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:725
-#, fuzzy
-#| msgid "Should be set to the appropriate axis letter"
 msgid "Should be set to the appropriate axis letter."
 msgstr "Sollte auf den entsprechenden Achsen-Buchstaben gesetzt sein."
 
@@ -133425,10 +133257,8 @@ msgstr "*`showLast`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:730 src/gui/qtvcp-widgets.adoc:815
-#, fuzzy
-#| msgid "show the 'Set to last' action"
 msgid "Show the 'Set to last' action."
-msgstr "zeige die 'Setze ans Ende' (set to last) Aktion"
+msgstr "Zeige die 'Setze ans Ende' (set to last) Aktion."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:730 src/gui/qtvcp-widgets.adoc:815
@@ -133438,10 +133268,8 @@ msgstr "*`showDivide`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:732 src/gui/qtvcp-widgets.adoc:817
-#, fuzzy
-#| msgid "show the 'Divide by 2' action"
 msgid "Show the 'Divide by 2' action."
-msgstr "zeige die 'Teile durch 2' Aktion"
+msgstr "Zeige die 'Teile durch 2' Aktion."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:732 src/gui/qtvcp-widgets.adoc:817
@@ -133451,10 +133279,8 @@ msgstr "*`showGotoOrigin`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:734 src/gui/qtvcp-widgets.adoc:819
-#, fuzzy
-#| msgid "show the 'Go to G53/G5x origin' action"
 msgid "Show the 'Go to G53/G5x origin' action."
-msgstr "zeige die 'Gehe zu G53/G5x Ursprung' Aktion"
+msgstr "Zeige die 'Gehe zu G53/G5x Ursprung' Aktion."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:734 src/gui/qtvcp-widgets.adoc:819
@@ -133464,10 +133290,8 @@ msgstr "*`showZeroOrigin`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:736 src/gui/qtvcp-widgets.adoc:821
-#, fuzzy
-#| msgid "show the 'Zero Origin' action"
 msgid "Show the 'Zero Origin' action."
-msgstr "zeige die 'Null Ursprung' Aktion"
+msgstr "Zeige die 'Nulle Ursprung' Aktion."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:736 src/gui/qtvcp-widgets.adoc:821
@@ -133477,10 +133301,8 @@ msgstr "*`showSetOrigin`*"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:738 src/gui/qtvcp-widgets.adoc:823
-#, fuzzy
-#| msgid "show the 'Set Origin' action"
 msgid "Show the 'Set Origin' action."
-msgstr "zeige die 'Setze Ursprung' Aktion"
+msgstr "Zeige die 'Setze Ursprung' Aktion."
 
 #. type: Labeled list
 #: src/gui/qtvcp-widgets.adoc:738 src/gui/qtvcp-widgets.adoc:1701
@@ -138522,7 +138344,7 @@ msgstr ""
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2202
 msgid "*`SPEAK '_my message_'`*"
-msgstr "*`SPEAK '_my message_'`*"
+msgstr "*`SPEAK '_meine Nachricht_'`*"
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:2204
@@ -140008,10 +139830,10 @@ msgstr "images/qtvcp_machinelog_plain.png"
 
 #. type: Block title
 #: src/gui/qtvcp-widgets.adoc:2709
-#, fuzzy, no-wrap
-#| msgid "QtVCP `MachineLogDialog`: Machine and Debugging Logs Dialog Widget"
+#, no-wrap
 msgid "QtVCP `MachineLog`: Machine Events Log in `machine_log_severity` mode"
-msgstr "QtVCP `MachineLogDialog`: Dialog-Widget für Maschinen- und Debugging-Protokolle"
+msgstr ""
+"QtVCP `MachineLog`: Maschinen-Events Log im `machine_log_severity` Modus"
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:2710
@@ -141861,10 +141683,9 @@ msgstr "QtVCP NGCGUI: Gezeigt von QtDragon"
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3245
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_machinelog.png"
+#, no-wrap
 msgid "images/qtvcp_facing.png"
-msgstr "images/qtvcp_machinelog.png"
+msgstr "images/qtvcp_facing.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3247
@@ -141881,17 +141702,15 @@ msgstr "Loch-Kreis (engl. hole circle)"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/gui/qtvcp-widgets.adoc:3251
-#, fuzzy, no-wrap
-#| msgid "QtVCP NGCGUI: Shown from QtDragon"
+#, no-wrap
 msgid "QtVCP BHC: Shown from QtDragon"
-msgstr "QtVCP NGCGUI: Gezeigt von QtDragon"
+msgstr "QtVCP BHC: Gezeigt von QtDragon"
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3251
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_toolChooser.png"
+#, no-wrap
 msgid "images/qtvcp_boltholecircle.png"
-msgstr "images/qtvcp_toolChooser.png"
+msgstr "images/qtvcp_boltholecircle.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3253
@@ -141900,22 +141719,20 @@ msgstr "Bohren mehrerer Löcher auf einem Lochkreis."
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:3255
-#, fuzzy, no-wrap
-#| msgid "Hole Probe"
+#, no-wrap
 msgid "Hole Enlarge"
-msgstr "Lochsonde (engl. hole probe)"
+msgstr "Loch vergrößern"
 
 #. type: Target for macro image
 #: src/gui/qtvcp-widgets.adoc:3257
-#, fuzzy, no-wrap
-#| msgid "images/qtvcp_fileManager.png"
+#, no-wrap
 msgid "images/qtvcp_holeenlarge.png"
-msgstr "images/qtvcp_fileManager.png"
+msgstr "images/qtvcp_holeenlarge.png"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3259
 msgid "Use an end mill to enlarge a drilled hole."
-msgstr ""
+msgstr "Nutzt einen Fräser, um ein gebohrtes Loch zu vergrößern."
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:3261
@@ -150576,14 +150393,13 @@ msgstr "link:../man/man9/limit2.9.html[limit2]"
 
 #. type: Table
 #: src/hal/components.adoc:242
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Limits the output signal to fall between min and max.  Limit its slew rate to less than maxv per second.\n"
-#| "footnote:[When the input is a position, this means that 'position' and 'velocity' are limited.]"
+#, no-wrap
 msgid "Limits the output signal to fall between min and max.  Limit its slew rate to less than maxv per second.  footnote:[When the input is a position, this means that 'position' and 'velocity' are limited.]"
 msgstr ""
-"Begrenzt das Ausgangssignal auf den Bereich zwischen min und max.  Begrenzt seine Anstiegsgeschwindigkeit auf weniger als maxv pro Sekunde. \n"
-"footnote:[Wenn der Eingang eine Position ist, bedeutet dies, dass \"Position\" und \"Geschwindigkeit\" begrenzt sind.]"
+"Begrenzt das Ausgangssignal auf den Bereich zwischen min und max.  Begrenzt "
+"seine Anstiegsgeschwindigkeit auf weniger als maxv pro Sekunde.  footnote:["
+"Wenn der Eingang eine Position ist, bedeutet dies, dass \"Position\" und "
+"\"Geschwindigkeit\" begrenzt sind.]"
 
 #. type: Table
 #: src/hal/components.adoc:243
@@ -150593,18 +150409,16 @@ msgstr "link:../man/man9/limit3.9.html[limit3]"
 
 #. type: Table
 #: src/hal/components.adoc:244
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Limit the output signal to fall between min and max.\n"
-#| "Limit its slew rate to less than maxv per second. Limit its second derivative to less than MaxA per second squared footnote:[When\n"
-#| "the input is a position, this means that 'position', 'velocity', and 'acceleration' are limited.]."
+#, no-wrap
 msgid ""
 "Limit the output signal to fall between min and max.\n"
 "Limit its slew rate to less than maxv per second. Limit its second derivative to less than MaxA per second squared footnote:[When the input is a position, this means that 'position', 'velocity', and 'acceleration' are limited.]."
 msgstr ""
-"Begrenzen Sie das Ausgangssignal so, dass es zwischen min und max liegt. \n"
-"Begrenzen Sie die Anstiegsrate auf weniger als maxv pro Sekunde. Begrenzung der zweiten Ableitung auf weniger als MaxA pro Sekunde zum Quadrat footnote:[Wenn\n"
-"die Eingabe eine Position ist, bedeutet dies, dass \"Position\", \"Geschwindigkeit\" und \"Beschleunigung\" begrenzt sind]."
+"Begrenzen Sie das Ausgangssignal so, dass es zwischen min und max liegt.\n"
+"Begrenzen Sie die Anstiegsrate auf weniger als maxv pro Sekunde. Begrenzung "
+"der zweiten Ableitung auf weniger als MaxA pro Sekunde zum Quadrat footnote:["
+"Wenn die Eingabe eine Position ist, bedeutet dies, dass \"Position\", "
+"\"Geschwindigkeit\" und \"Beschleunigung\" begrenzt sind]."
 
 #. type: Table
 #: src/hal/components.adoc:245
@@ -151947,10 +151761,9 @@ msgstr "link:../man/man9/enum.9.html[enum]"
 
 #. type: Table
 #: src/hal/components.adoc:392
-#, fuzzy, no-wrap
-#| msgid "Temperature output values in Celsius."
+#, no-wrap
 msgid "Enumerate integer values into bits"
-msgstr "Temperatur-Ausgangswerte in Celsius."
+msgstr "Zerlegen einer Ganzzahl in einzelne Bits"
 
 #. type: Table
 #: src/hal/components.adoc:393
@@ -175591,10 +175404,9 @@ msgstr "elbpcom - Kommunikation mit Mesa-Ethernet-Karten"
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:9
-#, fuzzy, no-wrap
-#| msgid "Common options: "
+#, no-wrap
 msgid "Common options"
-msgstr "Gemeinsame Optionen: "
+msgstr "Gemeinsame Optionen"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:10
@@ -175607,10 +175419,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:10
-#, fuzzy, no-wrap
-#| msgid "Reading data: "
+#, no-wrap
 msgid "Reading data"
-msgstr "Daten auslesen: "
+msgstr "Daten auslesen"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:11
@@ -175623,10 +175434,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:11
-#, fuzzy, no-wrap
-#| msgid "Writing data: "
+#, no-wrap
 msgid "Writing data"
-msgstr "Schreiben von Daten: "
+msgstr "Schreiben von Daten"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:12
@@ -175637,10 +175447,10 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:12
-#, fuzzy, no-wrap
-#| msgid "Read and decode memory space info area: "
+#, no-wrap
 msgid "Read and decode memory space info area"
-msgstr "Lesen und Decodieren des Speicherplatz Info Bereichs (engl. space info area): "
+msgstr ""
+"Lesen und Decodieren des Speicherplatz Info Bereichs (engl. space info area)"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:13
@@ -175649,10 +175459,9 @@ msgstr "*elbpcom* [**--space=**_MEMSPACE_] *--read-info*"
 
 #. type: Labeled list
 #: src/man/man1/elbpcom.1.adoc:13
-#, fuzzy, no-wrap
-#| msgid "Sending arbitrary packets: "
+#, no-wrap
 msgid "Sending arbitrary packets"
-msgstr "Übermittlung beliebiger Pakete: "
+msgstr "Übermittlung beliebiger Pakete"
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:14
@@ -175671,14 +175480,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:24
-#, fuzzy
-#| msgid ""
-#| "For more information about the meaning of each address space, see the "
-#| "card documentation. Incorrect use of this utility can have negative "
-#| "effects such as changing the board's IP address or even corrupting the "
-#| "FPGA bitfile in the eeprom. For some tasks, such as updating FPGA "
-#| "bitfiles and setting IP addresses, *mesaflash*(1) is a more appropriate "
-#| "tool."
 msgid ""
 "For more information about the meaning of each address space, see the card "
 "documentation.  Incorrect use of this utility can have negative effects such "
@@ -175687,11 +175488,11 @@ msgid ""
 "addresses, *mesaflash*(1) is a more appropriate tool."
 msgstr ""
 "Weitere Informationen über die Bedeutung der einzelnen Adressräume finden "
-"Sie in der Dokumentation der Karte. Die falsche Verwendung dieses "
+"Sie in der Dokumentation der Karte.  Die falsche Verwendung dieses "
 "Dienstprogramms kann negative Auswirkungen haben, wie z. B. die Änderung der "
 "IP-Adresse der Karte oder sogar die Beschädigung der FPGA-Bitdatei im "
-"EEPROM. Für einige Aufgaben, wie das Aktualisieren von FPGA-Bitfiles und das "
-"Setzen von IP-Adressen, ist *mesaflash*(1) ein geeigneteres Werkzeug."
+"EEPROM.  Für einige Aufgaben, wie das Aktualisieren von FPGA-Bitfiles und "
+"das Setzen von IP-Adressen, ist *mesaflash*(1) ein geeigneteres Werkzeug."
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:26
@@ -175768,8 +175569,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/elbpcom.1.adoc:53
-#, fuzzy
-#| msgid "but notice its different treatment of byte order."
 msgid "Notice its different treatment of byte order."
 msgstr ""
 "Beachten Sie jedoch die unterschiedliche Behandlung der Bytereihenfolge."
@@ -176321,7 +176120,7 @@ msgstr "gs2_vfd - HAL Nicht-Echtzeit-Komponente für Automation Direct GS2 VFDs"
 #. type: Plain text
 #: src/man/man1/gs2_vfd.1.adoc:10
 msgid "*gs2_vfd* [OPTIONS]"
-msgstr "*gs2_vfd* [OPTIONS]"
+msgstr "*gs2_vfd* [OPTIONEN]"
 
 #. type: Plain text
 #: src/man/man1/gs2_vfd.1.adoc:15
@@ -176471,10 +176270,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/gs2_vfd.1.adoc:52
-#, fuzzy, no-wrap
-#| msgid "-A, --accel-seconds <n>"
+#, no-wrap
 msgid "-A, --accel-seconds _n_"
-msgstr "-A, --accel-seconds <n>"
+msgstr "-A, --accel-seconds _n_"
 
 #. type: Plain text
 #: src/man/man1/gs2_vfd.1.adoc:54
@@ -176485,10 +176283,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/gs2_vfd.1.adoc:55
-#, fuzzy, no-wrap
-#| msgid "-D, --decel-seconds <n>"
+#, no-wrap
 msgid "-D, --decel-seconds _n_"
-msgstr "-D, --decel-seconds <n>"
+msgstr "-D, --decel-seconds _n_"
 
 #. type: Plain text
 #: src/man/man1/gs2_vfd.1.adoc:59
@@ -179663,9 +179460,6 @@ msgstr "*halreport*"
 
 #. type: Plain text
 #: src/man/man1/halreport.1.adoc:16
-#, fuzzy
-#| msgid ""
-#| "Supports components made by halcompile and numerous legacy components"
 msgid "Supports components made by halcompile and numerous legacy components."
 msgstr ""
 "Untertstützt Komponenten die durch halcompile erstellt wurden und zahlreiche "
@@ -179780,19 +179574,14 @@ msgstr "--port _Port_"
 
 #. type: Plain text
 #: src/man/man1/halrmt.1.adoc:16
-#, fuzzy
-#| msgid ""
-#| "Waits for socket connections (telnet) on specified socket, without port "
-#| "specification it uses default port 5006.  (note: linuxcncrsh uses 5007 as "
-#| "default)"
 msgid ""
 "Waits for socket connections (telnet) on specified socket, without port "
 "specification it uses default port 5006.  (Note: linuxcncrsh uses 5007 as "
 "default.)"
 msgstr ""
 "Wartet auf Socket-Verbindungen (telnet) auf bestimmten Socket, ohne port-"
-"Angabe nutzt es den voreingestellten Port 5006.  (Bemerkung: linuxcncrsh ist "
-"voreingestellt auf Port 5007.)"
+"Angabe nutzt es den voreingestellten Port 5006.  "
+"(Bemerkung: linuxcncrsh ist voreingestellt auf Port 5007.)"
 
 #. type: Labeled list
 #: src/man/man1/halrmt.1.adoc:16
@@ -181044,8 +180833,6 @@ msgstr "--noprefs"
 
 #. type: Plain text
 #: src/man/man1/halshow.1.adoc:24
-#, fuzzy
-#| msgid "Don't use preference file to save settings"
 msgid "Don't use preference file to save settings."
 msgstr ""
 "Nutze keine Einstellungen-Datei (engl. preference file), um Einstellungen zu "
@@ -181104,17 +180891,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/halshow.1.adoc:43
-#, fuzzy
-#| msgid "Added button to expand/collapse the tree view"
 msgid "Added button to expand/collapse the tree view."
 msgstr ""
-"Zusätzlicher Button zum Ein- und Ausklappen in der Baum-Darstellung (tree "
-"view)."
+"Zusätzlicher Button zum Ein- und Ausklappen in der Baum-Darstellung "
+"(tree view)."
 
 #. type: Plain text
 #: src/man/man1/halshow.1.adoc:44
-#, fuzzy
-#| msgid "Added search entry"
 msgid "Added search entry."
 msgstr "Zusätzliches Eingabefeld für Suche."
 
@@ -181426,37 +181209,24 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/haltcl.1.adoc:58
-#, fuzzy
-#| msgid "haltcl: hal --commands\n"
 msgid "`haltcl: hal --commands`+"
-msgstr "haltcl: hal --commands\n"
+msgstr "`haltcl: hal --commands` +"
 
 #. type: Plain text
 #: src/man/man1/haltcl.1.adoc:60
-#, fuzzy
-#| msgid ""
-#| "addf alias delf delsig getp gets ptype stype help linkpp linkps linksp\n"
-#| "list loadrt loadusr lock net newsig save setexact_for_test_suite_only\n"
-#| "setp sets show source start status stop unalias unlinkp unload unloadrt\n"
-#| "unloadusr unlock waitusr\n"
 msgid ""
 "`addf alias delf delsig getp gets ptype stype help linkpp linkps linksp list "
 "loadrt loadusr lock net newsig save setexact_for_test_suite_only setp sets "
 "show source start status stop unalias unlinkp unload unloadrt unloadusr "
 "unlock waitusr`"
 msgstr ""
-"addf alias delf delsig getp gets ptype stype help linkpp linkps linksp\n"
-"list loadrt loadusr lock net newsig save setexact_for_test_suite_only\n"
-"setp sets show source start status stop unalias unlinkp unload unloadrt\n"
-"unloadusr unlock waitusr\n"
+"`addf alias delf delsig getp gets ptype stype help linkpp linkps linksp list "
+"loadrt loadusr lock net newsig save setexact_for_test_suite_only setp sets "
+"show source start status stop unalias unlinkp unload unloadrt unloadusr "
+"unlock waitusr`"
 
 #. type: Plain text
 #: src/man/man1/haltcl.1.adoc:64
-#, fuzzy
-#| msgid ""
-#| "Two of the augmented commands, 'list' and 'gets', require special "
-#| "treatment to avoid conflict with Tcl built-in commands having the same "
-#| "names. To use these commands, precede them with the keyword 'hal':"
 msgid ""
 "Two of the augmented commands, 'list' and 'gets', require special treatment "
 "to avoid conflict with Tcl built-in commands having the same names.  To use "
@@ -181464,7 +181234,7 @@ msgid ""
 msgstr ""
 "Zwei der erweiterten Befehle, 'list' und 'gets', erfordern eine besondere "
 "Behandlung, um Konflikte mit eingebauten Tcl-Befehlen gleichen Namens zu "
-"vermeiden. Um diese Befehle zu verwenden, stellen Sie ihnen das "
+"vermeiden.  Um diese Befehle zu verwenden, stellen Sie ihnen das "
 "Schlüsselwort 'hal' voran:"
 
 #. type: delimited block -
@@ -181496,7 +181266,7 @@ msgstr "halui - beobachten HAL-Pins und Befehl LinuxCNC durch NML"
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:10
 msgid "*halui* [*-ini* _<path-to-INI>_]"
-msgstr "*halui* [*-ini* _<path-to-INI>_]"
+msgstr "*halui* [*-ini* _<Pfad-zur-INI>_]"
 
 #. type: Plain text
 #: src/man/man1/halui.1.adoc:15
@@ -185024,8 +184794,8 @@ msgid ""
 "*inivar* *-var* _variable_ [*-sec* _section_] [*-num* _occurrence_number_] "
 "[*-tildeexpand*] [*-ini* _FILE_]"
 msgstr ""
-"*inivar* *-var* _variable_ [*-sec* _section_] [*-num* _occurrence_number_] "
-"[*-tildeexpand*] [*-ini* _FILE_]"
+"*inivar* *-var* _Variable_ [*-sec* _Abschnitt_] [*-num* _Auftreten-Nummer_] "
+"[*-tildeexpand*] [*-ini* _Datei_]"
 
 #. type: Plain text
 #: src/man/man1/inivar.1.adoc:17
@@ -185053,7 +184823,7 @@ msgstr ""
 #: src/man/man1/inivar.1.adoc:24
 #, no-wrap
 msgid "*-var* _variable_"
-msgstr "*-var* _variable_"
+msgstr "*-var* _Variable_"
 
 #. type: Plain text
 #: src/man/man1/inivar.1.adoc:27
@@ -185068,7 +184838,7 @@ msgstr ""
 #: src/man/man1/inivar.1.adoc:28
 #, no-wrap
 msgid "*-sec* _section_"
-msgstr "*-sec* _section_"
+msgstr "*-sec* _Abschnitt_"
 
 #. type: Plain text
 #: src/man/man1/inivar.1.adoc:30
@@ -185081,7 +184851,7 @@ msgstr ""
 #: src/man/man1/inivar.1.adoc:31
 #, no-wrap
 msgid "*-num* _occurrence_number_"
-msgstr "*-num* _occurrence_number_"
+msgstr "*-num* _Auftreten-Nummer_"
 
 #. type: Plain text
 #: src/man/man1/inivar.1.adoc:34
@@ -185760,10 +185530,6 @@ msgstr "lineardelta - Vismach Virtuelle Maschine GUI"
 
 #. type: Plain text
 #: src/man/man1/lineardelta.1.adoc:11
-#, fuzzy
-#| msgid ""
-#| "*lineardelta* is one of the sample *Vismach* GUIs for LinuxCNC, "
-#| "simulating a delta robot with linear actuators"
 msgid ""
 "*lineardelta* is one of the sample *Vismach* GUIs for LinuxCNC, simulating a "
 "delta robot with linear actuators."
@@ -186589,18 +186355,13 @@ msgstr "*set_timeout* _<timeout>_"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:221
-#, fuzzy
-#| msgid ""
-#| "With set, set the timeout for commands to return to <timeout> seconds.  "
-#| "Timeout is a real number. If it's <= 0.0, it means wait forever.  Default "
-#| "is 0.0, wait forever."
 msgid ""
 "With set, set the timeout for commands to return to <timeout> seconds.  "
 "_timeout_ is a real number. If it's <= 0.0, it means wait forever.  Default "
 "is 0.0, wait forever."
 msgstr ""
 "Mit set setzen Sie die Zeitspanne für die Rückkehr von Befehlen auf "
-"<timeout> Sekunden. Timeout ist eine reale Zahl. Wenn es <= 0.0 ist, "
+"_timeout_ Sekunden. Timeout ist eine reale Zahl. Wenn es <= 0.0 ist, "
 "bedeutet es, für immer zu warten.  Standard ist 0.0, warte für immer."
 
 #. type: Labeled list
@@ -186769,14 +186530,6 @@ msgstr "*spindle* { forward | reverse | increase | decrease | constant | off } {
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:269
-#, fuzzy
-#| msgid ""
-#| "With get, any parameter is ignored and the current spindle state is "
-#| "returned as \"forward\", \"reverse\", \"increase\", \"decrease\", or "
-#| "\"off\".  With set, sets the spindle as specified. Note that \"increase\" "
-#| "and \"decrease\" will cause a speed change in the corresponding direction "
-#| "until a \"constant\" command is sent.  If \"spindle\" is omitted, spindle "
-#| "0 is selected.  If -1, all spindles are selected."
 msgid ""
 "With get, any parameter is ignored and the current spindle state is returned "
 "as \"forward\", \"reverse\", \"increase\", \"decrease\", or \"off\".  With "
@@ -186790,23 +186543,17 @@ msgstr ""
 "zurückgegeben. Mit set wird die Spindel wie angegeben eingestellt. Beachten "
 "Sie, dass \"Erhöhen\" und \"Verringern\" eine Geschwindigkeitsänderung in "
 "der entsprechenden Richtung bewirken, bis ein \"Konstant\"-Befehl gesendet "
-"wird. Wird auf Die Angabe der \"spindel\" verzichtet, wird Spindel 0 "
+"wird. Wird auf Die Angabe der _<spindel>_ verzichtet, wird Spindel 0 "
 "gewählt. Bei -1 werden alle Spindeln ausgewählt."
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:270
-#, fuzzy, no-wrap
-#| msgid "*brake* { on | off } {<spindle>}"
+#, no-wrap
 msgid "*brake* { on | off } {_<spindle>_}"
-msgstr "*brake* { on | off } {<spindle>}"
+msgstr "*brake* { on | off } {_<spindle>_}"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:275
-#, fuzzy
-#| msgid ""
-#| "With get, any parameter is ignored and the current brake setting is "
-#| "returned.  With set, the brake is set as specified.  If \"spindle\" is "
-#| "omitted, spindle 0 is selected.  If -1, all spindles are selected."
 msgid ""
 "With get, any parameter is ignored and the current brake setting is "
 "returned.  With set, the brake is set as specified.  If _<spindle>_ is "
@@ -186814,7 +186561,7 @@ msgid ""
 msgstr ""
 "Bei get wird jeder Parameter ignoriert und die aktuelle Bremseinstellung "
 "zurückgegeben.  Mit set wird die Bremse wie angegeben eingestellt. Wird auf "
-"die Angabe der \"spindel\" verzichtet, wird die Spindel 0 gewählt. Bei -1 "
+"die Angabe der _<spindel>_ verzichtet, wird die Spindel 0 gewählt. Bei -1 "
 "werden alle Spindeln ausgewählt."
 
 #. type: Labeled list
@@ -186835,15 +186582,12 @@ msgstr "Gibt mit get den aktuell angewandten Werkzeuglängenversatz zurück."
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:282
-#, fuzzy, no-wrap
-#| msgid "*load_tool_table* <file>"
+#, no-wrap
 msgid "*load_tool_table* _<file>_"
-msgstr "*load_tool_table* <Datei>"
+msgstr "*load_tool_table* _<Datei>_"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:284
-#, fuzzy
-#| msgid "With set, loads the tool table specified by <file>."
 msgid "With set, loads the tool table specified by _<file>_."
 msgstr "Mit set wird die durch _<Datei>_ angegebene Werkzeugtabelle geladen."
 
@@ -186874,18 +186618,12 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:292
-#, fuzzy, no-wrap
-#| msgid "_jog joint_number_ | _axis_letter_ _<speed>_"
+#, no-wrap
 msgid "__jog joint_number__ | __axis_letter__ _<speed>_"
-msgstr "_jog joint_number_ | _axis_letter_ _<speed>_"
+msgstr "__jog joint_number__ | __axis_letter__ _<speed>_"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:295
-#, fuzzy
-#| msgid ""
-#| "With set, jog the specified joint or axis at <speed>; sign of speed is "
-#| "direction.  If TELEOP_ENABLE is OFF, use joint_number; If TELEOP_ENABLE "
-#| "is ON, use axis_letter."
 msgid ""
 "With set, jog the specified joint or axis at _<speed>_; sign of speed is "
 "direction.  If TELEOP_ENABLE is OFF, use joint_number; If TELEOP_ENABLE is "
@@ -186893,9 +186631,10 @@ msgid ""
 msgstr ""
 "Wenn gesetzt, wird das angegebene Gelenk oder die Achse mit Geschwindigkeit "
 "_<speed>_ verfahren; das Vorzeichen der Geschwindigkeit ist die Richtung.  "
-"Wenn TELEOP_ENABLE auf OFF gesetzt ist, wird _joint_number_ (Parameter für "
-"die Angabe der Gelenknummer) verwendet; wenn TELEOP_ENABLE auf ON gesetzt "
-"ist, wird _axis_letter_ (Parameter für die Angabe der Achse) verwendet."
+"Wenn TELEOP_ENABLE auf OFF gesetzt ist, wird _joint_number_ "
+"(Parameter für die Angabe der Gelenknummer) verwendet; wenn TELEOP_ENABLE "
+"auf ON gesetzt ist, wird _axis_letter_ (Parameter für die Angabe der Achse) "
+"verwendet."
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:296
@@ -186905,21 +186644,16 @@ msgstr "*jog_incr* __jog_number__ | __axis_letter__ __<speed>__ __<incr>__"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:300
-#, fuzzy
-#| msgid ""
-#| "With set, jog the indicated joint or axis by increment E<lt>incrE<gt> at "
-#| "the E<lt>speedE<gt>; sign of speed is direction.  If TELEOP_ENABLE is "
-#| "OFF, use joint_number; If TELEOP_ENABLE is ON, use axis_letter."
 msgid ""
 "With set, jog the indicated joint or axis by increment _<incr>_ at the "
 "_<speed>_; sign of speed is direction. If TELEOP_ENABLE is OFF, use "
 "__joint_number__.  If TELEOP_ENABLE is ON, use __axis_letter__."
 msgstr ""
 "Wenn gesetzt, wird das angegebene Gelenk oder die Achse um das Inkrement "
-"E<lt>incrE<gt> mit der E<lt>GeschwindigkeitE<gt> verfahren; das Vorzeichen "
-"der Geschwindigkeit ist die Richtung.  Wenn TELEOP_ENABLE auf OFF gesetzt "
-"ist, wird joint_number verwendet; wenn TELEOP_ENABLE auf ON gesetzt ist, "
-"wird axis_letter verwendet."
+"_<incr>_ mit der durch _<speed>_ angegebenen Geschwindigkeit verfahren; das "
+"Vorzeichen der Geschwindigkeit ist die Richtung.  Wenn TELEOP_ENABLE auf OFF "
+"gesetzt ist, wird __joint_number__ verwendet; wenn TELEOP_ENABLE auf ON "
+"gesetzt ist, wird __axis_letter__ verwendet."
 
 #. type: Labeled list
 #: src/man/man1/linuxcncrsh.1.adoc:301
@@ -186946,12 +186680,6 @@ msgstr "*spindle_override* _<Prozent>_ {__<Spindel>__}"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:309
-#, fuzzy
-#| msgid ""
-#| "With get, any parameter is ignored and the current spindle override is "
-#| "returned (as a percentage of commanded speed).  With set, sets the "
-#| "spindle override as specified.  If \"spindle\" is omitted, spindle 0 is "
-#| "selected. If -1, all spindles are selected."
 msgid ""
 "With get, any parameter is ignored and the current spindle override is "
 "returned (as a percentage of commanded speed).  With set, sets the spindle "
@@ -186961,7 +186689,7 @@ msgstr ""
 "Mit get wird jeder Parameter ignoriert und der aktuelle Spindel-Override "
 "zurückgegeben (als Prozentsatz der befohlenen Drehzahl).  Mit set wird der "
 "Spindel-Override wie angegeben eingestellt. Wird auf die Angabe der "
-"\"Spindel\" verzichtet, wird Spindel 0 gewählt. Bei -1 werden alle Spindeln "
+"_spindle_ verzichtet, wird Spindel 0 gewählt. Bei -1 werden alle Spindeln "
 "ausgewählt."
 
 #. type: Labeled list
@@ -187074,11 +186802,6 @@ msgstr "*joint_limit [{0|1|...}]*"
 
 #. type: Plain text
 #: src/man/man1/linuxcncrsh.1.adoc:336
-#, fuzzy
-#| msgid ""
-#| "With get, returns limit status of the specified joint as \"ok\", "
-#| "\"minsoft\", \"minhard\", \"maxsoft\", or \"maxhard\".  If no joint "
-#| "number is specified, returns the limit status of all joints."
 msgid ""
 "With get, returns limit status of the specified joint as \"ok\", "
 "\"minsoft\", \"minhard\", \"maxsoft\", or \"maxhard\".  If no joint number "
@@ -188052,16 +187775,12 @@ msgstr "melfagui - Vismach Virtual Machine-GUI"
 
 #. type: Plain text
 #: src/man/man1/melfagui.1.adoc:10
-#, fuzzy
-#| msgid ""
-#| "*melfagui* is one of the sample *Vismach* GUIs for LinuxCNC, simulating a "
-#| "Mitsubishi serial manipulator"
 msgid ""
 "*melfagui* is one of the sample *Vismach* GUIs for LinuxCNC, simulating a "
 "Mitsubishi serial manipulator."
 msgstr ""
 "* melfagui* ist eine der Beispiel-**Vismach**-GUIs für LinuxCNC, die einen "
-"Mitsubishi Serial Manipulator simuliert"
+"Mitsubishi Serial Manipulator simuliert."
 
 #. type: Plain text
 #: src/man/man1/melfagui.1.adoc:36 src/man/man1/millturn.1.adoc:38
@@ -188546,10 +188265,6 @@ msgstr "*--port* _devicename_"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:19
-#, fuzzy
-#| msgid ""
-#| "is optional as it defaults to `ttyS0``, a common alternative is `/dev/"
-#| "ttyUSB0`."
 msgid ""
 "is optional as it defaults to `ttyS0`, a common alternative is `/dev/"
 "ttyUSB0`."
@@ -188997,10 +188712,6 @@ msgstr "_VFD_NAME_**.stat-bit-7** (bit, out)"
 
 #. type: Plain text
 #: src/man/man1/mitsub_vfd.1.adoc:103
-#, fuzzy
-#| msgid ""
-#| "Raw status bit. Configure the VFD so that the function 'alarm' is "
-#| "assigned to status bit 7 (parameter 195 for 700 series)"
 msgid ""
 "Raw status bit. Configure the VFD so that the function 'alarm' is assigned "
 "to status bit 7 (parameter 195 for 700 series)."
@@ -191852,27 +191563,22 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/sim_pin.1.adoc:28
-#, fuzzy, no-wrap
-#| msgid ""
-#| "*Entry* Entry widget for value or a valid Tcl expression.\n"
-#| "*Set* Pushbutton to set new value from Entry (or use <RETURN>)\n"
-#| "*Reset* Pushbutton to reset to the value present on initiation If the input is a *bit* type, the GUI shows a single pushbutton that is controlled by radio-button selectors:"
+#, no-wrap
 msgid ""
 "*Entry* Entry widget for value or a valid Tcl expression.\n"
 "*Set* Pushbutton to set new value from Entry (or use <RETURN>).\n"
 "*Reset* Pushbutton to reset to the value present on initiation If the input is a *bit* type, the GUI shows a single pushbutton that is controlled by radio-button selectors:"
 msgstr ""
 "*Entry* Eingabefeld für einen Wert oder einen gültigen Tcl-Ausdruck.\n"
-"*Set* Button zum Setzen eines neuen Werts aus dem Eingabefeld (oder durch <RETURN>).\n"
-"*Reset* Button zum Zurücksetzen auf den Wert beim Start. Wenn der Eingang vom Typ *bit* ist, zeigt die GUI einen einzelne Button an, die über Optionsfeld-Auswahl gesteuert wird:"
+"*Set* Button zum Setzen eines neuen Werts aus dem Eingabefeld "
+"(oder durch <RETURN>).\n"
+"*Reset* Button zum Zurücksetzen auf den Wert beim Start. Wenn der Eingang "
+"vom Typ *bit* ist, zeigt die GUI einen einzelne Button an, die über "
+"Optionsfeld-Auswahl gesteuert wird:"
 
 #. type: Plain text
 #: src/man/man1/sim_pin.1.adoc:32
-#, fuzzy, no-wrap
-#| msgid ""
-#| "mode=**pulse** Pulse input to 1 for each pushbutton press\n"
-#| "mode=**toggle** Toggle input for each pushbutton press\n"
-#| "mode=**hold** Set input to 1 while pushbutton pressed"
+#, no-wrap
 msgid ""
 "mode=**pulse** Pulse input to 1 for each pushbutton press.\n"
 "mode=**toggle** Toggle input for each pushbutton press.\n"
@@ -193502,13 +193208,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/vfs11_vfd.1.adoc:175
-#, fuzzy
-#| msgid ""
-#| "See the LinuxCNC Integrators Manual for more information.  For a detailed "
-#| "register description of the Toshiba VFD's, see the \"TOSVERT VF-S11 "
-#| "Communications Function Instruction Manual\" (Toshiba document number "
-#| "E6581222)  and the \"TOSVERT VF-S11 Instruction manual\" (Toshiba "
-#| "document number E6581158)."
 msgid ""
 "See the LinuxCNC Integrators Manual for more information.  For a detailed "
 "register description of the Toshiba VFDs, see the \"TOSVERT VF-S11 "
@@ -193517,10 +193216,10 @@ msgid ""
 "number E6581158)."
 msgstr ""
 "Weitere Informationen finden Sie im LinuxCNC Integrators Manual. Eine "
-"detaillierte Registerbeschreibung der Toshiba VFDs finden Sie im \"TOSVERT "
-"VF-S11 Communications Function Instruction Manual\" (Toshiba Dokumentnummer "
-"E6581222) und im \"TOSVERT VF-S11 Instruction manual\" (Toshiba "
-"Dokumentnummer E6581158)."
+"detaillierte Registerbeschreibung der Toshiba VFDs finden Sie im "
+"\"TOSVERT VF-S11 Communications Function Instruction Manual\" "
+"(Toshiba Dokumentnummer E6581222) und im "
+"\"TOSVERT VF-S11 Instruction manual\" (Toshiba Dokumentnummer E6581158)."
 
 #. type: Plain text
 #: src/man/man1/vfs11_vfd.1.adoc:179
@@ -194423,44 +194122,38 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:273
-#, fuzzy
-#| msgid "The options dict would include: +"
 msgid "The settings available include:"
-msgstr "Das options dict würde beinhalten: +"
+msgstr "Die verfügbaren Einstellungen beinhalten:"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:274
 msgid "Specify button-cfg-file for standard layout1 or layout2,"
-msgstr ""
+msgstr "Spezifizieren der button-cfg-file für Standard layout1 oder layout2,"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:275
-#, fuzzy
-#| msgid "Letters from set of {x y z a b c u v w}"
 msgid "select axes (up to 4 axes from set of x y z a b c u v w),"
-msgstr "Buchstaben aus der Menge von {x y z a b c u v w}"
+msgstr "Festlegung der Achsen (bis zu 4 Achsen aus x y z a b c u v w),"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:276
 msgid "implement per-axis filtering coefficients,"
-msgstr ""
+msgstr "Implementieren der per-axis Filter-Koeffizienten,"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:277
 msgid "implement per-axis acceleration for mpg jogging,"
-msgstr ""
+msgstr "Implementieren der per-axis Beschleunigung für Handgerät (mpg)-Joggen,"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:278
-#, fuzzy
-#| msgid "parameter settings,"
 msgid "implement per-axis scale settings,"
-msgstr "Parameter-Einstellungen,"
+msgstr "Implementierung der Einstellung der Skalierung für jede Achse,"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:279
 msgid "select normal or velocity based jog modes,"
-msgstr ""
+msgstr "Auswahl normaler oder Geschwindigkeits-basierter Jogging-Modi,"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:280
@@ -194471,13 +194164,12 @@ msgstr ""
 #: src/man/man1/xhc-hb04.1.adoc:281
 msgid "option to initialize pin for inch or mm display icon,"
 msgstr ""
+"Option zur Initialisierung eines Pins für ein Zoll oder mm Display-Icon,"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:282
-#, fuzzy
-#| msgid "Jog to the required X/Y start position."
 msgid "option to require pendant on startup."
-msgstr "Joggen Sie zur gewünschten X/Y-Startposition."
+msgstr "Option die Handsteuerung (pendant) beim Programmstart zu verlangen."
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:284
@@ -194493,17 +194185,13 @@ msgstr "Verbinden einer Seite der Spule mit dem Ausgangspin."
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:286
-#, fuzzy
-#| msgid "Connect to halui.jog.N.minus."
 msgid "connect buttons to halui.* pins,"
-msgstr "Verbinden mit halui.jog.N.minus."
+msgstr "verbinden von Buttons mit halui.* Pins,"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:287
-#, fuzzy
-#| msgid "Connect to an input pin"
 msgid "connect buttons to motion.* pins."
-msgstr "An einen Eingangspin anschließen"
+msgstr "verbinden von Buttons mit motion.* Pins."
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:290
@@ -194548,19 +194236,15 @@ msgstr ""
 
 #. type: delimited block .
 #: src/man/man1/xhc-hb04.1.adoc:304
-#, fuzzy, no-wrap
-#| msgid ""
-#| "  halcmd show pin xhc-hb04       (show all xhc-hb04 pins)\n"
-#| "  halcmd show pin pendant_util   (show all pendant_util pins)\n"
-#| "  halcmd show sig pendant:       (show all pendant signals)\n"
+#, no-wrap
 msgid ""
 "halcmd show pin xhc-hb04       (show all xhc-hb04 pins)\n"
 "halcmd show pin pendant_util   (show all pendant_util pins)\n"
 "halcmd show sig pendant:       (show all pendant signals)\n"
 msgstr ""
-"  halcmd show pin xhc-hb04 (zeigt alle xhc-hb04 Pins an)\n"
-"  halcmd show pin pendant_util (zeigt alle pendant_util Pins)\n"
-"  halcmd show sig pendant: (zeigt alle Pendantsignale an)\n"
+"halcmd show pin xhc-hb04       (zeige alle xhc-hb04 Pins)\n"
+"halcmd show pin pendant_util   (zeige alle pendant_util Pins)\n"
+"halcmd show sig pendant:       (zeige alle pendant Signale)\n"
 
 #. type: Plain text
 #: src/man/man1/xhc-hb04.1.adoc:308
@@ -196838,10 +196522,6 @@ msgstr "xyzac-trt-gui - Vismach Virtuelle Maschine GUI"
 
 #. type: Plain text
 #: src/man/man1/xyzbc-trt-gui.1.adoc:11
-#, fuzzy
-#| msgid ""
-#| "*xyzbc-trt-gui* is one of the sample *Vismach* GUIs for LinuxCNC, "
-#| "simulating a 5-axis milling machine with tool-point kinematics"
 msgid ""
 "*xyzbc-trt-gui* is one of the sample *Vismach* GUIs for LinuxCNC, simulating "
 "a 5-axis milling machine with tool-point kinematics."
@@ -198751,9 +198431,9 @@ msgid ""
 "*hal_port_readable*, *hal_port_clear*, *hal_port_write*, "
 "*hal_port_writable*, *hal_port_buffer_size* may be called from realtime code."
 msgstr ""
-"*hal_port_read*, *hal_port_peek*, *hal_port_peek_commit*, "
-"*hal_port_readable*, *hal_port_clear*, *hal_port_write*, "
-"*hal_port_writable*, *hal_port_buffer_size* may be called from realtime code."
+"*hal_port_read*, *hal_port_peek*, *hal_port_peek_commit*, *hal_port_readable*"
+", *hal_port_clear*, *hal_port_write*, *hal_port_writable*, "
+"*hal_port_buffer_size*können durch realtime Code aufgerufen werden."
 
 #. type: Plain text
 #: src/man/man3/hal_port.3.adoc:132
@@ -200798,16 +200478,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man3/hm2_uart_setup.3.adoc:24
-#, fuzzy
-#| msgid ""
-#| "*hm2_uart_setup* Setup the bitrate for the UART named \"name\".  \"name\" "
-#| "is a unique string given to each UART during hostmot2 setup.  The names "
-#| "of the available UARTs are printed to standard output during the driver "
-#| "loading process and take the form: hm2___<board name>__.__<board index>__."
-#| "uart.__<index>__, for example `hm2_5i23.0.uart.0`.  The minimum bitrate "
-#| "is approximately 50 bps, and the maximum around the FPGA frequency, 48 "
-#| "MHz for a 5I23.  The UART function allows different RX and TX bitrates, "
-#| "but that is not currently supported by this driver"
 msgid ""
 "*hm2_uart_setup* Setup the bitrate for the UART named \"name\".  \"name\" is "
 "a unique string given to each UART during hostmot2 setup.  The names of the "
@@ -200826,7 +200496,7 @@ msgstr ""
 "Beispiel `hm2_5i23.0.uart.0`.  Die minimale Bitrate ist ungefähr 50 bps und "
 "die maximale um die FPGA-Frequenz, 48 MHz für einen 5I23. Die UART-Funktion "
 "erlaubt unterschiedliche RX- und TX-Bitraten, aber das wird derzeit von "
-"diesem Treiber nicht unterstützt"
+"diesem Treiber nicht unterstützt."
 
 #. type: Plain text
 #: src/man/man3/hm2_uart_setup.3.adoc:26
@@ -204962,7 +204632,7 @@ msgstr "debounce - Filterung verrauschter digitaler Eingänge"
 #. type: Plain text
 #: src/man/man9/debounce.9.adoc:10
 msgid "**loadrt debounce cfg=**__size__[,__size__,...]"
-msgstr "**loadrt debounce cfg=**__size__[,__size__,...]"
+msgstr "**loadrt debounce cfg=**__Größe__[,__Größe__,...]"
 
 #. type: Plain text
 #: src/man/man9/debounce.9.adoc:15
@@ -207670,19 +207340,12 @@ msgstr "+spi_probe* [Voreinstellung: 1]"
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:41
-#, fuzzy
-#| msgid ""
-#| "Probe SPI port and CE lines for a card. This is a bit-field indicating "
-#| "which combinations of SPI and CE should be probed: - 1 = SPI0/CE0, - 2 = "
-#| "SPI0/CE1, - 4 = SPI1/CE0, - 8 = SPI1/CE1, - 16 = SPI1/CE2."
 msgid ""
 "Probe SPI port and CE lines for a card. This is a bit-field indicating which "
 "combinations of SPI and CE should be probed:"
 msgstr ""
 "Testet den SPI-Port und die CE-Leitungen für eine Karte. Dies ist ein Bit-"
-"Feld, das angibt, welche Kombinationen von SPI und CE geprüft werden sollen: "
-"- 1 = SPI0/CE0, - 2 = SPI0/CE1, - 4 = SPI1/CE0, - 8 = SPI1/CE1, - 16 = SPI1/"
-"CE2."
+"Feld, das angibt, welche Kombinationen von SPI und CE geprüft werden sollen:"
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:42
@@ -207721,23 +207384,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:53
-#, fuzzy
-#| msgid ""
-#| "It is an error if a probe fails and the driver will abort. The SPI0/SPI1 "
-#| "peripherals are located at GPIO pins (with 40-pin I/O header pin-number "
-#| "in parentheses): - SPI0: MOSI=10(19), MISO=9(21), SCLK=11(23), CE0=8(24), "
-#| "CE1=7(26) - SPI1: MOSI=20(38), MISO=19(35), SCLK=21(40), CE0=18(12), "
-#| "CE1=17(11), CE2=16(36)"
 msgid ""
 "It is an error if a probe fails and the driver will abort. The SPI0/SPI1 "
 "peripherals are located at GPIO pins (with 40-pin I/O header pin-number in "
 "parentheses):"
 msgstr ""
 "Wenn eine Prüfung fehlschlägt, ist dies ein Fehler und der Treiber bricht "
-"ab. Die SPI0/SPI1 Peripheriegeräte befinden sich an GPIO-Pins (mit 40-Pin-I/"
-"O-Header-Pin-Nummern in Klammern):- SPI0: MOSI=10(19), MISO=9(21), "
-"SCLK=11(23), CE0=8(24), CE1=7(26) - SPI1: MOSI=20(38), MISO=19(35), "
-"SCLK=21(40), CE0=18(12), CE1=17(11), CE2=16(36)"
+"ab. Die SPI0/SPI1 Peripheriegeräte befinden sich an GPIO-Pins "
+"(mit 40-Pin-I/O-Header-Pin-Nummern in Klammern):"
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:54
@@ -207759,30 +207413,19 @@ msgstr "*spi_debug* [Voreinstellung: -1]"
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:61
-#, fuzzy
-#| msgid ""
-#| "Set the message level of the running process. The message level is set if "
-#| "*spi_debug* is set to a positive value between 0 and 5, where 0 means no "
-#| "messages at all and 5 means everything. A value of -1 does not touch the "
-#| "current message level."
 msgid ""
 "Set the message level of the running process.  The message level is set if "
 "*spi_debug* is set to a positive value between 0 and 5, where 0 means no "
 "messages at all and 5 means everything.  A value of -1 does not touch the "
 "current message level."
 msgstr ""
-"Setzt den Meldungspegel des laufenden Prozesses. Die Meldungsebene wird "
+"Setzt den Meldungspegel des laufenden Prozesses.  Die Meldungsebene wird "
 "gesetzt, wenn *spi_debug* auf einen positiven Wert zwischen 0 und 5 gesetzt "
-"wird, wobei 0 bedeutet, dass es keine Meldungen gibt und 5 alles. Ein Wert "
+"wird, wobei 0 bedeutet, dass es keine Meldungen gibt und 5 alles.  Ein Wert "
 "von -1 berührt die aktuelle Meldungsebene nicht."
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:65
-#, fuzzy
-#| msgid ""
-#| "Caveat Emptor: changing the message level is process-wide and all modules "
-#| "within the process will spit out messages at the requested level. This "
-#| "may cause quite some clutter in your terminal."
 msgid ""
 "Caveat Emptor: Changing the message level is process-wide and all modules "
 "within the process will spit out messages at the requested level.  This may "
@@ -207790,7 +207433,7 @@ msgid ""
 msgstr ""
 "Caveat Emptor: Das Ändern der Meldungsebene ist prozessweit und alle Module "
 "innerhalb des Prozesses werden Meldungen auf der gewünschten Ebene "
-"ausspucken. Dies kann ein ziemliches Durcheinander in Ihrem Terminal "
+"ausspucken.  Dies kann ein ziemliches Durcheinander in Ihrem Terminal "
 "verursachen."
 
 #. type: Plain text
@@ -208120,14 +207763,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:168
-#, fuzzy
-#| msgid ""
-#| "Writing to the 7i90 may be done faster than reading. This is especially "
-#| "important if you have \"long\" wires or any buffers on the SPI-bus path.  "
-#| "You can set the read clock frequency to a lower value (using "
-#| "*spiclk_rate_rd*) to counter the effects of the SPI-bus round-trip needed "
-#| "for read actions. For example, you can write at 41.67&#8239;MHz and read "
-#| "at 25.00&#8239;MHz."
 msgid ""
 "Writing to the 7i90 may be done faster than reading. This is especially "
 "important if you have \"long\" wires or any buffers on the SPI-bus path.  "
@@ -208136,22 +207771,16 @@ msgid ""
 "for read actions.  For example, you can write at 41.67&#8239;MHz and read at "
 "25.00&#8239;MHz."
 msgstr ""
-"Das Schreiben auf den 7i90 kann schneller erfolgen als das Lesen. Dies ist "
+"Das Schreiben auf den 7i90 kann schneller erfolgen als das Lesen.  Dies ist "
 "besonders wichtig, wenn Sie \"lange\" Drähte oder irgendwelche Puffer auf "
-"dem SPI-Bus Pfad haben. Sie können die Lesetaktfrequenz auf einen "
+"dem SPI-Bus Pfad haben . Sie können die Lesetaktfrequenz auf einen "
 "niedrigeren Wert einstellen (mit *spiclk_rate_rd*), um den Auswirkungen des "
-"SPI-Bus-Roundtrips entgegenzuwirken, der für Lesevorgänge erforderlich ist. "
+"SPI-Bus-Roundtrips entgegenzuwirken, der für Lesevorgänge erforderlich ist.  "
 "Zum Beispiel können Sie mit 41,67&#8239;MHz schreiben und mit 25&#8239;MHz "
 "lesen."
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:173
-#, fuzzy
-#| msgid ""
-#| "It should be noted that the Rpi3 *must* have an adequate 5V power supply "
-#| "and the power should be properly decoupled right on the 40-pin I/O "
-#| "header. At high speeds and noise on the supply, there is the possibility "
-#| "of noise throwing off the SoC's PLL(s), resulting in strange behaviour."
 msgid ""
 "It should be noted that the Rpi3 *must* have an adequate 5V power supply and "
 "the power should be properly decoupled right on the 40-pin I/O header.  At "
@@ -208160,49 +207789,31 @@ msgid ""
 msgstr ""
 "Es sollte beachtet werden, dass der Rpi3 über eine angemessene 5-V-"
 "Stromversorgung verfügen *muss* und die Stromversorgung sollte direkt am 40-"
-"poligen I/O-Header ordnungsgemäß entkoppelt sein. Bei hohen "
+"poligen I/O-Header ordnungsgemäß entkoppelt sein.  Bei hohen "
 "Geschwindigkeiten und Rauschen auf der Versorgung besteht die Möglichkeit, "
 "dass das Rauschen die PLL(s) des SoC stört, was zu einem seltsamen Verhalten "
 "führt."
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:176
-#, fuzzy
-#| msgid ""
-#| "For optimal performance on the Rpi3, you must disable the \"ondemand\" "
-#| "CPU frequency governor. You may add the following to your /etc/rc.local "
-#| "file: ``` echo -n 1200000 > /sys/devices/system/cpu/cpufreq/policy0/"
-#| "scaling_min_freq echo -n performance > /sys/devices/system/cpu/cpufreq/"
-#| "policy0/scaling_governor ```"
 msgid ""
 "For optimal performance on the Rpi3, you must disable the \"ondemand\" CPU "
 "frequency governor. You may add the following to your /etc/rc.local file:"
 msgstr ""
-"Für eine optimale Leistung des Rpi3 müssen Sie die \"On-Demand\"-CPU-"
+"Für eine optimale Leistung des RPi3 müssen Sie die \"On-Demand\"-CPU-"
 "Frequenzregelung deaktivieren. Sie können Folgendes in Ihre /etc/rc.local-"
-"Datei einfügen: ``` echo -n 1200000 > /sys/devices/system/cpu/cpufreq/"
-"policy0/scaling_min_freq echo -n performance > /sys/devices/system/cpu/"
-"cpufreq/policy0/scaling_governor ```"
+"Datei einfügen:"
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:181
-#, fuzzy
-#| msgid ""
-#| "For optimal performance on the Rpi3, you must disable the \"ondemand\" "
-#| "CPU frequency governor. You may add the following to your /etc/rc.local "
-#| "file: ``` echo -n 1200000 > /sys/devices/system/cpu/cpufreq/policy0/"
-#| "scaling_min_freq echo -n performance > /sys/devices/system/cpu/cpufreq/"
-#| "policy0/scaling_governor ```"
 msgid ""
 "``` echo -n 1200000 > /sys/devices/system/cpu/cpufreq/policy0/"
 "scaling_min_freq echo -n performance > /sys/devices/system/cpu/cpufreq/"
 "policy0/scaling_governor ```"
 msgstr ""
-"Für eine optimale Leistung des Rpi3 müssen Sie die \"On-Demand\"-CPU-"
-"Frequenzregelung deaktivieren. Sie können Folgendes in Ihre /etc/rc.local-"
-"Datei einfügen: ``` echo -n 1200000 > /sys/devices/system/cpu/cpufreq/"
-"policy0/scaling_min_freq echo -n performance > /sys/devices/system/cpu/"
-"cpufreq/policy0/scaling_governor ```"
+"``` echo -n 1200000 > /sys/devices/system/cpu/cpufreq/policy0/"
+"scaling_min_freq echo -n performance > /sys/devices/system/cpu/cpufreq/"
+"policy0/scaling_governor ```"
 
 #. type: Plain text
 #: src/man/man9/hm2_rpspi.9.adoc:183
@@ -208788,16 +208399,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:137
-#, fuzzy
-#| msgid ""
-#| "The requested firmware _F_ is fetched by udev, which searches for the "
-#| "firmware in the system's firmware search path, usually /lib/firmware.  "
-#| "_F_ typically has the form \"hm2/<BoardType>/file.bit\"; a typical value "
-#| "for _F_ might be \"hm2/5i20/SVST8_4.BIT\".  The hostmot2 firmware files "
-#| "are supplied by the hostmot2-firmware packages, available from https:://"
-#| "linuxcnc.org[linuxcnc.org] and can normally be installed by entering the "
-#| "command \"sudo apt-get install hostmot2-firmware-5i23\" to install the "
-#| "support files for the 5I23 for example."
 msgid ""
 "The requested firmware _F_ is fetched by udev, which searches for the "
 "firmware in the system's firmware search path, usually /lib/firmware.  _F_ "
@@ -208812,11 +208413,10 @@ msgstr ""
 "des Systems, normalerweise /lib/firmware, nach der Firmware sucht. F hat "
 "normalerweise die Form \"<BoardType>/file.bit\"; ein typischer Wert für _F_ "
 "könnte \"hm2/5i20/SVST8_4.BIT\" sein. Die hostmot2-Firmware-Dateien werden "
-"von den hostmot2-Firmware-Paketen geliefert, die von https://linuxcnc."
-"org[linuxcnc.org] erhältlich sind und normalerweise durch Eingabe des "
-"Befehls \"sudo apt-get install hostmot2-firmware-5i23\" installiert werden "
-"können, um beispielsweise die Unterstützungsdateien für den 5I23 zu "
-"installieren."
+"von den hostmot2-Firmware-Paketen geliefert, die von https://linuxcnc.org"
+"[linuxcnc.org] erhältlich sind und normalerweise durch Eingabe des Befehls "
+"\"sudo apt-get install hostmot2-firmware-5i23\" installiert werden können, "
+"um beispielsweise die Unterstützungsdateien für den 5I23 zu installieren."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:142
@@ -209427,13 +209027,6 @@ msgstr "position-interpolated (float out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:334
-#, fuzzy
-#| msgid ""
-#| "Encoder interpolated position in position units (count / scale). Only "
-#| "valid when velocity is approximately constant and the time between counts "
-#| "is less than the velocity timeout parameter value. Do not use for "
-#| "position control. Useful for spindle synchronized moves with low "
-#| "resolution encoders."
 msgid ""
 "Encoder interpolated position in position units (count / scale).  Only valid "
 "when velocity is approximately constant and the time between counts is less "
@@ -209443,8 +209036,8 @@ msgstr ""
 "Encoder interpolierte Position in Positionseinheiten (Zählung / Skala). Nur "
 "gültig, wenn die Geschwindigkeit annähernd konstant ist und die Zeit "
 "zwischen den Zählungen kleiner ist als der Wert des Parameters "
-"Geschwindigkeits-Timeout. Nicht für die Lageregelung verwenden. Nützlich für "
-"spindelsynchronisierte Bewegungen mit Encodern mit niedriger Auflösung."
+"Geschwindigkeits-Timeout.  Nicht für die Lageregelung verwenden. Nützlich "
+"für spindelsynchronisierte Bewegungen mit Encodern mit niedriger Auflösung."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:334
@@ -209487,21 +209080,16 @@ msgstr "reset (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:343
-#, fuzzy
-#| msgid ""
-#| "When this pin is True, the count and position pins are set to 0 (the "
-#| "value of the velocity pin is not affected by this). The driver does not "
-#| "reset this pin to FALSE after resetting the count to 0, that is the "
-#| "user's job."
 msgid ""
 "When this pin is True, the count and position pins are set to 0 (the value "
 "of the velocity pin is not affected by this).  The driver does not reset "
 "this pin to FALSE after resetting the count to 0, that is the user's job."
 msgstr ""
 "Wenn dieser Pin True ist, werden die Zähl- und Positionspins auf 0 "
-"festgelegt (der Wert des Geschwindigkeits-Pins wird dadurch nicht "
-"beeinflusst). Der Treiber setzt diesen Pin nicht auf FALSE zurück, nachdem "
-"er die Anzahl auf 0 zurückgesetzt hat, dh die Aufgabe des Benutzers."
+"festgelegt "
+"(der Wert des Geschwindigkeits-Pins wird dadurch nicht beeinflusst).  Der "
+"Treiber setzt diesen Pin nicht auf FALSE zurück, nachdem er die Anzahl auf 0 "
+"zurückgesetzt hat, dh die Aufgabe des Benutzers."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:343 src/man/man9/hostmot2.9.adoc:984
@@ -209511,12 +209099,6 @@ msgstr "index-enable (bit in/out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:347
-#, fuzzy
-#| msgid ""
-#| "When this pin is set to True, (and no-clear-on-index is false)  the count "
-#| "(and therefore also position) are reset to zero on the next Index (Phase-"
-#| "Z) pulse. At the same time, index-enable is reset to zero to indicate "
-#| "that the pulse has occurred."
 msgid ""
 "When this pin is set to True, (and no-clear-on-index is false)  the count "
 "(and therefore also position) are reset to zero on the next Index (Phase-Z) "
@@ -209525,7 +209107,7 @@ msgid ""
 msgstr ""
 "Wenn dieser Pin auf True gesetzt ist, (und no-clear-on-index ist false) so "
 "wird der Zählerstand (und damit auch die Position) beim nächsten Indeximpuls "
-"(Phase-Z) auf Null zurückgesetzt. Gleichzeitig wird Index-Enable auf Null "
+"(Phase-Z) auf Null zurückgesetzt.  Gleichzeitig wird index-enable auf Null "
 "zurückgesetzt, um anzuzeigen, dass der Impuls stattgefunden hat."
 
 #. type: Labeled list
@@ -209536,23 +209118,17 @@ msgstr "no-clear-on-index (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:350
-#, fuzzy
-#| msgid ""
-#| "When this pin is set to True, the count (and therefore also position)  "
-#| "are NOT reset to zero on the next Index (Phase\\-Z) pulse.  On an index "
-#| "event the latched count and position will be set to indicate the count "
-#| "and position where the index occured."
 msgid ""
 "When this pin is set to True, the count (and therefore also position) are "
 "NOT reset to zero on the next Index (Phase\\-Z) pulse.  On an index event "
 "the latched count and position will be set to indicate the count and "
 "position where the index occured."
 msgstr ""
-"Wenn dieser Pin auf **True** gesetzt ist, wird der Zähler (und damit auch "
-"die Position) **nicht** beim nächsten Index- (Phase-Z-) Puls auf null "
-"zurückgesetzt. Bei einem Index-Ereignis werden der gespeicherte Zählerstand "
-"und die Position so gesetzt, dass sie den Zählerstand und die Position "
-"angeben, an denen der Index aufgetreten ist."
+"Wenn dieser Pin auf **True** gesetzt ist, wird der Zähler "
+"(und damit auch die Position) **nicht** beim nächsten Index- (Phase\\-Z-) "
+"Puls auf null zurückgesetzt. Bei einem Index-Ereignis werden der "
+"gespeicherte Zählerstand und die Position so gesetzt, dass sie den "
+"Zählerstand und die Position angeben, an denen der Index aufgetreten ist."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:350 src/man/man9/hostmot2.9.adoc:992
@@ -209562,23 +209138,17 @@ msgstr "probe-enable (bit in/out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:354
-#, fuzzy
-#| msgid ""
-#| "When this pin is set to True, the encoder count (and therefore also "
-#| "position) are latched on the the next probe active edge. At the same "
-#| "time, probe-enable is reset to zero to indicate that latch event has "
-#| "occurred. (only present if supported by firmware)"
 msgid ""
 "When this pin is set to True, the encoder count (and therefore also "
 "position) are latched on the the next probe active edge.  At the same time, "
 "probe-enable is reset to zero to indicate that latch event has occurred.  "
 "(only present if supported by firmware)"
 msgstr ""
-"Wenn dieser Pin auf True gesetzt ist, wird der Encoder-Zählerstand (und "
-"damit auch die Position) bei der nächsten aktiven Flanke des Tasters "
+"Wenn dieser Pin auf True gesetzt ist, wird der Encoder-Zählerstand "
+"(und damit auch die Position) bei der nächsten aktiven Flanke des Tasters "
 "zwischengespeichert. Gleichzeitig wird probe-enable auf Null zurückgesetzt, "
-"um anzuzeigen, dass das Latch-Ereignis eingetreten ist. (nur vorhanden wenn "
-"durch Firmware unterstützt)"
+"um anzuzeigen, dass das Latch-Ereignis eingetreten ist. "
+"(nur vorhanden wenn durch Firmware unterstützt)"
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:354 src/man/man9/hostmot2.9.adoc:997
@@ -209588,18 +209158,13 @@ msgstr "probe-invert (bit r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:357
-#, fuzzy
-#| msgid ""
-#| "If set to True, the rising edge of the probe input pin triggers the latch "
-#| "event (if probe-enable is True). If set to False, the falling edge "
-#| "triggers. (only present if supported by firmware)"
 msgid ""
 "If set to True, the rising edge of the probe input pin triggers the latch "
 "event (if probe-enable is True).  If set to False, the falling edge "
 "triggers. (only present if supported by firmware)"
 msgstr ""
 "Bei True löst die steigende Flanke des Sondeneingangspins das Latch-Ereignis "
-"aus (wenn Probe-Enable True ist). Bei False löst die fallende Flanke das "
+"aus (wenn Probe-Enable True ist).  Bei False löst die fallende Flanke das "
 "Ereignis aus. (nur vorhanden wenn durch Firmware unterstützt)"
 
 #. type: Labeled list
@@ -209674,16 +209239,12 @@ msgstr "quad-error-enable (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:370
-#, fuzzy
-#| msgid ""
-#| "When this pin is True quadrature error reporting is enabled. When False, "
-#| "existing quadrature errors are cleared and error reporting is disabled."
 msgid ""
 "When this pin is True quadrature error reporting is enabled.  When False, "
 "existing quadrature errors are cleared and error reporting is disabled."
 msgstr ""
 "Wenn dieser Pin auf True steht, ist die Meldung von Quadraturfehlern "
-"aktiviert. Wenn er auf False steht, werden vorhandene Quadraturfehler "
+"aktiviert.  Wenn er auf False steht, werden vorhandene Quadraturfehler "
 "gelöscht und die Meldung von Fehlern ist deaktiviert."
 
 #. type: Labeled list
@@ -209761,13 +209322,6 @@ msgstr "hm2_XXXX.N.encoder.hires-timestamp (bit in)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:389
-#, fuzzy
-#| msgid ""
-#| "When this pin is True the encoder timestamp counter frequency is ca. 10 "
-#| "MHz when False the timestamp counter frequency is ca. 2&#8201;MHz.  This "
-#| "should be set True for frequency counting applications to improve the "
-#| "resolution.  It should be set False when servo thread periods longer than "
-#| "1&#8201;ms are used."
 msgid ""
 "When this pin is True the encoder timestamp counter frequency is ca. 10 "
 "MHz.  When False the timestamp counter frequency is ca. 2&#8201;MHz.  This "
@@ -209776,10 +209330,10 @@ msgid ""
 "1&#8201;ms are used."
 msgstr ""
 "Wenn dieser Pin True ist, beträgt die Frequenz des Zeitstempelzählers "
-"~10&#8201;MHz, wenn False, beträgt die Frequenz des Zeitstempelzählers "
-"~2&#8201;MHz. Dies sollte bei Frequenzzählungsanwendungen auf True gesetzt "
-"werden, um die Auflösung zu verbessern. Er sollte auf False gesetzt werden, "
-"wenn Servogewindeperioden von mehr als 1&#8201;ms verwendet werden."
+"~10&#8201;MHz.  Wenn False, beträgt die Frequenz des Zeitstempelzählers "
+"~2&#8201;MHz.  Dies sollte bei Frequenzzählungsanwendungen auf True gesetzt "
+"werden, um die Auflösung zu verbessern.  Er sollte auf False gesetzt werden, "
+"wenn Servo-Thread-Perioden von mehr als 1&#8201;ms verwendet werden."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:391 src/man/man9/hostmot2.9.adoc:643
@@ -209877,14 +209431,6 @@ msgstr "filter (bit r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:415
-#, fuzzy
-#| msgid ""
-#| "If set to True (the default), the quadrature counter needs 15 sample "
-#| "clocks to register a change on any of the three input lines (any pulse "
-#| "shorter than this is rejected as noise). If set to False, the quadrature "
-#| "counter needs only 3 clocks to register a change. The default encoder "
-#| "sample clock runs at approximately 25 to 33 MHz but can be changed "
-#| "globally with the sample-frequency or muxed-sample-frequency pin."
 msgid ""
 "If set to True (the default), the quadrature counter needs 15 sample clocks "
 "to register a change on any of the three input lines (any pulse shorter than "
@@ -209895,11 +209441,12 @@ msgid ""
 msgstr ""
 "Bei der Einstellung True (Standardeinstellung) benötigt der Quadraturzähler "
 "15 Abtasttakte, um eine Änderung auf einer der drei Eingangsleitungen zu "
-"registrieren (jeder Impuls, der kürzer ist als dieser Wert, wird als "
-"Rauschen verworfen). Bei der Einstellung False benötigt der Quadraturzähler "
-"nur 3 Takte, um eine Änderung zu registrieren. Der Standard-Abtasttakt des "
-"Encoders liegt bei etwa 25 bis 33 MHz, kann aber global mit dem Sample-"
-"Frequenz- oder Muxed-Sample-Frequenz-Pin geändert werden."
+"registrieren "
+"(jeder Impuls, der kürzer ist als dieser Wert, wird als Rauschen verworfen). "
+"Bei der Einstellung False benötigt der Quadraturzähler nur 3 Takte, um eine "
+"Änderung zu registrieren. Der Standard-Abtasttakt des Encoders liegt bei "
+"etwa 25 bis 33&#8201;MHz, kann aber global mit dem Sample-Frequenz- oder "
+"Muxed-Sample-Frequenz-Pin geändert werden."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:415
@@ -210106,14 +209653,19 @@ msgstr "b: (Boolesch)."
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:476
-#, fuzzy, no-wrap
-#| msgid "(bit, out) hm2_XXXX.N.ssi.MM.<name>.  If any bits in the designated field width are non-zero then the HAL pin will be \"True\".  (bit, out) hm2_XXXX.N.ssi.MM.<name>-not. An inverted version of the above, the HAL pin will be \"True\" if all bits in the field are zero."
+#, no-wrap
 msgid ""
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>.\n"
 "If any bits in the designated field width are non-zero then the HAL pin will be \"True\".\n"
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>-not.\n"
 "An inverted version of the above, the HAL pin will be \"True\" if all bits in the field are zero."
-msgstr "(bit, out) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>. Wenn irgendwelche Bits in der angegebenen Feldbreite nicht Null sind, ist der HAL-Pin \"True\".  (bit, out) hm2_XXXX.N.ssi.MM.<name>-not. Eine negierte Version des obigen Beispiels, der HAL-Pin ist \"True\", wenn alle Bits im Feld Null sind."
+msgstr ""
+"(bit, out) hm2_XXXX.N.ssi.MM.<name>.\n"
+"Wenn irgendwelche Bits in der angegebenen Feldbreite nicht Null sind, ist "
+"der HAL-Pin \"True\".\n"
+"(bit, out) hm2_XXXX.N.ssi.MM.<name>-not.\n"
+"Eine negierte Version des obigen Beispiels, der HAL-Pin ist \"True\", wenn "
+"alle Bits im Feld Null sind."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:477 src/man/man9/hostmot2.9.adoc:536
@@ -210145,12 +209697,15 @@ msgstr "s: (mit Vorzeichen)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:487
-#, fuzzy, no-wrap
-#| msgid "(float, out) hm2_XXXX.N.ssi.MM.<name>.  The value of the bits interpreted as a 2s complement signed number then scaled similarly to the unsigned variant, except symmetrical around zero."
+#, no-wrap
 msgid ""
 "(float, out) hm2_XXXX.N.ssi.MM.<name>.\n"
 "The value of the bits interpreted as a 2s complement signed number then scaled similarly to the unsigned variant, except symmetrical around zero."
-msgstr "(float, out) hm2_XXXX.N.ssi.MM.<name>.  Der Wert der Bits, interpretiert als vorzeichenbehaftete Zahl im Zweierkomplement, dann ähnlich skaliert wie die vorzeichenlose Variante, außer symmetrisch um Null."
+msgstr ""
+"(float, out) hm2_XXXX.N.ssi.MM.<name>.\n"
+"Der Wert der Bits, interpretiert als vorzeichenbehaftete Zahl im "
+"Zweierkomplement, dann ähnlich skaliert wie die vorzeichenlose Variante, "
+"außer symmetrisch um Null."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:488 src/man/man9/hostmot2.9.adoc:542
@@ -210160,14 +209715,18 @@ msgstr "f: (BitFeld)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:493
-#, fuzzy, no-wrap
-#| msgid "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN.  The value of each individual bit in the data field. NN starts at 00 up to the number of bits in the field. (bit, out) hm2_XXXX.N.ssi.MM.<name>-NN-not. An inverted version of the individual bit values."
+#, no-wrap
 msgid ""
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN.\n"
 "The value of each individual bit in the data field. NN starts at 00 up to the number of bits in the field.\n"
 "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN-not.\n"
 "An inverted version of the individual bit values."
-msgstr "(bit, out) hm2_XXXX.N.ssi.MM.<name>-NN.  Der Wert jedes einzelnen Bits im Datenfeld. NN beginnt bei 00 und reicht bis zur Anzahl der Bits im Feld. (bit, out) hm2_XXXX.N.ssi.MM.<name>-NN-not. Eine invertierte Version der einzelnen Bit-Werte."
+msgstr ""
+"(bit, out) hm2_XXXX.N.ssi.MM.<Name>-NN.\n"
+"Der Wert jedes einzelnen Bits im Datenfeld. NN beginnt bei 00 und reicht bis "
+"zur Anzahl der Bits im Feld.\n"
+"(bit, out) hm2_XXXX.N.ssi.MM.<Name>-NN-not.\n"
+"Eine invertierte Version der einzelnen Bit-Werte."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:494 src/man/man9/hostmot2.9.adoc:543
@@ -210177,13 +209736,7 @@ msgstr "e: (Encoder)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:504
-#, fuzzy, no-wrap
-#| msgid ""
-#| " (s32, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.count. The lower 32 bits of the total encoder counts. This value is reset both by the ...reset and the ...index-enable pins.\n"
-#| " (s32, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.rawcounts. The lower 32 bits of the total encoder counts. The pin is not affected by reset and index.\n"
-#| " (float, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.position. The encoder position in machine units. This is calculated from the full 64-bit buffers so will show a True value even after the counts pins have wrapped. It is zeroed by reset and index enable.\n"
-#| " (bit, IO) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.index-enable. When this pin is set \"True\" the module will wait until the raw encoder counts next passes through an integer multiple of the number of counts specified by counts-per-rev parameter and then it will zero the counts and position pins, and set the index-enable pin back to \"False\" as a signal to the system that \"index\" has been passed.  this pin is used for spindle-synchronised motion and index-homing.\n"
-#| " (bit, in) (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.reset. When this pin is set high the counts and position pins are zeroed.\n"
+#, no-wrap
 msgid ""
 "(s32, out) hm2_XXXX.N.ssi.MM.<name>.count.\n"
 "The lower 32 bits of the total encoder counts. This value is reset both by the ...reset and the ...index-enable pins.\n"
@@ -210196,11 +209749,27 @@ msgid ""
 "(bit, in) (bit, out) hm2_XXXX.N.ssi.MM.<name>.reset.\n"
 "When this pin is set high the counts and position pins are zeroed."
 msgstr ""
-" (s32, out) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>.count. Die unteren 32 Bits der Gesamtzählung des Encoders. Dieser Wert wird sowohl durch die ...reset- als auch durch die ...index-enable-Pins zurückgesetzt.\n"
-" (s32, out) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>.rawcounts. Die unteren 32 Bits der Gesamtzählungen des Encoders. Der Pin wird von Reset und Index nicht beeinflusst.\n"
-" (float, out) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>.position. Die Encoderposition in Maschineneinheiten. Sie wird aus den vollen 64-Bit-Puffern berechnet und zeigt daher einen True-Wert an, auch nachdem die Zählpins umgeschlagen sind. Sie wird durch Reset und Index-Enable auf Null gesetzt.\n"
-" (Bit, IO) hm2_XXXX.N.ssi.MM.E<lt>NameE<gt>.index-enable. Wenn dieser Pin auf \"True\" gesetzt ist, wartet das Modul, bis der Roh-Encoder ein ganzzahliges Vielfaches der im Parameter counts-per-rev angegebenen Anzahl von Zählungen durchläuft, und setzt dann die Pins für Zählungen und Position auf Null und den Pin für die Index-Freigabe wieder auf \"False\", um dem System zu signalisieren, dass der \"Index\" durchlaufen wurde.\n"
-" (bit, in) (bit, out) hm2_XXXX.N.ssi.MM.E<lt>nameE<gt>.reset. Wenn dieser Pin auf High gesetzt wird, werden die Zähl- und Positionspins auf Null gesetzt.\n"
+"(s32, out) hm2_XXXX.N.ssi.MM.<Name>.count.\n"
+"Die unteren 32 Bits der Gesamtzählung des Encoders. Dieser Wert wird sowohl "
+"durch die ...reset- als auch durch die ...index-enable-Pins zurückgesetzt.\n"
+"(s32, out) hm2_XXXX.N.ssi.MM.<Name>.rawcounts.\n"
+"Die unteren 32 Bits der Gesamtzählungen des Encoders. Der Pin wird von Reset "
+"und Index nicht beeinflusst.\n"
+"(float, out) hm2_XXXX.N.ssi.MM.<Name>.position.\n"
+"Die Encoderposition in Maschineneinheiten. Sie wird aus den vollen 64-Bit-"
+"Puffern berechnet und zeigt daher einen True-Wert an, auch nachdem die "
+"Zählpins umgeschlagen sind. Sie wird durch Reset und Index-Enable auf Null "
+"gesetzt.\n"
+"(Bit, IO) hm2_XXXX.N.ssi.MM.<Name>.index-enable.\n"
+"Wenn dieser Pin auf \"True\" gesetzt ist, wartet das Modul, bis der Roh-"
+"Encoder ein ganzzahliges Vielfaches der im Parameter counts-per-rev "
+"angegebenen Anzahl von Zählungen durchläuft, und setzt dann die Pins für "
+"Zählungen und Position auf Null und den Pin für die Index-Freigabe wieder "
+"auf \"False\", um dem System zu signalisieren, dass der \"Index\" "
+"durchlaufen wurde.\n"
+"(bit, in) (bit, out) hm2_XXXX.N.ssi.MM.E<Name>.reset.\n"
+"Wenn dieser Pin auf High gesetzt wird, werden die Zähl- und Positionspins "
+"auf Null gesetzt."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:504
@@ -210210,13 +209779,6 @@ msgstr "h: (Split-Encoder, Bits höherer Ordnung)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:508
-#, fuzzy
-#| msgid ""
-#| "Some encoders (Including Fanuc) place the encoder part-turn counts and "
-#| "full-turn counts in separate, non-contiguous fields. This tag defines the "
-#| "high-order bits of such an encoder module. There can be only one h and "
-#| "one l tag per channel, the behaviour with multiple such channels will be "
-#| "undefined."
 msgid ""
 "Some encoders (Including Fanuc) place the encoder part-turn counts and full-"
 "turn counts in separate, non-contiguous fields.  This tag defines the high-"
@@ -210225,8 +209787,8 @@ msgid ""
 msgstr ""
 "Bei einigen Encodern (einschließlich Fanuc) werden die Teil- und "
 "Gesamtumdrehungszahlen in separaten, nicht zusammenhängenden Feldern "
-"gespeichert. Dieses Tag definiert die Bits höherer Ordnung eines solchen "
-"Encoder-Moduls. Es kann nur ein h- und ein l-Tag pro Kanal geben, das "
+"gespeichert.  Dieses Tag definiert die Bits höherer Ordnung eines solchen "
+"Encoder-Moduls.  Es kann nur ein h- und ein l-Tag pro Kanal geben, das "
 "Verhalten bei mehreren solcher Kanäle ist undefiniert."
 
 #. type: Labeled list
@@ -210264,14 +209826,6 @@ msgstr "m: (Multi-turn)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:518
-#, fuzzy
-#| msgid ""
-#| "This is a modifier that indicates that the following format string is a "
-#| "multi-turn encoder. This is only valid for encoders (e, h l). A jump in "
-#| "encoder position of more than half the full scale is interpreted as a "
-#| "full turn and the counts are wrapped. With a multi-turn encoder this is "
-#| "only likely to be a data glitch and will lead to a permanent offset. This "
-#| "flag endures that such encoders will never wrap."
 msgid ""
 "This is a modifier that indicates that the following format string is a "
 "multi-turn encoder.  This is only valid for encoders (e, h l).  A jump in "
@@ -210321,13 +209875,6 @@ msgstr "hm2_XXXX.N.ssi.timer-number-num (s32 r/w)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:531
-#, fuzzy
-#| msgid ""
-#| "This parameter allocates the SSI module to a specific hm2dpll timer "
-#| "instance. This pin is only of use in firmwares which contain a hm2dpll "
-#| "function and will default to 1 in cases where there is such a function, "
-#| "and 0 if there is not. The pin can be used to disable reads of the "
-#| "encoder, by setting to a nonexistent timer number, or to 0."
 msgid ""
 "This parameter allocates the SSI module to a specific hm2dpll timer "
 "instance.  This pin is only of use in firmwares which contain a hm2dpll "
@@ -210719,11 +210266,6 @@ msgstr "rawcounts (s32, out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:621
-#, fuzzy
-#| msgid ""
-#| "This is identical to the counts pin, except it is not reset by the "
-#| "\"index\" or \"reset\" pins. This is the pin which would be linked to the "
-#| "bldc HAL component if the resolver was being used to commutate a motor."
 msgid ""
 "This is identical to the counts pin, except it is not reset by the \"index\" "
 "or \"reset\" pins.  This is the pin which would be linked to the bldc HAL "
@@ -210788,12 +210330,6 @@ msgstr "index-enable (bit, in/out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:638
-#, fuzzy
-#| msgid ""
-#| "When this pin is set high the position and counts pins will be reset the "
-#| "next time the resolver passes through the zero position. At the same time "
-#| "the pin is driven low to indicate to connected modules that the index has "
-#| "been seen, and that the counters have been reset."
 msgid ""
 "When this pin is set high the position and counts pins will be reset the "
 "next time the resolver passes through the zero position.  At the same time "
@@ -210814,10 +210350,6 @@ msgstr "error (bit, out)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:641
-#, fuzzy
-#| msgid ""
-#| "Indicates an error in the particular channel. If this value is \"True\" "
-#| "then the reported position and velocity are invalid."
 msgid ""
 "Indicates an error in the particular channel.  If this value is \"True\" "
 "then the reported position and velocity are invalid."
@@ -210893,16 +210425,6 @@ msgstr "excitation-khz (float, read/write)"
 
 #. type: Plain text
 #: src/man/man9/hostmot2.9.adoc:665
-#, fuzzy
-#| msgid ""
-#| "This pin sets the excitation frequency for the resolver. This pin is "
-#| "module-level rather than instance-level as all resolvers share the same "
-#| "excitation frequency. Valid values are 10 (ca. 10 kHz), 5 (ca. 5 kHz)  "
-#| "and 2.5 (ca. 2.5 kHz). The actual frequency depends on the FPGA "
-#| "frequency, and they correspond to CLOCK_LOW/5000, CLOCK_LOW/10000 and "
-#| "CLOCK_LOW/20000 respectively. The parameter will be set to the closest "
-#| "available of the three frequencies. A value of -1 (the default)  "
-#| "indicates that the current setting should be retained."
 msgid ""
 "This pin sets the excitation frequency for the resolver.  This pin is module-"
 "level rather than instance-level as all resolvers share the same excitation "
@@ -210913,14 +210435,15 @@ msgid ""
 "three frequencies.  A value of -1 (the default) indicates that the current "
 "setting should be retained."
 msgstr ""
-"Mit diesem Pin wird die Erregungsfrequenz für den Resolver eingestellt. "
+"Mit diesem Pin wird die Erregungsfrequenz für den Resolver eingestellt.  "
 "Dieser Pin ist eher auf Modulebene als auf Instanzebene angesiedelt, da alle "
-"Resolver die gleiche Erregungsfrequenz haben. Gültige Werte sind 10 (~10 "
-"kHz), 5 (~5 kHz) und 2,5 (~2,5 kHz). Die tatsächliche Frequenz hängt von der "
-"FPGA-Frequenz ab und entspricht jeweils CLOCK_LOW/5000, CLOCK_LOW/10000 und "
-"CLOCK_LOW/20000. Der Parameter wird auf die nächstgelegene der drei "
-"verfügbaren Frequenzen gesetzt. Ein Wert von -1 (der Standardwert) bedeutet, "
-"dass die aktuelle Einstellung beibehalten werden soll."
+"Resolver die gleiche Erregungsfrequenz haben.  Gültige Werte sind 10 "
+"(~10&#8201;kHz), 5 (~5&#8201;kHz) und 2,5 (~2,5&#8201;kHz). Die tatsächliche "
+"Frequenz hängt von der FPGA-Frequenz ab und entspricht jeweils CLOCK_LOW/"
+"5000, CLOCK_LOW/10000 und CLOCK_LOW/20000. Der Parameter wird auf die "
+"nächstgelegene der drei verfügbaren Frequenzen gesetzt. Ein Wert von -1 "
+"(der Standardwert) bedeutet, dass die aktuelle Einstellung beibehalten "
+"werden soll."
 
 #. type: Labeled list
 #: src/man/man9/hostmot2.9.adoc:666
@@ -217787,14 +217310,18 @@ msgstr "rosekins - Kinematik für einen Rosenmotor"
 
 #. type: Plain text
 #: src/man/man9/rosekins.9.adoc:17
-#, fuzzy, no-wrap
-#| msgid "joint_0 linear, transverse (perpendicular to spindle) joint_1 linear, longitudinal (parallel to spindle identity to z) joint_2 rotary, spindle (workholding, not tool holding, e.g. not a highspeed spindle)"
+#, no-wrap
 msgid ""
 "joint_0 linear,\n"
 "transverse (perpendicular to spindle) joint_1 linear,\n"
 "longitudinal (parallel to spindle identity to z) joint_2 rotary,\n"
 "spindle (workholding, not tool holding, e.g. not a highspeed spindle)"
-msgstr "joint_0 linear, transversal (senkrecht zur Spindel) joint_1 linear, längs (parallel zur Spindel, Identität zu z) joint_2 rotierend, Spindel (Werkstückaufnahme, nicht Werkzeugaufnahme, z.B. keine Hochgeschwindigkeitsspindel)"
+msgstr ""
+"joint_0 linear,\n"
+"transversal (senkrecht zur Spindel) joint_1 linear,\n"
+"längs (parallel zur Spindel, Identität zu z) joint_2 rotierend,\n"
+"Spindel (Werkstückaufnahme, nicht Werkzeugaufnahme, z.B. keine "
+"Hochgeschwindigkeitsspindel)"
 
 #. type: Labeled list
 #: src/man/man9/rosekins.9.adoc:20
@@ -218103,7 +217630,7 @@ msgid ""
 msgstr ""
 "*NOTE:* Dieses recht klobige Dienstprogramm wird nicht mehr benötigt, außer "
 "zum Flashen neuer Smart-Serial-Remote-Firmware.  Smart-serial Remote-"
-"Parameter können jetzt in der HAL-Datei auf normale Weise eingestellt werden"
+"Parameter können jetzt in der HAL-Datei auf normale Weise eingestellt werden."
 
 #. type: delimited block -
 #: src/man/man9/setsserial.9.adoc:27
@@ -218697,40 +218224,29 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:44
-#, fuzzy, no-wrap
-#| msgid "run_state (u32, ro)::"
+#, no-wrap
 msgid ".run_state (u32, ro)"
-msgstr "run_state (u32, ro)::"
+msgstr ".run_state (u32, ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:46
-#, fuzzy
-#| msgid ""
-#| "Shows the state of the sserial communications state-machine. This pin "
-#| "will generally show a value of 0x03 in normal operation, 0x07 in setup "
-#| "mode and 0x00 when the \"run\" pin is false."
 msgid ""
 "Shows the state of the sserial communications state-machine.  This pin will "
 "generally show a value of 0x03 in normal operation, 0x07 in setup mode and "
 "0x00 when the \"run\" pin is false."
 msgstr ""
-"Zeigt den Zustand der Statusmaschine für die serielle Kommunikation an. "
+"Zeigt den Zustand der Statusmaschine für die serielle Kommunikation an.  "
 "Dieser Pin zeigt im Allgemeinen einen Wert von 0x03 im Normalbetrieb, 0x07 "
 "im Setup-Modus und 0x00, wenn der \"run\"-Pin falsch ist."
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:47
-#, fuzzy, no-wrap
-#| msgid "error-count (u32, ro)::"
+#, no-wrap
 msgid ".error-count (u32, ro)"
-msgstr "error-count (u32, ro)::"
+msgstr ".error-count (u32, ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:48
-#, fuzzy
-#| msgid ""
-#| "Indicates the state of the Smart Serial error handler, see the parameters "
-#| "section for more details."
 msgid ""
 "Indicates the state of the Smart Serial error handler, see the parameters "
 "section for more details."
@@ -218778,18 +218294,6 @@ msgstr ".fault-lim (u32 r/w)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:67
-#, fuzzy
-#| msgid ""
-#| "When the fault counter reaches this threshold the Smart Serial interface "
-#| "on the corresponding port will be stopped and an error printed in dmesg. "
-#| "Together these three pins allow for control over the degree of fault- "
-#| "tolerance allowed in the interface. The default values mean that if more "
-#| "than one transaction in ten fails, more than 20 times, then a hard error "
-#| "will be raised. If the increment were to be set to zero then no error "
-#| "would ever be raised, and the system would carry on regardless. "
-#| "Conversely setting decrement to zero, threshold to 1 and limit to 1 means "
-#| "that absolutely no errors will be tolerated. (This structure is copied "
-#| "directly from vehicle ECU practice.)"
 msgid ""
 "When the fault counter reaches this threshold the Smart Serial interface on "
 "the corresponding port will be stopped and an error printed in dmesg. "
@@ -218811,7 +218315,7 @@ msgstr ""
 "Inkrement auf Null gesetzt, würde nie ein Fehler ausgelöst, und das System "
 "würde trotzdem weiterlaufen. Umgekehrt bedeutet die Einstellung von "
 "decrement auf Null, threshold auf 1 und limit auf 1, dass absolut keine "
-"Fehler toleriert werden. (Diese Struktur ist direkt aus der Praxis der "
+"Fehler toleriert werden.  (Diese Struktur ist direkt aus der Praxis der "
 "Fahrzeugsteuergeräte übernommen)"
 
 #. type: Plain text
@@ -218827,12 +218331,6 @@ msgstr ""
 
 #. type: delimited block =
 #: src/man/man9/sserial.9.adoc:76
-#, fuzzy
-#| msgid ""
-#| "Because a Smart-Serial remote can only communicate non-process data to "
-#| "the host card in setup mode, it is necessary to stop and re-start the "
-#| "smart-serial port associated with the card to alter the value of a "
-#| "parameter."
 msgid ""
 "Because a Smart-Serial remote can only communicate non-process data to the "
 "host card in setup mode, it is necessary to stop and re-start the smart-"
@@ -218845,19 +218343,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:79
-#, fuzzy
-#| msgid ""
-#| "ALSO NOTE: in the case of parameters beginning with \"nv\" (which are "
-#| "stored in non-volatile memory) the effect will not be seen until after "
-#| "the next power cycle of the drive."
 msgid ""
 "In the case of parameters beginning with \"nv\" (which are stored in non-"
 "volatile memory) the effect will not be seen until after the next power "
 "cycle of the drive."
 msgstr ""
-"Bei Parametern, die mit \"nv\" beginnen (die im nichtflüchtigen Speicher "
-"abgelegt werden), wird die Auswirkung erst nach dem nächsten Einschalten des "
-"Umrichters sichtbar."
+"Bei Parametern, die mit \"nv\" beginnen "
+"(die im nichtflüchtigen Speicher abgelegt werden), wird die Auswirkung erst "
+"nach dem nächsten Einschalten des Umrichters sichtbar."
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:82
@@ -218877,18 +218370,13 @@ msgstr "GERÄTE"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:87
-#, fuzzy
-#| msgid ""
-#| "The other pins and parameters created in HAL depend on the devices "
-#| "detected. The following list of Smart Serial devices is by no means "
-#| "exhaustive."
 msgid ""
 "The other pins and parameters created in HAL depend on the devices "
 "detected.  The following list of Smart Serial devices is by no means "
 "exhaustive."
 msgstr ""
 "Die anderen in HAL erstellten Pins und Parameter hängen von den erkannten "
-"Geräten (engl. devices) ab. Die folgende Liste der Smart-Serial-Geräte ist "
+"Geräten (engl. devices) ab.  Die folgende Liste der Smart-Serial-Geräte ist "
 "keineswegs erschöpfend."
 
 #. type: Title ===
@@ -219026,10 +218514,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:136
-#, fuzzy
-#| msgid ""
-#| "The following parameters are exported.  See the PDF documentation "
-#| "downloadable from Mesa for further details:"
 msgid ""
 "The following parameters are exported. See the PDF documentation "
 "downloadable from Mesa for further details:"
@@ -219202,10 +218686,6 @@ msgstr "serial_number (u32, ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:166
-#, fuzzy
-#| msgid ""
-#| "The serial number of the connected drive This is also shown on the label "
-#| "on the drive."
 msgid ""
 "The serial number of the connected drive. This is also shown on the label on "
 "the drive."
@@ -219449,10 +218929,9 @@ msgstr ""
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:219
-#, fuzzy, no-wrap
-#| msgid ".7i70.0.0.nvunitnumber (u32 ro)"
+#, no-wrap
 msgid ".7i76.0.0.nvunitnumber (u32 ro)"
-msgstr ".7i70.0.0.nvunitnumber (u32 ro)"
+msgstr ".7i76.0.0.nvunitnumber (u32 ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:221
@@ -219620,15 +219099,11 @@ msgstr ".7i77.0.0.output-__NN__ (bit out)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:247
-#, fuzzy
-#| msgid ""
-#| "(_NN_ = 0 to 15). 16 digital outputs.  The sense of the signal can be set "
-#| "via a parameter."
 msgid ""
 "(_NN_ = 0 to 15). 16 digital outputs. The sense of the signal can be set via "
 "a parameter."
 msgstr ""
-"(_NN_ = 0 bis 15). 16 digitale Ausgänge.  Der Sinn (engl. sense) des Signals "
+"(_NN_ = 0 bis 15). 16 digitale Ausgänge. Der Sinn (engl. sense) des Signals "
 "kann über einen Parameter eingestellt werden."
 
 #. type: Labeled list
@@ -219651,15 +219126,11 @@ msgstr ".7i77.0.0.spinout (float in)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:250
-#, fuzzy
-#| msgid ""
-#| "This controls the analog output of the 7I77.  This is intended as a speed "
-#| "control signal for a VFD."
 msgid ""
 "This controls the analog output of the 7I77. This is intended as a speed "
 "control signal for a VFD."
 msgstr ""
-"Dies steuert den Analogausgang des 7I77.  Dies ist als "
+"Dies steuert den Analogausgang des 7I77. Dies ist als "
 "Drehzahlregelungssignal für einen VFD vorgesehen."
 
 #. type: Labeled list
@@ -219908,14 +219379,18 @@ msgstr ".7i69.0.0.nvbaudrate (u32 ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:294
-#, fuzzy, no-wrap
-#| msgid "(u32 ro) .7i69.0.0.nvunitnumber: Indicates the serial number of the device and should match a sticker on the card.  This can be useful for working out which card is which."
+#, no-wrap
 msgid ""
 "Indicates the vbaud rate. This probably should not be altered.\n"
 ".7i69.0.0.nvunitnumber (u32 ro)::\n"
 "  Indicates the serial number of the device and should match a sticker on the card.\n"
 "  This can be useful for working out which card is which.\n"
-msgstr "(u32 ro) .7i69.0.0.nvunitnumber: Gibt die Seriennummer des Geräts an und sollte mit einem Aufkleber auf der Karte übereinstimmen. Dies kann nützlich sein, um herauszufinden, welche Karte welche ist."
+msgstr ""
+"Gibt die vbaud Rate an. Dies sollte wahrscheinlich nicht geändert werden.\n"
+".7i69.0.0.nvunitnumber (u32 ro):\n"
+"  Gibt die Seriennummer des Geräts an und sollte mit einem Aufkleber auf der "
+"Karte übereinstimmen.\n"
+"  Dies kann nützlich sein, um herauszufinden, welche Karte welche ist.\n"
 
 #. type: Labeled list
 #: src/man/man9/sserial.9.adoc:294
@@ -219939,15 +219414,11 @@ msgstr ".7i69.0.0.swrevision (u32 ro)"
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:299 src/man/man9/sserial.9.adoc:331
 #: src/man/man9/sserial.9.adoc:361
-#, fuzzy
-#| msgid ""
-#| "The onboard firmware revision number.  Utilities exist to update and "
-#| "change this firmware."
 msgid ""
 "The onboard firmware revision number. Utilities exist to update and change "
 "this firmware."
 msgstr ""
-"Die Revisionsnummer der Onboard-Firmware.  Es gibt Dienstprogramme zur "
+"Die Revisionsnummer der Onboard-Firmware. Es gibt Dienstprogramme zur "
 "Aktualisierung und Änderung dieser Firmware."
 
 #. type: Title ===
@@ -219990,8 +219461,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:315
-#, fuzzy
-#| msgid "Input mode (48 bits input data only"
 msgid "Input mode (48 bits input data only)"
 msgstr "Input Modus (nur 48 Bits Daten-Eingabe)"
 
@@ -220076,10 +219545,6 @@ msgstr ".7i70.0.0.nvwatchdogtimeout (u32 ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:330 src/man/man9/sserial.9.adoc:360
-#, fuzzy
-#| msgid ""
-#| "The sserial remote watchdog timeout.  This is separate from the Anything-"
-#| "IO card timeout.  This is unlikely to need to be changed."
 msgid ""
 "The sserial remote watchdog timeout. This is separate from the Anything-IO "
 "card timeout. This is unlikely to need to be changed."
@@ -220169,10 +219634,6 @@ msgstr ".7i71.0.0.nvunitnumber (u32 ro)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:359
-#, fuzzy
-#| msgid ""
-#| "Indicates the serial number of the device and should match a sticker on "
-#| "the card.  This can be useful for determining which card is which."
 msgid ""
 "Indicates the serial number of the device and should match a sticker on the "
 "card. This can be useful for determining which card is which."
@@ -220254,17 +219715,12 @@ msgstr ".7i73.0.0.analogin__N__ (float out)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:387
-#, fuzzy
-#| msgid ""
-#| "Analogue inputs. Up to 8 channels may be available dependent on software "
-#| "and hardware configuration modes (see the PDF manual downloadable from "
-#| "https://www.mesanet.com)."
 msgid ""
 "Analogue inputs.  Up to 8 channels may be available dependent on software "
 "and hardware configuration modes (see the PDF manual downloadable from "
 "https://www.mesanet.com)."
 msgstr ""
-"Analoge Eingänge. Abhängig von der Software- und Hardwarekonfiguration "
+"Analoge Eingänge.  Abhängig von der Software- und Hardwarekonfiguration "
 "können bis zu 8 Kanäle verfügbar sein (siehe das PDF-Handbuch, das von "
 "https://www.mesanet.com heruntergeladen werden kann)."
 
@@ -220293,10 +219749,6 @@ msgstr ".7i73.0.1.display32 (nur Modus 2) (u32 in)"
 
 #. type: Plain text
 #: src/man/man9/sserial.9.adoc:393
-#, fuzzy
-#| msgid ""
-#| "4 bytes of data for LCD display.  This mode is not supported by the HAL "
-#| "\"lcd\" component."
 msgid ""
 "4 bytes of data for LCD display. This mode is not supported by the HAL "
 "\"lcd\" component."
@@ -223888,52 +223340,38 @@ msgstr "Pro-Achse Bewegungs (engl. Motion)-HAL Pins"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:52
-#, fuzzy
-#| msgid "For each axis letter (*L* in xyzabcuvw)"
 msgid "For each axis letter (*_L_* in xyzabcuvw)"
-msgstr "Für jeden Achsenbuchstaben (*L* in xyzabcuvw)"
+msgstr "Für jeden Achsenbuchstaben (*_L_* in xyzabcuvw)"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:54
-#, fuzzy
-#| msgid "*axis.L.eoffset-enable* Input(bit): enable"
 msgid "*axis._L_.eoffset-enable* Input(bit): enable"
 msgstr "*axis._L_.eoffset-enable* Input(bit): Aktivieren"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:55
-#, fuzzy
-#| msgid "*axis.L.eoffset-scale* Input(float): scale factor"
 msgid "*axis._L_.eoffset-scale* Input(float): scale factor"
-msgstr "*axis.L.eoffset-scale* Input(float): Skalierungsfaktor"
+msgstr "*axis._L_.eoffset-scale* Input(float): Skalierungsfaktor"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:56
-#, fuzzy
-#| msgid "*axis.L.eoffset-counts* Input(s32): input to counts register"
 msgid "*axis._L_.eoffset-counts* Input(s32): input to counts register"
-msgstr "*axis.L.eoffset-counts* Input(s32): Eingabe in das Zählregister"
+msgstr "*axis._L_.eoffset-counts* Input(s32): Eingabe in das Zählregister"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:57
-#, fuzzy
-#| msgid "*axis.L.eoffset-clear* Input(bit): clear requested offset"
 msgid "*axis._L_.eoffset-clear* Input(bit): clear requested offset"
-msgstr "*axis.L.eoffset-clear* Input(bit): angeforderten Offset löschen"
+msgstr "*axis._L_.eoffset-clear* Input(bit): angeforderten Offset löschen"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:58
-#, fuzzy
-#| msgid "*axis.L.eoffset* Output(float): current external offset"
 msgid "*axis._L_.eoffset* Output(float): current external offset"
-msgstr "*axis.L.eoffset* Output(float): aktueller externer Offset"
+msgstr "*axis._L_.eoffset* Output(float): aktueller externer Offset"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:59
-#, fuzzy
-#| msgid "*axis.L.eoffset-request* Output(float): requested external offset"
 msgid "*axis._L_.eoffset-request* Output(float): requested external offset"
-msgstr "*axis.L.eoffset-request* Output(float): angeforderter externer Offset"
+msgstr "*axis._L_.eoffset-request* Output(float): angeforderter externer Offset"
 
 #. type: Title ===
 #: src/motion/external-offsets.adoc:60
@@ -223971,14 +223409,6 @@ msgstr "Offset-Berechnung"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:79
-#, fuzzy
-#| msgid ""
-#| "At each servo period, the 'axis.L.eoffset-counts' pin is compared to its "
-#| "value in the prior period. The increase or decrease (positive or negative "
-#| "delta) of the 'axis.L.eoffset-counts' pin is multiplied by the current "
-#| "'axis.L.eoffset-scale' pin value.  This product is accumulated in an "
-#| "internal register and exported to the 'axis.L.eoffset-request' HAL pin. "
-#| "The accumulation register is reset to zero at each machine-on."
 msgid ""
 "At each servo period, the 'axis._L_.eoffset-counts' pin is compared to its "
 "value in the prior period. The increase or decrease (positive or negative "
@@ -223987,24 +223417,16 @@ msgid ""
 "internal register and exported to the 'axis._L_.eoffset-request' HAL pin. "
 "The accumulation register is reset to zero at each machine-on."
 msgstr ""
-"In jeder Servoperiode wird der Pin 'axis.L.eoffset-counts' mit seinem Wert "
-"in der vorherigen Periode verglichen. Die Zunahme oder Abnahme (positives "
-"oder negatives Delta) des Pins 'axis.L.eoffset-counts' wird mit dem "
-"aktuellen Wert des Pins 'axis.L.eoffset-scale' multipliziert.  Dieses "
-"Produkt wird in einem internen Register akkumuliert und an den HAL-Pin 'axis."
-"L.eoffset-request' exportiert. Das Akkumulationsregister wird bei jedem "
-"Einschalten der Maschine auf Null zurückgesetzt."
+"In jeder Servoperiode wird der Pin 'axis._L_.eoffset-counts' mit seinem Wert "
+"in der vorherigen Periode verglichen. Die Zunahme oder Abnahme "
+"(positives oder negatives Delta) des Pins 'axis._L_.eoffset-counts' wird mit "
+"dem aktuellen Wert des Pins 'axis._L_.eoffset-scale' multipliziert.  Dieses "
+"Produkt wird in einem internen Register akkumuliert und an den HAL-Pin "
+"'axis._L_.eoffset-request' exportiert. Das Akkumulationsregister wird bei "
+"jedem Einschalten der Maschine auf Null zurückgesetzt."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:86
-#, fuzzy
-#| msgid ""
-#| "The requested offset value is used to plan the movement for the offset "
-#| "that is applied to the 'L' coordinate and represented by the 'axis.L."
-#| "eoffset' HAL pin. The planned motion respects the allocated velocity and "
-#| "acceleration constraints and may be limited if the net motion (offset "
-#| "plus teleop jogging or coordinated motion)  reaches a soft limit for the "
-#| "'L' coordinate."
 msgid ""
 "The requested offset value is used to plan the movement for the offset that "
 "is applied to the '_L_' coordinate and represented by the 'axis._L_.eoffset' "
@@ -224013,30 +223435,25 @@ msgid ""
 "or coordinated motion)  reaches a soft limit for the '_L_' coordinate."
 msgstr ""
 "Der angeforderte Offset-Wert wird verwendet, um die Bewegung für den Offset "
-"zu planen, der auf die 'L'-Koordinate angewendet und durch den HAL-Pin 'axis."
-"L.eoffset' dargestellt wird. Die geplante Bewegung berücksichtigt die "
-"zugewiesenen Geschwindigkeits- und Beschleunigungsbeschränkungen und kann "
-"begrenzt werden, wenn die Nettobewegung (Offset plus Teleop-Jogging oder "
-"koordinierte Bewegung) eine weiche Grenze für die 'L'-Koordinate erreicht."
+"zu planen, der auf die '_L_'-Koordinate angewendet und durch den HAL-Pin "
+"'axis._L_.eoffset' dargestellt wird. Die geplante Bewegung berücksichtigt "
+"die zugewiesenen Geschwindigkeits- und Beschleunigungsbeschränkungen und "
+"kann begrenzt werden, wenn die Nettobewegung "
+"(Offset plus Teleop-Jogging oder koordinierte Bewegung) eine weiche Grenze "
+"für die '_L_'-Koordinate erreicht."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:92
-#, fuzzy
-#| msgid ""
-#| "For many applications, the 'axis.L.eoffset-scale' pin is constant and the "
-#| "net 'axis.L.eoffset-request' response to 'axis.L.eoffset-counts' is "
-#| "equivalent to the product of the accumulated value of 'axis.L.eoffset-"
-#| "counts' and the (constant)  'axis.L.eoffset-scale' pin values."
 msgid ""
 "For many applications, the 'axis._L_.eoffset-scale' pin is constant and the "
 "net 'axis._L_.eoffset-request' response to 'axis._L_.eoffset-counts' is "
 "equivalent to the product of the accumulated value of 'axis._L_.eoffset-"
 "counts' and the (constant)  'axis._L_.eoffset-scale' pin values."
 msgstr ""
-"Bei vielen Anwendungen ist der 'axis.L.eoffset-scale'-Pin konstant und die "
-"Netto-'axis.L.eoffset-request'-Antwort auf 'axis.L.eoffset-counts' "
-"entspricht dem Produkt aus dem kumulierten Wert von 'axis.L.eoffset-counts' "
-"und den (konstanten) 'axis.L.eoffset-scale'-Pin-Werten."
+"Bei vielen Anwendungen ist der 'axis._L_.eoffset-scale'-Pin konstant und die "
+"Netto-'axis._L_.eoffset-request'-Antwort auf 'axis._L_.eoffset-counts' "
+"entspricht dem Produkt aus dem kumulierten Wert von 'axis._L_.eoffset-"
+"counts' und den (konstanten) 'axis._L_.eoffset-scale'-Pin-Werten."
 
 #. type: Title ===
 #: src/motion/external-offsets.adoc:93
@@ -224046,44 +223463,28 @@ msgstr "Maschine aus/Maschine ein"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:98
-#, fuzzy
-#| msgid ""
-#| "When the machine is turned off, the *current position with external "
-#| "offsets is maintained* so that there is no unexpected motion at turn off "
-#| "or turn on."
 msgid ""
 "When the machine is turned off, the *current position* with *external "
 "offsets* is *maintained* so that there is no unexpected motion at turn off "
 "or turn on."
 msgstr ""
-"Wird die Maschine ausgeschaltet, so wird die *aktuelle Position mit externen "
-"Offsets beibehalten*, damit es keine unerwarteten Bewegungen beim Aus- oder "
-"Einschalten gibt."
+"Wird die Maschine ausgeschaltet, so wird die *aktuelle Position* mit *"
+"externen Offsets beibehalten*, damit es keine unerwarteten Bewegungen beim "
+"Aus- oder Einschalten gibt."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:102
-#, fuzzy
-#| msgid ""
-#| "At each startup (machine-on), the internal counts register for each HAL "
-#| "pin 'axis.L.eoffset-counts' is zeroed and the corresponding HAL output "
-#| "pin 'axis.L.eoffset' is reset to zero."
 msgid ""
 "At each startup (machine-on), the internal counts register for each HAL pin "
 "'axis._L_.eoffset-counts' is zeroed and the corresponding HAL output pin "
 "'axis._L_.eoffset' is reset to zero."
 msgstr ""
 "Bei jedem Start (Einschalten der Maschine) wird das interne Zählregister für "
-"jeden HAL-Pin 'axis.L.eoffset-counts' auf Null gesetzt und der entsprechende "
-"HAL-Ausgangspin 'axis.L.eoffset' wird auf Null zurückgesetzt."
+"jeden HAL-Pin 'axis._L_.eoffset-counts' auf Null gesetzt und der "
+"entsprechende HAL-Ausgangspin 'axis._L_.eoffset' wird auf Null zurückgesetzt."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:107
-#, fuzzy
-#| msgid ""
-#| "In other words, external offsets are *defined as ZERO at each startup* "
-#| "(machine-on) regardless of the value of the 'axis.L.eoffset-counts' pins. "
-#| "To avoid confusion, it is recommended that all 'axis.L.eoffset-counts' "
-#| "pins are set to zero when the machine is off."
 msgid ""
 "In other words, external offsets are *defined as ZERO at each startup* "
 "(machine-on) regardless of the value of the 'axis._L_.eoffset-counts' pins.  "
@@ -224091,20 +223492,12 @@ msgid ""
 "pins are set to zero when the machine is off."
 msgstr ""
 "Mit anderen Worten: Externe Offsets werden *bei jedem Start* (Maschine ein) "
-"als NULL definiert, unabhängig vom Wert der 'axis.L.eoffset-counts'-Pins. Um "
-"Verwirrung zu vermeiden, wird empfohlen, dass alle 'axis.L.eoffset-counts'-"
-"Pins auf Null gesetzt werden, wenn die Maschine ausgeschaltet ist."
+"als NULL definiert, unabhängig vom Wert der 'axis._L_.eoffset-counts'-Pins. "
+"Um Verwirrung zu vermeiden, wird empfohlen, dass alle 'axis._L_.eoffset-"
+"counts'-Pins auf Null gesetzt werden, wenn die Maschine ausgeschaltet ist."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:115
-#, fuzzy
-#| msgid ""
-#| "External axis offset movements are independently planned with velocity "
-#| "and acceleration settings specified by the '[AXIS_L]OFFSET_AV_RATIO'. The "
-#| "offsetting motion is not coordinated with teleop jogs nor with "
-#| "coordinated (G-code)  motion. During teleop jogging and coordinated (G-"
-#| "code) motion, axis soft limits ('[AXIS_L]MIN_LIMIT,MAX_LIMIT') restrict "
-#| "movement of the axis."
 msgid ""
 "External axis offset movements are independently planned with velocity and "
 "acceleration settings specified by the '[AXIS_L]OFFSET_AV_RATIO'.  The "
@@ -224113,25 +223506,16 @@ msgid ""
 "axis soft limits ('[AXIS___L__]MIN_LIMIT,MAX_LIMIT') restrict movement of "
 "the axis."
 msgstr ""
-"Externe Achsen-Offset-Bewegungen werden unabhängig mit den durch "
-"'[AXIS_L]OFFSET_AV_RATIO' festgelegten Geschwindigkeits- und "
+"Externe Achsen-Offset-Bewegungen werden unabhängig mit den durch '[AXIS_L]"
+"OFFSET_AV_RATIO' festgelegten Geschwindigkeits- und "
 "Beschleunigungseinstellungen geplant. Die Offset-Bewegung wird weder mit dem "
 "Teleop-Jogging noch mit der koordinierten (G-Code-) Bewegung koordiniert. "
 "Während des Teleop-Jogging und der koordinierten (G-Code-)Bewegung schränken "
-"weiche Achsengrenzen ('[AXIS_L]MIN_LIMIT,MAX_LIMIT') die Bewegung der Achse "
-"ein."
+"weiche Achsengrenzen ('[AXIS___L__]MIN_LIMIT,MAX_LIMIT') die Bewegung der "
+"Achse ein."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:123
-#, fuzzy
-#| msgid ""
-#| "When external offsets are applied and motion reaches a soft limit (by "
-#| "external offset increases or teleop jogging or coordinated motion), the "
-#| "HAL pin 'motion.eoffset-limited' is asserted and the axis value is held "
-#| "nominally to the soft limit.  This HAL pin can be used by associated HAL "
-#| "logic to truncate additional eoffset counts or to stop the machine "
-#| "(connect to 'halui.machine.off' for instance). If the axis is moved "
-#| "within the soft limit, the 'motion.eoffset-limited' pin is reset."
 msgid ""
 "When external offsets are applied and motion reaches a soft limit (by "
 "external offset increases or teleop jogging or coordinated motion), the HAL "
@@ -224146,19 +223530,13 @@ msgstr ""
 "koordinierte Bewegung), wird der HAL-Pin 'motion.eoffset-limited' aktiviert "
 "und der Achsenwert nominal auf der weichen Grenze gehalten.  Dieser HAL-Pin "
 "kann von der zugehörigen HAL-Logik verwendet werden, um weitere E-Offset-"
-"Zählungen abzuschneiden oder die Maschine anzuhalten (z. B. durch Anschluss "
-"an 'halui.machine.off'). Wird die Achse innerhalb des Softlimits bewegt, so "
-"wird der 'motion.eoffset-limited'-Pin zurückgesetzt."
+"Zählungen abzuschneiden oder die Maschine anzuhalten "
+"(z. B. durch Anschluss an 'halui.machine.off').  Wird die Achse innerhalb "
+"des Softlimits bewegt, so wird der 'motion.eoffset-limited'-Pin "
+"zurückgesetzt."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:128
-#, fuzzy
-#| msgid ""
-#| "When operating at a soft limit during coordinated motion that continues "
-#| "to change the planned axis value, the HAL output pin 'axis.L.eoffset' "
-#| "will indicate the current offset -- the distance needed to reach the "
-#| "limit instead of the computed offset request. This indicated value will "
-#| "change as the planned axis value changes."
 msgid ""
 "When operating at a soft limit during coordinated motion that continues to "
 "change the planned axis value, the HAL output pin 'axis._L_.eoffset' will "
@@ -224168,21 +223546,12 @@ msgid ""
 msgstr ""
 "Beim Betrieb an einer weichen Grenze während einer koordinierten Bewegung, "
 "die den geplanten Achsenwert weiter verändert, zeigt der HAL-Ausgangspin "
-"'axis.L.eoffset' den aktuellen Offset an - die Distanz, die benötigt wird, "
+"'axis._L_.eoffset' den aktuellen Offset an - die Distanz, die benötigt wird, "
 "um die Grenze zu erreichen, anstatt der berechneten Offset-Anforderung. "
 "Dieser angezeigte Wert ändert sich, wenn sich der geplante Achsenwert ändert."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:137
-#, fuzzy
-#| msgid ""
-#| "The HAL pin 'axis.L.eoffset-request' indicates the current requested "
-#| "offset that is the product of the internal counts register and the "
-#| "eoffset-scale. In general, the 'axis.L.eoffset' pin value lags the 'axis."
-#| "L.eoffset-request' value since the external offset is subject to an "
-#| "acceleration limit.  When operating at a soft limit, additional updates "
-#| "to the 'axis.L.eoffset-counts' will continue to affect the requested "
-#| "external offset as reflected in the 'axis.L.eoffset-request' HAL pin."
 msgid ""
 "The HAL pin 'axis._L_.eoffset-request' indicates the current requested "
 "offset that is the product of the internal counts register and the eoffset-"
@@ -224192,14 +223561,14 @@ msgid ""
 "the 'axis._L_.eoffset-counts' will continue to affect the requested external "
 "offset as reflected in the 'axis._L_.eoffset-request' HAL pin."
 msgstr ""
-"Der HAL-Pin 'axis.L.eoffset-request' zeigt den aktuellen angeforderten "
+"Der HAL-Pin 'axis._L_.eoffset-request' zeigt den aktuellen angeforderten "
 "Offset an, der das Produkt aus dem internen Zählregister und der eoffset-"
 "Skala ist. Im Allgemeinen hinkt der Wert des Pins 'axis.L.eoffset' dem Wert "
-"von 'axis.L.eoffset-request' hinterher, da der externe Offset einer "
+"von 'axis._L_.eoffset-request' hinterher, da der externe Offset einer "
 "Beschleunigungsgrenze unterliegt.  Beim Betrieb an einer weichen Grenze "
-"wirken sich zusätzliche Aktualisierungen der 'axis.L.eoffset-counts' "
-"weiterhin auf den angeforderten externen Offset aus, wie er im 'axis.L."
-"eoffset-request'-HAL-Pin reflektiert wird."
+"wirken sich zusätzliche Aktualisierungen der_ _'axis.L.eoffset-counts' "
+"weiterhin auf den angeforderten externen Offset aus, wie er im 'axis._L_"
+".eoffset-request'-HAL-Pin reflektiert wird."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:145
@@ -224253,15 +223622,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:160
-#, fuzzy
-#| msgid ""
-#| "If an 'axis.L.eoffset-enable' HAL pin is reset when its offset is non-"
-#| "zero, the offset is maintained.  The offset may be cleared by:"
 msgid ""
 "If an 'axis._L_.eoffset-enable' HAL pin is reset when its offset is non-"
 "zero, the offset is maintained.  The offset may be cleared by:"
 msgstr ""
-"Wird ein 'axis.L.eoffset-enable'-HAL-Pin zurückgesetzt, wenn sein Offset "
+"Wird ein 'axis._L_.eoffset-enable'-HAL-Pin zurückgesetzt, wenn sein Offset "
 "ungleich Null ist, wird der Offset beibehalten.  Der Offset kann gelöscht "
 "werden durch:"
 
@@ -224272,23 +223637,17 @@ msgstr "ein Umschalter \"Maschine aus/Maschine an\""
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:164
-#, fuzzy
-#| msgid ""
-#| "reactivating the enable pin and incrementing/decrementing the 'axis.L."
-#| "eoffset-counts' HAL pin to return the offset to zero."
 msgid ""
 "reactivating the enable pin and incrementing/decrementing the 'axis._L_."
 "eoffset-counts' HAL pin to return the offset to zero."
 msgstr ""
 "Reaktivierung des Freigabe-Pins und Inkrementierung/Dekrementierung des HAL-"
-"Pins 'axis.L.eoffset-counts', um den Offset auf Null zu setzen."
+"Pins 'axis0._L_.eoffset-counts', um den Offset auf Null zu setzen."
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:165
-#, fuzzy
-#| msgid "pulsing the 'axis.L.eoffset-clear' HAL pin"
 msgid "pulsing the 'axis._L_.eoffset-clear' HAL pin"
-msgstr "Pulsieren des HAL-Pins 'axis.L.eoffset-clear'"
+msgstr "Pulsieren des HAL-Pins 'axis._L_.eoffset-clear'"
 
 #. type: Plain text
 #: src/motion/external-offsets.adoc:168
@@ -227011,14 +226370,6 @@ msgstr "Externe Offsets Berücksichtungen"
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:320
-#, fuzzy
-#| msgid ""
-#| "External offsets (set to an axis (_L_) via axis.L.eoffset-request) are "
-#| "preserved during kinematics switches. When an offset is active on an axis "
-#| "before the switch (visible in axis.L.eoffset), the trajectory planner "
-#| "maintains that same offset after the switch, similar to how it maintains "
-#| "the commanded position from a G-code. This ensures consistent machine "
-#| "behavior regardless of the active kinematics."
 msgid ""
 "External offsets (set to an axis (_L_) via axis._L_.eoffset-request)  are "
 "preserved during kinematics switches. When an offset is active on an axis "
@@ -227027,20 +226378,15 @@ msgid ""
 "commanded position from a G-code. This ensures consistent machine behavior "
 "regardless of the active kinematics."
 msgstr ""
-"Externe Offsets (gesetzt auf eine Achse (_L_) über axis.L.eoffset-request) "
-"bleiben bei Kinematikwechseln erhalten. Wenn ein Offset auf einer Achse vor "
-"dem Wechsel aktiv ist (sichtbar in axis.L.eoffset), behält der "
+"Externe Offsets (gesetzt auf eine Achse (_L_) über axis._L_.eoffset-request)"
+"  bleiben bei Kinematikwechseln erhalten. Wenn ein Offset auf einer Achse "
+"vor dem Wechsel aktiv ist (sichtbar in axis._L_.eoffset), behält der "
 "Trajektorienplaner dieses Offset nach dem Wechsel bei, ähnlich wie er die "
 "befohlene Position aus einem G-Code beibehält. Dies gewährleistet ein "
 "konsistentes Maschinenverhalten unabhängig von der aktiven Kinematik."
 
 #. type: Plain text
 #: src/motion/switchkins.adoc:323
-#, fuzzy
-#| msgid ""
-#| "If maintaining the offset will be an issue due to axis limit changes or "
-#| "other concerns, be sure to clear and possibly disable the eoffset before "
-#| "making a kinematics switch"
 msgid ""
 "If maintaining the offset will be an issue due to axis limit changes or "
 "other concerns, be sure to clear and possibly disable the eoffset before "
@@ -233212,21 +232558,21 @@ msgstr "ESTOP (engl. für Notaus)"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:707
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Adding the option ESTOP_TYPE = 0 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will change this button to an indicator of the hardware E-stop's status only. +\n"
-#| "Adding the option ESTOP_TYPE = 1 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will hide this button. +\n"
-#| "Adding the option ESTOP_TYPE = 2 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will enable this button to act as a GUI E-stop. +\n"
-#| "If the ESTOP_TYPE option is omitted from the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, this button will default to being an indicator of the hardware E-stop's status only."
+#, no-wrap
 msgid ""
 "Setting Estop type = 0 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will change this button to an indicator of the hardware E-stop's status only. This is the default behavior. +\n"
 "Setting the option Estop type = 1 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will hide this button. +\n"
 "Setting the option Estop type = 2 in the *[GUI_OPTIONS]* section of the _<machine_name>_.prefs file, will enable this button to act as a GUI E-stop. +"
 msgstr ""
-"Wenn ESTOP_TYPE = 0 in der *[GUI_OPTIONS]* Sektion der Datei _<machine_name>_.prefs hinzugefügt wird, zeigt diese Schaltfläche nur den Status des Hardware Notaus (engl. E-stops) an. +\n"
-"Wenn ESTOP_TYPE = 1 in der *[GUI_OPTIONS]* Sektion der Datei _<machine_name>_.prefs hinzugefügt wird, wird diese Schaltfläche nicht angezeigt. +\n"
-"Wenn ESTOP_TYPE = 2 in der *[GUI_OPTIONS]* Sektion der Datei _<machine_name>_.prefs hinzugefügt wird, fungiert diese Schaltfläche als GUI E-stop. +\n"
-"Wenn ESTOP_TYPE in der *[GUI_OPTIONS]* Sektion der Datei _<machine_name>_.prefs weggelassen wird, dient diese Schaltfläche standardmäßig nur zur Anzeige des Notaus-Status der Hardware."
+"Wenn ESTOP_TYPE = 0 in der *[GUI_OPTIONS]* Sektion der Datei "
+"_<Maschinenname>_.prefs hinzugefügt wird, zeigt diese Schaltfläche nur den "
+"Status des Hardware Notaus (engl. E-stops) an. +\n"
+"Wenn ESTOP_TYPE = 1 in der *[GUI_OPTIONS]* Sektion der Datei "
+"_<Maschinenname>_.prefs hinzugefügt wird, wird diese Schaltfläche nicht "
+"angezeigt. +\n"
+"Wenn ESTOP_TYPE = 2 in der *[GUI_OPTIONS]* Sektion der Datei "
+"_<Maschinenname>_.prefs hinzugefügt wird, fungiert diese Schaltfläche als "
+"GUI E-stop. +"
 
 #. type: Table
 #: src/plasma/qtplasmac.adoc:707 src/plasma/qtplasmac.adoc:3746
@@ -237589,17 +236935,15 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1736
-#, fuzzy
-#| msgid ""
-#| "In order to use this feature, LinuxCNC's Adaptive Feed Control (M52) must "
-#| "be turned on (P1)."
 msgid ""
 "In order to use this feature, LinuxCNC's Adaptive Feed Control (M52) must be "
 "turned on (P1).  This is also a requirement for <<plasma:hole-cutting-"
 "velocity-reduction,Hole Cutting Velocity Reduction>>."
 msgstr ""
-"Um diese Funktion nutzen zu können, muss die adaptive Vorschubsteuerung "
-"(M52) von LinuxCNC eingeschaltet sein (P1)."
+"Um diese Funktion nutzen zu können, muss die adaptive Vorschubsteuerung (M52)"
+" von LinuxCNC eingeschaltet sein (P1).  Dies ist auch eine Voraussetzung für "
+"die <<plasma:hole-cutting-velocity-reduction,Reduktion der Geschwindigkeit "
+"beim Loch-Schneiden>>."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1738
@@ -237803,12 +237147,6 @@ msgstr "Geschwindigkeitsreduzierung"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1799
-#, fuzzy
-#| msgid ""
-#| "There is a HAL pin available named *motion.analog-out-03* that can be "
-#| "changed in G-code with the *M67 (Synchronized with Motion)/M68 "
-#| "(Immediate)* commands.  This pin will reduce the velocity to the "
-#| "percentage specified in the command."
 msgid ""
 "There is a HAL pin available named *motion.analog-out-03* that can be "
 "changed in G-code with the *M67 (Synchronized with Motion)/M68 (Immediate)* "
@@ -237817,8 +237155,8 @@ msgid ""
 msgstr ""
 "Es gibt einen HAL-Pin mit der Bezeichnung *motion.analog-out-03*, der im G-"
 "Code mit den Befehlen *M67 (Synchronisiert mit Bewegung)/M68 (Sofort)* "
-"geändert werden kann.  Mit diesem Pin wird die Geschwindigkeit auf den im "
-"Befehl angegebenen Prozentsatz reduziert."
+"geändert werden kann.  Mit diesem Pin wird die Geschwindigkeit des "
+"ursprünglichen Vorschubs auf den im Befehl angegebenen Prozentsatz reduziert."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1801
@@ -237904,6 +237242,8 @@ msgid ""
 "Q values that are less than or equal to 0 or greater than or equal to 100 "
 "will be set to 100."
 msgstr ""
+"Q Werte die gleiner oder gleich 0 sind oder größer als 100 werden auf 100 "
+"gesetzt."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1819
@@ -237927,13 +237267,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1823
-#, fuzzy
-#| msgid ""
-#| "If Cut Feed Rate in the MATERIAL section of the <<plasma:parameters-tab,"
-#| "PARAMETERS Tab>> is set to zero, then QtPlasmaC will use *motion."
-#| "requested-velocity* (as set by a standard Feedrate call in the G-code) "
-#| "for the THC calculations. This is not recommended as it is not a reliable "
-#| "way of implementing velocity-based THC."
 msgid ""
 "If Cut Feed Rate in the MATERIAL section of the <<plasma:parameters-tab,"
 "PARAMETERS Tab>> is set to zero, then QtPlasmaC will use *motion.requested-"
@@ -237941,11 +237274,12 @@ msgid ""
 "calculations. This is not recommended as it is not a reliable way of "
 "implementing velocity-based THC."
 msgstr ""
-"Wenn Cut Feed Rate im Abschnitt MATERIAL der <<plasma:parameters-tab,"
-"PARAMETER-Registerkarte>> auf Null gesetzt ist, dann verwendet QtPlasmaC "
-"*motion.requested-velocity* (wie durch einen Standard Feedrate-Aufruf im G-"
-"Code eingestellt) für die THC-Berechnungen. Dies wird nicht empfohlen, da es "
-"kein zuverlässiger Weg ist, geschwindigkeitsbasierte THC zu implementieren."
+"Wenn Cut Feed Rate im Abschnitt MATERIAL der <<plasma:parameters-tab"
+",PARAMETER-Registerkarte>> auf Null gesetzt ist, dann verwendet QtPlasmaC "
+"*motion.requested-velocity* "
+"(wie durch einen Standard Vorschub-Aufruf im G-Code eingestellt) für die THC-"
+"Berechnungen. Dies wird nicht empfohlen, da es kein zuverlässiger Weg ist, "
+"geschwindigkeitsbasierte THC zu implementieren."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1826
@@ -238781,27 +238115,23 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2022
-#, fuzzy
-#| msgid ""
-#| "To enable *Paused Motion* The preamble of the G-code must contain the "
-#| "following line:"
 msgid ""
 "To enable *Hole Cutting Velocity Reduction* The preamble of the G-code must "
 "contain the following line:"
 msgstr ""
-"Um *Paused Motion* zu aktivieren, muss die Präambel des G-Codes die folgende "
-"Zeile enthalten:"
+"Um *Loch Schneiden Geschwindigkeits-Verringerung* "
+"(engl. Hole Cutting Velocity Reduction) zu aktivieren, muss die Präambel des "
+"G-Codes die folgende Zeile enthalten:"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2029
-#, fuzzy
-#| msgid "To turn off *Paused Motion* at any point, use the following command:"
 msgid ""
 "To turn off *Hole Cutting Velocity Reduction* at any point, use the "
 "following command:"
 msgstr ""
-"Um *Paused Motion* an einem beliebigen Punkt zu deaktivieren, verwenden Sie "
-"den folgenden Befehl:"
+"Um *Loch Schneiden Geschwindigkeits-Reduktion* "
+"(engl. Hole Cutting Velocity Reduction) an einem beliebigen Punkt zu "
+"deaktivieren, verwenden Sie den folgenden Befehl:"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2036
@@ -241968,16 +241298,13 @@ msgstr "SPALTEN & REIHEN"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:2804
-#, fuzzy
-#| msgid ""
-#| "specifies the number of duplicates of the original shape arranged in "
-#| "columns and rows as well as the offset distance from the original shape."
 msgid ""
 "specifies the number of duplicates of the original shape arranged in columns "
 "and rows as well as the spacing between each shape's origin."
 msgstr ""
 "Gibt die Anzahl der in Spalten und Zeilen angeordneten Duplikate der "
-"ursprünglichen Form sowie den Versatzabstand von der ursprünglichen Form an."
+"ursprünglichen Form sowie den Abstand zwischen den Ursprüngen einer jeden "
+"Form."
 
 #. type: Labeled list
 #: src/plasma/qtplasmac.adoc:2804
@@ -247023,15 +246350,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4113
-#, fuzzy
-#| msgid "A feed rate of 1080 mm/min (18 mm/s)"
 msgid "A feed rate of 1080 mm/min (18 mm/s)."
-msgstr "Vorschubgeschwindigkeit von 1080 mm/min (18 mm/s)"
+msgstr "Vorschubgeschwindigkeit von 1080 mm/min (18 mm/s)."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4114
-#, fuzzy
-#| msgid "A wiggle movement of 4 mm for 3 oscillations"
 msgid "A wiggle movement of 4 mm for 3 oscillations."
 msgstr "Ein Wiggle von 4 mm für 3 Pendelbewegungen."
 
@@ -247493,11 +246816,6 @@ msgstr "$ ./langlink xx\n"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4270
-#, fuzzy
-#| msgid ""
-#| "this command is a script which creates a link in both qtplasmac_4x3/"
-#| "languages and qtplasmac_9x16/languages to the above .qm file and then "
-#| "renames the link to match the GUI name."
 msgid ""
 "This command is a script which creates a link in both qtplasmac_4x3/"
 "languages and qtplasmac_9x16/languages to the above .qm file and then "
@@ -247531,14 +246849,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4278
-#, fuzzy
-#| msgid ""
-#| "Users are welcome to submit translation files for inclusion into "
-#| "QtDragon.  The preferred method is to submit a pull request from the "
-#| "users GitHub account as described in the https://www.linuxcnc.org/docs/"
-#| "html/code/contributing-to-linuxcnc.html[contributing to LinuxCNC] "
-#| "documentation.  The only files required to be committed are qtdragon_xx."
-#| "ts and qtdragon_xx.qm."
 msgid ""
 "The preferred method is to submit a pull request from the users GitHub "
 "account as described in the https://www.linuxcnc.org/docs/html/code/"
@@ -247547,12 +246857,13 @@ msgid ""
 "the qtplasmc/languages directory plus the links in both the qtplasmac_4x3/"
 "languages and qtplasmac_9x16/languages directories."
 msgstr ""
-"Benutzer sind herzlich eingeladen, Übersetzungsdateien zur Aufnahme in "
-"QtDragon einzureichen.  Die hierfür bevorzugte Methode ist das Erstellen "
-"eines Pull Requests vom eigenen GitHub-Konto,  wie an https://www.linuxcnc."
-"org/docs/html/code/contributing-to-linuxcnc.html[anderer Stelle] "
-"beschrieben.  Die einzigen Dateien, die eingereicht werden müssen, sind "
-"qtdragon_xx.ts und qtdragon_xx.qm."
+"Die bevorzugte Methode ist das Erstellen eines Pull Requests vom eigenen "
+"GitHub-Konto, wie beschrieben in der Dukumentation zum https://"
+"www.linuxcnc.org/docs/html/code/contributing-to-linuxcnc.html"
+"[Beitragen zu LinuxCNC].  Die einzigen Dateien, die eingereicht werden "
+"müssen, sind qtplasmac_xx.ts und qtplasmac_xx.qm im qtplasmc/languages "
+"Verzeichnis plus den Links in sowohl dem qtplasmac_4x3/languages und dem "
+"qtplasmac_9x16/languages Verzeichnis."
 
 #. type: Title ==
 #: src/plasma/qtplasmac.adoc:4279
@@ -251639,16 +250950,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/remap/remap.adoc:692
-#, fuzzy
-#| msgid ""
-#| "set the numberer parameters 5400-5413 according to the new tool - "
-#| "*execute in Python epilog*"
 msgid ""
 "set the numbered parameters 5400-5413 according to the new tool - *execute "
 "in Python epilog*"
 msgstr ""
-"die Nummerierungsparameter 5400-5413 entsprechend dem neuen Tool einstellen "
-"- *Ausführen in Python Epilog*"
+"Einstellen der nummerierten Parameter 5400-5413 entsprechend dem neuen Tool -"
+" *Ausführen in Python Epilog*"
 
 #. type: Plain text
 #: src/remap/remap.adoc:693
@@ -252990,10 +252297,6 @@ msgstr ";py,print(this.tool_table[0].toolno)\n"
 
 #. type: Plain text
 #: src/remap/remap.adoc:1150
-#, fuzzy
-#| msgid ""
-#| "Here is an approach to use an O word subroutine to read a preference file "
-#| "entry and add it as a Gcode parameter."
 msgid ""
 "Here is an approach to use an O-word subroutine to read a preference file "
 "entry and add it as a G-code parameter."
@@ -268467,49 +267770,37 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/gantry.9:40
-#, fuzzy
-#| msgid ""
-#| "gantrykins - Superseded by the general purpose 'trivkins' kinematics "
-#| "module."
 msgid ""
 "gantry - Superseded by the general purpose I<trivkins> kinematics module\\&."
-msgstr "gentrivkins - Ersetzt durch das Allzweck-Kinematikmodul 'trivkins'."
+msgstr "gantry - Ersetzt durch das Allzweck-Kinematikmodul 'trivkins'\\&."
 
 #. type: Plain text
 #: man/man9/gantry.9:42
-#, fuzzy
-#| msgid ""
-#| "To specify a gantry with non-identity kinematics: use trivkins with the "
-#| "kinstype parameter set for KINEMATICS_BOTH. Example:"
 msgid ""
 "To specify a gantry with non-identity kinematics: use trivkins with the "
 "kinstype parameter set for KINEMATICS_BOTH\\&. Example:"
 msgstr ""
 "Um ein Portal mit einer nicht identischen Kinematik zu spezifizieren, "
 "verwenden Sie trivkins mit dem Parameter kinstype, der auf KINEMATICS_BOTH "
-"eingestellt ist. Beispiel:"
+"eingestellt ist\\&. Beispiel:"
 
 #. type: Plain text
 #: man/man9/gantry.9:44
-#, fuzzy
-#| msgid "Drives multiple physical motors (joints) from a single axis input"
 msgid ""
 "loadrt trivkins coordinates=xyyz kinstypes=BOTH Drives multiple physical "
 "motors (joints) from a single axis input"
 msgstr ""
-"Steuert mehrere physische Motoren (Gelenke) von einem einzigen Achseneingang "
-"aus an"
+"loadrt trivkins coordinates=xyyz kinstypes=BOTH Steuert mehrere physische "
+"Motoren (Gelenke) von einem einzigen Achseneingang aus an"
 
 #. type: Plain text
 #: man/man9/gantry.9:46
-#, fuzzy
-#| msgid "Drives multiple physical motors (joints) from a single axis input"
 msgid ""
 "--- End deprecation notice Drives multiple physical motors (joints) from a "
 "single axis input"
 msgstr ""
-"Steuert mehrere physische Motoren (Gelenke) von einem einzigen Achseneingang "
-"aus an"
+"--- End deprecation notice Steuert mehrere physische Motoren (Gelenke) von "
+"einem einzigen Achseneingang aus an"
 
 #. type: Plain text
 #: man/man9/gantry.9:48
@@ -271698,7 +270989,7 @@ msgstr "Um zu kompilieren und zu installieren machen Sie folgendes:"
 #: man/man9/mesa_pktgyro_test.9:60
 #, no-wrap
 msgid "halcompile --install src/hal/drivers/mesa_pktgyro_test\\&.comp\n"
-msgstr "halcompile --install src/hal/drivers/mesa_pktgyro_test\\&.comp\n"
+msgstr "halcompile --install src/hal/drivers/mesa_pktgyro_test.comp\n"
 
 #. type: Plain text
 #: man/man9/mesa_pktgyro_test.9:66
@@ -275829,10 +275120,8 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/plasmac.9:41
-#, fuzzy
-#| msgid "00"
 msgid "009"
-msgstr "00"
+msgstr "009"
 
 #. type: SS
 #: man/man9/plasmac.9:41
@@ -282413,43 +281702,33 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/toggle2nist.9:38
-#, fuzzy
-#| msgid ""
-#| "Toggle2nist can be used with a momentary push button to control a device "
-#| "that has separate on and off inputs and an is-on output."
 msgid ""
 "Toggle2nist can be used with a momentary push button to control a device "
 "that has separate on and off inputs and an is-on output\\&. A debounce delay "
 "in cycles can be set for I<in>\\&. (default = 2)"
 msgstr ""
 "Toggle2nist kann mit einem Taster verwendet werden, um ein Gerät zu steuern, "
-"das über getrennte Ein- und Aus-Eingänge und einen Is-On-Ausgang verfügt."
+"das über getrennte Ein- und Aus-Eingänge und einen Is-On-Ausgang verfügt. "
+"Eine entpreller (engl. debounce) Verzögerung in Zyklen kann gesetzt werde "
+"für I<in>\\&. (Voreingestellt: 2)"
 
 #. type: Plain text
 #: man/man9/toggle2nist.9:56
-#, fuzzy
-#| msgid ""
-#| "\\[bu] On a rising edge on pin I<in> when I<is-on> is low: It sets I<on> "
-#| "until I<is-on> becomes high."
 msgid ""
 "On a rising edge on pin B<in> when B<is-on> is low: It sets B<on> until B<is-"
 "on> becomes high\\&."
 msgstr ""
-"\\[bu] Bei einer steigenden Flanke am Pin I<in>, wenn I<is-on> low ist: Es "
-"setzt I<on>, bis I<is-on> high wird."
+"Bei einer steigenden Flanke am Pin B<in>, wenn B<is-on> low ist: Es setzt "
+"B<on>, bis B<is-on> high wird\\&."
 
 #. type: Plain text
 #: man/man9/toggle2nist.9:75
-#, fuzzy
-#| msgid ""
-#| "\\[bu] On a rising edge on pin I<in> when I<is-on> is high: It sets "
-#| "I<off> until I<is-on> becomes low."
 msgid ""
 "On a rising edge on pin B<in> when B<is-on> is high: It sets B<off> until "
 "B<is-on> becomes low\\&."
 msgstr ""
-"\\[bu] Bei einer steigenden Flanke am Pin I<in>, wenn I<is-on> high ist: Es "
-"setzt I<off> bis I<is-on> low wird."
+"Bei einer steigenden Flanke am Pin B<in>, wenn B<is-on> high ist: Es setzt "
+"B<off> bis B<is-on> low wird."
 
 #. type: Plain text
 #: man/man9/toggle2nist.9:83
@@ -282559,10 +281838,10 @@ msgstr "TOGGLE"
 
 #. type: Plain text
 #: man/man9/toggle.9:32
-#, fuzzy
-#| msgid "toggle - 'push-on, push-off' from momentary pushbuttons"
 msgid "toggle - \\*(Aqpush-on, push-off\\*(Aq from momentary pushbuttons"
-msgstr "toggle - 'push-on, push-off' von Drucktastern mit kurzem Tastendruck"
+msgstr ""
+"toggle - \\*(Aqpush-on, push-off\\*(Aq von Drucktastern mit kurzem "
+"Tastendruck"
 
 #. type: Plain text
 #: man/man9/toggle.9:35

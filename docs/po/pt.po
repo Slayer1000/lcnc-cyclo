@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-10-03 19:36+0100\n"
-"PO-Revision-Date: 2025-10-24 15:30+0000\n"
+"PO-Revision-Date: 2025-11-02 14:11+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -7620,12 +7620,19 @@ msgid ""
 "to be confused with the cms header) in the right order - The last function "
 "called is emcFormat() in emc.cc."
 msgstr ""
+"Uma chamada para a função de leitura primeiro recebe dados do buffer, então "
+"chama format_output(), enquanto uma função de escrita chamaria format_input()"
+" antes de passar os dados para o buffer. É no format_xxx() que o trabalho de "
+"construção ou desconstrução da mensagem ocorre. Uma lista de funções "
+"variadas são chamadas por sua vez para colocar várias partes do cabeçalho "
+"NML (não confundir com o cabeçalho cms) na ordem certa - A última função "
+"chamada é emcFormat() em emc.cc."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1076
 #, no-wrap
 msgid "NMLmsg and NML relationships"
-msgstr ""
+msgstr "relações NMLmsg e NML"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1086
@@ -7638,12 +7645,20 @@ msgid ""
 "virtue of the linked lists NML creates, it is able to select cms pointer "
 "that is passed to the formatter and therefore which buffer is to be used."
 msgstr ""
+"NMLmsg é a classe base da qual todas as classes de mensagens são derivadas.  "
+"Cada classe de mensagem deve ter um ID único definido "
+"(e passado para o construtor) e também uma função de atualização (*cms). A "
+"atualização() será chamada pelas funções de leitura/escrita NML quando o "
+"formatador NML for chamado - o ponteiro para o formatador terá sido "
+"declarado no construtor NML em algum momento. Em virtude das listas "
+"vinculadas que o NML cria, é capaz de selecionar o ponteiro cms que é "
+"passado para o formatador e, portanto, qual buffer deve ser usado."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:1087
 #, no-wrap
 msgid "Adding custom NML commands"
-msgstr ""
+msgstr "Adicionar comandos NML personalizados"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1096
@@ -7655,6 +7670,13 @@ msgid ""
 "steps to add a new one. (The Message I added in the example is called "
 "EMC_IO_GENERIC (inherits EMC_IO_CMD_MSG (inherits RCS_CMD_MSG)))"
 msgstr ""
+"LinuxCNC é bastante incrível, mas algumas partes precisam de ajustes. Como "
+"você sabe que a comunicação é feita através de canais NML, os dados enviados "
+"através de tal canal é uma das classes definidas em emc.hh "
+"(implementada em emc.cc). Se alguém precisar de um tipo de mensagem que não "
+"existe, deve seguir estes passos para adicionar uma nova. (A Mensagem que "
+"adicionei no exemplo é chamada EMC_IO_GENERIC "
+"(herda EMC_IO_CMD_MSG (herda RCS_CMD_MSG))))"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1098
@@ -7662,23 +7684,30 @@ msgid ""
 "add the definition of the EMC_IO_GENERIC class to emc2/src/emc/nml_intf/emc."
 "hh"
 msgstr ""
+"adiciona a definição da classe EMC_IO_GENERIC para emc2/src/emc/nml_intf/"
+"emc.hh"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1099
 msgid "add the type define: #define EMC_IO_GENERIC_TYPE ((NMLTYPE) 1605) +"
 msgstr ""
+"adiciona o tipo de definição: #define EMC_IO_GENERIC_TYPE ((NMLTYPE) 1605) +"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1100
 msgid ""
 "(I chose 1605, because it was available) to emc2/src/emc/nml_intf/emc.hh"
 msgstr ""
+"(Eu escolhi 1605, porque estava disponível) para emc2/src/emc/nml_intf/"
+"emc.hhh"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1101
 msgid ""
 "add case EMC_IO_GENERIC_TYPE to emcFormat in emc2/src/emc/nml_intf/emc.cc"
 msgstr ""
+"adiciona caso EMC_IO_GENERIC_TYPE para emcFormat em emc2/src/emc/nml_intf/"
+"emc.cc"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1102
@@ -7686,11 +7715,14 @@ msgid ""
 "add case EMC_IO_GENERIC_TYPE to emc_symbol_lookup in emc2/src/emc/nml_intf/"
 "emc.cc"
 msgstr ""
+"adiciona caso EMC_IO_GENERIC_TYPE para emc_symbol_lookup em emc2/src/emc/"
+"nml_intf/emc.cc"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1103
 msgid "add EMC_IO_GENERIC::update function to emc2/src/emc/nml_intf/emc.cc"
 msgstr ""
+"add EMC_IO_GENERIC:: função de atualização para emc2/src/emc/nml_intf/emc.cc"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1107
@@ -7699,12 +7731,15 @@ msgid ""
 "such messages from somewhere, and receive them in another place, and do some "
 "stuff with it."
 msgstr ""
+"Recompila, e a nova mensagem deve estar lá. A próxima parte é enviar tais "
+"mensagens de algum lugar, e recebê-las em outro lugar, e fazer algumas "
+"coisas com elas."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:1108
 #, no-wrap
 msgid "The Tool Table and Toolchanger"
-msgstr ""
+msgstr "A Tabela de Ferramentas e o Trocador de Ferramentas"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1113
@@ -7713,12 +7748,15 @@ msgid ""
 "toolchanger abstraction.  LinuxCNC manages tool information in a tool table "
 "file."
 msgstr ""
+"LinuxCNC faz interface com hardware de troca de ferramentas e tem uma "
+"abstração interna de troca de ferramentas.  O LinuxCNC gere informações de "
+"ferramentas num ficheiro de tabela de ferramentas."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1114
 #, no-wrap
 msgid "Toolchanger abstraction in LinuxCNC"
-msgstr ""
+msgstr "Abstração de troca de ferramentas no LinuxCNC"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1118
@@ -7727,12 +7765,16 @@ msgid ""
 "_random_.  The INI setting <<sub:ini:sec:emcio,[EMCIO]RANDOM_TOOLCHANGER>> "
 "controls which of these kinds of hardware LinuxCNC thinks it is connected to."
 msgstr ""
+"LinuxCNC suporta dois tipos de hardware de troca de ferramentas, chamado "
+"_nonrandom_ e _random_.  A definição INI <sub:ini:sec:emcio,[EMCIO]"
+"RANDOM_TOOLCHANGER> controla a qual desses tipos de hardware o LinuxCNC "
+"pensa que está ligado."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1119
 #, no-wrap
 msgid "Nonrandom Toolchangers"
-msgstr ""
+msgstr "Modificadores de ferramenta Não-aleatórios"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1122
@@ -7740,6 +7782,8 @@ msgid ""
 "Nonrandom toolchanger hardware puts each tool back in the pocket it was "
 "originally loaded from."
 msgstr ""
+"O hardware de troca de ferramentas não aleatório coloca cada ferramenta de "
+"volta no bolso do qual foi originalmente carregado."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1124
@@ -7747,6 +7791,9 @@ msgid ""
 "Examples of nonrandom toolchanger hardware are the \"manual\" toolchanger, "
 "lathe tool turrents, and rack toolchangers."
 msgstr ""
+"Exemplos de hardware de troca de ferramentas não aleatórias são o alterador "
+"de ferramenta \"manual\", os turrents de ferramentas de torno e os "
+"alteradores de ferramentas de rack."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1127
@@ -7757,6 +7804,12 @@ msgid ""
 "the tool table's source pocket to pocket 0 (which represents the spindle), "
 "replacing whatever tool information was previously there."
 msgstr ""
+"Quando configurado para um modificador de ferramenta não aleatório, o "
+"LinuxCNC não altera o número de bolso no ficheiro de tabela de ferramentas "
+"quando as ferramentas são carregadas e descarregadas.  Interno ao LinuxCNC, "
+"na mudança de ferramenta a informação da ferramenta é *copiada* do bolso "
+"fonte da tabela de ferramentas para o bolso 0 (que representa o fuso), "
+"substituindo qualquer informação da ferramenta que estava anteriormente lá."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1131
@@ -7765,12 +7818,16 @@ msgid ""
 "meaning: \"no tool\".  T0 may not appear in the tool table file, and "
 "changing to T0 will result in LinuxCNC thinking it has got an empty spindle."
 msgstr ""
+"No LinuxCNC configurado para mudança de ferramenta não aleatório, a "
+"ferramenta 0 (T0) tem significado especial: \"nenhuma ferramenta\".  T0 pode "
+"não aparecer no ficheiro de tabela de ferramentas, e mudar para T0 irá "
+"resultar em LinuxCNC a pensar que tem um fuso vazio."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1132
 #, no-wrap
 msgid "Random Toolchangers"
-msgstr ""
+msgstr "Modificadores de ferramenta Aleatórios"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1136
@@ -7779,11 +7836,17 @@ msgid ""
 "requested tool on tool change.  Thus the pocket that a tool resides in "
 "changes as it is swapped in and out of the spindle."
 msgstr ""
+"O hardware de troca de ferramentas aleatórias troca a ferramenta no fuso "
+"(se houver) com a ferramenta solicitada na mudança de ferramenta.  Assim, o "
+"bolso em que uma ferramenta reside em mudanças como tal é trocado para "
+"dentro e fora do fuso."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1138
 msgid "An example of random toolchanger hardware is a carousel toolchanger."
 msgstr ""
+"Um exemplo de hardware de troca de ferramentas aleatórias é um trocador de "
+"ferramentas de carrossel."
 
 #. type: Plain text
 #: src/code/code-notes.adoc:1143

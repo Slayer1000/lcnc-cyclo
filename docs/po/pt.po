@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-11-09 22:19+0000\n"
-"PO-Revision-Date: 2025-11-10 23:39+0000\n"
+"PO-Revision-Date: 2025-11-12 01:17+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -494,22 +494,16 @@ msgstr "@TRANSLATIONS@"
 #. Tamil</a> 
 #. type: Content of: <html><body><p>
 #: src/index.tmpl:97
-#, fuzzy
-#| msgid ""
-#| "Translations: <a href=\"ar/\">Arabic</a> <a href=\"de/\">Deutsch</a> <a "
-#| "href=\"es/\">Espa&ntilde;ol</a> <a href=\"fr/\">Français</a> <a href=\"nb/"
-#| "\">Norsk bokm&aring;l</a> <a href=\"ru/\">Russian</a> <a href=\"ua/"
-#| "\">Ukranian</a> <a href=\"sv/\">Svensk</a> <a href=\"zh_CN/\">中文</a>"
 msgid ""
 "Translations: <a href=\"ar/\">Arabic</a> <a href=\"de/\">Deutsch</a> <a "
 "href=\"es/\">Espa&ntilde;ol</a> <a href=\"fr/\">Français</a> <a href=\"nb/"
 "\">Norsk bokm&aring;l</a> <a href=\"ru/\">Russian</a> <a href=\"sv/"
 "\">Svensk</a> <a href=\"ua/\">Ukranian</a> <a href=\"zh_CN/\">中文</a>"
 msgstr ""
-"Traduções: <a href=\"ar/\">Arabic</a> <a href=\"de/\">Deutsch</a> <a "
-"href=\"es/\">Espa&ntilde;ol</a> <a href=\"fr/\">Français</a> <a href=\"nb/"
-"\">Norsk bokm&aring;l</a> <a href=\"ru/\">Russian</a> <a href=\"ua/"
-"\">Ukranian</a> <a href=\"sv/\">Svensk</a> <a href=\"zh_CN/\">中文</a>"
+"Traduções: <a href=\"ar/\">Arabic</a> <a href=\"de/\">Deutsch</a> <a href="
+"\"es/\">Espa&ntilde;ol</a> <a href=\"fr/\">Français</a> <a href=\"nb/\""
+">Norsk bokm&aring;l</a> <a href=\"ru/\">Russian</a> <a href=\"sv/\">Svensk</"
+"a> <a href=\"ua/\">Ukranian</a> <a href=\"zh_CN/\">中文</a>"
 
 #.  <h3 align="center">
 #. LinuxCNC version <strong>@VERSION@</strong></h3>
@@ -59483,17 +59477,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:22
-#, fuzzy
-#| msgid ""
-#| "More information on DoubleStep can be found on the https://"
-#| "wiki.linuxcnc.org/cgi-bin/wiki.pl?TweakingSoftwareStepGeneration[wiki]."
 msgid ""
 "Additional information is on the LinuxCNC Wiki site: http://"
 "wiki.linuxcnc.org/cgi-bin/wiki.pl?Hardware_Requirements[Hardware "
 "Requirements]"
 msgstr ""
-"Mais informação sobre o DoubleStep pode ser encontrada em https://"
-"wiki.linuxcnc.org/cgi-bin/wiki.pl?TweakingSoftwareStepGeneration[wiki]."
+"Informação adicional está no site Wiki do LinuxCNC: http://wiki.linuxcnc.org/"
+"cgi-bin/wiki.pl?Hardware_Requirements[Hardware Requirements]"
 
 #. type: Plain text
 #: src/getting-started/system-requirements.adoc:27
@@ -119397,7 +119387,7 @@ msgstr ""
 #: src/gui/vismach.adoc:279
 #, no-wrap
 msgid "Basic structure of a Vismach script."
-msgstr ""
+msgstr "Estrutura básica dum script de Vismach."
 
 #. type: delimited block -
 #: src/gui/vismach.adoc:305
@@ -119426,23 +119416,45 @@ msgid ""
 "#Start the visualization\n"
 "main(model, tooltip, work, 100, lat=-75, lon=215)\n"
 msgstr ""
+"#imports\n"
+"from vismach import *\n"
+"import hal\n"
+"#create the HAL component and pins\n"
+"comp = hal.component(\"compname\")\n"
+"comp.newpin(\"pin_name\", hal.HAL_FLOAT, hal.HAL_IN)\n"
+"...\n"
+"#create the floor, tool and work\n"
+"floor = Box(-50, -50, -3, 50, 50, 0)\n"
+"work = Capture()\n"
+"tooltip = Capture()\n"
+"...\n"
+"#Build and assemble the model\n"
+"part1 = Collection([Box(-6,-3,94,6,3,100)])\n"
+"part1 = Color([1,1,1,1],[part1])\n"
+"part1 = HalRotate([part1],comp,\"pin_name\",360,0,0,1)\n"
+"part1 = Translate([dogs],-1,49,0)\n"
+"...\n"
+"#create a top-level model\n"
+"model = Collection([base, saddle, head, carousel])\n"
+"#Start the visualization\n"
+"main(model, tooltip, work, 100, lat=-75, lon=215)\n"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:5 src/hal/basic-hal.adoc:15
 #, no-wrap
 msgid "HAL Basics"
-msgstr ""
+msgstr "Básicos do HAL"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:15
 msgid "This document provides a reference to the basics of HAL."
-msgstr ""
+msgstr "Este documento fornece uma referência aos básicos do HAL."
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:17 src/hal/basic-hal.adoc:21
 #, no-wrap
 msgid "HAL Commands"
-msgstr ""
+msgstr "Comandos do HAL"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:21
@@ -119464,30 +119476,30 @@ msgstr ""
 #: src/hal/basic-hal.adoc:25
 #, no-wrap
 msgid "HAL Configuration Window"
-msgstr ""
+msgstr "Janela de Configuração do HAL"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/hal/basic-hal.adoc:26
 #, no-wrap
 msgid "The HAL Configuration Window"
-msgstr ""
+msgstr "A Janela de Configuração do HAL"
 
 #. type: Target for macro image
 #: src/hal/basic-hal.adoc:26
 #, no-wrap
 msgid "images/HAL_Configuration.png"
-msgstr ""
+msgstr "images/HAL_Configuration.png"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:29 src/hal/basic-hal.adoc:35
 #, no-wrap
 msgid "loadrt"
-msgstr ""
+msgstr "loadrt"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:35
 msgid "HAL loadrt"
-msgstr ""
+msgstr "loadrt do HAL"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:35
@@ -119501,7 +119513,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:36
 #, no-wrap
 msgid "loadrt Syntax and Example"
-msgstr ""
+msgstr "Sintaxe e Exemplo do loadrt"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:41
@@ -119510,17 +119522,19 @@ msgid ""
 "loadrt <component> <options>\n"
 "loadrt mux4 count=1\n"
 msgstr ""
+"loadrt <componente> <opções>\n"
+"loadrt mux4 count=1\n"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:44 src/hal/basic-hal.adoc:49
 #, no-wrap
 msgid "addf"
-msgstr ""
+msgstr "addf"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:49
 msgid "HAL addf"
-msgstr ""
+msgstr "addf do HAL"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:49
@@ -119605,7 +119619,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:90
 #, no-wrap
 msgid "addf Syntax and Example"
-msgstr ""
+msgstr "Sintaxe e Exemplo do addf"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:95
@@ -119614,6 +119628,8 @@ msgid ""
 "addf <function> <thread>\n"
 "addf mux4.0 servo-thread\n"
 msgstr ""
+"addf <função> <linha de execução>\n"
+"addf mux4.0 servo-thread\n"
 
 #. type: NOTE
 #: src/hal/basic-hal.adoc:99
@@ -119626,12 +119642,12 @@ msgstr ""
 #: src/hal/basic-hal.adoc:101 src/hal/basic-hal.adoc:107
 #, no-wrap
 msgid "loadusr"
-msgstr ""
+msgstr "loadusr"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:107
 msgid "HAL loadusr"
-msgstr ""
+msgstr "loadusr do HAL"
 
 #. type: NOTE
 #: src/hal/basic-hal.adoc:107
@@ -119651,7 +119667,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:111
 #, no-wrap
 msgid "-W"
-msgstr ""
+msgstr "-W"
 
 #. type: horizontal
 #: src/hal/basic-hal.adoc:112
@@ -119664,7 +119680,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:113
 #, no-wrap
 msgid "-Wn <name>"
-msgstr ""
+msgstr "-Wn <nome>"
 
 #. type: horizontal
 #: src/hal/basic-hal.adoc:114
@@ -119677,7 +119693,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:115
 #, no-wrap
 msgid "-w"
-msgstr ""
+msgstr "-w"
 
 #. type: horizontal
 #: src/hal/basic-hal.adoc:116
@@ -119688,7 +119704,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:117 src/man/man1/rs274.1.adoc:29
 #, no-wrap
 msgid "-i"
-msgstr ""
+msgstr "-i"
 
 #. type: horizontal
 #: src/hal/basic-hal.adoc:118
@@ -119699,7 +119715,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:119 src/man/man1/rs274.1.adoc:22
 #, no-wrap
 msgid "-n"
-msgstr ""
+msgstr "-n"
 
 #. type: horizontal
 #: src/hal/basic-hal.adoc:120
@@ -119710,7 +119726,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:121
 #, no-wrap
 msgid "Syntax and Examples of `loadusr`"
-msgstr ""
+msgstr "Sintaxe e Exemplos do `loadusr`"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:127
@@ -119732,12 +119748,12 @@ msgstr ""
 #: src/hal/basic-hal.adoc:132 src/hal/basic-hal.adoc:140
 #, no-wrap
 msgid "net"
-msgstr ""
+msgstr "net"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:140
 msgid "HAL net"
-msgstr ""
+msgstr "net do HAL"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:140
@@ -119807,13 +119823,13 @@ msgstr ""
 #: src/hal/basic-hal.adoc:160 src/hal/basic-hal.adoc:161
 #, no-wrap
 msgid "Signal Direction"
-msgstr ""
+msgstr "Direção de Sinal"
 
 #. type: Target for macro image
 #: src/hal/basic-hal.adoc:161
 #, no-wrap
 msgid "images/signal-direction.png"
-msgstr ""
+msgstr "images/signal-direction.png"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:165
@@ -119906,12 +119922,12 @@ msgstr ""
 #: src/hal/basic-hal.adoc:204 src/hal/basic-hal.adoc:208
 #, no-wrap
 msgid "sets"
-msgstr ""
+msgstr "sets"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:208
 msgid "HAL sets"
-msgstr ""
+msgstr "sets do HAL"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:208
@@ -119952,12 +119968,12 @@ msgstr ""
 #: src/hal/basic-hal.adoc:224 src/hal/basic-hal.adoc:230
 #, no-wrap
 msgid "unlinkp"
-msgstr ""
+msgstr "unlinkp"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:230
 msgid "HAL unlinkp"
-msgstr ""
+msgstr "unlinkp do HAL"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:230
@@ -119971,7 +119987,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:231
 #, no-wrap
 msgid "Syntax and Examples of `unlinkp`"
-msgstr ""
+msgstr "Sintaxe e Exemplos do `unlinkp`"
 
 #. type: delimited block -
 #: src/hal/basic-hal.adoc:236
@@ -119980,12 +119996,14 @@ msgid ""
 "unlinkp <pin-name>\n"
 "unlinkp parport.0.pin-02-out\n"
 msgstr ""
+"unlinkp <nome-de-pino>\n"
+"unlinkp parport.0.pin-02-out\n"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:238
 #, no-wrap
 msgid "Obsolete Commands"
-msgstr ""
+msgstr "Comandos Obsoletos"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:243
@@ -120000,7 +120018,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:244
 #, no-wrap
 msgid "linksp (deprecated)"
-msgstr ""
+msgstr "linksp (descontinuado)"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:247
@@ -120031,7 +120049,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:257
 #, no-wrap
 msgid "linkps (deprecated)"
-msgstr ""
+msgstr "linkps (descontinuado)"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:261
@@ -120098,13 +120116,13 @@ msgstr ""
 #: src/hal/basic-hal.adoc:286 src/hal/basic-hal.adoc:289
 #, no-wrap
 msgid "HAL Data"
-msgstr ""
+msgstr "Dados do HAL"
 
 #. type: Title ===
 #: src/hal/basic-hal.adoc:291
 #, no-wrap
 msgid "Bit"
-msgstr ""
+msgstr "Bit"
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:295
@@ -120117,7 +120135,7 @@ msgstr ""
 #: src/hal/basic-hal.adoc:576 src/hal/basic-hal.adoc:578
 #, no-wrap
 msgid "bit"
-msgstr ""
+msgstr "bit"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:295
@@ -120137,7 +120155,7 @@ msgstr ""
 #. type: Index entry
 #: src/hal/basic-hal.adoc:304
 msgid "float"
-msgstr ""
+msgstr "float"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:304
@@ -120199,7 +120217,7 @@ msgstr ""
 #. type: Index entry
 #: src/hal/basic-hal.adoc:324
 msgid "HAL u32"
-msgstr ""
+msgstr "u32 do HAL"
 
 #. type: Plain text
 #: src/hal/basic-hal.adoc:324
@@ -120349,10 +120367,8 @@ msgstr ""
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:377
-#, fuzzy
-#| msgid "HAL Components"
 msgid "HAL Logic Components"
-msgstr "Componentes do HAL"
+msgstr "Componentes Lógicos do HAL"
 
 #. type: horizontal
 #: src/hal/basic-hal.adoc:377
@@ -120377,10 +120393,8 @@ msgstr ""
 
 #. type: Index entry
 #: src/hal/basic-hal.adoc:386
-#, fuzzy
-#| msgid "HAL Pins"
 msgid "HAL and2"
-msgstr "Pinos do HAL"
+msgstr "and2 do HAL"
 
 #. type: horizontal
 #: src/hal/basic-hal.adoc:386

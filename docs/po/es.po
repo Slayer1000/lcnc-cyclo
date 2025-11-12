@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-11-09 22:19+0000\n"
-"PO-Revision-Date: 2025-11-09 12:51+0000\n"
+"PO-Revision-Date: 2025-11-12 01:17+0000\n"
 "Last-Translator: Salvador Peña <salvadorp74@hotmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
@@ -3799,7 +3799,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:245
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "$ sudo apt-get install build-essential\n"
 "$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
@@ -3808,11 +3808,12 @@ msgid ""
 "$ sudo apt-get build-dep .\n"
 "$ DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -uc -B\n"
 msgstr ""
-"> git clone git://github.com/linuxcnc/linuxcnc.git linuxcnc-dev\n"
-"> cd linuxcnc-dev/src\n"
-"> ./autogen.sh\n"
-"> ./configure --with-realtime = uspace\n"
-"> make\n"
+"$ sudo apt-get install build-essential\n"
+"$ git clone https://github.com/LinuxCNC/linuxcnc.git linuxcnc-source-dir\n"
+"$ cd linuxcnc-source-dir/src\n"
+"$ ./debian/configure\n"
+"$ sudo apt-get build-dep .\n"
+"$ DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -uc -B\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:250
@@ -4271,9 +4272,9 @@ msgstr ""
 
 #. type: Title ====
 #: src/code/building-linuxcnc.adoc:411
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Options for `dpkg-buildpackage`"
-msgstr "> dpkg-buildpackage -b -uc\n"
+msgstr "Opciones para `dpkg-buildpackage`"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:416
@@ -4393,9 +4394,9 @@ msgstr ""
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:448
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "dpkg -c ../linuxcnc-uspace*.deb\n"
-msgstr "linuxcnc"
+msgstr "dpkg -c ../linuxcnc-uspace*.deb\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:454
@@ -5359,7 +5360,6 @@ msgstr "ABORT"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:266
-#, fuzzy
 msgid ""
 "The ABORT command simply stops all motion. It can be issued at any time, and "
 "will always be accepted. It does not disable the motion controller or change "
@@ -5374,16 +5374,14 @@ msgstr ""
 "El comando ABORT simplemente detiene todo movimiento. Se puede emitir en "
 "cualquier momento y siempre será aceptado. No deshabilita el controlador de "
 "movimiento ni cambia ninguna información de estado; simplemente cancela "
-"cualquier movimiento que esté actualmente en progreso. footnote:[Parece que "
-"el código de nivel superior (TASK y superior) también usa ABORT para borrar "
-"fallos.  Siempre que haya un fallo persistente (como estar fuera de "
-"interruptores hardware de límite), el código de nivel superior envía un "
-"constante flujo de ABORT al controlador de movimiento en su intento de "
-"sobrepasar el fallo. Miles de ellos ... Eso significa que el controlador de "
-"movimiento debe evitar fallos persistentes. Esto necesita ser investigado.] "
-"Actuá conforme al modo actual. En modo teleop, asigna cero a las velocidades "
-"deseadas. (???)  En modo coordinado, llama a la función abort del "
-"planificador de trayectorias tpAbort()."
+"cualquier movimiento que esté actualmente en progreso. Nota al pie:[Parece "
+"que el código de nivel superior (TASK y superior) también usa ABORT para "
+"borrar fallos.  Siempre que haya un fallo persistente "
+"(como estar fuera de interruptores hardware de límite), el código de nivel "
+"superior envía un flujo constante de ABORTs al controlador de movimiento en "
+"su intento de sobrepasar el fallo. Miles de ellos ... Eso significa que el "
+"controlador de movimiento debe evitar fallos persistentes. Esto necesita ser "
+"investigado.]"
 
 #. type: Title ==
 #: src/code/code-notes.adoc:267 src/code/code-notes.adoc:292
@@ -5475,7 +5473,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:302
-#, fuzzy
 msgid ""
 "The command handler applies no requirements to the FREE command, it will "
 "always be accepted. However, if any joint is in motion "
@@ -5486,14 +5483,14 @@ msgid ""
 "handler should determine whether it can be executed and return an error if "
 "it cannot."
 msgstr ""
-"El controlador de comandos no aplica requisitos al comando FREE, Siempre "
+"El controlador de comandos no aplica requisitos al comando FREE, siempre "
 "será aceptado. Sin embargo, si alguna articulación está en movimiento "
 "(GET_MOTION_INPOS_FLAG () == FALSE), entonces el comando será ignorado.  "
 "Este comportamiento está controlado por un código que ahora se encuentra en "
-"la función 'set_operating_mode ()' en control.c, ese código debe limpiarse.  "
-"Creo que el comando no debe ignorarse en silencio, sino que El controlador "
+"la función 'set_operating_mode()' en control.c, ese código debe limpiarse.  "
+"Creo que el comando no debe ignorarse en silencio, sino que el controlador "
 "de comandos debe determinar si se puede ejecutar y devolver un error si no "
-"puede"
+"puede."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:309
@@ -5518,7 +5515,6 @@ msgstr "TELEOP"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:323
-#, fuzzy
 msgid ""
 "The TELEOP command places the machine in teleoperating mode. In teleop mode, "
 "movement of the machine is based on Cartesian coordinates using kinematics, "
@@ -5534,18 +5530,18 @@ msgstr ""
 "El comando TELEOP coloca la máquina en modo de teleoperación. En teleop "
 "modo, el movimiento de la máquina se basa en coordenadas cartesianas "
 "utilizando cinemática, en lugar de en articulaciones individuales como en "
-"modo libre. sin embargo el planificador de trayectoria per se no se usa, en "
+"modo libre. Sin embargo, el planificador de trayectoria per se no se usa, en "
 "cambio el movimiento es controlado por un vector de velocidad. El movimiento "
 "en modo teleop es muy parecido a trotar, excepto que se hace en espacio "
-"cartesiano en lugar de articulación espacio. En una máquina con cinemática "
-"trivial, hay poca diferencia entre el modo teleop y el modo libre, y las GUI "
-"para esas máquinas podrían Ni siquiera emita este comando. Sin embargo, para "
-"máquinas no triviales como robots y hexápodos, el modo teleop se utiliza "
-"para la mayoría de los jog ordenados por el usuario movimientos de tipo"
+"cartesiano en lugar de espacio de articulación. En una máquina con "
+"cinemática trivial, hay pequeña diferencia entre el modo teleop y el modo "
+"libre, y las GUI para esas máquinas podrían ni siquiera emitir este comando. "
+"Sin embargo, para máquinas no triviales como robots y hexápodos, el modo "
+"teleop se utiliza para la mayoría de los movimientos tipo jog ordenados por "
+"usuario."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:335
-#, fuzzy
 msgid ""
 "The command handler will reject the TELEOP command with an error message if "
 "the kinematics cannot be activated because the one or more joints have not "
@@ -5557,14 +5553,14 @@ msgid ""
 "can be executed and return an error if it cannot."
 msgstr ""
 "El controlador de comandos rechazará el comando TELEOP con un error mensaje "
-"si la cinemática no se puede activar porque uno o más las articulaciones no "
-"han sido dirigidas. Además, si alguna articulación está en movimiento "
-"(GET_MOTION_INPOS_FLAG () == FALSE), entonces el comando será ignorado (sin "
-"mensaje de error). Este comportamiento está controlado por un código que es "
-"ahora ubicado en la función 'set_operating_mode ()' en control.c. yo cree "
-"que el comando no debe ser ignorado en silencio, sino el comando El "
-"controlador debe determinar si se puede ejecutar y devolver un error si no "
-"puede"
+"si la cinemática no se puede activar porque una o más articulaciones no han "
+"sido dirigidas. Además, si alguna articulación está en movimiento "
+"(GET_MOTION_INPOS_FLAG () == FALSE), entonces el comando será ignorado "
+"(sin mensaje de error). Este comportamiento está controlado por un código "
+"que ahora esta ubicado en la función 'set_operating_mode()' en control.c. "
+"Creo que el comando no debe ser ignorado en silencio, sino el controlador "
+"del comando debe determinar si se puede ejecutar y devolver un error si no "
+"puede."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:342
@@ -5605,7 +5601,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:363
-#, fuzzy
 msgid ""
 "The command handler will reject the COORD command with an error message if "
 "the kinematics cannot be activated because the one or more joints have not "
@@ -5617,14 +5612,14 @@ msgid ""
 "can be executed and return an error if it cannot."
 msgstr ""
 "El controlador de comandos rechazará el comando COORD con un error mensaje "
-"si la cinemática no se puede activar porque uno o más las articulaciones no "
-"han sido dirigidas. Además, si alguna articulación está en movimiento "
-"(GET_MOTION_INPOS_FLAG () == FALSE), entonces el comando será ignorado (sin "
-"mensaje de error). Este comportamiento está controlado por un código que es "
-"ahora ubicado en la función 'set_operating_mode ()' en control.c. yo cree "
-"que el comando no debe ser ignorado en silencio, sino el comando El "
-"controlador debe determinar si se puede ejecutar y devolver un error si no "
-"puede"
+"si la cinemática no se puede activar porque una o más articulaciones no han "
+"sido dirigidas. Además, si alguna articulación está en movimiento "
+"(GET_MOTION_INPOS_FLAG () == FALSE), entonces el comando será ignorado "
+"(sin mensaje de error). Este comportamiento está controlado por un código "
+"que ahora esta ubicado en la función 'set_operating_mode()' en control.c. "
+"Creo que el comando no debe ser ignorado en silencio, sino que el "
+"controlador de comando debe determinar si se puede ejecutar y devolver un "
+"error si no puede."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:371
@@ -5989,41 +5984,38 @@ msgstr "OVERRIDE_LIMITS"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:577
-#, fuzzy
 msgid ""
 "The OVERRIDE_LIMITS command prevents limits from tripping until the end of "
 "the next JOG command. It is normally used to allow a machine to be jogged "
 "off of a limit switch after tripping. (The command can actually be used to "
 "override limits, or to cancel a previous override.)"
 msgstr ""
-"El comando OVERRIDE_LIMITS evita que los límites se disparen hasta que Fin "
+"El comando OVERRIDE_LIMITS evita que los límites se disparen hasta el fin "
 "del siguiente comando JOG. Normalmente se usa para permitir que una máquina "
-"salir de un interruptor de límite después de disparar. (El comando puede en "
-"realidad se puede usar para anular límites o para cancelar una anulación "
-"anterior)."
+"salga de un interruptor de límite después de disparar. (El comando puede "
+"usarse en realidad para anular límites o para cancelar una anulación "
+"anterior.)"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:582
-#, fuzzy
 msgid ""
 "None. The command can be issued at any time, and will always be accepted. (I "
 "think it should only work in free mode.)"
 msgstr ""
 "Ninguna. El comando puede emitirse en cualquier momento y siempre será "
-"aceptado. (Creo que solo debería funcionar en modo libre)."
+"aceptado. (Creo que solo debería funcionar en modo libre.)"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:589
-#, fuzzy
 msgid ""
 "Limits on all joints are over-ridden until the end of the next JOG command. "
 "(This is currently broken... once an OVERRIDE_LIMITS command is received, "
 "limits are ignored until another OVERRIDE_LIMITS command re-enables them.)"
 msgstr ""
 "Los límites en todas las articulaciones se anulan hasta el final del próximo "
-"JOG mando. (Esto está roto actualmente ... una vez que un comando "
-"OVERRIDE_LIMITS se recibe, los límites se ignoran hasta que otro comando "
-"OVERRIDE_LIMITS los vuelve a habilitar)."
+"comando JOG. (Esto está roto actualmente ... una vez que se recibe un "
+"comando OVERRIDE_LIMITS, los límites se ignoran hasta que otro comando "
+"OVERRIDE_LIMITS los vuelve a habilitar.)"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:590 src/config/ini-homing.adoc:201
@@ -7011,8 +7003,8 @@ msgid ""
 "*P name buffer type host ops server timeout master c_num [type specific "
 "configs]*"
 msgstr ""
-"*P nombre buffer tipo host ops server timeout master c_num [configuraciones "
-"específicas por tipo]*\n"
+"*P nombre buffer tipo host ops server timeout master c_num "
+"[configuraciones específicas por tipo]*"
 
 #. type: Plain text
 #: src/code/code-notes.adoc:940
@@ -9470,15 +9462,14 @@ msgstr "Deshacerse de RTAPI_SUCCESS, usar 0 en su lugar"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:186
-#, fuzzy
 msgid ""
 "The test \"retval < 0\" should feel familiar; it's the same kind of test you "
 "use in userspace (returns -1 for error) and in kernel space (returns -ERRNO "
 "for error)."
 msgstr ""
-"La prueba \"retval < 0\" debería ser familiar; es el mismo tipo de\n"
-"prueba que se utiliza en el espacio de usuario (devuelve -1 para error) y \n"
-"en el espacio de kernel (devuelve -ERRNO para error)\n"
+"La prueba \"retval < 0\" debería ser familiar; es el mismo tipo de prueba "
+"que se utiliza en el espacio de usuario (devuelve -1 para error) y en el "
+"espacio de kernel (devuelve -ERRNO para error)."
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:187
@@ -11172,9 +11163,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:44
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "INI [DISPLAY]"
-msgstr "[DISPLAY]\n"
+msgstr "INI [DISPLAY]"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:46
@@ -11458,9 +11449,9 @@ msgstr ""
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:180
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "INI [HAL]"
-msgstr "[HAL]\n"
+msgstr "INI [HAL]"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:182
@@ -12616,9 +12607,9 @@ msgstr ""
 
 #. type: Index entry
 #: src/common/glossary.adoc:129 src/common/glossary.adoc:132
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "EMCIO"
-msgstr "[EMCIO]\n"
+msgstr "EMCIO"
 
 #. type: Plain text
 #: src/common/glossary.adoc:132
@@ -13231,9 +13222,8 @@ msgstr ""
 
 #. type: Index entry
 #: src/common/glossary.adoc:311
-#, fuzzy
 msgid "RS274NGC"
-msgstr "[RS274NGC]\n"
+msgstr "RS274NGC"
 
 #. type: Plain text
 #: src/common/glossary.adoc:311
@@ -13478,9 +13468,8 @@ msgstr "Terminos de Copyright"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:11
-#, fuzzy
 msgid "*`Copyright (c) 2000-2022 LinuxCNC.org`*"
-msgstr "*`Copyright (c) 2000-2022 LinuxCNC.org`*\n"
+msgstr "*`Copyright (c) 2000-2022 LinuxCNC.org`*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:18 src/common/overleaf.adoc:16
@@ -13508,9 +13497,8 @@ msgstr "Licencia GNU de Documentation Libre"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:22
-#, fuzzy
 msgid "*GNU Free Documentation License Version 1.1, March 2000*"
-msgstr "*GNU Free Documentation License Version 1.1, March 2000*\n"
+msgstr "*Licencia de Documentación Libre GNU Versión 1.1, Marzo 2000*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:27
@@ -13528,9 +13516,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:29
-#, fuzzy
 msgid "*0. PREAMBLE*"
-msgstr "*0. PREAMBLE*\n"
+msgstr "*0. PREÁMBULO*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:37
@@ -13586,9 +13573,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:52
-#, fuzzy
 msgid "*1. APPLICABILITY AND DEFINITIONS*"
-msgstr "*1. APPLICABILITY AND DEFINITIONS*\n"
+msgstr "*1. APLICABILIDAD Y DEFINICIONES*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:58
@@ -13732,9 +13718,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:111
-#, fuzzy
 msgid "*2. VERBATIM COPYING*"
-msgstr "*2. VERBATIM COPYING*\n"
+msgstr "*2.COPIA TEXTUAL*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:121
@@ -13772,9 +13757,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:126
-#, fuzzy
 msgid "*3. COPYING IN QUANTITY*"
-msgstr "*3. COPYING IN QUANTITY*\n"
+msgstr "*3. COPIA EN CANTIDAD*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:138
@@ -13858,9 +13842,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:163
-#, fuzzy
 msgid "*4. MODIFICATIONS*"
-msgstr "*4. MODIFICATIONS*\n"
+msgstr "*4. MODIFICACIONES*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:170
@@ -14032,9 +14015,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:240
-#, fuzzy
 msgid "*5. COMBINING DOCUMENTS*"
-msgstr "*5. COMBINING DOCUMENTS*\n"
+msgstr "*5. COMBINANDO DOCUMENTOS*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:247
@@ -14092,9 +14074,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:264
-#, fuzzy
 msgid "*6. COLLECTIONS OF DOCUMENTS*"
-msgstr "*6. COLLECTIONS OF DOCUMENTS*\n"
+msgstr "*6. COLECCIONES DE DOCUMENTOS*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:271
@@ -14128,9 +14109,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:279
-#, fuzzy
 msgid "*7. AGGREGATION WITH INDEPENDENT WORKS*"
-msgstr "*7. AGGREGATION WITH INDEPENDENT WORKS*\n"
+msgstr "*7. AGREGACIÓN CON TRABAJOS INDEPENDIENTES*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:288
@@ -14172,9 +14152,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:296
-#, fuzzy
 msgid "*8. TRANSLATION*"
-msgstr "*8. TRANSLATION*\n"
+msgstr "*8. TRADUCCIÓN*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:307
@@ -14202,9 +14181,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:309
-#, fuzzy
 msgid "*9. TERMINATION*"
-msgstr "*9. TERMINATION*\n"
+msgstr "*9. TERMINACIÓN*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:317
@@ -14226,9 +14204,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:319
-#, fuzzy
 msgid "*10. FUTURE REVISIONS OF THIS LICENSE*"
-msgstr "*10. FUTURE REVISIONS OF THIS LICENSE*\n"
+msgstr "*10. REVISIONES FUTURAS DE ESTA LICENCIA*"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:325
@@ -14268,9 +14245,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:336
-#, fuzzy
 msgid "*ADDENDUM*: How to use this License for your documents"
-msgstr "*ADDENDUM*: How to use this License for your documents\n"
+msgstr "*ADDENDUM*: Cómo usar esta licencia para tus documentos"
 
 #. type: Plain text
 #: src/common/gpld-copyright.adoc:340
@@ -14751,9 +14727,8 @@ msgstr "Cambiar los parámetros"
 
 #. type: Index entry
 #: src/common/linux-faq.adoc:154
-#, fuzzy
 msgid "cd"
-msgstr "cd ..\n"
+msgstr "cd"
 
 #. type: Plain text
 #: src/common/linux-faq.adoc:157
@@ -18653,9 +18628,8 @@ msgstr ""
 
 #. type: Index entry
 #: src/config/ini-config.adoc:510
-#, fuzzy
 msgid "RS274NGC STARTUP CODE"
-msgstr "RS274NGC_STARTUP_CODE = G18\n"
+msgstr "RS274NGC_STARTUP_CODE"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:510
@@ -18676,11 +18650,8 @@ msgstr ""
 
 #. type: Index entry
 #: src/config/ini-config.adoc:517
-#, fuzzy
 msgid "SUBROUTINE PATH"
-msgstr ""
-"[RS274NGC]\n"
-"SUBROUTINE_PATH = macros\n"
+msgstr "SUBROUTINE_PATH"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:517
@@ -18815,11 +18786,16 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/ini-config.adoc:547
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "`HAL_PIN_VARS = 1` (Default: 1)\n"
 "Allows G-code programs to read the values of HAL pins using the format #<_hal[HAL item]>. Variable access is read-only. See <<sec:overview-parameters,G-code Parameters>> for more details and an important caveat."
-msgstr "'HAL_PIN_VARS = 1' Predeterminado 1 + Permite que los programas de código G lean los valores de los pines HAL usando el formato #<_hal[Elemento Hal]> El acceso a esta variable es de solo lectura.  Consulte <<sec:overview-parameters,parámetros de código G>> para obtener más detalles y una advertencia importante."
+msgstr ""
+"`HAL_PIN_VARS = 1` (Predeterminado: 1)\n"
+"Permite que los programas de código G lean los valores de los pines HAL "
+"usando el formato #<_hal[Elemento Hal]> El acceso a esta variable es de solo "
+"lectura. Consulte <<sec:overview-parameters,parámetros de código G>> para "
+"obtener más detalles y una advertencia importante."
 
 #. type: NOTE
 #: src/config/ini-config.adoc:550
@@ -19125,19 +19101,17 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/ini-config.adoc:639
-#, fuzzy
 msgid ""
 "HAL files specified in the `HALFILES` variable are found using a search.  If "
 "the named file is found in the directory containing the INI file, it is "
 "used.  If the named file is not found in this INI file directory, a search "
 "is made using a system library of HAL files."
 msgstr ""
-"HALFILES se encuentran mediante una búsqueda. Si el archivo nombrado se "
-"encuentra en el directorio\n"
-"que contiene el archivo ini, se utiliza. Si el archivo nombrado no se "
-"encuentra en este\n"
-"directorio de archivos ini, se realiza una búsqueda utilizando la biblioteca "
-"de sistema de halfiles.\n"
+"Los archivos HAL especificados en la variable `HALFILES` se encuentran con "
+"una búsqueda.  Si el archivo nombrado se encuentra en el directorio que "
+"contiene el archivo INI, se utiliza.  Si el archivo nombrado no se encuentra "
+"en este directorio de archivos INI, se realiza una búsqueda utilizando una "
+"biblioteca de sistema de archivos HAL."
 
 #. type: NOTE
 #: src/config/ini-config.adoc:642
@@ -21568,7 +21542,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1251
-#, fuzzy
 msgid ""
 "`MAX_OUTPUT = 10` - The maximum value for the output of the PID compensation "
 "that is written to the motor amplifier, in volts.  The computed output value "
@@ -21576,11 +21549,11 @@ msgid ""
 "units.  The value is applied symmetrically to both the plus and the minus "
 "side."
 msgstr ""
-"'MAX_OUTPUT = 10' - El valor máximo para la salida de la compensación PID\n"
-"que se escribe en el amplificador del motor, en voltios. El valor calculado\n"
-"de salida está sujeto a este límite. El límite se aplica antes de\n"
-"escalado a unidades de salida en bruto. El valor se aplica simétricamente   "
-"tanto al lado positivo como al negativo.\n"
+"`MAX_OUTPUT = 10` - El valor máximo para la salida de la compensación PID "
+"que se escribe en el amplificador del motor, en voltios. El valor calculado "
+"de salida está sujeto a este límite.  El límite se aplica antes de escalar a "
+"unidades de salida en bruto.  El valor se aplica simétricamente tanto al "
+"lado positivo como al negativo."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:1252
@@ -85569,9 +85542,10 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gladevcp-libraries.adoc:106
-#, fuzzy
 msgid "There are some 'helper functions' - mostly used for widget support"
-msgstr "There are at least two ways to set G92 values:"
+msgstr ""
+"Hay algunas 'funciones auxiliares' - mayormente usadas para soporte de "
+"widgets"
 
 #. type: delimited block -
 #: src/gui/gladevcp-libraries.adoc:116
@@ -86070,13 +86044,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:64
-#, fuzzy
 msgid ""
 "You will get a similar screen to the following (the design may vary "
 "depending on your config):"
 msgstr ""
-"Obtendrá una pantalla similar a la siguiente: (el diseño puede variar "
-"dependiendo de su configuración.)"
+"Obtendrá una pantalla similar a la siguiente "
+"(el diseño puede variar dependiendo de su configuración.):"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:66
@@ -86265,13 +86238,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:103
-#, fuzzy
 msgid ""
 "So let us take a closer look at the INI file and what you need to include to "
 "use GMOCCAPY on your machine:"
 msgstr ""
 "Echemos un vistazo más de cerca al archivo INI y lo que necesita incluir "
-"para usar gmoccapy en su máquina: +"
+"para usar GMOCCAPY en su máquina:"
 
 #. type: Title ===
 #: src/gui/gmoccapy.adoc:105
@@ -86846,13 +86818,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:299
-#, fuzzy
 msgid ""
 "All you have to take care of, is that you include for every tab or side "
 "panel the mentioned three lines:"
 msgstr ""
 "Todo lo que debe tener en cuenta es incluir para cada pestaña o panel "
-"lateral las tres líneas mencionadas,"
+"lateral las tres líneas mencionadas:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:301
@@ -86865,13 +86836,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:302
-#, fuzzy
 msgid ""
 "EMBED_TAB_LOCATION = The place where your program will be placed in the GUI, "
 "see figure <<fig:gmoccapy_emb_tab_locations,Embedded tab locations>>. Valid "
 "values are:"
 msgstr ""
-"EMBED_TAB_LOCATION = Es el lugar donde se colocará su programa en la GUI."
+"EMBED_TAB_LOCATION = Es el lugar donde se colocará su programa en la GUI, "
+"ver figura <<fig:gmoccapy_emb_tab_locations,Ubicaciones de pestañas "
+"incrustadas>>. Son valores válidos:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:303
@@ -87487,9 +87459,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:501
-#, fuzzy
 msgid "using these parameters:"
-msgstr "Parámetros de configuración"
+msgstr "usando estos parámetros:"
 
 #. type: delimited block -
 #: src/gui/gmoccapy.adoc:507
@@ -87601,10 +87572,8 @@ msgstr ""
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:553
-#, fuzzy
 msgid "The pin names have changed in GMOCCAPY 2 to order them in a better way."
-msgstr ""
-"los nombres de pin para *Gmoccapy 3* ha cambiado para ordenarlos mejor:"
+msgstr "Los nombres de pin han cambiado en GMOCCAPY 2 para ordenarlos mejor."
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:555
@@ -87758,9 +87727,9 @@ msgstr "Pin"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:587
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Manual Mode"
-msgstr "in manual mode:"
+msgstr "Modo manual"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:587
@@ -87985,9 +87954,9 @@ msgstr "gmoccapy.h-button.button-9 == open keyboard or abort if macro is running
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:598
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "edit code"
-msgstr "in edit mode:"
+msgstr "editar código"
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:601
@@ -88009,9 +87978,9 @@ msgstr "Homing"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:605
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Touch off Mode"
-msgstr "in touch off mode:"
+msgstr "Modo touch off"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:605

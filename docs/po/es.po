@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-11-09 22:19+0000\n"
-"PO-Revision-Date: 2025-11-12 01:17+0000\n"
+"PO-Revision-Date: 2025-11-12 17:47+0000\n"
 "Last-Translator: Salvador Peña <salvadorp74@hotmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
@@ -4576,7 +4576,7 @@ msgstr ""
 
 #. type: delimited block -
 #: src/code/building-linuxcnc.adoc:532
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "(venv) ~/src $ git clone https://github.com/LinuxCNC/linuxcnc.git\n"
 "(venv) ~/src $ cd linuxcnc\n"
@@ -4585,11 +4585,12 @@ msgid ""
 "(venv) ~/src $ ./configure --enable-non-distributable=yes\n"
 "(venv) ~/src $ make\n"
 msgstr ""
-"> git clone git://github.com/linuxcnc/linuxcnc.git linuxcnc-dev\n"
-"> cd linuxcnc-dev/src\n"
-"> ./autogen.sh\n"
-"> ./configure --with-realtime = uspace\n"
-"> make\n"
+"(venv) ~/src $ git clone https://github.com/LinuxCNC/linuxcnc.git\n"
+"(venv) ~/src $ cd linuxcnc\n"
+"(venv) ~/src $ cd src\n"
+"(venv) ~/src $ ./autogen.sh\n"
+"(venv) ~/src $ ./configure --enable-non-distributable=yes\n"
+"(venv) ~/src $ make\n"
 
 #. type: Plain text
 #: src/code/building-linuxcnc.adoc:537
@@ -7544,15 +7545,14 @@ msgstr "La tabla de herramientas y el cambiador de herramientas"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1113
-#, fuzzy
 msgid ""
 "LinuxCNC interfaces with toolchanger hardware, and has an internal "
 "toolchanger abstraction.  LinuxCNC manages tool information in a tool table "
 "file."
 msgstr ""
 "LinuxCNC interactúa con el hardware del cambiador de herramientas y tiene "
-"una abstracción interna del mismo. LinuxCNC gestiona la información de la "
-"herramienta con un archivo de tabla de herramientas"
+"una abstracción interna del mismo.  LinuxCNC gestiona la información de la "
+"herramienta en un archivo de tabla de herramientas."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1114
@@ -8101,7 +8101,6 @@ msgstr "(saicanon) Graba el TLO en +_tool_offset+."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1233
-#, fuzzy
 msgid ""
 "(emccanon) Builds an +EMC_TRAJ_SET_OFFSET+ message containing the offsets "
 "and sends it to Task.  Task copies the offsets to +emcStatus-"
@@ -8110,10 +8109,10 @@ msgid ""
 "gets used to offset future motions."
 msgstr ""
 "(emccanon) Crea un mensaje +EMC_TRAJ_SET_OFFSET+ que contiene los offsets y "
-"lo envía a Task, que copia las compensaciones en +emcStatus-"
-">task.toolOffset+ y los envía a Motion a través de un comando "
-"+EMCMOT_SET_OFFSET+. Motion copia las compensaciones a +emcmotStatus-"
-">tool_offset+, donde se usa para compensar movimientos futuros"
+"lo envía a Task, que copia las compensaciones en +emcStatus->task.toolOffset+"
+" y los envía a Motion a través de un comando +EMCMOT_SET_OFFSET+.  Motion "
+"copia las compensaciones a +emcmotStatus->tool_offset+, donde se usa para "
+"compensar movimientos futuros."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1235
@@ -8168,16 +8167,16 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1246
-#, fuzzy
 msgid ""
 "With a random toolchanger config, if the tool is currently loaded it uses "
 "pocket 0 (pocket 0 means \"the spindle\"), and if the tool is not loaded it "
 "uses the pocket number in the tool changer.  (This difference is important.)"
 msgstr ""
 "Con una configuración de cambiador de herramientas aleatorio, si la "
-"herramienta está actualmente cargada utiliza la ranura 0 (ranura 0 significa "
-"\"el husillo\"), y si la herramienta no está cargada, usa el número de "
-"ranura en el cambiador de herramientas. (Esta diferencia es importante)."
+"herramienta está actualmente cargada utiliza la ranura 0 "
+"(ranura 0 significa \"el husillo\"), y si la herramienta no está cargada, "
+"usa el número de ranura en el cambiador de herramientas.  "
+"(Esta diferencia es importante.)"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1247
@@ -8923,13 +8922,12 @@ msgstr "El proyecto LinuxCNC Source Forge"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:33
-#, fuzzy
 msgid ""
 "We use Source Forge for https://sourceforge.net/p/emc/mailman/[mailing "
 "lists]."
 msgstr ""
-"Utilizamos Source Forge para las http://sourceforge.net/p/emc/mailman/"
-"[listas de correo]"
+"Utilizamos Source Forge para las https://sourceforge.net/p/emc/mailman/"
+"[listas de correo]."
 
 #. type: Title ==
 #: src/code/contributing-to-linuxcnc.adoc:34
@@ -9147,13 +9145,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:103
-#, fuzzy
 msgid ""
 "For a more thorough documentation of git see the \"Pro Git\" book: https://"
 "git-scm.com/book"
 msgstr ""
-"Para una documentación más completa de git, vea el libro \"Pro Git\": http://"
-"git-scm.com/book donde hay versiones en varios idiomas, incluido Español."
+"Para una documentación más completa de git, vea el libro \"Pro Git\": https"
+"://git-scm.com/book"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:106
@@ -9193,9 +9190,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:114
-#, fuzzy
 msgid "Clone the git repo."
-msgstr "Clonar el repositorio git"
+msgstr "Clonar el repositorio git."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:115
@@ -9249,14 +9245,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:120
-#, fuzzy
 msgid ""
 "Email your commits to the LinuxCNC-developers mailing list (<emc-"
 "developers@lists.sourceforge.net>) (use `git format-patch` to create the "
 "patches)."
 msgstr ""
 "Envíe sus confirmaciones por correo electrónico a la lista de correo de "
-"LinuxCNC-developers (use `git format-patch` para crear parches)"
+"LinuxCNC-developers (<emc-developers@lists.sourceforge.net>) "
+"(use `git format-patch` para crear parches)."
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:121
@@ -9730,11 +9726,13 @@ msgstr "Mensajes NML"
 
 #. type: Plain text
 #: src/code/nml-messages.adoc:9
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "List of NML messages.\n"
 "For details see `src/emc/nml_intf/emc.hh`."
-msgstr "Lista de mensajes NML. + Para mas detalles, vea `src/emc/nml_intf/emc.hh`"
+msgstr ""
+"Lista de mensajes NML.\n"
+"Para mas detalles, vea `src/emc/nml_intf/emc.hh`."
 
 #. type: Title ==
 #: src/code/nml-messages.adoc:11
@@ -10389,15 +10387,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/style-guide.adoc:21
-#, fuzzy
 msgid ""
 "Do not use an editor that makes unneeded changes to whitespace (e.g., which "
 "replaces 8 spaces with a tabstop on a line not otherwise modified, or word-"
 "wraps lines not otherwise modified)."
 msgstr ""
-"No use un editor que realice cambios innecesarios en los espacios en blanco "
-"(por ejemplo, reemplaza 8 espacios con un tabulador en una línea no "
-"modificada, o ajuste de texto en líneas no modificadas de otra manera)"
+"No use un editor que realice cambios innecesarios en los espacios en blanco ("
+"por ejemplo, que reemplace 8 espacios con un tabulador en una línea no "
+"modificada, o ajuste de texto en líneas que no han sido modificadas)."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:22
@@ -10791,7 +10788,6 @@ msgstr "Convenciones de C++"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:172
-#, fuzzy
 msgid ""
 "C++ coding styles are always likely to end up in heated debates (a bit like "
 "the emacs versus vi arguments). One thing is certain however, a common style "
@@ -10800,11 +10796,10 @@ msgstr ""
 "Los estilos de codificación de C++ siempre terminan en acalorados debates "
 "(un poco como los argumentos de emacs versus vi). Una cosa es cierta, sin "
 "embargo; el estilo común utilizado por todos los que trabajan en un proyecto "
-"conduce a la uniformidad y a código legible"
+"conduce a la uniformidad y a código legible."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:176
-#, fuzzy
 msgid ""
 "Naming conventions: Constants either from #defines or enumerations should be "
 "in upper case through out. Rationale: Makes it easier to spot compile time "
@@ -10812,12 +10807,11 @@ msgid ""
 msgstr ""
 "Convenciones de nomenclatura: las constantes #define o enumeraciones debe "
 "estar en mayúscula. Justificación: hace que sea más fácil detectar "
-"constantes de tiempo de compilación en el código fuente. p.ej. "
-"EMC_MESSAGE_TYPE"
+"constantes de tiempo de compilación en el código fuente, p.ej. "
+"EMC_MESSAGE_TYPE."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:180
-#, fuzzy
 msgid ""
 "Classes and Namespaces should capitalize the first letter of each word and "
 "avoid underscores. Rationale: Identifies classes, constructors and "
@@ -10825,11 +10819,10 @@ msgid ""
 msgstr ""
 "Las clases y los espacios de nombres deben poner en mayúscula la primera "
 "letra de cada palabra y evitar guiones bajos. Justificación: identifica "
-"clases, constructores y destructores. p.ej. GtkWidget"
+"clases, constructores y destructores, p.ej. GtkWidget."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:184
-#, fuzzy
 msgid ""
 "Methods (or function names) should follow the C recommendations above and "
 "should not include the class name. Rationale: Maintains a common style "
@@ -10837,21 +10830,21 @@ msgid ""
 msgstr ""
 "Los métodos (o nombres de funciones) deben seguir las recomendaciones C "
 "anteriores y no debe incluir el nombre de la clase. Justificación: mantiene "
-"un estilo común en fuentes C y C++. p.ej. get_foo_bar()"
+"un estilo común en fuentes C y C++, p.ej. get_foo_bar()."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:189
-#, fuzzy
 msgid ""
 "However, boolean methods are easier to read if they avoid underscores and "
 "use an 'is' prefix (not to be confused with methods that manipulate a "
 "boolean). Rationale: Identifies the return value as TRUE or FALSE and "
 "nothing else, e.g., isOpen, isHomed."
 msgstr ""
-"Sin embargo, los métodos booleanos son más fáciles de leer si evita los "
-"guiones bajos y use un prefijo 'is' (no debe confundirse con los métodos que "
-"manipulan un booleano). Justificación: identifica el valor de retorno como "
-"VERDADERO o FALSO y nada más. p.ej. isOpen, isHomed"
+"Sin embargo, los métodos booleanos son más fáciles de leer si se evitan los "
+"guiones bajos y usan un prefijo 'is' "
+"(no debe confundirse con los métodos que manipulan un booleano). "
+"Justificación: identifica el valor de retorno como VERDADERO o FALSO y nada "
+"más, p.ej. isOpen, isHomed."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:192
@@ -10865,7 +10858,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/style-guide.adoc:198
-#, fuzzy
 msgid ""
 "Variable names should avoid the use of upper case and underscores except for "
 "local or private names. The use of global variables should be avoided as "
@@ -10876,7 +10868,7 @@ msgstr ""
 "bajos a excepción de nombres locales o privados. El uso de variables "
 "globales debería evitarse tanto como sea posible. Justificación: aclara "
 "cuáles son variables y cuales son métodos. Ej. Público: axislimit. Ej. "
-"Privado: maxvelocity_"
+"Privado: maxvelocity_ ."
 
 #. type: Title ===
 #: src/code/style-guide.adoc:199
@@ -10892,7 +10884,7 @@ msgid ""
 "get_foo set_bar."
 msgstr ""
 "Los términos get y set deben usarse donde se accede a un atributo "
-"directamente. Justificación: indica el propósito de la función o método. "
+"directamente. Justificación: indica el propósito de la función o método, "
 "p.ej. get_foo set_bar."
 
 #. type: Plain text
@@ -10976,7 +10968,7 @@ msgid ""
 msgstr ""
 "Los punteros y las referencias deben tener su símbolo de referencia junto al "
 "nombre de la variable y no junto al nombre del tipo. Justificación: Reduce "
-"la confusión. p.ej. `float *x` o `int &i`."
+"la confusión, p.ej. `float *x` o `int &i`."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:237
@@ -10985,7 +10977,7 @@ msgid ""
 "e.g., `if (spindle_speed != 0)` NOT `if (spindle_speed)`."
 msgstr ""
 "Las pruebas implícitas para cero no deben usarse excepto para variables "
-"booleanas. p.ej. `if (spindle_speed != 0)` NO `if (spindle_speed)`."
+"booleanas, p.ej. `if (spindle_speed != 0)` NO `if (spindle_speed)`."
 
 #. type: Plain text
 #: src/code/style-guide.adoc:241
@@ -11047,13 +11039,12 @@ msgstr "Estándares de codificación de Python"
 
 #. type: Plain text
 #: src/code/style-guide.adoc:261
-#, fuzzy
 msgid ""
 "Use the https://www.python.org/dev/peps/pep-0008/[PEP 8] style for Python "
 "code."
 msgstr ""
-"Utilice el estilo http://www.python.org/dev/peps/pep-0008/[PEP 8] para "
-"Código de Python"
+"Utilice el estilo https://www.python.org/dev/peps/pep-0008/[PEP 8] para "
+"Código de Python."
 
 #. type: Title ==
 #: src/code/style-guide.adoc:262
@@ -11307,14 +11298,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:113
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "MAX_FEED_OVERRIDE       = 120\n"
 "MIN_SPINDLE_0_OVERRIDE    = 50\n"
 "MAX_SPINDLE_0_OVERRIDE    = 120\n"
 msgstr ""
-"MAX_SPINDLE_OVERRIDE = 1.2\n"
-"MIN_SPINDLE_OVERRIDE = 0.5\n"
+"MAX_FEED_OVERRIDE       = 120\n"
+"MIN_SPINDLE_0_OVERRIDE    = 50\n"
+"MAX_SPINDLE_0_OVERRIDE    = 120\n"
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:115 src/gui/qtvcp-development.adoc:111
@@ -11333,25 +11325,27 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:125
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "DEFAULT_LINEAR_VELOCITY =\n"
 "MIN_LINEAR_VELOCITY =\n"
 "MAX_LINEAR_VELOCITY =\n"
 msgstr ""
-"DEFAULT_LINEAR_VELOCITY = 85.0\n"
-"MAX_VELOCITY = 230.000\n"
+"DEFAULT_LINEAR_VELOCITY =\n"
+"MIN_LINEAR_VELOCITY =\n"
+"MAX_LINEAR_VELOCITY =\n"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:129
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "DEFAULT_ANGULAR_VELOCITY =\n"
 "MIN_ANGULAR_VELOCITY =\n"
 "MAX_ANGULAR_VELOCITY =\n"
 msgstr ""
-"DEFAULT_LINEAR_VELOCITY = 85.0\n"
-"MAX_VELOCITY = 230.000\n"
+"DEFAULT_ANGULAR_VELOCITY =\n"
+"MIN_ANGULAR_VELOCITY =\n"
+"MAX_ANGULAR_VELOCITY =\n"
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:131
@@ -11475,14 +11469,15 @@ msgstr ""
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:191
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "[HAL]\n"
 "POSTGUI_HALFILE = keypad_postgui.hal\n"
 "POSTGUI_HALFILE = vfd_postgui.hal\n"
 msgstr ""
-"POSTGUI_HALFILE = postgui.hal\n"
-"HALUI = halui\n"
+"[HAL]\n"
+"POSTGUI_HALFILE = keypad_postgui.hal\n"
+"POSTGUI_HALFILE = vfd_postgui.hal\n"
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:193
@@ -12213,7 +12208,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/emc-history.adoc:108
-#, fuzzy
 msgid ""
 "In preparation for the new name, we have received a sub-license of the "
 "LINUX® trademark from the Linux Foundation (www.linuxfoundation.org), "
@@ -12223,7 +12217,7 @@ msgstr ""
 "En preparación para el nuevo nombre, hemos recibido una sublicencia de Marca "
 "registrada LINUX® de la Fundación Linux (www.linuxfoundation.org), "
 "protegiendo nuestro uso del nombre LinuxCNC. (LINUX® es la marca registrada "
-"de Linus Torvalds en los EE. UU. y otros países)."
+"de Linus Torvalds en los EE. UU. y otros países.)"
 
 #. type: Plain text
 #: src/common/emc-history.adoc:112
@@ -12243,17 +12237,16 @@ msgstr "Información adicional"
 
 #. type: Plain text
 #: src/common/emc-history.adoc:119
-#, fuzzy
 msgid ""
 "NIST published a paper describing the https://www.nist.gov/node/"
 "704046[RS274NGC] language and the abstract machining center it controls, as "
 "well as an early implementation of EMC.  The paper is also available at "
 "https://linuxcnc.org/files/RS274NGCv3.pdf ."
 msgstr ""
-"NIST publicó un artículo que describe el idioma https://www.nist.gov/node/"
-"704046[RS274NGC] y el resumen del centro de mecanizado que controla, así "
-"como una implementación temprana de EMC.  El documento también está "
-"disponible en http://linuxcnc.org/files/RS274NGCv3.pdf"
+"NIST publicó un artículo que describe el lenguaje https://www.nist.gov/node/"
+"704046[RS274NGC] y el centro de mecanizado abstracto que controla, así como "
+"una implementación temprana de EMC.  El documento también está disponible en "
+"https://linuxcnc.org/files/RS274NGCv3.pdf ."
 
 #. type: Plain text
 #: src/common/emc-history.adoc:123
@@ -12772,9 +12765,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/common/glossary.adoc:173
-#, fuzzy
 msgid "Graphical User Interface."
-msgstr "Interfaz gráfica TkLinuxCNC"
+msgstr "Interfaz gráfica de usuario."
 
 #. type: Title ==
 #: src/common/glossary.adoc:173 src/gui/gmoccapy.adoc:1453
@@ -13389,9 +13381,9 @@ msgstr "1: Traverse"
 
 #. type: Plain text
 #: src/common/glossary.adoc:361
-#, fuzzy
 msgid "A move in a straight line from the start point to the end point."
-msgstr "'r1' - radio desde la posición inicial hasta el centro"
+msgstr ""
+"Un movimiento en línea recta desde el punto inicial hasta el punto final."
 
 #. type: Title ===
 #: src/common/glossary.adoc:362 html/gcode.html:109
@@ -14624,9 +14616,8 @@ msgstr "Con la linea de comandos(((sudo gedit)))"
 
 #. type: Plain text
 #: src/common/linux-faq.adoc:123 src/getting-started/getting-linuxcnc.adoc:153
-#, fuzzy
 msgid "Open a terminal and type"
-msgstr "En una ventana de terminal teclee."
+msgstr "Abra una ventana de terminal teclee"
 
 #. type: delimited block -
 #: src/common/linux-faq.adoc:126
@@ -15303,17 +15294,16 @@ msgstr ""
 
 #. type: delimited block -
 #: src/config/core-components.adoc:42
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "loadrt motmod base_period_nsec=['period'] servo_period_nsec=['period']\n"
 "              traj_period_nsec=['period'] num_joints=['0-9']\n"
 "              num_dio=['1-64'] num_aio=['1-16'] unlock_joints_mask=['0xNN']\n"
 "              num_spindles=['1-8']\n"
 msgstr ""
-"loadrt motmod [base_period_nsec=period] [servo_period_nsec=period]\n"
-"              [traj_period_nsec=period] [num_joints=[0-9]\n"
-"              ([num_dio=1-64] [num_aio=1-16])]\n"
-"              ([unlock_joints_mask=0xnn])\n"
+"loadrt motmod base_period_nsec=['period'] servo_period_nsec=['period']\n"
+"              traj_period_nsec=['period'] num_joints=['0-9']\n"
+"              num_dio=['1-64'] num_aio=['1-16'] unlock_joints_mask=['0xNN']\n"
 "              num_spindles=['1-8']\n"
 
 #. type: Plain text
@@ -18579,11 +18569,16 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:497
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "`FILTER_PROGRESS=%d`\n"
 "If the environment variable AXIS_PROGRESS_BAR is set, then lines written to stderr of the form above sets the AXIS progress bar to the given percentage. This feature should be used by any filter that runs for a long time."
-msgstr "`FILTER_PROGRESS=%d` Si se establece la variable de entorno AXIS_PROGRESS_BAR, entonces las líneas escritas a stderr de la forma sobre establece la barra de progreso de Axis en el porcentaje dado. Esta característica debe ser utilizado por cualquier filtro que se ejecute durante mucho tiempo."
+msgstr ""
+"`FILTER_PROGRESS=%d`\n"
+"Si se establece la variable de entorno AXIS_PROGRESS_BAR, entonces las "
+"líneas escritas a stderr de la forma de arriba establecen la barra de "
+"progreso de AXIS en el porcentaje dado. Esta característica debería ser "
+"utilizada por cualquier filtro que se ejecute por un tiempo prolongado."
 
 #. type: Title ===
 #: src/config/ini-config.adoc:499
@@ -18799,11 +18794,16 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/ini-config.adoc:550
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "`RETAIN_G43 = 0` (Default: 0)\n"
 "When set, you can  turn on G43 after loading the first tool, and then not worry about it through the program. When you finally unload the last tool, G43 mode is canceled."
-msgstr "'RETAIN_G43 = 0' Predeterminado 0 + Cuando está configurado, puede activar G43 después de cargar la primera herramienta, y luego despreocuparse por eso a través del programa. Cuando usted finalmente descargue la última herramienta, el modo G43 se cancela."
+msgstr ""
+"`RETAIN_G43 = 0` (Predeterminado: 0)\n"
+"Cuando está configurado, puede activar G43 después de cargar la primer "
+"herramienta, y luego despreocuparse de eso durante el transcurso del "
+"programa. Cuando usted finalmente descargue la última herramienta, el modo "
+"G43 es cancelado."
 
 #. type: NOTE
 #: src/config/ini-config.adoc:552
@@ -18817,11 +18817,16 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/ini-config.adoc:554
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "`NO_DOWNCASE_OWORD = 0` (Default: 0)\n"
 "Preserve case in O-word names within comments if set, enables reading of mixed-case HAL items in structured comments like `(debug, #<_hal[MixedCaseItem])`."
-msgstr "'NO_DOWNCASE_OWORD = 0' Predeterminado 0 + Conservar mayúsculas y minúsculas en los nombres O-word dentro de los comentarios si está configurado, permite leer elementos HAL de mayúsculas y minúsculas en comentarios estructurados como '(debug, #<_hal[MixedCaseItem])'."
+msgstr ""
+"`NO_DOWNCASE_OWORD = 0` (Predeterminado: 0)\n"
+"Conservar mayúsculas y minúsculas en los nombres O-word dentro de los "
+"comentarios si está configurado, permite leer elementos HAL en mayúsculas y "
+"minúsculas en comentarios estructurados como `(debug, #<_hal[MixedCaseItem])"
+"`."
 
 #. type: NOTE
 #: src/config/ini-config.adoc:556
@@ -83312,9 +83317,9 @@ msgstr "El módulo linuxcnc Python"
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2041
-#, fuzzy
 msgid "`EXT` for access to the handler file functions if available."
-msgstr "There are at least two ways to set G92 values:"
+msgstr ""
+"`EXT` para acceder a las funciones del archivo manejador si esta disponible."
 
 #. type: Plain text
 #: src/gui/gladevcp.adoc:2042
@@ -88165,9 +88170,9 @@ msgstr ""
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:625
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "apply changes"
-msgstr "Cambios de nombre:"
+msgstr "aplicar cambios"
 
 #. type: Table
 #: src/gui/gmoccapy.adoc:625
@@ -88751,9 +88756,8 @@ msgstr "gmoccapy.jog.axis.jog-z-minus"
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:750
-#, fuzzy
 msgid "If you use a 4 axes configuration, there will be two additional pins:"
-msgstr "Si usa un archivo INI de 4 ejes, habrá dos pines adicionales"
+msgstr "Si usa configuración de 4 ejes, habrá dos pines adicionales:"
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:752
@@ -88824,10 +88828,9 @@ msgstr ""
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:772
-#, fuzzy
 msgid ""
 "GMOCCAPY offers this HAL pin to toggle between turtle and rabbit jogging:"
-msgstr "gmoccapy ofrece un pin hal para alternar entre jogs tortugas y conejos"
+msgstr "GMOCCAPY ofrece este pin HAL para alternar entre jogs tortuga y conejo:"
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:774
@@ -88924,9 +88927,10 @@ msgstr "gmoccapy.jog.jog-inc-6"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:798
-#, fuzzy
 msgid "GMOCCAPY offers also a HAL pin to output the selected jog increment:"
-msgstr "gmoccapy offers also a hal pint to output the selected jog invrement"
+msgstr ""
+"GMOCCAPY ofrece también un pin HAL para dar salida al incremento de jog "
+"seleccionado:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:800
@@ -89172,9 +89176,8 @@ msgstr "Pines de realimentación del husillo"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:875
-#, fuzzy
 msgid "There are two pins for spindle feedback:"
-msgstr "Hay dos pines para la retroalimentación del husillo."
+msgstr "Hay dos pines para la retroalimentación del husillo:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:877
@@ -89629,9 +89632,8 @@ msgstr "Especificaciones de ruta en archivo INI"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:995
-#, fuzzy
 msgid "Modify your INI file to include the following sections."
-msgstr "Modifique su archivo INI para incluir lo siguiente:"
+msgstr "Modifique su archivo INI para incluir las secciones siguientes."
 
 #. type: Block title
 #: src/gui/gmoccapy.adoc:996
@@ -89770,15 +89772,14 @@ msgstr "Archivos Necesarios"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1050
-#, fuzzy
 msgid ""
 "First make a directory \"python\" in your config folder.  From "
 "`<your_linuxcnc-dev_directory>/configs/sim/gmoccapy/python` copy the "
 "following files into the just created `config_dir/python` folder:"
 msgstr ""
-"Primero cree un directorio 'python' en su carpeta de configuración. Desde "
-"'su_directorio_linuxcnc-dev/configs/sim/gmoccapy/python' copie: "
-"'toplevel.py', 'remap.py', y 'stdglue.py' a su carpeta 'config_dir / python'."
+"Primero cree un directorio \"python\" en su carpeta de configuración.  Desde "
+"`<su_directorio_linuxcnc-dev>/configs/sim/gmoccapy/python` copie los "
+"archivos siguientes en la carpeta recién creada `config_dir/python`:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1052
@@ -90071,9 +90072,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1144
-#, fuzzy
 msgid "The default setting is:"
-msgstr "La página de configuración"
+msgstr "La configuración predeterminada es:"
 
 #. type: Plain text
 #: src/gui/gmoccapy.adoc:1146
@@ -90879,13 +90879,12 @@ msgstr "Información de sonda"
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:1366
-#, fuzzy
 msgid ""
 "The following information are taken from your INI file and must be given in "
 "absolute coordinates:"
 msgstr ""
-"Las siguientes informaciones se tomaran de las de su archivo INI y se deben "
-"proporcionar en coordenadas absolutas"
+"Las información siguiente se toma de su archivo INI y se debe proporcionar "
+"en coordenadas absolutas:"
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:1368
@@ -90983,9 +90982,9 @@ msgstr ""
 #.  * 4^th^ axis column in the tool editor.
 #. type: Block title
 #: src/gui/gmoccapy.adoc:1401
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Reload Tool::"
-msgstr "Archivo Glade"
+msgstr "Reload Tool::"
 
 #. type: NOTE
 #: src/gui/gmoccapy.adoc:1404
@@ -91158,9 +91157,9 @@ msgstr "ESC = Abortar"
 
 #. type: Labeled list
 #: src/gui/gmoccapy.adoc:1461
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "In Manual Mode"
-msgstr "in manual mode:"
+msgstr "En modo manual"
 
 #. type: delimited block *
 #: src/gui/gmoccapy.adoc:1464
@@ -93017,9 +93016,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:318
-#, fuzzy
 msgid "In the handler file under 'def \\_\\_init__(self):' add:"
-msgstr "In the handler file under 'def \\_\\_init__(self):' add: +"
+msgstr "En el archivo manejador en 'def \\_\\_init__(self):' agregue:"
 
 #. type: delimited block -
 #: src/gui/gscreen.adoc:322
@@ -93029,9 +93027,8 @@ msgstr "GSTAT.connect('file-loaded', self.update_filepath)\n"
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:325
-#, fuzzy
 msgid "Then in the 'HandlerClass', add the function:"
-msgstr "Then in the 'HandlerClass', add the function: +"
+msgstr "Luego, en la 'HandlerClass', agregue la función:"
 
 #. type: delimited block -
 #: src/gui/gscreen.adoc:330
@@ -93065,14 +93062,13 @@ msgstr "Teclas de Jogging"
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:339
-#, fuzzy
 msgid ""
 "There are no special widgets to do screen-button jogging, so we must do it "
 "with Python code.  Under the connect_signals function add this code:"
 msgstr ""
 "No hay widgets especiales para hacer jogging con botones de pantalla, así "
-"que debemos hacerlo con el código de Python. + Bajo la función "
-"connect_signals agregue este código: +"
+"que debemos hacerlo con el código de Python.  Bajo la función "
+"connect_signals agregue este código:"
 
 #. type: delimited block -
 #: src/gui/gscreen.adoc:348
@@ -93528,9 +93524,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:436
-#, fuzzy
 msgid "is the basename of the HAL pins."
-msgstr "La sintaxis de `REMAP` es:"
+msgstr "es el nombre base de los pines HAL."
 
 #. type: Labeled list
 #: src/gui/gscreen.adoc:436
@@ -93590,9 +93585,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:446
-#, fuzzy
 msgid "have three HAL pins:"
-msgstr "Pines HAL de Mensajes creados por el usuario"
+msgstr "tiene tres pines HAL:"
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:447
@@ -93601,9 +93595,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:448
-#, fuzzy
 msgid "one for waiting, and"
-msgstr "in settings mode:"
+msgstr "uno para espera, y"
 
 #. type: Plain text
 #: src/gui/gscreen.adoc:449 src/gui/qtvcp-libraries.adoc:1005
@@ -94982,11 +94975,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gstat.adoc:412
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "'(returns Python dict)' - Sent when G-code is loaded.\n"
 "The dict contains the following keys:"
-msgstr "'(devuelve float)' - error de seguimiento actual"
+msgstr ""
+"'(returns Python dict)' - Enviado cuando el código G se ha cargado.\n"
+"El diccionario contiene las claves siguientes:"
 
 #. type: Plain text
 #: src/gui/gstat.adoc:413
@@ -95344,9 +95339,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gui/gstat.adoc:522
-#, fuzzy
 msgid "An example of the listening object:"
-msgstr "G76 Ejemplo"
+msgstr "Un ejemplo del objeto oyente:"
 
 #. type: delimited block -
 #: src/gui/gstat.adoc:527

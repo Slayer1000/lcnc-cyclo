@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-11-12 20:15+0000\n"
-"PO-Revision-Date: 2025-11-14 22:48+0000\n"
+"PO-Revision-Date: 2025-11-15 14:06+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -60734,14 +60734,6 @@ msgstr "'M52 P0' - Verwendung des adaptiven Feeds beenden."
 
 #. type: Plain text
 #: src/gcode/m-code.adoc:307
-#, fuzzy
-#| msgid ""
-#| "When adaptive feed is enabled, some external input value is used together "
-#| "with the user interface feed override value and the commanded feed rate "
-#| "to set the actual feed rate. In LinuxCNC, the HAL pin 'motion.adaptive-"
-#| "feed' is used for this purpose. Values on 'motion.adaptive-feed' should "
-#| "range from -1 (programmed speed in reverse) to 1 (full speed). 0 is "
-#| "equivalent to feed-hold."
 msgid ""
 "When adaptive feed is enabled, some external input value is used together "
 "with the user interface feed override value and the commanded feed rate to "
@@ -60751,14 +60743,13 @@ msgid ""
 "will be limited to a range of -MAX_FEED_OVERRIDE to MAX_FEED_OVERRIDE.  0 is "
 "equivalent to feed-hold."
 msgstr ""
-"Wenn der adaptive Vorschub aktiviert ist, wird ein externer Eingangswert "
-"zusammen mit dem Vorschub-Override-Wert der Benutzeroberfläche und der "
-"befohlenen Vorschubgeschwindigkeit verwendet, um die tatsächliche "
-"Vorschubgeschwindigkeit einzustellen. In LinuxCNC wird der HAL-Pin "
-"'motion.adaptive-feed' für diesen Zweck verwendet. Werte auf "
-"'motion.adaptive-feed' sollte im Bereich von -1 (programmierte "
-"Geschwindigkeit in umgekehrter Richtung) bis 1 (volle Geschwindigkeit). 0 "
-"ist gleichbedeutend mit feed-hold."
+"Wenn der adaptive Vorschub (engl. adaptive feed) aktiviert ist, wird ein "
+"externer Eingangswert zusammen mit dem Vorschub-Override-Wert der "
+"Benutzeroberfläche und der befohlenen Vorschubgeschwindigkeit verwendet, um "
+"die tatsächliche Vorschubgeschwindigkeit einzustellen. Der Wertebereich von "
+"motion.adaptive-feed wird durch den Parameter MAX_FEED_OVERRIDE im Abschnitt "
+"[DISPLAY] der INI-Datei festgelegt und auf den Bereich −MAX_FEED_OVERRIDE "
+"bis +MAX_FEED_OVERRIDE begrenzt. Ein Wert von 0 entspricht einem Feed-Hold."
 
 #. type: NOTE
 #: src/gcode/m-code.adoc:312
@@ -113123,16 +113114,20 @@ msgstr "Camview-Registerkarte"
 
 #. type: NOTE
 #: src/gui/qtdragon.adoc:1414
-#, fuzzy, no-wrap
-#| msgid ""
-#| "If the recognized webcam is connected, this tab will display the video image overlaid with a cross-hair, circle and degree readout. This can be adjusted to suit a part feature for such things as touchoff. The underlying library uses openCV Python module to connect to the webcam.\n"
-#| "To adjust the X or Y size aspect ratio, or camera number, look in the preference file for: +"
+#, no-wrap
 msgid ""
 "If the recognized webcam is connected, this tab will display the video image overlaid with a cross-hair, circle and degree readout. This can be adjusted to suit a part feature for such things as touchoff. The underlying library uses openCV Python module to connect to the webcam.\n"
 "To adjust the X or Y size aspect ratio (in percent), camera port number, API backend, or requested resolution look in the preference file for: +"
 msgstr ""
-"Wenn die erkannte Webcam angeschlossen ist, wird auf dieser Registerkarte das Videobild mit einem Fadenkreuz überlagert angezeigt einem Kreis und einer Gradanzeige überlagert. Dies kann angepasst werden, um ein Teilmerkmal für solche Dinge wie Touchoff anzupassen. Die zugrunde liegende Bibliothek verwendet das openCV-Python-Modul, um eine Verbindung zur Webcam herzustellen.\n"
-"Um das X- oder Y-Größe-Aspektverhältnis anzupassen, oder die Nummer der Kamea, schauen Sie in der Präferenzdatei nach: +"
+"Wenn die erkannte Webcam angeschlossen ist, wird auf dieser Registerkarte "
+"das Videobild mit einem Fadenkreuz überlagert angezeigt einem Kreis und "
+"einer Gradanzeige überlagert. Dies kann angepasst werden, um ein Teilmerkmal "
+"für solche Dinge wie Touchoff anzupassen. Die zugrunde liegende Bibliothek "
+"verwendet das openCV-Python-Modul, um eine Verbindung zur Webcam "
+"herzustellen.\n"
+"Um das Seitenverhältnis der X- oder Y-Größe (in Prozent), die Kamera-"
+"Portnummer, das API-Backend oder die angeforderte Auflösung anzupassen, "
+"suchen Sie in der Einstellungen (engl. preferences)-Datei nach: +"
 
 #. type: delimited block -
 #: src/gui/qtdragon.adoc:1422
@@ -127806,10 +127801,8 @@ msgstr ""
 
 #. type: NOTE
 #: src/gui/qtvcp-vcp-panels.adoc:225
-#, fuzzy
-#| msgid "`size=400,400` Size of the embedded window (width,height)"
 msgid "`res=1280,720` Sets the requested resolution (width,height)"
-msgstr "`size=400,400` Größe des eingebetteten Fensters (Breite, Höhe)"
+msgstr "`res=1280,720` Bestimmt die angeforderte Auflösung (Breite, Höhe)"
 
 #. type: NOTE
 #: src/gui/qtvcp-vcp-panels.adoc:227
@@ -130230,20 +130223,17 @@ msgstr "'_tooltip_' und '_work_'"
 
 #. type: Plain text
 #: src/gui/qtvcp-vismach.adoc:523
-#, fuzzy
-#| msgid ""
-#| "Need to be created by `Capture()` to visualize their motion in the "
-#| "backplot.  See `mill_xyz.py` for an example of how to connect the tool "
-#| "tip to a tool and the tool to the model."
 msgid ""
 "Need to be created by `Capture()` to draw the backplot which is basically "
 "the tooltip position drawn in the work coordinate system.  See `mill_xyz.py` "
 "for an example of how to connect the tool tip to a tool and the tool to the "
 "model."
 msgstr ""
-"Müssen durch `Capture()` erstellt werden, um ihre Bewegung im Backplot zu "
-"visualisieren. Siehe `mill_xyz.py` für ein Beispiel, wie man die "
-"Werkzeugspitze mit einem Werkzeug und das Werkzeug mit dem Modell verbindet."
+"Muss durch `Capture()` erzeugt werden, um den Backplot zu zeichnen, bei dem "
+"im Wesentlichen die Werkzeugspitzenposition im Werkstückkoordinatensystem "
+"dargestellt wird. Ein Beispiel dafür, wie die Werkzeugspitze mit einem "
+"Werkzeug und dieses mit dem Modell verbunden wird, findet sich in "
+"`mill_xyz.py`."
 
 #. type: Labeled list
 #: src/gui/qtvcp-vismach.adoc:523
@@ -139996,13 +139986,10 @@ msgstr "Löschen des Logs"
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:2733
-#, fuzzy
-#| msgid ""
-#| "This time may be decreased by changing the speed of the final probe up."
 msgid "The log may be cleared by calling the `clear()` method of the widget."
 msgstr ""
-"Diese Zeit kann verkürzt werden, indem man die Geschwindigkeit der letzten "
-"Sonde nach oben ändert."
+"Das Protokoll kann durch Aufrufen der `clear()`-Methode des Widgets gelöscht "
+"werden."
 
 #. type: Title ===
 #: src/gui/qtvcp-widgets.adoc:2735
@@ -141037,16 +141024,16 @@ msgstr "images/qtvcp_indicatorButton.png"
 #.  https://github.com/LinuxCNC/linuxcnc/blob/master/lib/python/qtvcp/widgets/simple_widgets.py#L317
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3049
-#, fuzzy, no-wrap
-#| msgid ""
-#| "It can be a _triangle_, _circle_, _top bar_, or _side bar_.\n"
-#| "The _size_ and _position_ can be adjusted."
+#, no-wrap
 msgid ""
 "It can be a _triangle_, _circle_, _top bar_, or _side bar_.\n"
 "The _triangle_ and _circle_ LEDs can display double vertical LEDs optionally each with it's own HAL pin. +  The _size_ and _position_ can be adjusted."
 msgstr ""
-"Es kann ein _Dreieck_, _Kreis_, _obere Leiste_ oder _seitliche Leiste_ sein.\n"
-"Die _Größe_ und _Position_ können angepasst werden."
+"Es kann ein _Dreieck_, _Kreis_, _obere Leiste_ oder _seitliche Leiste_ sein."
+"\n"
+"Die Dreieck- und Kreis-LEDs können optional doppelte vertikale LEDs "
+"anzeigen, jeweils mit eigenem HAL-Pin. Die _Größe_ und _Position_ können "
+"angepasst werden."
 
 #. type: Plain text
 #: src/gui/qtvcp-widgets.adoc:3051
@@ -144024,16 +144011,17 @@ msgstr "_model_ sollte eine Sammlung sein, die alle Maschinenteile enthält."
 
 #. type: Plain text
 #: src/gui/vismach.adoc:273
-#, fuzzy, no-wrap
-#| msgid ""
-#| "_tooltip_ and _work_ need to be created by `Capture()` to visualize their motion in the back plot.\n"
-#| "See `scaragui.py` for an example of how to connect the tool tip to a tool and the tool to the model."
+#, no-wrap
 msgid ""
 "_tooltip_ and _work_ need to be created by `Capture()`. Vismach needs this information to draw the backplot which is basically the tooltip position drawn in the work coordinate system.\n"
 "See `scaragui.py` for an example of how to connect the tool tip to a tool and the tool to the model."
 msgstr ""
-"_tooltip_ und _work_ müssen durch `Capture()` erstellt werden, um ihre Bewegung im Backplot zu visualisieren.\n"
-"Siehe `scaragui.py` für ein Beispiel, wie man die Werkzeugspitze mit einem Werkzeug und das Werkzeug mit dem Modell verbindet."
+"_tooltip_ und _work_ müssen durch `Capture()` erzeugt werden. Vismach "
+"benötigt diese Informationen, um den Backplot zu zeichnen, bei dem im "
+"Wesentlichen die Werkzeugspitzenposition im Werkstückkoordinatensystem "
+"dargestellt wird.\n"
+"Ein Beispiel dafür, wie die Werkzeugspitze mit einem Werkzeug und dieses mit "
+"dem Modell verbunden wird, findet sich in `scaragui.py`."
 
 #. type: Plain text
 #: src/gui/vismach.adoc:276
@@ -236564,13 +236552,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/plasma/qtplasmac.adoc:1606
-#, fuzzy
-#| msgid ""
-#| "QtPlasmaC has the ability to use a laser to set the origin with or "
-#| "without rotation compensation. Rotation compensation can be used to align "
-#| "the work offset to a sheet of material with edge(s) that are not parallel "
-#| "to the machine's X/Y axes. The LASER button will be enabled after the "
-#| "machine is homed."
 msgid ""
 "QtPlasmaC has the ability to use a laser to set the origin with or without "
 "rotation compensation. Rotation compensation can be used to align the work "
@@ -236583,7 +236564,9 @@ msgstr ""
 "ohne Rotationskompensation zu verwenden. Mit einer Rotationskompensation "
 "kann der Arbeitsversatz auf ein Materialblatt mit nicht parallel zu den X/Y-"
 "Achsen der Maschine verlaufenden Kanten ausgerichtet werden. Die LASER-"
-"Schaltfläche wird aktiviert, nachdem die Maschine referenziert wurde."
+"Schaltfläche wird aktiviert, nachdem die Maschine referenziert wurde. Dieser "
+"Button wird nicht sichtbar bevor ein LASER Offset in der "
+"_<Maschinenname>_.prefs Datei festgelegt wurde."
 
 #. type: NOTE
 #: src/plasma/qtplasmac.adoc:1608
@@ -236791,13 +236774,6 @@ msgstr "images/qtplasmac_camview.png"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1666
-#, fuzzy
-#| msgid ""
-#| "QtPlasmaC has the ability to use a USB camera to set the origin with or "
-#| "without rotation compensation. Rotation compensation can be used to align "
-#| "the work offset to a sheet of material with edge(s) that are not parallel "
-#| "to the machine's X/Y axes. The CAMERA button will be enabled after the "
-#| "machine is homed."
 msgid ""
 "QtPlasmaC has the ability to use a USB camera to set the origin with or "
 "without rotation compensation. Rotation compensation can be used to align "
@@ -236811,7 +236787,8 @@ msgstr ""
 "Rotationskompensation kann der Arbeitsversatz auf ein Materialblatt mit "
 "nicht parallel zu den X/Y-Achsen der Maschine verlaufenden Kanten "
 "ausgerichtet werden. Die Schaltfläche CAMERA wird aktiviert, nachdem das "
-"Gerät referenziert wurde."
+"Gerät referenziert wurde. Dieser Button wird nicht sichtbar bevor ein CAMERA "
+"Offset in der _<Maschinenname>_.prefs Datei festgelegt wurde."
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:1668

@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-11-15 15:11+0000\n"
-"PO-Revision-Date: 2025-11-14 21:13+0000\n"
+"PO-Revision-Date: 2025-11-16 00:04+0000\n"
 "Last-Translator: Salvador Peña <salvadorp74@hotmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
@@ -9004,19 +9004,13 @@ msgstr ""
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:60
-#, fuzzy
 msgid "https://github.com/LinuxCNC/linuxcnc/issues"
-msgstr ""
-"Para informar de errores en LinuxCNC use el link:http:///github.com/LinuxCNC/"
-"linuxcnc/issues[rastreador de errores github]."
+msgstr "https:///github.com/LinuxCNC/linuxcnc/issues"
 
 #. type: Plain text
 #: src/code/contributing-to-linuxcnc.adoc:61
-#, fuzzy
 msgid "https://github.com/LinuxCNC/linuxcnc/pulls"
-msgstr ""
-"Para informar de errores en LinuxCNC use el link:http:///github.com/LinuxCNC/"
-"linuxcnc/issues[rastreador de errores github]."
+msgstr "https://github.com/LinuxCNC/linuxcnc/pulls"
 
 #. type: Title ===
 #: src/code/contributing-to-linuxcnc.adoc:62
@@ -18786,11 +18780,13 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/ini-config.adoc:556
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "`OWORD_WARNONLY = 0` (Default: 0)\n"
 "Warn rather than error in case of errors in O-word subroutines."
-msgstr "'OWORD_WARNONLY = 0' Predeterminado 0 + Advertir en lugar de error en caso de errores en las subrutinas O-word."
+msgstr ""
+"`OWORD_WARNONLY = 0` (Predeterminado: 0)\n"
+"Advertir en lugar de error en caso de errores en las subrutinas O-word."
 
 #. type: NOTE
 #: src/config/ini-config.adoc:558
@@ -18995,9 +18991,8 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/ini-config.adoc:619
-#, fuzzy
 msgid "interpret G-code."
-msgstr "*interpreter_errcode*"
+msgstr "interpreta código G."
 
 #. type: NOTE
 #: src/config/ini-config.adoc:620
@@ -19199,7 +19194,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/ini-config.adoc:680
-#, fuzzy
 msgid ""
 "`TWOPASS = ON` - Use twopass processing for loading HAL components.  With "
 "TWOPASS processing, lines of files specified in `[HAL]HALFILE` are processed "
@@ -19211,15 +19205,16 @@ msgid ""
 "second pass (pass1), the HALFILES are reread and all commands except the "
 "previously executed load commands are executed."
 msgstr ""
-"'TWOPASS = ON' - utilice el procesamiento de dos pasos para cargar "
-"componentes HAL. Con el procesamiento TWOPASS, las líneas [HAL]HALFILE= se "
+"`TWOPASS = ON` - Utilice el procesamiento de dos pasos para cargar "
+"componentes HAL.  Con el procesamiento TWOPASS, las líneas `[HAL]HALFILE` se "
 "procesan en dos pasadas. En el primer pase (pass0), se leen todos los "
 "HALFILES y se acumulan múltiples aspectos de los comandos loadrt y loadusr.  "
-"Estos comandos de carga acumulada se ejecutan al final de pass0. Esta "
+"Estos comandos de carga acumulada se ejecutan al final de pass0.  Esta "
 "acumulación permite líneas de carga que se especificarán más de una vez para "
-"un componente dado (siempre que los nombres names= utilizados sean únicos en "
-"cada uso). En el segundo pase (pase1), los HALFILES son releídos y todos los "
-"comandos excepto los comandos de carga ejecutados previamente son ejecutados"
+"un componente dado "
+"(siempre que los nombres names= utilizados sean únicos en cada uso).  En el "
+"segundo pase (pase1), los HALFILES son releídos y todos los comandos excepto "
+"los comandos de carga ejecutados previamente son ejecutados."
 
 #. type: NOTE
 #: src/config/ini-config.adoc:683
@@ -19288,11 +19283,14 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/ini-config.adoc:699
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "`HALUI = halui` - adds the HAL user interface pins.\n"
 "For more information see the <<cha:hal-user-interface,HAL User Interface>> chapter."
-msgstr "'HALUI = halui' - agrega los pines de la interfaz de usuario de HAL. + Para más información, ver el capítulo <<cha:hal-user-interface,\"Interfaz de usuario HAL\" >>."
+msgstr ""
+"`HALUI = halui` - agrega los pines de la interfaz de usuario de HAL.\n"
+"Para mas información, ver el capítulo <<cha:hal-user-interface,Interfaz de "
+"usuario HAL >>."
 
 #. type: Index entry
 #: src/config/ini-config.adoc:701
@@ -19308,16 +19306,16 @@ msgstr "Conexiones HAL"
 
 #. type: NOTE
 #: src/config/ini-config.adoc:706
-#, fuzzy
 msgid ""
 "`MDI_COMMAND = G53 G0 X0 Y0 Z0` - An MDI command can be executed by using "
 "`halui.mdi-command-00`. Increment the number for each command listed in the "
 "[HALUI] section.  It is also possible to start subroutines. `MDI_COMMAND = "
 "o<yoursub> CALL [#<yourvariable>]`"
 msgstr ""
-"'MDI_COMMAND = G53 G0 X0 Y0 Z0' - Se puede ejecutar un comando MDI "
-"utilizando halui.mdi-command-00. Incremente el número para cada comando que "
-"se enumera en la sección [HALUI]."
+"`MDI_COMMAND = G53 G0 X0 Y0 Z0` - Se puede ejecutar un comando MDI "
+"utilizando `halui.mdi-command-00`. Incremente el número para cada comando "
+"que se enumera en la sección [HALUI].  También es posible iniciar "
+"subrutinas. `MDI_COMMAND = o<tu-subrutina> CALL [#<tu-variable>]`"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:708
@@ -19433,7 +19431,7 @@ msgstr "La sección TRAJ"
 
 #. type: delimited block =
 #: src/config/ini-config.adoc:759
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "The new Trajectory Planner (TP) is on by default. If you have no TP settings in your [TRAJ] section - LinuxCNC defaults to:\n"
 "ARC_BLEND_ENABLE = 1\n"
@@ -19441,7 +19439,15 @@ msgid ""
 "ARC_BLEND_OPTIMIZATION_DEPTH = 50\n"
 "ARC_BLEND_GAP_CYCLES = 4\n"
 "ARC_BLEND_RAMP_FREQ = 100"
-msgstr "El nuevo Planificador de trayectoria (TP) está activado de forma predeterminada. + Si no tiene configuraciones TP en su sección [TRAJ] - LinuxCNC por defecto hace: + ARC_BLEND_ENABLE = 1 + ARC_BLEND_FALLBACK_ENABLE = 0 + ARC_BLEND_OPTIMIZATION_DEPTH = 50 + ARC_BLEND_GAP_CYCLES = 4 + ARC_BLEND_RAMP_FREQ = 100"
+msgstr ""
+"El nuevo Planificador de trayectoria (TP) está activado de forma "
+"predeterminada. Si no tiene configuraciones TP en su sección [TRAJ] - "
+"LinuxCNC por defecto hace:\n"
+"ARC_BLEND_ENABLE = 1\n"
+"ARC_BLEND_FALLBACK_ENABLE = 0\n"
+"ARC_BLEND_OPTIMIZATION_DEPTH = 50\n"
+"ARC_BLEND_GAP_CYCLES = 4\n"
+"ARC_BLEND_RAMP_FREQ = 100"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:762
@@ -19958,11 +19964,17 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:888
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ""
 "`TPMOD =` _alternate_trajectory_planning module_ [tp_parms=value]\n"
 "The `TPMOD` variable is optional.  If specified, use a specified (user-built) module instead of the default (tpmod). Module parameters (tp_parms) may be included if supported by the named module. The setting may be overridden from the command line using the -t option ($ linuxcnc -h)."
-msgstr "TPMOD = alternate_trajectory_planning module [tp_parms=value] The TPMOD variable is optional.  If specified, use a specified (user-built)  module instead of the default (tpmod).  Module parameters (tp_parms) may be included if supported by the named module.  The setting may be overridden from the command line using the -t option ($linuxcnc -h)"
+msgstr ""
+"`TPMOD =` _alternate_trajectory_planning module_ [tp_parms=value]\n"
+"La variable `TPMOD` es opcional.  Si se especifica, usa un módulo "
+"especificado (construido por el usuario) en lugar del predeterminado (tpmod)"
+". Los parámetros del módulo (tp_parms) pueden incluirse si los soporta el "
+"módulo especificado. La configuración puede anularse desde la línea de "
+"comandos usando la opción -t ($ linuxcnc -h)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:889
@@ -19992,7 +20004,6 @@ msgstr "La sección DISPLAY"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:899
-#, fuzzy
 msgid ""
 "`JOINTS = 3` - Specifies the number of joints (motors) in the system.  For "
 "example, a trivkins XYZ machine with a single motor for each axis has 3 "
@@ -20001,28 +20012,27 @@ msgid ""
 "by a GUI to set the number of joints (num_joints) specified to the motion "
 "module (motmod).)"
 msgstr ""
-"'JOINTS = 3' - especifica el número de articulaciones (motores) en el "
+"`JOINTS = 3` - Especifica el número de articulaciones (motores) en el "
 "sistema.  Por ejemplo, una máquina trivkins XYZ con un solo motor para cada "
-"eje tiene 3 articulaciones. Una máquina de pórtico con un motor en cada uno "
-"de los dos ejes, y dos motores en el tercer eje, tiene 4 articulaciones. "
-"(Esta variable de configuración puede ser utilizada por una interfaz gráfica "
+"eje tiene 3 articulaciones.  Una máquina de pórtico con un motor en cada uno "
+"de los dos ejes, y dos motores en el tercer eje, tiene 4 articulaciones. ("
+"Esta variable de configuración puede ser utilizada por una interfaz gráfica "
 "de usuario para establecer el número de articulaciones (num_joints) "
-"especificado en el módulo de movimiento (motmod)).  La interfaz gráfica de "
-"usuario Axis, pncconf y stepconf usan este elemento."
+"especificado en el módulo de movimiento (motmod).)"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:902
-#, fuzzy
 msgid ""
 "`KINEMATICS = trivkins` - Specify a kinematics module for the motion "
 "module.  GUIs may use this variable to specify the `loadrt`-line in HAL "
 "files for the motmod module.  For more information on kinematics modules see "
 "the manpage: `$ man kins`."
 msgstr ""
-"'KINEMATICS = trivkins' - especifica un módulo de cinemática para el módulo "
-"motion.  Las Guis puede usar esta variable para especificar la línea de "
-"carga en archivos hal para el módulo motmod. Para obtener más información "
-"sobre los módulos de cinemática, consulte la página de manual: '$ man kins'"
+"`KINEMATICS = trivkins` - Especifica un módulo de cinemática para el módulo "
+"motion.  Las GUIs pueden usar esta variable para especificar la línea "
+"`loadrt` en archivos HAL para el módulo motmod.  Para obtener más "
+"información sobre los módulos de cinemática, consulte la página de manual: `$"
+" man kins`."
 
 #. type: Index entry
 #: src/config/ini-config.adoc:904
@@ -20062,13 +20072,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:915
-#, fuzzy
 msgid ""
 "`MAX_ACCELERATION = 20.0` - Maximum acceleration for this axis in machine "
 "units per second squared."
 msgstr ""
-"'MAX_ACCELERATION = 20.0' - Aceleración máxima para este eje en unidades "
-"máquina por segundo cuadrado"
+"`MAX_ACCELERATION = 20.0` - Aceleración máxima para este eje en unidades "
+"máquina por segundo al cuadrado."
 
 #. type: Index entry
 #: src/config/ini-config.adoc:919 src/config/ini-config.adoc:1033
@@ -20171,13 +20180,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/ini-config.adoc:940
-#, fuzzy
 msgid ""
 "Example: `loadrt motmod ... unlock_joints_mask=0x38` creates unlock-pins for "
 "joints 3,4,5."
 msgstr ""
 "Ejemplo: `loadrt motmod ... unlock_joints_mask = 0x38` crea pines de "
-"desbloqueo para articulaciones 3,4,5"
+"desbloqueo para articulaciones 3,4,5."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:942
@@ -20219,13 +20227,12 @@ msgstr "secciones"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:957
-#, fuzzy
 msgid ""
 "The _<num>_ specifies the joint number 0 ... (num_joints-1)  The value of "
 "'num_joints' is set by `[KINS]JOINTS=`."
 msgstr ""
 "<num> especifica el número de articulación 0 ... (num_joints-1)  El valor de "
-"'num_joints' lo establece [KINS]JOINTS ="
+"'num_joints' lo establece `[KINS]JOINTS=`."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:960
@@ -20325,13 +20332,12 @@ msgstr "JOINT_1 = Z"
 
 #. type: Plain text
 #: src/config/ini-config.adoc:980
-#, fuzzy
 msgid ""
 "For more information on kinematics modules see the manpage 'kins' (on the "
 "UNIX terminal type `man kins`)."
 msgstr ""
-"Para obtener más información sobre los módulos cinemáticos, consulte la "
-"página de manual: '$ man kins'"
+"Para obtener mas información sobre los módulos cinemáticos, consulte la "
+"página de manual 'kins' (en una terminal de UNIX teclee `$ man kins`)."
 
 #. type: Plain text
 #: src/config/ini-config.adoc:982
@@ -46766,7 +46772,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/examples/spindle.adoc:240
-#, fuzzy
 msgid ""
 "The following is typical of the additions needed to your HAL file to enable "
 "Spindle At Speed. If you already have near in your HAL file then increase "
@@ -46774,8 +46779,8 @@ msgid ""
 "the same in your HAL file."
 msgstr ""
 "Lo siguiente son las adiciones típicas necesarias para su archivo HAL para "
-"habilitar Spindle At Speed. Si ya tiene near en su HAL, aumente count y "
-"ajuste el código para adaptarlo.  Asegúrese de que los nombres de las "
+"habilitar Spindle At Speed. Si ya tiene near en su archivo HAL, aumente "
+"count y ajuste el código para adaptarlo. Asegúrese de que los nombres de las "
 "señales sean los mismos en su archivo HAL."
 
 #. type: delimited block -
@@ -47293,7 +47298,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/coordinates.adoc:150
-#, fuzzy
 msgid ""
 "In this example the G54 near the end leaves the G54 coordinate system with "
 "all zero offsets so that there is a modal code for the absolute machine "
@@ -47305,7 +47309,7 @@ msgid ""
 msgstr ""
 "En este ejemplo, el G54 cerca del final deja el sistema de coordenadas G54 "
 "con todos los offsets a cero para que haya un código modal basado en ejes "
-"absolutos de máquina.  Este programa asume que lo hemos hecho y usamos el "
+"absolutos de máquina. Este programa asume que lo hemos hecho y usamos el "
 "comando final como un comando para cero máquina. Hubiera sido posible usar "
 "G53 y llegar al mismo lugar pero ese comando no habría sido modal y "
 "cualquier comando emitido después hubiera vuelto a usar los offsets G55 "
@@ -48226,17 +48230,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:20 src/gcode/g-code.adoc:54
-#, fuzzy
 msgid ""
 "If 'L-' is written in a prototype the '-' will often be referred to as the "
 "'L number', and so on for any other letter."
 msgstr ""
-"#-#-#-#-#  src/gcode/g-code_es.adoc:20  #-#-#-#-#\n"
-"Si 'L-' está escrito en un prototipo, a menudo se hará referencia a '-' como "
-"el 'número L', y así sucesivamente para cualquier otra letra.\n"
-"#-#-#-#-#  src/gcode/g-code_es.adoc:53  #-#-#-#-#\n"
-"If 'L-' is written in a prototype the '-' will often be referred to as the "
-"'L number', and so on for any other letter."
+"Si está escrito en un prototipo 'L-', a menudo se hará referencia a '-' como "
+"el 'número L', y así sucesivamente para cualquier otra letra."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:23
@@ -49045,18 +49044,17 @@ msgstr "G0 <ejes>\n"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:133
-#, fuzzy
 msgid ""
 "For rapid motion, program 'G0 axes', where all the axis words are optional. "
 "The 'G0' is optional if the current motion mode is 'G0'. This will produce "
 "coordinated motion to the destination point at the maximum rapid rate (or "
 "slower). 'G0' is typically used as a positioning move."
 msgstr ""
-"Para movimiento rápido, programe 'G0 ejes', donde todas las palabras de eje "
-"son opcionales.  'G0' es opcional si el modo de movimiento actual es 'G0'. "
-"Esto producirá movimiento coordinado hacia el punto de destino a la "
-"velocidad máxima rápida (o más lento). 'G0' se usa típicamente como un "
-"movimiento de posicionamiento."
+"Para movimiento rápido, programe 'G0 axes', donde todas las palabras de eje "
+"son opcionales. 'G0' es opcional si el modo de movimiento actual es 'G0'. "
+"Esto producirá movimiento coordinado hacia el punto de destino a la máxima "
+"velocidad rápida (o mas lenta). 'G0' se usa típicamente como un movimiento "
+"de posicionamiento."
 
 #. type: Title ===
 #: src/gcode/g-code.adoc:134
@@ -49124,18 +49122,12 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:160 src/gcode/g-code.adoc:210
-#, fuzzy
 msgid ""
 "If 'G53' is programmed on the same line, the motion will also differ; see "
 "the <<gcode:g53,G53>> section for more information."
 msgstr ""
-"#-#-#-#-#  src/gcode/g-code_es.adoc:154  #-#-#-#-#\n"
 "Si 'G53' está programado en la misma línea, el movimiento también será "
 "diferente; Consulte la sección <<gcode:g53, G53>> para obtener más "
-"información.\n"
-"#-#-#-#-#  src/gcode/g-code_es.adoc:200  #-#-#-#-#\n"
-"Si 'G53' está programado en la misma línea, el movimiento también será "
-"diferente; Consulte la sección <<gcode:g53,G53>> para obtener más "
 "información."
 
 #. type: Plain text
@@ -49730,7 +49722,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:389
-#, fuzzy
 msgid ""
 "In the following figure you can see the start position is X0 Y0, the end "
 "position is X1 Y1. The arc center position is at X1 Y0. This gives us an "
@@ -49739,7 +49730,7 @@ msgid ""
 msgstr ""
 "En la siguiente figura puede ver que la posición de inicio es X0 Y0 y la "
 "posición final es X1 Y1. La posición central del arco está en X1 Y0. Esto da "
-"un offset desde la posición inicial de 1 en el eje X y 0 en el eje Y.  En "
+"un offset desde la posición inicial de 1 en el eje X y 0 en el eje Y. En "
 "este caso solo se necesita un offset I."
 
 #. type: Block title
@@ -51112,7 +51103,6 @@ msgstr ""
 
 #. type: WARNING
 #: src/gcode/g-code.adoc:982
-#, fuzzy
 msgid ""
 "G28 uses the values stored in <<sub:numbered-parameters,parameters>> "
 "5161-5169 as the X Y Z A B C U V W final point to move to. The parameter "
@@ -51123,11 +51113,11 @@ msgid ""
 msgstr ""
 "G28 usa los valores almacenados en los <<sub:numbered-"
 "parameters,parámetros>> 5161-5169 como el punto final X Y Z A B C U V W a "
-"donde moverse.  Los valores de los parametros son coordenadas máquina "
+"donde moverse. Los valores de los parametros son coordenadas máquina "
 "'absolutas' en las 'unidades' de máquina nativas especificadas en el archivo "
-"ini. Todos los ejes definidos en el archivo ini se moverán cuando se emite "
-"un G28. Si no se almacenan posiciones con G28.1, todos los ejes irán al "
-"<<sec:machine-coordinate-system,origen de máquina>>."
+"INI. Todos los ejes definidos en el archivo INI se moverán cuando se emite "
+"un G28. Si no se almacenan posiciones con G28.1, todos los ejes irán al <<sec"
+":machine-coordinate-system,origen de máquina>>."
 
 #. type: WARNING
 #: src/gcode/g-code.adoc:986
@@ -51344,14 +51334,10 @@ msgstr ""
 
 #. type: WARNING
 #: src/gcode/g-code.adoc:1071 src/gcode/g-code.adoc:1164
-#, fuzzy
 msgid "All the axis words are optional, except that at least one must be used."
 msgstr ""
-"#-#-#-#-#  src/gcode/g-code_es.adoc:1006  #-#-#-#-#\n"
 "Todas las palabras del eje son opcionales, pero se debe utilizar al menos "
-"una.\n"
-"#-#-#-#-#  src/gcode/g-code_es.adoc:1092  #-#-#-#-#\n"
-"Todas las palabras del eje son opcionales, pero debe utilizar al menos una."
+"una."
 
 #. type: NOTE
 #: src/gcode/g-code.adoc:1076
@@ -51459,13 +51445,8 @@ msgstr ""
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1115 src/gcode/g-code.adoc:1181
-#, fuzzy
 msgid "All axis words are omitted."
-msgstr ""
-"#-#-#-#-#  src/gcode/g-code_es.adoc:1046  #-#-#-#-#\n"
-"Todas las palabras del eje se omiten.\n"
-"#-#-#-#-#  src/gcode/g-code_es.adoc:1108  #-#-#-#-#\n"
-"Se omiten todas las palabras de eje."
+msgstr "Todas las palabras del eje se omiten."
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1116
@@ -52725,9 +52706,8 @@ msgstr "'G57' - selecciona el sistema de coordenadas 4"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1577
-#, fuzzy
 msgid "'G58' - select coordinate system 5"
-msgstr "'G58'   - selecciona el sistema de coordenadas 5\n"
+msgstr "'G58' - selecciona el sistema de coordenadas 5"
 
 #. type: Plain text
 #: src/gcode/g-code.adoc:1578

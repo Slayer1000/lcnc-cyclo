@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-11-15 15:11+0000\n"
-"PO-Revision-Date: 2025-11-16 00:04+0000\n"
+"PO-Revision-Date: 2025-11-16 21:22+0000\n"
 "Last-Translator: Steffen Möller <steffen_moeller@gmx.de>\n"
 "Language-Team: none\n"
 "Language: de\n"
@@ -243342,15 +243342,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:3386
-#, fuzzy
-#| msgid ""
-#| "For toggle-halpin buttons, it is possible for the user to mark the "
-#| "associated HAL pin as being required to be turned \"ON\" before starting "
-#| "a cut sequence by adding \"cutcritical\" after the HAL pin in the button "
-#| "code. If *TORCH ENABLE* is checked and *CYCLE START*, *MANUAL CUT*, or "
-#| "*SINGLE CUT* are initiated while the \"cutcritical\" button is not \"ON\" "
-#| "then the user will receive a dialog warning them as such and asking to "
-#| "CONTINUE or CANCEL."
 msgid ""
 "For toggle-halpin buttons, it is possible for the user to mark the "
 "associated HAL pin as being required to be turned \"ON\" before starting a "
@@ -243366,11 +243357,15 @@ msgstr ""
 "\"EIN\" markieren, bevor ein Schnittzyklus gestartet wird, indem er "
 "\"cutcritical\" (engl. für kritisch für Schnitt) nach dem HAL-Pin in den "
 "Tastencode einfügt. Wenn *TORCH ENABLE* (engl. für Brenner aktivieren) "
-"aktiviert ist und *CYCLE START* (engl. für Zyklusstart), *MANUAL_CUT* (engl. "
-"für manueller Schnitt), oder *SINGLE_CUT* (engl. für einzelner Schnitt) "
-"initiiert wird während der \"cutcritical\"-Button nicht \"ON\" ist, erhält "
-"der Benutzer einen Dialog, der ihn darauf hinweist und ihn auffordert, "
-"fortzufahren oder abzubrechen."
+"aktiviert ist und *CYCLE START* (engl. für Zyklusstart), *MANUAL_CUT* "
+"(engl. für manueller Schnitt), oder *SINGLE_CUT* "
+"(engl. für einzelner Schnitt) initiiert wird während der \"cutcritical\"-"
+"Button nicht \"ON\" ist, erhält der Benutzer einen Dialog, der ihn darauf "
+"hinweist und ihn auffordert, fortzufahren oder abzubrechen. Der Dialog "
+"listet alle nicht getoggelten (\"umgeschalteten\") Buttons mit einem "
+"entsprechenden Kontrollkästchen auf und ermöglicht es dem Benutzer "
+"auszuwählen, welche Buttons beim Klicken auf CONTINUE automatisch getoggelt "
+"werden sollen."
 
 #. type: delimited block -
 #: src/plasma/qtplasmac.adoc:3390
@@ -246466,10 +246461,9 @@ msgstr "M159 P609\n"
 
 #. type: Title ====
 #: src/plasma/qtplasmac.adoc:4130
-#, fuzzy, no-wrap
-#| msgid "Ramp Path"
+#, no-wrap
 msgid "Ramp Pierce"
-msgstr "Rampenpfad"
+msgstr "Ramp-Pierce"
 
 #. type: Plain text
 #: src/plasma/qtplasmac.adoc:4133
@@ -265448,12 +265442,6 @@ msgstr "B<loadrt clarke3> [B<count>=I<N>|B<names>=I<name1>[,I<name2>\\&...]]"
 
 #. type: Plain text
 #: man/man9/clarke3.9:38
-#, fuzzy
-#| msgid ""
-#| "The Clarke transform can be used to translate a vector quantity from a "
-#| "three phase system (three components 120 degrees apart) to a two phase "
-#| "Cartesian system (plus a homopolar component if the three phases don't "
-#| "sum to zero)."
 msgid ""
 "The Clarke transform can be used to translate a vector quantity from a three "
 "phase system (three components 120 degrees apart) to a two phase Cartesian "
@@ -265462,10 +265450,13 @@ msgid ""
 "three phases\\&. If the three phases are known to sum to zero, see "
 "B<clarke2> for a simpler version\\&."
 msgstr ""
-"Die Clarke-Transformation kann verwendet werden, um eine Vektorgröße von "
-"einem Dreiphasensystem (drei Komponenten im Abstand von 120 Grad) in ein "
-"kartesisches Zweiphasensystem (plus eine homopolare Komponente, wenn die "
-"Summe der drei Phasen nicht gleich Null ist) zu übertragen."
+"Die Clarke-Transformation kann verwendet werden, um eine vektorielle Größe "
+"aus einem Dreiphasensystem (drei Komponenten im Abstand von 120 Grad) in ein "
+"zweiphasiges kartesisches System zu überführen (plus einer homopolaren "
+"Komponente, falls die drei Phasen nicht zu null summieren). B<clarke3> "
+"implementiert den allgemeinen Fall dieser Transformation und nutzt alle drei "
+"Phasen. Wenn bekannt ist, dass sich die drei Phasen zu null summieren, "
+"bietet B<clarke2> eine einfachere Variante."
 
 #. type: Plain text
 #: man/man9/clarke3.9:41
@@ -269077,6 +269068,9 @@ msgid ""
 "B<maxbinnumber> pin for the number of \\(+-;bins\\&. Ensure B<maxbinnumber> "
 "≤ B<availablebins>\\&."
 msgstr ""
+"Lesen Sie den Pin B<availablebins>, um die Anzahl der verfügbaren Bins zu "
+"bestimmen. Setzen Sie den Pin B<maxbinnumber> für die Anzahl der\\(+-;Bins. "
+"Stellen Sie sicher, dass B<maxbinnumber> ≤ B<availablebins> ist."
 
 #. type: Plain text
 #: man/man9/latencybins.9:40
@@ -269658,17 +269652,14 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/logic.9:53
-#, fuzzy
-#| msgid ""
-#| "General `logic function' component.  Can perform `and', `or', `nand', "
-#| "`nor' and `xor' of up to 16 inputs."
 msgid ""
 "General \\(oqlogic function\\(cq component\\&. Can perform \\(oqand\\(cq, \\"
 "(oqor\\(cq, \\(oqnand\\(cq, \\(oqnor\\(cq and \\(oqxor\\(cq of up to 16 "
 "inputs\\&."
 msgstr ""
-"Allgemeine `Logikfunktion'-Komponente. Kann „and“, „or“, „nand“, „nor“ und "
-"„xor“ für bis zu 16 Eingaben ausführen."
+"Allgemeine \\(oqLogic Function\\(cq-Komponente. Sie kann \\(oqAND\\(cq, \\("
+"oqOR\\(cq, \\(oqNAND\\(cq, \\(oqNOR\\(cq und \\(oqXOR\\(cq mit bis zu 16 "
+"Eingängen ausführen."
 
 #. type: Plain text
 #: man/man9/logic.9:55
@@ -269711,19 +269702,14 @@ msgstr "4096 (0x1000), wenn der 'nor'-Ausgang gewünscht ist"
 
 #. type: Plain text
 #: man/man9/logic.9:123
-#, fuzzy
-#| msgid ""
-#| "Outputs can be combined, for example 2 + 256 + 1024 = 1282 converted to "
-#| "hex would be 0x502 and would have two inputs and have both `xor' and "
-#| "`and' outputs."
 msgid ""
 "Outputs can be combined, for example 2 + 256 + 1024 = 1282 converted to hex "
 "would be 0x502 and would have two inputs and have both \\(oqxor\\(cq and \\"
 "(oqand\\(cq outputs\\&."
 msgstr ""
 "Die Ausgänge können kombiniert werden, z. B. 2 + 256 + 1024 = 1282 "
-"umgerechnet in Hex wäre 0x502 und hätte zwei Eingänge und sowohl \"xor\" als "
-"auch \"und\" Ausgänge."
+"umgerechnet in Hex wäre 0x502 und hätte zwei Eingänge und sowohl \\(oqxor\\"
+"(cq- als auch \\(oqund\\(cq-Ausgänge."
 
 #. type: Plain text
 #: man/man9/logic.9:126
@@ -276602,6 +276588,8 @@ msgstr "B<plasmac>\\&.B<pierce-type> u32 in (Voreinstellung: I<0>)"
 msgid ""
 "allows motion to progress during pierce\\&. 0=No movement, 1=Wiggle, 2=Ramp"
 msgstr ""
+"Erlaubt eine Bewegung während des Piercens. 0 = keine Bewegung, 1 = Wiggle, "
+"2 = Ramp."
 
 #. type: Plain text
 #: man/man9/plasmac.9:711
@@ -276614,6 +276602,9 @@ msgid ""
 "delay starting motion during pierce delay period\\&. This is a % of Pierce "
 "Delay\\&. Only used when pierce-with-motion is True"
 msgstr ""
+"Verzögert den Bewegungsbeginn während der Pierce-Verzögerungsphase. Dies "
+"wird als Prozentsatz der Pierce-Verzögerung angegeben. Wird nur verwendet, "
+"wenn pierce-with-motion = True ist."
 
 #. type: Plain text
 #: man/man9/plasmac.9:716
@@ -276626,6 +276617,8 @@ msgid ""
 "at the end of transition to end-pierce-height how long to pause before "
 "transition to cut height"
 msgstr ""
+"Dauer einer Pause am Ende des Übergangs zur End-Pierce-Höhe bevor der "
+"Übergang zur Schnitthöhe erfolgt."
 
 #. type: Plain text
 #: man/man9/plasmac.9:721
@@ -276638,6 +276631,9 @@ msgid ""
 "The height at end of piercing (in machine units)\\&. Can be different to Cut "
 "Height\\&. Default 0 means not used\\&. i\\&.e\\&. no change in height"
 msgstr ""
+"Die Höhe am Ende des Piercens (in Maschineneinheiten). Kann sich von der "
+"Schnitthöhe unterscheiden. Der Standardwert 0 bedeutet, dass dieser "
+"Parameter nicht verwendet wird, d. h. keine Höhenänderung."
 
 #. type: Plain text
 #: man/man9/plasmac.9:726
@@ -277944,17 +277940,14 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/sim_axis_hardware.9:38
-#, fuzzy
-#| msgid ""
-#| "This component creates simulated home and limit switches based on the "
-#| "current position."
 msgid ""
 "This component creates simulated home and limit switches based on the "
 "current position\\&. \\&.br It currently can supply simulation for X, tandem "
 "X, Y, tandem Y, Z, U, V, and A axes\\&."
 msgstr ""
 "Diese Komponente erzeugt simulierte Referenz- und Endschalter basierend auf "
-"der aktuellen Position."
+"der aktuellen Position. Derzeit können Simulationen für die Achsen X, tandem "
+"X, Y, tandem Y, Z, U, V und A bereitgestellt werden."
 
 #. type: Plain text
 #: man/man9/sim_axis_hardware.9:41
@@ -282216,14 +282209,6 @@ msgstr ""
 
 #. type: Plain text
 #: man/man9/userkins.9:43
-#, fuzzy
-#| msgid ""
-#| "Copy the userkins\\&.comp file to a user-owned directory (B<mydir>)\\&. "
-#| "Note: The userkins\\&.comp file can be downloaded from: github\\&.com/"
-#| "LinuxCNC/linuxcnc/raw/2\\&.8/src/hal/components/userkins\\&.comp where "
-#| "I<2\\&.8> is the branch name (use I<master> for the master branch) For a "
-#| "RIP (run-in-place) build, the file is located in the git tree as: src/hal/"
-#| "components/userkins\\&.comp"
 msgid ""
 "Copy the userkins\\&.comp file to a user-owned directory (B<mydir>)\\&. "
 "Note: The userkins\\&.comp file can be downloaded from: github\\&.com/"
@@ -282234,8 +282219,8 @@ msgid ""
 msgstr ""
 "Kopiere die userkins\\&.comp-Datei in ein Benutzer-eigenes Verzeichnis "
 "(B<mydir>)\\&. Hinweis: Die Datei userkins.comp kann heruntergeladen werden "
-"von: github\\&.com/LinuxCNC/linuxcnc/raw/2\\&.9/src/hal/components/"
-"userkins\\&.comp wobei '2.9' der Name des Zweigs der jeweiligen release ist "
+"von: github\\&.com/LinuxCNC/linuxcnc/raw/2\\&.9/src/hal/components/userkins\\"
+"&.comp wobei '2.9' der Name des Zweigs der jeweiligen release ist "
 "(verwenden Sie 'master' für den Zweig mit aktuellen Entwicklungen). Der "
 "Ursprung dieser Datei im Quellbaum ist: src/hal/components/userkins\\&.comp."
 

@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-11-15 15:11+0000\n"
-"PO-Revision-Date: 2025-11-16 00:05+0000\n"
+"PO-Revision-Date: 2025-11-16 21:23+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -7933,6 +7933,10 @@ msgid ""
 "negative.  T0 is allowed in the tool table, and is usually used to represent "
 "\"no tool\", i.e. the empty pocket."
 msgstr ""
+"Quando o LinuxCNC é configurado para um trocador de ferramentas aleatório, "
+"esse número tem de ser não negativo.  T0 é permitido na tabela de "
+"ferramentas, e geralmente é usado para representar \"nenhuma ferramenta\", "
+"ou seja, o bolso vazio."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1162
@@ -7947,6 +7951,10 @@ msgid ""
 "where the tool resides.  Pocket numbers are handled differently by LinuxCNC "
 "when configured for random and nonrandom toolchangers:"
 msgstr ""
+"Um inteiro que identifica o bolso ou slot no hardware trocador de "
+"ferramentas onde a ferramenta reside.  Os números de bolso são tratados de "
+"forma diferente pelo LinuxCNC quando configurado para trocadores de "
+"ferramentas aleatórios e não aleatórios:"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1168
@@ -7958,6 +7966,13 @@ msgid ""
 "file and the internal pocket numbers used by LinuxCNC-with-nonrandom-"
 "toolchanger."
 msgstr ""
+"Quando o LinuxCNC é configurado para um trocador de ferramentas não "
+"aleatório, o número de bolso no ficheiro de ferramenta pode ser qualquer "
+"inteiro positivo (pocket 0 não é permitido).  O LinuxCNC compacta em "
+"silêncio os números de bolso quando carrega o ficheiro da ferramenta, então "
+"pode haver uma diferença entre os números de bolso no ficheiro de ferramenta "
+"e os números de bolso internos usados por LinuxCNC-with-nonrandom-"
+"toolchanger."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1169

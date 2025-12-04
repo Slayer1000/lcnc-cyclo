@@ -13,16 +13,15 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2025-11-15 15:11+0000\n"
-"PO-Revision-Date: 2025-11-20 01:51+0000\n"
+"PO-Revision-Date: 2025-12-04 01:00+0000\n"
 "Last-Translator: Ilya Koubatkin <ilya@kubatkin.ru>\n"
 "Language-Team: none\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural="
-"(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? "
-"1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.15-dev\n"
 
 #.  vim: set syntax=asciidoc:
@@ -42256,7 +42255,7 @@ msgstr ""
 #: src/gcode/m-code.adoc:20
 #, no-wrap
 msgid "Spindle Control"
-msgstr ""
+msgstr "Управление шпинделем"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:18
@@ -42267,17 +42266,22 @@ msgid ""
 "machine all that changes is that additional pins exist with names such as "
 "'spindle.6..'."
 msgstr ""
+"LinuxCNC может управлять макс. 8-ю шпинделями. Их количество задаётся в INI-"
+"файле. Все приведённые ниже примеры относятся к конфигурации с одним "
+"шпинделем и контактами управления шпинделями с именами типа 'spindle.0..'. В "
+"случае многошпиндельного станка всё, что меняется, — это наличие "
+"дополнительных контактов с именами типа 'spindle.6..'."
 
 #. type: Index entry
 #: src/examples/spindle.adoc:19
 msgid "0-10 Volt Spindle Speed Example"
-msgstr ""
+msgstr "Пример управления скоростью вращения шпинделя 0–10 вольт"
 
 #. type: Title ==
 #: src/examples/spindle.adoc:19
 #, no-wrap
 msgid "0-10 Volt Spindle Speed"
-msgstr ""
+msgstr "Скорость вращения шпинделя 0-10 В"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:24
@@ -42286,6 +42290,9 @@ msgid ""
 "VFD with a 0 V to 10 V signal) and you're using a DAC card like the m5i20 to "
 "output the control signal:"
 msgstr ""
+"Если скорость вашего шпинделя управляется аналоговым сигналом (например, VFD "
+"с сигналом от 0 В до 10 В) и вы используете карту ЦАП, такую как m5i20, для "
+"вывода управляющего сигнала:"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:27
@@ -42294,12 +42301,15 @@ msgid ""
 "the voltage.  For this example the spindle top speed of 5000 RPM is equal to "
 "10 Volts."
 msgstr ""
+"Сначала необходимо определить масштаб скорости вращения шпинделя для "
+"управляющего сигнала, то есть напряжение. В этом примере максимальная "
+"скорость вращения шпинделя 5000 об/мин соответствует 10 вольтам."
 
 #. type: Target for macro image
 #: src/examples/spindle.adoc:28
 #, no-wrap
 msgid "images/spindle-math.png"
-msgstr ""
+msgstr "images/spindle-math.png"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:33
@@ -42308,6 +42318,9 @@ msgid ""
 "_spindle.N.speed-out_ to the 0 to 10 needed by the VFD if your DAC card does "
 "not do scaling."
 msgstr ""
+"Нам необходимо добавить компонент масштабирования в файл HAL, чтобы "
+"масштабировать _spindle.N.speed-out_ до диапазона от 0 до 10, необходимого "
+"VFD, если ваша карта ЦАП не поддерживает масштабирование."
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:41
@@ -42319,6 +42332,11 @@ msgid ""
 "net spindle-speed-scale spindle.0.speed-out => scale.0.in\n"
 "net spindle-speed-DAC scale.0.out => <your DAC pin name>\n"
 msgstr ""
+"loadrt scale count=1\n"
+"addf scale.0 servo-thread\n"
+"setp scale.0.gain 0.002\n"
+"net spindle-speed-scale spindle.0.speed-out => scale.0.in\n"
+"net spindle-speed-DAC scale.0.out => <имя контакта вашего ЦАП>\n"
 
 #. type: Index entry
 #: src/examples/spindle.adoc:43
@@ -42344,6 +42362,14 @@ msgid ""
 "# Set the spindle's top speed in RPM\n"
 "setp pwmgen.0.scale 1800\n"
 msgstr ""
+"loadrt pwmgen output_type=0\n"
+"addf pwmgen.update servo-thread\n"
+"addf pwmgen.make-pulses base-thread\n"
+"net spindle-speed-cmd spindle.0.speed-out => pwmgen.0.value\n"
+"net spindle-on spindle.0.on => pwmgen.0.enable\n"
+"net spindle-pwm pwmgen.0.pwm => parport.0.pin-09-out\n"
+"# Set the spindle's top speed in RPM\n"
+"setp pwmgen.0.scale 1800\n"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:64
@@ -42353,6 +42379,10 @@ msgid ""
 "to get the spindle to turn, follow the example in the nist-lathe sample "
 "configuration to use a scale component."
 msgstr ""
+"При этом предполагается, что реакция контроллера шпинделя на ШИМ проста: 0% "
+"ШИМ дает 0 об/мин, 10% ШИМ дает 180 об/мин и т. д. Если для вращения "
+"шпинделя требуется минимальная ШИМ, следуйте примеру в образце конфигурации "
+"nist-lathe, чтобы использовать компонент шкалы."
 
 #. type: Index entry
 #: src/examples/spindle.adoc:65
@@ -42373,23 +42403,27 @@ msgid ""
 "like the following in your .hal file, making sure you pick the pin that is "
 "connected to your control device."
 msgstr ""
+"Если вам нужен сигнал включения шпинделя, подключите выходной контакт к "
+"_spindle.0.on_. Чтобы связать эти контакты с контактом параллельного порта, "
+"добавьте в файл .hal примерно следующее, убедившись, что выбранный вами "
+"контакт подключен к устройству управления."
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:76
 #, no-wrap
 msgid "net spindle-enable spindle.0.on => parport.0.pin-14-out\n"
-msgstr ""
+msgstr "net spindle-enable spindle.0.on => parport.0.pin-14-out\n"
 
 #. type: Index entry
 #: src/examples/spindle.adoc:78
 msgid "Spindle Direction Example"
-msgstr "Пример направления шпинделя"
+msgstr "Пример направления вращения шпинделя"
 
 #. type: Title ==
 #: src/examples/spindle.adoc:78
 #, no-wrap
 msgid "Spindle Direction"
-msgstr "Направление шпинделя"
+msgstr "Направление вращения шпинделя"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:84
@@ -42399,6 +42433,10 @@ msgid ""
 "codes M3 and M4. Spindle speed S__n__ must be set to a positive non-zero "
 "value for M3/M4 to turn on spindle motion."
 msgstr ""
+"Если у вас есть управление направлением вращения шпинделя, то выводы HAL "
+"'spindle._N_.forward' и 'spindle._N_.reverse' управляются G-кодами M3 и M4. "
+"Для включения движения шпинделя с помощью команд M3/M4 скорость вращения "
+"шпинделя S__n__ должна быть установлена на положительное ненулевое значение."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:88
@@ -42407,6 +42445,9 @@ msgid ""
 "in your .hal file making sure you pick the pin that is connected to your "
 "control device."
 msgstr ""
+"Чтобы связать эти контакты с контактом параллельного порта, поместите в файл "
+".hal что-то вроде следующего, убедившись, что вы выбрали контакт, "
+"подключенный к вашему устройству управления."
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:93
@@ -42415,6 +42456,8 @@ msgid ""
 "net spindle-fwd spindle.0.forward => parport.0.pin-16-out\n"
 "net spindle-rev spindle.0.reverse => parport.0.pin-17-out\n"
 msgstr ""
+"net spindle-fwd spindle.0.forward => parport.0.pin-16-out\n"
+"net spindle-rev spindle.0.reverse => parport.0.pin-17-out\n"
 
 #. type: Index entry
 #: src/examples/spindle.adoc:95
@@ -42425,7 +42468,7 @@ msgstr "Пример плавного пуска шпинделя"
 #: src/examples/spindle.adoc:95
 #, no-wrap
 msgid "Spindle Soft Start"
-msgstr ""
+msgstr "Плавный пуск шпинделя"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:104
@@ -42437,28 +42480,35 @@ msgid ""
 "your device that receives the rpm.  The second part is to let LinuxCNC know "
 "when the spindle is at speed so motion can begin."
 msgstr ""
+"Если вам нужно увеличить скорость вращения шпинделя, а ваша система "
+"управления не поддерживает такую функцию, это можно сделать в HAL. По сути, "
+"вам нужно перехватить выходной сигнал 'spindle._N_.speed-out' и пропустить "
+"его через компонент 'limit2' с заданным масштабом, чтобы он увеличивал "
+"скорость вращения от 'spindle._N_.speed-out' до вашего устройства, "
+"принимающего эти данные. Вторая часть — сообщить LinuxCNC, когда шпиндель "
+"достигнет нужной скорости, чтобы можно было начать движение."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:106
 msgid "In the 0-10 Volt example the line"
-msgstr ""
+msgstr "В примере 0-10 Вольт линия"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:110
 #, no-wrap
 msgid "net spindle-speed-scale spindle.0.speed-out => scale.0.in\n"
-msgstr ""
+msgstr "net spindle-speed-scale spindle.0.speed-out => scale.0.in\n"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:113
 msgid "is changed as shown in the following example:"
-msgstr ""
+msgstr "изменяется, как показано в следующем примере:"
 
 #. type: Block title
 #: src/examples/spindle.adoc:114
 #, no-wrap
 msgid "Intro to HAL components limit2 and near"
-msgstr ""
+msgstr "Введение в компоненты HAL limit2 и около"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:118
@@ -42476,6 +42526,9 @@ msgid ""
 "and provides an output that has been limited to a max/min range, and also "
 "limited to not exceed a specified rate of change."
 msgstr ""
+"'limit2' — это компонент HAL (с плавающей точкой), который принимает входное "
+"значение и предоставляет выходное значение, ограниченное максимальным "
+"значением."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:125
@@ -42483,6 +42536,8 @@ msgid ""
 "A 'near' is a HAL component (floating point) with a binary output that says "
 "whether two inputs are approximately equal."
 msgstr ""
+"'Near' — это компонент HAL (с плавающей точкой) с двоичным выходом, который "
+"определяет, приблизительно ли равны два входных сигнала."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:128
@@ -42490,6 +42545,9 @@ msgid ""
 "More info is available in the documentation for HAL components, or from the "
 "man pages, just say 'man limit2' or 'man near' in a terminal."
 msgstr ""
+"Более подробную информацию можно найти в документации по компонентам HAL или "
+"на страницах руководства, просто введите 'man limit2' или 'man near' в "
+"терминале."
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:134
@@ -42499,6 +42557,10 @@ msgid ""
 "loadrt limit2 names=spindle-ramp\n"
 "loadrt near names=spindle-at-speed\n"
 msgstr ""
+"# load the real time modules limit2 and near with names so it is easier to "
+"follow their connections\n"
+"loadrt limit2 names=spindle-ramp\n"
+"loadrt near names=spindle-at-speed\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:138
@@ -42508,6 +42570,9 @@ msgid ""
 "addf spindle-ramp servo-thread\n"
 "addf spindle-at-speed servo-thread\n"
 msgstr ""
+"# add the functions to a thread\n"
+"addf spindle-ramp servo-thread\n"
+"addf spindle-at-speed servo-thread\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:142
@@ -42517,6 +42582,9 @@ msgid ""
 "# (max spindle accel/decel in units per second)\n"
 "setp spindle-ramp.maxv 60\n"
 msgstr ""
+"# set the parameter for max rate-of-change\n"
+"# (max spindle accel/decel in units per second)\n"
+"setp spindle-ramp.maxv 60\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:145
@@ -42525,6 +42593,8 @@ msgid ""
 "# hijack the spindle speed out and send it to spindle ramp in\n"
 "net spindle-cmd <= spindle.0.speed-out => spindle-ramp.in\n"
 msgstr ""
+"# hijack the spindle speed out and send it to spindle ramp in\n"
+"net spindle-cmd <= spindle.0.speed-out => spindle-ramp.in\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:148
@@ -42533,6 +42603,8 @@ msgid ""
 "# the output of spindle ramp is sent to the scale in\n"
 "net spindle-ramped <= spindle-ramp.out => scale.0.in\n"
 msgstr ""
+"# the output of spindle ramp is sent to the scale in\n"
+"net spindle-ramped <= spindle-ramp.out => scale.0.in\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:155
@@ -42545,6 +42617,12 @@ msgid ""
 "net spindle-cmd => spindle-at-speed.in1\n"
 "net spindle-ramped => spindle-at-speed.in2\n"
 msgstr ""
+"# to know when to start the motion we send the near component\n"
+"# (named spindle-at-speed) to the spindle commanded speed from\n"
+"# the signal spindle-cmd and the actual spindle speed\n"
+"# provided your spindle can accelerate at the maxv setting.\n"
+"net spindle-cmd => spindle-at-speed.in1\n"
+"net spindle-ramped => spindle-at-speed.in2\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:159
@@ -42554,24 +42632,27 @@ msgid ""
 "# and when this is true motion will start\n"
 "net spindle-ready <= spindle-at-speed.out => spindle.0.at-speed\n"
 msgstr ""
+"# the output from spindle-at-speed is sent to spindle.0.at-speed\n"
+"# and when this is true motion will start\n"
+"net spindle-ready <= spindle-at-speed.out => spindle.0.at-speed\n"
 
 #. type: Title ==
 #: src/examples/spindle.adoc:161
 #, no-wrap
 msgid "Spindle Feedback"
-msgstr ""
+msgstr "Обратная связь шпинделя"
 
 #. type: Index entry
 #: src/examples/spindle.adoc:163
 msgid "Spindle Synchronized Motion Example"
-msgstr ""
+msgstr "Пример синхронизированного движения шпинделя"
 
 #. type: Title ==
 #: src/examples/spindle.adoc:163 src/gcode/g-code.adoc:81 html/gcode.html:64
 #: src/lathe/lathe-user.adoc:158
 #, no-wrap
 msgid "Spindle Synchronized Motion"
-msgstr ""
+msgstr "Синхронизированное движение шпинделя"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:170
@@ -42582,6 +42663,11 @@ msgid ""
 "used is controlled from G-code. CSS is possible with several spindles "
 "simultaneously."
 msgstr ""
+"Обратная связь шпинделя необходима LinuxCNC для выполнения любых "
+"координируемых шпинделем движений, таких как нарезание резьбы и поддержание "
+"постоянной скорости резания. LinuxCNC может выполнять синхронизированное "
+"движение и CSS с любым из восьми шпинделей. Выбор используемого шпинделя "
+"определяется G-кодом. CSS возможна одновременно с несколькими шпинделями."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:174
@@ -42590,11 +42676,14 @@ msgid ""
 "configuration for you if you select Encoder Phase A and Encoder Index as "
 "inputs."
 msgstr ""
+"Мастер StepConf может выполнить для вас подключения для конфигурации с одним "
+"шпинделем, если вы выберете в качестве входов фазу A энкодера и Z индекс "
+"энкодера."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:176
 msgid "Hardware assumptions for this example:"
-msgstr ""
+msgstr "Предположения относительно оборудования для этого примера:"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:179
@@ -42602,16 +42691,19 @@ msgid ""
 "An encoder is connected to the spindle and puts out 100 pulses per "
 "revolution on phase A."
 msgstr ""
+"К шпинделю подключен энкодер, который выдает 100 импульсов за один оборот в "
+"фазе А."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:180
 msgid "The encoder A phase is connected to the parallel port pin 10."
-msgstr ""
+msgstr "Фаза энкодера A подключена к контакту 10 параллельного порта."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:181
 msgid "The encoder index pulse is connected to the parallel port pin 11."
 msgstr ""
+"Индексный импульс энкодера подключается к контакту 11 параллельного порта."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:193
@@ -42626,6 +42718,15 @@ msgid ""
 "above that we can get away with 'quadrature' counting without having any B "
 "quadrature input.]"
 msgstr ""
+"Основные шаги по добавлению компонентов и их настройке: сноска: [В этом "
+"примере мы предположим, что некоторые энкодеры уже назначены осям/"
+"сочленениям 0, 1 и 2. Поэтому следующий энкодер, который мы сможем "
+"присоединить к шпинделю, будет иметь номер 3. Ваша ситуация может "
+"отличаться.] footnote: [Включение индекса энкодера HAL является исключением "
+"из правила, поскольку он ведет себя и как вход, и как выход; подробности см. "
+"в разделе <<sec:encoder,Encoder Section>>] footnote: [Так как выше мы "
+"выбрали 'неквадратурный простой подсчет...', мы можем обойтись "
+"'квадратурным' подсчетом без использования квадратурного входа B.]"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:200
@@ -42636,6 +42737,10 @@ msgid ""
 "addf encoder.update-counters base-thread\n"
 "addf encoder.capture-position servo-thread\n"
 msgstr ""
+"# Add the encoder to HAL and attach it to threads.\n"
+"loadrt encoder num_chan=4\n"
+"addf encoder.update-counters base-thread\n"
+"addf encoder.capture-position servo-thread\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:203
@@ -42644,6 +42749,8 @@ msgid ""
 "# Set the HAL encoder to 100 pulses per revolution.\n"
 "setp encoder.3.position-scale 100\n"
 msgstr ""
+"# Set the HAL encoder to 100 pulses per revolution.\n"
+"setp encoder.3.position-scale 100\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:206
@@ -42652,6 +42759,8 @@ msgid ""
 "# Set the HAL encoder to non-quadrature simple counting using A only.\n"
 "setp encoder.3.counter-mode true\n"
 msgstr ""
+"# Set the HAL encoder to non-quadrature simple counting using A only.\n"
+"setp encoder.3.counter-mode true\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:211
@@ -42662,6 +42771,10 @@ msgid ""
 "net spindle-velocity encoder.3.velocity => spindle.0.speed-in\n"
 "net spindle-index-enable encoder.3.index-enable <=> spindle.0.index-enable\n"
 msgstr ""
+"# Connect the HAL encoder outputs to LinuxCNC.\n"
+"net spindle-position encoder.3.position => spindle.0.revs\n"
+"net spindle-velocity encoder.3.velocity => spindle.0.speed-in\n"
+"net spindle-index-enable encoder.3.index-enable <=> spindle.0.index-enable\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:216
@@ -42672,17 +42785,21 @@ msgid ""
 "net spindle-phase-b encoder.3.phase-B\n"
 "net spindle-index encoder.3.phase-Z <= parport.0.pin-11-in\n"
 msgstr ""
+"# Connect the HAL encoder inputs to the real encoder.\n"
+"net spindle-phase-a encoder.3.phase-A <= parport.0.pin-10-in\n"
+"net spindle-phase-b encoder.3.phase-B\n"
+"net spindle-index encoder.3.phase-Z <= parport.0.pin-11-in\n"
 
 #. type: Index entry
 #: src/examples/spindle.adoc:219
 msgid "Spindle At Speed Example"
-msgstr "Пример скорость шпинделя достигнута"
+msgstr "Пример скорость шпинделя достигнута (Spindle At Speed)"
 
 #. type: Title ===
 #: src/examples/spindle.adoc:219
 #, no-wrap
 msgid "Spindle At Speed"
-msgstr "Шпиндель достиг скорости"
+msgstr "Шпиндель достиг скорости (Spindle At Speed)"
 
 #. type: Plain text
 #: src/examples/spindle.adoc:227
@@ -42694,6 +42811,12 @@ msgid ""
 "usually 'exactly' the same you should to use the 'near' component to "
 "determine that the two numbers are close enough."
 msgstr ""
+"Чтобы LinuxCNC мог ожидать набора шпинделем заданной скорости перед "
+"выполнением серии перемещений, значение spindle._N_.at-speed должно быть "
+"равно true в тот момент, когда шпиндель достигает заданной скорости. Для "
+"этого необходима обратная связь от энкодера. Поскольку обратная связь и "
+"заданная скорость обычно не совпадают 'точно', следует использовать "
+"компонент 'near' для определения того, насколько близки эти два значения."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:235
@@ -42705,6 +42828,12 @@ msgid ""
 "the output. Depending on your setup you may need to adjust the scale to work "
 "with your hardware."
 msgstr ""
+"Необходимые соединения: сигнал команды скорости шпинделя – к near.n.in1, а "
+"сигнал скорости шпинделя – к near.n.in2. Затем сигнал near.n.out "
+"подключается к spindle._N_.at-speed. Параметр near.n.scale необходимо "
+"настроить так, чтобы он указывал, насколько близко должны быть два числа "
+"друг к другу, прежде чем будет включен выход. В зависимости от конфигурации "
+"может потребоваться настройка масштаба для работы с вашим оборудованием."
 
 #. type: Plain text
 #: src/examples/spindle.adoc:240
@@ -42714,6 +42843,10 @@ msgid ""
 "the count and adjust code to suit. Check to make sure the signal names are "
 "the same in your HAL file."
 msgstr ""
+"Ниже приведены типичные дополнения, которые необходимо добавить в файл HAL "
+"для включения функции Spindle At Speed. Если в файле HAL уже есть сигнал "
+"Near, увеличьте его количество и скорректируйте код соответствующим образом. "
+"Убедитесь, что названия сигналов в файле HAL совпадают."
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:246
@@ -42723,6 +42856,9 @@ msgid ""
 "loadrt near\n"
 "addf near.0 servo-thread\n"
 msgstr ""
+"# load a near component and attach it to a thread\n"
+"loadrt near\n"
+"addf near.0 servo-thread\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:249
@@ -42731,6 +42867,8 @@ msgid ""
 "# connect one input to the commanded spindle speed\n"
 "net spindle-cmd => near.0.in1\n"
 msgstr ""
+"# connect one input to the commanded spindle speed\n"
+"net spindle-cmd => near.0.in1\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:252
@@ -42739,6 +42877,8 @@ msgid ""
 "# connect one input to the encoder-measured spindle speed\n"
 "net spindle-velocity => near.0.in2\n"
 msgstr ""
+"# connect one input to the encoder-measured spindle speed\n"
+"net spindle-velocity => near.0.in2\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:255
@@ -42747,6 +42887,8 @@ msgid ""
 "# connect the output to the spindle-at-speed input\n"
 "net spindle-at-speed spindle.0.at-speed <= near.0.out\n"
 msgstr ""
+"# connect the output to the spindle-at-speed input\n"
+"net spindle-at-speed spindle.0.at-speed <= near.0.out\n"
 
 #. type: delimited block -
 #: src/examples/spindle.adoc:258
@@ -42755,6 +42897,8 @@ msgid ""
 "# set the spindle speed inputs to agree if within 1%\n"
 "setp near.0.scale 1.01\n"
 msgstr ""
+"# set the spindle speed inputs to agree if within 1%\n"
+"setp near.0.scale 1.01\n"
 
 #. type: Title ==
 #: src/gcode/coordinates.adoc:5 src/gcode/coordinates.adoc:60

@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-01-18 16:22+0000\n"
-"PO-Revision-Date: 2026-01-25 18:48+0000\n"
+"PO-Revision-Date: 2026-01-26 03:31+0000\n"
 "Last-Translator: Salvador Peña <salvadorp74@hotmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
@@ -5585,7 +5585,7 @@ msgstr "Requisitos"
 #. type: NOTE
 #: src/code/code-notes.adoc:270
 msgid "None. The command is always accepted and acted on immediately."
-msgstr "Ninguno. El comando ABORT siempre se acepta y actúa inmediatamente."
+msgstr "Ninguno. El comando siempre se acepta y actúa inmediatamente."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:271 src/code/code-notes.adoc:303
@@ -7633,26 +7633,24 @@ msgstr "Abstracción del cambiador de herramientas en LinuxCNC"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1118
-#, fuzzy
 msgid ""
 "LinuxCNC supports two kinds of toolchanger hardware, called _nonrandom_ and "
 "_random_.  The INI setting <<sub:ini:sec:emcio,[EMCIO]RANDOM_TOOLCHANGER>> "
 "controls which of these kinds of hardware LinuxCNC thinks it is connected to."
 msgstr ""
 "LinuxCNC admite dos tipos de hardware de cambiador de herramientas, llamados "
-"_nonrandom_ y _random_. La entrada ini <<-section,[EMCIO]RANDOM_TOOLCHANGER "
-"controla cuál de estos tipos de hardware es con el que LinuxCNC considera "
-"que está conectado."
+"_no-aleatorio_ y _aleatorio_.  La configuración INI "
+"<<sub:ini:sec:emcio,[EMCIO]RANDOM_TOOLCHANGER>> controla cuál de estos tipos "
+"de hardware considera LinuxCNC que está conectado."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1119
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Nonrandom Toolchangers"
 msgstr "Cambiadores de herramientas no aleatorios"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1122
-#, fuzzy
 msgid ""
 "Nonrandom toolchanger hardware puts each tool back in the pocket it was "
 "originally loaded from."
@@ -7662,7 +7660,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1124
-#, fuzzy
 msgid ""
 "Examples of nonrandom toolchanger hardware are the \"manual\" toolchanger, "
 "lathe tool turrents, and rack toolchangers."
@@ -7673,7 +7670,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1127
-#, fuzzy
 msgid ""
 "When configured for a nonrandom toolchanger, LinuxCNC does not change the "
 "pocket number in the tool table file as tools are loaded and unloaded.  "
@@ -7691,26 +7687,24 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1131
-#, fuzzy
 msgid ""
 "In LinuxCNC configured for nonrandom toolchanger, tool 0 (T0) has special "
 "meaning: \"no tool\".  T0 may not appear in the tool table file, and "
 "changing to T0 will result in LinuxCNC thinking it has got an empty spindle."
 msgstr ""
 "Con LinuxCNC configurado para cambiador de herramientas no aleatorio, la "
-"herramienta 0 (T0) tiene significado especial: \"sin herramienta\". T0 puede "
-"no aparecer en el archivo de tabla de herramientas y cambiar a T0 dará como "
-"resultado que LinuxCNC piense que tiene el husillo vacío."
+"herramienta 0 (T0) tiene significado especial: \"sin herramienta\".  T0 "
+"puede no aparecer en el archivo de tabla de herramientas y cambiar a T0 dará "
+"como resultado que LinuxCNC piense que tiene el husillo vacío."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1132
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Random Toolchangers"
 msgstr "Cambiadores de herramientas aleatorios"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1136
-#, fuzzy
 msgid ""
 "Random toolchanger hardware swaps the tool in the spindle (if any) with the "
 "requested tool on tool change.  Thus the pocket that a tool resides in "
@@ -7718,12 +7712,11 @@ msgid ""
 msgstr ""
 "El hardware de cambiador de herramientas aleatorio intercambia la "
 "herramienta en el husillo (si existe) con la herramienta solicitada a "
-"cambiar. Así, la ranura donde reside una herramienta cambia a medida que se "
+"cambiar.  Así, la ranura donde reside una herramienta cambia a medida que se "
 "intercambia dentro y fuera del husillo."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1138
-#, fuzzy
 msgid "An example of random toolchanger hardware is a carousel toolchanger."
 msgstr ""
 "Un ejemplo de hardware de cambiador de herramientas aleatorio es un "
@@ -7731,7 +7724,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1143
-#, fuzzy
 msgid ""
 "When configured for a random toolchanger, LinuxCNC swaps the pocket number "
 "of the old and the new tool in the tool table file when tools are loaded.  "
@@ -7755,7 +7747,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1148
-#, fuzzy
 msgid ""
 "If LinuxCNC is configured for random toolchanger, tool 0 (T0) has *no* "
 "special meaning.  It is treated exactly like any other tool in the tool "
@@ -7771,13 +7762,12 @@ msgstr ""
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1149
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "The Tool Table"
 msgstr "La tabla de herramientas"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1153
-#, fuzzy
 msgid ""
 "LinuxCNC keeps track of tools in a file called the <<sec:tool-table,tool "
 "table>>.  The tool table records the following information for each tool:"
@@ -7788,13 +7778,12 @@ msgstr ""
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1154
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "tool number"
 msgstr "número de herramienta"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1156
-#, fuzzy
 msgid ""
 "An integer that uniquely identifies this tool.  Tool numbers are handled "
 "differently by LinuxCNC when configured for random and nonrandom "
@@ -7806,7 +7795,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1159
-#, fuzzy
 msgid ""
 "When LinuxCNC is configured for a nonrandom toolchanger this number must be "
 "positive.  T0 gets special handling and is not allowed to appear in the tool "
@@ -7818,7 +7806,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1161
-#, fuzzy
 msgid ""
 "When LinuxCNC is configured for a random toolchanger this number must be non-"
 "negative.  T0 is allowed in the tool table, and is usually used to represent "
@@ -7831,26 +7818,24 @@ msgstr ""
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1162
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "pocket number"
 msgstr "número de ranura"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1165
-#, fuzzy
 msgid ""
 "An integer that identifies the pocket or slot in the toolchanger hardware "
 "where the tool resides.  Pocket numbers are handled differently by LinuxCNC "
 "when configured for random and nonrandom toolchangers:"
 msgstr ""
-"Un entero que identifica la ranura en el hardware del cambiador donde reside "
-"la herramienta. Los números de ranura se manejan de manera diferente por "
-"LinuxCNC cuando está configurado para cambiadores de herramientas aleatorios "
-"y no aleatorio:"
+"Un entero que identifica la cavidad o ranura en el hardware del cambiador "
+"donde reside la herramienta.  Los números de ranura se manejan de manera "
+"diferente por LinuxCNC cuando está configurado para cambiadores de "
+"herramientas aleatorios y no aleatorio:"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1168
-#, fuzzy
 msgid ""
 "When LinuxCNC is configured for a nonrandom toolchanger, the pocket number "
 "in the tool file can be any positive integer (pocket 0 is not allowed).  "
@@ -7861,15 +7846,14 @@ msgid ""
 msgstr ""
 "Cuando LinuxCNC está configurado para un cambiador de herramientas no "
 "aleatorio, el número de ranura en el archivo de herramientas puede ser "
-"cualquier número entero positivo (ranura 0 no está permitida). LinuxCNC "
+"cualquier número entero positivo (ranura 0 no está permitida).  LinuxCNC "
 "compacta en silencio los números de ranura cuando carga el archivo de "
-"herramienta, por lo que puede haber una diferencia entre los números en el "
-"archivo de herramientas y los números internos de ranura utilizados por "
-"LinuxCNC."
+"herramienta, por lo que puede haber una diferencia entre los números de "
+"ranura en el archivo de herramientas y los números internos de ranura "
+"utilizados por LinuxCNC con cambiador de herramienta no aleatorio."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1169
-#, fuzzy
 msgid ""
 "When LinuxCNC is configured for a random toolchanger, the pocket numbers in "
 "the tool file must be between 0 and 1000, inclusive.  Pockets 1-1000 are in "
@@ -7877,60 +7861,55 @@ msgid ""
 msgstr ""
 "Cuando LinuxCNC está configurado para un cambiador de herramientas "
 "aleatorio, los números de ranura en el archivo de herramientas deben estar "
-"entre 0 y 1000, ambos inclusive.  Las ranuras 1-1000 están en el cambiador "
-"de herramientas; la ranura 0 es el husillo."
+"entre 0 y 1000, inclusivamente.  Las ranuras 1-1000 están en el cambiador de "
+"herramientas; la ranura 0 es el husillo."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1170 src/gui/gladevcp.adoc:1379
 #: src/gui/gladevcp.adoc:1515
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "diameter"
 msgstr "diámetro"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1172
-#, fuzzy
 msgid "Diameter of the tool, in machine units."
 msgstr "Diámetro de la herramienta, en unidades de máquina."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1173
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "tool length offset"
 msgstr "offsets de longitud de herramienta"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1175
-#, fuzzy
 msgid ""
 "Tool length offset (also called TLO), in up to 9 axes, in machine units.  "
 "Axes that don't have a specified TLO get 0."
 msgstr ""
-"Desplazamiento de longitud de herramienta (también llamado TLO), en hasta 9 "
-"ejes, en unidades máquina.  Los ejes que no tienen una TLO especificada, la "
-"rellenan con 0."
+"Offset de longitud de herramienta (también llamado TLO), hasta en 9 ejes, en "
+"unidades máquina.  Los ejes que no tienen un TLO especificado, quedan con 0."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1176
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "G-codes affecting tools"
 msgstr "Códigos G que afectan a las herramientas"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1179
-#, fuzzy
 msgid "The G-codes that use or affect tool information are:"
-msgstr "Los gcodes que usan o afectan la información de la herramienta son:"
+msgstr "Los códigos G que usan o afectan la información de la herramienta son:"
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1180
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Txxx"
 msgstr "Txxx"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1184
-#, fuzzy
 msgid ""
 "Tells the toolchanger hardware to prepare to switch to a specified tool "
 "+xxx+."
@@ -7940,31 +7919,27 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1186
-#, fuzzy
 msgid "Handled by +Interp::convert_tool_select()+."
 msgstr "Manejado por +Interp::convert_tool_select()+."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1188
-#, fuzzy
 msgid ""
 "The machine is asked to prepare to switch to the selected tool by calling "
 "the Canon function +SELECT_TOOL()+ with the tool number of the requested "
 "tool."
 msgstr ""
 "Se le pide a la máquina que se prepare para cambiar a la herramienta "
-"seleccionada llamando a la función Canonica +SELECT_POCKET()+ con el número "
-"de ranura de la herramienta solicitada."
+"seleccionada llamando a la función canónica +SELECT_TOOL()+ con el número de "
+"la herramienta solicitada."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1189
-#, fuzzy
 msgid "(saicanon) No-op."
 msgstr "(saicanon) No-op."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1193
-#, fuzzy
 msgid ""
 "(emccanon) Builds an +EMC_TOOL_PREPARE+ message with the requested pocket "
 "number and sends it to Task, which sends it on to IO.  IO gets the message "
@@ -7977,42 +7952,39 @@ msgid ""
 "pocket number."
 msgstr ""
 "(emccanon) Crea un mensaje +EMC_TOOL_PREPARE+ con el número de ranura "
-"solicitada y lo envía a Task, que lo envía a IO. IO recibe el mensaje y le "
+"solicitada y lo envía a Task, que lo envía a IO.  IO recibe el mensaje y le "
 "pide a HAL que prepare la ranura configurando +iocontrol.0.tool-prep-"
 "pocket+, +iocontrol.0.tool-prep-number+, y +iocontrol.0.tool-prepare+.  IO "
 "luego llama repetidamente a +read_tool_inputs()+ para sondear el pin HAL "
-"+iocontrol.0.tool-ready+, que informa a IO, desde el hardware del cambiador "
-"de herramientas, a través de HAL, que la preparación de la herramienta "
-"solicitada está completa.  Cuando ese pin se vuelve true, IO establece "
-"+emcioStatus.tool.pocketPrepped+ con el número de ranura de la herramienta "
-"solicitada."
+"+iocontrol.0.tool-prepared+, el cual señaliza a IO desde el hardware del "
+"cambiador de herramientas, a través de HAL, que la preparación de la "
+"herramienta solicitada está completa.  Cuando ese pin se vuelve true, IO "
+"establece +emcioStatus.tool.pocketPrepped+ con el número de ranura de la "
+"herramienta solicitada."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1194
-#, fuzzy
 msgid ""
 "Back in interp, +settings->selected_pocket+ is assigned the tooldata index "
 "of the requested tool _xxx_."
 msgstr ""
-"De vuelta a Interp, se le asigna a +settings->selected_pocket+ el número de "
-"ranura de la herramienta solicitada _xxx_."
+"De vuelta a interp, se le asigna a +settings->selected_pocket+ el índice de "
+"datos de la herramienta solicitada _xxx_."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1197 src/remap/remap.adoc:708
-#, fuzzy
 msgid ""
 "The legacy names *selected_pocket* and *current_pocket* actually reference a "
 "sequential tooldata index for tool items loaded from a tool table "
 "([EMCIO]TOOL_TABLE) or via a tooldata database ([EMCIO]DB_PROGRAM)."
 msgstr ""
 "Los nombres heredados *selected_pocket* y *current_pocket* en realidad hacen "
-"referencia un índice secuencial de datos de herramientas para elementos de "
-"herramientas cargados desde una herramienta tabla ([EMCIO]TOOL_TABLE) o a "
-"través de una base de datos de herramientas ([EMCIO]DB_PROGRAM)."
+"referencia a un índice secuencial de datos de herramientas para elementos de "
+"herramientas cargados desde una tabla de herramientas ([EMCIO]TOOL_TABLE) o "
+"a través de una base de datos de herramientas ([EMCIO]DB_PROGRAM)."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1201
-#, fuzzy
 msgid ""
 "Tells the toolchanger to switch to the currently selected tool (selected by "
 "the previous Txxx command)."
@@ -8022,36 +7994,33 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1203 src/code/code-notes.adoc:1268
-#, fuzzy
 msgid "Handled by +Interp::convert_tool_change()+."
 msgstr "Manejado por +Interp::convert_tool_change()+."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1205
-#, fuzzy
 msgid ""
 "The machine is asked to change to the selected tool by calling the Canon "
 "function +CHANGE_TOOL()+ with +settings->selected_pocket+ (a tooldata index)."
 msgstr ""
 "Se le pide a la máquina que cambie a la herramienta seleccionada llamando a "
-"la función Canónica +CHANGE_TOOL()+ con +settings->selected_pocket+."
+"la función canónica +CHANGE_TOOL()+ con +settings->selected_pocket+ (un "
+"índice de datos de herramienta)."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1207
-#, fuzzy
 msgid ""
 "(saicanon) Sets sai's +_active_slot+ to the passed-in pocket number.  Tool "
 "information is copied from the selected pocket of of the tool table (ie, "
 "from sai's +_tools[_active_slot]+) to the spindle (aka sai's +_tools[0]+)."
 msgstr ""
-"(saicanon) Establece sai +_active_slot+ en el número de ranura pasado.  La "
-"información de la herramienta se copia de la ranura seleccionada de la tabla "
-"de herramientas (es decir, de sai's +_tools[_active_slot]+)  al husillo (a "
-"sai +_tools[0]+)."
+"(saicanon) Establece el +_active_slot+ de sai en el número de ranura "
+"pasado.  La información de la herramienta se copia de la ranura seleccionada "
+"de la tabla de herramientas (es decir, desde +_tools[_active_slot]+ de sai) "
+"al husillo (también conocido como el +_tools[0]+ de sai)."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1212
-#, fuzzy
 msgid ""
 "(emccanon) Sends an +EMC_TOOL_LOAD+ message to Task, which sends it to IO.  "
 "IO sets +emcioStatus.tool.toolInSpindle+ to the tool number of the tool in "
@@ -8063,85 +8032,78 @@ msgid ""
 "has completed the tool change.  When this happens, it calls +load_tool()+ to "
 "update the machine state."
 msgstr ""
-"(emccanon) Envía un mensaje +EMC_TOOL_LOAD+ a Task, que lo envía a IO. IO "
+"(emccanon) Envía un mensaje +EMC_TOOL_LOAD+ a Task, que lo envía a IO.  IO "
 "establece +emcioStatus.tool.toolInSpindle+ al número de herramienta de la "
-"herramienta en el ranura identificado por +emcioStatus.tool.pocketPrepped+ "
-"(establecido por +Txxx+ alias +SELECT_POCKET()+). Luego solicita que el "
-"cambiador de herramientas hardware realice un cambio de herramienta, "
-"configurando el pin HAL +iocontrol.0.tool-change+ a True. Más tarde, IO's "
-"+read_tool_inputs() + detectará que el pin HAL +iocontrol.0.tool_changed+ se "
-"ha establecido en True, lo que indica que toolchanger ha completado el "
-"cambio de herramienta. Cuando esto pasa, llama a +load_tool()+ para "
-"actualizar el estado de la máquina."
+"herramienta en el ranura identificada por +emcioStatus.tool.pocketPrepped+ "
+"(establecido por +Txxx+ alias +SELECT_POCKET()+).  Luego solicita que el "
+"hardware cambiador de herramientas realice un cambio de herramienta, "
+"estableciendo el pin HAL +iocontrol.0.tool-change+ a True.  Más tarde, "
+"+read_tool_inputs()+ de IO detectará que el pin HAL "
+"+iocontrol.0.tool_changed+ se ha establecido en True, lo que indica que el "
+"cambiador de herramienta ha completado el cambio de herramienta.  Cuando "
+"esto pasa, llama a +load_tool()+ para actualizar el estado de la máquina."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1213
-#, fuzzy
 msgid ""
 "+load_tool()+ with a nonrandom toolchanger config copies the tool "
 "information from the selected pocket to the spindle (pocket 0)."
 msgstr ""
 "+load_tool()+ con un cambiador de herramientas no aleatorio, copia la "
-"información de la herramienta de la ranura seleccionada al husillo (ranura "
-"0)."
+"información de la herramienta de la ranura seleccionada al husillo (ranura 0)"
+"."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1214
-#, fuzzy
 msgid ""
 "+load_tool()+ with a random toolchanger config swaps tool information "
 "between pocket 0 (the spindle) and the selected pocket, then saves the tool "
 "table."
 msgstr ""
-"+load_tool()+ con cambiador de herramientas aleatorio, intercambia "
-"información entre el ranura 0 (el husillo) y la ranura seleccionada, luego "
-"guarda la tabla de herramientas."
+"+load_tool()+ con un cambiador de herramientas aleatorio, intercambia la "
+"información de herramienta entre la ranura 0 (el husillo) y la ranura "
+"seleccionada, luego guarda la tabla de herramientas."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1216
-#, fuzzy
 msgid ""
 "Back in interp, +settings->current_pocket+ is assigned the new tooldata "
 "index from +settings->selected_pocket+ (set by +Txxx+).  The relevant "
 "numbered parameters (<<sub:numbered-parameters,#5400-#5413>>) are updated "
 "with the new tool information from pocket 0 (spindle)."
 msgstr ""
-"De vuelta en interp, +settings->current_pocket+ se le asigna la nueva "
-"herramienta desde +settings->selected_pocket+ (establecido por +Txxx+). Los "
-"parámetros numerados relevantes (<<sub:numbered-parameters, #5400- #5413) "
-"son actualizados con la nueva información de herramienta de la ranura 0 "
-"(husillo)."
+"De vuelta en interp, a +settings->current_pocket+ se le asigna el nuevo "
+"índice de datos de herramienta desde +settings->selected_pocket+ "
+"(establecido por +Txxx+).  Los parámetros numerados relevantes "
+"(<<sub:numbered-parameters,#5400- #5413>>) son actualizados con la nueva "
+"información de herramienta de la ranura 0 (husillo)."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1217
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "G43/G43.1/G49"
 msgstr "G43/G43.1/G49"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1221
-#, fuzzy
 msgid ""
 "Apply tool length offset.  G43 uses the TLO of the currently loaded tool, or "
 "of a specified tool if the H-word is given in the block.  G43.1 gets TLO "
 "from axis-words in the block.  G49 cancels the TLO (it uses 0 for the offset "
 "for all axes)."
 msgstr ""
-"Aplicar desplazamiento de longitud de herramienta. G43 usa el TLO de la "
-"herramienta cargada actualmente, o de una herramienta especificada si la "
-"palabra H se da en el bloque. G43.1 consigue el TLO de las palabras de eje "
-"en el bloque. G49 cancela el TLO (usa 0 para el desplazamiento de todos los "
-"ejes)."
+"Aplica offset de longitud de herramienta.  G43 usa el TLO de la herramienta "
+"cargada actualmente, o de una herramienta especificada si la palabra H se da "
+"en el bloque.  G43.1 consigue el TLO de las palabras de eje en el bloque.  "
+"G49 cancela el TLO (usa 0 para el offset de todos los ejes)."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1223
-#, fuzzy
 msgid "Handled by +Interp::convert_tool_length_offset()+."
 msgstr "Manejado por +Interp::convert_tool_length_offset()+."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1228
-#, fuzzy
 msgid ""
 "It starts by building an +EmcPose+ containing the 9-axis offsets to use.  "
 "For +G43.1+, these tool offsets come from axis words in the current block.  "
@@ -8149,24 +8111,20 @@ msgid ""
 "or from the tool specified by the H-word in the block.  For G49, the offsets "
 "are all 0."
 msgstr ""
-"Comienza construyendo una +EmcPose+ que contiene los desplazamientos a usar "
-"de 9 ejes.  Para +G43.1+, estas compensaciones de herramientas provienen de "
-"palabras de eje en el bloque actual. Para +G43+ estos desplazamientos "
-"provienen de la herramienta actual (la herramienta en la ranura 0), o de la "
-"herramienta especificada por la palabra H en el bloque. Para G49, los "
-"desplazamientos son todos 0."
+"Comienza construyendo una +EmcPose+ que contiene los offsets de 9 ejes a "
+"usar.  Para +G43.1+, estos offsets de herramienta provienen de palabras de "
+"eje en el bloque actual.  Para +G43+ estos offsets provienen de la "
+"herramienta actual (la herramienta en la ranura 0), o de la herramienta "
+"especificada por la palabra H en el bloque.  Para G49, los offsets son todos "
+"0."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1229
-#, fuzzy
 msgid "The offsets are passed to Canon's +USE_TOOL_LENGTH_OFFSET()+ function."
-msgstr ""
-"Los desplazamientos se pasan a la función +USE_TOOL_LENGTH_OFFSET()+ "
-"Canonica."
+msgstr "Los offsets se pasan a la función +USE_TOOL_LENGTH_OFFSET()+ de Canon."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1230
-#, fuzzy
 msgid "(saicanon) Records the TLO in +_tool_offset+."
 msgstr "(saicanon) Graba el TLO en +_tool_offset+."
 
@@ -8180,44 +8138,40 @@ msgid ""
 "gets used to offset future motions."
 msgstr ""
 "(emccanon) Crea un mensaje +EMC_TRAJ_SET_OFFSET+ que contiene los offsets y "
-"lo envía a Task, que copia las compensaciones en +emcStatus-"
-">task.toolOffset+ y los envía a Motion a través de un comando "
-"+EMCMOT_SET_OFFSET+.  Motion copia las compensaciones a +emcmotStatus-"
-">tool_offset+, donde se usa para compensar movimientos futuros."
+"lo envía a Task, que copia los offsets en +emcStatus->task.toolOffset+ y los "
+"envía a Motion a través de un comando +EMCMOT_SET_OFFSET+.  Motion copia los "
+"offsets a +emcmotStatus->tool_offset+, donde se usa para compensar "
+"movimientos futuros."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1235
-#, fuzzy
 msgid ""
 "Back in interp, the offsets are recorded in +settings->tool_offset+.  The "
 "effective pocket is recorded in +settings->tool_offset_index+, though this "
 "value is never used."
 msgstr ""
-"De vuelta en interp, los desplazamientos se registran en +settings-"
-">tool_offset+.  La ranura efectiva se registra en +settings-"
-">tool_offset_index+, aunque este valor nunca se usa."
+"De vuelta en interp, los offsets se registran en +settings->tool_offset+.  "
+"La ranura efectiva se registra en +settings->tool_offset_index+, aunque este "
+"valor nunca se usa."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1236
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "G10 L1/L10/L11"
 msgstr "G10 L1/L10/L11"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1239
-#, fuzzy
 msgid "Modifies the tool table."
 msgstr "Modifica la tabla de herramientas."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1241
-#, fuzzy
 msgid "Handled by +Interp::convert_setup_tool()+."
 msgstr "Manejado por +Interp::convert_setup_tool()+."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1243
-#, fuzzy
 msgid ""
 "Picks the tool number out of the P-word in the block and finds the pocket "
 "for that tool:"
@@ -8227,7 +8181,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1244
-#, fuzzy
 msgid ""
 "With a nonrandom toolchanger config this is always the pocket number in the "
 "toolchanger (even when the tool is in the spindle)."
@@ -8250,35 +8203,31 @@ msgstr ""
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1247
-#, fuzzy
 msgid "Figures out what the new offsets should be."
-msgstr "Averigua cuáles deberían ser las nuevas compensaciones."
+msgstr "Averigua cuáles deberían ser los nuevos offsets."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1248
-#, fuzzy
 msgid ""
 "The new tool information (diameter, offsets, angles, and orientation), along "
 "with the tool number and pocket number, are passed to the Canon call "
 "SET_TOOL_TABLE_ENTRY()."
 msgstr ""
-"La nueva información de la herramienta (diámetro, desplazamientos, ángulos y "
+"La nueva información de la herramienta (diámetro, offsets, ángulos y "
 "orientación), junto con el número de herramienta y el número de ranura, se "
-"pasan al Canon llame a SET_TOOL_TABLE_ENTRY ()."
+"pasan a la llamada de Canon SET_TOOL_TABLE_ENTRY()."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1249
-#, fuzzy
 msgid ""
 "(saicanon)  Copy the new tool information to the specified pocket (in sai's "
 "internal tool table, +_tools+)."
 msgstr ""
-"(saicanon) Copie la información de la nueva herramienta en el ranura "
-"especificado (en la tabla de herramientas interna de sai, + _tools +)."
+"(saicanon)  Copia la información de la nueva herramienta en el ranura "
+"especificada (en la tabla de herramientas interna de sai, + _tools +)."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1254
-#, fuzzy
 msgid ""
 "(emccanon)  Build an +EMC_TOOL_SET_OFFSET+ message with the new tool "
 "information, and send it to Task, which passes it to IO.  IO updates the "
@@ -8289,18 +8238,18 @@ msgid ""
 "that's a buglet, should only be copied on nonrandom machines.)  Finally IO "
 "saves the new tool table."
 msgstr ""
-"(emccanon) Cree un mensaje + EMC_TOOL_SET_OFFSET + con el nuevo información "
-"de la herramienta y enviarla a Tarea, que la pasa a IO. IO actualiza el "
-"ranura especificado en su interno copia de la tabla de herramientas (+ "
-"emcioStatus.tool.toolTable +), y si la herramienta especificada está cargada "
-"actualmente (se compara con +emcioStatus.tool.toolInSpindle+ ) luego la "
-"información de la nueva herramienta se copia en el ranura 0 (el eje) "
-"también. (FIXME: eso es un buglet, solo debe copiarse en máquinas no "
-"aleatorias). Finalmente IO guarda la nueva tabla de herramientas."
+"(emccanon)  Crea un mensaje + EMC_TOOL_SET_OFFSET + con la información de la "
+"nueva herramienta y la envía a Task, quien la pasa a IO.  IO actualiza la "
+"ranura especificada en su copia interna de la tabla de herramientas "
+"(+emcioStatus.tool.toolTable+), y si la herramienta especificada está "
+"cargada actualmente (se compara con +emcioStatus.tool.toolInSpindle+) "
+"entonces la información de la nueva herramienta se copia también en el "
+"ranura 0 (el husillo).  (FIXME: eso es un buglet, solo debería copiarse en "
+"máquinas no aleatorias).  Finalmente IO guarda la nueva tabla de "
+"herramientas."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1259
-#, fuzzy
 msgid ""
 "Back in interp, if the modified tool is currently loaded in the spindle, and "
 "if the machine is a non-random toolchanger, then the new tool information is "
@@ -8316,16 +8265,19 @@ msgid ""
 msgstr ""
 "De vuelta en interp, si la herramienta modificada está cargada actualmente "
 "en el husillo, y si la máquina es un cambiador de herramientas no aleatorio, "
-"entonces la nueva información de la herramienta se copia del ranura de "
-"inicio de la herramienta al ranura 0 (el huso) en la copia de interp de la "
-"tabla de herramientas, +configuración-> tool_table+. (Esta copia no es "
-"necesaria en una herramienta aleatoria máquinas de cambio porque allí, las "
-"herramientas no tienen un ranura en casa y en su lugar, acabamos de "
-"actualizar la herramienta en el ranura 0 directamente)."
+"entonces la nueva información de herramienta se copia de la ranura de inicio "
+"de la herramienta a la ranura 0 (el husillo) en la copia de interp de la "
+"tabla de herramientas, +settings->tool_table+. (Esta copia no es necesaria "
+"con un cambiador aleatorio, porque allí, las herramientas no tienen un "
+"ranura inicial y en su lugar, solo actualizamos directamente la herramienta "
+"en la ranura 0).  Los parámetros numerados relevantes (<<sub:numbered-"
+"parameters,#5400-#5413>>) se actualizan con la información de la herramienta "
+"en el husillo (copiando la información en interp de +settings->tool_table+ a "
+"+settings->parameters+).  (FIXME: esto es un buglet, los parámetros sólo "
+"deberían actualizarse si la herramienta actual fue la modificada)."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1262
-#, fuzzy
 msgid ""
 "If the modified tool is currently loaded in the spindle, and if the config "
 "is for a nonrandom toolchanger, then the new tool information is written to "
@@ -8334,143 +8286,131 @@ msgid ""
 "random toolchanger machines because there, tools don't have a home pocket "
 "and instead we just updated the tool in pocket 0 directly.)"
 msgstr ""
-"Si la herramienta modificada está cargada actualmente en el eje, y si la "
+"Si la herramienta modificada está cargada actualmente en el husillo, y si la "
 "configuración es para un cambiador de herramientas no aleatorio, entonces el "
 "la nueva información de herramienta también se escribe en el ranura 0 de la "
-"tabla de herramientas, a través de una segunda llamada a "
-"SET_TOOL_TABLE_ENTRY (). (Esta segunda tabla de herramientas la "
-"actualización no es necesaria en máquinas de cambio de herramientas "
-"aleatorias porque allí, las herramientas no tienen un ranura de casa y en su "
-"lugar acabamos de actualizar la herramienta en el ranura 0 directamente.)"
+"tabla de herramientas, a través de una segunda llamada a SET_TOOL_TABLE_ENTRY"
+"().  (Esta segunda actualización a la tabla de herramientas no es necesaria "
+"con cambiadores aleatorios porque allí, las herramientas no tienen un ranura "
+"casa y en su lugar solo actualizamos directamente la herramienta en la "
+"ranura 0.)"
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1263
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "M61"
 msgstr "M61"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1266
-#, fuzzy
 msgid ""
 "Set current tool number.  This switches LinuxCNC's internal representation "
 "of which tool is in the spindle, without actually moving the toolchanger or "
 "swapping any tools."
 msgstr ""
-"Establecer el número de herramienta actual. Esto cambia la representación "
-"interna de LinuxCNC de qué herramienta está en el eje, sin mover realmente "
-"el cambiador de herramientas o intercambiando cualquier herramienta."
+"Establece el número de herramienta actual.  Esto cambia la representación "
+"interna de LinuxCNC de cuál herramienta está en el husillo, sin mover "
+"realmente el cambiador de herramientas o intercambiar alguna herramienta."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1270
-#, fuzzy
 msgid "Canon: +CHANGE_TOOL_NUMBER()+"
 msgstr "Canon: +CHANGE_TOOL_NUMBER ()+"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1272
-#, fuzzy
 msgid ""
 "settings->current_pocket is assigned the tooldata index currently holding "
 "the tool specified by the Q-word argument."
 msgstr ""
-"settings-> current_pocket tiene asignado el número de ranura actualmente "
-"sosteniendo la herramienta especificada por el argumento Q-word."
+"A settings->current_pocket se le asigna el índice de datos de la herramienta "
+"actual especificado por el argumento palabra Q."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1273
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "G41/G41.1/G42/G42.1"
-msgstr "G41 / G41.1 / G42 / G42.1"
+msgstr "G41/G41.1/G42/G42.1"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1276
-#, fuzzy
 msgid "Enable cutter radius compensation (usually called _cutter comp_)."
 msgstr ""
-"Habilite la compensación del radio de corte (generalmente se llama _cutter "
-"comp_)."
+"Habilita la compensación del radio del cortador (normalmente llamado "
+"_compensación de cortador_)."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1278
-#, fuzzy
 msgid "Handled by +Interp::convert_cutter_compensation_on()+."
 msgstr "Manejado por +Interp::convert_cutter_compensation_on()+."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1281
-#, fuzzy
 msgid ""
 "No Canon call, cutter comp happens in the interpreter.  Uses the tool table "
 "in the expected way: if a D-word tool number is supplied it looks up the "
 "pocket number of the specified tool number in the table, and if no D-word is "
 "supplied it uses pocket 0 (the spindle)."
 msgstr ""
-"No hay llamada de Canon, la composición del cortador ocurre en el "
-"intérprete. Usa la herramienta tabla de la manera esperada: si se "
-"proporciona un número de herramienta D-word se ve arriba el número de ranura "
-"del número de herramienta especificado en la tabla, y si no se suministra "
-"ninguna palabra D, utiliza la cavidad 0 (el eje)."
+"No hay llamada de Canon, la compensación del cortador ocurre en el "
+"intérprete.  Usa la tabla de herramientas de la manera esperada: si se "
+"proporciona un número de herramienta palabra D busca el número de ranura del "
+"número de herramienta especificado en la tabla, y si no se proporciona "
+"ninguna palabra D utiliza la ranura 0 (el husillo)."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1285
-#, fuzzy
 msgid "Cancel cutter radius compensation."
-msgstr "Cancele la compensación del radio de corte."
+msgstr "Cancela la compensación del radio de corte."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1287
-#, fuzzy
 msgid "Handled by +Interp::convert_cutter_compensation_off()+."
 msgstr "Manejado por +Interp::convert_cutter_compensation_off()+."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1289
-#, fuzzy
 msgid ""
 "No Canon call, cutter comp happens in the interpreter.  Does not use the "
 "tool table."
 msgstr ""
-"No hay llamada de Canon, la composición del cortador ocurre en el "
-"intérprete. No se usa la mesa de herramientas."
+"No hay llamada de Canon, la compensación del cortador ocurre en el "
+"intérprete.  No se usa la tabla de herramientas."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1290
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Internal state variables"
 msgstr "Variables de estado interno"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1293
-#, fuzzy
 msgid ""
 "This is not an exhaustive list! Tool information is spread through out "
 "LinuxCNC."
 msgstr ""
-"¡Esta no es una lista exhaustiva! La información de la herramienta se "
-"difunde a través de fuera LinuxCNC."
+"¡Esta no es una lista exhaustiva! La información de las herramienta esta "
+"esparcida por todo LinuxCNC."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1294
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "IO"
 msgstr "IO"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1297
-#, fuzzy
 msgid "+emcioStatus+ is of type +EMC_IO_STAT+"
 msgstr "+emcioStatus+ es de tipo +EMC_IO_STAT+"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1298
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "emcioStatus.tool.pocketPrepped"
 msgstr "emcioStatus.tool.pocketPrepped"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1301
-#, fuzzy
 msgid ""
 "When IO gets the signal from HAL that the toolchanger prep is complete "
 "(after a +Txxx+ command), this variable is set to the pocket of the "
@@ -8478,36 +8418,34 @@ msgid ""
 "itself is complete (after an +M6+ command), this variable gets reset to -1."
 msgstr ""
 "Cuando IO recibe la señal de HAL de que la preparación del cambiador de "
-"herramientas es completa (después de un comando + Txxx +), esta variable se "
-"establece en ranura de la herramienta solicitada. Cuando IO recibe la señal "
-"de HAL que el cambio de herramienta en sí está completo (después de un "
-"comando + M6 +), esta variable se restablece a -1."
+"herramientas ha terminado (después de un comando +Txxx+), esta variable se "
+"establece en la ranura de la herramienta solicitada.  Cuando IO recibe la "
+"señal de HAL que el cambio de herramienta en sí ha terminado (después de un "
+"comando +M6+) esta variable se restablece a -1."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1302
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "emcioStatus.tool.toolInSpindle"
 msgstr "emcioStatus.tool.toolInSpindle"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1305
-#, fuzzy
 msgid ""
 "Tool number of the tool currently installed in the spindle.  Exported on the "
 "HAL pin +iocontrol.0.tool-number+ (s32)."
 msgstr ""
-"Número de herramienta de la herramienta instalada actualmente en el eje.  "
-"Exportado en el pin HAL + iocontrol.0.tool-number + (s32)."
+"Número de la herramienta instalada actualmente en el husillo.  Exportada en "
+"el pin HAL +iocontrol.0.tool-number+ (s32)."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1306
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "emcioStatus.tool.toolTable[]"
 msgstr "emcioStatus.tool.toolTable[]"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1311
-#, fuzzy
 msgid ""
 "An array of +CANON_TOOL_TABLE+ structures, +CANON_POCKETS_MAX+ long.  Loaded "
 "from the tool table file at startup and maintained there after.  Index 0 is "
@@ -8515,16 +8453,16 @@ msgid ""
 "toolchanger.  This is a complete copy of the tool information, maintained "
 "separately from Interp's +settings.tool_table+."
 msgstr ""
-"Una matriz de + CANON_TOOL_TABLE + estructuras, + CANON_POCKETS_MAX + long.  "
-"Cargado desde el archivo de la tabla de herramientas al inicio y mantenido "
-"allí después El índice 0 es el huso, los índices 1- (CANON_POCKETS_MAX-1)  "
-"son los ranuras en el cambiador de herramientas. Esta es una copia completa "
-"de la información de la herramienta, mantenida por separado de la de Interp "
-"+settings.tool_table+."
+"Una arreglo de estructuras +CANON_TOOL_TABLE+, +CANON_POCKETS_MAX+ long.  "
+"Cargada desde el archivo de la tabla de herramientas al inicio y mantenida "
+"ahí después.  El índice 0 es el husillo, los índices 1- (CANON_POCKETS_MAX-"
+"1) son las ranuras en el cambiador de herramientas.  Esta es una copia "
+"completa de la información de las herramientas, mantenida por separado de la "
+"+settings.tool_table+ de Interp."
 
 #. type: Title ====
 #: src/code/code-notes.adoc:1312
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "interp"
 msgstr "interp"
 
@@ -8539,74 +8477,70 @@ msgstr ""
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1316
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.selected_pocket"
 msgstr "settings.selected_pocket"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1318
-#, fuzzy
 msgid "Tooldata index of the tool most recently selected by +Txxx+."
-msgstr "ranura de la herramienta seleccionada más recientemente por + Txxx +."
+msgstr ""
+"Índice de datos de la herramienta seleccionada más recientemente por +Txxx+."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1319
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.current_pocket"
 msgstr "settings.current_pocket"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1322
-#, fuzzy
 msgid ""
 "Original tooldata index of the tool currently in the spindle.  In other "
 "words: which tooldata index the tool that's currently in the spindle was "
 "loaded from."
 msgstr ""
-"ranura original de la herramienta actualmente en el husillo. En otras "
-"palabras: qué cambiador de herramientas guarda la herramienta que está "
-"actualmente en el eje fue cargado desde."
+"Índice original de datos de la herramienta actualmente en el husillo.  En "
+"otras palabras: de cuál índice de datos de herramienta se cargó la "
+"herramienta actual en el husillo."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1323
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.tool_table[]"
 msgstr "settings.tool_table[]"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1327
-#, fuzzy
 msgid ""
 "An array of tool information.  The index into the array is the \"pocket "
 "number\" (aka \"slot number\").  Pocket 0 is the spindle, pockets 1 through "
 "(CANON_POCKETS_MAX-1) are the pockets of the toolchanger."
 msgstr ""
-"Un conjunto de información de herramientas. El índice en la matriz es el "
-"\"ranura número \"(también conocido como\" número de ranura \"). El ranura 0 "
-"es el eje, los ranuras 1 hasta (CANON_POCKETS_MAX-1) son los ranuras del "
-"cambiador de herramientas."
+"Un arreglo de información de herramientas.  El índice en el arreglo es el "
+"\"número de cavidad\" (también conocido como \"número de ranura\").  La "
+"cavidad 0 es el husillo, las cavidades 1 hasta (CANON_POCKETS_MAX-1) son las "
+"cavidades del cambiador de herramientas."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1328
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.tool_offset_index"
 msgstr "settings.tool_offset_index"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1330
-#, fuzzy
 msgid "Unused.  FIXME: Should probably be removed."
 msgstr "No usado. FIXME: Probablemente debería eliminarse."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1331
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.toolchange_flag"
 msgstr "settings.toolchange_flag"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1335
-#, fuzzy
 msgid ""
 "Interp sets this to true when calling Canon's CHANGE_TOOL() function.  It is "
 "checked in +Interp::convert_tool_length_offset()+ to decide which tooldata "
@@ -8614,21 +8548,21 @@ msgid ""
 "tool change is still in progress, tooldata index 0 (the spindle) if the tool "
 "change is complete."
 msgstr ""
-"Interp establece esto en verdadero cuando llama a Canon CHANGE_TOOL()  "
-"función. Está marcado en +Interp::convert_tool_length_offset()+ para decidir "
-"qué ranura usar para G43 (sin palabra H): +configuración-> current_pocket+ "
-"si el cambio de herramienta aún está en progreso, ranura 0 (el husillo) si "
-"se completa el cambio de herramienta."
+"Interp establece esto en verdadero cuando llama a la función CHANGE_TOOL() "
+"de Canon.  Se verifica en +Interp::convert_tool_length_offset()+ para "
+"decidir qué índice de datos de herramienta usar para G43 (sin palabra H): "
+"+settings->current_pocket+ si el cambio de herramienta aún está en progreso, "
+"índice de datos de herramienta 0 (el husillo) si se terminó el cambio de "
+"herramienta."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1336
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.random_toolchanger"
 msgstr "settings.random_toolchanger"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1341
-#, fuzzy
 msgid ""
 "Set from the INI variable +[EMCIO]RANDOM_TOOLCHANGER+ at startup.  Controls "
 "various tool table handling logic.  (IO also reads this INI variable and "
@@ -8636,75 +8570,69 @@ msgid ""
 "random toolchanger save the tool in the spindle (pocket 0), but non-random "
 "toolchanger save each tool in its \"home pocket\".)"
 msgstr ""
-"Establecer desde la variable ini +[EMCIO] RANDOM_TOOLCHANGER+ al inicio.  "
-"Controla varias herramientas de lógica de manejo de tablas. (IO también lee "
-"esto ini variable y cambia su comportamiento en función de ella. Por "
-"ejemplo, al guardar la tabla de herramientas, el cambiador de herramientas "
-"aleatorio guarda la herramienta en el husillo (ranura 0), pero el cambiador "
-"de herramientas no aleatorio guarda cada herramienta en su \"ranura de "
-"casa\".)"
+"Establecida desde la variable INI +[EMCIO]RANDOM_TOOLCHANGER+ al inicio.  "
+"Controla varias lógicas de manejo de la tabla de herramientas.  (IO también "
+"lee esta variable INI y cambia su comportamiento con base en ella.  Por "
+"ejemplo, al guardar la tabla de herramientas, para un cambiador aleatorio "
+"guarda la herramienta en el husillo (ranura 0), pero un cambiador no "
+"aleatorio guarda cada herramienta en su \"ranura casa\".)"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1342
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.tool_offset"
 msgstr "settings.tool_offset"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1344
-#, fuzzy
 msgid "This is an +EmcPose+ variable."
-msgstr "Esta es una variable + EmcPose +."
+msgstr "Esta es una variable +EmcPose+."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1346
-#, fuzzy
 msgid "Used to compute position in various places."
 msgstr "Se utiliza para calcular la posición en varios lugares."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1349
-#, fuzzy
 msgid ""
 "Sent to Motion via the +EMCMOT_SET_OFFSET+ message.  All motion does with "
 "the offsets is export them to the HAL pins +motion.0.tooloffset.[xyzabcuvw]"
 "+.  FIXME: export these from someplace closer to the tool table (io or "
 "interp, probably) and remove the EMCMOT_SET_OFFSET message."
 msgstr ""
-"Enviado a Motion a través del mensaje +EMCMOT_SET_OFFSET+.  Todo el "
-"movimiento que se hace con los desplazamientos es exportarlos a los pines "
-"HAL +motion.0.tooloffset. [xyzabcuvw]+. FIXME: exportarlos desde algún lugar "
-"más cercano a la mesa de herramientas (io o interp, probablemente)  y "
-"elimine el mensaje EMCMOT_SET_OFFSET."
+"Enviada a Motion a través del mensaje +EMCMOT_SET_OFFSET+.  Todo lo que hace "
+"Motion con los offsets es exportarlos a los pines HAL "
+"+motion.0.tooloffset.[xyzabcuvw]+.  FIXME: exportarlos desde algún lugar más "
+"cercano a la tabla de herramientas (io o interp, probablemente) y eliminar "
+"el mensaje EMCMOT_SET_OFFSET."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1350
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.pockets_max"
 msgstr "settings.pockets_max"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1353
-#, fuzzy
 msgid ""
 "Used interchangeably with +CANON_POCKETS_MAX+ (a #defined constant, set to "
 "1000 as of April 2020).  FIXME: This settings variable is not currently "
 "useful and should probably be removed."
 msgstr ""
 "Se usa de manera intercambiable con +CANON_POCKETS_MAX+ (una constante "
-"#definida, establecido en 1000 a partir de abril de 2020). FIXME: esta "
+"#defined, establecida en 1000 a partir de abril de 2020).  FIXME: Esta "
 "variable de configuración actualmente no es útil y probablemente debería "
 "eliminarse."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1354
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.tool_table"
 msgstr "settings.tool_table"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1360
-#, fuzzy
 msgid ""
 "This is an array of +CANON_TOOL_TABLE+ structures (defined in +src/emc/"
 "nml_intf/emctool.h+), with +CANON_POCKETS_MAX+ entries.  Indexed by \"pocket "
@@ -8714,77 +8642,73 @@ msgid ""
 "pockets are meaningless; the pocket numbers in the tool table file are "
 "ignored and tools are assigned to +tool_table+ slots sequentially."
 msgstr ""
-"Esta es una matriz de +CANON_TOOL_TABLE+ estructuras (definidas en +src / "
-"emc / nml_intf / emctool.h+), con +CANON_POCKETS_MAX+ entradas.  Indizado "
-"por \"número de ranura\", también conocido como \"número de ranura\". El "
-"índice 0 es el husillo, los índices 1- (CANON_POCKETS_MAX-1) son los ranuras "
-"de la herramienta cambiador En un cambiador de herramientas al azar, los "
-"números de ranura son significativos.  En un cambiador de herramientas no "
-"aleatorio, los ranuras no tienen sentido; el ranura los números en el "
-"archivo de la tabla de herramientas se ignoran y las herramientas se asignan "
-"para +tool_table+ ranuras secuencialmente."
+"Esta es un arreglo de estructuras +CANON_TOOL_TABLE+ (definidas en +src/emc/"
+"nml_intf/emctool.h+), con entradas +CANON_POCKETS_MAX+.  Indexado por "
+"\"número de cavidad\", también conocido como \"número de ranura\".  El "
+"índice 0 es el husillo, los índices 1 a (CANON_POCKETS_MAX-1) son las "
+"ranuras en el cambiador de herramientas.  En un cambiador aleatorio, los "
+"números de ranura son significativos.  En un cambiador no aleatorio, los "
+"ranuras no tienen significado; los números de ranura en el archivo de la "
+"tabla de herramientas se ignoran y a las herramientas se les asignan ranuras "
+"de +tool_table+ secuencialmente."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1361
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.tool_change_at_g30"
 msgstr "settings.tool_change_at_g30"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1362
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.tool_change_quill_up"
 msgstr "settings.tool_change_quill_up"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1363
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "settings.tool_change_with_spindle_on"
 msgstr "settings.tool_change_with_spindle_on"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1365
-#, fuzzy
 msgid ""
 "These are set from INI variables in the +[EMCIO]+ section, and determine how "
 "tool changes are performed."
 msgstr ""
-"Estos se establecen a partir de variables ini en la sección +[EMCIO]+, y "
-"controlar cómo se realizan los cambios de herramienta."
+"Estas se establecen a partir de variables INI en la sección +[EMCIO]+, y "
+"determinan cómo se realizan los cambios de herramienta."
 
 #. type: Title ==
 #: src/code/code-notes.adoc:1366
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Reckoning of joints and axes"
-msgstr "Recuento de juntas y ejes"
+msgstr "Recuento de articulaciones y ejes"
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1368
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "In the status buffer"
 msgstr "En el búfer de estado"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1371
-#, fuzzy
 msgid "The status buffer is used by Task and the UIs."
-msgstr "El buffer de estado es utilizado por Task y las UI."
+msgstr "El búfer de estado es utilizado por Task y las UIs."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1373
-#, fuzzy
 msgid "FIXME: `axis_mask` and `axes` overspecify the number of axes"
-msgstr "FIXME: `axis_mask` y` axes` especifican en exceso el número de ejes"
+msgstr "FIXME: `axis_mask` y `axes` sobre-especifican el número de ejes"
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1374
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "`status.motion.traj.axis_mask`"
 msgstr "`status.motion.traj.axis_mask`"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1378
-#, fuzzy
 msgid ""
 "A bitmask with a \"1\" for the axes that are present and a \"0\" for the "
 "axes that are not present.  X is bit 0 with value 2^0^ = 1 if set, Y is bit "
@@ -8793,132 +8717,129 @@ msgid ""
 "have 0x7, and an XYZB machine would have an `axis_mask` of 0x17."
 msgstr ""
 "Una máscara de bits con un \"1\" para los ejes que están presentes y un "
-"\"0\" para los ejes que no están presentes. X es el bit 0, Y es el bit 1, "
+"\"0\" para los ejes que no están presentes.  X es el bit 0 con valor 2^0^ = "
+"1 si esta prendido, Y es el bit 1 con valor 2^1^= 2, Z es bit 2 con valor 4, "
 "etc.  Por ejemplo, una máquina con ejes X y Z tendría una `axis_mask` de "
-"0x5, una máquina XYZ tendría 0x7, y una máquina XYZB tener un `axis_mask` de "
-"0x17."
+"0x5, una máquina XYZ tendría 0x7, y una máquina XYZB tendría una `axis_mask` "
+"de 0x17."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1379
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "`status.motion.traj.axes` (removed)"
-msgstr "`status.motion.traj.axes` (en desuso)"
+msgstr "`status.motion.traj.axes` (eliminada)"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1381
 msgid ""
 "This value was removed in LinuxCNC version 2.9.  Use `axis_mask` instead."
 msgstr ""
+"Este valor fue eliminado en LinuxCNC versión 2.9.  Usar en su lugar "
+"`axis_mask`."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1382
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "`status.motion.traj.joints`"
 msgstr "`status.motion.traj.joints`"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1386
-#, fuzzy
 msgid ""
 "A count of the number of joints the machine has. A normal lathe has 2 "
 "joints; one driving the X axis and one driving the Z axis.  An XYYZ gantry "
 "mill has 4 joints: one driving X, one driving one side of the Y, one driving "
 "the other side of the Y, and one driving Z.  An XYZA mill also has 4 joints."
 msgstr ""
-"Un recuento del número de juntas que tiene la máquina. Un torno normal tiene "
-"2 articulaciones; uno manejando el eje X y otro manejando el eje Z.  Un "
-"molino de pórtico XYYZ tiene 4 articulaciones; uno manejando X, uno "
-"manejando un lado de la Y, uno manejando el otro lado de la Y, y uno "
-"manejando Z.  Un molino XYZA también tiene 4 articulaciones."
+"Un conteo del número de articulaciones que tiene la máquina.  Un torno "
+"normal tiene 2 articulaciones, una manejando el eje X y otra manejando el "
+"eje Z.  Una fresadora de pórtico XYYZ tiene 4 articulaciones, una manejando "
+"X, una manejando un lado de la Y, una manejando el otro lado de la Y, y una "
+"manejando Z.  Una fresadora XYZA también tiene 4 articulaciones."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1387
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "`status.motion.axis[EMCMOT_MAX_AXIS]`"
 msgstr "`status.motion.axis [EMCMOT_MAX_AXIS]`"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1390
-#, fuzzy
 msgid ""
 "An array of `EMCMOT_MAX_AXIS` axis structures. `axis[n]` is valid if "
 "`(axis_mask & (1 << n))` is True.  If `(axis_mask & (1 << n))` is False, "
 "then `axis[n]` does not exist on this machine and must be ignored."
 msgstr ""
-"Una matriz de estructuras de eje `EMCMOT_MAX_AXIS`. `axis [n]` es válido si "
-"`(axis_mask & (1 << n))` es True. Si `(axis_mask & (1 << n))` es Falso, "
+"Una arreglo de `EMCMOT_MAX_AXIS` estructuras de eje . `axis[n]` es válido si "
+"`(axis_mask & (1 << n))` es verdadero. Si `(axis_mask & (1 << n))` es falso, "
 "entonces `axis [n]` no existe en esta máquina y debe ser ignorado."
 
 #. type: Labeled list
 #: src/code/code-notes.adoc:1391
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "`status.motion.joint[EMCMOT_MAX_JOINTS]`"
 msgstr "`status.motion.joint [EMCMOT_MAX_JOINTS]`"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1394
-#, fuzzy
 msgid ""
 "An array of `EMCMOT_MAX_JOINTS` joint structures.  `joint[0]` through "
 "`joint[joints-1]` are valid, the others do not exist on this machine and "
 "must be ignored."
 msgstr ""
-"Una matriz de estructuras de unión `EMCMOT_MAX_JOINTS`. `conjunta [0]` a "
-"través `joint [joint-1]` son válidas, las otras no existen en esta máquina y "
-"debe ser ignorado."
+"Una arreglo de `EMCMOT_MAX_JOINTS` estructuras de articulación.  De "
+"`joint[0]` a `joint[articulaciones-1]` son válidas, las otras no existen en "
+"esta máquina y deben ser ignoradas."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1398
-#, fuzzy
 msgid ""
 "Things are not this way currently in the joints-axes branch, but deviations "
 "from this design are considered bugs.  For an example of such a bug, see the "
 "treatment of axes in src/emc/ini/initraj.cc:loadTraj().  There are "
 "undoubtedly more, and I need your help to find them and fix them."
 msgstr ""
-"Las cosas no están así actualmente en la rama de ejes articulados, pero Las "
-"desviaciones de este diseño se consideran errores. Por un ejemplo de tal un "
-"error, vea el tratamiento de los ejes en src/emc/ini/initraj.cc: loadTraj "
-"().  Indudablemente hay más, y necesito tu ayuda para encontrarlos y "
-"arreglalos."
+"Las cosas ya no son así actualmente en la rama joints-axes, pero "
+"desviaciones de este diseño se consideran errores.  Como ejemplo de tal "
+"error, ver el tratamiento a los ejes en src/emc/ini/initraj.cc: loadTraj ()"
+".  Indudablemente hay más, y necesito tu ayuda para encontrarlos y "
+"arreglarlos."
 
 #. type: Title ===
 #: src/code/code-notes.adoc:1399
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "In Motion"
-msgstr "En motion"
+msgstr "En Motion"
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1403
-#, fuzzy
 msgid ""
 "The Motion controller realtime component first gets the number of joints "
 "from the `num_joints` load-time parameter.  This determines how many joints "
 "worth of HAL pins are created at startup."
 msgstr ""
-"El componente en tiempo real del controlador de movimiento obtiene primero "
-"el número de uniones del parámetro de tiempo de carga `num_joints`. Esto "
-"determina cuantos Se crean juntas por valor de pines HAL al inicio."
+"El componente en tiempo real controlador de movimiento Motion obtiene "
+"primero el número de articulaciones del parámetro de tiempo de carga "
+"`num_joints`.  Esto determina cuántas articulaciones valen para crear pines "
+"HAL al inicio."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1405
-#, fuzzy
 msgid ""
 "Motion's number of joints can be changed at runtime using the "
 "`EMCMOT_SET_NUM_JOINTS` command from Task."
 msgstr ""
 "El número de articulaciones de Motion se puede cambiar en tiempo de "
-"ejecución utilizando el Comando `EMCMOT_SET_NUM_JOINTS` de la tarea."
+"ejecución utilizando el comando `EMCMOT_SET_NUM_JOINTS` desde Task."
 
 #. type: NOTE
 #: src/code/code-notes.adoc:1408
-#, fuzzy
 msgid ""
 "The Motion controller always operates on `EMCMOT_MAX_AXIS` axes.  It always "
 "creates nine sets of `axis.*.*` pins."
 msgstr ""
-"El controlador de movimiento siempre funciona en los ejes "
-"`EMCMOT_MAX_AXIS`.  Siempre crea nueve conjuntos de pines `axis. *. *`."
+"El controlador Motion siempre funciona en los ejes `EMCMOT_MAX_AXIS`.  "
+"Siempre crea nueve conjuntos de pines `axis.*.*`."
 
 #. type: Title =
 #: src/code/contributing-to-linuxcnc.adoc:4

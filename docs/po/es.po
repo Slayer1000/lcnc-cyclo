@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-01-29 16:34+0000\n"
-"PO-Revision-Date: 2026-02-05 19:41+0000\n"
+"PO-Revision-Date: 2026-02-14 09:10+0000\n"
 "Last-Translator: Salvador Peña <salvadorp74@hotmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
@@ -15519,7 +15519,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:31
-#, fuzzy
 msgid ""
 "Optionally the number of Digital I/O is set with 'num_dio'.  The number of "
 "Analog I/O is set with 'num_aio', default is 4 each.  The number of Spindles "
@@ -15527,21 +15526,20 @@ msgid ""
 msgstr ""
 "Opcionalmente, el número de E/S digitales se establece con 'num_dio'.  El "
 "número de E/S analógicas se establece con 'num_aio'. El valor predeterminado "
-"es 4 en cada uno."
+"es 4 en cada uno.  El número de husillos se establece con 'num_spindles', el "
+"predeterminado es 1."
 
 #. type: Plain text
 #: src/config/core-components.adoc:34
-#, fuzzy
 msgid ""
 "Pin and parameter names starting with 'axis.__L__' and 'joint.__N__' are "
 "read and updated by the motion-controller function."
 msgstr ""
-"Los nombres de pines y parámetros, que comienzan con 'axis.L' y 'joint.N' "
-"son leídos y actualizados por la función motion-controller."
+"Los nombres de pines y parámetros, que comienzan con 'axis.__L__' y "
+"'joint.__N__' son leídos y actualizados por la función motion-controller."
 
 #. type: Plain text
 #: src/config/core-components.adoc:37
-#, fuzzy
 msgid ""
 "Motion is loaded with the motmod command. A kins should be loaded before "
 "motion."
@@ -15565,12 +15563,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:48
-#, fuzzy
 msgid ""
 "'base_period_nsec = 50000' - the 'Base' task period in nanoseconds.  This is "
 "the fastest thread in the machine."
 msgstr ""
-"'base_period_nsec=period' - es el período de la tarea 'Base' en "
+"'base_period_nsec = 50000' - es el período de la tarea 'Base' en "
 "nanosegundos.  Este es el hilo más rápido en la máquina."
 
 #. type: NOTE
@@ -15616,7 +15613,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/core-components.adoc:72
-#, fuzzy
 msgid ""
 "This is the rate at which new motor positions are computed, following error "
 "is checked, PID output values are updated, and so on.  Most systems will not "
@@ -15631,7 +15627,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/core-components.adoc:78
-#, fuzzy
 msgid ""
 "'traj_period_nsec = 100000' - This is the 'Trajectory Planner' task period "
 "in nanoseconds. This value will be rounded to an integer multiple of "
@@ -15639,11 +15634,11 @@ msgid ""
 "hexapods) there is no reason to make this value larger than "
 "'servo_period_nsec'."
 msgstr ""
-"'traj_period_nsec = period' - Este es el periodo de la tarea 'Planificador "
+"'traj_period_nsec = 100000' - Este es el periodo de la tarea 'Planificador "
 "de trayectoria' en nanosegundos. Este valor se redondeará a un número entero "
-"múltiplo de 'servo_period_nsec'. Excepto para máquinas con cinemática "
-"unusual (por ejemplo, hexápodos) no hay razón para que este valor sea mas "
-"alto que 'servo_period_nsec'."
+"múltiplo de 'servo_period_nsec'. Excepto para máquinas con cinemáticas "
+"inusuales (p. ej., hexápodos) no hay razón para que este valor sea más alto "
+"que 'servo_period_nsec'."
 
 #. type: Title ==
 #: src/config/core-components.adoc:79 src/config/stepconf.adoc:349
@@ -15676,23 +15671,21 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/core-components.adoc:91
-#, fuzzy
 msgid ""
 "The unlock_joints_mask parameter is used to create pins for a joint used as "
 "a locking indexer (typically a rotary).  The mask bits select the joint(s).  "
 "The LSB of the mask selects joint 0.  Example:"
 msgstr ""
-"El parámetro 'unlock_joints_mask' se usa para crear pines para una "
-"articulacion utilizada como indexador con bloqueo (típicamente rotativas). "
-"Los bits de máscara seleccionan la(s)  articulación(es). El bit menos "
-"significativo de la máscara selecciona la articulacion 0 y sucesivamente.  "
-"Ejemplo:"
+"El parámetro unlock_joints_mask se usa para crear pines para una "
+"articulación utilizada como indexador con bloqueo (típicamente rotativas).  "
+"Los bits de máscara seleccionan la(s) articulación(es).  El bit menos "
+"significativo de la máscara selecciona la articulación 0.  Ejemplo:"
 
 #. type: delimited block -
 #: src/config/core-components.adoc:95
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "unlock_joints_mask=0x38 selects joints 3,4,5\n"
-msgstr "unlock_joints_mask = 0x38 (111000b) \n"
+msgstr "unlock_joints_mask=0x38 selecciona las articulaciones 3, 4 y 5\n"
 
 #. type: Title ==
 #: src/config/core-components.adoc:98 src/config/core-components.adoc:199
@@ -15723,15 +15716,14 @@ msgstr "unlock_joints_mask = 0x38 (111000b) \n"
 #: src/hal/rtcomps.adoc:60 src/hal/rtcomps.adoc:228 src/hal/rtcomps.adoc:305
 #: src/hal/rtcomps.adoc:400 src/hal/rtcomps.adoc:494 src/hal/rtcomps.adoc:555
 #: src/hal/rtcomps.adoc:605 src/man/man1/shuttle.1.adoc:60
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Pins"
 msgstr "Pines"
 
 #. type: Index entry
 #: src/config/core-components.adoc:102
-#, fuzzy
 msgid "motion:HAL pins"
-msgstr "Pines(((motion(pines HAL))))"
+msgstr "motion, pines HAL"
 
 #. type: Plain text
 #: src/config/core-components.adoc:102
@@ -15744,7 +15736,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:108
-#, fuzzy
 msgid ""
 "'motion.adaptive-feed' - (float, in) When adaptive feed is enabled with 'M52 "
 "P1' , the commanded velocity is multiplied by this value. This effect is "
@@ -15754,20 +15745,19 @@ msgid ""
 msgstr ""
 "'motion.adaptive-feed' - (float, in) Cuando la alimentación adaptativa está "
 "habilitada con 'M52 P1', la velocidad ordenada se multiplica por este valor. "
-"Este efecto es multiplicativo con el valor de nivel NML de ajuste manual de "
-"alimentación y 'motion.feed-hold'. A partir de la versión 2.8 de LinuxCNC, "
+"Este efecto es multiplicativo con el valor de nivel NML de porcentaje de "
+"alimentación y 'motion.feed-hold'. A partir de la versión 2.9 de LinuxCNC, "
 "es posible utilizar un valor de alimentación adaptativo negativo para "
 "ejecutar la ruta del código G en reversa."
 
 #. type: Plain text
 #: src/config/core-components.adoc:110
-#, fuzzy
 msgid ""
 "'motion.analog-in-00' - (float, in) These pins (00, 01, 02, 03 or more if "
 "configured) are controlled by M66."
 msgstr ""
 "'motion.analog-in-00' - (float, in) Estos pines (00, 01, 02, 03, o más si "
-"están configurados) son controlado por M66 (espera en entrada)."
+"están configurados) son controlados por M66."
 
 #. type: Plain text
 #: src/config/core-components.adoc:112
@@ -15775,8 +15765,8 @@ msgid ""
 "'motion.analog-out-00' - (float, out) These pins (00, 01, 02, 03 or more if "
 "configured) are controlled by M67 or M68."
 msgstr ""
-"'motion.analog-out-00' - (float, out) Estos pines (00, 01, 02, 03, o mas si "
-"están configurados) son controlado por M67 o M68."
+"'motion.analog-out-00' - (float, out) Estos pines (00, 01, 02, 03, o más si "
+"están configurados) son controlados por M67 o M68."
 
 #. type: Plain text
 #: src/config/core-components.adoc:114
@@ -15789,7 +15779,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:115
-#, fuzzy
 msgid ""
 "'motion.coord-mode' - (bit, out) TRUE when motion is in 'coordinated mode', "
 "as opposed to 'teleop mode'"
@@ -15799,7 +15788,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:116
-#, fuzzy
 msgid ""
 "'motion.current-vel' - (float, out) The current tool velocity in user units "
 "per second."
@@ -15809,28 +15797,24 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:117
-#, fuzzy
 msgid ""
 "'motion.digital-in-00' - (bit, in) These pins (00, 01, 02, 03 or more if "
 "configured) are controlled by M62-65."
 msgstr ""
 "'motion.digital-in-00' - (bit, in) Estos pines (00, 01, 02, 03 o más si "
-"están configurados) son controlado por 'M62 a M65' (control de salida "
-"digital)."
+"están configurados) son controlados por M62-65."
 
 #. type: Plain text
 #: src/config/core-components.adoc:118
-#, fuzzy
 msgid ""
 "'motion.digital-out-00' - (bit, out) These pins (00, 01, 02, 03 or more if "
 "configured) are controlled by the 'M62-65'."
 msgstr ""
 "'motion.digital-out-00' - (bit, out) Estos pines (00, 01, 02, 03 o más si "
-"están configurados) son controlado por 'M62 a M65'."
+"están configurados) son controlados por 'M62-65'."
 
 #. type: Plain text
 #: src/config/core-components.adoc:119
-#, fuzzy
 msgid ""
 "'motion.distance-to-go' - (float,out) The distance remaining in the current "
 "move."
@@ -15840,55 +15824,49 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:122
-#, fuzzy
 msgid ""
 "'motion.enable' - (bit, in) If this bit is driven FALSE, motion stops, the "
 "machine is placed in the 'machine off' state, and a message is displayed for "
 "the operator. For normal motion, drive this bit TRUE."
 msgstr ""
 "'motion.enable' - (bit, in) Si este bit se hace FALSE, el movimiento se "
-"detiene; la máquina queda colocada en el estado 'máquina desconectada' y se "
+"detiene; la máquina queda colocada en el estado 'máquina apagada' y se "
 "muestra un mensaje para el operador. En movimiento normal, este bit es TRUE."
 
 #. type: Plain text
 #: src/config/core-components.adoc:124
-#, fuzzy
 msgid ""
 "'motion.feed-hold' - (bit, in) When Feed Stop Control is enabled with 'M53 "
 "P1', and this bit is TRUE, the feed rate is set to 0."
 msgstr ""
-"'motion.feed-hold' - (bit, in) Cuando Feed Stop Control está habilitado "
-"('M53 P1'), y este bit es TRUE, la velocidad de avance se establece en 0."
+"'motion.feed-hold' - (bit, in) Cuando Feed Stop Control está habilitado con "
+"'M53 P1', y este bit es TRUE, la velocidad de avance se establece en 0."
 
 #. type: Plain text
 #: src/config/core-components.adoc:126
-#, fuzzy
 msgid ""
 "'motion.feed-inhibit' - (bit, in) When this bit is TRUE, the feed rate is "
 "set to 0.  This will be delayed during spindle synch moves till the end of "
 "the move."
 msgstr ""
 "'motion.feed-inhibit' - (bit, in) Cuando este bit es TRUE, la velocidad de "
-"avance se establece en 0.  Esta accion se retrasará durante los movimientos "
+"avance se establece en 0.  Esta acción se retrasará durante los movimientos "
 "de sincronización del husillo hasta el final del movimiento."
 
 #. type: Plain text
 #: src/config/core-components.adoc:127
-#, fuzzy
 msgid "'motion.in-position' - (bit, out) TRUE if the machine is in position."
 msgstr "'motion.in-position' - (bit, out) TRUE si la máquina está en posición."
 
 #. type: Plain text
 #: src/config/core-components.adoc:128
-#, fuzzy
 msgid "'motion.motion-enabled' - (bit, out) TRUE when in 'machine on' state."
 msgstr ""
-"'motion.motion-enabled' - (bit, out) TRUE cuando la maquina está en estado "
-"'machine on'."
+"'motion.motion-enabled' - (bit, out) TRUE cuando la máquina está en estado "
+"'máquina encendida'."
 
 #. type: Plain text
 #: src/config/core-components.adoc:129
-#, fuzzy
 msgid ""
 "'motion.motion-type' - (s32, out) These values are from src/emc/nml_intf/"
 "motion_types.h"
@@ -15898,81 +15876,70 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:130 src/man/man9/motion.9.adoc:223
-#, fuzzy
 msgid "0: Idle (no motion)"
 msgstr "0: Idle (sin movimiento)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:131 src/man/man9/motion.9.adoc:225
-#, fuzzy
 msgid "1: Traverse"
-msgstr "1: Traverse"
+msgstr "1: Atravesar"
 
 #. type: Plain text
 #: src/config/core-components.adoc:132 src/man/man9/motion.9.adoc:227
-#, fuzzy
 msgid "2: Linear feed"
-msgstr "2: Linear feed"
+msgstr "2: Avance lineal"
 
 #. type: Plain text
 #: src/config/core-components.adoc:133 src/man/man9/motion.9.adoc:229
-#, fuzzy
 msgid "3: Arc feed"
-msgstr "3: Arc feed"
+msgstr "3: Avance de arco"
 
 #. type: Plain text
 #: src/config/core-components.adoc:134 src/man/man9/motion.9.adoc:231
-#, fuzzy
 msgid "4: Tool change"
-msgstr "4: Tool change"
+msgstr "4: Cambio de herramienta"
 
 #. type: Plain text
 #: src/config/core-components.adoc:135 src/man/man9/motion.9.adoc:233
-#, fuzzy
 msgid "5: Probing"
-msgstr "5: Probing"
+msgstr "5: Sondeo"
 
 #. type: Plain text
 #: src/config/core-components.adoc:136
-#, fuzzy
 msgid "6: Rotary axis indexing"
-msgstr "6: Rotary axis indexing"
+msgstr "6: Indexación de eje rotativo"
 
 #. type: Plain text
 #: src/config/core-components.adoc:137 src/config/core-components.adoc:150
-#, fuzzy
 msgid ""
 "'motion.on-soft-limit' - (bit, out) TRUE when the machine is on a soft limit."
 msgstr ""
 "'motion.on-soft-limit' - (bit, out) TRUE cuando la máquina está en un límite "
-"software."
+"de software."
 
 #. type: Plain text
 #: src/config/core-components.adoc:140
-#, fuzzy
 msgid ""
 "'motion.probe-input' - (bit, in)  'G38.n' uses the value on this pin to "
 "determine when the probe has made contact.  TRUE for probe contact closed "
 "(touching), FALSE for probe contact open."
 msgstr ""
-"'motion.probe-input' - (bit, in)  'G38.n' (sondeo) usa el valor de este pin "
-"para determinar cuándo la sonda ha hecho contacto.  TRUE para contacto de "
-"sonda cerrado (ha tocado), FALSO para contacto de sonda abierto."
+"'motion.probe-input' - (bit, in)  'G38.n'  usa el valor de este pin para "
+"determinar cuándo la sonda ha hecho contacto.  TRUE para contacto de sonda "
+"cerrado (ha tocado), FALSO para contacto de sonda abierto."
 
 #. type: Plain text
 #: src/config/core-components.adoc:142 src/config/core-components.adoc:155
-#, fuzzy
 msgid ""
 "'motion.program-line' - (s32, out) The current program line while "
 "executing.  Zero if not running or between lines while single stepping."
 msgstr ""
 "'motion.program-line' - (s32, out) La línea de programa actual durante la "
 "ejecución.  Vale cero si no corre un programa o entre líneas mientras se "
-"avanza linea a linea."
+"avanza línea a línea."
 
 #. type: Plain text
 #: src/config/core-components.adoc:146
-#, fuzzy
 msgid ""
 "'motion.requested-vel' - (float, out)  The current requested velocity in "
 "user units per second.  This value is the F-word setting from the G-code "
@@ -15988,42 +15955,37 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:147 src/config/core-components.adoc:159
-#, fuzzy
 msgid ""
 "'motion.teleop-mode' - (bit, out) TRUE when motion is in 'teleop mode', as "
 "opposed to 'coordinated mode'"
 msgstr ""
-"'motion.teleop-mode' - (bit, out) TRUE cuando el movimiento está en \"modo "
-"teleop\", en oposición a 'modo coordinado'"
+"'motion.teleop-mode' - (bit, out) TRUE cuando el movimiento está en 'modo "
+"teleop', en oposición a 'modo coordinado'"
 
 #. type: Plain text
 #: src/config/core-components.adoc:149 src/config/core-components.adoc:161
-#, fuzzy
 msgid ""
 "'motion.tooloffset.x ... motion.tooloffset.w' - (float, out, one per axis) "
 "shows the tool offset in effect; it could come from the tool table ('G43' "
 "active), or it could come from the G-code ('G43.1' active)"
 msgstr ""
 "'motion.tooloffset.x ... motion.tooloffset.w' - (float, out, uno por eje) "
-"muestra el desplazamiento de la herramienta en efecto; podría provenir de la "
-"tabla de herramientas ('G43' activo), o podría venir del gcode ('G43.1' "
-"activo)"
+"muestra el offset de la herramienta en efecto; podría provenir de la tabla "
+"de herramientas ('G43' activo), o podría venir de código G ('G43.1' activo)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:153
-#, fuzzy
 msgid ""
 "'motion.probe-input' - (bit, in) 'G38.n' uses the value on this pin to "
 "determine when the probe has made contact.  TRUE for probe contact closed "
 "(touching), FALSE for probe contact open."
 msgstr ""
-"'motion.probe-input' - (bit, in)  'G38.n' (sondeo) usa el valor de este pin "
-"para determinar cuándo la sonda ha hecho contacto.  TRUE para contacto de "
-"sonda cerrado (ha tocado), FALSO para contacto de sonda abierto."
+"'motion.probe-input' - (bit, in)  'G38.n' usa el valor de este pin para "
+"determinar cuándo la sonda ha hecho contacto.  TRUE para contacto de sonda "
+"cerrado (ha tocado), FALSO para contacto de sonda abierto."
 
 #. type: Plain text
 #: src/config/core-components.adoc:158
-#, fuzzy
 msgid ""
 "'motion.requested-vel' - (float, out) The current requested velocity in user "
 "units per second.  This value is the F-word setting from the G-code file, "
@@ -16064,7 +16026,6 @@ msgstr "Parámetros"
 
 #. type: Plain text
 #: src/config/core-components.adoc:166
-#, fuzzy
 msgid ""
 "Many of these parameters serve as debugging aids, and are subject to change "
 "or removal at any time."
@@ -16074,37 +16035,31 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:168
-#, fuzzy
 msgid "'motion-command-handler.time' - (s32, RO)"
 msgstr "'motion-command-handler.time' - (s32, RO)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:169
-#, fuzzy
 msgid "'motion-command-handler.tmax' - (s32, RW)"
 msgstr "'motion-command-handler.tmax' - (s32, RW)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:170
-#, fuzzy
 msgid "'motion-controller.time' - (s32, RO)"
 msgstr "'motion-controller.time' - (s32, RO)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:171
-#, fuzzy
 msgid "'motion-controller.tmax' - (s32, RW)"
 msgstr "'motion-controller.tmax' - (s32, RW)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:172
-#, fuzzy
 msgid "'motion.debug-bit-0' - (bit, RO) This is used for debugging purposes."
 msgstr "'motion.debug-bit-0' - (bit, RO) Se usa con fines de depuración."
 
 #. type: Plain text
 #: src/config/core-components.adoc:173
-#, fuzzy
 msgid "'motion.debug-bit-1' - (bit, RO) This is used for debugging purposes."
 msgstr "'motion.debug-bit-1' - (bit, RO) Se usa con fines de depuración."
 
@@ -16144,7 +16099,6 @@ msgstr "'motion.debug-s32-1' - (s32, RO) Se usa con fines de depuración."
 
 #. type: Plain text
 #: src/config/core-components.adoc:182
-#, fuzzy
 msgid ""
 "'motion.servo.last-period' - (u32, RO) The number of CPU cycles between "
 "invocations of the servo thread.  Typically, this number divided by the CPU "
@@ -16159,13 +16113,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:183
-#, fuzzy
 msgid "'motion.servo.last-period-ns' - (float, RO)"
 msgstr "'motion.servo.last-period-ns' - (flotar, RO)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:188 src/man/man9/motion.9.adoc:518
-#, fuzzy
 msgid ""
 "Generally, these functions are both added to the servo-thread in the order "
 "shown."
@@ -16174,15 +16126,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:190
-#, fuzzy
 msgid "'motion-command-handler' - Receives and processes motion commands"
-msgstr ""
-"'motion-command-handler' - Procesa comandos de movimiento provenientes del "
-"espacio de usuario"
+msgstr "'motion-command-handler' - Recibe y procesa comandos de movimiento"
 
 #. type: Plain text
 #: src/config/core-components.adoc:191
-#, fuzzy
 msgid "'motion-controller' - Runs the LinuxCNC motion controller"
 msgstr "'motion-controller' - Ejecuta el controlador de movimiento LinuxCNC"
 
@@ -16198,24 +16146,22 @@ msgstr ""
 
 #. type: Index entry
 #: src/config/core-components.adoc:202
-#, fuzzy
 msgid "spindle (HAL pins"
-msgstr "Pines(((husillo (pins HAL))))"
+msgstr "husillo (pines HAL"
 
 #. type: Plain text
 #: src/config/core-components.adoc:202 src/config/core-components.adoc:311
 msgid ")"
-msgstr ""
+msgstr ")"
 
 #. type: Plain text
 #: src/config/core-components.adoc:204
-#, fuzzy
 msgid ""
 "'spindle.__N__.at-speed' - (bit, in)  Motion will pause until this pin is "
 "TRUE, under the following conditions:"
 msgstr ""
-"'spindle.N.at-speed' - (bit, in) El movimiento se detendrá hasta que este "
-"pin sea TRUE, bajo las siguientes condiciones:"
+"'spindle.__N__.at-speed' - (bit, in) El movimiento se detendrá hasta que "
+"este pin sea TRUE, bajo las siguientes condiciones:"
 
 #. type: Plain text
 #: src/config/core-components.adoc:205
@@ -16232,7 +16178,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:214
-#, fuzzy
 msgid ""
 "and if in CSS mode, at every rapid to feed transition.  This input can be "
 "used to ensure that the spindle is up to speed before starting a cut, or "
@@ -16243,10 +16188,10 @@ msgid ""
 "speeds."
 msgstr ""
 "si está en modo CSS, en cada transición de velocidad rapida a velocidad de "
-"alimentacion.  Esta entrada se puede usar para asegurar que el husillo esté "
+"alimentación.  Esta entrada se puede usar para asegurar que el husillo esté "
 "a su velocidad antes de comenzar un corte, o que un husillo de torno en modo "
 "CSS se ha ralentizado después de un pase de refrentado grande a pequeño "
-"antes de comenzar el próximo pase en el diámetro grande. Muchos VFD tienen "
+"antes de comenzar el próximo pase en el diámetro grande.  Muchos VFD tienen "
 "una salida 'a velocidad'.  De lo contrario, es fácil generar esta señal con "
 "el componente HAL 'near' mediante la comparación de las velocidades "
 "solicitadas y reales del eje."
@@ -16262,50 +16207,45 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:216
-#, fuzzy
 msgid ""
 "'spindle.__N__.forward' - (bit, out) TRUE when the spindle should rotate "
 "forward."
 msgstr ""
-"'spindle.N.forward' - (bit, out) TRUE cuando el husillo debe girar en "
+"'spindle.__N__.forward' - (bit, out) TRUE cuando el husillo debe girar en "
 "sentido normal."
 
 #. type: Plain text
 #: src/config/core-components.adoc:218
-#, fuzzy
 msgid ""
 "'spindle.__N__.index-enable' - (bit, I/O) For correct operation of spindle "
 "synchronized moves, this pin must be hooked to the index-enable pin of the "
 "spindle encoder."
 msgstr ""
-"'spindle.N.index-enable' - (bit, I/O) Para un funcionamiento correcto de los "
-"movimientos sincronizados del eje, este pin debe estar conectado con el pin "
-"de habilitación de índice del encoder del husillo."
+"'spindle.__N__.index-enable' - (bit, I/O) Para un funcionamiento correcto de "
+"los movimientos sincronizados del eje, este pin debe estar conectado con el "
+"pin de habilitación de índice del codificador del husillo."
 
 #. type: Plain text
 #: src/config/core-components.adoc:219
-#, fuzzy
 msgid ""
 "'spindle.__N__.inhibit' - (bit, in) When this bit is TRUE, the spindle speed "
 "is set to 0."
 msgstr ""
-"'spindle.N-inhibit' - (bit, in) Cuando este bit es TRUE, la velocidad del "
-"husillo se establece en 0."
+"'spindle.__N__.inhibit' - (bit, in) Cuando este bit es TRUE, la velocidad "
+"del husillo se establece en 0."
 
 #. type: Plain text
 #: src/config/core-components.adoc:220
-#, fuzzy
 msgid "'spindle.__N__.on' - (bit, out) TRUE when spindle should rotate."
-msgstr "'spindle.N.on' - (bit, out) TRUE cuando el husillo debe rotar."
+msgstr "'spindle.__N__.on' - (bit, out) TRUE cuando el husillo debe rotar."
 
 #. type: Plain text
 #: src/config/core-components.adoc:221
-#, fuzzy
 msgid ""
 "'spindle.__N__.reverse' - (bit, out) TRUE when the spindle should rotate "
 "backward"
 msgstr ""
-"'spindle.N.reverse' - (bit, out) TRUE cuando el husillo debe girar en "
+"'spindle.__N__.reverse' - (bit, out) TRUE cuando el husillo debe girar en "
 "sentido contrario"
 
 #. type: Plain text
@@ -16319,13 +16259,12 @@ msgid ""
 msgstr ""
 "'spindle.__N__.revs' - (float, in) Para un funcionamiento correcto de los "
 "movimientos sincronizados del husillo, esta señal debe estar enganchada al "
-"pin de posición del encoder del husillo. La posición del encoder del husillo "
-"debe escalarse de manera que spindle-revs aumente en 1.0 por cada rotación "
-"del husillo en el sentido de las agujas del reloj ('M3')."
+"pin de posición del codificador del husillo. La posición del codificador del "
+"husillo debe escalarse de manera que spindle-revs aumente en 1.0 por cada "
+"rotación del husillo en el sentido de las agujas del reloj ('M3')."
 
 #. type: Plain text
 #: src/config/core-components.adoc:230
-#, fuzzy
 msgid ""
 "'spindle.__N__.speed-in' - (float, in) Feedback of actual spindle speed in "
 "rotations per second.  This is used by feed-per-revolution motion ('G95').  "
@@ -16334,22 +16273,22 @@ msgid ""
 "component.  If you do not have a spindle encoder, you can loop back "
 "'spindle.__N__.speed-out-rps'."
 msgstr ""
-"'spindle.N.speed-in' - (float, in) Retroalimentación de la velocidad real "
-"del husillo en rotaciones por segundo.  Esto es utilizado en movimientos de "
-"avance por revolución ('G95').  Si su controlador del encoder del husillo no "
-"tiene salida de velocidad, puede generar uno adecuado enviando la posición "
-"del husillo a través de un componente 'ddt'.  Si no tiene un encoder de "
-"husillo, puede hacer bucle con 'spindle.N.speed-out-rps'."
+"'spindle.__N__.speed-in' - (float, in) Retroalimentación de la velocidad "
+"real del husillo en rotaciones por segundo.  Esto es utilizado en "
+"movimientos de avance por revolución ('G95').  Si su controlador codificador "
+"del husillo no tiene salida de velocidad, puede generar una adecuada "
+"enviando la posición del husillo a través de un componente 'ddt'.  Si no "
+"tiene un codificador de husillo, puede hacer bucle con 'spindle.__N__.speed-"
+"out-rps'."
 
 #. type: Plain text
 #: src/config/core-components.adoc:232
-#, fuzzy
 msgid ""
 "'spindle.__N__.speed-out' - (float, out) Commanded spindle speed in "
 "rotations per minute. Positive for spindle forward ('M3'), negative for "
 "spindle reverse ('M4')."
 msgstr ""
-"'spindle.N.speed-out' - (float, out) Velocidad ordenada del husillo en "
+"'spindle.__N__.speed-out' - (float, out) Velocidad ordenada del husillo en "
 "rotaciones por minuto. Positivo para giro horario ('M3'), negativo para giro "
 "antihorario ('M4')."
 
@@ -16364,15 +16303,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:236
-#, fuzzy
 msgid ""
 "'spindle.__N__.speed-out-rps' - (float, out) Commanded spindle speed in "
 "rotations per second. Positive for spindle forward ('M3'), negative for "
 "spindle reverse ('M4')."
 msgstr ""
-"'spindle.N.speed-out-rps' - (float, out) Velocidad del husillo ordenada en "
-"rotaciones por segundo. Positivo para sentido horario ('M3'), negativo para "
-"sentido antihorario ('M4')."
+"'spindle.__N__.speed-out-rps' - (float, out) Velocidad del husillo ordenada "
+"en rotaciones por segundo. Positivo para sentido horario ('M3'), negativo "
+"para sentido antihorario ('M4')."
 
 #. type: Plain text
 #: src/config/core-components.adoc:238
@@ -16385,72 +16323,66 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:240
-#, fuzzy
 msgid ""
 "'spindle.__N__.orient-angle' - (float,out) Desired spindle orientation for "
 "M19. Value of the M19 R word parameter plus the value of the "
 "[RS274NGC]ORIENT_OFFSET INI parameter."
 msgstr ""
-"'spindle.N.orient-angle' - (float, out) Orientación del husillo especificada "
-"por M19. Valor del parámetro de la palabra R de M19 más el valor del "
-"parámetro ini [RS274NGC]ORIENT_OFFSET."
+"'spindle.__N__.orient-angle' - (float, out) Orientación del husillo "
+"especificada por M19. Valor del parámetro de la palabra R de M19 más el "
+"valor del parámetro ini [RS274NGC]ORIENT_OFFSET."
 
 #. type: Plain text
 #: src/config/core-components.adoc:241
-#, fuzzy
 msgid ""
 "'spindle.__N__.orient-mode' - (s32,out) Desired spindle rotation mode M19. "
 "Default 0."
 msgstr ""
-"'spindle.N.orient-mode' - (s32, out) Modo de rotación de husillo para M19. "
-"Modo predeterminado = 0 (el menor angulo)."
+"'spindle.__N__.orient-mode' - (s32, out) Modo de rotación de husillo para "
+"M19. Modo predeterminado = 0."
 
 #. type: Plain text
 #: src/config/core-components.adoc:245
-#, fuzzy
 msgid ""
 "'spindle.__N__.orient' - (out,bit)  Indicates start of spindle orient cycle. "
 "Set by M19. Cleared by any of M3, M4, or M5.  If spindle-orient-fault is not "
 "zero during spindle-orient true, the M19 command fails with an error message."
 msgstr ""
-"'spindle.N.orient' - (bit, out)  Indica el inicio del ciclo de orientación "
-"del husillo. Activado por M19.  Desactivado por M3, M4 o M5.  Si spindle-"
-"orient-fault no es cero mientras que spindle-orient es TRUE, el comando M19 "
-"falla con un mensaje de error."
+"'spindle.__N__.orient' - (bit, out)  Indica el inicio del ciclo de "
+"orientación del husillo. Activado por M19.  Desactivado por M3, M4 o M5.  Si "
+"spindle-orient-fault no es cero mientras que spindle-orient es TRUE, el "
+"comando M19 falla con un mensaje de error."
 
 #. type: Plain text
 #: src/config/core-components.adoc:248
-#, fuzzy
 msgid ""
 "'spindle.__N__.is-oriented' - (in, bit) Acknowledge pin for spindle-orient. "
 "Completes orient cycle.  If spindle-orient was true when spindle-is-oriented "
 "was asserted, the spindle-orient pin is cleared and the spindle-locked pin "
 "is asserted. Also, the spindle-brake pin is asserted."
 msgstr ""
-"'spindle.N.is-oriented' - (bit, in) Pin de confirmación de spindle-orient. "
-"Completa el ciclo de orientacion.  Si spindle-orient era verdadero cuando "
-"spindle-is-oriented se activa, el pin spindle-orient se borra y el pin "
-"spindle-locked se activa. Además, se activa el pin del freno del husillo."
+"'spindle.__N__.is-oriented' - (bit, in) Pin de confirmación de spindle-"
+"orient. Completa el ciclo de orientacion.  Si spindle-orient era verdadero "
+"cuando spindle-is-oriented se activa, el pin spindle-orient se borra y el "
+"pin spindle-locked se activa. Además, se activa el pin del freno del husillo."
 
 #. type: Plain text
 #: src/config/core-components.adoc:250
-#, fuzzy
 msgid ""
 "'spindle.__N__.orient-fault' - (s32, in) Fault code input for orient cycle. "
 "Any value other than zero will cause the orient cycle to abort."
 msgstr ""
-"'spindle.N.orient-fault' - (s32, in) Entrada del código de fallo para el "
-"ciclo de orientacion. Cualquier valor distinto de cero provocará que el "
-"ciclo de orientacion se aborte."
+"'spindle.__N__.orient-fault' - (s32, in) Entrada del código de fallo para el "
+"ciclo de orientación. Cualquier valor distinto de cero provocará que el "
+"ciclo de orientación se aborte."
 
 #. type: Plain text
 #: src/config/core-components.adoc:251
-#, fuzzy
 msgid ""
 "'spindle.__N__.lock' - (bit, out) Spindle orient complete pin. Cleared by "
 "any of M3, M4, or M5."
 msgstr ""
-"'spindle.N.lock' - (bit, out) Pin de orientacion de husillo completada. "
+"'spindle.__N__.lock' - (bit, out) Pin de orientación de husillo completada. "
 "Desactivado por M3, M4 o M5."
 
 #. type: Block title
@@ -16461,73 +16393,66 @@ msgstr "Uso del pin HAL de orientacion del husillo M19"
 
 #. type: Plain text
 #: src/config/core-components.adoc:254
-#, fuzzy
 msgid "Conceptually the spindle is in one of the following modes:"
-msgstr "Conceptualmente, el husillo está en uno de los siguientes modos:"
+msgstr "Conceptualmente, el husillo está en uno de los modos siguientes:"
 
 #. type: Plain text
 #: src/config/core-components.adoc:256
-#, fuzzy
 msgid "rotation mode (the default)"
 msgstr "modo de rotación (predeterminado)"
 
 #. type: Plain text
 #: src/config/core-components.adoc:257
-#, fuzzy
 msgid "searching for desired orientation mode"
 msgstr "modo de busqueda de orientación deseada"
 
 #. type: Plain text
 #: src/config/core-components.adoc:258
-#, fuzzy
 msgid "orientation complete mode."
 msgstr "modo de orientación completada."
 
 #. type: Plain text
 #: src/config/core-components.adoc:263
-#, fuzzy
 msgid ""
 "When an M19 is executed, the spindle changes to 'searching for desired "
 "orientation', and the `spindle.__N__.orient` HAL pin is asserted.  The "
 "desired target position is specified by the `spindle.__N__.orient-angle` and "
 "`spindle.__N__.orient-fwd` pins and driven by the M19 R and P parameters."
 msgstr ""
-"Cuando se ejecuta un M19, el husillo cambia a 'buscando el modo de "
-"orientación deseado', y se activa el pin HAL `spindle.N.orient`.  La "
-"posición objetivo deseada se especifica mediante los pines `spindle.N.orient-"
-"angle` y `spindle.N.orient-fwd`, segun los parámetros R y P de M19."
+"Cuando se ejecuta un M19, el husillo cambia a 'buscando orientación "
+"deseada', y se activa el pin HAL `spindle.__N__.orient`.  La posición "
+"objetivo deseada se especifica mediante los pines `spindle.__N__.orient-"
+"angle` y `spindle.__N__.orient-fwd`, y se controla con los parámetros R y P "
+"de M19."
 
 #. type: Plain text
 #: src/config/core-components.adoc:267
-#, fuzzy
 msgid ""
 "The HAL support logic is expected to react to `spindle.__N__.orient` by "
 "moving the spindle to the desired position. When this is complete, the HAL "
 "logic is expected to acknowledge this by asserting the `spindle.__N__.is-"
 "oriented` pin."
 msgstr ""
-"Se espera que la lógica de soporte HAL reaccione a `spindle.N.orient` "
+"Se espera que la lógica de soporte HAL reaccione a `spindle.__N__.orient` "
 "moviendo el husillo a la posición deseada. Cuando esto se completa, se "
-"espera que la lógica HAL lo reconozca activando el pin `spindle.N.is-"
+"espera que la lógica HAL lo reconozca activando el pin `spindle.__N__.is-"
 "oriented`."
 
 #. type: Plain text
 #: src/config/core-components.adoc:271
-#, fuzzy
 msgid ""
 "Motion then acknowledges this by deasserting the `spindle.__N__.orient` pin "
 "and asserts the `spindle.__N__.locked` pin to indicate 'orientation "
 "complete' mode.  It also raises the `spindle.__N__.brake` pin. The spindle "
 "now is in 'orientation complete' mode."
 msgstr ""
-"A continuación, motion reconoce esto desactivando el pin `spindle.N.orient` "
-"y activando el pin `spindle.N.locked` para indicar el modo 'orientación "
-"completa'.  It also raises the `spindle.N.brake` pin. The spindle now is in "
-"'orientation complete' mode."
+"A continuación, motion reconoce esto desactivando el pin "
+"`spindle.__N__.orient` y activando el pin `spindle.__N__.locked` para "
+"indicar el modo 'orientación completa'.  También activa el pin "
+"`spindle.__N__.brake`. El husillo queda en modo 'orientación completa'."
 
 #. type: Plain text
 #: src/config/core-components.adoc:277
-#, fuzzy
 msgid ""
 "If, during `spindle.__N__.orient` being true, and `spindle.__N__.is-"
 "oriented` not yet asserted the `spindle.__N__.orient-fault` pin has a value "
@@ -16535,32 +16460,30 @@ msgid ""
 "code is displayed, and the motion queue is flushed.  The spindle reverts to "
 "rotation mode."
 msgstr ""
-"Si mientras que `spindle.N.orient` es verdadero, `spindle.N.is-oriented` no "
-"ha sido aun activado y el pin `spindle.N.orient-fault` tiene un valor "
-"diferente a cero, el comando M19 se cancela, se muestra un mensaje que "
-"incluye el código de fallo, y la cola de movimiento se vacía.  El husillo "
-"vuelve a modo de rotación."
+"Si mientras que `spindle.__N__.orient` es verdadero, `spindle.__N__.is-"
+"oriented` no ha sido aun activado y el pin `spindle.__N__.orient-fault` "
+"tiene un valor diferente a cero, el comando M19 se cancela, se muestra un "
+"mensaje que incluye el código de fallo, y la cola de movimiento se vacía.  "
+"El husillo vuelve a modo de rotación."
 
 #. type: Plain text
 #: src/config/core-components.adoc:281
-#, fuzzy
 msgid ""
 "Also, any of the M3, M4 or M5 commands cancel either 'searching for desired "
 "orientation' or 'orientation complete' mode.  This is indicated by "
 "deasserting both the `spindle-orient` and `spindle-locked` pins."
 msgstr ""
 "Además, cualquiera de los comandos M3, M4 o M5 cancela los modos de "
-"'busqueda de orientación deseada' o 'orientación completa'. Esto queda "
-"indicado al desactivar los pins 'spindle-orient' y 'spindle-locked'."
+"'búsqueda de orientación deseada' u 'orientación completa'.  Esto queda "
+"indicado al desactivar los pines `spindle-orient` y `spindle-locked`."
 
 #. type: Plain text
 #: src/config/core-components.adoc:284
-#, fuzzy
 msgid ""
 "The `spindle-orient-mode` pin reflects the M19 P word and shall be "
 "interpreted as follows:"
 msgstr ""
-"El pin 'spindle-orient-mode' refleja la palabra M19 P y debe ser "
+"El pin `spindle-orient-mode` refleja la palabra P M19 y debe ser "
 "interpretado de la siguiente manera:"
 
 #. type: Plain text
@@ -16582,25 +16505,23 @@ msgstr "2: girar siempre en sentido antihorario"
 
 #. type: Plain text
 #: src/config/core-components.adoc:292
-#, fuzzy
 msgid ""
 "It can be used with the `orient` HAL component which provides a PID command "
 "value based on spindle encoder position, `spindle-orient-angle` and `spindle-"
 "orient-mode`."
 msgstr ""
 "Se puede usar con el componente HAL `orient` que proporciona un PID basado "
-"en la posición del encoder del husillo, `spindle-orient-angle` y `spindle-"
-"orient-mode`."
+"en la posición del codificador del husillo, `spindle-orient-angle` y "
+"`spindle-orient-mode`."
 
 #. type: Title ==
 #: src/config/core-components.adoc:293
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Axis and Joint Pins and Parameters"
 msgstr "Pines y parámetros de ejes y articulaciones"
 
 #. type: Plain text
 #: src/config/core-components.adoc:299
-#, fuzzy
 msgid ""
 "These pins and parameters are created by the realtime 'motmod' module.  [In "
 "'trivial kinematics' machines, there is a one-to-one correspondence between "
@@ -16608,13 +16529,12 @@ msgid ""
 "function."
 msgstr ""
 "Estos pines y parámetros son creados por el modulo 'motmod' en tiempo real.  "
-"[En las máquinas de \"cinemática trivial\", hay una correspondencia uno-a-"
-"uno entre articulaciones y ejes.] Son leídos y actualizados por la función "
+"[En las máquinas de 'cinemática trivial', hay una correspondencia uno-a-uno "
+"entre articulaciones y ejes.] Son leídos y actualizados por la función "
 "'motion-controller'."
 
 #. type: Plain text
 #: src/config/core-components.adoc:301
-#, fuzzy
 msgid ""
 "See the motion man page 'motion(9)' for details on the pins and parameters."
 msgstr ""
@@ -16623,41 +16543,37 @@ msgstr ""
 
 #. type: Title ==
 #: src/config/core-components.adoc:302
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "iocontrol"
 msgstr "iocontrol"
 
 #. type: Plain text
 #: src/config/core-components.adoc:305
-#, fuzzy
 msgid ""
 "iocontrol - accepts non-realtime I/O commands via NML, interacts with HAL."
 msgstr ""
-"iocontrol - acepta comandos de E/S NML, interactúa con HAL en el espacio de "
-"usuario."
+"iocontrol - acepta comandos de E/S en tiempo no-real mediante NML, "
+"interactúa con HAL."
 
 #. type: Plain text
 #: src/config/core-components.adoc:307
-#, fuzzy
 msgid ""
 "iocontrol's HAL pins are turned on and off in non-realtime context.  If you "
 "have strict timing requirements or simply need more I/O, consider using the "
 "realtime synchronized I/O provided by <<sec:motion,motion>> instead."
 msgstr ""
-"Las señales se activan y desactivan en el espacio de usuario. Si tiene "
-"requisitos de tiempo estrictos o simplemente necesita más E/S, considere "
-"usar el tiempo real I/O sincronizado proporcionado por <<sec:motion,motion>> "
-"en su lugar."
+"Los pines HAL de iocontrol se activan y desactivan en un contexto de tiempo "
+"no-real.  Si tiene requisitos de tiempo estrictos o simplemente necesita más "
+"E/S, considere usar en su lugar la E/S sincronizada de tiempo real "
+"proporcionada por <<sec:motion,motion>>."
 
 #. type: Index entry
 #: src/config/core-components.adoc:311
-#, fuzzy
 msgid "iocontrol (HAL pins"
-msgstr "Pins (((iocontrol (HAL pins))))"
+msgstr "iocontrol (pines HAL"
 
 #. type: Plain text
 #: src/config/core-components.adoc:312
-#, fuzzy
 msgid ""
 "'iocontrol.0.coolant-flood' (bit, out) TRUE when flood coolant is requested."
 msgstr ""
@@ -16666,7 +16582,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:313
-#, fuzzy
 msgid ""
 "'iocontrol.0.coolant-mist' (bit, out) TRUE when mist coolant is requested."
 msgstr ""
@@ -16675,7 +16590,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:314
-#, fuzzy
 msgid ""
 "'iocontrol.0.emc-enable-in' (bit, in) Should be driven FALSE when an "
 "external E-Stop condition exists."
@@ -16685,7 +16599,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:315
-#, fuzzy
 msgid ""
 "'iocontrol.0.tool-change' (bit, out) TRUE when a tool change is requested."
 msgstr ""
@@ -16694,7 +16607,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:316
-#, fuzzy
 msgid ""
 "'iocontrol.0.tool-changed' (bit, in) Should be driven TRUE when a tool "
 "change is completed."
@@ -16704,14 +16616,11 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:317
-#, fuzzy
 msgid "'iocontrol.0.tool-number' (s32, out) The current tool number."
-msgstr ""
-"'iocontrol.0.tool-number' - (s32, out) El número de herramienta actual."
+msgstr "'iocontrol.0.tool-number' - (s32, out) El número de herramienta actual."
 
 #. type: Plain text
 #: src/config/core-components.adoc:318
-#, fuzzy
 msgid ""
 "'iocontrol.0.tool-prep-number' (s32, out) The number of the next tool, from "
 "the RS274NGC T-word."
@@ -16721,16 +16630,14 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:319
-#, fuzzy
 msgid ""
 "'iocontrol.0.tool-prepare' (bit, out) TRUE when a tool prepare is requested."
 msgstr ""
-"'iocontrol.0.tool-prepare' - (bit, out) TRUE cuando se solicita preparación "
-"de una herramienta."
+"'iocontrol.0.tool-prepare' - (bit, out) TRUE cuando se solicita una "
+"preparación de herramienta."
 
 #. type: Plain text
 #: src/config/core-components.adoc:320
-#, fuzzy
 msgid ""
 "'iocontrol.0.tool-prepared' (bit, in) Should be driven TRUE when a tool "
 "prepare is completed."
@@ -16740,7 +16647,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:321
-#, fuzzy
 msgid ""
 "'iocontrol.0.user-enable-out' (bit, out) FALSE when an internal E-Stop "
 "condition exists."
@@ -16750,7 +16656,6 @@ msgstr ""
 
 #. type: Plain text
 #: src/config/core-components.adoc:322
-#, fuzzy
 msgid ""
 "'iocontrol.0.user-request-enable' (bit, out) TRUE when the user has "
 "requested that E-Stop be cleared."
@@ -16767,114 +16672,93 @@ msgstr "Configuraciones de INI"
 
 #. type: Plain text
 #: src/config/core-components.adoc:326
-#, fuzzy
 msgid "A number of INI settings are made available as HAL input pins."
-msgstr ""
-"Muchos items de configuracion ini están disponibles como pines de entrada "
-"hal."
+msgstr "Muchas configuraciones INI están disponibles como pines HAL de entrada."
 
 #. type: Index entry
 #: src/config/core-components.adoc:331
-#, fuzzy
 msgid "INI settings (HAL pins"
-msgstr "Pines (((ajustes ini (pines HAL))))"
+msgstr "Configuraciones INI (pines HAL"
 
 #. type: Plain text
 #: src/config/core-components.adoc:331
-#, fuzzy
-#| msgid "_N_ refers to a joint number, _L_ refers to an axis letter."
 msgid ")  _N_ refers to a joint number, _L_ refers to an axis letter."
 msgstr ""
-"_N_ se refiere a un número de articulación, _L_ se refiere a una letra de "
+")  _N_ se refiere a un número de articulación, _L_ se refiere a una letra de "
 "eje."
 
 #. type: Plain text
 #: src/config/core-components.adoc:333
-#, fuzzy
 msgid "'ini.__N__.ferror' - (float, in) [JOINT_N]FERROR"
-msgstr "'ini.N.ferror' - (float, in) [JOINT_N]FERROR"
+msgstr "'ini.__N__.ferror' - (float, in) [JOINT_N]FERROR"
 
 #. type: Plain text
 #: src/config/core-components.adoc:334
-#, fuzzy
 msgid "'ini.__N__.min_ferror' - (float, in) [JOINT_N]MIN_FERROR"
-msgstr "'ini.N.min_ferror' - (float, in) [JOINT_N]MIN_FERROR"
+msgstr "'ini.__N__.min_ferror' - (float, in) [JOINT_N]MIN_FERROR"
 
 #. type: Plain text
 #: src/config/core-components.adoc:335
-#, fuzzy
 msgid "'ini.__N__.backlash' - (float, in) [JOINT_N]BACKLASH"
-msgstr "'ini.N.backlash' - (float, in) [JOINT_N]BACKLASH"
+msgstr "'ini.__N__.backlash' - (float, in) [JOINT_N]BACKLASH"
 
 #. type: Plain text
 #: src/config/core-components.adoc:336
-#, fuzzy
 msgid "'ini.__N__.min_limit' - (float, in) [JOINT_N]MIN_LIMIT"
-msgstr "'ini.N.min_limit' - (float, in) [JOINT_N]MIN_LIMIT"
+msgstr "'ini.__N__.min_limit' - (float, in) [JOINT_N]MIN_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:337
-#, fuzzy
 msgid "'ini.__N__.max_limit' - (float, in) [JOINT_N]MAX_LIMIT"
-msgstr "'ini.N.max_limit' - (float, in) [JOINT_N]MAX_LIMIT"
+msgstr "'ini.__N__.max_limit' - (float, in) [JOINT_N]MAX_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:338
-#, fuzzy
 msgid "'ini.__N__.max_velocity' - (float, in) [JOINT_N]MAX_VELOCITY"
-msgstr "'ini.N.max_velocity' - (float, in) [JOINT_N]MAX_VELOCITY"
+msgstr "'ini.__N__.max_velocity' - (float, in) [JOINT_N]MAX_VELOCITY"
 
 #. type: Plain text
 #: src/config/core-components.adoc:339
-#, fuzzy
 msgid "'ini.__N__.max_acceleration' - (float, in) [JOINT_N]MAX_ACCELERATION"
-msgstr "'ini.N.max_acceleration' - (float, in) [JOINT_N]MAX_ACCELERATION"
+msgstr "'ini.__N__.max_acceleration' - (float, in) [JOINT_N]MAX_ACCELERATION"
 
 #. type: Plain text
 #: src/config/core-components.adoc:340
-#, fuzzy
 msgid "'ini.__N__.home' - (float, in) [JOINT_N]HOME"
-msgstr "'ini.N.home' - (float, in) [JOINT_N]HOME"
+msgstr "'ini.__N__.home' - (float, in) [JOINT_N]HOME"
 
 #. type: Plain text
 #: src/config/core-components.adoc:341
-#, fuzzy
 msgid "'ini.__N__.home_offset' - (float, in) [JOINT_N]HOME_OFFSET"
-msgstr "'ini.N.home_offset' - (float, in) [JOINT_N]HOME_OFFSET"
+msgstr "'ini.__N__.home_offset' - (float, in) [JOINT_N]HOME_OFFSET"
 
 #. type: Plain text
 #: src/config/core-components.adoc:342
-#, fuzzy
 msgid "'ini.__N__.home_offset' - (s32, in) [JOINT_N]HOME_SEQUENCE"
-msgstr "'ini.N.home_offset' - (s32, in) [JOINT_N]HOME_SEQUENCE"
+msgstr "'ini.__N__.home_offset' - (s32, in) [JOINT_N]HOME_SEQUENCE"
 
 #. type: Plain text
 #: src/config/core-components.adoc:343
-#, fuzzy
 msgid "'ini.__L__.min_limit' - (float, in) [AXIS_L]MIN_LIMIT"
-msgstr "'ini.L.min_limit' - (float, in) [AXIS_L]MIN_LIMIT"
+msgstr "'ini.__L__.min_limit' - (float, in) [AXIS_L]MIN_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:344
-#, fuzzy
 msgid "'ini.__L__.max_limit' - (float, in) [AXIS_L]MAX_LIMIT"
-msgstr "'ini.L.max_limit' - (float, in) [AXIS_L]MAX_LIMIT"
+msgstr "'ini.__L__.max_limit' - (float, in) [AXIS_L]MAX_LIMIT"
 
 #. type: Plain text
 #: src/config/core-components.adoc:345
-#, fuzzy
 msgid "'ini.__L__.max_velocity' - (float, in) [AXIS_L]MAX_VELOCITY"
-msgstr "'ini.L.max_velocity' - (float, in) [AXIS_L]MAX_VELOCITY"
+msgstr "'ini.__L__.max_velocity' - (float, in) [AXIS_L]MAX_VELOCITY"
 
 #. type: Plain text
 #: src/config/core-components.adoc:346
-#, fuzzy
 msgid "'ini.__L__.max_acceleration' - (float, in) [AXIS_L]MAX_ACCELERATION"
-msgstr "'ini.L.max_acceleration' - (float, in) [AXIS_L]MAX_ACCELERATION"
+msgstr "'ini.__L__.max_acceleration' - (float, in) [AXIS_L]MAX_ACCELERATION"
 
 #. type: NOTE
 #: src/config/core-components.adoc:356
-#, fuzzy
 msgid ""
 "The per-axis min_limit and max_limit pins are honored continuously after "
 "homing.  The per-axis ferror and min_ferror pins are honored when the "
@@ -16885,24 +16769,22 @@ msgid ""
 "pin values when a program is running will not have effect until the program "
 "is stopped and the motion_state is again free."
 msgstr ""
-"Los pines min_limit y max_limit por eje se respetan continuamente continua "
-"después de homing.  Los pines ferror y min_ferror por eje se respetan cuando "
-"la máquina está encendida y no en posición Los pines max_velocity y "
-"max_acceleration por eje se muestrean cuando la máquina está encendida y "
-"motion_state es libre (homing o jog) pero no son muestreados cuando se está "
-"ejecutando un programa (modo automático) o en modo mdi. Por consiguiente, "
-"cambiar los valores de pin cuando un programa se está ejecutando no tendrá "
-"efecto hasta el programa se detiene y motion_state vuelve a estar libre."
+"Los pines min_limit y max_limit por eje se respetan continuamente después de "
+"homing.  Los pines ferror y min_ferror por eje se respetan cuando la máquina "
+"está encendida y no en posición.  Los pines max_velocity y max_acceleration "
+"por eje se muestrean cuando la máquina está encendida y motion_state es "
+"libre (homing o trote) pero no son muestreados cuando se está ejecutando un "
+"programa (modo automático) o en modo mdi.  Por consiguiente, cambiar los "
+"valores de pin cuando un programa se está ejecutando no tendrá efecto hasta "
+"el programa se detiene y motion_state vuelve a estar libre."
 
 #. type: NOTE
 #: src/config/core-components.adoc:358
-#, fuzzy
 msgid "'ini.traj_arc_blend_enable' - (bit, in) [TRAJ]ARC_BLEND_ENABLE"
 msgstr "'ini.traj_arc_blend_enable' - (bit, in) [TRAJ]ARC_BLEND_ENABLE"
 
 #. type: NOTE
 #: src/config/core-components.adoc:359
-#, fuzzy
 msgid ""
 "'ini.traj_arc_blend_fallback_enable' - (bit, in) "
 "[TRAJ]ARC_BLEND_FALLBACK_ENABLE"
@@ -16912,7 +16794,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/core-components.adoc:360
-#, fuzzy
 msgid ""
 "'ini.traj_arc_blend_gap_cycles' - (float, in) [TRAJ]ARC_BLEND_GAP_CYCLES"
 msgstr ""
@@ -16920,7 +16801,6 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/core-components.adoc:361
-#, fuzzy
 msgid ""
 "'ini.traj_arc_blend_optimization_depth' - (float, in) "
 "[TRAJ]ARC_BLEND_OPTIMIZATION_DEPTH"
@@ -16930,25 +16810,22 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/core-components.adoc:362
-#, fuzzy
 msgid "'ini.traj_arc_blend_ramp_freq' - (float, in) [TRAJ]ARC_BLEND_RAMP_FREQ"
 msgstr "'ini.traj_arc_blend_ramp_freq' - (float, in) [TRAJ]ARC_BLEND_RAMP_FREQ"
 
 #. type: NOTE
 #: src/config/core-components.adoc:367
-#, fuzzy
 msgid ""
 "The traj_arc_blend pins are sampled continuously but changing pin values "
 "while a program is running may not have immediate effect due to queueing of "
 "commands."
 msgstr ""
-"Los pines traj_arc_blend se muestrean continuamente pero cambiar los valores "
-"de pin mientras se ejecuta un programa puede no tener efecto inmediato "
-"debido a la cola de comandos."
+"Los pines traj_arc_blend se muestrean continuamente, pero cambiar los "
+"valores de pin mientras se ejecuta un programa puede no tener efecto "
+"inmediato debido a la cola de comandos."
 
 #. type: NOTE
 #: src/config/core-components.adoc:369
-#, fuzzy
 msgid ""
 "'ini.traj_default_acceleration' - (float, in) [TRAJ]DEFAULT_ACCELERATION"
 msgstr ""
@@ -16956,13 +16833,11 @@ msgstr ""
 
 #. type: NOTE
 #: src/config/core-components.adoc:370
-#, fuzzy
 msgid "'ini.traj_default_velocity' - (float, in) [TRAJ]DEFAULT_VELOCITY"
 msgstr "'ini.traj_default_velocity' - (float, in) [TRAJ]DEFAULT_VELOCITY"
 
 #. type: NOTE
 #: src/config/core-components.adoc:371
-#, fuzzy
 msgid "'ini.traj_max_acceleration' - (float, in) [TRAJ]MAX_ACCELERATION"
 msgstr "'ini.traj_max_acceleration' - (float, in) [TRAJ]MAX_ACCELERATION"
 
@@ -16972,46 +16847,47 @@ msgid ""
 "S-curve trajectory planning pins (sampled continuously, can be changed at "
 "runtime):"
 msgstr ""
+"Pines de planificación de trayectoria de curva S (muestreados continuamente, "
+"pueden cambiar en tiempo de ejecución):"
 
 #. type: NOTE
 #: src/config/core-components.adoc:375
-#, fuzzy
 msgid "'ini.traj_planner_type' - (s32, in) [TRAJ]PLANNER_TYPE"
-msgstr "'ini.traj_arc_blend_enable' - (bit, in) [TRAJ]ARC_BLEND_ENABLE"
+msgstr "'ini.traj_planner_type' - (s32, in) [TRAJ]PLANNER_TYPE"
 
 #. type: NOTE
 #: src/config/core-components.adoc:376
-#, fuzzy
 msgid "'ini.traj_max_jerk' - (float, in) [TRAJ]MAX_LINEAR_JERK"
-msgstr "'ini.traj_max_acceleration' - (float, in) [TRAJ]MAX_ACCELERATION"
+msgstr "'ini.traj_max_jerk' - (float, in) [TRAJ]MAX_LINEAR_JERK"
 
 #. type: NOTE
 #: src/config/core-components.adoc:377
-#, fuzzy
 msgid "'ini.traj_default_jerk' - (float, in) [TRAJ]DEFAULT_LINEAR_JERK"
-msgstr "'ini.traj_default_velocity' - (float, in) [TRAJ]DEFAULT_VELOCITY"
+msgstr "'ini.traj_default_jerk' - (float, in) [TRAJ]DEFAULT_LINEAR_JERK"
 
 #. type: NOTE
 #: src/config/core-components.adoc:379
 msgid "Per-axis jerk limit pins (where _L_ is x, y, z, a, b, c, u, v, or w):"
 msgstr ""
+"Pines de límite de sacudida por eje (donde _L_ es x, y, z, a, b, c, u, v o w)"
+":"
 
 #. type: NOTE
 #: src/config/core-components.adoc:381
-#, fuzzy
 msgid "'ini._L_.jerk' - (float, in) [AXIS__L_]MAX_JERK"
-msgstr "'ini.L.max_limit' - (float, in) [AXIS_L]MAX_LIMIT"
+msgstr "'ini._L_.jerk' - (float, in) [AXIS__L_]MAX_JERK"
 
 #. type: NOTE
 #: src/config/core-components.adoc:383
 msgid "Per-joint jerk limit pins (where _N_ is the joint number 0-8):"
 msgstr ""
+"Pines de límite de sacudida por articulación (donde _N_ es el número de "
+"articulación 0-8):"
 
 #. type: NOTE
 #: src/config/core-components.adoc:385
-#, fuzzy
 msgid "'ini._N_.jerk' - (float, in) [JOINT__N_]MAX_JERK"
-msgstr "'ini.N.home' - (float, in) [JOINT_N]HOME"
+msgstr "'ini._N_.jerk' - (float, in) [JOINT__N_]MAX_JERK"
 
 #. type: Title ===
 #: src/config/ini-config.adoc:5 src/gui/qtvcp.adoc:682
@@ -22152,9 +22028,9 @@ msgstr ""
 
 #. type: Title =
 #: src/config/ini-homing.adoc:5
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Homing Configuration"
-msgstr "Configuracion de Homing"
+msgstr "Configuración de homing"
 
 #. type: Title ===
 #: src/config/ini-homing.adoc:13 src/config/stepper.adoc:153

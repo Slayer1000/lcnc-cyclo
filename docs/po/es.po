@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-01-29 16:34+0000\n"
-"PO-Revision-Date: 2026-02-22 12:41+0000\n"
+"PO-Revision-Date: 2026-02-23 09:16+0000\n"
 "Last-Translator: Salvador Peña <salvadorp74@hotmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
@@ -36426,7 +36426,7 @@ msgstr "Entrada de fallo de energía."
 #: src/drivers/gm.adoc:361
 #, no-wrap
 msgid "Axis DAC"
-msgstr ""
+msgstr "DAC de eje"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:366
@@ -36436,12 +36436,16 @@ msgid ""
 "RJ50 axis connector.  Every axis DAC pin and parameter name begins as "
 "follows:"
 msgstr ""
+"La tarjeta de control de movimiento GM6-PCI tiene seis módulos de control de "
+"DAC de eje, uno para cada articulación. Cada módulo se conecta al pin del "
+"conector de eje RJ50 correspondiente.  Cada nombre de pin DAC de eje y de "
+"parámetro comienza así:"
 
 #. type: delimited block -
 #: src/drivers/gm.adoc:369
 #, no-wrap
 msgid "gm.<card_no>.dac.<axis_no>\n"
-msgstr ""
+msgstr "gm.<número_de_tarjeta>.dac.<número_de_eje>\n"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:373
@@ -36449,78 +36453,81 @@ msgid ""
 "where _<axis_no>_ is from 0 to 5.  For example, `gm.0.dac.0.value` refers to "
 "the output voltage of DAC module of axis 0."
 msgstr ""
+"donde _<número_de_eje>_ va de 0 a 5.  Por ejemplo, `gm.0.dac.0.value` se "
+"refiere a la salida de voltaje del módulo DAC del eje 0."
 
 #. type: Block title
 #: src/drivers/gm.adoc:380
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Axis DAC pins"
-msgstr "Axisui Pins"
+msgstr "Pines DAC de eje"
 
 #. type: Table
 #: src/drivers/gm.adoc:385
 #, no-wrap
 msgid "Enable DAC output. When enable is false, DAC output is 0.0 V."
 msgstr ""
+"Activa la salida DAC. Cuando esta activa es falso, la salida DAC es 0.0 V."
 
 #. type: Table
 #: src/drivers/gm.adoc:385
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ".value"
-msgstr "valor"
+msgstr ".value"
 
 #. type: Table
 #: src/drivers/gm.adoc:386 src/drivers/gm.adoc:736
 #, no-wrap
 msgid "Value of DAC output in Volts."
-msgstr ""
+msgstr "Valor de la salida DAC en voltios."
 
 #. type: Block title
 #: src/drivers/gm.adoc:388
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Axis DAC parameters"
-msgstr "* parámetros de usuario"
+msgstr "Parámetros DAC de eje"
 
 #. type: Table
 #: src/drivers/gm.adoc:392
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ".offset"
-msgstr "offset"
+msgstr ".offset"
 
 #. type: Table
 #: src/drivers/gm.adoc:393 src/drivers/gm.adoc:747
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Offset is added to the value before the hardware is updated."
-msgstr "Esto se agregará a *value* antes de la actualizacion del hardware."
+msgstr "El offset se añade al valor antes de la actualización del hardware."
 
 #. type: Table
 #: src/drivers/gm.adoc:393
 #, no-wrap
 msgid ".high-limit"
-msgstr ""
+msgstr ".high-limit"
 
 #. type: Table
 #: src/drivers/gm.adoc:394 src/drivers/gm.adoc:748
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Maximum output voltage of the hardware in Volts."
-msgstr "Estado de la entrada hardware."
+msgstr "Voltaje máximo de salida del hardware en voltios."
 
 #. type: Table
 #: src/drivers/gm.adoc:394
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ".low-limit"
-msgstr "limit1"
+msgstr ".low-limit"
 
 #. type: Table
 #: src/drivers/gm.adoc:395 src/drivers/gm.adoc:749
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Minimum output voltage of the hardware in Volts."
-msgstr "Estado de la entrada hardware."
+msgstr "Voltaje de salida mínimo del hardware en voltios."
 
 #. type: Table
 #: src/drivers/gm.adoc:395
-#, fuzzy, no-wrap
+#, no-wrap
 msgid ".invert-serial"
-msgstr "invert"
+msgstr ".invert-serial"
 
 #. type: Table
 #: src/drivers/gm.adoc:399
@@ -36530,12 +36537,19 @@ msgid ""
 "DAC module is recommended to be isolated which is negating serial communication line.\n"
 "In case of isolation, leave this parameter to default (0), while in case of none-isolation, set this parameter to 1."
 msgstr ""
+"La tarjeta GM6-PCI se comunica con hardware DAC por medio de comunicación en "
+"serie rápida para reducir considerablemente el tiempo de retardo comparado "
+"con PWM.\n"
+"Se recomienda aislar el módulo DAC, lo cual es negar la línea de "
+"comunicación en serie.\n"
+"En caso de aislar, dejar este parámetro a su predeterminado (0), y sin "
+"aislamiento establecer el parámetro en 1."
 
 #. type: Title ==
 #: src/drivers/gm.adoc:401
 #, no-wrap
 msgid "CAN-bus servo amplifiers"
-msgstr ""
+msgstr "Servoamplificadores en bus CAN"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:407
@@ -36546,6 +36560,12 @@ msgid ""
 "driver which export pins and parameters to HAL.  They receive position "
 "reference and provide encoder feedback via CAN bus."
 msgstr ""
+"La tarjeta GM6-PCI tiene un módulo CAN para controlar servoamplificadores "
+"CAN.  La implementación de protocolos de más alto nivel como CANopen es un "
+"desarrollo posterior.  Actualmente los amplificadores de poder producidos "
+"por GM tienen un controlador de nivel superior que exporta pines y "
+"parámetros a HAL.  Ellos reciben posición de referencia y proporcionan "
+"retroalimentación de codificador por medio del bus CAN."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:412
@@ -36554,6 +36574,10 @@ msgid ""
 "baud rate is 1 Mbit/s.  The position command IDs for axis 0..5 are "
 "0x10..0x15.  The position feedback IDs for axis 0..5 are 0x20..0x25."
 msgstr ""
+"Las tramas son de tipo ID estándar (11 bits), con longitud de datos de 4 "
+"bytes.  La tasa de baudios es 1 Mbit/s.  Los IDs de comando de posición para "
+"los ejes 0..5 son 0x10..0x15.  Los IDs de retroalimentación de posición para "
+"los ejes 0..5 son 0x20..0x25."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:415
@@ -36561,17 +36585,19 @@ msgid ""
 "These configuration can be changed with the modification of hal_gm.c and "
 "recompiling LinuxCNC."
 msgstr ""
+"Esta configuración puede cambiarse modificando hal_gm.c y recompilando "
+"LinuxCNC."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:417
 msgid "Every CAN pin and parameter name begins as follows:"
-msgstr ""
+msgstr "Todo nombre de pin y parámetro CAN comienza así:"
 
 #. type: delimited block -
 #: src/drivers/gm.adoc:420
 #, no-wrap
 msgid "gm.<card_no>.can-gm.<axis_no>\n"
-msgstr ""
+msgstr "gm.<número_de_tarjeta>.can-gm.<número_de_eje>\n"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:424
@@ -36579,89 +36605,93 @@ msgid ""
 "where _<axis_no>_ is from 0 to 5.  For example, `gm.0.can-gm.0.position` "
 "refers to the output position of axis 0 in position units."
 msgstr ""
+"donde _<número_de_eje>_ va de 0 a 5.  Por ejemplo, `gm.0.can-gm.0.position` "
+"se refiere a la salida de posición del eje 0 en unidades de posición."
 
 #. type: Block title
 #: src/drivers/gm.adoc:433
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "CAN module pins"
-msgstr "Motion module pins"
+msgstr "Pines del módulo CAN"
 
 #. type: Table
 #: src/drivers/gm.adoc:438
 #, no-wrap
 msgid "Enable sending position references."
-msgstr ""
+msgstr "Habilitar el envío de referencias de posición."
 
 #. type: Table
 #: src/drivers/gm.adoc:439
 #, no-wrap
 msgid "Commanded position in position units."
-msgstr ""
+msgstr "Posición ordenada en unidades de posición."
 
 #. type: Table
 #: src/drivers/gm.adoc:440
 #, no-wrap
 msgid "Feed back position in position units."
-msgstr ""
+msgstr "Retroalimentación de posición en unidades de posición."
 
 #. type: Block title
 #: src/drivers/gm.adoc:444
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "CAN module parameters"
-msgstr "* parámetros de usuario"
+msgstr "Parámetros del módulo CAN"
 
 #. type: Table
 #: src/drivers/gm.adoc:449 src/drivers/gm.adoc:803
 #, no-wrap
 msgid "Scale in per length unit."
-msgstr ""
+msgstr "Escalamiento por unidad de longitud."
 
 #. type: Title ==
 #: src/drivers/gm.adoc:451
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Watchdog timer"
-msgstr "Tiempo de espera de Watchdog"
+msgstr "Temporizador de perro guardián"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:454
 msgid "Watchdog timer resets at function:"
-msgstr "El temporizador de watchdog se reinicia en la función:"
+msgstr "El temporizador del perro guardián se reinicia con la función:"
 
 #. type: Block title
 #: src/drivers/gm.adoc:461
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Watchdog pins"
-msgstr "Tiempo de espera de Watchdog"
+msgstr "Pines del perro guardián"
 
 #. type: Table
 #: src/drivers/gm.adoc:465
 #, no-wrap
 msgid "gm._<card_no>_.watchdog-expired"
-msgstr ""
+msgstr "gm._<número_de_tarjeta>_.watchdog-expired"
 
 #. type: Table
 #: src/drivers/gm.adoc:466
 #, no-wrap
 msgid "Indicates that watchdog timer is expired."
-msgstr ""
+msgstr "Indica el temporizador del perro guardián ha expirado."
 
 #. type: Plain text
 #: src/drivers/gm.adoc:469
 msgid ""
 "Watchdog timer overrun causes the set of power-enable to low in hardware."
 msgstr ""
+"Si se sobrepasa el temporizador del perro guardián se establece .power-"
+"enable en bajo en el hardware."
 
 #. type: Block title
 #: src/drivers/gm.adoc:472
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Watchdog parameters"
-msgstr "Mostrar parámetros"
+msgstr "Parámetros del perro guardián"
 
 #. type: Table
 #: src/drivers/gm.adoc:476
 #, no-wrap
 msgid "gm._<card_no>_.watchdog-enable"
-msgstr ""
+msgstr "gm._<número_de_tarjeta>_.watchdog-enable"
 
 #. type: Table
 #: src/drivers/gm.adoc:480
@@ -36671,12 +36701,16 @@ msgid ""
 "It is strongly recommended to enable the watchdog timer,\n"
 "because it can disable all the servo amplifiers by pulling down all enable signals in case of a PC error."
 msgstr ""
+"Activa el temporizador del perro guardián. +\n"
+"Se recomienda encarecidamente activar el temporizador del perro guardián,\n"
+"porque puede desactivar todos los servoamplificadores bajando todas las "
+"señales de activación en caso de un error en la PC."
 
 #. type: Table
 #: src/drivers/gm.adoc:480
 #, no-wrap
 msgid "gm._<card_no>_.watchdog-timeout-ns"
-msgstr ""
+msgstr "gm._<número_de_tarjeta>_.watchdog-timeout-ns"
 
 #. type: Table
 #: src/drivers/gm.adoc:484
@@ -36686,36 +36720,43 @@ msgid ""
 "The gm._<card_no>_.read is typically added to servo-thread,\n"
 "so watch timeout is typically set to 3 times of the servo period."
 msgstr ""
+"Intervalo de tiempo dentro del cual se debe ejecutar la función "
+"gm,_<número_de_tarjeta>_.read.\n"
+"Típicamente se agrega gm._<número_de_tarjeta>_.read al servo-hilo,\n"
+"por lo que el tiempo de espera a procurar es típicamente 3 veces el período "
+"del servo."
 
 #. type: Title ==
 #: src/drivers/gm.adoc:486
 #, no-wrap
 msgid "End-, homing- and E-stop switches"
-msgstr ""
+msgstr "Interruptores de límite, casa y parada de emergencia"
 
 #. type: Block title
 #: src/drivers/gm.adoc:488
 #, no-wrap
 msgid "Pin numbering of homing & end switch connector(((pin-numbering-endsw)))"
 msgstr ""
+"Numeración de pines del conector de interruptores de casa y límite(((pines, "
+"numeración casa y límite)))"
 
 #. type: Positional ($1) AttributeList argument for macro 'image'
 #: src/drivers/gm.adoc:489
 #, no-wrap
 msgid "Pin numbering of homing and end switch connector"
-msgstr ""
+msgstr "Numeración de pines del conector de interruptores de casa y límite"
 
 #. type: Target for macro image
 #: src/drivers/gm.adoc:489
 #, fuzzy, no-wrap
 msgid "images/GM_ENDSWpinout.png"
-msgstr "images/sim_pin.png"
+msgstr "images/GM_ENDSWpinout.png"
 
 #. type: Block title
 #: src/drivers/gm.adoc:491
 #, no-wrap
 msgid "End- and homing switch connector pinout"
-msgstr ""
+msgstr "Asignación de pines del conector de interruptores de casa y límite"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:494 src/drivers/hal_pi_gpio.adoc:53
@@ -36723,7 +36764,7 @@ msgstr ""
 #: man/man9/bldc.9:1151
 #, no-wrap
 msgid "25"
-msgstr ""
+msgstr "25"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:494 src/drivers/hal_pi_gpio.adoc:40
@@ -36731,7 +36772,7 @@ msgstr ""
 #: src/remap/remap.adoc:1853 man/man9/bldc.9:1107
 #, no-wrap
 msgid "23"
-msgstr ""
+msgstr "23"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:494 src/drivers/hal_pi_gpio.adoc:38
@@ -36739,7 +36780,7 @@ msgstr ""
 #: src/remap/remap.adoc:1851 man/man9/bldc.9:1063
 #, no-wrap
 msgid "21"
-msgstr ""
+msgstr "21"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:494 src/drivers/hal_pi_gpio.adoc:39
@@ -36747,73 +36788,73 @@ msgstr ""
 #: src/remap/remap.adoc:1843 man/man9/bldc.9:1019
 #, no-wrap
 msgid "19"
-msgstr ""
+msgstr "19"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "1/End-"
-msgstr ""
+msgstr "1/Límite-"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "2/End+"
-msgstr ""
+msgstr "2/Límite+"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "2/Hom-ing"
-msgstr ""
+msgstr "2/Casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "3/End-"
-msgstr ""
+msgstr "3/Límite-"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "4/End+"
-msgstr ""
+msgstr "4/Límite+"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "4/Hom-ing"
-msgstr ""
+msgstr "4/Casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "5/End-"
-msgstr ""
+msgstr "5/Límite-"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "6/End+"
-msgstr ""
+msgstr "6/Límite+"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "6/Hom-ing"
-msgstr ""
+msgstr "6/Casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:495
 #, no-wrap
 msgid "E-Stop 2"
-msgstr ""
+msgstr "E-Stop 2"
 
 #. type: Table
 #: src/drivers/gm.adoc:496 src/drivers/gm.adoc:502
 #, no-wrap
 msgid "V+ (Ext.)"
-msgstr ""
+msgstr "V+ (Ext.)"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:500 src/drivers/hal_pi_gpio.adoc:36
@@ -36821,7 +36862,7 @@ msgstr ""
 #: src/remap/remap.adoc:1856 man/man9/bldc.9:1173
 #, no-wrap
 msgid "26"
-msgstr ""
+msgstr "26"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:500 src/drivers/hal_pi_gpio.adoc:37
@@ -36833,7 +36874,7 @@ msgstr ""
 #: man/man9/bldc.9:1129
 #, no-wrap
 msgid "24"
-msgstr ""
+msgstr "24"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:500 src/drivers/hal_pi_gpio.adoc:50
@@ -36841,7 +36882,7 @@ msgstr ""
 #: src/remap/remap.adoc:1852 man/man9/bldc.9:1085
 #, no-wrap
 msgid "22"
-msgstr ""
+msgstr "22"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:500 src/drivers/hal_pi_gpio.adoc:48
@@ -36850,7 +36891,7 @@ msgstr ""
 #: src/remap/remap.adoc:1850 man/man9/bldc.9:1041
 #, no-wrap
 msgid "20"
-msgstr ""
+msgstr "20"
 
 #. type: tbl table
 #: src/drivers/gm.adoc:500 src/drivers/hal_pi_gpio.adoc:46
@@ -36858,67 +36899,67 @@ msgstr ""
 #: src/remap/remap.adoc:1842 man/man9/bldc.9:997
 #, no-wrap
 msgid "18"
-msgstr ""
+msgstr "18"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "1/End+"
-msgstr ""
+msgstr "1/Límite+"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "1/Hom-ing"
-msgstr ""
+msgstr "1/Casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "2/End-"
-msgstr ""
+msgstr "2/Límite-"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "3/End+"
-msgstr ""
+msgstr "3/Límite+"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "3/Hom-ing"
-msgstr ""
+msgstr "3/Casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "4/End-"
-msgstr ""
+msgstr "4/Límite-"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "5/End+"
-msgstr ""
+msgstr "5/Límite+"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "5/Hom-ing"
-msgstr ""
+msgstr "5/Casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "6/End-"
-msgstr ""
+msgstr "6/Límite-"
 
 #. type: Table
 #: src/drivers/gm.adoc:501
 #, no-wrap
 msgid "E-Stop 1"
-msgstr ""
+msgstr "E-Stop 1"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:505
@@ -36926,12 +36967,15 @@ msgid ""
 "The GM6-PCI motion control card has two limit- and one homing switch input "
 "for each joint. All the names of these pins begin as follows:"
 msgstr ""
+"La tarjeta de control de movimiento GM6-PCI tiene dos entradas de "
+"interruptores de límite y una entrada de interruptor de casa por cada "
+"articulación. Todos los nombres de esos pines comienzan así:"
 
 #. type: delimited block -
 #: src/drivers/gm.adoc:508
 #, no-wrap
 msgid "gm.<card_no>.joint.<axis_no>\n"
-msgstr ""
+msgstr "gm.<número_de_tarjeta>.joint.<número_de_eje>\n"
 
 #. type: Plain text
 #: src/drivers/gm.adoc:512
@@ -36939,138 +36983,140 @@ msgid ""
 "where _<axis_no>_ is from 0 to 5.  For example, `gm.0.joint.0.home-sw-in` "
 "indicates the state of the axis 0 home switch."
 msgstr ""
+"donde _<número_de_eje>_ va de 0 a 5.  Por ejemplo, `gm.0.joint.0.home-sw-in` "
+"indica el estado del interruptor de casa del eje 0."
 
 #. type: Block title
 #: src/drivers/gm.adoc:521
 #, no-wrap
 msgid "End- and homing switch pins"
-msgstr "Pines de interruptores End- y homing"
+msgstr "Pines de interruptores de límite y casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:525
 #, no-wrap
 msgid ".home-sw-in"
-msgstr ""
+msgstr ".home-sw-in"
 
 #. type: Table
 #: src/drivers/gm.adoc:526
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Home switch input"
-msgstr "Interruptor flotante (entrada)"
+msgstr "Entrada de interruptor de casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:526
 #, no-wrap
 msgid ".home-sw-in-not"
-msgstr ""
+msgstr ".home-sw-in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:527
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Negated home switch input"
-msgstr "Interruptor flotante (entrada)"
+msgstr "Entrada negada de interruptor de casa"
 
 #. type: Table
 #: src/drivers/gm.adoc:527
 #, no-wrap
 msgid ".neg-lim-sw-in"
-msgstr ""
+msgstr ".neg-lim-sw-in"
 
 #. type: Table
 #: src/drivers/gm.adoc:528
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Negative limit switch input"
-msgstr "Decidir sobre la ubicación del interruptor de límite"
+msgstr "Entrada del interruptor de límite negativo"
 
 #. type: Table
 #: src/drivers/gm.adoc:528
 #, no-wrap
 msgid ".neg-lim-sw-in-not"
-msgstr ""
+msgstr ".neg-lim-sw-in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:529
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Negated negative limit switch input"
-msgstr "Decidir sobre la ubicación del interruptor de límite"
+msgstr "Entrada negada del interruptor de límite negativo"
 
 #. type: Table
 #: src/drivers/gm.adoc:529
 #, no-wrap
 msgid ".pos-lim-sw-in"
-msgstr ""
+msgstr ".pos-lim-sw-in"
 
 #. type: Table
 #: src/drivers/gm.adoc:530
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Positive limit switch input"
-msgstr "Interruptor flotante (entrada)"
+msgstr "Entrada del interruptor de límite positivo"
 
 #. type: Table
 #: src/drivers/gm.adoc:530
 #, no-wrap
 msgid ".pos-lim-sw-in-not"
-msgstr ""
+msgstr ".pos-lim-sw-in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:531
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "Negated positive limit switch input"
-msgstr "Decidir sobre la ubicación del interruptor de límite"
+msgstr "Entrada negada del interruptor de límite positivo"
 
 #. type: Block title
 #: src/drivers/gm.adoc:535
-#, fuzzy, no-wrap
+#, no-wrap
 msgid "E-stop switch parameters"
-msgstr "* parámetros de usuario"
+msgstr "Parámetros del interruptor de e-stop"
 
 #. type: Table
 #: src/drivers/gm.adoc:539
 #, no-wrap
 msgid "gm.0.estop.0.in"
-msgstr ""
+msgstr "gm.0.estop.0.in"
 
 #. type: Table
 #: src/drivers/gm.adoc:540
 #, no-wrap
 msgid "Estop 0 input"
-msgstr ""
+msgstr "Entrada e-stop 0"
 
 #. type: Table
 #: src/drivers/gm.adoc:540
 #, no-wrap
 msgid "gm.0.estop.0.in-not"
-msgstr ""
+msgstr "gm.0.estop.0.in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:541
 #, no-wrap
 msgid "Negated Estop 0 input"
-msgstr "Entrada Estop 0 invertida"
+msgstr "Entrada negada e-stop 0"
 
 #. type: Table
 #: src/drivers/gm.adoc:541
 #, no-wrap
 msgid "gm.0.estop.1.in"
-msgstr ""
+msgstr "gm.0.estop.1.in"
 
 #. type: Table
 #: src/drivers/gm.adoc:542
 #, no-wrap
 msgid "Estop 1 input"
-msgstr ""
+msgstr "Entrada e-stop 1"
 
 #. type: Table
 #: src/drivers/gm.adoc:542
 #, no-wrap
 msgid "gm.0.estop.1.in-not"
-msgstr ""
+msgstr "gm.0.estop.1.in-not"
 
 #. type: Table
 #: src/drivers/gm.adoc:543
 #, no-wrap
 msgid "Negated Estop 1 input"
-msgstr "Entrada Estop 1 negada"
+msgstr "Entrada negada e-stop 1"
 
 #. type: Title ==
 #: src/drivers/gm.adoc:545

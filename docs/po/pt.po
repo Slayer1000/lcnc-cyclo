@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: emc-developers@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-01-29 16:34+0000\n"
-"PO-Revision-Date: 2026-02-22 12:41+0000\n"
+"PO-Revision-Date: 2026-02-23 09:16+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -11135,6 +11135,13 @@ msgid ""
 "While it is possible to program just about anything to work with LinuxCNC, using a common frame work, language and configuration requirements allows easier transition between screens and more developers to maintain them.\n"
 "That said, nothing in this document is written in stone."
 msgstr ""
+"Este documento tenta ser uma referência de \"melhores práticas\" para o "
+"desenvolvimento geral do ecrã de utilização.\n"
+"Embora seja possível programar praticamente qualquer coisa para trabalhar "
+"com o LinuxCNC, usar um trabalho de infraestrutura comum, requisitos de "
+"linguagem e configuração permite uma transição mais fácil entre ecrãs e mais "
+"desenvolvedores para mantê-los.\n"
+"Dito isto, nada neste documento está escrito numa pedra."
 
 #. type: Title ==
 #: src/gui/gui-dev-reference.adoc:19
@@ -11153,12 +11160,22 @@ msgid ""
 "While C or C\\++ could be used, it severely limits who can maintain and develop them.\n"
 "It would be better to extend Python with C/C++ modules for whatever function that requires it."
 msgstr ""
+"Python é atualmente a linguagem preferida do código de ecrã do LinuxCNC.\n"
+"Python tem uma fasquia baixa na entrada para novos utilizadores modificarem "
+"os ecrãs para se adequarem a eles.\n"
+"Python tem uma matriz rica de documentação, tutoriais e bibliotecas de onde "
+"puxar.\n"
+"Já é usado e integrado aos requisitos do sistema do LinuxCNC.\n"
+"Enquanto C ou C ++ pode ser usado, limita severamente quem pode mantê-lo e "
+"desenvolvê-lo.\n"
+"Seria melhor estender o Python com módulos C/C++ para qualquer função que o "
+"exija."
 
 #. type: Title ==
 #: src/gui/gui-dev-reference.adoc:27
 #, no-wrap
 msgid "Localization of float numbers in GUIs"
-msgstr ""
+msgstr "Localização de números de float em GUIs"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:33
@@ -11170,6 +11187,12 @@ msgid ""
 "ambiguity rather than on \"correctness\" in any specific locale)  are "
 "suggested if parsing float to string and vice-versa:"
 msgstr ""
+"Os locais diferentes usam separadores decimais diferentes e separadores de "
+"milhares. As funções específicas de string-to-float devem ser evitadas, pois "
+"podem dar resultados inesperados.  (Por exemplo, a string de texto \"1.58\" "
+"em de_DE será convertida em 158 por atof()).  As seguintes diretrizes "
+"(baseadas em evitar a ambiguidade em vez de \"corretividade\" em qualquer "
+"local específico)  são sugeridas se analisar float para string e vice-versa:"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:35
@@ -11178,6 +11201,9 @@ msgid ""
 "separator, but reject any input that has more than one of either. Space "
 "should be accepted but not required as a thousands separator."
 msgstr ""
+"No caso de entrada permitir que vírgula (,) ou ponto(.) como separador "
+"decimal, mas rejeitar qualquer entrada que tenha mais de um deles. O espaço "
+"deve ser aceite, mas não necessário como separador dos milhares."
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:36
@@ -11186,12 +11212,15 @@ msgid ""
 "localisation format consistently. The emphasis here being on "
 "\"consistently\"."
 msgstr ""
+"No caso de se mostrar ou use ponto (.) consistentemente ou use o formato de "
+"localização atual de forma consistente. A ênfase aqui sendo o "
+"\"consistentemente\"."
 
 #. type: Title ==
 #: src/gui/gui-dev-reference.adoc:37 src/gui/gmoccapy.adoc:67
 #, no-wrap
 msgid "Basic Configuration"
-msgstr ""
+msgstr "Configuração Básica"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:43
@@ -11201,12 +11230,21 @@ msgid ""
 "INI text files are usually used for the common machine controller settings, while text based preference files are used for more GUI related properties (such as sounds, size, colors).\n"
 "There can be other files used for translations, stylizing and function customization. These are highly dependent on the underlying widget toolkit."
 msgstr ""
+"Atualmente, a maioria dos ecrãs usa uma combinação de entradas de ficheiros "
+"INI e ficheiros de preferências para configurar as suas funções.\n"
+"Ficheiros de texto INI são geralmente usados para as definições comuns do "
+"controlador de máquina, enquanto os ficheiros de preferências baseados em "
+"texto são usados para propriedades mais relacionadas com a GUI (como sons, "
+"tamanho, cores).\n"
+"Pode haver outros ficheiros usados para traduções, estilização e "
+"personalização de funções. Estes são altamente dependentes do kit de "
+"ferramentas de widget subjacente."
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:44
 #, no-wrap
 msgid "INI [DISPLAY]"
-msgstr ""
+msgstr "INI [DISPLAY]"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:46
@@ -11214,12 +11252,14 @@ msgid ""
 "The *[DISPLAY]* section of the INI is for specifying screen related "
 "settings. +"
 msgstr ""
+"A secção *[DISPLAY]* do INI é para especificar configurações relacionadas ao "
+"ecrã. +"
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:47 src/gui/qtdragon.adoc:69
 #, no-wrap
 msgid "Display"
-msgstr ""
+msgstr "Ecrã"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:51
@@ -11229,6 +11269,12 @@ msgid ""
 "The screen program usually recognizes switches such as to set full screen.\n"
 "Title is for the window title and icon is used for iconizing the window."
 msgstr ""
+"O mais importante é especificar o nome do ecrã que o script do LinuxCNC vai "
+"usar para carregar.\n"
+"O programa de ecrã geralmente reconhece switches como para definir ecrã "
+"completo.\n"
+"O título serve para o título da janela e o ícone é usado para iconizar a "
+"janela."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:58
@@ -11248,7 +11294,7 @@ msgstr ""
 #: src/gui/gui-dev-reference.adoc:60
 #, no-wrap
 msgid "Cycle Time"
-msgstr ""
+msgstr "Tempo de Ciclo"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:64
@@ -11258,6 +11304,11 @@ msgid ""
 "This is often the update rate rather then sleep time between updates.\n"
 "A value of 100 ms (0.1 s) is a common setting though a range of 50 - 200 ms is not unheard of."
 msgstr ""
+"Se definível, é assim que se define o tempo de ciclo de exibição da GUI.\n"
+"Esta é muitas vezes a taxa de atualização em vez do tempo inativo entre "
+"atualizações.\n"
+"Um valor de 100 ms (0.1 s) é uma definição comum embora uma gama de 50 - 200 "
+"ms não seja inédita."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:69 src/gui/axis.adoc:52
@@ -11273,7 +11324,7 @@ msgstr ""
 #: src/gui/gui-dev-reference.adoc:71
 #, no-wrap
 msgid "File Paths"
-msgstr ""
+msgstr "Caminhos de Ficheiro"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:74
@@ -11282,6 +11333,10 @@ msgid ""
 "If these functions are available in the screen here is how to specify the path to use.\n"
 "These should reference from the current INI file, or allow '~' for the home folder, or allow use of absolute paths."
 msgstr ""
+"Se essas funções estiverem disponíveis no ecrã aqui está como especificar o "
+"caminho a usar.\n"
+"Estes devem referenciar a partir do ficheiro INI atual, ou permitir '~' para "
+"a pasta pessoal do utilizador, ou permitir o uso de caminhos absolutos."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:80
@@ -11291,6 +11346,9 @@ msgid ""
 "PREFERENCE_FILE_PATH = gui.pref\n"
 "LOG_FILE = gui-log.txt\n"
 msgstr ""
+"MDI_HISTORY_FILE = mdi_history.txt\n"
+"PREFERENCE_FILE_PATH = gui.pref\n"
+"LOG_FILE = gui-log.txt\n"
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:82
@@ -11307,6 +11365,12 @@ msgid ""
 "Angular increments are specified in degrees.\n"
 "The word 'continuous' is used to specify continuous jogging and probably should be added even if left out of the INI line."
 msgstr ""
+"Botões rádio ou uma combobox são geralmente usados para seleção de "
+"incrementos.\n"
+"Os incrementos lineares podem ser uma mistura de polegadas ou milímetros.\n"
+"Os incrementos angulares são especificados em graus.\n"
+"A palavra \"continuous\" é usada para especificar o movimento contínuo e "
+"provavelmente deve ser adicionada mesmo que deixada fora da linha do INI."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:92
@@ -11315,12 +11379,15 @@ msgid ""
 "INCREMENTS = continuous, 10 mm, 1.0 mm, 0.10 mm, 0.01 mm, 1.0 inch, 0.1 inch, 0.01 inch\n"
 "ANGULAR_INCREMENTS = continuous, .5, 1, 45, 90, 360\n"
 msgstr ""
+"INCREMENTS = continuous, 10 mm, 1.0 mm, 0.10 mm, 0.01 mm, 1.0 inch, 0.1 "
+"inch, 0.01 inch\n"
+"ANGULAR_INCREMENTS = continuous, .5, 1, 45, 90, 360\n"
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:94
 #, no-wrap
 msgid "Machine Type Hint"
-msgstr ""
+msgstr "Sugestão de Tipo de Máquina"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:98
@@ -11329,6 +11396,11 @@ msgid ""
 "The screen often needs to be adjusted based on machine type. Lathes have different controls and display DROs differently. Foam machine display the plot differently.\n"
 "The old way to do this was adding switches LATHE = 1, FOAM = 1 etc"
 msgstr ""
+"O ecrã muitas vezes precisa ser ajustado com base no tipo de máquina. Os "
+"tornos têm diferentes controles e mostram DROs de maneira diferente. Máquina "
+"de espuma mostra o enredo de maneira diferente.\n"
+"A maneira antiga de fazer isto era adicionar interruptores LATHE = 1, FOAM = "
+"1 etc"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:102
@@ -11378,6 +11450,12 @@ msgid ""
 "These settings should be specified in machine units per minute for linear and degrees per minute for angular\n"
 "'Default' refers to the starting rate when the screen is first loaded."
 msgstr ""
+"A maioria dos ecrãs têm controles deslizantes para ajustar a taxa de "
+"velocidade de jogo linear e angular,\n"
+"Estas configurações devem ser especificadas em unidades de máquina por "
+"minuto para linear e graus por minuto para angular\n"
+"'Default' refere-se à taxa de partida quando o ecrã é carregado pela "
+"primeira vez."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:125
@@ -11417,6 +11495,12 @@ msgid ""
 "You can set limits that are less then the what the machine controller can utilize by setting these entries.\n"
 "If your screen is capable of running multiple spindles, then should accept entries higher then the shown '_0_'."
 msgstr ""
+"Controles manuais para controle de fuso podem ser, (ou uma combinação de) "
+"botões, controles deslizantes ou seletores de disco\n"
+"Você pode definir limites que são inferiores ao que o controlador de máquina "
+"pode utilizar ao definir essas entradas.\n"
+"Se o seu ecrã é capaz de executar vários fusos, então deve aceitar entradas "
+"mais altas que o então mostrado '_0_'."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:142
@@ -11436,7 +11520,7 @@ msgstr ""
 #: src/gui/gui-dev-reference.adoc:144
 #, no-wrap
 msgid "INI [MDI_COMMAND]"
-msgstr ""
+msgstr "INI [MDI_COMMAND]"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:149
@@ -11447,6 +11531,11 @@ msgid ""
 "NGC commands separated by colons are run to completion before the next.\n"
 "The optional comma separates text for the button from the NGC code."
 msgstr ""
+"Alguns ecrãs usam botões para executar comandos 'Macro' NGC.\n"
+"Eles podem ser especificados como estes exemplos compactos.\n"
+"Os comandos NGC separados por dois-pontos são executados até a conclusão "
+"antes do próximo.\n"
+"A vírgula opcional separa o texto para o botão do código NGC."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:155
@@ -11456,12 +11545,19 @@ msgid ""
 "MDI_COMMAND_MACRO0 = G0 Z25;X0 Y0;Z0, Goto\\nUser\\nZero\n"
 "MDI_COMMAND_MACRO1 = G53 G0 Z0;G53 G0 X0 Y0,Goto\\nMachn\\nZero\n"
 msgstr ""
+"[MDI_COMMAND_LIST]\n"
+"MDI_COMMAND_MACRO0 = G0 Z25;X0 Y0;Z0, Goto\\n"
+"User\\n"
+"Zero\n"
+"MDI_COMMAND_MACRO1 = G53 G0 Z0;G53 G0 X0 Y0,Goto\\n"
+"Machn\\n"
+"Zero\n"
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:157
 #, no-wrap
 msgid "INI [FILTER]"
-msgstr ""
+msgstr "INI [FILTER]"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:164
@@ -11473,6 +11569,13 @@ msgid ""
 "The filter program definitions are such:\n"
 "filter extension = program to run"
 msgstr ""
+"Esta secção permite definir quais ficheiros são mostrados no selecionador de "
+"ficheiros e quais programas de filtragem irão pré-processar seus resultados "
+"antes de enviá-los ao LinuxCNC.\n"
+"As extensões seguem este padrão:\n"
+"EXTENSÃO_DE_PROGRAM = .extensão,.extensão2[espaço]Descrição das extensões\n"
+"As definições do programa de filtragem são as:\n"
+"extensão de filtro = programa para executar"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:172
@@ -11484,6 +11587,11 @@ msgid ""
 "PROGRAM_EXTENSION = .png,.gif,.jpg Greyscale Depth Image\n"
 "PROGRAM_EXTENSION = .py Python Script\n"
 msgstr ""
+"[FILTER]\n"
+"# Controla que programas são mostrados no gestor de ficheiros:\n"
+"PROGRAM_EXTENSION = .ngc,.nc,.tap G-Code File (*.ngc,*.nc,*.tap)\n"
+"PROGRAM_EXTENSION = .png,.gif,.jpg Greyscale Depth Image\n"
+"PROGRAM_EXTENSION = .py Python Script\n"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:178
@@ -11495,6 +11603,12 @@ msgid ""
 "jpg = image-to-gcode\n"
 "py = python3\n"
 msgstr ""
+"# Mapeai dados / extensões de ficheiro de código fonte para um programa de "
+"'filtro' especial para a exibição/execução:\n"
+"png = image-to-gcode\n"
+"gif = image-to-gcode\n"
+"jpg = image-to-gcode\n"
+"py = python3\n"
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:180
@@ -11508,12 +11622,14 @@ msgid ""
 "Most screens will need some HAL pins. They need to be connected after the "
 "screen creates them."
 msgstr ""
+"A maioria dos ecrãs vai precisar de alguns pinos HAL. Eles precisam ser "
+"ligados depois de o ecrã os criar."
 
 #. type: Title ====
 #: src/gui/gui-dev-reference.adoc:183
 #, no-wrap
 msgid "Postgui Halfile"
-msgstr ""
+msgstr "Postgui Halfile"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:185
@@ -11521,6 +11637,8 @@ msgid ""
 "These files should be run one after another in order, after all the GUI HAL "
 "pins have been made."
 msgstr ""
+"Estes ficheiros devem ser executados um após o outro, em ordem, após todos "
+"os pinos HAL GUI estarem feitos."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:191
@@ -11538,7 +11656,7 @@ msgstr ""
 #: src/gui/gui-dev-reference.adoc:193
 #, no-wrap
 msgid "Postgui Halcmd"
-msgstr ""
+msgstr "Postgui Halcmd"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:195
@@ -11546,6 +11664,8 @@ msgid ""
 "These files should be run one after another in order, after all the POSTGUI "
 "files have been run."
 msgstr ""
+"Estes ficheiros devem ser executados um após o outro em ordem, após todos os "
+"ficheiros POSTGUI terem sido executados."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:201
@@ -11555,6 +11675,9 @@ msgid ""
 "POSTGUI_HALCMD = show pin qt\n"
 "POSTGUI_HALCMD = loadusr halmeter\n"
 msgstr ""
+"[HAL]\n"
+"POSTGUI_HALCMD = show pin qt\n"
+"POSTGUI_HALCMD = loadusr halmeter\n"
 
 #. type: Title ==
 #: src/gui/gui-dev-reference.adoc:203
@@ -11566,7 +11689,7 @@ msgstr "Configuração Ampliada"
 #: src/gui/gui-dev-reference.adoc:205
 #, no-wrap
 msgid "Embedding GUI Elements"
-msgstr ""
+msgstr "Elementos GUI Incorporados"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:211
@@ -11585,12 +11708,15 @@ msgid ""
 "EMBED_TAB_COMMAND=qtvcp vismach_mill_xyz\n"
 "EMBED_TAB_LOCATION=tabWidget_utilities\n"
 msgstr ""
+"EMBED_TAB_NAME=Vismach demo\n"
+"EMBED_TAB_COMMAND=qtvcp vismach_mill_xyz\n"
+"EMBED_TAB_LOCATION=tabWidget_utilities\n"
 
 #. type: Title ===
 #: src/gui/gui-dev-reference.adoc:218
 #, no-wrap
 msgid "User Message Dialogs"
-msgstr ""
+msgstr "Diálogos de Mensagem do Utilizador"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:222
@@ -11613,6 +11739,13 @@ msgid ""
 "MESSAGE_PINNAME = bothtest\n"
 "MESSAGE_ICON = INFO\n"
 msgstr ""
+"[DISPLAY]\n"
+"MESSAGE_BOLDTEXT = This is an information message\n"
+"MESSAGE_TEXT = This is low priority\n"
+"MESSAGE_DETAILS = press ok to clear\n"
+"MESSAGE_TYPE = okdialog status\n"
+"MESSAGE_PINNAME = bothtest\n"
+"MESSAGE_ICON = INFO\n"
 
 #. type: Plain text
 #: src/gui/gui-dev-reference.adoc:236
@@ -11621,6 +11754,8 @@ msgid ""
 "This style gives multiple messages defined by a number.\n"
 "This example shows 3 possible messages based around a VFD error number."
 msgstr ""
+"Este estilo fornece várias mensagens definidas por um número.\n"
+"Este exemplo mostra 3 mensagens possíveis baseadas num número de erro VFD."
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:241 src/gui/qtdragon.adoc:202
@@ -11630,6 +11765,8 @@ msgid ""
 "[DISPLAY]\n"
 "MULTIMESSAGE_ID = VFD\n"
 msgstr ""
+"[DISPLAY]\n"
+"MULTIMESSAGE_ID = VFD\n"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:248 src/gui/qtdragon.adoc:209
@@ -11643,6 +11780,12 @@ msgid ""
 "MULTIMESSAGE_VFD_DETAILS = DETAILS for VFD error 1\n"
 "MULTIMESSAGE_VFD_ICON = WARNING\n"
 msgstr ""
+"MULTIMESSAGE_VFD_NUMBER = 1\n"
+"MULTIMESSAGE_VFD_TYPE = okdialog status\n"
+"MULTIMESSAGE_VFD_TITLE = VFD Error: 1\n"
+"MULTIMESSAGE_VFD_TEXT = This is the longer text FOR MESSAGE NUMBER 1\n"
+"MULTIMESSAGE_VFD_DETAILS = DETAILS for VFD error 1\n"
+"MULTIMESSAGE_VFD_ICON = WARNING\n"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:255 src/gui/qtdragon.adoc:216
@@ -11656,6 +11799,12 @@ msgid ""
 "MULTIMESSAGE_VFD_DETAILS = DETAILS for VFD error 2\n"
 "MULTIMESSAGE_VFD_ICON = INFO\n"
 msgstr ""
+"MULTIMESSAGE_VFD_NUMBER = 2\n"
+"MULTIMESSAGE_VFD_TYPE = nonedialog status\n"
+"MULTIMESSAGE_VFD_TITLE = VFD Error: 2\n"
+"MULTIMESSAGE_VFD_TEXT = This is the longer text FOR MESSAGE NUMBER 2\n"
+"MULTIMESSAGE_VFD_DETAILS = DETAILS for VFD error 2\n"
+"MULTIMESSAGE_VFD_ICON = INFO\n"
 
 #. type: delimited block -
 #: src/gui/gui-dev-reference.adoc:262
@@ -11668,6 +11817,12 @@ msgid ""
 "MULTIMESSAGE_VFD_DETAILS = We should do something about this message.\n"
 "MULTIMESSAGE_VFD_ICON = WARNING\n"
 msgstr ""
+"MULTIMESSAGE_VFD_NUMBER = 3\n"
+"MULTIMESSAGE_VFD_TYPE = status\n"
+"MULTIMESSAGE_VFD_TITLE = VFD Error: 3\n"
+"MULTIMESSAGE_VFD_TEXT = This is the longer text FOR Error MESSAGE NUMBER 3.\n"
+"MULTIMESSAGE_VFD_DETAILS = We should do something about this message.\n"
+"MULTIMESSAGE_VFD_ICON = WARNING\n"
 
 #. type: Title =
 #: src/code/writing-tests.adoc:2

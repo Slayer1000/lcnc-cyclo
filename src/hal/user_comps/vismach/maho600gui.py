@@ -35,7 +35,7 @@ class HalToolCylinder(CylinderZ):
     def coords(self):
         return (0, self.comp["tool-radius"], self.comp["tool-length"], self.comp["tool-radius"])
 
-c = hal.component("mahogui")
+c = hal.component("maho600gui")
 # table
 c.newpin("table", hal.HAL_FLOAT, hal.HAL_IN)
 # full width ways that table rides one

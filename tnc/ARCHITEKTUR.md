@@ -88,17 +88,31 @@ Einzelsatz, Fehlermarken und später den Satzvorlauf.
 
 Übersetzungsfehler werden gesammelt (nie Absturz), im Editor rot markiert und sperren NC-Start.
 
-**Zyklen** – zwei Umsetzungsarten (`cycles.py`):
-1. **`ngc`** – Zyklus als LinuxCNC-Unterprogramm `tnc/ngc/tnc_cyclNNN.ngc`, liest die
-   Q-Parameter zur Laufzeit. Für alles, was ohne Geometrieberechnung auskommt:
-   Bohren 200–209, 240, Gewinde 206/207/209, Taschen/Zapfen 251–258, Planfräsen 232/233,
-   Muster 220/221, Koordinatenumrechnung 7/8/10/11/26 (über G52/G10, G68 bzw. Skalierung).
-   Fertig: **200**.
-2. **`python`** – Bahn wird beim Übersetzen berechnet und als G-Code eingesetzt.
-   Für SL-/OCM-Zyklen (14, 20–24, 25, 270–275): Kontur aus `LBL` sammeln → Polygon mit
-   Bögen → Versatz/Ausräumen mit Clipper (`pyclipper`) → Bahnen mit Zustellung, Eintauchen
-   (senkrecht/helix/pendelnd nach `ANGLE`/`LCUTS`), Schlichtaufmaß. Parameter und
-   Formulare sind bereits hinterlegt; **Zyklus 22** ist der nächste Schritt.
+**Zyklen** – Katalog aller 118 TNC7-Zyklen in `klartext/data/zyklen_tnc7.json`
+(aus dem Zyklen-Handbuch extrahiert mit `tools/extract_cycles.py`: Dialogfrage,
+Eingabebereich, inkremental/absolut, Auswahlwerte, Kurzname, Beispielwert – keine
+Beschreibungstexte). Umsetzungsarten (`cycles.py`):
+1. **`ngc`** – LinuxCNC-Unterprogramm `tnc/ngc/tnc_cyclNNN.ngc`, liest die Q-Parameter zur
+   Laufzeit: **200**.
+2. **`python`** – Bahn wird beim Übersetzen berechnet (`cyclegen.py`, `slcycles.py`) und als
+   eingebettetes O-Unterprogramm **relativ zur Aufrufposition** (`#5420/#5421`) ausgegeben:
+   **201, 202, 203, 205, 206, 207, 208, 209, 240, 262** (Bohren/Gewinde),
+   **251, 252, 253, 256, 257, 232, 233** (Taschen, Nut, Zapfen, Planen),
+   **14, 20, 21, 22, 23, 24, 25** (SL: Taschen/Inseln mit pyclipper, Kontur-Modul `contour.py`
+   für L/CC/C/CR/CT/RND/CHF).
+3. **`def`** – im Übersetzer: **9, 10** (G10 L2 R), **12, 13** (M19), **32** (G64 P), **247**
+   (G54…), **220, 221** (Muster), `PATTERN DEF` POS/ROW/PAT/FRAME/CIRC/PITCHCIRC +
+   `CYCL CALL PAT`, `TRANS DATUM` (G52).
+Offen: 204, 241, 254, 258, 263–267, 8/11/26 (Spiegeln/Maßfaktor), OCM 27x/12xx,
+Zylindermantel 27–29/39, Antastzyklen.
+
+**Dialogführung mit Hilfsbildern** (`gui/cycleform.py`, `gui/helpimages.py`): Steht der
+Cursor auf einem `CYCL DEF`, zeigt der Arbeitsbereich *Formular* alle Parameter. Der aktive
+Parameter zeigt Dialogfrage, Eingabebereich, Auswahlwerte und ein eigenes Hilfsbild, in dem
+das zugehörige Maß orange hervorgehoben ist (Familien: Bohren/Gewinde, Rechteck-/Kreis-
+tasche, Zapfen, Nut, runde Nut, Vieleck, Planen, Muster Kreis/Linien, SL-Kontur,
+Koordinatenumrechnung). Enter = nächster Parameter, Werte gehen sofort in den NC-Satz,
+Bereichsverletzungen werden rot markiert.
 
 **Offene Klartext-Punkte und Lösungsweg**
 - *Sprünge* `FN 9–12 … GOTO LBL`: LinuxCNC kennt kein GOTO. Lösung: Programm mit Sprüngen
@@ -119,12 +133,12 @@ Q-Zuweisungen).
 
 | Stufe | Inhalt | Technik |
 |---|---|---|
-| 1 ✔ | Linienmodell, Rohteil (BLK FORM), abgefahrene Bahn, Werkzeug live | `tracer.py` (eigener RS274-Tracer, auch ohne LinuxCNC) |
-| 1b | Abgleich mit Original-Interpreter | LinuxCNC-Modul `gcode` (wie Axis); Test-Suite vergleicht Tracer ↔ `gcode` |
-| 2 | **Abtragssimulation** wie TNC-Testgrafik (Werkstück, Werkzeug, Restmaterial) | Tri-Dexel-Modell (3+2- und 5-Achs-fähig), Rechenkern in Rust neben SolidCraft, Darstellung OpenGL |
-| 3 | **Maschinenmodell**, Arbeitsraum, Endschalter | Kinematikbeschreibung aus INI/HAL; vismach-Modelle der Sim-Maschine; später eigenes Modellformat |
-| 4 | **Kollisionsüberwachung** (DCM-ähnlich) | Netze von Maschine, Spannmittel, Werkzeug/Halter; Abstandsabfragen (parry3d/SolidCraft-Kern), Vorab im Test, online über HAL-Komponente |
-| 5 | Soll-Ist-Vergleich mit CAD | SolidCraft-Booleans: CAD-Fertigteil minus simuliertes Werkstück |
+| 1 ✔ | Linienmodell, Rohteil (BLK FORM), abgefahrene Bahn, Werkzeug live | `tracer.py` (RS274-Tracer inkl. G41/G42 wie LinuxCNC, G43-Längenwechsel, G33.1) |
+| 1b ✔ | Abgleich mit Original-Interpreter | Testsuite: jedes Beispiel durch `rs274` (LinuxCNC-Interpreter) – Endpunkte identisch. `lcnc_preview.py` (gcode-Modul, RendererCanon) vorbereitet, aber M6 stürzt im master noch ab |
+| 2 ✔ | **Abtragssimulation** (Werkstück, Werkzeug, Restmaterial) | `dexel.py`: Z-Dexel-Höhenfeld (numpy), Schaft-/Kugel-/Bohrwerkzeug, geschwenktes Werkzeug als Kugelkette; Software-Renderer ohne OpenGL. Tri-Dexel (Hinterschnitte) und Rust-Kern folgen |
+| 3 ✔ | **Maschinenmodell**, Arbeitsraum, Endschalter | `machines/` (gemeinsame Beschreibung für vismach + TNC-Ansicht), `machinecheck.py` prüft Endschalter je Bahnpunkt |
+| 4 ✔ (einfach) | **Kollision** | Eilgang im Material, Schaft/Halter über LCUTS, Werkzeug unter Rohteil; Maschinenbauteile Kopf/Schlitten/Werkzeug gegen Tisch/Sattel/Rohteil (Hüllquader). Exakte Netze (parry3d/SolidCraft) und Spannmittel folgen |
+| 5 ✔ (STL) | Soll-Ist-Vergleich | STL-Fertigteil rastern, Differenz farbig (gelb/rot Restmaterial, blau zu tief). STEP über SolidCraft folgt |
 
 ## 5. SolidCraft als CAD-Kern (`solidcraft/`)
 
@@ -143,7 +157,14 @@ Anbindung in zwei Stufen: (1) `solidcraft-cli` als Prozess (Skripte/JSON, kein B
 für die GUI); (2) eigenes Crate `tnc-bridge` im SolidCraft-Workspace mit **pyo3**-Bindings für
 direkte Aufrufe aus Python (Netz holen, Kontur extrahieren, Abstand).
 
-## 6. Test-Maschine (`configs/sim/tnc/tnc7_5achs`)
+## 6. Test-Maschinen
+
+**`configs/sim/tnc/tnc7_4achs_xyzb`** – Modell der eigenen Fräse: Fahrständer, Tisch X 1000,
+Sattel Y 500, Z 700, Schwenkkopf B ±180° (Achse ∥ Y), Pivotlänge 150 mm. Neue Kinematik
+`src/emc/kinematics/xyzbh-kins.c` (switchkins: Identität ↔ TCP über M429/M428, auf der
+Steuerung nachgerechnet). Geometrie in `tnc/tnc7/machines`.
+
+**`configs/sim/tnc/tnc7_5achs`**
 
 XYZ + A (Schwenkbrücke) + C (Rundtisch), `xyzac-trt-kins` mit Umschaltung:
 `M129`→`M429` (Achsen direkt), `M128`→`M428` (TCP). 3D-Maschinenmodell über vismach,

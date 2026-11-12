@@ -7,13 +7,29 @@ Konzept und Fahrplan: [ARCHITEKTUR.md](ARCHITEKTUR.md).
 ## Schnellstart ohne Maschine
 
 ```sh
-pip install PyQt5            # (Debian/Ubuntu: apt install python3-pyqt5)
+pip install PyQt5 numpy pyclipper   # Debian/Ubuntu: apt install python3-pyqt5 python3-numpy python3-pyclipper
+                                    # Fedora/Nobara: dnf install python3-qt5 python3-numpy python3-pyclipper
 cd tnc
 python3 -m tnc7 --mock --open examples/BOHREN_200.h
 ```
 
 `--mock` simuliert die Achsen ohne LinuxCNC. NOT-AUS lösen → *Maschine* → *Manuell /
 Referenz anfahren* → *Alle Achsen* → *Programmlauf* → *Programm wählen* → **NC-Start**.
+
+## Was es kann (Stand)
+
+* TNC7-Aufbau mit allen Bereichen, Betriebsarten, Hell/Dunkel
+* Klartext live nach LinuxCNC-G-Code (umschaltbar), `.ngc` direkt bearbeitbar
+* 30+ Zyklen mit Bahnberechnung, dialoggeführtes Formular mit Hilfsbildern
+* Simulation: Linien, **Abtrag** (Werkstück), **Maschine**, Soll-Ist mit STL
+* Prüfungen: Endschalter, Eilgang im Material, Schaft/Halter, Kopf/Tisch-Kollision
+* Sim-Maschinen: 4-Achs XYZ+B-Schwenkkopf (eigene Kinematik), 5-Achs XYZAC
+
+## Mit LinuxCNC (4-Achs-Maschine XYZ+B)
+
+```sh
+linuxcnc ../configs/sim/tnc/tnc7_4achs_xyzb/tnc7_4achs.ini
+```
 
 ## Mit LinuxCNC (5-Achs-Simulationsmaschine)
 
@@ -41,4 +57,7 @@ python3 tnc/bin/klartext2ngc.py tnc/examples/BOHREN_200.h -o /tmp/bohren.ngc
 | `tnc7/backend` | LinuxCNC-Anbindung bzw. Simulation |
 | `ngc` | Zyklen als LinuxCNC-Unterprogramme (`tnc_cyclNNN.ngc`) |
 | `examples` | Beispielprogramme |
-| `tests` | `python3 -m pytest tests` |
+| `tnc7/sim` | Tracer, Abtrag (`dexel.py`), Maschinenprüfung (`machinecheck.py`) |
+| `tnc7/machines` | Maschinenbeschreibungen (Kinematikkette, Bauteile) |
+| `tools/extract_cycles.py` | erzeugt den Zyklus-Katalog aus dem Handbuch-Text |
+| `tests` | `python3 -m pytest tests` (mit `TNC_RS274=../bin/rs274` zusätzlich gegen den Original-Interpreter) |

@@ -172,7 +172,8 @@ GENERATED_MANPAGES :=
 ifeq ($(BUILD_GUI),yes)
 GUI_SUBDIRS := emc/usr_intf/touchy emc/usr_intf/stepconf emc/usr_intf/pncconf \
     emc/usr_intf/gremlin emc/usr_intf/gscreen emc/usr_intf/pyui emc/usr_intf/qtvcp \
-    emc/usr_intf/gmoccapy emc/usr_intf/qtplasmac emc/usr_intf/mdro
+    emc/usr_intf/gmoccapy emc/usr_intf/qtplasmac emc/usr_intf/mdro \
+    emc/usr_intf/tnc7
 endif
 
 SUBDIRS := \

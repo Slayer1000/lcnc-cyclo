@@ -1,0 +1,663 @@
+"""Übersetzer Klartext -> LinuxCNC-G-Code (RS274NGC).
+
+Grundsätze
+----------
+* Es wird *echter* LinuxCNC-G-Code erzeugt, den der Original-Interpreter ausführt.
+  Die Steuerungslogik von LinuxCNC (Bahnplanung, Kinematik, Werkzeugkorrektur)
+  bleibt unverändert.
+* Jede erzeugte G-Code-Zeile kennt ihren Klartext-Ursprungssatz (``blockmap``),
+  damit Ausführungscursor, Einzelsatz und Simulation am Klartext-Satz anzeigen.
+* Q-Parameter werden zu benannten LinuxCNC-Parametern (#<_q1> ...) und erst zur
+  Laufzeit ausgewertet. Inkrementale Koordinaten (IX ...) werden, wenn die Position
+  statisch bekannt ist, absolut ausgerechnet, sonst über die aktuellen Positions-
+  parameter #5420.. von LinuxCNC gebildet.
+* Zyklus-Parameter werden - wie an der TNC - beim CYCL DEF als Q-Parameter gesetzt
+  (#<_q200> = 2 ...). Der Zyklus selbst ist ein O-Wort-Unterprogramm
+  (tnc/ngc/tnc_cyclNNN.ngc), das diese Parameter liest.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass, field
+
+from .cycles import REGISTRY
+from .expr import ExprError, q_name, translate_expr
+from .parser import Block, Coord, ParseError, Program, Value, parse_program
+
+AXIS_INDEX = {a: i for i, a in enumerate("XYZABCUVW")}
+PLANE = {"Z": ("X", "Y", "G17"), "Y": ("Z", "X", "G18"), "X": ("Y", "Z", "G19")}
+
+# M-Funktionen, die an der TNC erst am Satzende wirken
+M_AT_END = {0, 1, 2, 5, 9, 30, 99}
+
+
+@dataclass
+class TranslatorConfig:
+    m128: str = "M428"  # TCP ein (Kinematik umschalten, Sim-Maschine XYZAC-TRT)
+    m129: str = "M429"  # TCP aus
+    comments: bool = True  # Klartext-Satz als Kommentar über jede Übersetzung
+    tool_names: dict = field(default_factory=dict)  # Werkzeugname -> Nummer
+    # Zyklus-Unterprogramme in die erzeugte Datei einbetten (eindeutige Zeilennummern für den
+    # Ausführungscursor, Datei läuft ohne SUBROUTINE_PATH). None = Paketverzeichnis tnc/ngc
+    inline_cycles: bool = True
+    cycle_dir: str | None = None
+
+
+@dataclass
+class Message:
+    line: int
+    text: str
+    severity: str = "error"  # error | warning
+
+    def __str__(self):
+        return f"Zeile {self.line + 1}: {self.text}"
+
+
+@dataclass
+class Result:
+    gcode_lines: list[str]
+    blockmap: list[int | None]  # je G-Code-Zeile: Klartext-Quellzeile
+    messages: list[Message]
+    program: Program
+    stock: dict | None = None  # BLK FORM: {"min": (x,y,z), "max": (x,y,z), "axis": "Z"}
+
+    @property
+    def gcode(self) -> str:
+        return "\n".join(self.gcode_lines) + "\n"
+
+    @property
+    def errors(self) -> list[Message]:
+        return [m for m in self.messages if m.severity == "error"]
+
+    def source_line_for(self, gcode_line: int) -> int | None:
+        if 0 <= gcode_line < len(self.blockmap):
+            return self.blockmap[gcode_line]
+        return None
+
+
+def _fmt(v: float) -> str:
+    if abs(v) < 5e-7:
+        return "0"
+    return f"{v:.4f}".rstrip("0").rstrip(".")
+
+
+class TranslateError(Exception):
+    pass
+
+
+class Translator:
+    def __init__(self, config: TranslatorConfig | None = None):
+        self.cfg = config or TranslatorConfig()
+
+    # ------------------------------------------------------------------ API
+    def translate_text(self, text: str, filename: str = "") -> Result:
+        program, perrors = parse_program(text)
+        return self.translate(program, perrors, filename)
+
+    def translate(self, program: Program, parse_errors=(), filename: str = "") -> Result:
+        self.out: list[str] = []
+        self.map: list[int | None] = []
+        self.msgs: list[Message] = [Message(e.line, e.msg) for e in parse_errors]
+        self.stock: dict = {}
+        self._ocount = 1000
+        self._used_cycles: set[int] = set()
+        self._reset_motion_state()
+        self.tool_axis = "Z"
+        self.active_cycle: Block | None = None
+        self.sl_contour: list = []
+        self.sl_data: Block | None = None
+
+        blocks = program.blocks
+        main, subs = self._split_main_and_subs(blocks)
+        rep_starts = self._find_section_repeats(main)
+        sub_labels = {self._label_key(b.data["label"]) for b in subs if b.kind == "LBL" and b.data["label"] != 0}
+
+        self._emit(None, "(Erzeugt vom linuxcncTNC Klartext-Uebersetzer - nicht von Hand aendern)")
+        if filename:
+            self._emit(None, f"(Quelle: {filename})")
+        unit = "G20" if program.unit == "INCH" else "G21"
+
+        # Unterprogramme zuerst: LinuxCNC überspringt sub-Definitionen beim Abarbeiten
+        cur_sub = None
+        for b in subs:
+            if b.kind == "LBL":
+                if cur_sub is not None:
+                    self._emit(b.line, f"o<{cur_sub}> endsub")
+                    cur_sub = None
+                if b.data["label"] != 0:
+                    cur_sub = self._label_key(b.data["label"])
+                    self._emit(b.line, f"o<{cur_sub}> sub")
+                    self._reset_motion_state()
+                continue
+            if cur_sub is None:
+                if b.kind not in ("STRUCT", "COMMENT", "END_PGM"):
+                    self.msgs.append(Message(b.line, "Satz nach Programmende ausserhalb eines LBL wird ignoriert", "warning"))
+                continue
+            self._block(b, blocks, sub_labels, rep_starts)
+        if cur_sub is not None:
+            self.msgs.append(Message(subs[-1].line, f"LBL {cur_sub} ohne abschliessendes LBL 0"))
+            self._emit(None, f"o<{cur_sub}> endsub")
+
+        self._reset_motion_state()
+        self._emit(None, f"G17 {unit} G40 G49 G80 G90 G94 G64")
+        open_reps: dict = {}
+        self._open_reps = open_reps
+        for b in main:
+            if b.kind == "LBL" and b.data["label"] != 0:
+                key = self._label_key(b.data["label"])
+                if key in rep_starts:
+                    o = self._onum()
+                    open_reps[key] = o
+                    count = rep_starts[key] + 1
+                    self._emit(b.line, f"o{o} repeat [{count}]")
+                    self._reset_motion_state()
+                continue
+            self._block(b, blocks, sub_labels, rep_starts)
+        self._emit(None, "M2")
+        if self.cfg.inline_cycles and self._used_cycles:
+            self._inline_cycles(filename)
+        return Result(self.out, self.map, self.msgs, program, self.stock or None)
+
+    def _inline_cycles(self, filename):
+        import os
+
+        d = self.cfg.cycle_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__)))), "ngc")
+        ins, imap = [], []
+        for num in sorted(self._used_cycles):
+            path = os.path.join(d, f"tnc_cycl{num}.ngc")
+            try:
+                with open(path, encoding="utf-8") as f:
+                    lines = f.read().splitlines()
+            except OSError:
+                self.msgs.append(Message(0, f"Zyklusdatei {path} fehlt", "warning"))
+                continue
+            while lines and lines[-1].strip().upper() in ("M2", "M30", "%", ""):
+                lines.pop()
+            ins += [f"(Zyklus {num} eingebettet aus tnc_cycl{num}.ngc)"] + lines
+            imap += [None] * (len(lines) + 1)
+        pos = 2 if filename else 1
+        self.out[pos:pos] = ins
+        self.map[pos:pos] = imap
+
+    # ------------------------------------------------------------ Struktur
+    def _split_main_and_subs(self, blocks):
+        for i, b in enumerate(blocks):
+            ms = b.data.get("m", []) if b.kind in ("M", "L", "STOP") else []
+            if b.kind == "END_PGM" or 30 in ms or 2 in ms:
+                return blocks[: i + 1], blocks[i + 1 :]
+        return blocks, []
+
+    def _find_section_repeats(self, main):
+        """LBL n ... CALL LBL n REP k im Hauptprogramm = Programmteil-Wiederholung."""
+        reps, open_labels = {}, set()
+        for b in main:
+            if b.kind == "LBL" and b.data["label"] != 0:
+                open_labels.add(self._label_key(b.data["label"]))
+            elif b.kind == "CALL_LBL":
+                key = self._label_key(b.data["label"])
+                if key in open_labels:
+                    reps[key] = b.data["rep"]
+        return reps
+
+    @staticmethod
+    def _label_key(label) -> str:
+        if isinstance(label, int):
+            return f"lbl_{label}"
+        return "lbl_" + re.sub(r"[^a-z0-9_]", "_", str(label).lower())
+
+    def _onum(self) -> int:
+        self._ocount += 1
+        return self._ocount
+
+    def _reset_motion_state(self):
+        self.pos: dict[str, float | None] = {a: None for a in "XYZABCUVW"}
+        self.cc: tuple | None = None  # (u, v) als Text + statisch
+        self.comp = "R0"
+        self.feed_text: str | None = None
+        self.tool_feed: str | None = None
+        self.pending_corner: list[str] | None = None
+        self.tool_dr: float = 0.0
+
+    # ------------------------------------------------------------ Ausgabe
+    def _emit(self, line: int | None, text: str):
+        self.out.append(text)
+        self.map.append(line)
+
+    def _err(self, b: Block, text: str):
+        self.msgs.append(Message(b.line, text))
+        self._emit(b.line, f"(FEHLER: {text})")
+
+    def _warn(self, b: Block, text: str):
+        self.msgs.append(Message(b.line, text, "warning"))
+
+    def _value(self, v: Value) -> tuple[str, float | None]:
+        if v.is_param:
+            name = q_name(v.body)
+            return (f"[-{name}]" if v.sign < 0 else name), None
+        n = v.number()
+        return _fmt(n), n
+
+    # ------------------------------------------------------------ Sätze
+    def _block(self, b: Block, blocks, sub_labels, rep_starts):
+        if self.cfg.comments and b.kind not in ("STRUCT", "COMMENT", "LBL"):
+            src = b.text.split("\n")[0].replace("(", "<").replace(")", ">")
+            num = f"{b.number} " if b.number is not None else ""
+            self._emit(b.line, f"({num}{src})")
+        handler = getattr(self, "_k_" + b.kind, None)
+        try:
+            if b.skip:
+                o = self._onum()
+                self._emit(b.line, f"o{o} if [#<_tnc_skip> EQ 0]")
+            if handler is None:
+                self._err(b, f"Satzart {b.kind} wird noch nicht unterstützt")
+            else:
+                handler(b, blocks=blocks, sub_labels=sub_labels, rep_starts=rep_starts)
+            if b.skip:
+                self._emit(b.line, f"o{o} endif")
+        except (TranslateError, ExprError) as e:
+            self._err(b, str(e))
+
+    def _k_STRUCT(self, b, **_):
+        if self.cfg.comments and b.comment:
+            self._emit(b.line, f"(* {b.comment.replace('(', '<').replace(')', '>')})")
+
+    def _k_COMMENT(self, b, **_):
+        pass
+
+    def _k_BEGIN_PGM(self, b, **_):
+        pass
+
+    def _k_END_PGM(self, b, **_):
+        pass
+
+    def _k_LBL(self, b, **_):
+        pass  # wird in translate() behandelt
+
+    def _k_BLK_FORM(self, b, **_):
+        vals = {c.axis: c.value.number() for c in b.data["coords"]}
+        if b.data["which"] == "0.1":
+            self.stock["axis"] = b.data.get("tool_axis", "Z")
+            self.stock["min"] = tuple(vals.get(a, 0.0) for a in "XYZ")
+        elif b.data["which"] == "0.2":
+            mn = self.stock.get("min", (0.0, 0.0, 0.0))
+            incr = {c.axis: c.incremental for c in b.data["coords"]}
+            self.stock["max"] = tuple(
+                (mn[i] + vals.get(a, 0.0)) if incr.get(a) else vals.get(a, 0.0) for i, a in enumerate("XYZ")
+            )
+        else:
+            self._warn(b, "BLK FORM CYLINDER: Simulation zeigt vorerst Quader")
+
+    def _k_TOOL_CALL(self, b, **_):
+        d = b.data
+        words = []
+        if "tool" in d:
+            t = d["tool"]
+            if isinstance(t, str):
+                if t not in self.cfg.tool_names:
+                    raise TranslateError(f'Werkzeugname "{t}" nicht in der Werkzeugtabelle')
+                t = self.cfg.tool_names[t]
+            axis = d.get("axis", "Z")
+            if axis != "Z":
+                self._warn(b, f"Werkzeugachse {axis}: LinuxCNC-Längenkorrektur wirkt vorerst nur in Z")
+            self.tool_axis = axis
+            self._emit(b.line, f"T{t} M6")
+            self._emit(b.line, f"{PLANE[axis][2]} G43 H{t}")
+            self.pos = {a: None for a in self.pos}
+        if "dl" in d:
+            txt, _ = self._value(d["dl"])
+            self._emit(b.line, f"G43.2 Z{txt}")
+        if "dr" in d:
+            n = d["dr"].number()
+            if n is None:
+                raise TranslateError("DR mit Q-Parameter wird noch nicht unterstützt")
+            self.tool_dr = n
+        if "s" in d:
+            words.append("S" + self._value(d["s"])[0])
+        if "f" in d:
+            ftxt = self._value(d["f"])[0]
+            self._emit(b.line, f"#<_tnc_fauto> = {ftxt}")
+            self.tool_feed = "#<_tnc_fauto>"
+            words.append("F" + ftxt)
+            self.feed_text = ftxt
+        if words:
+            self._emit(b.line, " ".join(words))
+
+    def _k_TOOL_DEF(self, b, **_):
+        self._warn(b, "TOOL DEF (Werkzeug vorbereiten) wird ignoriert")
+
+    def _k_QFORMULA(self, b, **_):
+        target = q_name(b.data["target"])
+        txt, _ = translate_expr(b.data["expr"])
+        self._emit(b.line, f"{target} = [{txt}]")
+
+    def _k_STOP(self, b, **_):
+        self._emit_m(b, b.data.get("m", []), before=True)
+        self._emit(b.line, "M0")
+        self._emit_m(b, b.data.get("m", []), before=False)
+
+    def _k_M(self, b, **_):
+        self._emit_m(b, b.data["m"], before=True)
+        self._emit_m(b, b.data["m"], before=False)
+
+    def _k_TCPM(self, b, **_):
+        self._emit(b.line, self.cfg.m128 if b.data["on"] else self.cfg.m129)
+
+    def _k_CALL_PGM(self, b, **_):
+        name = re.sub(r"\.h$", "", b.data["path"].split("/")[-1], flags=re.I)
+        self._warn(b, "CALL PGM: aufgerufenes Programm muss als <name>.ngc im SUBROUTINE_PATH liegen")
+        self._emit(b.line, f"o<{name.lower()}> call")
+        self.pos = {a: None for a in self.pos}
+
+    def _k_CALL_LBL(self, b, sub_labels, rep_starts, **_):
+        key = self._label_key(b.data["label"])
+        if key in getattr(self, "_open_reps", {}):
+            o = self._open_reps.pop(key)
+            self._emit(b.line, f"o{o} endrepeat")
+        elif key in sub_labels:
+            rep = b.data["rep"]
+            if rep:
+                o = self._onum()
+                self._warn(b, "CALL LBL mit REP auf ein Unterprogramm: wird REP-mal aufgerufen")
+                self._emit(b.line, f"o{o} repeat [{rep}]")
+                self._emit(b.line, f"o<{key}> call")
+                self._emit(b.line, f"o{o} endrepeat")
+            else:
+                self._emit(b.line, f"o<{key}> call")
+        else:
+            raise TranslateError(f"LBL {b.data['label']} nicht gefunden")
+        self.pos = {a: None for a in self.pos}
+
+    # ------------------------------------------------------------ Zyklen
+    def _k_CYCL_DEF(self, b, **_):
+        num = b.data["cycle"]
+        sub = b.data["sub"]
+        cyc = REGISTRY.get(num)
+        if num == 14:
+            if sub == 1:
+                labels = re.findall(r'\d+|"[^"]+"', b.data["head"].replace("KONTURLABEL", ""))
+                self.sl_contour = labels
+            return
+        if cyc is None:
+            raise TranslateError(f"Zyklus {num} ist noch nicht hinterlegt")
+        params = b.data["params"]
+        for p in cyc.params:
+            v = params.get(p.q)
+            if v is None:
+                self._warn(b, f"Q{p.q} fehlt, Vorgabewert {p.default:g} verwendet")
+                txt = _fmt(p.default)
+            elif v.text.upper().endswith("PREDEF"):
+                txt = _fmt(p.default)
+            elif v.text.upper().endswith("FAUTO"):
+                if not self.tool_feed:
+                    raise TranslateError(f"Q{p.q}=FAUTO ohne F im TOOL CALL")
+                txt = self.tool_feed
+            elif v.text.upper().endswith("FMAX"):
+                txt = "99999"
+            else:
+                txt = self._value(v)[0]
+            self._emit(b.line, f"#<_q{p.q}> = {txt}")
+        if num == 20:
+            self.sl_data = b
+        if cyc.call_active:
+            self.active_cycle = b
+
+    def _call_cycle(self, b):
+        if self.active_cycle is None:
+            raise TranslateError("Zyklusaufruf ohne vorherige CYCL DEF")
+        num = self.active_cycle.data["cycle"]
+        cyc = REGISTRY[num]
+        if cyc.impl == "ngc":
+            if self.comp != "R0":
+                raise TranslateError("Zyklusaufruf mit aktiver Radiuskorrektur RL/RR nicht erlaubt")
+            self._emit(b.line, f"o<tnc_cycl{num}> call")
+            self._used_cycles.add(num)
+            self.pos[self.tool_axis] = None
+        else:
+            raise TranslateError(f"Zyklus {num} {cyc.name}: Bahnberechnung folgt (siehe Roadmap)")
+
+    def _k_CYCL_CALL(self, b, **_):
+        self._emit_m(b, b.data.get("m", []), before=True)
+        self._call_cycle(b)
+        self._emit_m(b, b.data.get("m", []), before=False)
+
+    # ------------------------------------------------------------ Bahn
+    def _coord_words(self, b: Block, coords: list[Coord], update=True) -> tuple[list[str], dict]:
+        words, newpos = [], {}
+        for c in coords:
+            txt, val = self._value(c.value)
+            cur = self.pos.get(c.axis)
+            if c.incremental:
+                if val is not None and cur is not None:
+                    v = cur + val
+                    words.append(f"{c.axis}{_fmt(v)}")
+                    newpos[c.axis] = v
+                else:
+                    words.append(f"{c.axis}[#{5420 + AXIS_INDEX[c.axis]}+{txt}]")
+                    newpos[c.axis] = None
+            else:
+                words.append(f"{c.axis}{txt}" if not txt.startswith("[") else f"{c.axis}{txt}")
+                newpos[c.axis] = val
+        if update:
+            self.pos.update(newpos)
+        return words, newpos
+
+    def _comp_word(self, b: Block) -> str:
+        rc = b.data.get("radius_comp")
+        if rc is None or rc == self.comp:
+            return ""
+        if rc in ("R+", "R-"):
+            raise TranslateError("R+/R- (Paraxiale Korrektur) wird nicht unterstützt")
+        prev, self.comp = self.comp, rc
+        if rc == "R0":
+            return "G40"
+        g = "G41" if rc == "RL" else "G42"
+        if prev != "R0":
+            raise TranslateError("Wechsel RL<->RR ohne R0 dazwischen ist in LinuxCNC nicht möglich")
+        if self.tool_dr:
+            return f"{g}.1 D[#5410+{_fmt(2 * self.tool_dr)}]"
+        return g
+
+    def _feed(self, b: Block) -> tuple[str, str]:
+        """-> (Bewegungsart G0/G1, F-Wort)"""
+        f = b.data.get("feed")
+        if f == "FMAX":
+            return "G0", ""
+        if f == "FAUTO":
+            if not self.tool_feed:
+                raise TranslateError("FAUTO ohne F im TOOL CALL")
+            self.feed_text = self.tool_feed
+            return "G1", f"F{self.tool_feed}"
+        if isinstance(f, Value):
+            self.feed_text = self._value(f)[0]
+            return "G1", f"F{self.feed_text}"
+        return "G1", ""
+
+    def _emit_m(self, b: Block, ms: list[int], before: bool):
+        words = []
+        for m in ms:
+            at_end = m in M_AT_END
+            if at_end == before:
+                continue
+            if m in (91, 92):
+                continue  # wird an der Bewegung behandelt
+            if m == 99:
+                self._call_cycle(b)
+            elif m == 30:
+                pass  # Programmende -> M2 am Dateiende
+            elif m == 13:
+                words += ["M3", "M8"]
+            elif m == 14:
+                words += ["M4", "M8"]
+            elif m == 128:
+                words.append(self.cfg.m128)
+            elif m == 129:
+                words.append(self.cfg.m129)
+            elif m in (126, 127):
+                self._warn(b, f"M{m} (Rundachsen wegoptimiert) wird ignoriert")
+            else:
+                words.append(f"M{m}")
+        if words:
+            # LinuxCNC erlaubt nur je ein M aus derselben modalen Gruppe pro Zeile
+            for w in words:
+                self._emit(b.line, w)
+
+    def _k_L(self, b, blocks, **_):
+        ms = b.data.get("m", [])
+        self._emit_m(b, ms, before=True)
+        start = dict(self.pos)
+        comp = self._comp_word(b)
+        g, fw = self._feed(b)
+        coords = b.data["coords"]
+        words, _ = self._coord_words(b, coords)
+        corner = self._lookahead_corner(b, blocks, start)
+        if corner:
+            # Endpunkt auf ersten Tangentialpunkt von RND/CHF verkürzen
+            (t1u, t1v), arc = corner
+            u, v, _ = PLANE[self.tool_axis]
+            words = [w for w in words if w[0] not in (u, v)] + [f"{u}{_fmt(t1u)}", f"{v}{_fmt(t1v)}"]
+            self.pending_corner = arc
+        if not words and not comp:
+            if not ms:
+                self._warn(b, "L-Satz ohne Koordinaten")
+        else:
+            prefix = "G53 " if 91 in ms else ""
+            self._emit(b.line, " ".join(x for x in (prefix + g, comp, *words, fw) if x))
+        self._emit_m(b, ms, before=False)
+
+    def _k_CC(self, b, **_):
+        u, v, _ = PLANE[self.tool_axis]
+        coords = b.data["coords"]
+        if not coords:
+            if self.pos[u] is None or self.pos[v] is None:
+                raise TranslateError("CC ohne Koordinaten: letzte Position nicht bekannt")
+            self.cc = (self.pos[u], self.pos[v])
+            return
+        res = {}
+        for c in coords:
+            txt, val = self._value(c.value)
+            base = self.cc[0 if c.axis == u else 1] if (self.cc and c.incremental) else None
+            if c.incremental:
+                if base is None or val is None:
+                    raise TranslateError("Inkrementaler Kreismittelpunkt nur mit bekanntem vorherigem CC")
+                val = base + val
+            res[c.axis] = val if val is not None else txt
+        # fehlende Achse: letzte Position
+        cu = res.get(u, self.pos[u])
+        cv = res.get(v, self.pos[v])
+        if cu is None or cv is None:
+            raise TranslateError("CC: Mittelpunkt nicht vollständig bestimmbar")
+        self.cc = (cu, cv)
+
+    def _k_C(self, b, **_):
+        if self.cc is None:
+            raise TranslateError("C ohne vorheriges CC")
+        u, v, plane = PLANE[self.tool_axis]
+        ms = b.data.get("m", [])
+        self._emit_m(b, ms, before=True)
+        su, sv = self.pos[u], self.pos[v]
+        comp = self._comp_word(b)
+        _, fw = self._feed(b)
+        words, _ = self._coord_words(b, b.data["coords"])
+        g = "G3" if b.data["dir"] == "+" else "G2"
+        iw = self._center_offset("I", self.cc[0], su, u)
+        jw = self._center_offset("J", self.cc[1], sv, v)
+        self._emit(b.line, " ".join(x for x in (g, comp, *words, iw, jw, fw) if x))
+        self._emit_m(b, ms, before=False)
+
+    def _center_offset(self, letter, center, start, axis):
+        if isinstance(center, (int, float)) and start is not None:
+            return f"{letter}{_fmt(center - start)}"
+        ctext = _fmt(center) if isinstance(center, (int, float)) else center
+        return f"{letter}[{ctext}-#{5420 + AXIS_INDEX[axis]}]"
+
+    def _k_CR(self, b, **_):
+        ms = b.data.get("m", [])
+        self._emit_m(b, ms, before=True)
+        comp = self._comp_word(b)
+        _, fw = self._feed(b)
+        words, _ = self._coord_words(b, b.data["coords"])
+        g = "G3" if b.data["dir"] == "+" else "G2"
+        r = self._value(b.data["radius"])[0]
+        self._emit(b.line, " ".join(x for x in (g, comp, *words, f"R{r}", fw) if x))
+        self._emit_m(b, ms, before=False)
+
+    def _k_CT(self, b, **_):
+        raise TranslateError("CT (tangentialer Kreis) folgt mit dem Kontur-Modul")
+
+    # RND / CHF ------------------------------------------------------------
+    def _lookahead_corner(self, b, blocks, start):
+        idx = next((i for i, x in enumerate(blocks) if x is b), None)
+        if idx is None or idx + 2 >= len(blocks):
+            return None
+        nxt = blocks[idx + 1]
+        if nxt.kind not in ("RND", "CHF"):
+            return None
+        after = blocks[idx + 2]
+        if after.kind != "L":
+            raise TranslateError(f"{nxt.kind}: vorerst nur zwischen zwei Geraden (L) möglich")
+        u, v, _ = PLANE[self.tool_axis]
+        p0 = (start[u], start[v])
+        p1 = (self.pos[u], self.pos[v])
+        if None in p0 or None in p1:
+            raise TranslateError(f"{nxt.kind}: Positionen müssen bekannt sein (keine Q-Parameter)")
+        p2 = list(p1)
+        for c in after.data["coords"]:
+            if c.axis not in (u, v):
+                continue
+            val = c.value.number()
+            if val is None:
+                raise TranslateError(f"{nxt.kind}: Folgesatz mit Q-Parameter nicht unterstützt")
+            i = 0 if c.axis == u else 1
+            p2[i] = p1[i] + val if c.incremental else val
+        size = nxt.data["size"].number()
+        if size is None:
+            raise TranslateError(f"{nxt.kind}: Größe als Q-Parameter nicht unterstützt")
+        a = (p0[0] - p1[0], p0[1] - p1[1])
+        c = (p2[0] - p1[0], p2[1] - p1[1])
+        la, lc = math.hypot(*a), math.hypot(*c)
+        if la < 1e-9 or lc < 1e-9:
+            raise TranslateError(f"{nxt.kind}: Geraden ohne Länge")
+        ua, uc = (a[0] / la, a[1] / la), (c[0] / lc, c[1] / lc)
+        cosang = max(-1.0, min(1.0, ua[0] * uc[0] + ua[1] * uc[1]))
+        ang = math.acos(cosang)
+        if ang < 1e-6 or abs(ang - math.pi) < 1e-6:
+            raise TranslateError(f"{nxt.kind}: Geraden sind parallel")
+        d = size / math.tan(ang / 2) if nxt.kind == "RND" else size
+        if d > la + 1e-9 or d > lc + 1e-9:
+            raise TranslateError(f"{nxt.kind} {size:g} ist zu groß für die angrenzenden Geraden")
+        t1 = (p1[0] + ua[0] * d, p1[1] + ua[1] * d)
+        t2 = (p1[0] + uc[0] * d, p1[1] + uc[1] * d)
+        if nxt.kind == "RND":
+            d1 = (-ua[0], -ua[1])
+            cross = d1[0] * uc[1] - d1[1] * uc[0]
+            g = "G3" if cross > 0 else "G2"
+            seg = f"{g} {u}{_fmt(t2[0])} {v}{_fmt(t2[1])} R{_fmt(size)}"
+        else:
+            seg = f"G1 {u}{_fmt(t2[0])} {v}{_fmt(t2[1])}"
+        self.pos[u], self.pos[v] = t1
+        return t1, [seg, t2]
+
+    def _corner(self, b):
+        if not self.pending_corner:
+            raise TranslateError(f"{b.kind} muss zwischen zwei Geraden stehen")
+        seg, t2 = self.pending_corner
+        self.pending_corner = None
+        f = b.data.get("feed")
+        if isinstance(f, Value):
+            seg += f" F{self._value(f)[0]}"
+        self._emit(b.line, seg)
+        u, v, _ = PLANE[self.tool_axis]
+        self.pos[u], self.pos[v] = t2
+
+    def _k_RND(self, b, **_):
+        self._corner(b)
+
+    def _k_CHF(self, b, **_):
+        self._corner(b)
+
+
+def translate(text: str, filename: str = "", config: TranslatorConfig | None = None) -> Result:
+    return Translator(config).translate_text(text, filename)

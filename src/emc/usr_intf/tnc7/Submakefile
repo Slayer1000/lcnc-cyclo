@@ -1,0 +1,8 @@
+# linuxcncTNC: TNC7-Oberfläche (Python-Paket liegt in <repo>/tnc)
+PYTARGETS += ../bin/tnc7 ../bin/klartext2ngc
+../bin/tnc7: ../tnc/bin/tnc7.py
+	@$(ECHO) Copying python script $(notdir $@)
+	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@
+../bin/klartext2ngc: ../tnc/bin/klartext2ngc.py
+	@$(ECHO) Copying python script $(notdir $@)
+	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@

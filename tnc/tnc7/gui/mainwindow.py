@@ -1,0 +1,631 @@
+"""Hauptfenster und Steuerungslogik der TNC7-Oberfläche."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+
+from PyQt5.QtCore import QObject, Qt, QTimer, pyqtSignal
+from PyQt5.QtWidgets import (
+    QApplication, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QHBoxLayout,
+    QInputDialog, QLabel, QMainWindow, QMessageBox, QSpinBox, QStackedWidget, QVBoxLayout, QWidget,
+)
+
+from .. import NGC_DIR, TNC_ROOT
+from ..klartext import Translator, TranslatorConfig
+from ..klartext.expr import try_eval
+from ..klartext.format import new_program
+from ..sim.tracer import Tracer
+from . import theme
+from .frame import AppBar, Application, FunctionBar, InfoBar, OemBar, TncBar, fbutton
+from .program import KeyboardWS, ProgramWS
+from .simulation import SimulationWS
+from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS, ToolTableWS
+
+MODES = [
+    ("start", "Start", "home"),
+    ("files", "Dateien", "files"),
+    ("tables", "Tabellen", "tables"),
+    ("program", "Program-\nmieren", "program"),
+    ("manual", "Manuell", "manual"),
+    ("run", "Programm-\nlauf", "run"),
+]
+MODE_TITLES = {"start": "Start", "files": "Dateien", "tables": "Tabellen", "program": "Programmieren",
+               "manual": "Manuell", "run": "Programmlauf"}
+
+
+@dataclass
+class ProgramDoc:
+    path: str
+    text: str
+    kind: str  # "h" (Klartext) | "ngc" (G-Code direkt)
+    result: object = None  # Übersetzungsergebnis (Klartext)
+    trace: object = None
+    trace_errors: list = field(default_factory=list)
+    gcode_path: str = ""
+    modified: bool = False
+
+    @property
+    def name(self):
+        return os.path.basename(self.path) + (" *" if self.modified else "")
+
+    def gcode_line_to_source(self, n: int) -> int:
+        if self.kind == "ngc":
+            return n
+        if self.result is None:
+            return -1
+        src = self.result.source_line_for(n)
+        return -1 if src is None else src
+
+
+class Controller(QObject):
+    stateChanged = pyqtSignal(object)
+    modeChanged = pyqtSignal(str)
+    docsChanged = pyqtSignal()
+    currentDocChanged = pyqtSignal(object)
+    runDocChanged = pyqtSignal(object)
+    docCompiled = pyqtSignal(object)
+
+    def __init__(self, backend, ini_path=None, dark=False):
+        super().__init__()
+        self.backend = backend
+        self.ini_path = ini_path
+        self.palette = theme.DARK if dark else theme.LIGHT
+        st = backend.poll()
+        self.axes = st.axes
+        ini_dir = os.path.dirname(os.path.abspath(ini_path)) if ini_path else os.getcwd()
+
+        def ini(sec, key, default=None):
+            return backend.ini_value(sec, key, default)
+
+        prefix = ini("DISPLAY", "PROGRAM_PREFIX", None)
+        self.program_dir = os.path.abspath(os.path.join(ini_dir, os.path.expanduser(prefix))) if prefix else \
+            os.path.join(TNC_ROOT, "examples")
+        if not os.path.isdir(self.program_dir):
+            self.program_dir = os.path.join(TNC_ROOT, "examples")
+        sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
+        self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
+        self.cfg = TranslatorConfig(m128=ini("TNC", "M128", "M428"), m129=ini("TNC", "M129", "M429"))
+        self.work_dir = os.path.expanduser(ini("TNC", "WORK_DIR", "~/.tnc7"))
+        os.makedirs(os.path.join(self.work_dir, "ngc"), exist_ok=True)
+        self.jog_speed = float(ini("DISPLAY", "DEFAULT_LINEAR_VELOCITY", 16.6)) * 60
+        self.manual_speed = 1000.0
+        self.jog_step = 0.0
+        self.single_block = False
+        self.mode = "start"
+        self.app_key = ""
+        self.docs: list[ProgramDoc] = []
+        self.tool_names = {}
+        self.current_doc: ProgramDoc | None = None
+        self.run_doc: ProgramDoc | None = None
+        self.mdi_doc = self._load_or_create(os.path.join(self.work_dir, "$mdi.h"), "0 BEGIN PGM $MDI MM\n1 L Z+50 R0 FMAX\n2 END PGM $MDI MM\n")
+        self._last_line = -2
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self._poll)
+        self.timer.start(50)
+        self.notifier = None
+
+    # ---------------------------------------------------------------- Status
+    def _poll(self):
+        st = self.backend.poll()
+        for m in self.backend.messages():
+            self.notify(m.kind, m.text)
+        self.stateChanged.emit(st)
+
+    def notify(self, kind, text):
+        if self.notifier:
+            self.notifier(kind, text)
+
+    def set_mode(self, mode):
+        self.mode = mode
+        self.modeChanged.emit(mode)
+
+    # ---------------------------------------------------------------- Dokumente
+    def _load_or_create(self, path, default):
+        if not os.path.exists(path):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(default)
+        return self.load_doc(path, register=False)
+
+    def load_doc(self, path, register=True) -> ProgramDoc:
+        for d in self.docs:
+            if os.path.abspath(d.path) == os.path.abspath(path):
+                return d
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        kind = "ngc" if path.lower().endswith((".ngc", ".nc")) else "h"
+        doc = ProgramDoc(path, text, kind)
+        self.compile(doc)
+        if register:
+            self.docs.append(doc)
+            self.docsChanged.emit()
+        return doc
+
+    def open_in_editor(self, path):
+        doc = self.load_doc(path)
+        self.set_current_doc(doc)
+        self.set_mode("program")
+
+    def set_current_doc(self, doc):
+        self.current_doc = doc
+        self.currentDocChanged.emit(doc)
+
+    def new_doc(self):
+        name, ok = QInputDialog.getText(None, "Neue Datei", "Programmname (Klartext .h oder G-Code .ngc):",
+                                        text="NEU.h")
+        if not ok or not name.strip():
+            return
+        name = name.strip()
+        if not name.lower().endswith((".h", ".ngc", ".nc")):
+            name += ".h"
+        path = os.path.join(self.program_dir, name)
+        if os.path.exists(path):
+            QMessageBox.warning(None, "Neue Datei", "Datei existiert bereits.")
+            return
+        base = os.path.splitext(name)[0].upper()
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new_program(base) if name.lower().endswith(".h") else "G17 G21 G90\nM2\n")
+        self.open_in_editor(path)
+
+    def close_doc(self, doc):
+        if doc in self.docs:
+            self.docs.remove(doc)
+            if self.current_doc is doc:
+                self.set_current_doc(self.docs[-1] if self.docs else None)
+            self.docsChanged.emit()
+
+    def save_doc(self, doc):
+        if doc is None:
+            return
+        with open(doc.path, "w", encoding="utf-8") as f:
+            f.write(doc.text)
+        doc.modified = False
+        self.docsChanged.emit()
+        self.notify("info", f"{os.path.basename(doc.path)} gespeichert")
+
+    def update_text(self, doc, text):
+        if doc is None or doc.text == text:
+            return
+        doc.text = text
+        doc.modified = True
+        self.compile(doc)
+        self.docsChanged.emit()
+
+    def compile(self, doc):
+        """Klartext übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen."""
+        self.cfg.tool_names = self.tool_names
+        if doc.kind == "h":
+            doc.result = Translator(self.cfg).translate_text(doc.text, os.path.basename(doc.path))
+            gcode = doc.result.gcode
+        else:
+            doc.result = None
+            gcode = doc.text
+        base = os.path.splitext(os.path.basename(doc.path))[0]
+        doc.gcode_path = os.path.join(self.work_dir, "ngc", base.replace("$", "_") + ".ngc")
+        with open(doc.gcode_path, "w", encoding="utf-8") as f:
+            f.write(gcode)
+        doc.trace = Tracer(self.subpath).trace_text(gcode, doc.gcode_path)
+        doc.trace_errors = list(doc.trace.errors)
+        self.docCompiled.emit(doc)
+
+    # ---------------------------------------------------------------- Maschine
+    def toggle_estop(self):
+        st = self.backend.poll()
+        self.backend.estop_reset() if st.estop else self.backend.estop()
+
+    def toggle_power(self):
+        st = self.backend.poll()
+        self.backend.machine_off() if st.machine_on else self.backend.machine_on()
+
+    def set_override(self, key, v):
+        {"F": self.backend.set_feed_override, "FMAX": self.backend.set_rapid_override,
+         "S": self.backend.set_spindle_override}[key](v)
+
+    def select_run_doc(self, path):
+        doc = self.load_doc(path)
+        if doc.result is not None and doc.result.errors:
+            self.notify("error", f"{os.path.basename(path)}: {len(doc.result.errors)} Fehler – bitte im Programmieren korrigieren")
+        self.run_doc = doc
+        self.backend.program_open(doc.gcode_path)
+        self.runDocChanged.emit(doc)
+        self.set_mode("run")
+
+    def nc_start(self):
+        st = self.backend.poll()
+        if self.mode == "run":
+            if self.run_doc is None:
+                self.notify("error", "Kein Programm gewählt")
+                return
+            if st.interp == "paused" or st.paused:
+                self.backend.step() if self.single_block else self.backend.resume()
+                return
+            if st.interp != "idle":
+                return
+            self.compile(self.run_doc)
+            if self.run_doc.result is not None and self.run_doc.result.errors:
+                self.notify("error", "Programm enthält Übersetzungsfehler – Start gesperrt")
+                return
+            self.backend.program_open(self.run_doc.gcode_path)
+            self.backend.run(0, self.single_block)
+        elif self.mode == "manual" and self.app_key == "mdi":
+            self.run_mdi_block()
+
+    def nc_stop(self):
+        st = self.backend.poll()
+        if st.interp in ("reading", "waiting") and not st.paused:
+            self.backend.pause()
+        else:
+            self.backend.abort()
+
+    def run_mdi_block(self):
+        doc = self.mdi_doc
+        if self.mdi_ws is not None:
+            self.update_text(doc, self.mdi_ws.text())
+            line = self.mdi_ws.current_line()
+        else:
+            line = 1
+        if doc.result is None:
+            return
+        lines = [g for g, src in zip(doc.result.gcode_lines, doc.result.blockmap)
+                 if src == line and not g.startswith("(")]
+        errs = [m for m in doc.result.errors if m.line == line]
+        if errs:
+            self.notify("error", str(errs[0]))
+            return
+        if not lines:
+            self.notify("info", "Satz erzeugt keinen G-Code")
+            return
+        self.backend.mdi(lines)
+
+    mdi_ws = None
+
+
+class SettingsDialog(QDialog):
+    def __init__(self, parent, dark, font):
+        super().__init__(parent)
+        self.setWindowTitle("Einstellungen")
+        lay = QFormLayout(self)
+        self.mode = QComboBox()
+        self.mode.addItems(["Hell", "Dunkelmodus"])
+        self.mode.setCurrentIndex(1 if dark else 0)
+        self.font = QSpinBox()
+        self.font.setRange(8, 18)
+        self.font.setValue(font)
+        lay.addRow("Darstellung", self.mode)
+        lay.addRow("Schriftgröße", self.font)
+        bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        lay.addRow(bb)
+
+
+class MainWindow(QMainWindow):
+    def __init__(self, ctrl: Controller, font_pt=11):
+        super().__init__()
+        self.ctrl = ctrl
+        self.font_pt = font_pt
+        self.setWindowTitle("linuxcncTNC – TNC7-Oberfläche für LinuxCNC")
+        ctrl.notifier = self._notify
+        central = QWidget()
+        central.setObjectName("Central")
+        self.setCentralWidget(central)
+        root = QHBoxLayout(central)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
+
+        self.tncbar = TncBar(MODES)
+        root.addWidget(self.tncbar)
+        mid = QVBoxLayout()
+        mid.setSpacing(0)
+        root.addLayout(mid, 1)
+        self.oem = OemBar(ctrl)
+        root.addWidget(self.oem)
+
+        self.info = InfoBar()
+        mid.addWidget(self.info)
+        self.appbar = AppBar()
+        mid.addWidget(self.appbar)
+        self.stack = QStackedWidget()
+        mid.addWidget(self.stack, 1)
+        self.fbar = FunctionBar()
+        mid.addWidget(self.fbar)
+
+        self.state_listeners = [self.oem]
+        self.apps: dict[str, list[Application]] = {}
+        self.mode_stack: dict[str, QStackedWidget] = {}
+        self._build_modes()
+
+        self.tncbar.modeSelected.connect(ctrl.set_mode)
+        self.tncbar.backRequested.connect(self._back)
+        self.tncbar.toolRequested.connect(self._tool)
+        self.info.helpRequested.connect(self._help)
+        self.appbar.appSelected.connect(self._app_selected)
+        ctrl.modeChanged.connect(self._on_mode)
+        ctrl.stateChanged.connect(self._on_state)
+        ctrl.docsChanged.connect(self._refresh_program_tabs)
+        ctrl.currentDocChanged.connect(self._on_current_doc)
+        ctrl.runDocChanged.connect(self._on_run_doc)
+        ctrl.docCompiled.connect(self._on_compiled)
+        self._history = []
+        ctrl.set_mode("start")
+
+    # ------------------------------------------------------------ Aufbau
+    def _build_modes(self):
+        c = self.ctrl
+        # Start
+        self._add_mode("start", [Application("startmenu", "Startmenü", [[StartMenuWS(c, MODES)]])])
+        # Dateien
+        self.files_ws = FilesWS(c, c.program_dir)
+        self.files_ws.openRequested.connect(c.open_in_editor)
+        self._add_mode("files", [Application("files", "Dateiverwaltung", [[self.files_ws]], functions=[
+            fbutton("Hinzufügen", c.new_doc),
+            fbutton("Öffnen (Programmieren)", lambda: self._files_open(c.open_in_editor)),
+            fbutton("Wählen (Programmlauf)", lambda: self._files_open(c.select_run_doc)),
+            fbutton("Ordner…", self._choose_dir),
+        ])])
+        # Tabellen
+        self.tool_ws = ToolTableWS(c)
+        c.tool_names = self.tool_ws.tool_names()
+        self._add_mode("tables", [Application("tooltable", "Werkzeugverwaltung", [[self.tool_ws]])])
+        # Programmieren
+        self.prog_ws = ProgramWS(c)
+        self.prog_ws.textChanged.connect(lambda: c.update_text(c.current_doc, self.prog_ws.text()))
+        self.prog_sim = SimulationWS(c)
+        self.kbd_ws = KeyboardWS(c, self.prog_ws)
+        self.prog_app = Application("editor", "Programmieren", [[self.prog_ws], [self.prog_sim, self.kbd_ws]],
+                                    hidden=("keyboard",), functions=[
+            fbutton("Hinzufügen", c.new_doc),
+            fbutton("Öffnen…", self._open_dialog),
+            fbutton("Speichern", lambda: c.save_doc(c.current_doc)),
+            fbutton("Schließen", lambda: c.close_doc(c.current_doc)),
+            None,
+            fbutton("Tastatur", lambda: self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())),
+            fbutton("Satznummern neu", lambda: self.prog_ws.renumber()),
+            fbutton("Im Programmlauf wählen", lambda: c.current_doc and c.select_run_doc(c.current_doc.path)),
+        ])
+        self._add_mode("program", [self.prog_app])
+        # Manuell
+        pos_hand = PositionsWS(c)
+        sim_hand = SimulationWS(c, follow_machine=True)
+        sim_hand.title = "Simulation"
+        self.mdi_ws = ProgramWS(c)
+        self.mdi_ws.title = "MDI"
+        self.mdi_ws.set_document(c.mdi_doc)
+        self.mdi_ws.textChanged.connect(lambda: c.update_text(c.mdi_doc, self.mdi_ws.text()))
+        c.mdi_ws = self.mdi_ws
+        manual_apps = [
+            Application("jog", "Handbetrieb", [[pos_hand], [StatusWS(c), sim_hand]], functions=self._jog_functions()),
+            Application("mdi", "MDI", [[PositionsWS(c, compact=True), StatusWS(c)], [self.mdi_ws]], functions=[
+                fbutton("Satz ausführen (NC-Start)", c.run_mdi_block),
+                fbutton("Speichern", lambda: c.save_doc(c.mdi_doc)),
+            ]),
+            Application("ref", "Referenz anfahren", [[PositionsWS(c)]], functions=[
+                fbutton("Alle Achsen", lambda: c.backend.home(-1)),
+                None,
+                *[fbutton(f"Achse {a}", lambda _=False, j=i: c.backend.home(j)) for i, a in enumerate(c.axes)],
+            ]),
+        ]
+        self._add_mode("manual", manual_apps)
+        # Programmlauf
+        self.run_ws = ProgramWS(c, read_only=True)
+        self.run_sim = SimulationWS(c, follow_machine=True)
+        sb = fbutton("Einzelsatz", lambda on: setattr(c, "single_block", on), checkable=True)
+        self._add_mode("run", [Application("run", "Programmlauf", [[PositionsWS(c, compact=True), self.run_ws],
+                                                                   [self.run_sim, StatusWS(c)]],
+                                           hidden=("status",), functions=[
+            fbutton("Programm wählen…", lambda: self._open_dialog(c.select_run_doc)),
+            sb,
+            fbutton("Interner Stopp", c.backend.abort),
+            fbutton("Satzvorlauf (folgt)", None),
+        ])])
+        for apps in self.apps.values():
+            for a in apps:
+                for ws in a.workspaces:
+                    self.state_listeners.append(ws)
+
+    def _add_mode(self, key, apps):
+        st = QStackedWidget()
+        for a in apps:
+            st.addWidget(a)
+        self.stack.addWidget(st)
+        self.apps[key] = apps
+        self.mode_stack[key] = st
+
+    def _jog_functions(self):
+        c = self.ctrl
+        widgets = []
+        step = QComboBox()
+        step.addItems(["kontinuierlich", "1", "0.1", "0.01", "0.001"])
+        step.currentTextChanged.connect(lambda t: setattr(c, "jog_step", 0.0 if t.startswith("k") else float(t)))
+        lab = QLabel(" Schritt:")
+        widgets += [lab, step, None]
+        for i, ax in enumerate(c.axes):
+            idx = "XYZABCUVW".index(ax)
+            for d in (-1, 1):
+                b = fbutton(f"{ax}{'+' if d > 0 else '−'}")
+                b.setStyleSheet("min-width: 46px; padding: 8px 6px;")
+                b.pressed.connect(lambda j=idx, d=d: self._jog(j, d, True))
+                b.released.connect(lambda j=idx, d=d: self._jog(j, d, False))
+                widgets.append(b)
+        widgets += [None, fbutton("T…", lambda: self._mdi_prompt("Werkzeugnummer", "T{} M6 G43")),
+                    fbutton("S…", lambda: self._mdi_prompt("Drehzahl", "S{} M3")),
+                    fbutton("Nullpunkt setzen…", self._set_datum)]
+        return widgets
+
+    def _jog(self, axis, direction, pressed):
+        c = self.ctrl
+        speed = c.jog_speed if "XYZABCUVW"[axis] in "XYZUVW" else c.jog_speed * 0.3
+        if c.jog_step:
+            if pressed:
+                c.backend.jog_incr(axis, direction, speed, c.jog_step)
+        elif pressed:
+            c.backend.jog_cont(axis, direction, speed)
+        else:
+            c.backend.jog_stop(axis)
+
+    def _mdi_prompt(self, label, template):
+        v, ok = QInputDialog.getText(self, label, label + ":")
+        if ok and v.strip():
+            self.ctrl.backend.mdi([template.format(v.strip())])
+
+    def _set_datum(self):
+        axes = self.ctrl.axes
+        text, ok = QInputDialog.getText(self, "Nullpunkt setzen",
+                                        f"Aktuelle Position wird zu (z. B. X0 Y0 Z0):", text="X0 Y0 Z0")
+        if ok and text.strip():
+            words = [w for w in text.upper().split() if w and w[0] in axes]
+            if words:
+                self.ctrl.backend.mdi([f"G10 L20 P0 {' '.join(words)}"])
+
+    # ------------------------------------------------------------ Ereignisse
+    def _on_mode(self, mode):
+        if not self._history or self._history[-1] != mode:
+            self._history.append(mode)
+        self.tncbar.set_mode(mode)
+        self.stack.setCurrentWidget(self.mode_stack[mode])
+        if mode == "program":
+            self._refresh_program_tabs()
+        else:
+            apps = self.apps[mode]
+            idx = self.mode_stack[mode].currentIndex()
+            self.appbar.set_apps(apps, idx)
+            self._app_selected(idx)
+
+    def _app_selected(self, idx):
+        mode = self.ctrl.mode
+        if mode == "program":
+            if 0 <= idx < len(self.ctrl.docs):
+                self.ctrl.set_current_doc(self.ctrl.docs[idx])
+            app = self.prog_app
+        else:
+            app = self.apps[mode][idx]
+            self.mode_stack[mode].setCurrentIndex(idx)
+        self.ctrl.app_key = app.key
+        self.appbar.fill_ws_menu(app)
+        self.fbar.set_functions(app.functions)
+        sub = "" if mode == "program" or len(self.apps[mode]) == 1 else f" – {app.title}"
+        self.info.title.setText(MODE_TITLES[mode] + sub)
+
+    def _refresh_program_tabs(self):
+        if self.ctrl.mode != "program":
+            return
+        docs = self.ctrl.docs
+        cur = docs.index(self.ctrl.current_doc) if self.ctrl.current_doc in docs else 0
+
+        class _T:
+            def __init__(self, t):
+                self.title = t
+
+        self.appbar.set_apps([_T(d.name) for d in docs] or [_T("(kein Programm)")], cur)
+        self.ctrl.app_key = "editor"
+        self.appbar.fill_ws_menu(self.prog_app)
+        self.fbar.set_functions(self.prog_app.functions)
+        self.info.title.setText("Programmieren")
+
+    def _on_current_doc(self, doc):
+        self.prog_ws.set_document(doc)
+        self.prog_sim.set_program(doc)
+        self._refresh_program_tabs()
+
+    def _on_run_doc(self, doc):
+        self.run_ws.set_document(doc)
+        self.run_sim.set_program(doc)
+
+    def _on_compiled(self, doc):
+        if doc is self.ctrl.current_doc:
+            self.prog_ws.show_result(doc.result)
+            self.prog_sim.set_program(doc)
+        if doc is self.ctrl.mdi_doc:
+            self.mdi_ws.show_result(doc.result)
+        if doc is self.ctrl.run_doc:
+            self.run_sim.set_program(doc)
+
+    def _on_state(self, st):
+        for w in self.state_listeners:
+            if w.isVisible():
+                w.on_state(st)
+        # Informationsleiste
+        if st.estop:
+            self.info.set_chip("machine", "NOT-AUS", "error")
+        elif not st.machine_on:
+            self.info.set_chip("machine", "Maschine AUS", "warn")
+        elif not all(st.homed["XYZABCUVW".index(a)] for a in st.axes):
+            self.info.set_chip("machine", "Referenz fehlt", "warn")
+        else:
+            self.info.set_chip("machine", "Bereit", "ok")
+        prog = {"reading": ("Programm läuft", "ok"), "paused": ("Unterbrochen", "warn"),
+                "waiting": ("Programm läuft", "ok")}.get(st.interp)
+        self.info.set_chip("prog", prog[0] if prog else "", prog[1] if prog else None)
+        self.info.set_chip("T", f"T {st.tool}")
+        self.info.set_chip("S", f"S {st.spindle_speed:.0f}")
+        self.info.set_chip("F", f"F {st.feed_rate:.0f}")
+        self.info.set_chip("ov", f"F% {st.feed_override * 100:.0f}  S% {st.spindle_override * 100:.0f}")
+        self.info.set_chip("tcp", "TCPM" if st.tcp else "", "ok" if st.tcp else None)
+        self.info.backend.setText(st.backend_name)
+        # Ausführungscursor
+        doc = self.ctrl.run_doc
+        line = st.motion_line
+        if doc is not None and line != self.ctrl._last_line and line >= 0:
+            src = doc.gcode_line_to_source(line)
+            if src >= 0:  # Zeilen eingebetteter Zyklen (src -1): Aufrufsatz bleibt markiert
+                self.ctrl._last_line = line
+                self.run_ws.set_exec_line(src, line)
+                self.run_sim.set_progress(line)
+
+    def _notify(self, kind, text):
+        self.info.add_message(kind, text)
+        if kind == "error":
+            self.statusBar().showMessage("⚠ " + text, 8000)
+        else:
+            self.statusBar().showMessage(text, 4000)
+
+    def _back(self):
+        if len(self._history) > 1:
+            self._history.pop()
+            self.ctrl.set_mode(self._history.pop())
+
+    def _tool(self, key):
+        if key == "settings":
+            dlg = SettingsDialog(self, self.ctrl.palette is theme.DARK, self.font_pt)
+            if dlg.exec_():
+                self.font_pt = dlg.font.value()
+                dark = dlg.mode.currentIndex() == 1
+                self.ctrl.palette = theme.DARK if dark else theme.LIGHT
+                QApplication.instance().setStyleSheet(theme.stylesheet(self.ctrl.palette, self.font_pt))
+                self._notify("info", "Farbschema der Editoren/Simulation wird beim nächsten Start übernommen")
+        elif key == "calc":
+            expr, ok = QInputDialog.getText(self, "Taschenrechner", "Formel (z. B. 25*SIN(30) + SQRT(16)):")
+            if ok and expr.strip():
+                v = try_eval(expr)
+                QMessageBox.information(self, "Taschenrechner", f"{expr} = {v:.6g}" if v is not None else "Ungültig")
+        elif key == "keyboard":
+            self.ctrl.set_mode("program")
+            self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())
+        elif key == "status":
+            self.ctrl.set_mode("manual")
+
+    def _help(self):
+        QMessageBox.information(self, "Hilfe", "linuxcncTNC\n\nBetriebsarten links (TNC-Leiste), Anwendungen als "
+                                "Reiter oben, Arbeitsbereiche über 'Arbeitsbereiche ▾' ein-/ausblenden.\n"
+                                "NC-Start/NC-Stopp und Overrides rechts in der Herstellerleiste.\n\n"
+                                "Programmieren: Klartext (.h) wird live nach LinuxCNC-G-Code übersetzt "
+                                "(Umschalter Klartext/G-Code im Arbeitsbereich Programm). .ngc-Dateien werden "
+                                "direkt als G-Code bearbeitet.")
+
+    def _files_open(self, fn):
+        p = self.files_ws.current_path()
+        if p and os.path.isfile(p):
+            fn(p)
+
+    def _open_dialog(self, fn=None):
+        p, _ = QFileDialog.getOpenFileName(self, "Programm öffnen", self.ctrl.program_dir,
+                                           "NC-Programme (*.h *.H *.ngc *.nc);;Alle (*)")
+        if p:
+            (fn or self.ctrl.open_in_editor)(p)
+
+    def _choose_dir(self):
+        d = QFileDialog.getExistingDirectory(self, "Ordner", self.ctrl.program_dir)
+        if d:
+            self.ctrl.program_dir = d
+            self.files_ws.model.setRootPath(d)
+            self.files_ws.tree.setRootIndex(self.files_ws.model.index(d))

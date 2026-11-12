@@ -18,6 +18,7 @@ from ..klartext.format import new_program
 from ..sim.tracer import Tracer
 from . import theme
 from .frame import AppBar, Application, FunctionBar, InfoBar, OemBar, TncBar, fbutton
+from .cycleform import CycleFormWS
 from .program import KeyboardWS, ProgramWS
 from .simulation import SimulationWS
 from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS, ToolTableWS
@@ -372,7 +373,10 @@ class MainWindow(QMainWindow):
         self.prog_ws.textChanged.connect(lambda: c.update_text(c.current_doc, self.prog_ws.text()))
         self.prog_sim = SimulationWS(c)
         self.kbd_ws = KeyboardWS(c, self.prog_ws)
-        self.prog_app = Application("editor", "Programmieren", [[self.prog_ws], [self.prog_sim, self.kbd_ws]],
+        self.form_ws = CycleFormWS(c, self.prog_ws)
+        self.kbd_ws.on_cycle_inserted = self.form_ws.start_dialog
+        self.prog_app = Application("editor", "Programmieren",
+                                    [[self.prog_ws], [self.form_ws, self.prog_sim], [self.kbd_ws]],
                                     hidden=("keyboard",), functions=[
             fbutton("Hinzufügen", c.new_doc),
             fbutton("Öffnen…", self._open_dialog),
@@ -380,6 +384,7 @@ class MainWindow(QMainWindow):
             fbutton("Schließen", lambda: c.close_doc(c.current_doc)),
             None,
             fbutton("Tastatur", lambda: self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())),
+            fbutton("Formular", lambda: self.prog_app.set_visible(self.form_ws, self.form_ws.isHidden())),
             fbutton("Satznummern neu", lambda: self.prog_ws.renumber()),
             fbutton("Im Programmlauf wählen", lambda: c.current_doc and c.select_run_doc(c.current_doc.path)),
         ])

@@ -13,6 +13,7 @@ from PyQt5.QtWidgets import (
 )
 
 from ..klartext import CYCLES
+from ..klartext.cycles import CHAPTERS, template_for
 from ..klartext.format import TEMPLATES, renumber
 from .frame import Workspace
 
@@ -276,13 +277,14 @@ class KeyboardWS(Workspace):
         menu = QMenu(cyc)
         groups: dict = {}
         for c in sorted(CYCLES.values(), key=lambda c: c.number):
-            groups.setdefault(c.group, []).append(c)
-        for g, cs in groups.items():
-            sub = menu.addMenu(g)
-            for c in cs:
-                tag = "" if c.impl == "ngc" else "  (Formular – Berechnung folgt)"
-                sub.addAction(f"{c.number} {c.name}{tag}",
-                              lambda c=c: program_ws.insert_block(self._cycle_template(c)))
+            if c.chapter == 13:  # Drehzyklen (Fräs-Dreh-Maschinen) ausblenden
+                continue
+            groups.setdefault(c.chapter, []).append(c)
+        for chap in sorted(groups):
+            sub = menu.addMenu(CHAPTERS.get(chap, "Sonstige"))
+            for c in groups[chap]:
+                mark = "✓ " if c.impl else "   "
+                sub.addAction(f"{mark}{c.number} {c.name}", lambda c=c: self._insert_cycle(c.number))
         cyc.setMenu(menu)
         row = len(keys) // 4
         grid.addWidget(cyc, row, 0, 1, 2)
@@ -295,9 +297,9 @@ class KeyboardWS(Workspace):
         grid.addWidget(hint, row + 1, 0, 1, 4)
         grid.setRowStretch(row + 2, 1)
 
-    @staticmethod
-    def _cycle_template(c):
-        if c.number == 14:
-            return "CYCL DEF 14.0 KONTUR\nCYCL DEF 14.1 KONTURLABEL |1"
-        t = c.template()
-        return t.replace(f"CYCL DEF {c.number}", f"CYCL DEF {c.number}", 1) + "|"
+    on_cycle_inserted = None
+
+    def _insert_cycle(self, num):
+        self.program_ws.insert_block(template_for(num))
+        if self.on_cycle_inserted:
+            self.on_cycle_inserted()

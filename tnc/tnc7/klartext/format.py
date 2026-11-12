@@ -47,3 +47,54 @@ TEMPLATES = {
     "TCPM": "FUNCTION TCPM F TCP AXIS POS PATHCTRL AXIS",
     "* Gliederung": "* - |",
 }
+
+
+# --------------------------------------------------------------------------- Zyklus-Sätze
+_CYC = re.compile(r"^\s*\d*\s*CYCL DEF\s+(\d+)", re.I)
+_QLINE = re.compile(r"^(\s*Q(\d+)\s*=\s*)([^;~]*?)(\s*;[^~]*)?(\s*~)?\s*$", re.I)
+
+
+def find_cycle_block(lines: list[str], line_no: int):
+    """Liefert (start, ende, zyklusnummer) des CYCL-DEF-Satzes, in dem ``line_no`` liegt."""
+    if not (0 <= line_no < len(lines)):
+        return None
+    start = line_no
+    # nach oben: solange die vorherige Zeile mit ~ endet, gehört die aktuelle zum selben Satz
+    while start > 0 and lines[start - 1].rstrip().endswith("~"):
+        start -= 1
+    m = _CYC.match(lines[start])
+    if not m:
+        return None
+    end = start
+    while end + 1 < len(lines) and lines[end].rstrip().endswith("~"):
+        end += 1
+    return start, end, int(m.group(1))
+
+
+def cycle_values(lines: list[str], start: int, end: int) -> dict[int, tuple[int, str]]:
+    """Q-Nummer -> (Zeilenindex, Wert-Text) innerhalb eines CYCL-DEF-Satzes."""
+    out = {}
+    for i in range(start + 1, end + 1):
+        m = _QLINE.match(lines[i])
+        if m:
+            out[int(m.group(2))] = (i, m.group(3).strip())
+    return out
+
+
+def set_cycle_value(line: str, value: str) -> str:
+    m = _QLINE.match(line)
+    if not m:
+        return line
+    v = value.strip()
+    if re.fullmatch(r"\d*\.?\d+", v):
+        v = "+" + v
+    return f"{m.group(1)}{v}{m.group(4) or ''}{m.group(5) or ''}"
+
+
+def parse_range(text: str) -> tuple[float | None, float | None]:
+    """'–99999.9999...+99999.9999 alternativ PREDEF' -> (min, max)."""
+    t = text.replace("–", "-").split(" alternativ")[0]
+    m = re.match(r"\s*([-+]?\d*\.?\d+)\s*\.\.\.\s*([-+]?\d*\.?\d+)", t)
+    if m:
+        return float(m.group(1)), float(m.group(2))
+    return None, None

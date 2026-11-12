@@ -50,7 +50,11 @@ PROGRAM = """0 BEGIN PGM VERGLEICH MM
 """
 
 
-def _endpoints_rs274(gcode, tmp_path):
+def _endpoints_rs274_tbl(gcode, tmp_path, tbl_path):
+    return _endpoints_rs274(gcode, tmp_path, open(tbl_path).read())
+
+
+def _endpoints_rs274(gcode, tmp_path, tbl_text="T1 P1 D6 Z0 ;T1\n"):
     ngc = tmp_path / "p.ngc"
     ngc.write_text(gcode)
     ini = tmp_path / "t.ini"
@@ -59,10 +63,12 @@ def _endpoints_rs274(gcode, tmp_path):
     ini.write_text(f"[RS274NGC]\nSUBROUTINE_PATH = {NGC_DIR}\nPARAMETER_FILE = {var}\n"
                    "[TRAJ]\nCOORDINATES = XYZAC\nLINEAR_UNITS = mm\nANGULAR_UNITS = deg\n")
     tbl = tmp_path / "t.tbl"
-    tbl.write_text("T1 P1 D6 Z0 ;T1\n")
+    tbl.write_text(tbl_text)
     out = tmp_path / "out.txt"
-    subprocess.run([RS274, "-i", str(ini), "-t", str(tbl), "-v", str(var), "-g", str(ngc), str(out)],
-                   check=True, capture_output=True, timeout=60)
+    proc = subprocess.run([RS274, "-i", str(ini), "-t", str(tbl), "-v", str(var), "-g", str(ngc), str(out)],
+                          capture_output=True, text=True, timeout=120)
+    errs = [l for l in (proc.stdout + proc.stderr).splitlines() if l.strip() and l.strip() != "executing"]
+    assert not errs, errs
     pts = []
     for line in out.read_text().splitlines():
         m = re.search(r"(STRAIGHT_TRAVERSE|STRAIGHT_FEED)\(([^)]*)\)", line)
@@ -73,6 +79,12 @@ def _endpoints_rs274(gcode, tmp_path):
         if m:
             v = [float(x) for x in m.group(1).split(",")]
             pts.append((round(v[0], 3), round(v[1], 3), round(v[5], 3)))
+        m = re.search(r"RIGID_TAP\(([^)]*)\)", line)
+        if m:
+            v = [float(x) for x in m.group(1).split(",")]
+            last = pts[-1]
+            pts.append((last[0], last[1], round(v[2], 3)))
+            pts.append(last)
     return pts
 
 

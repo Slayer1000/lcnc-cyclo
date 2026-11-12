@@ -131,8 +131,10 @@ def register(c: Cycle) -> Cycle:
 
 # Zyklus 200 als LinuxCNC-Unterprogramm (Laufzeit-Q-Parameter)
 IMPLEMENTED[200] = "ngc"
-IMPLEMENTED[14] = "def"
-IMPLEMENTED[20] = "def"
+for _n in (14, 20, 9, 10, 12, 13, 32, 220, 221, 247):
+    IMPLEMENTED[_n] = "def"
+for _n in (201, 202, 203, 205, 206, 207, 208, 209, 240, 262, 251, 252, 253, 256, 257, 232, 233):
+    IMPLEMENTED[_n] = "python"
 
 
 # Vorlagen für Zyklen mit eigener Satzsyntax (keine Q-Parameter)

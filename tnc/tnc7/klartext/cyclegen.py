@@ -1,0 +1,614 @@
+"""Bahnberechnung der Bearbeitungszyklen (Umsetzungsart "python").
+
+Jeder Generator erhält die Zyklusparameter als Zahlen (``P``) und die Werkzeugdaten und
+liefert G-Code-Zeilen für ein O-Unterprogramm. Die Bahn wird *relativ zur Aufrufposition*
+ausgegeben: Das Unterprogramm merkt sich beim Aufruf die aktuelle Position (#5420/#5421)
+und alle XY-Koordinaten werden als ``X[#<cx>+dx]`` geschrieben. So funktioniert derselbe
+Zyklus an jeder Aufrufposition (``L X.. Y.. M99``, ``CYCL CALL PAT``, Muster 220/221).
+
+Abläufe nach TNC7-Benutzerhandbuch Bearbeitungszyklen, vereinfacht wo vermerkt.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+
+class CycleError(Exception):
+    pass
+
+
+@dataclass
+class Tool:
+    number: int | None = None
+    radius: float | None = None
+    length: float = 0.0
+    angle: float = 0.0  # Eintauchwinkel ANGLE (Helix/Pendeln)
+    t_angle: float = 0.0  # Spitzenwinkel T-ANGLE (Bohrer, Zentrierer)
+    feed: str | None = None  # F aus TOOL CALL (für FAUTO)
+
+    def r(self) -> float:
+        if self.radius is None or self.radius <= 0:
+            raise CycleError(f"Werkzeugradius von T{self.number} unbekannt – Werkzeugtabelle prüfen")
+        return self.radius
+
+
+def fmt(v: float) -> str:
+    if abs(v) < 5e-7:
+        return "0"
+    return f"{v:.4f}".rstrip("0").rstrip(".")
+
+
+class P(dict):
+    """Zyklusparameter: Zahl oder Vorschub-Text (z. B. '#<_tnc_fauto>')."""
+
+    def n(self, q, default=0.0) -> float:
+        v = self.get(q, default)
+        if isinstance(v, str):
+            raise CycleError(f"Q{q}: Zahlenwert erwartet")
+        return float(v)
+
+    def f(self, q, default=None) -> str:
+        v = self.get(q, default)
+        if v is None:
+            raise CycleError(f"Vorschub Q{q} fehlt")
+        return v if isinstance(v, str) else fmt(v)
+
+
+@dataclass
+class Emit:
+    """Schreibt Bewegungen relativ zum Aufrufpunkt (rel=True) oder absolut."""
+
+    rel: bool = True
+    rot: float = 0.0  # Drehlage in Grad (um den Aufrufpunkt)
+    lines: list = field(default_factory=list)
+    cur: tuple | None = None  # aktuelle Position im lokalen System (x, y)
+    warn: list = field(default_factory=list)
+
+    def _rot(self, x, y):
+        if not self.rot:
+            return x, y
+        a = math.radians(self.rot)
+        return x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+
+    def _xy(self, x, y):
+        gx, gy = self._rot(x, y)
+        if self.rel:
+            return (f"X{self._ofs('cx', gx)} Y{self._ofs('cy', gy)}")
+        return f"X{fmt(gx)} Y{fmt(gy)}"
+
+    @staticmethod
+    def _ofs(name, v):
+        if abs(v) < 5e-7:
+            return f"#<{name}>"
+        return f"[#<{name}>{'+' if v > 0 else '-'}{fmt(abs(v))}]"
+
+    def begin(self, name):
+        self.lines.append(f"o<{name}> sub")
+        if self.rel:
+            self.lines.append("#<cx> = #5420")
+            self.lines.append("#<cy> = #5421")
+        self.cur = None
+
+    def end(self, name):
+        self.lines.append(f"o<{name}> endsub")
+
+    def raw(self, s):
+        self.lines.append(s)
+
+    def rapid_z(self, z):
+        self.lines.append(f"G0 Z{fmt(z)}")
+
+    def feed_z(self, z, f):
+        self.lines.append(f"G1 Z{fmt(z)} F{f}")
+
+    def rapid_xy(self, x, y):
+        self.lines.append(f"G0 {self._xy(x, y)}")
+        self.cur = (x, y)
+
+    def feed_xy(self, x, y, f=None, z=None):
+        zz = f" Z{fmt(z)}" if z is not None else ""
+        ff = f" F{f}" if f else ""
+        if self.cur is not None and abs(self.cur[0] - x) < 1e-7 and abs(self.cur[1] - y) < 1e-7 and z is None:
+            return
+        self.lines.append(f"G1 {self._xy(x, y)}{zz}{ff}")
+        self.cur = (x, y)
+
+    def arc(self, x, y, cx, cy, ccw, f=None, z=None):
+        """Kreisbogen vom aktuellen Punkt nach (x, y) um (cx, cy)."""
+        sx, sy = self.cur
+        i, j = self._rot(cx - sx, cy - sy)
+        zz = f" Z{fmt(z)}" if z is not None else ""
+        ff = f" F{f}" if f else ""
+        self.lines.append(f"{'G3' if ccw else 'G2'} {self._xy(x, y)}{zz} I{fmt(i)} J{fmt(j)}{ff}")
+        self.cur = (x, y)
+
+    def dwell(self, t):
+        if t and t > 0:
+            self.lines.append(f"G4 P{fmt(t)}")
+
+    def path(self, segs, f=None, z=None):
+        """Segmentliste [('L', x, y) | ('A', x, y, cx, cy, ccw)] abfahren."""
+        first = True
+        for s in segs:
+            if s[0] == "L":
+                self.feed_xy(s[1], s[2], f if first else None)
+            else:
+                self.arc(s[1], s[2], s[3], s[4], s[5], f if first else None)
+            first = False
+
+
+# =========================================================================== Höhen
+def heights(p: P):
+    surf = p.n(203)
+    safe = surf + p.n(200)
+    second = surf + p.n(204) if p.n(204, 0) > p.n(200) else safe
+    return surf, safe, second
+
+
+def retract(e: Emit, safe, second):
+    e.rapid_z(safe)
+    if second > safe:
+        e.rapid_z(second)
+
+
+# =========================================================================== Bohren
+def drill_simple(p: P, t: Tool, e: Emit, num: int):
+    """201 REIBEN, 206 GEWINDEBOHREN (Ausgleichsfutter), 240 ZENTRIEREN."""
+    surf, safe, second = heights(p)
+    e.rapid_z(safe)
+    if num == 240:
+        if p.n(343, 0) == 1:  # Durchmesser
+            ta = t.t_angle or 90.0
+            if not t.t_angle:
+                e.warn.append("T-ANGLE fehlt in der Werkzeugtabelle – 90° angenommen")
+            depth = -(p.n(344) / 2) / math.tan(math.radians(ta / 2))
+        else:
+            depth = p.n(201)
+        e.feed_z(surf + depth, p.f(206))
+        e.dwell(p.n(211, 0))
+        e.rapid_z(safe)
+    elif num == 201:
+        e.feed_z(surf + p.n(201), p.f(206))
+        e.dwell(p.n(211, 0))
+        e.feed_z(safe, p.f(208))
+    elif num == 206:
+        e.feed_z(surf + p.n(201), p.f(206))
+        e.dwell(p.n(211, 0))
+        e.raw("M4")
+        e.feed_z(safe, p.f(206))
+        e.raw("M3")
+    retract(e, safe, second)
+
+
+_FREIFAHR = {1: (-1, 0), 2: (0, -1), 3: (1, 0), 4: (0, 1)}
+
+
+def drill_bore(p: P, t: Tool, e: Emit, num: int):
+    """202 AUSDREHEN: Bohren, Spindel orientieren, freifahren, zurückziehen."""
+    surf, safe, second = heights(p)
+    e.rapid_z(safe)
+    e.feed_z(surf + p.n(201), p.f(206))
+    e.dwell(p.n(211, 0))
+    e.raw(f"M19 R{fmt(p.n(336, 0))}")
+    d = _FREIFAHR.get(int(p.n(214, 0)))
+    dist = p.n(357, 0.2) or 0.2
+    if d:
+        e.feed_xy(d[0] * dist, d[1] * dist, p.f(208))
+    e.feed_z(safe, p.f(208))
+    if d:
+        e.rapid_xy(0, 0)
+    e.raw("M3")
+    retract(e, safe, second)
+
+
+def drill_peck(p: P, t: Tool, e: Emit, num: int):
+    """203 UNIVERSAL-BOHREN und 205 UNIVERSAL-TIEFBOHREN (Spanbruch, Abnahme, Vorhalteabstand)."""
+    surf, safe, second = heights(p)
+    bottom = surf + p.n(201)
+    if p.n(201) >= 0:
+        raise CycleError("Tiefe Q201 muss negativ sein")
+    infeed = p.n(202) or abs(p.n(201))
+    dec = p.n(212, 0)
+    min_inf = p.n(205, 0)
+    if num == 203:
+        breaks = int(p.n(213, 0))
+        chip_depth = None
+    else:
+        breaks = 0
+        chip_depth = p.n(257, 0)
+    back = p.n(256, 0.2) or 0.2
+    stop_top = p.n(258, 0.2) if num == 205 else 0.2
+    f_in = p.f(206)
+    f_ret = p.f(208) if 208 in p and p.get(208) not in (0, "0") else None
+    e.rapid_z(safe)
+    z = surf
+    if num == 205 and p.n(379, 0) > 0:  # vertiefter Startpunkt
+        e.feed_z(surf - p.n(379) + p.n(200), p.f(253))
+        z = surf - p.n(379)
+    count = 0
+    while z > bottom + 1e-6:
+        step = max(infeed, min_inf) if min_inf else infeed
+        target = max(z - step, bottom)
+        if chip_depth:  # 205: Spanbruch innerhalb einer Zustellung
+            zz = z
+            while zz - chip_depth > target + 1e-6:
+                zz -= chip_depth
+                e.feed_z(zz, f_in)
+                e.feed_z(zz + back, f_in)
+            e.feed_z(target, f_in)
+        else:
+            e.feed_z(target, f_in)
+        count += 1
+        z = target
+        infeed = max(infeed - dec, min_inf or 0.0001) if dec else infeed
+        if z <= bottom + 1e-6:
+            break
+        if breaks and count % (breaks + 1) != 0:  # 203: Spanbruch statt Entspanen
+            e.feed_z(z + back, f_ret or f_in)
+            continue
+        if f_ret:
+            e.feed_z(safe, f_ret)
+        else:
+            e.rapid_z(safe)
+        e.dwell(p.n(210, 0))
+        e.rapid_z(z + stop_top)
+    e.dwell(p.n(211, 0))
+    if f_ret:
+        e.feed_z(safe, f_ret)
+    else:
+        e.rapid_z(safe)
+    retract(e, safe, second)
+
+
+def drill_mill(p: P, t: Tool, e: Emit, num: int):
+    """208 BOHRFRAESEN: schraubenförmig auf Solldurchmesser Q335."""
+    surf, safe, second = heights(p)
+    r = t.r()
+    path_r = p.n(335) / 2 - r
+    if path_r <= 0:
+        raise CycleError("Q335 Solldurchmesser muss größer als der Werkzeugdurchmesser sein")
+    pitch = p.n(334) or abs(p.n(201))
+    ccw = p.n(351, 1) >= 0  # Gleichlauf innen -> CCW
+    bottom = surf + p.n(201)
+    f = p.f(206)
+    e.rapid_z(safe)
+    e.rapid_xy(0, 0)
+    e.feed_z(surf, f)
+    e.feed_xy(path_r, 0, f)
+    z = surf
+    while z > bottom + 1e-6:
+        nz = max(z - pitch, bottom)
+        e.arc(path_r, 0, 0, 0, ccw, f, z=nz)
+        z = nz
+    e.arc(path_r, 0, 0, 0, ccw, f)  # Vollkreis am Grund
+    e.feed_xy(0, 0, f)
+    e.rapid_z(safe)
+    retract(e, safe, second)
+
+
+def tap_rigid(p: P, t: Tool, e: Emit, num: int):
+    """207 GEW.-BOHREN GS / 209 mit Spanbruch: LinuxCNC G33.1 (synchronisiert).
+
+    209: jede Zustellung startet am Sicherheitsabstand (G33.1 kehrt immer zum Startpunkt zurück)."""
+    surf, safe, second = heights(p)
+    pitch = p.n(239)
+    if pitch == 0:
+        raise CycleError("Q239 Gewindesteigung = 0")
+    e.rapid_z(safe)
+    if pitch < 0:
+        e.raw("M4")
+    bottom = surf + p.n(201)
+    if num == 209 and p.n(257, 0) > 0:
+        z = surf
+        while z > bottom + 1e-6:
+            z = max(z - p.n(257), bottom)
+            e.raw(f"G33.1 Z{fmt(z)} K{fmt(abs(pitch))}")
+    else:
+        e.raw(f"G33.1 Z{fmt(bottom)} K{fmt(abs(pitch))}")
+    if pitch < 0:
+        e.raw("M3")
+    retract(e, safe, second)
+
+
+def thread_mill(p: P, t: Tool, e: Emit, num: int):
+    """262 GEWINDEFRAESEN (Innengewinde, ohne Nachsetzen): Helix über die Gewindetiefe."""
+    surf, safe, second = heights(p)
+    r = t.r()
+    pitch = p.n(239)
+    path_r = p.n(335) / 2 - r
+    if path_r <= 0:
+        raise CycleError("Q335 Nenndurchmesser zu klein für das Werkzeug")
+    depth = surf + p.n(201)
+    climb = p.n(351, 1) >= 0
+    right = pitch > 0
+    up = (climb and right) or (not climb and not right)  # Gleichlauf+Rechtsgewinde: von unten nach oben
+    ccw = climb
+    f_pre = p.f(253) if 253 in p else p.f(207)
+    f = p.f(207)
+    turns = max(1, math.ceil(abs(p.n(201)) / abs(pitch)))
+    e.rapid_z(safe)
+    e.rapid_xy(0, 0)
+    z0 = depth if up else surf
+    e.feed_z(z0, f_pre)
+    # tangential anfahren (Halbkreis)
+    e.arc(path_r, 0, path_r / 2, 0, ccw, f, z=z0 + (abs(pitch) / 8) * (1 if up else -1))
+    z = z0 + (abs(pitch) / 8) * (1 if up else -1)
+    for _ in range(turns):
+        z += abs(pitch) * (1 if up else -1)
+        e.arc(path_r, 0, 0, 0, ccw, f, z=z)
+    e.arc(0, 0, path_r / 2, 0, ccw, f, z=z + (abs(pitch) / 8) * (1 if up else -1))
+    e.rapid_z(safe)
+    retract(e, safe, second)
+
+
+# =========================================================================== Taschen / Zapfen
+def rrect_loop(a, b, r, ccw=True, start="E"):
+    """Abgerundetes Rechteck (Halbmaße a, b, Eckenradius r) als Segmentliste ab rechter Kante Mitte."""
+    r = max(0.0, min(r, a, b))
+    if b <= 1e-9:  # Linie (Nut-Mittellinie)
+        segs = [("L", -a, 0.0), ("L", a, 0.0)]
+        return (a, 0.0), segs
+    pts = []
+    # gegen den Uhrzeigersinn ab (a, 0)
+    pts.append(("L", a, b - r))
+    if r > 1e-9:
+        pts.append(("A", a - r, b, a - r, b - r, True))
+    pts.append(("L", -a + r, b))
+    if r > 1e-9:
+        pts.append(("A", -a, b - r, -a + r, b - r, True))
+    pts.append(("L", -a, -b + r))
+    if r > 1e-9:
+        pts.append(("A", -a + r, -b, -a + r, -b + r, True))
+    pts.append(("L", a - r, -b))
+    if r > 1e-9:
+        pts.append(("A", a, -b + r, a - r, -b + r, True))
+    pts.append(("L", a, 0.0))
+    pts = [s for i, s in enumerate(pts)
+           if s[0] == "A" or i == 0 or (abs(s[1] - pts[i - 1][1]) > 1e-9 or abs(s[2] - pts[i - 1][2]) > 1e-9)]
+    if ccw:
+        return (a, 0.0), pts
+    # umkehren
+    rev = []
+    nodes = [(a, 0.0)] + [(s[1], s[2]) for s in pts]
+    for i in range(len(pts) - 1, -1, -1):
+        s = pts[i]
+        tgt = nodes[i]
+        if s[0] == "L":
+            rev.append(("L", tgt[0], tgt[1]))
+        else:
+            rev.append(("A", tgt[0], tgt[1], s[3], s[4], False))
+    return (a, 0.0), rev
+
+
+def circle_loop(rho, ccw=True):
+    return (rho, 0.0), [("A", rho, 0.0, 0.0, 0.0, ccw)]
+
+
+def _levels(top, bottom, step):
+    if step <= 0 or step >= top - bottom:
+        return [bottom]
+    out = []
+    z = top
+    while z - step > bottom + 1e-6:
+        z -= step
+        out.append(z)
+    out.append(bottom)
+    return out
+
+
+def _plunge(e: Emit, p: P, t: Tool, z_from, z_to, room, f_plunge, ccw):
+    mode = int(p.n(366, 0)) if 366 in p else 0
+    if mode == 1 and t.angle > 0 and room > 0.3:
+        rh = min(t.r() * 0.75, room)
+        pitch = 2 * math.pi * rh * math.tan(math.radians(t.angle))
+        sx, sy = e.cur
+        e.feed_xy(sx + rh, sy, f_plunge)
+        z = z_from
+        while z > z_to + 1e-6:
+            z = max(z - pitch, z_to)
+            e.arc(sx + rh, sy, sx, sy, ccw, f_plunge, z=z)
+        e.arc(sx + rh, sy, sx, sy, ccw, f_plunge)
+        e.feed_xy(sx, sy, f_plunge)
+    else:
+        if mode in (1, 2) and not t.angle:
+            e.warn.append("Eintauchwinkel ANGLE fehlt – Werkzeug taucht senkrecht ein")
+        e.feed_z(z_to, f_plunge)
+
+
+def pocket(p: P, t: Tool, e: Emit, num: int):
+    """251 RECHTECKTASCHE, 252 KREISTASCHE, 253 NUTENFRAESEN."""
+    surf, safe, second = heights(p)
+    R = t.r()
+    side = p.n(368, 0)
+    k = max(p.n(370, 1) or 1, 0.0001) * R
+    ccw = p.n(351, 1) >= 0  # Gleichlauf in der Tasche: gegen den Uhrzeigersinn
+    phase = int(p.n(215, 0))
+    if num == 251:
+        A, B, Rc = p.n(218) / 2, p.n(219) / 2, p.n(220, 0)
+        e.rot = p.n(224, 0)
+        pos = int(p.n(367, 0))
+        center = {0: (0, 0), 1: (A, B), 2: (-A, B), 3: (-A, -B), 4: (A, -B)}.get(pos, (0, 0))
+    elif num == 253:
+        A, B = p.n(218) / 2, p.n(219) / 2
+        Rc = B
+        e.rot = p.n(374, 0)
+        pos = int(p.n(367, 0))
+        center = {0: (0, 0), 1: (A, 0), 2: (A - B, 0), 3: (-(A - B), 0), 4: (-A, 0)}.get(pos, (0, 0))
+    else:  # 252
+        A = B = Rc = p.n(223) / 2
+        center = (0, 0)
+    cx, cy = center
+    circ = num == 252
+    d0 = R + side
+    if min(A, B) - d0 < -1e-9:
+        raise CycleError("Werkzeug zu groß für die Tasche")
+    # Ringbahnen von innen nach außen
+    dmax = min(A, B)
+    ds = []
+    d = d0
+    while d < dmax - 1e-6:
+        ds.append(d)
+        d += k
+    ds = list(reversed(ds))
+    loops = []
+    if circ:
+        for d in ds:
+            loops.append(circle_loop(A - d, ccw))
+    else:
+        loops.append(rrect_loop(max(A - dmax, 0), 0.0, 0.0, ccw))  # Mittellinie
+        for d in ds:
+            loops.append(rrect_loop(A - d, B - d, Rc - d, ccw))
+
+    def at(pt):
+        return pt[0] + cx, pt[1] + cy
+
+    def run_loops(z, f_mill, lps):
+        for (st, segs) in lps:
+            e.feed_xy(*at(st), f_mill)
+            e.path([(s[0], *at(s[1:3]), *(at(s[3:5]) + (s[5],))) if s[0] == "A" else (s[0], *at(s[1:3]))
+                    for s in segs])
+
+    bottom_rough = surf + p.n(201) + p.n(369, 0)
+    bottom = surf + p.n(201)
+    room = (dmax - d0)
+    e.rapid_z(safe)
+    e.rapid_xy(cx, cy)
+    if phase in (0, 1):
+        z_prev = surf
+        e.rapid_z(surf + p.n(200))
+        for z in _levels(surf, bottom_rough, p.n(202)):
+            e.rapid_xy(cx, cy)
+            _plunge(e, p, t, z_prev, z, room, p.f(206), ccw)
+            run_loops(z, p.f(207), loops)
+            z_prev = z
+            e.feed_xy(cx, cy, p.f(207))
+    if phase in (0, 2):
+        f_fin = p.f(385) if 385 in p else p.f(207)
+        if p.n(369, 0) > 0:  # Boden schlichten
+            e.rapid_xy(cx, cy)
+            e.feed_z(bottom, p.f(206))
+            run_loops(bottom, f_fin, loops)
+        # Seite schlichten (Bahn mit Werkzeugradius, ohne Aufmaß)
+        fin = circle_loop(A - R, ccw) if circ else rrect_loop(A - R, B - R, Rc - R, ccw)
+        for z in _levels(surf, bottom, p.n(338, 0)):
+            e.feed_xy(cx, cy, f_fin)
+            e.feed_z(z, p.f(206))
+            run_loops(z, f_fin, [fin])
+        e.feed_xy(cx, cy, f_fin)
+    e.rapid_z(safe)
+    retract(e, safe, second)
+
+
+def stud(p: P, t: Tool, e: Emit, num: int):
+    """256 RECHTECKZAPFEN, 257 KREISZAPFEN: von außen nach innen, Gleichlauf = im Uhrzeigersinn."""
+    surf, safe, second = heights(p)
+    R = t.r()
+    side = p.n(368, 0)
+    k = max(p.n(370, 1) or 1, 0.0001) * R
+    ccw = p.n(351, 1) < 0  # Gleichlauf außen: im Uhrzeigersinn
+    if num == 256:
+        A, B, Rc = p.n(218) / 2, p.n(219) / 2, p.n(220, 0)
+        BA, BB = p.n(424) / 2, p.n(425) / 2
+        e.rot = p.n(224, 0)
+        pos = int(p.n(367, 0))
+        cx, cy = {0: (0, 0), 1: (A, B), 2: (-A, B), 3: (-A, -B), 4: (A, -B)}.get(pos, (0, 0))
+        excess = max(BA - A, BB - B, 0)
+    else:
+        A = B = Rc = p.n(223) / 2
+        excess = max(p.n(222) / 2 - A, 0)
+        cx = cy = 0
+    d0 = R + side
+    d_out = excess + R + 2.0
+    n = max(1, math.ceil((d_out - d0) / k))
+    ds = [d0 + (d_out - d0) * j / n for j in range(n, -1, -1)]
+    bottom = surf + p.n(201) + p.n(369, 0)
+    e.rapid_z(safe)
+    first = True
+    for z in _levels(surf, bottom, p.n(202)):
+        for d in ds:
+            st, segs = (circle_loop(A + d, ccw) if num == 257 else rrect_loop(A + d, B + d, Rc + d if Rc > 0 else d, ccw))
+            sx, sy = st[0] + cx, st[1] + cy
+            if d == ds[0]:
+                if first:
+                    e.rapid_xy(sx, sy)
+                    first = False
+                else:
+                    e.feed_xy(sx, sy, p.f(207))
+                e.feed_z(z, p.f(206))
+            else:
+                e.feed_xy(sx, sy, p.f(207))
+            e.path([(s[0], s[1] + cx, s[2] + cy, s[3] + cx, s[4] + cy, s[5]) if s[0] == "A" else (s[0], s[1] + cx, s[2] + cy)
+                    for s in segs], p.f(207))
+        st, _ = (circle_loop(A + ds[0], ccw) if num == 257 else rrect_loop(A + ds[0], B + ds[0], Rc + ds[0], ccw))
+        e.feed_xy(st[0] + cx, st[1] + cy, p.f(207))
+    e.rapid_z(safe)
+    retract(e, safe, second)
+
+
+def face(p: P, t: Tool, e: Emit, num: int):
+    """233/232 PLANFRAESEN: mäanderförmig, Startecke = Aufrufposition (233) bzw. Q225/Q226 (232)."""
+    R = t.r()
+    if num == 232:
+        e.rel = False
+        x0, y0 = p.n(225), p.n(226)
+    else:
+        x0 = y0 = 0.0
+    L, Wd = p.n(218), p.n(219)
+    top, bottom = p.n(227), p.n(386)
+    allow = p.n(369, 0)
+    k = max(p.n(370, 1) or 1, 0.0001) * R * (1 if p.n(370, 1) <= 1 else 1)
+    over = R + (p.n(357, 2) if 357 in p else 2.0)
+    safe = top + p.n(200)
+    second = top + p.n(204, 0) if p.n(204, 0) > p.n(200) else safe
+    f = p.f(207)
+    f_fin = p.f(385) if 385 in p else f
+    f_pre = p.f(253) if 253 in p else f
+    ny = max(1, math.ceil(Wd / k))
+    ys = [y0 + Wd * i / ny for i in range(ny + 1)]
+    e.rapid_z(safe)
+    e.rapid_xy(x0 - over, ys[0])
+    phase = int(p.n(215, 0)) if 215 in p else 0
+    levels = _levels(top, bottom + allow, p.n(202)) if phase in (0, 1) else []
+    if phase in (0, 2) and allow > 0:
+        levels.append(bottom)
+    elif phase in (0, 2) and not levels:
+        levels = [bottom]
+    for li, z in enumerate(levels):
+        ff = f_fin if (allow > 0 and z == bottom and li == len(levels) - 1) else f
+        e.rapid_xy(x0 - over, ys[0])
+        e.feed_z(z, f_pre)
+        left = True
+        for i, y in enumerate(ys):
+            if i:
+                e.feed_xy(x0 - over if left else x0 + L + over, y, ff)
+            e.feed_xy(x0 + L + over if left else x0 - over, y, ff)
+            left = not left
+        e.rapid_z(safe)
+    retract(e, safe, second)
+
+
+GENERATORS = {
+    201: drill_simple, 206: drill_simple, 240: drill_simple,
+    202: drill_bore,
+    203: drill_peck, 205: drill_peck,
+    208: drill_mill,
+    207: tap_rigid, 209: tap_rigid,
+    262: thread_mill,
+    251: pocket, 252: pocket, 253: pocket,
+    256: stud, 257: stud,
+    232: face, 233: face,
+}
+
+
+def generate(num: int, params: P, tool: Tool, name: str):
+    """-> (G-Code-Zeilen des Unterprogramms, Warnungen)."""
+    gen = GENERATORS[num]
+    e = Emit()
+    if num == 232:
+        e.rel = False
+    e.begin(name)
+    gen(params, tool, e, num)
+    e.end(name)
+    return e.lines, e.warn

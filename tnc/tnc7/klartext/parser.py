@@ -217,6 +217,16 @@ def parse_block(start: int, end: int, raw: str) -> Block | None:
         params, names = _parse_cycle_params(raw)
         blk.data["params"] = params
         blk.data["param_names"] = names
+    elif up.startswith("PATTERN DEF"):
+        blk.kind = "PATTERN"
+        blk.data["points"] = _parse_pattern(raw, start)
+    elif up.startswith("TRANS DATUM"):
+        blk.kind = "TRANS"
+        if "RESET" in up:
+            blk.data["reset"] = True
+        else:
+            coords, _ = parse_coords(text.split()[3:] if "AXIS" in up else text.split()[2:], start)
+            blk.data["coords"] = coords
     elif up.startswith("CYCL CALL"):
         blk.kind = "CYCL_CALL"
         rest = tokens[2:]
@@ -299,6 +309,50 @@ def parse_block(start: int, end: int, raw: str) -> Block | None:
     else:
         blk.kind = "UNKNOWN"
     return blk
+
+
+def _pattern_words(body: str) -> dict:
+    out = {}
+    for m in re.finditer(r"(NUMX|NUMY|ROTX|ROTY|START|STEP|NUM|ROT|DX|DY|D|X|Y|Z)\s*([-+]?\d*\.?\d+)", body.upper()):
+        out.setdefault(m.group(1), float(m.group(2)))
+    return out
+
+
+def _parse_pattern(raw: str, line: int) -> list[tuple[float, float, float]]:
+    """PATTERN DEF: POSn, ROWn, PATn/FRAMEn, CIRCn, PITCHCIRCn -> Punkte (x, y, z)."""
+    import math
+
+    pts = []
+    text = re.sub(r";[^\n]*", "", raw)
+    for m in re.finditer(r"\b(POS|ROW|PAT|FRAME|PITCHCIRC|CIRC)\d*\s*\(([^)]*)\)", text, re.I):
+        kind, w = m.group(1).upper(), _pattern_words(m.group(2))
+        x0, y0, z = w.get("X", 0.0), w.get("Y", 0.0), w.get("Z", 0.0)
+        if kind == "POS":
+            pts.append((x0, y0, z))
+        elif kind == "ROW":
+            a = math.radians(w.get("ROT", 0.0))
+            for i in range(int(w.get("NUM", 1))):
+                d = i * w.get("D", 0.0)
+                pts.append((x0 + d * math.cos(a), y0 + d * math.sin(a), z))
+        elif kind in ("PAT", "FRAME"):
+            a = math.radians(w.get("ROT", 0.0))
+            nx, ny = int(w.get("NUMX", 1)), int(w.get("NUMY", 1))
+            for j in range(ny):
+                for i in range(nx):
+                    if kind == "FRAME" and 0 < i < nx - 1 and 0 < j < ny - 1:
+                        continue
+                    dx, dy = i * w.get("DX", 0.0), j * w.get("DY", 0.0)
+                    pts.append((x0 + dx * math.cos(a) - dy * math.sin(a), y0 + dx * math.sin(a) + dy * math.cos(a), z))
+        else:  # CIRC / PITCHCIRC
+            n = int(w.get("NUM", 1))
+            r = w.get("D", 0.0) / 2
+            step = w.get("STEP", 360.0 / n if n else 0.0) if kind == "PITCHCIRC" else 360.0 / max(n, 1)
+            for i in range(n):
+                a = math.radians(w.get("START", 0.0) + i * step)
+                pts.append((x0 + r * math.cos(a), y0 + r * math.sin(a), z))
+    if not pts:
+        raise ParseError(line, "PATTERN DEF ohne erkennbare Punkte (POS/ROW/PAT/FRAME/CIRC/PITCHCIRC)")
+    return pts
 
 
 _FN_OPS = {1: "+", 2: "-", 3: "*", 4: "/"}

@@ -22,7 +22,8 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from .cycles import REGISTRY
+from .cycles import IMPLEMENTED, REGISTRY
+from .cyclegen import GENERATORS, CycleError, P, Tool, generate
 from .expr import ExprError, q_name, translate_expr
 from .parser import Block, Coord, ParseError, Program, Value, parse_program
 
@@ -43,6 +44,8 @@ class TranslatorConfig:
     # Ausführungscursor, Datei läuft ohne SUBROUTINE_PATH). None = Paketverzeichnis tnc/ngc
     inline_cycles: bool = True
     cycle_dir: str | None = None
+    # Werkzeugdaten für Zyklen mit Bahnberechnung: {T: {"R":.., "L":.., "ANGLE":.., "T_ANGLE":..}}
+    tools: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -103,6 +106,11 @@ class Translator:
         self.stock: dict = {}
         self._ocount = 1000
         self._used_cycles: set[int] = set()
+        self._gen_subs: list[str] = []
+        self._gen_cache: dict = {}
+        self.tool = Tool()
+        self.pattern: list | None = None
+        self.used_rotation = False
         self._reset_motion_state()
         self.tool_axis = "Z"
         self.active_cycle: Block | None = None
@@ -155,7 +163,13 @@ class Translator:
                     self._reset_motion_state()
                 continue
             self._block(b, blocks, sub_labels, rep_starts)
+        if self.used_rotation:
+            self._emit(None, "G10 L2 P0 R0 (Drehung aus Zyklus 10 zuruecksetzen)")
         self._emit(None, "M2")
+        if self._gen_subs:
+            pos = 2 if filename else 1
+            self.out[pos:pos] = self._gen_subs
+            self.map[pos:pos] = [None] * len(self._gen_subs)
         if self.cfg.inline_cycles and self._used_cycles:
             self._inline_cycles(filename)
         return Result(self.out, self.map, self.msgs, program, self.stock or None)
@@ -303,6 +317,8 @@ class Translator:
             if axis != "Z":
                 self._warn(b, f"Werkzeugachse {axis}: LinuxCNC-Längenkorrektur wirkt vorerst nur in Z")
             self.tool_axis = axis
+            td = self.cfg.tools.get(t, {})
+            self.tool = Tool(t, td.get("R"), td.get("L", 0.0), td.get("ANGLE", 0.0), td.get("T_ANGLE", 0.0))
             self._emit(b.line, f"T{t} M6")
             self._emit(b.line, f"{PLANE[axis][2]} G43 H{t}")
             self.pos = {a: None for a in self.pos}
@@ -314,12 +330,15 @@ class Translator:
             if n is None:
                 raise TranslateError("DR mit Q-Parameter wird noch nicht unterstützt")
             self.tool_dr = n
+            if self.tool.radius is not None:
+                self.tool.radius += n
         if "s" in d:
             words.append("S" + self._value(d["s"])[0])
         if "f" in d:
             ftxt = self._value(d["f"])[0]
             self._emit(b.line, f"#<_tnc_fauto> = {ftxt}")
             self.tool_feed = "#<_tnc_fauto>"
+            self.tool.feed = "#<_tnc_fauto>"
             words.append("F" + ftxt)
             self.feed_text = ftxt
         if words:
@@ -374,54 +393,214 @@ class Translator:
     def _k_CYCL_DEF(self, b, **_):
         num = b.data["cycle"]
         sub = b.data["sub"]
+        head = b.data["head"]
         cyc = REGISTRY.get(num)
         if num == 14:
             if sub == 1:
-                labels = re.findall(r'\d+|"[^"]+"', b.data["head"].replace("KONTURLABEL", ""))
-                self.sl_contour = labels
+                labels = re.findall(r'\d+|"[^"]+"', head.replace("KONTURLABEL", ""))
+                self.sl_contour = [int(x) if x.isdigit() else x.strip('"') for x in labels]
             return
+        if num in (8, 9, 10, 11, 12, 13, 26, 32):
+            return self._def_active(b, num, sub, head)
         if cyc is None:
-            raise TranslateError(f"Zyklus {num} ist noch nicht hinterlegt")
+            raise TranslateError(f"Zyklus {num} ist nicht hinterlegt")
         params = b.data["params"]
+        values = P()
         for p in cyc.params:
             v = params.get(p.q)
             if v is None:
                 self._warn(b, f"Q{p.q} fehlt, Vorgabewert {p.default:g} verwendet")
-                txt = _fmt(p.default)
+                txt, val = _fmt(p.default), p.default
             elif v.text.upper().endswith("PREDEF"):
-                txt = _fmt(p.default)
+                txt, val = _fmt(p.default), p.default
             elif v.text.upper().endswith("FAUTO"):
                 if not self.tool_feed:
                     raise TranslateError(f"Q{p.q}=FAUTO ohne F im TOOL CALL")
-                txt = self.tool_feed
+                txt = val = self.tool_feed
             elif v.text.upper().endswith("FMAX"):
-                txt = "99999"
+                txt, val = "99999", 99999.0
             else:
-                txt = self._value(v)[0]
+                txt, val = self._value(v)
+                if val is None:
+                    val = ("Q", txt)  # Laufzeitwert (Q-Parameter)
             self._emit(b.line, f"#<_q{p.q}> = {txt}")
+            values[p.q] = val
+        b.data["values"] = values
         if num == 20:
             self.sl_data = b
+            return
+        if num in (220, 221):
+            return self._pattern_cycle(b, num, values)
+        if num == 247:
+            n = values.get(339)
+            if not isinstance(n, float):
+                raise TranslateError("Q339 muss eine Zahl sein")
+            codes = ["G54", "G55", "G56", "G57", "G58", "G59", "G59.1", "G59.2", "G59.3"]
+            idx = int(n) - 1 if n >= 1 else 0
+            if idx >= len(codes):
+                raise TranslateError("LinuxCNC kennt 9 Bezugspunkte (G54..G59.3)")
+            self._emit(b.line, codes[idx])
+            return
         if cyc.call_active:
             self.active_cycle = b
 
-    def _call_cycle(self, b):
+    def _def_active(self, b, num, sub, head):
+        """Koordinatenumrechnung und Sonderzyklen mit eigener Satzsyntax."""
+        if sub in (None, 0):
+            return
+        h = head.upper()
+        if num == 9:
+            m = re.search(r"([\d.]+)", h)
+            self._emit(b.line, f"G4 P{m.group(1) if m else 0}")
+        elif num == 10:
+            m = re.search(r"ROT\s*([-+]?[\d.]+)", h)
+            ang = float(m.group(1)) if m else 0.0
+            self.used_rotation = ang != 0 or self.used_rotation
+            self._emit(b.line, f"G10 L2 P0 R{_fmt(ang)}")
+            self._warn(b, "Drehung über G10 L2 R: wirkt um den Nullpunkt des aktiven Bezugspunkts")
+        elif num == 13:
+            m = re.search(r"([-+]?[\d.]+)", h)
+            self._emit(b.line, f"M19 R{m.group(1) if m else 0}")
+        elif num == 32:
+            m = re.search(r"T\s*([\d.]+)", h)
+            self._emit(b.line, f"G64 P{m.group(1)}" if m else "G64")
+        elif num == 12:
+            m = re.search(r'PGM\s+"?([^"\s]+)"?', head, re.I)
+            if m:
+                name = re.sub(r"\.h$", "", m.group(1).replace("\\", "/").split("/")[-1].split(":")[-1], flags=re.I)
+                self.active_cycle = b
+                b.data["pgm"] = name.lower()
+        else:
+            raise TranslateError(f"Zyklus {num} (Spiegeln/Maßfaktor) folgt – noch nicht umgesetzt")
+
+    def _tool_for_cycle(self):
+        return self.tool
+
+    def _call_cycle(self, b, override=None):
         if self.active_cycle is None:
             raise TranslateError("Zyklusaufruf ohne vorherige CYCL DEF")
-        num = self.active_cycle.data["cycle"]
-        cyc = REGISTRY[num]
-        if cyc.impl == "ngc":
-            if self.comp != "R0":
-                raise TranslateError("Zyklusaufruf mit aktiver Radiuskorrektur RL/RR nicht erlaubt")
+        d = self.active_cycle.data
+        num = d["cycle"]
+        if self.comp != "R0":
+            raise TranslateError("Zyklusaufruf mit aktiver Radiuskorrektur RL/RR nicht erlaubt")
+        if num == 12:
+            self._emit(b.line, f"o<{d['pgm']}> call")
+            self.pos = {a: None for a in self.pos}
+            return
+        impl = IMPLEMENTED.get(num)
+        if impl == "ngc":
+            if override:
+                for q, v in override.items():
+                    self._emit(b.line, f"#<_q{q}> = {_fmt(v)}")
             self._emit(b.line, f"o<tnc_cycl{num}> call")
             self._used_cycles.add(num)
-            self.pos[self.tool_axis] = None
+        elif impl == "python":
+            values = P(d["values"])
+            if override:
+                values.update(override)
+            bad = [q for q, v in values.items() if isinstance(v, tuple)]
+            if bad:
+                raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) werden noch nicht unterstützt")
+            tool = self._tool_for_cycle()
+            key = (id(self.active_cycle), tool.number, tool.radius, tuple(sorted((override or {}).items())))
+            name = self._gen_cache.get(key)
+            if name is None:
+                name = f"tnc_c{num}_{len(self._gen_cache) + 1}"
+                try:
+                    lines, warns = generate(num, values, tool, name)
+                except CycleError as e:
+                    raise TranslateError(f"Zyklus {num}: {e}")
+                for w in warns:
+                    self._warn(b, f"Zyklus {num}: {w}")
+                self._gen_subs += [f"(Zyklus {num} {REGISTRY[num].name}, berechnet)"] + lines
+                self._gen_cache[key] = name
+            self._emit(b.line, f"o<{name}> call")
         else:
-            raise TranslateError(f"Zyklus {num} {cyc.name}: Bahnberechnung folgt (siehe Roadmap)")
+            raise TranslateError(f"Zyklus {num} {REGISTRY[num].name}: Bahnberechnung folgt (siehe Roadmap)")
+        self.pos = {a: None for a in self.pos}
+
+    def _cycle_heights(self):
+        """Sicherheitshöhe des aktiven Zyklus (für Positionieren zwischen Musterpunkten)."""
+        d = self.active_cycle.data if self.active_cycle else {}
+        v = d.get("values") or {}
+        try:
+            surf = float(v.get(203, 0.0))
+            safe = surf + float(v.get(200, 2.0))
+            sec = surf + float(v.get(204, 0.0))
+            return safe, max(safe, sec)
+        except (TypeError, ValueError):
+            return None, None
+
+    def _pattern_cycle(self, b, num, v):
+        """220 MUSTER KREIS / 221 MUSTER LINIEN: ruft den zuletzt definierten Zyklus je Punkt auf."""
+        if self.active_cycle is None:
+            raise TranslateError(f"Zyklus {num}: zuerst einen Bearbeitungszyklus definieren")
+        if any(isinstance(x, tuple) for x in v.values()):
+            raise TranslateError(f"Zyklus {num}: Q-Parameter als Musterparameter werden noch nicht unterstützt")
+        pts = []
+        if num == 220:
+            n = int(v.get(241, 1))
+            a0, a1, step = v.get(245, 0.0), v.get(246, 0.0), v.get(247, 0.0)
+            if not step:
+                step = (a1 - a0) / n if (a1 - a0) and abs(abs(a1 - a0) - 360) < 1e-6 else ((a1 - a0) / (n - 1) if n > 1 else 0)
+                if a1 == a0:
+                    step = 360.0 / n
+            r = v.get(244, 0.0) / 2
+            for i in range(n):
+                a = math.radians(a0 + i * step)
+                pts.append((v.get(216, 0.0) + r * math.cos(a), v.get(217, 0.0) + r * math.sin(a)))
+            if v.get(365, 0):
+                self._warn(b, "Q365=1 (Kreisbogen zwischen Punkten): es wird geradlinig verfahren")
+        else:
+            rot = math.radians(v.get(224, 0.0))
+            for j in range(int(v.get(243, 1))):
+                cols = range(int(v.get(242, 1)))
+                for i in (cols if j % 2 == 0 else reversed(cols)):
+                    dx, dy = i * v.get(237, 0.0), j * v.get(238, 0.0)
+                    pts.append((v.get(225, 0.0) + dx * math.cos(rot) - dy * math.sin(rot),
+                                v.get(226, 0.0) + dx * math.sin(rot) + dy * math.cos(rot)))
+        override = {200: v.get(200, 2.0), 203: v.get(203, 0.0), 204: v.get(204, 50.0)}
+        safe = override[203] + override[200]
+        sec = max(safe, override[203] + override[204])
+        between = sec if v.get(301, 1) else safe
+        self._emit(b.line, f"G0 Z{_fmt(sec)}")
+        for i, (x, y) in enumerate(pts):
+            self._emit(b.line, f"G0 X{_fmt(x)} Y{_fmt(y)}")
+            self._call_cycle(b, override)
+            if i < len(pts) - 1 and between < sec:
+                self._emit(b.line, f"G0 Z{_fmt(between)}")
+        self.pos = {a: None for a in self.pos}
+
+    def _k_PATTERN(self, b, **_):
+        self.pattern = b.data["points"]
 
     def _k_CYCL_CALL(self, b, **_):
         self._emit_m(b, b.data.get("m", []), before=True)
-        self._call_cycle(b)
+        if b.data.get("variant") == "PAT":
+            if not self.pattern:
+                raise TranslateError("CYCL CALL PAT ohne PATTERN DEF")
+            safe, sec = self._cycle_heights()
+            for x, y, z in self.pattern:
+                if z:
+                    self._warn(b, "Z im PATTERN DEF wird noch nicht berücksichtigt")
+                if sec is not None:
+                    self._emit(b.line, f"G0 Z{_fmt(sec)}")
+                self._emit(b.line, f"G0 X{_fmt(x)} Y{_fmt(y)}")
+                self._call_cycle(b)
+        else:
+            self._call_cycle(b)
         self._emit_m(b, b.data.get("m", []), before=False)
+
+    def _k_TRANS(self, b, **_):
+        if b.data.get("reset"):
+            self._emit(b.line, "G52 X0 Y0 Z0")
+        else:
+            words = []
+            for c in b.data["coords"]:
+                txt, _ = self._value(c.value)
+                words.append(f"{c.axis}{txt}")
+            self._emit(b.line, "G52 " + " ".join(words))
+        self.pos = {a: None for a in self.pos}
 
     # ------------------------------------------------------------ Bahn
     def _coord_words(self, b: Block, coords: list[Coord], update=True) -> tuple[list[str], dict]:

@@ -179,8 +179,11 @@ class _Frame:
 
 
 class Tracer:
-    def __init__(self, subroutine_path: list[str] | None = None, max_moves: int = 500000, arc_seg_deg: float = 6.0):
+    def __init__(self, subroutine_path: list[str] | None = None, max_moves: int = 500000, arc_seg_deg: float = 6.0,
+                 tool_lengths: dict | None = None):
         self.subpath = subroutine_path or []
+        # Werkzeuglängen {T: L}: G43 ändert die Programm-Z-Position, die Maschine bleibt stehen
+        self.tool_lengths = tool_lengths or {}
         self.max_moves = max_moves
         self.arc_seg = math.radians(arc_seg_deg)
 
@@ -259,6 +262,7 @@ class Tracer:
         self.feed = 0.0
         self.plane = 17
         self.tool = 0
+        self.tlo = 0.0
         main = _File(path, text.splitlines())
         self._index_subs(main)
         self.frames = [_Frame(main, -1, {}, -1, "")]
@@ -416,10 +420,18 @@ class Tracer:
         ij = {}
         r = None
         motion = None
+        hval = next((v for l, v in words if l == "H"), None)
         for letter, v in words:
             if letter == "G":
                 g = round(v, 1)
-                if g in (0, 1, 2, 3):
+                if g == 43 or g == 49:
+                    new = 0.0 if g == 49 else self.tool_lengths.get(int(hval) if hval is not None else self.tool, 0.0)
+                    self.pos[2] += self.tlo - new
+                    self.tlo = new
+                    continue
+                if g == 33.1:
+                    motion = 331
+                elif g in (0, 1, 2, 3):
                     motion = int(g)
                 elif g == 90:
                     self.absolute = True
@@ -441,6 +453,12 @@ class Tracer:
                 self.tool = int(v)
             elif letter == "M" and int(v) in (2, 30):
                 return True
+        if motion == 331:  # Gewindebohren synchronisiert: hinein und zurück zum Startpunkt
+            down = list(self.pos)
+            down[2] = target[2]
+            self._add(Move("feed", main_line, [tuple(self.pos[:6]), tuple(down[:6])], self.feed, self.tool))
+            self._add(Move("feed", main_line, [tuple(down[:6]), tuple(self.pos[:6])], self.feed, self.tool))
+            return False
         if motion is not None:
             self.motion = motion
         if has_axis:

@@ -1216,6 +1216,16 @@ switchkins_core-objs += emc/kinematics/switchkins.o
 switchkins_core-objs += emc/kinematics/kins_util.o
 switchkins_core-objs += $(MATHSTUB)
 
+obj-m += xyzbh-kins.o
+xyzbh-kins-objs := emc/kinematics/xyzbh-kins.o
+xyzbh-kins-objs += libposemath/_posemath.o
+xyzbh-kins-objs += $(MATHSTUB)
+xyzbh-kins-objs += emc/kinematics/kins_util.o
+xyzbh-kins-objs += emc/kinematics/switchkins.o
+xyzbh-kins-objs += emc/kinematics/switchkins_main.o
+xyzbh-kins-objs += emc/kinematics/switchkins_setup.o
+xyzbh-kins-objs += $(USERKFUNCS)
+
 obj-m += 5axiskins.o
 5axiskins-objs := emc/kinematics/5axiskins.o
 5axiskins-objs += libposemath/_posemath.o
@@ -1389,6 +1399,7 @@ endif
 ../rtlib/homemod$(MODULE_EXT): $(addprefix objects/rt,$(homemod-objs))
 ../rtlib/trivkins$(MODULE_EXT): $(addprefix objects/rt,$(trivkins-objs))
 ../rtlib/5axiskins$(MODULE_EXT): $(addprefix objects/rt,$(5axiskins-objs))
+../rtlib/xyzbh-kins$(MODULE_EXT): $(addprefix objects/rt,$(xyzbh-kins-objs))
 ../rtlib/switchkins_core$(MODULE_EXT): $(addprefix objects/rt,$(switchkins_core-objs))
 ../rtlib/kins_single_core$(MODULE_EXT): $(addprefix objects/rt,$(kins_single_core-objs))
 ../rtlib/maxkins$(MODULE_EXT): $(addprefix objects/rt,$(maxkins-objs))

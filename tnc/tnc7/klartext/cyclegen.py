@@ -612,3 +612,133 @@ def generate(num: int, params: P, tool: Tool, name: str):
     gen(params, tool, e, num)
     e.end(name)
     return e.lines, e.warn
+
+
+# =========================================================================== Polygon-Zyklen
+def _clip():
+    try:
+        import pyclipper
+    except ImportError:
+        raise CycleError("Python-Paket 'pyclipper' fehlt")
+    return pyclipper
+
+
+def _levels_milling(e: Emit, p: P, seq, allowed, surf, safe, bottom, f_plunge, f_mill):
+    from .slcycles import mill_level
+
+    for z in _levels(surf, bottom, p.n(202)):
+        mill_level(e, seq, allowed, z, safe, f_plunge, f_mill, True)
+        e.rapid_z(safe)
+
+
+def round_slot(p: P, t: Tool, e: Emit, num: int):
+    """254 RUNDE NUT: Kreisbogen-Nut auf Teilkreis Q375, Startwinkel Q376, Öffnungswinkel Q248."""
+    from .slcycles import SCALE, clearing_paths, loops_for
+
+    pc = _clip()
+    surf, safe, second = heights(p)
+    R = t.r()
+    rm, w = p.n(375) / 2, p.n(219)
+    if w < 2 * R:
+        raise CycleError("Nutbreite Q219 kleiner als Werkzeugdurchmesser")
+    a0, open_ = p.n(376, 0), p.n(248)
+    ref = int(p.n(367, 0))
+    if ref == 0:
+        e.rel = False
+        cx, cy = p.n(216), p.n(217)
+    else:  # Werkzeugposition = Start-, Mitte- oder End-Kreis der Nut
+        ang = math.radians(a0 + {1: 0.0, 2: open_ / 2, 3: open_}.get(ref, 0.0))
+        cx, cy = -rm * math.cos(ang), -rm * math.sin(ang)
+    count = max(1, int(p.n(377, 1)))
+    step = p.n(378, 0) or (360.0 / count if count > 1 else 0.0)
+    climb = p.n(351, 1) >= 0
+    e.rapid_z(safe)
+    for n in range(count):
+        s0 = math.radians(a0 + n * step)
+        s1 = s0 + math.radians(open_)
+        nseg = max(8, int(abs(open_) / 3))
+        outer = [(cx + (rm + w / 2) * math.cos(s0 + (s1 - s0) * i / nseg), cy + (rm + w / 2) * math.sin(s0 + (s1 - s0) * i / nseg))
+                 for i in range(nseg + 1)]
+        inner = [(cx + (rm - w / 2) * math.cos(s1 - (s1 - s0) * i / nseg), cy + (rm - w / 2) * math.sin(s1 - (s1 - s0) * i / nseg))
+                 for i in range(nseg + 1)]
+        poly = outer + inner
+        # Nutenden rund: Fläche um w/2 nach innen und wieder nach außen versetzen
+        po = pc.PyclipperOffset()
+        po.AddPath([(int(x * SCALE), int(y * SCALE)) for x, y in poly], pc.JT_MITER, pc.ET_CLOSEDPOLYGON)
+        reg = po.Execute(-(w / 2 - 0.01) * SCALE)
+        po = pc.PyclipperOffset()
+        po.AddPaths(reg, pc.JT_ROUND, pc.ET_CLOSEDPOLYGON)
+        reg = po.Execute((w / 2 - 0.01) * SCALE)
+        phase = int(p.n(215, 0))
+        if phase in (0, 1):
+            seq, allowed = clearing_paths(reg, R, p.n(368, 0), R, climb)
+            _levels_milling(e, p, seq, allowed, surf, safe, surf + p.n(201) + p.n(369, 0), p.f(206), p.f(207))
+        if phase in (0, 2):
+            lv = loops_for(reg, R, 1.0, ccw_pocket=climb)
+            if lv:
+                _levels_milling(e, p, lv[0][1], lv[0][2], surf, safe, surf + p.n(201), p.f(206),
+                                p.f(385) if 385 in p else p.f(207))
+    retract(e, safe, second)
+
+
+def polygon_stud(p: P, t: Tool, e: Emit, num: int):
+    """258 VIELECKZAPFEN: n-Eck um die Aufrufposition, Rohteil-Durchmesser Q222."""
+    from .slcycles import SCALE, _flt
+
+    pc = _clip()
+    surf, safe, second = heights(p)
+    R = t.r()
+    n = max(3, int(p.n(572, 6)))
+    rot = math.radians(p.n(224, 0))
+    d = p.n(571) / 2
+    rc = d / math.cos(math.pi / n) if int(p.n(573, 0)) == 0 else d  # Inkreis -> Umkreisradius
+    poly = [(rc * math.cos(rot + 2 * math.pi * i / n), rc * math.sin(rot + 2 * math.pi * i / n)) for i in range(n)]
+    path = [(int(x * SCALE), int(y * SCALE)) for x, y in poly]
+    r_round = p.n(220, 0)
+    if r_round > 0:  # Ecken runden: nach innen und wieder nach außen versetzen
+        po = pc.PyclipperOffset()
+        po.AddPath(path, pc.JT_MITER, pc.ET_CLOSEDPOLYGON)
+        tmp = po.Execute(-r_round * SCALE)
+        po = pc.PyclipperOffset()
+        po.AddPaths(tmp, pc.JT_ROUND, pc.ET_CLOSEDPOLYGON)
+        paths = po.Execute(r_round * SCALE)
+    else:
+        if r_round < 0:
+            e.warn.append("Fase an den Ecken (Q220 < 0) wird noch als scharfe Ecke gefräst")
+        paths = [path]
+    k = max(p.n(370, 1) or 1, 0.0001) * R
+    d0 = R + p.n(368, 0)
+    d_out = max(p.n(222) / 2 - rc, 0) + R + 2.0
+    steps = max(1, math.ceil((d_out - d0) / k))
+    ds = [d0 + (d_out - d0) * j / steps for j in range(steps, -1, -1)]
+    climb_cw = p.n(351, 1) >= 0  # außen Gleichlauf = im Uhrzeigersinn
+    bottom = surf + p.n(201) + p.n(369, 0)
+    e.rapid_z(safe)
+    first = True
+    for z in _levels(surf, bottom, p.n(202)):
+        for i, dd in enumerate(ds):
+            po = pc.PyclipperOffset(2.0, 0.005 * SCALE)
+            po.AddPaths(paths, pc.JT_ROUND, pc.ET_CLOSEDPOLYGON)
+            loops = po.Execute(dd * SCALE)
+            for lp in loops:
+                pts = _flt(lp)
+                if climb_cw:
+                    pts = list(reversed(pts))
+                pts.append(pts[0])
+                if i == 0:
+                    if first:
+                        e.rapid_xy(*pts[0])
+                        first = False
+                    else:
+                        e.feed_xy(*pts[0], p.f(207))
+                    e.feed_z(z, p.f(206))
+                else:
+                    e.feed_xy(*pts[0], p.f(207))
+                for q in pts[1:]:
+                    e.feed_xy(*q)
+    e.rapid_z(safe)
+    retract(e, safe, second)
+
+
+GENERATORS[254] = round_slot
+GENERATORS[258] = polygon_stud

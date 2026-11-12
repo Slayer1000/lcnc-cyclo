@@ -97,13 +97,13 @@ Beschreibungstexte). Umsetzungsarten (`cycles.py`):
 2. **`python`** – Bahn wird beim Übersetzen berechnet (`cyclegen.py`, `slcycles.py`) und als
    eingebettetes O-Unterprogramm **relativ zur Aufrufposition** (`#5420/#5421`) ausgegeben:
    **201, 202, 203, 205, 206, 207, 208, 209, 240, 262** (Bohren/Gewinde),
-   **251, 252, 253, 256, 257, 232, 233** (Taschen, Nut, Zapfen, Planen),
+   **251, 252, 253, 254, 256, 257, 258, 232, 233** (Taschen, Nuten, Zapfen, Vieleck, Planen),
    **14, 20, 21, 22, 23, 24, 25** (SL: Taschen/Inseln mit pyclipper, Kontur-Modul `contour.py`
    für L/CC/C/CR/CT/RND/CHF).
 3. **`def`** – im Übersetzer: **9, 10** (G10 L2 R), **12, 13** (M19), **32** (G64 P), **247**
    (G54…), **220, 221** (Muster), `PATTERN DEF` POS/ROW/PAT/FRAME/CIRC/PITCHCIRC +
    `CYCL CALL PAT`, `TRANS DATUM` (G52).
-Offen: 204, 241, 254, 258, 263–267, 8/11/26 (Spiegeln/Maßfaktor), OCM 27x/12xx,
+Offen: 204, 241, 263–267, 8/11/26 (Spiegeln/Maßfaktor), OCM 27x/12xx,
 Zylindermantel 27–29/39, Antastzyklen.
 
 **Dialogführung mit Hilfsbildern** (`gui/cycleform.py`, `gui/helpimages.py`): Steht der

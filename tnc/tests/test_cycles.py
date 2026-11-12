@@ -114,7 +114,7 @@ def test_pattern_def_pos_and_row():
 
 
 @pytest.mark.skipif(not os.environ.get("TNC_RS274"), reason="TNC_RS274 nicht gesetzt")
-@pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200"])
+@pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK", "4ACHS_SCHWENKEN"])
 def test_examples_match_linuxcnc(name, tmp_path):
     from test_against_linuxcnc import _endpoints_rs274_tbl
 
@@ -131,3 +131,21 @@ def test_examples_match_linuxcnc(name, tmp_path):
             j += 1
         assert j < len(mine), f"Punkt {k} {q} nicht im Tracer gefunden"
         j += 1
+
+
+def test_round_slot_on_pitch_circle():
+    p = {215: 0, 219: 12, 368: 0, 375: 80, 367: 0, 216: 50, 217: 50, 376: 0, 248: 90, 378: 0, 377: 1,
+         207: 600, 351: 1, 201: -5, 202: 5, 369: 0, 206: 150, 338: 0, 200: 2, 203: 0, 204: 20, 366: 0, 385: 500,
+         439: 0}
+    r, t = run(cyc(254, "RUNDE NUT", p))
+    rs = [math.hypot(q[0] - 50, q[1] - 50) for q in feed_pts(t)]
+    assert min(rs) == pytest.approx(40 - 6 + 5, abs=0.05)
+    assert max(rs) == pytest.approx(40 + 6 - 5, abs=0.05)
+
+
+def test_polygon_stud_outside_hexagon():
+    p = {573: 0, 571: 40, 222: 60, 572: 6, 224: 0, 220: 0, 368: 0, 207: 600, 351: 1, 201: -6, 202: 3,
+         206: 150, 200: 2, 203: 0, 204: 20, 370: 1, 215: 0, 369: 0, 338: 0, 385: 500}
+    r, t = run(cyc(258, "VIELECKZAPFEN", p))
+    # Inkreis 40 -> Werkzeugmitte nie näher als Inkreisradius + R an der Mitte
+    assert min(math.hypot(q[0], q[1]) for q in feed_pts(t, zmax=-0.5)) >= 20 + 5 - 0.05

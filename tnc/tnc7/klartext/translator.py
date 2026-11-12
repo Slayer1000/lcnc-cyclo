@@ -118,6 +118,7 @@ class Translator:
         self.sl_data: Block | None = None
 
         blocks = program.blocks
+        self._all_blocks = blocks
         main, subs = self._split_main_and_subs(blocks)
         rep_starts = self._find_section_repeats(main)
         sub_labels = {self._label_key(b.data["label"]) for b in subs if b.kind == "LBL" and b.data["label"] != 0}
@@ -488,6 +489,8 @@ class Translator:
             self.pos = {a: None for a in self.pos}
             return
         impl = IMPLEMENTED.get(num)
+        if num in (21, 22, 23, 24, 25):
+            return self._call_sl(b, num, d)
         if impl == "ngc":
             if override:
                 for q, v in override.items():
@@ -517,6 +520,43 @@ class Translator:
             self._emit(b.line, f"o<{name}> call")
         else:
             raise TranslateError(f"Zyklus {num} {REGISTRY[num].name}: Bahnberechnung folgt (siehe Roadmap)")
+        self.pos = {a: None for a in self.pos}
+
+    def _call_sl(self, b, num, d):
+        from .contour import ContourError, contour_from_blocks, find_label_blocks
+        from .cyclegen import Emit
+        from .slcycles import contour_train, sl_cycle
+
+        if not self.sl_contour:
+            raise TranslateError(f"Zyklus {num}: Zyklus 14 KONTUR fehlt")
+        if num != 25 and self.sl_data is None:
+            raise TranslateError(f"Zyklus {num}: Zyklus 20 KONTUR-DATEN fehlt")
+        values = P(d["values"])
+        d20 = P(self.sl_data.data["values"]) if self.sl_data else P()
+        for src in (values, d20):
+            bad = [q for q, v in src.items() if isinstance(v, tuple)]
+            if bad:
+                raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) noch nicht unterstützt")
+        key = ("sl", id(self.active_cycle), id(self.sl_data), tuple(self.sl_contour), self.tool.number, self.tool.radius)
+        name = self._gen_cache.get(key)
+        if name is None:
+            name = f"tnc_c{num}_{len(self._gen_cache) + 1}"
+            try:
+                contours = [contour_from_blocks(lab, find_label_blocks(self._all_blocks, lab)) for lab in self.sl_contour]
+                e = Emit(rel=False)
+                e.begin(name)
+                if num == 25:
+                    contour_train(values, contours, self.tool, e)
+                else:
+                    sl_cycle(num, values, d20, contours, self.tool, self.cfg.tools, e)
+                e.end(name)
+            except (ContourError, CycleError) as ex:
+                raise TranslateError(f"Zyklus {num}: {ex}")
+            for w in e.warn:
+                self._warn(b, f"Zyklus {num}: {w}")
+            self._gen_subs += [f"(Zyklus {num} {REGISTRY[num].name}, berechnet)"] + e.lines
+            self._gen_cache[key] = name
+        self._emit(b.line, f"o<{name}> call")
         self.pos = {a: None for a in self.pos}
 
     def _cycle_heights(self):

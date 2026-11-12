@@ -87,7 +87,7 @@ def test_errors_are_reported_not_raised():
     assert 1 in lines and 2 in lines
 
 
-def test_sl_cycle_reports_not_yet():
+def test_sl_cycle_without_contour_reports_error():
     r = translate(
         "0 BEGIN PGM T MM\n1 CYCL DEF 14.0 KONTUR\n2 CYCL DEF 14.1 KONTURLABEL 1\n"
         "3 CYCL DEF 22 AUSRAEUMEN ~\n Q10=-5 ;ZUSTELL-TIEFE ~\n Q11=+150 ;VORSCHUB TIEFENZ. ~\n"
@@ -95,5 +95,5 @@ def test_sl_cycle_reports_not_yet():
         " Q208=+99999 ;VORSCHUB RUECKZUG ~\n Q401=+100 ;VORSCHUBFAKTOR ~\n Q404=+0 ;NACHRAEUMSTRATEGIE\n"
         "4 CYCL CALL\n5 END PGM T MM"
     )
-    assert any("Bahnberechnung folgt" in e.text for e in r.errors)
+    assert any("LBL 1 nicht gefunden" in e.text or "Zyklus 20" in e.text for e in r.errors)
     assert "#<_q404> = 0" in r.gcode_lines

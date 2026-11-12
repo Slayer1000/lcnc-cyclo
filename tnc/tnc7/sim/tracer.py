@@ -180,8 +180,9 @@ class _Frame:
 
 class Tracer:
     def __init__(self, subroutine_path: list[str] | None = None, max_moves: int = 500000, arc_seg_deg: float = 6.0,
-                 tool_lengths: dict | None = None):
+                 tool_lengths: dict | None = None, tool_radii: dict | None = None):
         self.subpath = subroutine_path or []
+        self.tool_radii = tool_radii or {}
         # Werkzeuglängen {T: L}: G43 ändert die Programm-Z-Position, die Maschine bleibt stehen
         self.tool_lengths = tool_lengths or {}
         self.max_moves = max_moves
@@ -263,6 +264,8 @@ class Tracer:
         self.plane = 17
         self.tool = 0
         self.tlo = 0.0
+        self.comp = None  # (seite +1 links / -1 rechts, radius)
+        self.comp_buf = []
         main = _File(path, text.splitlines())
         self._index_subs(main)
         self.frames = [_Frame(main, -1, {}, -1, "")]
@@ -294,6 +297,7 @@ class Tracer:
                 pc += 1
         except (ValueError, ZeroDivisionError) as e:
             self.res.errors.append(str(TraceError(pc, str(e), f.path)))
+        self._flush_comp(None)
         self._bounds()
         return self.res
 
@@ -420,7 +424,9 @@ class Tracer:
         ij = {}
         r = None
         motion = None
+        comp_cmd = None
         hval = next((v for l, v in words if l == "H"), None)
+        dval = next((v for l, v in words if l == "D"), None)
         for letter, v in words:
             if letter == "G":
                 g = round(v, 1)
@@ -428,6 +434,9 @@ class Tracer:
                     new = 0.0 if g == 49 else self.tool_lengths.get(int(hval) if hval is not None else self.tool, 0.0)
                     self.pos[2] += self.tlo - new
                     self.tlo = new
+                    continue
+                if g in (40.0, 41.0, 42.0, 41.1, 42.1):
+                    comp_cmd = g
                     continue
                 if g == 33.1:
                     motion = 331
@@ -461,6 +470,19 @@ class Tracer:
             return False
         if motion is not None:
             self.motion = motion
+        exit_comp = False
+        if comp_cmd is not None:
+            if comp_cmd == 40.0:
+                exit_comp = self.comp is not None
+            else:
+                side = 1 if comp_cmd in (41.0, 41.1) else -1
+                if comp_cmd in (41.1, 42.1):
+                    rad = (dval or 0.0) / 2
+                else:
+                    rad = self.tool_radii.get(int(dval) if dval else self.tool, 0.0)
+                self._flush_comp(None)
+                self.comp = (side, rad) if rad > 0 else None
+                self.comp_buf = []
         if has_axis:
             if self.motion in (2, 3):
                 self._arc(target, ij, r, main_line)
@@ -468,7 +490,82 @@ class Tracer:
                 self._add(Move("rapid" if self.motion == 0 else "feed", main_line,
                                [tuple(self.pos[:6]), tuple(target[:6])], self.feed, self.tool))
             self.pos = target
+        if exit_comp:
+            exit_mv = self.comp_buf.pop() if self.comp_buf else None
+            self._flush_comp(exit_mv)
+            self.comp = None
         return False
+
+    # -- Werkzeugradiuskorrektur G41/G42 (wie LinuxCNC: Außenecken Bogen, Innenecken Schnittpunkt)
+    def _flush_comp(self, exit_mv):
+        buf, self.comp_buf = self.comp_buf, []
+        comp, self.comp = self.comp, None
+        if not buf:
+            if exit_mv:
+                self.res.moves.append(exit_mv)
+            return
+        side, rad = comp
+        verts = [(buf[0].points[0], buf[0].line, buf[0].kind, buf[0].feed)]
+        for mv in buf:
+            for q in mv.points[1:]:
+                verts.append((q, mv.line, mv.kind, mv.feed))
+        pts = [v[0] for v in verts]
+        segs = []  # (i0, i1, d, n)
+        i0 = 0
+        for i in range(1, len(pts)):
+            dx, dy = pts[i][0] - pts[i0][0], pts[i][1] - pts[i0][1]
+            ln = math.hypot(dx, dy)
+            if ln < 1e-7:
+                continue
+            d = (dx / ln, dy / ln)
+            n = (-d[1] * side, d[0] * side)
+            segs.append((i0, i, d, n))
+            i0 = i
+        out = []  # (punkt, zeile, art, vorschub)
+
+        def off(i, n):
+            p = pts[i]
+            return (p[0] + n[0] * rad, p[1] + n[1] * rad) + tuple(p[2:])
+
+        cur = pts[0]
+        for k, (a, b, d, n) in enumerate(segs):
+            end = off(b, n)
+            if k + 1 < len(segs):
+                a2, b2, d2, n2 = segs[k + 1]
+                cross = d[0] * d2[1] - d[1] * d2[0]
+                convex = cross * side < -1e-9
+                if convex:
+                    out.append((end, verts[b][1], verts[b][2], verts[b][3]))
+                    st = off(b, n2)
+                    c = pts[b]
+                    a0 = math.atan2(end[1] - c[1], end[0] - c[0])
+                    a1 = math.atan2(st[1] - c[1], st[0] - c[0])
+                    sw = a1 - a0
+                    while sw > math.pi:
+                        sw -= 2 * math.pi
+                    while sw < -math.pi:
+                        sw += 2 * math.pi
+                    nseg = max(1, int(abs(sw) / self.arc_seg))
+                    for j in range(1, nseg + 1):
+                        aa = a0 + sw * j / nseg
+                        out.append(((c[0] + rad * math.cos(aa), c[1] + rad * math.sin(aa)) + tuple(c[2:]),
+                                    verts[b][1], "arc", verts[b][3]))
+                    continue
+                if abs(cross) > 1e-9:  # Innenecke: Schnittpunkt der versetzten Geraden
+                    p1 = off(a, n)
+                    q1 = off(a2, n2)
+                    den = d[0] * d2[1] - d[1] * d2[0]
+                    t = ((q1[0] - p1[0]) * d2[1] - (q1[1] - p1[1]) * d2[0]) / den
+                    end = (p1[0] + d[0] * t, p1[1] + d[1] * t) + tuple(pts[b][2:])
+            out.append((end, verts[b][1], verts[b][2], verts[b][3]))
+        prev = cur
+        for pt, line, kind, feed in out:
+            self.res.moves.append(Move("rapid" if kind == "rapid" else "feed", line, [tuple(prev[:6]), tuple(pt[:6])],
+                                       feed, self.tool))
+            prev = pt
+        if exit_mv:
+            exit_mv.points[0] = tuple(prev[:6])
+            self.res.moves.append(exit_mv)
 
     def _arc(self, target, ij, r, line):
         if self.plane != 17:
@@ -500,7 +597,8 @@ class Tracer:
             sweep = a1 - a0
             if sweep <= 1e-9:
                 sweep += 2 * math.pi
-        n = max(2, int(abs(sweep) / self.arc_seg) + 1)
+        seg = self.arc_seg if self.comp is None else math.radians(0.5)  # unter G41/G42 feiner (Eckpunkte genau)
+        n = max(2, int(abs(sweep) / seg) + 1)
         pts = []
         for i in range(n + 1):
             t = i / n
@@ -517,6 +615,9 @@ class Tracer:
     def _add(self, mv: Move):
         if len(self.res.moves) >= self.max_moves:
             raise ValueError("Zu viele Bewegungen für die Vorschau")
+        if self.comp is not None:
+            self.comp_buf.append(mv)
+            return
         self.res.moves.append(mv)
 
     def _bounds(self):

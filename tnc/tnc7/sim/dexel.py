@@ -1,0 +1,345 @@
+"""Abtragssimulation (Z-Dexel / Höhenfeld) mit Kollisionsprüfung und Soll-Ist-Vergleich.
+
+Das Rohteil (BLK FORM) wird als Höhenfeld über ein XY-Raster abgebildet. Jede Bewegung
+des Werkzeugs senkt die Höhen unter der Werkzeug-Hüllfläche ab:
+  * Schaftfräser (flach), Kugelfräser, Bohrer/Zentrierer (Kegel mit T-ANGLE)
+  * geschwenktes Werkzeug (B-Achse): Kugelkette entlang der Werkzeugachse (Näherung)
+Prüfungen wie in der TNC-Simulation:
+  * Eilgang im Material
+  * Schaft/Halter (oberhalb der Schneidenlänge LCUTS) berührt das Werkstück
+  * Werkzeug unter der Rohteilunterkante (Tisch)
+Soll-Ist: Fertigteil als STL rastern und mit dem simulierten Werkstück vergleichen.
+
+Grenze des Höhenfelds: Hinterschnitte (z. B. mit B = 90°) sind nicht darstellbar. Dafür
+ist ein Tri-Dexel-Modell vorgesehen (Fahrplan), dessen Rechenkern in Rust neben
+SolidCraft entstehen soll.
+"""
+
+from __future__ import annotations
+
+import math
+import struct
+from dataclasses import dataclass, field
+
+import numpy as np
+
+
+@dataclass
+class ToolShape:
+    radius: float
+    kind: str = "flat"  # flat | ball | drill
+    tip_angle: float = 118.0
+    lcuts: float | None = None  # Schneidenlänge (Schaftprüfung)
+
+    @classmethod
+    def from_table(cls, d: dict | None):
+        d = d or {}
+        r = float(d.get("R", 0) or 0) or 1.0
+        name = str(d.get("NAME", "")).upper()
+        if d.get("T_ANGLE"):
+            kind = "drill"
+        elif "KUGEL" in name or "BALL" in name:
+            kind = "ball"
+        else:
+            kind = "flat"
+        return cls(r, kind, float(d.get("T_ANGLE") or 118.0), d.get("LCUTS"))
+
+
+@dataclass
+class Event:
+    line: int
+    kind: str  # rapid | holder | below
+    text: str
+
+
+@dataclass
+class ZMap:
+    x0: float
+    y0: float
+    res: float
+    nx: int
+    ny: int
+    ztop: float
+    zbot: float
+    h: np.ndarray = None
+    events: list = field(default_factory=list)
+
+    @classmethod
+    def from_stock(cls, mn, mx, max_cells=220_000):
+        w, d = mx[0] - mn[0], mx[1] - mn[1]
+        res = max(math.sqrt(w * d / max_cells), 0.05)
+        nx, ny = max(2, int(math.ceil(w / res))), max(2, int(math.ceil(d / res)))
+        z = cls(mn[0], mn[1], res, nx, ny, mx[2], mn[2])
+        z.h = np.full((ny, nx), float(mx[2]), dtype=np.float32)
+        return z
+
+    # ------------------------------------------------------------ Geometrie
+    def _window(self, cx, cy, r):
+        i0 = max(int(math.floor((cx - r - self.x0) / self.res)), 0)
+        i1 = min(int(math.ceil((cx + r - self.x0) / self.res)) + 1, self.nx)
+        j0 = max(int(math.floor((cy - r - self.y0) / self.res)), 0)
+        j1 = min(int(math.ceil((cy + r - self.y0) / self.res)) + 1, self.ny)
+        return i0, i1, j0, j1
+
+    def _cell_xy(self, i0, i1, j0, j1):
+        xs = self.x0 + (np.arange(i0, i1) + 0.5) * self.res
+        ys = self.y0 + (np.arange(j0, j1) + 0.5) * self.res
+        return np.meshgrid(xs, ys)
+
+    @staticmethod
+    def _profile(tool: ToolShape, d):
+        """Höhe der Werkzeugunterkante über der Spitze im Abstand d von der Achse (NaN = außerhalb)."""
+        r = tool.radius
+        out = np.full(d.shape, np.nan, dtype=np.float32)
+        m = d <= r
+        if tool.kind == "ball":
+            out[m] = r - np.sqrt(np.maximum(r * r - d[m] ** 2, 0))
+        elif tool.kind == "drill":
+            out[m] = d[m] / math.tan(math.radians(max(tool.tip_angle, 1.0) / 2))
+        else:
+            out[m] = 0.0
+        return out
+
+    # ------------------------------------------------------------ Abtrag
+    def cut(self, p0, p1, tool: ToolShape, rapid=False, line=-1, b_deg=0.0):
+        """Bewegung p0 -> p1 (Werkzeugspitze, x y z) abtragen; Ereignisse sammeln."""
+        if abs(b_deg) > 0.01:
+            return self._cut_tilted(p0, p1, tool, rapid, line, b_deg)
+        r = tool.radius
+        x0, y0, z0 = p0[:3]
+        x1, y1, z1 = p1[:3]
+        if min(z0, z1) >= self.ztop and min(z0, z1) - (tool.lcuts or 1e9) >= self.ztop:
+            return
+        if min(z0, z1) < self.zbot - 1e-6:
+            self._event(line, "below", "Werkzeug unter Rohteilunterkante (Tisch!)")
+        L = math.hypot(x1 - x0, y1 - y0)
+        if abs(z1 - z0) < 1e-6 or L < 1e-9:
+            # waagerecht (exakt über Abstand zur Strecke) oder senkrecht (Endpunkt)
+            if L < 1e-9:
+                self._apply_segment(x1, y1, x1, y1, min(z0, z1), tool, rapid, line)
+            else:
+                self._apply_segment(x0, y0, x1, y1, z0, tool, rapid, line)
+            return
+        # Rampe/Helix: abtasten
+        n = max(2, int(math.ceil(max(L, abs(z1 - z0)) / max(self.res, r / 4))))
+        for k in range(1, n + 1):
+            t = k / n
+            xa, ya = x0 + (x1 - x0) * (k - 1) / n, y0 + (y1 - y0) * (k - 1) / n
+            xb, yb = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+            self._apply_segment(xa, ya, xb, yb, z0 + (z1 - z0) * t, tool, rapid, line)
+
+    def _apply_segment(self, xa, ya, xb, yb, z, tool, rapid, line):
+        r = tool.radius
+        i0 = max(int(math.floor((min(xa, xb) - r - self.x0) / self.res)), 0)
+        i1 = min(int(math.ceil((max(xa, xb) + r - self.x0) / self.res)) + 1, self.nx)
+        j0 = max(int(math.floor((min(ya, yb) - r - self.y0) / self.res)), 0)
+        j1 = min(int(math.ceil((max(ya, yb) + r - self.y0) / self.res)) + 1, self.ny)
+        if i0 >= i1 or j0 >= j1:
+            return
+        X, Y = self._cell_xy(i0, i1, j0, j1)
+        dx, dy = xb - xa, yb - ya
+        ll = dx * dx + dy * dy
+        if ll < 1e-12:
+            d = np.hypot(X - xa, Y - ya)
+        else:
+            t = np.clip(((X - xa) * dx + (Y - ya) * dy) / ll, 0, 1)
+            d = np.hypot(X - (xa + t * dx), Y - (ya + t * dy))
+        prof = self._profile(tool, d)
+        zc = z + prof
+        sub = self.h[j0:j1, i0:i1]
+        m = ~np.isnan(zc) & (zc < sub)
+        if not m.any():
+            return
+        if tool.lcuts and np.any(sub[m] > z + tool.lcuts + 1e-3):
+            self._event(line, "holder", "Werkzeugschaft/Halter berührt das Werkstück (LCUTS)")
+        if rapid and np.any(sub[m] - zc[m] > 0.02):
+            self._event(line, "rapid", "Eilgang im Material")
+        sub[m] = zc[m]
+
+    def _cut_tilted(self, p0, p1, tool, rapid, line, b_deg):
+        """Geschwenktes Werkzeug: Kugelkette entlang der Achse (Spitze -> Halter)."""
+        b = math.radians(b_deg)
+        ax = (-math.sin(b), 0.0, math.cos(b))
+        r = tool.radius
+        length = tool.lcuts or 4 * r
+        nk = max(1, int(length / r))
+        L = math.dist(p0[:3], p1[:3])
+        n = max(1, int(math.ceil(L / max(self.res, r / 3))))
+        for k in range(n + 1):
+            t = k / n
+            c = [p0[i] + (p1[i] - p0[i]) * t for i in range(3)]
+            for s in range(nk + 1):
+                sc = [c[i] + ax[i] * (r + s * r) for i in range(3)]
+                i0, i1, j0, j1 = self._window(sc[0], sc[1], r)
+                if i0 >= i1 or j0 >= j1:
+                    continue
+                X, Y = self._cell_xy(i0, i1, j0, j1)
+                dd = (X - sc[0]) ** 2 + (Y - sc[1]) ** 2
+                m = dd <= r * r
+                zc = sc[2] - np.sqrt(np.maximum(r * r - dd, 0))
+                sub = self.h[j0:j1, i0:i1]
+                mm = m & (zc < sub)
+                if mm.any():
+                    if rapid and np.any(sub[mm] - zc[mm] > 0.02):
+                        self._event(line, "rapid", "Eilgang im Material")
+                    sub[mm] = zc[mm]
+
+    def _event(self, line, kind, text):
+        if not any(e.line == line and e.kind == kind for e in self.events):
+            self.events.append(Event(line, kind, text))
+
+    def run(self, moves, tools: dict, start=0, stop=None):
+        """Bewegungen moves[start:stop] abtragen. tools: {T: ToolShape}."""
+        for mv in moves[start:stop]:
+            tool = tools.get(mv.tool)
+            if tool is None:
+                continue
+            pts = mv.points
+            if not getattr(mv, "start_known", True):
+                pts = pts[-1:] * 2  # Startpunkt unbekannt (nach Werkzeugwechsel): nur Zielpunkt
+            for a, b in zip(pts[:-1], pts[1:]):
+                bdeg = b[4] if len(b) > 4 else 0.0
+                self.cut(a, b, tool, mv.kind == "rapid", mv.line, bdeg)
+        return self
+
+    # ------------------------------------------------------------ Volumen
+    def removed_volume(self) -> float:
+        return float(np.sum(self.ztop - self.h)) * self.res * self.res
+
+
+# =========================================================================== STL / Soll-Ist
+def load_stl(path) -> np.ndarray:
+    """Dreiecke (n, 3, 3) aus binärer oder ASCII-STL."""
+    with open(path, "rb") as f:
+        data = f.read()
+    if data[:5].lower() == b"solid" and b"facet" in data[:400]:
+        nums = [float(x) for x in data.decode("ascii", "replace").split() if _isnum(x)]
+        verts = []
+        for line in data.decode("ascii", "replace").splitlines():
+            line = line.strip()
+            if line.startswith("vertex"):
+                verts.append([float(v) for v in line.split()[1:4]])
+        del nums
+        return np.array(verts, dtype=np.float64).reshape(-1, 3, 3)
+    n = struct.unpack("<I", data[80:84])[0]
+    arr = np.frombuffer(data, dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]),
+                        count=n, offset=84)
+    return arr["v"].astype(np.float64)
+
+
+def _isnum(s):
+    try:
+        float(s)
+        return True
+    except ValueError:
+        return False
+
+
+def target_heights(zm: ZMap, tris: np.ndarray, offset=(0.0, 0.0, 0.0)) -> np.ndarray:
+    """Oberseite des Fertigteils auf dem Raster von zm (NaN = kein Material)."""
+    t = tris + np.asarray(offset)
+    out = np.full((zm.ny, zm.nx), np.nan, dtype=np.float32)
+    for tri in t:
+        xs, ys = tri[:, 0], tri[:, 1]
+        i0 = max(int((xs.min() - zm.x0) / zm.res), 0)
+        i1 = min(int((xs.max() - zm.x0) / zm.res) + 2, zm.nx)
+        j0 = max(int((ys.min() - zm.y0) / zm.res), 0)
+        j1 = min(int((ys.max() - zm.y0) / zm.res) + 2, zm.ny)
+        if i0 >= i1 or j0 >= j1:
+            continue
+        X, Y = zm._cell_xy(i0, i1, j0, j1)
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = tri
+        den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        if abs(den) < 1e-12:
+            continue
+        l1 = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / den
+        l2 = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / den
+        l3 = 1 - l1 - l2
+        m = (l1 >= -1e-9) & (l2 >= -1e-9) & (l3 >= -1e-9)
+        if not m.any():
+            continue
+        z = l1 * az + l2 * bz + l3 * cz
+        sub = out[j0:j1, i0:i1]
+        upd = m & (np.isnan(sub) | (z > sub))
+        sub[upd] = z[upd]
+    return out
+
+
+# =========================================================================== Darstellung
+STOCK = np.array([168, 182, 199], dtype=np.float32)
+
+
+def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center, pan=(0.0, 0.0),
+           diff: np.ndarray | None = None, tol: float = 0.05) -> np.ndarray:
+    """Software-Renderer: Höhenfeld als schattierte Punktwolke (Painter-Verfahren).
+
+    Liefert ein RGB-Array (h, w, 3) uint8; Hintergrund = 255 (wird transparent überlagert).
+    ``diff`` (simuliert - Soll) färbt Restmaterial gelb/rot und Verletzungen blau.
+    """
+    H = zm.h
+    ny, nx = H.shape
+    res = zm.res
+    gx = np.zeros_like(H)
+    gy = np.zeros_like(H)
+    gx[:, 1:-1] = (H[:, 2:] - H[:, :-2]) / (2 * res)
+    gy[1:-1, :] = (H[2:, :] - H[:-2, :]) / (2 * res)
+    nrm = np.sqrt(gx * gx + gy * gy + 1)
+    light = np.array([-0.35, -0.55, 0.76])
+    shade = np.clip((-gx * light[0] - gy * light[1] + light[2]) / nrm, 0.15, 1.0)
+    depthc = (H - zm.zbot) / max(zm.ztop - zm.zbot, 1e-6)
+    col = STOCK[None, None, :] * (0.55 + 0.45 * shade[..., None]) * (0.8 + 0.2 * depthc[..., None])
+    if diff is not None:
+        rest = np.nan_to_num(diff, nan=0.0)
+        over = rest > tol
+        under = rest < -tol
+        k = np.clip(rest / 1.0, 0, 1)[..., None]
+        col = np.where(over[..., None], (1 - k) * np.array([240, 220, 60]) + k * np.array([220, 40, 30]), col)
+        col = np.where(under[..., None], np.array([60, 90, 230]) * (0.6 + 0.4 * shade[..., None]), col)
+    xs = zm.x0 + (np.arange(nx) + 0.5) * res
+    ys = zm.y0 + (np.arange(ny) + 0.5) * res
+    X, Y = np.meshgrid(xs, ys)
+    pts = [(X.ravel(), Y.ravel(), H.ravel(), col.reshape(-1, 3))]
+    # Seitenwände des Rohteils und steile Wände (Taschen) als gestapelte Punkte
+    nb = np.minimum.reduce([np.pad(H, 1, mode="edge")[1:-1, :-2], np.pad(H, 1, mode="edge")[1:-1, 2:],
+                            np.pad(H, 1, mode="edge")[:-2, 1:-1], np.pad(H, 1, mode="edge")[2:, 1:-1]])
+    edge = np.zeros_like(H, dtype=bool)
+    edge[0, :] = edge[-1, :] = True
+    edge[:, 0] = edge[:, -1] = True
+    low = np.where(edge, zm.zbot, nb)
+    drop = H - low
+    wall = drop > res * 1.5
+    if wall.any():
+        wx, wy, wz0, wd = X[wall], Y[wall], H[wall], drop[wall]
+        wc = col[wall] * 0.72
+        steps = np.minimum(np.ceil(wd / (res * 1.2)).astype(int), 400)
+        tot = int(steps.sum())
+        if tot < 3_000_000:
+            rep = np.repeat(np.arange(wx.size), steps)
+            off = np.arange(tot) - np.repeat(np.cumsum(steps) - steps, steps)
+            zz = wz0[rep] - (off + 1) * (wd[rep] / steps[rep])
+            pts.append((wx[rep], wy[rep], zz, wc[rep] * (0.85 + 0.15 * (zz - zm.zbot)[:, None] /
+                                                          max(zm.ztop - zm.zbot, 1e-6))))
+    PX = np.concatenate([p[0] for p in pts]) - center[0]
+    PY = np.concatenate([p[1] for p in pts]) - center[1]
+    PZ = np.concatenate([p[2] for p in pts]) - center[2]
+    PC = np.concatenate([p[3] for p in pts])
+    a, e = math.radians(az), math.radians(el)
+    x1 = PX * math.cos(a) - PY * math.sin(a)
+    y1 = PX * math.sin(a) + PY * math.cos(a)
+    sx = (w / 2 + x1 * scale + pan[0])
+    sy = (h / 2 - (PZ * math.cos(e) + y1 * math.sin(e)) * scale + pan[1])
+    depth = y1 * math.cos(e) - PZ * math.sin(e)
+    order = np.argsort(-depth, kind="stable")
+    img = np.zeros((h, w, 4), dtype=np.uint8)  # RGBA, Hintergrund transparent
+    splat = min(4, max(1, int(math.ceil(res * scale)) + 1))
+    sxo, syo, pco = sx[order], sy[order], np.clip(PC[order], 0, 255).astype(np.uint8)
+    ox, oy = np.meshgrid(np.arange(splat) - splat // 2, np.arange(splat) - splat // 2)
+    ox, oy = ox.ravel(), oy.ravel()
+    # punktweise (in Tiefenreihenfolge) alle Splat-Pixel schreiben: nahe Punkte gewinnen
+    ix = (sxo[:, None] + ox[None, :]).astype(np.int64).ravel()
+    iy = (syo[:, None] + oy[None, :]).astype(np.int64).ravel()
+    cc = np.repeat(pco, ox.size, axis=0)
+    ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
+    img[iy[ok], ix[ok], :3] = cc[ok]
+    img[iy[ok], ix[ok], 3] = 255
+    return img

@@ -1,0 +1,88 @@
+"""Abtragssimulation, Kollisions- und Arbeitsraumprüfung."""
+
+import os
+import struct
+import sys
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from tnc7.machines import xyzb_fahrstaender  # noqa: E402
+from tnc7.sim.dexel import ToolShape, ZMap, load_stl, render, target_heights  # noqa: E402
+from tnc7.sim.machinecheck import check_program  # noqa: E402
+from tnc7.sim.tracer import Tracer  # noqa: E402
+
+STOCK = ((0, 0, -20), (100, 80, 0))
+
+
+def run(gcode, tool):
+    t = Tracer().trace_text(gcode)
+    zm = ZMap.from_stock(*STOCK)
+    zm.run(t.moves, {1: tool})
+    return zm
+
+
+def test_flat_slot_depth_and_width():
+    zm = run("T1\nG0 X-10 Y40 Z5\nG1 Z-5 F100\nG1 X110\nM2\n", ToolShape(5))
+    j = int((40 - zm.y0) / zm.res)
+    assert zm.h[j, zm.nx // 2] == pytest.approx(-5)
+    col = zm.h[:, zm.nx // 2]
+    cut = (col < -4).sum() * zm.res
+    assert cut == pytest.approx(10, abs=2 * zm.res)
+    assert zm.events == []
+
+
+def test_rapid_into_material_is_reported():
+    zm = run("T1\nG0 X50 Y40 Z5\nG0 Z-3\nM2\n", ToolShape(5))
+    assert any(e.kind == "rapid" for e in zm.events)
+
+
+def test_holder_collision_lcuts():
+    zm = run("T1\nG0 X50 Y-10 Z5\nG1 Z-15 F100\nG1 Y40\nM2\n", ToolShape(5, lcuts=10))
+    assert any(e.kind == "holder" for e in zm.events)
+
+
+def test_ball_profile():
+    zm = run("T1\nG0 X-10 Y40 Z5\nG1 Z-5 F100\nG1 X110\nM2\n", ToolShape(5, "ball"))
+    j0 = int((40 - zm.y0) / zm.res)
+    j3 = int((43 - zm.y0) / zm.res)
+    assert zm.h[j0, zm.nx // 2] == pytest.approx(-5, abs=0.05)
+    assert zm.h[j3, zm.nx // 2] > -4.5  # Kugelform: seitlich weniger tief
+
+
+def test_render_returns_image():
+    zm = run("T1\nG0 X-10 Y40 Z5\nG1 Z-5 F100\nG1 X110\nM2\n", ToolShape(5))
+    img = render(zm, 200, 150, -35, 30, 1.0, (50, 40, -10))
+    assert img.shape == (150, 200, 4) and img[..., 3].any()
+
+
+def test_limits_and_head_collision():
+    m = xyzb_fahrstaender()
+    t = Tracer().trace_text("G0 X0 Y0 Z100\nG0 X600\nM2\n")
+    f = check_program(m, t.moves, {0: {"L": 0, "R": 0}}, datum=(0, 0, -600))
+    assert any(x.kind == "limit" and "X" in x.text for x in f)
+    # B=90: Schwenkkopf (Radius 110 um den Pivot) taucht unter die Tischoberfläche
+    t = Tracer().trace_text("G0 X0 Y0 Z100\nG0 B90\nG1 Z-99 F100\nM2\n")
+    f = check_program(m, t.moves, {0: {"L": 0, "R": 0}}, datum=(0, 0, -600))
+    assert any(x.kind == "collision" for x in f)
+
+
+def test_soll_ist_with_stl(tmp_path):
+    # Fertigteil: Quader 100x80, Oberseite auf Z-5
+    tris = []
+    for a, b, c in (((0, 0, -5), (100, 0, -5), (100, 80, -5)), ((0, 0, -5), (100, 80, -5), (0, 80, -5))):
+        tris.append((a, b, c))
+    p = tmp_path / "t.stl"
+    with open(p, "wb") as f:
+        f.write(b"\0" * 80 + struct.pack("<I", len(tris)))
+        for tri in tris:
+            f.write(struct.pack("<3f", 0, 0, 1))
+            for v in tri:
+                f.write(struct.pack("<3f", *v))
+            f.write(b"\0\0")
+    zm = run("T1\nG0 X-10 Y40 Z5\nG1 Z-5 F100\nG1 X110\nM2\n", ToolShape(5))
+    tgt = target_heights(zm, load_stl(p))
+    diff = zm.h - tgt
+    assert np.nanmax(diff) == pytest.approx(5, abs=0.01)  # Restmaterial (nicht abgefräst)
+    assert np.nanmin(diff) == pytest.approx(0, abs=0.01)  # gefräster Streifen liegt auf Maß

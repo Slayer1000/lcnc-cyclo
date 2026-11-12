@@ -196,6 +196,11 @@ class ProgramWS(Workspace):
         if self.doc and self.doc.trace_errors:
             for e in self.doc.trace_errors:
                 self.msg.addItem("⚠ Simulation: " + e)
+        if self.doc and self.doc.findings:
+            for line, text in self.doc.findings:
+                self.msg.addItem(f"⚠ Zeile {line + 1}: {text}")
+                self.msg.item(self.msg.count() - 1).setData(Qt.UserRole, line)
+                errors.setdefault(line, text)
         self.msg.setVisible(self.msg.count() > 0)
         self.edit.set_markers(errors=errors)
 

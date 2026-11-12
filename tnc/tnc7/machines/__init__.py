@@ -64,8 +64,8 @@ def xyzb_fahrstaender() -> Machine:
         # X-Tisch mit Spannuten
         Part("X-Tisch", "x", "box", (-800, -300, -770, 800, 300, -650), (0.42, 0.78, 0.62), "work"),
         # Z-Schlitten am Ständer (Werkzeugseite)
-        Part("Z-Schlitten", "z", "box", (-300, 300, -40, 300, 480, 560), (0.92, 0.60, 0.48), "tool"),
-        Part("Kopfträger", "z", "box", (-150, 160, P - 120, 150, 300, P + 140), (0.92, 0.60, 0.48), "tool"),
+        Part("Z-Schlitten", "z", "box", (-300, 300, 330, 300, 480, 1050), (0.92, 0.60, 0.48), "tool"),
+        Part("Kopfträger", "z", "box", (-150, 170, P + 90, 150, 300, 600), (0.92, 0.60, 0.48), "tool"),
         # Schwenkkopf B (dreht um Y im Pivot)
         Part("B-Gehäuse", "b", "cyl_y", (-140, 110, 165), (0.95, 0.62, 0.15), "tool", (0, 0, P)),
         Part("Spindelgehäuse", "b", "cyl_z", (25, 85, P + 40, 85), (0.55, 0.55, 0.58), "tool"),

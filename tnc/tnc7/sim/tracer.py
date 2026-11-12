@@ -38,6 +38,7 @@ class Move:
     points: list  # [(x,y,z,a,b,c), ...] inkl. Startpunkt
     feed: float = 0.0
     tool: int = 0
+    start_known: bool = True  # False: Startpunkt angenommen (Programmanfang, nach Werkzeugwechsel)
 
 
 @dataclass
@@ -264,6 +265,7 @@ class Tracer:
         self.plane = 17
         self.tool = 0
         self.tlo = 0.0
+        self.known = False
         self.comp = None  # (seite +1 links / -1 rechts, radius)
         self.comp_buf = []
         main = _File(path, text.splitlines())
@@ -434,6 +436,7 @@ class Tracer:
                     new = 0.0 if g == 49 else self.tool_lengths.get(int(hval) if hval is not None else self.tool, 0.0)
                     self.pos[2] += self.tlo - new
                     self.tlo = new
+                    self.known = False
                     continue
                 if g in (40.0, 41.0, 42.0, 41.1, 42.1):
                     comp_cmd = g
@@ -615,6 +618,8 @@ class Tracer:
     def _add(self, mv: Move):
         if len(self.res.moves) >= self.max_moves:
             raise ValueError("Zu viele Bewegungen für die Vorschau")
+        mv.start_known = self.known
+        self.known = True
         if self.comp is not None:
             self.comp_buf.append(mv)
             return

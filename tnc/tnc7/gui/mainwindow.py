@@ -45,10 +45,19 @@ class ProgramDoc:
     trace_errors: list = field(default_factory=list)
     gcode_path: str = ""
     modified: bool = False
+    findings: list = field(default_factory=list)  # (Quellzeile, Text) aus Maschinenprüfung/Simulation
 
     @property
     def name(self):
         return os.path.basename(self.path) + (" *" if self.modified else "")
+
+    def source_to_gcode_line(self, src: int) -> int:
+        if self.kind == "ngc" or self.result is None:
+            return src
+        for i, s in enumerate(self.result.blockmap):
+            if s is not None and s >= src:
+                return i
+        return len(self.result.blockmap) - 1
 
     def gcode_line_to_source(self, n: int) -> int:
         if self.kind == "ngc":
@@ -87,6 +96,10 @@ class Controller(QObject):
         sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
         self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
         self.cfg = TranslatorConfig(m128=ini("TNC", "M128", "M428"), m129=ini("TNC", "M129", "M429"))
+        from ..machines import MACHINES
+
+        model = ini("TNC", "MACHINE_MODEL", None if ini_path else "xyzb")
+        self.machine = MACHINES[model]() if model in MACHINES else None
         self.work_dir = os.path.expanduser(ini("TNC", "WORK_DIR", "~/.tnc7"))
         os.makedirs(os.path.join(self.work_dir, "ngc"), exist_ok=True)
         self.jog_speed = float(ini("DISPLAY", "DEFAULT_LINEAR_VELOCITY", 16.6)) * 60
@@ -216,6 +229,25 @@ class Controller(QObject):
         doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
                            tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()}).trace_text(gcode, doc.gcode_path)
         doc.trace_errors = list(doc.trace.errors)
+        doc.findings = []
+        if self.machine is not None and doc.trace.moves:
+            from ..sim.machinecheck import check_program, default_datum
+
+            stock = doc.result.stock if doc.result else None
+            st = self.backend.poll()
+            if st.connected and self.backend.name == "LinuxCNC":
+                datum = tuple(st.g5x_offset[:3])
+            else:
+                datum = default_datum(self.machine, stock)
+            for f in check_program(self.machine, doc.trace.moves, self.tools, datum, stock):
+                doc.findings.append((doc.gcode_line_to_source(f.line), f.text))
+        self.docCompiled.emit(doc)
+
+    def add_sim_findings(self, doc, events):
+        for gline, text in events:
+            item = (doc.gcode_line_to_source(gline), "Simulation: " + text)
+            if item not in doc.findings:
+                doc.findings.append(item)
         self.docCompiled.emit(doc)
 
     # ---------------------------------------------------------------- Maschine
@@ -380,6 +412,7 @@ class MainWindow(QMainWindow):
         # Programmieren
         self.prog_ws = ProgramWS(c)
         self.prog_ws.textChanged.connect(lambda: c.update_text(c.current_doc, self.prog_ws.text()))
+        self.prog_ws.edit.cursorPositionChanged.connect(self._prog_cursor)
         self.prog_sim = SimulationWS(c)
         self.kbd_ws = KeyboardWS(c, self.prog_ws)
         self.form_ws = CycleFormWS(c, self.prog_ws)
@@ -535,6 +568,11 @@ class MainWindow(QMainWindow):
         self.appbar.fill_ws_menu(self.prog_app)
         self.fbar.set_functions(self.prog_app.functions)
         self.info.title.setText("Programmieren")
+
+    def _prog_cursor(self):
+        doc = self.ctrl.current_doc
+        if doc is not None:
+            self.prog_sim.set_cursor(doc.source_to_gcode_line(self.prog_ws.current_line()))
 
     def _on_current_doc(self, doc):
         self.prog_ws.set_document(doc)

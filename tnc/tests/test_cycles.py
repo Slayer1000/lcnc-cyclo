@@ -114,7 +114,7 @@ def test_pattern_def_pos_and_row():
 
 
 @pytest.mark.skipif(not os.environ.get("TNC_RS274"), reason="TNC_RS274 nicht gesetzt")
-@pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK", "4ACHS_SCHWENKEN"])
+@pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
 def test_examples_match_linuxcnc(name, tmp_path):
     from test_against_linuxcnc import _endpoints_rs274_tbl
 

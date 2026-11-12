@@ -246,7 +246,8 @@ class Translator:
         self._emit(b.line, f"(FEHLER: {text})")
 
     def _warn(self, b: Block, text: str):
-        self.msgs.append(Message(b.line, text, "warning"))
+        if not any(m.line == b.line and m.text == text for m in self.msgs):
+            self.msgs.append(Message(b.line, text, "warning"))
 
     def _value(self, v: Value) -> tuple[str, float | None]:
         if v.is_param:
@@ -320,6 +321,8 @@ class Translator:
             self.tool_axis = axis
             td = self.cfg.tools.get(t, {})
             self.tool = Tool(t, td.get("R"), td.get("L", 0.0), td.get("ANGLE", 0.0), td.get("T_ANGLE", 0.0))
+            if t not in self.cfg.tools and self.cfg.tools:
+                self._warn(b, f"T{t} steht nicht in der Werkzeugtabelle")
             self._emit(b.line, f"T{t} M6")
             self._emit(b.line, f"{PLANE[axis][2]} G43 H{t}")
             self.pos = {a: None for a in self.pos}

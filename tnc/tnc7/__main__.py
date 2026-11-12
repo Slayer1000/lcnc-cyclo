@@ -41,9 +41,10 @@ def main(argv=None):
         print(f"tnc7: LinuxCNC nicht verfügbar ({e}); starte Simulation", file=sys.stderr)
         backend = create_backend(None, force_mock=True)
     if backend.name.startswith("Simulation"):
-        from . import NGC_DIR
+        from . import NGC_DIR, TNC_ROOT
 
         backend.subpath = [NGC_DIR]
+        backend._tool_table = os.path.join(TNC_ROOT, "examples", "tool.tbl")
     ctrl = Controller(backend, ini, dark=args.dark)
     app.setStyleSheet(theme.stylesheet(ctrl.palette, args.font))
     win = MainWindow(ctrl, args.font)

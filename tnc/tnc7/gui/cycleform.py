@@ -16,9 +16,36 @@ from PyQt5.QtWidgets import (
 )
 
 try:
-    from PyQt5.QtSvg import QSvgWidget
+    from PyQt5.QtSvg import QSvgRenderer
 except ImportError:  # QtSvg fehlt -> Formular ohne Bild
-    QSvgWidget = None
+    QSvgRenderer = None
+
+from PyQt5.QtCore import QRectF
+from PyQt5.QtGui import QPainter
+
+
+class SvgView(QWidget):
+    """Zeigt ein SVG mit festem Seitenverhältnis (QSvgWidget würde verzerren)."""
+
+    def __init__(self):
+        super().__init__()
+        self.renderer = QSvgRenderer()
+
+    def load(self, data):
+        self.renderer.load(data)
+        self.update()
+
+    def paintEvent(self, _):
+        if not self.renderer.isValid():
+            return
+        sz = self.renderer.defaultSize()
+        w, h = self.width(), self.height()
+        s = min(w / max(sz.width(), 1), h / max(sz.height(), 1))
+        tw, th = sz.width() * s, sz.height() * s
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        self.renderer.render(p, QRectF((w - tw) / 2, (h - th) / 2, tw, th))
+        p.end()
 
 from ..klartext.cycles import REGISTRY
 from ..klartext.format import cycle_values, find_cycle_block, parse_range, set_cycle_value
@@ -45,8 +72,8 @@ class CycleFormWS(Workspace):
         top = QWidget()
         tl = QVBoxLayout(top)
         tl.setContentsMargins(0, 0, 0, 0)
-        if QSvgWidget is not None:
-            self.image = QSvgWidget()
+        if QSvgRenderer is not None:
+            self.image = SvgView()
             self.image.setMinimumSize(280, 200)
             self.image.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
             tl.addWidget(self.image, 1)
@@ -72,7 +99,7 @@ class CycleFormWS(Workspace):
         self.table.currentCellChanged.connect(self._row_changed)
         self.table.itemChanged.connect(self._item_changed)
         split.addWidget(self.table)
-        split.setSizes([330, 260])
+        split.setSizes([460, 220])
         self.cycle = None
         self.block = None
         self._updating = False

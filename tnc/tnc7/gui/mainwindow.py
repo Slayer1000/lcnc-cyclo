@@ -97,6 +97,7 @@ class Controller(QObject):
         self.app_key = ""
         self.docs: list[ProgramDoc] = []
         self.tool_names = {}
+        self.tools = {}
         self.current_doc: ProgramDoc | None = None
         self.run_doc: ProgramDoc | None = None
         self.mdi_doc = self._load_or_create(os.path.join(self.work_dir, "$mdi.h"), "0 BEGIN PGM $MDI MM\n1 L Z+50 R0 FMAX\n2 END PGM $MDI MM\n")
@@ -141,6 +142,12 @@ class Controller(QObject):
             self.docs.append(doc)
             self.docsChanged.emit()
         return doc
+
+    def set_tools(self, tools: dict, names: dict):
+        """Werkzeugdaten aus der Tabelle übernehmen und offene Programme neu berechnen."""
+        self.tools, self.tool_names = tools, names
+        for d in self.docs + [self.mdi_doc] + ([self.run_doc] if self.run_doc and self.run_doc not in self.docs else []):
+            self.compile(d)
 
     def open_in_editor(self, path):
         doc = self.load_doc(path)
@@ -195,6 +202,7 @@ class Controller(QObject):
     def compile(self, doc):
         """Klartext übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen."""
         self.cfg.tool_names = self.tool_names
+        self.cfg.tools = self.tools
         if doc.kind == "h":
             doc.result = Translator(self.cfg).translate_text(doc.text, os.path.basename(doc.path))
             gcode = doc.result.gcode
@@ -205,7 +213,8 @@ class Controller(QObject):
         doc.gcode_path = os.path.join(self.work_dir, "ngc", base.replace("$", "_") + ".ngc")
         with open(doc.gcode_path, "w", encoding="utf-8") as f:
             f.write(gcode)
-        doc.trace = Tracer(self.subpath).trace_text(gcode, doc.gcode_path)
+        doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
+                           tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()}).trace_text(gcode, doc.gcode_path)
         doc.trace_errors = list(doc.trace.errors)
         self.docCompiled.emit(doc)
 
@@ -366,7 +375,7 @@ class MainWindow(QMainWindow):
         ])])
         # Tabellen
         self.tool_ws = ToolTableWS(c)
-        c.tool_names = self.tool_ws.tool_names()
+        c.set_tools(self.tool_ws.tool_data(), self.tool_ws.tool_names())
         self._add_mode("tables", [Application("tooltable", "Werkzeugverwaltung", [[self.tool_ws]])])
         # Programmieren
         self.prog_ws = ProgramWS(c)

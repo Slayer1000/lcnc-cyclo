@@ -260,14 +260,15 @@ def contour_train(p: P, contours: list[Contour], tool: Tool, e: Emit):
         e.rapid_xy(*pre)
         e.rapid_z(safe)
         e.feed_z(z, p.f(11))
-        e.raw(f"{g} D{fmt(2 * (R + allow))}")
+        gg = {"G41.1": "G42.1", "G42.1": "G41.1"}.get(g, g) if e.mirrored else g  # Spiegeln: Seite tauscht
+        e.raw(f"{gg} D{fmt(2 * (R + allow))}")
         e.feed_xy(*p0, p.f(12))
         for s in el:
             if s[0] == "L":
                 e.feed_xy(*s[2])
             else:
                 e.arc(s[2][0], s[2][1], s[3][0], s[3][1], s[4])
-        e.raw(f"G40 G1 X{fmt(post[0])} Y{fmt(post[1])}")
+        e.raw(f"G40 G1 {e._xy(*post)}")
         e.cur = post
         e.rapid_z(safe)
     e.rapid_z(clear)

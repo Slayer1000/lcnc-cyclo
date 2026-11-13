@@ -65,15 +65,34 @@ class Emit:
     lines: list = field(default_factory=list)
     cur: tuple | None = None  # aktuelle Position im lokalen System (x, y)
     warn: list = field(default_factory=list)
+    # Spiegeln/Maßfaktor (Zyklus 8/11/26): x' = fx*x + ox (Vorzeichen von fx = gespiegelt);
+    # bei Bahnen relativ zum Aufrufpunkt gilt nur fx
+    fx: float = 1.0
+    fy: float = 1.0
+    fz: float = 1.0
+    ox: float = 0.0
+    oy: float = 0.0
+    oz: float = 0.0
+
+    @property
+    def mirrored(self) -> bool:
+        return self.fx * self.fy < 0
 
     def _rot(self, x, y):
-        if not self.rot:
-            return x, y
-        a = math.radians(self.rot)
-        return x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+        if self.rot:
+            a = math.radians(self.rot)
+            x, y = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+        return x, y
+
+    def _tz(self, z):
+        return self.oz + self.fz * z
 
     def _xy(self, x, y):
         gx, gy = self._rot(x, y)
+        if self.rel:
+            gx, gy = gx * self.fx, gy * self.fy
+        else:
+            gx, gy = self.ox + self.fx * gx, self.oy + self.fy * gy
         if self.rel:
             return (f"X{self._ofs('cx', gx)} Y{self._ofs('cy', gy)}")
         return f"X{fmt(gx)} Y{fmt(gy)}"
@@ -98,17 +117,17 @@ class Emit:
         self.lines.append(s)
 
     def rapid_z(self, z):
-        self.lines.append(f"G0 Z{fmt(z)}")
+        self.lines.append(f"G0 Z{fmt(self._tz(z))}")
 
     def feed_z(self, z, f):
-        self.lines.append(f"G1 Z{fmt(z)} F{f}")
+        self.lines.append(f"G1 Z{fmt(self._tz(z))} F{f}")
 
     def rapid_xy(self, x, y):
         self.lines.append(f"G0 {self._xy(x, y)}")
         self.cur = (x, y)
 
     def feed_xy(self, x, y, f=None, z=None):
-        zz = f" Z{fmt(z)}" if z is not None else ""
+        zz = f" Z{fmt(self._tz(z))}" if z is not None else ""
         ff = f" F{f}" if f else ""
         if self.cur is not None and abs(self.cur[0] - x) < 1e-7 and abs(self.cur[1] - y) < 1e-7 and z is None:
             return
@@ -119,7 +138,10 @@ class Emit:
         """Kreisbogen vom aktuellen Punkt nach (x, y) um (cx, cy)."""
         sx, sy = self.cur
         i, j = self._rot(cx - sx, cy - sy)
-        zz = f" Z{fmt(z)}" if z is not None else ""
+        i, j = i * self.fx, j * self.fy
+        if self.mirrored:  # Spiegeln kehrt den Drehsinn um
+            ccw = not ccw
+        zz = f" Z{fmt(self._tz(z))}" if z is not None else ""
         ff = f" F{f}" if f else ""
         self.lines.append(f"{'G3' if ccw else 'G2'} {self._xy(x, y)}{zz} I{fmt(i)} J{fmt(j)}{ff}")
         self.cur = (x, y)
@@ -304,9 +326,9 @@ def tap_rigid(p: P, t: Tool, e: Emit, num: int):
         z = surf
         while z > bottom + 1e-6:
             z = max(z - p.n(257), bottom)
-            e.raw(f"G33.1 Z{fmt(z)} K{fmt(abs(pitch))}")
+            e.raw(f"G33.1 Z{fmt(e._tz(z))} K{fmt(abs(pitch))}")
     else:
-        e.raw(f"G33.1 Z{fmt(bottom)} K{fmt(abs(pitch))}")
+        e.raw(f"G33.1 Z{fmt(e._tz(bottom))} K{fmt(abs(pitch))}")
     if pitch < 0:
         e.raw("M3")
     retract(e, safe, second)
@@ -602,10 +624,15 @@ GENERATORS = {
 }
 
 
-def generate(num: int, params: P, tool: Tool, name: str):
-    """-> (G-Code-Zeilen des Unterprogramms, Warnungen)."""
+def generate(num: int, params: P, tool: Tool, name: str, xf: dict | None = None):
+    """-> (G-Code-Zeilen des Unterprogramms, Warnungen).
+
+    xf: Spiegeln/Maßfaktor {"fx","fy","fz","ox","oy","oz"} (Zentrum nur für absolute Bahnen).
+    """
     gen = GENERATORS[num]
     e = Emit()
+    for k, v in (xf or {}).items():
+        setattr(e, k, v)
     if num == 232:
         e.rel = False
     e.begin(name)

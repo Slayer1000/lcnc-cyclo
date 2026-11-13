@@ -128,10 +128,13 @@ Beschreibungstexte). Umsetzungsarten (`cycles.py`):
    **251, 252, 253, 254, 256, 257, 258, 232, 233** (Taschen, Nuten, Zapfen, Vieleck, Planen),
    **14, 20, 21, 22, 23, 24, 25** (SL: Taschen/Inseln mit pyclipper, Kontur-Modul `contour.py`
    für L/CC/C/CR/CT/RND/CHF).
-3. **`def`** – im Übersetzer: **9, 10** (G10 L2 R), **12, 13** (M19), **32** (G64 P), **247**
+3. **`def`** – im Übersetzer: **8 Spiegeln, 11 Maßfaktor, 26 achsspez. Maßfaktor** (LinuxCNC hat
+   dafür nichts: Koordinaten, Kreise, RL/RR, Zyklusbahnen und Z werden beim Übersetzen
+   umgerechnet, Reihenfolge wie TNC: Spiegeln am Nullpunkt, dann Maßfaktor um CC; dafür werden
+   Unterprogramme an der Aufrufstelle eingesetzt), **9, 10** (G10 L2 R), **12, 13** (M19), **32** (G64 P), **247**
    (G54…), **220, 221** (Muster), `PATTERN DEF` POS/ROW/PAT/FRAME/CIRC/PITCHCIRC +
    `CYCL CALL PAT`, `TRANS DATUM` (G52).
-Offen: 266, 8/11/26 (Spiegeln/Maßfaktor), OCM 27x/12xx,
+Offen: OCM 27x/12xx,
 Zylindermantel 27–29/39, Antastzyklen.
 
 **Dialogführung mit Hilfsbildern** (`gui/cycleform.py`, `gui/helpimages.py`): Steht der

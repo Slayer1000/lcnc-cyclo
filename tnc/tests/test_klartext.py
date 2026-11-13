@@ -69,9 +69,12 @@ def test_cycle_200_def_and_call():
 def test_subroutine_and_repeat():
     r = translate(open(os.path.join(HERE, "..", "examples", "BOHREN_200.h")).read())
     g = r.gcode_lines
-    assert g.index("o<lbl_2> sub") < g.index("G17 G21 G40 G49 G80 G90 G94 G64")
     assert "o1001 repeat [3]" in g and "o1001 endrepeat" in g
-    assert "o<lbl_2> call" in g
+    # Unterprogramm LBL 2 wird an der Aufrufstelle eingesetzt, Satzzuordnung zeigt in das LBL
+    i = g.index("G0 Z150")
+    src = r.program.source[r.source_line_for(i)]
+    assert "L Z+150 FMAX" in src
+    assert not any("o<lbl_2>" in x for x in g)
     assert g[-1] == "M2"
 
 
@@ -192,3 +195,31 @@ def test_dialog_parse_and_rewrite_keeps_comment():
     import pytest
     with pytest.raises(kd.InputError):
         kd.apply(d, d.steps[3], "RX")
+
+
+def test_mirror_and_scale_cycles():
+    src = """0 BEGIN PGM T MM
+1 TOOL CALL 2 Z S1000
+2 CYCL DEF 8.0 SPIEGELUNG
+3 CYCL DEF 8.1 X
+4 CYCL DEF 11.0 MASSFAKTOR
+5 CYCL DEF 11.1 SCL 0.5
+6 L X+20 Y+10 Z-4 R0 FMAX
+7 L X+40 RL F100
+8 CC X+40 Y+30
+9 C X+60 Y+30 DR+
+10 CR X+80 Y+30 R+10 DR-
+11 L IX+10 R0
+12 CYCL DEF 26.0 MASSFAKTOR ACHSSPEZ.
+13 CYCL DEF 26.1 X2 Y1 CCX+10 CCY+0
+14 L X+20 Y+20 FMAX
+15 END PGM T MM
+"""
+    g = gcode(src)
+    assert "G0 X-10 Y5 Z-2" in g  # gespiegelt an Y, halbiert (auch Z)
+    assert "G1 G42 X-20 F100" in g  # RL wird durch das Spiegeln zur rechten Seite
+    assert "G2 X-30 Y15 I0 J10" in g  # DR+ wird G2, I/J skaliert und gespiegelt
+    assert "G3 X-40 Y15 R5" in g
+    assert "G1 G40 X-45" in g
+    # Zyklus 26 ersetzt den Maßfaktor 11 nicht, beide wirken: X um CCX=10 mit Faktor 2*0.5
+    assert any(x.startswith("G0 X-20 Y10") for x in g)  # X: -20 gespiegelt, um CCX 10 mit 1.0 -> -20

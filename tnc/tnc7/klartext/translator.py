@@ -18,6 +18,7 @@ Grundsätze
 
 from __future__ import annotations
 
+import dataclasses
 import math
 import re
 from dataclasses import dataclass, field
@@ -114,6 +115,11 @@ class Translator:
         self.tool = Tool()
         self.pattern: list | None = None
         self.used_rotation = False
+        # Spiegeln (Zyklus 8) und Maßfaktor (11, 26): wirken beim Übersetzen auf alle Koordinaten
+        self.mirror = {"X": 1.0, "Y": 1.0, "Z": 1.0}
+        self.scale = 1.0
+        self.ascale = {"X": 1.0, "Y": 1.0, "Z": 1.0}
+        self.acenter = {"X": 0.0, "Y": 0.0, "Z": 0.0}
         self.tcp = False  # TCP-Kinematik aktiv (M128/FUNCTION TCPM)
         self.plane = False  # geschwenkte Bearbeitungsebene aktiv (G68.2)
         self.plane_tcp = False  # TCP wurde von PLANE eingeschaltet
@@ -135,26 +141,23 @@ class Translator:
             self._emit(None, f"(Quelle: {filename})")
         unit = "G20" if program.unit == "INCH" else "G21"
 
-        # Unterprogramme zuerst: LinuxCNC überspringt sub-Definitionen beim Abarbeiten
+        # Unterprogramme (LBL nach dem Programmende) werden beim CALL LBL an der Aufrufstelle
+        # eingesetzt: so gelten Werkzeug, Spiegeln/Maßfaktor und Zustand des Aufrufs wie an der
+        # TNC, und der Ausführungscursor springt in die Sätze des Unterprogramms.
         cur_sub = None
+        self._sub_bodies: dict = {}
         for b in subs:
             if b.kind == "LBL":
+                cur_sub = self._label_key(b.data["label"]) if b.data["label"] != 0 else None
                 if cur_sub is not None:
-                    self._emit(b.line, f"o<{cur_sub}> endsub")
-                    cur_sub = None
-                if b.data["label"] != 0:
-                    cur_sub = self._label_key(b.data["label"])
-                    self._emit(b.line, f"o<{cur_sub}> sub")
-                    self._reset_motion_state()
+                    self._sub_bodies[cur_sub] = []
                 continue
             if cur_sub is None:
                 if b.kind not in ("STRUCT", "COMMENT", "END_PGM"):
                     self.msgs.append(Message(b.line, "Satz nach Programmende ausserhalb eines LBL wird ignoriert", "warning"))
                 continue
-            self._block(b, blocks, sub_labels, rep_starts)
-        if cur_sub is not None:
-            self.msgs.append(Message(subs[-1].line, f"LBL {cur_sub} ohne abschliessendes LBL 0"))
-            self._emit(None, f"o<{cur_sub}> endsub")
+            self._sub_bodies[cur_sub].append(b)
+        self._inline_depth = 0
 
         self._reset_motion_state()
         self._emit(None, f"G17 {unit} G40 G49 G80 G90 G94 G64")
@@ -512,15 +515,25 @@ class Translator:
             o = self._open_reps.pop(key)
             self._emit(b.line, f"o{o} endrepeat")
         elif key in sub_labels:
+            if self._inline_depth >= 16:
+                raise TranslateError("Unterprogramme zu tief verschachtelt (Rekursion?)")
             rep = b.data["rep"]
+            o = None
             if rep:
                 o = self._onum()
                 self._warn(b, "CALL LBL mit REP auf ein Unterprogramm: wird REP-mal aufgerufen")
                 self._emit(b.line, f"o{o} repeat [{rep}]")
-                self._emit(b.line, f"o<{key}> call")
+                self.pos = {a: None for a in self.pos}
+            self._inline_depth += 1
+            try:
+                for x in self._sub_bodies.get(key, []):
+                    self._block(x, self._all_blocks, sub_labels, rep_starts)
+            finally:
+                self._inline_depth -= 1
+            if o is not None:
                 self._emit(b.line, f"o{o} endrepeat")
-            else:
-                self._emit(b.line, f"o<{key}> call")
+                self.pos = {a: None for a in self.pos}
+            return
         else:
             raise TranslateError(f"LBL {b.data['label']} nicht gefunden")
         self.pos = {a: None for a in self.pos}
@@ -606,8 +619,10 @@ class Translator:
                 name = re.sub(r"\.h$", "", m.group(1).replace("\\", "/").split("/")[-1].split(":")[-1], flags=re.I)
                 self.active_cycle = b
                 b.data["pgm"] = name.lower()
+        elif num in (8, 11, 26):
+            self._k_xform(b, num, head)
         else:
-            raise TranslateError(f"Zyklus {num} (Spiegeln/Maßfaktor) folgt – noch nicht umgesetzt")
+            raise TranslateError(f"Zyklus {num}: noch nicht umgesetzt")
 
     def _tool_for_cycle(self):
         return self.tool
@@ -627,6 +642,17 @@ class Translator:
         if num in (21, 22, 23, 24, 25):
             return self._call_sl(b, num, d)
         if impl == "ngc":
+            fz = self._f("Z")
+            if abs(fz - 1.0) > 1e-12:
+                # Zyklus 200 rechnet zur Laufzeit in Z: Höhen und Tiefen hier umrechnen
+                if fz < 0:
+                    raise TranslateError(f"Zyklus {num}: Spiegeln der Werkzeugachse nicht möglich")
+                vals = dict(d["values"])
+                vals.update(override or {})
+                if any(isinstance(vals.get(q), tuple) for q in (200, 201, 202, 203, 204)):
+                    raise TranslateError(f"Zyklus {num}: Maßfaktor mit Q-Parametern im Zyklus nicht möglich")
+                override = {q: float(vals.get(q, 0.0)) * fz for q in (200, 201, 202, 204)}
+                override[203] = self._t("Z", float(vals.get(203, 0.0)))
             if override:
                 for q, v in override.items():
                     self._emit(b.line, f"#<_q{q}> = {_fmt(v)}")
@@ -640,12 +666,18 @@ class Translator:
             if bad:
                 raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) werden noch nicht unterstützt")
             tool = self._tool_for_cycle()
-            key = (id(self.active_cycle), tool.number, tool.radius, tuple(sorted((override or {}).items())))
+            xf = self._cycle_xf()
+            if xf and tool.radius:
+                # Bahn wird skaliert, der Werkzeugradius nicht: vorher durch den Faktor teilen
+                k = self._rscale(b)
+                tool = dataclasses.replace(tool, radius=tool.radius / k)
+            key = (id(self.active_cycle), tool.number, tool.radius, tuple(sorted((override or {}).items())),
+                   tuple(sorted((xf or {}).items())))
             name = self._gen_cache.get(key)
             if name is None:
                 name = f"tnc_c{num}_{len(self._gen_cache) + 1}"
                 try:
-                    lines, warns = generate(num, values, tool, name)
+                    lines, warns = generate(num, values, tool, name, xf)
                 except CycleError as e:
                     raise TranslateError(f"Zyklus {num}: {e}")
                 for w in warns:
@@ -672,18 +704,26 @@ class Translator:
             bad = [q for q, v in src.items() if isinstance(v, tuple)]
             if bad:
                 raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) noch nicht unterstützt")
-        key = ("sl", id(self.active_cycle), id(self.sl_data), tuple(self.sl_contour), self.tool.number, self.tool.radius)
+        xf = self._cycle_xf()
+        key = ("sl", id(self.active_cycle), id(self.sl_data), tuple(self.sl_contour), self.tool.number, self.tool.radius,
+               tuple(sorted((xf or {}).items())))
         name = self._gen_cache.get(key)
         if name is None:
             name = f"tnc_c{num}_{len(self._gen_cache) + 1}"
             try:
                 contours = [contour_from_blocks(lab, find_label_blocks(self._all_blocks, lab)) for lab in self.sl_contour]
                 e = Emit(rel=False)
+                tool = self.tool
+                if xf:
+                    for k, v in xf.items():
+                        setattr(e, k, v)
+                    if tool.radius:
+                        tool = dataclasses.replace(tool, radius=tool.radius / self._rscale(b))
                 e.begin(name)
                 if num == 25:
-                    contour_train(values, contours, self.tool, e)
+                    contour_train(values, contours, tool, e)
                 else:
-                    sl_cycle(num, values, d20, contours, self.tool, self.cfg.tools, e)
+                    sl_cycle(num, values, d20, contours, tool, self.cfg.tools, e)
                 e.end(name)
             except (ContourError, CycleError) as ex:
                 raise TranslateError(f"Zyklus {num}: {ex}")
@@ -738,12 +778,12 @@ class Translator:
         safe = override[203] + override[200]
         sec = max(safe, override[203] + override[204])
         between = sec if v.get(301, 1) else safe
-        self._emit(b.line, f"G0 Z{_fmt(sec)}")
+        self._emit(b.line, f"G0 Z{_fmt(self._t('Z', sec))}")
         for i, (x, y) in enumerate(pts):
-            self._emit(b.line, f"G0 X{_fmt(x)} Y{_fmt(y)}")
+            self._emit(b.line, f"G0 X{_fmt(self._t('X', x))} Y{_fmt(self._t('Y', y))}")
             self._call_cycle(b, override)
             if i < len(pts) - 1 and between < sec:
-                self._emit(b.line, f"G0 Z{_fmt(between)}")
+                self._emit(b.line, f"G0 Z{_fmt(self._t('Z', between))}")
         self.pos = {a: None for a in self.pos}
 
     def _k_PATTERN(self, b, **_):
@@ -779,6 +819,84 @@ class Translator:
             self._emit(b.line, "G52 " + " ".join(words))
         self.pos = {a: None for a in self.pos}
 
+    # ------------------------------------------------------------ Spiegeln / Maßfaktor
+    def _f(self, a: str) -> float:
+        if a not in "XYZ":
+            return 1.0
+        return self.mirror[a] * self.scale * self.ascale[a]
+
+    def _xf_active(self) -> bool:
+        return any(abs(self._f(a) - 1.0) > 1e-12 or abs(self._k(a)) > 1e-12 for a in "XYZ")
+
+    def _mirrored(self) -> bool:
+        u, v, _ = PLANE[self.tool_axis]
+        return self._f(u) * self._f(v) < 0
+
+    def _k(self, a: str) -> float:
+        """Verschiebung aus dem Streckzentrum (Zyklus 26): x' = f*x + k."""
+        s = self.scale * self.ascale[a]
+        return self.acenter[a] * (1.0 - s)
+
+    def _t(self, a: str, v: float) -> float:
+        """Programmkoordinate -> umgerechnet wie die TNC: erst Spiegeln am Nullpunkt, dann Maßfaktor
+        (um das Zentrum CC von Zyklus 26, sonst um den Nullpunkt)."""
+        if a not in "XYZ":
+            return v
+        return self._f(a) * v + self._k(a)
+
+    def _tt(self, a: str, txt: str) -> str:
+        f = self._f(a)
+        if a not in "XYZ" or (abs(f - 1.0) < 1e-12 and abs(self._k(a)) < 1e-12):
+            return txt
+        k = self._k(a)
+        core = f"{_fmt(f)}*{txt}"
+        return f"[{core}]" if abs(k) < 1e-12 else f"[{core}+{_fmt(k)}]"
+
+    def _rscale(self, b) -> float:
+        """Faktor für Radien (CR, RND): nur bei gleichem Maßfaktor in der Ebene definiert."""
+        u, v, _ = PLANE[self.tool_axis]
+        fu, fv = abs(self._f(u)), abs(self._f(v))
+        if abs(fu - fv) > 1e-9:
+            raise TranslateError("Kreise mit unterschiedlichem Maßfaktor je Achse (Zyklus 26) nicht möglich")
+        return fu
+
+    def _cycle_xf(self) -> dict | None:
+        if not self._xf_active():
+            return None
+        return {"fx": self._f("X"), "fy": self._f("Y"), "fz": self._f("Z"),
+                "ox": self._k("X"), "oy": self._k("Y"), "oz": self._k("Z")}
+
+    def _k_xform(self, b, num, head):
+        """CYCL DEF 8.1 / 11.1 / 26.1 auswerten."""
+        h = head.upper()
+        if re.search(r"Q[LRS]?\d", h):
+            raise TranslateError(f"Zyklus {num}: Q-Parameter werden hier noch nicht unterstützt")
+        if num == 8:
+            axes = set(re.findall(r"\b([XYZUVWABC])\b", h))
+            if self.tool_axis in axes:
+                raise TranslateError("Zyklus 8: die Werkzeugachse kann nicht gespiegelt werden")
+            self.mirror = {a: (-1.0 if a in axes else 1.0) for a in "XYZ"}
+        elif num == 11:
+            m = re.search(r"SCL\s*([-+]?[\d.]+)", h)
+            f = float(m.group(1)) if m else 1.0
+            if f <= 0:
+                raise TranslateError("Zyklus 11: Maßfaktor muss größer 0 sein")
+            self.scale = f
+        else:  # 26
+            fac = {a: 1.0 for a in "XYZ"}
+            cen = {a: 0.0 for a in "XYZ"}
+            for a, val in re.findall(r"(?<!C)\b([XYZ])\s*([-+]?[\d.]+)", h):
+                fac[a] = float(val)
+            for a, val in re.findall(r"CC([XYZ])\s*([-+]?[\d.]+)", h):
+                cen[a] = float(val)
+            if any(f <= 0 for f in fac.values()):
+                raise TranslateError("Zyklus 26: Faktoren müssen größer 0 sein")
+            self.ascale, self.acenter = fac, cen
+        self.pos = {a: None for a in self.pos}
+        if self._xf_active():
+            self._emit(b.line, f"(Spiegeln/Maßfaktor aktiv: X{_fmt(self._f('X'))} Y{_fmt(self._f('Y'))} "
+                               f"Z{_fmt(self._f('Z'))})")
+
     # ------------------------------------------------------------ Bahn
     def _coord_words(self, b: Block, coords: list[Coord], update=True) -> tuple[list[str], dict]:
         words, newpos = [], {}
@@ -788,13 +906,18 @@ class Translator:
             if c.incremental:
                 if val is not None and cur is not None:
                     v = cur + val
-                    words.append(f"{c.axis}{_fmt(v)}")
+                    words.append(f"{c.axis}{_fmt(self._t(c.axis, v))}")
                     newpos[c.axis] = v
                 else:
-                    words.append(f"{c.axis}[#{5420 + AXIS_INDEX[c.axis]}+{txt}]")
+                    f = self._f(c.axis)
+                    inc = txt if abs(f - 1) < 1e-12 else f"[{_fmt(f)}*{txt}]"
+                    words.append(f"{c.axis}[#{5420 + AXIS_INDEX[c.axis]}+{inc}]")
                     newpos[c.axis] = None
             else:
-                words.append(f"{c.axis}{txt}" if not txt.startswith("[") else f"{c.axis}{txt}")
+                if val is not None:
+                    words.append(f"{c.axis}{_fmt(self._t(c.axis, val))}")
+                else:
+                    words.append(f"{c.axis}{self._tt(c.axis, txt)}")
                 newpos[c.axis] = val
         if update:
             self.pos.update(newpos)
@@ -809,7 +932,7 @@ class Translator:
         prev, self.comp = self.comp, rc
         if rc == "R0":
             return "G40"
-        g = "G41" if rc == "RL" else "G42"
+        g = "G41" if (rc == "RL") != self._mirrored() else "G42"  # Spiegeln tauscht die Seite
         if prev != "R0":
             raise TranslateError("Wechsel RL<->RR ohne R0 dazwischen ist in LinuxCNC nicht möglich")
         if self.tool_dr:
@@ -875,7 +998,8 @@ class Translator:
             # Endpunkt auf ersten Tangentialpunkt von RND/CHF verkürzen
             (t1u, t1v), arc = corner
             u, v, _ = PLANE[self.tool_axis]
-            words = [w for w in words if w[0] not in (u, v)] + [f"{u}{_fmt(t1u)}", f"{v}{_fmt(t1v)}"]
+            words = [w for w in words if w[0] not in (u, v)] + [f"{u}{_fmt(self._t(u, t1u))}",
+                                                                 f"{v}{_fmt(self._t(v, t1v))}"]
             self.pending_corner = arc
         if not words and not comp:
             if not ms:
@@ -919,7 +1043,9 @@ class Translator:
         comp = self._comp_word(b)
         _, fw = self._feed(b)
         words, _ = self._coord_words(b, b.data["coords"])
-        g = "G3" if b.data["dir"] == "+" else "G2"
+        g = "G3" if (b.data["dir"] == "+") != self._mirrored() else "G2"
+        if self._xf_active():
+            self._rscale(b)
         iw = self._center_offset("I", self.cc[0], su, u)
         jw = self._center_offset("J", self.cc[1], sv, v)
         self._emit(b.line, " ".join(x for x in (g, comp, *words, iw, jw, fw) if x))
@@ -927,8 +1053,8 @@ class Translator:
 
     def _center_offset(self, letter, center, start, axis):
         if isinstance(center, (int, float)) and start is not None:
-            return f"{letter}{_fmt(center - start)}"
-        ctext = _fmt(center) if isinstance(center, (int, float)) else center
+            return f"{letter}{_fmt(self._f(axis) * (center - start))}"
+        ctext = _fmt(self._t(axis, center)) if isinstance(center, (int, float)) else self._tt(axis, center)
         return f"{letter}[{ctext}-#{5420 + AXIS_INDEX[axis]}]"
 
     def _k_CR(self, b, **_):
@@ -937,8 +1063,11 @@ class Translator:
         comp = self._comp_word(b)
         _, fw = self._feed(b)
         words, _ = self._coord_words(b, b.data["coords"])
-        g = "G3" if b.data["dir"] == "+" else "G2"
-        r = self._value(b.data["radius"])[0]
+        g = "G3" if (b.data["dir"] == "+") != self._mirrored() else "G2"
+        r, rv = self._value(b.data["radius"])
+        if self._xf_active():
+            k = self._rscale(b)
+            r = _fmt(rv * k) if rv is not None else f"[{_fmt(k)}*{r}]"
         self._emit(b.line, " ".join(x for x in (g, comp, *words, f"R{r}", fw) if x))
         self._emit_m(b, ms, before=False)
 
@@ -988,13 +1117,15 @@ class Translator:
             raise TranslateError(f"{nxt.kind} {size:g} ist zu groß für die angrenzenden Geraden")
         t1 = (p1[0] + ua[0] * d, p1[1] + ua[1] * d)
         t2 = (p1[0] + uc[0] * d, p1[1] + uc[1] * d)
+        tu, tv = _fmt(self._t(u, t2[0])), _fmt(self._t(v, t2[1]))
         if nxt.kind == "RND":
             d1 = (-ua[0], -ua[1])
             cross = d1[0] * uc[1] - d1[1] * uc[0]
-            g = "G3" if cross > 0 else "G2"
-            seg = f"{g} {u}{_fmt(t2[0])} {v}{_fmt(t2[1])} R{_fmt(size)}"
+            g = "G3" if (cross > 0) != self._mirrored() else "G2"
+            k = self._rscale(nxt) if self._xf_active() else 1.0
+            seg = f"{g} {u}{tu} {v}{tv} R{_fmt(size * k)}"
         else:
-            seg = f"G1 {u}{_fmt(t2[0])} {v}{_fmt(t2[1])}"
+            seg = f"G1 {u}{tu} {v}{tv}"
         self.pos[u], self.pos[v] = t1
         return t1, [seg, t2]
 

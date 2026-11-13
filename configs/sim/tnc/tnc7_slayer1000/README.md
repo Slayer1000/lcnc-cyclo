@@ -7,16 +7,19 @@ direkt). Das 3D-Modell (vismach und Maschinenansicht der TNC-Oberfläche) stammt
 
     linuxcnc configs/sim/tnc/tnc7_slayer1000/tnc7_slayer1000.ini
 
-## Zwei Maße bitte an der Maschine prüfen
+## Lage des CAD-Modells (an der Maschine gemessen)
 
-Das CAD-Modell steht mit der Spindelnase auf der Tischmitte. Welche Achsstellung das ist, steht
-nicht im CAD; angenommen ist in `tnc/tnc7/machines/__init__.py` (`slayer1000()`):
+Das CAD-Modell steht mit der Spindelnase auf der Tischmitte. Die Achsstellung dazu ist an der
+Maschine gemessen (Skizze vom 13.11.2026) und in `tnc/tnc7/machines/__init__.py`
+(`slayer1000()`) eingetragen:
 
-| Wert | Annahme | Bedeutung |
+| Wert | Messung | Bedeutung |
 |---|---|---|
-| `CAD_X`, `CAD_Y` | 512,5 / 262 | Achsstellung X/Y, bei der die Tischmitte unter der Spindel steht |
-| `NOSE_TABLE_Z0` | 680 mm | Abstand Spindelnase – Tischoberfläche bei Z 0 (bei Z −580 also 100 mm) |
+| `CAD_X`, `CAD_Y` | 510 / 281 | Spindel über den Tischecken bei X −1 / 1021, Y +1 / 561 → Tischmitte |
+| `NOSE_TABLE_Z0` | 699 mm | Spindelnase – Tischoberfläche 700 mm bei Z+1 (bei Z −580 also 119 mm) |
 
-Mit den echten Werten stimmen Endschalter- und Kollisionsprüfung der Simulation.
+Hinweis: Die Eckpunkte liegen teils außerhalb der Software-Endschalter aus `Slayer_1000.ini`
+(X 0…1025, Y 0…524, Z −580…0). Die Simulation verwendet die Endschalter der INI.
+
 Im CAD liegt die B-Achse 101 mm über der Spindelnase, die HAL rechnet mit 103,757 mm; für die
 Kinematik gilt der HAL-Wert.

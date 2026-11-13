@@ -131,12 +131,12 @@ def slayer1000() -> Machine:
     Geometrie aus 4achs.step (Autodesk-Export), je Baugruppe ein STL.
 
     Lage des CAD-Modells: Spindelnase bei (0,0,0), Tischmitte darunter, Tisch-Oberkante z=0.
-    Diese Stellung entspricht der Achsstellung CAD_POSE (Annahme, bitte an der Maschine prüfen:
-    Achsstellung mit Tischmitte unter der Spindel und Abstand Spindelnase–Tisch bei Z0).
+    An der Maschine gemessen (Skizze 13.11.2026): Spindel über den Tischecken bei
+    X −1 / 1021 und Y +1 / 561 -> Tischmitte bei X 510, Y 281; Spindelnase–Tisch 700 mm bei Z+1.
     """
     P = 103.757  # [HAL] pivotsum.in0
-    CAD_X, CAD_Y = 512.5, 262.0  # Tischmitte unter der Spindel (Mitte der Verfahrwege)
-    NOSE_TABLE_Z0 = 680.0  # Spindelnase über Tisch bei Z0 (Z−580 -> 100 mm)
+    CAD_X, CAD_Y = 510.0, 281.0  # Tischmitte unter der Spindel (gemessen)
+    NOSE_TABLE_Z0 = 699.0  # Spindelnase über Tisch bei Z0 (gemessen: 700 mm bei Z+1; Z−580 -> 119 mm)
     zc = -NOSE_TABLE_Z0
     m = Machine(
         name="Slayer_1000 XYZ+B",

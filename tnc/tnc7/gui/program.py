@@ -8,13 +8,12 @@ import re
 from PyQt5.QtCore import QRegularExpression, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QSyntaxHighlighter, QTextCharFormat, QTextCursor, QTextFormat
 from PyQt5.QtWidgets import (
-    QButtonGroup, QGridLayout, QLabel, QListWidget, QMenu, QPlainTextEdit, QPushButton,
-    QTextEdit, QToolButton, QVBoxLayout,
+    QButtonGroup, QGridLayout, QLabel, QListWidget, QPlainTextEdit, QPushButton,
+    QTextEdit, QVBoxLayout,
 )
 
-from ..klartext import CYCLES
-from ..klartext.cycles import CHAPTERS, template_for
-from ..klartext.format import PLANE_TEMPLATES, TEMPLATES, renumber
+from ..klartext.cycles import template_for
+from ..klartext.format import TEMPLATES, renumber
 from .frame import Workspace
 
 
@@ -248,6 +247,20 @@ class ProgramWS(Workspace):
         self.edit.setTextCursor(cur)
         self.edit.setFocus()
 
+    on_cycle_inserted = None  # Rückruf: Formular für den neuen Zyklus öffnen
+
+    def open_insert(self, start: str = "all"):
+        """Fenster "NC-Funktion einfügen" (Tasten CYCL DEF, CYCL CALL, SPEC FCT ...)."""
+        if self.read_only:
+            return
+        from .ncinsert import NcInsertDialog
+
+        dlg = NcInsertDialog(self, start)
+        if dlg.exec_() and dlg.chosen is not None:
+            self.insert_block(dlg.chosen.template)
+            if dlg.chosen.cycle is not None and self.on_cycle_inserted:
+                self.on_cycle_inserted()
+
     def renumber(self, keep_line=None):
         line = keep_line if keep_line is not None else self.current_line()
         self.edit.setPlainText(renumber(self.edit.toPlainText()))
@@ -270,42 +283,20 @@ class KeyboardWS(Workspace):
         grid.setContentsMargins(8, 8, 8, 8)
         grid.setSpacing(6)
         keys = ["L", "CC", "C", "CR", "CT", "RND", "CHF", "LBL SET", "LBL CALL", "TOOL CALL",
-                "CYCL CALL", "Q", "STOP", "M30", "TCPM", "* Gliederung"]
+                "Q", "STOP", "M30", "TCPM", "* Gliederung"]
         for i, k in enumerate(keys):
             b = QPushButton(k)
             b.setMinimumHeight(40)
             b.clicked.connect(lambda _=False, key=k: program_ws.insert_block(TEMPLATES[key]))
             grid.addWidget(b, i // 4, i % 4)
-        cyc = QToolButton()
-        cyc.setText("CYCL DEF ▾")
-        cyc.setMinimumHeight(40)
-        cyc.setPopupMode(QToolButton.InstantPopup)
-        menu = QMenu(cyc)
-        groups: dict = {}
-        for c in sorted(CYCLES.values(), key=lambda c: c.number):
-            if c.chapter == 13:  # Drehzyklen (Fräs-Dreh-Maschinen) ausblenden
-                continue
-            groups.setdefault(c.chapter, []).append(c)
-        for chap in sorted(groups):
-            sub = menu.addMenu(CHAPTERS.get(chap, "Sonstige"))
-            for c in groups[chap]:
-                mark = "✓ " if c.impl else "   "
-                sub.addAction(f"{mark}{c.number} {c.name}", lambda c=c: self._insert_cycle(c.number))
-        cyc.setMenu(menu)
-        row = len(keys) // 4
-        grid.addWidget(cyc, row, 0, 1, 2)
-        spec = QToolButton()
-        spec.setText("SPEC FCT ▾")
-        spec.setMinimumHeight(40)
-        spec.setPopupMode(QToolButton.InstantPopup)
-        smenu = QMenu(spec)
-        plane = smenu.addMenu("Bearbeitungsebene (PLANE)")
-        trans = smenu.addMenu("Koordinatenumrechnung (TRANS)")
-        for name, tpl in PLANE_TEMPLATES.items():
-            (trans if name.startswith("TRANS") else plane).addAction(
-                name, lambda t=tpl: program_ws.insert_block(t))
-        spec.setMenu(smenu)
-        grid.addWidget(spec, row, 2, 1, 2)
+        row = (len(keys) + 3) // 4
+        for col, (txt, start) in enumerate((("CYCL DEF", "cycl_def"), ("CYCL CALL", "cycl_call"),
+                                            ("SPEC FCT", "spec"), ("NC-Funktion\neinfügen", "all"))):
+            b = QPushButton(txt)
+            b.setMinimumHeight(48)
+            b.setStyleSheet("font-weight: bold")
+            b.clicked.connect(lambda _=False, st=start: program_ws.open_insert(st))
+            grid.addWidget(b, row, col)
         row += 1
         ren = QPushButton("Satznummern neu")
         ren.clicked.connect(lambda: program_ws.renumber())
@@ -316,9 +307,7 @@ class KeyboardWS(Workspace):
         grid.addWidget(hint, row + 1, 0, 1, 4)
         grid.setRowStretch(row + 2, 1)
 
-    on_cycle_inserted = None
-
     def _insert_cycle(self, num):
         self.program_ws.insert_block(template_for(num))
-        if self.on_cycle_inserted:
-            self.on_cycle_inserted()
+        if self.program_ws.on_cycle_inserted:
+            self.program_ws.on_cycle_inserted()

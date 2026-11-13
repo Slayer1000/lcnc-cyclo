@@ -1,18 +1,26 @@
-"""Arbeitsbereich Formular: dialoggeführte Eingabe von Zyklusparametern mit Hilfsbild.
+"""Spalte/Arbeitsbereich Formular: Zyklusparameter dialoggeführt eingeben, mit Hilfsbild.
 
-Wie an der TNC: Der Cursor steht auf einem CYCL-DEF-Satz -> das Formular zeigt alle
-Parameter. Der aktive Parameter zeigt Dialogfrage, Eingabebereich und Auswahlwerte, das
-Hilfsbild hebt das zugehörige Maß hervor. Mit Enter geht es zum nächsten Parameter;
-jede Änderung wird sofort in den NC-Satz geschrieben.
+Wie an der TNC7 (Benutzerhandbuch Bearbeitungszyklen, *Formular Zykleneingabe*):
+- Steht der Cursor auf einem CYCL-DEF-Satz, zeigt das Formular alle Parameter, gruppiert nach
+  Funktion (Geometrie, Standard, Erweitert, Sicherheit); Gruppen lassen sich einklappen.
+- Der aktive Parameter ist farbig, darüber Dialogfrage, Eingabebereich und Hilfsbild.
+- Jede Eingabe schreibt den **kompletten** Satz neu (fehlende Parameter mit Vorgabewert).
+- **Bestätigen** prüft alle Eingaben und schließt den NC-Satz ab (Cursor auf den nächsten Satz),
+  **Verwerfen** stellt den Satz wie vor dem Bearbeiten wieder her (neu eingefügt: entfernt),
+  **Zeile löschen** entfernt den Satz.
+- Navigation: Enter/↓ nächster, ↑ voriger Parameter, Bild↓/Bild↑ derselbe Parameter im
+  nächsten/vorigen Zyklus, Strg+Enter Bestätigen.
 """
 
 from __future__ import annotations
 
+import re
+
 from PyQt5.QtCore import QByteArray, Qt, QTimer
-from PyQt5.QtGui import QColor, QFont, QTextCursor
+from PyQt5.QtGui import QColor, QFont, QKeySequence, QTextCursor
 from PyQt5.QtWidgets import (
-    QAbstractItemView, QHeaderView, QLabel, QSizePolicy, QSplitter, QTableWidget, QTableWidgetItem,
-    QVBoxLayout, QWidget,
+    QAbstractItemView, QComboBox, QHBoxLayout, QShortcut, QHeaderView, QLabel, QLineEdit, QPushButton, QSizePolicy,
+    QSplitter, QStyledItemDelegate, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
 try:
@@ -47,10 +55,83 @@ class SvgView(QWidget):
         self.renderer.render(p, QRectF((w - tw) / 2, (h - th) / 2, tw, th))
         p.end()
 
-from ..klartext.cycles import REGISTRY
-from ..klartext.format import cycle_values, find_cycle_block, parse_range, set_cycle_value
+from ..klartext.cycles import GROUPS, REGISTRY, param_group
+from ..klartext.format import (
+    cycle_values, find_cycle_block, format_cycle_block, norm_value, parse_range,
+)
 from .frame import Workspace
 from .helpimages import help_svg
+
+_CYC = re.compile(r"^\s*\d*\s*CYCL DEF\s+(\d+)", re.I)
+Q_ROLE = Qt.UserRole
+
+
+class _ValueDelegate(QStyledItemDelegate):
+    """Werteingabe; bei Parametern mit Auswahlwerten eine Auswahlliste (wie GOTO an der TNC)."""
+
+    def __init__(self, form):
+        super().__init__(form.tree)
+        self.form = form
+
+    def createEditor(self, parent, option, index):
+        p = self.form.param_at(index)
+        if p is not None and p.options:
+            cb = QComboBox(parent)
+            cb.setEditable(True)
+            for a, b in p.options:
+                cb.addItem(f"{a}  {b}", a)
+            return cb
+        ed = QLineEdit(parent)
+        ed.setFont(QFont("DejaVu Sans Mono", 11))
+        return ed
+
+    def setEditorData(self, ed, index):
+        v = index.data(Qt.EditRole) or ""
+        if isinstance(ed, QComboBox):
+            plain = v.lstrip("+")
+            i = next((k for k in range(ed.count()) if str(ed.itemData(k)).lstrip("+") == plain), -1)
+            if i >= 0:
+                ed.setCurrentIndex(i)
+            else:
+                ed.setEditText(v)
+        else:
+            ed.setText(v)
+            ed.selectAll()
+
+    def setModelData(self, ed, model, index):
+        if isinstance(ed, QComboBox):
+            txt = ed.currentText().strip()
+            i = ed.currentIndex()
+            if i >= 0 and ed.itemText(i) == txt:
+                txt = str(ed.itemData(i))
+            else:
+                txt = txt.split()[0] if txt else ""
+        else:
+            txt = ed.text().strip()
+        model.setData(index, txt, Qt.EditRole)
+
+
+class _Tree(QTreeWidget):
+    def __init__(self, form):
+        super().__init__()
+        self.form = form
+
+    def keyPressEvent(self, ev):
+        k, mod = ev.key(), ev.modifiers()
+        if k in (Qt.Key_Return, Qt.Key_Enter) and mod & Qt.ControlModifier:
+            self.form.confirm()
+        elif k in (Qt.Key_Return, Qt.Key_Enter):
+            it = self.currentItem()
+            if it is not None and it.data(0, Q_ROLE) is not None:
+                self.editItem(it, 2)
+            elif it is not None:
+                it.setExpanded(not it.isExpanded())
+        elif k == Qt.Key_PageDown:
+            self.form.same_param_other_cycle(+1)
+        elif k == Qt.Key_PageUp:
+            self.form.same_param_other_cycle(-1)
+        else:
+            super().keyPressEvent(ev)
 
 
 class CycleFormWS(Workspace):
@@ -74,7 +155,7 @@ class CycleFormWS(Workspace):
         tl.setContentsMargins(0, 0, 0, 0)
         if QSvgRenderer is not None:
             self.image = SvgView()
-            self.image.setMinimumSize(280, 200)
+            self.image.setMinimumSize(240, 170)
             self.image.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
             tl.addWidget(self.image, 1)
         else:
@@ -89,25 +170,85 @@ class CycleFormWS(Workspace):
         self.info.setStyleSheet("color: gray")
         tl.addWidget(self.info)
         split.addWidget(top)
-        self.table = QTableWidget(0, 4)
-        self.table.setHorizontalHeaderLabels(["Q", "Parameter", "Wert", ""])
-        self.table.verticalHeader().hide()
-        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
-        self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
-        self.table.setSelectionMode(QAbstractItemView.SingleSelection)
-        self.table.setEditTriggers(QAbstractItemView.AllEditTriggers)
-        self.table.currentCellChanged.connect(self._row_changed)
-        self.table.itemChanged.connect(self._item_changed)
-        split.addWidget(self.table)
-        split.setSizes([460, 220])
+        self.tree = _Tree(self)
+        self.tree.setColumnCount(4)
+        self.tree.setHeaderLabels(["Q", "Parameter", "Wert", ""])
+        self.tree.header().setSectionResizeMode(1, QHeaderView.Stretch)
+        self.tree.setRootIsDecorated(True)
+        self.tree.setAlternatingRowColors(False)
+        self.tree.setEditTriggers(QAbstractItemView.DoubleClicked | QAbstractItemView.SelectedClicked |
+                                  QAbstractItemView.AnyKeyPressed)
+        self.tree.setItemDelegateForColumn(2, _ValueDelegate(self))
+        self.tree.currentItemChanged.connect(self._current_changed)
+        self.tree.itemChanged.connect(self._item_changed)
+        self.tree.itemCollapsed.connect(lambda it: self.collapsed.add(it.text(0)))
+        self.tree.itemExpanded.connect(lambda it: self.collapsed.discard(it.text(0)))
+        split.addWidget(self.tree)
+        split.setSizes([400, 300])
+        nav = QHBoxLayout()
+        for txt, tip, fn in (("◀", "voriger Parameter (↑)", lambda: self.step(-1)),
+                             ("▶", "nächster Parameter (Enter/↓)", lambda: self.step(+1)),
+                             ("⇞ Zyklus", "derselbe Parameter im vorigen Zyklus (Bild↑)",
+                              lambda: self.same_param_other_cycle(-1)),
+                             ("Zyklus ⇟", "derselbe Parameter im nächsten Zyklus (Bild↓)",
+                              lambda: self.same_param_other_cycle(+1))):
+            b = QPushButton(txt)
+            b.setToolTip(tip)
+            b.clicked.connect(fn)
+            nav.addWidget(b)
+        nav.addStretch(1)
+        lay.addLayout(nav)
+        row = QHBoxLayout()
+        self.btn_ok = QPushButton("Bestätigen")
+        self.btn_ok.setToolTip("Eingaben prüfen und NC-Satz abschließen (Strg+Enter)")
+        self.btn_ok.setMinimumHeight(38)
+        self.btn_ok.setAutoDefault(True)  # Enter auf dem fokussierten Knopf = Bestätigen
+        self.btn_ok.setStyleSheet("QPushButton { background: #2f7d32; color: white; font-weight: bold; }")
+        self.btn_ok.clicked.connect(self.confirm)
+        self.btn_discard = QPushButton("Verwerfen")
+        self.btn_discard.setMinimumHeight(38)
+        self.btn_discard.setToolTip("Änderungen verwerfen und NC-Satz abschließen")
+        self.btn_discard.clicked.connect(self.discard)
+        self.btn_delete = QPushButton("Zeile löschen")
+        self.btn_delete.setMinimumHeight(38)
+        self.btn_delete.clicked.connect(self.delete_block)
+        for b in (self.btn_ok, self.btn_discard, self.btn_delete):
+            row.addWidget(b)
+        lay.addLayout(row)
+        self.status = QLabel("")
+        self.status.setWordWrap(True)
+        lay.addWidget(self.status)
+        for seq in ("Ctrl+Return", "Ctrl+Enter"):
+            sc = QShortcut(QKeySequence(seq), self)
+            sc.setContext(Qt.WidgetWithChildrenShortcut)
+            sc.activated.connect(self.confirm)
+        # Strg+Enter auch im Editor, wenn der Cursor in einem Zyklus steht
+        for seq in ("Ctrl+Return", "Ctrl+Enter"):
+            sc = QShortcut(QKeySequence(seq), self.pws.edit)
+            sc.setContext(Qt.WidgetShortcut)
+            sc.activated.connect(self.confirm)
+
         self.cycle = None
-        self.block = None
+        self.block = None  # (start, end, num)
+        self.snapshot = None  # Satz vor dem Bearbeiten (für Verwerfen)
+        self.new_block = False
+        self.items: dict[int, QTreeWidgetItem] = {}
+        self.collapsed: set[str] = {"Erweitert"}
         self._updating = False
         self._last_key = None
+        self._step_timer = QTimer(self)
+        self._step_timer.setSingleShot(True)
+        self._step_timer.setInterval(0)
+        self._step_timer.timeout.connect(lambda: self.step(+1, edit=True))
         self.pws.edit.cursorPositionChanged.connect(self._cursor_moved)
+        self._set_buttons(False)
         self._show_image(None, None)
 
-    # --------------------------------------------------------------- Anzeige
+    # --------------------------------------------------------------- Hilfen
+    def _set_buttons(self, on):
+        for b in (self.btn_ok, self.btn_discard, self.btn_delete):
+            b.setEnabled(on)
+
     def _show_image(self, num, q):
         if self.image is None:
             return
@@ -121,6 +262,27 @@ class CycleFormWS(Workspace):
     def _lines(self):
         return self.pws.edit.toPlainText().split("\n")
 
+    def param_at(self, index):
+        it = self.tree.itemFromIndex(index)
+        q = it.data(0, Q_ROLE) if it is not None else None
+        return self.cycle.param(q) if (self.cycle is not None and q is not None) else None
+
+    def _param_items(self, visible_only=True):
+        out = []
+        for g in range(self.tree.topLevelItemCount()):
+            grp = self.tree.topLevelItem(g)
+            if visible_only and not grp.isExpanded():
+                continue
+            for i in range(grp.childCount()):
+                out.append(grp.child(i))
+        return out
+
+    def _set_cursor_line(self, line):
+        blk = self.pws.edit.document().findBlockByNumber(line)
+        if blk.isValid():
+            self.pws.edit.setTextCursor(QTextCursor(blk))
+
+    # --------------------------------------------------------------- Satz laden
     def _cursor_moved(self):
         if self._updating:
             return
@@ -129,75 +291,110 @@ class CycleFormWS(Workspace):
         blk = find_cycle_block(lines, line)
         if blk is None:
             if self.block is not None:
-                self.block = None
-                self.cycle = None
-                self.table.setRowCount(0)
-                self.caption.setText("Cursor auf einen CYCL DEF-Satz setzen oder Zyklus einfügen")
-                self.prompt.setText("")
-                self.info.setText("")
-                self._show_image(None, None)
+                self._clear()
             return
         start, end, num = blk
+        if self.block is None or (self.block[0], self.block[2]) != (start, num):
+            # neuer Satz: Zustand vor dem Bearbeiten merken
+            self.snapshot = lines[start:end + 1]
+            if not self.new_block or self.block is not None:
+                self.new_block = False
         key = (start, end, num, tuple(lines[start:end + 1]))
         if key != self._last_key:
             self._last_key = key
             self._load(lines, start, end, num)
-        # Zeile im Satz -> Parameter auswählen
         vals = cycle_values(lines, start, end)
         for q, (li, _) in vals.items():
-            if li == line:
-                self._select_q(q)
+            if li == line and q in self.items:
+                if self.tree.currentItem() is not self.items[q]:
+                    self._updating = True
+                    self.tree.setCurrentItem(self.items[q], 2)
+                    self._updating = False
+                    self._show_param(q)
                 break
 
+    def _clear(self):
+        self.block = None
+        self.cycle = None
+        self.items = {}
+        self.snapshot = None
+        self.new_block = False
+        self.tree.clear()
+        self.caption.setText("Cursor auf einen CYCL DEF-Satz setzen oder Zyklus einfügen")
+        self.prompt.setText("")
+        self.info.setText("")
+        self._set_buttons(False)
+        self._show_image(None, None)
+
     def _load(self, lines, start, end, num):
-        self.block = (start, end)
+        self.block = (start, end, num)
         cyc = REGISTRY.get(num)
         self.cycle = cyc
-        impl = {"ngc": "", "python": "", "def": ""}.get(cyc.impl if cyc else None, "  ·  Berechnung folgt")
+        impl = "" if (cyc and cyc.impl) else "  ·  Berechnung folgt"
         self.caption.setText(f"Zyklus {num} {cyc.name if cyc else ''}{impl}")
         vals = cycle_values(lines, start, end)
+        cur_q = None
+        it = self.tree.currentItem()
+        if it is not None:
+            cur_q = it.data(0, Q_ROLE)
         self._updating = True
-        self.table.setRowCount(0)
+        self.tree.clear()
+        self.items = {}
         params = cyc.params if cyc else []
+        groups = {g: QTreeWidgetItem([g]) for g in GROUPS}
+        for g, gi in groups.items():
+            f = QFont("DejaVu Sans", 11, QFont.Bold)
+            gi.setFont(0, f)
+            gi.setFirstColumnSpanned(True)
+            gi.setFlags(Qt.ItemIsEnabled)
         for p in params:
-            r = self.table.rowCount()
-            self.table.insertRow(r)
-            it_q = QTableWidgetItem(f"Q{p.q}")
-            it_q.setFlags(it_q.flags() & ~Qt.ItemIsEditable)
-            it_q.setData(Qt.UserRole, p.q)
-            it_l = QTableWidgetItem(p.label or p.prompt)
-            it_l.setFlags(it_l.flags() & ~Qt.ItemIsEditable)
-            v = vals.get(p.q, (None, ""))[1]
-            it_v = QTableWidgetItem(v)
-            it_v.setFont(QFont("DejaVu Sans Mono", 11))
-            if p.q not in vals:
-                it_v.setBackground(QColor("#fde2bf"))
-                it_v.setToolTip("Parameter fehlt im Satz")
-            it_u = QTableWidgetItem(p.unit)
-            it_u.setFlags(it_u.flags() & ~Qt.ItemIsEditable)
-            for c, it in enumerate((it_q, it_l, it_v, it_u)):
-                self.table.setItem(r, c, it)
-        self.table.resizeColumnToContents(0)
+            v = vals.get(p.q, (None, None))[1]
+            missing = v is None
+            if missing:
+                from ..klartext.cycles import _fmt_default
+                v = _fmt_default(p.default)
+            it = QTreeWidgetItem(["", f"Q{p.q}  {p.label or p.prompt}", v, p.unit])
+            it.setData(0, Q_ROLE, p.q)
+            it.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsEditable)
+            it.setFont(2, QFont("DejaVu Sans Mono", 11))
+            if missing:
+                it.setForeground(2, QColor("#b06000"))
+                it.setToolTip(2, "fehlt im Satz – Vorgabewert, wird beim Bestätigen eingetragen")
+            groups[param_group(p)].addChild(it)
+            self.items[p.q] = it
+        for g in GROUPS:
+            gi = groups[g]
+            if gi.childCount():
+                gi.setText(0, f"{g}  ({gi.childCount()})")
+                self.tree.addTopLevelItem(gi)
+                gi.setFirstColumnSpanned(True)
+                gi.setExpanded(g not in self.collapsed and f"{g}  ({gi.childCount()})" not in self.collapsed)
+        self.tree.resizeColumnToContents(0)
+        for q, it in self.items.items():
+            self._check(q)
         self._updating = False
+        self._set_buttons(True)
         if not params:
             self.prompt.setText("Zyklus ohne Q-Parameter")
             self.info.setText("Eingaben stehen direkt im Satz (z. B. CYCL DEF 10.1 ROT+45).")
             self._show_image(num, None)
-        elif self.table.currentRow() < 0:
-            self.table.setCurrentCell(0, 2)
+        elif cur_q in self.items:
+            self._updating = True
+            self.tree.setCurrentItem(self.items[cur_q], 2)
+            self._updating = False
+            self._show_param(cur_q)
+        else:
+            first = params[0].q
+            self._updating = True
+            self.tree.setCurrentItem(self.items[first], 2)
+            self._updating = False
+            self._show_param(first)
 
-    def _select_q(self, q):
-        for r in range(self.table.rowCount()):
-            if self.table.item(r, 0).data(Qt.UserRole) == q:
-                if self.table.currentRow() != r:
-                    self.table.setCurrentCell(r, 2)
-                return
-
-    def _row_changed(self, row, col, prow, pcol):
-        if row < 0 or self.cycle is None:
+    # --------------------------------------------------------------- Anzeige Parameter
+    def _show_param(self, q):
+        p = self.cycle.param(q) if self.cycle else None
+        if p is None:
             return
-        q = self.table.item(row, 0).data(Qt.UserRole)
-        p = self.cycle.param(q)
         self.prompt.setText(f"Q{q}  {p.prompt}")
         parts = []
         if p.range:
@@ -208,65 +405,229 @@ class CycleFormWS(Workspace):
             parts.append(" · ".join(f"{a} = {b}" for a, b in p.options))
         self.info.setText("\n".join(parts))
         self._show_image(self.cycle.number, q)
-        self._check_row(row)
-        # Editor-Cursor auf die Q-Zeile setzen
-        if self.block is not None and not self._updating:
-            vals = cycle_values(self._lines(), *self.block)
-            if q in vals:
-                self._updating = True
-                blk = self.pws.edit.document().findBlockByNumber(vals[q][0])
-                self.pws.edit.setTextCursor(QTextCursor(blk))
-                self._updating = False
 
-    def _check_row(self, row):
-        q = self.table.item(row, 0).data(Qt.UserRole)
-        p = self.cycle.param(q)
-        it = self.table.item(row, 2)
-        lo, hi = parse_range(p.range)
-        txt = it.text().strip().upper()
-        bad = False
-        if txt and not txt.startswith(("Q", "PREDEF", "FAUTO", "FMAX", "FU", "FZ")):
+    def _check(self, q) -> str:
+        """'' wenn gültig, sonst Fehlertext; setzt Hinweissymbol vor dem Parameter."""
+        it = self.items.get(q)
+        p = self.cycle.param(q) if self.cycle else None
+        if it is None or p is None:
+            return ""
+        txt = it.text(2).strip().upper()
+        err = ""
+        if not txt:
+            err = "Eingabe fehlt"
+        elif not txt.lstrip("+-").startswith(("Q", "PREDEF", "FAUTO", "FMAX", "FU", "FZ", "#")):
             try:
                 v = float(txt.replace(",", "."))
-                bad = (lo is not None and v < lo - 1e-9) or (hi is not None and v > hi + 1e-9)
+                lo, hi = parse_range(p.range)
+                if (lo is not None and v < lo - 1e-9) or (hi is not None and v > hi + 1e-9):
+                    err = f"außerhalb des Eingabebereichs ({p.range.split(' alternativ')[0]})"
+                if p.options and txt.lstrip("+") not in {str(a).lstrip("+") for a, _ in p.options} and \
+                        all(re.fullmatch(r"[-+]?\d+", str(a)) for a, _ in p.options):
+                    err = "kein zulässiger Auswahlwert"
             except ValueError:
-                bad = True
-        it.setForeground(QColor("#d23b2f") if bad else QColor(self.ctrl.palette.text))
-        it.setToolTip("Wert außerhalb des Eingabebereichs" if bad else "")
+                err = "keine gültige Zahl"
+        it.setText(0, "⚠" if err else "")
+        it.setToolTip(0, err)
+        it.setForeground(0, QColor("#d23b2f"))
+        if err:
+            it.setForeground(2, QColor("#d23b2f"))
+        elif it.toolTip(2) == "":
+            it.setForeground(2, QColor(self.ctrl.palette.text) if self.ctrl else QColor("black"))
+        return err
 
-    def _item_changed(self, item):
-        if self._updating or item.column() != 2 or self.block is None:
+    def _current_changed(self, cur, prev):
+        if cur is None or self.cycle is None:
             return
-        q = self.table.item(item.row(), 0).data(Qt.UserRole)
+        q = cur.data(0, Q_ROLE)
+        if q is None:
+            return
+        self._show_param(q)
+        if self._updating or self.block is None:
+            return
+        vals = cycle_values(self._lines(), self.block[0], self.block[1])
+        if q in vals:
+            self._updating = True
+            self._set_cursor_line(vals[q][0])
+            self._updating = False
+
+    # --------------------------------------------------------------- Schreiben
+    def _values_from_form(self) -> dict:
+        return {q: it.text(2).strip() for q, it in self.items.items()}
+
+    def _write_block(self, values: dict) -> int:
+        """Satz komplett neu schreiben -> neue Endzeile."""
+        start, end, num = self.block
         lines = self._lines()
-        vals = cycle_values(lines, *self.block)
-        if q not in vals:
-            return
-        li = vals[q][0]
-        new = set_cycle_value(lines[li], item.text().replace(",", "."))
-        if new == lines[li]:
-            return
+        new = format_cycle_block(lines[start], self.cycle, values)
         self._updating = True
         doc = self.pws.edit.document()
-        blk = doc.findBlockByNumber(li)
-        cur = QTextCursor(blk)
-        cur.select(QTextCursor.LineUnderCursor)
-        cur.insertText(new)
+        b0 = doc.findBlockByNumber(start)
+        b1 = doc.findBlockByNumber(end)
+        cur = QTextCursor(b0)
+        cur.setPosition(b1.position() + len(b1.text()), QTextCursor.KeepAnchor)
+        cur.insertText("\n".join(new))
         self._updating = False
-        self._last_key = None
-        self._check_row(item.row())
-        # Dialogführung: nächster Parameter
-        QTimer.singleShot(0, lambda r=item.row(): self._next(r))
+        end = start + len(new) - 1
+        self.block = (start, end, num)
+        lines = self._lines()
+        self._last_key = (start, end, num, tuple(lines[start:end + 1]))
+        return end
 
-    def _next(self, row):
-        if row + 1 < self.table.rowCount():
-            self.table.setCurrentCell(row + 1, 2)
-            self.table.editItem(self.table.item(row + 1, 2))
+    def _item_changed(self, item, col):
+        if self._updating or col != 2 or self.block is None:
+            return
+        q = item.data(0, Q_ROLE)
+        if q is None:
+            return
+        txt = norm_value(item.text(2)) if item.text(2).strip() else ""
+        self._updating = True
+        item.setText(2, txt)
+        item.setToolTip(2, "")
+        self._updating = False
+        err = self._check(q)
+        if err:
+            self.status.setText(f"Q{q}: {err}")
+            self.status.setStyleSheet("color: #d23b2f")
+        else:
+            self.status.setText("")
+        self._write_block(self._values_from_form())
+        vals = cycle_values(self._lines(), self.block[0], self.block[1])
+        if q in vals:
+            self._updating = True
+            self._set_cursor_line(vals[q][0])
+            self._updating = False
+        # Dialogführung: nächster Parameter
+        self._step_timer.start()
+
+    def step(self, d, edit=False):
+        items = self._param_items()
+        cur = self.tree.currentItem()
+        if not items:
+            return
+        if cur in items:
+            i = items.index(cur) + d
+        else:
+            i = 0 if d > 0 else len(items) - 1
+        if i >= len(items):
+            self.btn_ok.setFocus()
+            self.btn_ok.setDefault(True)
+            self.status.setText("Letzter Parameter – mit „Bestätigen“ (Strg+Enter) den Satz abschließen")
+            self.status.setStyleSheet("color: #2f7d32")
+            return
+        i = max(i, 0)
+        self.tree.setCurrentItem(items[i], 2)
+        self.tree.setFocus()
+        if edit:
+            self.tree.editItem(items[i], 2)
+
+    # --------------------------------------------------------------- Aktionen
+    def confirm(self):
+        if self.block is None:
+            return
+        self._step_timer.stop()
+        errs = [(q, self._check(q)) for q in self.items]
+        errs = [(q, e) for q, e in errs if e]
+        if errs:
+            q, e = errs[0]
+            it = self.items[q]
+            it.parent().setExpanded(True)
+            self.tree.setCurrentItem(it, 2)
+            self.status.setText(f"Nicht übernommen: Q{q} {e}" + (f" (+{len(errs) - 1} weitere)" if len(errs) > 1 else ""))
+            self.status.setStyleSheet("color: #d23b2f; font-weight: bold")
+            return
+        end = self._write_block(self._values_from_form())
+        num = self.block[2]
+        self.snapshot = None
+        self.new_block = False
+        self.status.setText(f"Zyklus {num} übernommen")
+        self.status.setStyleSheet("color: #2f7d32; font-weight: bold")
+        # Cursor auf den nächsten NC-Satz
+        nxt = min(end + 1, self.pws.edit.document().blockCount() - 1)
+        self._set_cursor_line(nxt)
+        self.pws.edit.setFocus()
+
+    def _replace_block_lines(self, new_lines):
+        start, end, _ = self.block
+        doc = self.pws.edit.document()
+        b0 = doc.findBlockByNumber(start)
+        b1 = doc.findBlockByNumber(end)
+        cur = QTextCursor(b0)
+        if new_lines is None:  # löschen inkl. Zeilenumbruch
+            if b1.next().isValid():
+                cur.setPosition(b1.next().position(), QTextCursor.KeepAnchor)
+            else:
+                cur.setPosition(max(b0.position() - 1, 0))
+                cur.setPosition(b1.position() + len(b1.text()), QTextCursor.KeepAnchor)
+            cur.removeSelectedText()
+        else:
+            cur.setPosition(b1.position() + len(b1.text()), QTextCursor.KeepAnchor)
+            cur.insertText("\n".join(new_lines))
+
+    def discard(self):
+        if self.block is None:
+            return
+        self._step_timer.stop()
+        start = self.block[0]
+        if self.new_block or self.snapshot is None:
+            self._replace_block_lines(None)
+            self.pws.renumber(keep_line=max(start - 1, 0))
+            msg = "Eingefügter Zyklus verworfen"
+        else:
+            self._replace_block_lines(self.snapshot)
+            msg = "Änderungen verworfen"
+            self._set_cursor_line(start + len(self.snapshot) if start + len(self.snapshot) <
+                                  self.pws.edit.document().blockCount() else start)
+        self._clear()
+        self._last_key = None
+        self.status.setText(msg)
+        self.status.setStyleSheet("color: gray")
+        self._cursor_moved()
+
+    def delete_block(self):
+        if self.block is None:
+            return
+        self._step_timer.stop()
+        start = self.block[0]
+        self._replace_block_lines(None)
+        self.pws.renumber(keep_line=min(start, self.pws.edit.document().blockCount() - 1))
+        self._clear()
+        self._last_key = None
+        self.status.setText("NC-Satz gelöscht")
+        self.status.setStyleSheet("color: gray")
+        self._cursor_moved()
+
+    def same_param_other_cycle(self, d):
+        """Derselbe Parameter im nächsten (d=+1) bzw. vorigen (d=-1) Zyklus."""
+        if self.block is None:
+            return
+        it = self.tree.currentItem()
+        q = it.data(0, Q_ROLE) if it is not None else None
+        lines = self._lines()
+        rng = range(self.block[1] + 1, len(lines)) if d > 0 else range(self.block[0] - 1, -1, -1)
+        for i in rng:
+            if _CYC.match(lines[i]):
+                blk = find_cycle_block(lines, i)
+                if blk is None:
+                    continue
+                vals = cycle_values(lines, blk[0], blk[1])
+                target = vals[q][0] if q in vals else blk[0]
+                self._set_cursor_line(target)
+                self.status.setText("" if q in vals else f"Q{q} kommt in Zyklus {blk[2]} nicht vor")
+                self.tree.setFocus()
+                return
+        self.status.setText("kein weiterer Zyklus " + ("danach" if d > 0 else "davor"))
+        self.status.setStyleSheet("color: gray")
 
     def start_dialog(self):
-        """Nach dem Einfügen eines Zyklus: erster Parameter zur Eingabe öffnen."""
+        """Nach dem Einfügen eines Zyklus: neuer Satz, erster Parameter zur Eingabe öffnen."""
+        self.block = None
+        self._last_key = None
+        self.new_block = True
         self._cursor_moved()
-        if self.table.rowCount():
-            self.table.setCurrentCell(0, 2)
-            self.table.setFocus()
-            self.table.editItem(self.table.item(0, 2))
+        self.new_block = True
+        items = self._param_items()
+        if items:
+            self.tree.setCurrentItem(items[0], 2)
+            self.tree.setFocus()
+            self.tree.editItem(items[0], 2)

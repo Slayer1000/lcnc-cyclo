@@ -112,3 +112,41 @@ def parse_range(text: str) -> tuple[float | None, float | None]:
     if m:
         return float(m.group(1)), float(m.group(2))
     return None, None
+
+
+def norm_value(value: str) -> str:
+    """Eingabe -> Klartext-Wert: Komma als Punkt, positive Zahlen mit Vorzeichen."""
+    v = value.strip().replace(",", ".").upper()
+    if re.fullmatch(r"\d*\.?\d+", v):
+        v = "+" + v
+    return v
+
+
+def format_cycle_block(header: str, cycle, values: dict) -> list[str]:
+    """Kompletten CYCL-DEF-Satz neu aufbauen.
+
+    header: erste Zeile ohne "~" (z. B. "5 CYCL DEF 200 BOHREN"); values: Q -> Text.
+    Fehlende Parameter bekommen den Vorgabewert, unbekannte Q aus dem Satz bleiben erhalten.
+    """
+    from .cycles import _fmt_default
+
+    head = header.rstrip()
+    if head.endswith("~"):
+        head = head[:-1].rstrip()
+    params = list(cycle.params) if cycle else []
+    known = {p.q for p in params}
+    rows = []
+    for p in params:
+        v = values.get(p.q)
+        v = norm_value(v) if v not in (None, "") else _fmt_default(p.default)
+        rows.append((p.q, v, p.label))
+    for q, v in values.items():
+        if q not in known and v not in (None, ""):
+            rows.append((q, norm_value(v), ""))
+    if not rows:
+        return [head]
+    out = [head + " ~"]
+    for i, (q, v, lab) in enumerate(rows):
+        tail = " ~" if i < len(rows) - 1 else ""
+        out.append(f"  Q{q}={v} ;{lab}{tail}" if lab else f"  Q{q}={v}{tail}")
+    return out

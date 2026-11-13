@@ -51,3 +51,46 @@ def test_program_run_moves_execution_cursor(tmp_path):
         win.grab().save(os.environ["TNC_SHOT"])
     ctrl.nc_stop()
     win.close()
+
+
+def test_cycle_form_completes_header_only_block(tmp_path):
+    """Nur die Kopfzeile "CYCL DEF 200 BOHREN": Werte im Formular -> kompletter Satz, Bestätigen."""
+    from PyQt5.QtGui import QTextCursor
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    ctrl = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+    win = MainWindow(ctrl)
+    win.show()
+    ctrl.open_in_editor(EX)
+    _spin(app, 0.2)
+    e, f = win.prog_ws.edit, win.form_ws
+    lines = e.toPlainText().split("\n")
+    e.setPlainText("\n".join(lines[:5] + ["5 CYCL DEF 200 BOHREN"] + lines[5:]))
+    e.setTextCursor(QTextCursor(e.document().findBlockByNumber(5)))
+    _spin(app, 0.2)
+    assert f.block[:1] == (5,) and len(f.items) == 9
+    f.items[201].setText(2, "-10")
+    f.items[206].setText(2, "100")
+    _spin(app, 0.2)
+    block = e.toPlainText().split("\n")[5:15]
+    assert block[0] == "5 CYCL DEF 200 BOHREN ~" and "  Q201=-10 ;TIEFE ~" in block
+    assert block[-1].startswith("  Q395=")
+    f.items[202].setText(2, "")
+    f.confirm()
+    assert "Q202" in f.status.text()  # Eingabe fehlt -> nicht übernommen
+    f.items[202].setText(2, "2")
+    f.confirm()
+    _spin(app, 0.1)
+    assert e.textCursor().blockNumber() == 15
+    # neu eingefügter Zyklus wird mit Verwerfen wieder entfernt
+    n = e.document().blockCount()
+    e.setTextCursor(QTextCursor(e.document().findBlockByNumber(3)))
+    from tnc7.klartext.cycles import template_for
+    win.prog_ws.insert_block(template_for(203))
+    win.prog_ws.on_cycle_inserted()
+    _spin(app, 0.1)
+    assert e.document().blockCount() > n
+    f.discard()
+    _spin(app, 0.1)
+    assert e.document().blockCount() == n

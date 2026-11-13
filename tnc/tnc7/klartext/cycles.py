@@ -156,3 +156,35 @@ def template_for(num: int) -> str:
     if num in SPECIAL_TEMPLATES:
         return SPECIAL_TEMPLATES[num]
     return REGISTRY[num].template()
+
+
+# --------------------------------------------------------------------------- Formular-Gruppen
+GROUPS = ("Geometrie", "Standard", "Erweitert", "Sicherheit")
+_SAFETY_Q = {200, 203, 204, 357}
+_SAFETY_W = ("SICHER", "SI.-ABSTAND", "KOOR. OBERFLAECHE", "FAHREN AUF S.", "VORHALTE", "RUECKZUG")
+_STD_W = ("VORSCHUB", "ZUSTELL", "FRAESART", "FRAESRICHTUNG", "DREHZAHL", "AUFMASS", "SCHLICHT", "UEBERLAPPUNG",
+          "STRATEGIE", "EINTAUCHEN", "BEARBEITUNGSUMFANG", "BEARBEITUNGS-UMFANG", "ABNAHME", "WERKZEUG",
+          "KUEHLUNG", "DREHRICHTUNG", "BEARBEITUNGSART")
+_GEO_W = ("TIEFE", "DURCHM", "LAENGE", "BREITE", "RADIUS", "WINKEL", "MITTE", "STEIGUNG", "LAGE", "ANZAHL",
+          "STARTPUNKT", "ENDPUNKT", "ECKE", "MATERIALSTAERKE", "ABSTAND", "DREHLAGE", "ROHTEIL", "KREIS",
+          "FASE", "MASS", "BEGRENZUNG", "VERSATZ", "SEITEN", "GANG", "SCHRITT", "HOEHE", "ZAEHNE", "MODUL")
+_EXT_W = ("VERWEIL", "BEZUG", "SPANBRUCH", "RZ BEI", "FAKTOR", "NACHSETZEN", "SENKVORGANG", "FREIFAHR",
+          "WINKEL SPINDEL", "TOLERANZ")
+
+
+def param_group(p: CycleParam) -> str:
+    """Gruppe im Formular wie an der TNC7: Geometrie, Standard, Erweitert, Sicherheit."""
+    lab = (p.label or p.prompt).upper()
+    if p.q in _SAFETY_Q:
+        return "Sicherheit"
+    if "VORSCHUB" in lab:
+        return "Standard"
+    if any(w in lab for w in _SAFETY_W):
+        return "Sicherheit"
+    if any(w in lab for w in _EXT_W):
+        return "Erweitert"
+    if any(w in lab for w in _STD_W):
+        return "Standard"
+    if any(w in lab for w in _GEO_W):
+        return "Geometrie"
+    return "Erweitert"

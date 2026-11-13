@@ -143,3 +143,17 @@ def test_plane_vector_projects_base():
 2 END PGM P MM
 """)
     assert "G68.2 P3 Q1 I1 J0 K0" in g
+
+
+def test_format_cycle_block_fills_missing_and_groups():
+    from tnc7.klartext.cycles import REGISTRY, param_group
+    from tnc7.klartext.format import format_cycle_block
+
+    c = REGISTRY[200]
+    out = format_cycle_block("5 CYCL DEF 200 BOHREN", c, {201: "-15", 206: "150,5", 999: "3"})
+    assert out[0] == "5 CYCL DEF 200 BOHREN ~"
+    assert "  Q206=+150.5 ;VORSCHUB TIEFENZ. ~" in out and out[-1] == "  Q999=+3"
+    assert len(out) == 1 + len(c.params) + 1
+    groups = {p.q: param_group(p) for p in c.params}
+    assert groups[201] == "Geometrie" and groups[206] == "Standard" and groups[200] == "Sicherheit"
+    assert groups[211] == "Erweitert"

@@ -419,7 +419,7 @@ class MainWindow(QMainWindow):
         self.prog_sim = SimulationWS(c)
         self.kbd_ws = KeyboardWS(c, self.prog_ws)
         self.form_ws = CycleFormWS(c, self.prog_ws)
-        self.kbd_ws.on_cycle_inserted = self.form_ws.start_dialog
+        self.prog_ws.on_cycle_inserted = self.form_ws.start_dialog
         self.prog_app = Application("editor", "Programmieren",
                                     [[self.prog_ws], [self.form_ws, self.prog_sim], [self.kbd_ws]],
                                     hidden=("keyboard",), functions=[
@@ -428,6 +428,7 @@ class MainWindow(QMainWindow):
             fbutton("Speichern", lambda: c.save_doc(c.current_doc)),
             fbutton("Schließen", lambda: c.close_doc(c.current_doc)),
             None,
+            fbutton("NC-Funktion einfügen", lambda: self.prog_ws.open_insert("all")),
             fbutton("Tastatur", lambda: self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())),
             fbutton("Formular", lambda: self.prog_app.set_visible(self.form_ws, self.form_ws.isHidden())),
             fbutton("Satznummern neu", lambda: self.prog_ws.renumber()),

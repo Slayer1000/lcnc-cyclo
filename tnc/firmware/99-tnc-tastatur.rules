@@ -9,3 +9,7 @@ SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0266", ENV{ID_MM_D
 # Bootloader-/Update-Modus des Giga: ebenfalls vor ModemManager schützen
 SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0366", ENV{ID_MM_DEVICE_IGNORE}="1"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0466", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+# Hochladen der Firmware (dfu-util im Bootloader-Modus): USB-Zugriff ohne root,
+# sonst meldet die Arduino IDE "No DFU capable USB device available" (exit status 74)
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="2341", MODE:="0666"

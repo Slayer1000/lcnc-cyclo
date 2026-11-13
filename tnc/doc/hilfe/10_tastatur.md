@@ -75,6 +75,20 @@ dann in `firmware/te420_giga/te420_giga.ino` in der Tabelle `KEYS` eintragen.
 **Achtung Potis:** Die Analogeingänge des Giga vertragen nur **3,3 V**. Die beiden Potis müssen an
 3,3 V und GND hängen, nicht an 5 V.
 
+## Fehlerbehebung beim Hochladen
+
+**„dfu-util: No DFU capable USB device available … exit status 74“** – Übersetzen hat geklappt, nur das
+Hochladen nicht. Unter Linux fehlt meist das Zugriffsrecht auf den Giga im Bootloader-Modus:
+
+1. udev-Regel installieren (enthält auch die Upload-Rechte) bzw. die Regel des Arduino-Cores:
+   `sudo ~/.arduino15/packages/arduino/hardware/mbed_giga/*/post_install.sh`
+2. `sudo udevadm control --reload-rules && sudo udevadm trigger`, USB-Kabel ab- und wieder anstecken.
+3. Klappt es immer noch nicht: **RST-Taste am Giga zweimal schnell drücken** – die LED pulsiert grün,
+   der Giga wartet im Bootloader – und sofort *Hochladen* klicken. `lsusb` zeigt dann `2341:0366`.
+
+Ein Datenkabel verwenden (kein reines Ladekabel) und den Giga direkt am PC anstecken, nicht über einen
+passiven Hub.
+
 ## Meldungen der Firmware
 
 Eine Textzeile je Ereignis: `D name` / `U name` (TNC-Taste gedrückt/losgelassen), `d name` / `u name`

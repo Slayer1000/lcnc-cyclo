@@ -605,10 +605,11 @@ class Translator:
             n = values.get(339)
             if not isinstance(n, float):
                 raise TranslateError("Q339 muss eine Zahl sein")
+            # Bezugspunkt-Nummer = Zeile der Bezugspunkttabelle: 0 -> G54 … 8 -> G59.3
             codes = ["G54", "G55", "G56", "G57", "G58", "G59", "G59.1", "G59.2", "G59.3"]
-            idx = int(n) - 1 if n >= 1 else 0
-            if idx >= len(codes):
-                raise TranslateError("LinuxCNC kennt 9 Bezugspunkte (G54..G59.3)")
+            idx = int(n)
+            if not 0 <= idx < len(codes):
+                raise TranslateError("Bezugspunkt 0…8 (LinuxCNC G54…G59.3)")
             self._emit(b.line, codes[idx])
             return
         if cyc.call_active:

@@ -31,6 +31,9 @@ class PositionsWS(Workspace):
         self.mode = QComboBox()
         for name, _ in self.MODES:
             self.mode.addItem(name)
+        self.preset_lbl = QLabel()
+        self.preset_lbl.setToolTip("Aktiver Bezugspunkt (Zeile der Bezugspunkttabelle / LinuxCNC-Nullpunkt)")
+        self.head_tools.addWidget(self.preset_lbl)
         self.head_tools.addWidget(self.mode)
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(12, 8, 12, 8)
@@ -72,6 +75,8 @@ class PositionsWS(Workspace):
         lay.addStretch(1)
 
     def on_state(self, st):
+        g = f"G5{3 + st.g5x_index}" if st.g5x_index <= 6 else f"G59.{st.g5x_index - 6}"
+        self.preset_lbl.setText(f"⌖ {st.g5x_index - 1} ({g})  ")
         attr = self.MODES[self.mode.currentIndex()][1]
         values = getattr(st, attr)
         for ax, (name, ref, val) in self.rows.items():
@@ -125,7 +130,8 @@ class StatusWS(Workspace):
         f["interp"].setText({"idle": "Bereit", "reading": "läuft", "paused": "unterbrochen",
                              "waiting": "wartet"}.get(st.interp, st.interp))
         f["mode"].setText({"manual": "Manuell", "auto": "Programmlauf", "mdi": "MDI"}.get(st.task_mode, ""))
-        f["datum"].setText(f"G5{3 + st.g5x_index}" if st.g5x_index <= 6 else f"G59.{st.g5x_index - 6}")
+        g = f"G5{3 + st.g5x_index}" if st.g5x_index <= 6 else f"G59.{st.g5x_index - 6}"
+        f["datum"].setText(f"{st.g5x_index - 1} ({g})" + (f"  ROT {st.rotation_xy:+.3f}°" if st.rotation_xy else ""))
         f["ov"].setText(f"F {st.feed_override * 100:.0f}%   FMAX {st.rapid_override * 100:.0f}%   "
                         f"S {st.spindle_override * 100:.0f}%")
         f["tcp"].setText("TCP aktiv (M128)" if st.tcp else "aus")

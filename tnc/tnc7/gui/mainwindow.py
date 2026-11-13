@@ -21,6 +21,7 @@ from .frame import AppBar, Application, FunctionBar, InfoBar, OemBar, TncBar, fb
 from .cycleform import CycleFormWS
 from .program import KeyboardWS, ProgramWS
 from .simulation import SimulationWS
+from .presetws import DatumSetWS, GcodeMdiWS, PresetTableWS
 from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS, ToolTableWS
 
 MODES = [
@@ -75,6 +76,7 @@ class Controller(QObject):
     currentDocChanged = pyqtSignal(object)
     runDocChanged = pyqtSignal(object)
     docCompiled = pyqtSignal(object)
+    presetsChanged = pyqtSignal()
 
     def __init__(self, backend, ini_path=None, dark=False):
         super().__init__()
@@ -118,6 +120,16 @@ class Controller(QObject):
         self.current_doc: ProgramDoc | None = None
         self.run_doc: ProgramDoc | None = None
         self.mdi_doc = self._load_or_create(os.path.join(self.work_dir, "$mdi.h"), "0 BEGIN PGM $MDI MM\n1 L Z+50 R0 FMAX\n2 END PGM $MDI MM\n")
+        self.mdi_klartext = self.mdi_doc
+        self.mdi_gcode = self._load_or_create(os.path.join(self.work_dir, "$mdi.ngc"),
+                                              "(MDI: Satz mit NC-Start ausfuehren)\nG54\nG0 G53 Z0\nG28.1\n")
+        from ..presets import PresetTable
+
+        self.presets = PresetTable(os.path.join(self.work_dir, "preset_doc.json"))
+        try:
+            self.presets.load_offsets(backend.coord_offsets())
+        except Exception as e:  # Parameterdatei fehlerhaft: Tabelle bleibt leer, Status füllt die aktive Zeile
+            self.notify("error", f"Bezugspunkte nicht gelesen: {e}")
         self._last_line = -2
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._poll)
@@ -129,7 +141,74 @@ class Controller(QObject):
         st = self.backend.poll()
         for m in self.backend.messages():
             self.notify(m.kind, m.text)
+        if st.connected and self.presets.update_active(st.g5x_index, st.g5x_offset, st.rotation_xy):
+            self.presetsChanged.emit()
         self.stateChanged.emit(st)
+
+    # ---------------------------------------------------------------- Bezugspunkte
+    def _mdi_ok(self) -> bool:
+        st = self.backend.poll()
+        if not st.machine_on:
+            self.notify("error", "Maschine einschalten, um Bezugspunkte zu ändern")
+            return False
+        if st.interp != "idle":
+            self.notify("error", "Steuerung arbeitet – Bezugspunkte erst nach Programmende ändern")
+            return False
+        return True
+
+    def activate_preset(self, nr: int) -> bool:
+        from ..presets import code
+
+        if not self._mdi_ok():
+            return False
+        self.backend.mdi([code(nr)])
+        self.notify("info", f"Bezugspunkt {nr} ({code(nr)}) aktiviert")
+        return True
+
+    def write_preset(self, nr: int, values: dict, rot=None) -> bool:
+        """Werte einer Zeile der Bezugspunkttabelle schreiben (G10 L2)."""
+        from ..presets import AXES
+
+        if not self._mdi_ok():
+            return False
+        self.backend.mdi([self.presets.g10(nr, values, rot)])
+        row = self.presets.rows[nr]
+        for a, v in values.items():
+            row.values[AXES.index(a)] = v
+        if rot is not None:
+            row.rot = rot
+        self.presetsChanged.emit()
+        return True
+
+    def set_datum(self, values: dict, nr=None) -> bool:
+        """Bezugspunkt setzen: aktuelle Position erhält die Werte (G10 L20) im aktiven oder Bezugspunkt nr."""
+        from ..presets import AXES, code
+
+        if not self._mdi_ok():
+            return False
+        st = self.backend.poll()
+        target = st.g5x_index - 1 if nr is None else nr
+        self.backend.mdi([self.presets.set_datum(values, nr)])
+        if target != st.g5x_index - 1:  # nicht aktive Zeile: Status liefert sie nicht, selbst nachrechnen
+            row = self.presets.rows[target]
+            for a, v in values.items():
+                i = AXES.index(a)
+                row.values[i] = st.machine[i] - v - (st.tool_length if a == "Z" else 0.0)
+        self.presetsChanged.emit()
+        self.notify("info", "Bezugspunkt {} ({}) gesetzt: {}".format(
+            target, code(target), " ".join(f"{a}={v:g}" for a, v in values.items())))
+        return True
+
+    def run_gcode_mdi(self, text: str) -> bool:
+        """Direkter LinuxCNC-G-Code aus der MDI-Zeile (mehrere Sätze mit ';' getrennt)."""
+        st = self.backend.poll()
+        if not st.machine_on:
+            self.notify("error", "Maschine nicht eingeschaltet")
+            return False
+        lines = [ln.strip() for ln in text.split(";") if ln.strip()]
+        if lines:
+            self.backend.mdi(lines)
+        return True
 
     def notify(self, kind, text):
         if self.notifier:
@@ -309,6 +388,12 @@ class Controller(QObject):
         else:
             self.backend.abort()
 
+    def set_mdi_kind(self, kind: str):
+        """MDI im Klartext ("h") oder direkt in LinuxCNC-G-Code ("ngc")."""
+        self.mdi_doc = self.mdi_gcode if kind == "ngc" else self.mdi_klartext
+        if self.mdi_ws is not None:
+            self.mdi_ws.set_document(self.mdi_doc)
+
     def run_mdi_block(self):
         doc = self.mdi_doc
         if self.mdi_ws is not None:
@@ -316,6 +401,26 @@ class Controller(QObject):
             line = self.mdi_ws.current_line()
         else:
             line = 1
+        if doc.kind == "ngc":
+            text = doc.text.split("\n")
+            if self.mdi_ws is not None:  # markierte Zeilen oder Cursorzeile
+                cur = self.mdi_ws.edit.textCursor()
+                a = self.mdi_ws.edit.document().findBlock(cur.selectionStart()).blockNumber()
+                b = self.mdi_ws.edit.document().findBlock(cur.selectionEnd()).blockNumber()
+            else:
+                a = b = 0
+            import re as _re
+
+            sel = [_re.sub(r"^\s*N\d+\s*", "", ln).strip() for ln in text[a:b + 1]]
+            sel = [ln for ln in sel if ln and not _re.fullmatch(r"\(.*\)|;.*|%", ln)]
+            if not sel:
+                self.notify("info", "Zeile enthält keinen G-Code")
+                return
+            if not self.backend.poll().machine_on:
+                self.notify("error", "Maschine nicht eingeschaltet")
+                return
+            self.backend.mdi(sel)
+            return
         if doc.result is None:
             return
         lines = [g for g, src in zip(doc.result.gcode_lines, doc.result.blockmap)
@@ -418,7 +523,14 @@ class MainWindow(QMainWindow):
         # Tabellen
         self.tool_ws = ToolTableWS(c)
         c.set_tools(self.tool_ws.tool_data(), self.tool_ws.tool_names())
-        self._add_mode("tables", [Application("tooltable", "Werkzeugverwaltung", [[self.tool_ws]])])
+        self.preset_ws = PresetTableWS(c)
+        self._add_mode("tables", [Application("tooltable", "Werkzeugverwaltung", [[self.tool_ws]]),
+                                  Application("presets", "Bezugspunkte", [[self.preset_ws]], functions=[
+                                      fbutton("Bezugspunkt\naktivieren", self.preset_ws.activate_selected),
+                                      fbutton("Zeile\nzurücksetzen", self.preset_ws.clear_selected),
+                                      None,
+                                      fbutton("Bezugspunkt\nsetzen", self._goto_datum_set),
+                                  ])])
         # Programmieren
         self.prog_ws = ProgramWS(c)
         self.prog_ws.textChanged.connect(lambda: c.update_text(c.current_doc, self.prog_ws.text()))
@@ -451,10 +563,19 @@ class MainWindow(QMainWindow):
         self.mdi_ws.set_document(c.mdi_doc)
         self.mdi_ws.textChanged.connect(lambda: c.update_text(c.mdi_doc, self.mdi_ws.text()))
         c.mdi_ws = self.mdi_ws
+        self.gmdi_ws = GcodeMdiWS(c)
+        self.datum_ws = DatumSetWS(c)
+        mk = fbutton("Klartext", lambda: self._mdi_kind("h"), checkable=True, checked=True)
+        mg = fbutton("G-Code", lambda: self._mdi_kind("ngc"), checkable=True)
+        self._mdi_kind_btns = (mk, mg)
+        self.jog_app = Application("jog", "Handbetrieb", [[pos_hand, self.datum_ws], [StatusWS(c), sim_hand]],
+                                   hidden=("datumset",), functions=self._jog_functions())
         manual_apps = [
-            Application("jog", "Handbetrieb", [[pos_hand], [StatusWS(c), sim_hand]], functions=self._jog_functions()),
-            Application("mdi", "MDI", [[PositionsWS(c, compact=True), StatusWS(c)], [self.mdi_ws]], functions=[
+            self.jog_app,
+            Application("mdi", "MDI", [[PositionsWS(c, compact=True), StatusWS(c)], [self.mdi_ws, self.gmdi_ws]],
+                        functions=[
                 fbutton("Satz ausführen (NC-Start)", c.run_mdi_block),
+                mk, mg,
                 fbutton("Speichern", lambda: c.save_doc(c.mdi_doc)),
             ]),
             Application("ref", "Referenz anfahren", [[PositionsWS(c)]], functions=[
@@ -507,8 +628,28 @@ class MainWindow(QMainWindow):
                 widgets.append(b)
         widgets += [None, fbutton("T…", lambda: self._mdi_prompt("Werkzeugnummer", "T{} M6 G43")),
                     fbutton("S…", lambda: self._mdi_prompt("Drehzahl", "S{} M3")),
-                    fbutton("Nullpunkt setzen…", self._set_datum)]
+                    fbutton("Bezugspunkt\nsetzen", self._toggle_datum_set),
+                    fbutton("Bezugspunkt-\nverwaltung", self._goto_presets)]
         return widgets
+
+    def _toggle_datum_set(self):
+        self.jog_app.set_visible(self.datum_ws, self.datum_ws.isHidden())
+
+    def _goto_datum_set(self):
+        c = self.ctrl
+        c.set_mode("manual")
+        self._select_app("manual", "jog")
+        self.jog_app.set_visible(self.datum_ws, True)
+
+    def _goto_presets(self):
+        self.ctrl.set_mode("tables")
+        self._select_app("tables", "presets")
+
+    def _mdi_kind(self, kind):
+        mk, mg = self._mdi_kind_btns
+        mk.setChecked(kind == "h")
+        mg.setChecked(kind == "ngc")
+        self.ctrl.set_mdi_kind(kind)
 
     def _jog(self, axis, direction, pressed):
         c = self.ctrl
@@ -525,15 +666,6 @@ class MainWindow(QMainWindow):
         v, ok = QInputDialog.getText(self, label, label + ":")
         if ok and v.strip():
             self.ctrl.backend.mdi([template.format(v.strip())])
-
-    def _set_datum(self):
-        axes = self.ctrl.axes
-        text, ok = QInputDialog.getText(self, "Nullpunkt setzen",
-                                        f"Aktuelle Position wird zu (z. B. X0 Y0 Z0):", text="X0 Y0 Z0")
-        if ok and text.strip():
-            words = [w for w in text.upper().split() if w and w[0] in axes]
-            if words:
-                self.ctrl.backend.mdi([f"G10 L20 P0 {' '.join(words)}"])
 
     # ------------------------------------------------------------ Ereignisse
     def _on_mode(self, mode):
@@ -563,6 +695,15 @@ class MainWindow(QMainWindow):
         self.fbar.set_functions(app.functions)
         sub = "" if mode == "program" or len(self.apps[mode]) == 1 else f" – {app.title}"
         self.info.title.setText(MODE_TITLES[mode] + sub)
+
+    def _select_app(self, mode, key):
+        """Anwendung einer Betriebsart per Schlüssel wählen (Betriebsart muss aktiv sein)."""
+        apps = self.apps[mode]
+        idx = next((i for i, a in enumerate(apps) if a.key == key), 0)
+        self.mode_stack[mode].setCurrentIndex(idx)
+        if self.ctrl.mode == mode:
+            self.appbar.set_apps(apps, idx)
+            self._app_selected(idx)
 
     def _refresh_program_tabs(self):
         if self.ctrl.mode != "program":

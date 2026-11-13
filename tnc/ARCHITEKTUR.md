@@ -52,9 +52,9 @@ Betriebsarten → Anwendungen → Arbeitsbereiche:
 |---|---|---|
 | Start | Startmenü | Kacheln, Maschineninfo |
 | Dateien | Dateiverwaltung | Datei öffnen (Öffnen → Programmieren, Wählen → Programmlauf) |
-| Tabellen | Werkzeugverwaltung | Werkzeugtabelle in TNC-Spalten (T, NAME, L, R, P) ↔ LinuxCNC `.tbl` |
+| Tabellen | Werkzeugverwaltung, Bezugspunkte | Werkzeugtabelle in TNC-Spalten (T, NAME, L, R, P) ↔ LinuxCNC `.tbl`; Bezugspunkttabelle (PRESET) 0…8 = G54…G59.3 |
 | Programmieren | ein Reiter je Programm | Programm (Klartext ⇄ G-Code), Simulation, Tastatur |
-| Manuell | Handbetrieb, MDI, Referenz anfahren | Positionen, Status, Simulation, MDI-Programm `$mdi.h` |
+| Manuell | Handbetrieb, MDI, Referenz anfahren | Positionen, Bezugspunkt setzen, Status, Simulation; MDI in Klartext (`$mdi.h`) oder LinuxCNC-G-Code (`$mdi.ngc` + MDI-Zeile mit Verlauf) |
 | Programmlauf | Programmlauf | Positionen, Programm mit Ausführungscursor, Simulation, Status |
 
 **Klartext-Dialog wie an der TNC** (`klartext/dialog.py`, `gui/keys.py`, `gui/program.py`): Schalter
@@ -76,6 +76,14 @@ im TNC-Tastenfeld-Aufbau und später die Heidenhain-Matrixtastatur lösen diesel
 | RND | N | STOP | Umschalt+S |
 | CHF | F | SPEC FCT / PGM CALL | Umschalt+X / Umschalt+P |
 | ENT / NO ENT | Enter / Umschalt+Enter | END / DEL | Ende / Entf |
+
+**Bezugspunkte** (`presets.py`, `gui/presetws.py`): Die Bezugspunkttabelle zeigt die neun
+LinuxCNC-Nullpunkte als Zeilen 0…8 (G54…G59.3) mit X/Y/Z/Drehachsen und ROT (Grunddrehung,
+`G10 L2 R`); `CYCL DEF 247 Q339=n` aktiviert Zeile n. Werte kommen beim Start aus der
+LinuxCNC-Parameterdatei (#5221…), danach aus dem Status (aktive Zeile); geändert wird nur über
+G-Code: Zelle bearbeiten → `G10 L2 Pn`, *Bezugspunkt aktivieren* → `G5x`, *Bezugspunkt setzen*
+im Handbetrieb (je Achse Wert für die aktuelle Position, in Z die Werkzeugspitze) → `G10 L20`.
+Der Kommentar DOC liegt in `preset_doc.json` im Arbeitsverzeichnis.
 
 Warum eigenständiges PyQt5 statt qtvcp-Screen: Der TNC7-Aufbau (Betriebsart → Anwendungen →
 frei kombinierbare Arbeitsbereiche) passt schlecht in eine feste `.ui`-Datei. Die Oberfläche

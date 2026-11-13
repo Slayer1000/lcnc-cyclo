@@ -32,6 +32,7 @@ class MockBackend(Backend):
         self._single = False
         self._tool_table = tool_table
         self._modal_g = 0
+        self.coords = {i: ([0.0] * 9, 0.0) for i in range(9)}  # G54…G59.3
 
     def poll(self):
         now = time.monotonic()
@@ -132,9 +133,51 @@ class MockBackend(Backend):
         if not self.state.machine_on:
             self._msgs.append(Message("error", "Maschine nicht eingeschaltet"))
             return
+        lines = [ln for ln in lines if not self._coord_word(ln)]
+        if not lines:
+            return
         self.state.task_mode = "mdi"
         self._queue_trace("\n".join(lines), mdi=True)
         self.state.interp = "reading"
+
+    _G5X = {"G54": 0, "G55": 1, "G56": 2, "G57": 3, "G58": 4, "G59": 5, "G59.1": 6, "G59.2": 7, "G59.3": 8}
+
+    def _coord_word(self, line: str) -> bool:
+        """G10 L2/L20 und G54…G59.3 nachbilden (wie der LinuxCNC-Interpreter)."""
+        st = self.state
+        up = re.sub(r"\(.*?\)|;.*", "", line.upper())
+        words = dict(re.findall(r"([A-Z])\s*([-+]?\d*\.?\d+)", up))
+        g = re.findall(r"G\s*(\d+(?:\.\d)?)", up)
+        if "10" in g and words.get("L") in ("2", "20"):
+            p = int(float(words.get("P", "0")))
+            nr = st.g5x_index - 1 if p == 0 else p - 1
+            vals, rot = self.coords[nr]
+            vals = list(vals)
+            for i, a in enumerate("XYZABCUVW"):
+                if a in words:
+                    v = float(words[a])
+                    if words["L"] == "20":  # aktuelle Position soll v werden
+                        v = st.machine[i] - v - (st.tool_length if i == 2 else 0.0)
+                    vals[i] = v
+            if "R" in words:
+                rot = float(words["R"])
+            self.coords[nr] = (vals, rot)
+            if nr == st.g5x_index - 1:
+                st.g5x_offset = list(vals)
+                st.rotation_xy = rot
+            return True
+        for c in g:
+            key = "G" + c
+            if key in self._G5X:
+                nr = self._G5X[key]
+                st.g5x_index = nr + 1
+                st.g5x_offset, st.rotation_xy = list(self.coords[nr][0]), self.coords[nr][1]
+                rest = re.sub(r"G\s*" + re.escape(c) + r"(?![\d.])", "", up).strip()
+                return not rest
+        return False
+
+    def coord_offsets(self):
+        return {k: (list(v), r) for k, (v, r) in self.coords.items()}
 
     def program_open(self, path):
         self.state.program = path

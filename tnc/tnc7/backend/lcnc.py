@@ -81,6 +81,7 @@ class LinuxCncBackend(Backend):
         st.call_level = getattr(s, "call_level", 0)
         st.g5x_index = s.g5x_index
         st.g5x_offset = list(s.g5x_offset)
+        st.rotation_xy = float(getattr(s, "rotation_xy", 0.0))
         st.gcodes = " ".join(f"G{g / 10:g}" for g in s.gcodes[1:] if g >= 0)
         st.mcodes = " ".join(f"M{m}" for m in s.mcodes[1:] if m >= 0)
         st.tcp = self._tcp_active()
@@ -205,6 +206,13 @@ class LinuxCncBackend(Backend):
     def tool_table_path(self):
         t = self.ini.find("EMCIO", "TOOL_TABLE")
         return os.path.join(os.path.dirname(self.ini_path), t) if t else None
+
+    def coord_offsets(self):
+        """Nullpunkte G54…G59.3 aus der Parameterdatei (Stand beim Start von LinuxCNC)."""
+        from ..presets import read_var_file
+
+        p = self.ini.find("RS274NGC", "PARAMETER_FILE")
+        return read_var_file(os.path.join(os.path.dirname(self.ini_path), p)) if p else None
 
     def reload_tool_table(self):
         self.cmd.load_tool_table()

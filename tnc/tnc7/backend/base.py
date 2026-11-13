@@ -42,6 +42,7 @@ class MachineState:
     mcodes: str = ""
     g5x_index: int = 1
     g5x_offset: list = field(default_factory=lambda: [0.0] * 9)
+    rotation_xy: float = 0.0  # Grunddrehung des aktiven Nullpunkts (G10 L2 R)
     connected: bool = False
     backend_name: str = ""
 
@@ -87,5 +88,6 @@ class Backend:
     def coolant(self, on: bool): ...
     def spindle(self, direction: int, speed: float = 0): ...
     def tool_table_path(self) -> str | None: return None
+    def coord_offsets(self) -> dict | None: return None  # {0..8: (XYZABCUVW, ROT)} G54…G59.3
     def reload_tool_table(self): ...
     def ini_value(self, section: str, key: str, default=None): return default

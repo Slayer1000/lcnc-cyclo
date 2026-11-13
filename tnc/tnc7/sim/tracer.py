@@ -50,6 +50,9 @@ class TraceResult:
     errors: list[str] = field(default_factory=list)
     messages: list[str] = field(default_factory=list)
     bounds: tuple | None = None  # ((minx,miny,minz),(maxx,maxy,maxz)) der Vorschubbewegungen
+    # Ereignisse ohne Bewegung für Programm-Test/Zeit: (Bewegungsindex davor, Art, Wert, G-Code-Zeile)
+    # Art: "dwell" (Sekunden), "stop" (M0), "optstop" (M1), "toolchange" (Werkzeugnummer)
+    events: list = field(default_factory=list)
 
 
 # ----------------------------------------------------------------- Ausdrücke
@@ -632,7 +635,15 @@ class Tracer:
         comp_cmd = None
         hval = next((v for l, v in words if l == "H"), None)
         dval = next((v for l, v in words if l == "D"), None)
+        gset = {round(v, 1) for l, v in words if l == "G"}
+        if 4.0 in gset:
+            pval = next((v for l, v in words if l == "P"), 0.0)
+            self.res.events.append((len(self.res.moves), "dwell", float(pval), main_line))
         for letter, v in words:
+            if letter == "M" and int(v) in (0, 1, 6):
+                kind = {0: "stop", 1: "optstop", 6: "toolchange"}[int(v)]
+                tval = next((t for l, t in words if l == "T"), self.tool)
+                self.res.events.append((len(self.res.moves), kind, float(tval), main_line))
             if letter == "G":
                 g = round(v, 1)
                 if g == 43 or g == 49:

@@ -113,6 +113,9 @@ class Controller(QObject):
         self.work_dir = os.path.expanduser(ini("TNC", "WORK_DIR", "~/.tnc7"))
         os.makedirs(os.path.join(self.work_dir, "ngc"), exist_ok=True)
         self.jog_speed = float(ini("DISPLAY", "DEFAULT_LINEAR_VELOCITY", 16.6)) * 60
+        # Eilgang für die Zeitberechnung im Programm-Test (mm/min)
+        self.rapid_mm_min = float(ini("TRAJ", "MAX_LINEAR_VELOCITY", 166.7)) * 60
+        self.prog_cursor_gline = None
         self.manual_speed = 1000.0
         self.jog_step = 0.0
         self.single_block = False
@@ -566,6 +569,7 @@ class MainWindow(QMainWindow):
         self.prog_ws.textChanged.connect(lambda: c.update_text(c.current_doc, self.prog_ws.text()))
         self.prog_ws.edit.cursorPositionChanged.connect(self._prog_cursor)
         self.prog_sim = SimulationWS(c)
+        self.prog_sim.playLine.connect(self._on_play_line)
         self.kbd_ws = KeyboardWS(c, self.prog_ws)
         self.form_ws = CycleFormWS(c, self.prog_ws)
         self.prog_ws.on_cycle_inserted = self.form_ws.start_dialog
@@ -577,11 +581,12 @@ class MainWindow(QMainWindow):
             fbutton("Speichern", lambda: c.save_doc(c.current_doc)),
             fbutton("Schließen", lambda: c.close_doc(c.current_doc)),
             None,
-            fbutton("NC-Funktion einfügen", lambda: self.prog_ws.open_insert("all")),
+            fbutton("NC-Funktion\neinfügen", lambda: self.prog_ws.open_insert("all")),
+            fbutton("Programm-\nTest", self._program_test),
             fbutton("Tastatur", lambda: self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())),
             fbutton("Formular", lambda: self.prog_app.set_visible(self.form_ws, self.form_ws.isHidden())),
-            fbutton("Satznummern neu", lambda: self.prog_ws.renumber()),
-            fbutton("Im Programmlauf wählen", lambda: c.current_doc and c.select_run_doc(c.current_doc.path)),
+            fbutton("Satznummern\nneu", lambda: self.prog_ws.renumber()),
+            fbutton("Im Programm-\nlauf wählen", lambda: c.current_doc and c.select_run_doc(c.current_doc.path)),
         ])
         self._add_mode("program", [self.prog_app])
         # Manuell
@@ -752,6 +757,17 @@ class MainWindow(QMainWindow):
         self.fbar.set_functions(self.prog_app.functions)
         self.info.title.setText("Programmieren")
 
+    def _program_test(self):
+        """Programm-Test: Simulation einblenden und an den Programmanfang setzen (Start in der Simulation)."""
+        self.prog_app.set_visible(self.prog_sim, True)
+        self.prog_sim.player_reset()
+
+    def _on_play_line(self, gline):
+        doc = self.ctrl.current_doc
+        if doc is None:
+            return
+        self.prog_ws.edit.show_exec(doc.gcode_line_to_source(gline) if gline >= 0 else -1)
+
     def _prog_cursor(self):
         doc = self.ctrl.current_doc
         if doc is not None:
@@ -917,6 +933,7 @@ class MainWindow(QMainWindow):
                 self._single_btn.setChecked(single)
             elif mode == "program" and sub == "test":
                 self.prog_app.set_visible(self.prog_sim, True)
+                self.prog_sim.player_reset()
         elif kind == "text":
             self._type_text(arg)
         elif kind == "axis":

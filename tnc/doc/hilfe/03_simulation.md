@@ -41,6 +41,33 @@ Die Einstellung bleibt gespeichert.
 Ansichten: **ISO, Oben, Vorne, Seite**. Maus: linke Taste ziehen = drehen, rechte Taste = verschieben,
 Rad = zoomen.
 
+## Programm-Test (Simulation abspielen)
+
+![Programm-Test](bilder/programmtest.png)
+
+Unter der Simulation im Programmieren liegen die Bedienelemente für den Programm-Test – auch über
+*Programm-Test* in der Funktionsleiste oder die Taste **Programm-Test** der Heidenhain-Tastatur:
+
+| Element | Wirkung |
+|---|---|
+| ⏮ | Zurücksetzen: Rohteil neu, Simulation an den Programmanfang |
+| ▶ Start / ⏸ Halt | Abspielen bzw. anhalten (vor dem Start Prüfung, ob alle Werkzeuge in der Tabelle stehen) |
+| ⏭ Einzelsatz | bis zum Ende des nächsten Satzes |
+| ⇥ Bis Cursor | bis zum Satz unter dem Cursor im Programm und dort anhalten |
+| 1× … 50× · Max | Geschwindigkeit (Max = so schnell wie möglich) |
+| M1 | auch beim wahlweisen Programmhalt M1 anhalten |
+| Schieberegler | im Programm springen |
+| Zeit | bisher / gesamt; der Tooltip zeigt Vorschub-, Eilgang- und Wechselzeiten und die Zeit je Werkzeug |
+
+Während des Tests markiert ein grüner Balken im Programm den Satz, der gerade simuliert wird; Linien,
+Abtrag und Maschine zeigen den Stand bis dorthin. Die Simulation hält bei `STOP`/`M0`, auf Wunsch bei `M1`
+und an jedem Satz mit einer Prüfmeldung (Kollision, Endschalter, Eilgang im Material …). Sobald das
+Programm geändert wird, endet der Test und die Simulation zeigt wieder das fertige Ergebnis.
+
+Die **Bearbeitungszeit** rechnet mit dem programmierten Vorschub, dem Eilgang aus der INI
+(`[TRAJ] MAX_LINEAR_VELOCITY`), Verweilzeiten und 10 s je Werkzeugwechsel; Beschleunigungen bleiben
+unberücksichtigt, die echte Zeit ist daher etwas länger.
+
 ## Prüfungen
 
 Beim Übersetzen und beim Abtrag wird geprüft; Funde erscheinen als Meldung mit Satznummer:

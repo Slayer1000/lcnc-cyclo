@@ -92,6 +92,18 @@ class CodeEdit(QPlainTextEdit):
         self.pal = pal
         self._update_selections()
 
+    def show_exec(self, line: int):
+        """Ausführungsmarke setzen und sichtbar machen, ohne den Eingabecursor zu bewegen."""
+        if line == self.exec_line:
+            return
+        self.exec_line = line
+        self._update_selections()
+        if line >= 0:
+            first = self.firstVisibleBlock().blockNumber()
+            rows = max(1, self.viewport().height() // max(1, self.fontMetrics().height()))
+            if not first <= line < first + rows - 1:
+                self.verticalScrollBar().setValue(max(0, line - rows // 2))
+
     def set_markers(self, errors: dict[int, str] | None = None, exec_line: int | None = None):
         if errors is not None:
             self.error_lines = errors

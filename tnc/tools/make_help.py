@@ -122,6 +122,16 @@ def screenshots():
     spin(0.5)
     shot("simulation_verfahrweg", w.prog_sim)
     w.prog_sim.btn_env.setChecked(False)
+    # Programm-Test: bis zur Hälfte abspielen
+    w.prog_app.set_visible(w.form_ws, False)
+    w.prog_sim.set_mode("work")
+    w._program_test()
+    tl = w.prog_sim.timeline
+    w.prog_sim._advance_to(tl.index_at(tl.total * 0.45), tl.total * 0.45, ignore_stops=True)
+    spin(1.0)
+    shot("programmtest")
+    w.prog_sim.player_end_test()
+    w.prog_app.set_visible(w.form_ws, True)
     w.prog_app.set_visible(w.form_ws, True)
     w.prog_sim.set_mode("lines")
     # Tabellen

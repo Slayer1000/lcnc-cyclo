@@ -9,7 +9,7 @@ links das **Programm**, in der Mitte **Formular** und **Simulation**, ein- und a
 Bildschirm-**Tastatur**.
 
 Funktionsleiste: *Hinzufügen* (neues Programm), *Öffnen…*, *Speichern*, *Schließen*,
-*NC-Funktion einfügen*, *Tastatur*, *Formular*, *Satznummern neu*, *Im Programmlauf wählen*.
+*NC-Funktion einfügen*, *Programm-Test* ([Simulation abspielen](03_simulation.md#programm-test-simulation-abspielen)), *Tastatur*, *Formular*, *Satznummern neu*, *Im Programmlauf wählen*.
 
 Programme werden beim Tippen laufend übersetzt (kurz nach der letzten Eingabe). Fehler stehen rot
 markiert im Editor und in der Liste unter dem Programm – ein Klick springt zur Zeile. Ein Programm

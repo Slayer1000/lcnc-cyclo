@@ -11,11 +11,25 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from PyQt5.QtCore import QPointF, Qt, QTimer
+import time
+
+from PyQt5.QtCore import QPointF, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QImage, QPainter, QPen, QPolygonF
-from PyQt5.QtWidgets import QButtonGroup, QComboBox, QFileDialog, QPushButton, QVBoxLayout, QWidget
+from PyQt5.QtWidgets import (
+    QButtonGroup,
+    QCheckBox,
+    QComboBox,
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QSlider,
+    QVBoxLayout,
+    QWidget,
+)
 
 from ..sim.dexel import ToolShape, ZMap, load_stl, render, target_heights
+from ..sim.timing import Timeline, build_timeline, fmt_time
 from .frame import Workspace
 
 VIEWS = {"ISO": (-35.0, 30.0), "Oben": (0.0, 90.0), "Vorne": (0.0, 0.0), "Seite": (-90.0, 0.0)}
@@ -43,6 +57,7 @@ class SimView(QWidget):
         self.joints = {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": 0.0}
         self.tool_len = 0.0
         self.show_paths = True
+        self.limit = None  # Programm-Test: nur moves[:limit] zeichnen (None = alle)
         self.envelope = None  # (min, max) Verfahrweg der Werkzeugspitze in Programmkoordinaten
         self.show_envelope = False
         self.envelope_info = ""
@@ -153,12 +168,16 @@ class SimView(QWidget):
             rapid = QPen(QColor("#d28a1e"), 1, Qt.DashLine)
             feed = QPen(QColor(self.pal.accent), 1.2 if self.mode == "lines" else 0.6)
             done = QPen(QColor(self.pal.ok), 2.0 if self.mode == "lines" else 0.8)
-            for mv in self.moves:
+            shown = self.moves if self.limit is None else self.moves[: self.limit]
+            for mv in shown:
                 if self.mode == "work" and mv.kind == "rapid":
                     continue
                 p.setPen(done if (0 <= self.done_line and mv.line <= self.done_line)
                          else (rapid if mv.kind == "rapid" else feed))
                 p.drawPolyline(QPolygonF([self._proj(q) for q in mv.points]))
+            if self.limit is not None and getattr(self, "partial", None):
+                p.setPen(rapid if self.partial_kind == "rapid" else feed)
+                p.drawPolyline(QPolygonF([self._proj(q) for q in self.partial]))
         if self.tool_pos is not None:
             self._tool(p, self.tool_pos)
         p.setPen(QColor(self.pal.text_dim))
@@ -375,9 +394,30 @@ def _part_faces(part):
     return faces
 
 
+def _point_at(mv, f: float):
+    """Punkt bei Anteil f (0…1) der Bahnlänge einer Bewegung; -> (Punkt, Teilpolylinie)."""
+    pts = mv.points
+    if len(pts) < 2 or f >= 1.0:
+        return pts[-1], list(pts)
+    if f <= 0.0:
+        return pts[0], [pts[0]]
+    segs = [math.dist(a[:3], b[:3]) for a, b in zip(pts, pts[1:])]
+    total = sum(segs) or 1.0
+    goal, acc = f * total, 0.0
+    for i, d in enumerate(segs):
+        if acc + d >= goal:
+            u = (goal - acc) / d if d else 0.0
+            a, b = pts[i], pts[i + 1]
+            q = tuple(a[k] + (b[k] - a[k]) * u for k in range(len(a)))
+            return q, list(pts[: i + 1]) + [q]
+        acc += d
+    return pts[-1], list(pts)
+
+
 class SimulationWS(Workspace):
     title = "Simulation"
     key = "simulation"
+    playLine = pyqtSignal(int)  # Programm-Test: aktuelle G-Code-Zeile (-1 = beendet/zurückgesetzt)
 
     def __init__(self, ctrl, follow_machine=False):
         super().__init__(ctrl)
@@ -414,6 +454,7 @@ class SimulationWS(Workspace):
         self.view.machine = getattr(ctrl, "machine", None)
         self.view.show_envelope = self.btn_env.isChecked()
         lay.addWidget(self.view)
+        self._build_player(lay)
         self.doc = None
         self.target_tris = None
         self._pending = QTimer(self)
@@ -451,17 +492,309 @@ class SimulationWS(Workspace):
         self.view.set_envelope((mn, mx), info)
         self.view.update()
 
+    # ------------------------------------------------------------------ Programm-Test
+    SPEEDS = [("1×", 1.0), ("2×", 2.0), ("5×", 5.0), ("10×", 10.0), ("50×", 50.0), ("Max", 0.0)]
+
+    def _build_player(self, lay):
+        self.timeline: Timeline | None = None
+        self.playing = False
+        self.testing = False  # Programm-Test aktiv (Teilansicht) statt fertigem Ergebnis
+        self.play_t = 0.0
+        self.play_idx = 0
+        self.play_zmap = None
+        self.stop_at: int | None = None  # Bewegungsindex für "bis Satz"
+        self._stop_idx: dict[int, str] = {}
+        self.player = QWidget()
+        row = QHBoxLayout(self.player)
+        row.setContentsMargins(6, 2, 6, 4)
+
+        def btn(text, tip, fn, checkable=False):
+            b = QPushButton(text)
+            b.setToolTip(tip)
+            b.setCheckable(checkable)
+            b.clicked.connect(fn)
+            row.addWidget(b)
+            return b
+
+        self.btn_reset = btn("⏮", "Zurücksetzen: Rohteil neu, Simulation an den Programmanfang", self.player_reset)
+        self.btn_play = btn("▶ Start", "Simulation abspielen / anhalten", self.player_toggle)
+        self.btn_step = btn("⏭ Einzelsatz", "Bis zum Ende des nächsten Satzes", self.player_step)
+        self.btn_to = btn("⇥ Bis Cursor", "Bis zum Satz unter dem Cursor simulieren und dort anhalten", self.player_to_cursor)
+        self.speed = QComboBox()
+        self.speed.addItems([n for n, _ in self.SPEEDS])
+        self.speed.setCurrentIndex(3)
+        self.speed.setToolTip("Geschwindigkeit der Simulation (Max = so schnell wie möglich)")
+        row.addWidget(self.speed)
+        self.chk_m1 = QCheckBox("M1")
+        self.chk_m1.setToolTip("Halt bei M1 (wahlweiser Programmhalt)")
+        row.addWidget(self.chk_m1)
+        self.pos_slider = QSlider(Qt.Horizontal)
+        self.pos_slider.setRange(0, 1000)
+        self.pos_slider.setToolTip("Position im Programm – ziehen zum Springen")
+        self.pos_slider.sliderMoved.connect(self._seek)
+        row.addWidget(self.pos_slider, 1)
+        self.time_lbl = QLabel("–")
+        row.addWidget(self.time_lbl)
+        lay.addWidget(self.player)
+        self.player.setVisible(not self.follow_machine)
+        self._play_timer = QTimer(self)
+        self._play_timer.setInterval(30)
+        self._play_timer.timeout.connect(self._play_tick)
+        self._last_tick = 0.0
+
+    def _prepare_timeline(self):
+        doc = self.doc
+        if not doc or not doc.trace or not doc.trace.moves:
+            self.timeline = None
+            self.time_lbl.setText("–")
+            return
+        rapid = float(getattr(self.ctrl, "rapid_mm_min", 10000.0))
+        self.timeline = build_timeline(doc.trace.moves, getattr(doc.trace, "events", ()), rapid)
+        # Halte bei Fehlern/Kollisionen: erste Bewegung der betroffenen Klartext-Zeile
+        bad = {src for src, _ in getattr(doc, "findings", [])}
+        self._stop_idx = {}
+        if bad and hasattr(doc, "gcode_line_to_source"):
+            seen = set()
+            for i, mv in enumerate(doc.trace.moves):
+                src = doc.gcode_line_to_source(mv.line)
+                if src in bad and src not in seen:
+                    seen.add(src)
+                    self._stop_idx[i] = next(t for s_, t in doc.findings if s_ == src)
+        tl = self.timeline
+        tools = ", ".join(f"T{t}: {fmt_time(v)}" for t, v in sorted(tl.per_tool.items()) if t)
+        self.time_lbl.setToolTip(f"Bearbeitungszeit {fmt_time(tl.total)}\nVorschub {fmt_time(tl.feed_time)} · "
+                                 f"Eilgang {fmt_time(tl.rapid_time)} · Verweil/Wechsel {fmt_time(tl.other_time)}"
+                                 + (f"\n{tools}" if tools else "")
+                                 + "\n(ohne Beschleunigung – die echte Zeit ist etwas länger)")
+        self._update_time_label()
+
+    def _update_time_label(self):
+        tl = self.timeline
+        if tl is None:
+            self.time_lbl.setText("–")
+            return
+        t = self.play_t if self.testing else tl.total
+        self.time_lbl.setText(f"{fmt_time(t)} / {fmt_time(tl.total)}")
+        if not self.pos_slider.isSliderDown():
+            self.pos_slider.setValue(int(1000 * t / tl.total) if tl.total > 0 else 0)
+
+    def _check_tools(self) -> bool:
+        tools = getattr(self.ctrl, "tools", {})
+        used = sorted({mv.tool for mv in self.doc.trace.moves if mv.tool})
+        missing = [t for t in used if t not in tools or not tools[t].get("R") and not tools[t].get("L")]
+        if missing:
+            self.ctrl.notify("error", "Programm-Test: Werkzeug " + ", ".join(f"T{t}" for t in missing)
+                             + " fehlt in der Werkzeugtabelle oder hat weder Länge noch Radius")
+        return not missing
+
+    def player_reset(self):
+        self.playing = False
+        self._play_timer.stop()
+        self.btn_play.setText("▶ Start")
+        self.stop_at = None
+        if self.timeline is None:
+            self._prepare_timeline()
+        if self.timeline is None:
+            return
+        self.testing = True
+        self.play_t = 0.0
+        self.play_idx = 0
+        st = self.doc.result.stock if (self.doc and self.doc.result) else None
+        self.play_zmap = ZMap.from_stock(st["min"], st["max"]) if st and "max" in st else None
+        self._zmap_idx = 0
+        if self.view.mode == "work":
+            self.view.zmap = self.play_zmap
+            SimView.zmap_version += 1
+        self._show(0, 0.0)
+
+    def player_end_test(self):
+        """Programm-Test beenden: wieder das fertige Ergebnis zeigen."""
+        self.playing = False
+        self._play_timer.stop()
+        self.btn_play.setText("▶ Start")
+        if self.testing:
+            self.testing = False
+            self.view.limit = None
+            self.view.partial = None
+            self.playLine.emit(-1)
+            if self.view.mode == "work":
+                self._compute_zmap()
+        self._update_time_label()
+
+    def player_toggle(self):
+        if self.playing:
+            self._pause()
+            return
+        if self.timeline is None:
+            self._prepare_timeline()
+        if self.timeline is None:
+            return
+        if not self.testing or self.play_idx >= len(self.doc.trace.moves):
+            self.player_reset()
+            self._check_tools()
+        self.playing = True
+        self.btn_play.setText("⏸ Halt")
+        self._last_tick = time.monotonic()
+        self._play_timer.start()
+
+    def _pause(self, why: str = ""):
+        self.playing = False
+        self._play_timer.stop()
+        self.btn_play.setText("▶ Start")
+        if why:
+            self.ctrl.notify("info", why)
+
+    def player_step(self):
+        """Einzelsatz: bis zur letzten Bewegung des aktuellen Klartext-Satzes."""
+        if not self.testing:
+            self.player_reset()
+        moves = self.doc.trace.moves if self.doc and self.doc.trace else []
+        i = self.play_idx
+        if i >= len(moves):
+            return
+        line = moves[i].line
+        j = i
+        while j < len(moves) and moves[j].line == line:
+            j += 1
+        self._advance_to(j, self.timeline.starts[j] if j < len(moves) else self.timeline.total)
+
+    def player_to_cursor(self):
+        """Bis zum Satz unter dem Cursor (Programmieren) simulieren."""
+        cur = getattr(self.ctrl, "prog_cursor_gline", None)
+        if cur is None or not self.doc or not self.doc.trace:
+            return
+        moves = self.doc.trace.moves
+        j = next((i for i, mv in enumerate(moves) if mv.line >= cur), len(moves))
+        if not self.testing or j < self.play_idx:
+            self.player_reset()
+        self.stop_at = j
+        if not self.playing:
+            self.player_toggle()
+
+    def _seek(self, v):
+        if self.timeline is None:
+            self._prepare_timeline()
+        if self.timeline is None:
+            return
+        t = self.timeline.total * v / 1000.0
+        idx = self.timeline.index_at(t)
+        if not self.testing or idx < self.play_idx:
+            self.player_reset()
+        self._advance_to(idx, t, ignore_stops=True)
+
+    def _play_tick(self):
+        now = time.monotonic()
+        dt = now - self._last_tick
+        self._last_tick = now
+        tl = self.timeline
+        sp = self.SPEEDS[self.speed.currentIndex()][1]
+        moves = self.doc.trace.moves
+        if sp > 0:
+            t = self.play_t + dt * sp
+            idx = tl.index_at(t)
+        else:  # Max: je Takt ein Stück der Bewegungen (Abtrag kostet Rechenzeit)
+            idx = min(len(moves), self.play_idx + (400 if self.view.mode != "work" else 60))
+            t = tl.starts[idx] if idx < len(moves) else tl.total
+        if self.stop_at is not None and idx >= self.stop_at:
+            idx, t = self.stop_at, (tl.starts[self.stop_at] if self.stop_at < len(moves) else tl.total)
+            self._advance_to(idx, t)
+            self.stop_at = None
+            self._pause("Programm-Test: Satz erreicht")
+            return
+        self._advance_to(idx, t)
+        if self.play_idx >= len(moves) and t >= tl.total:
+            self._pause(f"Programm-Test beendet – Bearbeitungszeit {fmt_time(tl.total)}")
+
+    def _advance_to(self, idx: int, t: float, ignore_stops=False):
+        moves = self.doc.trace.moves
+        tl = self.timeline
+        # Halte (M0/M1, Fehler) zwischen der bisherigen und der neuen Position
+        if not ignore_stops:
+            for k in range(self.play_idx + 1, min(idx, len(moves)) + 1):
+                if k in tl.stops and k > self.play_idx:
+                    kind, _line = tl.stops[k]
+                    if kind == "stop" or (kind == "optstop" and self.chk_m1.isChecked()):
+                        idx, t = k, tl.starts[k] if k < len(moves) else tl.total
+                        self._apply(idx, t)
+                        self._pause("Programm-Test: Programmhalt " + ("M0" if kind == "stop" else "M1"))
+                        return
+                if k in self._stop_idx and k > self.play_idx:
+                    self._apply(k, tl.starts[k] if k < len(moves) else tl.total)
+                    self._pause(f"Programm-Test angehalten: {self._stop_idx[k]}")
+                    return
+        self._apply(idx, t)
+
+    def _apply(self, idx: int, t: float):
+        moves = self.doc.trace.moves
+        idx = max(0, min(idx, len(moves)))
+        if self.play_zmap is not None and idx > self.play_idx and self.view.mode == "work":
+            self.play_zmap.run(moves, self._tools(), self.play_idx, idx)
+            self._zmap_idx = idx
+            SimView.zmap_version += 1
+        self.play_idx = idx
+        self.play_t = max(t, self.timeline.starts[idx] if idx < len(moves) else self.timeline.total)
+        if idx < len(moves):
+            mv = moves[idx]
+            d = self.timeline.durations[idx]
+            f = (self.play_t - self.timeline.starts[idx]) / d if d > 0 else 0.0
+            self._show(idx, f)
+        else:
+            self._show(len(moves), 1.0)
+
+    def _show(self, idx: int, f: float):
+        moves = self.doc.trace.moves if self.doc and self.doc.trace else []
+        self.view.limit = idx
+        if idx < len(moves):
+            mv = moves[idx]
+            q, part = _point_at(mv, f)
+            self.view.partial, self.view.partial_kind = part, mv.kind
+            self.view.tool_pos = q[:3]
+            td = getattr(self.ctrl, "tools", {}).get(mv.tool, {})
+            self.view.tool_radius = float(td.get("R", 3.0) or 3.0)
+            self.view.tool_len = float(td.get("L", 0.0) or 0.0)
+            self.playLine.emit(mv.line)
+            self._machine_joints(q, mv.tool)
+        else:
+            self.view.partial = None
+            if moves:
+                self.view.tool_pos = moves[-1].points[-1][:3]
+        if self.view.mode == "work" and self.play_zmap is not None:
+            self.view.zmap = self.play_zmap
+        self._update_time_label()
+        self.view.update()
+
+    def _machine_joints(self, q, tool):
+        m = self.view.machine
+        if m is None:
+            return
+        from ..sim.machinecheck import default_datum
+
+        d = default_datum(m, self.doc.result.stock if self.doc.result else None)
+        self.view.joints = {"X": q[0] + d[0], "Y": q[1] + d[1], "Z": q[2] + d[2] + self.view.tool_len,
+                            "B": q[4] if len(q) > 4 else 0.0}
+
     def set_mode(self, name):
         self.mode_box.setCurrentIndex({"lines": 0, "work": 1, "machine": 2}[name])
 
     def _mode_changed(self, idx):
         self.view.mode = ("lines", "work", "machine")[idx]
-        if self.view.mode == "work" and self.view.zmap is None:
+        if self.view.mode == "work" and getattr(self, "testing", False) and self.play_zmap is not None:
+            if getattr(self, "_zmap_idx", 0) != self.play_idx:  # im Linienmodus nicht mitgerechnet: nachholen
+                st = self.doc.result.stock
+                self.play_zmap = ZMap.from_stock(st["min"], st["max"])
+                self.play_zmap.run(self.doc.trace.moves, self._tools(), 0, self.play_idx)
+                self._zmap_idx = self.play_idx
+                SimView.zmap_version += 1
+            self.view.zmap = self.play_zmap
+        elif self.view.mode == "work" and (self.view.zmap is None or self.view.zmap is getattr(self, "play_zmap", None)):
             self._compute_zmap()
         self.view.update()
 
     def set_program(self, doc):
+        if getattr(self, "testing", False) or getattr(self, "playing", False):
+            self.player_end_test()
         self.doc = doc
+        self.timeline = None
         if doc is None:
             self.view.set_data([], None, None)
             self.view.zmap = None
@@ -470,6 +803,8 @@ class SimulationWS(Workspace):
         trace = doc.trace
         self.view.set_data(trace.moves if trace else [], stock, trace.bounds if trace else None)
         self._update_envelope()
+        if not self.follow_machine:
+            self._prepare_timeline()
         self.view.zmap = None
         if self.view.mode == "work":
             self._pending.start(150)
@@ -534,6 +869,9 @@ class SimulationWS(Workspace):
 
     def set_cursor(self, gcode_line):
         """Programmieren: Werkzeug und Maschine an der Position des Cursorsatzes zeigen."""
+        self.ctrl.prog_cursor_gline = gcode_line
+        if getattr(self, "testing", False):
+            return
         if not self.doc or not self.doc.trace:
             return
         last = None

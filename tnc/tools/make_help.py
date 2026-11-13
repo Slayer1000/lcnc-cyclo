@@ -117,6 +117,11 @@ def screenshots():
     w.prog_sim.set_mode("machine")
     spin(1.0)
     shot("simulation_maschine")
+    w.prog_sim.set_mode("lines")
+    w.prog_sim.btn_env.setChecked(True)
+    spin(0.5)
+    shot("simulation_verfahrweg", w.prog_sim)
+    w.prog_sim.btn_env.setChecked(False)
     w.prog_app.set_visible(w.form_ws, True)
     w.prog_sim.set_mode("lines")
     # Tabellen

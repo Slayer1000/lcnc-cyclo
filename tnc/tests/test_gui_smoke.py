@@ -180,3 +180,41 @@ def test_help_pages_and_images_exist():
             assert os.path.exists(os.path.join(HELP_DIR, target)), (p, target)
     for n in IMPLEMENTED:
         assert f'<a id="zyklus-{n}"></a>' in text["07_zyklen.md"], n
+
+
+def test_simulation_travel_envelope(tmp_path):
+    """Verfahrweg als Quader: Grenzen − Nullpunkt, Z zusätzlich − Werkzeuglänge; außerhalb erkannt."""
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    os.environ["TNC7_MACHINE"] = "slayer1000"
+    try:
+        be = MockBackend(axes="XYZB", subroutine_path=[NGC_DIR])
+        ctrl = Controller(be)
+        win = MainWindow(ctrl)
+        win.show()
+        ctrl.open_in_editor(EX)
+        _spin(app, 0.3)
+        sim = win.prog_sim
+        sim.btn_env.setChecked(True)
+        _spin(app, 0.2)
+        (mn, mx) = sim.view.envelope
+        assert mn[0] == -460 and mx[1] == 524 - 231
+        assert mn[2] == -580 + 579 - sim.view.tool_len
+        be.machine_on()
+        be.home(-1)
+        ctrl.write_preset(0, {"X": 1000.0})
+        ctrl.select_run_doc(EX)
+        ctrl.set_mode("run")
+        win.run_sim.btn_env.setChecked(True)
+        _spin(app, 0.4)
+        (mn, mx) = win.run_sim.view.envelope
+        assert mn[0] == -1000 and mx[0] == 25
+        win.run_sim.view.grab()  # zeichnet inkl. Prüfung
+        from PyQt5.QtGui import QImage, QPainter
+
+        img = QImage(400, 300, QImage.Format_ARGB32)
+        p = QPainter(img)
+        assert win.run_sim.view._paint_envelope(p) is True
+        p.end()
+    finally:
+        os.environ.pop("TNC7_MACHINE", None)

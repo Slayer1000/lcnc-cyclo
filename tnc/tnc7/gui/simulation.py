@@ -43,6 +43,10 @@ class SimView(QWidget):
         self.joints = {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": 0.0}
         self.tool_len = 0.0
         self.show_paths = True
+        self.envelope = None  # (min, max) Verfahrweg der Werkzeugspitze in Programmkoordinaten
+        self.show_envelope = False
+        self.envelope_info = ""
+        self.tool_lengths = {}  # T -> L, damit jede Bewegung mit ihrem Werkzeug gegen Z geprüft wird
         self._img = None
         self._img_key = None
         self._drag = None
@@ -53,7 +57,20 @@ class SimView(QWidget):
     def set_data(self, moves, stock, bounds):
         self.moves = moves or []
         self.stock = stock
+        self._bounds = bounds
+        self._fit_view()
+
+    def set_envelope(self, env, info=""):
+        if env != self.envelope or info != self.envelope_info:
+            self.envelope, self.envelope_info = env, info
+            if self.show_envelope:
+                self._fit_view()
+
+    def _fit_view(self):
+        stock, bounds = self.stock, getattr(self, "_bounds", None)
         pts = []
+        if self.show_envelope and self.envelope:
+            pts += list(self.envelope)
         if stock and "min" in stock and "max" in stock:
             pts += [stock["min"], stock["max"]]
         if bounds:
@@ -124,6 +141,9 @@ class SimView(QWidget):
             self._paint_zmap(p)
         elif self.stock and "min" in self.stock and "max" in self.stock:
             self._box(p, self.stock["min"], self.stock["max"])
+        outside = False
+        if self.show_envelope and self.envelope:
+            outside = self._paint_envelope(p)
         if self.show_paths or self.mode == "lines":
             rapid = QPen(QColor("#d28a1e"), 1, Qt.DashLine)
             feed = QPen(QColor(self.pal.accent), 1.2 if self.mode == "lines" else 0.6)
@@ -143,7 +163,51 @@ class SimView(QWidget):
             if self.diff is not None:
                 txt += "   Soll-Ist: gelb/rot = Restmaterial, blau = zu tief"
         p.drawText(8, self.height() - 8, txt + "   · Ziehen: drehen · Rechts: verschieben · Rad: Zoom")
+        if self.show_envelope and self.envelope:
+            p.setPen(QColor(self.pal.error if outside else self.pal.text_dim))
+            p.drawText(8, 18, ("Außerhalb des Verfahrwegs! " if outside else "") + self.envelope_info)
         p.end()
+
+    def _program_bounds(self):
+        pts = [q[:3] for mv in self.moves for q in mv.points]
+        if not pts:
+            return None
+        P = np.asarray(pts, dtype=float)
+        return P.min(axis=0), P.max(axis=0)
+
+    def _paint_envelope(self, p) -> bool:
+        """Verfahrweg als gestrichelter Quader (wie Axis), Programmausdehnung mit Maßen; True = außerhalb."""
+        mn, mx = self.envelope
+        b = self._program_bounds()
+        outside = False
+        for mv in self.moves:  # Z je Werkzeug: Hülle gilt für die gezeigte Werkzeuglänge
+            dz = self.tool_lengths.get(mv.tool, self.tool_len) - self.tool_len
+            for q in mv.points:
+                if not (mn[0] - 1e-6 <= q[0] <= mx[0] + 1e-6 and mn[1] - 1e-6 <= q[1] <= mx[1] + 1e-6
+                        and mn[2] - 1e-6 <= q[2] + dz <= mx[2] + 1e-6):
+                    outside = True
+                    break
+            if outside:
+                break
+        col = QColor(self.pal.error)
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QPen(col, 1.2, Qt.DotLine))
+        c = [(x, y, z) for x in (mn[0], mx[0]) for y in (mn[1], mx[1]) for z in (mn[2], mx[2])]
+        for a, bb in [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)]:
+            p.drawLine(self._proj(c[a]), self._proj(c[bb]))
+        if b is not None:  # Ausdehnung des Programms mit Maßen
+            lo, hi = b
+            p.setPen(QPen(QColor(self.pal.error if outside else self.pal.text_dim), 1))
+            y0, z0 = lo[1] - max(5.0, 0.03 * self._fit), lo[2]
+            x0 = lo[0] - max(5.0, 0.03 * self._fit)
+            for a_, b_, lab, at in (((lo[0], y0, z0), (hi[0], y0, z0), hi[0] - lo[0], None),
+                                    ((x0, lo[1], z0), (x0, hi[1], z0), hi[1] - lo[1], None),
+                                    ((x0, lo[1], lo[2]), (x0, lo[1], hi[2]), hi[2] - lo[2], None)):
+                pa, pb = self._proj(a_), self._proj(b_)
+                p.drawLine(pa, pb)
+                mid = (pa + pb) / 2
+                p.drawText(int(mid.x()) + 4, int(mid.y()) - 4, f"{lab:.1f}")
+        return outside
 
     def _paint_zmap(self, p):
         w, h = max(self.width(), 1), max(self.height(), 1)
@@ -326,6 +390,16 @@ class SimulationWS(Workspace):
             grp.addButton(b)
             b.clicked.connect(lambda _=False, n=name: self.view.set_view(n))
             self.head_tools.addWidget(b)
+        from PyQt5.QtCore import QSettings
+
+        self._settings = QSettings("linuxcncTNC", "tnc7")
+        self.btn_env = QPushButton("Verfahrweg")
+        self.btn_env.setCheckable(True)
+        self.btn_env.setToolTip("Maximalen Verfahrweg der Maschine als gestrichelten Quader zeigen – "
+                                "bezogen auf den aktiven Bezugspunkt und die Werkzeuglänge")
+        self.btn_env.setChecked(self._settings.value("sim/envelope", False, type=bool))
+        self.btn_env.toggled.connect(self._toggle_envelope)
+        self.head_tools.addWidget(self.btn_env)
         self.btn_target = QPushButton("Soll-Ist…")
         self.btn_target.clicked.connect(self._load_target)
         self.head_tools.addWidget(self.btn_target)
@@ -333,12 +407,44 @@ class SimulationWS(Workspace):
         lay.setContentsMargins(0, 0, 0, 0)
         self.view = SimView(ctrl.palette)
         self.view.machine = getattr(ctrl, "machine", None)
+        self.view.show_envelope = self.btn_env.isChecked()
         lay.addWidget(self.view)
         self.doc = None
         self.target_tris = None
         self._pending = QTimer(self)
         self._pending.setSingleShot(True)
         self._pending.timeout.connect(self._compute_zmap)
+
+    def _toggle_envelope(self, on):
+        self._settings.setValue("sim/envelope", bool(on))
+        self.view.show_envelope = bool(on)
+        self._update_envelope()
+        self.view._fit_view()
+
+    def _update_envelope(self, st=None):
+        """Verfahrweg in Programmkoordinaten: Grenze − Nullpunkt (in Z zusätzlich − Werkzeuglänge)."""
+        if not self.view.show_envelope:
+            return
+        ctrl = self.ctrl
+        lim = ctrl.travel_limits() if hasattr(ctrl, "travel_limits") else None
+        if not lim or not all(a in lim for a in "XYZ"):
+            self.view.set_envelope(None, "Verfahrweg unbekannt (keine Grenzen in INI/Maschinenmodell)")
+            return
+        stock = self.doc.result.stock if (self.doc and self.doc.result) else None
+        d = ctrl.current_datum(stock, live=self.follow_machine) if hasattr(ctrl, "current_datum") else (0.0, 0.0, 0.0)
+        tl = {t: float(d.get("L", 0.0)) for t, d in getattr(ctrl, "tools", {}).items()}
+        self.view.tool_lengths = tl
+        L = self.view.tool_len
+        if not L and self.doc and self.doc.trace and self.doc.trace.moves:  # vor dem ersten Cursor: 1. Werkzeug
+            L = tl.get(next((m.tool for m in self.doc.trace.moves if m.tool), 0), 0.0)
+        if self.follow_machine:
+            st = st or ctrl.backend.poll()
+            L = st.tool_length
+        mn = (lim["X"][0] - d[0], lim["Y"][0] - d[1], lim["Z"][0] - d[2] - L)
+        mx = (lim["X"][1] - d[0], lim["Y"][1] - d[1], lim["Z"][1] - d[2] - L)
+        info = f"Verfahrweg · Nullpunkt X{d[0]:g} Y{d[1]:g} Z{d[2]:g} · Werkzeuglänge {L:g}"
+        self.view.set_envelope((mn, mx), info)
+        self.view.update()
 
     def set_mode(self, name):
         self.mode_box.setCurrentIndex({"lines": 0, "work": 1, "machine": 2}[name])
@@ -358,6 +464,7 @@ class SimulationWS(Workspace):
         stock = doc.result.stock if doc.result else None
         trace = doc.trace
         self.view.set_data(trace.moves if trace else [], stock, trace.bounds if trace else None)
+        self._update_envelope()
         self.view.zmap = None
         if self.view.mode == "work":
             self._pending.start(150)
@@ -442,9 +549,14 @@ class SimulationWS(Workspace):
             self.view.tool_radius = float(td.get("R", 3.0))
             self.view.joints = {"X": q[0] + d[0], "Y": q[1] + d[1], "Z": q[2] + d[2] + self.view.tool_len,
                                 "B": q[4] if len(q) > 4 else 0.0}
+        self._update_envelope()
         self.view.update()
 
     def on_state(self, st):
+        key = (tuple(st.g5x_offset[:3]), st.tool_length)
+        if self.view.show_envelope and key != getattr(self, "_env_key", None):
+            self._env_key = key
+            self._update_envelope(st)
         if self.follow_machine:
             pos = (st.actual[0], st.actual[1], st.actual[2])
             j = {"X": st.machine[0], "Y": st.machine[1], "Z": st.machine[2], "B": st.machine[4]}

@@ -310,15 +310,7 @@ class Controller(QObject):
         with open(doc.gcode_path, "w", encoding="utf-8") as f:
             f.write(gcode)
         stock = doc.result.stock if doc.result else None
-        datum = None
-        if self.machine is not None:
-            from ..sim.machinecheck import default_datum
-
-            st = self.backend.poll()
-            if st.connected and self.backend.name == "LinuxCNC":
-                datum = tuple(st.g5x_offset[:3])
-            else:
-                datum = default_datum(self.machine, stock)
+        datum = self.current_datum(stock) if self.machine is not None else None
         doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
                            tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()},
                            orient=self.machine.orient if self.machine is not None else None,
@@ -331,6 +323,29 @@ class Controller(QObject):
             for f in check_program(self.machine, doc.trace.moves, self.tools, datum, stock):
                 doc.findings.append((doc.gcode_line_to_source(f.line), f.text))
         self.docCompiled.emit(doc)
+
+    def current_datum(self, stock=None, live=False):
+        """Nullpunkt in Maschinenkoordinaten: mit LinuxCNC (oder live=True, Manuell/Programmlauf) der
+        aktive G5x-Nullpunkt, sonst die angenommene Werkstücklage auf dem Tisch (Programmier-Simulation)."""
+        st = self.backend.poll()
+        if live or (st.connected and self.backend.name == "LinuxCNC"):
+            return tuple(st.g5x_offset[:3])
+        if self.machine is not None:
+            from ..sim.machinecheck import default_datum
+
+            return default_datum(self.machine, stock)
+        return tuple(st.g5x_offset[:3])
+
+    def travel_limits(self) -> dict | None:
+        """Verfahrwege: aus der INI, sonst aus dem Maschinenmodell."""
+        lim = None
+        try:
+            lim = self.backend.axis_limits()
+        except Exception:
+            lim = None
+        if not lim and self.machine is not None:
+            lim = dict(self.machine.limits)
+        return lim
 
     def add_sim_findings(self, doc, events):
         for gline, text in events:

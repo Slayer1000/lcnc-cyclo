@@ -207,6 +207,18 @@ class LinuxCncBackend(Backend):
         t = self.ini.find("EMCIO", "TOOL_TABLE")
         return os.path.join(os.path.dirname(self.ini_path), t) if t else None
 
+    def axis_limits(self):
+        """Software-Endschalter aus der INI ([AXIS_X] MIN_LIMIT/MAX_LIMIT)."""
+        out = {}
+        for a in "XYZABCUVW":
+            lo, hi = self.ini.find(f"AXIS_{a}", "MIN_LIMIT"), self.ini.find(f"AXIS_{a}", "MAX_LIMIT")
+            if lo is not None and hi is not None:
+                try:
+                    out[a] = (float(lo), float(hi))
+                except ValueError:
+                    pass
+        return out or None
+
     def coord_offsets(self):
         """Nullpunkte G54…G59.3 aus der Parameterdatei (Stand beim Start von LinuxCNC)."""
         from ..presets import read_var_file

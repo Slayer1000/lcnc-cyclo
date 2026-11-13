@@ -20,6 +20,24 @@ Auswahl oben links im Arbeitsbereich:
 
 ![Maschinenansicht](bilder/simulation_maschine.png)
 
+## Verfahrweg einblenden
+
+![Verfahrweg](bilder/simulation_verfahrweg.png)
+
+Die Taste **Verfahrweg** blendet – wie in Axis – den maximalen Verfahrweg der Maschine als rot
+gepunkteten Quader ein, dazu die Ausdehnung des Programms mit Maßen. Der Quader steht in
+Programmkoordinaten: Software-Endschalter aus der INI (`[AXIS_X] MIN_LIMIT/MAX_LIMIT`, sonst aus dem
+Maschinenmodell) minus aktiver Bezugspunkt, in Z zusätzlich minus Werkzeuglänge. So sieht man sofort, ob
+das Programm mit dem gewählten Bezugspunkt in den Arbeitsraum passt; liegt eine Bewegung außerhalb,
+steht oben rot **Außerhalb des Verfahrwegs!** (in Z mit der Länge des jeweils eingesetzten Werkzeugs
+geprüft).
+
+* Programmieren: Bezugspunkt aus LinuxCNC bzw. angenommene Werkstücklage, Werkzeuglänge des Werkzeugs am
+  Cursor.
+* Manuell und Programmlauf: aktiver Bezugspunkt (G54 …) und eingewechseltes Werkzeug – ändert sich mit.
+
+Die Einstellung bleibt gespeichert.
+
 Ansichten: **ISO, Oben, Vorne, Seite**. Maus: linke Taste ziehen = drehen, rechte Taste = verschieben,
 Rad = zoomen.
 

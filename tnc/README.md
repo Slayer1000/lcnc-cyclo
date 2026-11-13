@@ -5,6 +5,20 @@ Heidenhain-Zyklen. Im Hintergrund läuft unverändert LinuxCNC mit echtem G-Code
 Konzept und Fahrplan: [ARCHITEKTUR.md](ARCHITEKTUR.md).
 **Bedienungshilfe mit Bildern und Zyklenbeschreibung: [doc/hilfe](doc/hilfe/README.md)** (in der Oberfläche: **?** oder F1).
 
+## Installation (Abhängigkeiten, Build, Startbefehle)
+
+| System | Skript |
+|---|---|
+| Debian 13 (auch WSL2) | `bash tnc/install/install-debian13.sh` |
+| Nobara / Fedora | `bash tnc/install/install-nobara.sh` |
+
+Die Skripte richten Git über SSH ein (Schlüssel erzeugen und bei GitHub eintragen),
+holen bzw. aktualisieren das Repo, installieren alle Pakete, bauen LinuxCNC als
+Run-in-Place (`uspace`), führen die Tests aus und legen Befehle an: `tnc-mock`,
+je Simulationsmaschine `tnc-<name>` (z. B. `tnc-slayer1000`) und `tnc-update`.
+Aus einem Checkout gestartet bauen sie genau diesen Checkout. Optionen: `--no-tests`,
+`--https` (ohne SSH), `--full` (komplette Historie).
+
 ## Schnellstart ohne Maschine
 
 ```sh

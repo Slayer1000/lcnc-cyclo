@@ -263,6 +263,9 @@ def test_matrix_keyboard_via_pty(tmp_path):
         assert win.prog_ws.dlg is not None and e.document().blockCount() == n0 + 1
         send("D Achse_X\n")  # Achstaste tippt X in die Dialogeingabe
         assert "X" in win.prog_ws.dbar.input.text().upper()
+        send("D Zentrieren_Num_Pad\n")  # Ist-Position übernehmen
+        assert win.prog_ws.dbar.input.text().upper().replace(" ", "").startswith("X+") or \
+            win.prog_ws.dbar.input.text().upper().replace(" ", "").startswith("X-")
         win.prog_ws._cancel_dialog()
         # Ab- und Anstecken
         os.close(master)

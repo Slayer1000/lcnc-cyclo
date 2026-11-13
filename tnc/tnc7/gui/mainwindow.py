@@ -941,6 +941,20 @@ class MainWindow(QMainWindow):
             self._tool(fn)
         elif fn == "messages":
             self.info.bell.showMenu()
+        elif fn == "actpos":  # Ist-Position übernehmen: Achse in der Eingabe -> aktueller Wert dieser Achse
+            if not isinstance(w, QLineEdit):
+                return
+            t = w.text().rstrip()
+            m = re.search(r"(?:^|\s)I?([XYZABCUVW])$", t.upper())
+            if not m:
+                self._notify("info", "Ist-Position übernehmen: zuerst die Achstaste drücken (z. B. X)")
+                return
+            ax = m.group(1)
+            if ax not in self.ctrl.axes:
+                return
+            st = self.ctrl.backend.poll()
+            v = st.actual["XYZABCUVW".index(ax)]  # Status ist nach XYZABCUVW geordnet
+            w.setText(t + f"{v:+.3f}")
         elif fn == "ce" and isinstance(w, QLineEdit):
             w.clear()
         elif fn == "sign" and isinstance(w, QLineEdit):

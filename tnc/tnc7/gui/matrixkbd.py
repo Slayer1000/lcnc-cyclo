@@ -11,7 +11,7 @@ Zuordnung Taste -> Wirkung (in der INI unter ``[TNC_KEYBOARD]`` änderbar)::
     action:L            TNC-Aktion wie PC-Taste / Bildschirm-Tastatur (keys.ACTIONS)
     mode:run/single     Betriebsart[/Anwendung bzw. Variante]
     text:X              Zeichen in das Eingabefeld mit Fokus (Achstasten, Q, P, I)
-    fn:help             Sonderfunktion (help, settings, calc, messages, ce, sign)
+    fn:help             Sonderfunktion (help, settings, calc, messages, ce, sign, actpos)
     (leer)              ohne Funktion
 """
 
@@ -42,7 +42,7 @@ DEFAULT_MAP = {
     # Achs- und Zahlenblock
     "Achse_X": "text:X", "Achse_Y": "text:Y", "Achse_Z": "text:Z", "Achse_IV": "axis:3", "Achse_V": "axis:4",
     "Q_Num_Pad": "text:Q", "P_NUM_PAD": "text:P", "I_NUM_PAD": "text:I",
-    "CE": "fn:ce", "+-": "fn:sign", "Zentrieren_Num_Pad": "",
+    "CE": "fn:ce", "+-": "fn:sign", "Zentrieren_Num_Pad": "fn:actpos",
     # Sonstige
     "HELP": "fn:help", "MOD": "fn:settings", "CALC": "fn:calc", "ERR": "fn:messages",
 }
@@ -234,6 +234,7 @@ class KeyboardTestDialog:
         lay.addWidget(hint)
         lst = QListWidget()
         lst.setFont(QFont("DejaVu Sans Mono"))
+        lst.setStyleSheet('font-family: "DejaVu Sans Mono", monospace;')  # gegen die Schrift aus dem Stylesheet
         lay.addWidget(lst, 1)
         bb = QDialogButtonBox(QDialogButtonBox.Close)
         bb.rejected.connect(dlg.reject)

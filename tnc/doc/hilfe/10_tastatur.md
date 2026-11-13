@@ -29,6 +29,7 @@ blockiert nie: Liest am PC niemand mit, verwirft er die Meldungen, die USB-Tasta
 | X Y Z IV V | Achsbuchstabe in die Eingabe (IV/V = 4./5. Achse der Maschine, bei der Slayer 1000 B) |
 | Q · P · I | Zeichen in die Eingabe |
 | CE | Eingabefeld leeren |
+| Ist-Position übernehmen (Fadenkreuz) | nach einer Achstaste den aktuellen Wert der Achse in die Eingabe, z. B. `X` → `X+123.456` |
 | ± | Vorzeichen der letzten Zahl in der Eingabe wechseln |
 | HELP · MOD · CALC · ERR | Hilfe · Einstellungen · Taschenrechner · Meldungen |
 | Potis F% / S% | Vorschub- und Drehzahl-Override 0…150 % (wie die Regler der Herstellerleiste) |
@@ -48,7 +49,7 @@ Achse_V = text:C
 ```
 
 Mögliche Wirkungen: `action:<TNC-Taste>`, `mode:<start|files|tables|program|manual|run>[/jog|mdi|single|auto|test]`,
-`text:<Zeichen>`, `axis:<Nummer>`, `fn:<help|settings|calc|messages|ce|sign>`.
+`text:<Zeichen>`, `axis:<Nummer>`, `fn:<help|settings|calc|messages|ce|sign|actpos>`.
 
 ## Tastaturtest
 

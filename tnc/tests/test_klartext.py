@@ -97,3 +97,49 @@ def test_sl_cycle_without_contour_reports_error():
     )
     assert any("LBL 1 nicht gefunden" in e.text or "Zyklus 20" in e.text for e in r.errors)
     assert "#<_q404> = 0" in r.gcode_lines
+
+
+def test_plane_spatial_move_and_reset():
+    g = gcode("""0 BEGIN PGM P MM
+1 L Z+100 R0 FMAX
+2 PLANE SPATIAL SPA+0 SPB+30 SPC+0 MOVE MB MAX SEQ- FMAX
+3 L X+0 Y+0 FMAX
+4 PLANE RESET TURN
+5 END PGM P MM
+""")
+    i = g.index("G68.2 P1 Q123 I0 J30 K0")
+    assert g[i - 2:i] == ["G53 G0 Z0 (MB MAX)", "M428"]
+    assert g[i + 1] == "G53.6 P2"
+    j = g.index("G69")
+    assert g[j + 1:j + 3] == ["M429", "G0 B0"]
+
+
+def test_plane_stay_sets_q120():
+    g = gcode("""0 BEGIN PGM P MM
+1 PLANE EULER EULPR+30 EULNU+20 EULROT+0 STAY
+2 L B+Q121 FMAX
+3 END PGM P MM
+""")
+    assert "G68.2 P0 Q313 I30 J20 K0" in g
+    assert "G53.2" in g and "#<_q121> = #<_orient_b>" in g
+    assert "G0 B#<_q121>" in g
+
+
+def test_plane_axial_and_relativ():
+    g = gcode("""0 BEGIN PGM P MM
+1 PLANE AXIAL B+25 TURN
+2 PLANE RELATIV SPC+90 TURN
+3 PLANE RESET STAY
+4 END PGM P MM
+""")
+    assert "G68.2 P1 Q123 I0 J[-25] K0" in g
+    assert "G68.4 P1 Q123 I0 J0 K90" in g
+    assert g.count("G53.1") == 2
+
+
+def test_plane_vector_projects_base():
+    g = gcode("""0 BEGIN PGM P MM
+1 PLANE VECTOR BX+1 BY+0 BZ+1 NX+0 NY+0 NZ+1 TURN
+2 END PGM P MM
+""")
+    assert "G68.2 P3 Q1 I1 J0 K0" in g

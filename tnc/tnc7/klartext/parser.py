@@ -9,6 +9,7 @@ Unterstützt (Stand Grundgerüst):
   L, CC, C, CR, RND, CHF, LBL, CALL LBL [REP], CALL PGM,
   CYCL DEF (mehrzeilig mit ~), CYCL CALL, FN 0..8, Q-Formeln,
   STOP, M-Funktionen, FUNCTION TCPM / FUNCTION RESET TCPM,
+  PLANE (SPATIAL, PROJECTED, EULER, VECTOR, POINTS, RELATIV, AXIAL, RESET),
   * Gliederungssätze und ; Kommentare.
 """
 
@@ -263,6 +264,9 @@ def parse_block(start: int, end: int, raw: str) -> Block | None:
         blk.kind = "TCPM"
         blk.data["on"] = True
         blk.data["options"] = tokens[2:]
+    elif re.match(r"PLANE\b", up):
+        blk.kind = "PLANE"
+        blk.data.update(_parse_plane(raw, start))
     elif up == "STOP" or up.startswith("STOP "):
         blk.kind = "STOP"
         _parse_feed_and_m(tokens[1:], blk.data, start, allow_r=False)
@@ -309,6 +313,80 @@ def parse_block(start: int, end: int, raw: str) -> Block | None:
     else:
         blk.kind = "UNKNOWN"
     return blk
+
+
+PLANE_MODES = ("SPATIAL", "PROJECTED", "EULER", "VECTOR", "POINTS", "RELATIV", "AXIAL", "RESET")
+PLANE_WORDS = {
+    "SPATIAL": ("SPA", "SPB", "SPC"),
+    "PROJECTED": ("PROPR", "PROMIN", "PROROT"),
+    "EULER": ("EULPR", "EULNU", "EULROT"),
+    "VECTOR": ("BX", "BY", "BZ", "NX", "NY", "NZ"),
+    "POINTS": ("P1X", "P1Y", "P1Z", "P2X", "P2Y", "P2Z", "P3X", "P3Y", "P3Z"),
+    "RELATIV": ("SPA", "SPB", "SPC"),
+    "AXIAL": ("A", "B", "C"),
+    "RESET": (),
+}
+
+
+def _signed(t: str) -> Value:
+    return Value(t if t[:1] in "+-" else "+" + t)
+
+
+def _parse_plane(raw: str, line: int) -> dict:
+    """PLANE-Funktion (Bearbeitungsebene schwenken).
+
+    -> {"mode", "values": {wort: Value}, "pos": MOVE|TURN|STAY|None, "mb": None|"MAX"|Value,
+        "dist", "f": None|"FMAX"|"FAUTO"|Value, "seq": +1|-1|None, "rot": "COORD"|"TABLE"|None}
+    """
+    code = " ".join(_split_comment(part)[0] for part in raw.split("\n"))
+    code = re.sub(r"^\s*\d+\s*/?\s*", "", code).replace("~", " ")
+    toks = code.upper().split()[1:]
+    if not toks or toks[0] not in PLANE_MODES:
+        raise ParseError(line, "PLANE: Art fehlt (SPATIAL, PROJECTED, EULER, VECTOR, POINTS, RELATIV, AXIAL, RESET)")
+    d = {"mode": toks.pop(0), "values": {}, "pos": None, "mb": None, "dist": None, "f": None, "seq": None,
+         "rot": None}
+    names = sorted(PLANE_WORDS[d["mode"]], key=len, reverse=True)
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        nxt = toks[i + 1] if i + 1 < len(toks) else ""
+        i += 1
+        if t in ("MOVE", "TURN", "STAY"):
+            d["pos"] = t
+        elif t in ("COORD", "TABLE") and nxt == "ROT":
+            d["rot"] = t
+            i += 1
+        elif re.fullmatch(r"(SEQ|SYM)[+-]", t):
+            d["seq"] = 1 if t.endswith("+") else -1
+        elif t == "MB" and nxt:
+            d["mb"] = "MAX" if nxt == "MAX" else _signed(nxt)
+            i += 1
+        elif t == "MBMAX":
+            d["mb"] = "MAX"
+        elif re.fullmatch(r"MB" + _NUM, t):
+            d["mb"] = _signed(t[2:])
+        elif re.fullmatch(r"DIST" + _NUM, t):
+            d["dist"] = _signed(t[4:])
+        elif t in ("FMAX", "FAUTO"):
+            d["f"] = t
+        elif re.fullmatch(r"F" + _NUM, t):
+            d["f"] = _signed(t[1:])
+        else:
+            for n in names:
+                if t.startswith(n) and re.fullmatch(_NUM, t[len(n):]):
+                    d["values"][n] = _signed(t[len(n):])
+                    break
+            else:
+                raise ParseError(line, f"PLANE: unbekanntes Wort {t}")
+    if d["mode"] in ("VECTOR", "POINTS"):
+        missing = [n for n in PLANE_WORDS[d["mode"]] if n not in d["values"]]
+        if missing:
+            raise ParseError(line, f"PLANE {d['mode']}: es fehlen {' '.join(missing)}")
+    if d["mode"] == "RELATIV" and len(d["values"]) != 1:
+        raise ParseError(line, "PLANE RELATIV: genau einen Winkel SPA, SPB oder SPC angeben")
+    if d["mode"] != "RESET" and d["pos"] is None:
+        d["pos"] = "STAY"
+    return d
 
 
 def _pattern_words(body: str) -> dict:

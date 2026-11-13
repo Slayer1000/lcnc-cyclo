@@ -14,7 +14,7 @@ from PyQt5.QtWidgets import (
 
 from ..klartext import CYCLES
 from ..klartext.cycles import CHAPTERS, template_for
-from ..klartext.format import TEMPLATES, renumber
+from ..klartext.format import PLANE_TEMPLATES, TEMPLATES, renumber
 from .frame import Workspace
 
 
@@ -31,7 +31,8 @@ class KlartextHighlighter(QSyntaxHighlighter):
     def __init__(self, doc, pal):
         super().__init__(doc)
         kw = r"\b(BEGIN PGM|END PGM|BLK FORM|TOOL CALL|TOOL DEF|CALL LBL|CALL PGM|LBL|REP|L|CC|C|CR|CT|RND|CHF|" \
-             r"R0|RL|RR|FMAX|FAUTO|DR[+-]|STOP|FUNCTION|TCPM|RESET|PLANE|FN \d+:)(?=\s|$|\d|[+-])"
+             r"R0|RL|RR|FMAX|FAUTO|DR[+-]|STOP|FUNCTION|TCPM|RESET|PLANE|FN \d+:|TRANS DATUM|PATTERN DEF|" \
+             r"SPATIAL|PROJECTED|EULER|VECTOR|POINTS|RELATIV|AXIAL|MOVE|TURN|STAY)(?=\s|$|\d|[+-])"
         self.rules = [
             (QRegularExpression(kw), _fmt(pal.syn_keyword, bold=True)),
             (QRegularExpression(r"\bCYCL (DEF|CALL)\b[^~;]*"), _fmt(pal.syn_cycle, bold=True)),
@@ -293,9 +294,22 @@ class KeyboardWS(Workspace):
         cyc.setMenu(menu)
         row = len(keys) // 4
         grid.addWidget(cyc, row, 0, 1, 2)
+        spec = QToolButton()
+        spec.setText("SPEC FCT ▾")
+        spec.setMinimumHeight(40)
+        spec.setPopupMode(QToolButton.InstantPopup)
+        smenu = QMenu(spec)
+        plane = smenu.addMenu("Bearbeitungsebene (PLANE)")
+        trans = smenu.addMenu("Koordinatenumrechnung (TRANS)")
+        for name, tpl in PLANE_TEMPLATES.items():
+            (trans if name.startswith("TRANS") else plane).addAction(
+                name, lambda t=tpl: program_ws.insert_block(t))
+        spec.setMenu(smenu)
+        grid.addWidget(spec, row, 2, 1, 2)
+        row += 1
         ren = QPushButton("Satznummern neu")
         ren.clicked.connect(lambda: program_ws.renumber())
-        grid.addWidget(ren, row, 2, 1, 2)
+        grid.addWidget(ren, row, 0, 1, 4)
         hint = QLabel("Satz wird hinter der Cursorzeile eingefügt. Satznummern werden automatisch vergeben.")
         hint.setWordWrap(True)
         hint.setStyleSheet("color: gray")

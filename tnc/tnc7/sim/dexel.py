@@ -164,7 +164,11 @@ class ZMap:
         length = tool.lcuts or 4 * r
         nk = max(1, int(length / r))
         L = math.dist(p0[:3], p1[:3])
-        n = max(1, int(math.ceil(L / max(self.res, r / 3))))
+        step = max(self.res, r / 3)
+        n = max(1, int(math.ceil(L / step)))
+        # Kugelkette: Riefen zwischen den Abtastpunkten nicht als "Eilgang im Material" melden
+        # (Näherung, im Höhenfeld auch an schrägen Bohrungen): erst ab einem Viertel Radius melden
+        tol = max(0.02 + r - math.sqrt(max(r * r - (step / 2) ** 2 - 2 * self.res ** 2, 0.0)), 0.25 * r)
         for k in range(n + 1):
             t = k / n
             c = [p0[i] + (p1[i] - p0[i]) * t for i in range(3)]
@@ -180,7 +184,7 @@ class ZMap:
                 sub = self.h[j0:j1, i0:i1]
                 mm = m & (zc < sub)
                 if mm.any():
-                    if rapid and np.any(sub[mm] - zc[mm] > 0.02):
+                    if rapid and np.any(sub[mm] - zc[mm] > tol):
                         self._event(line, "rapid", "Eilgang im Material")
                     sub[mm] = zc[mm]
 

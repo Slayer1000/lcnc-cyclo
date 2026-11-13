@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from .cycles import IMPLEMENTED, REGISTRY
 from .cyclegen import GENERATORS, CycleError, P, Tool, generate
 from .expr import ExprError, q_name, translate_expr
-from .parser import Block, Coord, ParseError, Program, Value, parse_program
+from .parser import PLANE_WORDS, Block, Coord, ParseError, Program, Value, parse_program
 
 AXIS_INDEX = {a: i for i, a in enumerate("XYZABCUVW")}
 PLANE = {"Z": ("X", "Y", "G17"), "Y": ("Z", "X", "G18"), "X": ("Y", "Z", "G19")}
@@ -38,6 +38,9 @@ M_AT_END = {0, 1, 2, 5, 9, 30, 99}
 class TranslatorConfig:
     m128: str = "M428"  # TCP ein (Kinematik umschalten, Sim-Maschine XYZAC-TRT)
     m129: str = "M429"  # TCP aus
+    rotary_axes: str = "B"  # Drehachsen der Maschine (PLANE RESET MOVE/TURN fährt sie auf 0)
+    # PLANE AXIAL: Achswinkel -> Raumwinkel um X/Y/Z mit Vorzeichen (Kopf B: B+ neigt das Werkzeug nach -X)
+    axial_signs: str = "A+B-C+"
     comments: bool = True  # Klartext-Satz als Kommentar über jede Übersetzung
     tool_names: dict = field(default_factory=dict)  # Werkzeugname -> Nummer
     # Zyklus-Unterprogramme in die erzeugte Datei einbetten (eindeutige Zeilennummern für den
@@ -111,6 +114,10 @@ class Translator:
         self.tool = Tool()
         self.pattern: list | None = None
         self.used_rotation = False
+        self.tcp = False  # TCP-Kinematik aktiv (M128/FUNCTION TCPM)
+        self.plane = False  # geschwenkte Bearbeitungsebene aktiv (G68.2)
+        self.plane_tcp = False  # TCP wurde von PLANE eingeschaltet
+        self.plane_shift = False  # G52 in der geschwenkten Ebene
         self._reset_motion_state()
         self.tool_axis = "Z"
         self.active_cycle: Block | None = None
@@ -367,6 +374,131 @@ class Translator:
 
     def _k_TCPM(self, b, **_):
         self._emit(b.line, self.cfg.m128 if b.data["on"] else self.cfg.m129)
+        self.tcp = bool(b.data["on"])
+        self.plane_tcp = False
+
+    # ------------------------------------------------------------ PLANE
+    def _pv(self, b, name: str, default: str = "0") -> str:
+        v = b.data["values"].get(name)
+        return self._value(v)[0] if v is not None else default
+
+    def _k_PLANE(self, b, **_):
+        """PLANE -> LinuxCNC Tilted Work Plane (G68.2/G68.4/G69) und Orientierung (G53.x).
+
+        Abbildung: SPATIAL -> G68.2 P1 Q123 (Raumwinkel um feste Achsen), EULER -> G68.2 P0 Q313,
+        VECTOR/POINTS/PROJECTED -> G68.2 P3 (Basis- und Normalenvektor), RELATIV -> G68.4 P1,
+        AXIAL -> G68.2 P1 mit dem Achswinkel als Raumwinkel (Vorzeichen je Maschine, axial_signs).
+        MOVE -> G53.6 (Werkzeugspitze bleibt), TURN -> G53.1 (nur Drehachsen), STAY -> G53.2
+        (Lösung in Q120..Q122, Positionieren im Programm). SEQ+/- -> P1/P2, TABLE ROT -> Q1.
+        """
+        d = b.data
+        mode = d["mode"]
+        line = b.line
+        if self.comp != "R0":
+            raise TranslateError("PLANE bei aktiver Radiuskorrektur nicht erlaubt (erst R0)")
+        if d.get("dist") is not None:
+            self._warn(b, "PLANE: DIST wird ignoriert (Drehpunkt ist die Werkzeugspitze)")
+        mb = d.get("mb")
+        if mb == "MAX":
+            self._emit(line, "G53 G0 Z0 (MB MAX)")
+        elif mb is not None:
+            txt, val = self._value(mb)
+            if val is None or val != 0:
+                self._emit(line, f"G91 G0 Z{txt} (MB)")
+                self._emit(line, "G90")
+        if mode == "RESET":
+            if self.plane_shift:
+                self.plane_shift = False
+            self._emit(line, "G69")
+            self.plane = False
+            zero = "G0 " + " ".join(f"{a}0" for a in self.cfg.rotary_axes)
+            if d.get("pos") == "MOVE":  # Drehachsen auf 0, Werkzeugspitze bleibt (TCP)
+                if not self.tcp:
+                    self._emit(line, self.cfg.m128)
+                    self.tcp = self.plane_tcp = True
+                self._emit(line, zero)
+            if self.plane_tcp:
+                self._emit(line, self.cfg.m129)
+                self.tcp = self.plane_tcp = False
+            if d.get("pos") == "TURN":  # nur die Drehachsen drehen (Gelenke, ohne TCP)
+                if self.tcp:
+                    self._emit(line, self.cfg.m129)
+                self._emit(line, zero)
+                if self.tcp:
+                    self._emit(line, self.cfg.m128)
+            self.pos = {a: None for a in self.pos}
+            return
+        if self.plane_shift:
+            self._emit(line, "G52 X0 Y0 Z0 (Nullpunkt in der Ebene vor neuer Ebene aufheben)")
+            self._warn(b, "TRANS DATUM in der geschwenkten Ebene wird vor dem neuen PLANE aufgehoben")
+            self.plane_shift = False
+        if not self.tcp:
+            # Die Ebene braucht die TCP-Kinematik: Positionen sind Werkzeugspitze in der Ebene
+            self._emit(line, self.cfg.m128)
+            self.tcp = self.plane_tcp = True
+        v = lambda n, dflt="0": self._pv(b, n, dflt)  # noqa: E731
+        if mode == "SPATIAL":
+            self._emit(line, f"G68.2 P1 Q123 I{v('SPA')} J{v('SPB')} K{v('SPC')}")
+        elif mode == "EULER":
+            self._emit(line, f"G68.2 P0 Q313 I{v('EULPR')} J{v('EULNU')} K{v('EULROT')}")
+        elif mode == "RELATIV":
+            (name, val), = d["values"].items()
+            ang = self._value(val)[0]
+            ijk = {"SPA": f"I{ang} J0 K0", "SPB": f"I0 J{ang} K0", "SPC": f"I0 J0 K{ang}"}[name]
+            self._emit(line, f"{'G68.4' if self.plane else 'G68.2'} P1 Q123 {ijk}")
+        elif mode == "VECTOR":
+            # Wie die TNC: die Normale gilt, der Basisvektor wird in die Ebene projiziert
+            vals = d["values"]
+            nums = {k: vals[k].number() for k in PLANE_WORDS["VECTOR"]}
+            if all(x is not None for x in nums.values()):
+                bv = [nums["BX"], nums["BY"], nums["BZ"]]
+                nv = [nums["NX"], nums["NY"], nums["NZ"]]
+                nn = sum(x * x for x in nv)
+                if nn < 1e-12:
+                    raise TranslateError("PLANE VECTOR: Normalenvektor ist null")
+                k = sum(bv[i] * nv[i] for i in range(3)) / nn
+                bx, by, bz = (_fmt(round(bv[i] - k * nv[i], 6)) for i in range(3))
+            else:
+                k = (f"[[{v('BX')}*{v('NX')}+{v('BY')}*{v('NY')}+{v('BZ')}*{v('NZ')}]"
+                     f"/[{v('NX')}*{v('NX')}+{v('NY')}*{v('NY')}+{v('NZ')}*{v('NZ')}]]")
+                bx, by, bz = (f"[{v('B' + c)}-{k}*{v('N' + c)}]" for c in "XYZ")
+            self._emit(line, f"G68.2 P3 Q1 I{bx} J{by} K{bz}")
+            self._emit(line, f"G68.2 P3 Q2 I{v('NX')} J{v('NY')} K{v('NZ')}")
+        elif mode == "POINTS":
+            # X-Richtung P1->P2, Normale (P2-P1) x (P3-P1); Ursprung bleibt der aktuelle Nullpunkt
+            a = [f"[{v('P2' + c)}-{v('P1' + c)}]" for c in "XYZ"]
+            c3 = [f"[{v('P3' + c)}-{v('P1' + c)}]" for c in "XYZ"]
+            n = [f"[{a[1]}*{c3[2]}-{a[2]}*{c3[1]}]", f"[{a[2]}*{c3[0]}-{a[0]}*{c3[2]}]",
+                 f"[{a[0]}*{c3[1]}-{a[1]}*{c3[0]}]"]
+            self._emit(line, f"G68.2 P3 Q1 I{a[0]} J{a[1]} K{a[2]}")
+            self._emit(line, f"G68.2 P3 Q2 I{n[0]} J{n[1]} K{n[2]}")
+        elif mode == "PROJECTED":
+            # X' ~ (1, 0, -tan PROPR), Y' ~ (0, 1, tan PROMIN), Normale = X' x Y'
+            pr, pm, rot = v("PROPR"), v("PROMIN"), v("PROROT")
+            rw = f" R{rot}" if rot not in ("0", "+0") else ""
+            self._emit(line, f"G68.2 P3 Q1 I1 J0 K[-TAN[{pr}]]{rw}")
+            self._emit(line, f"G68.2 P3 Q2 I[TAN[{pr}]] J[-TAN[{pm}]] K1")
+        elif mode == "AXIAL":
+            ang = {"A": "0", "B": "0", "C": "0"}
+            for ax, val in d["values"].items():
+                i = self.cfg.axial_signs.find(ax)
+                sign = self.cfg.axial_signs[i + 1] if i >= 0 else "+"
+                txt = self._value(val)[0]
+                ang[ax] = txt if sign == "+" else (f"[-{txt}]" if not txt.startswith("-") else txt[1:])
+            self._emit(line, f"G68.2 P1 Q123 I{ang['A']} J{ang['B']} K{ang['C']}")
+        self.plane = True
+        pos = d["pos"]
+        pw = f" P{1 if d['seq'] > 0 else 2}" if d.get("seq") else ""
+        qw = " Q1" if d.get("rot") == "TABLE" else ""
+        if pos == "MOVE":
+            self._emit(line, f"G53.6{pw}{qw}")
+        elif pos == "TURN":
+            self._emit(line, f"G53.1{pw}{qw}")
+        else:
+            self._emit(line, f"G53.2{pw}{qw}")
+            for q, ax in ((120, "a"), (121, "b"), (122, "c")):
+                self._emit(line, f"#<_q{q}> = #<_orient_{ax}>")
+        self.pos = {a: None for a in self.pos}
 
     def _k_CALL_PGM(self, b, **_):
         name = re.sub(r"\.h$", "", b.data["path"].split("/")[-1], flags=re.I)
@@ -635,6 +767,8 @@ class Translator:
         self._emit_m(b, b.data.get("m", []), before=False)
 
     def _k_TRANS(self, b, **_):
+        if self.plane:
+            self.plane_shift = not b.data.get("reset")
         if b.data.get("reset"):
             self._emit(b.line, "G52 X0 Y0 Z0")
         else:
@@ -715,8 +849,10 @@ class Translator:
                 words += ["M4", "M8"]
             elif m == 128:
                 words.append(self.cfg.m128)
+                self.tcp, self.plane_tcp = True, False
             elif m == 129:
                 words.append(self.cfg.m129)
+                self.tcp, self.plane_tcp = False, False
             elif m in (126, 127):
                 self._warn(b, f"M{m} (Rundachsen wegoptimiert) wird ignoriert")
             else:

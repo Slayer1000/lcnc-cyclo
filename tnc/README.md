@@ -21,6 +21,8 @@ Referenz anfahren* → *Alle Achsen* → *Programmlauf* → *Programm wählen* �
 * TNC7-Aufbau mit allen Bereichen, Betriebsarten, Hell/Dunkel
 * Klartext live nach LinuxCNC-G-Code (umschaltbar), `.ngc` direkt bearbeitbar
 * 30+ Zyklen mit Bahnberechnung, dialoggeführtes Formular mit Hilfsbildern
+* `PLANE` (SPATIAL, PROJECTED, EULER, VECTOR, POINTS, RELATIV, AXIAL, RESET; MOVE/TURN/STAY) über die
+  geschwenkte Bearbeitungsebene `G68.2`/`G53.x` von LinuxCNC, Beispiel `examples/4ACHS_PLANE.h`
 * Simulation: Linien, **Abtrag** (Werkstück), **Maschine**, Soll-Ist mit STL
 * Prüfungen: Endschalter, Eilgang im Material, Schaft/Halter, Kopf/Tisch-Kollision
 * Sim-Maschinen: 4-Achs XYZ+B-Schwenkkopf (eigene Kinematik), 5-Achs XYZAC

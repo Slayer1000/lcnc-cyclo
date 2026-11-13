@@ -96,3 +96,67 @@ def test_tracer_matches_linuxcnc(tmp_path):
     assert not tr.errors, tr.errors
     mine = [tuple(round(x, 3) for x in m.points[-1][:3]) for m in tr.moves]
     assert mine == ref
+
+
+def _work_points_rs274(gcode, tmp_path):
+    """Endpunkte aus rs274 in Werkstückkoordinaten (G92/G52 und SET_G68_FRAME angewendet)."""
+    ngc = tmp_path / "p.ngc"
+    ngc.write_text(gcode)
+    ini = tmp_path / "t.ini"
+    var = tmp_path / "t.var"
+    var.write_text("")
+    ini.write_text(f"[RS274NGC]\nSUBROUTINE_PATH = {NGC_DIR}\nPARAMETER_FILE = {var}\n"
+                   "[TRAJ]\nCOORDINATES = XYZB\nLINEAR_UNITS = mm\nANGULAR_UNITS = deg\n")
+    tbl = tmp_path / "t.tbl"
+    tbl.write_text("T1 P1 D6 Z0 ;T1\n")
+    out = tmp_path / "out.txt"
+    proc = subprocess.run([RS274, "-i", str(ini), "-t", str(tbl), "-v", str(var), "-g", str(ngc), str(out)],
+                          capture_output=True, text=True, timeout=120)
+    errs = [l for l in (proc.stdout + proc.stderr).splitlines() if l.strip() and l.strip() != "executing"]
+    assert not errs, errs
+    g92 = [0.0, 0.0, 0.0]
+    frame = None
+    pts = []
+
+    def xf(p):
+        if frame is None:
+            return tuple(round(p[i] + g92[i], 3) for i in range(3))
+        o, r = frame
+        return tuple(round(g92[i] + o[i] + sum(r[i][k] * p[k] for k in range(3)), 3) for i in range(3))
+
+    for line in out.read_text().splitlines():
+        m = re.search(r"SET_G92_OFFSET\(([^)]*)\)", line)
+        if m:
+            g92 = [float(x) for x in m.group(1).split(",")[:3]]
+        m = re.search(r"SET_G68_FRAME\(([^,]+),([^,]+),([^,]+), \[([^\]]*)\], (\d)\)", line)
+        if m:
+            o = [float(m.group(i)) for i in (1, 2, 3)]
+            v = [float(x) for x in m.group(4).split(",")]
+            frame = (o, [v[0:3], v[3:6], v[6:9]]) if m.group(5) == "1" else None
+        if "CANCEL_G68" in line or "G68_FRAME" in line and ", 0)" in line:
+            frame = None
+        m = re.search(r"(STRAIGHT_TRAVERSE|STRAIGHT_FEED)\(([^)]*)\)", line)
+        if m:
+            pts.append(xf([float(x) for x in m.group(2).split(",")[:3]]))
+        m = re.search(r"ARC_FEED\(([^)]*)\)", line)
+        if m:
+            v = [float(x) for x in m.group(1).split(",")]
+            pts.append(xf([v[0], v[1], v[5]]))
+    return pts
+
+
+def test_plane_matches_linuxcnc(tmp_path):
+    """PLANE SPATIAL/EULER/RELATIV/VECTOR/POINTS/PROJECTED/AXIAL + TRANS DATUM in der Ebene."""
+    src = open(os.path.join(os.path.dirname(__file__), "plane_varianten.h")).read()
+    res = translate(src)
+    assert not res.errors, [str(e) for e in res.errors]
+    # G53.2 (Orientierung) braucht die Kinematik der laufenden Steuerung: hier weglassen
+    lines = [l for l in res.gcode.splitlines() if not re.match(r"(G53\.2|#<_q12[012]>|M42[89])", l)]
+    gcode = "\n".join(lines) + "\n"
+    ref = _work_points_rs274(gcode, tmp_path)
+    tr = trace(gcode, [NGC_DIR])
+    assert not tr.errors, tr.errors
+    mine = [tuple(round(x, 3) for x in m.points[-1][:3]) for m in tr.moves]
+    assert len(mine) == len(ref)
+    for a, b in zip(mine, ref):
+        assert max(abs(a[i] - b[i]) for i in range(3)) < 0.002, (a, b)

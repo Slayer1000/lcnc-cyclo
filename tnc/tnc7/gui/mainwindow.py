@@ -95,7 +95,8 @@ class Controller(QObject):
             self.program_dir = os.path.join(TNC_ROOT, "examples")
         sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
         self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
-        self.cfg = TranslatorConfig(m128=ini("TNC", "M128", "M428"), m129=ini("TNC", "M129", "M429"))
+        self.cfg = TranslatorConfig(m128=ini("TNC", "M128", "M428"), m129=ini("TNC", "M129", "M429"),
+                                    rotary_axes="".join(a for a in self.axes if a in "ABC") or "B")
         from ..machines import MACHINES
 
         model = ini("TNC", "MACHINE_MODEL", None if ini_path else "xyzb")
@@ -227,7 +228,9 @@ class Controller(QObject):
         with open(doc.gcode_path, "w", encoding="utf-8") as f:
             f.write(gcode)
         doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
-                           tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()}).trace_text(gcode, doc.gcode_path)
+                           tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()},
+                           orient=self.machine.orient if self.machine is not None else None
+                           ).trace_text(gcode, doc.gcode_path)
         doc.trace_errors = list(doc.trace.errors)
         doc.findings = []
         if self.machine is not None and doc.trace.moves:

@@ -83,6 +83,14 @@ Einzelsatz, Fehlermarken und später den Satzvorlauf.
 | `CYCL DEF 200 …` | `#<_q200> = …` | Zyklusparameter = Q-Parameter, wie an der TNC |
 | `CYCL CALL` / `M99` | `o<tnc_cycl200> call` | Zyklus-Unterprogramm wird in die erzeugte Datei eingebettet: eindeutige Zeilennummern → Cursor bleibt während des Zyklus auf dem Aufrufsatz |
 | `M128` / `FUNCTION TCPM` | `M428` (konfigurierbar `[TNC] M128`) | |
+| `PLANE SPATIAL SPA SPB SPC` | `G68.2 P1 Q123 I J K` | Raumwinkel um feste Achsen (nativ in LinuxCNC) |
+| `PLANE EULER EULPR EULNU EULROT` | `G68.2 P0 Q313 I J K` | Euler-Winkel |
+| `PLANE VECTOR` / `POINTS` / `PROJECTED` | `G68.2 P3 Q1 …` + `G68.2 P3 Q2 …` | Basis- und Normalenvektor; Basis wird wie an der TNC in die Ebene projiziert, Ursprung bleibt der aktive Nullpunkt |
+| `PLANE RELATIV SPx` | `G68.4 P1 …` (ohne aktive Ebene `G68.2`) | inkrementell auf die aktive Ebene |
+| `PLANE AXIAL B` | `G68.2 P1 … J[−B]` | Achswinkel als Raumwinkel, Vorzeichen je Maschine `axial_signs` |
+| `… MOVE` / `TURN` / `STAY` | `G53.6` / `G53.1` / `G53.2` + `#<_q120..122>` | Lösung der Kinematik (`kins_ops.tool`), Q120–Q122 wie TNC |
+| `SEQ+`/`SEQ−` (`SYM±`), `TABLE ROT`, `MB MAX`/`MBn` | `P1`/`P2`, `Q1`, `G53 G0 Z0`/`G91 G0 Z` | Rückzug vor dem Schwenken |
+| `PLANE RESET [MOVE/TURN]` | `G69` (+ Drehachsen auf 0) | `M428` wird vor der Ebene eingeschaltet und mit `RESET` wieder aus |
 | `M13` / `M14` | `M3 M8` / `M4 M8` | M-Funktionen mit Satzende-Wirkung nach der Bewegung |
 | `/` Satz | `o if [#<_tnc_skip> EQ 0]` | Ausblendsatz |
 
@@ -118,9 +126,8 @@ Bereichsverletzungen werden rot markiert.
 - *Sprünge* `FN 9–12 … GOTO LBL`: LinuxCNC kennt kein GOTO. Lösung: Programm mit Sprüngen
   wird als Zustandsautomat übersetzt (`o1 while [#<_tnc_pc> NE -1]` + `if`-Kette je Label) –
   damit ist jeder Sprung abbildbar, strukturierte Fälle werden direkt zu `if`/`while`.
-- `PLANE SPATIAL/PROJECTED/EULER/VECTOR`, `PLANE RESET`, `M144`: über die
-  Tilted-Work-Plane-Remaps von LinuxCNC 2.10 (`G68.2`/`G53.x`, Vorlage
-  `configs/sim/axis/vismach/5axis/bridgemill`).
+- `M144`, `PLANE … DIST`: offen (`PLANE` selbst ist über die native geschwenkte Bearbeitungsebene
+  `G68.2`/`G53.x` des LinuxCNC-Masters umgesetzt, gegen `rs274` und die laufende 4-Achs-Sim geprüft).
 - `CT`, Polarkoordinaten `LP/CP/PA/PR`, FK-Programmierung: Kontur-Modul mit statischer Geometrie.
 - `TRANS DATUM`, `ROT`, `SCALE`, `MIRROR`: G52, G68, Skalierung über Remap.
 - DIN/ISO-Programme (`.i`) abarbeiten: eigener kleiner Übersetzer, G-Code-nah.
@@ -133,7 +140,7 @@ Q-Zuweisungen).
 
 | Stufe | Inhalt | Technik |
 |---|---|---|
-| 1 ✔ | Linienmodell, Rohteil (BLK FORM), abgefahrene Bahn, Werkzeug live | `tracer.py` (RS274-Tracer inkl. G41/G42 wie LinuxCNC, G43-Längenwechsel, G33.1) |
+| 1 ✔ | Linienmodell, Rohteil (BLK FORM), abgefahrene Bahn, Werkzeug live | `tracer.py` (RS274-Tracer inkl. G41/G42 wie LinuxCNC, G43-Längenwechsel, G33.1, G52, geschwenkte Ebene G68.2/G68.4/G69 mit G53.x über `Machine.orient`) |
 | 1b ✔ | Abgleich mit Original-Interpreter | Testsuite: jedes Beispiel durch `rs274` (LinuxCNC-Interpreter) – Endpunkte identisch. `lcnc_preview.py` (gcode-Modul, RendererCanon) vorbereitet, aber M6 stürzt im master noch ab |
 | 2 ✔ | **Abtragssimulation** (Werkstück, Werkzeug, Restmaterial) | `dexel.py`: Z-Dexel-Höhenfeld (numpy), Schaft-/Kugel-/Bohrwerkzeug, geschwenktes Werkzeug als Kugelkette; Software-Renderer ohne OpenGL. Tri-Dexel (Hinterschnitte) und Rust-Kern folgen |
 | 3 ✔ | **Maschinenmodell**, Arbeitsraum, Endschalter | `machines/` (gemeinsame Beschreibung für vismach + TNC-Ansicht), `machinecheck.py` prüft Endschalter je Bahnpunkt |
@@ -189,5 +196,5 @@ reine Software (`basic_sim.tcl`). Zum Vergleich dieselbe Maschine mit Axis
 3. Zyklen: SL 14/20/21/22/23/24 (Kontur-Modul), Taschen/Zapfen 251–257, Bohren 201–209,
    Muster `PATTERN DEF`, Koordinatenumrechnungen
 4. Abtragssimulation (Dexel) in Programmieren und Programmlauf
-5. 5-Achs: `PLANE`, `FUNCTION TCPM` vollständig, `M140`, Maschinenmodell
+5. 5-Achs: ✔ `PLANE` (alle Arten, MOVE/TURN/STAY), ✔ Maschinenmodell; offen: `FUNCTION TCPM` Optionen, `M140`, `M144`
 6. Kollision, CAD-Import über SolidCraft, Antastzyklen (4xx) mit Simulations-Tastsystem

@@ -7,7 +7,10 @@ cursor in der Testsimulation und (später) die Abtragssimulation.
 Unterstützt: G0/G1/G2/G3 (G17, I/J oder R, Helix), G90/G91, G4, G17/18/19 (Bögen nur
 G17), Parameter (#1, #<lokal>, #<_global>, #5420..), Ausdrücke mit Funktionen,
 O-Wörter sub/endsub/call/return, repeat, while, do, if/elseif/else, externe
-Unterprogramme aus SUBROUTINE_PATH.
+Unterprogramme aus SUBROUTINE_PATH, G52, geschwenkte Bearbeitungsebene G68.2/G68.4/G69
+(P0..P3, R) mit Ausrichtung G53.1/G53.2/G53.3/G53.6 über die Maschinenkinematik (``orient``).
+Die Bewegungen werden in Werkstückkoordinaten (G5x) ausgegeben, also bereits durch
+G52 und die geschwenkte Ebene transformiert.
 
 Hinweis: Auf einer Maschine mit installiertem LinuxCNC ist der Original-Interpreter
 (Modul ``gcode``) die Referenz. Dieser Tracer dient der Vorschau ohne LinuxCNC und
@@ -179,10 +182,53 @@ class _Frame:
     label: str
 
 
+def _rot(axis: int, deg: float):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    if axis == 1:
+        return [[1, 0, 0], [0, c, -s], [0, s, c]]
+    if axis == 2:
+        return [[c, 0, s], [0, 1, 0], [-s, 0, c]]
+    return [[c, -s, 0], [s, c, 0], [0, 0, 1]]
+
+
+def _mm(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def _mv(a, v):
+    return [sum(a[i][k] * v[k] for k in range(3)) for i in range(3)]
+
+
+def _mtv(a, v):  # transponiert * v
+    return [sum(a[k][i] * v[k] for k in range(3)) for i in range(3)]
+
+
+def _unit(v):
+    n = math.sqrt(sum(x * x for x in v))
+    if n < 1e-12:
+        raise ValueError("Nullvektor in G68.2")
+    return [x / n for x in v]
+
+
+def _cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def _frame(xd, zd):
+    x = _unit(xd)
+    z = list(zd)
+    d = sum(x[i] * z[i] for i in range(3))
+    z = _unit([z[i] - d * x[i] for i in range(3)])
+    y = _cross(z, x)
+    return [[x[i], y[i], z[i]] for i in range(3)]  # Spalten = Achsen der Ebene
+
+
 class Tracer:
     def __init__(self, subroutine_path: list[str] | None = None, max_moves: int = 500000, arc_seg_deg: float = 6.0,
-                 tool_lengths: dict | None = None, tool_radii: dict | None = None):
+                 tool_lengths: dict | None = None, tool_radii: dict | None = None, orient=None):
         self.subpath = subroutine_path or []
+        # orient(normale) -> {"B": winkel, ...}: Drehachsstellung für G53.x (Maschinenmodell)
+        self.orient = orient
         self.tool_radii = tool_radii or {}
         # Werkzeuglängen {T: L}: G43 ändert die Programm-Z-Position, die Maschine bleibt stehen
         self.tool_lengths = tool_lengths or {}
@@ -268,6 +314,10 @@ class Tracer:
         self.known = False
         self.comp = None  # (seite +1 links / -1 rechts, radius)
         self.comp_buf = []
+        self.base_shift = [0.0, 0.0, 0.0]  # G52/G92 unter der Ebene
+        self.twp = None  # (Ursprung in G5x, Drehmatrix) der geschwenkten Ebene
+        self.plane_shift = [0.0, 0.0, 0.0]  # G52 in der Ebene
+        self.twp_pending = None  # mehrsätzige G68.2 P2/P3-Definition
         main = _File(path, text.splitlines())
         self._index_subs(main)
         self.frames = [_Frame(main, -1, {}, -1, "")]
@@ -419,8 +469,158 @@ class Tracer:
                 i += m.end()
         return out
 
+    # -- Koordinatensysteme: Programm (in der Ebene) <-> Werkstück (G5x)
+    def _to_work(self, p):
+        if self.twp is None:
+            return [p[i] + self.base_shift[i] for i in range(3)]
+        o, r = self.twp
+        v = _mv(r, [p[i] + self.plane_shift[i] for i in range(3)])
+        return [o[i] + v[i] for i in range(3)]
+
+    def _from_work(self, w):
+        if self.twp is None:
+            return [w[i] - self.base_shift[i] for i in range(3)]
+        o, r = self.twp
+        v = _mtv(r, [w[i] - o[i] for i in range(3)])
+        return [v[i] - self.plane_shift[i] for i in range(3)]
+
+    def _xf(self, mv: Move) -> Move:
+        if self.twp is None and not any(self.base_shift):
+            return mv
+        mv.points = [tuple(self._to_work(p[:3])) + tuple(p[3:]) for p in mv.points]
+        return mv
+
+    def _set_frame(self, twp):
+        w = self._to_work(self.pos[:3])
+        self.twp = twp
+        if twp is None:
+            self.plane_shift = [0.0, 0.0, 0.0]
+        self.pos[:3] = self._from_work(w)
+
+    def _special(self, words, gs, main_line) -> bool:
+        """G52, G68.x/G69, G53.x, G12.1/G13.1. -> True wenn behandelt."""
+        wd = {l: v for l, v in words if l != "G"}
+        if 52.0 in gs:
+            w = self._to_work(self.pos[:3])
+            tgt = self.plane_shift if self.twp is not None else self.base_shift
+            for i, a in enumerate("XYZ"):
+                if a in wd:
+                    tgt[i] = wd[a]
+            self.pos[:3] = self._from_work(w)
+            return True
+        if 69.0 in gs:
+            self._set_frame(None)
+            self.twp_pending = None
+            return True
+        if 12.1 in gs or 13.1 in gs:
+            return True
+        if 68.3 in gs:
+            self.res.messages.append("G68.3 (Ebene aus der Werkzeugachse) wird in der Vorschau nicht dargestellt")
+            return True
+        if 68.2 in gs or 68.4 in gs:
+            self._g68(wd, relative=68.4 in gs)
+            return True
+        for g in (53.1, 53.2, 53.3, 53.6):
+            if g in gs:
+                self._g53x(g, wd, main_line)
+                return True
+        return False
+
+    def _g68(self, wd, relative):
+        if relative and self.twp is None:
+            raise ValueError("G68.4 ohne aktive Ebene")
+        p = int(wd.get("P", 0))
+        xyz = [wd.get(a, 0.0) for a in "XYZ"]
+        rr = wd.get("R", 0.0)
+        r = None
+        if p in (0, 1):
+            q = str(int(wd.get("Q", 313 if p == 0 else 123)))
+            if len(q) != 3 or any(c not in "123" for c in q):
+                raise ValueError(f"G68.2 Q{q} ungültig")
+            ang = [wd.get(a, 0.0) for a in "IJK"]
+            r = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+            for k in range(3):
+                m = _rot(int(q[k]), ang[k])
+                r = _mm(r, m) if p == 0 else _mm(m, r)
+        elif p == 3:
+            q = int(wd.get("Q", 1))
+            if q == 1:
+                self.twp_pending = {"P": 3, "xyz": xyz, "x": [wd.get(a, 0.0) for a in "IJK"], "R": rr}
+                return
+            pend = self.twp_pending
+            if not pend or pend.get("P") != 3:
+                raise ValueError("G68.2 P3 Q2 ohne Q1")
+            self.twp_pending = None
+            r = _frame(pend["x"], [wd.get(a, 0.0) for a in "IJK"])
+            xyz, rr = pend["xyz"], pend["R"]
+        elif p == 2:
+            q = int(wd.get("Q", 1))
+            pend = self.twp_pending if self.twp_pending and self.twp_pending.get("P") == 2 else {"P": 2, "R": 0.0}
+            pend[q] = xyz
+            pend["R"] = pend["R"] or rr
+            self.twp_pending = pend
+            if q != 3:
+                return
+            self.twp_pending = None
+            p1, p2, p3 = pend[1], pend[2], pend[3]
+            xd = [p2[i] - p1[i] for i in range(3)]
+            yd = [p3[i] - p1[i] for i in range(3)]
+            r = _frame(xd, _cross(xd, yd))
+            if 0 in pend:  # Q0: Verschiebung entlang der Ebene (nach R)
+                r2 = _mm(r, _rot(3, pend["R"]))
+                sh = _mv(r2, pend[0])
+                p1 = [p1[i] + sh[i] for i in range(3)]
+            xyz, rr = p1, pend["R"]
+        else:
+            raise ValueError(f"G68.2 P{p} nicht unterstützt")
+        if rr:
+            r = _mm(r, _rot(3, rr))
+        if relative:
+            o_old, r_old = self.twp
+            v = _mv(r_old, xyz)
+            o = [o_old[i] + v[i] for i in range(3)]
+            r = _mm(r_old, r)
+        else:
+            o = [self.base_shift[i] + xyz[i] for i in range(3)]
+        self._set_frame((o, r))
+
+    def _g53x(self, g, wd, main_line):
+        if self.twp is None:
+            raise ValueError(f"G{g} ohne geschwenkte Ebene (G68.2)")
+        normal = [row[2] for row in self.twp[1]]
+        if self.orient is None:
+            self.res.messages.append(f"G{g}: kein Maschinenmodell, Drehachsen in der Vorschau nicht gestellt")
+            return
+        try:
+            sol = self.orient(normal)
+        except ValueError as e:
+            raise ValueError(f"G{g}: {e}")
+        new = list(self.pos)
+        for ax, v in sol.items():
+            new[AXES.index(ax)] = v
+        if g == 53.2:
+            for i, ax in enumerate("XYZABC"):
+                val = new[i]
+                self.globals[f"_orient_{ax.lower()}"] = val
+                self.numbered[5071 + i] = val
+            self.globals["_orient_valid"] = 1.0
+            self.numbered[5080] = 1.0
+            return
+        if g == 53.3:
+            for i, a in enumerate("XYZ"):
+                if a in wd:
+                    new[i] = wd[a]
+        self._add(Move("rapid", main_line, [tuple(self.pos[:6]), tuple(new[:6])], self.feed, self.tool))
+        self.pos = new
+        if g == 53.1:  # Linearachsen bleiben stehen: die Spitze schwenkt mit -> Lage unbekannt
+            self.known = False
+
     def _exec_line(self, line: str, main_line: int) -> bool:
         words = self._words(line)
+        gs = {round(v, 1) for l, v in words if l == "G"}
+        if gs & {52.0, 69.0, 12.1, 13.1, 68.2, 68.3, 68.4, 53.1, 53.2, 53.3, 53.6}:
+            if self._special(words, gs, main_line):
+                return False
         target = list(self.pos)
         has_axis = False
         ij = {}
@@ -486,6 +686,13 @@ class Tracer:
                 self._flush_comp(None)
                 self.comp = (side, rad) if rad > 0 else None
                 self.comp_buf = []
+        if has_axis and 53.0 in gs:
+            # Maschinenkoordinaten: Lage im Werkstücksystem unbekannt (Vorschau ohne Maschinenmodell)
+            for i, a in enumerate(AXES):
+                if i >= 3 and target[i] != self.pos[i]:
+                    self.pos[i] = target[i]
+            self.known = False
+            return False
         if has_axis:
             if self.motion in (2, 3):
                 self._arc(target, ij, r, main_line)
@@ -505,7 +712,7 @@ class Tracer:
         comp, self.comp = self.comp, None
         if not buf:
             if exit_mv:
-                self.res.moves.append(exit_mv)
+                self.res.moves.append(self._xf(exit_mv))
             return
         side, rad = comp
         verts = [(buf[0].points[0], buf[0].line, buf[0].kind, buf[0].feed)]
@@ -563,12 +770,12 @@ class Tracer:
             out.append((end, verts[b][1], verts[b][2], verts[b][3]))
         prev = cur
         for pt, line, kind, feed in out:
-            self.res.moves.append(Move("rapid" if kind == "rapid" else "feed", line, [tuple(prev[:6]), tuple(pt[:6])],
-                                       feed, self.tool))
+            self.res.moves.append(self._xf(Move("rapid" if kind == "rapid" else "feed", line,
+                                                [tuple(prev[:6]), tuple(pt[:6])], feed, self.tool)))
             prev = pt
         if exit_mv:
             exit_mv.points[0] = tuple(prev[:6])
-            self.res.moves.append(exit_mv)
+            self.res.moves.append(self._xf(exit_mv))
 
     def _arc(self, target, ij, r, line):
         if self.plane != 17:
@@ -623,7 +830,7 @@ class Tracer:
         if self.comp is not None:
             self.comp_buf.append(mv)
             return
-        self.res.moves.append(mv)
+        self.res.moves.append(self._xf(mv))
 
     def _bounds(self):
         pts = [p for m in self.res.moves if m.kind != "rapid" for p in m.points]

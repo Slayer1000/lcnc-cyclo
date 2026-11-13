@@ -86,3 +86,32 @@ def test_soll_ist_with_stl(tmp_path):
     diff = zm.h - tgt
     assert np.nanmax(diff) == pytest.approx(5, abs=0.01)  # Restmaterial (nicht abgefräst)
     assert np.nanmin(diff) == pytest.approx(0, abs=0.01)  # gefräster Streifen liegt auf Maß
+
+
+def test_plane_example_on_b_head():
+    """4ACHS_PLANE.h: Schräge 30° mit PLANE SPATIAL, B-Kopf, Bohrungen senkrecht zur Schräge."""
+    from tnc7 import NGC_DIR
+    from tnc7.klartext import translate
+    from tnc7.sim.machinecheck import default_datum
+
+    m = xyzb_fahrstaender()
+    src = open(os.path.join(os.path.dirname(__file__), "..", "examples", "4ACHS_PLANE.h")).read()
+    r = translate(src)
+    assert not r.errors
+    tools = {1: {"R": 3, "L": 40, "T_ANGLE": 118, "LCUTS": 30}, 3: {"R": 10, "L": 60, "LCUTS": 8}}
+    t = Tracer([NGC_DIR], tool_lengths={k: v["L"] for k, v in tools.items()}, orient=m.orient).trace_text(r.gcode)
+    assert not t.errors, t.errors
+    assert any(abs(p[4] + 30) < 1e-6 for mv in t.moves for p in mv.points)  # SPB+30 -> B-30 auf diesem Kopf
+    zm = ZMap.from_stock(r.stock["min"], r.stock["max"])
+    zm.run(t.moves, {k: ToolShape.from_table(v) for k, v in tools.items()})
+    assert not zm.events, zm.events
+    # Schräge: an der rechten Kante (X120) ca. 20*tan(30) = 11,5 mm tief, links davon unberührt
+    j = zm.ny // 2
+    assert zm.h[j, -1] < -9.5 and abs(zm.h[j, zm.nx // 2]) < 1e-6
+    assert not check_program(m, t.moves, tools, default_datum(m, r.stock), r.stock)
+
+
+def test_plane_orient_rejects_y_tilt():
+    m = xyzb_fahrstaender()
+    t = Tracer(orient=m.orient).trace_text("G68.2 P1 I20 J0 K0\nG53.1\n")
+    assert t.errors and "nicht erreichbar" in t.errors[0]

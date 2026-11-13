@@ -42,6 +42,23 @@ class Machine:
     def pivot_length(self) -> float:
         return self.pivot[2]
 
+    def orient(self, normal) -> dict:
+        """Drehachsstellung, mit der die Werkzeugachse auf ``normal`` steht (wie G53.1 der Kinematik).
+
+        Schwenkkopf um Y: Werkzeugachse (Spitze -> Halter) = (-s sin B, 0, cos B).
+        """
+        import math
+
+        nx, ny, nz = normal
+        if abs(ny) > 1e-6 * max(1.0, math.sqrt(nx * nx + ny * ny + nz * nz)):
+            raise ValueError("Die Ebenennormale ist mit der B-Achse nicht erreichbar (Y-Anteil)")
+        s = -1.0 if self.b_direction < 0 else 1.0
+        b = s * math.degrees(math.atan2(-nx, nz))
+        lo, hi = self.limits.get("B", (-360.0, 360.0))
+        if not lo - 1e-9 <= b <= hi + 1e-9:
+            raise ValueError(f"B{b:.3f} außerhalb des Verfahrbereichs")
+        return {"B": b}
+
 
 def xyzb_fahrstaender() -> Machine:
     """4-Achs-Maschine: Tisch X 1000 / Sattel Y 500, Z 700, Schwenkkopf B ±180° (Achse parallel zu Y)."""

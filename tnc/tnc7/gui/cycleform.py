@@ -82,8 +82,19 @@ class _ValueDelegate(QStyledItemDelegate):
                 cb.addItem(f"{a}  {b}", a)
             return cb
         ed = QLineEdit(parent)
-        ed.setFont(QFont("DejaVu Sans Mono", 11))
+        ed.setFont(self.form.tree.font())
         return ed
+
+    def updateEditorGeometry(self, ed, option, index):
+        # mindestens so hoch wie das Eingabefeld selbst, mittig auf der Zeile
+        r = option.rect
+        h = max(r.height(), ed.sizeHint().height())
+        ed.setGeometry(r.x(), r.y() + (r.height() - h) // 2, r.width(), h)
+
+    def sizeHint(self, option, index):
+        sz = super().sizeHint(option, index)
+        sz.setHeight(max(sz.height(), option.fontMetrics.height() + 12))
+        return sz
 
     def setEditorData(self, ed, index):
         v = index.data(Qt.EditRole) or ""
@@ -356,7 +367,7 @@ class CycleFormWS(Workspace):
             it = QTreeWidgetItem(["", f"Q{p.q}  {p.label or p.prompt}", v, p.unit])
             it.setData(0, Q_ROLE, p.q)
             it.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsEditable)
-            it.setFont(2, QFont("DejaVu Sans Mono", 11))
+            it.setFont(2, QFont("DejaVu Sans Mono", self.tree.font().pointSize()))
             if missing:
                 it.setForeground(2, QColor("#b06000"))
                 it.setToolTip(2, "fehlt im Satz – Vorgabewert, wird beim Bestätigen eingetragen")

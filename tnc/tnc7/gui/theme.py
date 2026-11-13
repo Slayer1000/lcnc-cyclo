@@ -131,6 +131,12 @@ QPushButton:checked {{ background: {p.button_pressed}; border-color: {p.accent};
 QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {{
     background: {p.editor_bg}; border: 1px solid {p.border}; border-radius: 3px; padding: 4px;
 }}
+/* Eingabefelder in Tabellen/Formularen: ohne Innenabstand, sonst schneidet die Zeile die Zahl ab */
+QAbstractItemView QLineEdit, QAbstractItemView QComboBox, QAbstractItemView QSpinBox,
+QAbstractItemView QDoubleSpinBox {{
+    padding: 0px 3px; margin: 0px; border: 2px solid {p.accent}; border-radius: 0px;
+}}
+QTreeView::item, QTableView::item {{ padding: 3px 2px; }}
 QPlainTextEdit, QTextEdit {{ background: {p.editor_bg}; border: none; selection-background-color: {p.accent}; }}
 QTableView, QTreeView, QListView {{
     background: {p.editor_bg}; alternate-background-color: {p.panel_head}; gridline-color: {p.border};

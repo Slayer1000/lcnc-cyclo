@@ -157,3 +157,38 @@ def test_format_cycle_block_fills_missing_and_groups():
     groups = {p.q: param_group(p) for p in c.params}
     assert groups[201] == "Geometrie" and groups[206] == "Standard" and groups[200] == "Sicherheit"
     assert groups[211] == "Erweitert"
+
+
+def test_dialog_l_block_ent_defaults_and_end_in_contour():
+    from tnc7.klartext import dialog as kd
+
+    d = kd.Draft("L")
+    st = d.steps
+    kd.apply(d, st[0], "x10 iy-5,5 z q3")
+    kd.apply(d, st[1], "")  # ENT -> R0
+    kd.apply(d, st[2], "")  # ENT -> FMAX
+    kd.apply(d, st[3], "3 8")
+    assert kd.format_draft(d) == "L X+10 IY-5.5 Z+Q3 R0 FMAX M3 M8"
+    lines = ["0 BEGIN PGM T MM", "1 TOOL CALL 1 Z", "2 L X+0 Y+0 RL F600", "3 L Y+50"]
+    assert kd.active_comp(lines, 4) == "RL"
+    d = kd.Draft("L")
+    kd.apply(d, d.steps[0], "X+20")
+    kd.fill_defaults(d, kd.active_comp(lines, 4))  # END in der Kontur: R/F bleiben modal
+    assert kd.format_draft(d) == "L X+20"
+    kd.fill_defaults(d, None)
+    assert kd.format_draft(d) == "L X+20 R0 FMAX"
+
+
+def test_dialog_parse_and_rewrite_keeps_comment():
+    from tnc7.klartext import dialog as kd
+
+    d = kd.parse_line("3 TOOL CALL 1 Z S3000 F200 ; Bohrer")
+    assert d.kind == "TOOL CALL" and d.comment == "; Bohrer"
+    kd.apply(d, d.steps[2], "4500")
+    assert kd.format_draft(d) == "TOOL CALL 1 Z S4500 F200"
+    assert kd.parse_line("5 CYCL DEF 200 BOHREN ~") is None
+    d = kd.parse_line("7 CR X+5 IY-3 R-20 DR- RL F100")
+    assert kd.format_draft(d) == "CR X+5 IY-3 R-20 DR- RL F100"
+    import pytest
+    with pytest.raises(kd.InputError):
+        kd.apply(d, d.steps[3], "RX")

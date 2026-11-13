@@ -5,16 +5,22 @@ from __future__ import annotations
 import os
 import re
 
-from PyQt5.QtCore import QRegularExpression, Qt, QTimer, pyqtSignal
+from PyQt5.QtCore import QEvent, QRegularExpression, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QSyntaxHighlighter, QTextCharFormat, QTextCursor, QTextFormat
 from PyQt5.QtWidgets import (
-    QButtonGroup, QGridLayout, QLabel, QListWidget, QPlainTextEdit, QPushButton,
-    QTextEdit, QVBoxLayout,
+    QButtonGroup, QFrame, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPlainTextEdit,
+    QPushButton, QTextEdit, QVBoxLayout, QWidget,
 )
 
+from ..klartext import dialog as kd
 from ..klartext.cycles import template_for
 from ..klartext.format import TEMPLATES, renumber
 from .frame import Workspace
+from .keys import ACTIONS, KeyMap
+
+_BLOCKNR = re.compile(r"^\s*(\d+)\s*")
+_NAV_KEYS = {Qt.Key_Up, Qt.Key_Down, Qt.Key_Left, Qt.Key_Right, Qt.Key_PageUp, Qt.Key_PageDown, Qt.Key_Home,
+             Qt.Key_Tab, Qt.Key_Backtab}
 
 
 def _fmt(color, bold=False, italic=False):
@@ -116,6 +122,87 @@ class CodeEdit(QPlainTextEdit):
         self.setExtraSelections(sels)
 
 
+class _DialogInput(QLineEdit):
+    """Eingabefeld der Dialogzeile: ENT, NO ENT (Umschalt+Enter), END (Ende), Esc = abbrechen."""
+
+    def __init__(self, bar):
+        super().__init__()
+        self.bar = bar
+
+    def keyPressEvent(self, ev):
+        k, mods = ev.key(), ev.modifiers()
+        if k in (Qt.Key_Return, Qt.Key_Enter):
+            self.bar.pws.dialog_action("NO ENT" if mods & Qt.ShiftModifier else "ENT")
+        elif k == Qt.Key_End and not mods & Qt.ControlModifier:
+            self.bar.pws.dialog_action("END")
+        elif k == Qt.Key_Escape:
+            self.bar.pws.dialog_action("DEL")
+        elif k == Qt.Key_Up:
+            self.bar.pws.dialog_step(-1)
+        elif k == Qt.Key_Down:
+            self.bar.pws.dialog_step(+1)
+        else:
+            super().keyPressEvent(ev)
+
+
+class DialogBar(QFrame):
+    """Dialogzeile über dem Programm: Frage, Eingabe, Auswahlknöpfe und Hinweis (wie die TNC-Dialogzeile)."""
+
+    def __init__(self, pws):
+        super().__init__()
+        self.pws = pws
+        self.setObjectName("DialogBar")
+        self.setStyleSheet("#DialogBar { border-top: 2px solid #f39200; border-bottom: 1px solid #c8ccd1; }")
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(8, 4, 8, 4)
+        lay.setSpacing(2)
+        row = QHBoxLayout()
+        self.prompt = QLabel("")
+        self.prompt.setFont(QFont("DejaVu Sans", 12, QFont.Bold))
+        row.addWidget(self.prompt)
+        self.input = _DialogInput(self)
+        self.input.setFont(QFont("DejaVu Sans Mono", 12))
+        self.input.setMinimumWidth(220)
+        row.addWidget(self.input, 1)
+        self.choices = QHBoxLayout()
+        row.addLayout(self.choices)
+        for txt, act in (("ENT", "ENT"), ("NO ENT", "NO ENT"), ("END ▢", "END")):
+            b = QPushButton(txt)
+            b.setFocusPolicy(Qt.NoFocus)
+            b.clicked.connect(lambda _=False, a=act: self.pws.dialog_action(a))
+            row.addWidget(b)
+        lay.addLayout(row)
+        self.hint = QLabel("")
+        self.hint.setStyleSheet("color: gray")
+        lay.addWidget(self.hint)
+        self.hide()
+
+    def show_step(self, title, step, value, error=""):
+        self.prompt.setText(f"{title}:  {step.prompt}")
+        self.input.setText(value)
+        self.input.selectAll()
+        while self.choices.count():
+            w = self.choices.takeAt(0).widget()
+            if w:
+                w.setParent(None)
+        opts = list(step.choices)
+        if step.kind == "feed":
+            opts = ["FMAX", "FAUTO"]
+        for o in opts:
+            b = QPushButton({"+": "DR+", "-": "DR-"}.get(o, o) if step.key == "DR" else o)
+            b.setFocusPolicy(Qt.NoFocus)
+            b.clicked.connect(lambda _=False, o=o: self.pws.dialog_choose(o))
+            self.choices.addWidget(b)
+        if error:
+            self.hint.setText("⚠ " + error)
+            self.hint.setStyleSheet("color: #d23b2f; font-weight: bold")
+        else:
+            self.hint.setText(step.hint + "   ·   ENT übernehmen, Umschalt+Enter NO ENT, Ende = END, Esc = abbrechen")
+            self.hint.setStyleSheet("color: gray")
+        self.show()
+        self.input.setFocus()
+
+
 class ProgramWS(Workspace):
     """Programm-Arbeitsbereich. Ansicht umschaltbar: Klartext | G-Code (übersetzt).
 
@@ -140,9 +227,22 @@ class ProgramWS(Workspace):
             self.head_tools.addWidget(b)
         self.btn_kt.setChecked(True)
         self.view_group.idClicked.connect(self._switch)
+        self.btn_dialog = QPushButton("Klartext-Editor")
+        self.btn_dialog.setCheckable(True)
+        self.btn_dialog.setChecked(True)
+        self.btn_dialog.setToolTip("Ein: Eingabe über Funktionstasten und Dialog wie an der TNC\n"
+                                   "Aus: freier Texteditor")
+        self.btn_dialog.toggled.connect(self._dialog_mode_changed)
+        self.btn_dialog.setVisible(not read_only)
+        self.head_tools.insertWidget(0, self.btn_dialog)
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
+        self.dbar = DialogBar(self)
+        lay.addWidget(self.dbar)
+        self.keymap = KeyMap(getattr(ctrl, "key_overrides", None))
+        self.dlg = None  # aktiver Dialog: {"draft", "i", "line", "new", "orig"}
+        self._writing = False
         self.edit = CodeEdit(pal)
         self.edit.setReadOnly(read_only)
         self.gview = CodeEdit(pal)
@@ -161,7 +261,10 @@ class ProgramWS(Workspace):
         self._timer.setInterval(400)
         self._timer.timeout.connect(self.textChanged)
         self.edit.textChanged.connect(self._timer.start)
+        self.edit.installEventFilter(self)
+        self.edit.cursorPositionChanged.connect(self._dialog_cursor_moved)
         self.doc = None
+        self._dialog_mode_changed(True)
 
     # Dokument ------------------------------------------------------------
     def set_document(self, doc):
@@ -170,6 +273,9 @@ class ProgramWS(Workspace):
         self.edit.setPlainText(doc.text if doc else "")
         self.edit.blockSignals(False)
         is_ngc = bool(doc and doc.kind == "ngc")
+        self._close_dialog()
+        self.btn_dialog.setVisible(not self.read_only and not is_ngc)
+        self._dialog_mode_changed(self.btn_dialog.isChecked())
         self.btn_kt.setText("G-Code" if is_ngc else "Klartext")
         self.btn_g.setVisible(not is_ngc)
         self.hl_kt.setDocument(None if is_ngc else self.edit.document())
@@ -261,51 +367,358 @@ class ProgramWS(Workspace):
             if dlg.chosen.cycle is not None and self.on_cycle_inserted:
                 self.on_cycle_inserted()
 
-    def renumber(self, keep_line=None):
+    def renumber(self, keep_line=None, join=False):
+        """Satznummern neu; join=True hängt es an den vorigen Bearbeitungsschritt (ein Rückgängig)."""
         line = keep_line if keep_line is not None else self.current_line()
-        self.edit.setPlainText(renumber(self.edit.toPlainText()))
+        old = self.edit.toPlainText()
+        new = renumber(old)
+        if new != old:
+            self._writing = True
+            c = QTextCursor(self.edit.document())
+            if join:
+                c.joinPreviousEditBlock()
+            else:
+                c.beginEditBlock()
+            c.select(QTextCursor.Document)
+            c.insertText(new)
+            c.endEditBlock()
+            self._writing = False
         blk = self.edit.document().findBlockByNumber(line)
         if blk.isValid():
             self.edit.setTextCursor(QTextCursor(blk))
 
+    # Klartext-Dialog (Funktionstasten wie an der TNC) ----------------------------
+    def dialog_enabled(self) -> bool:
+        return (not self.read_only and self.btn_dialog.isChecked() and not (self.doc and self.doc.kind == "ngc"))
+
+    def _dialog_mode_changed(self, on):
+        on = self.dialog_enabled()
+        if on:
+            self.edit.setReadOnly(True)
+            self.edit.setTextInteractionFlags(Qt.TextSelectableByKeyboard | Qt.TextSelectableByMouse)
+        else:
+            self._close_dialog()
+            self.edit.setReadOnly(self.read_only)
+            if not self.read_only:
+                self.edit.setTextInteractionFlags(Qt.TextEditorInteraction)
+
+    def eventFilter(self, obj, ev):
+        if obj is self.edit and ev.type() == QEvent.KeyPress and self.dialog_enabled():
+            return self._editor_key(ev)
+        return super().eventFilter(obj, ev)
+
+    def _editor_key(self, ev) -> bool:
+        k, mods = ev.key(), ev.modifiers()
+        if k in _NAV_KEYS or (mods & Qt.ControlModifier and k in (Qt.Key_End, Qt.Key_Home)):
+            return False  # Cursor bewegen
+        if mods & Qt.ControlModifier:
+            if k == Qt.Key_Z:
+                self.edit.document().undo()
+                return True
+            if k == Qt.Key_Y:
+                self.edit.document().redo()
+                return True
+            return False  # Strg+C, Strg+A, Strg+S ... normal
+        act = self.keymap.action(ev)
+        if act is None:
+            if ev.text() and ev.text().isprintable():
+                self.set_status(f"Taste „{ev.text()}“ ist im Klartext-Editor nicht belegt – Satz über "
+                                f"Funktionstaste beginnen (z. B. {self.keymap.label('L')} = L).", error=True)
+            return True
+        self.do_action(act)
+        return True
+
+    def set_status(self, text, error=False):
+        if hasattr(self.ctrl, "notify") and error:
+            pass
+        self.dbar.hint.setText(text)
+        self.dbar.hint.setStyleSheet("color: #d23b2f" if error else "color: gray")
+        self.dbar.hint.setVisible(True)
+        if self.dlg is None:
+            self.dbar.prompt.setText("")
+            self.dbar.input.hide()
+            self.dbar.show()
+            QTimer.singleShot(4000, lambda: self.dlg is None and self.dbar.hide())
+
+    def do_action(self, act: str):
+        """Aktion einer TNC-Taste (PC-Tastatur, Bildschirm-Tastatur oder später Matrixtastatur)."""
+        if self.read_only:
+            return
+        if not self.dialog_enabled():
+            # freier Editor: Funktionstasten fügen die Vorlage ein
+            if act in TEMPLATES:
+                self.insert_block(TEMPLATES[act])
+            elif act in ("CYCL DEF", "CYCL CALL", "SPEC FCT"):
+                self.open_insert({"CYCL DEF": "cycl_def", "CYCL CALL": "cycl_call", "SPEC FCT": "spec"}[act])
+            return
+        if act in ("ENT", "NO ENT", "END") and self.dlg is not None:
+            self.dialog_action(act)
+            return
+        if act == "DEL":
+            if self.dlg is not None:
+                self.dialog_action("DEL")
+            else:
+                self.delete_current_block()
+            return
+        if self.dlg is not None:
+            self.dialog_action("END")  # neue Funktionstaste beendet den laufenden Satz
+            if self.dlg is not None:
+                return  # Pflichtangabe fehlt noch
+        if act in kd.DIALOGS:
+            self.start_new(act)
+        elif act in ("CYCL DEF", "CYCL CALL", "SPEC FCT"):
+            self.open_insert({"CYCL DEF": "cycl_def", "CYCL CALL": "cycl_call", "SPEC FCT": "spec"}[act])
+        elif act in ("ENT", "GOTO"):
+            self.start_edit(self.current_line())
+        elif act == "END":
+            pass
+        else:
+            self.set_status(f"{act.replace(chr(10), ' ')}: noch nicht verfügbar", error=True)
+
+    # Satzgrenzen
+    def _block_range(self, line):
+        """(erste, letzte Zeile) des NC-Satzes, der Zeile ``line`` enthält (mehrzeilig mit ~)."""
+        doc = self.edit.document()
+        first = line
+        while first > 0 and doc.findBlockByNumber(first - 1).text().rstrip().endswith("~"):
+            first -= 1
+        last = first
+        while doc.findBlockByNumber(last).text().rstrip().endswith("~") and last + 1 < doc.blockCount():
+            last += 1
+        return first, last
+
+    def _replace_line(self, line, text):
+        blk = self.edit.document().findBlockByNumber(line)
+        c = QTextCursor(blk)
+        c.movePosition(QTextCursor.EndOfBlock, QTextCursor.KeepAnchor)
+        self._writing = True
+        c.insertText(text)
+        self._writing = False
+
+    def start_new(self, kind: str):
+        doc = self.edit.document()
+        cur = self.current_line()
+        _, last = self._block_range(cur)
+        at = last + 1
+        txt = doc.findBlockByNumber(last).text().upper()
+        if "END PGM" in txt:
+            at = self._block_range(last)[0]  # nie hinter END PGM
+        if "BEGIN PGM" in doc.findBlockByNumber(0).text().upper():
+            at = max(at, 1)
+        draft = kd.Draft(kind)
+        self._writing = True
+        if at >= doc.blockCount():
+            c = QTextCursor(doc)
+            c.movePosition(QTextCursor.End)
+            c.insertText("\n0 " + kind)
+        else:
+            c = QTextCursor(doc.findBlockByNumber(at))
+            c.insertText("0 " + kind + "\n")
+        self._writing = False
+        self.renumber(keep_line=at, join=True)
+        self.dlg = {"draft": draft, "i": 0, "line": at, "new": True, "orig": None}
+        self._write_draft()
+        self._show_step()
+
+    def start_edit(self, line: int):
+        first, last = self._block_range(line)
+        text = self.edit.document().findBlockByNumber(first).text()
+        if first != last or re.search(r"CYCL DEF", text, re.I):
+            if re.search(r"CYCL DEF", text, re.I):
+                self.set_status("Zyklus: Werte im Formular eingeben, Abschluss mit „Bestätigen“")
+                return
+        draft = kd.parse_line(text)
+        if draft is None:
+            self.set_status("Dieser Satz kann nicht im Dialog geändert werden – Klartext-Editor ausschalten, "
+                            "um ihn als Text zu bearbeiten.", error=True)
+            return
+        self.dlg = {"draft": draft, "i": 0, "line": first, "new": False, "orig": text}
+        self._show_step()
+
+    def _write_draft(self):
+        d = self.dlg
+        blk = self.edit.document().findBlockByNumber(d["line"])
+        m = _BLOCKNR.match(blk.text())
+        num = m.group(1) if m else "0"
+        body = kd.format_draft(d["draft"], kd.next_free_label(self.edit.toPlainText()))
+        if d["draft"].comment:
+            body += " " + d["draft"].comment
+        self._replace_line(d["line"], f"{num} {body}")
+        self.edit.setTextCursor(QTextCursor(self.edit.document().findBlockByNumber(d["line"])))
+
+    def _show_step(self, error=""):
+        d = self.dlg
+        step = d["draft"].steps[d["i"]]
+        self.dbar.input.show()
+        self.dbar.show_step(d["draft"].kind, step, kd.step_value_text(d["draft"], step), error)
+
+    def dialog_step(self, delta):
+        if self.dlg is None:
+            return
+        self.dlg["i"] = max(0, min(self.dlg["i"] + delta, len(self.dlg["draft"].steps) - 1))
+        self._show_step()
+
+    def dialog_choose(self, value):
+        self.dbar.input.setText(value)
+        self.dialog_action("ENT")
+
+    def dialog_action(self, act):
+        d = self.dlg
+        if d is None:
+            return
+        draft = d["draft"]
+        step = draft.steps[d["i"]]
+        text = self.dbar.input.text()
+        try:
+            if act == "ENT":
+                kd.apply(draft, step, text, editing=not d["new"])
+            elif act == "NO ENT":
+                kd.no_ent(draft, step)
+            elif act == "END":
+                if text.strip() and text.strip() != kd.step_value_text(draft, step):
+                    kd.apply(draft, step, text, editing=not d["new"])
+                missing = [i for i, s in enumerate(draft.steps) if s.required and s.key not in draft.values]
+                if missing:
+                    d["i"] = missing[0]
+                    self._write_draft()
+                    self._show_step("Eingabe erforderlich")
+                    return
+                if d["new"]:  # fehlende Angaben mit Vorgabewerten ergänzen
+                    kd.fill_defaults(draft, kd.active_comp(self.edit.toPlainText().split("\n"), d["line"]))
+                self._write_draft()
+                self._close_dialog(f"Satz {draft.kind} übernommen")
+                return
+            elif act == "DEL":
+                self._cancel_dialog()
+                return
+        except kd.InputError as e:
+            self._show_step(str(e))
+            self.dbar.input.setText(text)
+            return
+        self._write_draft()
+        d["i"] += 1
+        if d["i"] >= len(draft.steps):
+            self._close_dialog(f"Satz {draft.kind} übernommen")
+        else:
+            self._show_step()
+
+    def _cancel_dialog(self):
+        d = self.dlg
+        self.dlg = None
+        if d["new"]:
+            line = d["line"]
+            c = QTextCursor(self.edit.document().findBlockByNumber(line))
+            c.movePosition(QTextCursor.NextBlock, QTextCursor.KeepAnchor)
+            self._writing = True
+            c.removeSelectedText()
+            self._writing = False
+            self.renumber(keep_line=max(line - 1, 0), join=True)
+        else:
+            self._replace_line(d["line"], d["orig"])
+        self._close_dialog("Eingabe abgebrochen")
+
+    def _close_dialog(self, msg=""):
+        self.dlg = None
+        self.dbar.hide()
+        if msg:
+            self.set_status(msg)
+        self.edit.setFocus()
+
+    def _dialog_cursor_moved(self):
+        if self.dlg is not None and not self._writing and self.current_line() != self.dlg["line"]:
+            self._close_dialog()  # Cursor woanders hin: Satz mit den übernommenen Werten beendet
+
+    def delete_current_block(self):
+        line = self.current_line()
+        first, last = self._block_range(line)
+        txt = self.edit.document().findBlockByNumber(first).text().upper()
+        if "BEGIN PGM" in txt or "END PGM" in txt:
+            self.set_status("BEGIN PGM / END PGM kann nicht gelöscht werden", error=True)
+            return
+        doc = self.edit.document()
+        c = QTextCursor(doc.findBlockByNumber(first))
+        end_blk = doc.findBlockByNumber(last)
+        if end_blk.next().isValid():
+            c.setPosition(end_blk.next().position(), QTextCursor.KeepAnchor)
+        else:
+            c.setPosition(end_blk.position() + len(end_blk.text()), QTextCursor.KeepAnchor)
+        self._writing = True
+        c.removeSelectedText()
+        self._writing = False
+        self.renumber(keep_line=min(first, doc.blockCount() - 1), join=True)
+        self.set_status("Satz gelöscht (Strg+Z stellt ihn wieder her)")
+
 
 class KeyboardWS(Workspace):
-    """Klartext-Tastatur: Bahnfunktionen und Zyklen wie das Tastenfeld der TNC."""
+    """Bildschirm-Tastatur im Aufbau des TNC-Tastenfelds (Bahnfunktionen, Programm, Dialog).
+
+    Jede Taste löst dieselbe Aktion aus wie die PC-Taste (Tooltip) bzw. später die Matrixtastatur.
+    """
 
     title = "Tastatur"
     key = "keyboard"
+
+    PATH = [["APPR DEP", "FK", None, "CHF", "L"], ["CR", "RND", "CT", "CC", "C"]]
+    PROGRAM = [["TOUCH PROBE", "CYCL DEF", "CYCL CALL", "LBL SET", "LBL CALL"],
+               ["STOP", "TOOL DEF", "TOOL CALL", "SPEC FCT", "PGM CALL"]]
+    DIALOG = [["ENT", "NO ENT", "END", "DEL", "GOTO"]]
 
     def __init__(self, ctrl, program_ws: ProgramWS):
         super().__init__(ctrl)
         self.head_label.setText(self.title)
         self.program_ws = program_ws
-        grid = QGridLayout(self.body)
-        grid.setContentsMargins(8, 8, 8, 8)
-        grid.setSpacing(6)
-        keys = ["L", "CC", "C", "CR", "CT", "RND", "CHF", "LBL SET", "LBL CALL", "TOOL CALL",
-                "Q", "STOP", "M30", "TCPM", "* Gliederung"]
-        for i, k in enumerate(keys):
+        lay = QVBoxLayout(self.body)
+        lay.setContentsMargins(8, 8, 8, 8)
+        km = program_ws.keymap
+        for title, rows in (("Bahnfunktionen", self.PATH), ("Programmfunktionen", self.PROGRAM),
+                            ("Dialog", self.DIALOG)):
+            box = QGroupBox(title)
+            grid = QGridLayout(box)
+            grid.setSpacing(5)
+            for r, row in enumerate(rows):
+                for col, act in enumerate(row):
+                    if act is None:
+                        sp = QWidget()
+                        sp.setMinimumSize(64, 52)
+                        grid.addWidget(sp, r, col)
+                        continue
+                    label, desc = ACTIONS[act]
+                    b = QPushButton(label)
+                    b.setMinimumSize(64, 52)
+                    b.setFocusPolicy(Qt.NoFocus)
+                    pc = km.label(act)
+                    b.setToolTip(f"{desc}" + (f"\nPC-Taste: {pc}" if pc else ""))
+                    b.setStyleSheet("font-weight: bold")
+                    b.clicked.connect(lambda _=False, a=act: program_ws.do_action(a))
+                    grid.addWidget(b, r, col)
+            lay.addWidget(box)
+        more = QGroupBox("Weitere")
+        grid = QGridLayout(more)
+        for i, k in enumerate(["Q", "M30", "TCPM", "* Gliederung"]):
             b = QPushButton(k)
-            b.setMinimumHeight(40)
+            b.setFocusPolicy(Qt.NoFocus)
             b.clicked.connect(lambda _=False, key=k: program_ws.insert_block(TEMPLATES[key]))
-            grid.addWidget(b, i // 4, i % 4)
-        row = (len(keys) + 3) // 4
-        for col, (txt, start) in enumerate((("CYCL DEF", "cycl_def"), ("CYCL CALL", "cycl_call"),
-                                            ("SPEC FCT", "spec"), ("NC-Funktion\neinfügen", "all"))):
+            grid.addWidget(b, 0, i)
+        for i, (txt, fn) in enumerate((("NC-Funktion einfügen", lambda: program_ws.open_insert("all")),
+                                       ("Satznummern neu", lambda: program_ws.renumber()))):
             b = QPushButton(txt)
-            b.setMinimumHeight(48)
-            b.setStyleSheet("font-weight: bold")
-            b.clicked.connect(lambda _=False, st=start: program_ws.open_insert(st))
-            grid.addWidget(b, row, col)
-        row += 1
-        ren = QPushButton("Satznummern neu")
-        ren.clicked.connect(lambda: program_ws.renumber())
-        grid.addWidget(ren, row, 0, 1, 4)
-        hint = QLabel("Satz wird hinter der Cursorzeile eingefügt. Satznummern werden automatisch vergeben.")
-        hint.setWordWrap(True)
-        hint.setStyleSheet("color: gray")
-        grid.addWidget(hint, row + 1, 0, 1, 4)
-        grid.setRowStretch(row + 2, 1)
+            b.setFocusPolicy(Qt.NoFocus)
+            b.clicked.connect(fn)
+            grid.addWidget(b, 1, i * 2, 1, 2)
+        lay.addWidget(more)
+        legend = QLabel(self._legend(km))
+        legend.setWordWrap(True)
+        legend.setStyleSheet("color: gray")
+        lay.addWidget(legend)
+        lay.addStretch(1)
+
+    @staticmethod
+    def _legend(km) -> str:
+        parts = [f"{a.replace(chr(10), ' ')} = {km.label(a)}" for a in
+                 ("L", "C", "CC", "CR", "CT", "RND", "CHF", "TOOL CALL", "CYCL DEF", "LBL SET", "LBL CALL", "STOP",
+                  "END", "DEL")]
+        return "PC-Tasten im Klartext-Editor: " + " · ".join(parts) + \
+            ". Enter auf einem Satz ändert ihn Parameter für Parameter."
 
     def _insert_cycle(self, num):
         self.program_ws.insert_block(template_for(num))

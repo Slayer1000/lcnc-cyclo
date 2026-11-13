@@ -57,6 +57,26 @@ Betriebsarten → Anwendungen → Arbeitsbereiche:
 | Manuell | Handbetrieb, MDI, Referenz anfahren | Positionen, Status, Simulation, MDI-Programm `$mdi.h` |
 | Programmlauf | Programmlauf | Positionen, Programm mit Ausführungscursor, Simulation, Status |
 
+**Klartext-Dialog wie an der TNC** (`klartext/dialog.py`, `gui/keys.py`, `gui/program.py`): Schalter
+*Klartext-Editor* im Programm. Funktionstasten beginnen einen neuen Satz unter der Cursorzeile
+(Satznummern werden nachgezogen), die Dialogzeile fragt die Parameter ab (L: Koordinaten →
+Radiuskorr. → Vorschub → M). ENT übernimmt (leer = Vorgabe der Frage, z. B. R0 / FMAX), NO ENT lässt
+weg, END beendet den Satz und ergänzt Vorgaben – in einer Kontur mit RL/RR bleiben R und F modal.
+Enter auf einem vorhandenen Satz ändert ihn Parameter für Parameter, DEL löscht ihn. Alle Tasten sind
+**Aktionen** (`keys.ACTIONS`): PC-Tastatur (Belegung in `[TNC_KEYS]` änderbar), Bildschirm-Tastatur
+im TNC-Tastenfeld-Aufbau und später die Heidenhain-Matrixtastatur lösen dieselben Aktionen aus.
+
+| Taste | PC | Taste | PC |
+|---|---|---|---|
+| L | L | TOOL CALL | Umschalt+T |
+| C | C | TOOL DEF | Umschalt+D |
+| CC | K | CYCL DEF | Umschalt+Z |
+| CR | R | CYCL CALL | Umschalt+C |
+| CT | T | LBL SET / LBL CALL | Umschalt+L / Umschalt+K |
+| RND | N | STOP | Umschalt+S |
+| CHF | F | SPEC FCT / PGM CALL | Umschalt+X / Umschalt+P |
+| ENT / NO ENT | Enter / Umschalt+Enter | END / DEL | Ende / Entf |
+
 Warum eigenständiges PyQt5 statt qtvcp-Screen: Der TNC7-Aufbau (Betriebsart → Anwendungen →
 frei kombinierbare Arbeitsbereiche) passt schlecht in eine feste `.ui`-Datei. Die Oberfläche
 spricht nur mit `backend.Backend`; dadurch läuft sie auch ohne LinuxCNC (`--mock`) und ist

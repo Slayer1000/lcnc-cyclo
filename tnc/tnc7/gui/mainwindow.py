@@ -97,6 +97,9 @@ class Controller(QObject):
         self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
         self.cfg = TranslatorConfig(m128=ini("TNC", "M128", "M428"), m129=ini("TNC", "M129", "M429"),
                                     rotary_axes="".join(a for a in self.axes if a in "ABC") or "B")
+        from .keys import ACTIONS
+        self.key_overrides = {a: v for a in ACTIONS
+                              if (v := ini("TNC_KEYS", a.replace(" ", "_"), None) or ini("TNC_KEYS", a, None))}
         from ..machines import MACHINES
 
         model = ini("TNC", "MACHINE_MODEL", None if ini_path else "xyzb")

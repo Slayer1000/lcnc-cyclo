@@ -176,13 +176,29 @@ static bool host_open() { return _SerialUSB.connected(); }
 
 static uint32_t dropped = 0;
 
-// Zeile nicht blockierend senden: passt sie nicht in den Puffer, wird sie verworfen (Zähler),
-// damit Scan und USB-Tastatur nie stehen bleiben, auch wenn der PC nicht liest.
+// Sendepuffer: send_nb nimmt nur an, solange keine Übertragung läuft. Ohne eigenen Puffer gingen
+// Zeilen verloren, die direkt hintereinander kommen (z. B. Kennung + Potiwerte). Der Puffer wird in
+// loop() nach und nach geleert – nichts blockiert, bei vollem Puffer wird verworfen (Zähler).
+static char txq[2048];
+static uint16_t tx_head = 0, tx_tail = 0;
+
 static void send_raw(const char *buf, size_t n) {
   if (!host_open()) return;
+  for (size_t i = 0; i < n; i++) {
+    uint16_t next = (tx_head + 1) % sizeof txq;
+    if (next == tx_tail) { dropped++; return; }
+    txq[tx_head] = buf[i];
+    tx_head = next;
+  }
+}
+
+static void flush_tx() {
+  if (tx_head == tx_tail) return;
+  if (!host_open()) { tx_tail = tx_head; return; }  // niemand liest: alte Meldungen verwerfen
+  uint16_t end = tx_head > tx_tail ? tx_head : sizeof txq;  // zusammenhängendes Stück
   uint32_t actual = 0;
-  _SerialUSB.send_nb((uint8_t *)buf, n, &actual, true);
-  if (actual < n) dropped++;
+  _SerialUSB.send_nb((uint8_t *)&txq[tx_tail], end - tx_tail, &actual, true);
+  tx_tail = (tx_tail + actual) % sizeof txq;
 }
 
 static void send_line(const char *a, const char *b = nullptr) {
@@ -313,4 +329,5 @@ void loop() {
     send_line("H");
   }
   handle_host();
+  flush_tx();
 }

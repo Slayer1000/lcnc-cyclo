@@ -19,13 +19,13 @@ blockiert nie: Liest am PC niemand mit, verwirft er die Meldungen, die USB-Tasta
 |---|---|
 | L, C, CC, CR, CT, RND, CHF, APPR DEP, FK, TOOL DEF/CALL, CYCL DEF/CALL, LBL SET/CALL, STOP, PGM CALL, TOUCH PROBE, GOTO | wie die Funktionstasten im [Klartext-Editor](02_programmieren.md#klartext-editor-dialog-wie-an-der-tnc) – in Programmieren und im MDI |
 | ENT · NO ENT · END · DEL · Pfeile | über die USB-Tastatur: Dialog weiter, Wert weglassen, Satz beenden, Satz löschen, Cursor |
-| Manueller Betrieb · El. Handrad | Manuell → Handbetrieb |
-| Positionieren mit Handeingabe | Manuell → MDI |
+| Manueller Betrieb (`HAND`) · El. Handrad (`Lenkrad`) | Manuell → Handbetrieb |
+| Positionieren mit Handeingabe (`Load_Hand`) | Manuell → MDI |
 | Programmlauf Einzelsatz (`Load_Einzelsatz`) | Programmlauf mit Einzelsatz |
 | Programmlauf Satzfolge (`Load_Programm`) | Programmlauf |
 | Programmieren (`Load_Prog`) | Programmieren |
 | Programm-Test (`RUN_Prog`) | Programmieren mit Simulation |
-| PGM MGT | Dateien |
+| PGM MGT (`PGM_MGT`) | Dateien |
 | X Y Z IV V | Achsbuchstabe in die Eingabe (IV/V = 4./5. Achse der Maschine, bei der Slayer 1000 B) |
 | Q · P · I | Zeichen in die Eingabe |
 | CE | Eingabefeld leeren |

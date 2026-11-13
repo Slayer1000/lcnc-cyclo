@@ -270,3 +270,24 @@ def test_matrix_keyboard_via_pty(tmp_path):
         assert kb.fd is None
     finally:
         os.environ.pop("TNC7_KEYBOARD", None)
+
+
+def test_matrix_requests_pots_after_ident():
+    """Ohne Potiwerte nach der Kennung fragt die Oberfläche mit 'S' nach (ältere Firmware)."""
+    import pty
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    from tnc7.gui.matrixkbd import MatrixKeyboard
+
+    master, slave = pty.openpty()
+    kb = MatrixKeyboard(os.ttyname(slave))
+    _spin(app, 0.05)
+    assert os.read(master, 16) == b"?"
+    os.write(master, b"I TE420-GIGA 1\n")
+    _spin(app, 0.2)
+    assert os.read(master, 16) == b"S"
+    os.write(master, b"P 100 90\n")
+    _spin(app, 0.1)
+    assert kb.last_pots == (100, 90)
+    kb.close()
+    os.close(master)

@@ -95,6 +95,8 @@ class MatrixKeyboard(QObject):
             self.open()
         elif time.monotonic() - self.last_rx > 2 * self.ALIVE_S:
             self.close("keine Antwort")
+        elif self.last_pots is None:
+            self.send("S")  # Potistellung erfragen, bis sie da ist
 
     def open(self, path: str | None = None) -> bool:
         path = path or find_device(self.configured)
@@ -191,6 +193,8 @@ class MatrixKeyboard(QObject):
                 self.pots.emit(f, s)
         elif kind == "I":
             self.ident = arg
+            if self.last_pots is None:  # ältere Firmware verliert die Potiwerte direkt nach der Kennung
+                QTimer.singleShot(50, lambda: self.send("S"))
 
 
 class KeyDispatcher:

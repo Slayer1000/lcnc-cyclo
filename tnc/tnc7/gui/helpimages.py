@@ -614,6 +614,35 @@ def back_bore(hl: set[int], num: int) -> str:
     return s.svg(f"Zyklus {num}")
 
 
+def ocm_boundary(hl: set[int], num: int) -> str:
+    """1281/1282: Begrenzung um die OCM-Figur (eigene Zeichnung)."""
+    s = Svg(hl)
+    s.hatch_defs()
+    _topview_frame(s)
+    cx, cy = 125, 124
+    col, wid, _ = s.c({651, 652, 653})
+    if num == 1281:
+        s.rect(cx - 92, cy - 72, 184, 144, fill="#ffffff", stroke=col, sw=max(wid, 1.6))
+        s.hdim(cx - 92, cx + 92, cy + 72 + 16, "Q651", 651)
+        s.vdim(cx + 92 + 8, cy - 72, cy + 72, "Q652", 652)
+    else:
+        s.circle(cx, cy, 86, fill="#ffffff", stroke=col, sw=max(wid, 1.6))
+        s.hdim(cx - 86, cx + 86, cy + 86 + 10, "Q653", 653)
+    # Figur (z. B. Insel) im Inneren, Begrenzung als Rand des Bearbeitungsbereichs
+    s.circle(cx + 6, cy - 4, 30, fill=MAT, stroke="#444", sw=1.4)
+    s.text(cx + 6, cy - 12, "Figur", "#555", 10)
+    col, wid, fw = s.c(654)
+    s.circle(cx, cy, 3, fill=col, stroke=col)
+    s.text(cx - 6, cy + 18, "Q654", col, 11, fw, "end")
+    col, wid, fw = s.c({655, 656})
+    s.line(cx, cy, cx + 6, cy - 4, col, max(wid, 1), "3,2")
+    s.text(x := 250, 60, "Q654 Bezug: 0 Figurmitte", s.c(654)[0], 11, s.c(654)[2], "start")
+    s.text(x, 76, "1 Werkstück-Nullpunkt", s.c(654)[0], 11, s.c(654)[2], "start")
+    s.text(x, 100, "Q655/Q656 Versatz", col, 11, fw, "start")
+    s.text(x, 116, "der Begrenzung", col, 11, fw, "start")
+    return s.svg(f"Zyklus {num}")
+
+
 FAMILY = {}
 for n in (200, 201, 202, 203, 205, 206, 207, 208, 209, 240, 241, 18):
     FAMILY[n] = drill
@@ -631,6 +660,8 @@ FAMILY[1273] = slot
 FAMILY[254] = round_slot
 FAMILY[258] = polygon_stud
 FAMILY[1278] = polygon_stud
+FAMILY[1281] = ocm_boundary
+FAMILY[1282] = ocm_boundary
 for n in (232, 233):
     FAMILY[n] = face
 FAMILY[220] = pattern_circle

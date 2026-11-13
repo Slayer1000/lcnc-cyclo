@@ -129,6 +129,9 @@ class Translator:
         self.active_cycle: Block | None = None
         self.sl_contour: list = []
         self.sl_data: Block | None = None
+        self.ocm_data = None  # Zyklus 271 bzw. Figurdaten
+        self.ocm_figure = None  # (Nummer, Werte) einer Standardfigur 127x
+        self.ocm_boundary = None  # (Nummer, Werte) einer Begrenzung 128x
 
         blocks = program.blocks
         self._all_blocks = blocks
@@ -578,6 +581,17 @@ class Translator:
         if num == 20:
             self.sl_data = b
             return
+        from .ocm import BOUNDARIES, FIGURES
+
+        if num == 271:
+            self.ocm_data, self.ocm_figure = values, None
+            return
+        if num in FIGURES:  # Figur definiert die Konturdaten neu und hebt 271 auf
+            self.ocm_data, self.ocm_figure = values, (num, values)
+            return
+        if num in BOUNDARIES:
+            self.ocm_boundary = (num, values)
+            return
         if num in (220, 221):
             return self._pattern_cycle(b, num, values)
         if num == 247:
@@ -641,6 +655,8 @@ class Translator:
         impl = IMPLEMENTED.get(num)
         if num in (21, 22, 23, 24, 25):
             return self._call_sl(b, num, d)
+        if num in (272, 273, 274, 277):
+            return self._call_ocm(b, num, d)
         if impl == "ngc":
             fz = self._f("Z")
             if abs(fz - 1.0) > 1e-12:
@@ -734,6 +750,84 @@ class Translator:
         self._emit(b.line, f"o<{name}> call")
         self.pos = {a: None for a in self.pos}
 
+    def _call_ocm(self, b, num, d):
+        from .contour import ContourError, contour_from_blocks, find_label_blocks
+        from .cyclegen import Emit
+        from .ocm import boundary_polygon, figure_polygon, ocm_cycle, region_from_polys
+        from .slcycles import region
+
+        if self.ocm_data is None:
+            raise TranslateError(f"Zyklus {num}: zuerst 271 OCM KONTURDATEN oder eine Figur 127x definieren")
+        values = P(d["values"])
+        data = P(self.ocm_data)
+        for src in (values, data):
+            bad = [q for q, v in src.items() if isinstance(v, tuple)]
+            if bad:
+                raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) noch nicht unterstützt")
+        xf = self._cycle_xf()
+        tool = self.tool
+        try:
+            if self.ocm_figure:
+                u, v, _ = PLANE[self.tool_axis]
+                px, py = self.pos.get(u), self.pos.get(v)
+                if px is None or py is None:
+                    raise TranslateError(f"Zyklus {num}: Figur braucht eine bekannte Position (ohne Q-Parameter)")
+                fnum, fv = self.ocm_figure
+                poly, center = figure_polygon(fnum, P(fv), px, py)
+                ftype = int(P(fv).n(650, 0))
+                bnd = None
+                if self.ocm_boundary:
+                    bnd = boundary_polygon(self.ocm_boundary[0], P(self.ocm_boundary[1]), *center)
+                if ftype == 1:
+                    if bnd is None:
+                        raise TranslateError(f"Zyklus {num}: Insel braucht eine Begrenzung (Zyklus 1281/1282)")
+                    reg = region_from_polys([], [poly], bnd)
+                    open_bnd = True
+                elif ftype == 2:
+                    reg, open_bnd = region_from_polys([poly], []), True
+                else:
+                    reg, open_bnd = region_from_polys([poly], []), False
+                key_geo = ("fig", fnum, tuple(sorted(fv.items())), px, py,
+                           tuple(sorted(self.ocm_boundary[1].items())) if self.ocm_boundary else None)
+            else:
+                if not self.sl_contour:
+                    raise TranslateError(f"Zyklus {num}: Zyklus 14 KONTUR fehlt")
+                contours = [contour_from_blocks(lab, find_label_blocks(self._all_blocks, lab)) for lab in self.sl_contour]
+                open_bnd = int(data.n(569, 0)) == 1
+                if open_bnd:  # erste Kontur = offene Begrenzung, weitere Inseln/Taschen
+                    first = contours[0].polyline()
+                    reg = region_from_polys([c.polyline() for c in contours[1:] if c.is_pocket],
+                                            [c.polyline() for c in contours[1:] if not c.is_pocket], first)
+                else:
+                    reg = region(contours)
+                key_geo = ("sl", tuple(self.sl_contour), open_bnd)
+        except (ContourError, CycleError) as ex:
+            raise TranslateError(f"Zyklus {num}: {ex}")
+        if not reg:
+            raise TranslateError(f"Zyklus {num}: keine Bearbeitungsfläche (Begrenzung/Figur prüfen)")
+        if xf and tool.radius:
+            tool = dataclasses.replace(tool, radius=tool.radius / self._rscale(b))
+        key = ("ocm", num, id(self.active_cycle), key_geo, tuple(sorted(data.items())), tool.number, tool.radius,
+               tool.angle, tool.t_angle, tuple(sorted((xf or {}).items())))
+        name = self._gen_cache.get(key)
+        if name is None:
+            name = f"tnc_c{num}_{len(self._gen_cache) + 1}"
+            e = Emit(rel=False)
+            for k, v in (xf or {}).items():
+                setattr(e, k, v)
+            e.begin(name)
+            try:
+                ocm_cycle(num, values, data, reg, tool, e, open_bnd)
+            except CycleError as ex:
+                raise TranslateError(f"Zyklus {num}: {ex}")
+            e.end(name)
+            for w in e.warn:
+                self._warn(b, f"Zyklus {num}: {w}")
+            self._gen_subs += [f"(Zyklus {num} {REGISTRY[num].name}, berechnet)"] + e.lines
+            self._gen_cache[key] = name
+        self._emit(b.line, f"o<{name}> call")
+        self.pos = {a: None for a in self.pos}
+
     def _cycle_heights(self):
         """Sicherheitshöhe des aktiven Zyklus (für Positionieren zwischen Musterpunkten)."""
         d = self.active_cycle.data if self.active_cycle else {}
@@ -781,6 +875,7 @@ class Translator:
         self._emit(b.line, f"G0 Z{_fmt(self._t('Z', sec))}")
         for i, (x, y) in enumerate(pts):
             self._emit(b.line, f"G0 X{_fmt(self._t('X', x))} Y{_fmt(self._t('Y', y))}")
+            self.pos["X"], self.pos["Y"] = x, y
             self._call_cycle(b, override)
             if i < len(pts) - 1 and between < sec:
                 self._emit(b.line, f"G0 Z{_fmt(self._t('Z', between))}")
@@ -799,8 +894,9 @@ class Translator:
                 if z:
                     self._warn(b, "Z im PATTERN DEF wird noch nicht berücksichtigt")
                 if sec is not None:
-                    self._emit(b.line, f"G0 Z{_fmt(sec)}")
-                self._emit(b.line, f"G0 X{_fmt(x)} Y{_fmt(y)}")
+                    self._emit(b.line, f"G0 Z{_fmt(self._t('Z', sec))}")
+                self._emit(b.line, f"G0 X{_fmt(self._t('X', x))} Y{_fmt(self._t('Y', y))}")
+                self.pos["X"], self.pos["Y"] = x, y
                 self._call_cycle(b)
         else:
             self._call_cycle(b)

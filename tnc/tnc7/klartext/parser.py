@@ -214,8 +214,12 @@ def parse_block(start: int, end: int, raw: str) -> Block | None:
             raise ParseError(start, "CYCL DEF nicht erkannt")
         blk.data["cycle"] = int(mm.group(1))
         blk.data["sub"] = int(mm.group(2)) if mm.group(2) else None
-        blk.data["head"] = mm.group(3).strip()
+        head = mm.group(3)
+        inline = re.findall(r"\bQ(\d+)\s*=\s*(" + _NUM + r"|PREDEF|FAUTO|FMAX)", head)
+        blk.data["head"] = re.sub(r"\s*\bQ\d+\s*=\s*\S+", "", head).strip()
         params, names = _parse_cycle_params(raw)
+        for q, v in inline:  # einzeilige Form: CYCL DEF 200 BOHREN Q200=+2 Q201=-10 ...
+            params.setdefault(int(q), Value(v if v[0] in "+-PF" else "+" + v))
         blk.data["params"] = params
         blk.data["param_names"] = names
     elif up.startswith("PATTERN DEF"):

@@ -115,7 +115,7 @@ def test_pattern_def_pos_and_row():
 
 @pytest.mark.skipif(not os.environ.get("TNC_RS274"), reason="TNC_RS274 nicht gesetzt")
 @pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK",
-                                  "ZYKLEN_GEWINDE", "ZYKLEN_SPIEGELN"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
+                                  "ZYKLEN_GEWINDE", "ZYKLEN_SPIEGELN", "OCM_ZYKLEN"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
 def test_examples_match_linuxcnc(name, tmp_path):
     from test_against_linuxcnc import _endpoints_rs274_tbl
 
@@ -247,3 +247,64 @@ def test_241_dwell_depth_and_feed_factor():
     assert "G4 P0.5" in lines and "M8" in lines and "M9" in lines
     assert any(l.startswith("G1 Z-25") and "F75" in l for l in lines)  # 50 % Vorschub nach Verweiltiefe
     assert "M3 S300" in lines and "M3 S3000" in lines
+
+
+def _ocm(defs, call="L X+50 Y+50 R0 FMAX M99", tool=2, extra=""):
+    blocks = "\n".join(f"{i + 3} {d}" for i, d in enumerate(defs))
+    n = len(defs) + 3
+    return (f"0 BEGIN PGM T MM\n1 TOOL CALL {tool} Z S3000 F500\n2 L Z+100 R0 FMAX M3\n{blocks}\n"
+            f"{n} {call}\n{n + 1} L Z+100 FMAX M30\n{extra}{n + 2} END PGM T MM\n")
+
+
+def _q(num, name, **q):
+    from tnc7.klartext.cycles import REGISTRY
+    vals = {p.q: p.default for p in REGISTRY[num].params}
+    vals.update({int(k[1:]): v for k, v in q.items()})
+    return f"CYCL DEF {num} {name} ~\n" + " ~\n".join(f"  Q{k}={v:+g} ;X" for k, v in vals.items())
+
+
+def test_cycle_names_without_option():
+    from tnc7.klartext.cycles import REGISTRY
+    assert all("Option" not in c.name for c in REGISTRY.values())
+
+
+def test_ocm_rectangle_rough_and_finish():
+    fig = _q(1271, "OCM RECHTECK", Q650=0, Q218=70, Q219=50, Q220=0, Q201=-8, Q368=0.3, Q369=0.2)
+    r, t = run(_ocm([fig, _q(272, "OCM SCHRUPPEN", Q202=4)]))
+    pts = feed_pts(t)
+    xs, ys, zs = [p[0] for p in pts], [p[1] for p in pts], [p[2] for p in pts]
+    # Werkzeug R5, Aufmass 0,3 seitlich, 0,2 Boden
+    assert min(xs) == pytest.approx(20.3, abs=0.02) and max(xs) == pytest.approx(79.7, abs=0.02)
+    assert min(ys) == pytest.approx(30.3, abs=0.02) and min(zs) == pytest.approx(-7.8, abs=1e-3)
+    r, t = run(_ocm([fig, _q(274, "OCM SCHLICHTEN SEITE")]))
+    pts = feed_pts(t)
+    assert max(p[0] for p in pts) == pytest.approx(80, abs=0.02)
+    assert min(p[2] for p in pts) == pytest.approx(-8, abs=1e-3)
+
+
+def test_ocm_island_with_boundary():
+    fig = _q(1272, "OCM KREIS", Q650=1, Q223=36, Q201=-5)
+    bnd = _q(1281, "OCM BEGRENZUNG RECHTECK", Q651=80, Q652=80)
+    r, t = run(_ocm([fig, bnd, _q(272, "OCM SCHRUPPEN", Q202=5)]))
+    pts = feed_pts(t)
+    assert min(math.hypot(p[0] - 50, p[1] - 50) for p in pts) >= 23 - 0.02  # Insel R18 + Werkzeug R5
+    assert any(math.hypot(p[0] - 50, p[1] - 50) > 35 for p in pts)
+
+
+def test_ocm_contour_and_chamfer():
+    contour = ("90 LBL 1\n91 L X+10 Y+10 RL\n92 L X+40\n93 L Y+60\n94 L X+10\n95 L Y+10\n96 LBL 0\n")
+    defs = ["CYCL DEF 14.0 KONTUR", "CYCL DEF 14.1 KONTURLABEL 1", _q(271, "OCM KONTURDATEN", Q201=-6),
+            _q(277, "OCM ANFASEN", Q353=-2, Q359=0.5)]
+    r, t = run(_ocm(defs, call="CYCL CALL", tool=4, extra=contour))
+    pts = feed_pts(t)
+    # Fasenbreite 0,5, Spitze -2, 90°: Mittelpunkt 1,5 mm innerhalb der Wand
+    assert min(p[0] for p in pts) == pytest.approx(11.5, abs=0.02)
+    assert max(p[1] for p in pts) == pytest.approx(58.5, abs=0.02)
+    assert min(p[2] for p in pts) == pytest.approx(-2, abs=1e-3)
+
+
+def test_cycle_def_single_line_params():
+    text = cyc(200, "BOHREN", {}).replace(
+        "CYCL DEF 200 BOHREN ~\n", "CYCL DEF 200 BOHREN Q200=+2 Q201=-12 Q206=+150 Q202=+5 Q210=+0 Q203=+0 Q204=+50\n")
+    r, t = run(text)
+    assert min(p[2] for p in feed_pts(t)) == pytest.approx(-12)

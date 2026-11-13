@@ -127,14 +127,20 @@ Beschreibungstexte). Umsetzungsarten (`cycles.py`):
    **201–209, 240, 241, 262–265, 267** (Bohren, Rückwärtssenken, Einlippen-Tiefbohren, Gewindefräsen innen/außen),
    **251, 252, 253, 254, 256, 257, 258, 232, 233** (Taschen, Nuten, Zapfen, Vieleck, Planen),
    **14, 20, 21, 22, 23, 24, 25** (SL: Taschen/Inseln mit pyclipper, Kontur-Modul `contour.py`
-   für L/CC/C/CR/CT/RND/CHF).
+   für L/CC/C/CR/CT/RND/CHF),
+   **272, 273, 274, 277** (OCM Schruppen/Schlichten Tiefe/Seite/Anfasen, `ocm.py`): Bereich aus
+   einer OCM-Figur **1271/1272/1273/1278** (Tasche, Insel oder Planfläche, Q650) mit optionaler
+   Begrenzung **1281/1282**, oder aus Zyklus 14 + **271** (Q569=1: erste Kontur = Begrenzung).
+   Annäherung: die TNC-Trochoidalbahn wird durch konstante Eingriffsbreite k = Q370·R über
+   Versatzbahnen (pyclipper) ersetzt, Eintauchen helixförmig mit dem Eintauchwinkel des
+   Werkzeugs (ANGLE), bei offener Begrenzung von außen. 277 versetzt um |Q353|·tan(T_ANGLE/2) − Q359.
 3. **`def`** – im Übersetzer: **8 Spiegeln, 11 Maßfaktor, 26 achsspez. Maßfaktor** (LinuxCNC hat
    dafür nichts: Koordinaten, Kreise, RL/RR, Zyklusbahnen und Z werden beim Übersetzen
    umgerechnet, Reihenfolge wie TNC: Spiegeln am Nullpunkt, dann Maßfaktor um CC; dafür werden
    Unterprogramme an der Aufrufstelle eingesetzt), **9, 10** (G10 L2 R), **12, 13** (M19), **32** (G64 P), **247**
-   (G54…), **220, 221** (Muster), `PATTERN DEF` POS/ROW/PAT/FRAME/CIRC/PITCHCIRC +
+   (G54…), **271, 1271–1278, 1281/1282** (OCM-Daten), **220, 221** (Muster), `PATTERN DEF` POS/ROW/PAT/FRAME/CIRC/PITCHCIRC +
    `CYCL CALL PAT`, `TRANS DATUM` (G52).
-Offen: OCM 27x/12xx,
+Offen: OCM 1274/1279 (Kreisnut, Polygon), 275/276 (trochoidale Nut, Konturzug 3D),
 Zylindermantel 27–29/39, Antastzyklen.
 
 **Dialogführung mit Hilfsbildern** (`gui/cycleform.py`, `gui/helpimages.py`): Steht der
@@ -142,7 +148,7 @@ Cursor auf einem `CYCL DEF`, zeigt der Arbeitsbereich *Formular* alle Parameter.
 Parameter zeigt Dialogfrage, Eingabebereich, Auswahlwerte und ein eigenes Hilfsbild, in dem
 das zugehörige Maß orange hervorgehoben ist (Familien: Bohren/Gewinde, Rechteck-/Kreis-
 tasche, Zapfen, Nut, runde Nut, Vieleck, Planen, Gewindefräsen innen/außen, Rückwärtssenken,
-Muster Kreis/Linien, SL-Kontur, Koordinatenumrechnung). Enter = nächster Parameter, Werte gehen sofort in den NC-Satz,
+Muster Kreis/Linien, SL-Kontur, OCM-Begrenzung, Koordinatenumrechnung). Enter = nächster Parameter, Werte gehen sofort in den NC-Satz,
 Bereichsverletzungen werden rot markiert.
 
 **Offene Klartext-Punkte und Lösungsweg**

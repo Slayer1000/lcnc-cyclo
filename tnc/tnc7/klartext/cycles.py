@@ -15,6 +15,7 @@ Umsetzung (``impl``):
 
 from __future__ import annotations
 
+import re
 import json
 import os
 from dataclasses import dataclass, field
@@ -117,7 +118,7 @@ def _load():
                        tuple(tuple(o) for o in p["options"]))
             for p in c["params"]
         ]
-        REGISTRY[num] = Cycle(num, c["name"], CHAPTERS.get(c["chapter"], "Sonstige"), params,
+        REGISTRY[num] = Cycle(num, re.sub(r"\s*\(Option[^)]*\)", "", c["name"]).strip(), CHAPTERS.get(c["chapter"], "Sonstige"), params,
                               call_active=num not in DEF_ACTIVE, iso=c["iso"], chapter=c["chapter"])
 
 
@@ -131,10 +132,10 @@ def register(c: Cycle) -> Cycle:
 
 # Zyklus 200 als LinuxCNC-Unterprogramm (Laufzeit-Q-Parameter)
 IMPLEMENTED[200] = "ngc"
-for _n in (14, 20, 8, 9, 10, 11, 12, 13, 26, 32, 220, 221, 247):
+for _n in (14, 20, 8, 9, 10, 11, 12, 13, 26, 32, 220, 221, 247, 271, 1271, 1272, 1273, 1278, 1281, 1282):
     IMPLEMENTED[_n] = "def"
 for _n in (201, 202, 203, 205, 206, 207, 208, 209, 240, 262, 251, 252, 253, 256, 257, 232, 233,
-           21, 22, 23, 24, 25, 254, 258, 204, 241, 263, 264, 265, 267):
+           21, 22, 23, 24, 25, 254, 258, 204, 241, 263, 264, 265, 267, 272, 273, 274, 277):
     IMPLEMENTED[_n] = "python"
 
 

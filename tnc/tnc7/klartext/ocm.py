@@ -1,0 +1,360 @@
+"""OCM-Zyklen (Optimiertes Konturfräsen): 271/272/273/274/277 und Figuren 1271–1278, 1281/1282.
+
+Umsetzung auf der Geometrie der SL-Zyklen (pyclipper):
+  * Bearbeitungsfläche = Taschen − Inseln (Zyklus 14 / CONTOUR DEF + 271) bzw. aus einer
+    Standardfigur (Tasche, Insel innerhalb einer Begrenzung 1281/1282, Planfläche).
+  * 272 Schruppen: konturparallele Bahnen mit seitlicher Zustellung k = Q370 · R (wie an der TNC
+    definiert), geschlossene Tasche von innen nach außen mit Helix-Eintauchen (Winkel ANGLE aus
+    der Werkzeugtabelle), offene Begrenzung (Q569=1, Figurtyp 2) von außen nach innen mit
+    Eintauchen außerhalb des Materials. Vorschub beim Eintauchen Q207·Q568, Drehzahl Q576/Q579.
+  * 273 Schlichten Tiefe: Boden mit Q370·R, Seitenaufmaß bleibt.
+  * 274 Schlichten Seite: Wände auf Endmaß (Restaufmaß Q14), Zustellung Q338.
+  * 277 Anfasen: Werkzeugmitte um (Kegelradius an der Oberfläche − Fasenbreite) neben der Kante.
+
+Nicht nachgebildet: die trochoidalen Bahnen mit konstantem Eingriffswinkel der TNC (hier
+konturparallel mit kleiner Zustellung), Restmaterial (Q438), Zustellstrategie Q575.
+"""
+
+from __future__ import annotations
+
+import math
+
+from .cyclegen import CycleError, Emit, P, Tool, fmt
+from .slcycles import (_flt, _int, _levels, _need_clipper, _rotate_to_nearest, _segment_inside, inside,
+                       loops_for, offset, pyclipper)
+
+FIGURES = (1271, 1272, 1273, 1278)
+BOUNDARIES = (1281, 1282)
+
+
+# --------------------------------------------------------------------------- Figuren
+def _rot(pts, ang, cx, cy):
+    if not ang:
+        return pts
+    a = math.radians(ang)
+    c, s = math.cos(a), math.sin(a)
+    return [(cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c) for x, y in pts]
+
+
+def _circle(cx, cy, r, n=None):
+    n = n or max(24, int(2 * math.pi * r / 0.5))
+    return [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+def _corners(poly, kind, size):
+    """Ecken eines Polygons (gegen den Uhrzeigersinn) runden (kind 0) oder anfasen (kind 1)."""
+    if size <= 0:
+        return poly
+    out = []
+    n = len(poly)
+    for i in range(n):
+        p0, p1, p2 = poly[i - 1], poly[i], poly[(i + 1) % n]
+        a = (p0[0] - p1[0], p0[1] - p1[1])
+        b = (p2[0] - p1[0], p2[1] - p1[1])
+        la, lb = math.hypot(*a), math.hypot(*b)
+        ua, ub = (a[0] / la, a[1] / la), (b[0] / lb, b[1] / lb)
+        ang = math.acos(max(-1.0, min(1.0, ua[0] * ub[0] + ua[1] * ub[1])))
+        if kind == 1:
+            d = size
+            out += [(p1[0] + ua[0] * d, p1[1] + ua[1] * d), (p1[0] + ub[0] * d, p1[1] + ub[1] * d)]
+            continue
+        d = size / math.tan(ang / 2)
+        if d > min(la, lb) / 2 + 1e-9:
+            raise CycleError(f"Eckenradius {size:g} zu groß für die Figur")
+        t1 = (p1[0] + ua[0] * d, p1[1] + ua[1] * d)
+        bis = (ua[0] + ub[0], ua[1] + ub[1])
+        lbis = math.hypot(*bis)
+        h = size / math.sin(ang / 2)
+        c = (p1[0] + bis[0] / lbis * h, p1[1] + bis[1] / lbis * h)
+        a0 = math.atan2(t1[1] - c[1], t1[0] - c[0])
+        t2 = (p1[0] + ub[0] * d, p1[1] + ub[1] * d)
+        a1 = math.atan2(t2[1] - c[1], t2[0] - c[0])
+        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        m = max(2, int(abs(da) * size / 0.3))
+        out += [(c[0] + size * math.cos(a0 + da * j / m), c[1] + size * math.sin(a0 + da * j / m)) for j in range(m + 1)]
+    return out
+
+
+def figure_polygon(num: int, v: P, px: float, py: float):
+    """-> (Polygon gegen den Uhrzeigersinn, Figurmitte) für die Werkzeugposition (px, py)."""
+    if num == 1271:
+        a, b = v.n(218), v.n(219)
+        if a <= 0 or b <= 0:
+            raise CycleError("Seitenlängen Q218/Q219 müssen positiv sein")
+        off = {0: (0, 0), 1: (a / 2, b / 2), 2: (-a / 2, b / 2), 3: (-a / 2, -b / 2), 4: (a / 2, -b / 2)}
+        dx, dy = off.get(int(v.n(367, 0)), (0, 0))
+        cx, cy = px + dx, py + dy
+        poly = [(cx - a / 2, cy - b / 2), (cx + a / 2, cy - b / 2), (cx + a / 2, cy + b / 2), (cx - a / 2, cy + b / 2)]
+        kind = int(v.n(660, 0))
+        if kind >= 2:
+            kind, size = 0, 0.0  # Eckenfreifräsung: hier scharfe Ecken
+        else:
+            size = v.n(220, 0)
+        poly = _corners(poly, kind, size)
+    elif num == 1272:
+        r = v.n(223) / 2
+        if r <= 0:
+            raise CycleError("Kreisdurchmesser Q223 muss positiv sein")
+        off = {0: (0, 0), 1: (0, -r), 2: (-r, 0), 3: (0, r), 4: (r, 0)}
+        dx, dy = off.get(int(v.n(367, 0)), (0, 0))
+        cx, cy = px + dx, py + dy
+        return _circle(cx, cy, r), (cx, cy)
+    elif num == 1273:
+        L, W = v.n(218), v.n(219)
+        if W <= 0 or L < W:
+            raise CycleError("Nutbreite Q219 muss positiv und höchstens so groß wie die Nutlänge Q218 sein")
+        off = {0: 0, 1: L / 2, 2: L / 2 - W / 2, 3: -(L / 2 - W / 2), 4: -L / 2}
+        cx, cy = px + off.get(int(v.n(367, 0)), 0), py
+        r, h = W / 2, L / 2 - W / 2
+        n = max(12, int(math.pi * r / 0.4))
+        poly = [(cx + h + r * math.cos(-math.pi / 2 + math.pi * i / n), cy + r * math.sin(-math.pi / 2 + math.pi * i / n))
+                for i in range(n + 1)]
+        poly += [(cx - h + r * math.cos(math.pi / 2 + math.pi * i / n), cy + r * math.sin(math.pi / 2 + math.pi * i / n))
+                 for i in range(n + 1)]
+    else:  # 1278 Vieleck
+        n = int(v.n(572))
+        if n < 3:
+            raise CycleError("Anzahl der Ecken Q572 mindestens 3")
+        d = v.n(571)
+        ru = d / 2 if v.n(573, 0) else d / 2 / math.cos(math.pi / n)  # Umkreisradius
+        cx, cy = px, py
+        poly = [(cx + ru * math.cos(2 * math.pi * i / n), cy + ru * math.sin(2 * math.pi * i / n)) for i in range(n)]
+        kind = int(v.n(660, 0))
+        poly = _corners(poly, kind, v.n(220, 0))
+    poly = _rot(poly, v.n(224, 0), px, py)
+    return poly, (cx, cy)
+
+
+def boundary_polygon(num: int, v: P, fcx: float, fcy: float):
+    if v.n(654, 0):
+        fcx, fcy = 0.0, 0.0  # Mitte am Nullpunkt
+    cx, cy = fcx + v.n(655, 0), fcy + v.n(656, 0)
+    if num == 1281:
+        a, b = v.n(651), v.n(652)
+        return [(cx - a / 2, cy - b / 2), (cx + a / 2, cy - b / 2), (cx + a / 2, cy + b / 2), (cx - a / 2, cy + b / 2)]
+    return _circle(cx, cy, v.n(653) / 2)
+
+
+def _ccw(poly):
+    a = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
+            for i in range(len(poly)))
+    return poly if a > 0 else list(reversed(poly))
+
+
+def region_from_polys(pockets, islands, boundary=None):
+    """Clipper-Fläche: (Begrenzung ∪ Taschen) − Inseln."""
+    _need_clipper()
+    subj = [_int(_ccw(p)) for p in pockets]
+    if boundary is not None:
+        subj.append(_int(_ccw(boundary)))
+    pc = pyclipper.Pyclipper()
+    pc.AddPaths(subj, pyclipper.PT_SUBJECT, True)
+    if islands:
+        pc.AddPaths([_int(_ccw(p)) for p in islands], pyclipper.PT_CLIP, True)
+    return pc.Execute(pyclipper.CT_DIFFERENCE, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO)
+
+
+# --------------------------------------------------------------------------- Bahnen
+def _num_feed(f, factor):
+    try:
+        return fmt(float(f) * factor)
+    except (TypeError, ValueError):
+        return f"[{f}*{fmt(factor)}]"
+
+
+def _helix_down(e: Emit, x, y, z_from, z_to, rh, angle_deg, f, ccw):
+    """Helix-Eintauchen um den Punkt (x - rh, y), endet in (x, y) auf z_to mit einem Vollkreis."""
+    pitch = 2 * math.pi * rh * math.tan(math.radians(angle_deg))
+    cx, cy = x - rh, y
+    z = z_from
+    while z > z_to + 1e-6:
+        z = max(z - pitch, z_to)
+        e.arc(x, y, cx, cy, ccw, f, z=z)
+    e.arc(x, y, cx, cy, ccw, f)  # Vollkreis am Grund: Platz für die Späne
+
+
+def _outward_point(reg_float, pt, dist):
+    """Punkt außerhalb der Fläche in Richtung vom Schwerpunkt weg."""
+    xs = [p[0] for path in reg_float for p in path]
+    ys = [p[1] for path in reg_float for p in path]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    dx, dy = pt[0] - mx, pt[1] - my
+    ln = math.hypot(dx, dy) or 1.0
+    return pt[0] + dx / ln * dist, pt[1] + dy / ln * dist
+
+
+def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
+    R = tool.r()
+    allow = data.n(368, 0)
+    surf, depth = data.n(203), data.n(201)
+    if depth >= 0:
+        raise CycleError("Tiefe Q201 muss negativ sein")
+    bottom = surf + depth + data.n(369, 0)
+    safe = surf + p.n(200, 2)
+    clear = max(data.n(260, safe), safe)
+    k = max(p.n(370, 0.4), 0.04) * R
+    climb = p.n(351, 1) >= 0
+    levels = loops_for(reg, R + allow, k, ccw_pocket=climb)
+    if not levels:
+        raise CycleError("Werkzeug zu groß für die Kontur")
+    allowed = levels[0][2]
+    rings = []
+    for _, polys, _ in (levels if open_bnd else reversed(levels)):
+        rings += polys
+    f_mill = p.f(207)
+    f_plunge = _num_feed(f_mill, p.n(568, 0.5))
+    f_pre = p.f(253) if p.n(253, 0) < 99999 else None
+    s = p.n(576, 0)
+    s_plunge = s * p.n(579, 1.0) if s else 0
+    if s:
+        e.raw(f"S{fmt(s)}")
+    if not tool.angle and not open_bnd:
+        e.warn.append("Eintauchwinkel ANGLE fehlt in der Werkzeugtabelle – Werkzeug taucht senkrecht ein")
+    reg_f = [_flt(path) for path in reg]
+    e.rapid_z(clear)
+    prev_z = surf
+    for zi, z in enumerate(_levels(surf, bottom, p.n(202))):
+        cur = None
+        for ring in rings:
+            ring = _rotate_to_nearest(ring, cur)
+            start = ring[0]
+            if cur is None or not _segment_inside(allowed, cur, start):
+                if cur is not None:
+                    e.rapid_z(safe)
+                if open_bnd:  # außerhalb des Materials senkrecht zustellen
+                    ox, oy = _outward_point(reg_f, start, R + allow + 2)
+                    e.rapid_xy(ox, oy)
+                    e.rapid_z(safe)
+                    e.feed_z(z, f_pre or f_plunge)
+                    e.feed_xy(*start, f_mill)
+                else:
+                    e.rapid_xy(*start)
+                    e.rapid_z(safe)
+                    top = prev_z + 0.5 if zi else safe
+                    e.feed_z(top, f_pre or f_plunge)
+                    if s_plunge and s_plunge != s:
+                        e.raw(f"S{fmt(s_plunge)}")
+                    rh = 0.5 * R
+                    circ_ok = tool.angle and all(inside(allowed, pt) for pt in _circle(start[0] - rh, start[1], rh, 16))
+                    if circ_ok:
+                        _helix_down(e, start[0], start[1], top, z, rh, tool.angle, f_plunge, climb)
+                    else:
+                        e.feed_z(z, f_plunge)
+                    if s_plunge and s_plunge != s:
+                        e.raw(f"S{fmt(s)}")
+            else:
+                e.feed_xy(*start, f_mill)
+            for i, pt in enumerate(ring[1:]):
+                e.feed_xy(*pt, f_mill if i == 0 else None)
+            cur = ring[-1]
+        prev_z = z
+        e.rapid_z(safe)
+    e.rapid_z(clear)
+
+
+def floor_273(e: Emit, reg, tool: Tool, p: P, data: P):
+    R = tool.r()
+    surf, depth = data.n(203), data.n(201)
+    bottom = surf + depth
+    safe = surf + p.n(200, 2)
+    clear = max(data.n(260, safe), safe)
+    k = max(p.n(370, 1.0), 0.04) * R
+    levels = loops_for(reg, R + data.n(368, 0), k, ccw_pocket=True)
+    if not levels:
+        raise CycleError("Werkzeug zu groß für die Kontur")
+    allowed = levels[0][2]
+    rings = [poly for _, polys, _ in reversed(levels) for poly in polys]
+    f = p.f(385)
+    f_plunge = _num_feed(f, p.n(568, 0.3))
+    e.rapid_z(clear)
+    cur = None
+    for ring in rings:
+        ring = _rotate_to_nearest(ring, cur)
+        if cur is None or not _segment_inside(allowed, cur, ring[0]):
+            if cur is not None:
+                e.rapid_z(safe)
+            e.rapid_xy(*ring[0])
+            e.rapid_z(safe)
+            e.feed_z(bottom + data.n(369, 0) + 0.2, p.f(253) if p.n(253, 0) < 99999 else f_plunge)
+            e.feed_z(bottom, f_plunge)
+        else:
+            e.feed_xy(*ring[0], f)
+        for i, pt in enumerate(ring[1:]):
+            e.feed_xy(*pt, f if i == 0 else None)
+        cur = ring[-1]
+    e.rapid_z(safe)
+    e.rapid_z(clear)
+
+
+def _wall_passes(e: Emit, reg, dist, approach, levels_z, safe, clear, f_in, f_mill, climb, f_pre=None):
+    """Konturparallele Wandbahnen im Abstand dist, Anfahren aus der Fläche heraus."""
+    lv = loops_for(reg, dist, 1.0, ccw_pocket=climb)
+    if not lv:
+        raise CycleError("Werkzeug zu groß für die Kontur")
+    inner = offset(reg, dist + approach)
+    inner_pts = [p for path in inner for p in _flt(path)]
+    e.rapid_z(clear)
+    for poly in lv[0][1]:
+        start = poly[0]
+        if inner_pts:
+            ap = min(inner_pts, key=lambda q: (q[0] - start[0]) ** 2 + (q[1] - start[1]) ** 2)
+        else:
+            ap = start
+        for z in levels_z:
+            e.rapid_xy(*ap)
+            e.rapid_z(safe)
+            e.feed_z(z, f_pre or f_in)
+            e.feed_xy(*start, f_mill)
+            for pt in poly[1:]:
+                e.feed_xy(*pt)
+            e.feed_xy(*ap)
+            e.rapid_z(safe)
+    e.rapid_z(clear)
+
+
+def side_274(e: Emit, reg, tool: Tool, p: P, data: P):
+    R = tool.r()
+    surf, depth = data.n(203), data.n(201)
+    bottom = surf + depth
+    safe = surf + p.n(200, 2)
+    clear = max(data.n(260, safe), safe)
+    zs = _levels(surf, bottom, p.n(338, 0))
+    ra = max(R * 0.2, 0.5)
+    f = p.f(385)
+    _wall_passes(e, reg, R + p.n(14, 0), ra, zs, safe, clear, f, f, p.n(351, 1) >= 0,
+                 p.f(253) if p.n(253, 0) < 99999 else None)
+
+
+def chamfer_277(e: Emit, reg, tool: Tool, p: P, data: P):
+    surf = data.n(203)
+    tip = p.n(353)
+    if tip >= 0:
+        raise CycleError("Q353 Tiefe Werkzeugspitze muss negativ sein")
+    half = p.n(354, 0) or (tool.t_angle / 2 if tool.t_angle else 0)
+    if not half:
+        raise CycleError("Fasenwinkel: Q354 angeben oder T-ANGLE in der Werkzeugtabelle eintragen")
+    rs = abs(tip) * math.tan(math.radians(half))  # Kegelradius an der Oberfläche
+    d = rs - p.n(359)
+    if d <= 0.01:
+        raise CycleError("Werkzeugspitze zu flach für die Fasenbreite (Q353 tiefer oder Q359 kleiner)")
+    safe = surf + p.n(200, 2)
+    clear = max(data.n(260, safe), safe)
+    f = p.f(207)
+    _wall_passes(e, reg, d, max(d * 0.5, 0.5), [surf + tip], safe, clear, f, f, p.n(351, 1) >= 0,
+                 p.f(253) if p.n(253, 0) < 99999 else None)
+
+
+def ocm_cycle(num: int, p: P, data: P, reg, tool: Tool, e: Emit, open_bnd: bool):
+    e.rel = False
+    if num == 272:
+        rough_272(e, reg, tool, p, data, open_bnd)
+    elif num == 273:
+        floor_273(e, reg, tool, p, data)
+    elif num == 274:
+        side_274(e, reg, tool, p, data)
+    elif num == 277:
+        chamfer_277(e, reg, tool, p, data)
+    else:
+        raise CycleError(f"OCM-Zyklus {num} nicht vorgesehen")
+    if p.n(438, -1) > 0:
+        e.warn.append("Q438 Ausräumwerkzeug (Restmaterial) wird noch nicht ausgewertet")

@@ -229,8 +229,24 @@ def sl_cycle(num, p: P, d20: P, contours: list[Contour], tool: Tool, tools: dict
         raise CycleError(f"Zyklus {num} nicht vorgesehen")
 
 
-def contour_train(p: P, contours: list[Contour], tool: Tool, e: Emit):
-    """25 KONTUR-ZUG: Kontur mit Radiuskorrektur (LinuxCNC G41.1/G42.1) abfahren."""
+def _reverse(el):
+    return [("L", s[2], s[1]) if s[0] == "L" else ("A", s[2], s[1], s[3], not s[4]) for s in reversed(el)]
+
+
+def _rot_about(pt, c, ang):
+    ca, sa = math.cos(ang), math.sin(ang)
+    dx, dy = pt[0] - c[0], pt[1] - c[1]
+    return c[0] + dx * ca - dy * sa, c[1] + dx * sa + dy * ca
+
+
+def contour_train(p: P, contours: list[Contour], tool: Tool, e: Emit, ct: P | None = None):
+    """25 KONTUR-ZUG: Kontur mit Radiuskorrektur (LinuxCNC G41.1/G42.1) abfahren.
+
+    Seite aus der Kontur (RL/RR) bzw. aus 270 Q391; Q15 +1 Gleichlauf / −1 Gegenlauf
+    bestimmt die Fahrtrichtung (bei M3 ist RL in Konturrichtung Gleichlauf, sonst wird die
+    Kontur rückwärts mit getauschter Seite gefahren). Mit 270: An-/Wegfahren tangential
+    auf Kreisbogen (Q390=1, Q392/Q393), tangential auf Gerade (2) oder senkrecht (3), Q394.
+    """
     e.rel = False
     if len(contours) != 1:
         raise CycleError("Zyklus 25: genau ein Konturunterprogramm in Zyklus 14 angeben")
@@ -240,36 +256,88 @@ def contour_train(p: P, contours: list[Contour], tool: Tool, e: Emit):
     surf, depth = p.n(5), p.n(1)
     safe = surf + p.n(6, 2) if 6 in p else surf + 2
     clear = p.n(7)
-    q15 = p.n(15, 0)
-    comp = c.comp if q15 == 0 else ("RL" if q15 > 0 else "RR")
-    if comp == "R0":
-        raise CycleError("Zyklus 25: Kontur braucht RL oder RR (oder Q15 = ±1)")
-    g = "G41.1" if comp == "RL" else "G42.1"
-    el = c.elements
-    p0 = el[0][1]
-    t0 = _tan(el[0], start=True)
-    lead = 2 * (R + allow) + 2
-    side = 1 if comp == "RL" else -1
+    comp = c.comp
+    if ct is not None:
+        comp = {0: "R0", 1: "RL", 2: "RR"}.get(int(ct.n(391, 0)), "R0")
+    el = list(c.elements)
+    climb = p.n(15, 1) >= 0
+    if comp in ("RL", "RR") and climb != (comp == "RL"):
+        el, comp = _reverse(el), ("RR" if comp == "RL" else "RL")
+    Rc = R + allow
+    p0, pend = el[0][1], el[-1][2]
+    t0, t1 = _tan(el[0], start=True), _tan(el[-1], start=False)
+    side = -1 if comp == "RR" else 1
     n0 = (-t0[1] * side, t0[0] * side)
-    pre = (p0[0] - t0[0] * lead + n0[0] * lead, p0[1] - t0[1] * lead + n0[1] * lead)
-    pend = el[-1][2]
-    t1 = _tan(el[-1], start=False)
-    post = (pend[0] + t1[0] * lead + n0[0] * 0, pend[1] + t1[1] * lead)
+    n1 = (-t1[1] * side, t1[0] * side)
+    approach, depart = [], []  # (Startpunkt, Segment) im Konturkoordinatensystem
+    kind = int(ct.n(390, 1)) if ct is not None else 0
+    if kind == 1:
+        r, a = ct.n(392, 0), math.radians(ct.n(393, 90))
+        if r <= 0 or a <= 0:
+            raise CycleError("Zyklus 270: Anfahrradius Q392 und Mittelpunktswinkel Q393 müssen > 0 sein")
+        if comp != "R0" and r <= Rc:
+            raise CycleError(f"Zyklus 270: Anfahrradius Q392={r:g} muss größer als Werkzeugradius+Aufmaß sein")
+        ccw = side > 0
+        ca = (p0[0] + n0[0] * r, p0[1] + n0[1] * r)
+        start = _rot_about(p0, ca, -a if ccw else a)
+        approach = [start, ("A", p0, ca, ccw)]
+        ce = (pend[0] + n1[0] * r, pend[1] + n1[1] * r)
+        end = _rot_about(pend, ce, a if ccw else -a)
+        depart = [("A", end, ce, ccw)]
+    elif kind in (2, 3):
+        d = ct.n(394, 0) or ct.n(392, 0) or Rc
+        if kind == 2:
+            start = (p0[0] - t0[0] * d, p0[1] - t0[1] * d)
+            end = (pend[0] + t1[0] * d, pend[1] + t1[1] * d)
+        else:
+            start = (p0[0] + n0[0] * d, p0[1] + n0[1] * d)
+            end = (pend[0] + n1[0] * d, pend[1] + n1[1] * d)
+        approach = [start, ("L", p0)]
+        depart = [("L", end)]
+    if approach:
+        start = approach[0]
+        lead = 2 * Rc + 2 if comp != "R0" else 0.0
+        pre = (start[0] + n0[0] * lead, start[1] + n0[1] * lead)
+        last = depart[-1][1]
+        post = (last[0] + n1[0] * lead, last[1] + n1[1] * lead)
+    else:  # ohne 270: schräg von außen an den Konturanfang
+        lead = 2 * Rc + 2
+        pre = (p0[0] - t0[0] * lead + n0[0] * lead, p0[1] - t0[1] * lead + n0[1] * lead)
+        post = (pend[0] + t1[0] * lead, pend[1] + t1[1] * lead)
+    g = {"RL": "G41.1", "RR": "G42.1"}.get(comp)
+    if g and e.mirrored:  # Spiegeln: Seite tauscht
+        g = {"G41.1": "G42.1", "G42.1": "G41.1"}[g]
+
+    def seg(s):
+        if s[0] == "L":
+            e.feed_xy(*s[1])
+        else:
+            e.arc(s[1][0], s[1][1], s[2][0], s[2][1], s[3])
+
     e.rapid_z(clear)
     for z in _levels(surf, surf + depth, p.n(10)):
         e.rapid_xy(*pre)
         e.rapid_z(safe)
         e.feed_z(z, p.f(11))
-        gg = {"G41.1": "G42.1", "G42.1": "G41.1"}.get(g, g) if e.mirrored else g  # Spiegeln: Seite tauscht
-        e.raw(f"{gg} D{fmt(2 * (R + allow))}")
-        e.feed_xy(*p0, p.f(12))
+        if g:
+            e.raw(f"{g} D{fmt(2 * Rc)}")
+        if approach:
+            e.feed_xy(*approach[0], p.f(12))
+            seg(approach[1])
+        else:
+            e.feed_xy(*p0, p.f(12))
         for s in el:
             if s[0] == "L":
                 e.feed_xy(*s[2])
             else:
                 e.arc(s[2][0], s[2][1], s[3][0], s[3][1], s[4])
-        e.raw(f"G40 G1 {e._xy(*post)}")
-        e.cur = post
+        for s in depart:
+            seg(s)
+        if g:
+            e.raw(f"G40 G1 {e._xy(*post)}")
+            e.cur = post
+        else:
+            e.feed_xy(*post)
         e.rapid_z(safe)
     e.rapid_z(clear)
 

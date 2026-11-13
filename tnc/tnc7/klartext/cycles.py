@@ -85,7 +85,10 @@ class Cycle:
         lines = [f"CYCL DEF {self.number} {self.name} ~"]
         for i, p in enumerate(self.params):
             tail = " ~" if i < len(self.params) - 1 else ""
-            lines.append(f"  Q{p.q}={_fmt_default(p.default)} ;{p.label}{tail}")
+            if p.mode == "text":
+                lines.append(f'  QS{p.q}="" ;{p.label}{tail}')
+            else:
+                lines.append(f"  Q{p.q}={_fmt_default(p.default)} ;{p.label}{tail}")
         return "\n".join(lines)
 
 
@@ -106,16 +109,37 @@ DEF_ACTIVE = {7, 8, 9, 10, 11, 12, 13, 14, 20, 26, 32, 247, 270, 271, 800, 801}
 
 REGISTRY: dict[int, Cycle] = {}
 
+# Kurznamen für Q-Parameter, die nur in Zyklen mit lückenhafter Extraktion vorkommen
+_EXTRA_LABELS = {436: "ZUSTELLUNG PRO UMLAUF", 513: "ZEICHENHOEHE", 514: "ZEICHENABSTAND", 515: "SCHRIFTART",
+                 516: "TEXTANORDNUNG", 517: "RADIUS", 574: "MAX. TEXTLAENGE"}
+_CYCLE_LABELS = {(275, 219): "NUTBREITE", (225, 367): "TEXTLAGE", (225, 202): "MAX. ZUSTELLTIEFE"}
+# Beispielwerte (Zyklus, Q) wo die Übernahme aus anderen Zyklen nicht passt
+_EXTRA_EXAMPLES = {(275, 219): "+12", (275, 201): "-10", (275, 202): "+3", (275, 436): "+2", (275, 338): "+0",
+                   (275, 366): "+1", (275, 368): "+0.2", (275, 215): "+0", (275, 351): "+1",
+                   (225, 201): "-0.5", (225, 202): "+0.5", (225, 513): "+10", (225, 514): "+0.5", (225, 516): "+0",
+                   (225, 517): "+50", (225, 367): "+0", (225, 374): "+0", (225, 574): "+0", (225, 515): "+0"}
+
 
 def _load():
     path = os.path.join(os.path.dirname(__file__), "data", "zyklen_tnc7.json")
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
+    # Fehlende Kurznamen/Beispielwerte (Extraktion lückenhaft, z. B. 225, 275) vom
+    # gleichen Q-Parameter anderer Zyklen übernehmen
+    labels, examples = {}, {}
+    for c in data.values():
+        for p in c["params"]:
+            if p["label"]:
+                labels.setdefault(p["q"], p["label"])
+            if p["example"]:
+                examples.setdefault(p["q"], p["example"])
+    labels.update(_EXTRA_LABELS)
     for key, c in data.items():
         num = int(key)
         params = [
-            CycleParam(p["q"], p["label"], p["prompt"], _num(p["example"]), p["range"], p["mode"],
-                       tuple(tuple(o) for o in p["options"]))
+            CycleParam(p["q"], p["label"] or _CYCLE_LABELS.get((num, p["q"])) or labels.get(p["q"], ""), p["prompt"],
+                       _num(p["example"] or _EXTRA_EXAMPLES.get((num, p["q"]), examples.get(p["q"], ""))),
+                       p["range"], p["mode"], tuple(tuple(o) for o in p["options"]))
             for p in c["params"]
         ]
         REGISTRY[num] = Cycle(num, re.sub(r"\s*\(Option[^)]*\)", "", c["name"]).strip(), CHAPTERS.get(c["chapter"], "Sonstige"), params,
@@ -123,6 +147,9 @@ def _load():
 
 
 _load()
+# 225: Gravier-Text als String-Parameter QS500 (fehlt in der Extraktion)
+if 225 in REGISTRY and not REGISTRY[225].param(500):
+    REGISTRY[225].params.insert(0, CycleParam(500, "GRAVIER-TEXT", "Gravier-Text?", 0.0, "max. 255 Zeichen", "text"))
 
 
 def register(c: Cycle) -> Cycle:
@@ -132,10 +159,10 @@ def register(c: Cycle) -> Cycle:
 
 # Zyklus 200 als LinuxCNC-Unterprogramm (Laufzeit-Q-Parameter)
 IMPLEMENTED[200] = "ngc"
-for _n in (14, 20, 8, 9, 10, 11, 12, 13, 26, 32, 220, 221, 247, 271, 1271, 1272, 1273, 1278, 1281, 1282):
+for _n in (14, 20, 8, 9, 10, 11, 12, 13, 26, 32, 220, 221, 247, 270, 271, 1271, 1272, 1273, 1278, 1281, 1282):
     IMPLEMENTED[_n] = "def"
 for _n in (201, 202, 203, 205, 206, 207, 208, 209, 240, 262, 251, 252, 253, 256, 257, 232, 233,
-           21, 22, 23, 24, 25, 254, 258, 204, 241, 263, 264, 265, 267, 272, 273, 274, 277):
+           21, 22, 23, 24, 25, 254, 258, 204, 241, 263, 264, 265, 267, 272, 273, 274, 277, 275, 225):
     IMPLEMENTED[_n] = "python"
 
 

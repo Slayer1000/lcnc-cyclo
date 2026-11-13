@@ -134,13 +134,20 @@ Beschreibungstexte). Umsetzungsarten (`cycles.py`):
    Annäherung: die TNC-Trochoidalbahn wird durch konstante Eingriffsbreite k = Q370·R über
    Versatzbahnen (pyclipper) ersetzt, Eintauchen helixförmig mit dem Eintauchwinkel des
    Werkzeugs (ANGLE), bei offener Begrenzung von außen. 277 versetzt um |Q353|·tan(T_ANGLE/2) − Q359.
+   **275** Konturnut Wirbelfräsen (`slot275.py`): Kontur R0 = Nutmitte, RL/RR (Kontur oder 270
+   Q391) = Nutwand; Schruppen als vorrückende Vollkreise (Q436), Schlichten der Nutwände mit
+   runden Enden (Q338), Q351 Gleich-/Gegenlauf. **25** mit **270**: An-/Wegfahren auf Kreisbogen
+   (Q392/Q393), tangentialer Gerade oder senkrecht (Q394); Q15 bestimmt die Fahrtrichtung.
+   **225** Gravieren (`engrave.py`, eigene Einstrich-Schrift 4×6): Text `QS500="…"` im
+   Zyklus, Gerade mit Bezugspunkt Q367 oder auf/innerhalb Kreisbogen Q516/Q517, Q574 begrenzt
+   die Länge. CYCL DEF darf die Q-Werte auch einzeilig enthalten.
 3. **`def`** – im Übersetzer: **8 Spiegeln, 11 Maßfaktor, 26 achsspez. Maßfaktor** (LinuxCNC hat
    dafür nichts: Koordinaten, Kreise, RL/RR, Zyklusbahnen und Z werden beim Übersetzen
    umgerechnet, Reihenfolge wie TNC: Spiegeln am Nullpunkt, dann Maßfaktor um CC; dafür werden
    Unterprogramme an der Aufrufstelle eingesetzt), **9, 10** (G10 L2 R), **12, 13** (M19), **32** (G64 P), **247**
-   (G54…), **271, 1271–1278, 1281/1282** (OCM-Daten), **220, 221** (Muster), `PATTERN DEF` POS/ROW/PAT/FRAME/CIRC/PITCHCIRC +
+   (G54…), **270** (Konturzug-Daten), **271, 1271–1278, 1281/1282** (OCM-Daten), **220, 221** (Muster), `PATTERN DEF` POS/ROW/PAT/FRAME/CIRC/PITCHCIRC +
    `CYCL CALL PAT`, `TRANS DATUM` (G52).
-Offen: OCM 1274/1279 (Kreisnut, Polygon), 275/276 (trochoidale Nut, Konturzug 3D),
+Offen: 18 Gewindeschneiden (G33.1), 276 Konturzug 3D, 224 DataMatrix,
 Zylindermantel 27–29/39, Antastzyklen.
 
 **Dialogführung mit Hilfsbildern** (`gui/cycleform.py`, `gui/helpimages.py`): Steht der
@@ -148,7 +155,7 @@ Cursor auf einem `CYCL DEF`, zeigt der Arbeitsbereich *Formular* alle Parameter.
 Parameter zeigt Dialogfrage, Eingabebereich, Auswahlwerte und ein eigenes Hilfsbild, in dem
 das zugehörige Maß orange hervorgehoben ist (Familien: Bohren/Gewinde, Rechteck-/Kreis-
 tasche, Zapfen, Nut, runde Nut, Vieleck, Planen, Gewindefräsen innen/außen, Rückwärtssenken,
-Muster Kreis/Linien, SL-Kontur, OCM-Begrenzung, Koordinatenumrechnung). Enter = nächster Parameter, Werte gehen sofort in den NC-Satz,
+Muster Kreis/Linien, SL-Kontur, OCM-Begrenzung, Gravieren, Koordinatenumrechnung). Enter = nächster Parameter, Werte gehen sofort in den NC-Satz,
 Bereichsverletzungen werden rot markiert.
 
 **Offene Klartext-Punkte und Lösungsweg**

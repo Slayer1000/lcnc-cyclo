@@ -65,7 +65,7 @@ PLANE_TEMPLATES = {
 
 # --------------------------------------------------------------------------- Zyklus-Sätze
 _CYC = re.compile(r"^\s*\d*\s*CYCL DEF\s+(\d+)", re.I)
-_QLINE = re.compile(r"^(\s*Q(\d+)\s*=\s*)([^;~]*?)(\s*;[^~]*)?(\s*~)?\s*$", re.I)
+_QLINE = re.compile(r"^(\s*QS?(\d+)\s*=\s*)([^;~]*?)(\s*;[^~]*)?(\s*~)?\s*$", re.I)
 
 
 def find_cycle_block(lines: list[str], line_no: int):
@@ -114,8 +114,16 @@ def parse_range(text: str) -> tuple[float | None, float | None]:
     return None, None
 
 
-def norm_value(value: str) -> str:
-    """Eingabe -> Klartext-Wert: Komma als Punkt, positive Zahlen mit Vorzeichen."""
+def norm_value(value: str, text: bool = False) -> str:
+    """Eingabe -> Klartext-Wert: Komma als Punkt, positive Zahlen mit Vorzeichen.
+
+    text=True (String-Parameter QS): in Anführungszeichen, ohne ; und ~.
+    """
+    if text:
+        v = value.strip()
+        if len(v) >= 2 and v[0] == v[-1] == '"':
+            v = v[1:-1]
+        return '"' + v.replace('"', "").replace(";", "").replace("~", "") + '"'
     v = value.strip().replace(",", ".").upper()
     if re.fullmatch(r"\d*\.?\d+", v):
         v = "+" + v
@@ -138,15 +146,18 @@ def format_cycle_block(header: str, cycle, values: dict) -> list[str]:
     rows = []
     for p in params:
         v = values.get(p.q)
+        if p.mode == "text":
+            rows.append((p.q, norm_value(v or "", True), p.label, "QS"))
+            continue
         v = norm_value(v) if v not in (None, "") else _fmt_default(p.default)
-        rows.append((p.q, v, p.label))
+        rows.append((p.q, v, p.label, "Q"))
     for q, v in values.items():
         if q not in known and v not in (None, ""):
-            rows.append((q, norm_value(v), ""))
+            rows.append((q, norm_value(v), "", "Q"))
     if not rows:
         return [head]
     out = [head + " ~"]
-    for i, (q, v, lab) in enumerate(rows):
+    for i, (q, v, lab, qq) in enumerate(rows):
         tail = " ~" if i < len(rows) - 1 else ""
-        out.append(f"  Q{q}={v} ;{lab}{tail}" if lab else f"  Q{q}={v}{tail}")
+        out.append(f"  {qq}{q}={v} ;{lab}{tail}" if lab else f"  {qq}{q}={v}{tail}")
     return out

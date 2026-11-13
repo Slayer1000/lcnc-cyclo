@@ -136,6 +136,12 @@ def _parse_feed_and_m(rest: list[str], data: dict, line: int, allow_r=True):
 def _parse_cycle_params(body: str) -> tuple[dict[int, Value], dict[int, str]]:
     params, names = {}, {}
     for raw in body.split("\n")[1:]:
+        ms = re.match(r'\s*QS(\d+)\s*=\s*"([^"]*)"', raw)
+        if ms:
+            q = int(ms.group(1))
+            params[q] = Value('"' + ms.group(2) + '"')
+            names[q] = _split_comment(raw[ms.end():])[1]
+            continue
         code, comment = _split_comment(raw)
         m = re.match(r"\s*Q(\d+)\s*=\s*(" + _NUM + r"|PREDEF|FAUTO|FMAX)\s*$", code.upper())
         if m:

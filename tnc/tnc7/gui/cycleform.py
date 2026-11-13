@@ -426,7 +426,9 @@ class CycleFormWS(Workspace):
             return ""
         txt = it.text(2).strip().upper()
         err = ""
-        if not txt:
+        if p.mode == "text":
+            pass
+        elif not txt:
             err = "Eingabe fehlt"
         elif not txt.lstrip("+-").startswith(("Q", "PREDEF", "FAUTO", "FMAX", "FU", "FZ", "#")):
             try:
@@ -492,7 +494,9 @@ class CycleFormWS(Workspace):
         q = item.data(0, Q_ROLE)
         if q is None:
             return
-        txt = norm_value(item.text(2)) if item.text(2).strip() else ""
+        cp = self.cycle.param(q) if self.cycle else None
+        is_text = bool(cp and cp.mode == "text")
+        txt = norm_value(item.text(2), is_text) if item.text(2).strip() or is_text else ""
         self._updating = True
         item.setText(2, txt)
         item.setToolTip(2, "")

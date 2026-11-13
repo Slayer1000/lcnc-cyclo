@@ -1046,3 +1046,12 @@ GENERATORS[263] = thread_mill_26x
 GENERATORS[264] = thread_mill_26x
 GENERATORS[265] = thread_mill_26x
 GENERATORS[267] = thread_mill_outer
+
+
+def _engrave(p: P, t: Tool, e: Emit, num: int):
+    from .engrave import engrave_225
+
+    engrave_225(p, str(p.get(500, "")), t, e)
+
+
+GENERATORS[225] = _engrave

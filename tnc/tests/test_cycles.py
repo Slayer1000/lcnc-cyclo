@@ -1,6 +1,7 @@
 """Zyklen mit Bahnberechnung: Geometrie und Abgleich mit dem Original-Interpreter."""
 
 import math
+import re
 import os
 import sys
 
@@ -115,7 +116,7 @@ def test_pattern_def_pos_and_row():
 
 @pytest.mark.skipif(not os.environ.get("TNC_RS274"), reason="TNC_RS274 nicht gesetzt")
 @pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK",
-                                  "ZYKLEN_GEWINDE", "ZYKLEN_SPIEGELN", "OCM_ZYKLEN"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
+                                  "ZYKLEN_GEWINDE", "ZYKLEN_SPIEGELN", "OCM_ZYKLEN", "ZYKLEN_KONTURNUT", "GRAVIEREN"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
 def test_examples_match_linuxcnc(name, tmp_path):
     from test_against_linuxcnc import _endpoints_rs274_tbl
 
@@ -308,3 +309,93 @@ def test_cycle_def_single_line_params():
         "CYCL DEF 200 BOHREN ~\n", "CYCL DEF 200 BOHREN Q200=+2 Q201=-12 Q206=+150 Q202=+5 Q210=+0 Q203=+0 Q204=+50\n")
     r, t = run(text)
     assert min(p[2] for p in feed_pts(t)) == pytest.approx(-12)
+
+
+def _ct_prog(c270, c25_or_275, contour, tool=2):
+    return (f"0 BEGIN PGM T MM\n1 TOOL CALL {tool} Z S3000 F500\n2 L Z+100 R0 FMAX M3\n"
+            f"3 CYCL DEF 14.0 KONTUR\n4 CYCL DEF 14.1 KONTURLABEL 1\n"
+            + (f"5 {c270}\n" if c270 else "") + f"6 {c25_or_275}\n7 CYCL CALL\n8 L Z+100 FMAX M30\n"
+            f"9 LBL 1\n{contour}LBL 0\n10 END PGM T MM\n")
+
+
+SLOT_LINE = "L X+10 Y+20 R0\nL X+70\n"
+
+
+def test_275_slot_width_and_depth():
+    c = _q(275, "KONTURNUT WIRBELFR.", Q219=14, Q201=-6, Q202=3, Q436=2, Q368=0.2, Q369=0, Q203=0, Q200=2, Q204=20)
+    r, t = run(_ct_prog(None, c, SLOT_LINE))
+    pts = feed_pts(t)
+    ys = [p[1] for p in pts]
+    assert min(ys) == pytest.approx(20 - 2, abs=0.02) and max(ys) == pytest.approx(20 + 2, abs=0.02)  # 7 - R5
+    assert min(p[0] for p in pts) == pytest.approx(8, abs=0.02) and max(p[0] for p in pts) == pytest.approx(72, abs=0.02)
+    assert min(p[2] for p in pts) == pytest.approx(-6)
+
+
+def test_275_contour_is_wall_with_rl():
+    c = _q(275, "KONTURNUT WIRBELFR.", Q219=14, Q201=-6, Q202=6, Q436=2, Q368=0, Q203=0, Q200=2, Q204=20)
+    ct = _q(270, "KONTURZUG-DATEN", Q390=1, Q391=1, Q392=8, Q393=90, Q394=0)
+    r, t = run(_ct_prog(ct, c, SLOT_LINE))
+    ys = [p[1] for p in feed_pts(t)]
+    # RL: Nut links der Kontur (Richtung +X) -> Y 20..34, Werkzeugmitte 25..29
+    assert min(ys) == pytest.approx(25, abs=0.02) and max(ys) == pytest.approx(29, abs=0.02)
+
+
+@pytest.mark.parametrize("q390,q391,q15", [(1, 1, 1), (1, 2, 1), (2, 1, -1), (3, 2, -1), (2, 0, 1)])
+def test_25_with_270_approach(q390, q391, q15, tmp_path):
+    ct = _q(270, "KONTURZUG-DATEN", Q390=q390, Q391=q391, Q392=8, Q393=60, Q394=6)
+    c25 = _q(25, "KONTUR-ZUG", Q1=-4, Q3=0, Q5=0, Q7=20, Q10=-4, Q11=200, Q12=500, Q15=q15)
+    r, t = run(_ct_prog(ct, c25, "L X+10 Y+20 R0\nL X+60\nCR X+80 Y+40 R+20 DR+\nL Y+60\n"))
+    pts = feed_pts(t)
+    on = [p for p in pts if 20 < p[0] < 55]  # gerades Stück entlang Y20
+    side = {0: 0, 1: 1, 2: -1}[q391]
+    assert all(abs(p[1] - (20 + side * 5)) < 0.02 for p in on if abs(p[2] + 4) < 1e-6 and abs(p[1] - 20) < 6)
+    if os.environ.get("TNC_RS274"):
+        from test_against_linuxcnc import _endpoints_rs274_tbl
+
+        ref = _endpoints_rs274_tbl(r.gcode, tmp_path, os.path.join(HERE, "tools.tbl"))
+        mine = [m.points[-1][:3] for m in t.moves]
+        j = 0
+        for k, q in enumerate(ref):
+            while j < len(mine) and max(abs(a - b) for a, b in zip(mine[j], q)) > 5e-2:
+                j += 1
+            assert j < len(mine), f"Punkt {k} {q} nicht im Tracer gefunden"
+            j += 1
+
+
+def _engrave_prog(text, **q):
+    from tnc7.klartext.cycles import template_for
+
+    t = template_for(225).replace('QS500=""', f'QS500="{text}"')
+    for k, v in q.items():
+        t = re.sub(rf"(Q{k[1:]}=)[+-][\d.]+", lambda m: m.group(1) + f"{v:+g}", t)
+    return f"0 BEGIN PGM T MM\n1 TOOL CALL 4 Z S3000 F500\n2 L Z+100 R0 FMAX M3\n3 {t}\n4 L X+20 Y+10 FMAX M99\n5 END PGM T MM\n"
+
+
+def test_225_engrave_line_size_and_depth():
+    r, t = run(_engrave_prog("HI 7", Q513=12, Q514=0.5, Q201=-0.3, Q202=0.1, Q367=1))
+    pts = feed_pts(t)
+    # Raster 4x6, 2 mm/Einheit, Lücke 0,5*12/3 = 2 mm: H 8 + 2 + I 4 + 2 + Leer 6 + 2 + 7 8 = 32 mm
+    assert min(p[0] for p in pts) == pytest.approx(20) and max(p[0] for p in pts) == pytest.approx(20 + 32)
+    assert min(p[1] for p in pts) == pytest.approx(10) and max(p[1] for p in pts) == pytest.approx(22)
+    assert sorted({round(p[2], 3) for p in pts}) == [-0.3, -0.2, -0.1]
+
+
+def test_225_engrave_on_arc_and_maxlen():
+    r, t = run(_engrave_prog("ABC", Q513=6, Q516=1, Q517=30, Q201=-0.2, Q202=0.2))
+    rad = [math.hypot(p[0] - 20, p[1] - 10) for p in feed_pts(t)]
+    assert min(rad) == pytest.approx(30, abs=1e-3) and max(rad) <= 36 + 1e-3
+    r, t = run(_engrave_prog("ABCDEFGH", Q513=10, Q574=40, Q201=-0.2, Q202=0.2))
+    xs = [p[0] for p in feed_pts(t)]
+    assert max(xs) - min(xs) == pytest.approx(40, abs=1e-3)
+
+
+def test_225_text_param_roundtrip():
+    from tnc7.klartext.cycles import REGISTRY
+    from tnc7.klartext.format import cycle_values, format_cycle_block
+
+    lines = format_cycle_block("3 CYCL DEF 225 GRAVIEREN", REGISTRY[225], {500: "Teil 4", 513: "8"})
+    assert lines[1].strip().startswith('QS500="Teil 4"')
+    vals = cycle_values(lines, 0, len(lines) - 1)
+    assert vals[500][1] == '"Teil 4"' and vals[513][1] == "+8"
+    with pytest.raises(AssertionError):
+        run(_engrave_prog("A{B"))

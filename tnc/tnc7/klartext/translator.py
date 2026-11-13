@@ -129,6 +129,7 @@ class Translator:
         self.active_cycle: Block | None = None
         self.sl_contour: list = []
         self.sl_data: Block | None = None
+        self.ct_data = None  # Zyklus 270 KONTURZUG-DATEN
         self.ocm_data = None  # Zyklus 271 bzw. Figurdaten
         self.ocm_figure = None  # (Nummer, Werte) einer Standardfigur 127x
         self.ocm_boundary = None  # (Nummer, Werte) einer Begrenzung 128x
@@ -560,6 +561,9 @@ class Translator:
         values = P()
         for p in cyc.params:
             v = params.get(p.q)
+            if p.mode == "text":
+                values[p.q] = v.text.strip('"') if v is not None else ""
+                continue
             if v is None:
                 self._warn(b, f"Q{p.q} fehlt, Vorgabewert {p.default:g} verwendet")
                 txt, val = _fmt(p.default), p.default
@@ -583,6 +587,9 @@ class Translator:
             return
         from .ocm import BOUNDARIES, FIGURES
 
+        if num == 270:
+            self.ct_data = values
+            return
         if num == 271:
             self.ocm_data, self.ocm_figure = values, None
             return
@@ -653,7 +660,7 @@ class Translator:
             self.pos = {a: None for a in self.pos}
             return
         impl = IMPLEMENTED.get(num)
-        if num in (21, 22, 23, 24, 25):
+        if num in (21, 22, 23, 24, 25, 275):
             return self._call_sl(b, num, d)
         if num in (272, 273, 274, 277):
             return self._call_ocm(b, num, d)
@@ -710,9 +717,11 @@ class Translator:
         from .cyclegen import Emit
         from .slcycles import contour_train, sl_cycle
 
+        if self.ct_data is not None and any(isinstance(v, tuple) for v in self.ct_data.values()):
+            raise TranslateError("Zyklus 270: Q-Parameter als Zyklusparameter noch nicht unterstützt")
         if not self.sl_contour:
             raise TranslateError(f"Zyklus {num}: Zyklus 14 KONTUR fehlt")
-        if num != 25 and self.sl_data is None:
+        if num not in (25, 275) and self.sl_data is None:
             raise TranslateError(f"Zyklus {num}: Zyklus 20 KONTUR-DATEN fehlt")
         values = P(d["values"])
         d20 = P(self.sl_data.data["values"]) if self.sl_data else P()
@@ -721,8 +730,9 @@ class Translator:
             if bad:
                 raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) noch nicht unterstützt")
         xf = self._cycle_xf()
+        ct = P(self.ct_data) if self.ct_data is not None else None
         key = ("sl", id(self.active_cycle), id(self.sl_data), tuple(self.sl_contour), self.tool.number, self.tool.radius,
-               tuple(sorted((xf or {}).items())))
+               self.tool.angle, tuple(sorted((xf or {}).items())), tuple(sorted(ct.items())) if ct else None)
         name = self._gen_cache.get(key)
         if name is None:
             name = f"tnc_c{num}_{len(self._gen_cache) + 1}"
@@ -737,7 +747,10 @@ class Translator:
                         tool = dataclasses.replace(tool, radius=tool.radius / self._rscale(b))
                 e.begin(name)
                 if num == 25:
-                    contour_train(values, contours, tool, e)
+                    contour_train(values, contours, tool, e, ct)
+                elif num == 275:
+                    from .slot275 import trochoid_slot
+                    trochoid_slot(values, contours, tool, e, ct)
                 else:
                     sl_cycle(num, values, d20, contours, tool, self.cfg.tools, e)
                 e.end(name)

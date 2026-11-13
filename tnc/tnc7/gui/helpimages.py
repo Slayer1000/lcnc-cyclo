@@ -643,6 +643,60 @@ def ocm_boundary(hl: set[int], num: int) -> str:
     return s.svg(f"Zyklus {num}")
 
 
+def engrave(hl: set[int], num: int) -> str:
+    """225 Gravieren: Text gerade bzw. auf Kreisbogen mit Bezugspunkten (eigene Zeichnung)."""
+    from ..klartext.engrave import layout
+
+    s = Svg(hl)
+    s.hatch_defs()
+    _topview_frame(s)
+    arc = bool({516, 517} & hl)
+    col, wid, fw = s.c(500)
+    if not arc:
+        strokes, length, _ = layout("ABC 12", 30, 0.5)
+        x0, y0 = 125 - length / 2, 140
+        for st in strokes:
+            s.path("M" + " L".join(f"{x0 + x:.1f},{y0 - y:.1f}" for x, y in st), stroke=col, sw=max(wid, 1.8))
+        s.hdim(x0, x0 + length, y0 + 38, "Q574", 574)
+        s.vdim(x0 + length + 26, y0 - 30, y0, "Q513", 513)
+        ac = s.c(367)
+        for k, (fx, fy) in {1: (0, 0), 2: (0.5, 0), 3: (1, 0), 4: (1, 1), 5: (0.5, 1), 6: (0, 1), 7: (0, 0.5),
+                            8: (0.5, 0.5), 9: (1, 0.5)}.items():
+            px, py = x0 + fx * length, y0 - fy * 30
+            s.circle(px, py, 3, fill=ac[0], stroke=ac[0])
+            s.text(px + (-8 if fx == 0 else 8 if fx == 1 else 0), py + (14 if fy == 0 else -6), str(k), ac[0], 10,
+                   ac[2], "end" if fx == 0 else "start" if fx == 1 else "middle")
+        if 374 in hl:
+            s.text(125, 60, "Q374 Drehlage um den Bezugspunkt", HL, 12, "bold")
+    else:
+        import math as _m
+        cx, cy, r = 125, 158, 60
+        rc = s.c(517)
+        s.circle(cx, cy, r, stroke=rc[0], sw=rc[1], dash="5,3")
+        s.line(cx, cy, cx + r * _m.cos(_m.radians(-60)), cy + r * _m.sin(_m.radians(-60)), rc[0], rc[1])
+        s.text(cx + 36, cy - 22, "Q517", rc[0], 12, rc[2], "start")
+        strokes, length, _ = layout("ABCDE", 20, 0.5)
+        for st in strokes:
+            pts = []
+            for x, y in st:
+                a = _m.pi / 2 - (x - length / 2) / r
+                rr = r + y
+                pts.append((cx + rr * _m.cos(a), cy - rr * _m.sin(a)))
+            s.path("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts), stroke=col, sw=max(wid, 1.8))
+        s.circle(cx, cy, 3, fill="#444")
+    oc = s.c(516)
+    s.text(250, 60, "Q516 Anordnung:", oc[0], 11, oc[2], "start")
+    s.text(250, 76, "0 Gerade", oc[0], 11, oc[2], "start")
+    s.text(250, 92, "1 auf Kreisbogen", oc[0], 11, oc[2], "start")
+    s.text(250, 108, "2 innerhalb Kreisbogen", oc[0], 11, oc[2], "start")
+    tc = s.c(500)
+    s.text(250, 140, "QS500 Text", tc[0], 11, tc[2], "start")
+    dc = s.c({201, 202})
+    s.text(250, 164, "Q201 Tiefe,", dc[0], 11, dc[2], "start")
+    s.text(250, 180, "Q202 Zustellung", dc[0], 11, dc[2], "start")
+    return s.svg(f"Zyklus {num}")
+
+
 FAMILY = {}
 for n in (200, 201, 202, 203, 205, 206, 207, 208, 209, 240, 241, 18):
     FAMILY[n] = drill
@@ -661,6 +715,7 @@ FAMILY[254] = round_slot
 FAMILY[258] = polygon_stud
 FAMILY[1278] = polygon_stud
 FAMILY[1281] = ocm_boundary
+FAMILY[225] = engrave
 FAMILY[1282] = ocm_boundary
 for n in (232, 233):
     FAMILY[n] = face

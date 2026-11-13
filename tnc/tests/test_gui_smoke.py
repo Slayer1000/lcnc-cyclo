@@ -120,3 +120,25 @@ def test_form_follows_arrow_keys_back_into_same_cycle(tmp_path):
         ln = e.textCursor().blockNumber()
         inside = find_cycle_block(e.toPlainText().split("\n"), ln) is not None
         assert inside == (f.block is not None and len(f.items) > 0), ln
+
+
+def test_form_edits_engrave_text(tmp_path):
+    """225 GRAVIEREN: Text-Parameter QS500 im Formular ändern."""
+    from PyQt5.QtGui import QTextCursor
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    ctrl = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+    win = MainWindow(ctrl)
+    win.show()
+    ctrl.open_in_editor(os.path.join(os.path.dirname(__file__), "..", "examples", "GRAVIEREN.h"))
+    _spin(app, 0.2)
+    e, f = win.prog_ws.edit, win.form_ws
+    start = next(i for i, ln in enumerate(e.toPlainText().split("\n")) if "CYCL DEF 225" in ln)
+    e.setTextCursor(QTextCursor(e.document().findBlockByNumber(start)))
+    _spin(app, 0.2)
+    assert f.items[500].text(2) == '"LINUXCNC TNC7"'
+    f.items[500].setText(2, "Teil 7")
+    _spin(app, 0.2)
+    assert '  QS500="Teil 7" ;GRAVIER-TEXT ~' in e.toPlainText().split("\n")
+    assert f.items[500].text(0) == ""  # keine Fehlermarke für Text

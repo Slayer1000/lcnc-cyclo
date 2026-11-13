@@ -51,9 +51,9 @@ Unter der Simulation im Programmieren liegen die Bedienelemente für den Program
 | Element | Wirkung |
 |---|---|
 | ⏮ | Zurücksetzen: Rohteil neu, Simulation an den Programmanfang |
-| ▶ Start / ⏸ Halt | Abspielen bzw. anhalten (vor dem Start Prüfung, ob alle Werkzeuge in der Tabelle stehen) |
-| ⏭ Einzelsatz | bis zum Ende des nächsten Satzes |
-| ⇥ Bis Cursor | bis zum Satz unter dem Cursor im Programm und dort anhalten |
+| ▶ / ⏸ | Start bzw. Halt (vor dem Start Prüfung, ob alle Werkzeuge in der Tabelle stehen) |
+| ⏭ | Einzelsatz: bis zum Ende des nächsten Satzes |
+| ⇥ | Bis Cursor: bis zum Satz unter dem Cursor im Programm und dort anhalten |
 | 1× … 50× · Max | Geschwindigkeit (Max = so schnell wie möglich) |
 | M1 | auch beim wahlweisen Programmhalt M1 anhalten |
 | Schieberegler | im Programm springen |

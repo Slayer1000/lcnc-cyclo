@@ -453,7 +453,7 @@ class SimulationWS(Workspace):
         self.view = SimView(ctrl.palette)
         self.view.machine = getattr(ctrl, "machine", None)
         self.view.show_envelope = self.btn_env.isChecked()
-        lay.addWidget(self.view)
+        lay.addWidget(self.view, 1)  # die Ansicht bekommt den ganzen Platz, die Leiste nur ihre Höhe
         self._build_player(lay)
         self.doc = None
         self.target_tris = None
@@ -504,26 +504,38 @@ class SimulationWS(Workspace):
         self.play_zmap = None
         self.stop_at: int | None = None  # Bewegungsindex für "bis Satz"
         self._stop_idx: dict[int, str] = {}
+        from PyQt5.QtWidgets import QSizePolicy
+
         self.player = QWidget()
+        self.player.setObjectName("SimPlayer")
+        self.player.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
+        self.player.setStyleSheet("#SimPlayer QPushButton, #SimPlayer QComboBox { padding: 1px 6px; min-height: 0; }")
         row = QHBoxLayout(self.player)
-        row.setContentsMargins(6, 2, 6, 4)
+        row.setContentsMargins(4, 1, 4, 2)
+        row.setSpacing(4)
 
         def btn(text, tip, fn, checkable=False):
             b = QPushButton(text)
             b.setToolTip(tip)
             b.setCheckable(checkable)
+            b.setFixedHeight(26)
             b.clicked.connect(fn)
             row.addWidget(b)
             return b
 
+        # kompakte Symbole, Bedeutung im Tooltip
         self.btn_reset = btn("⏮", "Zurücksetzen: Rohteil neu, Simulation an den Programmanfang", self.player_reset)
-        self.btn_play = btn("▶ Start", "Simulation abspielen / anhalten", self.player_toggle)
-        self.btn_step = btn("⏭ Einzelsatz", "Bis zum Ende des nächsten Satzes", self.player_step)
-        self.btn_to = btn("⇥ Bis Cursor", "Bis zum Satz unter dem Cursor simulieren und dort anhalten", self.player_to_cursor)
+        self.btn_play = btn("▶", "Start / Halt der Simulation", self.player_toggle)
+        self.btn_step = btn("⏭", "Einzelsatz: bis zum Ende des nächsten Satzes", self.player_step)
+        self.btn_to = btn("⇥", "Bis Cursor: bis zum Satz unter dem Cursor simulieren und dort anhalten",
+                          self.player_to_cursor)
+        for b in (self.btn_reset, self.btn_play, self.btn_step, self.btn_to):
+            b.setFixedWidth(34)
         self.speed = QComboBox()
         self.speed.addItems([n for n, _ in self.SPEEDS])
         self.speed.setCurrentIndex(3)
         self.speed.setToolTip("Geschwindigkeit der Simulation (Max = so schnell wie möglich)")
+        self.speed.setFixedHeight(26)
         row.addWidget(self.speed)
         self.chk_m1 = QCheckBox("M1")
         self.chk_m1.setToolTip("Halt bei M1 (wahlweiser Programmhalt)")
@@ -590,7 +602,7 @@ class SimulationWS(Workspace):
     def player_reset(self):
         self.playing = False
         self._play_timer.stop()
-        self.btn_play.setText("▶ Start")
+        self.btn_play.setText("▶")
         self.stop_at = None
         if self.timeline is None:
             self._prepare_timeline()
@@ -611,7 +623,7 @@ class SimulationWS(Workspace):
         """Programm-Test beenden: wieder das fertige Ergebnis zeigen."""
         self.playing = False
         self._play_timer.stop()
-        self.btn_play.setText("▶ Start")
+        self.btn_play.setText("▶")
         if self.testing:
             self.testing = False
             self.view.limit = None
@@ -633,14 +645,14 @@ class SimulationWS(Workspace):
             self.player_reset()
             self._check_tools()
         self.playing = True
-        self.btn_play.setText("⏸ Halt")
+        self.btn_play.setText("⏸")
         self._last_tick = time.monotonic()
         self._play_timer.start()
 
     def _pause(self, why: str = ""):
         self.playing = False
         self._play_timer.stop()
-        self.btn_play.setText("▶ Start")
+        self.btn_play.setText("▶")
         if why:
             self.ctrl.notify("info", why)
 

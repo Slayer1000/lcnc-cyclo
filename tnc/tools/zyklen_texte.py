@@ -1,0 +1,217 @@
+"""Eigene Kurzbeschreibungen der umgesetzten Zyklen für die Hilfe (doc/hilfe/07_zyklen.md).
+
+Bewusst eigene Formulierungen – keine Texte aus Herstellerhandbüchern.
+"""
+
+CHAPTER_ORDER = ["Bohren", "Gewinde", "Taschen, Zapfen, Nuten", "Planfräsen", "Muster",
+                 "SL-Konturen", "OCM", "Koordinatenumrechnung", "Sonderzyklen"]
+
+B, G, T, P, M, S, O, K, X = CHAPTER_ORDER
+
+TEXTS = {
+    # ---------------------------------------------------------------- Bohren
+    200: dict(kapitel=B, text="""
+Einfaches Bohren mit Spanbruch über Zustellung: Das Werkzeug fährt im Eilgang auf den
+Sicherheitsabstand Q200 über der Oberfläche Q203, bohrt mit Q206 jeweils um Q202 tiefer,
+fährt zwischendurch zum Entspänen auf den Sicherheitsabstand zurück und endet auf der
+Tiefe Q201. Mit Q395 = 1 bezieht sich die Tiefe auf die volle Werkzeugbreite (Bohrerspitze
+wird aus T-ANGLE berücksichtigt). Am Ende Rückzug auf den 2. Sicherheitsabstand Q204.""",
+              hinweis="als LinuxCNC-Unterprogramm `tnc_cycl200.ngc`, Q-Parameter zur Laufzeit",
+              beispiel="""CYCL DEF 200 BOHREN ~
+  Q200=+2 ;SICHERHEITS-ABST. ~
+  Q201=-15 ;TIEFE ~
+  Q206=+150 ;VORSCHUB TIEFENZ. ~
+  Q202=+5 ;ZUSTELL-TIEFE ~
+  Q210=+0 ;VERWEILZEIT OBEN ~
+  Q203=+0 ;KOOR. OBERFLAECHE ~
+  Q204=+50 ;2. SICHERHEITS-ABST. ~
+  Q211=+0 ;VERWEILZEIT UNTEN ~
+  Q395=+0 ;BEZUG TIEFE
+L X+30 Y+20 R0 FMAX M99"""),
+    201: dict(kapitel=B, text="""
+Reiben: in einem Zug mit Q206 auf Tiefe Q201, Verweilzeit Q211 am Grund, Rückzug mit dem
+Vorschub Q208 (0 = mit Q206)."""),
+    202: dict(kapitel=B, text="""
+Ausdrehen: Bohren auf Tiefe, Verweilzeit, Spindel orientiert anhalten (M19, Winkel Q336),
+Schneide um Q214 von der Wand freifahren und erst dann herausziehen – keine Rückzugsriefe."""),
+    203: dict(kapitel=B, text="""
+Universal-Bohren: Zustellung Q202, die nach jedem Schritt um Q212 kleiner wird (nicht unter
+Q205). Q213 bestimmt, wie oft nur kurz zum Spanbrechen (Q256) statt ganz zurückgefahren wird.
+Verweilzeiten oben und unten, Rückzugsvorschub Q208."""),
+    204: dict(kapitel=B, text="""
+Rückwärts-Senken mit einem Senkwerkzeug, das durch die Bohrung passt: Spindel orientieren
+(Q336), Werkzeug um das Freifahrmaß Q251 in Richtung Q214 versetzen, durch die Bohrung nach
+unten fahren, zurück auf Mitte, mit M3 von unten auf die Senktiefe Q249 senken, Verweilzeit
+Q255, dann wieder orientiert und versetzt herausfahren. Q250 Materialstärke, Q252
+Schneidenhöhe."""),
+    205: dict(kapitel=B, text="""
+Universal-Tiefbohren: wie 203 mit Vorhalteabstand Q258/Q259 (nach dem Entspänen im Eilgang bis
+kurz vor den letzten Bohrgrund), Spanbruch alle Q257 und tieferem Startpunkt Q379 für
+vorgebohrte Bohrungen."""),
+    208: dict(kapitel=B, text="""
+Bohrfräsen: eine Bohrung mit dem Durchmesser Q335 wird schraubenförmig (Helix) gefräst,
+Steigung je Umlauf Q334. Bei vorgebohrtem Durchmesser Q342 beginnt die Bahn größer. Q351
+wählt Gleich- oder Gegenlauf."""),
+    240: dict(kapitel=B, text="""
+Zentrieren: wahlweise auf Durchmesser Q344 (Q343 = 1, Tiefe aus dem Spitzenwinkel T-ANGLE
+des Werkzeugs) oder auf Tiefe Q201 (Q343 = 0). Verweilzeit Q211."""),
+    241: dict(kapitel=B, text="""
+Einlippen-Tiefbohren: mit Q253 auf den vertieften Startpunkt Q379 (Pilotbohrung), dort Spindel
+in Richtung Q426 mit der Drehzahl Q428 einschalten (Ein-/Ausfahren mit Q427), Kühlung über
+die M-Funktionen Q429/Q430, mit Q206 bohren, am Ende Verweilzeit und Rückzug mit Q208.
+Optional Zustellung Q202 mit Abnahme Q212 bis Q205."""),
+    # ---------------------------------------------------------------- Gewinde
+    206: dict(kapitel=G, text="""
+Gewindebohren mit Ausgleichsfutter: Vorschub = Drehzahl × Steigung (Q206), am Grund
+Verweilzeit Q211, Drehrichtung wird zum Herausfahren umgekehrt."""),
+    207: dict(kapitel=G, text="""
+Gewindebohren ohne Ausgleichsfutter (Spindel synchronisiert): LinuxCNC `G33.1` mit der
+Steigung Q239 (Vorzeichen = Rechts-/Linksgewinde). Braucht an der echten Maschine einen
+Spindelgeber.""", hinweis="G33.1"),
+    209: dict(kapitel=G, text="""
+Wie 207 mit Spanbruch: Gewinde in Stufen von Q257, nach jeder Stufe Rückzug um Q256 bzw.
+Spindelumkehr. Da `G33.1` immer zum Startpunkt zurückkehrt, beginnt jede Stufe am
+Sicherheitsabstand.""", hinweis="G33.1, Stufen vom Sicherheitsabstand"),
+    262: dict(kapitel=G, text="""
+Gewindefräsen in eine vorgebohrte Bohrung (Nenndurchmesser Q335, Steigung Q239): Tangential
+anfahren, Schraubenlinie(n) über die Gewindetiefe Q201, Q355 Gänge je Umlauf versetzt. Q351
+Gleich-/Gegenlauf."""),
+    263: dict(kapitel=G, text="""
+Senkgewindefräsen: zuerst die Senkung an der Stirnseite (Q358/Q359), dann das Gewinde wie
+262. Der Gewindefräser senkt mit seiner Stirn."""),
+    264: dict(kapitel=G, text="""
+Bohrgewindefräsen: bohren (Zustellung Q202, Spanbruch Q257/Q256), stirnseitig senken, dann
+Gewinde fräsen – alles mit einem Werkzeug."""),
+    265: dict(kapitel=G, text="""
+Helix-Bohrgewindefräsen: ins volle Material in einer Schraubenbahn mit der Gewindesteigung,
+stirnseitige Senkung vor oder nach dem Gewinde (Q360)."""),
+    267: dict(kapitel=G, text="""
+Außengewinde fräsen an einem Zapfen: Stirnsenken (optional), dann Gewinde von außen um den
+Nenndurchmesser Q335."""),
+    # ---------------------------------------------------------------- Taschen
+    251: dict(kapitel=T, text="""
+Rechtecktasche Q218 × Q219 mit Eckenradius Q220 und Drehlage Q224. Schruppen spiralförmig
+von innen nach außen mit Bahnüberlappung Q370, Eintauchen nach Q366 (senkrecht, helix- oder
+pendelnd mit dem Eintauchwinkel des Werkzeugs), Schlichten von Seite (Q368) und Boden (Q369)
+mit Q385. Q215 wählt Schruppen/Schlichten/beides. Lage bezogen auf Q367."""),
+    252: dict(kapitel=T, text="""
+Kreistasche Durchmesser Q223, sonst wie 251."""),
+    253: dict(kapitel=T, text="""
+Gerade Nut Länge Q218, Breite Q219, gedreht um Q374. Pendelndes oder helixförmiges
+Eintauchen in der Nut, Schlichten der Wände."""),
+    254: dict(kapitel=T, text="""
+Runde Nut auf einem Teilkreis (Mitte Q216/Q217, Teilkreisdurchmesser Q375, Startwinkel Q376,
+Öffnungswinkel Q248), Breite Q219. Mehrere Nuten mit Winkelschritt Q378 und Anzahl Q377."""),
+    256: dict(kapitel=T, text="""
+Rechteckzapfen Q218 × Q219 aus einem Rohmaß Q424 × Q425: das Werkzeug fährt von außen an
+(Anfahrposition Q437) und arbeitet in Umläufen nach innen."""),
+    257: dict(kapitel=T, text="""
+Kreiszapfen Durchmesser Q223 aus Rohteildurchmesser Q222."""),
+    258: dict(kapitel=T, text="""
+Vieleckzapfen: regelmäßiges Vieleck mit Q572 Ecken, Bezug auf Inkreis/Umkreis (Q573/Q571),
+Eckenradius oder Fase Q220."""),
+    # ---------------------------------------------------------------- Planen
+    232: dict(kapitel=P, text="""
+Planfräsen einer Fläche (Startpunkt Q225/Q226, Größe Q218 × Q219) von Q227 auf Q386 in
+Zustellungen Q202, zeilenweise nach Strategie Q389. Bahnüberlappung Q370, Schlichtaufmaß Q369."""),
+    233: dict(kapitel=P, text="""
+Planfräsen mit Fräsrichtung Q350 und Begrenzungen Q347–Q349: an einer begrenzten Seite fährt
+das Werkzeug nicht über den Rand hinaus (z. B. an einer Wand), sonst um den
+Seitensicherheitsabstand Q357 darüber."""),
+    # ---------------------------------------------------------------- Muster
+    220: dict(kapitel=M, text="""
+Punktemuster auf einem Kreis/Teilkreis (Mitte Q216/Q217, Durchmesser Q244, Start-/Endwinkel
+Q245/Q246, Schritt Q247, Anzahl Q241). An jedem Punkt wird der zuletzt definierte
+Bearbeitungszyklus aufgerufen. Q301 = 1: zwischen den Punkten auf den 2. Sicherheitsabstand."""),
+    221: dict(kapitel=M, text="""
+Punktemuster in Linien: Startpunkt Q225/Q226, Abstände Q237/Q238, Anzahl Q242 Spalten und
+Q243 Zeilen, Drehlage Q224."""),
+    # ---------------------------------------------------------------- SL
+    14: dict(kapitel=S, text="""
+Konturen festlegen: Liste der Unterprogramme (LBL), die zusammen eine Kontur ergeben. Die
+erste Kontur bestimmt bei SL-Zyklen, ob Tasche (Umlauf mit RL/RR) oder Insel gilt; weitere
+Konturen werden je nach Umlaufsinn addiert oder abgezogen.""",
+             beispiel="""CYCL DEF 14.0 KONTUR
+CYCL DEF 14.1 KONTURLABEL 1/2/3"""),
+    20: dict(kapitel=S, text="""
+Kontur-Daten für die SL-Zyklen 21–24: Frästiefe Q1, Bahnüberlappung Q2, Aufmaß Seite Q3 und
+Tiefe Q4, Oberfläche Q5, Sicherheitsabstände Q6/Q7, Innenradius Q8, Drehsinn Q9."""),
+    21: dict(kapitel=S, text="""
+Vorbohren an den Eintauchpunkten, die 22 später verwendet."""),
+    22: dict(kapitel=S, text="""
+Ausräumen der SL-Kontur (Taschen minus Inseln) in Versatzbahnen; Nachräumen mit kleinerem
+Werkzeug über Q18 (Vorräumwerkzeug)."""),
+    23: dict(kapitel=S, text="""
+Schlichten Tiefe: der Boden wird auf Endmaß gefräst (Aufmaß Q4 entfernt)."""),
+    24: dict(kapitel=S, text="""
+Schlichten Seite: die Wände werden mit Werkzeugradiuskorrektur auf Endmaß geschlichtet."""),
+    25: dict(kapitel=S, text="""
+Kontur-Zug: offene oder geschlossene Kontur abfahren (Tiefe Q1, Zustellung Q10). Die Seite
+kommt aus der Kontur (RL/RR) bzw. aus 270; Q15 +1 = Gleichlauf (die Kontur wird bei RR
+rückwärts gefahren), −1 = Gegenlauf. Mit 270 An- und Wegfahren auf Bogen, Gerade oder
+senkrecht.""", hinweis="Radiuskorrektur über LinuxCNC G41.1/G42.1"),
+    270: dict(kapitel=S, text="""
+Konturzug-Daten für 25 und 275: Anfahrart Q390 (1 Kreisbogen, 2 Gerade tangential,
+3 senkrecht), Radiuskorrektur Q391 (0 keine, 1 RL, 2 RR), Radius Q392, Winkel Q393 und
+Abstand Q394."""),
+    275: dict(kapitel=S, text="""
+Konturnut Wirbelfräsen: eine Nut der Breite Q219 entlang einer Kontur. Ohne Korrektur ist die
+Kontur die Nutmitte, mit RL/RR eine Nutwand. Geschruppt wird mit vorrückenden Vollkreisen
+(Vorschub je Kreis Q436) – kleine Umschlingung, ruhiger Schnitt; danach werden die Wände mit
+Q385 geschlichtet (runde Nutenden)."""),
+    # ---------------------------------------------------------------- OCM
+    271: dict(kapitel=O, text="""
+OCM-Konturdaten für freie Konturen aus Zyklus 14: Oberfläche Q203, Tiefe Q201, Aufmaße Q368/
+Q369, Sicherheitshöhe Q260. Q569 = 1: die erste Kontur ist die Begrenzung (offene Tasche)."""),
+    272: dict(kapitel=O, text="""
+OCM Schruppen: Material im Bereich (Figur oder Kontur) wird mit konstanter Eingriffsbreite
+(Q370 × Werkzeugradius) ausgeräumt, Eintauchen helixförmig mit dem Eintauchwinkel des
+Werkzeugs, bei offener Begrenzung von außen.""",
+              hinweis="Annäherung: Versatzbahnen statt der echten Trochoidalbahn"),
+    273: dict(kapitel=O, text="""
+OCM Schlichten Tiefe: Boden auf Endmaß, Seitenaufmaß bleibt stehen."""),
+    274: dict(kapitel=O, text="""
+OCM Schlichten Seite: Wände auf Endmaß in Zustellungen Q338."""),
+    277: dict(kapitel=O, text="""
+OCM Anfasen: Kanten des Bereichs mit einem Fas- oder Zentrierwerkzeug (T-ANGLE) brechen;
+Q353 Tiefe der Werkzeugspitze, Q359 Fasenbreite."""),
+    1271: dict(kapitel=O, text="""
+OCM-Figur Rechteck Q218 × Q219, Ecken Q660/Q220, Drehlage Q224. Q650: Tasche, Insel oder
+Planfläche. Daten für 272–277."""),
+    1272: dict(kapitel=O, text="OCM-Figur Kreis, Durchmesser Q223."),
+    1273: dict(kapitel=O, text="OCM-Figur Nut bzw. Steg (Breite Q219, Länge Q218)."),
+    1278: dict(kapitel=O, text="OCM-Figur Vieleck mit Q572 Ecken."),
+    1281: dict(kapitel=O, text="""
+Begrenzung Rechteck Q651 × Q652 um eine Figur, z. B. für Inseln oder Planflächen. Die
+Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656."""),
+    1282: dict(kapitel=O, text="Begrenzung Kreis Q653."),
+    # ---------------------------------------------------------------- Umrechnung
+    8: dict(kapitel=K, text="""
+Spiegeln an den angegebenen Achsen (Bezug: aktiver Nullpunkt). Kreise, Radiuskorrektur und
+Zyklusbahnen werden mit umgerechnet.""", hinweis="im Übersetzer gerechnet, LinuxCNC kann nicht spiegeln",
+            beispiel="CYCL DEF 8.0 SPIEGELUNG\nCYCL DEF 8.1 X Y"),
+    10: dict(kapitel=K, text="Drehung der Bearbeitungsebene um Z.", hinweis="LinuxCNC `G10 L2 P0 R`"),
+    11: dict(kapitel=K, text="Maßfaktor für alle Achsen (um das Zentrum CC).",
+             hinweis="im Übersetzer gerechnet"),
+    26: dict(kapitel=K, text="Maßfaktor je Achse mit eigenem Zentrum.", hinweis="im Übersetzer gerechnet"),
+    247: dict(kapitel=K, text="""
+Bezugspunkt aus der Bezugspunkttabelle aktivieren: Q339 = Zeilennummer 0…8 (G54…G59.3)."""),
+    # ---------------------------------------------------------------- Sonder
+    9: dict(kapitel=X, text="Verweilzeit in Sekunden.", hinweis="G4"),
+    12: dict(kapitel=X, text="Programm als Zyklus festlegen, das mit CYCL CALL / M99 aufgerufen wird.",
+             hinweis="o<name> call"),
+    13: dict(kapitel=X, text="Spindel auf einen Winkel orientieren.", hinweis="M19 R"),
+    32: dict(kapitel=X, text="Bahntoleranz für schnelle Konturbearbeitung.", hinweis="G64 P"),
+    225: dict(kapitel=X, text="""
+Gravieren: Text aus `QS500="…"` mit einer eigenen Einstrich-Schrift (A–Z, 0–9, ÄÖÜß, Ø, °, %
+und Satzzeichen; Kleinbuchstaben werden groß graviert). Gerade (Bezugspunkt Q367, Drehlage
+Q374) oder auf/innerhalb eines Kreisbogens (Q516, Radius Q517). Q513 Zeichenhöhe, Q514
+Zeichenabstand, Q574 maximale Textlänge (die Schrift wird verkleinert), Tiefe Q201 in
+Zustellungen Q202.""", beispiel="""CYCL DEF 225 GRAVIEREN ~
+  QS500="TEIL 4711" ;GRAVIER-TEXT ~
+  Q513=+8 ;ZEICHENHOEHE ~
+  Q516=+0 ;TEXTANORDNUNG ~
+  Q201=-0.3 ;TIEFE ~
+  ...
+L X+50 Y+20 R0 FMAX M99"""),
+}

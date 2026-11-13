@@ -142,3 +142,41 @@ def test_form_edits_engrave_text(tmp_path):
     _spin(app, 0.2)
     assert '  QS500="Teil 7" ;GRAVIER-TEXT ~' in e.toPlainText().split("\n")
     assert f.items[500].text(0) == ""  # keine Fehlermarke für Text
+
+
+def test_help_opens_context_page(tmp_path):
+    """? / F1: Hilfe zur Betriebsart, im Formular direkt zum Zyklus."""
+    from PyQt5.QtGui import QTextCursor
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    ctrl = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+    win = MainWindow(ctrl)
+    win.show()
+    ctrl.set_mode("manual")
+    d = win._help()
+    assert d.current == "04_manuell.md" and "Bezugspunkt setzen" in d.view.toPlainText()
+    ctrl.open_in_editor(EX)
+    _spin(app, 0.2)
+    e = win.prog_ws.edit
+    n = next(i for i, ln in enumerate(e.toPlainText().split("\n")) if "CYCL DEF 200" in ln)
+    e.setTextCursor(QTextCursor(e.document().findBlockByNumber(n)))
+    _spin(app, 0.2)
+    d = win._help()
+    assert d.current == "07_zyklen.md" and d.view.verticalScrollBar().value() > 0
+    d.close()
+
+
+def test_help_pages_and_images_exist():
+    import re as _re
+
+    from tnc7.gui.help import HELP_DIR
+    from tnc7.klartext.cycles import IMPLEMENTED
+
+    pages = sorted(f for f in os.listdir(HELP_DIR) if f.endswith(".md"))
+    text = {p: open(os.path.join(HELP_DIR, p), encoding="utf-8").read() for p in pages}
+    for p, t in text.items():
+        for target in _re.findall(r"\]\(([^)#]+\.(?:md|png|svg))", t):
+            assert os.path.exists(os.path.join(HELP_DIR, target)), (p, target)
+    for n in IMPLEMENTED:
+        assert f'<a id="zyklus-{n}"></a>' in text["07_zyklen.md"], n

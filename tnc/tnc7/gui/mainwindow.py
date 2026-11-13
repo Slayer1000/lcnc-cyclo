@@ -496,6 +496,10 @@ class MainWindow(QMainWindow):
         self.tncbar.backRequested.connect(self._back)
         self.tncbar.toolRequested.connect(self._tool)
         self.info.helpRequested.connect(self._help)
+        from PyQt5.QtGui import QKeySequence
+        from PyQt5.QtWidgets import QShortcut
+
+        QShortcut(QKeySequence("F1"), self, activated=self._help)
         self.appbar.appSelected.connect(self._app_selected)
         ctrl.modeChanged.connect(self._on_mode)
         ctrl.stateChanged.connect(self._on_state)
@@ -809,12 +813,16 @@ class MainWindow(QMainWindow):
             self.ctrl.set_mode("manual")
 
     def _help(self):
-        QMessageBox.information(self, "Hilfe", "linuxcncTNC\n\nBetriebsarten links (TNC-Leiste), Anwendungen als "
-                                "Reiter oben, Arbeitsbereiche über 'Arbeitsbereiche ▾' ein-/ausblenden.\n"
-                                "NC-Start/NC-Stopp und Overrides rechts in der Herstellerleiste.\n\n"
-                                "Programmieren: Klartext (.h) wird live nach LinuxCNC-G-Code übersetzt "
-                                "(Umschalter Klartext/G-Code im Arbeitsbereich Programm). .ngc-Dateien werden "
-                                "direkt als G-Code bearbeitet.")
+        """Hilfe zur aktuellen Betriebsart; im Programmieren mit Zyklus im Formular direkt zum Zyklus."""
+        from .help import CHAPTER, show_help
+
+        mode = self.ctrl.mode
+        cyc = getattr(self.form_ws, "cycle", None) if mode == "program" else None
+        if cyc is not None and getattr(self.form_ws, "block", None) is not None:
+            return show_help(self, "07_zyklen.md", f"zyklus-{cyc.number}")
+        if mode == "tables" and self.ctrl.app_key == "presets":
+            return show_help(self, "06_tabellen.md", "bezugspunkte")
+        return show_help(self, CHAPTER.get(mode, "README.md"))
 
     def _files_open(self, fn):
         p = self.files_ws.current_path()

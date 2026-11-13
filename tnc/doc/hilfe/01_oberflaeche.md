@@ -1,0 +1,55 @@
+# Aufbau der Oberfläche
+
+[← Inhalt](README.md)
+
+![Programmieren](bilder/programmieren.png)
+
+Die Oberfläche ist wie bei der TNC7 in feste Bereiche gegliedert:
+
+| Bereich | Lage | Inhalt |
+|---|---|---|
+| **TNC-Leiste** | links | Zurück, die Betriebsarten (Start, Dateien, Tabellen, Programmieren, Manuell, Programmlauf), darunter Status, Rechner, Bildschirmtastatur, Einstellungen und die Uhr |
+| **Informationsleiste** | oben | aktive Betriebsart und Anwendung, Zustandsfelder (Maschine, Programm, T, S, F, Overrides, TCPM), Steuerung (LinuxCNC oder Simulation), Meldungen (Glocke), Hilfe **?** |
+| **Anwendungsleiste** | unter der Informationsleiste | Reiter der Anwendungen der Betriebsart (z. B. *Handbetrieb · MDI · Referenz anfahren*) bzw. der geöffneten Programme; rechts das Menü **Arbeitsbereiche** |
+| **Arbeitsbereiche** | Mitte | Positionen, Programm, Formular, Simulation, Status, Tabellen … – in Spalten angeordnet |
+| **Funktionsleiste** | unten | Schaltflächen der aktiven Anwendung (wie die Softkeys) |
+| **Herstellerleiste** | rechts | NOT-AUS, Maschine EIN, Spindel, Kühlmittel, Override-Regler F% / FMAX / S%, **NC-Start**, **NC-Stopp** |
+
+## Betriebsarten
+
+| Betriebsart | Anwendungen | Wofür |
+|---|---|---|
+| Start | Startmenü | Kacheln zu den Betriebsarten, Maschineninfo |
+| Dateien | Dateiverwaltung | Programme anlegen, öffnen (→ Programmieren) oder wählen (→ Programmlauf), Ordner wechseln |
+| Tabellen | Werkzeugverwaltung, Bezugspunkte | [Tabellen](06_tabellen.md) |
+| Programmieren | ein Reiter je geöffnetem Programm | [Programmieren](02_programmieren.md), [Simulation](03_simulation.md) |
+| Manuell | Handbetrieb, MDI, Referenz anfahren | [Manueller Betrieb](04_manuell.md) |
+| Programmlauf | Programmlauf | [Programmlauf](05_programmlauf.md) |
+
+## Arbeitsbereiche anpassen
+
+* Jeder Arbeitsbereich hat oben rechts **□** (maximieren / zurück) und **×** (ausblenden).
+* Über **Arbeitsbereiche ▾** in der Anwendungsleiste werden Bereiche ein- und ausgeblendet.
+* Die Spaltenbreiten lassen sich an den Trennlinien ziehen.
+
+## Meldungen
+
+Fehler (z. B. Übersetzungsfehler, Endschalter, LinuxCNC-Fehlermeldungen) erscheinen kurz in der
+Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informationsleiste.
+
+## Einstellungen
+
+**Einstell.** in der TNC-Leiste: *Darstellung* Hell / Dunkelmodus und *Schriftgröße*. Beides
+gilt sofort. Startoptionen dazu in [Einrichten](09_einrichten.md).
+
+## Herstellerleiste
+
+| Taste | Wirkung |
+|---|---|
+| NOT-AUS | löst bzw. setzt den Not-Aus (LinuxCNC `estop`) |
+| Maschine | Maschine ein / aus |
+| Spindel ↻ / Spindel 0 | Spindel rechts mit Handdrehzahl (1000 1/min) / aus; andere Drehzahl über *S…* im Handbetrieb |
+| Kühlmittel | Kühlung ein / aus |
+| F% · FMAX · S% | Vorschub-, Eilgang- und Drehzahl-Override |
+| NC-Start | im Programmlauf: Programm starten bzw. fortsetzen; im MDI: Satz ausführen |
+| NC-Stopp | erst Halt (Pause), zweites Drücken bricht ab |

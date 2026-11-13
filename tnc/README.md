@@ -3,6 +3,7 @@
 Werkstattorientierte Oberfläche im Aufbau der TNC7 mit Klartext-Programmierung und
 Heidenhain-Zyklen. Im Hintergrund läuft unverändert LinuxCNC mit echtem G-Code.
 Konzept und Fahrplan: [ARCHITEKTUR.md](ARCHITEKTUR.md).
+**Bedienungshilfe mit Bildern und Zyklenbeschreibung: [doc/hilfe](doc/hilfe/README.md)** (in der Oberfläche: **?** oder F1).
 
 ## Schnellstart ohne Maschine
 
@@ -20,7 +21,7 @@ Referenz anfahren* → *Alle Achsen* → *Programmlauf* → *Programm wählen* �
 
 * TNC7-Aufbau mit allen Bereichen, Betriebsarten, Hell/Dunkel
 * Klartext live nach LinuxCNC-G-Code (umschaltbar), `.ngc` direkt bearbeitbar
-* 30+ Zyklen mit Bahnberechnung, dialoggeführtes Formular mit Hilfsbildern
+* 58 Zyklen (Bohren, Gewinde, Taschen, SL, OCM, Gravieren …), dialoggeführtes Formular mit Hilfsbildern
 * `PLANE` (SPATIAL, PROJECTED, EULER, VECTOR, POINTS, RELATIV, AXIAL, RESET; MOVE/TURN/STAY) über die
   geschwenkte Bearbeitungsebene `G68.2`/`G53.x` von LinuxCNC, Beispiel `examples/4ACHS_PLANE.h`
 * Simulation: Linien, **Abtrag** (Werkstück), **Maschine**, Soll-Ist mit STL

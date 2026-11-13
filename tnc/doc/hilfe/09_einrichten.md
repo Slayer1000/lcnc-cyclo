@@ -44,6 +44,7 @@ WORK_DIR = ~/.tnc7           # MDI-Programme, erzeugter G-Code, Kommentare der B
 M128 = M428                  # M-Funktion für TCPM ein (Remap/switchkins)
 M129 = M429                  # TCPM aus
 TCP_PIN = kinstype.is-1      # HAL-Pin, der aktive TCP-Kinematik meldet
+NICE = 5                     # Priorität der Oberfläche hinter task/io/halui (0 = gleich, 10 = noch weiter hinten)
 
 [TNC_KEYS]                   # PC-Tastenbelegung der Klartext-Funktionen ändern
 L = L

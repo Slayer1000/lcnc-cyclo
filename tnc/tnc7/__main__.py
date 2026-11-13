@@ -46,6 +46,12 @@ def main(argv=None):
         backend.subpath = [NGC_DIR]
         backend._tool_table = os.path.join(TNC_ROOT, "examples", "tool.tbl")
     ctrl = Controller(backend, ini, dark=args.dark)
+    # Oberfläche hinter die LinuxCNC-Prozesse (task, io, halui) stellen: rechnet die Simulation,
+    # bekommen diese trotzdem zuerst Rechenzeit. Der Echtzeit-Servotakt ist davon ohnehin nicht betroffen.
+    try:
+        os.nice(int(ctrl.ini_value("TNC", "NICE", "5")))
+    except (OSError, ValueError):
+        pass
     theme.apply(app, ctrl.palette, args.font)
     win = MainWindow(ctrl, args.font)
     if args.size == "full":

@@ -104,6 +104,7 @@ class Controller(QObject):
                               if (v := ini("TNC_KEYS", a.replace(" ", "_"), None) or ini("TNC_KEYS", a, None))}
         from .matrixkbd import DEFAULT_MAP
 
+        self.ini_value = ini
         self.matrix_device = os.environ.get("TNC7_KEYBOARD") or ini("TNC_KEYBOARD", "DEVICE", "auto")
         self.matrix_map = {k: v for k in DEFAULT_MAP if (v := ini("TNC_KEYBOARD", k, None)) is not None}
         from ..machines import MACHINES

@@ -68,6 +68,17 @@ Die **Bearbeitungszeit** rechnet mit dem programmierten Vorschub, dem Eilgang au
 (`[TRAJ] MAX_LINEAR_VELOCITY`), Verweilzeiten und 10 s je Werkzeugwechsel; Beschleunigungen bleiben
 unberücksichtigt, die echte Zeit ist daher etwas länger.
 
+### Rechenlast
+
+Die Abtragsdarstellung wird ohne Grafikkarte berechnet. Damit die Steuerung nie wartet, gilt:
+
+* Beim Abspielen und im Programmlauf wird das Abtragsbild höchstens viermal je Sekunde neu gezeichnet;
+  auf einem langsamen Rechner seltener, so dass die Simulation höchstens etwa ein Drittel eines
+  Prozessorkerns belegt. Drehen und Zoomen zeichnet sofort neu.
+* Bei *Max* rechnet die Simulation je Takt nur ein festes Zeitstück und gibt den Rest frei.
+* Die Oberfläche läuft mit niedrigerer Priorität als die LinuxCNC-Prozesse (`[TNC] NICE`). Der
+  Echtzeit-Servotakt von LinuxCNC hängt ohnehin nicht von der Oberfläche ab.
+
 ## Prüfungen
 
 Beim Übersetzen und beim Abtrag wird geprüft; Funde erscheinen als Meldung mit Satznummer:

@@ -328,22 +328,31 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
     PZ = np.concatenate([p[2] for p in pts]) - center[2]
     PC = np.concatenate([p[3] for p in pts])
     a, e = math.radians(az), math.radians(el)
-    x1 = PX * math.cos(a) - PY * math.sin(a)
-    y1 = PX * math.sin(a) + PY * math.cos(a)
-    sx = (w / 2 + x1 * scale + pan[0])
-    sy = (h / 2 - (PZ * math.cos(e) + y1 * math.sin(e)) * scale + pan[1])
-    depth = y1 * math.cos(e) - PZ * math.sin(e)
-    order = np.argsort(-depth, kind="stable")
-    img = np.zeros((h, w, 4), dtype=np.uint8)  # RGBA, Hintergrund transparent
+    ca, sa, ce, se = math.cos(a), math.sin(a), math.cos(e), math.sin(e)
+    x1 = PX * ca - PY * sa
+    y1 = PX * sa + PY * ca
+    sx = (w / 2 + pan[0]) + x1 * scale
+    sy = (h / 2 + pan[1]) - (PZ * ce + y1 * se) * scale
+    depth = (y1 * ce - PZ * se).astype(np.float32)
+    # Tiefenreihenfolge (hinten zuerst); gleiche Tiefe = gleicher Punkt, daher reicht die schnelle Sortierung
+    order = np.argsort(-depth)
     splat = min(4, max(1, int(math.ceil(res * scale)) + 1))
-    sxo, syo, pco = sx[order], sy[order], np.clip(PC[order], 0, 255).astype(np.uint8)
-    ox, oy = np.meshgrid(np.arange(splat) - splat // 2, np.arange(splat) - splat // 2)
-    ox, oy = ox.ravel(), oy.ravel()
-    # punktweise (in Tiefenreihenfolge) alle Splat-Pixel schreiben: nahe Punkte gewinnen
-    ix = (sxo[:, None] + ox[None, :]).astype(np.int64).ravel()
-    iy = (syo[:, None] + oy[None, :]).astype(np.int64).ravel()
-    cc = np.repeat(pco, ox.size, axis=0)
-    ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
-    img[iy[ok], ix[ok], :3] = cc[ok]
-    img[iy[ok], ix[ok], 3] = 255
+    # Farben als RGBA in einem uint32 (ein Schreibzugriff je Pixel statt vier)
+    rgb = np.clip(PC, 0, 255).astype(np.uint32)
+    packed = rgb[:, 0] | (rgb[:, 1] << 8) | (rgb[:, 2] << 16) | np.uint32(0xFF000000)
+    # Zeichenfläche mit Rand: Punkte am/außerhalb des Bildrands landen im Rand statt einer Maske je Pixel
+    pad = splat
+    W2, H2 = w + 2 * pad, h + 2 * pad
+    ixs = np.clip(sx[order] + pad, 0, W2 - splat).astype(np.int32)
+    iys = np.clip(sy[order] + pad, 0, H2 - splat).astype(np.int32)
+    col = packed[order]
+    flat_base = iys * W2 + ixs
+    canvas = np.zeros(H2 * W2, dtype=np.uint32)  # transparent
+    half = splat // 2
+    # je Punkt splat×splat Pixel; spätere (nähere) Punkte überschreiben frühere
+    offs = np.array([(dy - half) * W2 + (dx - half) for dy in range(splat) for dx in range(splat)], dtype=np.int32)
+    idx = (flat_base[:, None] + offs[None, :]).ravel()
+    np.clip(idx, 0, H2 * W2 - 1, out=idx)
+    canvas[idx] = np.repeat(col, offs.size)
+    img = canvas.reshape(H2, W2)[pad:pad + h, pad:pad + w].view(np.uint8).reshape(h, w, 4)
     return img

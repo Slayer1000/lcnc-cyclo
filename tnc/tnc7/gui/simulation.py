@@ -36,6 +36,7 @@ VIEWS = {"ISO": (-35.0, 30.0), "Oben": (0.0, 90.0), "Vorne": (0.0, 0.0), "Seite"
 
 
 class SimView(QWidget):
+    RENDER_MIN_S = 0.25  # Abtragsbild beim Abspielen höchstens 4× je Sekunde neu
     zmap_version = 0
 
     def __init__(self, pal):
@@ -64,6 +65,13 @@ class SimView(QWidget):
         self.tool_lengths = {}  # T -> L, damit jede Bewegung mit ihrem Werkzeug gegen Z geprüft wird
         self._img = None
         self._img_key = None
+        self._render_s = 0.0
+        self._render_at = 0.0
+        self._render_timer = QTimer(self)
+        self._render_timer.setSingleShot(True)
+        self._render_timer.timeout.connect(self.update)
+        self._poly_key = None
+        self._polys = []
         self._drag = None
         self._fit = 1.0
         self._center = (0.0, 0.0, 0.0)
@@ -168,13 +176,15 @@ class SimView(QWidget):
             rapid = QPen(QColor("#d28a1e"), 1, Qt.DashLine)
             feed = QPen(QColor(self.pal.accent), 1.2 if self.mode == "lines" else 0.6)
             done = QPen(QColor(self.pal.ok), 2.0 if self.mode == "lines" else 0.8)
-            shown = self.moves if self.limit is None else self.moves[: self.limit]
-            for mv in shown:
+            polys = self._projected_moves()
+            n = len(self.moves) if self.limit is None else min(self.limit, len(self.moves))
+            for i in range(n):
+                mv = self.moves[i]
                 if self.mode == "work" and mv.kind == "rapid":
                     continue
                 p.setPen(done if (0 <= self.done_line and mv.line <= self.done_line)
                          else (rapid if mv.kind == "rapid" else feed))
-                p.drawPolyline(QPolygonF([self._proj(q) for q in mv.points]))
+                p.drawPolyline(polys[i])
             if self.limit is not None and getattr(self, "partial", None):
                 p.setPen(rapid if self.partial_kind == "rapid" else feed)
                 p.drawPolyline(QPolygonF([self._proj(q) for q in self.partial]))
@@ -233,17 +243,47 @@ class SimView(QWidget):
                 p.drawText(int(mid.x()) + 4, int(mid.y()) - 4, f"{lab:.1f}")
         return outside
 
+    def _projected_moves(self):
+        """Bildschirm-Polylinien aller Bewegungen – nur bei geänderter Ansicht neu (vektorisiert)."""
+        key = (self.width(), self.height(), self.az, self.el, self.zoom, self.pan.x(), self.pan.y(),
+               self._center, self._fit, id(self.moves), len(self.moves))
+        if key != self._poly_key:
+            polys = []
+            if self.moves:
+                counts = [len(mv.points) for mv in self.moves]
+                P = np.array([q[:3] for mv in self.moves for q in mv.points], dtype=float)
+                S = self._proj_many(P, self._center, None)
+                pos = 0
+                for n in counts:
+                    polys.append(QPolygonF([QPointF(x, y) for x, y in S[pos:pos + n]]))
+                    pos += n
+            self._polys, self._poly_key = polys, key
+        return self._polys
+
     def _paint_zmap(self, p):
         w, h = max(self.width(), 1), max(self.height(), 1)
         q = 2 if self._drag else 1
-        key = (w, h, self.az, self.el, self.zoom, self.pan.x(), self.pan.y(), q, id(self.zmap),
-               SimView.zmap_version, id(self.diff))
+        view_key = (w, h, self.az, self.el, self.zoom, self.pan.x(), self.pan.y(), q, id(self.diff))
+        key = view_key + (id(self.zmap), SimView.zmap_version)
         if key != self._img_key:
-            img = render(self.zmap, w // q, h // q, self.az, self.el, self._scale() / q, self._center,
-                         (self.pan.x() / q, self.pan.y() / q), self.diff)
-            self._img_arr = np.ascontiguousarray(img)
-            self._img = QImage(self._img_arr.data, w // q, h // q, 4 * (w // q), QImage.Format_RGBA8888)
-            self._img_key = key
+            now = time.monotonic()
+            # Nur der Abtrag hat sich geändert (Abspielen/Programmlauf): Bild höchstens alle
+            # RENDER_MIN_S neu rechnen und die Rechenzeit auf etwa ein Drittel begrenzen –
+            # Drehen/Zoomen rechnet sofort neu.
+            only_zmap = self._img_key is not None and self._img_key[:len(view_key)] == view_key
+            wait = max(self.RENDER_MIN_S, 2.0 * self._render_s) - (now - self._render_at)
+            if only_zmap and wait > 0 and self._img is not None:
+                if not self._render_timer.isActive():
+                    self._render_timer.start(int(wait * 1000) + 1)
+            else:
+                t0 = time.perf_counter()
+                img = render(self.zmap, w // q, h // q, self.az, self.el, self._scale() / q, self._center,
+                             (self.pan.x() / q, self.pan.y() / q), self.diff)
+                self._img_arr = np.ascontiguousarray(img)
+                self._img = QImage(self._img_arr.data, w // q, h // q, 4 * (w // q), QImage.Format_RGBA8888)
+                self._img_key = key
+                self._render_s = time.perf_counter() - t0
+                self._render_at = time.monotonic()
         p.drawImage(self.rect(), self._img)
 
     def _axes(self, p):
@@ -550,7 +590,7 @@ class SimulationWS(Workspace):
         lay.addWidget(self.player)
         self.player.setVisible(not self.follow_machine)
         self._play_timer = QTimer(self)
-        self._play_timer.setInterval(30)
+        self._play_timer.setInterval(40)
         self._play_timer.timeout.connect(self._play_tick)
         self._last_tick = 0.0
 
@@ -704,8 +744,8 @@ class SimulationWS(Workspace):
         if sp > 0:
             t = self.play_t + dt * sp
             idx = tl.index_at(t)
-        else:  # Max: je Takt ein Stück der Bewegungen (Abtrag kostet Rechenzeit)
-            idx = min(len(moves), self.play_idx + (400 if self.view.mode != "work" else 60))
+        else:  # Max: je Takt nur ein festes Zeitbudget, damit Steuerung und Bedienung Luft behalten
+            idx = self._max_step_target()
             t = tl.starts[idx] if idx < len(moves) else tl.total
         if self.stop_at is not None and idx >= self.stop_at:
             idx, t = self.stop_at, (tl.starts[self.stop_at] if self.stop_at < len(moves) else tl.total)
@@ -716,6 +756,29 @@ class SimulationWS(Workspace):
         self._advance_to(idx, t)
         if self.play_idx >= len(moves) and t >= tl.total:
             self._pause(f"Programm-Test beendet – Bearbeitungszeit {fmt_time(tl.total)}")
+
+    MAX_BUDGET_S = 0.012  # Rechenzeit je Takt (40 ms) bei "Max" – höchstens etwa 30 % eines Kerns
+
+    def _max_step_target(self) -> int:
+        moves = self.doc.trace.moves
+        if self.view.mode != "work" or self.play_zmap is None:
+            return min(len(moves), self.play_idx + 400)
+        # Abtrag in kleinen Stücken rechnen, bis das Budget verbraucht ist (nicht über den nächsten Halt)
+        t0 = time.perf_counter()
+        i = self.play_idx
+        tools = self._tools()
+        halts = [k for k in list(self.timeline.stops) + list(self._stop_idx) if k > i]
+        if self.stop_at is not None and self.stop_at > i:
+            halts.append(self.stop_at)
+        end = min([len(moves)] + halts)
+        while i < end and time.perf_counter() - t0 < self.MAX_BUDGET_S:
+            j = min(end, i + 4)
+            self.play_zmap.run(moves, tools, i, j)
+            i = j
+        if i > self.play_idx:
+            self._zmap_idx = i
+            SimView.zmap_version += 1
+        return i
 
     def _advance_to(self, idx: int, t: float, ignore_stops=False):
         moves = self.doc.trace.moves
@@ -739,8 +802,9 @@ class SimulationWS(Workspace):
     def _apply(self, idx: int, t: float):
         moves = self.doc.trace.moves
         idx = max(0, min(idx, len(moves)))
-        if self.play_zmap is not None and idx > self.play_idx and self.view.mode == "work":
-            self.play_zmap.run(moves, self._tools(), self.play_idx, idx)
+        done = getattr(self, "_zmap_idx", 0)
+        if self.play_zmap is not None and idx > done and self.view.mode == "work":
+            self.play_zmap.run(moves, self._tools(), max(self.play_idx, done), idx)
             self._zmap_idx = idx
             SimView.zmap_version += 1
         self.play_idx = idx

@@ -102,7 +102,7 @@ class Controller(QObject):
                               if (v := ini("TNC_KEYS", a.replace(" ", "_"), None) or ini("TNC_KEYS", a, None))}
         from ..machines import MACHINES
 
-        model = ini("TNC", "MACHINE_MODEL", None if ini_path else "xyzb")
+        model = os.environ.get("TNC7_MACHINE") or ini("TNC", "MACHINE_MODEL", None if ini_path else "xyzb")
         self.machine = MACHINES[model]() if model in MACHINES else None
         self.work_dir = os.path.expanduser(ini("TNC", "WORK_DIR", "~/.tnc7"))
         os.makedirs(os.path.join(self.work_dir, "ngc"), exist_ok=True)

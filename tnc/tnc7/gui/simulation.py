@@ -94,6 +94,23 @@ class SimView(QWidget):
         y1 = x * math.sin(a) + y * math.cos(a)
         return y1 * math.cos(e) - z * math.sin(e)
 
+    def _depth_many(self, P, center):
+        a, e = math.radians(self.az), math.radians(self.el)
+        Q = P - np.asarray(center)
+        y1 = Q[..., 0] * math.sin(a) + Q[..., 1] * math.cos(a)
+        return y1 * math.cos(e) - Q[..., 2] * math.sin(e)
+
+    def _proj_many(self, P, center, fit):
+        """Bildschirmpunkte (…, 2) für viele 3D-Punkte (vektorisiert wie _proj)."""
+        a, e = math.radians(self.az), math.radians(self.el)
+        Q = P - np.asarray(center)
+        x1 = Q[..., 0] * math.cos(a) - Q[..., 1] * math.sin(a)
+        y1 = Q[..., 0] * math.sin(a) + Q[..., 1] * math.cos(a)
+        sc = self._scale(fit)
+        sx = self.width() / 2 + x1 * sc + self.pan.x()
+        sy = self.height() / 2 - (Q[..., 2] * math.cos(e) + y1 * math.sin(e)) * sc + self.pan.y()
+        return np.stack([sx, sy], axis=-1)
+
     def paintEvent(self, _):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
@@ -185,10 +202,23 @@ class SimView(QWidget):
 
         m = self.machine
         faces = []
-        center, fit = (0.0, 200.0, -300.0), 2600.0
+        center, fit = tuple(m.view_center), m.view_size
         parts = list(m.parts) + [tool_part(max(self.tool_len, 60.0), max(self.tool_radius, 4.0))]
+        light = np.array((-0.3, -0.5, 0.8)) / np.linalg.norm((-0.3, -0.5, 0.8))
         for part in parts:
             R, t = link_transform(m, part.link, self.joints)
+            if part.shape == "mesh":  # CAD-Netz: vektorisiert transformieren und schattieren
+                tri = part.mesh(coarse=True) @ R.T + t
+                n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+                ln = np.linalg.norm(n, axis=1)
+                ln[ln == 0] = 1.0
+                shade = 0.5 + 0.5 * np.abs((n / ln[:, None]) @ light)
+                depth = self._depth_many(tri.mean(axis=1), center)
+                scr = self._proj_many(tri, center, fit)
+                col = part.color
+                for k in range(len(tri)):
+                    faces.append((depth[k], scr[k], col, shade[k]))
+                continue
             for poly in _part_faces(part):
                 pts = [tuple(R @ np.array(v) + t) for v in poly]
                 n = np.cross(np.subtract(pts[1], pts[0]), np.subtract(pts[2], pts[0]))
@@ -197,17 +227,21 @@ class SimView(QWidget):
                 col = part.color if part.name != "Werkzeug" else (0.85, 0.2, 0.15)
                 faces.append((self._depth(np.mean(pts, axis=0), center), pts, col, shade))
         if self.stock and "min" in self.stock:  # Rohteil auf dem Tisch (fährt mit X/Y)
+            from ..sim.machinecheck import default_datum
             mn, mx = self.stock["min"], self.stock["max"]
-            datum = (-(mn[0] + mx[0]) / 2, -(mn[1] + mx[1]) / 2, m.table_top - mn[2])
+            datum = default_datum(m, self.stock)
             sh = (datum[0] - self.joints["X"], datum[1] - self.joints["Y"], datum[2])
             box = (mn[0] + sh[0], mn[1] + sh[1], mn[2] + sh[2], mx[0] + sh[0], mx[1] + sh[1], mx[2] + sh[2])
             for poly in _part_faces(Part("Rohteil", "base", "box", box)):
                 faces.append((self._depth(np.mean(poly, axis=0), center), poly, (0.66, 0.71, 0.78), 0.9))
         faces.sort(key=lambda f: -f[0])
-        p.setPen(QPen(QColor(0, 0, 0, 60), 0.6))
+        p.setPen(QPen(QColor(0, 0, 0, 60), 0.6) if len(faces) < 1500 else Qt.NoPen)
         for _, pts, col, shade in faces:
             p.setBrush(QColor(int(col[0] * 255 * shade), int(col[1] * 255 * shade), int(col[2] * 255 * shade)))
-            p.drawPolygon(QPolygonF([self._proj(v, center, fit) for v in pts]))
+            if isinstance(pts, np.ndarray) and pts.shape[-1] == 2:  # schon projiziert (Netz)
+                p.drawPolygon(QPolygonF([QPointF(float(x), float(y)) for x, y in pts]))
+            else:
+                p.drawPolygon(QPolygonF([self._proj(v, center, fit) for v in pts]))
         p.setPen(QColor(self.pal.text_dim))
         j = self.joints
         p.drawText(8, self.height() - 8, f"{m.name}   X {j['X']:.1f}  Y {j['Y']:.1f}  Z {j['Z']:.1f}  B {j['B']:.1f}°")

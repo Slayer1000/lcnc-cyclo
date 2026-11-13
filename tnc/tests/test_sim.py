@@ -115,3 +115,26 @@ def test_plane_orient_rejects_y_tilt():
     m = xyzb_fahrstaender()
     t = Tracer(orient=m.orient).trace_text("G68.2 P1 I20 J0 K0\nG53.1\n")
     assert t.errors and "nicht erreichbar" in t.errors[0]
+
+
+def test_slayer1000_model_from_cad():
+    """Eigene Maschine: Verfahrwege/Pivot aus INI/HAL, Geometrie aus dem STEP (STL je Baugruppe)."""
+    from tnc7.machines import MACHINES
+    from tnc7.sim.machinecheck import default_datum, part_corners
+
+    m = MACHINES["slayer1000"]()
+    assert m.limits["X"] == (0.0, 1025.0) and m.limits["Z"] == (-580.0, 0.0) and m.pivot_length == 103.757
+    names = {p.name for p in m.parts}
+    assert {"Maschinenkörper", "X-Tisch", "Spindelkopf"} <= names
+    for p in m.parts:
+        assert p.shape == "mesh" and len(p.mesh(coarse=True)) > 50
+    # Spindelnase im Ursprung, Tischmitte unter der Spindel bei table_center
+    sk = next(p for p in m.parts if p.name == "Spindelkopf")
+    lo = part_corners(m, sk, {"X": 0, "Y": 0, "Z": 0, "B": 0}).min(axis=0)
+    assert abs(lo[2]) < 0.5
+    tbl = next(p for p in m.parts if p.name == "X-Tisch")
+    c = part_corners(m, tbl, {"X": m.table_center[0], "Y": m.table_center[1], "Z": 0, "B": 0})
+    assert abs((c[:, 0].min() + c[:, 0].max()) / 2) < 1 and abs(c[:, 2].max() - m.table_top) < 0.5
+    d = default_datum(m, {"min": (0, 0, -40), "max": (120, 80, 0)})
+    assert d == (m.table_center[0] - 60, m.table_center[1] - 40, m.table_top + 40)
+    assert m.orient((0.5, 0.0, 0.866))["B"] == pytest.approx(-30, abs=0.01)

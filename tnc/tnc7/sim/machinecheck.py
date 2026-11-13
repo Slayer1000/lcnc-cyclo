@@ -26,6 +26,10 @@ class Finding:
 
 def _box_corners(p: Part):
     d = p.dims
+    if p.shape == "mesh":
+        v = p.mesh(coarse=True).reshape(-1, 3)
+        lo, hi = v.min(axis=0), v.max(axis=0)
+        return np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
     if p.shape == "box":
         xs, ys, zs = (d[0], d[3]), (d[1], d[4]), (d[2], d[5])
     elif p.shape == "cyl_z":
@@ -66,6 +70,29 @@ def part_corners(m: Machine, p: Part, j: dict) -> np.ndarray:
     return _box_corners(p) @ R.T + t
 
 
+_PTS_CACHE: dict = {}
+
+
+def _mesh_points(p: Part) -> np.ndarray:
+    """Prüfpunkte eines Netzes: Ecken und Dreiecksmitten des groben Netzes (Glied-System)."""
+    key = (p.dims, tuple(p.origin))
+    if key not in _PTS_CACHE:
+        tri = p.mesh(coarse=True)
+        pts = np.vstack([tri.reshape(-1, 3), tri.mean(axis=1)])
+        _PTS_CACHE[key] = np.unique(np.round(pts, 3), axis=0)
+    return _PTS_CACHE[key]
+
+
+def _hits(m: Machine, p: Part, j: dict, box, gap=0.5) -> bool:
+    """Genauer Test nach Hüllquader-Treffer: Netzpunkte im Quader (andere Formen: Hüllquader)."""
+    if p.shape != "mesh":
+        return True
+    R, t = link_transform(m, p.link, j)
+    P = _mesh_points(p) @ R.T + t
+    lo, hi = np.asarray(box[0]) + gap, np.asarray(box[1]) - gap
+    return bool(np.any(np.all((P > lo) & (P < hi), axis=1)))
+
+
 def aabb(pts):
     return pts.min(axis=0), pts.max(axis=0)
 
@@ -80,10 +107,11 @@ def tool_part(tool_len: float, radius: float) -> Part:
 
 def default_datum(m: Machine, stock) -> tuple:
     """Werkstück mittig auf den Tisch gelegt (für die Prüfung im Programmieren)."""
+    tx, ty = getattr(m, "table_center", (0.0, 0.0))
     if not stock or "min" not in stock:
-        return (0.0, 0.0, m.table_top)
+        return (tx, ty, m.table_top)
     mn, mx = stock["min"], stock["max"]
-    return (-(mn[0] + mx[0]) / 2, -(mn[1] + mx[1]) / 2, m.table_top - mn[2])
+    return (tx - (mn[0] + mx[0]) / 2, ty - (mn[1] + mx[1]) / 2, m.table_top - mn[2])
 
 
 def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=None, limits=None,
@@ -136,7 +164,7 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
             for p in work_parts:
                 wb = aabb(part_corners(m, p, j))
                 for hp, hb in zip(head_parts, heads):
-                    if _overlap(hb, wb, gap=0.5):
+                    if _overlap(hb, wb, gap=0.5) and _hits(m, hp, j, wb):
                         add(mv.line, "collision", f"Kollision: {hp.name} mit {p.name}")
                 if tool_box is not None and _overlap(tool_box, wb, gap=0.5):
                     add(mv.line, "collision", f"Kollision: Werkzeug mit {p.name}")
@@ -145,6 +173,6 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
                 shift = np.array([-j["X"], -j["Y"], 0.0])
                 rb = (stock_box[0] + shift, stock_box[1] + shift)
                 for hp, hb in zip(head_parts, heads):
-                    if _overlap(hb, rb, gap=0.5):
+                    if _overlap(hb, rb, gap=0.5) and _hits(m, hp, j, rb):
                         add(mv.line, "collision", f"Kollision: {hp.name} mit Rohteil")
     return out

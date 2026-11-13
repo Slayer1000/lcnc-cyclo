@@ -191,6 +191,13 @@ Sattel Y 500, Z 700, Schwenkkopf B ±180° (Achse ∥ Y), Pivotlänge 150 mm. Ne
 `src/emc/kinematics/xyzbh-kins.c` (switchkins: Identität ↔ TCP über M429/M428, auf der
 Steuerung nachgerechnet). Geometrie in `tnc/tnc7/machines`.
 
+**`configs/sim/tnc/tnc7_slayer1000`** – die echte Maschine: Achsen, Verfahrwege, 5axiskins
+(`coordinates=xyzbcw`, C/W nur Kinematik), Pivot 103,757 mm und M428/M429 wie in
+`Slayer_1000.ini/.hal`; 3D-Modell aus `4achs.step` als STL je Baugruppe
+(`tnc/tnc7/machines/slayer1000`, Werkzeug `tnc/tools/step2stl.py`), gemeinsam für vismach
+(`tnc/bin/tnc7_vismach.py <modell>`), Maschinenansicht und Kollisionsprüfung (Netzpunkte).
+In der Sim mit PLANE-Beispiel ausgeführt (SPB+30 → B−30, C bleibt 0).
+
 **`configs/sim/tnc/tnc7_5achs`**
 
 XYZ + A (Schwenkbrücke) + C (Rundtisch), `xyzac-trt-kins` mit Umschaltung:

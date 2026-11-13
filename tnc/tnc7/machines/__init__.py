@@ -13,7 +13,30 @@ Jedes Bauteil hängt an einem Glied der Kette:
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_MESH_CACHE: dict = {}
+
+
+def load_stl(path: str) -> np.ndarray:
+    """Binäres (oder ASCII-)STL -> Dreiecke (N, 3, 3) float."""
+    if path in _MESH_CACHE:
+        return _MESH_CACHE[path]
+    raw = open(path, "rb").read()
+    n = int.from_bytes(raw[80:84], "little") if len(raw) >= 84 else 0
+    if len(raw) == 84 + 50 * n:
+        rec = np.frombuffer(raw[84:], dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")], count=n)
+        tri = rec["v"].astype(float)
+    else:
+        vals = [list(map(float, ln.split()[1:4])) for ln in raw.decode(errors="ignore").splitlines()
+                if ln.strip().startswith("vertex")]
+        tri = np.array(vals, dtype=float).reshape(-1, 3, 3)
+    _MESH_CACHE[path] = tri
+    return tri
 
 
 @dataclass
@@ -24,7 +47,13 @@ class Part:
     dims: tuple  # box: (x1,y1,z1,x2,y2,z2); cyl_z: (z1, r1, z2, r2); cyl_y/x: (a1, r, a2) um Ursprung
     color: tuple = (0.7, 0.7, 0.7)
     side: str = "machine"  # workpiece-seitig ("work") oder werkzeugseitig ("tool") für Kollision
-    origin: tuple = (0.0, 0.0, 0.0)  # Lage von Zylindern
+    origin: tuple = (0.0, 0.0, 0.0)  # Lage von Zylindern bzw. Verschiebung des Netzes
+    # shape "mesh": dims = (STL fein, STL grob) relativ zu machines/, Koordinaten wie im CAD + origin
+
+    def mesh(self, coarse: bool = False) -> np.ndarray:
+        """Dreiecke im Glied-System (nur shape == "mesh")."""
+        f = self.dims[1] if coarse and len(self.dims) > 1 else self.dims[0]
+        return load_stl(os.path.join(HERE, f)) + np.asarray(self.origin, dtype=float)
 
 
 @dataclass
@@ -37,6 +66,9 @@ class Machine:
     table_top: float  # Z der Tischoberfläche in Maschinenkoordinaten (Spindelnase, Gelenk 0)
     parts: list[Part] = field(default_factory=list)
     b_direction: float = 1.0
+    table_center: tuple = (0.0, 0.0)  # Achsstellung X/Y, bei der die Tischmitte unter der Spindel steht
+    view_center: tuple = (0.0, 200.0, -300.0)  # Mittelpunkt/Größe für die Maschinenansicht
+    view_size: float = 2600.0
 
     @property
     def pivot_length(self) -> float:
@@ -91,4 +123,52 @@ def xyzb_fahrstaender() -> Machine:
     return m
 
 
-MACHINES = {"xyzb": xyzb_fahrstaender}
+def slayer1000() -> Machine:
+    """Slayer_1000: Fahrständer-Fräse XYZ + B-Schwenkkopf (Haas-VF-Z-Kopf, Micron-Drehachse ∥ Y).
+
+    Verfahrwege, Pivotlänge und Kinematik aus Slayer_1000.ini/.hal (5axiskins, C und W nur
+    für die Kinematik): X 0…1025, Y 0…524, Z −580…0, B ±120°, Pivot 103,757 mm.
+    Geometrie aus 4achs.step (Autodesk-Export), je Baugruppe ein STL.
+
+    Lage des CAD-Modells: Spindelnase bei (0,0,0), Tischmitte darunter, Tisch-Oberkante z=0.
+    Diese Stellung entspricht der Achsstellung CAD_POSE (Annahme, bitte an der Maschine prüfen:
+    Achsstellung mit Tischmitte unter der Spindel und Abstand Spindelnase–Tisch bei Z0).
+    """
+    P = 103.757  # [HAL] pivotsum.in0
+    CAD_X, CAD_Y = 512.5, 262.0  # Tischmitte unter der Spindel (Mitte der Verfahrwege)
+    NOSE_TABLE_Z0 = 680.0  # Spindelnase über Tisch bei Z0 (Z−580 -> 100 mm)
+    zc = -NOSE_TABLE_Z0
+    m = Machine(
+        name="Slayer_1000 XYZ+B",
+        axes="XYZB",
+        limits={"X": (0.0, 1025.0), "Y": (0.0, 524.0), "Z": (-580.0, 0.0), "B": (-120.0, 120.0)},
+        pivot=(0.0, 0.0, P),
+        rot_axis="Y",
+        table_top=zc,
+        table_center=(CAD_X, CAD_Y),
+        view_center=(0.0, 250.0, -250.0),
+        view_size=2300.0,
+    )
+
+    def mp(name, link, stem, color, side, origin):
+        return Part(name, link, "mesh", (f"slayer1000/{stem}.stl", f"slayer1000/{stem}_grob.stl"), color, side,
+                    origin)
+
+    base = (0.0, 0.0, zc)
+    ysl = (0.0, CAD_Y, zc)
+    xsl = (CAD_X, CAD_Y, zc)
+    m.parts += [
+        mp("Maschinenkörper", "base", "maschinenkoerper", (0.62, 0.64, 0.66), "machine", base),
+        mp("Y-Achse", "y", "y_achse", (0.55, 0.58, 0.80), "work", ysl),
+        mp("X-Tisch", "x", "x_achse", (0.40, 0.72, 0.58), "work", xsl),
+        mp("Z-Kopf", "z", "haas_vf_3_z_axis_head_v2", (0.90, 0.62, 0.45), "tool", (0, 0, 0)),
+        mp("Grundplatte Z", "z", "grundplatte_z", (0.86, 0.70, 0.40), "tool", (0, 0, 0)),
+        mp("Zwischenstück", "z", "zwischenstueck", (0.86, 0.70, 0.40), "tool", (0, 0, 0)),
+        mp("Drehachse B", "z", "achse_micron", (0.30, 0.32, 0.36), "tool", (0, 0, 0)),
+        mp("Flanschplatte", "b", "flanschplatte", (0.95, 0.62, 0.15), "tool", (0, 0, 0)),
+        mp("Spindelkopf", "b", "spindelkopf", (0.72, 0.73, 0.76), "tool", (0, 0, 0)),
+    ]
+    return m
+
+
+MACHINES = {"xyzb": xyzb_fahrstaender, "slayer1000": slayer1000}

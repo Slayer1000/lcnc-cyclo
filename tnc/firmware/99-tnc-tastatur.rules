@@ -1,0 +1,11 @@
+# Heidenhain TE 420 an Arduino Giga R1 -> fester Name /dev/tnc-tastatur
+# Installieren:
+#   sudo cp 99-tnc-tastatur.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# ID_MM_DEVICE_IGNORE: ModemManager probiert die Schnittstelle sonst mit AT-Befehlen aus
+# (blockiert die Verbindung in den ersten Sekunden). MODE: lesbar für den Benutzer der Steuerung.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0266", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tnc-tastatur", MODE="0666"
+# Bootloader-/Update-Modus des Giga: ebenfalls vor ModemManager schützen
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0366", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0466", ENV{ID_MM_DEVICE_IGNORE}="1"

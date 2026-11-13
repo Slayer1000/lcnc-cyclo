@@ -218,3 +218,53 @@ def test_simulation_travel_envelope(tmp_path):
         p.end()
     finally:
         os.environ.pop("TNC7_MACHINE", None)
+
+
+def test_matrix_keyboard_via_pty(tmp_path):
+    """Heidenhain-Tastatur: Ereigniszeilen über ein Pseudo-Terminal wie vom Giga."""
+    import pty
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    master, slave = pty.openpty()
+    os.environ["TNC7_KEYBOARD"] = os.ttyname(slave)
+    try:
+        ctrl = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+        win = MainWindow(ctrl)
+        win.show()
+        kb = win.matrix
+        assert kb is not None and kb.fd is not None
+        _spin(app, 0.1)
+        assert os.read(master, 16) == b"?"  # Kennung angefragt
+
+        def send(text):
+            os.write(master, text.encode())
+            _spin(app, 0.15)
+
+        send("I TE420-GIGA 1\nP 80 120\n")
+        assert kb.ident == "TE420-GIGA 1"
+        assert win.oem.sliders["F"].value() == 80 and win.oem.sliders["S"].value() == 120
+        # Betriebsarttasten
+        send("D Load_Programm\nU Load_Programm\n")
+        assert ctrl.mode == "program"
+        send("D Load_Einzelsatz\n")
+        assert ctrl.mode == "run" and ctrl.single_block
+        send("D Load_Hand\n")
+        assert ctrl.mode == "manual" and ctrl.app_key == "mdi"
+        # L im Programmieren startet den Klartext-Dialog
+        ctrl.open_in_editor(EX)
+        _spin(app, 0.2)
+        e = win.prog_ws.edit
+        e.setFocus()
+        n0 = e.document().blockCount()
+        send("D Linear\n")
+        assert win.prog_ws.dlg is not None and e.document().blockCount() == n0 + 1
+        send("D Achse_X\n")  # Achstaste tippt X in die Dialogeingabe
+        assert "X" in win.prog_ws.dbar.input.text().upper()
+        win.prog_ws._cancel_dialog()
+        # Ab- und Anstecken
+        os.close(master)
+        _spin(app, 0.2)
+        assert kb.fd is None
+    finally:
+        os.environ.pop("TNC7_KEYBOARD", None)

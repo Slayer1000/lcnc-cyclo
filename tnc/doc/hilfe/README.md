@@ -20,6 +20,7 @@ unverändert LinuxCNC mit echtem G-Code.
 7. [Zyklen](07_zyklen.md) – alle umgesetzten Zyklen mit Bild und Parametern
 8. [Klartext-Befehle und G-Code](08_klartext.md) – was wie in LinuxCNC übersetzt wird
 9. [Einrichten](09_einrichten.md) – Start, INI-Einträge, Maschinenmodelle, Tastenbelegung
+10. [Heidenhain-Tastatur TE 420](10_tastatur.md) – Matrixtastatur über Arduino Giga: USB-Tastatur + TNC-Funktionstasten, Potis, Tastaturtest
 
 ## Schnellstart
 

@@ -85,6 +85,13 @@ G-Code: Zelle bearbeiten → `G10 L2 Pn`, *Bezugspunkt aktivieren* → `G5x`, *B
 im Handbetrieb (je Achse Wert für die aktuelle Position, in Z die Werkzeugspitze) → `G10 L20`.
 Der Kommentar DOC liegt in `preset_doc.json` im Arbeitsverzeichnis.
 
+**Heidenhain-Tastatur** (`firmware/te420_giga`, `gui/matrixkbd.py`): TE 420 an Arduino Giga R1 als
+USB-Verbundgerät – Schreibmaschinen-/Zifferntasten, ENT/END/DEL und Pfeile als USB-Tastatur (im ganzen
+Betriebssystem), TNC-Funktions- und Betriebsarttasten sowie die Override-Potis als Ereigniszeilen über
+USB-Seriell, von der Oberfläche per QSocketNotifier gelesen und auf dieselben Aktionen wie PC- und
+Bildschirmtastatur abgebildet (Zuordnung in `[TNC_KEYBOARD]`). Not-Aus und NC-Start bleiben auf der
+Maschinentafel.
+
 Warum eigenständiges PyQt5 statt qtvcp-Screen: Der TNC7-Aufbau (Betriebsart → Anwendungen →
 frei kombinierbare Arbeitsbereiche) passt schlecht in eine feste `.ui`-Datei. Die Oberfläche
 spricht nur mit `backend.Backend`; dadurch läuft sie auch ohne LinuxCNC (`--mock`) und ist

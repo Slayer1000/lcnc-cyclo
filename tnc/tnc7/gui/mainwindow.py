@@ -102,6 +102,10 @@ class Controller(QObject):
         from .keys import ACTIONS
         self.key_overrides = {a: v for a in ACTIONS
                               if (v := ini("TNC_KEYS", a.replace(" ", "_"), None) or ini("TNC_KEYS", a, None))}
+        from .matrixkbd import DEFAULT_MAP
+
+        self.matrix_device = os.environ.get("TNC7_KEYBOARD") or ini("TNC_KEYBOARD", "DEVICE", "auto")
+        self.matrix_map = {k: v for k in DEFAULT_MAP if (v := ini("TNC_KEYBOARD", k, None)) is not None}
         from ..machines import MACHINES
 
         model = os.environ.get("TNC7_MACHINE") or ini("TNC", "MACHINE_MODEL", None if ini_path else "xyzb")
@@ -465,6 +469,12 @@ class SettingsDialog(QDialog):
         self.font.setValue(font)
         lay.addRow("Darstellung", self.mode)
         lay.addRow("Schriftgröße", self.font)
+        if getattr(parent, "matrix", None) is not None:
+            from PyQt5.QtWidgets import QPushButton
+
+            b = QPushButton("Matrixtastatur testen…")
+            b.clicked.connect(parent.show_keyboard_test)
+            lay.addRow("Heidenhain-Tastatur", b)
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
@@ -515,6 +525,7 @@ class MainWindow(QMainWindow):
         from PyQt5.QtWidgets import QShortcut
 
         QShortcut(QKeySequence("F1"), self, activated=self._help)
+        self._setup_matrix()
         self.appbar.appSelected.connect(self._app_selected)
         ctrl.modeChanged.connect(self._on_mode)
         ctrl.stateChanged.connect(self._on_state)
@@ -608,6 +619,7 @@ class MainWindow(QMainWindow):
         self.run_ws = ProgramWS(c, read_only=True)
         self.run_sim = SimulationWS(c, follow_machine=True)
         sb = fbutton("Einzelsatz", lambda on: setattr(c, "single_block", on), checkable=True)
+        self._single_btn = sb
         self._add_mode("run", [Application("run", "Programmlauf", [[PositionsWS(c, compact=True), self.run_ws],
                                                                    [self.run_sim, StatusWS(c)]],
                                            hidden=("status",), functions=[
@@ -826,6 +838,115 @@ class MainWindow(QMainWindow):
             self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())
         elif key == "status":
             self.ctrl.set_mode("manual")
+
+    # ------------------------------------------------------------ Heidenhain-Matrixtastatur
+    def _setup_matrix(self):
+        from .matrixkbd import KeyDispatcher, MatrixKeyboard
+
+        c = self.ctrl
+        self.matrix = None
+        if str(c.matrix_device).lower() in ("off", "aus", "0", "none"):
+            return
+        self.matrix_dispatch = KeyDispatcher(c.matrix_map)
+        self.matrix = MatrixKeyboard(c.matrix_device, self)
+        self.matrix.key.connect(self._matrix_key)
+        self.matrix.pots.connect(self._matrix_pots)
+        self.matrix.connected.connect(
+            lambda on, info: self._notify("info", f"Heidenhain-Tastatur {'verbunden: ' if on else 'getrennt'}{info if on else ''}"))
+        if self.matrix.fd is not None:
+            self._notify("info", f"Heidenhain-Tastatur verbunden: {self.matrix.path}")
+
+    def _matrix_pots(self, f, s):
+        self.oem.sliders["F"].setValue(int(f))
+        self.oem.sliders["S"].setValue(int(s))
+
+    def _active_program_ws(self):
+        c = self.ctrl
+        if c.mode == "program":
+            return self.prog_ws
+        if c.mode == "manual" and c.app_key == "mdi":
+            return self.mdi_ws
+        return None
+
+    def _type_text(self, text):
+        from PyQt5.QtCore import QEvent
+        from PyQt5.QtGui import QKeyEvent
+
+        ws = self._active_program_ws()
+        if ws is not None and ws.dlg is not None:  # laufender Klartext-Dialog: in dessen Eingabe
+            w = ws.dbar.input
+        else:
+            w = QApplication.focusWidget()
+        if w is None:
+            return
+        for ch in text:
+            code = ord(ch.upper())
+            for t in (QEvent.KeyPress, QEvent.KeyRelease):
+                QApplication.sendEvent(w, QKeyEvent(t, code, Qt.NoModifier, ch))
+
+    def _matrix_key(self, name, down):
+        if not down:
+            return
+        kind, arg = self.matrix_dispatch.target(name)
+        c = self.ctrl
+        if kind == "action":
+            ws = self._active_program_ws()
+            if ws is None:
+                self._notify("info", f"{arg}: nur in Programmieren oder MDI")
+                return
+            ws.do_action(arg)
+        elif kind == "mode":
+            mode, _, sub = arg.partition("/")
+            c.set_mode(mode)
+            if mode == "manual" and sub:
+                self._select_app("manual", sub)
+            elif mode == "run":
+                single = sub == "single"
+                c.single_block = single
+                self._single_btn.setChecked(single)
+            elif mode == "program" and sub == "test":
+                self.prog_app.set_visible(self.prog_sim, True)
+        elif kind == "text":
+            self._type_text(arg)
+        elif kind == "axis":
+            i = int(arg)
+            if i < len(c.axes):
+                self._type_text(c.axes[i])
+        elif kind == "fn":
+            self._matrix_fn(arg)
+        else:
+            self._notify("info", f"Taste {name}: ohne Funktion")
+
+    def _matrix_fn(self, fn):
+        import re
+
+        from PyQt5.QtWidgets import QLineEdit
+
+        ws = self._active_program_ws()
+        w = ws.dbar.input if (ws is not None and ws.dlg is not None) else QApplication.focusWidget()
+        if fn == "help":
+            self._help()
+        elif fn in ("settings", "calc"):
+            self._tool(fn)
+        elif fn == "messages":
+            self.info.bell.showMenu()
+        elif fn == "ce" and isinstance(w, QLineEdit):
+            w.clear()
+        elif fn == "sign" and isinstance(w, QLineEdit):
+            t = w.text()
+            m = list(re.finditer(r"[+-]?\d*\.?\d+", t))
+            if not m:
+                w.setText(t + "-")
+            else:
+                g = m[-1]
+                num = g.group(0)
+                new = ("+" + num[1:]) if num.startswith("-") else ("-" + num.lstrip("+"))
+                w.setText(t[:g.start()] + new + t[g.end():])
+
+    def show_keyboard_test(self):
+        from .matrixkbd import KeyboardTestDialog
+
+        KeyboardTestDialog(self.matrix, self.matrix_dispatch, self).exec_()
 
     def _help(self):
         """Hilfe zur aktuellen Betriebsart; im Programmieren mit Zyklus im Formular direkt zum Zyklus."""

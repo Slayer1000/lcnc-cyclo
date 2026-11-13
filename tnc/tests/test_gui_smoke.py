@@ -94,3 +94,29 @@ def test_cycle_form_completes_header_only_block(tmp_path):
     f.discard()
     _spin(app, 0.1)
     assert e.document().blockCount() == n
+
+
+def test_form_follows_arrow_keys_back_into_same_cycle(tmp_path):
+    """Pfeiltasten aus dem Zyklus heraus und wieder hinein: Formular muss den Zyklus wieder zeigen."""
+    from PyQt5.QtCore import Qt
+    from PyQt5.QtGui import QTextCursor
+    from PyQt5.QtTest import QTest
+
+    from tnc7.klartext.format import find_cycle_block
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    ctrl = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+    win = MainWindow(ctrl)
+    win.show()
+    ctrl.open_in_editor(EX)
+    _spin(app, 0.1)
+    e, f = win.prog_ws.edit, win.form_ws
+    e.setFocus()
+    e.setTextCursor(QTextCursor(e.document().findBlockByNumber(0)))
+    for k in [Qt.Key_Down] * 20 + [Qt.Key_Up] * 20 + [Qt.Key_Down] * 8:
+        QTest.keyClick(e, k)
+        app.processEvents()
+        ln = e.textCursor().blockNumber()
+        inside = find_cycle_block(e.toPlainText().split("\n"), ln) is not None
+        assert inside == (f.block is not None and len(f.items) > 0), ln

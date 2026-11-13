@@ -325,6 +325,7 @@ class CycleFormWS(Workspace):
                 break
 
     def _clear(self):
+        self._last_key = None  # sonst wird derselbe Zyklus beim Zurückkehren nicht neu geladen
         self.block = None
         self.cycle = None
         self.items = {}

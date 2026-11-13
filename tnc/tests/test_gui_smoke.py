@@ -245,8 +245,10 @@ def test_matrix_keyboard_via_pty(tmp_path):
         assert kb.ident == "TE420-GIGA 1"
         assert win.oem.sliders["F"].value() == 80 and win.oem.sliders["S"].value() == 120
         # Betriebsarttasten
-        send("D Load_Programm\nU Load_Programm\n")
+        send("D Load_Prog\nU Load_Prog\n")
         assert ctrl.mode == "program"
+        send("D Load_Programm\n")
+        assert ctrl.mode == "run" and not ctrl.single_block
         send("D Load_Einzelsatz\n")
         assert ctrl.mode == "run" and ctrl.single_block
         send("D Load_Hand\n")

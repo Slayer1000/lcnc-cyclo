@@ -21,10 +21,10 @@ blockiert nie: Liest am PC niemand mit, verwirft er die Meldungen, die USB-Tasta
 | ENT · NO ENT · END · DEL · Pfeile | über die USB-Tastatur: Dialog weiter, Wert weglassen, Satz beenden, Satz löschen, Cursor |
 | Manueller Betrieb · El. Handrad | Manuell → Handbetrieb |
 | Positionieren mit Handeingabe | Manuell → MDI |
-| Programmlauf Einzelsatz | Programmlauf mit Einzelsatz |
-| Programmlauf Satzfolge | Programmlauf |
-| Programm einspeichern/editieren | Programmieren |
-| Programm-Test | Programmieren mit Simulation |
+| Programmlauf Einzelsatz (`Load_Einzelsatz`) | Programmlauf mit Einzelsatz |
+| Programmlauf Satzfolge (`Load_Programm`) | Programmlauf |
+| Programmieren (`Load_Prog`) | Programmieren |
+| Programm-Test (`RUN_Prog`) | Programmieren mit Simulation |
 | PGM MGT | Dateien |
 | X Y Z IV V | Achsbuchstabe in die Eingabe (IV/V = 4./5. Achse der Maschine, bei der Slayer 1000 B) |
 | Q · P · I | Zeichen in die Eingabe |

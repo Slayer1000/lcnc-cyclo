@@ -35,8 +35,10 @@ DEFAULT_MAP = {
     "GOTO": "action:GOTO",
     # Betriebsarten (TE 420: Tasten links)
     "HAND": "mode:manual/jog", "Lenkrad": "mode:manual/jog", "Load_Hand": "mode:manual/mdi",
-    "Load_Einzelsatz": "mode:run/single", "RUN_Prog": "mode:run/auto", "Load_Programm": "mode:program",
-    "Load_Prog": "mode:program/test", "PGM_MGT": "mode:files",
+    # an der TE 420 geprüft: Load_Programm = Programmlauf Satzfolge, Load_Prog = Programmieren,
+    # RUN_Prog = Programm-Test (die Namen im Sketch stammen von früher und passen nicht)
+    "Load_Einzelsatz": "mode:run/single", "Load_Programm": "mode:run/auto", "Load_Prog": "mode:program",
+    "RUN_Prog": "mode:program/test", "PGM_MGT": "mode:files",
     # Achs- und Zahlenblock
     "Achse_X": "text:X", "Achse_Y": "text:Y", "Achse_Z": "text:Z", "Achse_IV": "axis:3", "Achse_V": "axis:4",
     "Q_Num_Pad": "text:Q", "P_NUM_PAD": "text:P", "I_NUM_PAD": "text:I",

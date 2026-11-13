@@ -136,5 +136,5 @@ def test_slayer1000_model_from_cad():
     c = part_corners(m, tbl, {"X": m.table_center[0], "Y": m.table_center[1], "Z": 0, "B": 0})
     assert abs((c[:, 0].min() + c[:, 0].max()) / 2) < 1 and abs(c[:, 2].max() - m.table_top) < 0.5
     d = default_datum(m, {"min": (0, 0, -40), "max": (120, 80, 0)})
-    assert d == (m.table_center[0] - 60, m.table_center[1] - 40, m.table_top + 40)
+    assert d == (m.table_center[0] - 60, m.table_center[1] - 40, m.table_top + m.fixture_height + 40)
     assert m.orient((0.5, 0.0, 0.866))["B"] == pytest.approx(-30, abs=0.01)

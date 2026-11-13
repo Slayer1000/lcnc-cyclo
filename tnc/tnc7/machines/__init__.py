@@ -66,6 +66,7 @@ class Machine:
     table_top: float  # Z der Tischoberfläche in Maschinenkoordinaten (Spindelnase, Gelenk 0)
     parts: list[Part] = field(default_factory=list)
     b_direction: float = 1.0
+    fixture_height: float = 0.0  # Spannmittel (z. B. Schraubstock): Rohteil-Unterkante über dem Tisch
     table_center: tuple = (0.0, 0.0)  # Achsstellung X/Y, bei der die Tischmitte unter der Spindel steht
     view_center: tuple = (0.0, 200.0, -300.0)  # Mittelpunkt/Größe für die Maschinenansicht
     view_size: float = 2600.0
@@ -146,6 +147,9 @@ def slayer1000() -> Machine:
         rot_axis="Y",
         table_top=zc,
         table_center=(CAD_X, CAD_Y),
+        # Spannmittel 100 mm: die Spindelnase kommt nur bis 119 mm über den Tisch (Z −580), flach
+        # aufgelegte Teile erreichen kurze Werkzeuge nicht. Passt zum G54 in tnc7_slayer1000.var.
+        fixture_height=100.0,
         view_center=(0.0, 250.0, -250.0),
         view_size=2300.0,
     )

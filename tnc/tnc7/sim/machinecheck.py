@@ -106,12 +106,13 @@ def tool_part(tool_len: float, radius: float) -> Part:
 
 
 def default_datum(m: Machine, stock) -> tuple:
-    """Werkstück mittig auf den Tisch gelegt (für die Prüfung im Programmieren)."""
+    """Werkstück mittig auf dem Tisch bzw. auf dem Spannmittel (für die Prüfung im Programmieren)."""
     tx, ty = getattr(m, "table_center", (0.0, 0.0))
+    top = m.table_top + getattr(m, "fixture_height", 0.0)
     if not stock or "min" not in stock:
-        return (tx, ty, m.table_top)
+        return (tx, ty, top)
     mn, mx = stock["min"], stock["max"]
-    return (tx - (mn[0] + mx[0]) / 2, ty - (mn[1] + mx[1]) / 2, m.table_top - mn[2])
+    return (tx - (mn[0] + mx[0]) / 2, ty - (mn[1] + mx[1]) / 2, top - mn[2])
 
 
 def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=None, limits=None,

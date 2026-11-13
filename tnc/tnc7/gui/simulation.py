@@ -234,6 +234,11 @@ class SimView(QWidget):
             box = (mn[0] + sh[0], mn[1] + sh[1], mn[2] + sh[2], mx[0] + sh[0], mx[1] + sh[1], mx[2] + sh[2])
             for poly in _part_faces(Part("Rohteil", "base", "box", box)):
                 faces.append((self._depth(np.mean(poly, axis=0), center), poly, (0.66, 0.71, 0.78), 0.9))
+            fh = getattr(m, "fixture_height", 0.0)
+            if fh > 0:  # Spannmittel unter dem Rohteil (vereinfacht als Block)
+                vb = (box[0] + 5, box[1] - 10, box[2] - fh, box[3] - 5, box[4] + 10, box[2])
+                for poly in _part_faces(Part("Spannmittel", "base", "box", vb)):
+                    faces.append((self._depth(np.mean(poly, axis=0), center), poly, (0.35, 0.45, 0.62), 0.9))
         faces.sort(key=lambda f: -f[0])
         p.setPen(QPen(QColor(0, 0, 0, 60), 0.6) if len(faces) < 1500 else Qt.NoPen)
         for _, pts, col, shade in faces:

@@ -225,8 +225,11 @@ def _frame(xd, zd):
 
 class Tracer:
     def __init__(self, subroutine_path: list[str] | None = None, max_moves: int = 500000, arc_seg_deg: float = 6.0,
-                 tool_lengths: dict | None = None, tool_radii: dict | None = None, orient=None):
+                 tool_lengths: dict | None = None, tool_radii: dict | None = None, orient=None,
+                 work_offset=None):
         self.subpath = subroutine_path or []
+        # Lage des G5x-Nullpunkts in Maschinenkoordinaten (X, Y, Z): macht G53-Bewegungen berechenbar
+        self.work_offset = work_offset
         # orient(normale) -> {"B": winkel, ...}: Drehachsstellung für G53.x (Maschinenmodell)
         self.orient = orient
         self.tool_radii = tool_radii or {}
@@ -686,6 +689,17 @@ class Tracer:
                 self._flush_comp(None)
                 self.comp = (side, rad) if rad > 0 else None
                 self.comp_buf = []
+        if has_axis and 53.0 in gs and self.work_offset is not None and self.twp is None and self.known:
+            # Maschinenkoordinaten bei bekanntem Nullpunkt: in G5x-Koordinaten umrechnen
+            tgt = list(self.pos)
+            for letter, v in words:
+                if letter in AXES:
+                    k = AXES.index(letter)
+                    tgt[k] = v - (self.work_offset[k] + (self.tlo if k == 2 else 0.0) if k < 3 else 0.0)
+            self._add(Move("rapid" if (motion if motion is not None else self.motion) == 0 else "feed", main_line,
+                           [tuple(self.pos[:6]), tuple(tgt[:6])], self.feed, self.tool))
+            self.pos = tgt
+            return False
         if has_axis and 53.0 in gs:
             # Maschinenkoordinaten: Lage im Werkstücksystem unbekannt (Vorschau ohne Maschinenmodell)
             for i, a in enumerate(AXES):

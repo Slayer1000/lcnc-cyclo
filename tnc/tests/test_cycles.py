@@ -23,7 +23,7 @@ RADII = {k: v["R"] for k, v in TOOLS.items()}
 def run(text):
     r = translate(text, "t.h", TranslatorConfig(tools=TOOLS))
     assert not r.errors, [str(e) for e in r.errors]
-    t = Tracer([NGC_DIR], tool_lengths=LENGTHS, tool_radii=RADII).trace_text(r.gcode)
+    t = Tracer([NGC_DIR], tool_lengths=LENGTHS, tool_radii=RADII, work_offset=(0, 0, 0)).trace_text(r.gcode)
     assert not t.errors, t.errors
     return r, t
 

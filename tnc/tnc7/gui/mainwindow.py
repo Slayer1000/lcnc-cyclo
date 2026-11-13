@@ -230,21 +230,25 @@ class Controller(QObject):
         doc.gcode_path = os.path.join(self.work_dir, "ngc", base.replace("$", "_") + ".ngc")
         with open(doc.gcode_path, "w", encoding="utf-8") as f:
             f.write(gcode)
-        doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
-                           tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()},
-                           orient=self.machine.orient if self.machine is not None else None
-                           ).trace_text(gcode, doc.gcode_path)
-        doc.trace_errors = list(doc.trace.errors)
-        doc.findings = []
-        if self.machine is not None and doc.trace.moves:
-            from ..sim.machinecheck import check_program, default_datum
+        stock = doc.result.stock if doc.result else None
+        datum = None
+        if self.machine is not None:
+            from ..sim.machinecheck import default_datum
 
-            stock = doc.result.stock if doc.result else None
             st = self.backend.poll()
             if st.connected and self.backend.name == "LinuxCNC":
                 datum = tuple(st.g5x_offset[:3])
             else:
                 datum = default_datum(self.machine, stock)
+        doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
+                           tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()},
+                           orient=self.machine.orient if self.machine is not None else None,
+                           work_offset=datum).trace_text(gcode, doc.gcode_path)
+        doc.trace_errors = list(doc.trace.errors)
+        doc.findings = []
+        if self.machine is not None and doc.trace.moves:
+            from ..sim.machinecheck import check_program
+
             for f in check_program(self.machine, doc.trace.moves, self.tools, datum, stock):
                 doc.findings.append((doc.gcode_line_to_source(f.line), f.text))
         self.docCompiled.emit(doc)

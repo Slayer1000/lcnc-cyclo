@@ -45,7 +45,8 @@ DEFAULT_MAP = {
     "HELP": "fn:help", "MOD": "fn:settings", "CALC": "fn:calc", "ERR": "fn:messages",
 }
 
-DEVICE_GLOBS = ["/dev/tnc-tastatur", "/dev/serial/by-id/*Arduino*Giga*if00", "/dev/serial/by-id/*Arduino*GIGA*if00"]
+# Mit USB-Tastatur (HID) davor ist die serielle Schnittstelle nicht if00, sondern if01 o. ä.
+DEVICE_GLOBS = ["/dev/tnc-tastatur", "/dev/serial/by-id/*Arduino*Giga*", "/dev/serial/by-id/*Arduino*GIGA*"]
 
 
 def find_device(configured: str | None = None) -> str | None:

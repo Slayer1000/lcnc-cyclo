@@ -118,8 +118,8 @@ Zylindermantel 27–29/39, Antastzyklen.
 Cursor auf einem `CYCL DEF`, zeigt der Arbeitsbereich *Formular* alle Parameter. Der aktive
 Parameter zeigt Dialogfrage, Eingabebereich, Auswahlwerte und ein eigenes Hilfsbild, in dem
 das zugehörige Maß orange hervorgehoben ist (Familien: Bohren/Gewinde, Rechteck-/Kreis-
-tasche, Zapfen, Nut, runde Nut, Vieleck, Planen, Muster Kreis/Linien, SL-Kontur,
-Koordinatenumrechnung). Enter = nächster Parameter, Werte gehen sofort in den NC-Satz,
+tasche, Zapfen, Nut, runde Nut, Vieleck, Planen, Gewindefräsen innen/außen, Rückwärtssenken,
+Muster Kreis/Linien, SL-Kontur, Koordinatenumrechnung). Enter = nächster Parameter, Werte gehen sofort in den NC-Satz,
 Bereichsverletzungen werden rot markiert.
 
 **Offene Klartext-Punkte und Lösungsweg**

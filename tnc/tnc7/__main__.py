@@ -46,7 +46,7 @@ def main(argv=None):
         backend.subpath = [NGC_DIR]
         backend._tool_table = os.path.join(TNC_ROOT, "examples", "tool.tbl")
     ctrl = Controller(backend, ini, dark=args.dark)
-    app.setStyleSheet(theme.stylesheet(ctrl.palette, args.font))
+    theme.apply(app, ctrl.palette, args.font)
     win = MainWindow(ctrl, args.font)
     if args.size == "full":
         win.showFullScreen()

@@ -84,6 +84,11 @@ class SimView(QWidget):
         self._img_key = None
         self.update()
 
+    def set_palette(self, pal):
+        self.pal = pal
+        self._img_key = None
+        self.update()
+
     def set_view(self, name):
         self.az, self.el = VIEWS[name]
         self.zoom = 1.0

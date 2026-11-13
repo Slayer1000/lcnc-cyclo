@@ -46,7 +46,7 @@ def screenshots():
     shutil.copy(os.path.join(ROOT, "..", "configs", "sim", "tnc", "tnc7_slayer1000", "tool.tbl"), tbl)
     be = MockBackend(axes="XYZB", tool_table=tbl, subroutine_path=[NGC_DIR])
     c = Controller(be)
-    app.setStyleSheet(theme.stylesheet(c.palette))
+    theme.apply(app, c.palette)
     w = MainWindow(c)
     w.resize(1600, 960)
     w.show()

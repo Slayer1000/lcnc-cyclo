@@ -819,6 +819,17 @@ class MainWindow(QMainWindow):
             self._history.pop()
             self.ctrl.set_mode(self._history.pop())
 
+    def apply_palette(self, pal):
+        """Farbschema zur Laufzeit: Anwendung, Editoren (Markierung, Syntaxfarben), Simulation, Tabellen."""
+        from PyQt5.QtWidgets import QWidget
+
+        self.ctrl.palette = pal
+        theme.apply(QApplication.instance(), pal, self.font_pt)
+        for w in self.findChildren(QWidget):
+            if hasattr(w, "set_palette"):
+                w.set_palette(pal)
+        self.ctrl.presetsChanged.emit()
+
     def _tool(self, key):
         if key == "settings":
             dlg = SettingsDialog(self, self.ctrl.palette is theme.DARK, self.font_pt)
@@ -826,8 +837,8 @@ class MainWindow(QMainWindow):
                 self.font_pt = dlg.font.value()
                 dark = dlg.mode.currentIndex() == 1
                 self.ctrl.palette = theme.DARK if dark else theme.LIGHT
-                QApplication.instance().setStyleSheet(theme.stylesheet(self.ctrl.palette, self.font_pt))
-                self._notify("info", "Farbschema der Editoren/Simulation wird beim nächsten Start übernommen")
+                self.apply_palette(self.ctrl.palette)
+
         elif key == "calc":
             expr, ok = QInputDialog.getText(self, "Taschenrechner", "Formel (z. B. 25*SIN(30) + SQRT(16)):")
             if ok and expr.strip():

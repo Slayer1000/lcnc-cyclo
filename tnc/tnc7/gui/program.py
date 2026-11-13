@@ -32,13 +32,30 @@ def _fmt(color, bold=False, italic=False):
     return f
 
 
-class KlartextHighlighter(QSyntaxHighlighter):
+class _Highlighter(QSyntaxHighlighter):
     def __init__(self, doc, pal):
         super().__init__(doc)
+        self.rules = self._rules(pal)
+
+    def set_palette(self, pal):
+        self.rules = self._rules(pal)
+        self.rehighlight()
+
+    def highlightBlock(self, text):
+        for rx, fmt in self.rules:
+            it = rx.globalMatch(text)
+            while it.hasNext():
+                m = it.next()
+                self.setFormat(m.capturedStart(), m.capturedLength(), fmt)
+
+
+class KlartextHighlighter(_Highlighter):
+    @staticmethod
+    def _rules(pal):
         kw = r"\b(BEGIN PGM|END PGM|BLK FORM|TOOL CALL|TOOL DEF|CALL LBL|CALL PGM|LBL|REP|L|CC|C|CR|CT|RND|CHF|" \
              r"R0|RL|RR|FMAX|FAUTO|DR[+-]|STOP|FUNCTION|TCPM|RESET|PLANE|FN \d+:|TRANS DATUM|PATTERN DEF|" \
              r"SPATIAL|PROJECTED|EULER|VECTOR|POINTS|RELATIV|AXIAL|MOVE|TURN|STAY)(?=\s|$|\d|[+-])"
-        self.rules = [
+        return [
             (QRegularExpression(kw), _fmt(pal.syn_keyword, bold=True)),
             (QRegularExpression(r"\bCYCL (DEF|CALL)\b[^~;]*"), _fmt(pal.syn_cycle, bold=True)),
             (QRegularExpression(r"\bQ[LRS]?\d+"), _fmt(pal.syn_param, bold=True)),
@@ -48,30 +65,16 @@ class KlartextHighlighter(QSyntaxHighlighter):
             (QRegularExpression(r"^\s*\d*\s*\*.*$"), _fmt(pal.syn_comment, bold=True)),
         ]
 
-    def highlightBlock(self, text):
-        for rx, fmt in self.rules:
-            it = rx.globalMatch(text)
-            while it.hasNext():
-                m = it.next()
-                self.setFormat(m.capturedStart(), m.capturedLength(), fmt)
 
-
-class GcodeHighlighter(QSyntaxHighlighter):
-    def __init__(self, doc, pal):
-        super().__init__(doc)
-        self.rules = [
+class GcodeHighlighter(_Highlighter):
+    @staticmethod
+    def _rules(pal):
+        return [
             (QRegularExpression(r"\b[GM]\d+(\.\d)?"), _fmt(pal.syn_keyword, bold=True)),
             (QRegularExpression(r"#<[^>]+>|#\d+"), _fmt(pal.syn_param, bold=True)),
             (QRegularExpression(r"(?i)\bo(<[^>]+>|\d+)\s+\w+"), _fmt(pal.syn_cycle, bold=True)),
             (QRegularExpression(r"\([^)]*\)|;.*$"), _fmt(pal.syn_comment, italic=True)),
         ]
-
-    def highlightBlock(self, text):
-        for rx, fmt in self.rules:
-            it = rx.globalMatch(text)
-            while it.hasNext():
-                m = it.next()
-                self.setFormat(m.capturedStart(), m.capturedLength(), fmt)
 
 
 class CodeEdit(QPlainTextEdit):
@@ -84,6 +87,10 @@ class CodeEdit(QPlainTextEdit):
         self.error_lines: dict[int, str] = {}
         self.exec_line = -1
         self.cursorPositionChanged.connect(self._update_selections)
+
+    def set_palette(self, pal):
+        self.pal = pal
+        self._update_selections()
 
     def set_markers(self, errors: dict[int, str] | None = None, exec_line: int | None = None):
         if errors is not None:
@@ -283,6 +290,12 @@ class ProgramWS(Workspace):
             self.hl_g2 = GcodeHighlighter(self.edit.document(), self.ctrl.palette)
         self.head_label.setText(f"Programm – {os.path.basename(doc.path) if doc else ''}")
         self.show_result(doc.result if doc else None)
+
+    def set_palette(self, pal):
+        """Farbschema zur Laufzeit wechseln (Syntaxfarben; die Editoren haben eigenes set_palette)."""
+        for hl in (self.hl_kt, self.hl_g, getattr(self, "hl_g2", None)):
+            if hl is not None:
+                hl.set_palette(pal)
 
     def text(self):
         return self.edit.toPlainText()

@@ -31,7 +31,7 @@ def test_program_run_moves_execution_cursor(tmp_path):
     os.environ["HOME"] = str(tmp_path)
     be = MockBackend(subroutine_path=[NGC_DIR])
     ctrl = Controller(be)
-    app.setStyleSheet(theme.stylesheet(ctrl.palette))
+    theme.apply(app, ctrl.palette)
     win = MainWindow(ctrl)
     win.resize(1600, 960)
     win.show()

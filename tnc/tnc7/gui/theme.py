@@ -155,3 +155,35 @@ QScrollBar:horizontal {{ background: {p.panel_head}; height: 14px; }}
 QScrollBar::handle:horizontal {{ background: {p.border}; border-radius: 6px; min-width: 30px; margin: 2px; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
 """
+
+
+def qpalette(p: Palette):
+    """Vollständige Qt-Farbpalette aus dem Farbschema – nichts wird vom Desktop-Thema übernommen
+    (sonst landen z. B. bei einem dunklen KDE-Thema helle Schrift auf heller Markierung)."""
+    from PyQt5.QtGui import QColor, QPalette
+
+    qp = QPalette()
+    roles = {
+        QPalette.Window: p.bg, QPalette.WindowText: p.text, QPalette.Base: p.editor_bg,
+        QPalette.AlternateBase: p.panel_head, QPalette.Text: p.text, QPalette.Button: p.button,
+        QPalette.ButtonText: p.text, QPalette.BrightText: p.error, QPalette.Highlight: p.accent,
+        QPalette.HighlightedText: p.accent_fg, QPalette.ToolTipBase: p.panel, QPalette.ToolTipText: p.text,
+        QPalette.Link: p.accent, QPalette.Light: p.panel, QPalette.Midlight: p.panel_head,
+        QPalette.Mid: p.border, QPalette.Dark: p.border, QPalette.Shadow: p.bar,
+    }
+    for group in (QPalette.Active, QPalette.Inactive):
+        for role, col in roles.items():
+            qp.setColor(group, role, QColor(col))
+        qp.setColor(group, QPalette.PlaceholderText, QColor(p.text_dim))
+    for role, col in roles.items():
+        qp.setColor(QPalette.Disabled, role, QColor(col))
+    for role in (QPalette.WindowText, QPalette.Text, QPalette.ButtonText):
+        qp.setColor(QPalette.Disabled, role, QColor(p.text_dim))
+    return qp
+
+
+def apply(app, p: Palette, font_pt: int = 11):
+    """Farbschema auf die ganze Anwendung anwenden (Stil Fusion, eigene Palette, Stylesheet)."""
+    app.setStyle("Fusion")
+    app.setPalette(qpalette(p))
+    app.setStyleSheet(stylesheet(p, font_pt))

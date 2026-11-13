@@ -485,9 +485,141 @@ def coord(hl: set[int], num: int) -> str:
     return s.svg(f"Zyklus {num}")
 
 
+def _teeth(s: Svg, x, y0, y1, depth, step, side, col="#555", sw=1.2):
+    """Gewindeprofil (Zickzack) an der senkrechten Linie x von y0 bis y1."""
+    d = f"M{x},{y0}"
+    y = y0
+    k = 0
+    while y + step / 2 <= y1 + 1e-6:
+        d += f" L{x + side * depth},{y + step / 2} L{x},{y + step}"
+        y += step
+        k += 1
+    s.path(d, stroke=col, sw=sw)
+
+
+def thread(hl: set[int], num: int) -> str:
+    """262..267 Gewindefräsen: Schnitt durch Bohrung (bzw. Zapfen bei 267) mit Gewindefräser."""
+    s = Svg(hl)
+    outer = num == 267
+    x0, x1, top, bottom = 40, 300, 130, 285
+    cx = 170
+    tdepth = 245  # Gewindetiefe Q201
+    ddepth = 268  # Bohr-/Senktiefe Q356
+    r_th = 42  # Gewinderadius im Bild
+    if outer:  # Zapfen
+        s.material(f"M{x0},{bottom} L{x0},{tdepth + 6} L{cx - r_th},{tdepth + 6} L{cx - r_th},{top} "
+                   f"L{cx + r_th},{top} L{cx + r_th},{tdepth + 6} L{x1},{tdepth + 6} L{x1},{bottom} Z")
+        _teeth(s, cx - r_th, top + 8, tdepth, 7, 12, 1)
+        _teeth(s, cx + r_th, top + 8, tdepth, 7, 12, -1)
+    else:
+        hole_d = ddepth if num in (263, 264) else tdepth
+        s.material(f"M{x0},{bottom} L{x0},{top} L{cx - r_th},{top} L{cx - r_th},{hole_d} L{cx + r_th},{hole_d} "
+                   f"L{cx + r_th},{top} L{x1},{top} L{x1},{bottom} Z")
+        _teeth(s, cx - r_th, top + 8, tdepth, -7, 12, 1)
+        _teeth(s, cx + r_th, top + 8, tdepth, -7, 12, -1)
+    # Oberfläche, Sicherheitsabstände
+    safe, sec = top - 26, top - 70
+    s.line(x0, safe, x1, safe, "#999", 1, "3,3")
+    s.line(x0, sec, x1, sec, "#999", 1, "3,3")
+    lx = x1 + 12
+    col, w, fw = s.c(203)
+    s.line(x0 - 34, top, x0, top, col, w, "4,3")
+    s.text(x0 - 4, top - 4, "Q203", col, 12, fw, "end")
+    s.vdim(lx, top, safe, "Q200", 200)
+    s.vdim(lx + 44, top, sec, "Q204", 204)
+    s.vdim(lx, top, tdepth, "Q201", 201)
+    if num in (263, 264):
+        s.vdim(lx + 44, top, ddepth, "Q356", 356)
+    # Steigung
+    col, w, fw = s.c(239)
+    s.dim(x0 + 8, top + 20, x0 + 8, top + 32, "", 239)
+    s.text(x0 + 14, top + 30, "Q239", col, 12, fw, "start")
+    # Gewindefräser in der Bohrung (bzw. neben dem Zapfen)
+    tx = cx + r_th - 26 if not outer else cx + r_th + 26
+    tool_top, tool_tip = sec + 30, tdepth
+    s.rect(tx - 18, tool_top, 36, tool_tip - 60 - tool_top, fill=TOOL, stroke="#555")
+    s.rect(tx - 20, tool_tip - 60, 40, 60, fill="#a7afb8", stroke="#555")
+    for k in range(5):
+        y = tool_tip - 56 + k * 12
+        s.path(f"M{tx - 20},{y} L{tx - 26},{y + 6} L{tx - 20},{y + 12}", fill="#a7afb8", stroke="#555")
+        s.path(f"M{tx + 20},{y} L{tx + 26},{y + 6} L{tx + 20},{y + 12}", fill="#a7afb8", stroke="#555")
+    s.line(tx, tool_top - 8, tx, tool_tip + 6, "#555", 0.8, "6,2,1,2")
+    # Durchmesser über dem Werkzeug
+    s.line(cx - r_th, top, cx - r_th, top - 48, "#999", 0.8)
+    s.line(cx + r_th, top, cx + r_th, top - 48, "#999", 0.8)
+    s.hdim(cx - r_th, cx + r_th, top - 44, "Q335", 335)
+    # Fräsart / Helix
+    col, w, fw = s.c(351)
+    s.path(f"M{cx - 30},{bottom - 6} A30,9 0 1,0 {cx + 30},{bottom - 6}", stroke=col, sw=w)
+    s.arrowhead(cx + 30, bottom - 6, -math.pi / 2, col)
+    s.text(cx, bottom + 10, "Q351 Gleich-/Gegenlauf", col, 11, fw)
+    # Stirnseitig senken / Senken
+    if {358, 359} & hl:
+        col, w, fw = s.c({358, 359})
+        s.leader(cx - r_th, top + 4, x0 + 4, top - 40, "Q358 Tiefe / Q359 Versatz stirnseitig", {358, 359})
+    if 357 in hl:
+        s.leader(cx + r_th - 4, ddepth - 10, x1 - 40, ddepth + 12, "Q357 Abstand Seite", 357)
+    if 355 in hl:
+        s.text(x0 + 4, top - 80, "Q355 Gänge je Nachsetzen", HL, 12, "bold", "start")
+    if 360 in hl:
+        s.text(x0 + 4, top - 80, "Q360 Senken vor/nach Gewinde", HL, 12, "bold", "start")
+    for q, lab, y in ((253, "Q253 Vorpositionieren", 60), (207, "Q207 Fräsen", 74), (206, "Q206 Bohren", 88),
+                      (254, "Q254 Senken", 102), (512, "Q512 Anfahren", 116)):
+        if q in hl:
+            s.text(x0 + 4, y - 30, lab, HL, 12, "bold", "start")
+    if {202, 257, 256, 258} & hl:
+        s.text(x0 + 4, top - 80, "Q202 Zustellung / Q257, Q256, Q258 Spanbruch", HL, 12, "bold", "start")
+    return s.svg(f"Zyklus {num}")
+
+
+def back_bore(hl: set[int], num: int) -> str:
+    """204 Rückwärtssenken: Platte mit Durchgangsbohrung, Senkung an der Unterseite."""
+    s = Svg(hl)
+    x0, x1, top, bot = 40, 300, 120, 220
+    cx, r = 170, 22
+    sink_r, sink_h = 40, 26
+    s.material(f"M{x0},{bot} L{x0},{top} L{cx - r},{top} L{cx - r},{bot - sink_h} L{cx - sink_r},{bot - sink_h} "
+               f"L{cx - sink_r},{bot} Z")
+    s.material(f"M{x1},{bot} L{x1},{top} L{cx + r},{top} L{cx + r},{bot - sink_h} L{cx + sink_r},{bot - sink_h} "
+               f"L{cx + sink_r},{bot} Z")
+    safe, sec = top - 26, top - 70
+    s.line(x0, safe, x1, safe, "#999", 1, "3,3")
+    s.line(x0, sec, x1, sec, "#999", 1, "3,3")
+    lx = x1 + 12
+    col, w, fw = s.c(203)
+    s.line(x0 - 34, top, x0, top, col, w, "4,3")
+    s.text(x0 - 4, top - 4, "Q203", col, 12, fw, "end")
+    s.vdim(lx, top, safe, "Q200", 200)
+    s.vdim(lx + 44, top, sec, "Q204", 204)
+    s.vdim(lx, top, bot, "Q250", 250)
+    s.vdim(x0 - 6, bot, bot - sink_h, "Q249", 249, side="l")
+    # Werkzeug: Schaft exzentrisch, Schneide unten
+    ecc = 8
+    tx = cx - ecc if 251 in hl or 214 in hl else cx
+    tip = bot + 34
+    s.rect(tx - 12, sec - 6, 24, tip - 20 - (sec - 6), fill=TOOL, stroke="#555")
+    s.rect(tx - 12, tip - 20, 50, 12, fill="#a7afb8", stroke="#555")
+    s.line(tx, sec - 14, tx, tip + 4, "#555", 0.8, "6,2,1,2")
+    s.vdim(tx + 44, tip - 8, tip, "Q252", 252)
+    s.line(x0, bot + 20, x1, bot + 20, "#999", 1, "3,3")
+    s.text(x0 + 2, bot + 32, "Q200 unter der Unterkante", s.c(200)[0], 10, "normal", "start")
+    s.hdim(cx - ecc - 30, cx - ecc, top + 40, "", 251)
+    col, w, fw = s.c(251)
+    s.text(cx - ecc - 32, top + 44, "Q251", col, 12, fw, "end")
+    if {214, 336} & hl:
+        s.leader(cx - ecc, top + 20, x0 + 4, top + 40, "Q214 Richtung / Q336 Spindelwinkel", {214, 336})
+    for q, lab, y in ((253, "Q253 Vorpositionieren", 40), (254, "Q254 Senken", 54), (255, "Q255 Verweilzeit", 68)):
+        col, w, fw = s.c(q)
+        s.text(x0 + 4, y, lab, col, 11, fw, "start")
+    return s.svg(f"Zyklus {num}")
+
+
 FAMILY = {}
-for n in (200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 240, 241, 262, 263, 264, 265, 267, 18):
+for n in (200, 201, 202, 203, 205, 206, 207, 208, 209, 240, 241, 18):
     FAMILY[n] = drill
+for n in (262, 263, 264, 265, 267):
+    FAMILY[n] = thread
+FAMILY[204] = back_bore
 for n in (251, 1271):
     FAMILY[n] = rect_pocket
 FAMILY[256] = lambda hl, n: rect_pocket(hl, n, stud=True)

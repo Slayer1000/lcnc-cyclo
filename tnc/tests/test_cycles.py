@@ -12,8 +12,8 @@ from tnc7.klartext import TranslatorConfig, translate  # noqa: E402
 from tnc7.sim.tracer import Tracer  # noqa: E402
 
 HERE = os.path.dirname(__file__)
-TOOLS = {1: {"R": 3}, 2: {"R": 5, "ANGLE": 3}, 3: {"R": 10}, 4: {"R": 5, "T_ANGLE": 90}, 5: {"R": 4}}
-LENGTHS = {1: 40, 2: 50, 3: 60, 4: 45, 5: 55}
+TOOLS = {1: {"R": 3}, 2: {"R": 5, "ANGLE": 3}, 3: {"R": 10}, 4: {"R": 5, "T_ANGLE": 90}, 5: {"R": 4}, 6: {"R": 4}}
+LENGTHS = {1: 40, 2: 50, 3: 60, 4: 45, 5: 55, 6: 50}
 
 
 RADII = {k: v["R"] for k, v in TOOLS.items()}
@@ -114,7 +114,8 @@ def test_pattern_def_pos_and_row():
 
 
 @pytest.mark.skipif(not os.environ.get("TNC_RS274"), reason="TNC_RS274 nicht gesetzt")
-@pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
+@pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK",
+                                  "ZYKLEN_GEWINDE"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
 def test_examples_match_linuxcnc(name, tmp_path):
     from test_against_linuxcnc import _endpoints_rs274_tbl
 
@@ -149,3 +150,100 @@ def test_polygon_stud_outside_hexagon():
     r, t = run(cyc(258, "VIELECKZAPFEN", p))
     # Inkreis 40 -> Werkzeugmitte nie näher als Inkreisradius + R an der Mitte
     assert min(math.hypot(q[0], q[1]) for q in feed_pts(t, zmax=-0.5)) >= 20 + 5 - 0.05
+
+
+# ------------------------------------------------------------------ Gewindefräsen 263..267, 204, 241
+def _pts(t):
+    """Punkte ab dem ersten bekannten Startpunkt (ohne den angenommenen Programmanfang)."""
+    return [pt for m in t.moves if m.start_known for pt in m.points]
+
+
+def _helix_sense(t, center=(0.0, 0.0), r_expect=None, tol=1e-3):
+    """Summe dz*dtheta über alle Schraubenbögen auf dem Gewinderadius: >0 Rechtsgewinde."""
+    s = 0.0
+    for m in t.moves:
+        if m.kind != "arc":
+            continue
+        pts = m.points
+        if abs(pts[-1][2] - pts[0][2]) < 1e-6:
+            continue
+        rr = [math.hypot(p[0] - center[0], p[1] - center[1]) for p in pts]
+        if r_expect is not None and max(abs(x - r_expect) for x in rr) > tol:
+            continue
+        for a, b in zip(pts, pts[1:]):
+            th = math.atan2(b[1] - center[1], b[0] - center[0]) - math.atan2(a[1] - center[1], a[0] - center[0])
+            th = (th + math.pi) % (2 * math.pi) - math.pi
+            s += th * (b[2] - a[2])
+    return s
+
+
+THREAD = {335: 12, 239: 1.75, 201: -15, 356: -18, 253: 750, 351: 1, 202: 6, 258: 0.2, 257: 0, 256: 0.2,
+          358: -1, 359: 0.5, 200: 2, 203: 0, 204: 30, 206: 150, 207: 400, 512: 0}
+
+
+@pytest.mark.parametrize("q351,q239", [(1, 1.75), (-1, 1.75), (1, -1.75), (-1, -1.75)])
+def test_264_thread_hand_and_radius(q351, q239):
+    p = {**THREAD, 351: q351, 239: q239}
+    r, t = run(cyc(264, "BOHRGEWINDEFRAESEN", p, tool=6))
+    pr = 12 / 2 - 4
+    s = _helix_sense(t, r_expect=pr)
+    assert (s > 0) == (q239 > 0)
+    assert min(pt[2] for pt in _pts(t)) == pytest.approx(-18)
+    helix = [pt for m in t.moves if m.kind == "arc" for pt in m.points
+             if abs(math.hypot(pt[0], pt[1]) - pr) < 1e-3]
+    assert min(pt[2] for pt in helix) >= -15 - 1.75 / 8 - 1e-6
+
+
+def test_263_countersink_and_thread():
+    p = {335: 12, 239: 1.75, 201: -15, 356: -17, 253: 750, 351: 1, 200: 2, 357: 0.2, 358: 0, 359: 0,
+         203: 0, 204: 30, 254: 200, 207: 400, 512: 0}
+    r, t = run(cyc(263, "SENKGEWINDEFRAESEN", p, tool=6))
+    assert min(pt[2] for pt in _pts(t)) == pytest.approx(-17)
+    assert max(math.hypot(pt[0], pt[1]) for pt in _pts(t)) == pytest.approx(2, abs=1e-3)
+    assert _helix_sense(t, r_expect=2) > 0
+
+
+def test_265_helix_down_to_depth():
+    p = {335: 16, 239: 1.5, 201: -12, 253: 750, 358: 0, 359: 0, 360: 0, 200: 2, 203: 0, 204: 30, 254: 200,
+         207: 300}
+    r, t = run(cyc(265, "HELIX-BOHRGEWINDEFR.", p, tool=6))
+    pr = 8 - 4
+    helix = [pt for m in t.moves if m.kind == "arc" for pt in m.points if abs(math.hypot(pt[0], pt[1]) - pr) < 1e-3]
+    assert min(pt[2] for pt in helix) == pytest.approx(-12, abs=1e-6)
+    assert _helix_sense(t, r_expect=pr) > 0  # Rechtsgewinde
+
+
+@pytest.mark.parametrize("q355", [0, 3])
+def test_267_outer_thread(q355):
+    p = {335: 20, 239: 1.5, 201: -10, 355: q355, 253: 750, 351: 1, 200: 2, 358: 0, 359: 0, 203: 0, 204: 30,
+         254: 150, 207: 400, 512: 0}
+    r, t = run(cyc(267, "AUSSENGEWINDE FR.", p, tool=6))
+    pr = 10 + 4
+    helix = [pt for m in t.moves if m.kind == "arc" for pt in m.points if abs(math.hypot(pt[0], pt[1]) - pr) < 1e-3]
+    assert min(pt[2] for pt in helix) <= -10 + 1e-6
+    assert max(pt[2] for pt in helix) >= -1.5
+    # nie innerhalb des Zapfens
+    assert min(math.hypot(pt[0], pt[1]) for pt in _pts(t) if pt[2] < 0) >= pr - 1e-6
+    assert _helix_sense(t, r_expect=pr) > 0
+
+
+def test_204_back_bore():
+    p = {200: 2, 249: 3, 250: 20, 251: 0.5, 252: 4, 253: 750, 254: 100, 255: 0, 203: 0, 204: 30, 214: 1, 336: 0}
+    r, t = run(cyc(204, "RUECKWAERTS-SENKEN", p, tool=1))
+    zs = [m.points[-1][2] for m in t.moves]
+    assert min(zs) == pytest.approx(0 - 20 - 2 - 4)
+    assert -20 + 3 - 4 in [round(z, 6) for z in zs]  # Schneide auf Senkungsgrund
+    # Ein- und Ausfahren exzentrisch nach -X
+    assert any(abs(m.points[-1][0] + 0.5) < 1e-9 for m in t.moves)
+    assert "M19 R0" in r.gcode
+
+
+def test_241_dwell_depth_and_feed_factor():
+    p = {200: 2, 201: -25, 206: 150, 211: 0.5, 203: 0, 204: 30, 379: 5, 253: 750, 208: 1000, 426: 3, 427: 300,
+         428: 3000, 429: 8, 430: 9, 435: 20, 401: 50, 202: 10, 212: 2, 205: 4}
+    r, t = run(cyc(241, "EINLIPPEN-TIEFBOHREN", p, tool=1))
+    assert min(m.points[-1][2] for m in t.moves) == pytest.approx(-25)
+    lines = r.gcode.splitlines()
+    assert "G4 P0.5" in lines and "M8" in lines and "M9" in lines
+    assert any(l.startswith("G1 Z-25") and "F75" in l for l in lines)  # 50 % Vorschub nach Verweiltiefe
+    assert "M3 S300" in lines and "M3 S3000" in lines

@@ -742,3 +742,280 @@ def polygon_stud(p: P, t: Tool, e: Emit, num: int):
 
 GENERATORS[254] = round_slot
 GENERATORS[258] = polygon_stud
+
+
+# =========================================================================== Rückwärtssenken / Tiefbohren
+def back_bore(p: P, t: Tool, e: Emit, num: int):
+    """204 RUECKWAERTS-SENKEN: orientiert (M19) und exzentrisch durch die Bohrung, Senkung von unten."""
+    surf, safe, second = heights(p)
+    thick = p.n(250)
+    ecc = p.n(251)
+    edge = p.n(252)
+    if thick <= 0 or ecc <= 0:
+        raise CycleError("Q250 Materialstärke und Q251 Exzentermaß müssen positiv sein")
+    d = int(p.n(214, 0))
+    if d not in (1, 2, 3, 4):
+        raise CycleError("Q214 Freifahr-Richtung 1..4 angeben (0 ist bei Zyklus 204 nicht erlaubt)")
+    ox, oy = {1: (-ecc, 0.0), 2: (0.0, -ecc), 3: (ecc, 0.0), 4: (0.0, ecc)}[d]
+    below = surf - thick - p.n(200) - edge  # Schneide im Sicherheitsabstand unter der Unterkante
+    sink = surf - thick + p.n(249) - edge  # Schneide auf Senkungsgrund
+    if sink <= below:
+        raise CycleError("Q249 Tiefe Senkung: Senkung liegt unter dem Eintauchpunkt")
+    orient = f"M19 R{fmt(p.n(336, 0))}"
+    e.rapid_z(safe)
+    e.raw(orient)
+    e.rapid_xy(ox, oy)
+    e.feed_z(below, p.f(253))
+    e.rapid_xy(0, 0)
+    e.raw("M3")
+    e.feed_z(sink, p.f(254))
+    e.dwell(p.n(255, 0))
+    e.feed_z(below, p.f(254))
+    e.raw(orient)
+    e.rapid_xy(ox, oy)
+    e.rapid_z(safe)
+    e.rapid_xy(0, 0)
+    e.raw("M3")
+    retract(e, safe, second)
+
+
+def deep_drill_241(p: P, t: Tool, e: Emit, num: int):
+    """241 EINLIPPEN-TIEFBOHREN: Ein-/Ausfahren mit eigener Drehzahl/Drehrichtung, Verweiltiefe."""
+    surf, safe, second = heights(p)
+    if p.n(201) >= 0:
+        raise CycleError("Tiefe Q201 muss negativ sein")
+    bottom = surf + p.n(201)
+    start = surf - p.n(379, 0)
+    if start <= bottom:
+        raise CycleError("Q379 Startpunkt liegt unter der Bohrtiefe")
+    rot = {3: "M3", 4: "M4", 5: "M5"}.get(int(p.n(426, 5)))
+    if rot is None:
+        raise CycleError("Q426 Spindeldrehrichtung 3, 4 oder 5")
+    s_in = p.n(427, 0)
+    s_drill = p.n(428, 0)
+    f_in = p.f(206)
+    f_pre = p.f(253)
+    f_ret = p.f(208)
+
+    def spindle(m, s):
+        e.raw(f"{m} S{fmt(s)}" if m != "M5" and s > 0 else m)
+
+    e.rapid_z(safe)
+    if start < surf - 1e-9:  # vertiefter Startpunkt (Pilotbohrung): mit Ein-/Ausfahrdrehzahl hinein
+        spindle(rot, s_in)
+        e.feed_z(start + p.n(200), f_pre)
+        e.feed_z(start, f_pre)
+    spindle("M3", s_drill)
+    cool_on = int(p.n(429, 0))
+    if cool_on:
+        e.raw(f"M{cool_on}")
+    dwell_z = surf - p.n(435, 0) if p.n(435, 0) > 0 else None
+    infeed = p.n(202, 0) or abs(bottom - start)
+    dec = p.n(212, 0)
+    min_inf = p.n(205, 0)
+    z = start
+    reduced = False
+    fact = p.n(401, 100) / 100.0
+    while z > bottom + 1e-6:
+        target = max(z - max(infeed, min_inf), bottom)
+        if dwell_z is not None and not reduced and target <= dwell_z < z:
+            e.feed_z(dwell_z, f_in)
+            e.dwell(p.n(211, 0))
+            reduced = True
+            z = dwell_z
+            continue
+        f = f_in
+        if reduced and fact < 1.0:
+            f = fmt(float(f_in) * fact) if not str(f_in).startswith("#") else f"[{f_in}*{fmt(fact)}]"
+        e.feed_z(target, f)
+        z = target
+        infeed = max(infeed - dec, min_inf or 0.0001) if dec else infeed
+    if dwell_z is None:
+        e.dwell(p.n(211, 0))
+    cool_off = int(p.n(430, 0))
+    if cool_off:
+        e.raw(f"M{cool_off}")
+    spindle(rot, s_in)
+    back = start + p.n(200) if start < surf - 1e-9 else safe
+    e.feed_z(back, f_ret) if f_ret not in ("0",) else e.rapid_z(back)
+    e.rapid_z(safe)
+    if second > safe:
+        e.rapid_z(second)
+
+
+# =========================================================================== Gewindefräsen 263..267
+def _thread_dir(p: P, inner=True):
+    """-> (ccw, up): Fräsrichtung und Steigrichtung aus Fräsart Q351 und Steigung Q239."""
+    climb = p.n(351, 1) >= 0
+    right = p.n(239) > 0
+    ccw = climb if inner else not climb
+    up = ccw if right else not ccw  # Schraubensinn der Bahn = Gewindesinn
+    return ccw, up
+
+
+def _circle_from_center(e: Emit, rho, ccw, f, z=None):
+    """Aus der Mitte über einen Halbkreis auf rho, Vollkreis, Halbkreis zurück in die Mitte."""
+    if rho <= 1e-6:
+        return
+    e.arc(rho, 0, rho / 2, 0, ccw, f, z=z)
+    e.arc(rho, 0, 0, 0, ccw)
+    e.arc(0, 0, rho / 2, 0, ccw)
+
+
+def _front_sink(e: Emit, p: P, surf, f_pre, f_sink, ccw, rho):
+    if p.n(358, 0) == 0:
+        return
+    e.feed_z(surf + p.n(358), f_pre)
+    _circle_from_center(e, rho, ccw, f_sink)
+
+
+def _thread_helix(e: Emit, pr, bottom, top, pitch, ccw, up, f, f_app, turns=None, start=None):
+    """Tangential anfahren, ganze Gänge Schraubenlinie, tangential weg. start: Anfahrpunkt auf X (sonst Mitte).
+
+    Abwärts beginnt die Schraube so hoch, dass sie genau auf ``bottom`` endet (Überlauf nach oben).
+    """
+    pitch = abs(pitch)
+    sgn = 1 if up else -1
+    if turns is None:
+        turns = max(1, math.ceil((top - bottom) / pitch - 1e-9))
+    turns = int(turns)
+    z0 = bottom if up else bottom + turns * pitch
+    sx = start if start is not None else 0.0
+    e.feed_z(z0 - sgn * pitch / 8, f_app)
+    e.arc(pr, 0, (sx + pr) / 2, 0, ccw, f_app, z=z0)
+    z = z0
+    for _ in range(turns):
+        z += sgn * pitch
+        e.arc(pr, 0, 0, 0, ccw, f, z=z)
+    e.arc(sx, 0, (sx + pr) / 2, 0, ccw, f, z=z + sgn * pitch / 8)
+    return z
+
+
+def thread_mill_26x(p: P, t: Tool, e: Emit, num: int):
+    """263 SENKGEWINDEFRAESEN, 264 BOHRGEWINDEFRAESEN, 265 HELIX-BOHRGEWINDEFR."""
+    surf, safe, second = heights(p)
+    r = t.r()
+    pitch = p.n(239)
+    if pitch == 0:
+        raise CycleError("Q239 Gewindesteigung darf nicht 0 sein")
+    pr = p.n(335) / 2 - r
+    if pr <= 0:
+        raise CycleError("Q335 Solldurchmesser zu klein für das Werkzeug")
+    if p.n(201) >= 0:
+        raise CycleError("Q201 Gewindetiefe muss negativ sein")
+    bottom = surf + p.n(201)
+    f_pre = p.f(253)
+    f_mill = p.f(207)
+    f_app = p.f(512) if p.get(512) not in (None, 0, 0.0, "0") else f_mill
+    f_sink = p.f(254) if 254 in p else f_mill
+    rho_front = p.n(359, 0)
+    e.rapid_z(safe)
+    e.rapid_xy(0, 0)
+    if num == 265:
+        right = pitch > 0
+        ccw = not right  # nach unten: Rechtsgewinde im Uhrzeigersinn
+        sink_after = int(p.n(360, 0)) == 1
+        if not sink_after:
+            _front_sink(e, p, surf, f_sink, f_sink, ccw, rho_front)
+        e.feed_z(surf, f_pre)
+        _thread_helix(e, pr, bottom, surf, pitch, ccw, False, f_mill, f_app)
+        e.rapid_z(safe)
+        if sink_after:
+            _front_sink(e, p, surf, f_pre, f_sink, ccw, rho_front)
+            e.rapid_z(safe)
+        retract(e, safe, second)
+        return
+    ccw, up = _thread_dir(p)
+    if num == 263:
+        sink = surf + p.n(356)
+        if p.n(356) >= 0:
+            raise CycleError("Q356 Senktiefe muss negativ sein")
+        if p.n(357, 0) > 0:
+            e.feed_z(sink, f_pre)
+        else:
+            e.feed_z(sink + p.n(200), f_pre)
+            e.feed_z(sink, f_sink)
+        _circle_from_center(e, pr, ccw, f_sink)
+        e.feed_z(safe, f_pre)
+        _front_sink(e, p, surf, f_pre, f_sink, ccw, rho_front)
+    else:  # 264: Bohren mit Zustellung, Spanbruch und Vorhalteabstand
+        drill_bottom = surf + p.n(356)
+        if p.n(356) >= 0:
+            raise CycleError("Q356 Bohrtiefe muss negativ sein")
+        infeed = p.n(202) or abs(p.n(356))
+        chip = p.n(257, 0)
+        back = p.n(256, 0.2) or 0.2
+        stop = p.n(258, 0.2)
+        f_in = p.f(206)
+        z = surf
+        while z > drill_bottom + 1e-6:
+            target = max(z - infeed, drill_bottom)
+            if chip > 0:
+                zz = z
+                while zz - chip > target + 1e-6:
+                    zz -= chip
+                    e.feed_z(zz, f_in)
+                    e.feed_z(zz + back, f_in)
+            e.feed_z(target, f_in)
+            z = target
+            if z <= drill_bottom + 1e-6:
+                break
+            if chip <= 0:
+                e.rapid_z(safe)
+                e.rapid_z(z + stop)
+        e.rapid_z(safe)
+        _front_sink(e, p, surf, f_pre, f_sink, ccw, rho_front)
+    # Gewinde: eine 360°-Schraubenlinie über die Länge des Gewindefräsers
+    e.feed_z((bottom if up else bottom + abs(pitch)) + abs(pitch) / 8 * (-1 if up else 1), f_pre)
+    _thread_helix(e, pr, bottom, bottom + abs(pitch), pitch, ccw, up, f_mill, f_app, turns=1)
+    e.rapid_z(safe)
+    retract(e, safe, second)
+
+
+def thread_mill_outer(p: P, t: Tool, e: Emit, num: int):
+    """267 AUSSENGEWINDE FR.: Zapfen von außen, Nachsetzen Q355 (0/1 durchgehend, n Gänge je Schraube)."""
+    surf, safe, second = heights(p)
+    r = t.r()
+    pitch = p.n(239)
+    if pitch == 0:
+        raise CycleError("Q239 Gewindesteigung darf nicht 0 sein")
+    if p.n(201) >= 0:
+        raise CycleError("Q201 Gewindetiefe muss negativ sein")
+    pr = p.n(335) / 2 + r
+    sx = pr + abs(pitch) + r * 0.5  # Startpunkt auf der Hauptachse außerhalb des Zapfens
+    bottom = surf + p.n(201)
+    f_pre = p.f(253)
+    f_mill = p.f(207)
+    f_app = p.f(512) if p.get(512) not in (None, 0, 0.0, "0") else f_mill
+    f_sink = p.f(254) if 254 in p else f_mill
+    ccw, up = _thread_dir(p, inner=False)
+    e.rapid_z(safe)
+    e.rapid_xy(sx, 0)
+    if p.n(358, 0) != 0:  # stirnseitig senken: auf Kreis um den Versatz nach innen
+        rho = pr - p.n(359, 0)
+        e.feed_z(surf + p.n(358), f_pre)
+        e.arc(rho, 0, (sx + rho) / 2, 0, ccw, f_sink)
+        e.arc(rho, 0, 0, 0, ccw)
+        e.arc(sx, 0, (sx + rho) / 2, 0, ccw)
+    length = abs(p.n(201))
+    n = int(p.n(355, 0))
+    if n <= 1:
+        _thread_helix(e, pr, bottom, surf, pitch, ccw, up, f_mill, f_app, start=sx)
+    else:  # mehrere versetzte Schraubenlinien zu je n Gängen
+        seg = n * abs(pitch)
+        k = max(1, math.ceil(length / seg - 1e-9))
+        for i in range(k):
+            lo = bottom + i * seg if up else max(surf - (i + 1) * seg, bottom)
+            hi = min(lo + seg, surf) if up else surf - i * seg
+            _thread_helix(e, pr, lo, hi, pitch, ccw, up, f_mill, f_app, turns=n, start=sx)
+    e.rapid_z(safe)
+    e.rapid_xy(0, 0)
+    retract(e, safe, second)
+
+
+GENERATORS[204] = back_bore
+GENERATORS[241] = deep_drill_241
+GENERATORS[263] = thread_mill_26x
+GENERATORS[264] = thread_mill_26x
+GENERATORS[265] = thread_mill_26x
+GENERATORS[267] = thread_mill_outer

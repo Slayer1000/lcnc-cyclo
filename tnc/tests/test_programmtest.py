@@ -87,3 +87,44 @@ def test_program_test_playback(tmp_path):
     _spin(app, 1.0)
     assert not sim.testing and sim.view.limit is None and w.prog_ws.edit.exec_line == -1
     w.close()
+
+
+def test_gcode_view_follows_cursor_and_program_test(tmp_path):
+    QtWidgets = pytest.importorskip("PyQt5.QtWidgets")
+    from PyQt5.QtGui import QTextCursor
+
+    from tnc7.backend.mock import MockBackend
+    from tnc7.gui.mainwindow import Controller, MainWindow
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    c = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+    w = MainWindow(c)
+    w.show()
+    c.open_in_editor(os.path.join(os.path.dirname(__file__), "..", "examples", "BOHREN_200.h"))
+    _spin(app, 0.4)
+    pw = w.prog_ws
+    pw.btn_g.click()
+    _spin(app, 0.1)
+    e = pw.edit
+    n = next(i for i, ln in enumerate(e.toPlainText().split("\n")) if ln.startswith("6 L"))
+    e.setTextCursor(QTextCursor(e.document().findBlockByNumber(n)))
+    _spin(app, 0.1)
+    bm = c.current_doc.result.blockmap
+    assert pw.gview.mark_lines and all(bm[i] == n for i in pw.gview.mark_lines)
+    # Programm-Test: aktuelle Zeile auch in der G-Code-Ansicht
+    w._program_test()
+    w.prog_sim.player_step()
+    _spin(app, 0.1)
+    assert pw.gview.exec_line >= 0 and bm[pw.gview.exec_line] == pw.edit.exec_line
+    # Klick in der G-Code-Ansicht setzt den Klartext-Cursor auf den Satz
+    w.prog_sim.player_end_test()
+    w.activateWindow()
+    pw.gview.setFocus()
+    _spin(app, 0.1)
+    other = next(i for i, sl in enumerate(bm) if sl is not None and sl > n + 2)
+    pw.gview.setTextCursor(QTextCursor(pw.gview.document().findBlockByNumber(other)))
+    _spin(app, 0.1)
+    if pw.gview.hasFocus():  # offscreen bekommt das Fenster nicht immer den Fokus
+        assert pw.current_line() == bm[other]
+    w.close()

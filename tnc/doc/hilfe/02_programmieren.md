@@ -109,7 +109,10 @@ Beschreibung aller Zyklen: [Zyklen](07_zyklen.md).
 
 ![G-Code-Ansicht](bilder/gcode_ansicht.png)
 
-Der Schalter **G-Code** im Kopf des Programms zeigt den erzeugten LinuxCNC-G-Code (nur lesen).
+Der Schalter **G-Code** im Kopf des Programms zeigt den erzeugten LinuxCNC-G-Code (nur lesen). Die
+G-Code-Zeilen des Klartext-Satzes unter dem Cursor sind hinterlegt; ein Klick auf eine G-Code-Zeile setzt
+den Klartext-Cursor auf den zugehörigen Satz. Im Programm-Test und im Programmlauf zeigt ein grüner
+Balken auch hier die gerade ausgeführte Zeile.
 Zyklen erscheinen dort als eingebettete Unterprogramme. `.ngc`-Dateien öffnet *Programmieren*
 direkt als G-Code-Editor mit derselben Simulation.
 

@@ -767,6 +767,8 @@ class MainWindow(QMainWindow):
         if doc is None:
             return
         self.prog_ws.edit.show_exec(doc.gcode_line_to_source(gline) if gline >= 0 else -1)
+        if doc.kind != "ngc":
+            self.prog_ws.gview.show_exec(gline)
 
     def _prog_cursor(self):
         doc = self.ctrl.current_doc

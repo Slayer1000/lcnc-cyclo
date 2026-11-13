@@ -86,11 +86,27 @@ class CodeEdit(QPlainTextEdit):
         self.setLineWrapMode(QPlainTextEdit.NoWrap)
         self.error_lines: dict[int, str] = {}
         self.exec_line = -1
+        self.mark_lines: list[int] = []  # zugehörige Zeilen (G-Code-Ansicht: Sätze des Klartext-Cursorsatzes)
         self.cursorPositionChanged.connect(self._update_selections)
 
     def set_palette(self, pal):
         self.pal = pal
         self._update_selections()
+
+    def show_marked(self, lines: list[int]):
+        """Zeilen hinterlegen (wie die Cursorzeile) und die erste sichtbar machen."""
+        if lines == self.mark_lines:
+            return
+        self.mark_lines = list(lines)
+        self._update_selections()
+        if lines:
+            self._scroll_to(lines[0])
+
+    def _scroll_to(self, line: int):
+        first = self.firstVisibleBlock().blockNumber()
+        rows = max(1, self.viewport().height() // max(1, self.fontMetrics().height()))
+        if not first <= line < first + rows - 1:
+            self.verticalScrollBar().setValue(max(0, line - rows // 3))
 
     def show_exec(self, line: int):
         """Ausführungsmarke setzen und sichtbar machen, ohne den Eingabecursor zu bewegen."""
@@ -128,6 +144,8 @@ class CodeEdit(QPlainTextEdit):
             s.cursor = QTextCursor(blk)
             return s
 
+        for n in self.mark_lines:
+            sels.append(line_sel(n, self.pal.editor_line))
         cur = QTextEdit.ExtraSelection()
         cur.format.setBackground(QColor(self.pal.editor_line))
         cur.format.setProperty(QTextFormat.FullWidthSelection, True)
@@ -266,6 +284,9 @@ class ProgramWS(Workspace):
         self.edit.setReadOnly(read_only)
         self.gview = CodeEdit(pal)
         self.gview.setReadOnly(True)
+        self._syncing = False
+        self.gview.cursorPositionChanged.connect(self._gview_clicked)
+        self.edit.cursorPositionChanged.connect(self._sync_gview)
         self.gview.hide()
         lay.addWidget(self.edit, 1)
         lay.addWidget(self.gview, 1)
@@ -324,6 +345,8 @@ class ProgramWS(Workspace):
             g = result.gcode
             if self.gview.toPlainText() != g:
                 self.gview.setPlainText(g)
+                self.gview.mark_lines = []
+                self._sync_gview()
         if self.doc and self.doc.trace_errors:
             for e in self.doc.trace_errors:
                 self.msg.addItem("⚠ Simulation: " + e)
@@ -346,6 +369,38 @@ class ProgramWS(Workspace):
     def _switch(self, idx):
         self.edit.setVisible(idx == 0)
         self.gview.setVisible(idx == 1)
+        self._sync_gview()
+        if idx == 1:  # erst jetzt sichtbar: zur laufenden bzw. zur Cursor-Zeile scrollen
+            from PyQt5.QtCore import QTimer
+
+            QTimer.singleShot(0, lambda: self.gview._scroll_to(
+                self.gview.exec_line if self.gview.exec_line >= 0 else (self.gview.mark_lines or [0])[0]))
+        elif self.edit.exec_line >= 0:
+            from PyQt5.QtCore import QTimer
+
+            QTimer.singleShot(0, lambda: self.edit._scroll_to(self.edit.exec_line))
+
+    def _sync_gview(self):
+        """G-Code-Ansicht: die G-Code-Zeilen des Klartext-Satzes unter dem Cursor hinterlegen."""
+        if not self.gview.isVisible() or self.doc is None or self.doc.result is None or self.doc.kind == "ngc":
+            return
+        src = self.current_line()
+        bm = self.doc.result.blockmap
+        lines = [i for i, sline in enumerate(bm) if sline == src]
+        self.gview.show_marked(lines)
+
+    def _gview_clicked(self):
+        """Klick in der G-Code-Ansicht: Klartext-Cursor auf den zugehörigen Satz."""
+        if self.doc is None or self.doc.result is None or self._syncing or not self.gview.hasFocus():
+            return  # nur echte Klicks/Tasten, nicht beim Neuladen des Textes
+        src = self.doc.result.source_line_for(self.gview.textCursor().blockNumber())
+        if src is None or src == self.current_line():
+            return
+        self._syncing = True
+        try:
+            self.edit.setTextCursor(QTextCursor(self.edit.document().findBlockByNumber(src)))
+        finally:
+            self._syncing = False
 
     def set_exec_line(self, src_line: int, gcode_line: int):
         self.edit.set_markers(exec_line=src_line)

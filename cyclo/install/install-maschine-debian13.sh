@@ -1214,28 +1214,9 @@ CYCLO_DIR="$CYCLO_DIR"
 CYCLO_INI="$INI"
 EOF
 
-  sudo tee /usr/local/bin/cyclo-session >/dev/null <<'EOF'
-#!/usr/bin/env bash
-# Startet LinuxCNC mit der Cyclo-Oberfläche. Nach dem Beenden: Service-Terminal,
-# beim Schließen des Terminals startet die Steuerung wieder.
-. /etc/default/lcnc-cyclo
-. "$CYCLO_DIR/scripts/rip-environment"
-mkdir -p "$HOME/.cache"
-while true; do
-  linuxcnc "$CYCLO_INI" >"$HOME/.cache/cyclo-session.log" 2>&1
-  xterm -fa 'DejaVu Sans Mono' -fs 12 -geometry 110x32+40+40 -title "Service" -e bash -c '
-    echo "LinuxCNC wurde beendet (Protokoll: ~/.cache/cyclo-session.log)."
-    echo
-    echo "  exit           Steuerung neu starten"
-    echo "  sudo poweroff  ausschalten"
-    echo "  sudo reboot    neu starten"
-    echo
-    tail -n 15 "$HOME/.cache/cyclo-session.log"
-    echo
-    exec bash'
-done
-EOF
-  sudo chmod +x /usr/local/bin/cyclo-session
+  # Sitzung aus dem Repo: Start über lcnc-cyclo-start (Schritt vor dem Start), Knopf "Aus" übergibt
+  # Neustart/Herunterfahren an die Sitzung
+  sudo install -m 755 "$CYCLO_DIR/cyclo/install/cyclo-session" /usr/local/bin/cyclo-session
 
   cat > "$HOME/.xinitrc" <<'EOF'
 #!/bin/sh

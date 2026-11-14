@@ -32,8 +32,11 @@ while true; do
   xterm -fa 'DejaVu Sans Mono' -fs 12 -geometry 110x32+40+40 -title "Service" -e bash -c '
     echo "LinuxCNC wurde beendet (Protokoll: ~/.cache/cyclo-session.log)."
     echo
-    echo "Dieses Fenster schließen (exit) startet die Steuerung wieder."
-    echo "Herunterfahren: sudo systemctl poweroff"
+    echo "  exit           Steuerung neu starten"
+    echo "  sudo poweroff  ausschalten"
+    echo "  sudo reboot    neu starten"
+    echo
+    tail -n 15 "$HOME/.cache/cyclo-session.log"
     echo
     exec bash'
 done

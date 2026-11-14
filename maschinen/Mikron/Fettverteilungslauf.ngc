@@ -1,0 +1,81 @@
+(Initialisierung)
+G21          (Einheiten in Millimeter)
+G17          (XY-Ebene auswählen)
+G90          (Absolute Positionierung)
+
+(1. Phase )
+(Kurze Intervalle bei reduzierten Drehzahlen)
+#1=0         (Initialisiere Schleifenzähler)
+
+(Erste Schleife: 1 min mit n=2300, danach 2 min warten, 4 Wiederholungen)
+O1000 REPEAT [4]    (Start der ersten Schleife, 4 Wiederholungen)
+(Meldung: Erste Schleife gestartet)
+  (MSG, Erste Schleife: 1 min bei n=2300, danach 2 min warten, Wiederholung #[#1 + 1])
+  (Fettverteilung für 1 Minute bei n=2300)
+  S2300 M3          (Spindel auf 2300 RPM setzen und starten)
+  G4 P60            (Warte 60 Sekunden)
+  M5                (Spindel stoppen)
+  
+  (2 Minuten warten)
+  G4 P120           (Warte 120 Sekunden)
+
+  #1=[#1 + 1]       (Erhöhe Schleifenzähler)
+  O1000 ENDREPEAT   (Ende der ersten Schleife)
+
+#2=0         (Initialisiere Schleifenzähler für die zweite Schleife)
+
+(Zweite Schleife: 1 min mit n=6600, danach 2 min warten, 4 Wiederholungen)
+O2000 REPEAT [4]    (Start der zweiten Schleife, 4 Wiederholungen)
+  (Meldung: Zweite Schleife gestartet)
+  (MSG, Zweite Schleife: 1 min bei n=6600, danach 2 min warten, Wiederholung #[#2 + 1])
+  (Fettverteilung für 1 Minute bei n=6600)
+  S6600 M3          (Spindel auf 6600 RPM setzen und starten)
+  G4 P60            (Warte 60 Sekunden)
+  M5                (Spindel stoppen)
+  
+  (2 Minuten warten)
+  G4 P120           (Warte 120 Sekunden)
+
+  #2=[#2 + 1]       (Erhöhe Schleifenzähler)
+  O2000 ENDREPEAT   (Ende der zweiten Schleife)
+
+  #3=0         (Initialisiere Schleifenzähler für die dritte Schleife)
+
+(Dritte Schleife: 1 min mit n=7000, danach 2 min warten, 4 Wiederholungen)
+O3000 REPEAT [4]    (Start der dritten Schleife, 4 Wiederholungen)
+(Meldung: Dritte Schleife gestartet)
+  (MSG, Dritte Schleife: 1 min bei n=7000, danach 2 min warten, Wiederholung #[#3 + 1])
+  (Fettverteilung für 1 Minute bei n=7000)
+  S7000 M3          (Spindel auf 7000 U/min setzen und starten)
+  G4 P60            (Warte 60 Sekunden)
+  M5                (Spindel stoppen)
+  
+  (2 Minuten warten)
+  G4 P120           (Warte 120 Sekunden)
+
+  #3=[#3 + 1]       (Erhöhe Schleifenzähler)
+  O3000 ENDREPEAT   (Ende der dritten Schleife)
+
+  #4=0         (Initialisiere Schleifenzähler für die vierte Schleife)
+
+(2. Phase )
+(Lange Intervalle bei maximaler Drehzahl)
+
+(Vierte Schleife: 30 min mit n=7000, danach 5 min warten, 2 Wiederholungen)
+O4000 REPEAT [2]    (Start der vierten Schleife, 2 Wiederholungen)
+ (Meldung: Vierte Schleife gestartet)
+  (MSG, Vierte Schleife: 30 min bei n=7000, danach 5 min warten, Wiederholung #[#4 + 1])
+  (Fettverteilung für 30 Minuten bei n=7000)
+  S7000 M3          (Spindel auf 7000 U/min setzen und starten)
+  G4 P1800          (Warte 1800 Sekunden)
+  M5                (Spindel stoppen)
+  
+  (5 Minuten warten)
+  G4 P300           (Warte 300 Sekunden)
+
+  #4=[#4 + 1]       (Erhöhe Schleifenzähler)
+  O4000 ENDREPEAT   (Ende der vierten Schleife)
+
+(Ende des Fettverteilungslaufs)
+M30          (Programmende und zurück zum Start)
+%

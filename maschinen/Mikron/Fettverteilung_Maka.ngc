@@ -1,0 +1,49 @@
+( Set maximum spindle speed )
+N7000  ( Maximum spindle speed in RPM )
+
+( Define spindle speed variables )
+#1=3500  ( 50% of 7000 RPM )
+#2=[7000 * 0.90]  ( 90% of 7000 RPM )
+#3=[7000 * 0.70]  ( 70% of 7000 RPM )
+#4=[7000 * 0.99]  ( 99% of 7000 RPM )
+#5=[7000 * 0.80]  ( 80% of 7000 RPM )
+
+( Spindle sequence start )
+G21  ( Set units to mm )
+
+( Step 1: Spindle at 50% 3500 RPM clockwise for 10 minutes )
+(MSG, M0 Message Step 1: Spindle at 50% 3500 RPM clockwise for 10 minutes)
+(MSG, #1)
+S[1] M3
+G04 P600  ( Wait for 600 seconds 10 minutes )
+
+( Step 2: Spindle at 90% 6300 RPM counterclockwise for 5 minutes )
+  (MSG, M0 Message Step 2: Spindle at 90% 6300 RPM counterclockwise for 5 minutes)
+S[2] M4
+G04 P300  ( Wait for 300 seconds 5 minutes )
+
+( Step 3: Spindle at 70% 4900 RPM clockwise for 3 minutes )
+  (MSG, M0 Message Step 3: Spindle at 70% 4900 RPM clockwise for 3 minutes)
+S[3] M3
+G04 P180  ( Wait for 180 seconds 3 minutes )
+
+( Step 4: Spindle at 99% 6930 RPM clockwise for 4 minutes )
+  (MSG, M0 Message Step 4: Spindle at 99% 6930 RPM clockwise for 4 minutes)
+S[4] M3
+G04 P240  ( Wait for 240 seconds 4 minutes )
+
+( Step 5: Spindle at 80% 5600 RPM clockwise for 4 minutes )
+  (MSG, M0 Message Step 5: Spindle at 80% 5600 RPM clockwise for 4 minutes)
+S[5] M3
+G04 P240  ( Wait for 240 seconds 4 minutes )
+
+( Step 6: Spindle at 99% 6930 RPM counterclockwise for 3 minutes )
+  (MSG, M0 Message Step 6: Spindle at 99% 6930 RPM counterclockwise for 3 minutes)
+S[4] M4
+G04 P180  ( Wait for 180 seconds 3 minutes )
+
+( Stop spindle )
+M5
+
+( End of program )
+M30

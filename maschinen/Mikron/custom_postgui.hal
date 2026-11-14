@@ -1,0 +1,69 @@
+
+net :kinstype.is-0  <= kinstype.is-0  => pyvcp.multilabel.0.legend0
+net :kinstype.is-1  <= kinstype.is-1  => pyvcp.multilabel.0.legend1
+net :kinstype.is-2  <= kinstype.is-2  => pyvcp.multilabel.0.legend2
+
+net :type0-button   <= pyvcp.type0-button  => halui.mdi-command-27
+net :type1-button   <= pyvcp.type1-button  => halui.mdi-command-28
+#net :type2-button   <= pyvcp.type2-button  => halui.mdi-command-02
+
+
+# Betriebsart auf 7
+net x-Betriebsart => lcec.0.7.X-Betriebsart 
+net y-Betriebsart => lcec.0.7.Y-Betriebsart 
+net z-Betriebsart => lcec.0.7.Z-Betriebsart 
+
+sets x-Betriebsart 7
+sets y-Betriebsart 7
+sets z-Betriebsart 7
+
+
+#  ---probe signal---
+# --- Probe Hardware & LEDs ---
+# Schaltet den Taster physikalisch ein
+net probe-on pyvcp.type3-button => lcec.0.EL2008_S2.dout-2
+# Zeigt im Panel an, dass der Taster Strom hat
+net probe-on => pyvcp.led-10
+
+# Status-LEDs vom Taster (via EtherCAT Eingangskarte)
+net probe-err lcec.0.EL1008_S1.din-4 => pyvcp.led-12
+net probe-bat lcec.0.EL1008_S1.din-3 => pyvcp.led-11
+net probe-messstatus lcec.0.EL1008_S1.din-2 => pyvcp.led-19 
+
+net :jx  => pyvcp.joint0
+net :jy  => pyvcp.joint1
+net :jz  => pyvcp.joint2
+net :jb  => pyvcp.joint3
+net :jc  => pyvcp.joint4
+
+net :pivot-len => pyvcp.pivot-len
+
+#Anzeigen Maschinendaten
+net Druckluft_i_O_4Bar <= pyvcp.led-13
+net Druckluft_i_O_6Bar <= pyvcp.led-14
+net Zentralschmierung_Druck <= pyvcp.led-15
+net Alarm_H220_Ausgang <= pyvcp.led-16
+net spindle-at-speed <= pyvcp.led-17
+net Kühlung_durchfluss_io <= pyvcp.led-18
+
+
+
+######## heidenhain tastatur script
+# Startet dein Python-Skript
+#loadusr -W ./heidenhain.py
+
+# Verbindet die Potis mit den LinuxCNC Reglern
+#net fo_val heidenhain.feed-override => halui.feed-override.float-value
+#net so_val heidenhain.spindle-override => halui.spindle-override.float-value
+
+# Beispiel: Start/Stopp Tasten verknüpfen
+#net p_start heidenhain.key-start => halui.program.run
+#net p_stop  heidenhain.key-stop  => halui.program.stop
+
+### Zoller Input
+# Wir nehmen einen MDI-Pin, der sicher existiert
+# Du musst in der INI zählen, welcher Index frei ist (z.B. halui.mdi-command-2)
+net run-import pyvcp.load-zoller-xml => halui.mdi-command-29
+
+## SPS später laden wegen Twopass
+loadusr classicladder SPS.clp --nogui

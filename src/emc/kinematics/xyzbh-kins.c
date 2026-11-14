@@ -1,12 +1,12 @@
 /********************************************************************
 * Description: xyzbh-kins.c
 *   Fahrständer-/Konsolmaschine mit Schwenkkopf: X Y Z linear, B schwenkt
-*   die Spindel um eine Achse parallel zu Y (linuxcncTNC-Maschine).
+*   die Spindel um eine Achse parallel zu Y (LCNC-Cyclo-Maschine).
 *   Aufbau mit switchkins (umschaltbar wie xyzac-trt-kins):
 *     Typ 0/1: Identität (Achsen = Gelenke)  <->  TCP (Werkzeugspitze)
 *   Mit sparm=identityfirst ist Typ 0 die Identität (Start ohne TCP),
 *   umgeschaltet wird mit M428 (TCP ein) / M429 (TCP aus), siehe
-*   configs/sim/tnc/tnc7_4achs_xyzb.
+*   configs/sim/cyclo/cyclo_4achs_xyzb.
 *
 *   Geometrie: L = pivot-length (Spindelnase bis B-Drehachse bei B=0)
 *              + tool-length (aktive Werkzeuglänge, motion.tooloffset.z)

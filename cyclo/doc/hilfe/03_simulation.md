@@ -1,0 +1,98 @@
+# Simulation
+
+[← Inhalt](README.md)
+
+Der Arbeitsbereich **Simulation** steht in Programmieren, Manuell und Programmlauf zur Verfügung.
+In Programmieren zeigt er das gerade bearbeitete Programm, in Manuell und Programmlauf zusätzlich
+die aktuelle Werkzeugposition.
+
+## Darstellungen
+
+Auswahl oben links im Arbeitsbereich:
+
+| Darstellung | Zeigt |
+|---|---|
+| **Linien** | Rohteil (`BLK FORM`) als Rahmen, Eilgang orange gestrichelt, Vorschub blau, bereits gefahrene Bahn grün, Werkzeug |
+| **Werkstück** | Materialabtrag: das Rohteil wird mit den Werkzeugen aus der Werkzeugtabelle (Radius, Schneidenlänge, Spitzenwinkel) bearbeitet |
+| **Maschine** | Maschinenmodell mit Tisch, Achsen, Kopf und Rohteil in der Spannung, bewegt nach der Bahn |
+
+![Abtrag](bilder/simulation_werkstueck.png)
+
+![Maschinenansicht](bilder/simulation_maschine.png)
+
+## Verfahrweg einblenden
+
+![Verfahrweg](bilder/simulation_verfahrweg.png)
+
+Die Taste **Verfahrweg** blendet – wie in Axis – den maximalen Verfahrweg der Maschine als rot
+gepunkteten Quader ein, dazu die Ausdehnung des Programms mit Maßen. Der Quader steht in
+Programmkoordinaten: Software-Endschalter aus der INI (`[AXIS_X] MIN_LIMIT/MAX_LIMIT`, sonst aus dem
+Maschinenmodell) minus aktiver Bezugspunkt, in Z zusätzlich minus Werkzeuglänge. So sieht man sofort, ob
+das Programm mit dem gewählten Bezugspunkt in den Arbeitsraum passt; liegt eine Bewegung außerhalb,
+steht oben rot **Außerhalb des Verfahrwegs!** (in Z mit der Länge des jeweils eingesetzten Werkzeugs
+geprüft).
+
+* Programmieren: Bezugspunkt aus LinuxCNC bzw. angenommene Werkstücklage, Werkzeuglänge des Werkzeugs am
+  Cursor.
+* Manuell und Programmlauf: aktiver Bezugspunkt (G54 …) und eingewechseltes Werkzeug – ändert sich mit.
+
+Die Einstellung bleibt gespeichert.
+
+Ansichten: **ISO, Oben, Vorne, Seite**. Maus: linke Taste ziehen = drehen, rechte Taste = verschieben,
+Rad = zoomen.
+
+## Programm-Test (Simulation abspielen)
+
+![Programm-Test](bilder/programmtest.png)
+
+Unter der Simulation im Programmieren liegen die Bedienelemente für den Programm-Test – auch über
+*Programm-Test* in der Funktionsleiste oder die Taste **Programm-Test** der Heidenhain-Tastatur:
+
+| Element | Wirkung |
+|---|---|
+| ⏮ | Zurücksetzen: Rohteil neu, Simulation an den Programmanfang |
+| ▶ / ⏸ | Start bzw. Halt (vor dem Start Prüfung, ob alle Werkzeuge in der Tabelle stehen) |
+| ⏭ | Einzelsatz: bis zum Ende des nächsten Satzes |
+| ⇥ | Bis Cursor: bis zum Satz unter dem Cursor im Programm und dort anhalten |
+| 1× … 50× · Max | Geschwindigkeit (Max = so schnell wie möglich) |
+| M1 | auch beim wahlweisen Programmhalt M1 anhalten |
+| Schieberegler | im Programm springen |
+| Zeit | bisher / gesamt; der Tooltip zeigt Vorschub-, Eilgang- und Wechselzeiten und die Zeit je Werkzeug |
+
+Während des Tests markiert ein grüner Balken im Programm den Satz, der gerade simuliert wird; Linien,
+Abtrag und Maschine zeigen den Stand bis dorthin. Die Simulation hält bei `STOP`/`M0`, auf Wunsch bei `M1`
+und an jedem Satz mit einer Prüfmeldung (Kollision, Endschalter, Eilgang im Material …). Sobald das
+Programm geändert wird, endet der Test und die Simulation zeigt wieder das fertige Ergebnis.
+
+Die **Bearbeitungszeit** rechnet mit dem programmierten Vorschub, dem Eilgang aus der INI
+(`[TRAJ] MAX_LINEAR_VELOCITY`), Verweilzeiten und 10 s je Werkzeugwechsel; Beschleunigungen bleiben
+unberücksichtigt, die echte Zeit ist daher etwas länger.
+
+### Rechenlast
+
+Die Abtragsdarstellung wird ohne Grafikkarte berechnet. Damit die Steuerung nie wartet, gilt:
+
+* Beim Abspielen und im Programmlauf wird das Abtragsbild höchstens viermal je Sekunde neu gezeichnet;
+  auf einem langsamen Rechner seltener, so dass die Simulation höchstens etwa ein Drittel eines
+  Prozessorkerns belegt. Drehen und Zoomen zeichnet sofort neu.
+* Bei *Max* rechnet die Simulation je Takt nur ein festes Zeitstück und gibt den Rest frei.
+* Die Oberfläche läuft mit niedrigerer Priorität als die LinuxCNC-Prozesse (`[CYCLO] NICE`). Der
+  Echtzeit-Servotakt von LinuxCNC hängt ohnehin nicht von der Oberfläche ab.
+
+## Prüfungen
+
+Beim Übersetzen und beim Abtrag wird geprüft; Funde erscheinen als Meldung mit Satznummer:
+
+* **Endschalter** – jede Achse gegen die Verfahrwege aus der INI (in der Programmier-Simulation mit
+  angenommener Werkstücklage, im Betrieb mit dem aktiven Bezugspunkt),
+* **Eilgang im Material**,
+* **Schaft/Halter im Material** – tiefer als die Schneidenlänge `LCUTS`,
+* **Kollision** von Kopf, Spindel und Werkzeug mit Tisch, Schlitten und Rohteil (Maschinenmodell).
+
+In der Betriebsart Programmieren gibt es keinen echten Bezugspunkt. Die Simulation legt das Rohteil
+deshalb mittig auf den Tisch, bei der Slayer 1000 auf ein angenommenes 100-mm-Spannmittel.
+
+## Soll-Ist-Vergleich
+
+*Soll-Ist…* lädt ein STL-Fertigteil. Nach dem Abtrag wird die Differenz farbig gezeigt: gelb/rot =
+Restmaterial, blau = zu tief.

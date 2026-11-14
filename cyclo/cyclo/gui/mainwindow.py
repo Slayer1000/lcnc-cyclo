@@ -1,0 +1,1024 @@
+"""Hauptfenster und Steuerungslogik der TNC7-Oberfläche."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+
+from PyQt5.QtCore import QObject, Qt, QTimer, pyqtSignal
+from PyQt5.QtWidgets import (
+    QApplication, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QHBoxLayout,
+    QInputDialog, QLabel, QMainWindow, QMessageBox, QSpinBox, QStackedWidget, QVBoxLayout, QWidget,
+)
+
+from .. import NGC_DIR, CYCLO_ROOT
+from ..dialog import Translator, TranslatorConfig
+from ..dialog.expr import try_eval
+from ..dialog.format import new_program
+from ..sim.tracer import Tracer
+from . import theme
+from .frame import AppBar, Application, FunctionBar, InfoBar, OemBar, ModeBar, fbutton
+from .cycleform import CycleFormWS
+from .program import KeyboardWS, ProgramWS
+from .simulation import SimulationWS
+from .presetws import DatumSetWS, GcodeMdiWS, PresetTableWS
+from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS, ToolTableWS
+
+MODES = [
+    ("start", "Start", "home"),
+    ("files", "Dateien", "files"),
+    ("tables", "Tabellen", "tables"),
+    ("program", "Program-\nmieren", "program"),
+    ("manual", "Manuell", "manual"),
+    ("run", "Programm-\nlauf", "run"),
+]
+MODE_TITLES = {"start": "Start", "files": "Dateien", "tables": "Tabellen", "program": "Programmieren",
+               "manual": "Manuell", "run": "Programmlauf"}
+
+
+@dataclass
+class ProgramDoc:
+    path: str
+    text: str
+    kind: str  # "h" (Klartext) | "ngc" (G-Code direkt)
+    result: object = None  # Übersetzungsergebnis (Klartext)
+    trace: object = None
+    trace_errors: list = field(default_factory=list)
+    gcode_path: str = ""
+    modified: bool = False
+    findings: list = field(default_factory=list)  # (Quellzeile, Text) aus Maschinenprüfung/Simulation
+
+    @property
+    def name(self):
+        return os.path.basename(self.path) + (" *" if self.modified else "")
+
+    def source_to_gcode_line(self, src: int) -> int:
+        if self.kind == "ngc" or self.result is None:
+            return src
+        for i, s in enumerate(self.result.blockmap):
+            if s is not None and s >= src:
+                return i
+        return len(self.result.blockmap) - 1
+
+    def gcode_line_to_source(self, n: int) -> int:
+        if self.kind == "ngc":
+            return n
+        if self.result is None:
+            return -1
+        src = self.result.source_line_for(n)
+        return -1 if src is None else src
+
+
+class Controller(QObject):
+    stateChanged = pyqtSignal(object)
+    modeChanged = pyqtSignal(str)
+    docsChanged = pyqtSignal()
+    currentDocChanged = pyqtSignal(object)
+    runDocChanged = pyqtSignal(object)
+    docCompiled = pyqtSignal(object)
+    presetsChanged = pyqtSignal()
+
+    def __init__(self, backend, ini_path=None, dark=False):
+        super().__init__()
+        self.backend = backend
+        self.ini_path = ini_path
+        self.palette = theme.DARK if dark else theme.LIGHT
+        st = backend.poll()
+        self.axes = st.axes
+        ini_dir = os.path.dirname(os.path.abspath(ini_path)) if ini_path else os.getcwd()
+
+        def ini(sec, key, default=None):
+            return backend.ini_value(sec, key, default)
+
+        prefix = ini("DISPLAY", "PROGRAM_PREFIX", None)
+        self.program_dir = os.path.abspath(os.path.join(ini_dir, os.path.expanduser(prefix))) if prefix else \
+            os.path.join(CYCLO_ROOT, "examples")
+        if not os.path.isdir(self.program_dir):
+            self.program_dir = os.path.join(CYCLO_ROOT, "examples")
+        sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
+        self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
+        self.cfg = TranslatorConfig(m128=ini("CYCLO", "M128", "M428"), m129=ini("CYCLO", "M129", "M429"),
+                                    rotary_axes="".join(a for a in self.axes if a in "ABC") or "B")
+        from .keys import ACTIONS
+        self.key_overrides = {a: v for a in ACTIONS
+                              if (v := ini("CYCLO_KEYS", a.replace(" ", "_"), None) or ini("CYCLO_KEYS", a, None))}
+        from .matrixkbd import DEFAULT_MAP
+
+        self.ini_value = ini
+        self.matrix_device = os.environ.get("CYCLO_KEYBOARD") or ini("CYCLO_KEYBOARD", "DEVICE", "auto")
+        self.matrix_map = {k: v for k in DEFAULT_MAP if (v := ini("CYCLO_KEYBOARD", k, None)) is not None}
+        from ..machines import MACHINES
+
+        model = os.environ.get("CYCLO_MACHINE") or ini("CYCLO", "MACHINE_MODEL", None if ini_path else "xyzb")
+        self.machine = MACHINES[model]() if model in MACHINES else None
+        self.work_dir = os.path.expanduser(ini("CYCLO", "WORK_DIR", "~/.lcnc-cyclo"))
+        os.makedirs(os.path.join(self.work_dir, "ngc"), exist_ok=True)
+        self.jog_speed = float(ini("DISPLAY", "DEFAULT_LINEAR_VELOCITY", 16.6)) * 60
+        # Eilgang für die Zeitberechnung im Programm-Test (mm/min)
+        self.rapid_mm_min = float(ini("TRAJ", "MAX_LINEAR_VELOCITY", 166.7)) * 60
+        self.prog_cursor_gline = None
+        self.manual_speed = 1000.0
+        self.jog_step = 0.0
+        self.single_block = False
+        self.mode = "start"
+        self.app_key = ""
+        self.docs: list[ProgramDoc] = []
+        self.tool_names = {}
+        self.tools = {}
+        self.current_doc: ProgramDoc | None = None
+        self.run_doc: ProgramDoc | None = None
+        self.mdi_doc = self._load_or_create(os.path.join(self.work_dir, "$mdi.h"), "0 BEGIN PGM $MDI MM\n1 L Z+50 R0 FMAX\n2 END PGM $MDI MM\n")
+        self.mdi_dialog = self.mdi_doc
+        self.mdi_gcode = self._load_or_create(os.path.join(self.work_dir, "$mdi.ngc"),
+                                              "(MDI: Satz mit NC-Start ausfuehren)\nG54\nG0 G53 Z0\nG28.1\n")
+        from ..presets import PresetTable
+
+        self.presets = PresetTable(os.path.join(self.work_dir, "preset_doc.json"))
+        try:
+            self.presets.load_offsets(backend.coord_offsets())
+        except Exception as e:  # Parameterdatei fehlerhaft: Tabelle bleibt leer, Status füllt die aktive Zeile
+            self.notify("error", f"Bezugspunkte nicht gelesen: {e}")
+        self._last_line = -2
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self._poll)
+        self.timer.start(50)
+        self.notifier = None
+
+    # ---------------------------------------------------------------- Status
+    def _poll(self):
+        st = self.backend.poll()
+        for m in self.backend.messages():
+            self.notify(m.kind, m.text)
+        if st.connected and self.presets.update_active(st.g5x_index, st.g5x_offset, st.rotation_xy):
+            self.presetsChanged.emit()
+        self.stateChanged.emit(st)
+
+    # ---------------------------------------------------------------- Bezugspunkte
+    def _mdi_ok(self) -> bool:
+        st = self.backend.poll()
+        if not st.machine_on:
+            self.notify("error", "Maschine einschalten, um Bezugspunkte zu ändern")
+            return False
+        if st.interp != "idle":
+            self.notify("error", "Steuerung arbeitet – Bezugspunkte erst nach Programmende ändern")
+            return False
+        return True
+
+    def activate_preset(self, nr: int) -> bool:
+        from ..presets import code
+
+        if not self._mdi_ok():
+            return False
+        self.backend.mdi([code(nr)])
+        self.notify("info", f"Bezugspunkt {nr} ({code(nr)}) aktiviert")
+        return True
+
+    def write_preset(self, nr: int, values: dict, rot=None) -> bool:
+        """Werte einer Zeile der Bezugspunkttabelle schreiben (G10 L2)."""
+        from ..presets import AXES
+
+        if not self._mdi_ok():
+            return False
+        self.backend.mdi([self.presets.g10(nr, values, rot)])
+        row = self.presets.rows[nr]
+        for a, v in values.items():
+            row.values[AXES.index(a)] = v
+        if rot is not None:
+            row.rot = rot
+        self.presetsChanged.emit()
+        return True
+
+    def set_datum(self, values: dict, nr=None) -> bool:
+        """Bezugspunkt setzen: aktuelle Position erhält die Werte (G10 L20) im aktiven oder Bezugspunkt nr."""
+        from ..presets import AXES, code
+
+        if not self._mdi_ok():
+            return False
+        st = self.backend.poll()
+        target = st.g5x_index - 1 if nr is None else nr
+        self.backend.mdi([self.presets.set_datum(values, nr)])
+        if target != st.g5x_index - 1:  # nicht aktive Zeile: Status liefert sie nicht, selbst nachrechnen
+            row = self.presets.rows[target]
+            for a, v in values.items():
+                i = AXES.index(a)
+                row.values[i] = st.machine[i] - v - (st.tool_length if a == "Z" else 0.0)
+        self.presetsChanged.emit()
+        self.notify("info", "Bezugspunkt {} ({}) gesetzt: {}".format(
+            target, code(target), " ".join(f"{a}={v:g}" for a, v in values.items())))
+        return True
+
+    def run_gcode_mdi(self, text: str) -> bool:
+        """Direkter LinuxCNC-G-Code aus der MDI-Zeile (mehrere Sätze mit ';' getrennt)."""
+        st = self.backend.poll()
+        if not st.machine_on:
+            self.notify("error", "Maschine nicht eingeschaltet")
+            return False
+        lines = [ln.strip() for ln in text.split(";") if ln.strip()]
+        if lines:
+            self.backend.mdi(lines)
+        return True
+
+    def notify(self, kind, text):
+        if self.notifier:
+            self.notifier(kind, text)
+
+    def set_mode(self, mode):
+        self.mode = mode
+        self.modeChanged.emit(mode)
+
+    # ---------------------------------------------------------------- Dokumente
+    def _load_or_create(self, path, default):
+        if not os.path.exists(path):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(default)
+        return self.load_doc(path, register=False)
+
+    def load_doc(self, path, register=True) -> ProgramDoc:
+        for d in self.docs:
+            if os.path.abspath(d.path) == os.path.abspath(path):
+                return d
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        kind = "ngc" if path.lower().endswith((".ngc", ".nc")) else "h"
+        doc = ProgramDoc(path, text, kind)
+        self.compile(doc)
+        if register:
+            self.docs.append(doc)
+            self.docsChanged.emit()
+        return doc
+
+    def set_tools(self, tools: dict, names: dict):
+        """Werkzeugdaten aus der Tabelle übernehmen und offene Programme neu berechnen."""
+        self.tools, self.tool_names = tools, names
+        for d in self.docs + [self.mdi_doc] + ([self.run_doc] if self.run_doc and self.run_doc not in self.docs else []):
+            self.compile(d)
+
+    def open_in_editor(self, path):
+        doc = self.load_doc(path)
+        self.set_current_doc(doc)
+        self.set_mode("program")
+
+    def set_current_doc(self, doc):
+        self.current_doc = doc
+        self.currentDocChanged.emit(doc)
+
+    def new_doc(self):
+        name, ok = QInputDialog.getText(None, "Neue Datei", "Programmname (Klartext .h oder G-Code .ngc):",
+                                        text="NEU.h")
+        if not ok or not name.strip():
+            return
+        name = name.strip()
+        if not name.lower().endswith((".h", ".ngc", ".nc")):
+            name += ".h"
+        path = os.path.join(self.program_dir, name)
+        if os.path.exists(path):
+            QMessageBox.warning(None, "Neue Datei", "Datei existiert bereits.")
+            return
+        base = os.path.splitext(name)[0].upper()
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new_program(base) if name.lower().endswith(".h") else "G17 G21 G90\nM2\n")
+        self.open_in_editor(path)
+
+    def close_doc(self, doc):
+        if doc in self.docs:
+            self.docs.remove(doc)
+            if self.current_doc is doc:
+                self.set_current_doc(self.docs[-1] if self.docs else None)
+            self.docsChanged.emit()
+
+    def save_doc(self, doc):
+        if doc is None:
+            return
+        with open(doc.path, "w", encoding="utf-8") as f:
+            f.write(doc.text)
+        doc.modified = False
+        self.docsChanged.emit()
+        self.notify("info", f"{os.path.basename(doc.path)} gespeichert")
+
+    def update_text(self, doc, text):
+        if doc is None or doc.text == text:
+            return
+        doc.text = text
+        doc.modified = True
+        self.compile(doc)
+        self.docsChanged.emit()
+
+    def compile(self, doc):
+        """Klartext übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen."""
+        self.cfg.tool_names = self.tool_names
+        self.cfg.tools = self.tools
+        if doc.kind == "h":
+            doc.result = Translator(self.cfg).translate_text(doc.text, os.path.basename(doc.path))
+            gcode = doc.result.gcode
+        else:
+            doc.result = None
+            gcode = doc.text
+        base = os.path.splitext(os.path.basename(doc.path))[0]
+        doc.gcode_path = os.path.join(self.work_dir, "ngc", base.replace("$", "_") + ".ngc")
+        with open(doc.gcode_path, "w", encoding="utf-8") as f:
+            f.write(gcode)
+        stock = doc.result.stock if doc.result else None
+        datum = self.current_datum(stock) if self.machine is not None else None
+        doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
+                           tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()},
+                           orient=self.machine.orient if self.machine is not None else None,
+                           work_offset=datum).trace_text(gcode, doc.gcode_path)
+        doc.trace_errors = list(doc.trace.errors)
+        doc.findings = []
+        if self.machine is not None and doc.trace.moves:
+            from ..sim.machinecheck import check_program
+
+            for f in check_program(self.machine, doc.trace.moves, self.tools, datum, stock):
+                doc.findings.append((doc.gcode_line_to_source(f.line), f.text))
+        self.docCompiled.emit(doc)
+
+    def current_datum(self, stock=None, live=False):
+        """Nullpunkt in Maschinenkoordinaten: mit LinuxCNC (oder live=True, Manuell/Programmlauf) der
+        aktive G5x-Nullpunkt, sonst die angenommene Werkstücklage auf dem Tisch (Programmier-Simulation)."""
+        st = self.backend.poll()
+        if live or (st.connected and self.backend.name == "LinuxCNC"):
+            return tuple(st.g5x_offset[:3])
+        if self.machine is not None:
+            from ..sim.machinecheck import default_datum
+
+            return default_datum(self.machine, stock)
+        return tuple(st.g5x_offset[:3])
+
+    def travel_limits(self) -> dict | None:
+        """Verfahrwege: aus der INI, sonst aus dem Maschinenmodell."""
+        lim = None
+        try:
+            lim = self.backend.axis_limits()
+        except Exception:
+            lim = None
+        if not lim and self.machine is not None:
+            lim = dict(self.machine.limits)
+        return lim
+
+    def add_sim_findings(self, doc, events):
+        for gline, text in events:
+            item = (doc.gcode_line_to_source(gline), "Simulation: " + text)
+            if item not in doc.findings:
+                doc.findings.append(item)
+        self.docCompiled.emit(doc)
+
+    # ---------------------------------------------------------------- Maschine
+    def toggle_estop(self):
+        st = self.backend.poll()
+        self.backend.estop_reset() if st.estop else self.backend.estop()
+
+    def toggle_power(self):
+        st = self.backend.poll()
+        self.backend.machine_off() if st.machine_on else self.backend.machine_on()
+
+    def set_override(self, key, v):
+        {"F": self.backend.set_feed_override, "FMAX": self.backend.set_rapid_override,
+         "S": self.backend.set_spindle_override}[key](v)
+
+    def select_run_doc(self, path):
+        doc = self.load_doc(path)
+        if doc.result is not None and doc.result.errors:
+            self.notify("error", f"{os.path.basename(path)}: {len(doc.result.errors)} Fehler – bitte im Programmieren korrigieren")
+        self.run_doc = doc
+        self.backend.program_open(doc.gcode_path)
+        self.runDocChanged.emit(doc)
+        self.set_mode("run")
+
+    def nc_start(self):
+        st = self.backend.poll()
+        if self.mode == "run":
+            if self.run_doc is None:
+                self.notify("error", "Kein Programm gewählt")
+                return
+            if st.interp == "paused" or st.paused:
+                self.backend.step() if self.single_block else self.backend.resume()
+                return
+            if st.interp != "idle":
+                return
+            self.compile(self.run_doc)
+            if self.run_doc.result is not None and self.run_doc.result.errors:
+                self.notify("error", "Programm enthält Übersetzungsfehler – Start gesperrt")
+                return
+            self.backend.program_open(self.run_doc.gcode_path)
+            self.backend.run(0, self.single_block)
+        elif self.mode == "manual" and self.app_key == "mdi":
+            self.run_mdi_block()
+
+    def nc_stop(self):
+        st = self.backend.poll()
+        if st.interp in ("reading", "waiting") and not st.paused:
+            self.backend.pause()
+        else:
+            self.backend.abort()
+
+    def set_mdi_kind(self, kind: str):
+        """MDI im Klartext ("h") oder direkt in LinuxCNC-G-Code ("ngc")."""
+        self.mdi_doc = self.mdi_gcode if kind == "ngc" else self.mdi_dialog
+        if self.mdi_ws is not None:
+            self.mdi_ws.set_document(self.mdi_doc)
+
+    def run_mdi_block(self):
+        doc = self.mdi_doc
+        if self.mdi_ws is not None:
+            self.update_text(doc, self.mdi_ws.text())
+            line = self.mdi_ws.current_line()
+        else:
+            line = 1
+        if doc.kind == "ngc":
+            text = doc.text.split("\n")
+            if self.mdi_ws is not None:  # markierte Zeilen oder Cursorzeile
+                cur = self.mdi_ws.edit.textCursor()
+                a = self.mdi_ws.edit.document().findBlock(cur.selectionStart()).blockNumber()
+                b = self.mdi_ws.edit.document().findBlock(cur.selectionEnd()).blockNumber()
+            else:
+                a = b = 0
+            import re as _re
+
+            sel = [_re.sub(r"^\s*N\d+\s*", "", ln).strip() for ln in text[a:b + 1]]
+            sel = [ln for ln in sel if ln and not _re.fullmatch(r"\(.*\)|;.*|%", ln)]
+            if not sel:
+                self.notify("info", "Zeile enthält keinen G-Code")
+                return
+            if not self.backend.poll().machine_on:
+                self.notify("error", "Maschine nicht eingeschaltet")
+                return
+            self.backend.mdi(sel)
+            return
+        if doc.result is None:
+            return
+        lines = [g for g, src in zip(doc.result.gcode_lines, doc.result.blockmap)
+                 if src == line and not g.startswith("(")]
+        errs = [m for m in doc.result.errors if m.line == line]
+        if errs:
+            self.notify("error", str(errs[0]))
+            return
+        if not lines:
+            self.notify("info", "Satz erzeugt keinen G-Code")
+            return
+        self.backend.mdi(lines)
+
+    mdi_ws = None
+
+
+class SettingsDialog(QDialog):
+    def __init__(self, parent, dark, font):
+        super().__init__(parent)
+        self.setWindowTitle("Einstellungen")
+        lay = QFormLayout(self)
+        self.mode = QComboBox()
+        self.mode.addItems(["Hell", "Dunkelmodus"])
+        self.mode.setCurrentIndex(1 if dark else 0)
+        self.font = QSpinBox()
+        self.font.setRange(8, 18)
+        self.font.setValue(font)
+        lay.addRow("Darstellung", self.mode)
+        lay.addRow("Schriftgröße", self.font)
+        if getattr(parent, "matrix", None) is not None:
+            from PyQt5.QtWidgets import QPushButton
+
+            b = QPushButton("Matrixtastatur testen…")
+            b.clicked.connect(parent.show_keyboard_test)
+            lay.addRow("Heidenhain-Tastatur", b)
+        bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        lay.addRow(bb)
+
+
+class MainWindow(QMainWindow):
+    def __init__(self, ctrl: Controller, font_pt=11):
+        super().__init__()
+        self.ctrl = ctrl
+        self.font_pt = font_pt
+        self.setWindowTitle("LCNC-Cyclo – TNC7-Oberfläche für LinuxCNC")
+        ctrl.notifier = self._notify
+        central = QWidget()
+        central.setObjectName("Central")
+        self.setCentralWidget(central)
+        root = QHBoxLayout(central)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
+
+        self.modebar = ModeBar(MODES)
+        root.addWidget(self.modebar)
+        mid = QVBoxLayout()
+        mid.setSpacing(0)
+        root.addLayout(mid, 1)
+        self.oem = OemBar(ctrl)
+        root.addWidget(self.oem)
+
+        self.info = InfoBar()
+        mid.addWidget(self.info)
+        self.appbar = AppBar()
+        mid.addWidget(self.appbar)
+        self.stack = QStackedWidget()
+        mid.addWidget(self.stack, 1)
+        self.fbar = FunctionBar()
+        mid.addWidget(self.fbar)
+
+        self.state_listeners = [self.oem]
+        self.apps: dict[str, list[Application]] = {}
+        self.mode_stack: dict[str, QStackedWidget] = {}
+        self._build_modes()
+
+        self.modebar.modeSelected.connect(ctrl.set_mode)
+        self.modebar.backRequested.connect(self._back)
+        self.modebar.toolRequested.connect(self._tool)
+        self.info.helpRequested.connect(self._help)
+        from PyQt5.QtGui import QKeySequence
+        from PyQt5.QtWidgets import QShortcut
+
+        QShortcut(QKeySequence("F1"), self, activated=self._help)
+        self._setup_matrix()
+        self.appbar.appSelected.connect(self._app_selected)
+        ctrl.modeChanged.connect(self._on_mode)
+        ctrl.stateChanged.connect(self._on_state)
+        ctrl.docsChanged.connect(self._refresh_program_tabs)
+        ctrl.currentDocChanged.connect(self._on_current_doc)
+        ctrl.runDocChanged.connect(self._on_run_doc)
+        ctrl.docCompiled.connect(self._on_compiled)
+        self._history = []
+        ctrl.set_mode("start")
+
+    # ------------------------------------------------------------ Aufbau
+    def _build_modes(self):
+        c = self.ctrl
+        # Start
+        self._add_mode("start", [Application("startmenu", "Startmenü", [[StartMenuWS(c, MODES)]])])
+        # Dateien
+        self.files_ws = FilesWS(c, c.program_dir)
+        self.files_ws.openRequested.connect(c.open_in_editor)
+        self._add_mode("files", [Application("files", "Dateiverwaltung", [[self.files_ws]], functions=[
+            fbutton("Hinzufügen", c.new_doc),
+            fbutton("Öffnen (Programmieren)", lambda: self._files_open(c.open_in_editor)),
+            fbutton("Wählen (Programmlauf)", lambda: self._files_open(c.select_run_doc)),
+            fbutton("Ordner…", self._choose_dir),
+        ])])
+        # Tabellen
+        self.tool_ws = ToolTableWS(c)
+        c.set_tools(self.tool_ws.tool_data(), self.tool_ws.tool_names())
+        self.preset_ws = PresetTableWS(c)
+        self._add_mode("tables", [Application("tooltable", "Werkzeugverwaltung", [[self.tool_ws]]),
+                                  Application("presets", "Bezugspunkte", [[self.preset_ws]], functions=[
+                                      fbutton("Bezugspunkt\naktivieren", self.preset_ws.activate_selected),
+                                      fbutton("Zeile\nzurücksetzen", self.preset_ws.clear_selected),
+                                      None,
+                                      fbutton("Bezugspunkt\nsetzen", self._goto_datum_set),
+                                  ])])
+        # Programmieren
+        self.prog_ws = ProgramWS(c)
+        self.prog_ws.textChanged.connect(lambda: c.update_text(c.current_doc, self.prog_ws.text()))
+        self.prog_ws.edit.cursorPositionChanged.connect(self._prog_cursor)
+        self.prog_sim = SimulationWS(c)
+        self.prog_sim.playLine.connect(self._on_play_line)
+        self.kbd_ws = KeyboardWS(c, self.prog_ws)
+        self.form_ws = CycleFormWS(c, self.prog_ws)
+        self.prog_ws.on_cycle_inserted = self.form_ws.start_dialog
+        self.prog_app = Application("editor", "Programmieren",
+                                    [[self.prog_ws], [self.form_ws, self.prog_sim], [self.kbd_ws]],
+                                    hidden=("keyboard",), functions=[
+            fbutton("Hinzufügen", c.new_doc),
+            fbutton("Öffnen…", self._open_dialog),
+            fbutton("Speichern", lambda: c.save_doc(c.current_doc)),
+            fbutton("Schließen", lambda: c.close_doc(c.current_doc)),
+            None,
+            fbutton("NC-Funktion\neinfügen", lambda: self.prog_ws.open_insert("all")),
+            fbutton("Programm-\nTest", self._program_test),
+            fbutton("Tastatur", lambda: self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())),
+            fbutton("Formular", lambda: self.prog_app.set_visible(self.form_ws, self.form_ws.isHidden())),
+            fbutton("Satznummern\nneu", lambda: self.prog_ws.renumber()),
+            fbutton("Im Programm-\nlauf wählen", lambda: c.current_doc and c.select_run_doc(c.current_doc.path)),
+        ])
+        self._add_mode("program", [self.prog_app])
+        # Manuell
+        pos_hand = PositionsWS(c)
+        sim_hand = SimulationWS(c, follow_machine=True)
+        sim_hand.title = "Simulation"
+        self.mdi_ws = ProgramWS(c)
+        self.mdi_ws.title = "MDI"
+        self.mdi_ws.set_document(c.mdi_doc)
+        self.mdi_ws.textChanged.connect(lambda: c.update_text(c.mdi_doc, self.mdi_ws.text()))
+        c.mdi_ws = self.mdi_ws
+        self.gmdi_ws = GcodeMdiWS(c)
+        self.datum_ws = DatumSetWS(c)
+        mk = fbutton("Klartext", lambda: self._mdi_kind("h"), checkable=True, checked=True)
+        mg = fbutton("G-Code", lambda: self._mdi_kind("ngc"), checkable=True)
+        self._mdi_kind_btns = (mk, mg)
+        self.jog_app = Application("jog", "Handbetrieb", [[pos_hand, self.datum_ws], [StatusWS(c), sim_hand]],
+                                   hidden=("datumset",), functions=self._jog_functions())
+        manual_apps = [
+            self.jog_app,
+            Application("mdi", "MDI", [[PositionsWS(c, compact=True), StatusWS(c)], [self.mdi_ws, self.gmdi_ws]],
+                        functions=[
+                fbutton("Satz ausführen (NC-Start)", c.run_mdi_block),
+                mk, mg,
+                fbutton("Speichern", lambda: c.save_doc(c.mdi_doc)),
+            ]),
+            Application("ref", "Referenz anfahren", [[PositionsWS(c)]], functions=[
+                fbutton("Alle Achsen", lambda: c.backend.home(-1)),
+                None,
+                *[fbutton(f"Achse {a}", lambda _=False, j=i: c.backend.home(j)) for i, a in enumerate(c.axes)],
+            ]),
+        ]
+        self._add_mode("manual", manual_apps)
+        # Programmlauf
+        self.run_ws = ProgramWS(c, read_only=True)
+        self.run_sim = SimulationWS(c, follow_machine=True)
+        sb = fbutton("Einzelsatz", lambda on: setattr(c, "single_block", on), checkable=True)
+        self._single_btn = sb
+        self._add_mode("run", [Application("run", "Programmlauf", [[PositionsWS(c, compact=True), self.run_ws],
+                                                                   [self.run_sim, StatusWS(c)]],
+                                           hidden=("status",), functions=[
+            fbutton("Programm wählen…", lambda: self._open_dialog(c.select_run_doc)),
+            sb,
+            fbutton("Interner Stopp", c.backend.abort),
+            fbutton("Satzvorlauf (folgt)", None),
+        ])])
+        for apps in self.apps.values():
+            for a in apps:
+                for ws in a.workspaces:
+                    self.state_listeners.append(ws)
+
+    def _add_mode(self, key, apps):
+        st = QStackedWidget()
+        for a in apps:
+            st.addWidget(a)
+        self.stack.addWidget(st)
+        self.apps[key] = apps
+        self.mode_stack[key] = st
+
+    def _jog_functions(self):
+        c = self.ctrl
+        widgets = []
+        step = QComboBox()
+        step.addItems(["kontinuierlich", "1", "0.1", "0.01", "0.001"])
+        step.currentTextChanged.connect(lambda t: setattr(c, "jog_step", 0.0 if t.startswith("k") else float(t)))
+        lab = QLabel(" Schritt:")
+        widgets += [lab, step, None]
+        for i, ax in enumerate(c.axes):
+            idx = "XYZABCUVW".index(ax)
+            for d in (-1, 1):
+                b = fbutton(f"{ax}{'+' if d > 0 else '−'}")
+                b.setStyleSheet("min-width: 46px; padding: 8px 6px;")
+                b.pressed.connect(lambda j=idx, d=d: self._jog(j, d, True))
+                b.released.connect(lambda j=idx, d=d: self._jog(j, d, False))
+                widgets.append(b)
+        widgets += [None, fbutton("T…", lambda: self._mdi_prompt("Werkzeugnummer", "T{} M6 G43")),
+                    fbutton("S…", lambda: self._mdi_prompt("Drehzahl", "S{} M3")),
+                    fbutton("Bezugspunkt\nsetzen", self._toggle_datum_set),
+                    fbutton("Bezugspunkt-\nverwaltung", self._goto_presets)]
+        return widgets
+
+    def _toggle_datum_set(self):
+        self.jog_app.set_visible(self.datum_ws, self.datum_ws.isHidden())
+
+    def _goto_datum_set(self):
+        c = self.ctrl
+        c.set_mode("manual")
+        self._select_app("manual", "jog")
+        self.jog_app.set_visible(self.datum_ws, True)
+
+    def _goto_presets(self):
+        self.ctrl.set_mode("tables")
+        self._select_app("tables", "presets")
+
+    def _mdi_kind(self, kind):
+        mk, mg = self._mdi_kind_btns
+        mk.setChecked(kind == "h")
+        mg.setChecked(kind == "ngc")
+        self.ctrl.set_mdi_kind(kind)
+
+    def _jog(self, axis, direction, pressed):
+        c = self.ctrl
+        speed = c.jog_speed if "XYZABCUVW"[axis] in "XYZUVW" else c.jog_speed * 0.3
+        if c.jog_step:
+            if pressed:
+                c.backend.jog_incr(axis, direction, speed, c.jog_step)
+        elif pressed:
+            c.backend.jog_cont(axis, direction, speed)
+        else:
+            c.backend.jog_stop(axis)
+
+    def _mdi_prompt(self, label, template):
+        v, ok = QInputDialog.getText(self, label, label + ":")
+        if ok and v.strip():
+            self.ctrl.backend.mdi([template.format(v.strip())])
+
+    # ------------------------------------------------------------ Ereignisse
+    def _on_mode(self, mode):
+        if not self._history or self._history[-1] != mode:
+            self._history.append(mode)
+        self.modebar.set_mode(mode)
+        self.stack.setCurrentWidget(self.mode_stack[mode])
+        if mode == "program":
+            self._refresh_program_tabs()
+        else:
+            apps = self.apps[mode]
+            idx = self.mode_stack[mode].currentIndex()
+            self.appbar.set_apps(apps, idx)
+            self._app_selected(idx)
+
+    def _app_selected(self, idx):
+        mode = self.ctrl.mode
+        if mode == "program":
+            if 0 <= idx < len(self.ctrl.docs):
+                self.ctrl.set_current_doc(self.ctrl.docs[idx])
+            app = self.prog_app
+        else:
+            app = self.apps[mode][idx]
+            self.mode_stack[mode].setCurrentIndex(idx)
+        self.ctrl.app_key = app.key
+        self.appbar.fill_ws_menu(app)
+        self.fbar.set_functions(app.functions)
+        sub = "" if mode == "program" or len(self.apps[mode]) == 1 else f" – {app.title}"
+        self.info.title.setText(MODE_TITLES[mode] + sub)
+
+    def _select_app(self, mode, key):
+        """Anwendung einer Betriebsart per Schlüssel wählen (Betriebsart muss aktiv sein)."""
+        apps = self.apps[mode]
+        idx = next((i for i, a in enumerate(apps) if a.key == key), 0)
+        self.mode_stack[mode].setCurrentIndex(idx)
+        if self.ctrl.mode == mode:
+            self.appbar.set_apps(apps, idx)
+            self._app_selected(idx)
+
+    def _refresh_program_tabs(self):
+        if self.ctrl.mode != "program":
+            return
+        docs = self.ctrl.docs
+        cur = docs.index(self.ctrl.current_doc) if self.ctrl.current_doc in docs else 0
+
+        class _T:
+            def __init__(self, t):
+                self.title = t
+
+        self.appbar.set_apps([_T(d.name) for d in docs] or [_T("(kein Programm)")], cur)
+        self.ctrl.app_key = "editor"
+        self.appbar.fill_ws_menu(self.prog_app)
+        self.fbar.set_functions(self.prog_app.functions)
+        self.info.title.setText("Programmieren")
+
+    def _program_test(self):
+        """Programm-Test: Simulation einblenden und an den Programmanfang setzen (Start in der Simulation)."""
+        self.prog_app.set_visible(self.prog_sim, True)
+        self.prog_sim.player_reset()
+
+    def _on_play_line(self, gline):
+        doc = self.ctrl.current_doc
+        if doc is None:
+            return
+        self.prog_ws.edit.show_exec(doc.gcode_line_to_source(gline) if gline >= 0 else -1)
+        if doc.kind != "ngc":
+            self.prog_ws.gview.show_exec(gline)
+
+    def _prog_cursor(self):
+        doc = self.ctrl.current_doc
+        if doc is not None:
+            self.prog_sim.set_cursor(doc.source_to_gcode_line(self.prog_ws.current_line()))
+
+    def _on_current_doc(self, doc):
+        self.prog_ws.set_document(doc)
+        self.prog_sim.set_program(doc)
+        self._refresh_program_tabs()
+
+    def _on_run_doc(self, doc):
+        self.run_ws.set_document(doc)
+        self.run_sim.set_program(doc)
+
+    def _on_compiled(self, doc):
+        if doc is self.ctrl.current_doc:
+            self.prog_ws.show_result(doc.result)
+            self.prog_sim.set_program(doc)
+        if doc is self.ctrl.mdi_doc:
+            self.mdi_ws.show_result(doc.result)
+        if doc is self.ctrl.run_doc:
+            self.run_sim.set_program(doc)
+
+    def _on_state(self, st):
+        for w in self.state_listeners:
+            if w.isVisible():
+                w.on_state(st)
+        # Informationsleiste
+        if st.estop:
+            self.info.set_chip("machine", "NOT-AUS", "error")
+        elif not st.machine_on:
+            self.info.set_chip("machine", "Maschine AUS", "warn")
+        elif not all(st.homed["XYZABCUVW".index(a)] for a in st.axes):
+            self.info.set_chip("machine", "Referenz fehlt", "warn")
+        else:
+            self.info.set_chip("machine", "Bereit", "ok")
+        prog = {"reading": ("Programm läuft", "ok"), "paused": ("Unterbrochen", "warn"),
+                "waiting": ("Programm läuft", "ok")}.get(st.interp)
+        self.info.set_chip("prog", prog[0] if prog else "", prog[1] if prog else None)
+        self.info.set_chip("T", f"T {st.tool}")
+        self.info.set_chip("S", f"S {st.spindle_speed:.0f}")
+        self.info.set_chip("F", f"F {st.feed_rate:.0f}")
+        self.info.set_chip("ov", f"F% {st.feed_override * 100:.0f}  S% {st.spindle_override * 100:.0f}")
+        self.info.set_chip("tcp", "TCPM" if st.tcp else "", "ok" if st.tcp else None)
+        self.info.backend.setText(st.backend_name)
+        # Ausführungscursor
+        doc = self.ctrl.run_doc
+        line = st.motion_line
+        if doc is not None and line != self.ctrl._last_line and line >= 0:
+            src = doc.gcode_line_to_source(line)
+            if src >= 0:  # Zeilen eingebetteter Zyklen (src -1): Aufrufsatz bleibt markiert
+                self.ctrl._last_line = line
+                self.run_ws.set_exec_line(src, line)
+                self.run_sim.set_progress(line)
+
+    def _notify(self, kind, text):
+        self.info.add_message(kind, text)
+        if kind == "error":
+            self.statusBar().showMessage("⚠ " + text, 8000)
+        else:
+            self.statusBar().showMessage(text, 4000)
+
+    def _back(self):
+        if len(self._history) > 1:
+            self._history.pop()
+            self.ctrl.set_mode(self._history.pop())
+
+    def apply_palette(self, pal):
+        """Farbschema zur Laufzeit: Anwendung, Editoren (Markierung, Syntaxfarben), Simulation, Tabellen."""
+        from PyQt5.QtWidgets import QWidget
+
+        self.ctrl.palette = pal
+        theme.apply(QApplication.instance(), pal, self.font_pt)
+        for w in self.findChildren(QWidget):
+            if hasattr(w, "set_palette"):
+                w.set_palette(pal)
+        self.ctrl.presetsChanged.emit()
+
+    def _tool(self, key):
+        if key == "settings":
+            dlg = SettingsDialog(self, self.ctrl.palette is theme.DARK, self.font_pt)
+            if dlg.exec_():
+                self.font_pt = dlg.font.value()
+                dark = dlg.mode.currentIndex() == 1
+                self.ctrl.palette = theme.DARK if dark else theme.LIGHT
+                self.apply_palette(self.ctrl.palette)
+
+        elif key == "calc":
+            expr, ok = QInputDialog.getText(self, "Taschenrechner", "Formel (z. B. 25*SIN(30) + SQRT(16)):")
+            if ok and expr.strip():
+                v = try_eval(expr)
+                QMessageBox.information(self, "Taschenrechner", f"{expr} = {v:.6g}" if v is not None else "Ungültig")
+        elif key == "keyboard":
+            self.ctrl.set_mode("program")
+            self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())
+        elif key == "status":
+            self.ctrl.set_mode("manual")
+
+    # ------------------------------------------------------------ Heidenhain-Matrixtastatur
+    def _setup_matrix(self):
+        from .matrixkbd import KeyDispatcher, MatrixKeyboard
+
+        c = self.ctrl
+        self.matrix = None
+        if str(c.matrix_device).lower() in ("off", "aus", "0", "none"):
+            return
+        self.matrix_dispatch = KeyDispatcher(c.matrix_map)
+        self.matrix = MatrixKeyboard(c.matrix_device, self)
+        self.matrix.key.connect(self._matrix_key)
+        self.matrix.pots.connect(self._matrix_pots)
+        self.matrix.connected.connect(
+            lambda on, info: self._notify("info", f"Heidenhain-Tastatur {'verbunden: ' if on else 'getrennt'}{info if on else ''}"))
+        if self.matrix.fd is not None:
+            self._notify("info", f"Heidenhain-Tastatur verbunden: {self.matrix.path}")
+
+    def _matrix_pots(self, f, s):
+        self.oem.sliders["F"].setValue(int(f))
+        self.oem.sliders["S"].setValue(int(s))
+
+    def _active_program_ws(self):
+        c = self.ctrl
+        if c.mode == "program":
+            return self.prog_ws
+        if c.mode == "manual" and c.app_key == "mdi":
+            return self.mdi_ws
+        return None
+
+    def _type_text(self, text):
+        from PyQt5.QtCore import QEvent
+        from PyQt5.QtGui import QKeyEvent
+
+        ws = self._active_program_ws()
+        if ws is not None and ws.dlg is not None:  # laufender Klartext-Dialog: in dessen Eingabe
+            w = ws.dbar.input
+        else:
+            w = QApplication.focusWidget()
+        if w is None:
+            return
+        for ch in text:
+            code = ord(ch.upper())
+            for t in (QEvent.KeyPress, QEvent.KeyRelease):
+                QApplication.sendEvent(w, QKeyEvent(t, code, Qt.NoModifier, ch))
+
+    def _matrix_key(self, name, down):
+        if not down:
+            return
+        kind, arg = self.matrix_dispatch.target(name)
+        c = self.ctrl
+        if kind == "action":
+            ws = self._active_program_ws()
+            if ws is None:
+                self._notify("info", f"{arg}: nur in Programmieren oder MDI")
+                return
+            ws.do_action(arg)
+        elif kind == "mode":
+            mode, _, sub = arg.partition("/")
+            c.set_mode(mode)
+            if mode == "manual" and sub:
+                self._select_app("manual", sub)
+            elif mode == "run":
+                single = sub == "single"
+                c.single_block = single
+                self._single_btn.setChecked(single)
+            elif mode == "program" and sub == "test":
+                self.prog_app.set_visible(self.prog_sim, True)
+                self.prog_sim.player_reset()
+        elif kind == "text":
+            self._type_text(arg)
+        elif kind == "axis":
+            i = int(arg)
+            if i < len(c.axes):
+                self._type_text(c.axes[i])
+        elif kind == "fn":
+            self._matrix_fn(arg)
+        else:
+            self._notify("info", f"Taste {name}: ohne Funktion")
+
+    def _matrix_fn(self, fn):
+        import re
+
+        from PyQt5.QtWidgets import QLineEdit
+
+        ws = self._active_program_ws()
+        w = ws.dbar.input if (ws is not None and ws.dlg is not None) else QApplication.focusWidget()
+        if fn == "help":
+            self._help()
+        elif fn in ("settings", "calc"):
+            self._tool(fn)
+        elif fn == "messages":
+            self.info.bell.showMenu()
+        elif fn == "actpos":  # Ist-Position übernehmen: Achse in der Eingabe -> aktueller Wert dieser Achse
+            if not isinstance(w, QLineEdit):
+                return
+            t = w.text().rstrip()
+            m = re.search(r"(?:^|\s)I?([XYZABCUVW])$", t.upper())
+            if not m:
+                self._notify("info", "Ist-Position übernehmen: zuerst die Achstaste drücken (z. B. X)")
+                return
+            ax = m.group(1)
+            if ax not in self.ctrl.axes:
+                return
+            st = self.ctrl.backend.poll()
+            v = st.actual["XYZABCUVW".index(ax)]  # Status ist nach XYZABCUVW geordnet
+            w.setText(t + f"{v:+.3f}")
+        elif fn == "ce" and isinstance(w, QLineEdit):
+            w.clear()
+        elif fn == "sign" and isinstance(w, QLineEdit):
+            t = w.text()
+            m = list(re.finditer(r"[+-]?\d*\.?\d+", t))
+            if not m:
+                w.setText(t + "-")
+            else:
+                g = m[-1]
+                num = g.group(0)
+                new = ("+" + num[1:]) if num.startswith("-") else ("-" + num.lstrip("+"))
+                w.setText(t[:g.start()] + new + t[g.end():])
+
+    def show_keyboard_test(self):
+        from .matrixkbd import KeyboardTestDialog
+
+        KeyboardTestDialog(self.matrix, self.matrix_dispatch, self).exec_()
+
+    def _help(self):
+        """Hilfe zur aktuellen Betriebsart; im Programmieren mit Zyklus im Formular direkt zum Zyklus."""
+        from .help import CHAPTER, show_help
+
+        mode = self.ctrl.mode
+        cyc = getattr(self.form_ws, "cycle", None) if mode == "program" else None
+        if cyc is not None and getattr(self.form_ws, "block", None) is not None:
+            return show_help(self, "07_zyklen.md", f"zyklus-{cyc.number}")
+        if mode == "tables" and self.ctrl.app_key == "presets":
+            return show_help(self, "06_tabellen.md", "bezugspunkte")
+        return show_help(self, CHAPTER.get(mode, "README.md"))
+
+    def _files_open(self, fn):
+        p = self.files_ws.current_path()
+        if p and os.path.isfile(p):
+            fn(p)
+
+    def _open_dialog(self, fn=None):
+        p, _ = QFileDialog.getOpenFileName(self, "Programm öffnen", self.ctrl.program_dir,
+                                           "NC-Programme (*.h *.H *.ngc *.nc);;Alle (*)")
+        if p:
+            (fn or self.ctrl.open_in_editor)(p)
+
+    def _choose_dir(self):
+        d = QFileDialog.getExistingDirectory(self, "Ordner", self.ctrl.program_dir)
+        if d:
+            self.ctrl.program_dir = d
+            self.files_ws.model.setRootPath(d)
+            self.files_ws.tree.setRootIndex(self.files_ws.model.index(d))

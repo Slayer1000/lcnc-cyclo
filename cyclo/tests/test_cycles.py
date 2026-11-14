@@ -1,0 +1,401 @@
+"""Zyklen mit Bahnberechnung: Geometrie und Abgleich mit dem Original-Interpreter."""
+
+import math
+import re
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from cyclo import NGC_DIR  # noqa: E402
+from cyclo.dialog import TranslatorConfig, translate  # noqa: E402
+from cyclo.sim.tracer import Tracer  # noqa: E402
+
+HERE = os.path.dirname(__file__)
+TOOLS = {1: {"R": 3}, 2: {"R": 5, "ANGLE": 3}, 3: {"R": 10}, 4: {"R": 5, "T_ANGLE": 90}, 5: {"R": 4}, 6: {"R": 4}}
+LENGTHS = {1: 40, 2: 50, 3: 60, 4: 45, 5: 55, 6: 50}
+
+
+RADII = {k: v["R"] for k, v in TOOLS.items()}
+
+
+def run(text):
+    r = translate(text, "t.h", TranslatorConfig(tools=TOOLS))
+    assert not r.errors, [str(e) for e in r.errors]
+    t = Tracer([NGC_DIR], tool_lengths=LENGTHS, tool_radii=RADII, work_offset=(0, 0, 0)).trace_text(r.gcode)
+    assert not t.errors, t.errors
+    return r, t
+
+
+def cyc(num, name, params, call="L X+0 Y+0 FMAX M99", tool=2):
+    body = " ~\n".join(f"  Q{q}={v:+g} ;X" for q, v in params.items())
+    return (f"0 BEGIN PGM T MM\n1 TOOL CALL {tool} Z S3000 F500\n2 L Z+100 R0 FMAX M3\n"
+            f"3 CYCL DEF {num} {name} ~\n{body}\n4 {call}\n5 L Z+100 FMAX M30\n6 END PGM T MM\n")
+
+
+POCKET = {215: 0, 218: 60, 219: 30, 220: 5, 368: 0, 224: 0, 367: 0, 207: 800, 351: 1, 201: -10, 202: 5,
+          369: 0, 206: 150, 338: 0, 200: 2, 203: 0, 204: 50, 370: 1, 366: 0, 385: 500, 439: 0}
+
+
+def feed_pts(t, zmax=-0.001):
+    return [p for m in t.moves if m.kind != "rapid" for p in m.points if p[2] < zmax]
+
+
+def test_rect_pocket_wall_on_size():
+    r, t = run(cyc(251, "RECHTECKTASCHE", POCKET, "L X+100 Y+50 FMAX M99"))
+    pts = feed_pts(t)
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    # Werkzeugmitte bleibt um R=5 innerhalb der Taschenwand
+    assert max(xs) == pytest.approx(100 + 30 - 5, abs=1e-3)
+    assert min(xs) == pytest.approx(100 - 30 + 5, abs=1e-3)
+    assert max(ys) == pytest.approx(50 + 15 - 5, abs=1e-3)
+    assert min(p[2] for p in pts) == pytest.approx(-10, abs=1e-6)
+
+
+def test_rect_pocket_rotated_and_corner_position():
+    p = {**POCKET, 224: 90, 367: 1}
+    r, t = run(cyc(251, "RECHTECKTASCHE", p, "L X+0 Y+0 FMAX M99"))
+    pts = feed_pts(t)
+    # Q367=1: Werkzeugposition = linke untere Ecke, um 90° gedreht -> Tasche liegt bei X<0, Y>0
+    assert max(q[0] for q in pts) == pytest.approx(-5, abs=1e-3)
+    assert min(q[0] for q in pts) == pytest.approx(-25, abs=1e-3)
+    assert min(q[1] for q in pts) == pytest.approx(5, abs=1e-3)
+    assert max(q[1] for q in pts) == pytest.approx(55, abs=1e-3)
+
+
+def test_circular_pocket_radius():
+    p = {215: 0, 223: 40, 368: 0, 207: 800, 351: 1, 201: -6, 202: 3, 369: 0, 206: 150, 338: 0, 200: 2,
+         203: 0, 204: 50, 370: 1, 366: 0, 385: 500, 439: 0}
+    r, t = run(cyc(252, "KREISTASCHE", p, "L X+10 Y+10 FMAX M99"))
+    rmax = max(math.hypot(q[0] - 10, q[1] - 10) for q in feed_pts(t))
+    assert rmax == pytest.approx(20 - 5, abs=0.01)
+
+
+def test_stud_stays_outside():
+    p = {218: 40, 424: 50, 219: 30, 425: 40, 220: 0, 368: 0, 224: 0, 367: 0, 207: 800, 351: 1, 201: -8,
+         202: 4, 206: 150, 200: 2, 203: 0, 204: 50, 370: 1, 437: 0, 215: 0, 369: 0, 338: 0, 385: 500}
+    r, t = run(cyc(256, "RECHTECKZAPFEN", p))
+    dmin = 1e9
+    for q in feed_pts(t, zmax=-0.5):
+        dx, dy = max(abs(q[0]) - 20, 0), max(abs(q[1]) - 15, 0)
+        dmin = min(dmin, math.hypot(dx, dy))
+    assert dmin == pytest.approx(5, abs=1e-3)  # Werkzeugmitte genau R vom Zapfen entfernt
+
+
+def test_drill_203_reaches_depth_and_retracts():
+    p = {200: 2, 201: -20, 206: 150, 202: 5, 210: 0, 203: 0, 204: 50, 212: 0, 213: 0, 205: 0, 211: 0,
+         208: 0, 256: 0.2, 395: 0}
+    r, t = run(cyc(203, "UNIVERSAL-BOHREN", p, tool=1))
+    zs = [m.points[-1][2] for m in t.moves]
+    assert min(zs) == pytest.approx(-20)
+    assert zs[-2] == pytest.approx(50)  # 2. Sicherheitsabstand
+
+
+def test_pattern_circle_calls_cycle_at_each_point():
+    text = (cyc(200, "BOHREN", {200: 2, 201: -5, 206: 150, 202: 5, 210: 0, 203: 0, 204: 20, 211: 0, 395: 0},
+                call="CYCL DEF 220 MUSTER KREIS ~\n Q216=+0 ;X ~\n Q217=+0 ;X ~\n Q244=+50 ;X ~\n Q245=+0 ;X ~\n"
+                     " Q246=+360 ;X ~\n Q247=+0 ;X ~\n Q241=+5 ;X ~\n Q200=+2 ;X ~\n Q203=+0 ;X ~\n Q204=+20 ;X ~\n"
+                     " Q301=+1 ;X ~\n Q365=+0 ;X", tool=1))
+    r, t = run(text)
+    bottoms = {(round(m.points[-1][0], 3), round(m.points[-1][1], 3)) for m in t.moves
+               if abs(m.points[-1][2] + 5) < 1e-6}
+    assert len(bottoms) == 5
+    for x, y in bottoms:
+        assert math.hypot(x, y) == pytest.approx(25, abs=1e-3)
+
+
+def test_pattern_def_pos_and_row():
+    text = cyc(201, "REIBEN", {200: 2, 201: -5, 206: 100, 211: 0, 208: 200, 203: 0, 204: 20},
+               call="PATTERN DEF ~\n POS1 (X+10 Y+10 Z+0) ~\n ROW1 (X+30 Y+10 D+10 NUM3 ROT+0 Z+0)\n"
+                    "4 CYCL CALL PAT FMAX", tool=1)
+    r, t = run(text)
+    bottoms = sorted({round(m.points[-1][0], 3) for m in t.moves if abs(m.points[-1][2] + 5) < 1e-6})
+    assert bottoms == [10, 30, 40, 50]
+
+
+@pytest.mark.skipif(not os.environ.get("CYCLO_RS274"), reason="CYCLO_RS274 nicht gesetzt")
+@pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK",
+                                  "ZYKLEN_GEWINDE", "ZYKLEN_SPIEGELN", "OCM_ZYKLEN", "ZYKLEN_KONTURNUT", "GRAVIEREN"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
+def test_examples_match_linuxcnc(name, tmp_path):
+    from test_against_linuxcnc import _endpoints_rs274_tbl
+
+    path = os.path.join(HERE, "..", "examples", name + ".h")
+    if not os.path.exists(path):
+        pytest.skip("Beispiel fehlt")
+    r, t = run(open(path).read())
+    ref = _endpoints_rs274_tbl(r.gcode, tmp_path, os.path.join(HERE, "tools.tbl"))
+    mine = [m.points[-1][:3] for m in t.moves]
+    # jeder Endpunkt des Original-Interpreters kommt in gleicher Reihenfolge im Tracer vor
+    j = 0
+    for k, q in enumerate(ref):
+        while j < len(mine) and max(abs(a - b) for a, b in zip(mine[j], q)) > 5e-2:
+            j += 1
+        assert j < len(mine), f"Punkt {k} {q} nicht im Tracer gefunden"
+        j += 1
+
+
+def test_round_slot_on_pitch_circle():
+    p = {215: 0, 219: 12, 368: 0, 375: 80, 367: 0, 216: 50, 217: 50, 376: 0, 248: 90, 378: 0, 377: 1,
+         207: 600, 351: 1, 201: -5, 202: 5, 369: 0, 206: 150, 338: 0, 200: 2, 203: 0, 204: 20, 366: 0, 385: 500,
+         439: 0}
+    r, t = run(cyc(254, "RUNDE NUT", p))
+    rs = [math.hypot(q[0] - 50, q[1] - 50) for q in feed_pts(t)]
+    assert min(rs) == pytest.approx(40 - 6 + 5, abs=0.05)
+    assert max(rs) == pytest.approx(40 + 6 - 5, abs=0.05)
+
+
+def test_polygon_stud_outside_hexagon():
+    p = {573: 0, 571: 40, 222: 60, 572: 6, 224: 0, 220: 0, 368: 0, 207: 600, 351: 1, 201: -6, 202: 3,
+         206: 150, 200: 2, 203: 0, 204: 20, 370: 1, 215: 0, 369: 0, 338: 0, 385: 500}
+    r, t = run(cyc(258, "VIELECKZAPFEN", p))
+    # Inkreis 40 -> Werkzeugmitte nie näher als Inkreisradius + R an der Mitte
+    assert min(math.hypot(q[0], q[1]) for q in feed_pts(t, zmax=-0.5)) >= 20 + 5 - 0.05
+
+
+# ------------------------------------------------------------------ Gewindefräsen 263..267, 204, 241
+def _pts(t):
+    """Punkte ab dem ersten bekannten Startpunkt (ohne den angenommenen Programmanfang)."""
+    return [pt for m in t.moves if m.start_known for pt in m.points]
+
+
+def _helix_sense(t, center=(0.0, 0.0), r_expect=None, tol=1e-3):
+    """Summe dz*dtheta über alle Schraubenbögen auf dem Gewinderadius: >0 Rechtsgewinde."""
+    s = 0.0
+    for m in t.moves:
+        if m.kind != "arc":
+            continue
+        pts = m.points
+        if abs(pts[-1][2] - pts[0][2]) < 1e-6:
+            continue
+        rr = [math.hypot(p[0] - center[0], p[1] - center[1]) for p in pts]
+        if r_expect is not None and max(abs(x - r_expect) for x in rr) > tol:
+            continue
+        for a, b in zip(pts, pts[1:]):
+            th = math.atan2(b[1] - center[1], b[0] - center[0]) - math.atan2(a[1] - center[1], a[0] - center[0])
+            th = (th + math.pi) % (2 * math.pi) - math.pi
+            s += th * (b[2] - a[2])
+    return s
+
+
+THREAD = {335: 12, 239: 1.75, 201: -15, 356: -18, 253: 750, 351: 1, 202: 6, 258: 0.2, 257: 0, 256: 0.2,
+          358: -1, 359: 0.5, 200: 2, 203: 0, 204: 30, 206: 150, 207: 400, 512: 0}
+
+
+@pytest.mark.parametrize("q351,q239", [(1, 1.75), (-1, 1.75), (1, -1.75), (-1, -1.75)])
+def test_264_thread_hand_and_radius(q351, q239):
+    p = {**THREAD, 351: q351, 239: q239}
+    r, t = run(cyc(264, "BOHRGEWINDEFRAESEN", p, tool=6))
+    pr = 12 / 2 - 4
+    s = _helix_sense(t, r_expect=pr)
+    assert (s > 0) == (q239 > 0)
+    assert min(pt[2] for pt in _pts(t)) == pytest.approx(-18)
+    helix = [pt for m in t.moves if m.kind == "arc" for pt in m.points
+             if abs(math.hypot(pt[0], pt[1]) - pr) < 1e-3]
+    assert min(pt[2] for pt in helix) >= -15 - 1.75 / 8 - 1e-6
+
+
+def test_263_countersink_and_thread():
+    p = {335: 12, 239: 1.75, 201: -15, 356: -17, 253: 750, 351: 1, 200: 2, 357: 0.2, 358: 0, 359: 0,
+         203: 0, 204: 30, 254: 200, 207: 400, 512: 0}
+    r, t = run(cyc(263, "SENKGEWINDEFRAESEN", p, tool=6))
+    assert min(pt[2] for pt in _pts(t)) == pytest.approx(-17)
+    assert max(math.hypot(pt[0], pt[1]) for pt in _pts(t)) == pytest.approx(2, abs=1e-3)
+    assert _helix_sense(t, r_expect=2) > 0
+
+
+def test_265_helix_down_to_depth():
+    p = {335: 16, 239: 1.5, 201: -12, 253: 750, 358: 0, 359: 0, 360: 0, 200: 2, 203: 0, 204: 30, 254: 200,
+         207: 300}
+    r, t = run(cyc(265, "HELIX-BOHRGEWINDEFR.", p, tool=6))
+    pr = 8 - 4
+    helix = [pt for m in t.moves if m.kind == "arc" for pt in m.points if abs(math.hypot(pt[0], pt[1]) - pr) < 1e-3]
+    assert min(pt[2] for pt in helix) == pytest.approx(-12, abs=1e-6)
+    assert _helix_sense(t, r_expect=pr) > 0  # Rechtsgewinde
+
+
+@pytest.mark.parametrize("q355", [0, 3])
+def test_267_outer_thread(q355):
+    p = {335: 20, 239: 1.5, 201: -10, 355: q355, 253: 750, 351: 1, 200: 2, 358: 0, 359: 0, 203: 0, 204: 30,
+         254: 150, 207: 400, 512: 0}
+    r, t = run(cyc(267, "AUSSENGEWINDE FR.", p, tool=6))
+    pr = 10 + 4
+    helix = [pt for m in t.moves if m.kind == "arc" for pt in m.points if abs(math.hypot(pt[0], pt[1]) - pr) < 1e-3]
+    assert min(pt[2] for pt in helix) <= -10 + 1e-6
+    assert max(pt[2] for pt in helix) >= -1.5
+    # nie innerhalb des Zapfens
+    assert min(math.hypot(pt[0], pt[1]) for pt in _pts(t) if pt[2] < 0) >= pr - 1e-6
+    assert _helix_sense(t, r_expect=pr) > 0
+
+
+def test_204_back_bore():
+    p = {200: 2, 249: 3, 250: 20, 251: 0.5, 252: 4, 253: 750, 254: 100, 255: 0, 203: 0, 204: 30, 214: 1, 336: 0}
+    r, t = run(cyc(204, "RUECKWAERTS-SENKEN", p, tool=1))
+    zs = [m.points[-1][2] for m in t.moves]
+    assert min(zs) == pytest.approx(0 - 20 - 2 - 4)
+    assert -20 + 3 - 4 in [round(z, 6) for z in zs]  # Schneide auf Senkungsgrund
+    # Ein- und Ausfahren exzentrisch nach -X
+    assert any(abs(m.points[-1][0] + 0.5) < 1e-9 for m in t.moves)
+    assert "M19 R0" in r.gcode
+
+
+def test_241_dwell_depth_and_feed_factor():
+    p = {200: 2, 201: -25, 206: 150, 211: 0.5, 203: 0, 204: 30, 379: 5, 253: 750, 208: 1000, 426: 3, 427: 300,
+         428: 3000, 429: 8, 430: 9, 435: 20, 401: 50, 202: 10, 212: 2, 205: 4}
+    r, t = run(cyc(241, "EINLIPPEN-TIEFBOHREN", p, tool=1))
+    assert min(m.points[-1][2] for m in t.moves) == pytest.approx(-25)
+    lines = r.gcode.splitlines()
+    assert "G4 P0.5" in lines and "M8" in lines and "M9" in lines
+    assert any(l.startswith("G1 Z-25") and "F75" in l for l in lines)  # 50 % Vorschub nach Verweiltiefe
+    assert "M3 S300" in lines and "M3 S3000" in lines
+
+
+def _ocm(defs, call="L X+50 Y+50 R0 FMAX M99", tool=2, extra=""):
+    blocks = "\n".join(f"{i + 3} {d}" for i, d in enumerate(defs))
+    n = len(defs) + 3
+    return (f"0 BEGIN PGM T MM\n1 TOOL CALL {tool} Z S3000 F500\n2 L Z+100 R0 FMAX M3\n{blocks}\n"
+            f"{n} {call}\n{n + 1} L Z+100 FMAX M30\n{extra}{n + 2} END PGM T MM\n")
+
+
+def _q(num, name, **q):
+    from cyclo.dialog.cycles import REGISTRY
+    vals = {p.q: p.default for p in REGISTRY[num].params}
+    vals.update({int(k[1:]): v for k, v in q.items()})
+    return f"CYCL DEF {num} {name} ~\n" + " ~\n".join(f"  Q{k}={v:+g} ;X" for k, v in vals.items())
+
+
+def test_cycle_names_without_option():
+    from cyclo.dialog.cycles import REGISTRY
+    assert all("Option" not in c.name for c in REGISTRY.values())
+
+
+def test_ocm_rectangle_rough_and_finish():
+    fig = _q(1271, "OCM RECHTECK", Q650=0, Q218=70, Q219=50, Q220=0, Q201=-8, Q368=0.3, Q369=0.2)
+    r, t = run(_ocm([fig, _q(272, "OCM SCHRUPPEN", Q202=4)]))
+    pts = feed_pts(t)
+    xs, ys, zs = [p[0] for p in pts], [p[1] for p in pts], [p[2] for p in pts]
+    # Werkzeug R5, Aufmass 0,3 seitlich, 0,2 Boden
+    assert min(xs) == pytest.approx(20.3, abs=0.02) and max(xs) == pytest.approx(79.7, abs=0.02)
+    assert min(ys) == pytest.approx(30.3, abs=0.02) and min(zs) == pytest.approx(-7.8, abs=1e-3)
+    r, t = run(_ocm([fig, _q(274, "OCM SCHLICHTEN SEITE")]))
+    pts = feed_pts(t)
+    assert max(p[0] for p in pts) == pytest.approx(80, abs=0.02)
+    assert min(p[2] for p in pts) == pytest.approx(-8, abs=1e-3)
+
+
+def test_ocm_island_with_boundary():
+    fig = _q(1272, "OCM KREIS", Q650=1, Q223=36, Q201=-5)
+    bnd = _q(1281, "OCM BEGRENZUNG RECHTECK", Q651=80, Q652=80)
+    r, t = run(_ocm([fig, bnd, _q(272, "OCM SCHRUPPEN", Q202=5)]))
+    pts = feed_pts(t)
+    assert min(math.hypot(p[0] - 50, p[1] - 50) for p in pts) >= 23 - 0.02  # Insel R18 + Werkzeug R5
+    assert any(math.hypot(p[0] - 50, p[1] - 50) > 35 for p in pts)
+
+
+def test_ocm_contour_and_chamfer():
+    contour = ("90 LBL 1\n91 L X+10 Y+10 RL\n92 L X+40\n93 L Y+60\n94 L X+10\n95 L Y+10\n96 LBL 0\n")
+    defs = ["CYCL DEF 14.0 KONTUR", "CYCL DEF 14.1 KONTURLABEL 1", _q(271, "OCM KONTURDATEN", Q201=-6),
+            _q(277, "OCM ANFASEN", Q353=-2, Q359=0.5)]
+    r, t = run(_ocm(defs, call="CYCL CALL", tool=4, extra=contour))
+    pts = feed_pts(t)
+    # Fasenbreite 0,5, Spitze -2, 90°: Mittelpunkt 1,5 mm innerhalb der Wand
+    assert min(p[0] for p in pts) == pytest.approx(11.5, abs=0.02)
+    assert max(p[1] for p in pts) == pytest.approx(58.5, abs=0.02)
+    assert min(p[2] for p in pts) == pytest.approx(-2, abs=1e-3)
+
+
+def test_cycle_def_single_line_params():
+    text = cyc(200, "BOHREN", {}).replace(
+        "CYCL DEF 200 BOHREN ~\n", "CYCL DEF 200 BOHREN Q200=+2 Q201=-12 Q206=+150 Q202=+5 Q210=+0 Q203=+0 Q204=+50\n")
+    r, t = run(text)
+    assert min(p[2] for p in feed_pts(t)) == pytest.approx(-12)
+
+
+def _ct_prog(c270, c25_or_275, contour, tool=2):
+    return (f"0 BEGIN PGM T MM\n1 TOOL CALL {tool} Z S3000 F500\n2 L Z+100 R0 FMAX M3\n"
+            f"3 CYCL DEF 14.0 KONTUR\n4 CYCL DEF 14.1 KONTURLABEL 1\n"
+            + (f"5 {c270}\n" if c270 else "") + f"6 {c25_or_275}\n7 CYCL CALL\n8 L Z+100 FMAX M30\n"
+            f"9 LBL 1\n{contour}LBL 0\n10 END PGM T MM\n")
+
+
+SLOT_LINE = "L X+10 Y+20 R0\nL X+70\n"
+
+
+def test_275_slot_width_and_depth():
+    c = _q(275, "KONTURNUT WIRBELFR.", Q219=14, Q201=-6, Q202=3, Q436=2, Q368=0.2, Q369=0, Q203=0, Q200=2, Q204=20)
+    r, t = run(_ct_prog(None, c, SLOT_LINE))
+    pts = feed_pts(t)
+    ys = [p[1] for p in pts]
+    assert min(ys) == pytest.approx(20 - 2, abs=0.02) and max(ys) == pytest.approx(20 + 2, abs=0.02)  # 7 - R5
+    assert min(p[0] for p in pts) == pytest.approx(8, abs=0.02) and max(p[0] for p in pts) == pytest.approx(72, abs=0.02)
+    assert min(p[2] for p in pts) == pytest.approx(-6)
+
+
+def test_275_contour_is_wall_with_rl():
+    c = _q(275, "KONTURNUT WIRBELFR.", Q219=14, Q201=-6, Q202=6, Q436=2, Q368=0, Q203=0, Q200=2, Q204=20)
+    ct = _q(270, "KONTURZUG-DATEN", Q390=1, Q391=1, Q392=8, Q393=90, Q394=0)
+    r, t = run(_ct_prog(ct, c, SLOT_LINE))
+    ys = [p[1] for p in feed_pts(t)]
+    # RL: Nut links der Kontur (Richtung +X) -> Y 20..34, Werkzeugmitte 25..29
+    assert min(ys) == pytest.approx(25, abs=0.02) and max(ys) == pytest.approx(29, abs=0.02)
+
+
+@pytest.mark.parametrize("q390,q391,q15", [(1, 1, 1), (1, 2, 1), (2, 1, -1), (3, 2, -1), (2, 0, 1)])
+def test_25_with_270_approach(q390, q391, q15, tmp_path):
+    ct = _q(270, "KONTURZUG-DATEN", Q390=q390, Q391=q391, Q392=8, Q393=60, Q394=6)
+    c25 = _q(25, "KONTUR-ZUG", Q1=-4, Q3=0, Q5=0, Q7=20, Q10=-4, Q11=200, Q12=500, Q15=q15)
+    r, t = run(_ct_prog(ct, c25, "L X+10 Y+20 R0\nL X+60\nCR X+80 Y+40 R+20 DR+\nL Y+60\n"))
+    pts = feed_pts(t)
+    on = [p for p in pts if 20 < p[0] < 55]  # gerades Stück entlang Y20
+    side = {0: 0, 1: 1, 2: -1}[q391]
+    assert all(abs(p[1] - (20 + side * 5)) < 0.02 for p in on if abs(p[2] + 4) < 1e-6 and abs(p[1] - 20) < 6)
+    if os.environ.get("CYCLO_RS274"):
+        from test_against_linuxcnc import _endpoints_rs274_tbl
+
+        ref = _endpoints_rs274_tbl(r.gcode, tmp_path, os.path.join(HERE, "tools.tbl"))
+        mine = [m.points[-1][:3] for m in t.moves]
+        j = 0
+        for k, q in enumerate(ref):
+            while j < len(mine) and max(abs(a - b) for a, b in zip(mine[j], q)) > 5e-2:
+                j += 1
+            assert j < len(mine), f"Punkt {k} {q} nicht im Tracer gefunden"
+            j += 1
+
+
+def _engrave_prog(text, **q):
+    from cyclo.dialog.cycles import template_for
+
+    t = template_for(225).replace('QS500=""', f'QS500="{text}"')
+    for k, v in q.items():
+        t = re.sub(rf"(Q{k[1:]}=)[+-][\d.]+", lambda m: m.group(1) + f"{v:+g}", t)
+    return f"0 BEGIN PGM T MM\n1 TOOL CALL 4 Z S3000 F500\n2 L Z+100 R0 FMAX M3\n3 {t}\n4 L X+20 Y+10 FMAX M99\n5 END PGM T MM\n"
+
+
+def test_225_engrave_line_size_and_depth():
+    r, t = run(_engrave_prog("HI 7", Q513=12, Q514=0.5, Q201=-0.3, Q202=0.1, Q367=1))
+    pts = feed_pts(t)
+    # Raster 4x6, 2 mm/Einheit, Lücke 0,5*12/3 = 2 mm: H 8 + 2 + I 4 + 2 + Leer 6 + 2 + 7 8 = 32 mm
+    assert min(p[0] for p in pts) == pytest.approx(20) and max(p[0] for p in pts) == pytest.approx(20 + 32)
+    assert min(p[1] for p in pts) == pytest.approx(10) and max(p[1] for p in pts) == pytest.approx(22)
+    assert sorted({round(p[2], 3) for p in pts}) == [-0.3, -0.2, -0.1]
+
+
+def test_225_engrave_on_arc_and_maxlen():
+    r, t = run(_engrave_prog("ABC", Q513=6, Q516=1, Q517=30, Q201=-0.2, Q202=0.2))
+    rad = [math.hypot(p[0] - 20, p[1] - 10) for p in feed_pts(t)]
+    assert min(rad) == pytest.approx(30, abs=1e-3) and max(rad) <= 36 + 1e-3
+    r, t = run(_engrave_prog("ABCDEFGH", Q513=10, Q574=40, Q201=-0.2, Q202=0.2))
+    xs = [p[0] for p in feed_pts(t)]
+    assert max(xs) - min(xs) == pytest.approx(40, abs=1e-3)
+
+
+def test_225_text_param_roundtrip():
+    from cyclo.dialog.cycles import REGISTRY
+    from cyclo.dialog.format import cycle_values, format_cycle_block
+
+    lines = format_cycle_block("3 CYCL DEF 225 GRAVIEREN", REGISTRY[225], {500: "Teil 4", 513: "8"})
+    assert lines[1].strip().startswith('QS500="Teil 4"')
+    vals = cycle_values(lines, 0, len(lines) - 1)
+    assert vals[500][1] == '"Teil 4"' and vals[513][1] == "+8"
+    with pytest.raises(AssertionError):
+        run(_engrave_prog("A{B"))

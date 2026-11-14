@@ -1,10 +1,10 @@
-# linuxcncTNC
+# LCNC-Cyclo
 
 Fork von [LinuxCNC](https://github.com/LinuxCNC/linuxcnc) mit einer werkstattorientierten
 Oberfläche im TNC7-Aufbau, Klartext-Programmierung und Zyklen – LinuxCNC bleibt darunter
-unverändert die Steuerung. Einstieg: [tnc/README.md](tnc/README.md),
-Konzept: [tnc/ARCHITEKTUR.md](tnc/ARCHITEKTUR.md), 5-Achs-Simulationsmaschine:
-[configs/sim/tnc/tnc7_5achs](configs/sim/tnc/tnc7_5achs/), CAD-Kern: [solidcraft/](solidcraft/).
+unverändert die Steuerung. Einstieg: [cyclo/README.md](cyclo/README.md),
+Konzept: [cyclo/ARCHITEKTUR.md](cyclo/ARCHITEKTUR.md), 5-Achs-Simulationsmaschine:
+[configs/sim/cyclo/cyclo_5achs](configs/sim/cyclo/cyclo_5achs/), CAD-Kern: [solidcraft/](solidcraft/).
 
 ---
 

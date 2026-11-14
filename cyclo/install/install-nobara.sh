@@ -329,6 +329,12 @@ for f in "$HOME/.local/bin/"cyclo-*; do
 done
 sudo find /usr/local/bin -maxdepth 1 \( -name 'cyclo-*' -o -name 'tnc-*' \) -xtype l -delete   # verwaiste Verknüpfungen
 
+# Maschinentastatur (Arduino Giga): udev-Regel -> /dev/cyclo-tastatur, Upload-Rechte, Gruppe dialout
+sudo install -m 644 "$CYCLO_DIR/cyclo/firmware/99-cyclo-tastatur.rules" /etc/udev/rules.d/
+sudo rm -f /etc/udev/rules.d/99-tnc-tastatur.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger || true
+id -nG "$USER" | grep -qw dialout || { sudo usermod -aG dialout "$USER"; warn "Gruppe dialout ergänzt – einmal ab- und wieder anmelden."; }
+
 # --- 7. Tests --------------------------------------------------------------
 if [ $RUN_TESTS -eq 1 ]; then
   info "Tests (Dialog, Zyklen, Simulation, Abgleich mit rs274)"

@@ -85,7 +85,9 @@ die Oberfläche bietet danach den Neustart an.
 
 **Diagnose** (ebenfalls unter Einstell., nur mit LinuxCNC): HAL-Anzeige (halshow), HAL-Oszilloskop
 (halscope), HAL-Messgerät (halmeter), Achsen einstellen/PID (emccalib) und Latenztest – jeweils als
-eigenes Fenster, soweit in der Installation vorhanden.
+eigenes Fenster, soweit in der Installation vorhanden. Liegen im Ordner der INI gespeicherte Watch-Listen
+(`*.halshow`, in halshow über *File → Save Watch List*), gibt es für jede einen eigenen Knopf, der halshow
+gleich mit dieser Liste öffnet.
 
 ## Schritt vor dem Start
 

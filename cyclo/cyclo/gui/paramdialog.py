@@ -215,6 +215,16 @@ def tools(ini_path):
          if tcl else ["emccalib"]),
         ("Latenztest", ["latency-histogram", "--nobase", "--sbinterval", "1000000"]),
     ]
+    # gespeicherte Watch-Listen (*.halshow) im Ordner der INI: halshow gleich damit öffnen
+    if ini_path:
+        base = os.path.dirname(ini_path)
+        try:
+            names = sorted(n for n in os.listdir(base) if n.endswith(".halshow"))
+        except OSError:
+            names = []
+        hs = cand[0][1]
+        for n in names:
+            cand.insert(1, (f"HAL-Anzeige: {n[:-8]}", hs + [os.path.join(base, n)]))
     out = []
     for title, cmd in cand:
         exe = cmd[0]

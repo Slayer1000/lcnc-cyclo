@@ -75,3 +75,14 @@ def test_dialog_unlock_levels(tmp_path):
     dlg._unlock()
     assert mp.MACHINE in dlg.unlocked and dlg.save_btn.isEnabled()
     dlg.close()
+
+
+def test_halshow_watchlists_offered(tmp_path, monkeypatch):
+    from cyclo.gui import paramdialog
+
+    (tmp_path / "m.ini").write_text("[EMC]\n")
+    (tmp_path / "achsen.halshow").write_text("pin+joint.0.pos-fb\n")
+    monkeypatch.setattr(paramdialog.shutil, "which", lambda exe: "/usr/bin/" + exe)
+    titles = {t: c for t, c in paramdialog.tools(str(tmp_path / "m.ini"))}
+    assert titles["HAL-Anzeige: achsen"] == ["halshow", str(tmp_path / "achsen.halshow")]
+    assert "HAL-Anzeige (halshow)" in titles

@@ -16,9 +16,10 @@ Axis.
 
 ## Hinweise
 
-* **TCP:** An dieser Maschine schaltet `M429` die TCP-Kinematik ein (switchkins Typ 0 = 5axiskins) und
-  `M428` aus – umgekehrt zur LinuxCNC-Beispielkonfiguration. Deshalb steht in `[CYCLO]`
-  `M128 = M429`, `M129 = M428`, `TCP_PIN = kinstype.is-0`.
+* **TCP:** wie in der LinuxCNC-Dokumentation `M428` = TCP ein (switchkins Typ 0 = 5axiskins),
+  `M429` = TCP aus (Typ 1 = Identität). Früher war es an dieser Maschine umgekehrt (Remaps geändert am
+  14.11.2026) – eigene Programme, die `M429` für TCP ein benutzen, auf `M428` umstellen.
+  `[CYCLO]`: `M128 = M428`, `M129 = M429`, `TCP_PIN = kinstype.is-0`.
 * In der alten `custom_postgui.hal` waren *Druckluft 4 bar* und *6 bar* an den Leuchten vertauscht
   beschriftet; auf der Seite gehört jede Leuchte zum gleichnamigen Signal.
 * *Taster ein* ist jetzt ein Schalter (der alte PyVCP-Knopf war ein Taster). Der unbenutzte Knopf

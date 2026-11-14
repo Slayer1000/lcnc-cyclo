@@ -11,12 +11,12 @@ RED = "#d23b2f"
 def build(page):
     top = page.row()
 
-    # --- Kinematik (switchkins): an dieser Maschine schaltet M429 TCP ein, M428 aus
+    # --- Kinematik (switchkins): M428 = TCP ein (Typ 0), M429 = TCP aus (Typ 1)
     k = top.group("Kinematik")
     k.state("Aktiv", {"kins-0": "TCP ein", "kins-1": "TCP aus", "kins-2": "Benutzer"})
     r = k.row()
-    r.button(None, "TCP ein (M429)", mdi="M429")
-    r.button(None, "TCP aus (M428)", mdi="M428")
+    r.button(None, "TCP ein (M428)", mdi="M428")
+    r.button(None, "TCP aus (M429)", mdi="M429")
     k.number("pivot-len", "Drehpunkt (Pivot + Werkzeuglänge)", fmt="{:.3f}", unit="mm")
 
     # --- Gelenkwerte

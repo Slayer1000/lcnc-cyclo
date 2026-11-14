@@ -83,6 +83,12 @@ class LinuxCncBackend(Backend):
             st.actual[i] = pos[i] - off[i]
             st.commanded[i] = s.position[i] - off[i]
             st.dtg[i] = s.dtg[i]
+        if s.motion_mode != linuxcnc.TRAJ_MODE_TELEOP and not all(s.homed[j] for j in range(s.joints)):
+            # vor dem Referenzieren rechnet LinuxCNC keine Achspositionen: Gelenkwerte anzeigen (wie Axis)
+            jp = s.joint_actual_position
+            for j, a in enumerate(self.axes):
+                i = "XYZABCUVW".index(a)
+                st.machine[i] = st.actual[i] = st.commanded[i] = jp[j]
         # LinuxCNC meldet die Referenz je Gelenk; Gelenke folgen der Reihenfolge in COORDINATES
         homed = [False] * 9
         for j, a in enumerate(self.axes):
@@ -165,20 +171,36 @@ class LinuxCncBackend(Backend):
         self.cmd.teleop_enable(0)
         self.cmd.home(joint)
 
-    def _teleop(self):
+    def _jog_target(self, axis):
+        """(Gelenkbetrieb?, Nummer). Achsweise (Teleop) geht erst, wenn alle Gelenke referenziert sind –
+        vorher tippt LinuxCNC nur gelenkweise; das Gelenk folgt der Reihenfolge in [TRAJ] COORDINATES."""
         self._mode(linuxcnc.MODE_MANUAL)
-        self.cmd.teleop_enable(1)
+        s = self.stat
+        all_homed = all(s.homed[j] for j in range(s.joints))
+        teleop = s.motion_mode == linuxcnc.TRAJ_MODE_TELEOP
+        if all_homed:
+            if not teleop:
+                self.cmd.teleop_enable(1)
+                self.cmd.wait_complete()
+            return False, axis
+        if teleop:
+            self.cmd.teleop_enable(0)
+            self.cmd.wait_complete()
+        letter = "XYZABCUVW"[axis]
+        return True, self.axes.index(letter) if letter in self.axes else axis
 
     def jog_cont(self, axis, direction, speed):
-        self._teleop()
-        self.cmd.jog(linuxcnc.JOG_CONTINUOUS, False, axis, direction * speed / 60.0)
+        joint, n = self._jog_target(axis)
+        self._jogging = (joint, n)
+        self.cmd.jog(linuxcnc.JOG_CONTINUOUS, joint, n, direction * speed / 60.0)
 
     def jog_incr(self, axis, direction, speed, step):
-        self._teleop()
-        self.cmd.jog(linuxcnc.JOG_INCREMENT, False, axis, direction * speed / 60.0, step)
+        joint, n = self._jog_target(axis)
+        self.cmd.jog(linuxcnc.JOG_INCREMENT, joint, n, direction * speed / 60.0, step)
 
     def jog_stop(self, axis):
-        self.cmd.jog(linuxcnc.JOG_STOP, False, axis)
+        joint, n = getattr(self, "_jogging", (False, axis))
+        self.cmd.jog(linuxcnc.JOG_STOP, joint, n)
 
     def mdi(self, lines):
         self._mode(linuxcnc.MODE_MDI)

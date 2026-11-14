@@ -1,0 +1,1304 @@
+#!/usr/bin/env bash
+# ---------------------------------------------------------------------------
+# LCNC Cyclo – Steuerungsrechner an der Maschine (Debian 13, EtherCAT, Kiosk)
+#
+# Netzwerk: Bei der Installation NUR das Kabel fürs Internet/Firmennetz stecken.
+# EtherCAT- und Mesa-Kabel erst einstecken, wenn das Skript dazu auffordert – die
+# Karten werden daran erkannt, heißen danach fest "ecat0" bzw. "mesa0" und sind
+# per Firewall vom übrigen Netz getrennt (Prüfung: cyclo-netzcheck).
+#
+# Voraussetzung: frische Debian-13-Minimalinstallation (netinst, in tasksel NUR
+# "SSH-Server" und "Standard-Systemwerkzeuge", KEIN Desktop), ein normaler
+# Benutzer mit sudo-Rechten, Internet.
+#
+# Ablauf (das Skript erkennt selbst, wo es steht – einfach erneut starten):
+#   Lauf 1: Systemupdate + PREEMPT_RT-Kernel + Startbild/GRUB -> Neustart
+#   Lauf 2: LCNC Cyclo bauen (über install-debian13.sh), IgH-EtherCAT-Master,
+#           linuxcnc-ethercat (lcec) gegen den eigenen 2.10-Stand bauen,
+#           udev-Regeln, Kiosk-Autostart direkt in die Cyclo-Oberfläche
+#
+# Aufruf (als normaler Benutzer, NICHT als root):
+#   bash cyclo/install/install-maschine-debian13.sh [Optionen]
+#
+# Optionen:
+#   --nic IFACE        Netzwerkkarte für EtherCAT vorgeben (sonst: Kabel einstecken, wird erkannt)
+#   --mesa / --no-mesa Mesa-Ethernet-Karte (7I96 …) mit einrichten / nicht fragen
+#   --mesa-ip IP       IP der Mesa-Karte (Standard 192.168.1.121, Rechner bekommt .1)
+#   --mesa-nic IFACE   Netzwerkkarte für die Mesa vorgeben (sonst: Kabel einstecken)
+#   --ini PFAD         INI der Maschine (Standard: ~/linuxcnc/configs/Mikron/Mikron.ini)
+#   --isolcpus LISTE   CPU-Kerne für Echtzeit reservieren, z. B. 2,3 (erst nach Latenztest!)
+#   --ssh              Git über SSH (Push von der Maschine); Standard ist HTTPS (nur lesen)
+#   --no-kiosk         keinen Autostart einrichten
+#   --no-splash        kein Startbild / GRUB unverändert lassen
+#   --skip-build       LCNC Cyclo nicht neu bauen (schon gebaut)
+#
+# Notausstieg aus dem Kiosk: Strg+Alt+F2 (Textkonsole) oder per SSH;
+#   touch ~/.cyclo-kiosk-aus  -> beim nächsten Start kein Autostart der Oberfläche
+# ---------------------------------------------------------------------------
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+CYCLO_DIR="$(git -C "$HERE" rev-parse --show-toplevel 2>/dev/null || true)"
+[ -n "$CYCLO_DIR" ] && [ -d "$CYCLO_DIR/cyclo/cyclo" ] || CYCLO_DIR="${CYCLO_DIR_OVERRIDE:-$HOME/lcnc-cyclo}"
+LCEC_DIR="$HOME/linuxcnc-ethercat"
+LCEC_REPO="https://github.com/linuxcnc-ethercat/linuxcnc-ethercat.git"
+LCEC_APT="https://linuxcnc-ethercat.github.io/apt"
+
+NIC=""
+MESA=ask
+MESA_IP=""
+MESA_NIC=""
+INI="$HOME/linuxcnc/configs/Mikron/Mikron.ini"
+ISOLCPUS=""
+KIOSK=1
+SPLASH=1
+BUILD=1
+ORIG_ARGS="$*"
+USE_SSH=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --nic)        NIC="$2"; shift ;;
+    --mesa)       MESA=1 ;;
+    --no-mesa)    MESA=0 ;;
+    --mesa-ip)    MESA=1; MESA_IP="$2"; shift ;;
+    --mesa-nic)   MESA=1; MESA_NIC="$2"; shift ;;
+    --ini)        INI="$(readlink -f "$2")"; shift ;;
+    --isolcpus)   ISOLCPUS="$2"; shift ;;
+    --ssh)        USE_SSH=1 ;;
+    --no-kiosk)   KIOSK=0 ;;
+    --no-splash)  SPLASH=0 ;;
+    --skip-build) BUILD=0 ;;
+    -h|--help)    sed -n 2,32p "$0"; exit 0 ;;
+    *) echo "Unbekannte Option: $1" >&2; exit 1 ;;
+  esac
+  shift
+done
+PASS_ARGS=(--no-tests)
+[ $USE_SSH -eq 1 ] || PASS_ARGS+=(--https)
+
+write_assets() {  # Startbild-Dateien (Logo, Plymouth-Theme) – im Skript eingebettet, damit es auch allein läuft
+  local d="$1"; mkdir -p "$d"
+  cat > "$d/lcnc-cyclo.plymouth" <<'ASSET_EOF'
+[Plymouth Theme]
+Name=LCNC-Cyclo
+Description=Startbild der LCNC-Cyclo-Steuerung
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/lcnc-cyclo
+ScriptFile=/usr/share/plymouth/themes/lcnc-cyclo/lcnc-cyclo.script
+ASSET_EOF
+  cat > "$d/lcnc-cyclo.script" <<'ASSET_EOF'
+# Startbild LCNC-Cyclo: Logo mittig, darunter ein laufender Balken wie beim Hochlauf einer Steuerung
+Window.SetBackgroundTopColor(0.086, 0.098, 0.110);     # #16191c
+Window.SetBackgroundBottomColor(0.086, 0.098, 0.110);
+
+logo.image = Image("logo.png");
+scale = 1;
+if (logo.image.GetWidth() > Window.GetWidth() * 0.8)
+  scale = Window.GetWidth() * 0.8 / logo.image.GetWidth();
+logo.image = logo.image.Scale(logo.image.GetWidth() * scale, logo.image.GetHeight() * scale);
+logo.sprite = Sprite(logo.image);
+logo.x = Window.GetX() + Window.GetWidth() / 2 - logo.image.GetWidth() / 2;
+logo.y = Window.GetY() + Window.GetHeight() / 2 - logo.image.GetHeight() / 2 - 40;
+logo.sprite.SetPosition(logo.x, logo.y, 1);
+
+bar_w = logo.image.GetWidth() * 0.6;
+bar_h = 6;
+bar_x = Window.GetX() + Window.GetWidth() / 2 - bar_w / 2;
+bar_y = logo.y + logo.image.GetHeight() + 40;
+track.sprite = Sprite(Image("track.png").Scale(bar_w, bar_h));
+track.sprite.SetPosition(bar_x, bar_y, 1);
+runner.image = Image("runner.png").Scale(bar_w / 5, bar_h);
+runner.sprite = Sprite(runner.image);
+runner.sprite.SetPosition(bar_x, bar_y, 2);
+
+status.sprite = Sprite();
+status.sprite.SetPosition(bar_x, bar_y + 24, 2);
+
+t = 0;
+fun refresh_callback() {
+  t = t + 1;
+  pos = (t * 4) % (bar_w + bar_w / 5);
+  runner.sprite.SetX(bar_x + pos - bar_w / 5);
+  if (pos < bar_w / 5 || pos > bar_w)
+    runner.sprite.SetOpacity(0);
+  else
+    runner.sprite.SetOpacity(1);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# Meldungen (z. B. Dateisystemprüfung) klein unter dem Balken anzeigen
+fun message_callback(text) {
+  status.sprite.SetImage(Image.Text(text, 0.56, 0.59, 0.62));
+}
+Plymouth.SetMessageFunction(message_callback);
+
+# Passwortabfrage (z. B. verschlüsselte Platte) – sonst unbenutzt
+fun display_password_callback(prompt, bullets) {
+  status.sprite.SetImage(Image.Text(prompt + "  " + bullets, 0.89, 0.91, 0.92));
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+ASSET_EOF
+  base64 -d > "$d/logo.png" <<'ASSET_EOF'
+iVBORw0KGgoAAAANSUhEUgAAA8AAAAFACAYAAABz+RVqAAAABmJLR0QA/wD/AP+gvaeTAAAgAElE
+QVR4nOzdeXhcZdk/8O99zkyW7rRNmkyTZmlLS8MiFChtUgi7ICiogIDKK4KyqK90QxA1+GNtQ9Ei
+ICIvqCAKCgICAiqlTVuBspYWStomadYmXeiSNpmZc+7fH0nrJF2SmTkzZ2by/VxXL5hnzvM89yxJ
+zn3OswBERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERE
+RERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERE
+RERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERE
+RERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERE
+RERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERE
+RERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERE
+RERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERE
+REREREREREREREREREREREREREREREREREREREREREREREREROQecTuAeDv6rLMGDw4YZYaN42zB
+JEAni0oWRA+DYjAEaW7HSElM4YegHSrbVLQNkE8MxVo1rXd2eWTZh6++2u52iEREREREA9WASIBP
+KD83xyv2ZVC9EMA0AF63Y6IBqCs5fktUn/GL58m3F7/U4nZIREREREQDSUonwKWnnH2qCmYDOBuA
+x+14iEIEAfxDxahc8frLb7gdDBERERHRQJCSCfBJ5WefYQA/BzDd7ViI+iKQZWrYP13+71f/7XYs
+RERERESpLKUS4OmnnTcWVmChCC4+1HHBYBD+zg4EAwEErQAsKwi1FLba8QuWUpYhBsQ0YJomPKYX
+Xq8X3vR0eDx9jbzXP4lXZy977bWmOIVKRERERDSgpEwCPP2Uz18q0F9DMOxAzwcDfuzevRudHbth
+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
+AAAAAH4BvU7UeYWODIgAAAAASUVORK5CYII=
+ASSET_EOF
+  base64 -d > "$d/track.png" <<'ASSET_EOF'
+iVBORw0KGgoAAAANSUhEUgAAAEAAAAAGAQMAAABJpgrsAAAAIGNIUk0AAHomAACAhAAA+gAAAIDo
+AAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGUExURTpAR////14Ig9sAAAABYktHRAH/Ai3eAAAAB3RJ
+TUUH6gsOBycxYlBwvAAAAAxJREFUCNdjYCAHAAAANgABZ1emcgAAAABJRU5ErkJggg==
+ASSET_EOF
+  base64 -d > "$d/runner.png" <<'ASSET_EOF'
+iVBORw0KGgoAAAANSUhEUgAAAEAAAAAGAQMAAABJpgrsAAAAIGNIUk0AAHomAACAhAAA+gAAAIDo
+AAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGUExURTuL4P///9stqAgAAAABYktHRAH/Ai3eAAAAB3RJ
+TUUH6gsOBycxYlBwvAAAAAxJREFUCNdjYCAHAAAANgABZ1emcgAAAABJRU5ErkJggg==
+ASSET_EOF
+}
+
+ASSETS="$HERE/maschine/plymouth/lcnc-cyclo"
+if [ ! -f "$ASSETS/logo.png" ]; then
+  ASSETS="$(mktemp -d)/lcnc-cyclo"
+  write_assets "$ASSETS"
+fi
+
+info() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
+warn() { printf '\033[1;33m[!] %s\033[0m\n' "$*"; }
+fail() { printf '\033[1;31m[X] %s\033[0m\n' "$*" >&2; exit 1; }
+
+# --- 0. Vorprüfungen -------------------------------------------------------
+[ "$(id -u)" -ne 0 ] || fail "Bitte als normaler Benutzer starten (sudo wird intern benutzt)."
+command -v sudo >/dev/null || fail "sudo fehlt. Als root: apt install sudo && usermod -aG sudo $USER  (danach neu anmelden)"
+. /etc/os-release
+[ "${VERSION_CODENAME:-}" = "trixie" ] || fail "Dieses Skript ist für Debian 13 (trixie). Gefunden: ${PRETTY_NAME:-?}"
+[ "$(dpkg --print-architecture)" = "amd64" ] || warn "Nicht amd64 – RT-Kernel-Paketname ggf. anders."
+sudo -v
+export DEBIAN_FRONTEND=noninteractive
+
+# --- 1. Lauf 1: RT-Kernel + Startbild --------------------------------------
+running_rt() { uname -v | grep -q PREEMPT_RT; }
+
+setup_grub() {
+  info "GRUB: kein Menü, ruhiger Start mit Startbild"
+  local cmd="quiet splash loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0"
+  [ -n "$ISOLCPUS" ] && cmd="$cmd isolcpus=$ISOLCPUS nohz_full=$ISOLCPUS rcu_nocbs=$ISOLCPUS"
+  [ -f /etc/default/grub.orig-cyclo ] || sudo cp /etc/default/grub /etc/default/grub.orig-cyclo
+  sudo sed -i \
+    -e 's/^#\?GRUB_TIMEOUT=.*/GRUB_TIMEOUT=0/' \
+    -e 's/^#\?GRUB_TIMEOUT_STYLE=.*/GRUB_TIMEOUT_STYLE=hidden/' \
+    -e "s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT=\"$cmd\"/" \
+    /etc/default/grub
+  grep -q '^GRUB_TIMEOUT_STYLE=' /etc/default/grub || echo 'GRUB_TIMEOUT_STYLE=hidden' | sudo tee -a /etc/default/grub >/dev/null
+  sudo update-grub
+  echo "Originale GRUB-Einstellung gesichert: /etc/default/grub.orig-cyclo"
+  echo "Menü bei Bedarf: beim Einschalten Shift bzw. Esc gedrückt halten."
+}
+
+setup_splash() {
+  info "Startbild (Plymouth) einrichten"
+  sudo apt-get install -y --no-install-recommends plymouth plymouth-themes plymouth-label
+  sudo mkdir -p /usr/share/plymouth/themes/lcnc-cyclo
+  sudo cp "$ASSETS/"* /usr/share/plymouth/themes/lcnc-cyclo/
+  sudo mkdir -p /usr/local/share/lcnc-cyclo
+  sudo cp "$ASSETS/logo.png" /usr/local/share/lcnc-cyclo/logo.png
+  sudo plymouth-set-default-theme lcnc-cyclo
+  sudo update-initramfs -u -k all   # alle Kernel, auch der frisch installierte RT-Kernel
+}
+
+if ! running_rt; then
+  info "Lauf 1: System aktualisieren und PREEMPT_RT-Kernel installieren"
+  sudo apt-get update
+  sudo apt-get -y full-upgrade
+  sudo apt-get install -y --no-install-recommends \
+    linux-image-rt-amd64 linux-headers-rt-amd64 git curl ca-certificates gpg
+  [ $SPLASH -eq 1 ] && setup_splash
+  if [ $SPLASH -eq 1 ]; then setup_grub; else sudo update-grub; fi
+  cat <<EOF
+
+$(printf '\033[1;32m')Lauf 1 fertig.$(printf '\033[0m') Jetzt neu starten – danach dieses Skript noch einmal
+mit denselben Optionen aufrufen:
+  sudo reboot
+  bash $(readlink -f "$0") $ORIG_ARGS
+EOF
+  read -rp "Jetzt neu starten? [J/n] " ans
+  [[ "$ans" =~ ^[nN]$ ]] || sudo reboot
+  exit 0
+fi
+info "Echtzeitkernel läuft: $(uname -r)"
+
+# Standard-Kernel (ohne RT) entfernen: so startet GRUB immer den RT-Kernel und das System bleibt schlank
+STOCK="$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' 'linux-image-*' 'linux-headers-*' 2>/dev/null \
+  | awk '$1=="ii"{print $2}' | grep -E -- '-amd64$' | grep -v -- 'rt-amd64$' || true)"
+if [ -n "$STOCK" ]; then
+  info "Standard-Kernel ohne Echtzeit entfernen"
+  echo "$STOCK" | sed 's/^/  /'
+  sudo apt-get purge -y $STOCK
+  sudo update-grub
+fi
+
+# --- 2. LCNC Cyclo bauen --------------------------------------------------
+if [ $BUILD -eq 1 ]; then
+  info "LCNC Cyclo (LinuxCNC 2.10 + Oberfläche) bauen – über install-debian13.sh"
+  INSTALLER="$HERE/install-debian13.sh"
+  if [ ! -f "$INSTALLER" ]; then
+    # Skript wurde einzeln heruntergeladen: Repo holen und dessen Installer benutzen
+    if [ ! -d "$CYCLO_DIR/.git" ]; then
+      if [ $USE_SSH -eq 1 ]; then URL="git@github.com:Slayer1000/lcnc-cyclo.git"
+      else URL="https://github.com/Slayer1000/lcnc-cyclo.git"; fi
+      git clone --depth 1 --branch master "$URL" "$CYCLO_DIR"
+    fi
+    INSTALLER="$CYCLO_DIR/cyclo/install/install-debian13.sh"
+  fi
+  CYCLO_DIR="$CYCLO_DIR" bash "$INSTALLER" "${PASS_ARGS[@]}"
+fi
+[ -x "$CYCLO_DIR/bin/halcompile" ] || fail "LinuxCNC-Build in $CYCLO_DIR nicht gefunden (bin/halcompile fehlt)."
+
+# Hat das Update einen neueren RT-Kernel gebracht? Dann erst neu starten, sonst baut
+# DKMS das EtherCAT-Modul für den falschen Kernel.
+newest="$(ls -1 /boot/vmlinuz-*-rt-amd64 2>/dev/null | sed 's#.*/vmlinuz-##' | sort -V | tail -1)"
+if [ -n "$newest" ] && [ "$newest" != "$(uname -r)" ]; then
+  fail "Neuer RT-Kernel $newest installiert, läuft aber noch $(uname -r). Neu starten, dann mit --skip-build weiter."
+fi
+
+# --- 3. IgH-EtherCAT-Master aus dem linuxcnc-ethercat-apt-Repo ------------
+info "EtherCAT-Master installieren"
+sudo apt-get install -y --no-install-recommends curl gpg ca-certificates \
+  "linux-headers-$(uname -r)" libexpat1-dev libfuse3-dev pkg-config
+if [ ! -f /usr/share/keyrings/linuxcnc-ethercat-apt.gpg ]; then
+  curl -fsSL "$LCEC_APT/linuxcnc-ethercat-apt.gpg" | sudo tee /usr/share/keyrings/linuxcnc-ethercat-apt.gpg >/dev/null
+fi
+echo "deb [signed-by=/usr/share/keyrings/linuxcnc-ethercat-apt.gpg] $LCEC_APT trixie main" \
+  | sudo tee /etc/apt/sources.list.d/linuxcnc-ethercat.list >/dev/null
+sudo apt-get update
+sudo apt-get install -y ethercat-master
+# Entwicklungsdateien (Header/Lib) für den lcec-Build – Paketname je nach Stand
+sudo apt-get install -y libethercat-dev 2>/dev/null \
+  || sudo apt-get install -y etherlabmaster-dev 2>/dev/null \
+  || [ -f /usr/include/ecrt.h ] \
+  || fail "EtherCAT-Header (ecrt.h) nicht gefunden – Paketnamen im Repo prüfen: apt-cache search ethercat"
+# Das lcec-Paket NICHT installieren: es ist gegen das offizielle LinuxCNC 2.9 gebaut.
+if dpkg -s linuxcnc-ethercat >/dev/null 2>&1; then
+  warn "Paket linuxcnc-ethercat ist installiert (gegen 2.9 gebaut) – wird entfernt."
+  sudo apt-get remove -y linuxcnc-ethercat
+fi
+
+# --- 3b. Netzwerkkarten per Einstecken erkennen ----------------------------
+# Bis hierher hängt nur das Internet-/Firmennetz am Rechner. Die Karte, an der auf
+# Aufforderung ein Kabel eingesteckt wird, wird zur EtherCAT- bzw. Mesa-Karte.
+INET_IF="$(ip -o route show default 2>/dev/null | awk '{print $5; exit}')"
+[ -n "$INET_IF" ] || fail "Keine Internetverbindung (keine Standardroute). Erst das Netzwerkkabel fürs Internet/Firmennetz stecken."
+echo "Internet/Firmennetz läuft über: $INET_IF"
+TAKEN=" $INET_IF "          # schon vergebene Karten
+
+is_phys_nic() {  # echte Ethernet-Karte (kein lo, WLAN, Bridge, VPN …)
+  [ -e "/sys/class/net/$1/device" ] && [ ! -d "/sys/class/net/$1/wireless" ] \
+    && [ "$(cat "/sys/class/net/$1/type" 2>/dev/null)" = 1 ]
+}
+candidates() {   # freie Karten
+  local n
+  for n in /sys/class/net/*; do
+    n="${n##*/}"
+    [[ "$TAKEN" == *" $n "* ]] && continue
+    [ "$n" = ecat0 ] || [ "$n" = mesa0 ] && continue
+    if is_phys_nic "$n"; then echo "$n"; fi
+  done
+  return 0
+}
+quiet_up() {     # Link einschalten, OHNE dass Linux dort irgendetwas sendet (kein IPv6/Autoconfig)
+  sudo sysctl -q -w "net.ipv6.conf.$1.disable_ipv6=1" 2>/dev/null || true
+  sudo ip link set dev "$1" up 2>/dev/null || true
+}
+carrier() { cat "/sys/class/net/$1/carrier" 2>/dev/null || echo 0; }
+plugged_list() { local n; for n in $(candidates); do if [ "$(carrier "$n")" = 1 ]; then echo "$n"; fi; done; return 0; }
+
+# wait_for_plug "EtherCAT-Kabel" "Hinweis" -> setzt FOUND
+wait_for_plug() {
+  local what="$1" hint="$2" n before
+  FOUND=""
+  for n in $(candidates); do quiet_up "$n"; done
+  sleep 3
+  if [ -n "$(plugged_list)" ]; then
+    warn "An $(plugged_list | xargs) steckt schon ein Kabel. Bitte jetzt ALLE Kabel außer dem Internetkabel ziehen."
+    while [ -n "$(plugged_list)" ]; do sleep 1; done
+    echo "Gezogen."
+  fi
+  before="$(candidates | sort)"
+  echo
+  printf '\033[1;33m>>> Jetzt das %s einstecken (%s). <<<\033[0m\n' "$what" "$hint"
+  echo "    (Warte bis zu 3 Minuten; USB-Netzwerkadapter werden ebenfalls erkannt.)"
+  for _ in $(seq 180); do
+    for n in $(candidates); do
+      echo "$before" | grep -qx "$n" || quiet_up "$n"     # neu aufgetauchte Karte (USB)
+      if [ "$(carrier "$n")" = 1 ]; then FOUND="$n"; break 2; fi
+    done
+    sleep 1
+  done
+  [ -n "$FOUND" ] || fail "Kein Einstecken erkannt ($what). Kabel/Gerät prüfen oder Karte vorgeben (--nic / --mesa-nic)."
+  echo "Erkannt: $what an $FOUND ($(basename "$(readlink -f "/sys/class/net/$FOUND/device/driver")"))"
+}
+
+check_nic() {    # check_nic NAME ROLLE
+  [ -e "/sys/class/net/$1" ] || fail "Netzwerkkarte '$1' gibt es nicht."
+  [[ "$TAKEN" != *" $1 "* ]] || fail "$1 ist schon vergeben ($TAKEN) – $2 braucht eine eigene Karte."
+}
+
+unmanage_ifupdown() {  # unmanage_ifupdown ALTNAME NEUNAME
+  if grep -qE "^\s*(auto|allow-hotplug|iface)\s+($1|$2)\b" /etc/network/interfaces 2>/dev/null; then
+    [ -f /etc/network/interfaces.orig-cyclo ] || sudo cp /etc/network/interfaces /etc/network/interfaces.orig-cyclo
+    sudo sed -i -E "s/^(\s*(auto|allow-hotplug|iface)\s+($1|$2)\b.*)/# von LCNC Cyclo abgeschaltet: \1/" /etc/network/interfaces
+    warn "$1 war in /etc/network/interfaces eingetragen – auskommentiert (Sicherung .orig-cyclo)."
+  fi
+}
+
+fixed_name() {   # fixed_name MAC NEUNAME
+  sudo mkdir -p /etc/systemd/network
+  sudo tee "/etc/systemd/network/10-$2.link" >/dev/null <<EOF
+# von install-maschine-debian13.sh angelegt – fester Name über die MAC
+[Match]
+MACAddress=$1
+[Link]
+Name=$2
+EOF
+  sudo mkdir -p /etc/NetworkManager/conf.d
+  sudo tee "/etc/NetworkManager/conf.d/90-$2-unmanaged.conf" >/dev/null <<EOF
+[keyfile]
+unmanaged-devices=mac:$1;interface-name:$2
+EOF
+  sudo tee "/etc/systemd/network/05-$2-unmanaged.network" >/dev/null <<EOF
+[Match]
+MACAddress=$1
+[Link]
+Unmanaged=yes
+EOF
+}
+
+sudo apt-get install -y --no-install-recommends nftables ethtool
+sudo mkdir -p /etc/nftables.d
+grep -q 'include "/etc/nftables.d/\*.nft"' /etc/nftables.conf \
+  || echo 'include "/etc/nftables.d/*.nft"' | sudo tee -a /etc/nftables.conf >/dev/null
+
+# --- 3c. EtherCAT-Karte: erkennen und abschotten ----------------------------
+# Linux selbst schickt über ecat0 NIE etwas (kein IPv4/IPv6, kein ARP, keine Namenssuche
+# für Netzlaufwerke). Nur der EtherCAT-Master sendet dort seine Rahmen.
+if [ -z "$NIC" ]; then
+  wait_for_plug "EtherCAT-Kabel" "Buskoppler/Antriebe eingeschaltet"
+  NIC="$FOUND"
+fi
+check_nic "$NIC" EtherCAT
+MAC="$(cat "/sys/class/net/$NIC/address")"
+OLDNAME="$NIC"
+TAKEN="$TAKEN$NIC "
+info "EtherCAT: $NIC ($MAC) wird zu ecat0 – ohne jede IP-Konfiguration"
+fixed_name "$MAC" ecat0
+unmanage_ifupdown "$OLDNAME" ecat0
+sudo tee /etc/sysctl.d/90-ecat0.conf >/dev/null <<EOF
+net.ipv6.conf.ecat0.disable_ipv6 = 1
+net.ipv4.conf.ecat0.arp_ignore = 8
+net.ipv6.conf.$OLDNAME.disable_ipv6 = 1
+EOF
+# Jedes IP-/IPv6-/ARP-Paket auf ecat0 verwerfen. EtherCAT-Rahmen (Ethertype 0x88A4)
+# laufen nicht durch diese Ketten und bleiben unberührt.
+sudo tee /etc/nftables.d/ecat0-sperre.nft >/dev/null <<EOF
+# EtherCAT-Karte gegen jeden IP-Verkehr abschotten – install-maschine-debian13.sh
+table inet ecat_sperre {
+  chain ein  { type filter hook input  priority -300; iifname { "ecat0", "$OLDNAME" } counter drop; }
+  chain aus  { type filter hook output priority -300; oifname { "ecat0", "$OLDNAME" } counter drop; }
+  chain weiter { type filter hook forward priority -300; iifname { "ecat0", "$OLDNAME" } counter drop; oifname { "ecat0", "$OLDNAME" } counter drop; }
+}
+table arp ecat_sperre {
+  chain ein { type filter hook input  priority -300; iifname { "ecat0", "$OLDNAME" } counter drop; }
+  chain aus { type filter hook output priority -300; oifname { "ecat0", "$OLDNAME" } counter drop; }
+}
+EOF
+
+# --- 3d. Mesa-Ethernet-Karte (z. B. 7I96): erkennen, IP, abschotten ---------
+# hm2_eth spricht per UDP (Port 27181) mit der Karte. Erlaubt ist auf mesa0 NUR dieser
+# Verkehr zur Karten-IP (plus ARP und Ping zur Karte), alles andere wird verworfen.
+if [ "$MESA" = ask ]; then
+  echo
+  read -rp "Ist zusätzlich eine Mesa-Ethernet-Karte (7I96, 7I76E, 7I92 …) angeschlossen? [j/N] " ans
+  if [[ "$ans" =~ ^[jJyY]$ ]]; then MESA=1; else MESA=0; fi
+fi
+MESA_MAC=""; MESA_OLD=""
+if [ "$MESA" = 1 ]; then
+  if [ -z "$MESA_IP" ]; then
+    read -rp "IP-Adresse der Mesa-Karte [192.168.1.121 = Werkseinstellung]: " MESA_IP
+    MESA_IP="${MESA_IP:-192.168.1.121}"
+  fi
+  [[ "$MESA_IP" =~ ^([0-9]+\.[0-9]+\.[0-9]+)\.([0-9]+)$ ]] || fail "Ungültige IP: $MESA_IP"
+  MESA_NET="${BASH_REMATCH[1]}"
+  if [ "${BASH_REMATCH[2]}" = 1 ]; then MESA_HOST="$MESA_NET.2"; else MESA_HOST="$MESA_NET.1"; fi
+  # Darf sich nicht mit dem Firmen-/Heimnetz überschneiden
+  if ip -o -4 addr show dev "$INET_IF" | grep -qF " $MESA_NET."; then
+    fail "Das Internetnetz ($INET_IF) nutzt selbst $MESA_NET.x – Mesa-Karte auf ein anderes Netz stellen
+    (EEPROM-IP z. B. 10.10.10.10, Jumper W5/W6) und mit --mesa-ip neu starten."
+  fi
+  if [ -z "$MESA_NIC" ]; then
+    wait_for_plug "Kabel der Mesa-Karte" "Mesa-Karte mit Strom versorgt, Jumper W5/W6 auf Default"
+    MESA_NIC="$FOUND"
+  fi
+  check_nic "$MESA_NIC" Mesa
+  MESA_MAC="$(cat "/sys/class/net/$MESA_NIC/address")"
+  MESA_OLD="$MESA_NIC"
+  TAKEN="$TAKEN$MESA_NIC "
+  info "Mesa: $MESA_NIC ($MESA_MAC) wird zu mesa0, Rechner $MESA_HOST/24 <-> Karte $MESA_IP"
+  fixed_name "$MESA_MAC" mesa0
+  unmanage_ifupdown "$MESA_OLD" "$MESA_OLD"
+  grep -qE '^\s*source\s+/etc/network/interfaces.d/' /etc/network/interfaces \
+    || echo 'source /etc/network/interfaces.d/*' | sudo tee -a /etc/network/interfaces >/dev/null
+  sudo mkdir -p /etc/network/interfaces.d
+  sudo tee /etc/network/interfaces.d/mesa0 >/dev/null <<EOF
+# Mesa-Karte – von install-maschine-debian13.sh angelegt. Kein Gateway, kein DNS.
+allow-hotplug mesa0
+iface mesa0 inet static
+    address $MESA_HOST/24
+    # Interrupt-Bündelung aus: Antworten der Karte sofort verarbeiten (Latenz im Servotakt)
+    post-up /usr/sbin/ethtool -C mesa0 rx-usecs 0 || true
+EOF
+  sudo tee /etc/sysctl.d/90-mesa0.conf >/dev/null <<EOF
+net.ipv6.conf.mesa0.disable_ipv6 = 1
+net.ipv6.conf.$MESA_OLD.disable_ipv6 = 1
+net.ipv4.conf.mesa0.arp_ignore = 1
+net.ipv4.conf.mesa0.arp_announce = 2
+EOF
+  sudo tee /etc/nftables.d/mesa0-sperre.nft >/dev/null <<EOF
+# Mesa-Karte: nur hm2_eth-Verkehr zur Karte $MESA_IP – install-maschine-debian13.sh
+table inet mesa_sperre {
+  chain ein {
+    type filter hook input priority -300;
+    iifname != { "mesa0", "$MESA_OLD" } return;
+    ip saddr $MESA_IP udp sport 27181 accept;
+    ip saddr $MESA_IP icmp type { echo-reply, destination-unreachable } accept;
+    counter drop;
+  }
+  chain aus {
+    type filter hook output priority -300;
+    oifname != { "mesa0", "$MESA_OLD" } return;
+    ip daddr $MESA_IP udp dport 27181 accept;
+    ip daddr $MESA_IP icmp type echo-request accept;
+    counter drop;
+  }
+  chain weiter {
+    type filter hook forward priority -300;
+    iifname { "mesa0", "$MESA_OLD" } counter drop;
+    oifname { "mesa0", "$MESA_OLD" } counter drop;
+  }
+}
+table arp mesa_sperre {
+  chain ein { type filter hook input  priority -300; iifname != { "mesa0", "$MESA_OLD" } return; arp saddr ip $MESA_IP accept; counter drop; }
+  chain aus { type filter hook output priority -300; oifname != { "mesa0", "$MESA_OLD" } return; arp daddr ip $MESA_IP accept; counter drop; }
+}
+EOF
+  # hm2_eth legt zusätzlich eigene iptables-Regeln an, wenn iptables vorhanden ist
+  sudo apt-get install -y --no-install-recommends iptables
+  sudo apt-get install -y --no-install-recommends mesaflash 2>/dev/null \
+    || warn "mesaflash nicht im Paketarchiv – optional, nur zum Auslesen/Flashen der Karte."
+fi
+
+# Firewall laden (gilt für ecat0 und mesa0)
+sudo nft -c -f /etc/nftables.conf || fail "Firewall-Regeln fehlerhaft – /etc/nftables.d/*.nft prüfen."
+sudo systemctl enable nftables
+sudo systemctl restart nftables
+sudo sysctl -q --system >/dev/null 2>&1 || true   # Fehler für noch nicht umbenannte Karten sind normal
+
+# Mesa jetzt schon (unter altem Namen) ansprechen und prüfen
+if [ "$MESA" = 1 ]; then
+  sudo ip addr flush dev "$MESA_OLD" 2>/dev/null || true
+  sudo ip addr add "$MESA_HOST/24" dev "$MESA_OLD"
+  sudo ip link set dev "$MESA_OLD" up
+  sudo ethtool -C "$MESA_OLD" rx-usecs 0 2>/dev/null || true
+  sleep 2
+  if ping -c 3 -W 1 "$MESA_IP" >/dev/null; then
+    echo "Mesa-Karte $MESA_IP antwortet."
+    command -v mesaflash >/dev/null && { sudo mesaflash --device ETHER --addr "$MESA_IP" --readhmid 2>/dev/null | head -12 || true; }
+  else
+    warn "Mesa-Karte $MESA_IP antwortet nicht auf Ping – Strom, Kabel, Jumper W5/W6 prüfen."
+  fi
+fi
+
+# --- 3e. Namensauflösung nur über /etc/hosts und DNS ------------------------
+# Kein Rundruf (mDNS/WINS), der beim Zugriff auf Netzlaufwerke über alle Karten sucht
+if grep -qE '^hosts:.*(mdns|wins)' /etc/nsswitch.conf; then
+  sudo cp /etc/nsswitch.conf /etc/nsswitch.conf.orig-cyclo
+  sudo sed -i -E 's/^hosts:.*/hosts:          files dns/' /etc/nsswitch.conf
+  echo "nsswitch: Rundruf-Namenssuche (mDNS/WINS) abgeschaltet."
+fi
+if systemctl list-unit-files avahi-daemon.service >/dev/null 2>&1; then
+  sudo systemctl disable --now avahi-daemon.service avahi-daemon.socket 2>/dev/null || true
+  echo "avahi (mDNS) abgeschaltet."
+fi
+if [ -f /etc/samba/smb.conf ]; then
+  warn "Samba ist installiert: in [global] 'interfaces = $INET_IF', 'bind interfaces only = yes'"
+  warn "und 'name resolve order = host' setzen, damit nmbd/smbd nie auf ecat0/mesa0 rufen."
+fi
+
+# Merken, was wohin gehört (für cyclo-netzcheck)
+sudo tee /etc/default/lcnc-cyclo-netz >/dev/null <<EOF
+INET_IF="$INET_IF"
+ECAT_OLD="$OLDNAME"
+ECAT_MAC="$MAC"
+MESA="$MESA"
+MESA_OLD="$MESA_OLD"
+MESA_MAC="$MESA_MAC"
+MESA_IP="${MESA_IP:-}"
+MESA_HOST="${MESA_HOST:-}"
+EOF
+
+# --- 3f. Prüfbefehl cyclo-netzcheck --------------------------------------------
+sudo tee /usr/local/bin/cyclo-netzcheck >/dev/null <<'EOF'
+#!/usr/bin/env bash
+# Prüft die Trennung Internet <-> EtherCAT <-> Mesa
+. /etc/default/lcnc-cyclo-netz
+ok()  { printf '  \033[32mOK\033[0m     %s\n' "$*"; }
+bad() { printf '  \033[31mFEHLER\033[0m %s\n' "$*"; R=1; }
+R=0
+pick() { [ -e "/sys/class/net/$1" ] && echo "$1" || echo "$2"; }
+
+E="$(pick ecat0 "$ECAT_OLD")"
+echo "Internet:  $INET_IF   Standardroute: $(ip route show default | head -1)"
+ip route show default | grep -qw "dev $INET_IF" && ok "Standardroute nur über $INET_IF" || bad "Standardroute nicht über $INET_IF"
+echo "EtherCAT:  $E ($ECAT_MAC)"
+[ -z "$(ip -o addr show dev "$E" 2>/dev/null)" ] && ok "keine IP-Adresse auf $E" || bad "$E hat Adressen: $(ip -br addr show dev "$E")"
+ip route | grep -qw "dev $E" && bad "Route über $E: $(ip route | grep -w "dev $E")" || ok "keine Route über $E"
+sudo nft list table inet ecat_sperre >/dev/null 2>&1 && ok "Sperre ecat aktiv" || bad "Sperre ecat nicht geladen (systemctl status nftables)"
+
+if [ "$MESA" = 1 ]; then
+  M="$(pick mesa0 "$MESA_OLD")"
+  echo "Mesa:      $M ($MESA_MAC)  Rechner $MESA_HOST  Karte $MESA_IP"
+  [ "$(ip -o -4 addr show dev "$M" | awk '{print $4}')" = "$MESA_HOST/24" ] && ok "nur $MESA_HOST/24 auf $M" || bad "Adressen auf $M: $(ip -br addr show dev "$M")"
+  [ -z "$(ip -o -6 addr show dev "$M")" ] && ok "kein IPv6 auf $M" || bad "IPv6 auf $M aktiv"
+  ip route | grep -w "dev $M" | grep -qv "^${MESA_IP%.*}\.0/24" && bad "zusätzliche Route über $M" || ok "nur das Mesa-Netz über $M"
+  sudo nft list table inet mesa_sperre >/dev/null 2>&1 && ok "Sperre mesa aktiv" || bad "Sperre mesa nicht geladen"
+  ping -c 2 -W 1 "$MESA_IP" >/dev/null && ok "Mesa-Karte antwortet" || bad "Mesa-Karte $MESA_IP antwortet nicht"
+  echo "  Interrupt-Bündelung: $(ethtool -c "$M" 2>/dev/null | awk '/^rx-usecs:/{print $2}') (soll 0)"
+fi
+
+echo "Gesperrte Pakete (Zähler sollten 0 bleiben – sonst will etwas über die Maschinennetze senden):"
+for t in "inet ecat_sperre" "arp ecat_sperre" "inet mesa_sperre" "arp mesa_sperre"; do
+  sudo nft list table $t 2>/dev/null | grep -E 'counter' | sed "s/^\s*/    [$t] /"
+done
+exit $R
+EOF
+sudo chmod +x /usr/local/bin/cyclo-netzcheck
+
+# --- 3g. EtherCAT-Master auf ecat0 ------------------------------------------
+info "EtherCAT-Master auf $OLDNAME ($MAC) einrichten"
+[ -f /etc/ethercat.conf ] || fail "/etc/ethercat.conf fehlt – Paket ethercat-master prüfen (dpkg -L ethercat-master | grep conf)."
+sudo sed -i \
+  -e "s/^#\?MASTER0_DEVICE=.*/MASTER0_DEVICE=\"$MAC\"/" \
+  -e 's/^#\?DEVICE_MODULES=.*/DEVICE_MODULES="generic"/' \
+  /etc/ethercat.conf
+grep -q '^MASTER0_DEVICE=' /etc/ethercat.conf || echo "MASTER0_DEVICE=\"$MAC\"" | sudo tee -a /etc/ethercat.conf >/dev/null
+grep -q '^DEVICE_MODULES=' /etc/ethercat.conf || echo 'DEVICE_MODULES="generic"' | sudo tee -a /etc/ethercat.conf >/dev/null
+echo 'KERNEL=="EtherCAT[0-9]*", MODE="0666"' | sudo tee /etc/udev/rules.d/99-ethercat.rules >/dev/null
+sudo systemctl enable ethercat
+sudo systemctl restart ethercat || warn "ethercat-Dienst startet nicht – siehe: journalctl -u ethercat"
+sleep 2
+sudo ethercat master | sed -n 1,12p || true
+echo "Gefundene Slaves:"
+sudo ethercat slaves || true
+
+# --- 4. linuxcnc-ethercat (lcec) gegen den eigenen 2.10-Stand bauen --------
+info "linuxcnc-ethercat (lcec) bauen und in den Run-in-Place-Baum installieren"
+if [ -d "$LCEC_DIR/.git" ]; then
+  git -C "$LCEC_DIR" pull --ff-only || warn "lcec: Pull nicht möglich – baue vorhandenen Stand."
+else
+  git clone --depth 1 "$LCEC_REPO" "$LCEC_DIR"
+fi
+(
+  set +u; . "$CYCLO_DIR/scripts/rip-environment"; set -u
+  cd "$LCEC_DIR"
+  make clean >/dev/null 2>&1 || true
+  make -j"$(nproc)"
+  make install-rip LINUXCNC_HOME="$CYCLO_DIR"
+)
+ls "$CYCLO_DIR"/rtlib/lcec.so >/dev/null 2>&1 && echo "lcec.so installiert." \
+  || warn "lcec.so nicht in $CYCLO_DIR/rtlib gefunden – Build-Ausgabe oben prüfen."
+
+# --- 5. Tastatur, Gruppen ---------------------------------------------------
+info "udev-Regel Bedientastatur und Benutzergruppen"
+sudo cp "$CYCLO_DIR/cyclo/firmware/99-cyclo-tastatur.rules" /etc/udev/rules.d/
+sudo udevadm control --reload-rules && sudo udevadm trigger
+sudo usermod -aG dialout,video,input "$USER"
+getent group ethercat >/dev/null && sudo usermod -aG ethercat "$USER"
+# ModemManager stört serielle Geräte – auf der Steuerung nicht gebraucht
+sudo systemctl disable --now ModemManager 2>/dev/null || true
+
+# --- 6. Kiosk: Autologin -> X -> Cyclo --------------------------------------
+if [ $KIOSK -eq 1 ]; then
+  info "Kiosk-Autostart einrichten"
+  sudo apt-get install -y --no-install-recommends \
+    xserver-xorg-core xserver-xorg-input-libinput xinit x11-xserver-utils \
+    openbox xterm libgl1-mesa-dri mesa-utils fonts-dejavu-core
+
+  [ -f "$INI" ] || warn "INI $INI gibt es (noch) nicht – Konfiguration der Maschine dorthin kopieren
+    oder später in /etc/default/lcnc-cyclo anpassen."
+  sudo tee /etc/default/lcnc-cyclo >/dev/null <<EOF
+# LCNC-Cyclo-Kiosk – von install-maschine-debian13.sh angelegt
+CYCLO_DIR="$CYCLO_DIR"
+CYCLO_INI="$INI"
+EOF
+
+  sudo tee /usr/local/bin/cyclo-session >/dev/null <<'EOF'
+#!/usr/bin/env bash
+# Startet LinuxCNC mit der Cyclo-Oberfläche. Nach dem Beenden: Service-Terminal,
+# beim Schließen des Terminals startet die Steuerung wieder.
+. /etc/default/lcnc-cyclo
+. "$CYCLO_DIR/scripts/rip-environment"
+mkdir -p "$HOME/.cache"
+while true; do
+  linuxcnc "$CYCLO_INI" >"$HOME/.cache/cyclo-session.log" 2>&1
+  xterm -fa 'DejaVu Sans Mono' -fs 12 -geometry 110x32+40+40 -title "Service" -e bash -c '
+    echo "LinuxCNC wurde beendet (Protokoll: ~/.cache/cyclo-session.log)."
+    echo
+    echo "  exit           Steuerung neu starten"
+    echo "  sudo poweroff  ausschalten"
+    echo "  sudo reboot    neu starten"
+    echo
+    tail -n 15 "$HOME/.cache/cyclo-session.log"
+    echo
+    exec bash'
+done
+EOF
+  sudo chmod +x /usr/local/bin/cyclo-session
+
+  cat > "$HOME/.xinitrc" <<'EOF'
+#!/bin/sh
+# LCNC-Cyclo-Kiosk
+xset s off -dpms s noblank
+xsetroot -solid '#16191c'
+openbox &
+exec /usr/local/bin/cyclo-session
+EOF
+  chmod +x "$HOME/.xinitrc"
+
+  if ! grep -q "LCNC-Cyclo-Kiosk" "$HOME/.bash_profile" 2>/dev/null; then
+    cat >> "$HOME/.bash_profile" <<'EOF'
+
+# LCNC-Cyclo-Kiosk: auf tty1 direkt die Steuerung starten
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
+if [ -z "$DISPLAY" ] && [ "$(tty)" = /dev/tty1 ] && [ ! -e "$HOME/.cyclo-kiosk-aus" ]; then
+  startx -- vt1 -nolisten tcp >"$HOME/.cache/xorg-start.log" 2>&1
+  echo "Oberfläche beendet (Protokoll: ~/.cache/xorg-start.log). Neu starten: startx"
+fi
+EOF
+  fi
+  mkdir -p "$HOME/.cache"
+  touch "$HOME/.hushlogin"
+
+  sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
+  sudo tee /etc/systemd/system/getty@tty1.service.d/autologin.conf >/dev/null <<EOF
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin $USER --noissue --noclear %I \$TERM
+EOF
+  sudo systemctl daemon-reload
+  # Kein grafischer Anmeldemanager auf der Steuerung
+  sudo systemctl set-default multi-user.target
+fi
+
+# --- 7. Startbild/GRUB nachziehen (falls Lauf 1 mit --no-splash) -----------
+if [ $SPLASH -eq 1 ] && [ "$(plymouth-set-default-theme 2>/dev/null || true)" != "lcnc-cyclo" ]; then
+  setup_splash; setup_grub
+elif [ -n "$ISOLCPUS" ]; then
+  setup_grub
+fi
+
+# --- Fertig ---------------------------------------------------------------
+cat <<EOF
+
+$(printf '\033[1;32m')Fertig.$(printf '\033[0m')
+  LCNC Cyclo:  $CYCLO_DIR  (LinuxCNC $(cat "$CYCLO_DIR/VERSION"))
+  Internet:     $INET_IF
+  EtherCAT:     $OLDNAME -> ecat0 ($MAC)          prüfen: ethercat slaves
+$( [ "$MESA" = 1 ] && echo "  Mesa:         $MESA_OLD -> mesa0 ($MESA_MAC), Rechner $MESA_HOST, Karte $MESA_IP" )
+                Trennung der Netze prüfen (nach dem Neustart): cyclo-netzcheck
+  lcec:         $LCEC_DIR -> $CYCLO_DIR/rtlib
+  Maschinen-INI: $INI   (änderbar in /etc/default/lcnc-cyclo)
+
+Vor dem ersten Start an der Maschine:
+  1. Latenz messen (5–10 Min., dabei Last erzeugen, z. B. Simulation öffnen):
+       . $CYCLO_DIR/scripts/rip-environment && latency-histogram --nobase --speriod 1000000
+  2. In der INI:  [DISPLAY] DISPLAY = lcnc-cyclo --size full --dark
+                  INTRO_GRAPHIC = /usr/local/share/lcnc-cyclo/logo.png   (Logo beim Laden)
+  3. In der HAL nach "loadrt lcec":  initf lcec.activate servo-thread   (nur 2.10+)
+$( [ "$MESA" = 1 ] && echo "  4. Mesa in der HAL:  loadrt hm2_eth board_ip=\"$MESA_IP\"" )
+
+Danach: sudo reboot  -> Startbild -> Cyclo-Oberfläche.
+Notausstieg: Strg+Alt+F2 oder SSH;  touch ~/.cyclo-kiosk-aus  schaltet den Autostart ab.
+EOF

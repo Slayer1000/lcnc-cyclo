@@ -492,8 +492,27 @@ class SettingsDialog(QDialog):
         self.font.setValue(font)
         lay.addRow("Darstellung", self.mode)
         lay.addRow("Schriftgröße", self.font)
+        from PyQt5.QtWidgets import QHBoxLayout, QPushButton, QWidget
+
+        from . import paramdialog
+
+        pb = QPushButton("Maschinenparameter…")
+        pb.setMinimumHeight(38)
+        pb.clicked.connect(lambda: paramdialog.ParamDialog(self, parent.ctrl).exec_())
+        lay.addRow("Maschine", pb)
+        real = not parent.ctrl.backend.name.startswith("Simulation")
+        diag = paramdialog.tools(parent.ctrl.ini_path) if real else []
+        if diag:
+            box = QWidget()
+            col = QVBoxLayout(box)
+            col.setContentsMargins(0, 0, 0, 0)
+            for title, cmd in diag:
+                b = QPushButton(title)
+                b.setMinimumHeight(34)
+                b.clicked.connect(lambda _=False, c=cmd: paramdialog.launch(c, parent.ctrl.ini_path))
+                col.addWidget(b)
+            lay.addRow("Diagnose", box)
         if getattr(parent, "matrix", None) is not None:
-            from PyQt5.QtWidgets import QPushButton
 
             b = QPushButton("Matrixtastatur testen…")
             b.clicked.connect(parent.show_keyboard_test)

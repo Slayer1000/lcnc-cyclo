@@ -66,6 +66,27 @@ Dialogprogramme lassen sich auch in Axis öffnen: `[FILTER] PROGRAM_EXTENSION = 
 `TOOL_TABLE`), gehören nicht in Git. Im Repo liegt dafür `<datei>.vorlage`; fehlt die echte Datei,
 legt `cyclo-start` sie beim Start daraus an.
 
+## Maschinenparameter
+
+**Einstell. → Maschinenparameter…** zeigt die wichtigsten Werte der INI als Baum in zwei Stufen:
+
+| Stufe | Inhalt | Schlüsselzahl |
+|---|---|---|
+| Anwenderparameter | Handbetrieb (Tippvorschub, Schrittweiten), Overrides, Anzeige | `[CYCLO_PARAMS] USER_CODE`, Vorgabe 123 |
+| Maschinenparameter | Bahn (Eilgang/Bahngeschwindigkeit), je Achse Eilgang, Beschleunigung, Software-Endschalter, Umkehrspiel, Schleppfehler; Werkzeugwechselposition; Spindeldrehzahl | `[CYCLO_PARAMS] MACHINE_CODE`, Vorgabe 1234 |
+
+Ohne Schlüsselzahl sind alle Werte nur sichtbar. Geschwindigkeiten werden in **pro Minute** angezeigt
+und eingegeben (in der INI stehen sie pro Sekunde). Jede Zeile zeigt den zugehörigen INI-Eintrag.
+**Speichern** listet die Änderungen zur Bestätigung auf, legt eine Sicherung `Mikron.ini.bak-JJJJMMTT-HHMMSS`
+an und ändert nur die betroffenen Zeilen (Kommentare bleiben). LinuxCNC liest die Werte nur beim Start –
+die Oberfläche bietet danach den Neustart an.
+
+![Maschinenparameter](bilder/maschinenparameter.png)
+
+**Diagnose** (ebenfalls unter Einstell., nur mit LinuxCNC): HAL-Anzeige (halshow), HAL-Oszilloskop
+(halscope), HAL-Messgerät (halmeter), Achsen einstellen/PID (emccalib) und Latenztest – jeweils als
+eigenes Fenster, soweit in der Installation vorhanden.
+
 ## Schritt vor dem Start
 
 Manche Maschinen müssen vorbereitet sein, bevor LinuxCNC startet – z. B. wenn die Antriebe selbst

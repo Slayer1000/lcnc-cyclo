@@ -1,26 +1,26 @@
 # LCNC-Cyclo – Hilfe
 
-Werkstattorientierte Bedienung im Aufbau der TNC7 für LinuxCNC: Klartext-Programmierung mit
+Werkstattorientierte Bedienung für LinuxCNC: Dialogprogrammierung mit
 Zyklen, Simulation mit Abtrag und Maschinenmodell, Bezugspunkte, MDI. Im Hintergrund läuft
 unverändert LinuxCNC mit echtem G-Code.
 
-> Eigene Gestaltung im Aufbau der TNC7. „Heidenhain“, „TNC“ und „Klartext“ werden nur
-> beschreibend für die Kompatibilität verwendet; Texte und Bilder dieser Hilfe sind eigene.
+> Texte und Bilder dieser Hilfe sind eigene. Hinweise zu Herkunft und Marken: [Über LCNC-Cyclo](11_hinweise.md)
 
 ![Startmenü](bilder/start.png)
 
 ## Inhalt
 
 1. [Aufbau der Oberfläche](01_oberflaeche.md) – Leisten, Betriebsarten, Arbeitsbereiche, Einstellungen
-2. [Programmieren](02_programmieren.md) – Klartext-Editor, Funktionstasten, Dialog, NC-Funktion einfügen, Zyklus-Formular, G-Code-Ansicht
+2. [Programmieren](02_programmieren.md) – Dialog-Editor, Funktionstasten, Dialog, NC-Funktion einfügen, Zyklus-Formular, G-Code-Ansicht
 3. [Simulation](03_simulation.md) – Linien, Abtrag, Maschine, Prüfungen, Soll-Ist-Vergleich
-4. [Manueller Betrieb](04_manuell.md) – Tippen, Referenzieren, Bezugspunkt setzen, MDI in Klartext und G-Code
+4. [Manueller Betrieb](04_manuell.md) – Tippen, Referenzieren, Bezugspunkt setzen, MDI in Dialog und G-Code
 5. [Programmlauf](05_programmlauf.md) – Programm wählen, NC-Start, Einzelsatz, Stopp
 6. [Tabellen](06_tabellen.md) – Werkzeugtabelle, Bezugspunkttabelle
 7. [Zyklen](07_zyklen.md) – alle umgesetzten Zyklen mit Bild und Parametern
-8. [Klartext-Befehle und G-Code](08_dialog.md) – was wie in LinuxCNC übersetzt wird
+8. [Dialog-Befehle und G-Code](08_dialog.md) – was wie in LinuxCNC übersetzt wird
 9. [Einrichten](09_einrichten.md) – Start, INI-Einträge, Maschinenmodelle, Tastenbelegung
-10. [Heidenhain-Tastatur TE 420](10_tastatur.md) – Matrixtastatur über Arduino Giga: USB-Tastatur + TNC-Funktionstasten, Potis, Tastaturtest
+10. [Maschinentastatur TE 420](10_tastatur.md) – Matrixtastatur über Arduino Giga: USB-Tastatur + Steuerungs-Funktionstasten, Potis, Tastaturtest
+11. [Über LCNC-Cyclo](11_hinweise.md) – Herkunft, was übersetzt wird, Marken
 
 ## Schnellstart
 

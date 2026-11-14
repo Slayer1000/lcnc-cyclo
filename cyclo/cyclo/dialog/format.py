@@ -1,4 +1,4 @@
-"""Hilfsfunktionen für den Klartext-Editor: Satznummern, Vorlagen."""
+"""Hilfsfunktionen für den Dialog-Editor: Satznummern, Vorlagen."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def new_program(name: str, unit: str = "MM") -> str:
             f"3 END PGM {name} {unit}\n")
 
 
-# Vorlagen der Bahnfunktionstasten (Klartext-Tastatur). "|" markiert die Cursorposition.
+# Vorlagen der Bahnfunktionstasten (Dialog-Tastatur). "|" markiert die Cursorposition.
 TEMPLATES = {
     "L": "L X+| Y+0 R0 FMAX",
     "CC": "CC X+| Y+0",
@@ -115,7 +115,7 @@ def parse_range(text: str) -> tuple[float | None, float | None]:
 
 
 def norm_value(value: str, text: bool = False) -> str:
-    """Eingabe -> Klartext-Wert: Komma als Punkt, positive Zahlen mit Vorzeichen.
+    """Eingabe -> Dialog-Wert: Komma als Punkt, positive Zahlen mit Vorzeichen.
 
     text=True (String-Parameter QS): in Anführungszeichen, ohne ; und ~.
     """

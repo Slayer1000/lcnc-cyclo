@@ -2,7 +2,7 @@
 
 | Ordner | Inhalt |
 |---|---|
-| `te420_giga/` | Heidenhain TE 420 Matrixtastatur an Arduino Giga R1: USB-Tastatur + Ereigniskanal für LCNC-Cyclo, Override-Potis |
+| `te420_giga/` | TE 420 Matrixtastatur an Arduino Giga R1: USB-Tastatur + Ereigniskanal für LCNC-Cyclo, Override-Potis |
 | `99-cyclo-tastatur.rules` | udev-Regel: `/dev/cyclo-tastatur`, ModemManager ignorieren |
 
 Anleitung, Tastenzuordnung und Tastaturtest: [doc/hilfe/10_tastatur.md](../doc/hilfe/10_tastatur.md).

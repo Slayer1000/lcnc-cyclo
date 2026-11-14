@@ -155,7 +155,7 @@ def test_format_cycle_block_fills_missing_and_groups():
     c = REGISTRY[200]
     out = format_cycle_block("5 CYCL DEF 200 BOHREN", c, {201: "-15", 206: "150,5", 999: "3"})
     assert out[0] == "5 CYCL DEF 200 BOHREN ~"
-    assert "  Q206=+150.5 ;VORSCHUB TIEFENZ. ~" in out and out[-1] == "  Q999=+3"
+    assert "  Q206=+150.5 ;Vorschub Tiefe ~" in out and out[-1] == "  Q999=+3"
     assert len(out) == 1 + len(c.params) + 1
     groups = {p.q: param_group(p) for p in c.params}
     assert groups[201] == "Geometrie" and groups[206] == "Standard" and groups[200] == "Sicherheit"

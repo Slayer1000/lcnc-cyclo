@@ -1,13 +1,13 @@
-# Klartext-Befehle und G-Code
+# Dialog-Befehle und G-Code
 
 [← Inhalt](README.md)
 
-LCNC-Cyclo übersetzt Klartext (`.h`) in LinuxCNC-G-Code. Ausgeführt wird immer echter G-Code;
+LCNC-Cyclo übersetzt Dialog (`.h`) in LinuxCNC-G-Code. Ausgeführt wird immer echter G-Code;
 LinuxCNC selbst bleibt unverändert. Die Ansicht **G-Code** im Programm zeigt das Ergebnis.
 
 ## Bahnfunktionen und Programmaufbau
 
-| Klartext | LinuxCNC | Hinweis |
+| Dialog | LinuxCNC | Hinweis |
 |---|---|---|
 | `BEGIN PGM … MM` / `END PGM` | Kopf `G17 G21 G40 G49 G80 G90 G94 G64` / `M2` | `INCH` → `G20` |
 | `BLK FORM 0.1 Z …` / `0.2 …` | Kommentar | Rohteil für die Simulation |
@@ -26,7 +26,7 @@ LinuxCNC selbst bleibt unverändert. Die Ansicht **G-Code** im Programm zeigt da
 
 ## Unterprogramme und Wiederholungen
 
-| Klartext | Umsetzung |
+| Dialog | Umsetzung |
 |---|---|
 | `LBL n … LBL 0` (nach `M30`) und `CALL LBL n` | das Unterprogramm wird an der Aufrufstelle eingesetzt – mit aktivem Werkzeug, Spiegeln und Maßfaktor |
 | `LBL n` … `CALL LBL n REP k` | Programmteil-Wiederholung (`repeat`) |
@@ -34,11 +34,11 @@ LinuxCNC selbst bleibt unverändert. Die Ansicht **G-Code** im Programm zeigt da
 
 ## Q-Parameter
 
-| Klartext | LinuxCNC |
+| Dialog | LinuxCNC |
 |---|---|
 | `Q1 = 5`, `QL1`, `QR1` | `#<_q1>`, `#<ql1>`, `#<_qr1>` |
 | Formeln `Q2 = SIN Q1 * 2 + SQ Q3` | zur Laufzeit ausgewertet |
-| Zyklusparameter `Q200=…` im `CYCL DEF` | als Q-Parameter verfügbar wie an der TNC |
+| Zyklusparameter `Q200=…` im `CYCL DEF` | als Q-Parameter verfügbar |
 
 ## Zyklen und Muster
 
@@ -51,14 +51,14 @@ LinuxCNC selbst bleibt unverändert. Die Ansicht **G-Code** im Programm zeigt da
 
 ## Geschwenkte Bearbeitungsebene (PLANE)
 
-| Klartext | LinuxCNC |
+| Dialog | LinuxCNC |
 |---|---|
 | `PLANE SPATIAL SPA SPB SPC` | `G68.2 P1 Q123` (Raumwinkel) |
 | `PLANE EULER` | `G68.2 P0 Q313` |
 | `PLANE VECTOR` / `POINTS` / `PROJECTED` | `G68.2 P3` mit Basis- und Normalenvektor |
 | `PLANE RELATIV` | `G68.4` |
 | `PLANE AXIAL B…` | `G68.2 P1` aus dem Achswinkel |
-| `… MOVE` / `TURN` / `STAY` | `G53.6` / `G53.1` / `G53.2` (Q120–Q122 wie an der TNC) |
+| `… MOVE` / `TURN` / `STAY` | `G53.6` / `G53.1` / `G53.2` (Q120–Q122) |
 | `SEQ±`, `TABLE ROT`, `MB MAX` | Lösungsauswahl, Rückzug vor dem Schwenken |
 | `PLANE RESET` | `G69`, TCP aus |
 

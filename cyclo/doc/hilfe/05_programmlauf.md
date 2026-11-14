@@ -10,7 +10,7 @@
 2. Bezugspunkt prüfen (Positionen oben: `⌖ 0 (G54)`) und Werkzeuge in der Werkzeugtabelle.
 3. **NC-Start** in der Herstellerleiste.
 
-Während des Laufs markiert der **Ausführungscursor** den Klartext-Satz, der gerade abgearbeitet wird –
+Während des Laufs markiert der **Ausführungscursor** den Dialogsatz, der gerade abgearbeitet wird –
 auch innerhalb von Zyklen bleibt er auf dem Aufrufsatz. Die Simulation zeigt die gefahrene Bahn grün.
 
 | Funktion | Wirkung |

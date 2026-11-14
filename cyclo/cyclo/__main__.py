@@ -1,4 +1,4 @@
-"""Start der TNC7-Oberfläche.
+"""Start von LCNC-Cyclo.
 
 Als LinuxCNC-Display (INI: [DISPLAY] DISPLAY = lcnc-cyclo):
     cyclo -ini /pfad/maschine.ini
@@ -14,7 +14,7 @@ import sys
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="cyclo", description="TNC7-Oberfläche für LinuxCNC")
+    ap = argparse.ArgumentParser(prog="cyclo", description="LCNC-Cyclo-Oberfläche für LinuxCNC")
     ap.add_argument("-ini", "--ini", dest="ini", help="LinuxCNC-INI-Datei (wird von linuxcnc übergeben)")
     ap.add_argument("--mock", action="store_true", help="ohne LinuxCNC mit simulierten Achsen starten")
     ap.add_argument("--dark", action="store_true", help="Dunkelmodus")

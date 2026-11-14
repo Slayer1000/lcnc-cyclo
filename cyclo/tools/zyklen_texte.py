@@ -4,7 +4,7 @@ Bewusst eigene Formulierungen – keine Texte aus Herstellerhandbüchern.
 """
 
 CHAPTER_ORDER = ["Bohren", "Gewinde", "Taschen, Zapfen, Nuten", "Planfräsen", "Muster",
-                 "SL-Konturen", "OCM", "Koordinatenumrechnung", "Sonderzyklen"]
+                 "SL-Konturen", "Konturtaschen", "Koordinatenumrechnung", "Sonderzyklen"]
 
 B, G, T, P, M, S, O, K, X = CHAPTER_ORDER
 
@@ -159,28 +159,28 @@ Konturnut Wirbelfräsen: eine Nut der Breite Q219 entlang einer Kontur. Ohne Kor
 Kontur die Nutmitte, mit RL/RR eine Nutwand. Geschruppt wird mit vorrückenden Vollkreisen
 (Vorschub je Kreis Q436) – kleine Umschlingung, ruhiger Schnitt; danach werden die Wände mit
 Q385 geschlichtet (runde Nutenden)."""),
-    # ---------------------------------------------------------------- OCM
+    # ---------------------------------------------------------------- Konturtaschen
     271: dict(kapitel=O, text="""
-OCM-Konturdaten für freie Konturen aus Zyklus 14: Oberfläche Q203, Tiefe Q201, Aufmaße Q368/
+Konturtaschen-Daten für freie Konturen aus Zyklus 14: Oberfläche Q203, Tiefe Q201, Aufmaße Q368/
 Q369, Sicherheitshöhe Q260. Q569 = 1: die erste Kontur ist die Begrenzung (offene Tasche)."""),
     272: dict(kapitel=O, text="""
-OCM Schruppen: Material im Bereich (Figur oder Kontur) wird mit konstanter Eingriffsbreite
+Konturtasche räumen: Material im Bereich (Figur oder Kontur) wird mit konstanter Eingriffsbreite
 (Q370 × Werkzeugradius) ausgeräumt, Eintauchen helixförmig mit dem Eintauchwinkel des
 Werkzeugs, bei offener Begrenzung von außen.""",
               hinweis="Annäherung: Versatzbahnen statt der echten Trochoidalbahn"),
     273: dict(kapitel=O, text="""
-OCM Schlichten Tiefe: Boden auf Endmaß, Seitenaufmaß bleibt stehen."""),
+Boden schlichten: Boden auf Endmaß, Seitenaufmaß bleibt stehen."""),
     274: dict(kapitel=O, text="""
-OCM Schlichten Seite: Wände auf Endmaß in Zustellungen Q338."""),
+Seite schlichten: Wände auf Endmaß in Zustellungen Q338."""),
     277: dict(kapitel=O, text="""
-OCM Anfasen: Kanten des Bereichs mit einem Fas- oder Zentrierwerkzeug (T-ANGLE) brechen;
+Fase: Kanten des Bereichs mit einem Fas- oder Zentrierwerkzeug (T-ANGLE) brechen;
 Q353 Tiefe der Werkzeugspitze, Q359 Fasenbreite."""),
     1271: dict(kapitel=O, text="""
-OCM-Figur Rechteck Q218 × Q219, Ecken Q660/Q220, Drehlage Q224. Q650: Tasche, Insel oder
+Konturtaschen-Figur Rechteck Q218 × Q219, Ecken Q660/Q220, Drehlage Q224. Q650: Tasche, Insel oder
 Planfläche. Daten für 272–277."""),
-    1272: dict(kapitel=O, text="OCM-Figur Kreis, Durchmesser Q223."),
-    1273: dict(kapitel=O, text="OCM-Figur Nut bzw. Steg (Breite Q219, Länge Q218)."),
-    1278: dict(kapitel=O, text="OCM-Figur Vieleck mit Q572 Ecken."),
+    1272: dict(kapitel=O, text="Konturtaschen-Figur Kreis, Durchmesser Q223."),
+    1273: dict(kapitel=O, text="Konturtaschen-Figur Nut bzw. Steg (Breite Q219, Länge Q218)."),
+    1278: dict(kapitel=O, text="Konturtaschen-Figur Vieleck mit Q572 Ecken."),
     1281: dict(kapitel=O, text="""
 Begrenzung Rechteck Q651 × Q652 um eine Figur, z. B. für Inseln oder Planflächen. Die
 Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656."""),

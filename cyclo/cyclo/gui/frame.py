@@ -1,6 +1,6 @@
-"""Bereiche der Steuerungsoberfläche (Aufbau wie TNC7):
+"""Bereiche der Steuerungsoberfläche:
 
-  1 TNC-Leiste (links)           4 Arbeitsbereiche (Mitte)
+  1 Steuerungsleiste (links)           4 Arbeitsbereiche (Mitte)
   2 Informationsleiste (oben)    5 Maschinenherstellerleiste (rechts)
   3 Anwendungsleiste             6 Funktionsleiste (unten)
 """

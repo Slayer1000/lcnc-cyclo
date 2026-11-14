@@ -4,7 +4,7 @@ Das Rohteil (BLK FORM) wird als Höhenfeld über ein XY-Raster abgebildet. Jede 
 des Werkzeugs senkt die Höhen unter der Werkzeug-Hüllfläche ab:
   * Schaftfräser (flach), Kugelfräser, Bohrer/Zentrierer (Kegel mit T-ANGLE)
   * geschwenktes Werkzeug (B-Achse): Kugelkette entlang der Werkzeugachse (Näherung)
-Prüfungen wie in der TNC-Simulation:
+Prüfungen wie in der Steuerungssimulation:
   * Eilgang im Material
   * Schaft/Halter (oberhalb der Schneidenlänge LCUTS) berührt das Werkstück
   * Werkzeug unter der Rohteilunterkante (Tisch)

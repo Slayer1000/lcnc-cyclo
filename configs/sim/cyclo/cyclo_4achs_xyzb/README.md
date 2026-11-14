@@ -5,10 +5,10 @@ Modell der eigenen Fräse: Fahrständer-Bauweise, **Tisch X 1000 mm**, **Sattel 
 
 | Datei | Zweck |
 |---|---|
-| `cyclo_4achs.ini` | Start mit der TNC7-Oberfläche |
+| `cyclo_4achs.ini` | Start mit LCNC-Cyclo |
 | `cyclo_4achs_axis.ini` | gleiche Maschine mit Axis |
 | `machine_gui.py` | 3D-Modell (vismach), Geometrie aus `cyclo/cyclo/machines` |
-| `tool.tbl` | Werkzeugtabelle inkl. TNC-Spalten im Kommentar (`ANGLE=`, `TANGLE=`, `LCUTS=`) |
+| `tool.tbl` | Werkzeugtabelle inkl. Dialog-Spalten im Kommentar (`ANGLE=`, `TANGLE=`, `LCUTS=`) |
 
 **Kinematik `xyzbh-kins`** (neu in `src/emc/kinematics/xyzbh-kins.c`), umschaltbar:
 
@@ -20,4 +20,4 @@ HAL `xyzbh-kins.pivot-length`) + aktive Werkzeuglänge (`motion.tooloffset.z`).
 Geprüft auf der Steuerung: B = 45° mit TCP → Gelenk X −106,066 / Z −143,934.
 
 Die Abmessungen (Pivotlänge, Tischhöhe, Bauteile) stehen in `cyclo/cyclo/machines/__init__.py`
-und werden von vismach und der Maschinenansicht der TNC-Oberfläche gemeinsam genutzt.
+und werden von vismach und der Maschinenansicht von LCNC-Cyclo gemeinsam genutzt.

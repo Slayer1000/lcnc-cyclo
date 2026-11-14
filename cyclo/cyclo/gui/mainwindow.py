@@ -1,4 +1,4 @@
-"""Hauptfenster und Steuerungslogik der TNC7-Oberfläche."""
+"""Hauptfenster und Steuerungslogik von LCNC-Cyclo."""
 
 from __future__ import annotations
 
@@ -40,8 +40,8 @@ MODE_TITLES = {"start": "Start", "files": "Dateien", "tables": "Tabellen", "prog
 class ProgramDoc:
     path: str
     text: str
-    kind: str  # "h" (Klartext) | "ngc" (G-Code direkt)
-    result: object = None  # Übersetzungsergebnis (Klartext)
+    kind: str  # "h" (Dialog) | "ngc" (G-Code direkt)
+    result: object = None  # Übersetzungsergebnis (Dialog)
     trace: object = None
     trace_errors: list = field(default_factory=list)
     gcode_path: str = ""
@@ -263,7 +263,7 @@ class Controller(QObject):
         self.currentDocChanged.emit(doc)
 
     def new_doc(self):
-        name, ok = QInputDialog.getText(None, "Neue Datei", "Programmname (Klartext .h oder G-Code .ngc):",
+        name, ok = QInputDialog.getText(None, "Neue Datei", "Programmname (Dialog .h oder G-Code .ngc):",
                                         text="NEU.h")
         if not ok or not name.strip():
             return
@@ -304,7 +304,7 @@ class Controller(QObject):
         self.docsChanged.emit()
 
     def compile(self, doc):
-        """Klartext übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen."""
+        """Dialog übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen."""
         self.cfg.tool_names = self.tool_names
         self.cfg.tools = self.tools
         if doc.kind == "h":
@@ -412,7 +412,7 @@ class Controller(QObject):
             self.backend.abort()
 
     def set_mdi_kind(self, kind: str):
-        """MDI im Klartext ("h") oder direkt in LinuxCNC-G-Code ("ngc")."""
+        """MDI im Dialog ("h") oder direkt in LinuxCNC-G-Code ("ngc")."""
         self.mdi_doc = self.mdi_gcode if kind == "ngc" else self.mdi_dialog
         if self.mdi_ws is not None:
             self.mdi_ws.set_document(self.mdi_doc)
@@ -478,7 +478,7 @@ class SettingsDialog(QDialog):
 
             b = QPushButton("Matrixtastatur testen…")
             b.clicked.connect(parent.show_keyboard_test)
-            lay.addRow("Heidenhain-Tastatur", b)
+            lay.addRow("Maschinentastatur", b)
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
@@ -490,7 +490,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.ctrl = ctrl
         self.font_pt = font_pt
-        self.setWindowTitle("LCNC-Cyclo – TNC7-Oberfläche für LinuxCNC")
+        self.setWindowTitle("LCNC-Cyclo – LCNC-Cyclo-Oberfläche für LinuxCNC")
         ctrl.notifier = self._notify
         central = QWidget()
         central.setObjectName("Central")
@@ -601,7 +601,7 @@ class MainWindow(QMainWindow):
         c.mdi_ws = self.mdi_ws
         self.gmdi_ws = GcodeMdiWS(c)
         self.datum_ws = DatumSetWS(c)
-        mk = fbutton("Klartext", lambda: self._mdi_kind("h"), checkable=True, checked=True)
+        mk = fbutton("Dialog", lambda: self._mdi_kind("h"), checkable=True, checked=True)
         mg = fbutton("G-Code", lambda: self._mdi_kind("ngc"), checkable=True)
         self._mdi_kind_btns = (mk, mg)
         self.jog_app = Application("jog", "Handbetrieb", [[pos_hand, self.datum_ws], [StatusWS(c), sim_hand]],
@@ -869,7 +869,7 @@ class MainWindow(QMainWindow):
         elif key == "status":
             self.ctrl.set_mode("manual")
 
-    # ------------------------------------------------------------ Heidenhain-Matrixtastatur
+    # ------------------------------------------------------------ Matrixtastatur
     def _setup_matrix(self):
         from .matrixkbd import KeyDispatcher, MatrixKeyboard
 
@@ -882,9 +882,9 @@ class MainWindow(QMainWindow):
         self.matrix.key.connect(self._matrix_key)
         self.matrix.pots.connect(self._matrix_pots)
         self.matrix.connected.connect(
-            lambda on, info: self._notify("info", f"Heidenhain-Tastatur {'verbunden: ' if on else 'getrennt'}{info if on else ''}"))
+            lambda on, info: self._notify("info", f"Maschinentastatur {'verbunden: ' if on else 'getrennt'}{info if on else ''}"))
         if self.matrix.fd is not None:
-            self._notify("info", f"Heidenhain-Tastatur verbunden: {self.matrix.path}")
+            self._notify("info", f"Maschinentastatur verbunden: {self.matrix.path}")
 
     def _matrix_pots(self, f, s):
         self.oem.sliders["F"].setValue(int(f))
@@ -903,7 +903,7 @@ class MainWindow(QMainWindow):
         from PyQt5.QtGui import QKeyEvent
 
         ws = self._active_program_ws()
-        if ws is not None and ws.dlg is not None:  # laufender Klartext-Dialog: in dessen Eingabe
+        if ws is not None and ws.dlg is not None:  # laufender Dialog-Eingabe: in dessen Eingabe
             w = ws.dbar.input
         else:
             w = QApplication.focusWidget()

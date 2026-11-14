@@ -2,7 +2,7 @@
 
 Aus `4achs.step` (Autodesk-Export der eigenen Maschine) je Baugruppe vernetzt (gmsh/OpenCASCADE)
 und vereinfacht (fast-simplification): `<teil>.stl` fein für vismach, `<teil>_grob.stl` für die
-Maschinenansicht und die Kollisionsprüfung der TNC-Oberfläche. Koordinaten wie im CAD
+Maschinenansicht und die Kollisionsprüfung von LCNC-Cyclo. Koordinaten wie im CAD
 (Spindelnase bei 0,0,0, Tischmitte darunter); die Lage je Achse setzt `slayer1000()` in
 `../__init__.py`.
 

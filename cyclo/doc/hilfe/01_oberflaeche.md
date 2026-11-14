@@ -4,11 +4,11 @@
 
 ![Programmieren](bilder/programmieren.png)
 
-Die Oberfläche ist wie bei der TNC7 in feste Bereiche gegliedert:
+Die Oberfläche ist in feste Bereiche gegliedert:
 
 | Bereich | Lage | Inhalt |
 |---|---|---|
-| **TNC-Leiste** | links | Zurück, die Betriebsarten (Start, Dateien, Tabellen, Programmieren, Manuell, Programmlauf), darunter Status, Rechner, Bildschirmtastatur, Einstellungen und die Uhr |
+| **Steuerungsleiste** | links | Zurück, die Betriebsarten (Start, Dateien, Tabellen, Programmieren, Manuell, Programmlauf), darunter Status, Rechner, Bildschirmtastatur, Einstellungen und die Uhr |
 | **Informationsleiste** | oben | aktive Betriebsart und Anwendung, Zustandsfelder (Maschine, Programm, T, S, F, Overrides, TCPM), Steuerung (LinuxCNC oder Simulation), Meldungen (Glocke), Hilfe **?** |
 | **Anwendungsleiste** | unter der Informationsleiste | Reiter der Anwendungen der Betriebsart (z. B. *Handbetrieb · MDI · Referenz anfahren*) bzw. der geöffneten Programme; rechts das Menü **Arbeitsbereiche** |
 | **Arbeitsbereiche** | Mitte | Positionen, Programm, Formular, Simulation, Status, Tabellen … – in Spalten angeordnet |
@@ -39,7 +39,7 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
 
 ## Einstellungen
 
-**Einstell.** in der TNC-Leiste: *Darstellung* Hell / Dunkelmodus und *Schriftgröße*. Beides
+**Einstell.** in der Steuerungsleiste: *Darstellung* Hell / Dunkelmodus und *Schriftgröße*. Beides
 gilt sofort. Startoptionen dazu in [Einrichten](09_einrichten.md).
 
 ## Herstellerleiste

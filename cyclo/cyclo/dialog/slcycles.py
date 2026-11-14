@@ -5,7 +5,7 @@ Geometrie: Gesamtkontur = Vereinigung aller Taschen minus Vereinigung aller Inse
 seitlich k = Q2 * R, Tiefen von Q5 in Q10-Schritten bis Q1 (+Aufmaß Q4).
 Drehsinn Q9: +1 Gleichlauf (Tasche gegen, Insel im Uhrzeigersinn), -1 Gegenlauf.
 
-Vereinfachungen gegenüber der TNC (vermerkt): Q8 (Innenrundung) wird über runde
+Vereinfachungen (vermerkt): Q8 (Innenrundung) wird über runde
 Versätze ersetzt; Q18 Vorräumwerkzeug und Q401/Q404 werden noch nicht ausgewertet;
 Verbindungsfahrten außerhalb der Fläche werden über Sicherheitsabstand geführt.
 """

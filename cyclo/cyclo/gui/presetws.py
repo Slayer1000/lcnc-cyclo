@@ -1,6 +1,6 @@
 """Bezugspunkte (Tabelle, Setzen im Handbetrieb) und G-Code-MDI-Zeile.
 
-Aufbau angelehnt an die TNC7 (eigene Gestaltung): Bezugspunkttabelle als Tabelle in der
+Eigene Gestaltung: Bezugspunkttabelle als Tabelle in der
 Betriebsart Tabellen mit aktiver Zeile markiert; Bezugspunkt setzen im Handbetrieb je Achse
 mit Eingabefeld (Wert der aktuellen Position) und Übernehmen.
 """

@@ -3,7 +3,7 @@
 # LCNC-Cyclo – Installation unter Nobara / Fedora (dnf)
 #
 # Lädt das Repo Slayer1000/lcnc-cyclo, installiert alle Abhängigkeiten,
-# baut LinuxCNC (master + TNC7-Oberfläche) als "Run-in-Place" mit uspace
+# baut LinuxCNC (master + LCNC-Cyclo-Oberfläche) als "Run-in-Place" mit uspace
 # (Simulation, kein Echtzeitkernel nötig) und legt Startbefehle an.
 #
 # Aufruf (als normaler Benutzer, NICHT als root):
@@ -259,8 +259,8 @@ if ! command -v yapps >/dev/null && ! command -v yapps2 >/dev/null; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
-# --- 4. Laufzeit-Abhängigkeiten für LinuxCNC + TNC7-Oberfläche ------------
-info "Python-/Qt-Pakete für TNC7, Simulation und Tests"
+# --- 4. Laufzeit-Abhängigkeiten für LinuxCNC + LCNC-Cyclo-Oberfläche ------------
+info "Python-/Qt-Pakete für LCNC-Cyclo, Simulation und Tests"
 RUN_RPMS=(
   python3-qt5 python3-qscintilla-qt5 python3-pyopengl python3-numpy python3-pyclipper
   python3-configobj python3-markdown python3-gobject python3-cairo python3-xlib
@@ -275,7 +275,7 @@ done
 MISS="$(missing_rpms "${BUILD_RPMS[@]}")"
 [ -n "$MISS" ] && warn "Nicht verfügbar (meist unkritisch, configure meldet echte Lücken): $MISS"
 
-# --- 5. LinuxCNC + TNC7 bauen ---------------------------------------------
+# --- 5. LinuxCNC + LCNC-Cyclo bauen------------------------------------------
 info "LinuxCNC bauen (uspace, Run-in-Place) – dauert je nach PC 5–20 Minuten"
 cd src
 ./autogen.sh
@@ -299,7 +299,7 @@ for ini in "$CYCLO_DIR"/configs/sim/cyclo/cyclo_*/cyclo_*.ini; do
   name="$(basename "$(dirname "$ini")")"; name="${name#cyclo_}"; name="${name%_xyzb}"
   cat > "$HOME/.local/bin/cyclo-$name" <<EOF
 #!/usr/bin/env bash
-# LinuxCNC-Simulation mit TNC7-Oberfläche: $(basename "$ini")
+# LinuxCNC-Simulation mit LCNC-Cyclo-Oberfläche: $(basename "$ini")
 . "$CYCLO_DIR/scripts/rip-environment"
 exec linuxcnc "$ini"
 EOF
@@ -307,7 +307,7 @@ done
 
 cat > "$HOME/.local/bin/cyclo-mock" <<EOF
 #!/usr/bin/env bash
-# TNC7-Oberfläche ohne LinuxCNC (Achsen simuliert)
+# LCNC-Cyclo-Oberfläche ohne LinuxCNC (Achsen simuliert)
 # Aufruf: cyclo-mock [Programm.h]
 cd "$CYCLO_DIR/cyclo"
 exec python3 -m cyclo --mock --open "\${1:-examples/BOHREN_200.h}"
@@ -331,7 +331,7 @@ sudo find /usr/local/bin -maxdepth 1 \( -name 'cyclo-*' -o -name 'tnc-*' \) -xty
 
 # --- 7. Tests --------------------------------------------------------------
 if [ $RUN_TESTS -eq 1 ]; then
-  info "Tests (Klartext, Zyklen, Simulation, Abgleich mit rs274)"
+  info "Tests (Dialog, Zyklen, Simulation, Abgleich mit rs274)"
   cd "$CYCLO_DIR/cyclo"
   if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
     CYCLO_RS274="$CYCLO_DIR/bin/rs274" python3 -m pytest -q tests || warn "Einige Tests fehlgeschlagen – Ausgabe oben prüfen."

@@ -1,6 +1,6 @@
 """Spalte/Arbeitsbereich Formular: Zyklusparameter dialoggeführt eingeben, mit Hilfsbild.
 
-Wie an der TNC7 (Benutzerhandbuch Bearbeitungszyklen, *Formular Zykleneingabe*):
+Aufbau des Formulars:
 - Steht der Cursor auf einem CYCL-DEF-Satz, zeigt das Formular alle Parameter, gruppiert nach
   Funktion (Geometrie, Standard, Erweitert, Sicherheit); Gruppen lassen sich einklappen.
 - Der aktive Parameter ist farbig, darüber Dialogfrage, Eingabebereich und Hilfsbild.
@@ -67,7 +67,7 @@ Q_ROLE = Qt.UserRole
 
 
 class _ValueDelegate(QStyledItemDelegate):
-    """Werteingabe; bei Parametern mit Auswahlwerten eine Auswahlliste (wie GOTO an der TNC)."""
+    """Werteingabe; bei Parametern mit Auswahlwerten eine Auswahlliste (wie GOTO)."""
 
     def __init__(self, form):
         super().__init__(form.tree)

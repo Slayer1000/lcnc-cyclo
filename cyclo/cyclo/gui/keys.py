@@ -1,8 +1,8 @@
-"""Tastenaktionen der TNC-Tastatur und ihre Belegung auf der PC-Tastatur.
+"""Tastenaktionen der Steuerungstastatur und ihre Belegung auf der PC-Tastatur.
 
-Alle Bedienwege lösen dieselben **Aktionen** aus (Namen wie die Tasten der TNC):
+Alle Bedienwege lösen dieselben **Aktionen** aus (Namen wie die Tasten der Steuerungstastatur):
 PC-Tastatur (hier), die Bildschirm-Tastatur (Arbeitsbereich Tastatur) und später die
-originale Heidenhain-Matrixtastatur (USB/HAL), die nur noch Tastencode -> Aktion abbilden muss.
+originale Matrixtastatur (USB/HAL), die nur noch Tastencode -> Aktion abbilden muss.
 
 Die PC-Belegung lässt sich in der INI überschreiben, z. B.::
 
@@ -16,7 +16,7 @@ from __future__ import annotations
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QKeySequence
 
-# Aktion -> (Beschriftung der TNC-Taste, Beschreibung)
+# Aktion -> (Beschriftung der Steuerungstaste, Beschreibung)
 ACTIONS = {
     "APPR DEP": ("APPR\nDEP", "Kontur anfahren/verlassen"),
     "FK": ("FK", "Freie Konturprogrammierung"),
@@ -44,7 +44,7 @@ ACTIONS = {
     "GOTO": ("GOTO", "Auswahlliste / Satz ändern"),
 }
 
-# Standard-Belegung PC-Tastatur (nur im Klartext-Editor, außerhalb einer Eingabe)
+# Standard-Belegung PC-Tastatur (nur im Dialog-Editor, außerhalb einer Eingabe)
 DEFAULT_PC = {
     "L": "L",
     "C": "C",

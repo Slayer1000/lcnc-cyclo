@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Starter der TNC7-Oberfläche (wird beim Bauen nach bin/lcnc-cyclo kopiert).
+"""Starter von LCNC-Cyclo (wird beim Bauen nach bin/lcnc-cyclo kopiert).
 
 Sucht das Paket ``cyclo`` in <EMC2_HOME>/cyclo (Run-in-Place) bzw. neben diesem Skript.
 """

@@ -70,7 +70,7 @@ def screenshots():
         edit.centerCursor()
 
     shot("start")
-    # Programmieren: Klartext, Formular mit Hilfsbild, Simulation
+    # Programmieren: Dialog, Formular mit Hilfsbild, Simulation
     c.open_in_editor(os.path.join(EX, "ZYKLEN_TASCHEN.h") if os.path.exists(os.path.join(EX, "ZYKLEN_TASCHEN.h"))
                      else os.path.join(EX, "BOHREN_200.h"))
     spin(0.5)
@@ -82,7 +82,7 @@ def screenshots():
     if len(keys) > 2:
         f.tree.setCurrentItem(f.items[keys[2]])
     shot("programmieren")
-    # Klartext-Dialog: neuer L-Satz
+    # Dialog-Eingabe: neuer L-Satz
     cursor_to(e, "L ")
     e.setFocus()
     w.prog_ws.do_action("L")
@@ -108,7 +108,7 @@ def screenshots():
     shot("nc_einfuegen", dlg)
     dlg.close()
     # Simulation Werkstück und Maschine
-    c.open_in_editor(os.path.join(EX, "OCM_ZYKLEN.h"))
+    c.open_in_editor(os.path.join(EX, "KONTURTASCHEN.h"))
     spin(0.5)
     w.prog_sim.set_mode("work")
     spin(2.5)
@@ -182,7 +182,7 @@ def cycles():
     os.makedirs(os.path.join(IMG, "zyklen"), exist_ok=True)
     out = ["# Zyklen", "",
            "Alle Zyklen, die LCNC-Cyclo in LinuxCNC-G-Code übersetzt. Die Beschreibungen und Bilder sind "
-           "eigene Texte und Zeichnungen; Parameternamen und Eingabebereiche entsprechen dem Klartext-Dialog. "
+           "eigene Texte und Zeichnungen; Parameternamen, Fragen und Eingabebereiche sind ebenfalls eigene Formulierungen. "
            "Im Formular (Programmieren) zeigt jedes Feld dasselbe Bild mit dem gerade bearbeiteten Maß orange "
            "hervorgehoben.", "",
            "Umsetzung: **G-Code-Unterprogramm** = LinuxCNC rechnet zur Laufzeit; **berechnet** = Bahn wird beim "

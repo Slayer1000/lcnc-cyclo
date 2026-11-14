@@ -1,14 +1,14 @@
 /*
- * Heidenhain TE 420 Matrixtastatur an Arduino Giga R1 (STM32H747) -> LCNC-Cyclo
+ * TE 420 Matrixtastatur an Arduino Giga R1 (STM32H747) -> LCNC-Cyclo
  *
  * Der Giga meldet sich am PC als USB-Verbundgerät:
  *   1. USB-Tastatur (HID): Buchstaben, Ziffern, Satzzeichen, Leertaste, RET, Backspace,
  *      ENT/NO ENT/END/DEL und die Pfeiltasten. Funktioniert im ganzen Betriebssystem.
  *   2. USB-Seriell (CDC, /dev/ttyACM… bzw. /dev/cyclo-tastatur): kurze Textmeldungen für die
- *      TNC-Funktionstasten, Betriebsarttasten und die Override-Potis. Nur LCNC-Cyclo liest sie.
+ *      Steuerungs-Funktionstasten, Betriebsarttasten und die Override-Potis. Nur LCNC-Cyclo liest sie.
  *
  * Protokoll (eine Zeile je Meldung, nur bei Änderung):
- *   D <name>     TNC-Taste gedrückt          U <name>   losgelassen
+ *   D <name>     Steuerungstaste gedrückt          U <name>   losgelassen
  *   d <name>     Tastatur-Taste gedrückt (nur Info, das Zeichen kam schon per HID)
  *   P <f> <s>    Override-Potis F% und S% in Prozent 0…150
  *   H            Lebenszeichen alle 1000 ms (nur wenn der PC die Schnittstelle offen hat)
@@ -33,7 +33,7 @@
 
 // ------------------------------------------------------------------ Einstellungen
 #define LAYOUT_DE 1          // 1 = deutsche Tastaturbelegung am PC, 0 = US
-#define UPPERCASE_DEFAULT 1  // Buchstaben ohne SHIFT groß (wie an der TNC), mit SHIFT klein
+#define UPPERCASE_DEFAULT 1  // Buchstaben ohne SHIFT groß, mit SHIFT klein
 #define SCAN_US 1000         // Scanintervall
 #define SETTLE_US 8          // Wartezeit nach Umschalten der Spalte
 #define DEBOUNCE_MS 5
@@ -64,7 +64,7 @@ struct Key { const char *name; char ch; uint8_t usage; uint8_t mod; };
 #define NONE {nullptr, 0, 0, 0}
 
 static const Key KEYS[ROWS][COLS] = {
-  // Zeile 0…8: TNC-Tastenfeld (Namen wie im bisherigen Sketch, eindeutig gemacht)
+  // Zeile 0…8: Steuerungs-Tastenfeld (Namen wie im bisherigen Sketch, eindeutig gemacht)
   {HK("END", U_END, 0), T("+-"), CH("3", '3'), CH("6", '6'), CH("9", '9'), HK("ENT", U_ENTER, 0), T("HAND"), T("Lenkrad")},
   {T("Leer_neben_Lenkrad"), CH("0", '0'), CH("2", '2'), CH("5", '5'), CH("8", '8'), HK("NO_ENT", U_ENTER, M_SHIFT), T("Load_Hand"), T("HELP")},
   {T("Q_Num_Pad"), CH(".", '.'), CH("1", '1'), CH("4", '4'), CH("7", '7'), T("Zentrieren_Num_Pad"), T("Load_Einzelsatz"), T("RUN_Prog")},

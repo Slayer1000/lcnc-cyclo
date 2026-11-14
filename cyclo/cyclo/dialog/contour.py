@@ -1,10 +1,10 @@
-"""Konturen aus Klartext-Unterprogrammen (für SL-Zyklen 14/20-25 und später OCM).
+"""Konturen aus Dialog-Unterprogrammen (für SL-Zyklen 14/20-25 und Konturtaschen).
 
 Ein Kontur-Unterprogramm ``LBL n ... LBL 0`` wird in Elemente zerlegt:
     ("L", p0, p1)                 Gerade
     ("A", p0, p1, center, ccw)    Kreisbogen
 Unterstützt: L, CC, C, CR, CT, RND, CHF; absolut und inkremental (IX/IY).
-Tasche oder Insel nach TNC-Regel: Tasche = Kontur innen umfahren
+Tasche oder Insel nach Dialog-Regel: Tasche = Kontur innen umfahren
 (z. B. Uhrzeigersinn mit RR), Insel = außen umfahren (Uhrzeigersinn mit RL).
 """
 

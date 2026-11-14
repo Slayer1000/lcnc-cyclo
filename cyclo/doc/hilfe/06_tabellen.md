@@ -8,7 +8,7 @@ Die Betriebsart **Tabellen** hat die Anwendungen **Werkzeugverwaltung** und **Be
 
 ![Werkzeugtabelle](bilder/werkzeugtabelle.png)
 
-Die Werkzeugtabelle von LinuxCNC (`[EMCIO] TOOL_TABLE`) in TNC-Spalten:
+Die Werkzeugtabelle von LinuxCNC (`[EMCIO] TOOL_TABLE`) in Dialog-Spalten:
 
 | Spalte | Bedeutung | in der LinuxCNC-Tabelle |
 |---|---|---|
@@ -29,7 +29,7 @@ Winkel und Schneidenlänge aus dieser Tabelle.
 
 ![Bezugspunkttabelle](bilder/bezugspunkte.png)
 
-Die Bezugspunkttabelle (an der TNC `PRESET.PR`) zeigt die neun Werkstück-Nullpunkte von LinuxCNC:
+Die Bezugspunkttabelle zeigt die neun Werkstück-Nullpunkte von LinuxCNC:
 
 | NR | LinuxCNC | aktivieren im Programm |
 |---|---|---|
@@ -39,7 +39,7 @@ Die Bezugspunkttabelle (an der TNC `PRESET.PR`) zeigt die neun Werkstück-Nullpu
 | 8 | G59.3 | `Q339=+8` |
 
 Spalten: **DOC** (Kommentar), **X, Y, Z** und die Drehachsen der Maschine, **ROT** (Grunddrehung um Z).
-Die Werte sind – wie an der TNC – die **Lage des Werkstück-Nullpunkts in Maschinenkoordinaten**.
+Die Werte sind die **Lage des Werkstück-Nullpunkts in Maschinenkoordinaten**.
 Die aktive Zeile ist mit ▶ markiert.
 
 * **Wert ändern:** Zelle anklicken und Zahl eingeben – wird sofort in LinuxCNC geschrieben

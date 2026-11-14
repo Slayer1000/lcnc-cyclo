@@ -1,8 +1,8 @@
-# Heidenhain-Tastatur TE 420
+# Maschinentastatur TE 420
 
 [← Inhalt](README.md)
 
-Die originale Heidenhain-Tastatur TE 420 hängt über einen **Arduino Giga R1** am PC. Der Giga
+Die originale Maschinentastatur TE 420 hängt über einen **Arduino Giga R1** am PC. Der Giga
 liest die Tastenmatrix und meldet sich am USB als **Verbundgerät**:
 
 | Teil | Tasten | geht an |
@@ -17,7 +17,7 @@ blockiert nie: Liest am PC niemand mit, verwirft er die Meldungen, die USB-Tasta
 
 | Taste | Wirkung |
 |---|---|
-| L, C, CC, CR, CT, RND, CHF, APPR DEP, FK, TOOL DEF/CALL, CYCL DEF/CALL, LBL SET/CALL, STOP, PGM CALL, TOUCH PROBE, GOTO | wie die Funktionstasten im [Klartext-Editor](02_programmieren.md#klartext-editor-dialog-wie-an-der-tnc) – in Programmieren und im MDI |
+| L, C, CC, CR, CT, RND, CHF, APPR DEP, FK, TOOL DEF/CALL, CYCL DEF/CALL, LBL SET/CALL, STOP, PGM CALL, TOUCH PROBE, GOTO | wie die Funktionstasten im [Dialog-Editor](02_programmieren.md#dialog-editor-eingabe-mit-dialogfragen) – in Programmieren und im MDI |
 | ENT · NO ENT · END · DEL · Pfeile | über die USB-Tastatur: Dialog weiter, Wert weglassen, Satz beenden, Satz löschen, Cursor |
 | Manueller Betrieb (`HAND`) · El. Handrad (`Lenkrad`) | Manuell → Handbetrieb |
 | Positionieren mit Handeingabe (`Load_Hand`) | Manuell → MDI |
@@ -48,7 +48,7 @@ Zentrieren_Num_Pad =          # leer = ohne Funktion
 Achse_V = text:C
 ```
 
-Mögliche Wirkungen: `action:<TNC-Taste>`, `mode:<start|files|tables|program|manual|run>[/jog|mdi|single|auto|test]`,
+Mögliche Wirkungen: `action:<Steuerungstaste>`, `mode:<start|files|tables|program|manual|run>[/jog|mdi|single|auto|test]`,
 `text:<Zeichen>`, `axis:<Nummer>`, `fn:<help|settings|calc|messages|ce|sign|actpos>`.
 
 ## Tastaturtest
@@ -92,6 +92,6 @@ passiven Hub.
 
 ## Meldungen der Firmware
 
-Eine Textzeile je Ereignis: `D name` / `U name` (TNC-Taste gedrückt/losgelassen), `d name` / `u name`
+Eine Textzeile je Ereignis: `D name` / `U name` (Steuerungstaste gedrückt/losgelassen), `d name` / `u name`
 (Tastatur-Taste, nur Info), `P f s` (Potis in %), `H` (Lebenszeichen jede Sekunde), `I kennung`
 (Antwort auf `?`). Zum Ausprobieren ohne LCNC-Cyclo: `cat /dev/cyclo-tastatur`.

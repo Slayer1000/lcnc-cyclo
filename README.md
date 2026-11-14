@@ -1,10 +1,14 @@
 # LCNC-Cyclo
 
 Fork von [LinuxCNC](https://github.com/LinuxCNC/linuxcnc) mit einer werkstattorientierten
-Oberfläche im TNC7-Aufbau, Klartext-Programmierung und Zyklen – LinuxCNC bleibt darunter
+Oberfläche, Dialogprogrammierung und Zyklen – LinuxCNC bleibt darunter
 unverändert die Steuerung. Einstieg: [cyclo/README.md](cyclo/README.md),
 Konzept: [cyclo/ARCHITEKTUR.md](cyclo/ARCHITEKTUR.md), 5-Achs-Simulationsmaschine:
 [configs/sim/cyclo/cyclo_5achs](configs/sim/cyclo/cyclo_5achs/), CAD-Kern: [solidcraft/](solidcraft/).
+
+LCNC-Cyclo ist ein unabhängiges Projekt. HEIDENHAIN und TNC sind Marken der DR. JOHANNES HEIDENHAIN
+GmbH; es besteht keine Verbindung zu ihr. Herkunft und Abgrenzung:
+[cyclo/doc/hilfe/11_hinweise.md](cyclo/doc/hilfe/11_hinweise.md).
 
 ---
 

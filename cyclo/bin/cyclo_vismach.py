@@ -3,7 +3,7 @@
 
 Aufruf in der HAL:  loadusr -Wn cyclo-machine-gui <pfad>/cyclo_vismach.py <modell>
 Pins: cyclo-machine-gui.joint-x/-y/-z/-b, .tool-length, .tool-radius
-Dieselbe Beschreibung nutzt die TNC-Oberfläche (Maschinenansicht, Kollisionsprüfung).
+Dieselbe Beschreibung nutzt die LCNC-Cyclo-Oberfläche (Maschinenansicht, Kollisionsprüfung).
 """
 import os
 import sys

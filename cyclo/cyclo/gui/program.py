@@ -1,4 +1,4 @@
-"""Arbeitsbereich Programm (Klartext-/G-Code-Editor) und Klartext-Tastatur."""
+"""Arbeitsbereich Programm (Dialog-/G-Code-Editor) und Dialog-Tastatur."""
 
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ class _Highlighter(QSyntaxHighlighter):
                 self.setFormat(m.capturedStart(), m.capturedLength(), fmt)
 
 
-class KlartextHighlighter(_Highlighter):
+class DialogHighlighter(_Highlighter):
     @staticmethod
     def _rules(pal):
         kw = r"\b(BEGIN PGM|END PGM|BLK FORM|TOOL CALL|TOOL DEF|CALL LBL|CALL PGM|LBL|REP|L|CC|C|CR|CT|RND|CHF|" \
@@ -86,7 +86,7 @@ class CodeEdit(QPlainTextEdit):
         self.setLineWrapMode(QPlainTextEdit.NoWrap)
         self.error_lines: dict[int, str] = {}
         self.exec_line = -1
-        self.mark_lines: list[int] = []  # zugehörige Zeilen (G-Code-Ansicht: Sätze des Klartext-Cursorsatzes)
+        self.mark_lines: list[int] = []  # zugehörige Zeilen (G-Code-Ansicht: Sätze des Cursorsatzes)
         self.cursorPositionChanged.connect(self._update_selections)
 
     def set_palette(self, pal):
@@ -183,7 +183,7 @@ class _DialogInput(QLineEdit):
 
 
 class DialogBar(QFrame):
-    """Dialogzeile über dem Programm: Frage, Eingabe, Auswahlknöpfe und Hinweis (wie die TNC-Dialogzeile)."""
+    """Dialogzeile über dem Programm: Frage, Eingabe, Auswahlknöpfe und Hinweis."""
 
     def __init__(self, pws):
         super().__init__()
@@ -241,7 +241,7 @@ class DialogBar(QFrame):
 
 
 class ProgramWS(Workspace):
-    """Programm-Arbeitsbereich. Ansicht umschaltbar: Klartext | G-Code (übersetzt).
+    """Programm-Arbeitsbereich. Ansicht umschaltbar: Dialog | G-Code (übersetzt).
 
     Für .ngc-Dateien arbeitet er als direkter LinuxCNC-G-Code-Editor.
     """
@@ -256,7 +256,7 @@ class ProgramWS(Workspace):
         pal = ctrl.palette
         self.head_label.setText(self.title)
         self.view_group = QButtonGroup(self)
-        self.btn_kt = QPushButton("Klartext")
+        self.btn_kt = QPushButton("Dialog")
         self.btn_g = QPushButton("G-Code")
         for i, b in enumerate((self.btn_kt, self.btn_g)):
             b.setCheckable(True)
@@ -264,10 +264,10 @@ class ProgramWS(Workspace):
             self.head_tools.addWidget(b)
         self.btn_kt.setChecked(True)
         self.view_group.idClicked.connect(self._switch)
-        self.btn_dialog = QPushButton("Klartext-Editor")
+        self.btn_dialog = QPushButton("Dialog-Editor")
         self.btn_dialog.setCheckable(True)
         self.btn_dialog.setChecked(True)
-        self.btn_dialog.setToolTip("Ein: Eingabe über Funktionstasten und Dialog wie an der TNC\n"
+        self.btn_dialog.setToolTip("Ein: Eingabe über Funktionstasten und Dialog\n"
                                    "Aus: freier Texteditor")
         self.btn_dialog.toggled.connect(self._dialog_mode_changed)
         self.btn_dialog.setVisible(not read_only)
@@ -294,7 +294,7 @@ class ProgramWS(Workspace):
         self.msg.setMaximumHeight(90)
         self.msg.itemClicked.connect(self._jump_to_message)
         lay.addWidget(self.msg)
-        self.hl_kt = KlartextHighlighter(self.edit.document(), pal)
+        self.hl_kt = DialogHighlighter(self.edit.document(), pal)
         self.hl_g = GcodeHighlighter(self.gview.document(), pal)
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
@@ -316,7 +316,7 @@ class ProgramWS(Workspace):
         self._close_dialog()
         self.btn_dialog.setVisible(not self.read_only and not is_ngc)
         self._dialog_mode_changed(self.btn_dialog.isChecked())
-        self.btn_kt.setText("G-Code" if is_ngc else "Klartext")
+        self.btn_kt.setText("G-Code" if is_ngc else "Dialog")
         self.btn_g.setVisible(not is_ngc)
         self.hl_kt.setDocument(None if is_ngc else self.edit.document())
         if is_ngc:
@@ -381,7 +381,7 @@ class ProgramWS(Workspace):
             QTimer.singleShot(0, lambda: self.edit._scroll_to(self.edit.exec_line))
 
     def _sync_gview(self):
-        """G-Code-Ansicht: die G-Code-Zeilen des Klartext-Satzes unter dem Cursor hinterlegen."""
+        """G-Code-Ansicht: die G-Code-Zeilen des Dialogsatzes unter dem Cursor hinterlegen."""
         if not self.gview.isVisible() or self.doc is None or self.doc.result is None or self.doc.kind == "ngc":
             return
         src = self.current_line()
@@ -390,7 +390,7 @@ class ProgramWS(Workspace):
         self.gview.show_marked(lines)
 
     def _gview_clicked(self):
-        """Klick in der G-Code-Ansicht: Klartext-Cursor auf den zugehörigen Satz."""
+        """Klick in der G-Code-Ansicht: Dialog-Cursor auf den zugehörigen Satz."""
         if self.doc is None or self.doc.result is None or self._syncing or not self.gview.hasFocus():
             return  # nur echte Klicks/Tasten, nicht beim Neuladen des Textes
         src = self.doc.result.source_line_for(self.gview.textCursor().blockNumber())
@@ -467,7 +467,7 @@ class ProgramWS(Workspace):
         if blk.isValid():
             self.edit.setTextCursor(QTextCursor(blk))
 
-    # Klartext-Dialog (Funktionstasten wie an der TNC) ----------------------------
+    # Dialog-Eingabe (Funktionstasten) ----------------------------
     def dialog_enabled(self) -> bool:
         return (not self.read_only and self.btn_dialog.isChecked() and not (self.doc and self.doc.kind == "ngc"))
 
@@ -502,7 +502,7 @@ class ProgramWS(Workspace):
         act = self.keymap.action(ev)
         if act is None:
             if ev.text() and ev.text().isprintable():
-                self.set_status(f"Taste „{ev.text()}“ ist im Klartext-Editor nicht belegt – Satz über "
+                self.set_status(f"Taste „{ev.text()}“ ist im Dialog-Editor nicht belegt – Satz über "
                                 f"Funktionstaste beginnen (z. B. {self.keymap.label('L')} = L).", error=True)
             return True
         self.do_action(act)
@@ -521,7 +521,7 @@ class ProgramWS(Workspace):
             QTimer.singleShot(4000, lambda: self.dlg is None and self.dbar.hide())
 
     def do_action(self, act: str):
-        """Aktion einer TNC-Taste (PC-Tastatur, Bildschirm-Tastatur oder später Matrixtastatur)."""
+        """Aktion einer Steuerungstaste (PC-Tastatur, Bildschirm-Tastatur oder später Matrixtastatur)."""
         if self.read_only:
             return
         if not self.dialog_enabled():
@@ -609,7 +609,7 @@ class ProgramWS(Workspace):
                 return
         draft = kd.parse_line(text)
         if draft is None:
-            self.set_status("Dieser Satz kann nicht im Dialog geändert werden – Klartext-Editor ausschalten, "
+            self.set_status("Dieser Satz kann nicht im Dialog geändert werden – Dialog-Editor ausschalten, "
                             "um ihn als Text zu bearbeiten.", error=True)
             return
         self.dlg = {"draft": draft, "i": 0, "line": first, "new": False, "orig": text}
@@ -730,7 +730,7 @@ class ProgramWS(Workspace):
 
 
 class KeyboardWS(Workspace):
-    """Bildschirm-Tastatur im Aufbau des TNC-Tastenfelds (Bahnfunktionen, Programm, Dialog).
+    """Bildschirm-Tastatur im Aufbau des Steuerungs-Tastenfelds (Bahnfunktionen, Programm, Dialog).
 
     Jede Taste löst dieselbe Aktion aus wie die PC-Taste (Tooltip) bzw. später die Matrixtastatur.
     """
@@ -797,7 +797,7 @@ class KeyboardWS(Workspace):
         parts = [f"{a.replace(chr(10), ' ')} = {km.label(a)}" for a in
                  ("L", "C", "CC", "CR", "CT", "RND", "CHF", "TOOL CALL", "CYCL DEF", "LBL SET", "LBL CALL", "STOP",
                   "END", "DEL")]
-        return "PC-Tasten im Klartext-Editor: " + " · ".join(parts) + \
+        return "PC-Tasten im Dialog-Editor: " + " · ".join(parts) + \
             ". Enter auf einem Satz ändert ihn Parameter für Parameter."
 
     def _insert_cycle(self, num):

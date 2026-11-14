@@ -1,6 +1,6 @@
-"""Klartext-Dialog wie an der TNC: Funktionstaste -> neuer NC-Satz -> Dialogfragen.
+"""Geführte Dialog-Eingabe: Funktionstaste -> neuer NC-Satz -> Dialogfragen.
 
-Ablauf an der TNC (z. B. Taste L):
+Ablauf (z. B. Taste L):
   "Koordinaten?"                         Achsen und Werte, ENT = weiter
   "Radiuskorr.: RL/RR/keine Korr.?"       ENT = R0
   "Vorschub F=? F MAX = ENT"              ENT = FMAX
@@ -9,7 +9,7 @@ Tasten: ENT übernimmt (leer = Vorgabewert der Frage bzw. vorhandener Wert bleib
 NO ENT lässt den Parameter weg, END beendet den Satz mit dem, was eingegeben ist.
 
 Dieses Modul kennt keine Oberfläche: ``Draft`` hält die Werte eines Satzes,
-``format_draft`` macht daraus die Klartextzeile, ``parse_line`` den Entwurf aus einer
+``format_draft`` macht daraus die Dialog-Programmzeile, ``parse_line`` den Entwurf aus einer
 vorhandenen Zeile (Satz ändern).
 """
 
@@ -27,7 +27,7 @@ VALUE_RE = re.compile(rf"^(?:{_NUM}|{_QP})$", re.I)
 @dataclass
 class Step:
     key: str  # Feld im Entwurf
-    prompt: str  # Dialogfrage wie an der TNC
+    prompt: str  # Dialogfrage
     hint: str = ""
     kind: str = "value"  # value | coords | choice | text | m
     ent: str | None = None  # Wert bei ENT auf leerer Eingabe (None = weglassen)
@@ -246,7 +246,7 @@ def _feed(v):
 
 
 def format_draft(d: Draft, next_label: int = 1) -> str:
-    """Klartextzeile ohne Satznummer."""
+    """Dialog-Programmzeile ohne Satznummer."""
     v = d.values
     k = d.kind
     co = coords_text(v.get("coords", []))

@@ -46,7 +46,7 @@ Rad = zoomen.
 ![Programm-Test](bilder/programmtest.png)
 
 Unter der Simulation im Programmieren liegen die Bedienelemente für den Programm-Test – auch über
-*Programm-Test* in der Funktionsleiste oder die Taste **Programm-Test** der Heidenhain-Tastatur:
+*Programm-Test* in der Funktionsleiste oder die Taste **Programm-Test** der Maschinentastatur:
 
 | Element | Wirkung |
 |---|---|

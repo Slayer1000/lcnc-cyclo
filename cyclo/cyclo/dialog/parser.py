@@ -1,8 +1,8 @@
-"""Parser für Heidenhain-Klartext-Programme (.h).
+"""Parser für Dialogprogramme (.h).
 
 Der Parser zerlegt ein Programm in Sätze (Blocks). Jeder Satz kennt seine
 Quellzeile, damit Editor, Simulation und Programmlauf den Ausführungscursor auf
-den richtigen Klartext-Satz setzen können.
+den richtigen Dialogsatz setzen können.
 
 Unterstützt (Stand Grundgerüst):
   BEGIN PGM / END PGM, BLK FORM 0.1/0.2, TOOL CALL, TOOL DEF,
@@ -481,7 +481,7 @@ class Program:
 
 
 def parse_program(text: str) -> tuple[Program, list[ParseError]]:
-    """Parst ein komplettes Klartext-Programm. Fehler werden gesammelt, nicht geworfen."""
+    """Parst ein komplettes Dialogprogramm. Fehler werden gesammelt, nicht geworfen."""
     lines = text.splitlines()
     blocks, errors = [], []
     for start, end, raw in _join_continuations(lines):

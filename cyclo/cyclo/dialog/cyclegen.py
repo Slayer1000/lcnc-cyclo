@@ -6,7 +6,7 @@ ausgegeben: Das Unterprogramm merkt sich beim Aufruf die aktuelle Position (#542
 und alle XY-Koordinaten werden als ``X[#<cx>+dx]`` geschrieben. So funktioniert derselbe
 Zyklus an jeder Aufrufposition (``L X.. Y.. M99``, ``CYCL CALL PAT``, Muster 220/221).
 
-Abläufe nach TNC7-Benutzerhandbuch Bearbeitungszyklen, vereinfacht wo vermerkt.
+Eigene Bahnberechnung je Zyklus, Vereinfachungen sind vermerkt.
 """
 
 from __future__ import annotations

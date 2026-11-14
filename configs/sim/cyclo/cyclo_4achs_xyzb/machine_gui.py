@@ -2,7 +2,7 @@
 """vismach-Modell der LCNC-Cyclo-4-Achs-Maschine (XYZ + B-Schwenkkopf).
 
 Die Geometrie kommt aus cyclo/cyclo/machines (dieselbe Beschreibung nutzt die
-TNC-Oberfläche für Maschinenansicht und Kollisionsprüfung).
+LCNC-Cyclo-Oberfläche für Maschinenansicht und Kollisionsprüfung).
 """
 import os
 import sys

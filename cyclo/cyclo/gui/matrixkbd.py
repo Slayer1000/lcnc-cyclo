@@ -1,14 +1,14 @@
-"""Heidenhain-Matrixtastatur (TE 420 über Arduino Giga, ``firmware/te420_giga``).
+"""Matrixtastatur (TE 420 über Arduino Giga, ``firmware/te420_giga``).
 
 Die Tastatur ist ein USB-Verbundgerät: Buchstaben, Ziffern, ENT/END/DEL und Pfeile kommen als
-normale USB-Tastatur (gehen im ganzen Betriebssystem). Die TNC-Funktionstasten, Betriebsarttasten
+normale USB-Tastatur (gehen im ganzen Betriebssystem). Die Steuerungs-Funktionstasten, Betriebsarttasten
 und die Override-Potis kommen als kurze Textzeilen über die serielle USB-Schnittstelle
 (``/dev/cyclo-tastatur``). Diese Klasse liest sie ereignisgesteuert (QSocketNotifier, kein Polling),
 erkennt Ab-/Anstecken und meldet sie als Signale.
 
 Zuordnung Taste -> Wirkung (in der INI unter ``[CYCLO_KEYBOARD]`` änderbar)::
 
-    action:L            TNC-Aktion wie PC-Taste / Bildschirm-Tastatur (keys.ACTIONS)
+    action:L            Steuerungsaktion wie PC-Taste / Bildschirm-Tastatur (keys.ACTIONS)
     mode:run/single     Betriebsart[/Anwendung bzw. Variante]
     text:X              Zeichen in das Eingabefeld mit Fokus (Achstasten, Q, P, I)
     fn:help             Sonderfunktion (help, settings, calc, messages, ce, sign, actpos)
@@ -219,14 +219,14 @@ class KeyboardTestDialog:
         from PyQt5.QtWidgets import QDialog, QDialogButtonBox, QLabel, QListWidget, QVBoxLayout
 
         dlg = QDialog(parent)
-        dlg.setWindowTitle("Heidenhain-Tastatur testen")
+        dlg.setWindowTitle("Maschinentastatur testen")
         dlg.resize(560, 520)
         lay = QVBoxLayout(dlg)
         state = QLabel()
         pots = QLabel("Potis: –")
         lay.addWidget(state)
         lay.addWidget(pots)
-        hint = QLabel("Jede Taste drücken: TNC-Tasten zeigen ihre Wirkung, Tastatur-Tasten (Buchstaben, Ziffern, "
+        hint = QLabel("Jede Taste drücken: Steuerungstasten zeigen ihre Wirkung, Tastatur-Tasten (Buchstaben, Ziffern, "
                       "ENT …) gehen als USB-Tastatur an das Betriebssystem. Unbekannte Tasten erscheinen als "
                       "R<Zeile>C<Spalte>.")
         hint.setWordWrap(True)
@@ -249,7 +249,7 @@ class KeyboardTestDialog:
         def on_key(name, down):
             if down:
                 kind, arg = dispatch.target(name)
-                lst.addItem(f"TNC   {name:22s} -> {kind + ':' + arg if kind else 'ohne Funktion'}")
+                lst.addItem(f"Taste {name:22s} -> {kind + ':' + arg if kind else 'ohne Funktion'}")
                 lst.scrollToBottom()
 
         def on_hid(name, down):

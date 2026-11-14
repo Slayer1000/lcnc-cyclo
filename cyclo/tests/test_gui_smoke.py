@@ -45,7 +45,7 @@ def test_program_run_moves_execution_cursor(tmp_path):
     _spin(app, 2.5)
     st = be.poll()
     assert st.interp in ("reading", "idle")
-    assert win.run_ws.edit.exec_line > 0  # Cursor steht auf einem Klartext-Satz
+    assert win.run_ws.edit.exec_line > 0  # Cursor steht auf einem Dialogsatz
     win.grab().save(str(tmp_path / "run.png"))
     if os.environ.get("CYCLO_SHOT"):
         win.grab().save(os.environ["CYCLO_SHOT"])
@@ -74,7 +74,7 @@ def test_cycle_form_completes_header_only_block(tmp_path):
     f.items[206].setText(2, "100")
     _spin(app, 0.2)
     block = e.toPlainText().split("\n")[5:15]
-    assert block[0] == "5 CYCL DEF 200 BOHREN ~" and "  Q201=-10 ;TIEFE ~" in block
+    assert block[0] == "5 CYCL DEF 200 BOHREN ~" and "  Q201=-10 ;Tiefe ~" in block
     assert block[-1].startswith("  Q395=")
     f.items[202].setText(2, "")
     f.confirm()
@@ -137,10 +137,10 @@ def test_form_edits_engrave_text(tmp_path):
     start = next(i for i, ln in enumerate(e.toPlainText().split("\n")) if "CYCL DEF 225" in ln)
     e.setTextCursor(QTextCursor(e.document().findBlockByNumber(start)))
     _spin(app, 0.2)
-    assert f.items[500].text(2) == '"LINUXCNC TNC7"'
+    assert f.items[500].text(2) == '"LCNC CYCLO"'
     f.items[500].setText(2, "Teil 7")
     _spin(app, 0.2)
-    assert '  QS500="Teil 7" ;GRAVIER-TEXT ~' in e.toPlainText().split("\n")
+    assert '  QS500="Teil 7" ;Text ~' in e.toPlainText().split("\n")
     assert f.items[500].text(0) == ""  # keine Fehlermarke für Text
 
 
@@ -221,7 +221,7 @@ def test_simulation_travel_envelope(tmp_path):
 
 
 def test_matrix_keyboard_via_pty(tmp_path):
-    """Heidenhain-Tastatur: Ereigniszeilen über ein Pseudo-Terminal wie vom Giga."""
+    """Maschinentastatur: Ereigniszeilen über ein Pseudo-Terminal wie vom Giga."""
     import pty
 
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
@@ -253,7 +253,7 @@ def test_matrix_keyboard_via_pty(tmp_path):
         assert ctrl.mode == "run" and ctrl.single_block
         send("D Load_Hand\n")
         assert ctrl.mode == "manual" and ctrl.app_key == "mdi"
-        # L im Programmieren startet den Klartext-Dialog
+        # L im Programmieren startet den Dialog-Eingabe
         ctrl.open_in_editor(EX)
         _spin(app, 0.2)
         e = win.prog_ws.edit

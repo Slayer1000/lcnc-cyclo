@@ -1,4 +1,4 @@
-"""LCNC-Cyclo - werkstattorientierte Bedienoberfläche im TNC7-Stil für LinuxCNC."""
+"""LCNC-Cyclo - werkstattorientierte Bedienoberfläche für LinuxCNC."""
 
 import os
 

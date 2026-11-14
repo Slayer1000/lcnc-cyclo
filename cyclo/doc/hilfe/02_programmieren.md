@@ -15,9 +15,9 @@ Programme werden beim Tippen laufend übersetzt (kurz nach der letzten Eingabe).
 markiert im Editor und in der Liste unter dem Programm – ein Klick springt zur Zeile. Ein Programm
 mit Fehlern lässt sich nicht starten.
 
-## Klartext-Editor (Dialog wie an der TNC)
+## Dialog-Editor (Eingabe mit Dialogfragen)
 
-Der Schalter **Klartext-Editor** im Kopf des Programms schaltet zwischen
+Der Schalter **Dialog-Editor** im Kopf des Programms schaltet zwischen
 
 * **Ein** – Eingabe über Funktionstasten mit Dialog, wie an der Steuerung. Der Text ist schreibgeschützt,
   Pfeiltasten bewegen den Cursor satzweise.
@@ -25,7 +25,7 @@ Der Schalter **Klartext-Editor** im Kopf des Programms schaltet zwischen
 
 ![Dialog für einen L-Satz](bilder/dialog_l.png)
 
-Mit eingeschaltetem Klartext-Editor:
+Mit eingeschaltetem Dialog-Editor:
 
 1. Eine **Funktionstaste** (z. B. `L`) beginnt einen neuen Satz **unter** der Cursorzeile; die
    Satznummern danach werden nachgezogen.
@@ -58,13 +58,13 @@ löscht den Satz unter dem Cursor. **Strg+Z** macht Änderungen rückgängig.
 | ENT / NO ENT | `Enter` / `Umschalt+Enter` | END / DEL | `Ende` / `Entf` |
 
 Die Belegung lässt sich in der INI ändern (`[CYCLO_KEYS]`, siehe [Einrichten](09_einrichten.md)).
-Dieselben Funktionen lösen die Bildschirm-Tastatur und später die Heidenhain-Matrixtastatur aus.
+Dieselben Funktionen lösen die Bildschirm-Tastatur und später die Matrixtastatur aus.
 
 ### Bildschirm-Tastatur
 
 ![Bildschirm-Tastatur](bilder/tastatur.png)
 
-*Tastatur* in der Funktionsleiste blendet das Tastenfeld im Aufbau des TNC-Bedienfelds ein:
+*Tastatur* in der Funktionsleiste blendet das Tastenfeld im Aufbau des Bedienfelds ein:
 Bahnfunktionen, Programmfunktionen, Dialogtasten und weitere. Neben jeder Taste steht die
 zugehörige PC-Taste.
 
@@ -110,8 +110,8 @@ Beschreibung aller Zyklen: [Zyklen](07_zyklen.md).
 ![G-Code-Ansicht](bilder/gcode_ansicht.png)
 
 Der Schalter **G-Code** im Kopf des Programms zeigt den erzeugten LinuxCNC-G-Code (nur lesen). Die
-G-Code-Zeilen des Klartext-Satzes unter dem Cursor sind hinterlegt; ein Klick auf eine G-Code-Zeile setzt
-den Klartext-Cursor auf den zugehörigen Satz. Im Programm-Test und im Programmlauf zeigt ein grüner
+G-Code-Zeilen des Dialogsatzes unter dem Cursor sind hinterlegt; ein Klick auf eine G-Code-Zeile setzt
+den Dialog-Cursor auf den zugehörigen Satz. Im Programm-Test und im Programmlauf zeigt ein grüner
 Balken auch hier die gerade ausgeführte Zeile.
 Zyklen erscheinen dort als eingebettete Unterprogramme. `.ngc`-Dateien öffnet *Programmieren*
 direkt als G-Code-Editor mit derselben Simulation.
@@ -126,7 +126,7 @@ Im Ordner `examples`:
 | `ZYKLEN_BOHREN.h`, `ZYKLEN_GEWINDE.h` | Bohr- und Gewindezyklen, Muster |
 | `ZYKLEN_TASCHEN.h`, `ZYKLEN_NUT_VIELECK.h` | Taschen, Zapfen, Nuten, Planfräsen |
 | `SL_KONTUR.h`, `ZYKLEN_KONTURNUT.h` | SL-Konturen, Konturzug, Wirbelfräsen |
-| `OCM_ZYKLEN.h` | OCM mit Figuren und Begrenzung |
+| `KONTURTASCHEN.h` | Konturtaschen mit Figuren und Begrenzung |
 | `ZYKLEN_SPIEGELN.h` | Spiegeln und Maßfaktor |
 | `GRAVIEREN.h` | Gravieren gerade und auf Kreisbogen |
 | `4ACHS_PLANE.h`, `4ACHS_SCHWENKEN.h` | geschwenkte Ebene mit B-Kopf |

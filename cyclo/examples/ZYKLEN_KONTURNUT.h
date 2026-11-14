@@ -6,47 +6,47 @@
 5 * - Konturnut (Nutmitte = Kontur LBL 1) wirbelfraesen
 6 CYCL DEF 14.0 KONTUR
 7 CYCL DEF 14.1 KONTURLABEL 1
-8 CYCL DEF 275 KONTURNUT WIRBELFR. ~
-  Q200=+2 ;SICHERHEITS-ABST. ~
-  Q201=-8 ;TIEFE ~
-  Q202=+4 ;ZUSTELL-TIEFE ~
-  Q203=+0 ;KOOR. OBERFLAECHE ~
-  Q204=+50 ;2. SICHERHEITS-ABST. ~
-  Q206=+300 ;VORSCHUB TIEFENZ. ~
-  Q207=+1500 ;VORSCHUB FRAESEN ~
-  Q215=+0 ;BEARBEITUNGS-UMFANG ~
-  Q219=+14 ;NUTBREITE ~
-  Q338=+0 ;ZUST. SCHLICHTEN ~
-  Q351=+1 ;FRAESART ~
-  Q366=+1 ;EINTAUCHEN ~
-  Q368=+0.2 ;AUFMASS SEITE ~
-  Q369=+0.2 ;AUFMASS TIEFE ~
-  Q385=+800 ;VORSCHUB SCHLICHTEN ~
-  Q436=+2 ;ZUSTELLUNG PRO UMLAUF ~
-  Q439=+0 ;BEZUG VORSCHUB
+8 CYCL DEF 275 KONTURNUT TROCHOIDAL ~
+  Q200=+2 ;Sicherheitsabstand ~
+  Q201=-8 ;Tiefe ~
+  Q202=+4 ;Zustellung ~
+  Q203=+0 ;Oberfläche ~
+  Q204=+50 ;2. Sicherheitsabstand ~
+  Q206=+300 ;Vorschub Tiefe ~
+  Q207=+1500 ;Vorschub Fräsen ~
+  Q215=+0 ;Umfang ~
+  Q219=+14 ;Nutbreite ~
+  Q338=+0 ;Zustellung Schlichten ~
+  Q351=+1 ;Fräsrichtung ~
+  Q366=+1 ;Eintauchen ~
+  Q368=+0.2 ;Aufmaß seitlich ~
+  Q369=+0.2 ;Aufmaß Boden ~
+  Q385=+800 ;Vorschub Schlichten ~
+  Q436=+2 ;Zustellung je Umlauf ~
+  Q439=+0 ;Vorschubbezug
 9 CYCL CALL
 10 * - Kontur-Zug entlang X180 (Werkzeug links), tangential auf Kreisbogen anfahren
 11 CYCL DEF 14.0 KONTUR
 12 CYCL DEF 14.1 KONTURLABEL 2
-13 CYCL DEF 270 KONTURZUG-DATEN ~
-  Q390=+1 ;ANFAHRART ~
-  Q391=+1 ;RADIUS-KORREKTUR ~
-  Q392=+8 ;RADIUS ~
-  Q393=+90 ;MITTELPUNKTSWINKEL ~
-  Q394=+0 ;ABSTAND
-14 CYCL DEF 25 KONTUR-ZUG ~
-  Q1=-5 ;FRAESTIEFE ~
-  Q3=+0 ;AUFMASS SEITE ~
-  Q5=+0 ;KOOR. OBERFLAECHE ~
-  Q7=+50 ;SICHERE HOEHE ~
-  Q10=-5 ;ZUSTELL-TIEFE ~
-  Q11=+300 ;VORSCHUB TIEFENZ. ~
-  Q12=+800 ;VORSCHUB RAEUMEN ~
-  Q15=+1 ;FRAESART ~
-  Q18=+0 ;VORRAEUM-WERKZEUG ~
-  Q446=+0.01 ;RESTMATERIAL ~
-  Q447=+10 ;VERBINDUNGSABSTAND ~
-  Q448=+2 ;BAHNVERLAENGERUNG
+13 CYCL DEF 270 KONTURZUG AN/AB ~
+  Q390=+1 ;An-/Wegfahren ~
+  Q391=+1 ;Radiuskorrektur ~
+  Q392=+8 ;Anfahrradius ~
+  Q393=+90 ;Bogenwinkel ~
+  Q394=+0 ;Hilfspunktabstand
+14 CYCL DEF 25 KONTURZUG ~
+  Q1=-5 ;Frästiefe ~
+  Q3=+0 ;Aufmaß seitlich ~
+  Q5=+0 ;Oberfläche ~
+  Q7=+50 ;Sichere Höhe ~
+  Q10=-5 ;Zustellung ~
+  Q11=+300 ;Vorschub Tiefe ~
+  Q12=+800 ;Vorschub Räumen ~
+  Q15=+1 ;Fräsrichtung ~
+  Q18=+0 ;Vorräumwerkzeug ~
+  Q446=+0.01 ;Restmaterial ~
+  Q447=+10 ;Verbindungsabstand ~
+  Q448=+2 ;Bahnverlängerung
 15 CYCL CALL
 16 L Z+100 R0 FMAX M30
 17 LBL 1

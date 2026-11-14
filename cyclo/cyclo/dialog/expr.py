@@ -1,6 +1,6 @@
-"""Übersetzung von Klartext-Formeln (Q-Parameter) in LinuxCNC-Ausdrücke.
+"""Übersetzung von Dialog-Formeln (Q-Parameter) in LinuxCNC-Ausdrücke.
 
-Klartext:  Q1 = Q2 + 3 * SIN(30) - SQ(QL5)
+Dialog:  Q1 = Q2 + 3 * SIN(30) - SQ(QL5)
 LinuxCNC:  #<_q1> = [#<_q2> + 3 * SIN[30] - [[#<ql5>]**2]]
 
 Q-Parameter-Zuordnung (siehe ARCHITEKTUR.md):
@@ -29,7 +29,7 @@ _TOKEN = re.compile(
     r")"
 )
 
-# Klartext-Funktion -> (LinuxCNC-Vorlage)
+# Dialog-Funktion -> (LinuxCNC-Vorlage)
 _FUNCS = {
     "SIN": "SIN[{0}]",
     "COS": "COS[{0}]",

@@ -1,0 +1,43 @@
+# Über LCNC-Cyclo – Herkunft und Marken
+
+## Was LCNC-Cyclo ist
+
+LCNC-Cyclo ist eine eigenständige, werkstattorientierte Bedienoberfläche für
+[LinuxCNC](https://linuxcnc.org). Die Maschine steuert ausschließlich das **unveränderte LinuxCNC**:
+Bahnplanung, Kinematik, Werkzeugkorrektur, Echtzeit und Ein-/Ausgänge laufen im Original.
+LCNC-Cyclo ist ein Fork von LinuxCNC und steht wie dieses unter der GNU General Public License.
+
+## Wie Dialogprogramme verarbeitet werden
+
+Es wird **kein Steuerungscode eines Herstellers ausgeführt**. LCNC-Cyclo liest Programme in
+Dialogsyntax (Dateiendung `.h`) und übersetzt sie vor dem Lauf mit einem eigenen Übersetzer in
+**LinuxCNC-G-Code** (RS274NGC). Auf der Maschine läuft nur dieser G-Code. Jede Übersetzung lässt
+sich in der G-Code-Ansicht Zeile für Zeile nachvollziehen; Zyklen werden entweder als eigene
+LinuxCNC-Unterprogramme oder als beim Übersetzen berechnete Bahnen ausgegeben.
+
+## Was nicht enthalten ist
+
+* keine Software, Firmware, Programmteile oder Daten von HEIDENHAIN
+* keine Texte, Bilder, Symbole oder Logos aus HEIDENHAIN-Handbüchern oder -Bedienoberflächen
+
+Oberfläche, Symbole, Farben, Hilfe, Zyklenbeschreibungen, Hilfsbilder sowie Kurznamen, Fragen,
+Vorgabewerte und Eingabebereiche der Zyklusparameter sind eigene Arbeit. Dem Programmformat folgt
+nur, was zum Lesen vorhandener Programme gleich sein muss: die Befehlswörter (z. B. `L`, `CC`,
+`TOOL CALL`, `CYCL DEF`), die Zyklusnummern sowie die Nummern der Q-Parameter und ihre Reihenfolge.
+
+Die Matrixtastatur wird über einen Arduino mit eigener Firmware als normale USB-Tastatur und
+serielle Schnittstelle angeschlossen; auch hier ist keine Herstellersoftware beteiligt.
+
+## Bezug zu HEIDENHAIN
+
+Die Bedienung ist aus praktischer Erfahrung an HEIDENHAIN-TNC-Steuerungen entstanden: Wer solche
+Steuerungen kennt, soll sich an einer LinuxCNC-Maschine schnell zurechtfinden. LCNC-Cyclo kann
+Dialogprogramme lesen, wie sie HEIDENHAIN-TNC-Steuerungen verwenden – in dem Umfang, den diese
+Hilfe beschreibt ([Dialog-Befehle und G-Code](08_dialog.md), [Zyklen](07_zyklen.md)).
+
+## Marken
+
+HEIDENHAIN und TNC sind Marken der DR. JOHANNES HEIDENHAIN GmbH. LCNC-Cyclo ist ein unabhängiges
+Projekt; es steht in keiner Verbindung zur DR. JOHANNES HEIDENHAIN GmbH und wird von ihr weder
+unterstützt noch geprüft. Die Namen werden nur genannt, um die Herkunft der Bedienidee und die
+Kompatibilität zu beschreiben.

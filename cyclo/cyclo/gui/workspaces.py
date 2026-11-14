@@ -190,9 +190,9 @@ _TBL = re.compile(r"([TPXYZABCUVWDIJQ])\s*([-+]?\d*\.?\d+)", re.I)
 
 
 class ToolTableWS(Workspace):
-    """Werkzeugtabelle in TNC-Spalten, gespeichert im LinuxCNC-Format (.tbl).
+    """Werkzeugtabelle in Dialog-Spalten, gespeichert im LinuxCNC-Format (.tbl).
 
-    TNC-Spalte  <-> LinuxCNC
+    Dialog-Spalte  <-> LinuxCNC
     T              T (Werkzeugnummer)
     NAME           erstes Wort im Kommentar
     L              Z (Längenkorrektur)
@@ -332,9 +332,14 @@ class StartMenuWS(Workspace):
         head = QLabel("LCNC-Cyclo")
         head.setFont(QFont("DejaVu Sans", 22, QFont.Bold))
         lay.addWidget(head)
-        sub = QLabel("Werkstattorientierte Bedienung im TNC7-Stil für LinuxCNC")
+        sub = QLabel("Werkstattorientierte Bedienung für LinuxCNC")
         sub.setStyleSheet("color: gray")
         lay.addWidget(sub)
+        note = QLabel("Unabhängiges Projekt – keine Verbindung zu HEIDENHAIN. Auf der Maschine läuft "
+                      "ausschließlich LinuxCNC-G-Code. Hinweise: Hilfe → Über LCNC-Cyclo")
+        note.setStyleSheet("color: gray; font-size: 9pt")
+        note.setWordWrap(True)
+        lay.addWidget(note)
         lay.addSpacing(18)
         grid = QGridLayout()
         grid.setSpacing(14)

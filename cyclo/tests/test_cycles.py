@@ -116,7 +116,7 @@ def test_pattern_def_pos_and_row():
 
 @pytest.mark.skipif(not os.environ.get("CYCLO_RS274"), reason="CYCLO_RS274 nicht gesetzt")
 @pytest.mark.parametrize("name", ["ZYKLEN_BOHREN", "ZYKLEN_TASCHEN", "SL_KONTUR", "BOHREN_200", "ZYKLEN_NUT_VIELECK",
-                                  "ZYKLEN_GEWINDE", "ZYKLEN_SPIEGELN", "OCM_ZYKLEN", "ZYKLEN_KONTURNUT", "GRAVIEREN"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
+                                  "ZYKLEN_GEWINDE", "ZYKLEN_SPIEGELN", "KONTURTASCHEN", "ZYKLEN_KONTURNUT", "GRAVIEREN"])  # 4ACHS_SCHWENKEN braucht B-Achse + M428-Remap der 4-Achs-Konfiguration
 def test_examples_match_linuxcnc(name, tmp_path):
     from test_against_linuxcnc import _endpoints_rs274_tbl
 
@@ -270,23 +270,23 @@ def test_cycle_names_without_option():
 
 
 def test_ocm_rectangle_rough_and_finish():
-    fig = _q(1271, "OCM RECHTECK", Q650=0, Q218=70, Q219=50, Q220=0, Q201=-8, Q368=0.3, Q369=0.2)
-    r, t = run(_ocm([fig, _q(272, "OCM SCHRUPPEN", Q202=4)]))
+    fig = _q(1271, "KT RECHTECK", Q650=0, Q218=70, Q219=50, Q220=0, Q201=-8, Q368=0.3, Q369=0.2)
+    r, t = run(_ocm([fig, _q(272, "KT RAEUMEN", Q202=4)]))
     pts = feed_pts(t)
     xs, ys, zs = [p[0] for p in pts], [p[1] for p in pts], [p[2] for p in pts]
     # Werkzeug R5, Aufmass 0,3 seitlich, 0,2 Boden
     assert min(xs) == pytest.approx(20.3, abs=0.02) and max(xs) == pytest.approx(79.7, abs=0.02)
     assert min(ys) == pytest.approx(30.3, abs=0.02) and min(zs) == pytest.approx(-7.8, abs=1e-3)
-    r, t = run(_ocm([fig, _q(274, "OCM SCHLICHTEN SEITE")]))
+    r, t = run(_ocm([fig, _q(274, "KT SEITE SCHLICHTEN")]))
     pts = feed_pts(t)
     assert max(p[0] for p in pts) == pytest.approx(80, abs=0.02)
     assert min(p[2] for p in pts) == pytest.approx(-8, abs=1e-3)
 
 
 def test_ocm_island_with_boundary():
-    fig = _q(1272, "OCM KREIS", Q650=1, Q223=36, Q201=-5)
-    bnd = _q(1281, "OCM BEGRENZUNG RECHTECK", Q651=80, Q652=80)
-    r, t = run(_ocm([fig, bnd, _q(272, "OCM SCHRUPPEN", Q202=5)]))
+    fig = _q(1272, "KT KREIS", Q650=1, Q223=36, Q201=-5)
+    bnd = _q(1281, "KT BEGRENZUNG RECHTECK", Q651=80, Q652=80)
+    r, t = run(_ocm([fig, bnd, _q(272, "KT RAEUMEN", Q202=5)]))
     pts = feed_pts(t)
     assert min(math.hypot(p[0] - 50, p[1] - 50) for p in pts) >= 23 - 0.02  # Insel R18 + Werkzeug R5
     assert any(math.hypot(p[0] - 50, p[1] - 50) > 35 for p in pts)
@@ -294,8 +294,8 @@ def test_ocm_island_with_boundary():
 
 def test_ocm_contour_and_chamfer():
     contour = ("90 LBL 1\n91 L X+10 Y+10 RL\n92 L X+40\n93 L Y+60\n94 L X+10\n95 L Y+10\n96 LBL 0\n")
-    defs = ["CYCL DEF 14.0 KONTUR", "CYCL DEF 14.1 KONTURLABEL 1", _q(271, "OCM KONTURDATEN", Q201=-6),
-            _q(277, "OCM ANFASEN", Q353=-2, Q359=0.5)]
+    defs = ["CYCL DEF 14.0 KONTUR", "CYCL DEF 14.1 KONTURLABEL 1", _q(271, "KT DATEN", Q201=-6),
+            _q(277, "KT FASE", Q353=-2, Q359=0.5)]
     r, t = run(_ocm(defs, call="CYCL CALL", tool=4, extra=contour))
     pts = feed_pts(t)
     # Fasenbreite 0,5, Spitze -2, 90°: Mittelpunkt 1,5 mm innerhalb der Wand

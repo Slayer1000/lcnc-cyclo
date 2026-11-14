@@ -18,23 +18,23 @@
 17 FUNCTION RESET TCPM
 18 * - Tasche gerade
 19 CYCL DEF 252 KREISTASCHE ~
-  Q215=+0 ;BEARBEITUNGS-UMFANG ~
-  Q223=+30 ;KREISDURCHMESSER ~
-  Q368=+0 ;AUFMASS SEITE ~
-  Q207=+800 ;VORSCHUB FRAESEN ~
-  Q351=+1 ;FRAESART ~
-  Q201=-10 ;TIEFE ~
-  Q202=+5 ;ZUSTELL-TIEFE ~
-  Q369=+0 ;AUFMASS TIEFE ~
-  Q206=+150 ;VORSCHUB TIEFENZ. ~
-  Q338=+0 ;ZUST. SCHLICHTEN ~
-  Q200=+2 ;SICHERHEITS-ABST. ~
-  Q203=+0 ;KOOR. OBERFLAECHE ~
-  Q204=+50 ;2. SICHERHEITS-ABST. ~
-  Q370=+1 ;BAHN-UEBERLAPPUNG ~
-  Q366=+1 ;EINTAUCHEN ~
-  Q385=+500 ;VORSCHUB SCHLICHTEN ~
-  Q439=+0 ;BEZUG VORSCHUB
+  Q215=+0 ;Umfang ~
+  Q223=+30 ;Durchmesser ~
+  Q368=+0 ;Aufmaß seitlich ~
+  Q207=+800 ;Vorschub Fräsen ~
+  Q351=+1 ;Fräsrichtung ~
+  Q201=-10 ;Tiefe ~
+  Q202=+5 ;Zustellung ~
+  Q369=+0 ;Aufmaß Boden ~
+  Q206=+150 ;Vorschub Tiefe ~
+  Q338=+0 ;Zustellung Schlichten ~
+  Q200=+2 ;Sicherheitsabstand ~
+  Q203=+0 ;Oberfläche ~
+  Q204=+50 ;2. Sicherheitsabstand ~
+  Q370=+1 ;Überlappung ~
+  Q366=+1 ;Eintauchen ~
+  Q385=+500 ;Vorschub Schlichten ~
+  Q439=+0 ;Vorschubbezug
 20 L X+60 Y+40 FMAX M99
 21 L Z+100 FMAX M30
 22 END PGM 4ACHS_SCHWENKEN MM

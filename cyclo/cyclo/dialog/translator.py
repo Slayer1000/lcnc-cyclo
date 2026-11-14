@@ -1,17 +1,17 @@
-"""Übersetzer Klartext -> LinuxCNC-G-Code (RS274NGC).
+"""Übersetzer Dialog -> LinuxCNC-G-Code (RS274NGC).
 
 Grundsätze
 ----------
 * Es wird *echter* LinuxCNC-G-Code erzeugt, den der Original-Interpreter ausführt.
   Die Steuerungslogik von LinuxCNC (Bahnplanung, Kinematik, Werkzeugkorrektur)
   bleibt unverändert.
-* Jede erzeugte G-Code-Zeile kennt ihren Klartext-Ursprungssatz (``blockmap``),
-  damit Ausführungscursor, Einzelsatz und Simulation am Klartext-Satz anzeigen.
+* Jede erzeugte G-Code-Zeile kennt ihren Dialog-Ursprungssatz (``blockmap``),
+  damit Ausführungscursor, Einzelsatz und Simulation am Dialogsatz anzeigen.
 * Q-Parameter werden zu benannten LinuxCNC-Parametern (#<_q1> ...) und erst zur
   Laufzeit ausgewertet. Inkrementale Koordinaten (IX ...) werden, wenn die Position
   statisch bekannt ist, absolut ausgerechnet, sonst über die aktuellen Positions-
   parameter #5420.. von LinuxCNC gebildet.
-* Zyklus-Parameter werden - wie an der TNC - beim CYCL DEF als Q-Parameter gesetzt
+* Zyklus-Parameter werden beim CYCL DEF als Q-Parameter gesetzt
   (#<_q200> = 2 ...). Der Zyklus selbst ist ein O-Wort-Unterprogramm
   (cyclo/ngc/cyclo_cyclNNN.ngc), das diese Parameter liest.
 """
@@ -31,7 +31,7 @@ from .parser import PLANE_WORDS, Block, Coord, ParseError, Program, Value, parse
 AXIS_INDEX = {a: i for i, a in enumerate("XYZABCUVW")}
 PLANE = {"Z": ("X", "Y", "G17"), "Y": ("Z", "X", "G18"), "X": ("Y", "Z", "G19")}
 
-# M-Funktionen, die an der TNC erst am Satzende wirken
+# M-Funktionen, die erst am Satzende wirken
 M_AT_END = {0, 1, 2, 5, 9, 30, 99}
 
 
@@ -42,7 +42,7 @@ class TranslatorConfig:
     rotary_axes: str = "B"  # Drehachsen der Maschine (PLANE RESET MOVE/TURN fährt sie auf 0)
     # PLANE AXIAL: Achswinkel -> Raumwinkel um X/Y/Z mit Vorzeichen (Kopf B: B+ neigt das Werkzeug nach -X)
     axial_signs: str = "A+B-C+"
-    comments: bool = True  # Klartext-Satz als Kommentar über jede Übersetzung
+    comments: bool = True  # Dialogsatz als Kommentar über jede Übersetzung
     tool_names: dict = field(default_factory=dict)  # Werkzeugname -> Nummer
     # Zyklus-Unterprogramme in die erzeugte Datei einbetten (eindeutige Zeilennummern für den
     # Ausführungscursor, Datei läuft ohne SUBROUTINE_PATH). None = Paketverzeichnis cyclo/ngc
@@ -65,7 +65,7 @@ class Message:
 @dataclass
 class Result:
     gcode_lines: list[str]
-    blockmap: list[int | None]  # je G-Code-Zeile: Klartext-Quellzeile
+    blockmap: list[int | None]  # je G-Code-Zeile: Dialog-Quellzeile
     messages: list[Message]
     program: Program
     stock: dict | None = None  # BLK FORM: {"min": (x,y,z), "max": (x,y,z), "axis": "Z"}
@@ -140,14 +140,13 @@ class Translator:
         rep_starts = self._find_section_repeats(main)
         sub_labels = {self._label_key(b.data["label"]) for b in subs if b.kind == "LBL" and b.data["label"] != 0}
 
-        self._emit(None, "(Erzeugt vom LCNC-Cyclo Klartext-Uebersetzer - nicht von Hand aendern)")
+        self._emit(None, "(Erzeugt vom LCNC-Cyclo Dialog-Uebersetzer - nicht von Hand aendern)")
         if filename:
             self._emit(None, f"(Quelle: {filename})")
         unit = "G20" if program.unit == "INCH" else "G21"
 
         # Unterprogramme (LBL nach dem Programmende) werden beim CALL LBL an der Aufrufstelle
-        # eingesetzt: so gelten Werkzeug, Spiegeln/Maßfaktor und Zustand des Aufrufs wie an der
-        # TNC, und der Ausführungscursor springt in die Sätze des Unterprogramms.
+        # eingesetzt: so gelten Werkzeug, Spiegeln/Maßfaktor und Zustand des Aufrufs, und der Ausführungscursor springt in die Sätze des Unterprogramms.
         cur_sub = None
         self._sub_bodies: dict = {}
         for b in subs:
@@ -454,7 +453,7 @@ class Translator:
             ijk = {"SPA": f"I{ang} J0 K0", "SPB": f"I0 J{ang} K0", "SPC": f"I0 J0 K{ang}"}[name]
             self._emit(line, f"{'G68.4' if self.plane else 'G68.2'} P1 Q123 {ijk}")
         elif mode == "VECTOR":
-            # Wie die TNC: die Normale gilt, der Basisvektor wird in die Ebene projiziert
+            # Die Normale gilt, der Basisvektor wird in die Ebene projiziert
             vals = d["values"]
             nums = {k: vals[k].number() for k in PLANE_WORDS["VECTOR"]}
             if all(x is not None for x in nums.values()):
@@ -585,7 +584,7 @@ class Translator:
         if num == 20:
             self.sl_data = b
             return
-        from .ocm import BOUNDARIES, FIGURES
+        from .pocket import BOUNDARIES, FIGURES
 
         if num == 270:
             self.ct_data = values
@@ -767,11 +766,11 @@ class Translator:
     def _call_ocm(self, b, num, d):
         from .contour import ContourError, contour_from_blocks, find_label_blocks
         from .cyclegen import Emit
-        from .ocm import boundary_polygon, figure_polygon, ocm_cycle, region_from_polys
+        from .pocket import boundary_polygon, figure_polygon, ocm_cycle, region_from_polys
         from .slcycles import region
 
         if self.ocm_data is None:
-            raise TranslateError(f"Zyklus {num}: zuerst 271 OCM KONTURDATEN oder eine Figur 127x definieren")
+            raise TranslateError(f"Zyklus {num}: zuerst 271 KT DATEN oder eine Figur 127x definieren")
         values = P(d["values"])
         data = P(self.ocm_data)
         for src in (values, data):
@@ -948,7 +947,7 @@ class Translator:
         return self.acenter[a] * (1.0 - s)
 
     def _t(self, a: str, v: float) -> float:
-        """Programmkoordinate -> umgerechnet wie die TNC: erst Spiegeln am Nullpunkt, dann Maßfaktor
+        """Programmkoordinate -> umgerechnet: erst Spiegeln am Nullpunkt, dann Maßfaktor
         (um das Zentrum CC von Zyklus 26, sonst um den Nullpunkt)."""
         if a not in "XYZ":
             return v

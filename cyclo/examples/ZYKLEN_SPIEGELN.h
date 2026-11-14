@@ -32,27 +32,27 @@
 31 L X+20 R0
 32 L Z+5 FMAX
 33 CYCL DEF 251 RECHTECKTASCHE ~
-  Q215=+0 ;BEARBEITUNGS-UMFANG ~
-  Q218=+40 ;1. SEITEN-LAENGE ~
-  Q219=+24 ;2. SEITEN-LAENGE ~
-  Q220=+3 ;ECKENRADIUS ~
-  Q368=+0 ;AUFMASS SEITE ~
-  Q224=+0 ;DREHLAGE ~
-  Q367=+0 ;TASCHENLAGE ~
-  Q207=+500 ;VORSCHUB FRAESEN ~
-  Q351=+1 ;FRAESART ~
-  Q201=-5 ;TIEFE ~
-  Q202=+5 ;ZUSTELL-TIEFE ~
-  Q369=+0 ;AUFMASS TIEFE ~
-  Q206=+150 ;VORSCHUB TIEFENZ. ~
-  Q338=+0 ;ZUST. SCHLICHTEN ~
-  Q200=+2 ;SICHERHEITS-ABST. ~
-  Q203=+0 ;KOOR. OBERFLAECHE ~
-  Q204=+50 ;2. SICHERHEITS-ABST. ~
-  Q370=+1 ;BAHN-UEBERLAPPUNG ~
-  Q366=+1 ;EINTAUCHEN ~
-  Q385=+500 ;VORSCHUB SCHLICHTEN ~
-  Q439=+0 ;BEZUG VORSCHUB
+  Q215=+0 ;Umfang ~
+  Q218=+40 ;Länge ~
+  Q219=+24 ;Breite ~
+  Q220=+3 ;Eckenradius ~
+  Q368=+0 ;Aufmaß seitlich ~
+  Q224=+0 ;Drehung ~
+  Q367=+0 ;Lage ~
+  Q207=+500 ;Vorschub Fräsen ~
+  Q351=+1 ;Fräsrichtung ~
+  Q201=-5 ;Tiefe ~
+  Q202=+5 ;Zustellung ~
+  Q369=+0 ;Aufmaß Boden ~
+  Q206=+150 ;Vorschub Tiefe ~
+  Q338=+0 ;Zustellung Schlichten ~
+  Q200=+2 ;Sicherheitsabstand ~
+  Q203=+0 ;Oberfläche ~
+  Q204=+50 ;2. Sicherheitsabstand ~
+  Q370=+1 ;Überlappung ~
+  Q366=+1 ;Eintauchen ~
+  Q385=+500 ;Vorschub Schlichten ~
+  Q439=+0 ;Vorschubbezug
 34 L X+70 Y+45 FMAX M99
 35 L Z+50 FMAX
 36 LBL 0

@@ -1,4 +1,4 @@
-"""Fenster "NC-Funktion einfügen" wie an der TNC7.
+"""Fenster "NC-Funktion einfügen".
 
 Aufbau (Benutzerhandbuch Programmieren und Testen, Fenster NC-Funktion einfügen):
 Navigationspfad und Suche oben, links die Navigationsspalte (Suchergebnis, Favoriten,
@@ -385,7 +385,7 @@ class NcInsertDialog(QDialog):
         self.accept()
 
     def keyPressEvent(self, ev):
-        # Tippen startet die Suche direkt (wie an der TNC)
+        # Tippen startet die Suche direkt
         if ev.text() and ev.text().isprintable() and not self.search.hasFocus() and ev.key() not in (
                 Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space):
             self.search.setFocus()

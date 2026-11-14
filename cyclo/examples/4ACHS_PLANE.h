@@ -23,15 +23,15 @@
 22 TOOL CALL 1 Z S3000 F200
 23 L Z+50 R0 FMAX M3
 24 CYCL DEF 200 BOHREN ~
-  Q200=+2 ;SICHERHEITS-ABST. ~
-  Q201=-12 ;TIEFE ~
-  Q206=+150 ;VORSCHUB TIEFENZ. ~
-  Q202=+4 ;ZUSTELL-TIEFE ~
-  Q210=+0 ;VERWEILZEIT OBEN ~
-  Q203=+0 ;KOOR. OBERFLAECHE ~
-  Q204=+30 ;2. SICHERHEITS-ABST. ~
-  Q211=+0 ;VERWEILZEIT UNTEN ~
-  Q395=+0 ;BEZUG TIEFE
+  Q200=+2 ;Sicherheitsabstand ~
+  Q201=-12 ;Tiefe ~
+  Q206=+150 ;Vorschub Tiefe ~
+  Q202=+4 ;Zustellung ~
+  Q210=+0 ;Pause oben ~
+  Q203=+0 ;Oberfläche ~
+  Q204=+30 ;2. Sicherheitsabstand ~
+  Q211=+0 ;Pause unten ~
+  Q395=+0 ;Tiefenbezug
 25 L X+12 Y+20 FMAX M99
 26 L X+12 Y+60 FMAX M99
 27 L Z+50 FMAX

@@ -4,15 +4,15 @@
 3 TOOL CALL 1 Z S3000 F200 ; Bohrer
 4 L Z+100 R0 FMAX M3
 5 CYCL DEF 200 BOHREN ~
-   Q200=+2 ;SICHERHEITS-ABST. ~
-   Q201=-15 ;TIEFE ~
-   Q206=+150 ;VORSCHUB TIEFENZ. ~
-   Q202=+5 ;ZUSTELL-TIEFE ~
-   Q210=+0 ;VERWEILZEIT OBEN ~
-   Q203=+0 ;KOOR. OBERFLAECHE ~
-   Q204=+50 ;2. SICHERHEITS-ABST. ~
-   Q211=+0 ;VERWEILZEIT UNTEN ~
-   Q395=+0 ;BEZUG TIEFE
+   Q200=+2 ;Sicherheitsabstand ~
+   Q201=-15 ;Tiefe ~
+   Q206=+150 ;Vorschub Tiefe ~
+   Q202=+5 ;Zustellung ~
+   Q210=+0 ;Pause oben ~
+   Q203=+0 ;Oberfläche ~
+   Q204=+50 ;2. Sicherheitsabstand ~
+   Q211=+0 ;Pause unten ~
+   Q395=+0 ;Tiefenbezug
 6 L X+30 Y+20 FMAX M3
 7 CYCL CALL
 8 L X+80 Y+50 FMAX M99

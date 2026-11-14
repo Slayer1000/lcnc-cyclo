@@ -1,8 +1,8 @@
-"""Bezugspunkttabelle (TNC: PRESET.PR) auf den LinuxCNC-Nullpunkten G54 … G59.3.
+"""Bezugspunkttabelle  auf den LinuxCNC-Nullpunkten G54 … G59.3.
 
 Zeile NR 0 … 8 entspricht dem LinuxCNC-Koordinatensystem P1 … P9 (G54 … G59.3), wie
 ``CYCL DEF 247 Q339=n`` (Bezugspunkt n aktivieren). Werte = Lage des Werkstück-Nullpunkts in
-Maschinenkoordinaten (gleiches Vorzeichen wie die TNC-Bezugspunkttabelle), ROT = Grunddrehung
+Maschinenkoordinaten (übliches Vorzeichen einer Bezugspunkttabelle), ROT = Grunddrehung
 um Z (``G10 L2 … R``).
 
 LinuxCNC speichert die Werte in der Parameterdatei (``[RS274NGC] PARAMETER_FILE``,

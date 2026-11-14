@@ -1,9 +1,9 @@
-"""OCM-Zyklen (Optimiertes Konturfräsen): 271/272/273/274/277 und Figuren 1271–1278, 1281/1282.
+"""Konturtaschen-Zyklen: 271/272/273/274/277 und Figuren 1271–1278, 1281/1282.
 
 Umsetzung auf der Geometrie der SL-Zyklen (pyclipper):
   * Bearbeitungsfläche = Taschen − Inseln (Zyklus 14 / CONTOUR DEF + 271) bzw. aus einer
     Standardfigur (Tasche, Insel innerhalb einer Begrenzung 1281/1282, Planfläche).
-  * 272 Schruppen: konturparallele Bahnen mit seitlicher Zustellung k = Q370 · R (wie an der TNC
+  * 272 Schruppen: konturparallele Bahnen mit seitlicher Zustellung k = Q370 · R (so
     definiert), geschlossene Tasche von innen nach außen mit Helix-Eintauchen (Winkel ANGLE aus
     der Werkzeugtabelle), offene Begrenzung (Q569=1, Figurtyp 2) von außen nach innen mit
     Eintauchen außerhalb des Materials. Vorschub beim Eintauchen Q207·Q568, Drehzahl Q576/Q579.
@@ -11,7 +11,7 @@ Umsetzung auf der Geometrie der SL-Zyklen (pyclipper):
   * 274 Schlichten Seite: Wände auf Endmaß (Restaufmaß Q14), Zustellung Q338.
   * 277 Anfasen: Werkzeugmitte um (Kegelradius an der Oberfläche − Fasenbreite) neben der Kante.
 
-Nicht nachgebildet: die trochoidalen Bahnen mit konstantem Eingriffswinkel der TNC (hier
+Nicht nachgebildet: die trochoidalen Bahnen mit konstantem Eingriffswinkel (hier
 konturparallel mit kleiner Zustellung), Restmaterial (Q438), Zustellstrategie Q575.
 """
 
@@ -355,6 +355,6 @@ def ocm_cycle(num: int, p: P, data: P, reg, tool: Tool, e: Emit, open_bnd: bool)
     elif num == 277:
         chamfer_277(e, reg, tool, p, data)
     else:
-        raise CycleError(f"OCM-Zyklus {num} nicht vorgesehen")
+        raise CycleError(f"Konturtaschen-Zyklus {num} nicht vorgesehen")
     if p.n(438, -1) > 0:
         e.warn.append("Q438 Ausräumwerkzeug (Restmaterial) wird noch nicht ausgewertet")

@@ -1,6 +1,6 @@
 """Hilfsbilder für Zyklusparameter (eigene Zeichnungen, SVG).
 
-Wie an der TNC zeigt das Bild die Bearbeitung schematisch; der Parameter, der gerade
+Das Bild zeigt die Bearbeitung schematisch; der Parameter, der gerade
 bearbeitet wird, ist farbig hervorgehoben. Die Bilder sind nach Zyklusfamilien
 gruppiert (Bohren, Taschen, Zapfen, Nut, Planen, Muster, Kontur ...).
 
@@ -615,7 +615,7 @@ def back_bore(hl: set[int], num: int) -> str:
 
 
 def ocm_boundary(hl: set[int], num: int) -> str:
-    """1281/1282: Begrenzung um die OCM-Figur (eigene Zeichnung)."""
+    """1281/1282: Begrenzung um die Konturtaschen-Figur (eigene Zeichnung)."""
     s = Svg(hl)
     s.hatch_defs()
     _topview_frame(s)

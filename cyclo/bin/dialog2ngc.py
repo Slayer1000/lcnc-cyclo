@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Klartext (.h) -> LinuxCNC-G-Code. Auch als LinuxCNC-[FILTER] nutzbar:
+"""Dialog (.h) -> LinuxCNC-G-Code. Auch als LinuxCNC-[FILTER] nutzbar:
 
     [FILTER]
-    PROGRAM_EXTENSION = .h Heidenhain Klartext
+    PROGRAM_EXTENSION = .h Dialogprogramm
     h = dialog2ngc
 
 Aufruf: dialog2ngc PROGRAMM.h [-o AUSGABE.ngc]   (ohne -o: Ausgabe auf stdout)

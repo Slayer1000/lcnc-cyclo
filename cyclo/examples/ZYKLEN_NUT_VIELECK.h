@@ -4,54 +4,54 @@
 3 TOOL CALL 2 Z S4000 F800
 4 L Z+100 R0 FMAX M3
 5 * - Runde Nut 254: drei Nuten auf Teilkreis um X50 Y50
-6 CYCL DEF 254 RUNDE NUT ~
-  Q215=+0 ;BEARBEITUNGS-UMFANG ~
-  Q219=+12 ;NUTBREITE ~
-  Q368=+0 ;AUFMASS SEITE ~
-  Q375=+70 ;TEILKREIS-DURCHM. ~
-  Q367=+0 ;BEZUG NUTLAGE ~
-  Q216=+50 ;MITTE 1. ACHSE ~
-  Q217=+50 ;MITTE 2. ACHSE ~
-  Q376=+10 ;STARTWINKEL ~
-  Q248=+70 ;OEFFNUNGSWINKEL ~
-  Q378=+120 ;WINKELSCHRITT ~
-  Q377=+3 ;ANZAHL BEARBEITUNGEN ~
-  Q207=+700 ;VORSCHUB FRAESEN ~
-  Q351=+1 ;FRAESART ~
-  Q201=-6 ;TIEFE ~
-  Q202=+3 ;ZUSTELL-TIEFE ~
-  Q369=+0 ;AUFMASS TIEFE ~
-  Q206=+150 ;VORSCHUB TIEFENZ. ~
-  Q338=+0 ;ZUST. SCHLICHTEN ~
-  Q200=+2 ;SICHERHEITS-ABST. ~
-  Q203=+0 ;KOOR. OBERFLAECHE ~
-  Q204=+30 ;2. SICHERHEITS-ABST. ~
-  Q366=+0 ;EINTAUCHEN ~
-  Q385=+500 ;VORSCHUB SCHLICHTEN ~
-  Q439=+0 ;BEZUG VORSCHUB
+6 CYCL DEF 254 BOGENNUT ~
+  Q215=+0 ;Umfang ~
+  Q219=+12 ;Nutbreite ~
+  Q368=+0 ;Aufmaß seitlich ~
+  Q375=+70 ;Kreis-Ø ~
+  Q367=+0 ;Nutlage ~
+  Q216=+50 ;Mitte X ~
+  Q217=+50 ;Mitte Y ~
+  Q376=+10 ;Startwinkel ~
+  Q248=+70 ;Öffnungswinkel ~
+  Q378=+120 ;Winkelschritt ~
+  Q377=+3 ;Anzahl ~
+  Q207=+700 ;Vorschub Fräsen ~
+  Q351=+1 ;Fräsrichtung ~
+  Q201=-6 ;Tiefe ~
+  Q202=+3 ;Zustellung ~
+  Q369=+0 ;Aufmaß Boden ~
+  Q206=+150 ;Vorschub Tiefe ~
+  Q338=+0 ;Zustellung Schlichten ~
+  Q200=+2 ;Sicherheitsabstand ~
+  Q203=+0 ;Oberfläche ~
+  Q204=+30 ;2. Sicherheitsabstand ~
+  Q366=+0 ;Eintauchen ~
+  Q385=+500 ;Vorschub Schlichten ~
+  Q439=+0 ;Vorschubbezug
 7 CYCL CALL
 8 * - Vieleckzapfen 258: Sechskant SW30 bei X120 Y50
 9 CYCL DEF 258 VIELECKZAPFEN ~
-  Q573=+0 ;BEZUGSKREIS ~
-  Q571=+30 ;BEZUGSKREIS-DURCHM. ~
-  Q222=+45 ;ROHTEIL-DURCHMESSER ~
-  Q572=+6 ;ANZAHL DER ECKEN ~
-  Q224=+0 ;DREHLAGE ~
-  Q220=+2 ;RADIUS / FASE ~
-  Q368=+0 ;AUFMASS SEITE ~
-  Q207=+700 ;VORSCHUB FRAESEN ~
-  Q351=+1 ;FRAESART ~
-  Q201=-10 ;TIEFE ~
-  Q202=+5 ;ZUSTELL-TIEFE ~
-  Q206=+150 ;VORSCHUB TIEFENZ. ~
-  Q200=+2 ;SICHERHEITS-ABST. ~
-  Q203=+0 ;KOOR. OBERFLAECHE ~
-  Q204=+30 ;2. SICHERHEITS-ABST. ~
-  Q370=+1 ;BAHN-UEBERLAPPUNG ~
-  Q215=+0 ;BEARBEITUNGS-UMFANG ~
-  Q369=+0 ;AUFMASS TIEFE ~
-  Q338=+0 ;ZUST. SCHLICHTEN ~
-  Q385=+500 ;VORSCHUB SCHLICHTEN
+  Q573=+0 ;Kreisbezug ~
+  Q571=+30 ;Bezugs-Ø ~
+  Q222=+45 ;Rohteil-Ø ~
+  Q572=+6 ;Ecken ~
+  Q224=+0 ;Drehung ~
+  Q220=+2 ;Radius/Fase ~
+  Q368=+0 ;Aufmaß seitlich ~
+  Q207=+700 ;Vorschub Fräsen ~
+  Q351=+1 ;Fräsrichtung ~
+  Q201=-10 ;Tiefe ~
+  Q202=+5 ;Zustellung ~
+  Q206=+150 ;Vorschub Tiefe ~
+  Q200=+2 ;Sicherheitsabstand ~
+  Q203=+0 ;Oberfläche ~
+  Q204=+30 ;2. Sicherheitsabstand ~
+  Q370=+1 ;Überlappung ~
+  Q215=+0 ;Umfang ~
+  Q369=+0 ;Aufmaß Boden ~
+  Q338=+0 ;Zustellung Schlichten ~
+  Q385=+500 ;Vorschub Schlichten
 10 L X+120 Y+50 FMAX M99
 11 L Z+100 FMAX M30
 12 END PGM ZYKLEN_NUT_VIELECK MM

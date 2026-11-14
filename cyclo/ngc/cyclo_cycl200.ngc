@@ -1,6 +1,6 @@
-; Heidenhain-Zyklus 200 BOHREN als LinuxCNC-Unterprogramm.
-; Die Zyklusparameter setzt der Klartext-Uebersetzer beim CYCL DEF als
-; globale Q-Parameter (#<_q200> ...), genau wie die TNC.
+; Zyklus 200 BOHREN als LinuxCNC-Unterprogramm.
+; Die Zyklusparameter setzt der Dialog-Uebersetzer beim CYCL DEF als
+; globale Q-Parameter (#<_q200> ...).
 ;
 ;  Q200 Sicherheits-Abstand (inkr.)    Q201 Tiefe (inkr., Vorzeichen = Richtung)
 ;  Q206 Vorschub Tiefenzustellung       Q202 Zustell-Tiefe (inkr.)
@@ -8,7 +8,7 @@
 ;  Q204 2. Sicherheits-Abstand (inkr.)  Q211 Verweilzeit unten [s]
 ;  Q395 Bezug Tiefe (0 = Spitze; 1 folgt mit T-ANGLE-Unterstuetzung)
 ;
-; Ablauf wie TNC: FMAX auf Sicherheitsabstand, mit Q206 auf Zustelltiefe,
+; Ablauf: FMAX auf Sicherheitsabstand, mit Q206 auf Zustelltiefe,
 ; FMAX zurueck auf Sicherheitsabstand, Verweilen, FMAX bis Vorhalteabstand
 ; ueber letzter Tiefe, ... bis Endtiefe, Verweilen unten, FMAX zurueck auf
 ; Sicherheitsabstand bzw. 2. Sicherheitsabstand.

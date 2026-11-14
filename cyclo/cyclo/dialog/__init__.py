@@ -1,4 +1,4 @@
-"""Heidenhain-Klartext: Parser und Übersetzer nach LinuxCNC-G-Code."""
+"""Dialog-Programme: Parser und Übersetzer nach LinuxCNC-G-Code."""
 
 from .cycles import REGISTRY as CYCLES
 from .parser import ParseError, parse_program

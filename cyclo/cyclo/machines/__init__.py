@@ -2,7 +2,7 @@
 
 Eine Beschreibung dient drei Zwecken:
   * 3D-Modell für LinuxCNC/vismach (configs/sim/cyclo/*/machine_gui.py)
-  * Maschinenansicht in der Simulation der TNC-Oberfläche
+  * Maschinenansicht in der Simulation von LCNC-Cyclo
   * Arbeitsraum- und Kollisionsprüfung (DCM-ähnlich)
 
 Koordinaten: Maschinenkoordinaten der Spindelnase bei Gelenkstellung 0.

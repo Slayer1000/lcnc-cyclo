@@ -117,7 +117,7 @@ def test_gcode_view_follows_cursor_and_program_test(tmp_path):
     w.prog_sim.player_step()
     _spin(app, 0.1)
     assert pw.gview.exec_line >= 0 and bm[pw.gview.exec_line] == pw.edit.exec_line
-    # Klick in der G-Code-Ansicht setzt den Klartext-Cursor auf den Satz
+    # Klick in der G-Code-Ansicht setzt den Dialog-Cursor auf den Satz
     w.prog_sim.player_end_test()
     w.activateWindow()
     pw.gview.setFocus()

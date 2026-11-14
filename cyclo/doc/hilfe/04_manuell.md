@@ -50,12 +50,12 @@ referenzierte Achsen).
 
 ## MDI
 
-MDI führt einzelne Sätze aus, wahlweise in **Klartext** oder direkt in **LinuxCNC-G-Code** –
-Umschalter *Klartext | G-Code* in der Funktionsleiste.
+MDI führt einzelne Sätze aus, wahlweise in **Dialog** oder direkt in **LinuxCNC-G-Code** –
+Umschalter *Dialog | G-Code* in der Funktionsleiste.
 
-![MDI Klartext](bilder/mdi_dialog.png)
+![MDI Dialog](bilder/mdi_dialog.png)
 
-**Klartext:** Das MDI-Programm `$mdi.h` wird wie im Programmieren bearbeitet (Funktionstasten,
+**Dialog:** Das MDI-Programm `$mdi.h` wird wie im Programmieren bearbeitet (Funktionstasten,
 Dialog). **NC-Start** oder *Satz ausführen* führt den Satz unter dem Cursor aus.
 
 ![MDI G-Code](bilder/mdi_gcode.png)

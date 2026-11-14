@@ -46,7 +46,7 @@ M129 = M429                  # TCPM aus
 TCP_PIN = kinstype.is-1      # HAL-Pin, der aktive TCP-Kinematik meldet
 NICE = 5                     # Priorität der Oberfläche hinter task/io/halui (0 = gleich, 10 = noch weiter hinten)
 
-[CYCLO_KEYS]                   # PC-Tastenbelegung der Klartext-Funktionen ändern
+[CYCLO_KEYS]                   # PC-Tastenbelegung der Dialog-Funktionen ändern
 L = L
 CYCL_DEF = Shift+Z
 ```
@@ -54,7 +54,7 @@ CYCL_DEF = Shift+Z
 Außerdem gelesen: `[DISPLAY] PROGRAM_PREFIX` (Programmordner), `DEFAULT_LINEAR_VELOCITY` (Tippvorschub),
 `[RS274NGC] SUBROUTINE_PATH` und `PARAMETER_FILE`, `[EMCIO] TOOL_TABLE`, `[TRAJ] COORDINATES`.
 
-Klartext-Programme lassen sich auch in Axis öffnen: `[FILTER] PROGRAM_EXTENSION = .h Klartext` und
+Dialogprogramme lassen sich auch in Axis öffnen: `[FILTER] PROGRAM_EXTENSION = .h Dialog` und
 `h = dialog2ngc`.
 
 ## Maschinenmodell Slayer 1000

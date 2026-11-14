@@ -1,4 +1,4 @@
-"""Farben und Stylesheet im Stil einer TNC7-Bedienoberfläche (Hell-/Dunkelmodus).
+"""Farben und Stylesheet im Stil einer Werkstatt-Bedienoberfläche (Hell-/Dunkelmodus).
 
 Eigene Gestaltung - keine Original-Grafiken oder Logos des Steuerungsherstellers.
 """
@@ -14,7 +14,7 @@ class Palette:
     bg: str  # Fensterhintergrund
     panel: str  # Arbeitsbereich
     panel_head: str  # Kopfzeile Arbeitsbereich
-    bar: str  # TNC-Leiste / Herstellerleiste
+    bar: str  # Steuerungsleiste / Herstellerleiste
     bar_fg: str
     bar_active: str
     text: str
@@ -66,7 +66,7 @@ def stylesheet(p: Palette, font_pt: int = 11) -> str:
 * {{ font-family: "DejaVu Sans", "Noto Sans", sans-serif; font-size: {font_pt}pt; color: {p.text}; }}
 QMainWindow, #Central {{ background: {p.bg}; }}
 
-/* TNC-Leiste und Herstellerleiste */
+/* Steuerungsleiste und Herstellerleiste */
 #ModeBar, #OemBar {{ background: {p.bar}; }}
 #ModeBar QToolButton, #OemBar QToolButton {{
     background: transparent; border: none; border-radius: 6px; color: {p.bar_fg};

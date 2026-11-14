@@ -1,6 +1,6 @@
 """Arbeitsbereich Simulation.
 
-Ansichten (wie TNC-Simulation):
+Ansichten (wie Steuerungssimulation):
   * Linien     – Werkzeugbahn (Eilgang gestrichelt), abgefahrene Bahn grün, Werkzeug live
   * Werkstück  – Abtragssimulation (Höhenfeld), optional Soll-Ist-Vergleich mit STL
   * Maschine   – Maschinenmodell mit Achsstellung (aus cyclo.machines)
@@ -602,7 +602,7 @@ class SimulationWS(Workspace):
             return
         rapid = float(getattr(self.ctrl, "rapid_mm_min", 10000.0))
         self.timeline = build_timeline(doc.trace.moves, getattr(doc.trace, "events", ()), rapid)
-        # Halte bei Fehlern/Kollisionen: erste Bewegung der betroffenen Klartext-Zeile
+        # Halte bei Fehlern/Kollisionen: erste Bewegung der betroffenen Dialog-Programmzeile
         bad = {src for src, _ in getattr(doc, "findings", [])}
         self._stop_idx = {}
         if bad and hasattr(doc, "gcode_line_to_source"):
@@ -697,7 +697,7 @@ class SimulationWS(Workspace):
             self.ctrl.notify("info", why)
 
     def player_step(self):
-        """Einzelsatz: bis zur letzten Bewegung des aktuellen Klartext-Satzes."""
+        """Einzelsatz: bis zur letzten Bewegung des aktuellen Dialogsatzes."""
         if not self.testing:
             self.player_reset()
         moves = self.doc.trace.moves if self.doc and self.doc.trace else []

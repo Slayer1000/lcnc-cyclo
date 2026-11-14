@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# LCNC-Cyclo als Kiosk-Sitzung (aus ~/.xinitrc gestartet, Einstellungen in /etc/default/lcnc-cyclo:
+# CYCLO_DIR = Repo, CYCLO_INI = Maschinen-INI).
+#
+# Ablauf: lcnc-cyclo-start zeigt den optionalen Schritt vor dem Start ([CYCLO_START], z. B. Antriebe
+# referenzieren) und startet dann LinuxCNC. Was nach dem Ende passiert, bestimmt der Knopf "Aus" der
+# Oberfläche über eine Auftragsdatei (CYCLO_SESSION_REQUEST):
+#   restart          -> LinuxCNC sofort wieder starten (mit Vorbereitungsfenster)
+#   reboot/poweroff  -> Zeile 2 enthält den Befehl ([CYCLO_SYSTEM] REBOOT/POWEROFF), wird ausgeführt
+#   sonst (beenden, Abbruch im Vorbereitungsfenster, Absturz) -> Service-Terminal; Schließen startet neu
+. /etc/default/lcnc-cyclo
+. "$CYCLO_DIR/scripts/rip-environment"
+mkdir -p "$HOME/.cache"
+LOG="$HOME/.cache/cyclo-session.log"
+REQ="${XDG_RUNTIME_DIR:-/tmp}/cyclo-session-$(id -u).request"
+export CYCLO_SESSION_REQUEST="$REQ"
+
+while true; do
+  rm -f "$REQ"
+  lcnc-cyclo-start "$CYCLO_INI" >"$LOG" 2>&1
+  action="$(sed -n 1p "$REQ" 2>/dev/null)"
+  case "$action" in
+    restart)
+      sleep 1
+      continue ;;
+    reboot|poweroff)
+      cmd="$(sed -n 2p "$REQ")"
+      [ -n "$cmd" ] || cmd="systemctl $action"
+      sh -c "$cmd"
+      sleep 30 ;;  # falls der Befehl nicht greift: danach Service-Terminal
+  esac
+  xterm -fa 'DejaVu Sans Mono' -fs 12 -geometry 110x32+40+40 -title "Service" -e bash -c '
+    echo "LinuxCNC wurde beendet (Protokoll: ~/.cache/cyclo-session.log)."
+    echo
+    echo "Dieses Fenster schließen (exit) startet die Steuerung wieder."
+    echo "Herunterfahren: sudo systemctl poweroff"
+    echo
+    exec bash'
+done

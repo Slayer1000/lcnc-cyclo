@@ -99,6 +99,16 @@ REBOOT = systemctl reboot       # Vorgabe
 POWEROFF = systemctl poweroff   # Vorgabe
 ```
 
+**Kiosk-Rechner** (automatische Anmeldung, `startx` → `cyclo-session`, Einstellungen in
+`/etc/default/lcnc-cyclo` mit `CYCLO_DIR` und `CYCLO_INI`): `cyclo/install/cyclo-session` startet über
+`lcnc-cyclo-start`, also mit dem Schritt vor dem Start. *LinuxCNC neu starten*, *Rechner neu starten* und
+*Herunterfahren* übergibt die Oberfläche dann an die Sitzung; *LinuxCNC beenden* öffnet das
+Service-Terminal, dessen Schließen die Steuerung wieder startet.
+
+```sh
+sudo install -m 755 ~/lcnc-cyclo/cyclo/install/cyclo-session /usr/local/bin/cyclo-session
+```
+
 ![Ausschalten](bilder/ausschalten.png)
 
 ## Eigene Seiten unter Status

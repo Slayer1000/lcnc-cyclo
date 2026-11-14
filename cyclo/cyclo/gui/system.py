@@ -125,7 +125,15 @@ def run(win, key, confirm=True):
     if st.machine_on:
         backend.machine_off()
     ini = ctrl.ini_path
-    if key == "lcnc_restart" and ini:
+    session = os.environ.get("CYCLO_SESSION_REQUEST")
+    if session:  # Kiosk-Sitzung (cyclo-session) übernimmt Neustart / Herunterfahren nach dem Ende
+        lines = {"lcnc_restart": "restart", "lcnc_quit": "quit"}.get(key, key)
+        if key in ("reboot", "poweroff"):
+            default = "systemctl reboot" if key == "reboot" else "systemctl poweroff"
+            lines += "\n" + (ctrl.ini_value("CYCLO_SYSTEM", key.upper(), default) or default)
+        with open(session, "w") as f:
+            f.write(lines + "\n")
+    elif key == "lcnc_restart" and ini:
         starter = shutil.which("lcnc-cyclo-start")
         _after_exit([starter, ini] if starter else ["linuxcnc", ini])
     elif key in ("reboot", "poweroff"):

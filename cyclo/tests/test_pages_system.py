@@ -111,3 +111,17 @@ def test_start_program_reads_ini_and_prestart(tmp_path):
     cfg = start.read_ini(str(ini))["CYCLO_START"]
     assert cfg["MESSAGE"] == "a|b" and cfg["CHECK"] == "true"
     assert start.pre_start(str(ini), cfg) is True  # Prüfung ok + AUTO_START -> startet ohne Klick
+
+
+def test_off_button_hands_over_to_kiosk_session(tmp_path, monkeypatch):
+    from cyclo.gui import system
+
+    app, ctrl, win, be = _window(tmp_path, [])
+    req = tmp_path / "req"
+    monkeypatch.setenv("CYCLO_SESSION_REQUEST", str(req))
+    monkeypatch.setattr(ctrl.backend, "name", "LinuxCNC")
+    system.run(win, "lcnc_restart", confirm=False)
+    assert req.read_text() == "restart\n"
+    system.run(win, "poweroff", confirm=False)
+    assert req.read_text() == "poweroff\nsystemctl poweroff\n"
+    win.close()

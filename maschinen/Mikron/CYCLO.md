@@ -1,0 +1,29 @@
+# Mikron / Slayer 1000 unter LCNC-Cyclo
+
+Start: `cyclo-start ~/…/maschinen/Mikron/Mikron.ini` – zeigt zuerst den Schritt *Slayer 1000
+vorbereiten* (`[CYCLO_START]`): Maschine einschalten, Referenztaste drücken, die Antriebe referenzieren
+selbst; erst danach startet LinuxCNC und übernimmt EtherCAT. Wer `linuxcnc Mikron.ini` direkt startet,
+bekommt den Schritt nicht.
+
+| Datei | Zweck |
+|---|---|
+| `cyclo_ohne_panel.hal` | (HALFILE) Betriebsart der Antriebe, Tastsignal → `motion.probe-input`, Spindelsperre |
+| `seiten/maschine.py` | Seite *Maschine* unter Status – Ersatz für das PyVCP-Panel ohne Easy Probe |
+| `cyclo_postgui.hal` | (POSTGUI_HALFILE) verbindet die Pins `cyclo.maschine.*` der Seite |
+
+`postgui_call_list.hal`, `custom_postgui.hal`, `Probe_postgui.hal` und `Probe_panel.xml` braucht nur noch
+Axis.
+
+## Hinweise
+
+* **TCP:** An dieser Maschine schaltet `M429` die TCP-Kinematik ein (switchkins Typ 0 = 5axiskins) und
+  `M428` aus – umgekehrt zur LinuxCNC-Beispielkonfiguration. Deshalb steht in `[CYCLO]`
+  `M128 = M429`, `M129 = M428`, `TCP_PIN = kinstype.is-0`.
+* In der alten `custom_postgui.hal` waren *Druckluft 4 bar* und *6 bar* an den Leuchten vertauscht
+  beschriftet; auf der Seite gehört jede Leuchte zum gleichnamigen Signal.
+* *Taster ein* ist jetzt ein Schalter (der alte PyVCP-Knopf war ein Taster). Der unbenutzte Knopf
+  *Tool Probe* ist entfallen.
+* Die Gelenkwerte hängen direkt an `joint.N.pos-fb` (die alten Signale `:jx` … hatten keine Quelle).
+* Für die Referenz ist kein automatischer Prüfbefehl (`CHECK`) eingetragen: Solange LinuxCNC nicht
+  läuft, liefert der EtherCAT-Master die Prozessdaten des CAN-Gateways (EL6751) nicht zuverlässig.
+  Der Schritt vor dem Start fragt deshalb nur nach Bestätigung.

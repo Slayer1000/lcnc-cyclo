@@ -18,7 +18,7 @@ unverändert LinuxCNC mit echtem G-Code.
 6. [Tabellen](06_tabellen.md) – Werkzeugtabelle, Bezugspunkttabelle
 7. [Zyklen](07_zyklen.md) – alle umgesetzten Zyklen mit Bild und Parametern
 8. [Dialog-Befehle und G-Code](08_dialog.md) – was wie in LinuxCNC übersetzt wird
-9. [Einrichten](09_einrichten.md) – Start, INI-Einträge, Maschinenmodelle, Tastenbelegung
+9. [Einrichten](09_einrichten.md) – Start, Schritt vor dem Start, Ausschalten, eigene Seiten unter Status, INI-Einträge
 10. [Maschinentastatur TE 420](10_tastatur.md) – Matrixtastatur über Arduino Giga: USB-Tastatur + Steuerungs-Funktionstasten, Potis, Tastaturtest
 11. [Über LCNC-Cyclo](11_hinweise.md) – Herkunft, was übersetzt wird, Marken
 

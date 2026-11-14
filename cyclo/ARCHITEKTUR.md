@@ -90,6 +90,15 @@ USB-Seriell, von der Oberfläche per QSocketNotifier gelesen und auf dieselben A
 Bildschirmtastatur abgebildet (Zuordnung in `[CYCLO_KEYBOARD]`). Not-Aus und NC-Start bleiben auf der
 Maschinentafel.
 
+**Eigene Seiten, Start und Ausschalten** (`gui/pages.py`, `gui/system.py`, `bin/lcnc_cyclo_start.py`):
+Seiten sind Python-Dateien aus `[CYCLO_PAGES] PAGE`, aufgebaut mit Bausteinen (LED, Zahl, Balken, Taster,
+Schalter, MDI-Knopf, eigene Widgets); ihre HAL-Pins `cyclo.<seite>.<pin>` legt die Oberfläche an, danach
+führt sie `[HAL] POSTGUI_HALFILE` aus (wie Axis). Die Seiten gibt es einmal und wandern in den sichtbaren
+Status-Arbeitsbereich. *Aus* startet die Oberfläche per `exec` neu (gleiche PID, Pins werden wieder mit
+ihren Signalen verbunden) oder beendet LinuxCNC; ein Hilfsprozess wartet auf das Ende und startet
+LinuxCNC/den Rechner neu bzw. fährt ihn herunter. `lcnc-cyclo-start` zeigt vor `linuxcnc` optional den
+Schritt aus `[CYCLO_START]` (Hinweis, Prüfbefehl).
+
 Warum eigenständiges PyQt5 statt qtvcp-Screen: Der Steuerungsaufbau (Betriebsart → Anwendungen →
 frei kombinierbare Arbeitsbereiche) passt schlecht in eine feste `.ui`-Datei. Die Oberfläche
 spricht nur mit `backend.Backend`; dadurch läuft sie auch ohne LinuxCNC (`--mock`) und ist

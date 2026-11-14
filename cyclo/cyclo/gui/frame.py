@@ -60,7 +60,8 @@ class ModeBar(QFrame):
             lay.addWidget(b)
         lay.addStretch(1)
         for key, title, ic in (("status", "Status", "status"), ("calc", "Rechner", "calc"),
-                               ("keyboard", "Tastatur", "keyboard"), ("settings", "Einstell.", "settings")):
+                               ("keyboard", "Tastatur", "keyboard"), ("settings", "Einstell.", "settings"),
+                               ("power", "Aus", "power")):
             b = _tool_button(title, ic, size=26)
             b.setMinimumHeight(52)
             b.clicked.connect(lambda _=False, k=key: self.toolRequested.emit(k))

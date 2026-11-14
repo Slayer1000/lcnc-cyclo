@@ -42,6 +42,11 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
 **Einstell.** in der Steuerungsleiste: *Darstellung* Hell / Dunkelmodus und *Schriftgröße*. Beides
 gilt sofort. Startoptionen dazu in [Einrichten](09_einrichten.md).
 
+## Ausschalten
+
+**Aus** (unten in der Steuerungsleiste) startet die Oberfläche oder LinuxCNC neu oder fährt den
+Rechner herunter – siehe [Einrichten](09_einrichten.md#ausschalten-und-neustart).
+
 ## Herstellerleiste
 
 | Taste | Wirkung |

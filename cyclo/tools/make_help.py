@@ -32,6 +32,7 @@ def screenshots():
     os.environ["CYCLO_MACHINE"] = "slayer1000"
     home = tempfile.mkdtemp(prefix="cyclohelp")
     os.environ["HOME"] = home
+    os.environ["CYCLO_PAGES"] = os.path.join(ROOT, "..", "maschinen", "Mikron", "seiten", "maschine.py")
     from PyQt5.QtCore import Qt
     from PyQt5.QtGui import QTextCursor
     from PyQt5.QtWidgets import QApplication
@@ -168,6 +169,27 @@ def screenshots():
     shot("programmlauf")
     c.nc_stop()
     c.nc_stop()
+    # Eigene Seite unter Status (Seite der Slayer 1000, einige Anzeigen zum Zeigen eingeschaltet)
+    from cyclo.gui.workspaces import StatusWS
+
+    c.set_mode("manual")
+    spin(0.5)
+    st_ws = next(x for x in w.findChildren(StatusWS) if x.isVisible())
+    st_ws.tabs.setCurrentIndex(st_ws.tabs.count() - 1)
+    st_ws.maximizeRequested.emit()
+    for pin, v in (("druckluft-6bar", 1), ("druckluft-4bar", 1), ("zentralschmierung", 1), ("kuehlung-durchfluss", 1),
+                   ("alarm-4-achse", 1), ("kins-0", 1), ("joint0", 460.0), ("joint1", 231.0), ("joint2", -120.5),
+                   ("pivot-len", 103.757), ("taster-fehler", 1), ("taster-batterie", 1)):
+        c.pages.store.set("maschine." + pin, v)
+    shot("seite_maschine")
+    st_ws.maximizeRequested.emit()
+    # Ausschalten / Neustart
+    from cyclo.gui.system import SystemDialog
+
+    dlg = SystemDialog(w, real=True)
+    dlg.show()
+    shot("ausschalten", dlg)
+    dlg.close()
     w.close()
     shutil.rmtree(home, ignore_errors=True)
 

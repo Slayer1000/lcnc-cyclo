@@ -1,8 +1,11 @@
 # LCNC-Cyclo: LCNC-Cyclo-Oberfläche (Python-Paket liegt in <repo>/cyclo)
-PYTARGETS += ../bin/lcnc-cyclo ../bin/dialog2ngc
+PYTARGETS += ../bin/lcnc-cyclo ../bin/dialog2ngc ../bin/lcnc-cyclo-start
 ../bin/lcnc-cyclo: ../cyclo/bin/lcnc_cyclo.py
 	@$(ECHO) Copying python script $(notdir $@)
 	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@
 ../bin/dialog2ngc: ../cyclo/bin/dialog2ngc.py
+	@$(ECHO) Copying python script $(notdir $@)
+	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@
+../bin/lcnc-cyclo-start: ../cyclo/bin/lcnc_cyclo_start.py
 	@$(ECHO) Copying python script $(notdir $@)
 	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@

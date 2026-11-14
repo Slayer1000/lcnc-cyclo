@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass, field
 
 from PyQt5.QtCore import QObject, Qt, QTimer, pyqtSignal
@@ -111,6 +112,12 @@ class Controller(QObject):
 
         model = os.environ.get("CYCLO_MACHINE") or ini("CYCLO", "MACHINE_MODEL", None if ini_path else "xyzb")
         self.machine = MACHINES[model]() if model in MACHINES else None
+        # Eigene Seiten unter Status ([CYCLO_PAGES] PAGE = datei.py, mehrfach; zum Testen auch CYCLO_PAGES=a.py:b.py)
+        self.ini_dir = ini_dir
+        self.page_files = list(backend.ini_values("CYCLO_PAGES", "PAGE")) + \
+            [p for p in os.environ.get("CYCLO_PAGES", "").split(":") if p]
+        self.page_hal_name = ini("CYCLO_PAGES", "HAL_NAME", "cyclo")
+        self.pages = None
         self.work_dir = os.path.expanduser(ini("CYCLO", "WORK_DIR", "~/.lcnc-cyclo"))
         os.makedirs(os.path.join(self.work_dir, "ngc"), exist_ok=True)
         self.jog_speed = float(ini("DISPLAY", "DEFAULT_LINEAR_VELOCITY", 16.6)) * 60
@@ -530,6 +537,7 @@ class MainWindow(QMainWindow):
 
         QShortcut(QKeySequence("F1"), self, activated=self._help)
         self._setup_matrix()
+        self._setup_pages()
         self.appbar.appSelected.connect(self._app_selected)
         ctrl.modeChanged.connect(self._on_mode)
         ctrl.stateChanged.connect(self._on_state)
@@ -826,6 +834,24 @@ class MainWindow(QMainWindow):
                 self.run_ws.set_exec_line(src, line)
                 self.run_sim.set_progress(line)
 
+    # ------------------------------------------------------------ Eigene Seiten / POSTGUI-HAL
+    def _setup_pages(self):
+        from .pages import PageManager
+
+        c = self.ctrl
+        c.pages = PageManager(c, c.page_files, c.ini_dir, c.page_hal_name,
+                              use_hal=not c.backend.name.startswith("Simulation"))
+        c.stateChanged.connect(c.pages.on_state)
+        relinked = c.pages.ready()
+        errors = list(c.pages.errors)
+        if not relinked:  # beim Neustart der Oberfläche läuft die POSTGUI-HAL nicht noch einmal
+            errors += c.backend.run_postgui()
+        for e in errors:
+            print(f"cyclo: {e}", file=sys.stderr)
+            self._notify("error", e)
+        for ws in self.findChildren(StatusWS):
+            ws.attach_pages(c.pages)
+
     def _notify(self, kind, text):
         self.info.add_message(kind, text)
         if kind == "error":
@@ -850,6 +876,11 @@ class MainWindow(QMainWindow):
         self.ctrl.presetsChanged.emit()
 
     def _tool(self, key):
+        if key == "power":
+            from . import system
+
+            system.show(self)
+            return
         if key == "settings":
             dlg = SettingsDialog(self, self.ctrl.palette is theme.DARK, self.font_pt)
             if dlg.exec_():

@@ -301,9 +301,17 @@ for ini in "$CYCLO_DIR"/configs/sim/cyclo/cyclo_*/cyclo_*.ini; do
 #!/usr/bin/env bash
 # LinuxCNC-Simulation mit LCNC-Cyclo-Oberfläche: $(basename "$ini")
 . "$CYCLO_DIR/scripts/rip-environment"
-exec linuxcnc "$ini"
+exec lcnc-cyclo-start "$ini"
 EOF
 done
+
+cat > "$HOME/.local/bin/cyclo-start" <<EOF
+#!/usr/bin/env bash
+# LinuxCNC mit LCNC-Cyclo für eine eigene Maschine starten (mit optionalem Vorstart-Schritt [CYCLO_START])
+# Aufruf: cyclo-start ~/linuxcnc/configs/<maschine>/<maschine>.ini
+. "$CYCLO_DIR/scripts/rip-environment"
+exec lcnc-cyclo-start "\$@"
+EOF
 
 cat > "$HOME/.local/bin/cyclo-mock" <<EOF
 #!/usr/bin/env bash

@@ -64,6 +64,10 @@ def main(argv=None):
         ctrl.open_in_editor(args.open)
     if args.mode != "start":
         ctrl.set_mode(args.mode)
+    if os.environ.pop("CYCLO_TEST_GUI_RESTART", None):  # Testhilfe: Oberfläche einmal neu starten
+        from .gui import system
+
+        QTimer.singleShot(4000, lambda: system.run(win, "gui", confirm=False))
     autorun = os.environ.get("CYCLO_AUTORUN")  # Testhilfe: Programm automatisch abarbeiten
     if autorun:
         def prepare():

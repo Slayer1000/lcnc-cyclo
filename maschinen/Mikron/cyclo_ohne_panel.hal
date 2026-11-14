@@ -3,8 +3,8 @@
 # Axis hat custom_postgui.hal und Probe_postgui.hal nach dem Start geladen und dabei
 # das PyVCP-Panel (Probe_panel.xml) verdrahtet. LCNC Cyclo lädt keine POSTGUI-Dateien
 # und hat kein PyVCP-Panel. Hier steht deshalb nur der Teil, der OHNE Panel nötig ist.
-# Alles, was an pyvcp.* hing (Knöpfe, LEDs, Anzeigen), fehlt bewusst – das übernimmt
-# später die Oberfläche selbst.
+# Knöpfe, LEDs und Anzeigen (früher pyvcp.*) stehen jetzt auf der Seite seiten/maschine.py,
+# verbunden in cyclo_postgui.hal.
 #
 # Wird in der INI als letzte HALFILE geladen (nach Mikron.hal und Probe_preload.hal).
 
@@ -50,9 +50,7 @@ net   probetool-3-on           lut_inhibit.in-2             <=    and_probe3.out
 net   probetool-is-on          lut_inhibit.out              =>    spindle.0.inhibit
 
 # ---------- Taster-Stromversorgung ----------
-# Bisher per PyVCP-Knopf (type3-button) an EL2008_S2.dout-2 geschaltet.
-# Bis die Oberfläche einen eigenen Knopf hat: hier dauerhaft ein (1) oder aus (0).
-setp  lcec.0.EL2008_S2.dout-2  0
+# Schaltet jetzt der Schalter "Taster ein" auf der Seite Maschine (cyclo_postgui.hal).
 
 # ---------- SPS (classicladder) ----------
 # Zuletzt laden, damit alle Signale schon existieren

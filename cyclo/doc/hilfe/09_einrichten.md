@@ -11,7 +11,8 @@
 DISPLAY = lcnc-cyclo
 ```
 
-und `linuxcnc meine_maschine.ini` starten. Fertige Konfigurationen unter `configs/sim/cyclo/`:
+und mit `cyclo-start meine_maschine.ini` starten (oder wie gewohnt `linuxcnc meine_maschine.ini`;
+`cyclo-start` kann zusätzlich einen [Schritt vor dem Start](#schritt-vor-dem-start) zeigen). Fertige Konfigurationen unter `configs/sim/cyclo/`:
 
 | Konfiguration | Maschine |
 |---|---|
@@ -56,6 +57,101 @@ Außerdem gelesen: `[DISPLAY] PROGRAM_PREFIX` (Programmordner), `DEFAULT_LINEAR_
 
 Dialogprogramme lassen sich auch in Axis öffnen: `[FILTER] PROGRAM_EXTENSION = .h Dialog` und
 `h = dialog2ngc`.
+
+## Schritt vor dem Start
+
+Manche Maschinen müssen vorbereitet sein, bevor LinuxCNC startet – z. B. wenn die Antriebe selbst
+referenzieren und EtherCAT das blockieren würde, sobald LinuxCNC läuft. Dafür gibt es einen
+**optionalen** Abschnitt in der INI; ohne ihn startet `cyclo-start` (bzw. `lcnc-cyclo-start`) sofort.
+
+```ini
+[CYCLO_START]
+TITLE = Slayer 1000 vorbereiten
+MESSAGE = 1. Hauptschalter ein, Not-Aus entriegeln.|2. Referenztaste drücken.|3. Wenn alle Achsen stehen: LinuxCNC starten.
+CHECK = ./pruefe_antriebe.sh   # optional: Befehl, Rückgabewert 0 = bereit (wird wiederholt)
+CHECK_PERIOD = 1.0             # Sekunden zwischen zwei Prüfungen
+AUTO_START = 0                 # 1 = bei erfolgreicher Prüfung ohne Klick starten
+```
+
+`|` beginnt eine neue Zeile. Ohne `CHECK` bestätigt der Bediener selbst; mit `CHECK` zeigt das Fenster
+die letzte Ausgabezeile des Befehls und wird grün, sobald er 0 zurückgibt. Starten lässt sich
+trotzdem jederzeit (*Trotzdem starten*).
+
+![Schritt vor dem Start](bilder/vorstart.png)
+
+## Ausschalten und Neustart
+
+**Aus** unten in der Steuerungsleiste:
+
+| Aktion | Wirkung |
+|---|---|
+| Oberfläche neu starten | LinuxCNC läuft weiter, die Maschine bleibt an; eigene Seiten werden wieder mit ihren HAL-Signalen verbunden |
+| LinuxCNC neu starten | Maschine aus, LinuxCNC beenden und über `lcnc-cyclo-start` neu starten (mit dem Schritt vor dem Start) |
+| LinuxCNC beenden | Maschine aus, alles beenden |
+| Rechner neu starten / herunterfahren | Maschine aus, LinuxCNC beenden, dann `[CYCLO_SYSTEM] REBOOT` bzw. `POWEROFF` |
+
+Während ein Programm läuft, ist nichts davon möglich. Ohne LinuxCNC (`--mock`) geht nur der Neustart
+der Oberfläche.
+
+```ini
+[CYCLO_SYSTEM]
+REBOOT = systemctl reboot       # Vorgabe
+POWEROFF = systemctl poweroff   # Vorgabe
+```
+
+![Ausschalten](bilder/ausschalten.png)
+
+## Eigene Seiten unter Status
+
+Anzeigen und Knöpfe der Maschine (früher pyvcp-Panels in Axis) kommen als **eigene Seiten** in den
+Arbeitsbereich *Status* – jede Seite ist ein eigener Reiter neben *Übersicht*, *POS*, *TOOL* …
+
+```ini
+[CYCLO_PAGES]
+PAGE = seiten/maschine.py      # relativ zur INI, mehrfach möglich
+HAL_NAME = cyclo               # HAL-Komponente (Vorgabe)
+
+[HAL]
+POSTGUI_HALFILE = cyclo_postgui.hal   # verbindet die Pins, läuft nach dem Start der Oberfläche
+```
+
+Eine Seite ist eine kleine Python-Datei:
+
+```python
+TITLE = "Maschine"
+
+def build(page):
+    g = page.group("Druckluft", columns=2)          # Rahmen, Bausteine in 2 Spalten
+    g.led("druckluft-6bar", "Druckluft 6 bar i. O.", off_color="#d23b2f")
+    g.led("schmierung", "Zentralschmierung")
+    r = page.row()                                  # nebeneinander
+    r.button(None, "TCP ein", mdi="M429")           # MDI-Befehl beim Klick
+    r.toggle("taster-ein", "Taster ein")            # Schalter -> Bit-Ausgang
+    page.number("pivot-len", "Drehpunkt", fmt="{:.3f}", unit="mm")
+```
+
+| Baustein | HAL-Pin | Zweck |
+|---|---|---|
+| `led(pin, text, on_color, off_color, invert)` | bit IN | Leuchte |
+| `number(pin, text, fmt, unit)` | float IN | Zahl |
+| `bar(pin, text, min, max, unit)` | float IN | Balken |
+| `state(text, {pin: text, …})` | bit IN je Eintrag | Text des ersten aktiven Pins (wie pyvcp-multilabel) |
+| `button(pin, text, mdi=, confirm=, needs=)` | bit OUT (TRUE solange gedrückt) | Taster; `mdi` führt G-Code aus, `confirm` fragt vorher |
+| `toggle(pin, text, initial)` | bit OUT | Schalter |
+| `label`, `group`, `row`, `stretch` | – | Text und Aufteilung |
+| `pin(name, typ, richtung)`, `widget(qwidget)`, `every(ms, fn)` | frei | eigene PyQt5-Widgets und Logik |
+
+Jeder Pin heißt in HAL `cyclo.<datei>.<pin>`, z. B. `cyclo.maschine.druckluft-6bar`. `needs="on"`
+bzw. `"idle"` sperrt einen Knopf, solange die Maschine aus ist bzw. ein Programm läuft (bei `mdi`
+automatisch). Die Seiten lassen sich ohne Maschine ausprobieren:
+`CYCLO_PAGES=seiten/maschine.py python3 -m cyclo --mock` – dann schaltet ein Klick auf eine Leuchte sie
+zum Testen um. Fehler in einer Seite stehen in ihrem Reiter, die Oberfläche läuft weiter.
+
+![Eigene Seite](bilder/seite_maschine.png)
+
+Seite der echten Slayer 1000 (altes Panel ohne Easy Probe): `maschinen/Mikron/seiten/maschine.py` mit
+`maschinen/Mikron/cyclo_postgui.hal`;
+Beispiel für die Simulation: `configs/sim/cyclo/cyclo_slayer1000/seiten/maschine_sim.py`.
 
 ## Maschinenmodell Slayer 1000
 

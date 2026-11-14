@@ -92,3 +92,7 @@ class Backend:
     def axis_limits(self) -> dict | None: return None  # {"X": (min, max), …} Software-Endschalter  # {0..8: (XYZABCUVW, ROT)} G54…G59.3
     def reload_tool_table(self): ...
     def ini_value(self, section: str, key: str, default=None): return default
+
+    def ini_values(self, section: str, key: str) -> list: return []
+
+    def run_postgui(self) -> list: return []

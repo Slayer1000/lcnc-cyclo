@@ -33,6 +33,30 @@ class LinuxCncBackend(Backend):
         self._single_block = False
         self._hal = None
 
+    def ini_values(self, section, key):
+        v = self.ini.findall(section, key) or []
+        if not v and section.startswith("CYCLO"):
+            v = self.ini.findall("TNC" + section[5:], key) or []
+        return list(v)
+
+    def run_postgui(self) -> list[str]:
+        """[HAL] POSTGUI_HALFILE / POSTGUI_HALCMD ausführen (wie Axis, nachdem die eigenen HAL-Pins bereit sind)."""
+        import subprocess
+
+        errors = []
+        cwd = os.path.dirname(self.ini_path)
+        for f in self.ini.findall("HAL", "POSTGUI_HALFILE") or []:
+            cmd = (["haltcl", "-i", self.ini_path, f] if f.lower().endswith(".tcl")
+                   else ["halcmd", "-i", self.ini_path, "-f", f])
+            r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+            if r.returncode:
+                errors.append(f"{f}: {(r.stderr or r.stdout).strip()[-400:]}")
+        for c in self.ini.findall("HAL", "POSTGUI_HALCMD") or []:
+            r = subprocess.run(["halcmd"] + c.split(), cwd=cwd, capture_output=True, text=True)
+            if r.returncode:
+                errors.append(f"POSTGUI_HALCMD {c}: {(r.stderr or r.stdout).strip()[-300:]}")
+        return errors
+
     def ini_value(self, section, key, default=None):
         v = self.ini.find(section, key)
         if v is None and section.startswith("CYCLO"):

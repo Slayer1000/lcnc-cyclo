@@ -1,0 +1,36 @@
+# cyclo_postgui.hal – Pins der Seite "Maschine" (seiten/maschine.py) verbinden
+#
+# Läuft nach dem Start der Oberfläche ([HAL] POSTGUI_HALFILE), wenn die Pins cyclo.maschine.*
+# existieren. Alles ohne Oberfläche (Betriebsart der Antriebe, Tastsignal, Spindelsperre) bleibt in
+# cyclo_ohne_panel.hal; hier werden nur vorhandene Signale zusätzlich an die Seite gelegt.
+
+# ---------- Kinematik (switchkins) ----------
+net :kinstype.is-0  <= kinstype.is-0  => cyclo.maschine.kins-0
+net :kinstype.is-1  <= kinstype.is-1  => cyclo.maschine.kins-1
+net :kinstype.is-2  <= kinstype.is-2  => cyclo.maschine.kins-2
+net :pivot-len => cyclo.maschine.pivot-len
+
+# ---------- Gelenkwerte ----------
+net :jx joint.0.pos-fb => cyclo.maschine.joint0
+net :jy joint.1.pos-fb => cyclo.maschine.joint1
+net :jz joint.2.pos-fb => cyclo.maschine.joint2
+net :jb joint.3.pos-fb => cyclo.maschine.joint3
+net :jc joint.4.pos-fb => cyclo.maschine.joint4
+
+# ---------- Maschinenzustand ----------
+net Druckluft_i_O_6Bar      => cyclo.maschine.druckluft-6bar
+net Druckluft_i_O_4Bar      => cyclo.maschine.druckluft-4bar
+net Zentralschmierung_Druck => cyclo.maschine.zentralschmierung
+net Kühlung_durchfluss_io   => cyclo.maschine.kuehlung-durchfluss
+net Alarm_H220_Ausgang      => cyclo.maschine.alarm-4-achse
+net spindle-at-speed        => cyclo.maschine.spindel-at-speed
+
+# ---------- Messtaster ----------
+# Versorgung: Schalter "Taster ein" auf der Seite (früher PyVCP-Knopf type3-button)
+net probe-on cyclo.maschine.taster-ein => lcec.0.EL2008_S2.dout-2 cyclo.maschine.taster-aktiv
+net probe-err        lcec.0.EL1008_S1.din-4 => cyclo.maschine.taster-fehler
+net probe-bat        lcec.0.EL1008_S1.din-3 => cyclo.maschine.taster-batterie
+net probe-messstatus lcec.0.EL1008_S1.din-2 => cyclo.maschine.taster-messung
+# Signale aus cyclo_ohne_panel.hal
+net probe-signal    => cyclo.maschine.taster-signal
+net probetool-is-on => cyclo.maschine.spindel-gesperrt

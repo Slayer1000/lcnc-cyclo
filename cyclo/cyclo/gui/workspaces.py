@@ -104,6 +104,8 @@ class StatusWS(Workspace):
         lay.setContentsMargins(4, 4, 4, 4)
         tabs = QTabWidget()
         lay.addWidget(tabs)
+        self.tabs = tabs
+        self._pages = None
         self.fields = {}
 
         def form(names):
@@ -123,6 +125,17 @@ class StatusWS(Workspace):
         tabs.addTab(form([("pos_act", "IST"), ("pos_cmd", "SOLL"), ("pos_ref", "REFIST"), ("pos_dtg", "RESTW")]), "POS")
         tabs.addTab(form([("tool", "Werkzeug"), ("tool_l", "Länge L"), ("spindle", "Spindel")]), "TOOL")
         tabs.addTab(form([("gcodes", "Aktive G"), ("mcodes", "Aktive M")]), "CYC/GM")
+
+    def attach_pages(self, mgr):
+        """Eigene Seiten (gui/pages.py) – es gibt sie nur einmal, sie wandern in den sichtbaren Status."""
+        self._pages = mgr
+        if self.isVisible():
+            mgr.attach(self.tabs)
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        if self._pages is not None:
+            self._pages.attach(self.tabs)
 
     def on_state(self, st):
         f = self.fields

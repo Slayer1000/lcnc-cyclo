@@ -42,6 +42,9 @@ class TranslatorConfig:
     rotary_axes: str = "B"  # Drehachsen der Maschine (PLANE RESET MOVE/TURN fährt sie auf 0)
     # PLANE AXIAL: Achswinkel -> Raumwinkel um X/Y/Z mit Vorzeichen (Kopf B: B+ neigt das Werkzeug nach -X)
     axial_signs: str = "A+B-C+"
+    # TCP am Programmanfang ausschalten (m129): Werkzeuglängen ändern sich sonst in der TCP-Kinematik
+    # ("the tool offset change put the point at …"); nur wenn m129 in der Maschine existiert (Remap)
+    tcp_off_at_start: bool = False
     comments: bool = True  # Dialogsatz als Kommentar über jede Übersetzung
     tool_names: dict = field(default_factory=dict)  # Werkzeugname -> Nummer
     # Zyklus-Unterprogramme in die erzeugte Datei einbetten (eindeutige Zeilennummern für den
@@ -164,6 +167,8 @@ class Translator:
 
         self._reset_motion_state()
         self._emit(None, f"G17 {unit} G40 G49 G80 G90 G94 G64")
+        if self.cfg.tcp_off_at_start:
+            self._emit(None, f"{self.cfg.m129} (TCP aus zu Programmbeginn)")
         open_reps: dict = {}
         self._open_reps = open_reps
         for b in main:

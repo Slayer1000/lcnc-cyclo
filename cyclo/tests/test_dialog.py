@@ -223,3 +223,13 @@ def test_mirror_and_scale_cycles():
     assert "G1 G40 X-45" in g
     # Zyklus 26 ersetzt den Maßfaktor 11 nicht, beide wirken: X um CCX=10 mit Faktor 2*0.5
     assert any(x.startswith("G0 X-20 Y10") for x in g)  # X: -20 gespiegelt, um CCX 10 mit 1.0 -> -20
+
+
+def test_tcp_off_at_program_start():
+    from cyclo.dialog.translator import TranslatorConfig
+
+    src = "0 BEGIN PGM T MM\n1 TOOL CALL 1 Z S1000\n2 END PGM T MM\n"
+    on = translate(src, config=TranslatorConfig(m129="M429", tcp_off_at_start=True)).gcode
+    off = translate(src, config=TranslatorConfig(m129="M429")).gcode
+    assert "M429" in on and on.index("M429") < on.index("M6")
+    assert "M429" not in off

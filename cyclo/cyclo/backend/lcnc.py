@@ -98,6 +98,14 @@ class LinuxCncBackend(Backend):
         st.machine_on = bool(s.enabled)
         st.task_mode = _MODE.get(s.task_mode, "manual")
         st.interp = _INTERP.get(s.interp_state, "idle")
+        if getattr(self, "_mdi_queue", None):  # nächsten MDI-Satz, sobald der vorige fertig ist
+            self._mdi_sent += 1
+            if self._mdi_sent > 4 and s.interp_state == linuxcnc.INTERP_IDLE and s.queue == 0 \
+                    and s.task_mode == linuxcnc.MODE_MDI:
+                if s.task_state != linuxcnc.STATE_ON:
+                    self._mdi_queue = []
+                else:
+                    self._mdi_next()
         st.paused = bool(s.paused)
         st.tool = s.tool_in_spindle
         st.tool_length = s.tool_offset[2]
@@ -203,10 +211,17 @@ class LinuxCncBackend(Backend):
         self.cmd.jog(linuxcnc.JOG_STOP, joint, n)
 
     def mdi(self, lines):
+        """MDI-Sätze nacheinander, ohne auf die Bewegung zu warten: der nächste Satz geht erst raus, wenn
+        der Interpreter wieder bereit ist (siehe poll). So bleibt die Oberfläche bedienbar und NC-Stopp wirkt."""
+        self._mdi_queue = list(lines)
         self._mode(linuxcnc.MODE_MDI)
-        for line in lines:
-            self.cmd.mdi(line)
-            self.cmd.wait_complete(60)
+        self._mdi_next()
+
+    def _mdi_next(self):
+        q = getattr(self, "_mdi_queue", None)
+        if q:
+            self.cmd.mdi(q.pop(0))
+            self._mdi_sent = 0  # Takte seit dem Senden (der Status braucht einen Moment, bis er "läuft" meldet)
 
     def program_open(self, path):
         self._mode(linuxcnc.MODE_AUTO)
@@ -231,6 +246,7 @@ class LinuxCncBackend(Backend):
         self.cmd.auto(linuxcnc.AUTO_RESUME)
 
     def abort(self):
+        self._mdi_queue = []
         self.cmd.abort()
 
     def set_feed_override(self, v):

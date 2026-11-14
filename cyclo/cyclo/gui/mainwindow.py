@@ -110,8 +110,12 @@ class Controller(QObject):
             self.file_roots.append(("Beispiele", examples))
         sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
         self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
-        self.cfg = TranslatorConfig(m128=ini("CYCLO", "M128", "M428"), m129=ini("CYCLO", "M129", "M429"),
-                                    rotary_axes="".join(a for a in self.axes if a in "ABC") or "B")
+        m129 = ini("CYCLO", "M129", "M429")
+        remaps = " ".join(backend.ini_values("RS274NGC", "REMAP")).upper().split()
+        self.cfg = TranslatorConfig(m128=ini("CYCLO", "M128", "M428"), m129=m129,
+                                    rotary_axes="".join(a for a in self.axes if a in "ABC") or "B",
+                                    tcp_off_at_start=m129.upper() in remaps and
+                                    str(ini("CYCLO", "TCP_OFF_AT_START", "1")).strip() not in ("0", "nein", "no"))
         from .keys import ACTIONS
         self.key_overrides = {a: v for a in ACTIONS
                               if (v := ini("CYCLO_KEYS", a.replace(" ", "_"), None) or ini("CYCLO_KEYS", a, None))}

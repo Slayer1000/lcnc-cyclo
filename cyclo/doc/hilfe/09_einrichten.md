@@ -47,6 +47,10 @@ M129 = M429                  # TCPM aus
 TCP_PIN = kinstype.is-1      # HAL-Pin, der aktive TCP-Kinematik meldet
 NICE = 5                     # Priorität der Oberfläche hinter task/io/halui (0 = gleich, 10 = noch weiter hinten)
 
+[CYCLO_FILES]                  # weitere Ablagen unter "Dateien" (Knöpfe über dem Ordnerbaum)
+ROOT = Server | /mnt/datenpool/NC_Files    # Name | Pfad, mehrfach möglich
+EXAMPLES = 1                   # mitgelieferte Beispiele als Ablage "Beispiele" (0 = aus)
+
 [CYCLO_KEYS]                   # PC-Tastenbelegung der Dialog-Funktionen ändern
 L = L
 CYCL_DEF = Shift+Z
@@ -57,6 +61,10 @@ Außerdem gelesen: `[DISPLAY] PROGRAM_PREFIX` (Programmordner), `DEFAULT_LINEAR_
 
 Dialogprogramme lassen sich auch in Axis öffnen: `[FILTER] PROGRAM_EXTENSION = .h Dialog` und
 `h = dialog2ngc`.
+
+**Nullpunkte und Werkzeuge im Repo:** Dateien, die LinuxCNC im Betrieb schreibt (`PARAMETER_FILE`,
+`TOOL_TABLE`), gehören nicht in Git. Im Repo liegt dafür `<datei>.vorlage`; fehlt die echte Datei,
+legt `cyclo-start` sie beim Start daraus an.
 
 ## Schritt vor dem Start
 

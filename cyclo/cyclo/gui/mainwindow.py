@@ -96,6 +96,18 @@ class Controller(QObject):
             os.path.join(CYCLO_ROOT, "examples")
         if not os.path.isdir(self.program_dir):
             self.program_dir = os.path.join(CYCLO_ROOT, "examples")
+        # Ablagen in "Dateien": Programme, [CYCLO_FILES] ROOT = Name | Pfad (mehrfach), Beispiele
+        self.file_roots = [("Programme", self.program_dir)]
+        for entry in backend.ini_values("CYCLO_FILES", "ROOT"):
+            name, _, path = entry.partition("|")
+            if not path:
+                name, path = os.path.basename(entry.rstrip("/")) or entry, entry
+            path = os.path.abspath(os.path.join(ini_dir, os.path.expanduser(path.strip())))
+            self.file_roots.append((name.strip(), path))
+        examples = os.path.join(CYCLO_ROOT, "examples")
+        if str(ini("CYCLO_FILES", "EXAMPLES", "1")).strip().lower() not in ("0", "nein", "no", "false") and \
+                all(os.path.abspath(p) != os.path.abspath(examples) for _, p in self.file_roots):
+            self.file_roots.append(("Beispiele", examples))
         sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
         self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
         self.cfg = TranslatorConfig(m128=ini("CYCLO", "M128", "M428"), m129=ini("CYCLO", "M129", "M429"),
@@ -554,7 +566,7 @@ class MainWindow(QMainWindow):
         # Start
         self._add_mode("start", [Application("startmenu", "Startmenü", [[StartMenuWS(c, MODES)]])])
         # Dateien
-        self.files_ws = FilesWS(c, c.program_dir)
+        self.files_ws = FilesWS(c, c.program_dir, c.file_roots)
         self.files_ws.openRequested.connect(c.open_in_editor)
         self._add_mode("files", [Application("files", "Dateiverwaltung", [[self.files_ws]], functions=[
             fbutton("Hinzufügen", c.new_doc),
@@ -1050,6 +1062,4 @@ class MainWindow(QMainWindow):
     def _choose_dir(self):
         d = QFileDialog.getExistingDirectory(self, "Ordner", self.ctrl.program_dir)
         if d:
-            self.ctrl.program_dir = d
-            self.files_ws.model.setRootPath(d)
-            self.files_ws.tree.setRootIndex(self.files_ws.model.index(d))
+            self.files_ws.set_root(d)

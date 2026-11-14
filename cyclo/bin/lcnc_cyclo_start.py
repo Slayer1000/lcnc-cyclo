@@ -45,6 +45,23 @@ def read_ini(path):
     return data
 
 
+def seed_runtime_files(ini_path):
+    """Nullpunkt- und Werkzeugdatei aus der Vorlage anlegen, wenn sie fehlen.
+
+    Diese Dateien schreibt LinuxCNC im Betrieb; im Repo liegen sie nur als ``<datei>.vorlage``,
+    damit Updates (git pull) nie die Nullpunkte und Werkzeuge der Maschine überschreiben."""
+    import shutil as _sh
+
+    data = read_ini(ini_path)
+    base = os.path.dirname(ini_path)
+    names = [data.get("RS274NGC", {}).get("PARAMETER_FILE"), data.get("EMCIO", {}).get("TOOL_TABLE")]
+    for name in filter(None, names):
+        path = os.path.join(base, os.path.expanduser(name))
+        if not os.path.exists(path) and os.path.exists(path + ".vorlage"):
+            _sh.copyfile(path + ".vorlage", path)
+            print(f"lcnc-cyclo-start: {name} aus Vorlage angelegt", file=sys.stderr)
+
+
 def pre_start(ini_path, cfg) -> bool:
     """Hinweis/Prüfung vor dem Start. True = starten."""
     from PyQt5.QtCore import Qt, QTimer
@@ -125,6 +142,7 @@ def main(argv):
     if not os.path.isfile(ini):
         print(f"lcnc-cyclo-start: INI-Datei nicht gefunden: {ini}", file=sys.stderr)
         return 2
+    seed_runtime_files(ini)
     cfg = read_ini(ini).get("CYCLO_START")
     if cfg and os.environ.get("CYCLO_SKIP_PRESTART") != "1":
         if not pre_start(ini, cfg):

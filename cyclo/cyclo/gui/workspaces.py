@@ -166,27 +166,79 @@ class StatusWS(Workspace):
 
 # ------------------------------------------------------------------ Dateien
 class FilesWS(Workspace):
+    """Dateiverwaltung mit mehreren Ablagen (Programme, Server, Beispiele …) als Knöpfe über dem Baum.
+
+    Ablagen: [DISPLAY] PROGRAM_PREFIX ("Programme"), beliebig viele ``[CYCLO_FILES] ROOT = Name | Pfad``
+    und die mitgelieferten Beispiele (``[CYCLO_FILES] EXAMPLES = 0`` blendet sie aus).
+    """
+
     title = "Datei öffnen"
     key = "files"
     openRequested = pyqtSignal(str)
     selectRequested = pyqtSignal(str)
 
-    def __init__(self, ctrl, root):
+    def __init__(self, ctrl, root, roots=None):
         super().__init__(ctrl)
         self.head_label.setText(self.title)
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(4, 4, 4, 4)
+        self.roots = list(roots or [("Programme", root)])
+        self.root_bar = QHBoxLayout()
+        self.root_bar.setSpacing(6)
+        self.root_buttons = {}
+        for name, path in self.roots:
+            b = QPushButton(name)
+            b.setCheckable(True)
+            b.setMinimumHeight(34)
+            b.setToolTip(path)
+            b.clicked.connect(lambda _=False, p=path: self.set_root(p))
+            self.root_bar.addWidget(b)
+            self.root_buttons[path] = b
+        self.root_bar.addStretch(1)
+        self.path_label = QLabel()
+        self.path_label.setStyleSheet("color: gray")
+        self.root_bar.addWidget(self.path_label)
+        lay.addLayout(self.root_bar)
         self.model = QFileSystemModel()
-        self.model.setRootPath(root)
         self.model.setNameFilters(["*.h", "*.H", "*.ngc", "*.nc", "*.tbl", "*.txt"])
         self.model.setNameFilterDisables(False)
         self.model.setFilter(QDir.AllDirs | QDir.Files | QDir.NoDotAndDotDot)
         self.tree = QTreeView()
         self.tree.setModel(self.model)
-        self.tree.setRootIndex(self.model.index(root))
         self.tree.setColumnWidth(0, 320)
         self.tree.doubleClicked.connect(lambda idx: self._emit_open(idx))
         lay.addWidget(self.tree)
+        self.root = None
+        self.set_root(root)
+
+    @staticmethod
+    def _reachable(path, timeout=3):
+        """Netzlaufwerke können hängen, wenn der Server aus ist – darum mit Zeitlimit prüfen."""
+        import subprocess
+
+        try:
+            return subprocess.run(["test", "-d", path], timeout=timeout).returncode == 0
+        except subprocess.TimeoutExpired:
+            return False
+        except OSError:
+            return os.path.isdir(path)
+
+    def set_root(self, path):
+        if not self._reachable(path):
+            if self.ctrl is not None:
+                self.ctrl.notify("error", f"Ordner nicht erreichbar: {path}")
+            if self.root in self.root_buttons:
+                self.root_buttons[self.root].setChecked(True)
+            for p, b in self.root_buttons.items():
+                b.setChecked(p == self.root)
+            return False
+        self.root = path
+        self.model.setRootPath(path)
+        self.tree.setRootIndex(self.model.index(path))
+        self.path_label.setText(path)
+        for p, b in self.root_buttons.items():
+            b.setChecked(p == path)
+        return True
 
     def current_path(self):
         idx = self.tree.currentIndex()

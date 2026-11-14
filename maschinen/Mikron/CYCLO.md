@@ -11,6 +11,13 @@ bekommt den Schritt nicht.
 | `seiten/maschine.py` | Seite *Maschine* unter Status – Ersatz für das PyVCP-Panel ohne Easy Probe |
 | `cyclo_postgui.hal` | (POSTGUI_HALFILE) verbindet die Pins `cyclo.maschine.*` der Seite |
 
+Nullpunkte (`linuxcnc.var`, `5axis.var`) und Werkzeugtabelle (`5axis.tbl`) schreibt LinuxCNC im Betrieb.
+Sie sind nicht in Git (`.gitignore`); im Repo liegen nur `*.vorlage`, aus denen `cyclo-start` fehlende
+Dateien anlegt. Ein `git pull` überschreibt also nie Nullpunkte oder Werkzeuge der Maschine.
+
+Ablagen unter *Dateien*: Programme (`~/linuxcnc/nc_files`), Server (`/mnt/datenpool/NC_Files`, siehe
+`[CYCLO_FILES]`) und die mitgelieferten Beispiele.
+
 `postgui_call_list.hal`, `custom_postgui.hal`, `Probe_postgui.hal` und `Probe_panel.xml` braucht nur noch
 Axis.
 

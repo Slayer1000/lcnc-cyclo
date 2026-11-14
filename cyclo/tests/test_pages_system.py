@@ -125,3 +125,31 @@ def test_off_button_hands_over_to_kiosk_session(tmp_path, monkeypatch):
     system.run(win, "poweroff", confirm=False)
     assert req.read_text() == "poweroff\nsystemctl poweroff\n"
     win.close()
+
+
+def test_files_roots_switch_and_unreachable(tmp_path):
+    from cyclo.gui.workspaces import FilesWS
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    a, b = tmp_path / "prog", tmp_path / "server"
+    a.mkdir()
+    b.mkdir()
+    (b / "TEIL.h").write_text("0 BEGIN PGM TEIL MM\n")
+    ws = FilesWS(None, str(a), [("Programme", str(a)), ("Server", str(b)), ("Weg", str(tmp_path / "fehlt"))])
+    assert ws.root == str(a) and ws.root_buttons[str(a)].isChecked()
+    assert ws.set_root(str(b)) and ws.root_buttons[str(b)].isChecked()
+    assert not ws.set_root(str(tmp_path / "fehlt"))
+    assert ws.root == str(b)
+
+
+def test_start_program_seeds_runtime_files(tmp_path):
+    import lcnc_cyclo_start as start
+
+    ini = tmp_path / "m.ini"
+    ini.write_text("[RS274NGC]\nPARAMETER_FILE = m.var\n[EMCIO]\nTOOL_TABLE = m.tbl\n")
+    (tmp_path / "m.var.vorlage").write_text("5221 1.0\n")
+    (tmp_path / "m.tbl.vorlage").write_text("T1 P1 D6\n")
+    (tmp_path / "m.tbl").write_text("T9 P9 D9\n")  # vorhandene Datei bleibt unangetastet
+    start.seed_runtime_files(str(ini))
+    assert (tmp_path / "m.var").read_text() == "5221 1.0\n"
+    assert (tmp_path / "m.tbl").read_text() == "T9 P9 D9\n"

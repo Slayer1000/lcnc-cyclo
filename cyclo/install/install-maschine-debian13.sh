@@ -26,7 +26,8 @@
 #   --mesa-ip IP       IP der Mesa-Karte (Standard 192.168.1.121, Rechner bekommt .1)
 #   --mesa-nic IFACE   Netzwerkkarte für die Mesa vorgeben (sonst: Kabel einstecken)
 #   --ini PFAD         INI der Maschine (Standard: ~/linuxcnc/configs/Mikron/Mikron.ini)
-#   --isolcpus LISTE   CPU-Kerne für Echtzeit reservieren, z. B. 2,3 (erst nach Latenztest!)
+#   --isolcpus LISTE   CPU-Kerne für Echtzeit reservieren, z. B. 1 (2 Kerne) oder 2,3 (4 Kerne);
+#                      wirkt auch nachträglich (GRUB wird angepasst, danach neu starten)
 #   --ssh              Git über SSH (Push von der Maschine); Standard ist HTTPS (nur lesen)
 #   --no-kiosk         keinen Autostart einrichten
 #   --no-splash        kein Startbild / GRUB unverändert lassen
@@ -756,7 +757,8 @@ running_rt() { uname -v | grep -q PREEMPT_RT; }
 setup_grub() {
   info "GRUB: kein Menü, ruhiger Start mit Startbild"
   local cmd="quiet splash loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0"
-  [ -n "$ISOLCPUS" ] && cmd="$cmd isolcpus=$ISOLCPUS nohz_full=$ISOLCPUS rcu_nocbs=$ISOLCPUS"
+  # Echtzeitkern(e) frei halten; Interrupts auf Kern 0, keine tiefen Schlafzustände (Aufwachlatenz)
+  [ -n "$ISOLCPUS" ] && cmd="$cmd isolcpus=$ISOLCPUS nohz_full=$ISOLCPUS rcu_nocbs=$ISOLCPUS irqaffinity=0 processor.max_cstate=1 intel_idle.max_cstate=1"
   [ -f /etc/default/grub.orig-cyclo ] || sudo cp /etc/default/grub /etc/default/grub.orig-cyclo
   sudo sed -i \
     -e 's/^#\?GRUB_TIMEOUT=.*/GRUB_TIMEOUT=0/' \
@@ -800,6 +802,12 @@ EOF
   exit 0
 fi
 info "Echtzeitkernel läuft: $(uname -r)"
+
+# --isolcpus nachträglich (Lauf 1 schon vorbei): GRUB anpassen und neu starten lassen
+if [ -n "$ISOLCPUS" ] && ! grep -q "isolcpus=$ISOLCPUS" /proc/cmdline; then
+  setup_grub
+  warn "Echtzeitkern(e) $ISOLCPUS eingetragen – wirkt nach dem Neustart: sudo reboot"
+fi
 
 # Standard-Kernel (ohne RT) entfernen: so startet GRUB immer den RT-Kernel und das System bleibt schlank
 STOCK="$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' 'linux-image-*' 'linux-headers-*' 2>/dev/null \

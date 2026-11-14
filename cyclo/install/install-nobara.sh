@@ -361,7 +361,8 @@ $(printf '\033[1;32m')Fertig.$(printf '\033[0m')  Installiert in: $CYCLO_DIR
 Git-Remote: $(git -C "$CYCLO_DIR" remote get-url origin)
 
   cyclo-mock [datei.h]   Oberfläche ohne LinuxCNC (schnellster Test)
-$(cd "$HOME/.local/bin" && for f in cyclo-*; do case "$f" in cyclo-mock|cyclo-update) ;; *) printf '  %-20s LinuxCNC-Simulation\n' "$f";; esac; done)
+  cyclo-start <ini>      eigene Maschine starten (mit Schritt vor dem Start, [CYCLO_START])
+$(cd "$HOME/.local/bin" && for f in cyclo-*; do case "$f" in cyclo-mock|cyclo-update|cyclo-start) ;; *) printf '  %-20s LinuxCNC-Simulation\n' "$f";; esac; done)
   cyclo-update           neuesten Stand holen und neu bauen
 
 Jetzt einfach starten, z. B.:  cyclo-mock

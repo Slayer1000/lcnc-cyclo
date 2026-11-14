@@ -1225,6 +1225,11 @@ EOF
   # Sitzung aus dem Repo: Start über lcnc-cyclo-start (Schritt vor dem Start), Knopf "Aus" übergibt
   # Neustart/Herunterfahren an die Sitzung
   sudo install -m 755 "$CYCLO_DIR/cyclo/install/cyclo-session" /usr/local/bin/cyclo-session
+  # Knopf "Aus": Herunterfahren/Neustart ohne Passwort erlauben (Kiosk hat keine polkit-Freigabe)
+  echo "$USER ALL=(root) NOPASSWD: /usr/bin/systemctl poweroff, /usr/bin/systemctl reboot" \
+    | sudo tee /etc/sudoers.d/lcnc-cyclo-power >/dev/null
+  sudo chmod 440 /etc/sudoers.d/lcnc-cyclo-power
+  sudo visudo -cf /etc/sudoers.d/lcnc-cyclo-power >/dev/null || sudo rm -f /etc/sudoers.d/lcnc-cyclo-power
 
   cat > "$HOME/.xinitrc" <<'EOF'
 #!/bin/sh

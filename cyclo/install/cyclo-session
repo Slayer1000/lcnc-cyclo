@@ -26,8 +26,10 @@ while true; do
     reboot|poweroff)
       cmd="$(sed -n 2p "$REQ")"
       [ -n "$cmd" ] || cmd="systemctl $action"
-      sh -c "$cmd"
-      sleep 30 ;;  # falls der Befehl nicht greift: danach Service-Terminal
+      # als Benutzer (polkit) versuchen, sonst über sudo ohne Passwort (/etc/sudoers.d/lcnc-cyclo-power)
+      sh -c "$cmd" 2>>"$LOG" || sudo -n $cmd 2>>"$LOG" \
+        || echo "Ausschalten fehlgeschlagen ($cmd) – Rechte fehlen, siehe /etc/sudoers.d/lcnc-cyclo-power" >>"$LOG"
+      sleep 20 ;;  # falls der Befehl nicht greift: danach Service-Terminal
   esac
   xterm -fa 'DejaVu Sans Mono' -fs 12 -geometry 110x32+40+40 -title "Service" -e bash -c '
     echo "LinuxCNC wurde beendet (Protokoll: ~/.cache/cyclo-session.log)."

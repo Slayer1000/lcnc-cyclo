@@ -806,7 +806,7 @@ class HalPlanWindow(QMainWindow):
     def block_html(self, name):
         m = self.model
         b = m.blocks[name]
-        d = self.lib.get(b.owner) or self.lib.get(L.ALIAS.get(b.owner, "")) or {}
+        d = L.comp_of(self.lib, b.owner)
         rows = []
         for pn in sorted(b.pins, key=lambda n: (m.pins[n].signal is None, n)):
             p = m.pins[pn]

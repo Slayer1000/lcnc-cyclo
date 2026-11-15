@@ -156,6 +156,15 @@ def test_window_demo():
     assert w.items["J0_pid"].mark
     w.all_pins.setChecked(True)
     assert len(w.items["J0_pid"].ins) > 5
+    # alle Infotexte einmal erzeugen (auch für Komponenten ohne Bibliothekseintrag)
+    w.model.blocks["J0_pid"].owner = "unbekannt"
+    for b in list(w.items):
+        w.select_block(b)
+        for p in w.model.blocks[b].pins:
+            w.info.setHtml(w.pin_html(p))
+    for sig in w.model.signals:
+        w.select_signal(sig)
+    w.rebuild()
     # Bearbeiten im Beispielmodus: nur im Speicher
     w.edit_btn.setChecked(True)
     w._edit(w.editor.add_block, "and2", "probe-1", "servo-thread")

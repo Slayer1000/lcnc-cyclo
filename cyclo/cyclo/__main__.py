@@ -13,6 +13,37 @@ import os
 import sys
 
 
+def install_excepthook():
+    """Fehler in der Oberfläche melden statt abzubrechen.
+
+    PyQt5 beendet das Programm bei einer nicht abgefangenen Ausnahme in einem Slot – und mit der
+    Oberfläche beendet sich LinuxCNC. Stattdessen: Meldung ins Terminal und ein Hinweisfenster.
+    """
+    import traceback
+
+    busy = []
+
+    def hook(etype, value, tb):
+        text = "".join(traceback.format_exception(etype, value, tb))
+        print("cyclo: Fehler in der Oberfläche (Programm läuft weiter):\n" + text, file=sys.stderr)
+        if busy:
+            return
+        busy.append(1)
+        try:
+            from PyQt5.QtWidgets import QApplication, QMessageBox
+
+            if QApplication.instance():
+                QMessageBox.warning(None, "Fehler in der Oberfläche",
+                                    f"{etype.__name__}: {value}\n\nDie Oberfläche läuft weiter. "
+                                    "Details stehen im Terminal – bitte melden.")
+        except Exception:
+            pass
+        finally:
+            busy.clear()
+
+    sys.excepthook = hook
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cyclo", description="LCNC-Cyclo-Oberfläche für LinuxCNC")
     ap.add_argument("-ini", "--ini", dest="ini", help="LinuxCNC-INI-Datei (wird von linuxcnc übergeben)")
@@ -33,6 +64,7 @@ def main(argv=None):
     from .gui.mainwindow import Controller, MainWindow
 
     app = QApplication(sys.argv[:1])
+    install_excepthook()
     app.setApplicationName("LCNC-Cyclo")
     ini = None if args.mock else args.ini or os.environ.get("INI_FILE_NAME")
     try:

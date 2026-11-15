@@ -174,10 +174,15 @@ def instance_functions(comp: dict, inst: str) -> list[str]:
     return [inst if f == "_" else f"{inst}.{f}" for f in comp.get("functions") or ["_"]]
 
 
-def pin_doc(lib: dict, owner: str, short: str) -> str:
+def comp_of(lib: dict, owner: str) -> dict:
+    """Bibliothekseintrag zur Komponente (HAL-Name wie motmod → Handbuchseite motion)."""
     from .model import ALIAS
 
-    c = lib.get(owner) or lib.get(ALIAS.get(owner, ""))
+    return lib.get(owner) or lib.get(ALIAS.get(owner, "")) or {}
+
+
+def pin_doc(lib: dict, owner: str, short: str) -> str:
+    c = comp_of(lib, owner)
     if not c:
         return ""
     for p in c["pins"]:

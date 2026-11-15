@@ -117,7 +117,8 @@ Ohne LinuxCNC (Simulation) öffnet sich der HAL-Plan mit Beispieldaten der Slaye
 - **Block hinzufügen…** wählt einen Baustein aus der LinuxCNC-Bibliothek (and2, or2, not, timedelay,
   oneshot, scale, mux2, limit2, pid, conv_bit_float … – über 100 Komponenten mit Pins und
   Beschreibung). Name und Thread angeben, der Block erscheint in der Bildmitte.
-- **Verbinden:** am Pin-Punkt am Blockrand ziehen und auf dem anderen Pin loslassen. Ist einer der Pins
+- **Verbinden:** einen Pin anklicken (er wird orange umrandet), dann den Ziel-Pin anklicken – oder
+  vom einen Pin zum anderen ziehen. Esc bricht ab. Im Bearbeiten-Modus verschiebt man Blöcke am Kopf. Ist einer der Pins
   schon an einem Signal, wird der andere dazugehängt; sonst fragt der HAL-Plan nach einem Signalnamen.
   Passen die Typen nicht (z. B. bit → float), kommt ein Hinweis auf den passenden Umwandlungsblock.
 - **Wert setzen:** Doppelklick auf einen unverdrahteten Eingang (entspricht `setp`).

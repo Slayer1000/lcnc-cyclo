@@ -134,7 +134,13 @@ class BlockItem(QGraphicsItem):
                 p.setPen(Qt.NoPen)
                 p.setBrush(col)
                 x = 0 if side == 0 else WIDTH
-                p.drawEllipse(QPointF(x, y + ROW / 2), 4, 4)
+                r = 5 if self.view.editing else 4
+                p.drawEllipse(QPointF(x, y + ROW / 2), r, r)
+                if name == self.view.pick_src:
+                    p.setPen(QPen(C_HI, 2))
+                    p.setBrush(Qt.NoBrush)
+                    p.drawEllipse(QPointF(x, y + ROW / 2), 8, 8)
+                    p.drawRect(QRectF(2, y + 1, WIDTH - 4, ROW - 2))
                 p.setPen(text)
                 label = pin.short
                 val = _fmt(self.view.value_of(pin), pin.type)
@@ -161,13 +167,13 @@ class BlockItem(QGraphicsItem):
 
     def mousePressEvent(self, e):
         pin = self.pin_at(e.pos())
-        near_edge = e.pos().x() < 16 or e.pos().x() > WIDTH - 16
-        if self.view.editing and pin and near_edge and e.button() == Qt.LeftButton:
+        # Bearbeiten: jede Pin-Zeile startet das Verbinden; verschoben wird der Block am Kopf
+        if self.view.editing and pin and e.button() == Qt.LeftButton:
             line = QGraphicsPathItem()
             line.setPen(QPen(C_HI, 2, Qt.DashLine))
             line.setZValue(10)
             self.scene().addItem(line)
-            self.drag = (pin, line)
+            self.drag = (pin, line, e.scenePos())
             e.accept()
             return
         super().mousePressEvent(e)
@@ -176,7 +182,7 @@ class BlockItem(QGraphicsItem):
 
     def mouseMoveEvent(self, e):
         if self.drag:
-            pin, line = self.drag
+            pin, line, _ = self.drag
             a, b = self.anchor(pin), e.scenePos()
             path = QPainterPath(a)
             path.cubicTo(a + QPointF(60 if pin in self.outs else -60, 0), b, b)
@@ -186,7 +192,7 @@ class BlockItem(QGraphicsItem):
 
     def mouseReleaseEvent(self, e):
         if self.drag:
-            pin, line = self.drag
+            pin, line, start = self.drag
             self.drag = None
             self.scene().removeItem(line)
             target = None
@@ -194,8 +200,12 @@ class BlockItem(QGraphicsItem):
                 if isinstance(it, BlockItem):
                     target = it.pin_at(it.mapFromScene(e.scenePos()))
                     break
+            moved = (e.scenePos() - start).manhattanLength() > 6
             if target and target != pin:
+                self.view.pick_src = None
                 self.view.connect_pins(pin, target)
+            elif not moved:
+                self.view.pick_pin(pin)     # Klick, Klick: erst Quelle, dann Ziel
             return
         super().mouseReleaseEvent(e)
 
@@ -292,6 +302,7 @@ class HalPlanWindow(QMainWindow):
         self.lib = L.load(repo_root())
         self.editor = None
         self.editing = False
+        self.pick_src = None
         self.building = False
         self.manual_pos = {}
         self.expanded: set[str] = set()
@@ -591,13 +602,17 @@ class HalPlanWindow(QMainWindow):
     # ------------------------------------------------------------------ Bearbeiten
     def set_editing(self, on):
         self.editing = bool(on)
+        self.pick_src = None
+        for it in self.items.values():
+            it.update()
         for w in (self.add_btn, self.undo_btn, self.apply_btn, self.discard_btn):
             w.setVisible(self.editing)
         self.update_edit_state()
         if on:
             self.info.setHtml(
                 "<b>Bearbeiten</b><br>"
-                "<b>Verbinden:</b> am Pin-Punkt (Blockrand) ziehen und auf einem anderen Pin loslassen.<br>"
+                "<b>Verbinden:</b> Pin anklicken (wird orange), dann den Ziel-Pin anklicken – oder vom einen Pin zum "
+                "anderen ziehen. Blöcke verschiebt man jetzt am Kopf.<br>"
                 "<b>Wert setzen:</b> Doppelklick auf einen unverdrahteten Eingang.<br>"
                 "<b>Trennen, Entfernen, alle Pins:</b> Rechtsklick auf Draht oder Block.<br><br>"
                 "Änderungen werden erst vorgemerkt (rot gestrichelt). <b>Übernehmen</b> führt sie in der laufenden "
@@ -625,7 +640,27 @@ class HalPlanWindow(QMainWindow):
         self.rebuild()
         return r
 
+    def pick_pin(self, pin):
+        if self.pick_src and self.pick_src != pin:
+            src, self.pick_src = self.pick_src, None
+            self.connect_pins(src, pin)
+            return
+        self.pick_src = None if self.pick_src == pin else pin
+        for it in self.items.values():
+            it.update()
+        if self.pick_src:
+            self.statusBar().showMessage(f"Quelle: {pin} – jetzt den Ziel-Pin anklicken (Esc bricht ab)")
+        else:
+            self.statusBar().clearMessage()
+
+    def keyPressEvent(self, e):
+        if e.key() == Qt.Key_Escape and self.pick_src:
+            self.pick_pin(self.pick_src)
+            return
+        super().keyPressEvent(e)
+
     def connect_pins(self, a, b):
+        self.statusBar().clearMessage()
         m = self.model
         pa, pb = m.pins[a], m.pins[b]
         sig = None

@@ -158,9 +158,9 @@ def parse_block(start: int, end: int, raw: str) -> Block | None:
     if not first.strip():
         return None
     code, comment = _split_comment(first)
-    m = re.match(r"\s*(\d+)\s*(/?)\s*(.*)$", code)
+    m = re.match(r"\s*(/?)\s*(\d+)\s*(/?)\s*(.*)$", code)   # "/" vor oder nach der Satznummer
     if m:
-        number, skip, text = int(m.group(1)), bool(m.group(2)), m.group(3).strip()
+        number, skip, text = int(m.group(2)), bool(m.group(1) or m.group(3)), m.group(4).strip()
     else:
         number, skip, text = None, False, code.strip()
 

@@ -38,6 +38,7 @@ class MachineState:
     motion_line: int = -1  # 0-basiert, Zeile in der geladenen G-Code-Datei
     call_level: int = 0  # Unterprogrammtiefe (>0: Zeilennummer kann aus einer Zyklusdatei stammen)
     tcp: bool = False
+    optional_stop: bool = True  # Halt bei M1
     gcodes: str = ""
     mcodes: str = ""
     g5x_index: int = 1
@@ -82,6 +83,8 @@ class Backend:
     def abort(self): ...
 
     # Overrides / Sonstiges
+    def set_optional_stop(self, on: bool): ...
+    def mdi_busy(self) -> bool: return False
     def set_feed_override(self, v: float): ...
     def set_rapid_override(self, v: float): ...
     def set_spindle_override(self, v: float): ...

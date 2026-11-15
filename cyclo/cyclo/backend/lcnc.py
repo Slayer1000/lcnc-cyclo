@@ -108,6 +108,7 @@ class LinuxCncBackend(Backend):
                 else:
                     self._mdi_next()
         st.paused = bool(s.paused)
+        st.optional_stop = bool(getattr(s, "optional_stop", True))
         st.tool = s.tool_in_spindle
         st.tool_length = s.tool_offset[2]
         sp = s.spindle[0]
@@ -249,6 +250,12 @@ class LinuxCncBackend(Backend):
     def abort(self):
         self._mdi_queue = []
         self.cmd.abort()
+
+    def set_optional_stop(self, on):
+        self.cmd.set_optional_stop(bool(on))
+
+    def mdi_busy(self):
+        return bool(getattr(self, "_mdi_queue", None))
 
     def set_feed_override(self, v):
         self.cmd.feedrate(v)

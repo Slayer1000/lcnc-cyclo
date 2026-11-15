@@ -176,6 +176,7 @@ class Controller(QObject):
             self.notify(m.kind, m.text)
         if st.connected and self.presets.update_active(st.g5x_index, st.g5x_offset, st.rotation_xy):
             self.presetsChanged.emit()
+        self._scan_step(st)
         self.stateChanged.emit(st)
 
     # ---------------------------------------------------------------- Bezugspunkte
@@ -429,7 +430,108 @@ class Controller(QObject):
         elif self.mode == "manual" and self.app_key == "mdi":
             self.run_mdi_block()
 
+    # ---------------------------------------------------------------- Satzvorlauf
+    def block_scan_plan(self, src_line: int):
+        """Satzvorlauf ab einem Satz: (G-Code-Zeile, MDI-Vorlauf, Zielpunkt). ValueError mit Begründung."""
+        import re as _re
+
+        doc = self.run_doc
+        if doc is None:
+            raise ValueError(_t("Kein Programm gewählt"))
+        self.compile(doc)
+        if doc.result is not None and doc.result.errors:
+            raise ValueError(_t("Programm enthält Übersetzungsfehler – Start gesperrt"))
+        if doc.kind == "ngc":
+            gline = src_line
+        else:
+            cand = [i for i, s in enumerate(doc.result.blockmap) if s == src_line]
+            if not cand:
+                raise ValueError(_t("Dieser Satz erzeugt keinen G-Code – bitte einen anderen Satz wählen"))
+            gline = cand[0]
+        lines = open(doc.gcode_path, encoding="utf-8").read().split("\n")
+        depth, modal = 0, {}
+        for ln in lines[:gline]:
+            t = _re.sub(r"\([^)]*\)|;.*", "", ln).strip().upper()
+            if _re.match(r"^O\S+\s+SUB\b", t):
+                depth += 1
+                continue
+            if _re.match(r"^O\S+\s+ENDSUB\b", t):
+                depth -= 1
+                continue
+            if depth:
+                continue
+            for g in _re.findall(r"G\s*(5[4-9](?:\.[1-3])?|2[01])(?![\d])", t):
+                modal["units" if g in ("20", "21") else "wcs"] = "G" + g
+            for m in _re.findall(r"M\s*0*(\d+)", t):
+                m = int(m)
+                if m in (3, 4, 5):
+                    modal["spindle"] = m
+                elif m in (7, 8, 9):
+                    modal["coolant"] = m
+            s = _re.search(r"S\s*([\d.]+)", t)
+            if s:
+                modal["S"] = s.group(1)
+        if depth > 0:
+            raise ValueError(_t("Der Satz liegt in einem Unterprogramm (LBL) – Satzvorlauf nur im Hauptprogramm"))
+        moves = doc.trace.moves if doc.trace else []
+        mv = next((m for m in moves if m.line >= gline), None)
+        if mv is None:
+            raise ValueError(_t("Nach diesem Satz folgt keine Bewegung mehr"))
+        # Ausgangspunkt der ersten Bewegung; bei unbekanntem Start oder Eilgang deren Ziel
+        target = mv.points[-1] if (not mv.start_known or mv.kind == "rapid") else mv.points[0]
+        st = self.backend.poll()
+        retract = self.backend.ini_value("CYCLO", "BLOCKSCAN_RETRACT", "G53 G0 Z0") or "G53 G0 Z0"
+        pre = [retract]
+        if mv.tool and mv.tool != st.tool:
+            pre.append(f"T{mv.tool} M6 G43")
+        elif mv.tool:
+            pre.append("G43")
+        pre += [modal[k] for k in ("units", "wcs") if k in modal]
+        if modal.get("spindle") in (3, 4):
+            pre.append(f"S{modal.get('S', '0')} M{modal['spindle']}")
+        if modal.get("coolant") in (7, 8):
+            pre.append(f"M{modal['coolant']}")
+        rot = "".join(f" {a}{target[3 + i]:.4f}" for i, a in enumerate("ABC")
+                      if a in self.axes and abs(target[3 + i]) > 1e-9)
+        pre.append(f"G90 G0 X{target[0]:.4f} Y{target[1]:.4f}{rot}")
+        feed = self.backend.ini_value("CYCLO", "BLOCKSCAN_FEED", "1000") or "1000"
+        pre.append(f"G1 Z{target[2]:.4f} F{feed}")
+        return gline, pre, target
+
+    def start_block_scan(self, src_line: int, pre: list, gline: int):
+        """Vorlauf als MDI fahren, danach das Programm ab ``gline`` starten (in _poll)."""
+        if not self.backend.poll().machine_on:
+            self.notify("error", _t("Maschine nicht eingeschaltet"))
+            return
+        self._scan = {"gline": gline, "idle": 0, "src": src_line}
+        self.backend.mdi(pre)
+        self.notify("info", _t("Satzvorlauf: Anfahren …"))
+
+    def _scan_step(self, st):
+        sc = getattr(self, "_scan", None)
+        if not sc:
+            return
+        if st.estop or not st.machine_on:
+            self._scan = None
+            self.notify("error", _t("Satzvorlauf abgebrochen"))
+            return
+        if self.backend.mdi_busy() or st.interp != "idle":
+            sc["idle"] = 0
+            return
+        sc["idle"] += 1
+        if sc["idle"] < 6:   # Status braucht einen Moment, bis die letzte MDI-Bewegung als fertig gilt
+            return
+        self._scan = None
+        self.backend.program_open(self.run_doc.gcode_path)
+        self.backend.run(sc["gline"], self.single_block)
+        self.notify("info", _t("Satzvorlauf: Start ab Satz {0}").format(sc["src"]))
+
+    def abort_all(self):
+        self._scan = None
+        self.backend.abort()
+
     def nc_stop(self):
+        self._scan = None
         st = self.backend.poll()
         if st.interp in ("reading", "waiting") and not st.paused:
             self.backend.pause()
@@ -703,13 +805,19 @@ class MainWindow(QMainWindow):
         self.run_sim = SimulationWS(c, follow_machine=True)
         sb = fbutton(_t("Einzelsatz"), lambda on: setattr(c, "single_block", on), checkable=True)
         self._single_btn = sb
+        self._m1_btn = fbutton(_t("Halt bei M1"), lambda on: c.backend.set_optional_stop(on), checkable=True,
+                               checked=c.backend.poll().optional_stop)
         self._add_mode("run", [Application("run", _t("Programmlauf"), [[PositionsWS(c, compact=True), self.run_ws],
                                                                    [self.run_sim, StatusWS(c)]],
                                            hidden=("status",), functions=[
             fbutton(_t("Programm wählen…"), lambda: self._open_dialog(c.select_run_doc)),
             sb,
-            fbutton(_t("Interner Stopp"), c.backend.abort),
-            fbutton(_t("Satzvorlauf (folgt)"), None),
+            self._m1_btn,
+            fbutton(_t("Überspringen /"), self._toggle_skip, checkable=True),
+            fbutton(_t("GOTO\nSatznummer"), self._goto_block),
+            fbutton(_t("Satzvorlauf"), self._block_scan),
+            fbutton(_t("Öffnen im\nEditor"), self._run_to_editor),
+            fbutton(_t("Interner Stopp"), c.abort_all),
         ])])
         for apps in self.apps.values():
             for a in apps:
@@ -745,6 +853,53 @@ class MainWindow(QMainWindow):
                     fbutton(_t("Bezugspunkt\nsetzen"), self._toggle_datum_set),
                     fbutton(_t("Bezugspunkt-\nverwaltung"), self._goto_presets)]
         return widgets
+
+    # Programmlauf ---------------------------------------------------------
+    def _toggle_skip(self, on):
+        c = self.ctrl
+        c.cfg.skip_blocks = bool(on)
+        for d in c.docs + ([c.run_doc] if c.run_doc and c.run_doc not in c.docs else []):
+            c.compile(d)
+        c.notify("info", _t("Ausgeblendete Sätze (/) werden übersprungen") if on
+                 else _t("Ausgeblendete Sätze (/) werden ausgeführt"))
+
+    def _goto_block(self):
+        nr, ok = QInputDialog.getInt(self, _t("GOTO Satznummer"), _t("Satznummer:"), 0, 0, 999999)
+        if not ok:
+            return
+        import re as _re
+
+        for i, ln in enumerate(self.run_ws.text().split("\n")):
+            m = _re.match(r"\s*(\d+)\b", ln)
+            if m and int(m.group(1)) == nr:
+                self.run_ws.goto_line(i)
+                return
+        self.ctrl.notify("error", _t("Satz {0} nicht gefunden").format(nr))
+
+    def _block_scan(self):
+        c = self.ctrl
+        line = self.run_ws.current_line()
+        try:
+            gline, pre, target = c.block_scan_plan(line)
+        except ValueError as e:
+            c.notify("error", str(e))
+            return
+        nr = self.run_ws.text().split("\n")[line].strip().split(" ")[0]
+        text = (_t("Programm ab Satz {0} starten.").format(nr) + "\n\n"
+                + _t("Zuerst wird angefahren (MDI):") + "\n  " + "\n  ".join(pre) + "\n\n"
+                + _t("Danach läuft das Programm ab diesem Satz. Override auf niedrige Werte stellen und die "
+                     "Anfahrbewegung beobachten.") + "\n\n" + _t("Jetzt starten?"))
+        if QMessageBox.question(self, _t("Satzvorlauf"), text) == QMessageBox.Yes:
+            c.start_block_scan(line, pre, gline)
+
+    def _run_to_editor(self):
+        c = self.ctrl
+        if c.run_doc is None:
+            c.notify("error", _t("Kein Programm gewählt"))
+            return
+        line = self.run_ws.current_line()
+        c.open_in_editor(c.run_doc.path)
+        QTimer.singleShot(0, lambda: self.prog_ws.goto_line(line))
 
     def _toggle_datum_set(self):
         self.jog_app.set_visible(self.datum_ws, self.datum_ws.isHidden())

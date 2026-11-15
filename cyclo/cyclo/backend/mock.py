@@ -220,6 +220,12 @@ class MockBackend(Backend):
         self.state.paused = False
         self.state.motion_line = -1
 
+    def set_optional_stop(self, on):
+        self.state.optional_stop = bool(on)
+
+    def mdi_busy(self):
+        return self.state.task_mode == "mdi" and self.state.interp != "idle"
+
     def set_feed_override(self, v):
         self.state.feed_override = v
 

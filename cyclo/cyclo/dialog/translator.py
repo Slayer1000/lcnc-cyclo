@@ -55,6 +55,8 @@ class TranslatorConfig:
     cycle_dir: str | None = None
     # Werkzeugdaten für Zyklen mit Bahnberechnung: {T: {"R":.., "L":.., "ANGLE":.., "T_ANGLE":..}}
     tools: dict = field(default_factory=dict)
+    # "/"-Sätze (Satz ausblenden) weglassen – Schalter "Überspringen" im Programmlauf
+    skip_blocks: bool = False
 
 
 @dataclass
@@ -283,16 +285,14 @@ class Translator:
             num = f"{b.number} " if b.number is not None else ""
             self._emit(b.line, f"({num}{src})")
         handler = getattr(self, "_k_" + b.kind, None)
+        if b.skip and self.cfg.skip_blocks:
+            self._emit(b.line, "(/ ausgeblendet)")
+            return
         try:
-            if b.skip:
-                o = self._onum()
-                self._emit(b.line, f"o{o} if [#<_cyclo_skip> EQ 0]")
             if handler is None:
                 self._err(b, _t('Satzart {0} wird noch nicht unterstützt').format(b.kind))
             else:
                 handler(b, blocks=blocks, sub_labels=sub_labels, rep_starts=rep_starts)
-            if b.skip:
-                self._emit(b.line, f"o{o} endif")
         except (TranslateError, ExprError) as e:
             self._err(b, str(e))
 

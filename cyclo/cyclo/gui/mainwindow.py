@@ -506,16 +506,28 @@ class SettingsDialog(QDialog):
         lay.addRow("Maschine", pb)
         real = not parent.ctrl.backend.name.startswith("Simulation")
         diag = paramdialog.tools(parent.ctrl.ini_path) if real else []
-        if diag:
-            box = QWidget()
-            col = QVBoxLayout(box)
-            col.setContentsMargins(0, 0, 0, 0)
-            for title, cmd in diag:
-                b = QPushButton(title)
-                b.setMinimumHeight(34)
-                b.clicked.connect(lambda _=False, c=cmd: paramdialog.launch(c, parent.ctrl.ini_path))
-                col.addWidget(b)
-            lay.addRow("Diagnose", box)
+        box = QWidget()
+        col = QVBoxLayout(box)
+        col.setContentsMargins(0, 0, 0, 0)
+        hp = QPushButton("HAL-Plan (Blockschaltbild)…" if real else "HAL-Plan (Beispiel)…")
+        hp.setMinimumHeight(34)
+
+        def _halplan():
+            from PyQt5.QtCore import QTimer
+
+            from . import halplan
+
+            self.reject()   # Einstellungsdialog ist modal – erst schließen, dann das Fenster öffnen
+            QTimer.singleShot(0, lambda: halplan.open_window(parent, parent.ctrl.ini_path, demo=not real))
+
+        hp.clicked.connect(_halplan)
+        col.addWidget(hp)
+        for title, cmd in diag:
+            b = QPushButton(title)
+            b.setMinimumHeight(34)
+            b.clicked.connect(lambda _=False, c=cmd: paramdialog.launch(c, parent.ctrl.ini_path))
+            col.addWidget(b)
+        lay.addRow("Diagnose", box)
         if getattr(parent, "matrix", None) is not None:
 
             b = QPushButton("Matrixtastatur testen…")

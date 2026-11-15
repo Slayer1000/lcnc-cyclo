@@ -1,0 +1,1378 @@
+5axiskins real  IN 103.757 5axiskins.pivot-length
+5axiskins real  IN 0 5axiskins.tool-length <== :tool-len
+ddt real  IN 0 J0_accel.in <== J0:vel
+ddt real  OUT 0 J0_accel.out ==> J0:acc
+ddt real  OUT 1.66e-07 J0_accel.time
+ddt real  I/O 1.266e-06 J0_accel.tmax
+ddt bool  OUT FALSE J0_accel.tmax-increased
+mux2 real  IN 0 J0_mux.in0 <== J0:pos-fb
+mux2 real  IN 0 J0_mux.in1 <== J0:on-pos
+mux2 real  OUT 0 J0_mux.out ==> J0:pos-fb
+mux2 bool  IN FALSE J0_mux.sel <== sample:enable
+mux2 real  OUT 1.59e-07 J0_mux.time
+mux2 real  I/O 1.5236e-05 J0_mux.tmax
+mux2 bool  OUT FALSE J0_mux.tmax-increased
+pid real  IN 0 J0_pid.Dgain
+pid real  IN 1 J0_pid.FF0
+pid real  IN 0 J0_pid.FF1
+pid real  IN 0 J0_pid.FF2
+pid real  IN 0 J0_pid.FF3
+pid real  IN 0 J0_pid.Igain
+pid real  IN 0 J0_pid.Pgain
+pid real  IN 0 J0_pid.bias
+pid real  IN 0 J0_pid.command <== J0:pos-cmd
+pid real  IN 0 J0_pid.command-deriv
+pid real  IN 0 J0_pid.deadband
+pid real  OUT 5.17e-07 J0_pid.do-pid-calcs.time
+pid real  I/O 2.3491e-05 J0_pid.do-pid-calcs.tmax
+pid bool  OUT FALSE J0_pid.do-pid-calcs.tmax-increased
+pid bool  IN FALSE J0_pid.enable <== J0:enable
+pid real  OUT 0 J0_pid.error
+pid bool  IN TRUE J0_pid.error-previous-target
+pid real  IN 0 J0_pid.feedback
+pid real  IN 0 J0_pid.feedback-deriv
+pid bool  IN FALSE J0_pid.index-enable
+pid real  IN 0 J0_pid.maxcmdD
+pid real  IN 0 J0_pid.maxcmdDD
+pid real  IN 0 J0_pid.maxcmdDDD
+pid real  IN 0 J0_pid.maxerror
+pid real  IN 0 J0_pid.maxerrorD
+pid real  IN 0 J0_pid.maxerrorI
+pid real  IN 0 J0_pid.maxoutput
+pid real  OUT 0 J0_pid.output ==> J0:on-pos
+pid bool  OUT FALSE J0_pid.saturated
+pid sint  OUT 0 J0_pid.saturated-count
+pid real  OUT 0 J0_pid.saturated-s
+pid uint  I/O 50 J0_pid.tune-cycles
+pid real  I/O 0.5 J0_pid.tune-effort
+pid bool  IN FALSE J0_pid.tune-mode
+pid bool  I/O FALSE J0_pid.tune-start
+pid uint  I/O 0 J0_pid.tune-type
+sim_home_switch real  IN 0 J0_switch.cur-pos <== J0:pos-fb
+sim_home_switch real  IN 1 J0_switch.home-pos
+sim_home_switch bool  OUT FALSE J0_switch.home-sw ==> J0:homesw
+sim_home_switch real  IN 0.1 J0_switch.hysteresis
+sim_home_switch real  IN 10 J0_switch.index-delay-ms
+sim_home_switch bool  I/O FALSE J0_switch.index-enable
+sim_home_switch real  OUT 3.4e-07 J0_switch.time
+sim_home_switch real  I/O 1.298e-05 J0_switch.tmax
+sim_home_switch bool  OUT FALSE J0_switch.tmax-increased
+ddt real  IN 0 J0_vel.in <== J0:pos-fb
+ddt real  OUT 0 J0_vel.out ==> J0:vel
+ddt real  OUT 2.93e-07 J0_vel.time
+ddt real  I/O 3.4337e-05 J0_vel.tmax
+ddt bool  OUT FALSE J0_vel.tmax-increased
+ddt real  IN 0 J1_accel.in <== J1:vel
+ddt real  OUT 0 J1_accel.out ==> J1:acc
+ddt real  OUT 9.3e-08 J1_accel.time
+ddt real  I/O 1.4745e-05 J1_accel.tmax
+ddt bool  OUT FALSE J1_accel.tmax-increased
+mux2 real  IN 0 J1_mux.in0 <== J1:pos-fb
+mux2 real  IN 0 J1_mux.in1 <== J1:on-pos
+mux2 real  OUT 0 J1_mux.out ==> J1:pos-fb
+mux2 bool  IN FALSE J1_mux.sel <== sample:enable
+mux2 real  OUT 1.58e-07 J1_mux.time
+mux2 real  I/O 1.203e-06 J1_mux.tmax
+mux2 bool  OUT FALSE J1_mux.tmax-increased
+pid real  IN 0 J1_pid.Dgain
+pid real  IN 1 J1_pid.FF0
+pid real  IN 0 J1_pid.FF1
+pid real  IN 0 J1_pid.FF2
+pid real  IN 0 J1_pid.FF3
+pid real  IN 0 J1_pid.Igain
+pid real  IN 0 J1_pid.Pgain
+pid real  IN 0 J1_pid.bias
+pid real  IN 0 J1_pid.command <== J1:pos-cmd
+pid real  IN 0 J1_pid.command-deriv
+pid real  IN 0 J1_pid.deadband
+pid real  OUT 1.96e-07 J1_pid.do-pid-calcs.time
+pid real  I/O 1.9828e-05 J1_pid.do-pid-calcs.tmax
+pid bool  OUT FALSE J1_pid.do-pid-calcs.tmax-increased
+pid bool  IN FALSE J1_pid.enable <== J1:enable
+pid real  OUT 0 J1_pid.error
+pid bool  IN TRUE J1_pid.error-previous-target
+pid real  IN 0 J1_pid.feedback
+pid real  IN 0 J1_pid.feedback-deriv
+pid bool  IN FALSE J1_pid.index-enable
+pid real  IN 0 J1_pid.maxcmdD
+pid real  IN 0 J1_pid.maxcmdDD
+pid real  IN 0 J1_pid.maxcmdDDD
+pid real  IN 0 J1_pid.maxerror
+pid real  IN 0 J1_pid.maxerrorD
+pid real  IN 0 J1_pid.maxerrorI
+pid real  IN 0 J1_pid.maxoutput
+pid real  OUT 0 J1_pid.output ==> J1:on-pos
+pid bool  OUT FALSE J1_pid.saturated
+pid sint  OUT 0 J1_pid.saturated-count
+pid real  OUT 0 J1_pid.saturated-s
+pid uint  I/O 50 J1_pid.tune-cycles
+pid real  I/O 0.5 J1_pid.tune-effort
+pid bool  IN FALSE J1_pid.tune-mode
+pid bool  I/O FALSE J1_pid.tune-start
+pid uint  I/O 0 J1_pid.tune-type
+sim_home_switch real  IN 0 J1_switch.cur-pos <== J1:pos-fb
+sim_home_switch real  IN 1 J1_switch.home-pos
+sim_home_switch bool  OUT FALSE J1_switch.home-sw ==> J1:homesw
+sim_home_switch real  IN 0.1 J1_switch.hysteresis
+sim_home_switch real  IN 10 J1_switch.index-delay-ms
+sim_home_switch bool  I/O FALSE J1_switch.index-enable
+sim_home_switch real  OUT 1.51e-07 J1_switch.time
+sim_home_switch real  I/O 1.353e-06 J1_switch.tmax
+sim_home_switch bool  OUT FALSE J1_switch.tmax-increased
+ddt real  IN 0 J1_vel.in <== J1:pos-fb
+ddt real  OUT 0 J1_vel.out ==> J1:vel
+ddt real  OUT 8.3e-08 J1_vel.time
+ddt real  I/O 4.48e-07 J1_vel.tmax
+ddt bool  OUT FALSE J1_vel.tmax-increased
+ddt real  IN 0 J2_accel.in <== J2:vel
+ddt real  OUT 0 J2_accel.out ==> J2:acc
+ddt real  OUT 1.02e-07 J2_accel.time
+ddt real  I/O 6.48e-07 J2_accel.tmax
+ddt bool  OUT FALSE J2_accel.tmax-increased
+mux2 real  IN 0 J2_mux.in0 <== J2:pos-fb
+mux2 real  IN 0 J2_mux.in1 <== J2:on-pos
+mux2 real  OUT 0 J2_mux.out ==> J2:pos-fb
+mux2 bool  IN FALSE J2_mux.sel <== sample:enable
+mux2 real  OUT 1.01e-07 J2_mux.time
+mux2 real  I/O 1.058e-06 J2_mux.tmax
+mux2 bool  OUT FALSE J2_mux.tmax-increased
+pid real  IN 0 J2_pid.Dgain
+pid real  IN 1 J2_pid.FF0
+pid real  IN 0 J2_pid.FF1
+pid real  IN 0 J2_pid.FF2
+pid real  IN 0 J2_pid.FF3
+pid real  IN 0 J2_pid.Igain
+pid real  IN 0 J2_pid.Pgain
+pid real  IN 0 J2_pid.bias
+pid real  IN 0 J2_pid.command <== J2:pos-cmd
+pid real  IN 0 J2_pid.command-deriv
+pid real  IN 0 J2_pid.deadband
+pid real  OUT 2.56e-07 J2_pid.do-pid-calcs.time
+pid real  I/O 3.024e-06 J2_pid.do-pid-calcs.tmax
+pid bool  OUT FALSE J2_pid.do-pid-calcs.tmax-increased
+pid bool  IN FALSE J2_pid.enable <== J2:enable
+pid real  OUT 0 J2_pid.error
+pid bool  IN TRUE J2_pid.error-previous-target
+pid real  IN 0 J2_pid.feedback
+pid real  IN 0 J2_pid.feedback-deriv
+pid bool  IN FALSE J2_pid.index-enable
+pid real  IN 0 J2_pid.maxcmdD
+pid real  IN 0 J2_pid.maxcmdDD
+pid real  IN 0 J2_pid.maxcmdDDD
+pid real  IN 0 J2_pid.maxerror
+pid real  IN 0 J2_pid.maxerrorD
+pid real  IN 0 J2_pid.maxerrorI
+pid real  IN 0 J2_pid.maxoutput
+pid real  OUT 0 J2_pid.output ==> J2:on-pos
+pid bool  OUT FALSE J2_pid.saturated
+pid sint  OUT 0 J2_pid.saturated-count
+pid real  OUT 0 J2_pid.saturated-s
+pid uint  I/O 50 J2_pid.tune-cycles
+pid real  I/O 0.5 J2_pid.tune-effort
+pid bool  IN FALSE J2_pid.tune-mode
+pid bool  I/O FALSE J2_pid.tune-start
+pid uint  I/O 0 J2_pid.tune-type
+sim_home_switch real  IN 0 J2_switch.cur-pos <== J2:pos-fb
+sim_home_switch real  IN 1 J2_switch.home-pos
+sim_home_switch bool  OUT FALSE J2_switch.home-sw ==> J2:homesw
+sim_home_switch real  IN 0.1 J2_switch.hysteresis
+sim_home_switch real  IN 10 J2_switch.index-delay-ms
+sim_home_switch bool  I/O FALSE J2_switch.index-enable
+sim_home_switch real  OUT 1.02e-07 J2_switch.time
+sim_home_switch real  I/O 1.408e-06 J2_switch.tmax
+sim_home_switch bool  OUT FALSE J2_switch.tmax-increased
+ddt real  IN 0 J2_vel.in <== J2:pos-fb
+ddt real  OUT 0 J2_vel.out ==> J2:vel
+ddt real  OUT 7.9e-08 J2_vel.time
+ddt real  I/O 1.219e-06 J2_vel.tmax
+ddt bool  OUT FALSE J2_vel.tmax-increased
+ddt real  IN 0 J3_accel.in <== J3:vel
+ddt real  OUT 0 J3_accel.out ==> J3:acc
+ddt real  OUT 6.3e-08 J3_accel.time
+ddt real  I/O 1.423e-06 J3_accel.tmax
+ddt bool  OUT FALSE J3_accel.tmax-increased
+mux2 real  IN 0 J3_mux.in0 <== J3:pos-fb
+mux2 real  IN 0 J3_mux.in1 <== J3:on-pos
+mux2 real  OUT 0 J3_mux.out ==> J3:pos-fb
+mux2 bool  IN FALSE J3_mux.sel <== sample:enable
+mux2 real  OUT 1.07e-07 J3_mux.time
+mux2 real  I/O 4.97e-07 J3_mux.tmax
+mux2 bool  OUT FALSE J3_mux.tmax-increased
+pid real  IN 0 J3_pid.Dgain
+pid real  IN 1 J3_pid.FF0
+pid real  IN 0 J3_pid.FF1
+pid real  IN 0 J3_pid.FF2
+pid real  IN 0 J3_pid.FF3
+pid real  IN 0 J3_pid.Igain
+pid real  IN 0 J3_pid.Pgain
+pid real  IN 0 J3_pid.bias
+pid real  IN 0 J3_pid.command <== J3:pos-cmd
+pid real  IN 0 J3_pid.command-deriv
+pid real  IN 0 J3_pid.deadband
+pid real  OUT 1.79e-07 J3_pid.do-pid-calcs.time
+pid real  I/O 1.6757e-05 J3_pid.do-pid-calcs.tmax
+pid bool  OUT FALSE J3_pid.do-pid-calcs.tmax-increased
+pid bool  IN FALSE J3_pid.enable <== J3:enable
+pid real  OUT 0 J3_pid.error
+pid bool  IN TRUE J3_pid.error-previous-target
+pid real  IN 0 J3_pid.feedback
+pid real  IN 0 J3_pid.feedback-deriv
+pid bool  IN FALSE J3_pid.index-enable
+pid real  IN 0 J3_pid.maxcmdD
+pid real  IN 0 J3_pid.maxcmdDD
+pid real  IN 0 J3_pid.maxcmdDDD
+pid real  IN 0 J3_pid.maxerror
+pid real  IN 0 J3_pid.maxerrorD
+pid real  IN 0 J3_pid.maxerrorI
+pid real  IN 0 J3_pid.maxoutput
+pid real  OUT 0 J3_pid.output ==> J3:on-pos
+pid bool  OUT FALSE J3_pid.saturated
+pid sint  OUT 0 J3_pid.saturated-count
+pid real  OUT 0 J3_pid.saturated-s
+pid uint  I/O 50 J3_pid.tune-cycles
+pid real  I/O 0.5 J3_pid.tune-effort
+pid bool  IN FALSE J3_pid.tune-mode
+pid bool  I/O FALSE J3_pid.tune-start
+pid uint  I/O 0 J3_pid.tune-type
+sim_home_switch real  IN 0 J3_switch.cur-pos <== J3:pos-fb
+sim_home_switch real  IN 1 J3_switch.home-pos
+sim_home_switch bool  OUT FALSE J3_switch.home-sw ==> J3:homesw
+sim_home_switch real  IN 0.1 J3_switch.hysteresis
+sim_home_switch real  IN 10 J3_switch.index-delay-ms
+sim_home_switch bool  I/O FALSE J3_switch.index-enable
+sim_home_switch real  OUT 1.26e-07 J3_switch.time
+sim_home_switch real  I/O 1.231e-06 J3_switch.tmax
+sim_home_switch bool  OUT FALSE J3_switch.tmax-increased
+ddt real  IN 0 J3_vel.in <== J3:pos-fb
+ddt real  OUT 0 J3_vel.out ==> J3:vel
+ddt real  OUT 6.8e-08 J3_vel.time
+ddt real  I/O 3.46e-07 J3_vel.tmax
+ddt bool  OUT FALSE J3_vel.tmax-increased
+ddt real  IN 0 J4_accel.in <== J4:vel
+ddt real  OUT 0 J4_accel.out ==> J4:acc
+ddt real  OUT 4.2e-08 J4_accel.time
+ddt real  I/O 8.56e-07 J4_accel.tmax
+ddt bool  OUT FALSE J4_accel.tmax-increased
+mux2 real  IN 0 J4_mux.in0 <== J4:pos-fb
+mux2 real  IN 0 J4_mux.in1 <== J4:on-pos
+mux2 real  OUT 0 J4_mux.out ==> J4:pos-fb
+mux2 bool  IN FALSE J4_mux.sel <== sample:enable
+mux2 real  OUT 4.2e-08 J4_mux.time
+mux2 real  I/O 1.626e-06 J4_mux.tmax
+mux2 bool  OUT FALSE J4_mux.tmax-increased
+pid real  IN 0 J4_pid.Dgain
+pid real  IN 1 J4_pid.FF0
+pid real  IN 0 J4_pid.FF1
+pid real  IN 0 J4_pid.FF2
+pid real  IN 0 J4_pid.FF3
+pid real  IN 0 J4_pid.Igain
+pid real  IN 0 J4_pid.Pgain
+pid real  IN 0 J4_pid.bias
+pid real  IN 0 J4_pid.command <== J4:pos-cmd
+pid real  IN 0 J4_pid.command-deriv
+pid real  IN 0 J4_pid.deadband
+pid real  OUT 1.29e-07 J4_pid.do-pid-calcs.time
+pid real  I/O 1.875e-06 J4_pid.do-pid-calcs.tmax
+pid bool  OUT FALSE J4_pid.do-pid-calcs.tmax-increased
+pid bool  IN FALSE J4_pid.enable <== J4:enable
+pid real  OUT 0 J4_pid.error
+pid bool  IN TRUE J4_pid.error-previous-target
+pid real  IN 0 J4_pid.feedback
+pid real  IN 0 J4_pid.feedback-deriv
+pid bool  IN FALSE J4_pid.index-enable
+pid real  IN 0 J4_pid.maxcmdD
+pid real  IN 0 J4_pid.maxcmdDD
+pid real  IN 0 J4_pid.maxcmdDDD
+pid real  IN 0 J4_pid.maxerror
+pid real  IN 0 J4_pid.maxerrorD
+pid real  IN 0 J4_pid.maxerrorI
+pid real  IN 0 J4_pid.maxoutput
+pid real  OUT 0 J4_pid.output ==> J4:on-pos
+pid bool  OUT FALSE J4_pid.saturated
+pid sint  OUT 0 J4_pid.saturated-count
+pid real  OUT 0 J4_pid.saturated-s
+pid uint  I/O 50 J4_pid.tune-cycles
+pid real  I/O 0.5 J4_pid.tune-effort
+pid bool  IN FALSE J4_pid.tune-mode
+pid bool  I/O FALSE J4_pid.tune-start
+pid uint  I/O 0 J4_pid.tune-type
+sim_home_switch real  IN 0 J4_switch.cur-pos <== J4:pos-fb
+sim_home_switch real  IN 1 J4_switch.home-pos
+sim_home_switch bool  OUT FALSE J4_switch.home-sw ==> J4:homesw
+sim_home_switch real  IN 0.1 J4_switch.hysteresis
+sim_home_switch real  IN 10 J4_switch.index-delay-ms
+sim_home_switch bool  I/O FALSE J4_switch.index-enable
+sim_home_switch real  OUT 9.4e-08 J4_switch.time
+sim_home_switch real  I/O 5.759e-06 J4_switch.tmax
+sim_home_switch bool  OUT FALSE J4_switch.tmax-increased
+ddt real  IN 0 J4_vel.in <== J4:pos-fb
+ddt real  OUT 0 J4_vel.out ==> J4:vel
+ddt real  OUT 4.1e-08 J4_vel.time
+ddt real  I/O 1.309e-06 J4_vel.tmax
+ddt bool  OUT FALSE J4_vel.tmax-increased
+ddt real  IN 0 J5_accel.in <== J5:vel
+ddt real  OUT 0 J5_accel.out ==> J5:acc
+ddt real  OUT 4.1e-08 J5_accel.time
+ddt real  I/O 4.6e-07 J5_accel.tmax
+ddt bool  OUT FALSE J5_accel.tmax-increased
+mux2 real  IN 0 J5_mux.in0 <== J5:pos-fb
+mux2 real  IN 0 J5_mux.in1 <== J5:on-pos
+mux2 real  OUT 0 J5_mux.out ==> J5:pos-fb
+mux2 bool  IN FALSE J5_mux.sel <== sample:enable
+mux2 real  OUT 5.1e-08 J5_mux.time
+mux2 real  I/O 4.05e-07 J5_mux.tmax
+mux2 bool  OUT FALSE J5_mux.tmax-increased
+pid real  IN 0 J5_pid.Dgain
+pid real  IN 1 J5_pid.FF0
+pid real  IN 0 J5_pid.FF1
+pid real  IN 0 J5_pid.FF2
+pid real  IN 0 J5_pid.FF3
+pid real  IN 0 J5_pid.Igain
+pid real  IN 0 J5_pid.Pgain
+pid real  IN 0 J5_pid.bias
+pid real  IN 0 J5_pid.command <== J5:pos-cmd
+pid real  IN 0 J5_pid.command-deriv
+pid real  IN 0 J5_pid.deadband
+pid real  OUT 1.44e-07 J5_pid.do-pid-calcs.time
+pid real  I/O 1.859e-06 J5_pid.do-pid-calcs.tmax
+pid bool  OUT FALSE J5_pid.do-pid-calcs.tmax-increased
+pid bool  IN FALSE J5_pid.enable <== J5:enable
+pid real  OUT 0 J5_pid.error
+pid bool  IN TRUE J5_pid.error-previous-target
+pid real  IN 0 J5_pid.feedback
+pid real  IN 0 J5_pid.feedback-deriv
+pid bool  IN FALSE J5_pid.index-enable
+pid real  IN 0 J5_pid.maxcmdD
+pid real  IN 0 J5_pid.maxcmdDD
+pid real  IN 0 J5_pid.maxcmdDDD
+pid real  IN 0 J5_pid.maxerror
+pid real  IN 0 J5_pid.maxerrorD
+pid real  IN 0 J5_pid.maxerrorI
+pid real  IN 0 J5_pid.maxoutput
+pid real  OUT 0 J5_pid.output ==> J5:on-pos
+pid bool  OUT FALSE J5_pid.saturated
+pid sint  OUT 0 J5_pid.saturated-count
+pid real  OUT 0 J5_pid.saturated-s
+pid uint  I/O 50 J5_pid.tune-cycles
+pid real  I/O 0.5 J5_pid.tune-effort
+pid bool  IN FALSE J5_pid.tune-mode
+pid bool  I/O FALSE J5_pid.tune-start
+pid uint  I/O 0 J5_pid.tune-type
+sim_home_switch real  IN 0 J5_switch.cur-pos <== J5:pos-fb
+sim_home_switch real  IN 1 J5_switch.home-pos
+sim_home_switch bool  OUT FALSE J5_switch.home-sw ==> J5:homesw
+sim_home_switch real  IN 0.1 J5_switch.hysteresis
+sim_home_switch real  IN 10 J5_switch.index-delay-ms
+sim_home_switch bool  I/O FALSE J5_switch.index-enable
+sim_home_switch real  OUT 3.6e-08 J5_switch.time
+sim_home_switch real  I/O 4.04e-07 J5_switch.tmax
+sim_home_switch bool  OUT FALSE J5_switch.tmax-increased
+ddt real  IN 0 J5_vel.in <== J5:pos-fb
+ddt real  OUT 0 J5_vel.out ==> J5:vel
+ddt real  OUT 3.9e-08 J5_vel.time
+ddt real  I/O 1.029e-06 J5_vel.tmax
+ddt bool  OUT FALSE J5_vel.tmax-increased
+motmod real  OUT 0 axis.a.eoffset
+motmod bool  IN FALSE axis.a.eoffset-clear
+motmod real  IN 0 axis.a.eoffset-counts
+motmod bool  IN FALSE axis.a.eoffset-enable
+motmod real  OUT 0 axis.a.eoffset-request
+motmod real  IN 0 axis.a.eoffset-scale
+motmod real  IN 1 axis.a.jog-accel-fraction
+motmod sint  IN 0 axis.a.jog-counts
+motmod bool  IN FALSE axis.a.jog-enable
+motmod real  IN 0 axis.a.jog-scale
+motmod bool  IN FALSE axis.a.jog-vel-mode
+motmod bool  OUT FALSE axis.a.kb-jog-active
+motmod real  OUT 0 axis.a.pos-cmd
+motmod real  OUT 0 axis.a.teleop-pos-cmd
+motmod bool  OUT FALSE axis.a.teleop-tp-enable
+motmod real  OUT 0 axis.a.teleop-vel-cmd
+motmod real  OUT 0 axis.a.teleop-vel-lim
+motmod bool  OUT FALSE axis.a.wheel-jog-active
+motmod real  OUT 0 axis.b.eoffset
+motmod bool  IN FALSE axis.b.eoffset-clear
+motmod real  IN 0 axis.b.eoffset-counts
+motmod bool  IN FALSE axis.b.eoffset-enable
+motmod real  OUT 0 axis.b.eoffset-request
+motmod real  IN 0 axis.b.eoffset-scale
+motmod real  IN 1 axis.b.jog-accel-fraction
+motmod sint  IN 0 axis.b.jog-counts
+motmod bool  IN FALSE axis.b.jog-enable
+motmod real  IN 0 axis.b.jog-scale
+motmod bool  IN FALSE axis.b.jog-vel-mode
+motmod bool  OUT FALSE axis.b.kb-jog-active
+motmod real  OUT 0 axis.b.pos-cmd
+motmod real  OUT 0 axis.b.teleop-pos-cmd
+motmod bool  OUT FALSE axis.b.teleop-tp-enable
+motmod real  OUT 0 axis.b.teleop-vel-cmd
+motmod real  OUT 0 axis.b.teleop-vel-lim
+motmod bool  OUT FALSE axis.b.wheel-jog-active
+motmod real  OUT 0 axis.c.eoffset
+motmod bool  IN FALSE axis.c.eoffset-clear
+motmod real  IN 0 axis.c.eoffset-counts
+motmod bool  IN FALSE axis.c.eoffset-enable
+motmod real  OUT 0 axis.c.eoffset-request
+motmod real  IN 0 axis.c.eoffset-scale
+motmod real  IN 1 axis.c.jog-accel-fraction
+motmod sint  IN 0 axis.c.jog-counts
+motmod bool  IN FALSE axis.c.jog-enable
+motmod real  IN 0 axis.c.jog-scale
+motmod bool  IN FALSE axis.c.jog-vel-mode
+motmod bool  OUT FALSE axis.c.kb-jog-active
+motmod real  OUT 0 axis.c.pos-cmd
+motmod real  OUT 0 axis.c.teleop-pos-cmd
+motmod bool  OUT FALSE axis.c.teleop-tp-enable
+motmod real  OUT 0 axis.c.teleop-vel-cmd
+motmod real  OUT 0 axis.c.teleop-vel-lim
+motmod bool  OUT FALSE axis.c.wheel-jog-active
+motmod real  OUT 0 axis.u.eoffset
+motmod bool  IN FALSE axis.u.eoffset-clear
+motmod real  IN 0 axis.u.eoffset-counts
+motmod bool  IN FALSE axis.u.eoffset-enable
+motmod real  OUT 0 axis.u.eoffset-request
+motmod real  IN 0 axis.u.eoffset-scale
+motmod real  IN 1 axis.u.jog-accel-fraction
+motmod sint  IN 0 axis.u.jog-counts
+motmod bool  IN FALSE axis.u.jog-enable
+motmod real  IN 0 axis.u.jog-scale
+motmod bool  IN FALSE axis.u.jog-vel-mode
+motmod bool  OUT FALSE axis.u.kb-jog-active
+motmod real  OUT 0 axis.u.pos-cmd
+motmod real  OUT 0 axis.u.teleop-pos-cmd
+motmod bool  OUT FALSE axis.u.teleop-tp-enable
+motmod real  OUT 0 axis.u.teleop-vel-cmd
+motmod real  OUT 0 axis.u.teleop-vel-lim
+motmod bool  OUT FALSE axis.u.wheel-jog-active
+motmod real  OUT 0 axis.v.eoffset
+motmod bool  IN FALSE axis.v.eoffset-clear
+motmod real  IN 0 axis.v.eoffset-counts
+motmod bool  IN FALSE axis.v.eoffset-enable
+motmod real  OUT 0 axis.v.eoffset-request
+motmod real  IN 0 axis.v.eoffset-scale
+motmod real  IN 1 axis.v.jog-accel-fraction
+motmod sint  IN 0 axis.v.jog-counts
+motmod bool  IN FALSE axis.v.jog-enable
+motmod real  IN 0 axis.v.jog-scale
+motmod bool  IN FALSE axis.v.jog-vel-mode
+motmod bool  OUT FALSE axis.v.kb-jog-active
+motmod real  OUT 0 axis.v.pos-cmd
+motmod real  OUT 0 axis.v.teleop-pos-cmd
+motmod bool  OUT FALSE axis.v.teleop-tp-enable
+motmod real  OUT 0 axis.v.teleop-vel-cmd
+motmod real  OUT 0 axis.v.teleop-vel-lim
+motmod bool  OUT FALSE axis.v.wheel-jog-active
+motmod real  OUT 0 axis.w.eoffset
+motmod bool  IN FALSE axis.w.eoffset-clear
+motmod real  IN 0 axis.w.eoffset-counts
+motmod bool  IN FALSE axis.w.eoffset-enable
+motmod real  OUT 0 axis.w.eoffset-request
+motmod real  IN 0 axis.w.eoffset-scale
+motmod real  IN 1 axis.w.jog-accel-fraction
+motmod sint  IN 0 axis.w.jog-counts
+motmod bool  IN FALSE axis.w.jog-enable
+motmod real  IN 0 axis.w.jog-scale
+motmod bool  IN FALSE axis.w.jog-vel-mode
+motmod bool  OUT FALSE axis.w.kb-jog-active
+motmod real  OUT 0 axis.w.pos-cmd
+motmod real  OUT 0 axis.w.teleop-pos-cmd
+motmod bool  OUT FALSE axis.w.teleop-tp-enable
+motmod real  OUT 0 axis.w.teleop-vel-cmd
+motmod real  OUT 0 axis.w.teleop-vel-lim
+motmod bool  OUT FALSE axis.w.wheel-jog-active
+motmod real  OUT 0 axis.x.eoffset
+motmod bool  IN FALSE axis.x.eoffset-clear
+motmod real  IN 0 axis.x.eoffset-counts
+motmod bool  IN FALSE axis.x.eoffset-enable
+motmod real  OUT 0 axis.x.eoffset-request
+motmod real  IN 0 axis.x.eoffset-scale
+motmod real  IN 1 axis.x.jog-accel-fraction
+motmod sint  IN 0 axis.x.jog-counts
+motmod bool  IN FALSE axis.x.jog-enable
+motmod real  IN 0 axis.x.jog-scale
+motmod bool  IN FALSE axis.x.jog-vel-mode
+motmod bool  OUT FALSE axis.x.kb-jog-active
+motmod real  OUT 1.270657e-14 axis.x.pos-cmd
+motmod real  OUT 0 axis.x.teleop-pos-cmd
+motmod bool  OUT FALSE axis.x.teleop-tp-enable
+motmod real  OUT 0 axis.x.teleop-vel-cmd
+motmod real  OUT 0 axis.x.teleop-vel-lim
+motmod bool  OUT FALSE axis.x.wheel-jog-active
+motmod real  OUT 0 axis.y.eoffset
+motmod bool  IN FALSE axis.y.eoffset-clear
+motmod real  IN 0 axis.y.eoffset-counts
+motmod bool  IN FALSE axis.y.eoffset-enable
+motmod real  OUT 0 axis.y.eoffset-request
+motmod real  IN 0 axis.y.eoffset-scale
+motmod real  IN 1 axis.y.jog-accel-fraction
+motmod sint  IN 0 axis.y.jog-counts
+motmod bool  IN FALSE axis.y.jog-enable
+motmod real  IN 0 axis.y.jog-scale
+motmod bool  IN FALSE axis.y.jog-vel-mode
+motmod bool  OUT FALSE axis.y.kb-jog-active
+motmod real  OUT 0 axis.y.pos-cmd
+motmod real  OUT 0 axis.y.teleop-pos-cmd
+motmod bool  OUT FALSE axis.y.teleop-tp-enable
+motmod real  OUT 0 axis.y.teleop-vel-cmd
+motmod real  OUT 0 axis.y.teleop-vel-lim
+motmod bool  OUT FALSE axis.y.wheel-jog-active
+motmod real  OUT 0 axis.z.eoffset
+motmod bool  IN FALSE axis.z.eoffset-clear
+motmod real  IN 0 axis.z.eoffset-counts
+motmod bool  IN FALSE axis.z.eoffset-enable
+motmod real  OUT 0 axis.z.eoffset-request
+motmod real  IN 0 axis.z.eoffset-scale
+motmod real  IN 1 axis.z.jog-accel-fraction
+motmod sint  IN 0 axis.z.jog-counts
+motmod bool  IN FALSE axis.z.jog-enable
+motmod real  IN 0 axis.z.jog-scale
+motmod bool  IN FALSE axis.z.jog-vel-mode
+motmod bool  OUT FALSE axis.z.kb-jog-active
+motmod real  OUT 0 axis.z.pos-cmd
+motmod real  OUT 0 axis.z.teleop-pos-cmd
+motmod bool  OUT FALSE axis.z.teleop-tp-enable
+motmod real  OUT 0 axis.z.teleop-vel-cmd
+motmod real  OUT 0 axis.z.teleop-vel-lim
+motmod bool  OUT FALSE axis.z.wheel-jog-active
+cyclo-machine-gui real  IN 0 cyclo-machine-gui.joint-b <== :jb
+cyclo-machine-gui real  IN 0 cyclo-machine-gui.joint-x <== :jx
+cyclo-machine-gui real  IN 0 cyclo-machine-gui.joint-y <== :jy
+cyclo-machine-gui real  IN 0 cyclo-machine-gui.joint-z <== :jz
+cyclo-machine-gui real  IN 0 cyclo-machine-gui.tool-length <== :tool-len
+cyclo-machine-gui real  IN 0 cyclo-machine-gui.tool-radius
+cyclo real  IN 0 cyclo.maschine_sim.joint0 <== :jx
+cyclo real  IN 0 cyclo.maschine_sim.joint1 <== :jy
+cyclo real  IN 0 cyclo.maschine_sim.joint2 <== :jz
+cyclo real  IN 0 cyclo.maschine_sim.joint3 <== :jb
+cyclo bool  IN TRUE cyclo.maschine_sim.kins-0 <== :kins-0
+cyclo bool  IN FALSE cyclo.maschine_sim.kins-1 <== :kins-1
+cyclo bool  IN FALSE cyclo.maschine_sim.kuehlmittel <== :kuehlmittel
+cyclo bool  IN FALSE cyclo.maschine_sim.maschine-an <== :maschine-an
+cyclo bool  IN FALSE cyclo.maschine_sim.spindel-an <== :spindel-an
+cyclo bool  OUT FALSE cyclo.maschine_sim.test-aus ==> :test
+cyclo bool  IN FALSE cyclo.maschine_sim.test-rueck <== :test
+cyclo bool  IN FALSE cyclo.maschine_sim.werkzeugwechsel <== tool:change-loop
+halui bool  IN FALSE halui.abort
+halui real  IN 0 halui.axis.a.analog
+halui real  IN 0 halui.axis.a.increment
+halui bool  IN FALSE halui.axis.a.increment-minus
+halui bool  IN FALSE halui.axis.a.increment-plus
+halui bool  IN FALSE halui.axis.a.minus
+halui bool  IN FALSE halui.axis.a.plus
+halui bool  IN FALSE halui.axis.a.select
+halui real  IN 0 halui.axis.b.analog
+halui real  IN 0 halui.axis.b.increment
+halui bool  IN FALSE halui.axis.b.increment-minus
+halui bool  IN FALSE halui.axis.b.increment-plus
+halui bool  OUT FALSE halui.axis.b.is-selected
+halui bool  IN FALSE halui.axis.b.minus
+halui bool  IN FALSE halui.axis.b.plus
+halui real  OUT 0 halui.axis.b.pos-commanded
+halui real  OUT 0 halui.axis.b.pos-feedback
+halui real  OUT 0 halui.axis.b.pos-relative
+halui bool  IN FALSE halui.axis.b.select
+halui real  IN 0 halui.axis.c.analog
+halui real  IN 0 halui.axis.c.increment
+halui bool  IN FALSE halui.axis.c.increment-minus
+halui bool  IN FALSE halui.axis.c.increment-plus
+halui bool  OUT FALSE halui.axis.c.is-selected
+halui bool  IN FALSE halui.axis.c.minus
+halui bool  IN FALSE halui.axis.c.plus
+halui real  OUT 0 halui.axis.c.pos-commanded
+halui real  OUT 0 halui.axis.c.pos-feedback
+halui real  OUT 0 halui.axis.c.pos-relative
+halui bool  IN FALSE halui.axis.c.select
+halui real  IN 0.2 halui.axis.jog-deadband
+halui real  IN 0 halui.axis.jog-speed
+halui uint  OUT 0 halui.axis.selected
+halui real  IN 0 halui.axis.selected.increment
+halui bool  IN FALSE halui.axis.selected.increment-minus
+halui bool  IN FALSE halui.axis.selected.increment-plus
+halui bool  IN FALSE halui.axis.selected.minus
+halui bool  IN FALSE halui.axis.selected.plus
+halui real  IN 0 halui.axis.u.analog
+halui real  IN 0 halui.axis.u.increment
+halui bool  IN FALSE halui.axis.u.increment-minus
+halui bool  IN FALSE halui.axis.u.increment-plus
+halui bool  IN FALSE halui.axis.u.minus
+halui bool  IN FALSE halui.axis.u.plus
+halui bool  IN FALSE halui.axis.u.select
+halui real  IN 0 halui.axis.v.analog
+halui real  IN 0 halui.axis.v.increment
+halui bool  IN FALSE halui.axis.v.increment-minus
+halui bool  IN FALSE halui.axis.v.increment-plus
+halui bool  IN FALSE halui.axis.v.minus
+halui bool  IN FALSE halui.axis.v.plus
+halui bool  IN FALSE halui.axis.v.select
+halui real  IN 0 halui.axis.w.analog
+halui real  IN 0 halui.axis.w.increment
+halui bool  IN FALSE halui.axis.w.increment-minus
+halui bool  IN FALSE halui.axis.w.increment-plus
+halui bool  OUT FALSE halui.axis.w.is-selected
+halui bool  IN FALSE halui.axis.w.minus
+halui bool  IN FALSE halui.axis.w.plus
+halui real  OUT 0 halui.axis.w.pos-commanded
+halui real  OUT 0 halui.axis.w.pos-feedback
+halui real  OUT 0 halui.axis.w.pos-relative
+halui bool  IN FALSE halui.axis.w.select
+halui real  IN 0 halui.axis.x.analog
+halui real  IN 0 halui.axis.x.increment
+halui bool  IN FALSE halui.axis.x.increment-minus
+halui bool  IN FALSE halui.axis.x.increment-plus
+halui bool  OUT TRUE halui.axis.x.is-selected
+halui bool  IN FALSE halui.axis.x.minus
+halui bool  IN FALSE halui.axis.x.plus
+halui real  OUT 1.270657e-14 halui.axis.x.pos-commanded
+halui real  OUT 1.270657e-14 halui.axis.x.pos-feedback
+halui real  OUT -460 halui.axis.x.pos-relative
+halui bool  IN FALSE halui.axis.x.select
+halui real  IN 0 halui.axis.y.analog
+halui real  IN 0 halui.axis.y.increment
+halui bool  IN FALSE halui.axis.y.increment-minus
+halui bool  IN FALSE halui.axis.y.increment-plus
+halui bool  OUT FALSE halui.axis.y.is-selected
+halui bool  IN FALSE halui.axis.y.minus
+halui bool  IN FALSE halui.axis.y.plus
+halui real  OUT 0 halui.axis.y.pos-commanded
+halui real  OUT 0 halui.axis.y.pos-feedback
+halui real  OUT -231 halui.axis.y.pos-relative
+halui bool  IN FALSE halui.axis.y.select
+halui real  IN 0 halui.axis.z.analog
+halui real  IN 0 halui.axis.z.increment
+halui bool  IN FALSE halui.axis.z.increment-minus
+halui bool  IN FALSE halui.axis.z.increment-plus
+halui bool  OUT FALSE halui.axis.z.is-selected
+halui bool  IN FALSE halui.axis.z.minus
+halui bool  IN FALSE halui.axis.z.plus
+halui real  OUT 0 halui.axis.z.pos-commanded
+halui real  OUT 0 halui.axis.z.pos-feedback
+halui real  OUT 579 halui.axis.z.pos-relative
+halui bool  IN FALSE halui.axis.z.select
+halui bool  IN FALSE halui.estop.activate
+halui bool  OUT TRUE halui.estop.is-activated
+halui bool  IN FALSE halui.estop.reset
+halui bool  IN TRUE halui.feed-override.count-enable
+halui sint  IN 0 halui.feed-override.counts
+halui bool  IN FALSE halui.feed-override.decrease
+halui bool  IN FALSE halui.feed-override.direct-value
+halui bool  IN FALSE halui.feed-override.increase
+halui bool  IN FALSE halui.feed-override.reset
+halui real  IN 0.1 halui.feed-override.scale
+halui real  OUT 1 halui.feed-override.value
+halui bool  OUT FALSE halui.flood.is-on
+halui bool  IN FALSE halui.flood.off
+halui bool  IN FALSE halui.flood.on
+halui bool  OUT FALSE halui.halui-mdi-is-running
+halui bool  IN FALSE halui.home-all
+halui real  IN 0 halui.joint.0.analog
+halui bool  OUT FALSE halui.joint.0.has-fault
+halui bool  IN FALSE halui.joint.0.home
+halui real  IN 0 halui.joint.0.increment
+halui bool  IN FALSE halui.joint.0.increment-minus
+halui bool  IN FALSE halui.joint.0.increment-plus
+halui bool  OUT FALSE halui.joint.0.is-homed
+halui bool  OUT TRUE halui.joint.0.is-selected
+halui bool  IN FALSE halui.joint.0.minus
+halui bool  OUT FALSE halui.joint.0.on-hard-max-limit
+halui bool  OUT FALSE halui.joint.0.on-hard-min-limit
+halui bool  OUT FALSE halui.joint.0.on-soft-max-limit
+halui bool  OUT FALSE halui.joint.0.on-soft-min-limit
+halui bool  OUT FALSE halui.joint.0.override-limits
+halui bool  IN FALSE halui.joint.0.plus
+halui bool  IN FALSE halui.joint.0.select
+halui bool  IN FALSE halui.joint.0.unhome
+halui real  IN 0 halui.joint.1.analog
+halui bool  OUT FALSE halui.joint.1.has-fault
+halui bool  IN FALSE halui.joint.1.home
+halui real  IN 0 halui.joint.1.increment
+halui bool  IN FALSE halui.joint.1.increment-minus
+halui bool  IN FALSE halui.joint.1.increment-plus
+halui bool  OUT FALSE halui.joint.1.is-homed
+halui bool  OUT FALSE halui.joint.1.is-selected
+halui bool  IN FALSE halui.joint.1.minus
+halui bool  OUT FALSE halui.joint.1.on-hard-max-limit
+halui bool  OUT FALSE halui.joint.1.on-hard-min-limit
+halui bool  OUT FALSE halui.joint.1.on-soft-max-limit
+halui bool  OUT FALSE halui.joint.1.on-soft-min-limit
+halui bool  OUT FALSE halui.joint.1.override-limits
+halui bool  IN FALSE halui.joint.1.plus
+halui bool  IN FALSE halui.joint.1.select
+halui bool  IN FALSE halui.joint.1.unhome
+halui real  IN 0 halui.joint.2.analog
+halui bool  OUT FALSE halui.joint.2.has-fault
+halui bool  IN FALSE halui.joint.2.home
+halui real  IN 0 halui.joint.2.increment
+halui bool  IN FALSE halui.joint.2.increment-minus
+halui bool  IN FALSE halui.joint.2.increment-plus
+halui bool  OUT FALSE halui.joint.2.is-homed
+halui bool  OUT FALSE halui.joint.2.is-selected
+halui bool  IN FALSE halui.joint.2.minus
+halui bool  OUT FALSE halui.joint.2.on-hard-max-limit
+halui bool  OUT FALSE halui.joint.2.on-hard-min-limit
+halui bool  OUT FALSE halui.joint.2.on-soft-max-limit
+halui bool  OUT FALSE halui.joint.2.on-soft-min-limit
+halui bool  OUT FALSE halui.joint.2.override-limits
+halui bool  IN FALSE halui.joint.2.plus
+halui bool  IN FALSE halui.joint.2.select
+halui bool  IN FALSE halui.joint.2.unhome
+halui real  IN 0 halui.joint.3.analog
+halui bool  OUT FALSE halui.joint.3.has-fault
+halui bool  IN FALSE halui.joint.3.home
+halui real  IN 0 halui.joint.3.increment
+halui bool  IN FALSE halui.joint.3.increment-minus
+halui bool  IN FALSE halui.joint.3.increment-plus
+halui bool  OUT FALSE halui.joint.3.is-homed
+halui bool  OUT FALSE halui.joint.3.is-selected
+halui bool  IN FALSE halui.joint.3.minus
+halui bool  OUT FALSE halui.joint.3.on-hard-max-limit
+halui bool  OUT FALSE halui.joint.3.on-hard-min-limit
+halui bool  OUT FALSE halui.joint.3.on-soft-max-limit
+halui bool  OUT FALSE halui.joint.3.on-soft-min-limit
+halui bool  OUT FALSE halui.joint.3.override-limits
+halui bool  IN FALSE halui.joint.3.plus
+halui bool  IN FALSE halui.joint.3.select
+halui bool  IN FALSE halui.joint.3.unhome
+halui real  IN 0 halui.joint.4.analog
+halui bool  OUT FALSE halui.joint.4.has-fault
+halui bool  IN FALSE halui.joint.4.home
+halui real  IN 0 halui.joint.4.increment
+halui bool  IN FALSE halui.joint.4.increment-minus
+halui bool  IN FALSE halui.joint.4.increment-plus
+halui bool  OUT FALSE halui.joint.4.is-homed
+halui bool  OUT FALSE halui.joint.4.is-selected
+halui bool  IN FALSE halui.joint.4.minus
+halui bool  OUT FALSE halui.joint.4.on-hard-max-limit
+halui bool  OUT FALSE halui.joint.4.on-hard-min-limit
+halui bool  OUT FALSE halui.joint.4.on-soft-max-limit
+halui bool  OUT FALSE halui.joint.4.on-soft-min-limit
+halui bool  OUT FALSE halui.joint.4.override-limits
+halui bool  IN FALSE halui.joint.4.plus
+halui bool  IN FALSE halui.joint.4.select
+halui bool  IN FALSE halui.joint.4.unhome
+halui real  IN 0 halui.joint.5.analog
+halui bool  OUT FALSE halui.joint.5.has-fault
+halui bool  IN FALSE halui.joint.5.home
+halui real  IN 0 halui.joint.5.increment
+halui bool  IN FALSE halui.joint.5.increment-minus
+halui bool  IN FALSE halui.joint.5.increment-plus
+halui bool  OUT FALSE halui.joint.5.is-homed
+halui bool  OUT FALSE halui.joint.5.is-selected
+halui bool  IN FALSE halui.joint.5.minus
+halui bool  OUT FALSE halui.joint.5.on-hard-max-limit
+halui bool  OUT FALSE halui.joint.5.on-hard-min-limit
+halui bool  OUT FALSE halui.joint.5.on-soft-max-limit
+halui bool  OUT FALSE halui.joint.5.on-soft-min-limit
+halui bool  OUT FALSE halui.joint.5.override-limits
+halui bool  IN FALSE halui.joint.5.plus
+halui bool  IN FALSE halui.joint.5.select
+halui bool  IN FALSE halui.joint.5.unhome
+halui real  IN 0.2 halui.joint.jog-deadband
+halui real  IN 0 halui.joint.jog-speed
+halui uint  OUT 0 halui.joint.selected
+halui bool  OUT FALSE halui.joint.selected.has-fault
+halui bool  IN FALSE halui.joint.selected.home
+halui real  IN 0 halui.joint.selected.increment
+halui bool  IN FALSE halui.joint.selected.increment-minus
+halui bool  IN FALSE halui.joint.selected.increment-plus
+halui bool  OUT FALSE halui.joint.selected.is-homed
+halui bool  IN FALSE halui.joint.selected.minus
+halui bool  OUT FALSE halui.joint.selected.on-hard-max-limit
+halui bool  OUT FALSE halui.joint.selected.on-hard-min-limit
+halui bool  OUT FALSE halui.joint.selected.on-soft-max-limit
+halui bool  OUT FALSE halui.joint.selected.on-soft-min-limit
+halui bool  OUT FALSE halui.joint.selected.override-limits
+halui bool  IN FALSE halui.joint.selected.plus
+halui bool  IN FALSE halui.joint.selected.unhome
+halui bool  OUT FALSE halui.machine.is-on ==> :maschine-an
+halui bool  IN FALSE halui.machine.off
+halui bool  IN FALSE halui.machine.on
+halui real  OUT 1 halui.machine.units-per-mm
+halui bool  IN TRUE halui.max-velocity.count-enable
+halui sint  IN 0 halui.max-velocity.counts
+halui bool  IN FALSE halui.max-velocity.decrease
+halui bool  IN FALSE halui.max-velocity.direct-value
+halui bool  IN FALSE halui.max-velocity.increase
+halui real  IN 0 halui.max-velocity.scale
+halui real  OUT 130 halui.max-velocity.value
+halui bool  IN FALSE halui.mdi-command-00
+halui bool  IN FALSE halui.mdi-command-01
+halui bool  OUT FALSE halui.mist.is-on
+halui bool  IN FALSE halui.mist.off
+halui bool  IN FALSE halui.mist.on
+halui bool  IN FALSE halui.mode.auto
+halui bool  OUT FALSE halui.mode.is-auto
+halui bool  OUT TRUE halui.mode.is-joint
+halui bool  OUT TRUE halui.mode.is-manual
+halui bool  OUT FALSE halui.mode.is-mdi
+halui bool  OUT FALSE halui.mode.is-teleop
+halui bool  IN FALSE halui.mode.joint
+halui bool  IN FALSE halui.mode.manual
+halui bool  IN FALSE halui.mode.mdi
+halui bool  IN FALSE halui.mode.teleop
+halui bool  OUT TRUE halui.program.block-delete.is-on
+halui bool  IN FALSE halui.program.block-delete.off
+halui bool  IN FALSE halui.program.block-delete.on
+halui bool  OUT TRUE halui.program.is-idle
+halui bool  OUT FALSE halui.program.is-paused
+halui bool  OUT FALSE halui.program.is-running
+halui bool  OUT TRUE halui.program.optional-stop.is-on
+halui bool  IN FALSE halui.program.optional-stop.off
+halui bool  IN FALSE halui.program.optional-stop.on
+halui bool  IN FALSE halui.program.pause
+halui bool  IN FALSE halui.program.resume
+halui bool  IN FALSE halui.program.run
+halui bool  IN FALSE halui.program.step
+halui bool  IN FALSE halui.program.stop
+halui bool  IN TRUE halui.rapid-override.count-enable
+halui sint  IN 0 halui.rapid-override.counts
+halui bool  IN FALSE halui.rapid-override.decrease
+halui bool  IN FALSE halui.rapid-override.direct-value
+halui bool  IN FALSE halui.rapid-override.increase
+halui bool  IN FALSE halui.rapid-override.reset
+halui real  IN 0.1 halui.rapid-override.scale
+halui real  OUT 1 halui.rapid-override.value
+halui bool  OUT TRUE halui.spindle.0.brake-is-on
+halui bool  IN FALSE halui.spindle.0.brake-off
+halui bool  IN FALSE halui.spindle.0.brake-on
+halui bool  IN FALSE halui.spindle.0.decrease
+halui bool  IN FALSE halui.spindle.0.forward
+halui bool  IN FALSE halui.spindle.0.increase
+halui bool  OUT FALSE halui.spindle.0.is-on
+halui bool  IN TRUE halui.spindle.0.override.count-enable
+halui sint  IN 0 halui.spindle.0.override.counts
+halui bool  IN FALSE halui.spindle.0.override.decrease
+halui bool  IN FALSE halui.spindle.0.override.direct-value
+halui bool  IN FALSE halui.spindle.0.override.increase
+halui bool  IN FALSE halui.spindle.0.override.reset
+halui real  IN 0.1 halui.spindle.0.override.scale
+halui real  OUT 1 halui.spindle.0.override.value
+halui bool  IN FALSE halui.spindle.0.reverse
+halui bool  OUT FALSE halui.spindle.0.runs-backward
+halui bool  OUT FALSE halui.spindle.0.runs-forward
+halui bool  IN FALSE halui.spindle.0.start
+halui bool  IN FALSE halui.spindle.0.stop
+halui real  OUT 0 halui.tool.diameter
+halui real  OUT 0 halui.tool.length_offset.a
+halui real  OUT 0 halui.tool.length_offset.b
+halui real  OUT 0 halui.tool.length_offset.c
+halui real  OUT 0 halui.tool.length_offset.u
+halui real  OUT 0 halui.tool.length_offset.v
+halui real  OUT 0 halui.tool.length_offset.w
+halui real  OUT 0 halui.tool.length_offset.x
+halui real  OUT 0 halui.tool.length_offset.y
+halui real  OUT 0 halui.tool.length_offset.z
+halui uint  OUT 0 halui.tool.number
+inihal real  IN 0 ini.0.backlash
+inihal real  IN 1 ini.0.ferror
+inihal real  IN 10 ini.0.home
+inihal real  IN 0 ini.0.home_offset
+inihal sint  IN 0 ini.0.home_sequence
+inihal real  IN 850 ini.0.max_acceleration
+inihal real  IN 0 ini.0.max_jerk
+inihal real  IN 1025 ini.0.max_limit
+inihal real  IN 130 ini.0.max_velocity
+inihal real  IN 1 ini.0.min_ferror
+inihal real  IN 0 ini.0.min_limit
+inihal real  IN 0 ini.1.backlash
+inihal real  IN 1 ini.1.ferror
+inihal real  IN 10 ini.1.home
+inihal real  IN 0 ini.1.home_offset
+inihal sint  IN 0 ini.1.home_sequence
+inihal real  IN 850 ini.1.max_acceleration
+inihal real  IN 0 ini.1.max_jerk
+inihal real  IN 524 ini.1.max_limit
+inihal real  IN 130 ini.1.max_velocity
+inihal real  IN 1 ini.1.min_ferror
+inihal real  IN 0 ini.1.min_limit
+inihal real  IN 0 ini.2.backlash
+inihal real  IN 1 ini.2.ferror
+inihal real  IN -10 ini.2.home
+inihal real  IN 0 ini.2.home_offset
+inihal sint  IN 0 ini.2.home_sequence
+inihal real  IN 850 ini.2.max_acceleration
+inihal real  IN 0 ini.2.max_jerk
+inihal real  IN 0 ini.2.max_limit
+inihal real  IN 130 ini.2.max_velocity
+inihal real  IN 1 ini.2.min_ferror
+inihal real  IN -580 ini.2.min_limit
+inihal real  IN 0 ini.3.backlash
+inihal real  IN 1 ini.3.ferror
+inihal real  IN 0 ini.3.home
+inihal real  IN 0 ini.3.home_offset
+inihal sint  IN 0 ini.3.home_sequence
+inihal real  IN 250 ini.3.max_acceleration
+inihal real  IN 0 ini.3.max_jerk
+inihal real  IN 120 ini.3.max_limit
+inihal real  IN 30 ini.3.max_velocity
+inihal real  IN 1 ini.3.min_ferror
+inihal real  IN -120 ini.3.min_limit
+inihal real  IN 0 ini.4.backlash
+inihal real  IN 1 ini.4.ferror
+inihal real  IN 0 ini.4.home
+inihal real  IN 0 ini.4.home_offset
+inihal sint  IN 0 ini.4.home_sequence
+inihal real  IN 1000 ini.4.max_acceleration
+inihal real  IN 0 ini.4.max_jerk
+inihal real  IN 36000 ini.4.max_limit
+inihal real  IN 100 ini.4.max_velocity
+inihal real  IN 1 ini.4.min_ferror
+inihal real  IN -36000 ini.4.min_limit
+inihal real  IN 0 ini.5.backlash
+inihal real  IN 1 ini.5.ferror
+inihal real  IN 0 ini.5.home
+inihal real  IN 0 ini.5.home_offset
+inihal sint  IN 0 ini.5.home_sequence
+inihal real  IN 800 ini.5.max_acceleration
+inihal real  IN 0 ini.5.max_jerk
+inihal real  IN 0 ini.5.max_limit
+inihal real  IN 200 ini.5.max_velocity
+inihal real  IN 1 ini.5.min_ferror
+inihal real  IN -580 ini.5.min_limit
+inihal real  IN 0 ini.a.max_acceleration
+inihal real  IN 0 ini.a.max_jerk
+inihal real  IN 0 ini.a.max_limit
+inihal real  IN 0 ini.a.max_velocity
+inihal real  IN 0 ini.a.min_limit
+inihal real  IN 250 ini.b.max_acceleration
+inihal real  IN 0 ini.b.max_jerk
+inihal real  IN 120 ini.b.max_limit
+inihal real  IN 30 ini.b.max_velocity
+inihal real  IN -120 ini.b.min_limit
+inihal real  IN 1000 ini.c.max_acceleration
+inihal real  IN 0 ini.c.max_jerk
+inihal real  IN 36000 ini.c.max_limit
+inihal real  IN 100 ini.c.max_velocity
+inihal real  IN -36000 ini.c.min_limit
+inihal bool  IN TRUE ini.traj_arc_blend_enable
+inihal bool  IN FALSE ini.traj_arc_blend_fallback_enable
+inihal real  IN 4 ini.traj_arc_blend_gap_cycles
+inihal sint  IN 50 ini.traj_arc_blend_optimization_depth
+inihal real  IN 100 ini.traj_arc_blend_ramp_freq
+inihal real  IN 0.1 ini.traj_arc_blend_tangent_kink_ratio
+inihal real  IN 1e+99 ini.traj_default_acceleration
+inihal real  IN 20 ini.traj_default_velocity
+inihal real  IN 1e+99 ini.traj_max_acceleration
+inihal real  IN 1e+09 ini.traj_max_jerk
+inihal real  IN 130 ini.traj_max_velocity
+inihal sint  IN 0 ini.traj_planner_type
+inihal real  IN 1 ini.traj_scurve_peak_scale
+inihal real  IN 0 ini.u.max_acceleration
+inihal real  IN 0 ini.u.max_jerk
+inihal real  IN 0 ini.u.max_limit
+inihal real  IN 0 ini.u.max_velocity
+inihal real  IN 0 ini.u.min_limit
+inihal real  IN 0 ini.v.max_acceleration
+inihal real  IN 0 ini.v.max_jerk
+inihal real  IN 0 ini.v.max_limit
+inihal real  IN 0 ini.v.max_velocity
+inihal real  IN 0 ini.v.min_limit
+inihal real  IN 250 ini.w.max_acceleration
+inihal real  IN 0 ini.w.max_jerk
+inihal real  IN 0 ini.w.max_limit
+inihal real  IN 45 ini.w.max_velocity
+inihal real  IN -580 ini.w.min_limit
+inihal real  IN 850 ini.x.max_acceleration
+inihal real  IN 0 ini.x.max_jerk
+inihal real  IN 1025 ini.x.max_limit
+inihal real  IN 130 ini.x.max_velocity
+inihal real  IN 0 ini.x.min_limit
+inihal real  IN 850 ini.y.max_acceleration
+inihal real  IN 0 ini.y.max_jerk
+inihal real  IN 524 ini.y.max_limit
+inihal real  IN 130 ini.y.max_velocity
+inihal real  IN 0 ini.y.min_limit
+inihal real  IN 850 ini.z.max_acceleration
+inihal real  IN 0 ini.z.max_jerk
+inihal real  IN 0 ini.z.max_limit
+inihal real  IN 130 ini.z.max_velocity
+inihal real  IN -580 ini.z.min_limit
+iocontrol.0 bool  OUT FALSE iocontrol.0.coolant-flood ==> :kuehlmittel
+iocontrol.0 bool  OUT FALSE iocontrol.0.coolant-mist
+iocontrol.0 bool  IN FALSE iocontrol.0.emc-enable-in <== estop:loop
+iocontrol.0 bool  OUT FALSE iocontrol.0.tool-change ==> tool:change-loop
+iocontrol.0 bool  IN FALSE iocontrol.0.tool-changed <== tool:change-loop
+iocontrol.0 sint  OUT 0 iocontrol.0.tool-from-pocket
+iocontrol.0 sint  OUT 0 iocontrol.0.tool-number
+iocontrol.0 sint  OUT 0 iocontrol.0.tool-prep-number
+iocontrol.0 sint  OUT 0 iocontrol.0.tool-prep-pocket
+iocontrol.0 bool  OUT FALSE iocontrol.0.tool-prepare ==> tool:prep-loop
+iocontrol.0 bool  IN FALSE iocontrol.0.tool-prepared <== tool:prep-loop
+iocontrol.0 bool  OUT FALSE iocontrol.0.user-enable-out ==> estop:loop
+iocontrol.0 bool  OUT FALSE iocontrol.0.user-request-enable
+motmod real  OUT 0 joint.0.acc-cmd
+motmod bool  OUT TRUE joint.0.active
+motmod bool  OUT FALSE joint.0.amp-enable-out ==> J0:enable
+motmod bool  IN FALSE joint.0.amp-fault-in
+motmod real  OUT 0 joint.0.backlash-corr
+motmod real  OUT 0 joint.0.backlash-filt
+motmod real  OUT 0 joint.0.backlash-vel
+motmod real  OUT 0 joint.0.coarse-pos-cmd
+motmod bool  OUT FALSE joint.0.error
+motmod real  OUT 0 joint.0.f-error
+motmod real  OUT 1 joint.0.f-error-lim
+motmod bool  OUT FALSE joint.0.f-errored
+motmod bool  OUT FALSE joint.0.faulted
+motmod real  OUT 0 joint.0.free-pos-cmd
+motmod bool  OUT FALSE joint.0.free-tp-enable
+motmod real  OUT 0 joint.0.free-vel-lim
+motmod sint  OUT 0 joint.0.home-state
+motmod bool  IN FALSE joint.0.home-sw-in <== J0:homesw
+motmod bool  OUT FALSE joint.0.homed
+motmod bool  OUT FALSE joint.0.homing
+motmod bool  OUT TRUE joint.0.in-position
+motmod bool  I/O FALSE joint.0.index-enable
+motmod real  OUT 0 joint.0.jerk-cmd
+motmod real  IN 1 joint.0.jog-accel-fraction
+motmod sint  IN 0 joint.0.jog-counts
+motmod bool  IN FALSE joint.0.jog-enable
+motmod real  IN 0 joint.0.jog-scale
+motmod bool  IN FALSE joint.0.jog-vel-mode
+motmod bool  OUT FALSE joint.0.kb-jog-active
+motmod real  OUT 0 joint.0.motor-offset
+motmod real  OUT 0 joint.0.motor-pos-cmd ==> J0:pos-cmd
+motmod real  IN 0 joint.0.motor-pos-fb <== J0:pos-fb
+motmod bool  OUT FALSE joint.0.neg-hard-limit
+motmod bool  IN FALSE joint.0.neg-lim-sw-in
+motmod real  OUT 0 joint.0.pos-cmd
+motmod real  OUT 0 joint.0.pos-fb ==> :jx
+motmod bool  OUT FALSE joint.0.pos-hard-limit
+motmod bool  IN FALSE joint.0.pos-lim-sw-in
+motmod real  OUT 0 joint.0.vel-cmd
+motmod bool  OUT FALSE joint.0.wheel-jog-active
+motmod real  OUT 0 joint.1.acc-cmd
+motmod bool  OUT TRUE joint.1.active
+motmod bool  OUT FALSE joint.1.amp-enable-out ==> J1:enable
+motmod bool  IN FALSE joint.1.amp-fault-in
+motmod real  OUT 0 joint.1.backlash-corr
+motmod real  OUT 0 joint.1.backlash-filt
+motmod real  OUT 0 joint.1.backlash-vel
+motmod real  OUT 0 joint.1.coarse-pos-cmd
+motmod bool  OUT FALSE joint.1.error
+motmod real  OUT 0 joint.1.f-error
+motmod real  OUT 1 joint.1.f-error-lim
+motmod bool  OUT FALSE joint.1.f-errored
+motmod bool  OUT FALSE joint.1.faulted
+motmod real  OUT 0 joint.1.free-pos-cmd
+motmod bool  OUT FALSE joint.1.free-tp-enable
+motmod real  OUT 0 joint.1.free-vel-lim
+motmod sint  OUT 0 joint.1.home-state
+motmod bool  IN FALSE joint.1.home-sw-in <== J1:homesw
+motmod bool  OUT FALSE joint.1.homed
+motmod bool  OUT FALSE joint.1.homing
+motmod bool  OUT TRUE joint.1.in-position
+motmod bool  I/O FALSE joint.1.index-enable
+motmod real  OUT 0 joint.1.jerk-cmd
+motmod real  IN 1 joint.1.jog-accel-fraction
+motmod sint  IN 0 joint.1.jog-counts
+motmod bool  IN FALSE joint.1.jog-enable
+motmod real  IN 0 joint.1.jog-scale
+motmod bool  IN FALSE joint.1.jog-vel-mode
+motmod bool  OUT FALSE joint.1.kb-jog-active
+motmod real  OUT 0 joint.1.motor-offset
+motmod real  OUT 0 joint.1.motor-pos-cmd ==> J1:pos-cmd
+motmod real  IN 0 joint.1.motor-pos-fb <== J1:pos-fb
+motmod bool  OUT FALSE joint.1.neg-hard-limit
+motmod bool  IN FALSE joint.1.neg-lim-sw-in
+motmod real  OUT 0 joint.1.pos-cmd
+motmod real  OUT 0 joint.1.pos-fb ==> :jy
+motmod bool  OUT FALSE joint.1.pos-hard-limit
+motmod bool  IN FALSE joint.1.pos-lim-sw-in
+motmod real  OUT 0 joint.1.vel-cmd
+motmod bool  OUT FALSE joint.1.wheel-jog-active
+motmod real  OUT 0 joint.2.acc-cmd
+motmod bool  OUT TRUE joint.2.active
+motmod bool  OUT FALSE joint.2.amp-enable-out ==> J2:enable
+motmod bool  IN FALSE joint.2.amp-fault-in
+motmod real  OUT 0 joint.2.backlash-corr
+motmod real  OUT 0 joint.2.backlash-filt
+motmod real  OUT 0 joint.2.backlash-vel
+motmod real  OUT 0 joint.2.coarse-pos-cmd
+motmod bool  OUT FALSE joint.2.error
+motmod real  OUT 0 joint.2.f-error
+motmod real  OUT 1 joint.2.f-error-lim
+motmod bool  OUT FALSE joint.2.f-errored
+motmod bool  OUT FALSE joint.2.faulted
+motmod real  OUT 0 joint.2.free-pos-cmd
+motmod bool  OUT FALSE joint.2.free-tp-enable
+motmod real  OUT 0 joint.2.free-vel-lim
+motmod sint  OUT 0 joint.2.home-state
+motmod bool  IN FALSE joint.2.home-sw-in <== J2:homesw
+motmod bool  OUT FALSE joint.2.homed
+motmod bool  OUT FALSE joint.2.homing
+motmod bool  OUT TRUE joint.2.in-position
+motmod bool  I/O FALSE joint.2.index-enable
+motmod real  OUT 0 joint.2.jerk-cmd
+motmod real  IN 1 joint.2.jog-accel-fraction
+motmod sint  IN 0 joint.2.jog-counts
+motmod bool  IN FALSE joint.2.jog-enable
+motmod real  IN 0 joint.2.jog-scale
+motmod bool  IN FALSE joint.2.jog-vel-mode
+motmod bool  OUT FALSE joint.2.kb-jog-active
+motmod real  OUT 0 joint.2.motor-offset
+motmod real  OUT 0 joint.2.motor-pos-cmd ==> J2:pos-cmd
+motmod real  IN 0 joint.2.motor-pos-fb <== J2:pos-fb
+motmod bool  OUT FALSE joint.2.neg-hard-limit
+motmod bool  IN FALSE joint.2.neg-lim-sw-in
+motmod real  OUT 0 joint.2.pos-cmd
+motmod real  OUT 0 joint.2.pos-fb ==> :jz
+motmod bool  OUT FALSE joint.2.pos-hard-limit
+motmod bool  IN FALSE joint.2.pos-lim-sw-in
+motmod real  OUT 0 joint.2.vel-cmd
+motmod bool  OUT FALSE joint.2.wheel-jog-active
+motmod real  OUT 0 joint.3.acc-cmd
+motmod bool  OUT TRUE joint.3.active
+motmod bool  OUT FALSE joint.3.amp-enable-out ==> J3:enable
+motmod bool  IN FALSE joint.3.amp-fault-in
+motmod real  OUT 0 joint.3.backlash-corr
+motmod real  OUT 0 joint.3.backlash-filt
+motmod real  OUT 0 joint.3.backlash-vel
+motmod real  OUT 0 joint.3.coarse-pos-cmd
+motmod bool  OUT FALSE joint.3.error
+motmod real  OUT 0 joint.3.f-error
+motmod real  OUT 1 joint.3.f-error-lim
+motmod bool  OUT FALSE joint.3.f-errored
+motmod bool  OUT FALSE joint.3.faulted
+motmod real  OUT 0 joint.3.free-pos-cmd
+motmod bool  OUT FALSE joint.3.free-tp-enable
+motmod real  OUT 0 joint.3.free-vel-lim
+motmod sint  OUT 0 joint.3.home-state
+motmod bool  IN FALSE joint.3.home-sw-in <== J3:homesw
+motmod bool  OUT FALSE joint.3.homed
+motmod bool  OUT FALSE joint.3.homing
+motmod bool  OUT TRUE joint.3.in-position
+motmod bool  I/O FALSE joint.3.index-enable
+motmod real  OUT 0 joint.3.jerk-cmd
+motmod real  IN 1 joint.3.jog-accel-fraction
+motmod sint  IN 0 joint.3.jog-counts
+motmod bool  IN FALSE joint.3.jog-enable
+motmod real  IN 0 joint.3.jog-scale
+motmod bool  IN FALSE joint.3.jog-vel-mode
+motmod bool  OUT FALSE joint.3.kb-jog-active
+motmod real  OUT 0 joint.3.motor-offset
+motmod real  OUT 0 joint.3.motor-pos-cmd ==> J3:pos-cmd
+motmod real  IN 0 joint.3.motor-pos-fb <== J3:pos-fb
+motmod bool  OUT FALSE joint.3.neg-hard-limit
+motmod bool  IN FALSE joint.3.neg-lim-sw-in
+motmod real  OUT 0 joint.3.pos-cmd
+motmod real  OUT 0 joint.3.pos-fb ==> :jb
+motmod bool  OUT FALSE joint.3.pos-hard-limit
+motmod bool  IN FALSE joint.3.pos-lim-sw-in
+motmod real  OUT 0 joint.3.vel-cmd
+motmod bool  OUT FALSE joint.3.wheel-jog-active
+motmod real  OUT 0 joint.4.acc-cmd
+motmod bool  OUT TRUE joint.4.active
+motmod bool  OUT FALSE joint.4.amp-enable-out ==> J4:enable
+motmod bool  IN FALSE joint.4.amp-fault-in
+motmod real  OUT 0 joint.4.backlash-corr
+motmod real  OUT 0 joint.4.backlash-filt
+motmod real  OUT 0 joint.4.backlash-vel
+motmod real  OUT 0 joint.4.coarse-pos-cmd
+motmod bool  OUT FALSE joint.4.error
+motmod real  OUT 0 joint.4.f-error
+motmod real  OUT 1 joint.4.f-error-lim
+motmod bool  OUT FALSE joint.4.f-errored
+motmod bool  OUT FALSE joint.4.faulted
+motmod real  OUT 0 joint.4.free-pos-cmd
+motmod bool  OUT FALSE joint.4.free-tp-enable
+motmod real  OUT 0 joint.4.free-vel-lim
+motmod sint  OUT 0 joint.4.home-state
+motmod bool  IN FALSE joint.4.home-sw-in <== J4:homesw
+motmod bool  OUT FALSE joint.4.homed
+motmod bool  OUT FALSE joint.4.homing
+motmod bool  OUT TRUE joint.4.in-position
+motmod bool  I/O FALSE joint.4.index-enable
+motmod real  OUT 0 joint.4.jerk-cmd
+motmod real  IN 1 joint.4.jog-accel-fraction
+motmod sint  IN 0 joint.4.jog-counts
+motmod bool  IN FALSE joint.4.jog-enable
+motmod real  IN 0 joint.4.jog-scale
+motmod bool  IN FALSE joint.4.jog-vel-mode
+motmod bool  OUT FALSE joint.4.kb-jog-active
+motmod real  OUT 0 joint.4.motor-offset
+motmod real  OUT 0 joint.4.motor-pos-cmd ==> J4:pos-cmd
+motmod real  IN 0 joint.4.motor-pos-fb <== J4:pos-fb
+motmod bool  OUT FALSE joint.4.neg-hard-limit
+motmod bool  IN FALSE joint.4.neg-lim-sw-in
+motmod real  OUT 0 joint.4.pos-cmd
+motmod real  OUT 0 joint.4.pos-fb
+motmod bool  OUT FALSE joint.4.pos-hard-limit
+motmod bool  IN FALSE joint.4.pos-lim-sw-in
+motmod real  OUT 0 joint.4.vel-cmd
+motmod bool  OUT FALSE joint.4.wheel-jog-active
+motmod real  OUT 0 joint.5.acc-cmd
+motmod bool  OUT TRUE joint.5.active
+motmod bool  OUT FALSE joint.5.amp-enable-out ==> J5:enable
+motmod bool  IN FALSE joint.5.amp-fault-in
+motmod real  OUT 0 joint.5.backlash-corr
+motmod real  OUT 0 joint.5.backlash-filt
+motmod real  OUT 0 joint.5.backlash-vel
+motmod real  OUT 0 joint.5.coarse-pos-cmd
+motmod bool  OUT FALSE joint.5.error
+motmod real  OUT 0 joint.5.f-error
+motmod real  OUT 1 joint.5.f-error-lim
+motmod bool  OUT FALSE joint.5.f-errored
+motmod bool  OUT FALSE joint.5.faulted
+motmod real  OUT 0 joint.5.free-pos-cmd
+motmod bool  OUT FALSE joint.5.free-tp-enable
+motmod real  OUT 0 joint.5.free-vel-lim
+motmod sint  OUT 0 joint.5.home-state
+motmod bool  IN FALSE joint.5.home-sw-in <== J5:homesw
+motmod bool  OUT FALSE joint.5.homed
+motmod bool  OUT FALSE joint.5.homing
+motmod bool  OUT TRUE joint.5.in-position
+motmod bool  I/O FALSE joint.5.index-enable
+motmod real  OUT 0 joint.5.jerk-cmd
+motmod real  IN 1 joint.5.jog-accel-fraction
+motmod sint  IN 0 joint.5.jog-counts
+motmod bool  IN FALSE joint.5.jog-enable
+motmod real  IN 0 joint.5.jog-scale
+motmod bool  IN FALSE joint.5.jog-vel-mode
+motmod bool  OUT FALSE joint.5.kb-jog-active
+motmod real  OUT 0 joint.5.motor-offset
+motmod real  OUT 0 joint.5.motor-pos-cmd ==> J5:pos-cmd
+motmod real  IN 0 joint.5.motor-pos-fb <== J5:pos-fb
+motmod bool  OUT FALSE joint.5.neg-hard-limit
+motmod bool  IN FALSE joint.5.neg-lim-sw-in
+motmod real  OUT 0 joint.5.pos-cmd
+motmod real  OUT 0 joint.5.pos-fb
+motmod bool  OUT FALSE joint.5.pos-hard-limit
+motmod bool  IN FALSE joint.5.pos-lim-sw-in
+motmod real  OUT 0 joint.5.vel-cmd
+motmod bool  OUT FALSE joint.5.wheel-jog-active
+5axiskins bool  OUT TRUE kinstype.is-0 ==> :kins-0
+5axiskins bool  OUT FALSE kinstype.is-1 ==> :kins-1
+5axiskins bool  OUT FALSE kinstype.is-2
+limit2 real  IN 0 limit_speed.in <== spindle-speed-cmd
+limit2 bool  IN FALSE limit_speed.load
+limit2 real  IN 1e+20 limit_speed.max
+limit2 real  IN 5000 limit_speed.maxv
+limit2 real  IN -1e+20 limit_speed.min
+limit2 real  OUT 0 limit_speed.out ==> spindle-speed-limited
+limit2 real  OUT 2.66e-07 limit_speed.time
+limit2 real  I/O 4.8527e-05 limit_speed.tmax
+limit2 bool  OUT FALSE limit_speed.tmax-increased
+motmod real  OUT 4.83e-07 motion-command-handler.time
+motmod real  I/O 1.3386e-05 motion-command-handler.tmax
+motmod bool  OUT FALSE motion-command-handler.tmax-increased
+motmod real  OUT 8.66e-06 motion-controller.time
+motmod real  I/O 0.000104954 motion-controller.tmax
+motmod bool  OUT FALSE motion-controller.tmax-increased
+motmod real  IN 1 motion.adaptive-feed
+motmod real  IN 0 motion.analog-in-00
+motmod real  IN 0 motion.analog-in-01
+motmod real  IN 0 motion.analog-in-02
+motmod real  IN 0 motion.analog-in-03
+motmod real  OUT 0 motion.analog-out-00
+motmod real  OUT 0 motion.analog-out-01
+motmod real  OUT 0 motion.analog-out-02
+motmod real  OUT 0 motion.analog-out-03
+motmod bool  OUT FALSE motion.coord-error
+motmod bool  OUT FALSE motion.coord-mode
+motmod real  OUT 0 motion.current-vel
+motmod bool  IN FALSE motion.digital-in-00
+motmod bool  IN FALSE motion.digital-in-01
+motmod bool  IN FALSE motion.digital-in-02
+motmod bool  IN FALSE motion.digital-in-03
+motmod bool  OUT FALSE motion.digital-out-00
+motmod bool  OUT FALSE motion.digital-out-01
+motmod bool  OUT FALSE motion.digital-out-02
+motmod bool  OUT FALSE motion.digital-out-03
+motmod real  OUT 0 motion.distance-to-go
+motmod bool  IN TRUE motion.enable
+motmod bool  OUT FALSE motion.eoffset-active
+motmod bool  OUT FALSE motion.eoffset-limited
+motmod bool  IN FALSE motion.feed-hold
+motmod real  OUT 0 motion.feed-inches-per-minute
+motmod real  OUT 0 motion.feed-inches-per-second
+motmod bool  IN FALSE motion.feed-inhibit
+motmod real  OUT 0 motion.feed-mm-per-minute
+motmod real  OUT 0 motion.feed-mm-per-second
+motmod real  OUT 0 motion.feed-upm
+motmod bool  IN FALSE motion.homing-inhibit
+motmod bool  OUT TRUE motion.in-position
+motmod real  OUT 0 motion.interp.arc-center-x
+motmod real  OUT 0 motion.interp.arc-center-y
+motmod real  OUT 0 motion.interp.arc-center-z
+motmod real  OUT 0 motion.interp.arc-radius
+motmod real  OUT 0 motion.interp.feedrate
+motmod real  OUT 0 motion.interp.heading
+motmod bool  OUT FALSE motion.interp.iscircle
+motmod sint  OUT 0 motion.interp.line-number
+motmod sint  OUT 0 motion.interp.motion-type
+motmod real  OUT 0 motion.interp.normal-heading
+motmod bool  OUT FALSE motion.is-all-homed
+motmod bool  IN FALSE motion.jog-inhibit
+motmod bool  OUT FALSE motion.jog-is-active
+motmod bool  IN FALSE motion.jog-stop
+motmod bool  IN FALSE motion.jog-stop-immediate
+motmod real  OUT 0 motion.kins-type
+motmod bool  OUT FALSE motion.motion-enabled ==> sample:enable
+motmod sint  OUT 0 motion.motion-type
+motmod bool  OUT FALSE motion.on-soft-limit
+motmod bool  IN FALSE motion.probe-input
+motmod sint  OUT 0 motion.program-line
+motmod real  OUT 0 motion.requested-vel
+motmod uint  OUT 1000424 motion.servo.last-period
+motmod real  IN 0 motion.switchkins-type
+motmod bool  OUT FALSE motion.teleop-mode
+motmod real  OUT 0 motion.tooloffset.a
+motmod real  OUT 0 motion.tooloffset.b
+motmod real  OUT 0 motion.tooloffset.c
+motmod real  OUT 0 motion.tooloffset.u
+motmod real  OUT 0 motion.tooloffset.v
+motmod real  OUT 0 motion.tooloffset.w
+motmod real  OUT 0 motion.tooloffset.x
+motmod real  OUT 0 motion.tooloffset.y
+motmod real  OUT 0 motion.tooloffset.z ==> :tool-len
+motmod bool  OUT FALSE motion.tp-reverse
+near real  IN 0 near_speed.in1 <== spindle-speed-cmd
+near real  IN 0 near_speed.in2 <== spindle-rpm-filtered
+near bool  OUT TRUE near_speed.out ==> spindle-at-speed
+near real  OUT 2.03e-07 near_speed.time
+near real  I/O 2.482e-06 near_speed.tmax
+near bool  OUT FALSE near_speed.tmax-increased
+scale real  IN 0.0167 rpm_rps.gain
+scale real  IN 0 rpm_rps.in <== spindle-rpm-filtered
+scale real  IN 0 rpm_rps.offset
+scale real  OUT 0 rpm_rps.out ==> spindle-rps-filtered
+scale real  OUT 2.2e-07 rpm_rps.time
+scale real  I/O 1.3674e-05 rpm_rps.tmax
+scale bool  OUT FALSE rpm_rps.tmax-increased
+__servo-thread sint  OUT 4591 servo-thread.threadbeat
+__servo-thread real  OUT 1.4251e-05 servo-thread.time
+__servo-thread real  I/O 0.000154872 servo-thread.tmax
+sim_spindle bool  I/O FALSE sim_spindle.index-enable <=> spindle-index-enable
+sim_spindle real  OUT 0 sim_spindle.position-fb ==> spindle-pos
+sim_spindle real  OUT 1.79e-07 sim_spindle.time
+sim_spindle real  I/O 1.875e-06 sim_spindle.tmax
+sim_spindle bool  OUT FALSE sim_spindle.tmax-increased
+sim_spindle real  IN 0 sim_spindle.velocity-cmd <== spindle-speed-limited
+motmod bool  IN FALSE spindle.0.amp-fault-in
+motmod bool  IN TRUE spindle.0.at-speed <== spindle-at-speed
+motmod bool  OUT TRUE spindle.0.brake
+motmod bool  OUT FALSE spindle.0.forward
+motmod bool  I/O FALSE spindle.0.index-enable <=> spindle-index-enable
+motmod bool  IN FALSE spindle.0.inhibit
+motmod bool  IN FALSE spindle.0.is-oriented <== spindle-orient
+motmod bool  OUT FALSE spindle.0.locked
+motmod bool  OUT FALSE spindle.0.on ==> :spindel-an
+motmod bool  OUT FALSE spindle.0.orient ==> spindle-orient
+motmod real  OUT 0 spindle.0.orient-angle
+motmod sint  IN 0 spindle.0.orient-fault
+motmod sint  OUT 0 spindle.0.orient-mode
+motmod bool  OUT FALSE spindle.0.reverse
+motmod real  IN 0 spindle.0.revs <== spindle-pos
+motmod real  OUT 0 spindle.0.speed-cmd-rps
+motmod real  IN 0 spindle.0.speed-in <== spindle-rps-filtered
+motmod real  OUT 0 spindle.0.speed-out ==> spindle-speed-cmd
+motmod real  OUT 0 spindle.0.speed-out-abs
+motmod real  OUT 0 spindle.0.speed-out-rps
+motmod real  OUT 0 spindle.0.speed-out-rps-abs
+lowpass real  IN 0 spindle_mass.in <== spindle-speed-limited
+lowpass bool  IN FALSE spindle_mass.load
+lowpass real  OUT 0 spindle_mass.out ==> spindle-rpm-filtered
+lowpass real  OUT 2.42e-07 spindle_mass.time
+lowpass real  I/O 2.514e-06 spindle_mass.tmax
+lowpass bool  OUT FALSE spindle_mass.tmax-increased
+vismach bool  IN FALSE vismach.plotclear
+

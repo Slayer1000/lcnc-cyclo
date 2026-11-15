@@ -190,6 +190,25 @@ def screenshots():
     dlg.show()
     shot("ausschalten", dlg)
     dlg.close()
+    # HAL-Plan (Beispieldaten), Signal verfolgt
+    from cyclo.gui.halplan import HalPlanWindow
+
+    hp = HalPlanWindow(None, None, demo=True)
+    hp.resize(1500, 900)
+    hp.show()
+    spin(0.3)
+    hp.model.signals[":maschine-an"].value = "TRUE"
+    for s in ("J0:enable", "J1:enable", "J2:enable", "J3:enable"):
+        hp.model.signals[s].value = "TRUE"
+    hp.select_signal(":maschine-an")
+    hp.trace(True)
+    hp.fit()
+    shot("halplan", hp)
+    hp.select_block("J0_pid")
+    hp.view.resetTransform()
+    hp.view.centerOn(hp.items["J0_pid"])
+    shot("halplan_block", hp)
+    hp.close()
     w.close()
     shutil.rmtree(home, ignore_errors=True)
 

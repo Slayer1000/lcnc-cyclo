@@ -83,11 +83,38 @@ die Oberfläche bietet danach den Neustart an.
 
 ![Maschinenparameter](bilder/maschinenparameter.png)
 
-**Diagnose** (ebenfalls unter Einstell., nur mit LinuxCNC): HAL-Anzeige (halshow), HAL-Oszilloskop
+**Diagnose** (ebenfalls unter Einstell.): HAL-Plan (siehe unten) und, nur mit LinuxCNC, HAL-Anzeige (halshow), HAL-Oszilloskop
 (halscope), HAL-Messgerät (halmeter), Achsen einstellen/PID (emccalib) und Latenztest – jeweils als
 eigenes Fenster, soweit in der Installation vorhanden. Liegen im Ordner der INI gespeicherte Watch-Listen
 (`*.halshow`, in halshow über *File → Save Watch List*), gibt es für jede einen eigenen Knopf, der halshow
 gleich mit dieser Liste öffnet.
+
+### HAL-Plan (Blockschaltbild)
+
+**Einstell. → HAL-Plan…** zeigt die laufende HAL als Blockschaltbild: jeder Block ist eine HAL-Instanz
+(z. B. `J0_pid`, `joint.0`, `halui`, eine EtherCAT-Klemme), jeder Draht ein Signal. Links stehen die
+Quellen (Eingänge, Bedienelemente), rechts die Senken (Regler, Ausgänge). Die Zahl im Blockkopf ist die
+Position im Servo-Thread.
+
+- **Live**: die Werte werden etwa dreimal pro Sekunde gelesen. Bit-Signale leuchten **grün**, solange sie
+  TRUE sind – drückt man eine Taste oder schaltet ein Referenzschalter, sieht man den Draht aufleuchten.
+  Zahlen sind blau, Ganzzahlen violett.
+- **Anklicken**: ein Draht oder Pin wählt das Signal (Treiber, Leser, Wert und die Zeile in der HAL-Datei,
+  wo es mit `net` verdrahtet wird). Ein Block zeigt alle Pins mit Wert, Signal und Kurzbeschreibung aus dem
+  LinuxCNC-Handbuch bzw. den Komponentenquellen.
+- **Vorwärts verfolgen** markiert orange, worauf das gewählte Signal über die Blöcke weiterwirkt,
+  **Rückwärts verfolgen**, woher es kommt. **Markierung aus** hebt das wieder auf.
+- **Suchen** findet Blöcke, Pins und Signale (Teil des Namens genügt).
+- Mausrad zoomt, Ziehen verschiebt die Ansicht, Blöcke lassen sich mit der Maus umstellen.
+  **Auch unverdrahtete Blöcke** und **Alle Pins** blenden den Rest ein.
+
+Ohne LinuxCNC (Simulation) öffnet sich der HAL-Plan mit Beispieldaten der Slayer-Konfiguration.
+Der HAL-Plan ändert nichts an der HAL; Bearbeiten (Blöcke hinzufügen, verdrahten) folgt in einer
+späteren Stufe.
+
+![HAL-Plan mit verfolgtem Signal](bilder/halplan.png)
+
+![HAL-Plan: Block mit Pin-Beschreibungen](bilder/halplan_block.png)
 
 ## Schritt vor dem Start
 

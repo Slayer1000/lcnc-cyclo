@@ -1,0 +1,66 @@
+real   0  :jb ==> cyclo-machine-gui.joint-b ==> cyclo.maschine_sim.joint3 <== joint.3.pos-fb
+real   0  :jx ==> cyclo-machine-gui.joint-x ==> cyclo.maschine_sim.joint0 <== joint.0.pos-fb
+real   0  :jy ==> cyclo-machine-gui.joint-y ==> cyclo.maschine_sim.joint1 <== joint.1.pos-fb
+real   0  :jz ==> cyclo-machine-gui.joint-z ==> cyclo.maschine_sim.joint2 <== joint.2.pos-fb
+bool   TRUE  :kins-0 ==> cyclo.maschine_sim.kins-0 <== kinstype.is-0
+bool   FALSE  :kins-1 ==> cyclo.maschine_sim.kins-1 <== kinstype.is-1
+bool   FALSE  :kuehlmittel ==> cyclo.maschine_sim.kuehlmittel <== iocontrol.0.coolant-flood
+bool   FALSE  :maschine-an ==> cyclo.maschine_sim.maschine-an <== halui.machine.is-on
+bool   FALSE  :spindel-an ==> cyclo.maschine_sim.spindel-an <== spindle.0.on
+bool   FALSE  :test <== cyclo.maschine_sim.test-aus ==> cyclo.maschine_sim.test-rueck
+real   0  :tool-len ==> 5axiskins.tool-length ==> cyclo-machine-gui.tool-length <== motion.tooloffset.z
+real   0  J0:acc <== J0_accel.out
+bool   FALSE  J0:enable ==> J0_pid.enable <== joint.0.amp-enable-out
+bool   FALSE  J0:homesw <== J0_switch.home-sw ==> joint.0.home-sw-in
+real   0  J0:on-pos ==> J0_mux.in1 <== J0_pid.output
+real   0  J0:pos-cmd ==> J0_pid.command <== joint.0.motor-pos-cmd
+real   0  J0:pos-fb ==> J0_mux.in0 <== J0_mux.out ==> J0_switch.cur-pos ==> J0_vel.in ==> joint.0.motor-pos-fb
+real   0  J0:vel ==> J0_accel.in <== J0_vel.out
+real   0  J1:acc <== J1_accel.out
+bool   FALSE  J1:enable ==> J1_pid.enable <== joint.1.amp-enable-out
+bool   FALSE  J1:homesw <== J1_switch.home-sw ==> joint.1.home-sw-in
+real   0  J1:on-pos ==> J1_mux.in1 <== J1_pid.output
+real   0  J1:pos-cmd ==> J1_pid.command <== joint.1.motor-pos-cmd
+real   0  J1:pos-fb ==> J1_mux.in0 <== J1_mux.out ==> J1_switch.cur-pos ==> J1_vel.in ==> joint.1.motor-pos-fb
+real   0  J1:vel ==> J1_accel.in <== J1_vel.out
+real   0  J2:acc <== J2_accel.out
+bool   FALSE  J2:enable ==> J2_pid.enable <== joint.2.amp-enable-out
+bool   FALSE  J2:homesw <== J2_switch.home-sw ==> joint.2.home-sw-in
+real   0  J2:on-pos ==> J2_mux.in1 <== J2_pid.output
+real   0  J2:pos-cmd ==> J2_pid.command <== joint.2.motor-pos-cmd
+real   0  J2:pos-fb ==> J2_mux.in0 <== J2_mux.out ==> J2_switch.cur-pos ==> J2_vel.in ==> joint.2.motor-pos-fb
+real   0  J2:vel ==> J2_accel.in <== J2_vel.out
+real   0  J3:acc <== J3_accel.out
+bool   FALSE  J3:enable ==> J3_pid.enable <== joint.3.amp-enable-out
+bool   FALSE  J3:homesw <== J3_switch.home-sw ==> joint.3.home-sw-in
+real   0  J3:on-pos ==> J3_mux.in1 <== J3_pid.output
+real   0  J3:pos-cmd ==> J3_pid.command <== joint.3.motor-pos-cmd
+real   0  J3:pos-fb ==> J3_mux.in0 <== J3_mux.out ==> J3_switch.cur-pos ==> J3_vel.in ==> joint.3.motor-pos-fb
+real   0  J3:vel ==> J3_accel.in <== J3_vel.out
+real   0  J4:acc <== J4_accel.out
+bool   FALSE  J4:enable ==> J4_pid.enable <== joint.4.amp-enable-out
+bool   FALSE  J4:homesw <== J4_switch.home-sw ==> joint.4.home-sw-in
+real   0  J4:on-pos ==> J4_mux.in1 <== J4_pid.output
+real   0  J4:pos-cmd ==> J4_pid.command <== joint.4.motor-pos-cmd
+real   0  J4:pos-fb ==> J4_mux.in0 <== J4_mux.out ==> J4_switch.cur-pos ==> J4_vel.in ==> joint.4.motor-pos-fb
+real   0  J4:vel ==> J4_accel.in <== J4_vel.out
+real   0  J5:acc <== J5_accel.out
+bool   FALSE  J5:enable ==> J5_pid.enable <== joint.5.amp-enable-out
+bool   FALSE  J5:homesw <== J5_switch.home-sw ==> joint.5.home-sw-in
+real   0  J5:on-pos ==> J5_mux.in1 <== J5_pid.output
+real   0  J5:pos-cmd ==> J5_pid.command <== joint.5.motor-pos-cmd
+real   0  J5:pos-fb ==> J5_mux.in0 <== J5_mux.out ==> J5_switch.cur-pos ==> J5_vel.in ==> joint.5.motor-pos-fb
+real   0  J5:vel ==> J5_accel.in <== J5_vel.out
+bool   FALSE  estop:loop ==> iocontrol.0.emc-enable-in <== iocontrol.0.user-enable-out
+bool   FALSE  sample:enable ==> J0_mux.sel ==> J1_mux.sel ==> J2_mux.sel ==> J3_mux.sel ==> J4_mux.sel ==> J5_mux.sel <== motion.motion-enabled
+bool   TRUE  spindle-at-speed <== near_speed.out ==> spindle.0.at-speed
+bool   FALSE  spindle-index-enable <=> sim_spindle.index-enable <=> spindle.0.index-enable
+bool   FALSE  spindle-orient ==> spindle.0.is-oriented <== spindle.0.orient
+real   0  spindle-pos <== sim_spindle.position-fb ==> spindle.0.revs
+real   0  spindle-rpm-filtered ==> near_speed.in2 ==> rpm_rps.in <== spindle_mass.out
+real   0  spindle-rps-filtered <== rpm_rps.out ==> spindle.0.speed-in
+real   0  spindle-speed-cmd ==> limit_speed.in ==> near_speed.in1 <== spindle.0.speed-out
+real   0  spindle-speed-limited <== limit_speed.out ==> sim_spindle.velocity-cmd ==> spindle_mass.in
+bool   FALSE  tool:change-loop ==> cyclo.maschine_sim.werkzeugwechsel <== iocontrol.0.tool-change ==> iocontrol.0.tool-changed
+bool   FALSE  tool:prep-loop <== iocontrol.0.tool-prepare ==> iocontrol.0.tool-prepared
+

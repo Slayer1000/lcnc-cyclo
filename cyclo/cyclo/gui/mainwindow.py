@@ -671,6 +671,7 @@ class MainWindow(QMainWindow):
         sim_hand = SimulationWS(c, follow_machine=True)
         sim_hand.title = _t("Simulation")
         self.mdi_ws = ProgramWS(c)
+        self.mdi_ws.set_outline_enabled(False)
         self.mdi_ws.title = "MDI"
         self.mdi_ws.set_document(c.mdi_doc)
         self.mdi_ws.textChanged.connect(lambda: c.update_text(c.mdi_doc, self.mdi_ws.text()))

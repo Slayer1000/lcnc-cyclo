@@ -68,6 +68,15 @@ Dieselben Funktionen lösen die Bildschirm-Tastatur und später die Matrixtastat
 Bahnfunktionen, Programmfunktionen, Dialogtasten und weitere. Neben jeder Taste steht die
 zugehörige PC-Taste.
 
+## Gliederung
+
+Links neben dem Programm zeigt die **Gliederung** die Werkzeugaufrufe (`TOOL CALL`), Zyklen
+(`CYCL DEF`), Labels (`LBL`), Gliederungssätze (`* - Text`) sowie Programmanfang und -ende – jeweils mit
+Satznummer. Ein Klick springt im Programm zu diesem Satz. Der Eintrag, in dessen Abschnitt der Cursor steht
+(im Programmlauf: der laufende Satz), ist markiert. **Gliederung** im Kopf des Programmfensters blendet sie
+aus und ein; die Breite lässt sich an der Trennlinie ziehen. Bei G-Code-Dateien erscheinen
+Unterprogramme (`o<…> sub`), Werkzeugwechsel (`T… M6`), Kommentare der Form `(* Text)` und `M30`.
+
 ## NC-Funktion einfügen
 
 ![NC-Funktion einfügen](bilder/nc_einfuegen.png)

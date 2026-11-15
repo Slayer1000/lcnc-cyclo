@@ -10,8 +10,9 @@ import re
 from PyQt5.QtCore import QEvent, QRegularExpression, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QSyntaxHighlighter, QTextCharFormat, QTextCursor, QTextFormat
 from PyQt5.QtWidgets import (
-    QButtonGroup, QFrame, QGridLayout, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPlainTextEdit,
-    QPushButton, QTextEdit, QVBoxLayout, QWidget,
+    QAbstractItemView, QButtonGroup, QFrame, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
+    QListWidget, QPlainTextEdit, QPushButton, QSplitter, QTextEdit, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
+    QWidget,
 )
 
 from ..dialog import guided as kd
@@ -242,6 +243,105 @@ class DialogBar(QFrame):
         self.input.setFocus()
 
 
+# --------------------------------------------------------------------------- Gliederung
+_OUT_DIALOG = [
+    # (Muster auf den Satz ohne Nummer, Art, Text)
+    (re.compile(r"^BEGIN\s+PGM\s+(\S+)", re.I), "PGM", lambda m: m.group(1)),
+    (re.compile(r"^END\s+PGM\b", re.I), "PGM", lambda m: "END"),
+    (re.compile(r"^\*\s*-?\s*(.*)"), "*", lambda m: m.group(1).strip() or "*"),
+    (re.compile(r"^TOOL\s+CALL\s+(\"[^\"]*\"|\S+)?[^;]*(?:;\s*(.*))?", re.I), "TOOL CALL",
+     lambda m: " ".join(x for x in ((m.group(1) or "").strip('"'), (m.group(2) or "").strip()) if x)),
+    (re.compile(r"^CYCL\s+DEF\s+(\d+)(?:\.0)?\s+(.*?)\s*~?\s*$", re.I), "CYCL DEF",
+     lambda m: f"{m.group(1)} {m.group(2)}".strip()),
+    (re.compile(r"^LBL\s+(?!0\b)(\"[^\"]*\"|\S+)", re.I), "LBL", lambda m: m.group(1).strip('"')),
+]
+_OUT_NGC = [
+    (re.compile(r"^(?:N\d+\s*)?o<?([\w\-]+)>?\s+sub\b", re.I), "SUB", lambda m: m.group(1)),
+    (re.compile(r"^(?:N\d+\s*)?.*\bT(\d+)\b.*\bM0?6\b|^.*\bM0?6\b.*\bT(\d+)", re.I), "TOOL",
+     lambda m: "T" + (m.group(1) or m.group(2))),
+    (re.compile(r"^(?:N\d+\s*)?\(\s*\*\s*(.*?)\s*\)", re.I), "*", lambda m: m.group(1)),
+    (re.compile(r"^(?:N\d+\s*)?M(?:2|30)\b", re.I), "END", lambda m: "M30"),
+]
+
+
+def outline_items(text: str, ngc: bool = False) -> list[tuple[int, str, str, str]]:
+    """Gliederung eines Programms: (Zeile, Satznummer, Art, Text) für Werkzeugaufrufe, Zyklen, Labels, Kommentare."""
+    out = []
+    rules = _OUT_NGC if ngc else _OUT_DIALOG
+    for i, ln in enumerate(text.split("\n")):
+        m = _BLOCKNR.match(ln)
+        nr = m.group(1) if m and not ngc else str(i + 1)
+        body = ln[m.end():] if m and not ngc else ln.strip()
+        for rx, kind, label in rules:
+            mm = rx.match(body)
+            if mm:
+                if kind == "CYCL DEF" and re.match(r"^CYCL\s+DEF\s+\d+\.[1-9]", body, re.I):
+                    break
+                out.append((i, nr, kind, label(mm)))
+                break
+    return out
+
+
+class Outline(QTreeWidget):
+    """Gliederung links neben dem Programm: Klick springt zum Satz, der Satz unter dem Cursor ist markiert."""
+
+    def __init__(self, pws):
+        super().__init__()
+        self.pws = pws
+        self.items: list[tuple[int, QTreeWidgetItem]] = []
+        self.setColumnCount(3)
+        self.setHeaderHidden(True)
+        self.setRootIsDecorated(False)
+        self.setIndentation(0)
+        self.setUniformRowHeights(True)
+        self.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.header().setStretchLastSection(True)
+        self.header().setSectionResizeMode(0, QHeaderView.ResizeToContents)
+        self.header().setSectionResizeMode(1, QHeaderView.ResizeToContents)
+        self.itemClicked.connect(self._clicked)
+        self.setMinimumWidth(150)
+
+    def rebuild(self, text: str, ngc: bool):
+        self.blockSignals(True)
+        self.clear()
+        self.items = []
+        small = QFont(self.font())
+        small.setPointSizeF(max(6.0, small.pointSizeF() * 0.75))
+        bold = QFont(self.font())
+        bold.setBold(True)
+        for line, nr, kind, label in outline_items(text, ngc):
+            it = QTreeWidgetItem([nr, kind if kind != "*" else "", label])
+            it.setData(0, Qt.UserRole, line)
+            it.setFont(1, small)
+            it.setForeground(1, self.palette().placeholderText() if hasattr(self.palette(), "placeholderText")
+                             else self.palette().mid())
+            it.setTextAlignment(0, Qt.AlignRight | Qt.AlignVCenter)
+            if kind in ("*", "PGM", "LBL", "SUB"):
+                it.setFont(2, bold)
+            it.setToolTip(2, f"{kind} {label}".strip())
+            self.addTopLevelItem(it)
+            self.items.append((line, it))
+        self.blockSignals(False)
+        self.follow(self.pws.current_line())
+
+    def follow(self, line: int):
+        """Eintrag markieren, in dessen Abschnitt die Zeile liegt."""
+        cur = None
+        for ln, it in self.items:
+            if ln > line:
+                break
+            cur = it
+        self.blockSignals(True)
+        self.clearSelection()
+        if cur is not None:
+            cur.setSelected(True)
+            self.scrollToItem(cur)
+        self.blockSignals(False)
+
+    def _clicked(self, it, _col=0):
+        self.pws.goto_line(it.data(0, Qt.UserRole))
+
+
 class ProgramWS(Workspace):
     """Programm-Arbeitsbereich. Ansicht umschaltbar: Dialog | G-Code (übersetzt).
 
@@ -290,8 +390,30 @@ class ProgramWS(Workspace):
         self.gview.cursorPositionChanged.connect(self._gview_clicked)
         self.edit.cursorPositionChanged.connect(self._sync_gview)
         self.gview.hide()
-        lay.addWidget(self.edit, 1)
-        lay.addWidget(self.gview, 1)
+        self.outline = Outline(self)
+        self.split = QSplitter(Qt.Horizontal)
+        self.split.setChildrenCollapsible(False)
+        right = QWidget()
+        rl = QVBoxLayout(right)
+        rl.setContentsMargins(0, 0, 0, 0)
+        rl.setSpacing(0)
+        rl.addWidget(self.edit, 1)
+        rl.addWidget(self.gview, 1)
+        self.split.addWidget(self.outline)
+        self.split.addWidget(right)
+        self.split.setStretchFactor(1, 1)
+        self.split.setSizes([230, 700])
+        lay.addWidget(self.split, 1)
+        self.btn_outline = QPushButton(_t("Gliederung"))
+        self.btn_outline.setCheckable(True)
+        self.btn_outline.setChecked(True)
+        self.btn_outline.setToolTip(_t("Werkzeugaufrufe, Zyklen und Labels des Programms – Klick springt zum Satz"))
+        self.btn_outline.toggled.connect(self.outline.setVisible)
+        self.head_tools.insertWidget(0, self.btn_outline)
+        self._out_timer = QTimer(self)
+        self._out_timer.setSingleShot(True)
+        self._out_timer.setInterval(500)
+        self._out_timer.timeout.connect(self._rebuild_outline)
         self.msg = QListWidget()
         self.msg.setMaximumHeight(90)
         self.msg.itemClicked.connect(self._jump_to_message)
@@ -305,6 +427,8 @@ class ProgramWS(Workspace):
         self.edit.textChanged.connect(self._timer.start)
         self.edit.installEventFilter(self)
         self.edit.cursorPositionChanged.connect(self._dialog_cursor_moved)
+        self.edit.textChanged.connect(self._out_timer.start)
+        self.edit.cursorPositionChanged.connect(lambda: self.outline.follow(self.current_line()))
         self.doc = None
         self._dialog_mode_changed(True)
 
@@ -324,6 +448,7 @@ class ProgramWS(Workspace):
         if is_ngc:
             self.hl_g2 = GcodeHighlighter(self.edit.document(), self.ctrl.palette)
         self.head_label.setText(_t('Programm – {0}').format(os.path.basename(doc.path) if doc else ''))
+        self._rebuild_outline()
         self.show_result(doc.result if doc else None)
 
     def set_palette(self, pal):
@@ -407,6 +532,25 @@ class ProgramWS(Workspace):
     def set_exec_line(self, src_line: int, gcode_line: int):
         self.edit.set_markers(exec_line=src_line)
         self.gview.set_markers(exec_line=gcode_line)
+        if src_line is not None and src_line >= 0:
+            self.outline.follow(src_line)
+
+    def set_outline_enabled(self, on: bool):
+        """Gliederung anbieten (MDI braucht sie nicht)."""
+        self.btn_outline.setVisible(on)
+        self.btn_outline.setChecked(on)
+
+    def _rebuild_outline(self):
+        self.outline.rebuild(self.text(), bool(self.doc and self.doc.kind == "ngc"))
+
+    def goto_line(self, line: int):
+        """Cursor auf eine Zeile setzen (Gliederung, Meldungen)."""
+        if self.dlg:
+            self._close_dialog()
+        cur = QTextCursor(self.edit.document().findBlockByNumber(line))
+        self.edit.setTextCursor(cur)
+        self.edit.centerCursor()
+        self.edit.setFocus()
 
     def current_line(self) -> int:
         return self.edit.textCursor().blockNumber()

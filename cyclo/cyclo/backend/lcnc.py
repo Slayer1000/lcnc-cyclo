@@ -46,8 +46,9 @@ class LinuxCncBackend(Backend):
         errors = []
         cwd = os.path.dirname(self.ini_path)
         for f in self.ini.findall("HAL", "POSTGUI_HALFILE") or []:
+            keep = ["-k"] if os.path.basename(f).startswith("cyclo_halplan") else []  # HAL-Plan: Fehler einzeln
             cmd = (["haltcl", "-i", self.ini_path, f] if f.lower().endswith(".tcl")
-                   else ["halcmd", "-i", self.ini_path, "-f", f])
+                   else ["halcmd"] + keep + ["-i", self.ini_path, "-f", f])
             r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
             if r.returncode:
                 errors.append(f"{f}: {(r.stderr or r.stdout).strip()[-400:]}")

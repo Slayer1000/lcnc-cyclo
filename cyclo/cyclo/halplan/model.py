@@ -10,9 +10,7 @@ Blöcke: Pins werden zu Instanzen zusammengefasst (``and_home_x.in0`` → Block 
 
 from __future__ import annotations
 
-import glob
 import os
-import re
 import subprocess
 from dataclasses import dataclass, field
 
@@ -40,6 +38,7 @@ class Signal:
     writer: str | None = None              # Pin, der das Signal treibt
     readers: list[str] = field(default_factory=list)
     bidir: list[str] = field(default_factory=list)
+    pending: bool = False
 
 
 @dataclass
@@ -50,6 +49,7 @@ class Block:
     funct: list[tuple[str, int]] = field(default_factory=list)  # (Thread, Position)
     layer: int = 0
     order: float = 0.0
+    pending: bool = False       # im HAL-Plan angelegt, aber noch nicht geladen
 
 
 _TYPES = {"bit": "bit", "bool": "bit", "float": "float", "real": "float", "s32": "s32", "u32": "u32",
@@ -84,6 +84,8 @@ class HalModel:
         self.threads: dict[str, list[str]] = {}
         self.sources: dict[str, str] = {}   # Signal -> "datei:zeile" (aus den HAL-Dateien)
         self.setp: dict[str, str] = {}      # Pin -> "datei:zeile" (setp)
+        self.pending_links: set[tuple[str, str]] = set()
+        self.pending_unlinks: set[str] = set()
 
     # ------------------------------------------------------------------ Einlesen
     @classmethod
@@ -174,7 +176,7 @@ class HalModel:
         return any(self.pins[p].signal for p in self.blocks[block].pins)
 
     def visible_blocks(self, show_all=False) -> list[str]:
-        names = [b for b in self.blocks if show_all or self.linked(b)]
+        names = [b for b in self.blocks if show_all or self.blocks[b].pending or self.linked(b)]
         return [b for b in names if not b.startswith("halcmd")]
 
     def edges(self, blocks: set[str]):
@@ -335,88 +337,5 @@ class HalModel:
             scan(f)
 
 
-# --------------------------------------------------------------------------- Beschreibungen aus .comp
-_COMP = re.compile(r'^\s*component\s+([\w\-]+)\s*(?:"""(.*?)"""|"(.*?)")?\s*;', re.S | re.M)
-_PIN = re.compile(r'^\s*pin\s+(in|out|io)\s+(\w+)\s+([\w\-#.\[\]]+)[^;"]*?(?:"""(.*?)"""|"(.*?)")?\s*;', re.S | re.M)
-
-
-def load_comp_docs(src_dir: str) -> dict:
-    """{komponente: {"desc": str, "pins": {pin-muster: (richtung, typ, text)}}} aus src/hal/components/*.comp."""
-    docs = {}
-    for path in glob.glob(os.path.join(src_dir, "*.comp")):
-        try:
-            txt = open(path, encoding="utf-8", errors="replace").read()
-        except OSError:
-            continue
-        m = _COMP.search(txt)
-        if not m:
-            continue
-        name = m.group(1)
-        d = {"desc": _clean(m.group(2) or m.group(3) or ""), "pins": {}}
-        for pm in _PIN.finditer(txt):
-            pname = re.sub(r"\[.*?\]", "", pm.group(3))
-            d["pins"][pname] = (pm.group(1), _TYPES.get(pm.group(2), pm.group(2)),
-                                _clean(pm.group(4) or pm.group(5) or ""))
-        docs[name] = d
-    return docs
-
-
-_ADOC_PIN = re.compile(r"^(\*\*.+?)::\s*$")
-ALIAS = {"motmod": "motion", "hm2_eth": "hostmot2", "hostmot2": "hostmot2", "iocontrol": "iocontrol",
-         "halui": "halui"}
-
-
-def load_man_docs(man_dir: str) -> dict:
-    """Pin-Texte aus den Handbuchseiten (docs/src/man/man9/*.9.adoc), auch für Komponenten in C."""
-    docs = {}
-    for path in glob.glob(os.path.join(man_dir, "*.9.adoc")) + glob.glob(os.path.join(man_dir, "*.1.adoc")):
-        name = os.path.basename(path).split(".")[0]
-        try:
-            lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
-        except OSError:
-            continue
-        desc = ""
-        for i, ln in enumerate(lines):
-            if ln.strip() == "== NAME" and i + 2 < len(lines):
-                desc = lines[i + 2].split(" - ", 1)[-1].strip()
-                break
-        pins = {}
-        for i, ln in enumerate(lines):
-            m = _ADOC_PIN.match(ln)
-            if not m:
-                continue
-            head = re.sub(r"[*_]", "", m.group(1)).split()
-            if not head:
-                continue
-            segs = [x for x in head[0].split(".") if x and x != name and "<" not in x and not re.fullmatch(r"[A-Z]|\d+", x)]
-            if not segs:
-                continue
-            text = []
-            for nx in lines[i + 1:i + 8]:
-                if not nx.startswith(" ") or not nx.strip():
-                    break
-                text.append(nx.strip())
-            low = " ".join(head[1:]).lower()
-            d = "in" if " in" in " " + low else "out" if "out" in low else "io"
-            pins.setdefault(".".join(segs), (d, "", _clean(" ".join(text))))
-        if pins:
-            docs[name] = {"desc": desc, "pins": pins}
-    return docs
-
-
-def _clean(s: str) -> str:
-    return re.sub(r"\s+", " ", s.replace("\\fB", "").replace("\\fR", "").replace("\\fI", "")).strip()
-
-
-def pin_doc(docs: dict, owner: str, short: str) -> str:
-    d = docs.get(owner) or docs.get(ALIAS.get(owner, ""))
-    if not d:
-        return ""
-    for pat, (_, _, text) in d["pins"].items():
-        rx = "^" + re.escape(pat).replace("\\#", r"\d+") + "$"
-        if re.match(rx, short) or pat == short:
-            return text
-    for pat, (_, _, text) in d["pins"].items():
-        if pat.endswith("." + short):
-            return text
-    return ""
+# Komponentenname in der HAL (Spalte "Owner") -> Name der Handbuchseite
+ALIAS = {"motmod": "motion", "hm2_eth": "hostmot2", "hostmot2": "hostmot2"}

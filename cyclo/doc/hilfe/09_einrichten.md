@@ -109,8 +109,42 @@ Position im Servo-Thread.
   **Auch unverdrahtete Blöcke** und **Alle Pins** blenden den Rest ein.
 
 Ohne LinuxCNC (Simulation) öffnet sich der HAL-Plan mit Beispieldaten der Slayer-Konfiguration.
-Der HAL-Plan ändert nichts an der HAL; Bearbeiten (Blöcke hinzufügen, verdrahten) folgt in einer
-späteren Stufe.
+
+#### Bearbeiten
+
+**Bearbeiten** schaltet die zweite Werkzeugleiste ein:
+
+- **Block hinzufügen…** wählt einen Baustein aus der LinuxCNC-Bibliothek (and2, or2, not, timedelay,
+  oneshot, scale, mux2, limit2, pid, conv_bit_float … – über 100 Komponenten mit Pins und
+  Beschreibung). Name und Thread angeben, der Block erscheint in der Bildmitte.
+- **Verbinden:** am Pin-Punkt am Blockrand ziehen und auf dem anderen Pin loslassen. Ist einer der Pins
+  schon an einem Signal, wird der andere dazugehängt; sonst fragt der HAL-Plan nach einem Signalnamen.
+  Passen die Typen nicht (z. B. bit → float), kommt ein Hinweis auf den passenden Umwandlungsblock.
+- **Wert setzen:** Doppelklick auf einen unverdrahteten Eingang (entspricht `setp`).
+- **Rechtsklick** auf einen Draht oder Pin: trennen; auf einen Block: alle Pins zeigen, oder – wenn er im
+  HAL-Plan angelegt wurde – entfernen.
+
+Alles wird zuerst **vorgemerkt** (rot gestrichelt). **Rückgängig** nimmt den letzten Schritt zurück,
+**Verwerfen** alle. **Übernehmen** zeigt die Liste mit den `halcmd`-Befehlen (und eine Warnung, wenn die
+Maschine eingeschaltet ist), führt sie in der laufenden HAL aus und speichert sie:
+
+| Datei (neben der INI) | Inhalt | Eintrag in der INI |
+|---|---|---|
+| `cyclo_halplan.hal` | `loadrt`/`addf` neuer Blöcke | letzte `[HAL] HALFILE` |
+| `cyclo_halplan_postgui.hal` | `net`, `setp`, `unlinkp` | letzte `[HAL] POSTGUI_HALFILE` |
+
+Die vorhandenen HAL-Dateien bleiben unverändert; die INI bekommt beim ersten Speichern die zwei Zeilen
+(mit Sicherung `*.bak-JJJJMMTT-HHMMSS`). Beide Dateien sind normale HAL-Dateien und lassen sich auch von
+Hand ändern oder löschen.
+
+Neue Blöcke einer Komponente, die noch nicht geladen ist, laufen sofort. Ist die Komponente schon
+geladen (z. B. `and2` in der Maschinen-HAL), kann LinuxCNC sie nicht ein zweites Mal laden – der Block
+wirkt dann **nach dem nächsten Start von LinuxCNC** und bleibt bis dahin gestrichelt. Dafür muss in der
+INI `[HAL] TWOPASS = on` stehen (bei der Mikron der Fall): LinuxCNC fasst dann alle `loadrt` derselben
+Komponente zusammen. Komponenten mit eigenen Ladeparametern (Mesa, EtherCAT, lincurve mit
+`personality` …) lassen sich nicht im HAL-Plan anlegen.
+
+![HAL-Plan bearbeiten: neue Blöcke, vorgemerkt](bilder/halplan_bearbeiten.png)
 
 ![HAL-Plan mit verfolgtem Signal](bilder/halplan.png)
 

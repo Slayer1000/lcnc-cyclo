@@ -208,6 +208,22 @@ def screenshots():
     hp.view.resetTransform()
     hp.view.centerOn(hp.items["J0_pid"])
     shot("halplan_block", hp)
+    # Bearbeiten: neuer Block, vorgemerkt
+    from PyQt5.QtCore import QPointF
+
+    hp.select_signal(":maschine-an")
+    hp.edit_btn.setChecked(True)
+    hp.editor.add_block("and2", "freigabe-1")
+    hp.editor.add_block("timedelay", "verzoegerung-1")
+    hp.editor.connect("halui.machine.is-on", "freigabe-1.in0")
+    hp.editor.connect("freigabe-1.out", "verzoegerung-1.in", "freigabe")
+    hp.editor.set_value("verzoegerung-1.on-delay", "0.5")
+    hp.manual_pos.update({"freigabe-1": QPointF(-330, 200), "verzoegerung-1": QPointF(-60, 290)})
+    hp.rebuild()
+    hp.select_block("verzoegerung-1")
+    hp.view.resetTransform()
+    hp.view.centerOn(QPointF(80, 330))
+    shot("halplan_bearbeiten", hp)
     hp.close()
     w.close()
     shutil.rmtree(home, ignore_errors=True)

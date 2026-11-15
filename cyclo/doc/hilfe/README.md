@@ -13,9 +13,9 @@ unverändert LinuxCNC mit echtem G-Code.
 1. [Aufbau der Oberfläche](01_oberflaeche.md) – Leisten, Betriebsarten, Arbeitsbereiche, Einstellungen
 2. [Programmieren](02_programmieren.md) – Dialog-Editor, Funktionstasten, Dialog, NC-Funktion einfügen, Zyklus-Formular, G-Code-Ansicht
 3. [Simulation](03_simulation.md) – Linien, Abtrag, Maschine, Prüfungen, Soll-Ist-Vergleich
-4. [Manueller Betrieb](04_manuell.md) – Tippen, Referenzieren, Bezugspunkt setzen, MDI in Dialog und G-Code
+4. [Manueller Betrieb](04_manuell.md) – Tippen, Referenzieren, Bezugspunkt setzen, Antasten, MDI in Dialog und G-Code
 5. [Programmlauf](05_programmlauf.md) – Programm wählen, NC-Start, Einzelsatz, Stopp
-6. [Tabellen](06_tabellen.md) – Werkzeugtabelle, Bezugspunkttabelle
+6. [Tabellen](06_tabellen.md) – Werkzeugverwaltung, Platztabelle, Bezugspunkttabelle
 7. [Zyklen](07_zyklen.md) – alle umgesetzten Zyklen mit Bild und Parametern
 8. [Dialog-Befehle und G-Code](08_dialog.md) – was wie in LinuxCNC übersetzt wird
 9. [Einrichten](09_einrichten.md) – Start, Schritt vor dem Start, Ausschalten, eigene Seiten unter Status, INI-Einträge

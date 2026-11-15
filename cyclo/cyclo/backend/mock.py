@@ -10,11 +10,30 @@ from __future__ import annotations
 from ..i18n import _t
 
 import os
+import math
 import re
 import time
 
 from .base import Backend, MachineState, Message
 
+
+
+class MockPart:
+    """Quader (Maschinenkoordinaten) mit optionaler durchgehender Bohrung (cx, cy, r) für das Antasten."""
+
+    def __init__(self, xs, ys, zs, hole=None):
+        self.lo = (xs[0], ys[0], zs[0])
+        self.hi = (xs[1], ys[1], zs[1])
+        self.hole = hole
+
+    def sdf(self, p):
+        q = [max(self.lo[i] - p[i], p[i] - self.hi[i]) for i in range(3)]
+        outside = math.sqrt(sum(max(v, 0.0) ** 2 for v in q))
+        d = outside + min(max(q), 0.0)
+        if self.hole:
+            cx, cy, r = self.hole
+            d = max(d, r - math.hypot(p[0] - cx, p[1] - cy))
+        return d
 
 
 class MockBackend(Backend):
@@ -35,6 +54,9 @@ class MockBackend(Backend):
         self._tool_table = tool_table
         self._modal_g = 0
         self.coords = {i: ([0.0] * 9, 0.0) for i in range(9)}  # G54…G59.3
+        # Werkstück für das Antasten (Maschinenkoordinaten): Quader mit Bohrung, Kugelradius des Tasters
+        self.probe_part = MockPart((20.0, 120.0), (20.0, 80.0), (-60.0, -20.0), hole=(70.0, 50.0, 10.0))
+        self.probe_r = 2.0
 
     def poll(self):
         now = time.monotonic()
@@ -139,7 +161,54 @@ class MockBackend(Backend):
         if not lines:
             return
         self.state.task_mode = "mdi"
+        if len(lines) == 1 and "G38" in lines[0].upper():
+            self._probe_move(lines[0])
+            return
         self._queue_trace("\n".join(lines), mdi=True)
+        self.state.interp = "reading"
+
+    def _probe_move(self, line):
+        """G38.2/G38.3 (absolut, G90) gegen ``probe_part``: Kugel mit Radius probe_r, Spitze = Position."""
+        st = self.state
+        up = line.upper()
+        words = dict(re.findall(r"([XYZF])\s*([-+]?\d*\.?\d+)", re.sub(r"G\s*38\.\d", "", up)))
+        start = [st.machine[i] for i in range(3)]
+        end = list(start)
+        for i, a in enumerate("XYZ"):
+            if a in words:
+                end[i] = float(words[a]) + st.g5x_offset[i]
+        r = self.probe_r
+        ball = lambda p: self.probe_part.sdf((p[0], p[1], p[2] + r)) - r  # noqa: E731
+        st.probe_tripped = False
+        if ball(start) <= 0:
+            self._msgs.append(Message("error", "Probe is already tripped when starting G38.2 or G38.3 move"))
+            return
+        n = max(1, int(math.dist(start, end) / 0.05))
+        hit = None
+        prev = 0.0
+        for k in range(1, n + 1):
+            t = k / n
+            if ball([start[i] + (end[i] - start[i]) * t for i in range(3)]) <= 0:
+                lo, hi = prev, t
+                for _ in range(40):
+                    mid = (lo + hi) / 2
+                    if ball([start[i] + (end[i] - start[i]) * mid for i in range(3)]) <= 0:
+                        hi = mid
+                    else:
+                        lo = mid
+                hit = [start[i] + (end[i] - start[i]) * lo for i in range(3)]
+                break
+            prev = t
+        stop = hit or end
+        if hit:
+            st.probe_tripped = True
+            st.probed_position = hit + list(st.machine[3:9])
+        elif "G38.2" in up.replace(" ", ""):
+            self._msgs.append(Message("error", "G38.2 move finished without making contact"))
+        pt = [st.machine[i] - st.g5x_offset[i] for i in range(6)]
+        for i in range(3):
+            pt[i] = stop[i] - st.g5x_offset[i]
+        self._queue = [(-1, pt, "feed", float(words.get("F", 500)))]
         self.state.interp = "reading"
 
     _G5X = {"G54": 0, "G55": 1, "G56": 2, "G57": 3, "G58": 4, "G59": 5, "G59.1": 6, "G59.2": 7, "G59.3": 8}

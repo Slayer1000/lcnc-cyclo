@@ -48,6 +48,50 @@ Werte stehen danach in der Tabelle und in LinuxCNC.
 Voraussetzung: Maschine eingeschaltet, kein Programm aktiv (LinuxCNC verlangt außerdem
 referenzierte Achsen).
 
+## Antasten
+
+![Antasten](bilder/antasten.png)
+
+Messen mit einem schaltenden Tastsystem (3D-Taster) und Bezugspunkt setzen. Voraussetzungen:
+Maschine eingeschaltet und referenziert, Tastsystem eingewechselt (*Tastsystem einwechseln*, Werkzeug
+`[CYCLO] PROBE_TOOL`, Standard **99**, Typ *Tastsystem* in der [Werkzeugverwaltung](06_tabellen.md#werkzeugverwaltung)),
+Tastereingang in HAL an `motion.probe-input` angeschlossen.
+
+**Ablauf:** Taster von Hand vor/über die Messstelle fahren → Messmethode wählen → Parameter →
+*Antasten starten*. Das Ergebnis erscheint rechts. Sollwerte eintragen, Achsen anhaken, Bezugspunkt
+wählen → *Bezugspunkt setzen*.
+
+| Methode | Startposition | Ergebnis |
+|---|---|---|
+| Position / Kante | vor der Fläche, Richtung X±, Y±, Z− | Lage der Fläche |
+| Ecke außen | diagonal außerhalb der Ecke, unter der Oberkante | X und Y der Ecke (Versatz = wie weit der Taster vor jeder Messung auf die Fläche fährt) |
+| Ecke innen | in der Tasche nahe der Ecke | X und Y der Ecke |
+| Mitte Bohrung | ungefähr in der Mitte, auf Messtiefe | Mitte X/Y und Durchmesser (3 oder 4 Punkte) |
+| Mitte Zapfen | über der Mitte, oberhalb des Zapfens | wie oben; Durchmesser ca., Absenken und Sicherheitsabstand angeben |
+| Mitte Nut / Steg | in der Nut bzw. über dem Steg | Mitte in X oder Y und Breite |
+| Mitte Rechtecktasche / -zapfen | in der Tasche bzw. über dem Zapfen | Mitte X/Y, Breite X und Y |
+| Drehung über Kante | vor der Kante; zweiter Punkt um *Abstand* entlang der Kante | Winkel der Kante, als Grunddrehung (ROT) übernehmbar |
+| Tastsystem kalibrieren | im Lehrring (Ring-Ø) bzw. über einer Fläche mit bekannter Höhe | wirksamer Kugelradius bzw. Längenfehler; *Kalibrierung speichern* schreibt R bzw. L in die Werkzeugverwaltung |
+
+Gemessen wird mit `G38.2`, positioniert mit `G38.3`: berührt der Taster beim Positionieren
+unerwartet, hält die Maschine an und das Antasten wird abgebrochen. Nach jeder Berührung fährt der
+Taster um den *Rückzug* zurück. In X/Y wird der Kugelradius berücksichtigt (Werkzeugverwaltung R+DR),
+in Z misst die Kugelunterkante (Länge L bis Kugelunterkante). *Abbrechen* oder NC-Stopp beenden das
+Antasten sofort.
+
+Erst die **Drehung** messen und übernehmen, dann die Ecke oder Mitte – eine geänderte Grunddrehung
+dreht das Koordinatensystem um den Nullpunkt.
+
+Einstellungen (INI, Abschnitt `[CYCLO]`):
+
+| Eintrag | Standard | Bedeutung |
+|---|---|---|
+| `PROBE_TOOL` | 99 | Werkzeugnummer des Tastsystems |
+| `PROBE_FEED` | 100 | Antastvorschub mm/min |
+| `PROBE_FAST` | 1000 | Positioniervorschub mm/min |
+| `PROBE_SEARCH` | 20 | maximaler Antastweg mm |
+| `PROBE_RETRACT` | 2 | Rückzug mm |
+
 ## MDI
 
 MDI führt einzelne Sätze aus, wahlweise in **Dialog** oder direkt in **LinuxCNC-G-Code** –

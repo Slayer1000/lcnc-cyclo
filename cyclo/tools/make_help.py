@@ -162,6 +162,23 @@ def screenshots():
     w._goto_datum_set()
     w.datum_ws.rows["Z"][1].setText("0")
     shot("bezugspunkt_setzen")
+    # Antasten: Bohrung im Simulations-Werkstück (Quader mit Bohrung Ø20 bei Maschine X70 Y50)
+    c.tooldb.add(new_tool(99, NAME="TASTER", TYPE="probe", L=100.0, R=2.0))
+    c.tooldb.assign(99, 99)
+    c.apply_tooldb(save=False)
+    be.state.tool = 99
+    be.state.machine[:3] = [72.0, 48.0, -30.0]
+    c.set_mode("manual")
+    w._select_app("manual", "probe")
+    w.probe_ws.list.setCurrentRow(2)
+    [b for b in w.probe_ws.rows["kind"][2].buttons() if b.property("val") is True][0].click()
+    spin(0.2)
+    w.probe_ws.start()
+    t0 = time.time()
+    while c.probe_busy() and time.time() - t0 < 60:
+        spin(0.05)
+    spin(0.3)
+    shot("antasten")
     c.set_mode("manual")
     w._select_app("manual", "mdi")
     w._mdi_kind("ngc")

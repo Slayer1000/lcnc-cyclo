@@ -125,6 +125,8 @@ class LinuxCncBackend(Backend):
         st.g5x_index = s.g5x_index
         st.g5x_offset = list(s.g5x_offset)
         st.rotation_xy = float(getattr(s, "rotation_xy", 0.0))
+        st.probe_tripped = bool(s.probe_tripped)
+        st.probed_position = list(s.probed_position)
         st.gcodes = " ".join(f"G{g / 10:g}" for g in s.gcodes[1:] if g >= 0)
         st.mcodes = " ".join(f"M{m}" for m in s.mcodes[1:] if m >= 0)
         st.tcp = self._tcp_active()

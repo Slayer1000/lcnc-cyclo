@@ -25,6 +25,7 @@ from .cycleform import CycleFormWS
 from .program import KeyboardWS, ProgramWS
 from .simulation import SimulationWS
 from .presetws import DatumSetWS, GcodeMdiWS, PresetTableWS
+from .probews import ProbeResultWS, ProbeWS
 from .tooltables import PocketWS, ToolDbWS
 from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS
 
@@ -81,6 +82,7 @@ class Controller(QObject):
     runDocChanged = pyqtSignal(object)
     docCompiled = pyqtSignal(object)
     presetsChanged = pyqtSignal()
+    probeFinished = pyqtSignal(object, object)  # (Result | None, Fehlertext | None)
 
     def __init__(self, backend, ini_path=None, dark=False):
         super().__init__()
@@ -180,9 +182,12 @@ class Controller(QObject):
         st = self.backend.poll()
         for m in self.backend.messages():
             self.notify(m.kind, m.text)
+            if m.kind == "error" and getattr(self, "_probe", None):
+                self._probe.fail(m.text)
         if st.connected and self.presets.update_active(st.g5x_index, st.g5x_offset, st.rotation_xy):
             self.presetsChanged.emit()
         self._scan_step(st)
+        self._probe_step(st)
         self.stateChanged.emit(st)
 
     # ---------------------------------------------------------------- Bezugspunkte
@@ -583,10 +588,124 @@ class Controller(QObject):
 
     def abort_all(self):
         self._scan = None
+        self.cancel_probe()
         self.backend.abort()
+
+    # ---------------------------------------------------------------- Antasten
+    def probe_tool(self):
+        """(Werkzeug-Nr. in der Datenbank, Daten) des eingewechselten Werkzeugs, wenn es ein Tastsystem ist."""
+        st = self.backend.poll()
+        db = self.tooldb
+        t = db.pockets.get(st.tool) if db.tools else st.tool
+        d = db.tools.get(t) if t is not None else None
+        if d is None or (d.get("TYPE") != "probe" and t != self.probe_number()):
+            return None, None
+        return t, d
+
+    def probe_number(self) -> int:
+        try:
+            return int(self.backend.ini_value("CYCLO", "PROBE_TOOL", "99") or 99)
+        except ValueError:
+            return 99
+
+    def probe_settings(self):
+        from ..probing import ProbeSettings
+
+        def f(key, dflt):
+            try:
+                return float(self.backend.ini_value("CYCLO", key, dflt) or dflt)
+            except ValueError:
+                return float(dflt)
+        s = ProbeSettings(feed=f("PROBE_FEED", 100), fast=f("PROBE_FAST", 1000), search=f("PROBE_SEARCH", 20),
+                          retract=f("PROBE_RETRACT", 2))
+        _n, d = self.probe_tool()
+        if d:
+            s.ball_r = float(d.get("R") or 0) + float(d.get("DR") or 0)
+        return s
+
+    def start_probe(self, key: str, params: dict, settings=None) -> bool:
+        from ..probing import ProbeRunner, method
+
+        st = self.backend.poll()
+        if not st.machine_on:
+            self.notify("error", _t("Maschine nicht eingeschaltet"))
+            return False
+        if not all(st.homed["XYZABCUVW".index(a)] for a in "XYZ" if a in self.axes):
+            self.notify("error", _t("Erst Referenz anfahren"))
+            return False
+        if st.interp != "idle" or getattr(self, "_probe", None) or getattr(self, "_scan", None):
+            self.notify("error", _t("Steuerung arbeitet – Antasten nicht möglich"))
+            return False
+        if self.probe_tool()[0] is None:
+            self.notify("error", _t("Kein Tastsystem eingewechselt (Werkzeug {0}, Typ Tastsystem)").format(
+                self.probe_number()))
+            return False
+        s = settings or self.probe_settings()
+        self._probe = ProbeRunner(self.backend, method(key, params, s, st.actual), s)
+        self.notify("info", _t("Antasten gestartet"))
+        return True
+
+    def cancel_probe(self):
+        if getattr(self, "_probe", None):
+            self._probe.fail(_t("Antasten abgebrochen"))
+            self._probe_step(self.backend.poll())
+
+    def probe_busy(self) -> bool:
+        return getattr(self, "_probe", None) is not None
+
+    def _probe_step(self, st):
+        pr = getattr(self, "_probe", None)
+        if not pr:
+            return
+        pr.step(st)
+        if not pr.done:
+            return
+        self._probe = None
+        if pr.error:
+            self.notify("error", pr.error)
+            if self.backend.mdi_busy() or st.interp != "idle":
+                self.backend.abort()
+        else:
+            self.notify("info", pr.result.text)
+        self.probeFinished.emit(pr.result, pr.error)
+
+    def apply_probe(self, result, soll: dict, nr=None, rot_soll=None) -> bool:
+        """Messergebnis übernehmen: Bezugspunkt so setzen, dass die gemessenen Stellen die Sollwerte haben
+        (G10 L20), bzw. Grunddrehung (G10 L2 R)."""
+        st = self.backend.poll()
+        if rot_soll is not None and "ROT" in result.values:
+            target = st.g5x_index - 1 if nr is None else nr
+            return self.write_preset(target, {}, rot=st.rotation_xy + result.values["ROT"] - rot_soll)
+        vals = {}
+        for a, v in soll.items():
+            if a in result.values and a in self.axes:
+                vals[a] = st.actual["XYZABCUVW".index(a)] + v - result.values[a]
+        if not vals:
+            self.notify("info", _t("Keine Achse zum Übernehmen gewählt"))
+            return False
+        return self.set_datum(vals, nr)
+
+    def apply_probe_calibration(self, result) -> bool:
+        t, d = self.probe_tool()
+        if d is None:
+            self.notify("error", _t("Kein Tastsystem eingewechselt"))
+            return False
+        if "R" in result.values:
+            d["R"] = round(result.values["R"] - float(d.get("DR") or 0), 4)
+            msg = _t("Tastsystem {0}: Radius R = {1:.4f} gespeichert").format(t, d["R"])
+        elif "DL" in result.values:
+            d["L"] = round(float(d.get("L") or 0) + result.values["DL"], 4)
+            msg = _t("Tastsystem {0}: Länge L = {1:.4f} gespeichert").format(t, d["L"])
+        else:
+            return False
+        self.apply_tooldb(save=True)
+        self.backend.mdi(["G43"])
+        self.notify("info", msg)
+        return True
 
     def nc_stop(self):
         self._scan = None
+        self.cancel_probe()
         st = self.backend.poll()
         if st.interp in ("reading", "waiting") and not st.paused:
             self.backend.pause()
@@ -856,6 +975,8 @@ class MainWindow(QMainWindow):
         c.mdi_ws = self.mdi_ws
         self.gmdi_ws = GcodeMdiWS(c)
         self.datum_ws = DatumSetWS(c)
+        self.probe_ws = ProbeWS(c)
+        self.probe_res = ProbeResultWS(c)
         mk = fbutton(_t("Dialog"), lambda: self._mdi_kind("h"), checkable=True, checked=True)
         mg = fbutton("G-Code", lambda: self._mdi_kind("ngc"), checkable=True)
         self._mdi_kind_btns = (mk, mg)
@@ -868,6 +989,15 @@ class MainWindow(QMainWindow):
                 fbutton(_t("Satz ausführen (NC-Start)"), c.run_mdi_block),
                 mk, mg,
                 fbutton(_t("Speichern"), lambda: c.save_doc(c.mdi_doc)),
+            ]),
+            Application("probe", _t("Antasten"), [[self.probe_ws], [PositionsWS(c, compact=True), self.probe_res]],
+                        functions=[
+                fbutton(_t("Antasten\nstarten"), self.probe_ws.start),
+                fbutton(_t("Abbrechen"), c.cancel_probe),
+                None,
+                fbutton(_t("Bezugspunkt\nsetzen"), self.probe_res.apply),
+                fbutton(_t("Kalibrierung\nspeichern"), self.probe_res.save_calibration),
+                fbutton(_t("Tastsystem\neinwechseln"), self._probe_tool_change),
             ]),
             Application("ref", _t("Referenz anfahren"), [[PositionsWS(c)]], functions=[
                 fbutton(_t("Alle Achsen"), lambda: c.backend.home(-1)),
@@ -1022,6 +1152,18 @@ class MainWindow(QMainWindow):
         p = c.tooldb.pocket_of(t)
         if p is None:
             c.notify("error", _t('Werkzeug {0} ist keinem Platz zugeordnet (Tabellen → Platztabelle)').format(t))
+            return
+        c.backend.mdi([f"T{p} M6 G43"])
+
+    def _probe_tool_change(self):
+        c = self.ctrl
+        t = c.probe_number()
+        p = c.tooldb.pocket_of(t) if c.tooldb.tools else t
+        if p is None:
+            c.notify("error", _t('Werkzeug {0} ist keinem Platz zugeordnet (Tabellen → Platztabelle)').format(t))
+            return
+        if not c.backend.poll().machine_on:
+            c.notify("error", _t("Maschine nicht eingeschaltet"))
             return
         c.backend.mdi([f"T{p} M6 G43"])
 

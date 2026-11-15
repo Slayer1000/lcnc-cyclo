@@ -44,6 +44,8 @@ class MachineState:
     g5x_index: int = 1
     g5x_offset: list = field(default_factory=lambda: [0.0] * 9)
     rotation_xy: float = 0.0  # Grunddrehung des aktiven Nullpunkts (G10 L2 R)
+    probe_tripped: bool = False  # letzte G38-Bewegung hat berührt
+    probed_position: list = field(default_factory=lambda: [0.0] * 9)  # Berührposition (Maschinenkoordinaten)
     connected: bool = False
     backend_name: str = ""
 

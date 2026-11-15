@@ -137,6 +137,9 @@ class Controller(QObject):
         self.page_hal_name = ini("CYCLO_PAGES", "HAL_NAME", "cyclo")
         self.pages = None
         self.work_dir = os.path.expanduser(ini("CYCLO", "WORK_DIR", "~/.lcnc-cyclo"))
+        from ..filestore import FileStore
+
+        self.filestore = FileStore(self.work_dir)
         os.makedirs(os.path.join(self.work_dir, "ngc"), exist_ok=True)
         self.jog_speed = float(ini("DISPLAY", "DEFAULT_LINEAR_VELOCITY", 16.6)) * 60
         # Eilgang für die Zeitberechnung im Programm-Test (mm/min)
@@ -260,6 +263,11 @@ class Controller(QObject):
         return self.load_doc(path, register=False)
 
     def load_doc(self, path, register=True) -> ProgramDoc:
+        if register:
+            try:
+                self.filestore.touch(path)
+            except OSError:
+                pass
         for d in self.docs:
             if os.path.abspath(d.path) == os.path.abspath(path):
                 return d
@@ -730,6 +738,10 @@ class MainWindow(QMainWindow):
             fbutton(_t("Hinzufügen"), c.new_doc),
             fbutton(_t("Öffnen (Programmieren)"), lambda: self._files_open(c.open_in_editor)),
             fbutton(_t("Wählen (Programmlauf)"), lambda: self._files_open(c.select_run_doc)),
+            fbutton(_t("Favorit ☆/★"), self.files_ws.toggle_favorite),
+            fbutton(_t("Löschen"), self.files_ws.delete_current),
+            fbutton(_t("Wieder-\nherstellen"), self.files_ws.restore_current),
+            fbutton(_t("Papierkorb\nleeren"), self.files_ws.empty_trash),
             fbutton(_t("Ordner…"), self._choose_dir),
         ])])
         # Tabellen

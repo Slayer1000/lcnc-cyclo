@@ -10,9 +10,9 @@ import re
 from PyQt5.QtCore import QDir, Qt, pyqtSignal
 from PyQt5.QtGui import QFont
 from PyQt5.QtWidgets import (
-    QComboBox, QFileSystemModel, QFormLayout, QGridLayout, QHBoxLayout, QHeaderView, QLabel,
-    QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QTabWidget, QTreeView, QVBoxLayout,
-    QWidget,
+    QComboBox, QFileSystemModel, QFormLayout, QGridLayout, QHBoxLayout, QHeaderView, QLabel, QListWidget,
+    QListWidgetItem, QMessageBox, QPushButton, QSplitter, QStackedWidget, QTableWidget, QTableWidgetItem,
+    QTabWidget, QTreeView, QVBoxLayout, QWidget,
 )
 
 from .frame import Workspace
@@ -209,9 +209,121 @@ class FilesWS(Workspace):
         self.tree.setModel(self.model)
         self.tree.setColumnWidth(0, 320)
         self.tree.doubleClicked.connect(lambda idx: self._emit_open(idx))
-        lay.addWidget(self.tree)
+        # links: Favoriten, Zuletzt, Papierkorb, Ordner; rechts: Baum oder Liste
+        self.nav = QListWidget()
+        self.nav.setMaximumWidth(220)
+        self.nav.setStyleSheet("QListWidget::item { padding: 8px 4px; }")
+        for key, text in (("tree", _t("📁 Ordner")), ("fav", _t("★ Favoriten")), ("recent", _t("🕘 Letzte Dateien")),
+                          ("trash", _t("🗑 Papierkorb"))):
+            it = QListWidgetItem(text)
+            it.setData(Qt.UserRole, key)
+            self.nav.addItem(it)
+        self.nav.currentItemChanged.connect(lambda it, _p=None: self.show_view(it.data(Qt.UserRole) if it else "tree"))
+        self.list = QListWidget()
+        self.list.itemDoubleClicked.connect(self._list_open)
+        self.stack = QStackedWidget()
+        self.stack.addWidget(self.tree)
+        self.stack.addWidget(self.list)
+        split = QSplitter()
+        split.addWidget(self.nav)
+        split.addWidget(self.stack)
+        split.setStretchFactor(1, 1)
+        lay.addWidget(split, 1)
+        self.view = "tree"
         self.root = None
         self.set_root(root)
+        self.nav.setCurrentRow(0)
+
+    # Ansichten ------------------------------------------------------------
+    @property
+    def store(self):
+        return getattr(self.ctrl, "filestore", None)
+
+    def show_view(self, key):
+        self.view = key
+        if key == "tree" or self.store is None:
+            self.stack.setCurrentWidget(self.tree)
+            return
+        self.list.clear()
+        if key == "trash":
+            for e in self.store.trash():
+                name = e["name"].split("_", 1)[-1]
+                it = QListWidgetItem(f"{name}    ← {os.path.dirname(e['origin'])}    ({e.get('deleted', '')[:16].replace('T', ' ')})")
+                it.setData(Qt.UserRole, e["name"])
+                self.list.addItem(it)
+        else:
+            for p in (self.store.favorites if key == "fav" else self.store.recent):
+                it = QListWidgetItem(("★ " if self.store.is_favorite(p) else "") + os.path.basename(p)
+                                     + f"    {os.path.dirname(p)}")
+                it.setData(Qt.UserRole, p)
+                if not os.path.exists(p):
+                    it.setForeground(Qt.gray)
+                self.list.addItem(it)
+        self.stack.setCurrentWidget(self.list)
+
+    def _list_open(self, it):
+        p = it.data(Qt.UserRole)
+        if self.view in ("fav", "recent") and os.path.isfile(p):
+            self.openRequested.emit(p)
+
+    def _selected(self):
+        if self.view == "tree":
+            return self.current_path()
+        it = self.list.currentItem()
+        return it.data(Qt.UserRole) if it else None
+
+    def _notify(self, kind, text):
+        if self.ctrl is not None:
+            self.ctrl.notify(kind, text)
+
+    def toggle_favorite(self):
+        p = self._selected()
+        if not p or self.view == "trash" or self.store is None:
+            return
+        on = self.store.toggle_favorite(p)
+        self._notify("info", (_t("Favorit: {0}") if on else _t("Kein Favorit mehr: {0}")).format(os.path.basename(p)))
+        self.show_view(self.view)
+
+    def delete_current(self):
+        p = self._selected()
+        if not p or self.view == "trash" or self.store is None or not os.path.exists(p):
+            return
+        if QMessageBox.question(self, _t("Löschen"), _t("„{0}“ in den Papierkorb verschieben?").format(
+                os.path.basename(p))) != QMessageBox.Yes:
+            return
+        try:
+            self.store.delete(p)
+        except OSError as e:
+            self._notify("error", str(e))
+            return
+        self._notify("info", _t("{0} liegt im Papierkorb").format(os.path.basename(p)))
+        self.show_view(self.view)
+
+    def restore_current(self):
+        if self.view != "trash" or self.store is None:
+            self.nav.setCurrentRow(3)
+            return
+        it = self.list.currentItem()
+        if not it:
+            return
+        try:
+            dst = self.store.restore(it.data(Qt.UserRole))
+        except (OSError, KeyError) as e:
+            self._notify("error", str(e))
+            return
+        self._notify("info", _t("Wiederhergestellt: {0}").format(dst))
+        self.show_view("trash")
+
+    def empty_trash(self):
+        if self.store is None or not self.store.trash():
+            return
+        if QMessageBox.question(self, _t("Papierkorb leeren"), _t(
+                "{0} Einträge endgültig löschen? Das lässt sich nicht rückgängig machen.").format(
+                len(self.store.trash()))) != QMessageBox.Yes:
+            return
+        n = self.store.empty_trash()
+        self._notify("info", _t("Papierkorb geleert ({0})").format(n))
+        self.show_view(self.view)
 
     @staticmethod
     def _reachable(path, timeout=3):
@@ -235,6 +347,8 @@ class FilesWS(Workspace):
                 b.setChecked(p == self.root)
             return False
         self.root = path
+        if getattr(self, "view", "tree") != "tree":
+            self.nav.setCurrentRow(0)
         self.model.setRootPath(path)
         self.tree.setRootIndex(self.model.index(path))
         self.path_label.setText(path)

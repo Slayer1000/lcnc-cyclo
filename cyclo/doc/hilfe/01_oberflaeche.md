@@ -20,7 +20,7 @@ Die Oberfläche ist in feste Bereiche gegliedert:
 | Betriebsart | Anwendungen | Wofür |
 |---|---|---|
 | Start | Startmenü | Kacheln zu den Betriebsarten, Maschineninfo |
-| Dateien | Dateiverwaltung | Programme anlegen, öffnen (→ Programmieren) oder wählen (→ Programmlauf), Ordner wechseln |
+| Dateien | Dateiverwaltung | Programme anlegen, öffnen (→ Programmieren) oder wählen (→ Programmlauf), Ordner wechseln; links Favoriten (★), Letzte Dateien und Papierkorb |
 | Tabellen | Werkzeugverwaltung, Bezugspunkte | [Tabellen](06_tabellen.md) |
 | Programmieren | ein Reiter je geöffnetem Programm | [Programmieren](02_programmieren.md), [Simulation](03_simulation.md) |
 | Manuell | Handbetrieb, MDI, Referenz anfahren | [Manueller Betrieb](04_manuell.md) |
@@ -58,3 +58,17 @@ Rechner herunter – siehe [Einrichten](09_einrichten.md#ausschalten-und-neustar
 | F% · FMAX · S% | Vorschub-, Eilgang- und Drehzahl-Override |
 | NC-Start | im Programmlauf: Programm starten bzw. fortsetzen; im MDI: Satz ausführen |
 | NC-Stopp | erst Halt (Pause), zweites Drücken bricht ab |
+
+
+## Favoriten, Letzte Dateien, Papierkorb
+
+In **Dateien** stehen links neben dem Ordnerbaum drei Listen:
+
+- **★ Favoriten** – Datei markieren und **Favorit ☆/★** drücken; nochmals drücken entfernt sie wieder.
+- **🕘 Letzte Dateien** – die zuletzt geöffneten oder im Programmlauf gewählten Programme (25).
+- **🗑 Papierkorb** – **Löschen** verschiebt Dateien hierher. **Wiederherstellen** legt sie an den alten
+  Ort zurück (ist der Name dort schon belegt, mit dem Zusatz „(wiederhergestellt)“). Endgültig weg sind
+  sie erst nach **Papierkorb leeren**.
+
+Doppelklick in Favoriten und Letzte Dateien öffnet das Programm. Alles liegt im Arbeitsordner der
+Oberfläche (`[CYCLO] WORK_DIR`, Vorgabe `~/.lcnc-cyclo`: `dateien.json`, `papierkorb/`).

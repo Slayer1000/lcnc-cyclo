@@ -17,6 +17,8 @@ Zuordnung Taste -> Wirkung (in der INI unter ``[CYCLO_KEYBOARD]`` änderbar)::
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import glob
 import os
 import termios
@@ -94,7 +96,7 @@ class MatrixKeyboard(QObject):
         if self.fd is None:
             self.open()
         elif time.monotonic() - self.last_rx > 2 * self.ALIVE_S:
-            self.close("keine Antwort")
+            self.close(_t("keine Antwort"))
         elif self.last_pots is None:
             self.send("S")  # Potistellung erfragen, bis sie da ist
 
@@ -219,16 +221,16 @@ class KeyboardTestDialog:
         from PyQt5.QtWidgets import QDialog, QDialogButtonBox, QLabel, QListWidget, QVBoxLayout
 
         dlg = QDialog(parent)
-        dlg.setWindowTitle("Maschinentastatur testen")
+        dlg.setWindowTitle(_t("Maschinentastatur testen"))
         dlg.resize(560, 520)
         lay = QVBoxLayout(dlg)
         state = QLabel()
-        pots = QLabel("Potis: –")
+        pots = QLabel(_t("Potis: –"))
         lay.addWidget(state)
         lay.addWidget(pots)
-        hint = QLabel("Jede Taste drücken: Steuerungstasten zeigen ihre Wirkung, Tastatur-Tasten (Buchstaben, Ziffern, "
+        hint = QLabel(_t("Jede Taste drücken: Steuerungstasten zeigen ihre Wirkung, Tastatur-Tasten (Buchstaben, Ziffern, "
                       "ENT …) gehen als USB-Tastatur an das Betriebssystem. Unbekannte Tasten erscheinen als "
-                      "R<Zeile>C<Spalte>.")
+                      "R<Zeile>C<Spalte>."))
         hint.setWordWrap(True)
         hint.setStyleSheet("color: gray")
         lay.addWidget(hint)
@@ -242,30 +244,30 @@ class KeyboardTestDialog:
 
         def upd_state(*_):
             if kbd.fd is None:
-                state.setText("Nicht verbunden – Gerät /dev/cyclo-tastatur fehlt (udev-Regel, Kabel, Firmware?)")
+                state.setText(_t("Nicht verbunden – Gerät /dev/cyclo-tastatur fehlt (udev-Regel, Kabel, Firmware?)"))
             else:
-                state.setText(f"Verbunden: {kbd.path}   {kbd.ident or ''}")
+                state.setText(_t('Verbunden: {0}   {1}').format(kbd.path, kbd.ident or ''))
 
         def on_key(name, down):
             if down:
                 kind, arg = dispatch.target(name)
-                lst.addItem(f"Taste {name:22s} -> {kind + ':' + arg if kind else 'ohne Funktion'}")
+                lst.addItem(_t('Taste {0:22s} -> {1}').format(name, kind + ':' + arg if kind else _t('ohne Funktion')))
                 lst.scrollToBottom()
 
         def on_hid(name, down):
             if down:
-                lst.addItem(f"USB   {name:22s} -> Tastatur")
+                lst.addItem(_t("USB   {0:22s} -> Tastatur").format(name))
                 lst.scrollToBottom()
 
         kbd.connected.connect(upd_state)
         kbd.key.connect(on_key)
         kbd.hidKey.connect(on_hid)
         def on_pots(f, s):
-            pots.setText(f"Potis: F% {f}   S% {s}")
+            pots.setText(_t('Potis: F% {0}   S% {1}').format(f, s))
 
         kbd.pots.connect(on_pots)
         if kbd.last_pots:
-            pots.setText(f"Potis: F% {kbd.last_pots[0]}   S% {kbd.last_pots[1]}")
+            pots.setText(_t('Potis: F% {0}   S% {1}').format(kbd.last_pots[0], kbd.last_pots[1]))
         upd_state()
         kbd.send("?")
 

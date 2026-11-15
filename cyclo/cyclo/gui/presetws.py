@@ -7,6 +7,8 @@ mit Eingabefeld (Wert der aktuellen Position) und Übernehmen.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QBrush, QColor, QFont
 from PyQt5.QtWidgets import (
@@ -36,12 +38,12 @@ def preset_name(nr: int) -> str:
 class PresetTableWS(Workspace):
     """Bezugspunkttabelle: Zeile 0…8 = G54…G59.3, Werte in Maschinenkoordinaten."""
 
-    title = "Bezugspunkte"
+    title = _t("Bezugspunkte")
     key = "presets"
 
     def __init__(self, ctrl):
         super().__init__(ctrl)
-        self.head_label.setText("Bezugspunkte – PRESET")
+        self.head_label.setText(_t("Bezugspunkte – PRESET"))
         self.axes = [a for a in ctrl.axes if a in AXES]
         self.cols = ["", "NR", "DOC"] + self.axes + ["ROT", "LinuxCNC"]
         lay = QVBoxLayout(self.body)
@@ -95,8 +97,7 @@ class PresetTableWS(Workspace):
                 it.setFont(bold if active else QFont(MONO))
                 it.setForeground(QBrush(QColor(pal.ok if (active and c == 0) else pal.text)))
                 it.setBackground(QBrush(QColor(pal.editor_line)) if active else QBrush())
-        self.info.setText(f"Aktiver Bezugspunkt: {preset_name(pt.active)}  ·  Werte = Lage des "
-                          f"Werkstück-Nullpunkts in Maschinenkoordinaten  ·  Doppelklick auf NR aktiviert")
+        self.info.setText(_t('Aktiver Bezugspunkt: {0}  ·  Werte = Lage des Werkstück-Nullpunkts in Maschinenkoordinaten  ·  Doppelklick auf NR aktiviert').format(preset_name(pt.active)))
         self._filling = False
 
     def _changed(self, it):
@@ -110,7 +111,7 @@ class PresetTableWS(Workspace):
         try:
             v = float(it.text().replace(",", ".").replace("+", ""))
         except ValueError:
-            self.ctrl.notify("error", f"Bezugspunkt {r}: '{it.text()}' ist keine Zahl")
+            self.ctrl.notify("error", _t("Bezugspunkt {0}: '{1}' ist keine Zahl").format(r, it.text()))
             self.refresh()
             return
         if name == "ROT":
@@ -139,7 +140,7 @@ class PresetTableWS(Workspace):
 class DatumSetWS(Workspace):
     """Bezugspunkt setzen (Handbetrieb): aktuelle Werkzeugposition bekommt den eingegebenen Wert."""
 
-    title = "Bezugspunkt setzen"
+    title = _t("Bezugspunkt setzen")
     key = "datumset"
 
     def __init__(self, ctrl):
@@ -149,9 +150,9 @@ class DatumSetWS(Workspace):
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(12, 8, 12, 8)
         top = QHBoxLayout()
-        top.addWidget(QLabel("In Bezugspunkt:"))
+        top.addWidget(QLabel(_t("In Bezugspunkt:")))
         self.target = QComboBox()
-        self.target.addItem("aktiver Bezugspunkt", None)
+        self.target.addItem(_t("aktiver Bezugspunkt"), None)
         for nr in range(ROWS):
             self.target.addItem(preset_name(nr), nr)
         top.addWidget(self.target)
@@ -161,7 +162,7 @@ class DatumSetWS(Workspace):
         lay.addLayout(top)
         grid = QGridLayout()
         grid.setHorizontalSpacing(10)
-        hdr = [("Achse", 0), ("IST", 1), ("Neuer Wert", 2)]
+        hdr = [(_t("Achse"), 0), (_t("IST"), 1), (_t("Neuer Wert"), 2)]
         for t, c in hdr:
             lab = QLabel(t)
             lab.setStyleSheet("color: gray")
@@ -180,10 +181,10 @@ class DatumSetWS(Workspace):
             ed.setPlaceholderText(f"{ax}=")
             ed.setAlignment(Qt.AlignRight)
             ed.returnPressed.connect(lambda a=ax: self.apply([a]))
-            b = QPushButton(f"{ax} setzen")
+            b = QPushButton(_t("{0} setzen").format(ax))
             b.clicked.connect(lambda _=False, a=ax: self.apply([a]))
             z = QPushButton("0")
-            z.setToolTip(f"{ax} = 0 setzen")
+            z.setToolTip(_t("{0} = 0 setzen").format(ax))
             z.setFixedWidth(40)
             z.clicked.connect(lambda _=False, a=ax: self.apply([a], zero=True))
             grid.addWidget(name, r, 0)
@@ -196,15 +197,15 @@ class DatumSetWS(Workspace):
         grid.setColumnStretch(2, 1)
         lay.addLayout(grid)
         btns = QHBoxLayout()
-        for text, slot in (("Alle Eingaben übernehmen", lambda: self.apply(self.axes)),
+        for text, slot in ((_t("Alle Eingaben übernehmen"), lambda: self.apply(self.axes)),
                            ("X Y Z = 0", lambda: self.apply([a for a in "XYZ" if a in self.axes], zero=True))):
             b = QPushButton(text)
             b.clicked.connect(slot)
             btns.addWidget(b)
         btns.addStretch(1)
         lay.addLayout(btns)
-        hint = QLabel("Die aktuelle Position des Werkzeugs (in Z die Werkzeugspitze) erhält den eingegebenen "
-                      "Wert; der Bezugspunkt wird in die Tabelle geschrieben (G10 L20).")
+        hint = QLabel(_t("Die aktuelle Position des Werkzeugs (in Z die Werkzeugspitze) erhält den eingegebenen "
+                      "Wert; der Bezugspunkt wird in die Tabelle geschrieben (G10 L20)."))
         hint.setWordWrap(True)
         hint.setStyleSheet("color: gray")
         lay.addWidget(hint)
@@ -220,10 +221,10 @@ class DatumSetWS(Workspace):
             try:
                 vals[a] = float(txt)
             except ValueError:
-                self.ctrl.notify("error", f"{a}: '{txt}' ist keine Zahl")
+                self.ctrl.notify("error", _t("{0}: '{1}' ist keine Zahl").format(a, txt))
                 return
         if not vals:
-            self.ctrl.notify("info", "Keinen Wert eingegeben")
+            self.ctrl.notify("info", _t("Keinen Wert eingegeben"))
             return
         if self.ctrl.set_datum(vals, self.target.currentData()):
             for a in vals:
@@ -232,7 +233,7 @@ class DatumSetWS(Workspace):
     def on_state(self, st):
         for ax, (ist, _) in self.rows.items():
             ist.setText(f"{st.actual[AXES.index(ax)]:+.3f}")
-        self.active_lbl.setText(f"Aktiv: Bezugspunkt {preset_name(max(0, st.g5x_index - 1))}")
+        self.active_lbl.setText(_t('Aktiv: Bezugspunkt {0}').format(preset_name(max(0, st.g5x_index - 1))))
 
 
 class GcodeMdiWS(Workspace):
@@ -243,7 +244,7 @@ class GcodeMdiWS(Workspace):
 
     def __init__(self, ctrl):
         super().__init__(ctrl)
-        self.head_label.setText("MDI – G-Code direkt")
+        self.head_label.setText(_t("MDI – G-Code direkt"))
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(6, 6, 6, 6)
         self.hist = QListWidget()
@@ -262,13 +263,13 @@ class GcodeMdiWS(Workspace):
         self.entry.returnPressed.connect(self.execute)
         self.entry.installEventFilter(self)
         row.addWidget(self.entry, 1)
-        b = QPushButton("Ausführen")
+        b = QPushButton(_t("Ausführen"))
         b.clicked.connect(self.execute)
         row.addWidget(b)
         lay.addLayout(row)
         self._hpos = -1
-        hint = QLabel("Enter führt die Zeile sofort aus (LinuxCNC-G-Code, auch mehrere Sätze mit ';' getrennt). "
-                      "↑/↓ blättert im Verlauf, Doppelklick übernimmt.")
+        hint = QLabel(_t("Enter führt die Zeile sofort aus (LinuxCNC-G-Code, auch mehrere Sätze mit ';' getrennt). "
+                      "↑/↓ blättert im Verlauf, Doppelklick übernimmt."))
         hint.setWordWrap(True)
         hint.setStyleSheet("color: gray")
         lay.addWidget(hint)

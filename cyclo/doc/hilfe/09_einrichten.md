@@ -46,6 +46,7 @@ M128 = M428                  # M-Funktion für TCPM ein (Remap/switchkins)
 M129 = M429                  # TCPM aus
 TCP_PIN = kinstype.is-1      # HAL-Pin, der aktive TCP-Kinematik meldet
 NICE = 5                     # Priorität der Oberfläche hinter task/io/halui (0 = gleich, 10 = noch weiter hinten)
+LANGUAGE = de                # Vorgabesprache der Oberfläche (de, en); die Auswahl unter Einstell. hat Vorrang
 
 [CYCLO_FILES]                  # weitere Ablagen unter "Dateien" (Knöpfe über dem Ordnerbaum)
 ROOT = Server | /mnt/datenpool/NC_Files    # Name | Pfad, mehrfach möglich
@@ -65,6 +66,25 @@ Dialogprogramme lassen sich auch in Axis öffnen: `[FILTER] PROGRAM_EXTENSION = 
 **Nullpunkte und Werkzeuge im Repo:** Dateien, die LinuxCNC im Betrieb schreibt (`PARAMETER_FILE`,
 `TOOL_TABLE`), gehören nicht in Git. Im Repo liegt dafür `<datei>.vorlage`; fehlt die echte Datei,
 legt `cyclo-start` sie beim Start daraus an.
+
+## Sprache
+
+**Einstell. → Sprache / Language** wählt die Sprache der Oberfläche (Deutsch, English). Gewechselt wird
+beim Neustart der Oberfläche – die Frage danach kommt gleich; LinuxCNC läuft dabei weiter. Die Auswahl gilt
+für den Benutzer (`~/.config/lcnc-cyclo/language`); ohne Auswahl gilt `[CYCLO] LANGUAGE` aus der INI,
+sonst Deutsch. Für einen Test genügt auch `CYCLO_LANG=en`.
+
+Die Programme bleiben in jeder Sprache gleich (`TOOL CALL`, `L X+10`, `CYCL DEF 200 BOHREN` …), ein
+deutsch geschriebenes Programm läuft also auch unter der englischen Oberfläche. Nur die Kurzkommentare
+hinter den Q-Parametern schreibt das Formular in der eingestellten Sprache; beim Einlesen sind sie egal.
+Meldungen von LinuxCNC selbst kommen in der Sprache von LinuxCNC. Die Hilfe gibt es bisher nur auf
+Deutsch.
+
+**Übersetzungen pflegen:** Die Texte stehen deutsch im Code (`_t("…")`), die Übersetzungen in
+`cyclo/cyclo/locale/<sprache>.po` – bearbeitbar z. B. mit Poedit. Nach Änderungen am Code gleicht
+`python3 tools/i18n_extract.py` die Dateien ab; `--missing en` listet, was noch fehlt. Eine neue Sprache:
+`.po`-Datei anlegen und in `cyclo/i18n.py` bei `LANGUAGES` eintragen. Fehlt eine Übersetzung, erscheint
+der deutsche Text. Eigene Seiten (`seiten/*.py`) können dasselbe nutzen: `from cyclo.i18n import _t`.
 
 ## Maschinenparameter
 

@@ -19,11 +19,33 @@ Antriebe erst selbst referenzieren müssen, bevor LinuxCNC (und damit EtherCAT) 
 ``|`` in MESSAGE beginnt eine neue Zeile.
 """
 
+
 import os
 import re
 import shutil
 import subprocess
 import sys
+
+
+def _find_i18n():
+    """Übersetzungen der Oberfläche nutzen, wenn das Paket gefunden wird (sonst Deutsch)."""
+    here = os.path.dirname(os.path.realpath(__file__))
+    for p in (os.path.join(here, "..", "cyclo"), os.path.join(here, "..")):
+        if os.path.isfile(os.path.join(p, "cyclo", "i18n.py")):
+            sys.path.insert(0, os.path.abspath(p))
+            break
+    try:
+        from cyclo import i18n
+        return i18n
+    except ImportError:
+        return None
+
+
+_I18N = _find_i18n()
+
+
+def _t(text):
+    return _I18N.tr(text) if _I18N else text
 
 
 def read_ini(path):
@@ -59,7 +81,7 @@ def seed_runtime_files(ini_path):
         path = os.path.join(base, os.path.expanduser(name))
         if not os.path.exists(path) and os.path.exists(path + ".vorlage"):
             _sh.copyfile(path + ".vorlage", path)
-            print(f"lcnc-cyclo-start: {name} aus Vorlage angelegt", file=sys.stderr)
+            print(_t('lcnc-cyclo-start: {0} aus Vorlage angelegt').format(name), file=sys.stderr)
 
 
 def pre_start(ini_path, cfg) -> bool:
@@ -86,7 +108,7 @@ def pre_start(ini_path, cfg) -> bool:
     msg.setWordWrap(True)
     msg.setFont(QFont(msg.font().family(), 12))
     lay.addWidget(msg)
-    cfg_lbl = QLabel(f"Konfiguration: {ini_path}", styleSheet="color: gray")
+    cfg_lbl = QLabel(_t('Konfiguration: {0}').format(ini_path), styleSheet="color: gray")
     cfg_lbl.setWordWrap(True)
     lay.addWidget(cfg_lbl)
     status = QLabel()
@@ -95,8 +117,8 @@ def pre_start(ini_path, cfg) -> bool:
     lay.addWidget(status)
     row = QHBoxLayout()
     row.addStretch(1)
-    cancel = QPushButton("Abbrechen")
-    start = QPushButton("LinuxCNC starten")
+    cancel = QPushButton(_t("Abbrechen"))
+    start = QPushButton(_t("LinuxCNC starten"))
     start.setDefault(True)
     for b in (cancel, start):
         b.setMinimumSize(170, 44)
@@ -119,9 +141,9 @@ def pre_start(ini_path, cfg) -> bool:
             ok, out = False, [str(e)]
         state["ok"] = ok
         detail = f" – {out[-1]}" if out else ""
-        status.setText(("✔ bereit" if ok else "… noch nicht bereit") + detail)
+        status.setText(("✔ bereit" if ok else _t("… noch nicht bereit")) + detail)
         status.setStyleSheet("color: #2e9a47" if ok else "color: #e8a317")
-        start.setText("LinuxCNC starten" if ok else "Trotzdem starten")
+        start.setText(_t("LinuxCNC starten") if ok else _t("Trotzdem starten"))
         if ok and auto:
             dlg.accept()
 
@@ -140,8 +162,10 @@ def main(argv):
         return 0 if len(argv) >= 2 else 2
     ini = os.path.abspath(os.path.expanduser(argv[1]))
     if not os.path.isfile(ini):
-        print(f"lcnc-cyclo-start: INI-Datei nicht gefunden: {ini}", file=sys.stderr)
+        print(_t('lcnc-cyclo-start: INI-Datei nicht gefunden: {0}').format(ini), file=sys.stderr)
         return 2
+    if _I18N:
+        _I18N.init(ini)
     seed_runtime_files(ini)
     cfg = read_ini(ini).get("CYCLO_START")
     if cfg and os.environ.get("CYCLO_SKIP_PRESTART") != "1":
@@ -149,7 +173,7 @@ def main(argv):
             return 1
     lcnc = shutil.which("linuxcnc")
     if not lcnc:
-        print("lcnc-cyclo-start: 'linuxcnc' nicht gefunden (rip-environment geladen?)", file=sys.stderr)
+        print(_t("lcnc-cyclo-start: 'linuxcnc' nicht gefunden (rip-environment geladen?)"), file=sys.stderr)
         return 2
     os.execv(lcnc, ["linuxcnc", ini] + argv[2:])
 

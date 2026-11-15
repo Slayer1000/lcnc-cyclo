@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from . import catalog
+from ..i18n import N_
 
 # Gruppen in der Reihenfolge der Auswahl "NC-Funktion einfügen"
 _GROUP_KEYS = list(catalog.GROUP_NAMES)
@@ -128,7 +129,8 @@ def template_for(num: int) -> str:
 
 
 # --------------------------------------------------------------------------- Formular-Gruppen
-GROUPS = ("Geometrie", "Standard", "Erweitert", "Sicherheit")
+GROUPS = ("Geometrie", "Standard", "Erweitert", "Sicherheit")   # Kennungen; Anzeige über _t()
+_GROUP_NAMES = (N_("Geometrie"), N_("Standard"), N_("Erweitert"), N_("Sicherheit"))
 
 
 def param_group(p: CycleParam) -> str:

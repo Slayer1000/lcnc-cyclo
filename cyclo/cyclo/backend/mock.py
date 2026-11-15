@@ -7,6 +7,8 @@ maschine unter configs/sim/cyclo/ mit LinuxCNC starten.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import os
 import re
 import time
@@ -16,7 +18,7 @@ from .base import Backend, MachineState, Message
 
 
 class MockBackend(Backend):
-    name = "Simulation (ohne LinuxCNC)"
+    name = _t("Simulation (ohne LinuxCNC)")
 
     def __init__(self, axes="XYZAC", tool_table: str | None = None, subroutine_path=None):
         self.subpath = subroutine_path or []
@@ -112,7 +114,7 @@ class MockBackend(Backend):
 
     def home(self, joint=-1):
         if not self.state.machine_on:
-            self._msgs.append(Message("error", "Maschine nicht eingeschaltet"))
+            self._msgs.append(Message("error", _t("Maschine nicht eingeschaltet")))
             return
         for i, _ in enumerate(self.state.axes):
             if joint in (-1, i):
@@ -131,7 +133,7 @@ class MockBackend(Backend):
 
     def mdi(self, lines):
         if not self.state.machine_on:
-            self._msgs.append(Message("error", "Maschine nicht eingeschaltet"))
+            self._msgs.append(Message("error", _t("Maschine nicht eingeschaltet")))
             return
         lines = [ln for ln in lines if not self._coord_word(ln)]
         if not lines:
@@ -186,7 +188,7 @@ class MockBackend(Backend):
 
     def run(self, start_line=0, single_block=False):
         if not self.state.machine_on:
-            self._msgs.append(Message("error", "Maschine nicht eingeschaltet"))
+            self._msgs.append(Message("error", _t("Maschine nicht eingeschaltet")))
             return
         self.state.task_mode = "auto"
         self._single = single_block

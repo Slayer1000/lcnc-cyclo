@@ -13,35 +13,37 @@ Die PC-Belegung lässt sich in der INI überschreiben, z. B.::
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QKeySequence
 
 # Aktion -> (Beschriftung der Steuerungstaste, Beschreibung)
 ACTIONS = {
-    "APPR DEP": ("APPR\nDEP", "Kontur anfahren/verlassen"),
-    "FK": ("FK", "Freie Konturprogrammierung"),
-    "CHF": ("CHF", "Fase"),
-    "L": ("L", "Gerade"),
-    "CR": ("CR", "Kreisbahn mit Radius"),
-    "RND": ("RND", "Rundung"),
-    "CT": ("CT", "Kreisbahn tangential"),
-    "CC": ("CC", "Kreismittelpunkt / Pol"),
-    "C": ("C", "Kreisbahn um CC"),
-    "TOUCH PROBE": ("TOUCH\nPROBE", "Tastsystemzyklus"),
-    "CYCL DEF": ("CYCL\nDEF", "Zyklus definieren"),
-    "CYCL CALL": ("CYCL\nCALL", "Zyklus aufrufen"),
-    "LBL SET": ("LBL\nSET", "Label setzen"),
-    "LBL CALL": ("LBL\nCALL", "Label aufrufen"),
-    "STOP": ("STOP", "Programmhalt"),
-    "TOOL DEF": ("TOOL\nDEF", "Werkzeug vorauswählen"),
-    "TOOL CALL": ("TOOL\nCALL", "Werkzeug aufrufen"),
-    "SPEC FCT": ("SPEC\nFCT", "Sonderfunktionen"),
-    "PGM CALL": ("PGM\nCALL", "Programm aufrufen"),
-    "ENT": ("ENT", "Eingabe übernehmen"),
-    "NO ENT": ("NO\nENT", "Parameter weglassen"),
-    "END": ("END ▢", "Satz beenden"),
-    "DEL": ("DEL", "Dialog abbrechen / Satz löschen"),
-    "GOTO": ("GOTO", "Auswahlliste / Satz ändern"),
+    "APPR DEP": ("APPR\nDEP", _t("Kontur anfahren/verlassen")),
+    "FK": ("FK", _t("Freie Konturprogrammierung")),
+    "CHF": ("CHF", _t("Fase")),
+    "L": ("L", _t("Gerade")),
+    "CR": ("CR", _t("Kreisbahn mit Radius")),
+    "RND": ("RND", _t("Rundung")),
+    "CT": ("CT", _t("Kreisbahn tangential")),
+    "CC": ("CC", _t("Kreismittelpunkt / Pol")),
+    "C": ("C", _t("Kreisbahn um CC")),
+    "TOUCH PROBE": ("TOUCH\nPROBE", _t("Tastsystemzyklus")),
+    "CYCL DEF": ("CYCL\nDEF", _t("Zyklus definieren")),
+    "CYCL CALL": ("CYCL\nCALL", _t("Zyklus aufrufen")),
+    "LBL SET": ("LBL\nSET", _t("Label setzen")),
+    "LBL CALL": ("LBL\nCALL", _t("Label aufrufen")),
+    "STOP": ("STOP", _t("Programmhalt")),
+    "TOOL DEF": ("TOOL\nDEF", _t("Werkzeug vorauswählen")),
+    "TOOL CALL": ("TOOL\nCALL", _t("Werkzeug aufrufen")),
+    "SPEC FCT": ("SPEC\nFCT", _t("Sonderfunktionen")),
+    "PGM CALL": ("PGM\nCALL", _t("Programm aufrufen")),
+    "ENT": ("ENT", _t("Eingabe übernehmen")),
+    "NO ENT": ("NO\nENT", _t("Parameter weglassen")),
+    "END": ("END ▢", _t("Satz beenden")),
+    "DEL": ("DEL", _t("Dialog abbrechen / Satz löschen")),
+    "GOTO": ("GOTO", _t("Auswahlliste / Satz ändern")),
 }
 
 # Standard-Belegung PC-Tastatur (nur im Dialog-Editor, außerhalb einer Eingabe)

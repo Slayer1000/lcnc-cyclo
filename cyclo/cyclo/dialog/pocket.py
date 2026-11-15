@@ -17,6 +17,8 @@ konturparallel mit kleiner Zustellung), Restmaterial (Q438), Zustellstrategie Q5
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 
 from .cyclegen import CycleError, Emit, P, Tool, fmt
@@ -60,7 +62,7 @@ def _corners(poly, kind, size):
             continue
         d = size / math.tan(ang / 2)
         if d > min(la, lb) / 2 + 1e-9:
-            raise CycleError(f"Eckenradius {size:g} zu groß für die Figur")
+            raise CycleError(_t('Eckenradius {0:g} zu groß für die Figur').format(size))
         t1 = (p1[0] + ua[0] * d, p1[1] + ua[1] * d)
         bis = (ua[0] + ub[0], ua[1] + ub[1])
         lbis = math.hypot(*bis)
@@ -80,7 +82,7 @@ def figure_polygon(num: int, v: P, px: float, py: float):
     if num == 1271:
         a, b = v.n(218), v.n(219)
         if a <= 0 or b <= 0:
-            raise CycleError("Seitenlängen Q218/Q219 müssen positiv sein")
+            raise CycleError(_t("Seitenlängen Q218/Q219 müssen positiv sein"))
         off = {0: (0, 0), 1: (a / 2, b / 2), 2: (-a / 2, b / 2), 3: (-a / 2, -b / 2), 4: (a / 2, -b / 2)}
         dx, dy = off.get(int(v.n(367, 0)), (0, 0))
         cx, cy = px + dx, py + dy
@@ -94,7 +96,7 @@ def figure_polygon(num: int, v: P, px: float, py: float):
     elif num == 1272:
         r = v.n(223) / 2
         if r <= 0:
-            raise CycleError("Kreisdurchmesser Q223 muss positiv sein")
+            raise CycleError(_t("Kreisdurchmesser Q223 muss positiv sein"))
         off = {0: (0, 0), 1: (0, -r), 2: (-r, 0), 3: (0, r), 4: (r, 0)}
         dx, dy = off.get(int(v.n(367, 0)), (0, 0))
         cx, cy = px + dx, py + dy
@@ -102,7 +104,7 @@ def figure_polygon(num: int, v: P, px: float, py: float):
     elif num == 1273:
         L, W = v.n(218), v.n(219)
         if W <= 0 or L < W:
-            raise CycleError("Nutbreite Q219 muss positiv und höchstens so groß wie die Nutlänge Q218 sein")
+            raise CycleError(_t("Nutbreite Q219 muss positiv und höchstens so groß wie die Nutlänge Q218 sein"))
         off = {0: 0, 1: L / 2, 2: L / 2 - W / 2, 3: -(L / 2 - W / 2), 4: -L / 2}
         cx, cy = px + off.get(int(v.n(367, 0)), 0), py
         r, h = W / 2, L / 2 - W / 2
@@ -114,7 +116,7 @@ def figure_polygon(num: int, v: P, px: float, py: float):
     else:  # 1278 Vieleck
         n = int(v.n(572))
         if n < 3:
-            raise CycleError("Anzahl der Ecken Q572 mindestens 3")
+            raise CycleError(_t("Anzahl der Ecken Q572 mindestens 3"))
         d = v.n(571)
         ru = d / 2 if v.n(573, 0) else d / 2 / math.cos(math.pi / n)  # Umkreisradius
         cx, cy = px, py
@@ -188,7 +190,7 @@ def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
     allow = data.n(368, 0)
     surf, depth = data.n(203), data.n(201)
     if depth >= 0:
-        raise CycleError("Tiefe Q201 muss negativ sein")
+        raise CycleError(_t("Tiefe Q201 muss negativ sein"))
     bottom = surf + depth + data.n(369, 0)
     safe = surf + p.n(200, 2)
     clear = max(data.n(260, safe), safe)
@@ -196,7 +198,7 @@ def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
     climb = p.n(351, 1) >= 0
     levels = loops_for(reg, R + allow, k, ccw_pocket=climb)
     if not levels:
-        raise CycleError("Werkzeug zu groß für die Kontur")
+        raise CycleError(_t("Werkzeug zu groß für die Kontur"))
     allowed = levels[0][2]
     rings = []
     for _, polys, _ in (levels if open_bnd else reversed(levels)):
@@ -209,7 +211,7 @@ def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
     if s:
         e.raw(f"S{fmt(s)}")
     if not tool.angle and not open_bnd:
-        e.warn.append("Eintauchwinkel ANGLE fehlt in der Werkzeugtabelle – Werkzeug taucht senkrecht ein")
+        e.warn.append(_t("Eintauchwinkel ANGLE fehlt in der Werkzeugtabelle – Werkzeug taucht senkrecht ein"))
     reg_f = [_flt(path) for path in reg]
     e.rapid_z(clear)
     prev_z = surf
@@ -261,7 +263,7 @@ def floor_273(e: Emit, reg, tool: Tool, p: P, data: P):
     k = max(p.n(370, 1.0), 0.04) * R
     levels = loops_for(reg, R + data.n(368, 0), k, ccw_pocket=True)
     if not levels:
-        raise CycleError("Werkzeug zu groß für die Kontur")
+        raise CycleError(_t("Werkzeug zu groß für die Kontur"))
     allowed = levels[0][2]
     rings = [poly for _, polys, _ in reversed(levels) for poly in polys]
     f = p.f(385)
@@ -290,7 +292,7 @@ def _wall_passes(e: Emit, reg, dist, approach, levels_z, safe, clear, f_in, f_mi
     """Konturparallele Wandbahnen im Abstand dist, Anfahren aus der Fläche heraus."""
     lv = loops_for(reg, dist, 1.0, ccw_pocket=climb)
     if not lv:
-        raise CycleError("Werkzeug zu groß für die Kontur")
+        raise CycleError(_t("Werkzeug zu groß für die Kontur"))
     inner = offset(reg, dist + approach)
     inner_pts = [p for path in inner for p in _flt(path)]
     e.rapid_z(clear)
@@ -329,14 +331,14 @@ def chamfer_277(e: Emit, reg, tool: Tool, p: P, data: P):
     surf = data.n(203)
     tip = p.n(353)
     if tip >= 0:
-        raise CycleError("Q353 Tiefe Werkzeugspitze muss negativ sein")
+        raise CycleError(_t("Q353 Tiefe Werkzeugspitze muss negativ sein"))
     half = p.n(354, 0) or (tool.t_angle / 2 if tool.t_angle else 0)
     if not half:
-        raise CycleError("Fasenwinkel: Q354 angeben oder T-ANGLE in der Werkzeugtabelle eintragen")
+        raise CycleError(_t("Fasenwinkel: Q354 angeben oder T-ANGLE in der Werkzeugtabelle eintragen"))
     rs = abs(tip) * math.tan(math.radians(half))  # Kegelradius an der Oberfläche
     d = rs - p.n(359)
     if d <= 0.01:
-        raise CycleError("Werkzeugspitze zu flach für die Fasenbreite (Q353 tiefer oder Q359 kleiner)")
+        raise CycleError(_t("Werkzeugspitze zu flach für die Fasenbreite (Q353 tiefer oder Q359 kleiner)"))
     safe = surf + p.n(200, 2)
     clear = max(data.n(260, safe), safe)
     f = p.f(207)
@@ -355,6 +357,6 @@ def ocm_cycle(num: int, p: P, data: P, reg, tool: Tool, e: Emit, open_bnd: bool)
     elif num == 277:
         chamfer_277(e, reg, tool, p, data)
     else:
-        raise CycleError(f"Konturtaschen-Zyklus {num} nicht vorgesehen")
+        raise CycleError(_t('Konturtaschen-Zyklus {0} nicht vorgesehen').format(num))
     if p.n(438, -1) > 0:
-        e.warn.append("Q438 Ausräumwerkzeug (Restmaterial) wird noch nicht ausgewertet")
+        e.warn.append(_t("Q438 Ausräumwerkzeug (Restmaterial) wird noch nicht ausgewertet"))

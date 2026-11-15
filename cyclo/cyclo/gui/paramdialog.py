@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import os
 import shutil
 import subprocess
@@ -15,14 +17,14 @@ from PyQt5.QtWidgets import (QDialog, QHBoxLayout, QHeaderView, QLabel, QLineEdi
 from .. import machineparams as mp
 
 
-LEVEL_TITLE = {mp.USER: "Anwenderparameter", mp.MACHINE: "Maschinenparameter"}
+LEVEL_TITLE = {mp.USER: _t("Anwenderparameter"), mp.MACHINE: _t("Maschinenparameter")}
 
 
 class ParamDialog(QDialog):
     def __init__(self, parent, ctrl):
         super().__init__(parent)
         self.ctrl = ctrl
-        self.setWindowTitle("Maschinenparameter")
+        self.setWindowTitle(_t("Maschinenparameter"))
         self.resize(1200, 760)
         self.ini_path = ctrl.ini_path
         self.ini = mp.IniText(self.ini_path) if self.ini_path and os.path.isfile(self.ini_path) else None
@@ -33,13 +35,13 @@ class ParamDialog(QDialog):
 
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
-        top.addWidget(QLabel("Schlüsselzahl:"))
+        top.addWidget(QLabel(_t("Schlüsselzahl:")))
         self.code = QLineEdit()
         self.code.setEchoMode(QLineEdit.Password)
         self.code.setMaximumWidth(160)
         self.code.returnPressed.connect(self._unlock)
         top.addWidget(self.code)
-        b = QPushButton("Freigeben")
+        b = QPushButton(_t("Freigeben"))
         b.clicked.connect(self._unlock)
         top.addWidget(b)
         self.lock_label = QLabel()
@@ -67,7 +69,7 @@ class ParamDialog(QDialog):
         rl = QVBoxLayout(right)
         rl.setContentsMargins(0, 0, 0, 0)
         self.table = QTableWidget(0, 4)
-        self.table.setHorizontalHeaderLabels(["Parameter", "Wert", "Einheit", "INI"])
+        self.table.setHorizontalHeaderLabels([_t("Parameter"), _t("Wert"), _t("Einheit"), "INI"])
         h = self.table.horizontalHeader()
         h.setSectionResizeMode(0, QHeaderView.Stretch)
         h.setSectionResizeMode(1, QHeaderView.ResizeToContents)
@@ -86,14 +88,14 @@ class ParamDialog(QDialog):
         lay.addWidget(split, 1)
 
         bottom = QHBoxLayout()
-        self.info = QLabel(f"Datei: {self.ini_path}" if self.ini else
-                           "Keine INI-Datei (Simulation ohne LinuxCNC) – Parameter nur mit LinuxCNC änderbar.")
+        self.info = QLabel(_t('Datei: {0}').format(self.ini_path) if self.ini else
+                           _t("Keine INI-Datei (Simulation ohne LinuxCNC) – Parameter nur mit LinuxCNC änderbar."))
         self.info.setStyleSheet("color: gray")
         bottom.addWidget(self.info, 1)
-        self.save_btn = QPushButton("Speichern")
+        self.save_btn = QPushButton(_t("Speichern"))
         self.save_btn.setMinimumHeight(40)
         self.save_btn.clicked.connect(self._save)
-        close = QPushButton("Schließen")
+        close = QPushButton(_t("Schließen"))
         close.setMinimumHeight(40)
         close.clicked.connect(self.reject)
         bottom.addWidget(self.save_btn)
@@ -110,7 +112,7 @@ class ParamDialog(QDialog):
         c = self.code.text().strip()
         hit = [lv for lv, code in self.codes.items() if c == code]
         if not hit:
-            QMessageBox.warning(self, "Maschinenparameter", "Schlüsselzahl falsch.")
+            QMessageBox.warning(self, _t("Maschinenparameter"), _t("Schlüsselzahl falsch."))
             return
         self.unlocked.add(mp.USER)
         if mp.MACHINE in hit:
@@ -121,9 +123,9 @@ class ParamDialog(QDialog):
 
     def _update_lock(self):
         if not self.unlocked:
-            self.lock_label.setText("Nur Anzeige – zum Ändern Schlüsselzahl eingeben.")
+            self.lock_label.setText(_t("Nur Anzeige – zum Ändern Schlüsselzahl eingeben."))
         else:
-            self.lock_label.setText("Freigegeben: " + ", ".join(LEVEL_TITLE[lv] for lv in sorted(self.unlocked)))
+            self.lock_label.setText(_t("Freigegeben: ") + ", ".join(LEVEL_TITLE[lv] for lv in sorted(self.unlocked)))
         self.save_btn.setEnabled(bool(self.ini) and bool(self.unlocked))
 
     # -- Tabelle
@@ -144,7 +146,7 @@ class ParamDialog(QDialog):
             val.setFont(f)
             if p.value is None and p.new is None:
                 val.setForeground(QColor("gray"))
-                val.setToolTip("nicht gesetzt (LinuxCNC-Vorgabe)")
+                val.setToolTip(_t("nicht gesetzt (LinuxCNC-Vorgabe)"))
             unit = QTableWidgetItem(p.unit)
             unit.setFlags(Qt.ItemIsEnabled)
             ref = QTableWidgetItem(p.ini_ref)
@@ -158,8 +160,7 @@ class ParamDialog(QDialog):
     def _show_help(self, r):
         if 0 <= r < len(self._rows):
             p = self._rows[r]
-            self.help.setText(f"<b>{p.label}</b> – {p.help or ''}<br><span style='color:gray'>{p.ini_ref}"
-                              f"{'' if p.factor == 1 else f' (in der INI pro Sekunde, hier pro Minute)'}</span>")
+            self.help.setText(_t("<b>{0}</b> – {1}<br><span style='color:gray'>{2}{3}</span>").format(p.label, p.help or '', p.ini_ref, '' if p.factor == 1 else _t(' (in der INI pro Sekunde, hier pro Minute)')))
 
     def _edited(self, item):
         if item.column() != 1:
@@ -168,7 +169,7 @@ class ParamDialog(QDialog):
         text = item.text().strip()
         err = p.check(text) if text else None
         if err:
-            QMessageBox.warning(self, "Maschinenparameter", err)
+            QMessageBox.warning(self, _t("Maschinenparameter"), err)
             self.table.blockSignals(True)
             item.setText(p.shown())
             self.table.blockSignals(False)
@@ -182,11 +183,11 @@ class ParamDialog(QDialog):
     def _save(self):
         changed = [p for p in self.params if p.new is not None]
         if not changed:
-            QMessageBox.information(self, "Maschinenparameter", "Nichts geändert.")
+            QMessageBox.information(self, _t("Maschinenparameter"), _t("Nichts geändert."))
             return
         lines = "\n".join(f"• {p.group}: {p.label}: {p.shown_original() or '–'} → {p.new} {p.unit}" for p in changed)
-        if QMessageBox.question(self, "Maschinenparameter speichern",
-                                f"Folgende Werte in {os.path.basename(self.ini_path)} schreiben?\n\n{lines}") \
+        if QMessageBox.question(self, _t("Maschinenparameter speichern"),
+                                _t('Folgende Werte in {0} schreiben?\n\n{1}').format(os.path.basename(self.ini_path), lines)) \
                 != QMessageBox.Yes:
             return
         mp.apply(self.ini, changed)
@@ -194,9 +195,8 @@ class ParamDialog(QDialog):
         for p in changed:
             p.value, p.new = p.to_ini(p.new), None
         self._show_group(self.tree.currentItem())
-        msg = (f"Gespeichert. Sicherung: {os.path.basename(backup)}\n\n"
-               "LinuxCNC liest diese Werte nur beim Start. Jetzt neu starten?")
-        if QMessageBox.question(self, "Maschinenparameter", msg) == QMessageBox.Yes:
+        msg = (_t('Gespeichert. Sicherung: {0}\n\nLinuxCNC liest diese Werte nur beim Start. Jetzt neu starten?').format(os.path.basename(backup)))
+        if QMessageBox.question(self, _t("Maschinenparameter"), msg) == QMessageBox.Yes:
             from . import system
 
             self.accept()
@@ -208,12 +208,12 @@ def tools(ini_path):
     """(Titel, Befehl) der LinuxCNC-Werkzeuge, die es in dieser Installation gibt."""
     tcl = os.environ.get("LINUXCNC_TCL_DIR", "")
     cand = [
-        ("HAL-Anzeige (halshow)", ["halshow"] if shutil.which("halshow") else [os.path.join(tcl, "bin", "halshow.tcl")]),
-        ("HAL-Oszilloskop (halscope)", ["halscope", "--", "-ini", ini_path or ""]),
-        ("HAL-Messgerät (halmeter)", ["halmeter"]),
-        ("Achsen einstellen / PID (emccalib)", [os.path.join(tcl, "bin", "emccalib.tcl"), "--", "-ini", ini_path or ""]
+        (_t("HAL-Anzeige (halshow)"), ["halshow"] if shutil.which("halshow") else [os.path.join(tcl, "bin", "halshow.tcl")]),
+        (_t("HAL-Oszilloskop (halscope)"), ["halscope", "--", "-ini", ini_path or ""]),
+        (_t("HAL-Messgerät (halmeter)"), ["halmeter"]),
+        (_t("Achsen einstellen / PID (emccalib)"), [os.path.join(tcl, "bin", "emccalib.tcl"), "--", "-ini", ini_path or ""]
          if tcl else ["emccalib"]),
-        ("Latenztest", ["latency-histogram", "--nobase", "--sbinterval", "1000000"]),
+        (_t("Latenztest"), ["latency-histogram", "--nobase", "--sbinterval", "1000000"]),
     ]
     # gespeicherte Watch-Listen (*.halshow) im Ordner der INI: halshow gleich damit öffnen
     if ini_path:

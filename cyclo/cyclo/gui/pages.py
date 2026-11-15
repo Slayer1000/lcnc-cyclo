@@ -24,6 +24,8 @@ Seiten ohne HAL: Anzeigen lassen sich dann zum Ausprobieren anklicken.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import importlib.util
 import json
 import os
@@ -76,15 +78,15 @@ class PinStore:
                 self.hal = hal
                 self.comp = hal.component(hal_name)
             except Exception as e:  # HAL nicht erreichbar -> ohne HAL weiter
-                self.error = f"HAL-Komponente '{hal_name}' nicht angelegt: {e}"
+                self.error = _t("HAL-Komponente '{0}' nicht angelegt: {1}").format(hal_name, e)
                 self.hal = self.comp = None
 
     def new(self, name, typ, direction):
         if typ not in _TYPES or direction not in _DIRS:
-            raise ValueError(f"Pin {name}: Typ {typ!r} / Richtung {direction!r} unbekannt")
+            raise ValueError(_t('Pin {0}: Typ {1!r} / Richtung {2!r} unbekannt').format(name, typ, direction))
         if name in self.types:
             if self.types[name] != (typ, direction):
-                raise ValueError(f"Pin {name} schon mit anderem Typ angelegt")
+                raise ValueError(_t('Pin {0} schon mit anderem Typ angelegt').format(name))
             return
         self.types[name] = (typ, direction)
         self.values[name] = False if typ == "bit" else 0
@@ -146,7 +148,7 @@ class _ClickRow(QFrame):
         self._click = on_click
         if on_click:
             self.setCursor(Qt.PointingHandCursor)
-            self.setToolTip("Ohne LinuxCNC: Klick schaltet die Anzeige zum Ausprobieren um")
+            self.setToolTip(_t("Ohne LinuxCNC: Klick schaltet die Anzeige zum Ausprobieren um"))
 
     def mousePressEvent(self, e):
         if self._click:
@@ -279,7 +281,7 @@ class Builder:
         if mdi:
             b.clicked.connect(lambda: pg.run_mdi(mdi, confirm))
         elif confirm and ref is not None:
-            raise ValueError("confirm geht nur zusammen mit mdi")
+            raise ValueError(_t("confirm geht nur zusammen mit mdi"))
         pg.guard(b, needs or ("idle" if mdi else None))
         self._add(b)
         return b
@@ -342,7 +344,7 @@ class Page(Builder):
     def pin(self, name: str, typ: str = "bit", direction: str = "in") -> PinRef:
         """Pin ``<HAL_NAME>.<seite>.<name>`` anlegen (bzw. vorhandenen holen); Typ bit/float/s32/u32."""
         if not re.fullmatch(r"[A-Za-z0-9_.-]+", name):
-            raise ValueError(f"Pin-Name {name!r}: nur Buchstaben, Ziffern, - _ .")
+            raise ValueError(_t('Pin-Name {0!r}: nur Buchstaben, Ziffern, - _ .').format(name))
         full = f"{self.key}.{name}"
         self.mgr.store.new(full, typ, direction)
         return PinRef(self.mgr.store, full, typ, direction)
@@ -426,9 +428,9 @@ class PageManager:
             page.stretch()
         except Exception:
             err = traceback.format_exc(limit=4)
-            self.errors.append(f"Seite {path}: {err.strip().splitlines()[-1]}")
+            self.errors.append(_t('Seite {0}: {1}').format(path, err.strip().splitlines()[-1]))
             page = Page(self, key, key.capitalize() + " (Fehler)")
-            page.label(f"Seite konnte nicht geladen werden:\n{path}\n\n{err}", color="#d23b2f")
+            page.label(_t('Seite konnte nicht geladen werden:\n{0}\n\n{1}').format(path, err), color="#d23b2f")
             page.stretch()
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)

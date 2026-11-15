@@ -12,6 +12,8 @@ Verbindungsfahrten außerhalb der Fläche werden über Sicherheitsabstand gefüh
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 
 from .contour import Contour, arc_sweep
@@ -27,7 +29,7 @@ SCALE = 1000.0
 
 def _need_clipper():
     if pyclipper is None:
-        raise CycleError("Python-Paket 'pyclipper' fehlt (pip install pyclipper / dnf install python3-pyclipper)")
+        raise CycleError(_t("Python-Paket 'pyclipper' fehlt (pip install pyclipper / dnf install python3-pyclipper)"))
 
 
 def _int(path):
@@ -44,7 +46,7 @@ def region(contours: list[Contour]):
     pockets = [_int(c.polyline()) for c in contours if c.is_pocket]
     islands = [_int(c.polyline()) for c in contours if not c.is_pocket]
     if not pockets:
-        raise CycleError("Zyklus 14: keine Tasche gefunden (Umlaufsinn/RL/RR prüfen)")
+        raise CycleError(_t("Zyklus 14: keine Tasche gefunden (Umlaufsinn/RL/RR prüfen)"))
     pc = pyclipper.Pyclipper()
     pc.AddPaths(pockets, pyclipper.PT_SUBJECT, True)
     if islands:
@@ -91,7 +93,7 @@ def loops_for(reg, d0, k, ccw_pocket=True):
         levels.append((d, polys, lv))
         d += k
         if len(levels) > 5000:
-            raise CycleError("zu viele Bahnen – Zustellung prüfen")
+            raise CycleError(_t("zu viele Bahnen – Zustellung prüfen"))
     return levels
 
 
@@ -113,7 +115,7 @@ def clearing_paths(reg, R, allow_side, k, climb=True):
     d0 = R + allow_side
     levels = loops_for(reg, d0, k, ccw_pocket=climb)
     if not levels:
-        raise CycleError("Werkzeug zu groß für die Kontur")
+        raise CycleError(_t("Werkzeug zu groß für die Kontur"))
     allowed = levels[0][2]
     seq = []
     for d, polys, _ in reversed(levels):
@@ -166,7 +168,7 @@ def sl_cycle(num, p: P, d20: P, contours: list[Contour], tool: Tool, tools: dict
     surf = d20.n(5)
     depth = d20.n(1)
     if depth >= 0:
-        raise CycleError("Zyklus 20: Frästiefe Q1 muss negativ sein")
+        raise CycleError(_t("Zyklus 20: Frästiefe Q1 muss negativ sein"))
     safe_z = surf + d20.n(6)
     clear_z = d20.n(7)
     climb = d20.n(9, 1) >= 0
@@ -182,7 +184,7 @@ def sl_cycle(num, p: P, d20: P, contours: list[Contour], tool: Tool, tools: dict
             e.rapid_z(safe_z)
         e.rapid_z(clear_z)
         if p.n(18, 0):
-            e.warn.append("Q18 Vorräumwerkzeug (Restmaterial) wird noch nicht ausgewertet")
+            e.warn.append(_t("Q18 Vorräumwerkzeug (Restmaterial) wird noch nicht ausgewertet"))
     elif num == 21:
         t13 = int(p.n(13, 0))
         rr = (tools.get(t13) or {}).get("R") if t13 else None
@@ -213,7 +215,7 @@ def sl_cycle(num, p: P, d20: P, contours: list[Contour], tool: Tool, tools: dict
         climb24 = p.n(9, 1) >= 0
         levels = loops_for(reg, R + p.n(14, 0), 1.0, ccw_pocket=climb24)
         if not levels:
-            raise CycleError("Werkzeug zu groß für die Kontur")
+            raise CycleError(_t("Werkzeug zu groß für die Kontur"))
         polys = levels[0][1]
         e.rapid_z(clear_z)
         for poly in polys:
@@ -226,7 +228,7 @@ def sl_cycle(num, p: P, d20: P, contours: list[Contour], tool: Tool, tools: dict
                 e.rapid_z(safe_z)
         e.rapid_z(clear_z)
     else:
-        raise CycleError(f"Zyklus {num} nicht vorgesehen")
+        raise CycleError(_t('Zyklus {0} nicht vorgesehen').format(num))
 
 
 def _reverse(el):
@@ -249,7 +251,7 @@ def contour_train(p: P, contours: list[Contour], tool: Tool, e: Emit, ct: P | No
     """
     e.rel = False
     if len(contours) != 1:
-        raise CycleError("Zyklus 25: genau ein Konturunterprogramm in Zyklus 14 angeben")
+        raise CycleError(_t("Zyklus 25: genau ein Konturunterprogramm in Zyklus 14 angeben"))
     c = contours[0]
     R = tool.r()
     allow = p.n(3, 0)
@@ -274,9 +276,9 @@ def contour_train(p: P, contours: list[Contour], tool: Tool, e: Emit, ct: P | No
     if kind == 1:
         r, a = ct.n(392, 0), math.radians(ct.n(393, 90))
         if r <= 0 or a <= 0:
-            raise CycleError("Zyklus 270: Anfahrradius Q392 und Mittelpunktswinkel Q393 müssen > 0 sein")
+            raise CycleError(_t("Zyklus 270: Anfahrradius Q392 und Mittelpunktswinkel Q393 müssen > 0 sein"))
         if comp != "R0" and r <= Rc:
-            raise CycleError(f"Zyklus 270: Anfahrradius Q392={r:g} muss größer als Werkzeugradius+Aufmaß sein")
+            raise CycleError(_t('Zyklus 270: Anfahrradius Q392={0:g} muss größer als Werkzeugradius+Aufmaß sein').format(r))
         ccw = side > 0
         ca = (p0[0] + n0[0] * r, p0[1] + n0[1] * r)
         start = _rot_about(p0, ca, -a if ccw else a)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import os
 import re
 
@@ -234,7 +236,7 @@ class DialogBar(QFrame):
             self.hint.setText("⚠ " + error)
             self.hint.setStyleSheet("color: #d23b2f; font-weight: bold")
         else:
-            self.hint.setText(step.hint + "   ·   ENT übernehmen, Umschalt+Enter NO ENT, Ende = END, Esc = abbrechen")
+            self.hint.setText(step.hint + _t("   ·   ENT übernehmen, Umschalt+Enter NO ENT, Ende = END, Esc = abbrechen"))
             self.hint.setStyleSheet("color: gray")
         self.show()
         self.input.setFocus()
@@ -246,7 +248,7 @@ class ProgramWS(Workspace):
     Für .ngc-Dateien arbeitet er als direkter LinuxCNC-G-Code-Editor.
     """
 
-    title = "Programm"
+    title = _t("Programm")
     key = "program"
     textChanged = pyqtSignal()
 
@@ -256,7 +258,7 @@ class ProgramWS(Workspace):
         pal = ctrl.palette
         self.head_label.setText(self.title)
         self.view_group = QButtonGroup(self)
-        self.btn_kt = QPushButton("Dialog")
+        self.btn_kt = QPushButton(_t("Dialog"))
         self.btn_g = QPushButton("G-Code")
         for i, b in enumerate((self.btn_kt, self.btn_g)):
             b.setCheckable(True)
@@ -264,11 +266,11 @@ class ProgramWS(Workspace):
             self.head_tools.addWidget(b)
         self.btn_kt.setChecked(True)
         self.view_group.idClicked.connect(self._switch)
-        self.btn_dialog = QPushButton("Dialog-Editor")
+        self.btn_dialog = QPushButton(_t("Dialog-Editor"))
         self.btn_dialog.setCheckable(True)
         self.btn_dialog.setChecked(True)
-        self.btn_dialog.setToolTip("Ein: Eingabe über Funktionstasten und Dialog\n"
-                                   "Aus: freier Texteditor")
+        self.btn_dialog.setToolTip(_t("Ein: Eingabe über Funktionstasten und Dialog\n"
+                                   "Aus: freier Texteditor"))
         self.btn_dialog.toggled.connect(self._dialog_mode_changed)
         self.btn_dialog.setVisible(not read_only)
         self.head_tools.insertWidget(0, self.btn_dialog)
@@ -316,12 +318,12 @@ class ProgramWS(Workspace):
         self._close_dialog()
         self.btn_dialog.setVisible(not self.read_only and not is_ngc)
         self._dialog_mode_changed(self.btn_dialog.isChecked())
-        self.btn_kt.setText("G-Code" if is_ngc else "Dialog")
+        self.btn_kt.setText("G-Code" if is_ngc else _t("Dialog"))
         self.btn_g.setVisible(not is_ngc)
         self.hl_kt.setDocument(None if is_ngc else self.edit.document())
         if is_ngc:
             self.hl_g2 = GcodeHighlighter(self.edit.document(), self.ctrl.palette)
-        self.head_label.setText(f"Programm – {os.path.basename(doc.path) if doc else ''}")
+        self.head_label.setText(_t('Programm – {0}').format(os.path.basename(doc.path) if doc else ''))
         self.show_result(doc.result if doc else None)
 
     def set_palette(self, pal):
@@ -352,7 +354,7 @@ class ProgramWS(Workspace):
                 self.msg.addItem("⚠ Simulation: " + e)
         if self.doc and self.doc.findings:
             for line, text in self.doc.findings:
-                self.msg.addItem(f"⚠ Zeile {line + 1}: {text}")
+                self.msg.addItem(_t('⚠ Zeile {0}: {1}').format(line + 1, text))
                 self.msg.item(self.msg.count() - 1).setData(Qt.UserRole, line)
                 errors.setdefault(line, text)
         self.msg.setVisible(self.msg.count() > 0)
@@ -502,8 +504,7 @@ class ProgramWS(Workspace):
         act = self.keymap.action(ev)
         if act is None:
             if ev.text() and ev.text().isprintable():
-                self.set_status(f"Taste „{ev.text()}“ ist im Dialog-Editor nicht belegt – Satz über "
-                                f"Funktionstaste beginnen (z. B. {self.keymap.label('L')} = L).", error=True)
+                self.set_status(_t('Taste „{0}“ ist im Dialog-Editor nicht belegt – Satz über Funktionstaste beginnen (z. B. {1} = L).').format(ev.text(), self.keymap.label('L')), error=True)
             return True
         self.do_action(act)
         return True
@@ -553,7 +554,7 @@ class ProgramWS(Workspace):
         elif act == "END":
             pass
         else:
-            self.set_status(f"{act.replace(chr(10), ' ')}: noch nicht verfügbar", error=True)
+            self.set_status(_t('{0}: noch nicht verfügbar').format(act.replace(chr(10), ' ')), error=True)
 
     # Satzgrenzen
     def _block_range(self, line):
@@ -605,12 +606,12 @@ class ProgramWS(Workspace):
         text = self.edit.document().findBlockByNumber(first).text()
         if first != last or re.search(r"CYCL DEF", text, re.I):
             if re.search(r"CYCL DEF", text, re.I):
-                self.set_status("Zyklus: Werte im Formular eingeben, Abschluss mit „Bestätigen“")
+                self.set_status(_t("Zyklus: Werte im Formular eingeben, Abschluss mit „Bestätigen“"))
                 return
         draft = kd.parse_line(text)
         if draft is None:
-            self.set_status("Dieser Satz kann nicht im Dialog geändert werden – Dialog-Editor ausschalten, "
-                            "um ihn als Text zu bearbeiten.", error=True)
+            self.set_status(_t("Dieser Satz kann nicht im Dialog geändert werden – Dialog-Editor ausschalten, "
+                            "um ihn als Text zu bearbeiten."), error=True)
             return
         self.dlg = {"draft": draft, "i": 0, "line": first, "new": False, "orig": text}
         self._show_step()
@@ -661,12 +662,12 @@ class ProgramWS(Workspace):
                 if missing:
                     d["i"] = missing[0]
                     self._write_draft()
-                    self._show_step("Eingabe erforderlich")
+                    self._show_step(_t("Eingabe erforderlich"))
                     return
                 if d["new"]:  # fehlende Angaben mit Vorgabewerten ergänzen
                     kd.fill_defaults(draft, kd.active_comp(self.edit.toPlainText().split("\n"), d["line"]))
                 self._write_draft()
-                self._close_dialog(f"Satz {draft.kind} übernommen")
+                self._close_dialog(_t('Satz {0} übernommen').format(draft.kind))
                 return
             elif act == "DEL":
                 self._cancel_dialog()
@@ -678,7 +679,7 @@ class ProgramWS(Workspace):
         self._write_draft()
         d["i"] += 1
         if d["i"] >= len(draft.steps):
-            self._close_dialog(f"Satz {draft.kind} übernommen")
+            self._close_dialog(_t('Satz {0} übernommen').format(draft.kind))
         else:
             self._show_step()
 
@@ -695,7 +696,7 @@ class ProgramWS(Workspace):
             self.renumber(keep_line=max(line - 1, 0), join=True)
         else:
             self._replace_line(d["line"], d["orig"])
-        self._close_dialog("Eingabe abgebrochen")
+        self._close_dialog(_t("Eingabe abgebrochen"))
 
     def _close_dialog(self, msg=""):
         self.dlg = None
@@ -726,7 +727,7 @@ class ProgramWS(Workspace):
         c.removeSelectedText()
         self._writing = False
         self.renumber(keep_line=min(first, doc.blockCount() - 1), join=True)
-        self.set_status("Satz gelöscht (Strg+Z stellt ihn wieder her)")
+        self.set_status(_t("Satz gelöscht (Strg+Z stellt ihn wieder her)"))
 
 
 class KeyboardWS(Workspace):
@@ -735,7 +736,7 @@ class KeyboardWS(Workspace):
     Jede Taste löst dieselbe Aktion aus wie die PC-Taste (Tooltip) bzw. später die Matrixtastatur.
     """
 
-    title = "Tastatur"
+    title = _t("Tastatur")
     key = "keyboard"
 
     PATH = [["APPR DEP", "FK", None, "CHF", "L"], ["CR", "RND", "CT", "CC", "C"]]
@@ -750,8 +751,8 @@ class KeyboardWS(Workspace):
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(8, 8, 8, 8)
         km = program_ws.keymap
-        for title, rows in (("Bahnfunktionen", self.PATH), ("Programmfunktionen", self.PROGRAM),
-                            ("Dialog", self.DIALOG)):
+        for title, rows in ((_t("Bahnfunktionen"), self.PATH), (_t("Programmfunktionen"), self.PROGRAM),
+                            (_t("Dialog"), self.DIALOG)):
             box = QGroupBox(title)
             grid = QGridLayout(box)
             grid.setSpacing(5)
@@ -772,15 +773,15 @@ class KeyboardWS(Workspace):
                     b.clicked.connect(lambda _=False, a=act: program_ws.do_action(a))
                     grid.addWidget(b, r, col)
             lay.addWidget(box)
-        more = QGroupBox("Weitere")
+        more = QGroupBox(_t("Weitere"))
         grid = QGridLayout(more)
         for i, k in enumerate(["Q", "M30", "TCPM", "* Gliederung"]):
             b = QPushButton(k)
             b.setFocusPolicy(Qt.NoFocus)
             b.clicked.connect(lambda _=False, key=k: program_ws.insert_block(TEMPLATES[key]))
             grid.addWidget(b, 0, i)
-        for i, (txt, fn) in enumerate((("NC-Funktion einfügen", lambda: program_ws.open_insert("all")),
-                                       ("Satznummern neu", lambda: program_ws.renumber()))):
+        for i, (txt, fn) in enumerate(((_t("NC-Funktion einfügen"), lambda: program_ws.open_insert("all")),
+                                       (_t("Satznummern neu"), lambda: program_ws.renumber()))):
             b = QPushButton(txt)
             b.setFocusPolicy(Qt.NoFocus)
             b.clicked.connect(fn)
@@ -797,8 +798,8 @@ class KeyboardWS(Workspace):
         parts = [f"{a.replace(chr(10), ' ')} = {km.label(a)}" for a in
                  ("L", "C", "CC", "CR", "CT", "RND", "CHF", "TOOL CALL", "CYCL DEF", "LBL SET", "LBL CALL", "STOP",
                   "END", "DEL")]
-        return "PC-Tasten im Dialog-Editor: " + " · ".join(parts) + \
-            ". Enter auf einem Satz ändert ihn Parameter für Parameter."
+        return _t("PC-Tasten im Dialog-Editor: ") + " · ".join(parts) + \
+            _t(". Enter auf einem Satz ändert ihn Parameter für Parameter.")
 
     def _insert_cycle(self, num):
         self.program_ws.insert_block(template_for(num))

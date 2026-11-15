@@ -10,6 +10,8 @@ Tasche oder Insel nach Dialog-Regel: Tasche = Kontur innen umfahren
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 from dataclasses import dataclass
 
@@ -82,7 +84,7 @@ def arc_points(p0, p1, c, ccw, tol=0.005):
 def _num(v, line):
     n = v.number()
     if n is None:
-        raise ContourError(f"Zeile {line + 1}: Q-Parameter in Konturen werden noch nicht unterstützt")
+        raise ContourError(_t('Zeile {0}: Q-Parameter in Konturen werden noch nicht unterstützt').format(line + 1))
     return n
 
 
@@ -124,19 +126,19 @@ def contour_from_blocks(label, blocks: list[Block]) -> Contour:
             for c in b.data.get("coords", []):
                 if c.axis not in "XY":
                     if k != "CC":
-                        raise ContourError(f"Zeile {b.line + 1}: keine Koordinaten in der Spindelachse in SL-Konturen")
+                        raise ContourError(_t('Zeile {0}: keine Koordinaten in der Spindelachse in SL-Konturen').format(b.line + 1))
                     continue
                 i = 0 if c.axis == "X" else 1
                 v = _num(c.value, b.line)
                 if c.incremental:
                     base = (cc[i] if (k == "CC" and cc) else pos[i])
                     if base is None:
-                        raise ContourError(f"Zeile {b.line + 1}: inkrementale Angabe ohne Bezug")
+                        raise ContourError(_t('Zeile {0}: inkrementale Angabe ohne Bezug').format(b.line + 1))
                     v = base + v
                 tgt[i] = v
             if k == "CC":
                 if None in tgt:
-                    raise ContourError(f"Zeile {b.line + 1}: Kreismittelpunkt unvollständig")
+                    raise ContourError(_t('Zeile {0}: Kreismittelpunkt unvollständig').format(b.line + 1))
                 cc = tuple(tgt)
                 continue
             rc = b.data.get("radius_comp")
@@ -144,7 +146,7 @@ def contour_from_blocks(label, blocks: list[Block]) -> Contour:
                 comp = rc
             if None in pos:
                 if None in tgt:
-                    raise ContourError(f"Zeile {b.line + 1}: im ersten Satz der Kontur beide Achsen programmieren")
+                    raise ContourError(_t('Zeile {0}: im ersten Satz der Kontur beide Achsen programmieren').format(b.line + 1))
                 pos = tgt
                 continue
             p0, p1 = tuple(pos), tuple(tgt)
@@ -153,14 +155,14 @@ def contour_from_blocks(label, blocks: list[Block]) -> Contour:
                     elems.append(("L", p0, p1))
             elif k == "C":
                 if cc is None:
-                    raise ContourError(f"Zeile {b.line + 1}: C ohne CC")
+                    raise ContourError(_t('Zeile {0}: C ohne CC').format(b.line + 1))
                 elems.append(("A", p0, p1, cc, b.data["dir"] == "+"))
             elif k == "CR":
                 r = _num(b.data["radius"], b.line)
                 ccw = b.data["dir"] == "+"
                 d = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
                 if abs(r) < d / 2 - 1e-9:
-                    raise ContourError(f"Zeile {b.line + 1}: CR-Radius zu klein")
+                    raise ContourError(_t('Zeile {0}: CR-Radius zu klein').format(b.line + 1))
                 h = math.sqrt(max(r * r - d * d / 4, 0))
                 mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
                 nx, ny = -(p1[1] - p0[1]) / d, (p1[0] - p0[0]) / d  # linke Normale
@@ -172,7 +174,7 @@ def contour_from_blocks(label, blocks: list[Block]) -> Contour:
                 elems.append(("A", p0, p1, c, ccw))
             elif k == "CT":
                 if not elems:
-                    raise ContourError(f"Zeile {b.line + 1}: CT braucht ein vorheriges Element")
+                    raise ContourError(_t('Zeile {0}: CT braucht ein vorheriges Element').format(b.line + 1))
                 t = _end_tangent(elems[-1])
                 n = (-t[1], t[0])
                 dv = (p1[0] - p0[0], p1[1] - p0[1])
@@ -189,9 +191,9 @@ def contour_from_blocks(label, blocks: list[Block]) -> Contour:
         elif k in ("LBL", "END_PGM"):
             continue
         else:
-            raise ContourError(f"Zeile {b.line + 1}: {k} ist in Konturunterprogrammen nicht erlaubt")
+            raise ContourError(_t('Zeile {0}: {1} ist in Konturunterprogrammen nicht erlaubt').format(b.line + 1, k))
     if not elems:
-        raise ContourError(f"LBL {label}: Kontur ohne Elemente")
+        raise ContourError(_t('LBL {0}: Kontur ohne Elemente').format(label))
     closed = math.hypot(elems[-1][2][0] - elems[0][1][0], elems[-1][2][1] - elems[0][1][1]) < 1e-6
     # RND/CHF einsetzen (zwischen zwei Geraden)
     for idx, kind, size in reversed(corners):
@@ -199,10 +201,10 @@ def contour_from_blocks(label, blocks: list[Block]) -> Contour:
             continue
         nxt = idx + 1 if idx + 1 < len(elems) else (0 if closed else None)
         if nxt is None:
-            raise ContourError(f"{kind} am Konturende ohne Folgeelement")
+            raise ContourError(_t('{0} am Konturende ohne Folgeelement').format(kind))
         e1, e2 = elems[idx], elems[nxt]
         if e1[0] != "L" or e2[0] != "L":
-            raise ContourError(f"{kind}: vorerst nur zwischen zwei Geraden")
+            raise ContourError(_t('{0}: vorerst nur zwischen zwei Geraden').format(kind))
         p1 = e1[2]
         u = (e1[1][0] - p1[0], e1[1][1] - p1[1])
         v = (e2[2][0] - p1[0], e2[2][1] - p1[1])
@@ -211,7 +213,7 @@ def contour_from_blocks(label, blocks: list[Block]) -> Contour:
         ang = math.acos(max(-1.0, min(1.0, u[0] * v[0] + u[1] * v[1])))
         d = size / math.tan(ang / 2) if kind == "RND" else size
         if d > min(lu, lv) + 1e-9:
-            raise ContourError(f"{kind} {size:g} zu groß")
+            raise ContourError(_t('{0} {1:g} zu groß').format(kind, size))
         t1 = (p1[0] + u[0] * d, p1[1] + u[1] * d)
         t2 = (p1[0] + v[0] * d, p1[1] + v[1] * d)
         mid = []
@@ -246,5 +248,5 @@ def find_label_blocks(blocks: list[Block], label) -> list[Block]:
         if inside:
             out.append(b)
     if not inside:
-        raise ContourError(f"LBL {label} nicht gefunden")
+        raise ContourError(_t('LBL {0} nicht gefunden').format(label))
     return out

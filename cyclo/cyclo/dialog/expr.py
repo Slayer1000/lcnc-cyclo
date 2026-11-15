@@ -11,6 +11,8 @@ Q-Parameter-Zuordnung (siehe ARCHITEKTUR.md):
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import re
 
 __all__ = ["ExprError", "q_name", "translate_expr", "try_eval"]
@@ -57,7 +59,7 @@ def q_name(token: str) -> str:
     if t.startswith("QR"):
         return f"#<_qr{int(t[2:])}>"
     if t.startswith("QS"):
-        raise ExprError("String-Parameter QS werden noch nicht unterstützt")
+        raise ExprError(_t("String-Parameter QS werden noch nicht unterstützt"))
     return f"#<_q{int(t[1:])}>"
 
 
@@ -68,7 +70,7 @@ def _tokenize(text: str) -> list[tuple[str, str]]:
     while pos < len(text):
         m = _TOKEN.match(text, pos)
         if not m or m.end() == pos:
-            raise ExprError(f"Unerwartetes Zeichen in Formel: {text[pos:]!r}")
+            raise ExprError(_t('Unerwartetes Zeichen in Formel: {0!r}').format(text[pos:]))
         pos = m.end()
         kind = m.lastgroup
         out.append((kind, m.group(kind)))
@@ -94,7 +96,7 @@ class _Parser:
     def parse(self):
         res = self.expr()
         if self.i != len(self.t):
-            raise ExprError(f"Überzählige Zeichen in Formel ab {self.t[self.i][1]!r}")
+            raise ExprError(_t('Überzählige Zeichen in Formel ab {0!r}').format(self.t[self.i][1]))
         return res
 
     def expr(self):
@@ -148,7 +150,7 @@ class _Parser:
         if kind == "op" and tok == "(":
             t, v = self.expr()
             if self.take() != ("op", ")"):
-                raise ExprError("Fehlende schließende Klammer")
+                raise ExprError(_t("Fehlende schließende Klammer"))
             return f"[{t}]", v
         if kind == "name":
             if tok == "PI":
@@ -158,8 +160,8 @@ class _Parser:
                 if t.startswith("[") and t.endswith("]"):
                     t = t[1:-1]
                 return _FUNCS[tok].format(t), _eval_func(tok, v)
-            raise ExprError(f"Unbekannte Funktion {tok}")
-        raise ExprError(f"Unerwartetes Token {tok!r}")
+            raise ExprError(_t('Unbekannte Funktion {0}').format(tok))
+        raise ExprError(_t('Unerwartetes Token {0!r}').format(tok))
 
 
 def _is_simple(t: str) -> bool:

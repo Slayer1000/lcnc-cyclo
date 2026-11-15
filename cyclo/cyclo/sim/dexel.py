@@ -17,6 +17,8 @@ SolidCraft entstehen soll.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 import struct
 from dataclasses import dataclass, field
@@ -111,7 +113,7 @@ class ZMap:
         if min(z0, z1) >= self.ztop and min(z0, z1) - (tool.lcuts or 1e9) >= self.ztop:
             return
         if min(z0, z1) < self.zbot - 1e-6:
-            self._event(line, "below", "Werkzeug unter Rohteilunterkante (Tisch!)")
+            self._event(line, "below", _t("Werkzeug unter Rohteilunterkante (Tisch!)"))
         L = math.hypot(x1 - x0, y1 - y0)
         if abs(z1 - z0) < 1e-6 or L < 1e-9:
             # waagerecht (exakt über Abstand zur Strecke) oder senkrecht (Endpunkt)
@@ -151,9 +153,9 @@ class ZMap:
         if not m.any():
             return
         if tool.lcuts and np.any(sub[m] > z + tool.lcuts + 1e-3):
-            self._event(line, "holder", "Werkzeugschaft/Halter berührt das Werkstück (LCUTS)")
+            self._event(line, "holder", _t("Werkzeugschaft/Halter berührt das Werkstück (LCUTS)"))
         if rapid and np.any(sub[m] - zc[m] > 0.02):
-            self._event(line, "rapid", "Eilgang im Material")
+            self._event(line, "rapid", _t("Eilgang im Material"))
         sub[m] = zc[m]
 
     def _cut_tilted(self, p0, p1, tool, rapid, line, b_deg):
@@ -185,7 +187,7 @@ class ZMap:
                 mm = m & (zc < sub)
                 if mm.any():
                     if rapid and np.any(sub[mm] - zc[mm] > tol):
-                        self._event(line, "rapid", "Eilgang im Material")
+                        self._event(line, "rapid", _t("Eilgang im Material"))
                     sub[mm] = zc[mm]
 
     def _event(self, line, kind, text):

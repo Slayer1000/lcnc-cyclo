@@ -8,6 +8,8 @@ Ohne LinuxCNC (Oberflächen-Entwicklung, simulierte Achsen):
 
 from __future__ import annotations
 
+from .i18n import _t
+
 import argparse
 import os
 import sys
@@ -25,7 +27,7 @@ def install_excepthook():
 
     def hook(etype, value, tb):
         text = "".join(traceback.format_exception(etype, value, tb))
-        print("cyclo: Fehler in der Oberfläche (Programm läuft weiter):\n" + text, file=sys.stderr)
+        print(_t("cyclo: Fehler in der Oberfläche (Programm läuft weiter):\n") + text, file=sys.stderr)
         if busy:
             return
         busy.append(1)
@@ -33,9 +35,8 @@ def install_excepthook():
             from PyQt5.QtWidgets import QApplication, QMessageBox
 
             if QApplication.instance():
-                QMessageBox.warning(None, "Fehler in der Oberfläche",
-                                    f"{etype.__name__}: {value}\n\nDie Oberfläche läuft weiter. "
-                                    "Details stehen im Terminal – bitte melden.")
+                QMessageBox.warning(None, _t("Fehler in der Oberfläche"),
+                                    _t('{0}: {1}\n\nDie Oberfläche läuft weiter. Details stehen im Terminal – bitte melden.').format(etype.__name__, value))
         except Exception:
             pass
         finally:
@@ -45,7 +46,7 @@ def install_excepthook():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="cyclo", description="LCNC-Cyclo-Oberfläche für LinuxCNC")
+    ap = argparse.ArgumentParser(prog="cyclo", description=_t("LCNC-Cyclo-Oberfläche für LinuxCNC"))
     ap.add_argument("-ini", "--ini", dest="ini", help="LinuxCNC-INI-Datei (wird von linuxcnc übergeben)")
     ap.add_argument("--mock", action="store_true", help="ohne LinuxCNC mit simulierten Achsen starten")
     ap.add_argument("--dark", action="store_true", help="Dunkelmodus")
@@ -54,7 +55,15 @@ def main(argv=None):
     ap.add_argument("--screenshot", help="(Test) Bildschirmfoto speichern und beenden")
     ap.add_argument("--open", help="Programm im Programmieren öffnen")
     ap.add_argument("--mode", default="start", help="Start-Betriebsart")
-    args, _ = ap.parse_known_args(argv)
+    ap.add_argument("--lang", help="Sprache (de, en)")
+    args, _rest = ap.parse_known_args(argv)
+
+    # Sprache vor allen Oberflächenmodulen festlegen (Texte in Tabellen auf Modulebene)
+    from . import i18n
+
+    if args.lang:
+        os.environ["CYCLO_LANG"] = args.lang
+    i18n.init(None if args.mock else args.ini or os.environ.get("INI_FILE_NAME"))
 
     from PyQt5.QtCore import QTimer
     from PyQt5.QtWidgets import QApplication
@@ -70,7 +79,7 @@ def main(argv=None):
     try:
         backend = create_backend(ini, force_mock=args.mock)
     except Exception as e:  # LinuxCNC nicht erreichbar -> Simulation
-        print(f"cyclo: LinuxCNC nicht verfügbar ({e}); starte Simulation", file=sys.stderr)
+        print(_t('cyclo: LinuxCNC nicht verfügbar ({0}); starte Simulation').format(e), file=sys.stderr)
         backend = create_backend(None, force_mock=True)
     if backend.name.startswith("Simulation"):
         from . import NGC_DIR, CYCLO_ROOT

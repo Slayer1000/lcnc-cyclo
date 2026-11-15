@@ -19,6 +19,8 @@ wird mit Tests gegen den Original-Interpreter abgeglichen.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 import os
 import re
@@ -29,7 +31,7 @@ AXES = "XYZABCUVW"
 
 class TraceError(Exception):
     def __init__(self, line: int, msg: str, file: str = ""):
-        super().__init__(f"{os.path.basename(file) or 'Programm'} Zeile {line + 1}: {msg}")
+        super().__init__(_t('{0} Zeile {1}: {2}').format(os.path.basename(file) or 'Programm', line + 1, msg))
         self.line = line
         self.file = file
 
@@ -93,7 +95,7 @@ class _Expr:
         while pos < len(text):
             m = _ETOK.match(text, pos)
             if not m or m.end() == pos:
-                raise ValueError(f"Ausdruck nicht lesbar: {text[pos:]!r}")
+                raise ValueError(_t('Ausdruck nicht lesbar: {0!r}').format(text[pos:]))
             pos = m.end()
             self.toks.append((m.lastgroup, m.group(m.lastgroup).upper() if m.lastgroup != "par" else m.group("par")))
         self.i = 0
@@ -142,7 +144,7 @@ class _Expr:
         if t == "[":
             v = self.binary(0)
             if self.take()[1] != "]":
-                raise ValueError("fehlende ]")
+                raise ValueError(_t("fehlende ]"))
             return v
         if t == "#":
             return self.lookup("#%d" % int(self.atom()))
@@ -157,7 +159,7 @@ class _Expr:
                 return 1.0
             if t in _FUNCS:
                 return _FUNCS[t](self.atom())
-        raise ValueError(f"Unerwartet im Ausdruck: {t}")
+        raise ValueError(_t('Unerwartet im Ausdruck: {0}').format(t))
 
 
 # ----------------------------------------------------------------- Interpreter
@@ -209,7 +211,7 @@ def _mtv(a, v):  # transponiert * v
 def _unit(v):
     n = math.sqrt(sum(x * x for x in v))
     if n < 1e-12:
-        raise ValueError("Nullvektor in G68.2")
+        raise ValueError(_t("Nullvektor in G68.2"))
     return [x / n for x in v]
 
 
@@ -247,7 +249,7 @@ class Tracer:
             key = name[2:-1].lower()
             store = self.globals if key.startswith("_") else self.frames[-1].locals
             if key not in store:
-                raise ValueError(f"Parameter {name} nicht gesetzt")
+                raise ValueError(_t('Parameter {0} nicht gesetzt').format(name))
             return store[key]
         n = int(name[1:])
         if 5420 <= n <= 5428:
@@ -273,7 +275,7 @@ class Tracer:
         e = _Expr(text, self._get)
         v = e.value()
         if e.i != len(e.toks):
-            raise ValueError(f"Ausdruck unvollständig: {text}")
+            raise ValueError(_t('Ausdruck unvollständig: {0}').format(text))
         return v
 
     # -- Dateien / Unterprogramme
@@ -288,7 +290,7 @@ class Tracer:
                 self._index_subs(fobj)
                 if name in self.subs:
                     return self.subs[name]
-        raise ValueError(f"Unterprogramm o{name} nicht gefunden")
+        raise ValueError(_t('Unterprogramm o{0} nicht gefunden').format(name))
 
     def _index_subs(self, f: _File):
         for i, raw in enumerate(f.lines):
@@ -334,7 +336,7 @@ class Tracer:
             while pc < len(f.lines):
                 steps += 1
                 if steps > 5_000_000:
-                    raise ValueError("Endlosschleife?")
+                    raise ValueError(_t("Endlosschleife?"))
                 raw = f.lines[pc]
                 line = _strip(raw)
                 main_line = pc if len(self.frames) == 1 else self.frames[1].call_line
@@ -422,7 +424,7 @@ class Tracer:
             kind = loops[-1]
             end = {"REPEAT": "ENDREPEAT", "WHILE": "ENDWHILE", "DO": "ENDWHILE"}[kind[0]]
             return f, self._find(f, pc + 1, label, (end,)), loops
-        raise ValueError(f"O-Wort {kw} nicht unterstützt")
+        raise ValueError(_t('O-Wort {0} nicht unterstützt').format(kw))
 
     def _branch(self, f, pc, label, cond):
         if cond:
@@ -449,7 +451,7 @@ class Tracer:
                 i += 1
                 continue
             if not ch.isalpha():
-                raise ValueError(f"Unerwartetes Zeichen {ch!r}")
+                raise ValueError(_t('Unerwartetes Zeichen {0!r}').format(ch))
             i += 1
             while i < len(s) and s[i].isspace():
                 i += 1
@@ -470,7 +472,7 @@ class Tracer:
             else:
                 m = re.match(r"[-+]?\d*\.?\d+", s[i:])
                 if not m:
-                    raise ValueError(f"Zahl nach {ch} erwartet")
+                    raise ValueError(_t('Zahl nach {0} erwartet').format(ch))
                 out.append((ch, float(m.group(0))))
                 i += m.end()
         return out
@@ -804,7 +806,7 @@ class Tracer:
 
     def _arc(self, target, ij, r, line):
         if self.plane != 17:
-            raise ValueError("Bögen vorerst nur in G17")
+            raise ValueError(_t("Bögen vorerst nur in G17"))
         sx, sy = self.pos[0], self.pos[1]
         ex, ey = target[0], target[1]
         cw = self.motion == 2
@@ -812,7 +814,7 @@ class Tracer:
             dx, dy = ex - sx, ey - sy
             d = math.hypot(dx, dy)
             if d < 1e-9 or abs(r) < d / 2 - 1e-6:
-                raise ValueError("Radius zu klein für Bogen")
+                raise ValueError(_t("Radius zu klein für Bogen"))
             h = math.sqrt(max(r * r - d * d / 4, 0))
             mx, my = (sx + ex) / 2, (sy + ey) / 2
             # LinuxCNC: R>0 kleiner Bogen, R<0 großer Bogen
@@ -849,7 +851,7 @@ class Tracer:
 
     def _add(self, mv: Move):
         if len(self.res.moves) >= self.max_moves:
-            raise ValueError("Zu viele Bewegungen für die Vorschau")
+            raise ValueError(_t("Zu viele Bewegungen für die Vorschau"))
         mv.start_known = self.known
         self.known = True
         if self.comp is not None:

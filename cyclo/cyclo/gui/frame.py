@@ -7,6 +7,8 @@
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 from PyQt5.QtCore import QDateTime, QSize, Qt, QTimer, pyqtSignal
 from PyQt5.QtWidgets import (
     QButtonGroup, QFrame, QHBoxLayout, QLabel, QMenu, QPushButton, QSizePolicy, QSlider,
@@ -42,7 +44,7 @@ class ModeBar(QFrame):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(4, 6, 4, 6)
         lay.setSpacing(4)
-        back = _tool_button("Zurück", "back")
+        back = _tool_button(_t("Zurück"), "back")
         back.clicked.connect(self.backRequested)
         lay.addWidget(back)
         line = QFrame()
@@ -59,9 +61,9 @@ class ModeBar(QFrame):
             self.buttons[key] = b
             lay.addWidget(b)
         lay.addStretch(1)
-        for key, title, ic in (("status", "Status", "status"), ("calc", "Rechner", "calc"),
-                               ("keyboard", "Tastatur", "keyboard"), ("settings", "Einstell.", "settings"),
-                               ("power", "Aus", "power")):
+        for key, title, ic in (("status", _t("Status"), "status"), ("calc", _t("Rechner"), "calc"),
+                               ("keyboard", _t("Tastatur"), "keyboard"), ("settings", _t("Einstell."), "settings"),
+                               ("power", _t("Aus"), "power")):
             b = _tool_button(title, ic, size=26)
             b.setMinimumHeight(52)
             b.clicked.connect(lambda _=False, k=key: self.toolRequested.emit(k))
@@ -94,7 +96,7 @@ class InfoBar(QFrame):
         lay = QHBoxLayout(self)
         lay.setContentsMargins(12, 4, 8, 4)
         lay.setSpacing(8)
-        self.title = QLabel("Start")
+        self.title = QLabel(_t("Start"))
         self.title.setObjectName("ModeTitle")
         lay.addWidget(self.title)
         lay.addSpacing(24)
@@ -140,7 +142,7 @@ class InfoBar(QFrame):
             a = self.menu.addAction(("⚠ " if k == "error" else "ℹ ") + t)
             a.setEnabled(False)
         self.menu.addSeparator()
-        self.menu.addAction("Alle löschen", self.clear_messages)
+        self.menu.addAction(_t("Alle löschen"), self.clear_messages)
         n = sum(1 for k, _ in self._messages if k == "error")
         self.bell.setText(str(n) if n else "")
         self.bell.setIcon(icon("bell", "#d23b2f" if n else "#6b737b"))
@@ -159,7 +161,7 @@ class Workspace(QFrame):
     closeRequested = pyqtSignal()
     maximizeRequested = pyqtSignal()
 
-    title = "Arbeitsbereich"
+    title = _t("Arbeitsbereich")
     key = "ws"
 
     def __init__(self, ctrl=None):
@@ -262,7 +264,7 @@ class AppBar(QFrame):
         lay.addWidget(self.tabs)
         lay.addStretch(1)
         self.ws_button = QToolButton()
-        self.ws_button.setText("Arbeitsbereiche ▾")
+        self.ws_button.setText(_t("Arbeitsbereiche ▾"))
         self.ws_button.setPopupMode(QToolButton.InstantPopup)
         self.ws_menu = QMenu(self)
         self.ws_button.setMenu(self.ws_menu)
@@ -336,15 +338,15 @@ class OemBar(QFrame):
         lay.setContentsMargins(6, 6, 6, 6)
         lay.setSpacing(4)
 
-        self.estop = _tool_button("NOT-AUS", "estop", checkable=True)
+        self.estop = _tool_button(_t("NOT-AUS"), "estop", checkable=True)
         self.estop.clicked.connect(ctrl.toggle_estop)
-        self.power = _tool_button("Maschine", "power", checkable=True)
+        self.power = _tool_button(_t("Maschine"), "power", checkable=True)
         self.power.clicked.connect(ctrl.toggle_power)
-        self.sp_cw = _tool_button("Spindel ↻", "spindle", size=24)
+        self.sp_cw = _tool_button(_t("Spindel ↻"), "spindle", size=24)
         self.sp_cw.clicked.connect(lambda: ctrl.backend.spindle(1, ctrl.manual_speed))
-        self.sp_off = _tool_button("Spindel 0", "spindle", size=24)
+        self.sp_off = _tool_button(_t("Spindel 0"), "spindle", size=24)
         self.sp_off.clicked.connect(lambda: ctrl.backend.spindle(0))
-        self.cool = _tool_button("Kühlmittel", "coolant", checkable=True, size=24)
+        self.cool = _tool_button(_t("Kühlmittel"), "coolant", checkable=True, size=24)
         self.cool.clicked.connect(lambda on: ctrl.backend.coolant(on))
         for b in (self.estop, self.power, self.sp_cw, self.sp_off, self.cool):
             b.setFixedWidth(96)
@@ -371,10 +373,10 @@ class OemBar(QFrame):
             self.sliders[key] = s
         lay.addLayout(pots, 1)
 
-        self.start = _tool_button("NC-Start", "run", color="#ffffff")
+        self.start = _tool_button(_t("NC-Start"), "run", color="#ffffff")
         self.start.setObjectName("NcStart")
         self.start.clicked.connect(ctrl.nc_start)
-        self.stop = _tool_button("NC-Stopp", "close", color="#ffffff")
+        self.stop = _tool_button(_t("NC-Stopp"), "close", color="#ffffff")
         self.stop.setObjectName("NcStop")
         self.stop.clicked.connect(ctrl.nc_stop)
         for b in (self.start, self.stop):

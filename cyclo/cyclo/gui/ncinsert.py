@@ -10,6 +10,8 @@ Die Tasten CYCL DEF, CYCL CALL, SPEC FCT ... öffnen das Fenster direkt im passe
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import json
 from dataclasses import dataclass, field
 
@@ -50,8 +52,8 @@ def _fn(name, template, cycle=None):
 
 def catalog() -> Node:
     """Ordnerstruktur aller NC-Funktionen."""
-    root = Node("Alle Funktionen")
-    cyc = Node("Bearbeitungszyklen")
+    root = Node(_t("Alle Funktionen"))
+    cyc = Node(_t("Bearbeitungszyklen"))
     groups: dict[int, list] = {}
     for c in sorted(CYCLES.values(), key=lambda c: c.number):
         if c.chapter == 13:  # Drehzyklen (Fräs-Dreh-Maschinen)
@@ -62,22 +64,22 @@ def catalog() -> Node:
         for c in groups[chap]:
             folder.children.append(_fn(f"{c.number} {c.name}", template_for(c.number), c.number))
         cyc.children.append(folder)
-    call = Node("Zyklus-Aufruf", [
+    call = Node(_t("Zyklus-Aufruf"), [
         _fn("CYCL CALL", "CYCL CALL"),
         _fn("CYCL CALL PAT", "CYCL CALL PAT FMAX"),
         _fn("M99 (Aufruf am Satzende)", "L X+| Y+0 R0 FMAX M99"),
         _fn("PATTERN DEF", "PATTERN DEF ~\n  POS1 (X+| Y+0 Z+0)"),
     ])
-    path = Node("Bahnfunktionen", [_fn(k, TEMPLATES[k]) for k in ("L", "CC", "C", "CR", "CT", "RND", "CHF")])
-    tool = Node("Werkzeug", [_fn("TOOL CALL", TEMPLATES["TOOL CALL"])])
-    lbl = Node("Unterprogramme / Wiederholungen", [_fn("LBL SET", TEMPLATES["LBL SET"]),
+    path = Node(_t("Bahnfunktionen"), [_fn(k, TEMPLATES[k]) for k in ("L", "CC", "C", "CR", "CT", "RND", "CHF")])
+    tool = Node(_t("Werkzeug"), [_fn("TOOL CALL", TEMPLATES["TOOL CALL"])])
+    lbl = Node(_t("Unterprogramme / Wiederholungen"), [_fn("LBL SET", TEMPLATES["LBL SET"]),
                                                    _fn("LBL CALL", TEMPLATES["LBL CALL"])])
-    spec = Node("Sonderfunktionen", [
-        Node("Bearbeitungsebene (PLANE)", [_fn(k, v) for k, v in PLANE_TEMPLATES.items() if k.startswith("PLANE")]),
-        Node("Koordinatenumrechnung", [_fn(k, v) for k, v in PLANE_TEMPLATES.items() if k.startswith("TRANS")]),
-        Node("Rohteil", [_fn("BLK FORM QUAD", "BLK FORM 0.1 Z X+| Y+0 Z-20\nBLK FORM 0.2 X+100 Y+100 Z+0")]),
+    spec = Node(_t("Sonderfunktionen"), [
+        Node(_t("Bearbeitungsebene (PLANE)"), [_fn(k, v) for k, v in PLANE_TEMPLATES.items() if k.startswith("PLANE")]),
+        Node(_t("Koordinatenumrechnung"), [_fn(k, v) for k, v in PLANE_TEMPLATES.items() if k.startswith("TRANS")]),
+        Node(_t("Rohteil"), [_fn("BLK FORM QUAD", "BLK FORM 0.1 Z X+| Y+0 Z-20\nBLK FORM 0.2 X+100 Y+100 Z+0")]),
         Node("TCPM", [_fn("FUNCTION TCPM", TEMPLATES["TCPM"]), _fn("FUNCTION RESET TCPM", "FUNCTION RESET TCPM")]),
-        Node("Programmhalt / Ende", [_fn("STOP", TEMPLATES["STOP"]), _fn("M30", TEMPLATES["M30"])]),
+        Node(_t("Programmhalt / Ende"), [_fn("STOP", TEMPLATES["STOP"]), _fn("M30", TEMPLATES["M30"])]),
     ])
     root.children = [path, cyc, call, tool, lbl, spec]
     return root
@@ -92,8 +94,8 @@ def _walk(node: Node, path=()):
             yield ch, p
 
 
-FOLDERS = {"cycl_def": ("Bearbeitungszyklen",), "cycl_call": ("Zyklus-Aufruf",), "spec": ("Sonderfunktionen",),
-           "path": ("Bahnfunktionen",), "all": ()}
+FOLDERS = {"cycl_def": (_t("Bearbeitungszyklen"),), "cycl_call": (_t("Zyklus-Aufruf"),), "spec": (_t("Sonderfunktionen"),),
+           "path": (_t("Bahnfunktionen"),), "all": ()}
 
 
 class NcInsertDialog(QDialog):
@@ -101,7 +103,7 @@ class NcInsertDialog(QDialog):
 
     def __init__(self, parent=None, start: str = "all"):
         super().__init__(parent)
-        self.setWindowTitle("NC-Funktion einfügen")
+        self.setWindowTitle(_t("NC-Funktion einfügen"))
         self.resize(1100, 620)
         self.root = catalog()
         self.by_key = {n.key: (n, p) for n, p in _walk(self.root)}
@@ -120,7 +122,7 @@ class NcInsertDialog(QDialog):
         self.crumbs.linkActivated.connect(self._crumb_clicked)
         top.addWidget(self.crumbs, 1)
         self.search = QLineEdit()
-        self.search.setPlaceholderText("Suche in NC-Funktionen, z. B. 200 oder Tasche")
+        self.search.setPlaceholderText(_t("Suche in NC-Funktionen, z. B. 200 oder Tasche"))
         self.search.setClearButtonEnabled(True)
         self.search.setMinimumWidth(320)
         self.search.textChanged.connect(self._search)
@@ -130,7 +132,7 @@ class NcInsertDialog(QDialog):
         split = QSplitter(Qt.Horizontal)
         lay.addWidget(split, 1)
         self.nav = QListWidget()
-        for name in ("Suchergebnis", "Favoriten", "Letzte Funktionen", "Alle Funktionen"):
+        for name in (_t("Suchergebnis"), _t("Favoriten"), _t("Letzte Funktionen"), _t("Alle Funktionen")):
             self.nav.addItem(name)
         self.nav.setMaximumWidth(210)
         self.nav.currentRowChanged.connect(self._nav_changed)
@@ -164,14 +166,14 @@ class NcInsertDialog(QDialog):
         self.state.setWordWrap(True)
         rl.addWidget(self.state)
         btns = QHBoxLayout()
-        self.fav_btn = QPushButton("☆ Favorit")
+        self.fav_btn = QPushButton(_t("☆ Favorit"))
         self.fav_btn.clicked.connect(self._toggle_fav)
         btns.addWidget(self.fav_btn)
         btns.addStretch(1)
-        cancel = QPushButton("Abbrechen")
+        cancel = QPushButton(_t("Abbrechen"))
         cancel.clicked.connect(self.reject)
         btns.addWidget(cancel)
-        self.ok = QPushButton("Einfügen")
+        self.ok = QPushButton(_t("Einfügen"))
         self.ok.setDefault(True)
         self.ok.setMinimumHeight(36)
         self.ok.clicked.connect(self._accept)
@@ -212,7 +214,7 @@ class NcInsertDialog(QDialog):
         it = QListWidgetItem(text)
         it.setData(Qt.UserRole, node)
         if not node.is_folder and node.cycle is not None and node.cycle not in IMPLEMENTED:
-            it.setToolTip("Zyklus ist im Katalog, die Berechnung folgt noch")
+            it.setToolTip(_t("Zyklus ist im Katalog, die Berechnung folgt noch"))
             it.setForeground(Qt.gray)
         return it
 
@@ -222,10 +224,10 @@ class NcInsertDialog(QDialog):
         if self.view != "all":
             self.crumbs.setText(f"<b>{self.nav.currentItem().text() if self.nav.currentItem() else ''}</b>")
             return
-        parts = [("Alle Funktionen", 0)] + [(n, i + 1) for i, n in enumerate(self.path)]
+        parts = [(_t("Alle Funktionen"), 0)] + [(n, i + 1) for i, n in enumerate(self.path)]
         html = []
         for name, depth in parts[:-1]:
-            html.append(f'<a href="{depth}" style="text-decoration:none">{name}</a>')
+            html.append('<a href="{0}" style="text-decoration:none">{1}</a>'.format(depth, name))
         html.append(f"<b>{parts[-1][0]}</b>")
         self.crumbs.setText("  ›  ".join(html))
 
@@ -319,7 +321,7 @@ class NcInsertDialog(QDialog):
         self.current = node if node is not None and not node.is_folder else None
         if self.current is None:
             self.title.setText(node.name if node else "")
-            self.state.setText(f"Ordner mit {len(node.children)} Einträgen – antippen/Enter öffnet ihn"
+            self.state.setText(_t('Ordner mit {0} Einträgen – antippen/Enter öffnet ihn').format(len(node.children))
                                if node is not None else "")
             self.ok.setEnabled(False)
             self.fav_btn.setEnabled(False)
@@ -330,12 +332,12 @@ class NcInsertDialog(QDialog):
         self.title.setText(n.name)
         self.ok.setEnabled(True)
         self.fav_btn.setEnabled(True)
-        self.fav_btn.setText("★ Favorit" if n.key in self.favs else "☆ Favorit")
+        self.fav_btn.setText(_t("★ Favorit") if n.key in self.favs else _t("☆ Favorit"))
         if n.cycle is not None:
             c = CYCLES[n.cycle]
             impl = IMPLEMENTED.get(n.cycle)
-            self.state.setText(f"{len(c.params)} Parameter · " + ("Bahnberechnung vorhanden" if impl else
-                                                                  "nur Katalog – Berechnung folgt"))
+            self.state.setText(_t('{0} Parameter · ').format(len(c.params)) + (_t("Bahnberechnung vorhanden") if impl else
+                                                                  _t("nur Katalog – Berechnung folgt")))
         else:
             self.state.setText(n.template.replace("|", "").split("\n")[0])
         if self.preview:
@@ -372,7 +374,7 @@ class NcInsertDialog(QDialog):
         else:
             self.favs.append(k)
         self._save("favorites", self.favs)
-        self.fav_btn.setText("★ Favorit" if k in self.favs else "☆ Favorit")
+        self.fav_btn.setText(_t("★ Favorit") if k in self.favs else _t("☆ Favorit"))
 
     def _accept(self):
         if self.current is None:

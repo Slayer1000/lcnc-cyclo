@@ -15,6 +15,8 @@ Unterstützt (Stand Grundgerüst):
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import re
 from dataclasses import dataclass, field
 
@@ -26,7 +28,7 @@ _NUM = r"[+-]?(?:Q[LR]?\d+|\d*\.?\d+)"
 
 class ParseError(ValueError):
     def __init__(self, line: int, msg: str):
-        super().__init__(f"Zeile {line + 1}: {msg}")
+        super().__init__(_t('Zeile {0}: {1}').format(line + 1, msg))
         self.line = line
         self.msg = msg
 

@@ -11,13 +11,15 @@ wird eine Sicherung ``<ini>.bak-JJJJMMTT-HHMMSS`` angelegt.
 
 from __future__ import annotations
 
+from .i18n import _t
+
 import datetime
 import os
 import re
 import shutil
 from dataclasses import dataclass
 
-USER, MACHINE = "Anwender", "Maschine"
+USER, MACHINE = _t("Anwender"), _t("Maschine")
 
 
 @dataclass
@@ -64,7 +66,7 @@ class Param:
         try:
             float(shown.replace(",", "."))
         except ValueError:
-            return f"{self.label}: keine Zahl"
+            return _t('{0}: keine Zahl').format(self.label)
         return None
 
 
@@ -151,56 +153,56 @@ def build_params(ini: IniText) -> list[Param]:
         P.append(Param(*a, **kw))
 
     # Anwender
-    add(USER, "Handbetrieb", "Tippvorschub (Vorgabe)", "DISPLAY", "DEFAULT_LINEAR_VELOCITY", "mm/min", 60,
-        help="Vorschub beim Tippen der Linearachsen, wenn nichts anderes gewählt ist.")
-    add(USER, "Handbetrieb", "Tippvorschub höchstens", "DISPLAY", "MAX_LINEAR_VELOCITY", "mm/min", 60,
-        help="Obergrenze für den Tippvorschub der Linearachsen.")
-    add(USER, "Handbetrieb", "Tippvorschub Drehachsen (Vorgabe)", "DISPLAY", "DEFAULT_ANGULAR_VELOCITY", "°/min", 60)
-    add(USER, "Handbetrieb", "Tippvorschub Drehachsen höchstens", "DISPLAY", "MAX_ANGULAR_VELOCITY", "°/min", 60)
-    add(USER, "Handbetrieb", "Schrittweiten", "DISPLAY", "INCREMENTS", kind="text",
-        help="Auswahl beim schrittweisen Tippen, z. B. 1mm .1mm .01mm .001mm")
-    add(USER, "Overrides", "Vorschub-Override höchstens", "DISPLAY", "MAX_FEED_OVERRIDE", "×",
+    add(USER, _t("Handbetrieb"), _t("Tippvorschub (Vorgabe)"), "DISPLAY", "DEFAULT_LINEAR_VELOCITY", "mm/min", 60,
+        help=_t("Vorschub beim Tippen der Linearachsen, wenn nichts anderes gewählt ist."))
+    add(USER, _t("Handbetrieb"), _t("Tippvorschub höchstens"), "DISPLAY", "MAX_LINEAR_VELOCITY", "mm/min", 60,
+        help=_t("Obergrenze für den Tippvorschub der Linearachsen."))
+    add(USER, _t("Handbetrieb"), _t("Tippvorschub Drehachsen (Vorgabe)"), "DISPLAY", "DEFAULT_ANGULAR_VELOCITY", "°/min", 60)
+    add(USER, _t("Handbetrieb"), _t("Tippvorschub Drehachsen höchstens"), "DISPLAY", "MAX_ANGULAR_VELOCITY", "°/min", 60)
+    add(USER, _t("Handbetrieb"), _t("Schrittweiten"), "DISPLAY", "INCREMENTS", kind="text",
+        help=_t("Auswahl beim schrittweisen Tippen, z. B. 1mm .1mm .01mm .001mm"))
+    add(USER, _t("Overrides"), _t("Vorschub-Override höchstens"), "DISPLAY", "MAX_FEED_OVERRIDE", "×",
         help="1,0 = 100 %, 1,5 = 150 %")
-    add(USER, "Overrides", "Spindel-Override höchstens", "DISPLAY", "MAX_SPINDLE_OVERRIDE", "×")
-    add(USER, "Overrides", "Spindel-Override mindestens", "DISPLAY", "MIN_SPINDLE_OVERRIDE", "×")
-    add(USER, "Anzeige", "Positionsanzeige", "DISPLAY", "POSITION_FEEDBACK", kind="text",
+    add(USER, _t("Overrides"), _t("Spindel-Override höchstens"), "DISPLAY", "MAX_SPINDLE_OVERRIDE", "×")
+    add(USER, _t("Overrides"), _t("Spindel-Override mindestens"), "DISPLAY", "MIN_SPINDLE_OVERRIDE", "×")
+    add(USER, _t("Anzeige"), _t("Positionsanzeige"), "DISPLAY", "POSITION_FEEDBACK", kind="text",
         help="ACTUAL = Istposition, COMMANDED = Sollposition")
-    add(USER, "Anzeige", "Programmordner", "DISPLAY", "PROGRAM_PREFIX", kind="text")
+    add(USER, _t("Anzeige"), _t("Programmordner"), "DISPLAY", "PROGRAM_PREFIX", kind="text")
 
     # Maschine – Bahn
-    add(MACHINE, "Bahn", "Bahngeschwindigkeit höchstens (Eilgang)", "TRAJ", "MAX_LINEAR_VELOCITY", "mm/min", 60,
-        help="Begrenzt alle Bahnbewegungen, auch den Eilgang G0/FMAX. Darf die Achswerte nicht übersteigen.")
-    add(MACHINE, "Bahn", "Bahngeschwindigkeit Vorgabe", "TRAJ", "DEFAULT_LINEAR_VELOCITY", "mm/min", 60)
-    add(MACHINE, "Bahn", "Bahnbeschleunigung höchstens", "TRAJ", "MAX_LINEAR_ACCELERATION", "mm/s²",
-        help="Leer = aus den Achsen berechnet.")
-    add(MACHINE, "Bahn", "Drehachsen-Geschwindigkeit höchstens", "TRAJ", "MAX_ANGULAR_VELOCITY", "°/min", 60)
+    add(MACHINE, _t("Bahn"), _t("Bahngeschwindigkeit höchstens (Eilgang)"), "TRAJ", "MAX_LINEAR_VELOCITY", "mm/min", 60,
+        help=_t("Begrenzt alle Bahnbewegungen, auch den Eilgang G0/FMAX. Darf die Achswerte nicht übersteigen."))
+    add(MACHINE, _t("Bahn"), _t("Bahngeschwindigkeit Vorgabe"), "TRAJ", "DEFAULT_LINEAR_VELOCITY", "mm/min", 60)
+    add(MACHINE, _t("Bahn"), _t("Bahnbeschleunigung höchstens"), "TRAJ", "MAX_LINEAR_ACCELERATION", "mm/s²",
+        help=_t("Leer = aus den Achsen berechnet."))
+    add(MACHINE, _t("Bahn"), _t("Drehachsen-Geschwindigkeit höchstens"), "TRAJ", "MAX_ANGULAR_VELOCITY", "°/min", 60)
 
     # Maschine – Achsen
     coords = (ini.get("TRAJ", "COORDINATES") or "XYZ").replace(" ", "").upper()
     for j, a in enumerate(coords):
         rot = a in "ABC"
         u = "°" if rot else "mm"
-        g = f"Achse {a}"
-        add(MACHINE, g, "Eilgang (Achse höchstens)", f"AXIS_{a}", "MAX_VELOCITY", f"{u}/min", 60,
-            help="Höchstgeschwindigkeit der Achse; der Eilgang ist zusätzlich durch die Bahn begrenzt.")
-        add(MACHINE, g, "Beschleunigung", f"AXIS_{a}", "MAX_ACCELERATION", f"{u}/s²")
-        add(MACHINE, g, "Software-Endschalter minus", f"AXIS_{a}", "MIN_LIMIT", u)
-        add(MACHINE, g, "Software-Endschalter plus", f"AXIS_{a}", "MAX_LIMIT", u)
-        add(MACHINE, g, f"Gelenk {j}: Geschwindigkeit", f"JOINT_{j}", "MAX_VELOCITY", f"{u}/min", 60)
-        add(MACHINE, g, f"Gelenk {j}: Beschleunigung", f"JOINT_{j}", "MAX_ACCELERATION", f"{u}/s²")
-        add(MACHINE, g, f"Gelenk {j}: Umkehrspiel", f"JOINT_{j}", "BACKLASH", u)
-        add(MACHINE, g, f"Gelenk {j}: Schleppfehler höchstens", f"JOINT_{j}", "FERROR", u)
+        g = _t('Achse {0}').format(a)
+        add(MACHINE, g, _t("Eilgang (Achse höchstens)"), f"AXIS_{a}", "MAX_VELOCITY", f"{u}/min", 60,
+            help=_t("Höchstgeschwindigkeit der Achse; der Eilgang ist zusätzlich durch die Bahn begrenzt."))
+        add(MACHINE, g, _t("Beschleunigung"), f"AXIS_{a}", "MAX_ACCELERATION", f"{u}/s²")
+        add(MACHINE, g, _t("Software-Endschalter minus"), f"AXIS_{a}", "MIN_LIMIT", u)
+        add(MACHINE, g, _t("Software-Endschalter plus"), f"AXIS_{a}", "MAX_LIMIT", u)
+        add(MACHINE, g, _t('Gelenk {0}: Geschwindigkeit').format(j), f"JOINT_{j}", "MAX_VELOCITY", f"{u}/min", 60)
+        add(MACHINE, g, _t('Gelenk {0}: Beschleunigung').format(j), f"JOINT_{j}", "MAX_ACCELERATION", f"{u}/s²")
+        add(MACHINE, g, _t('Gelenk {0}: Umkehrspiel').format(j), f"JOINT_{j}", "BACKLASH", u)
+        add(MACHINE, g, _t('Gelenk {0}: Schleppfehler höchstens').format(j), f"JOINT_{j}", "FERROR", u)
 
     # Maschine – Werkzeugwechsel, Spindel
     if ini.has_section("CHANGE_POSITION"):
         for k in ("X", "Y", "Z"):
-            add(MACHINE, "Werkzeugwechsel", f"Wechselposition {k}", "CHANGE_POSITION", k, "mm",
-                help="Maschinenkoordinate, die beim Werkzeugwechsel angefahren wird.")
+            add(MACHINE, _t("Werkzeugwechsel"), _t('Wechselposition {0}').format(k), "CHANGE_POSITION", k, "mm",
+                help=_t("Maschinenkoordinate, die beim Werkzeugwechsel angefahren wird."))
     for s in ("SPINDLE_0",):
         if ini.has_section(s):
-            add(MACHINE, "Spindel", "Drehzahl höchstens", s, "MAX_FORWARD_VELOCITY", "1/min",
-                help="Leer = keine Begrenzung durch LinuxCNC.")
-            add(MACHINE, "Spindel", "Drehzahl mindestens", s, "MIN_FORWARD_VELOCITY", "1/min")
+            add(MACHINE, _t("Spindel"), _t("Drehzahl höchstens"), s, "MAX_FORWARD_VELOCITY", "1/min",
+                help=_t("Leer = keine Begrenzung durch LinuxCNC."))
+            add(MACHINE, _t("Spindel"), _t("Drehzahl mindestens"), s, "MIN_FORWARD_VELOCITY", "1/min")
 
     for p in P:
         p.value = ini.get(p.section, p.key)

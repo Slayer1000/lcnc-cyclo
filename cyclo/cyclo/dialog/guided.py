@@ -15,6 +15,8 @@ vorhandenen Zeile (Satz ändern).
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import re
 from dataclasses import dataclass, field
 
@@ -35,69 +37,69 @@ class Step:
     required: bool = False
 
 
-_F_HINT = "Zahl, FAUTO oder Q-Parameter · NO ENT = ohne F"
-_COORD_HINT = "z. B. X+10 Y-5 · IX = inkremental · ENT = weiter"
+_F_HINT = _t("Zahl, FAUTO oder Q-Parameter · NO ENT = ohne F")
+_COORD_HINT = _t("z. B. X+10 Y-5 · IX = inkremental · ENT = weiter")
 
 DIALOGS: dict[str, list[Step]] = {
     "L": [
-        Step("coords", "Koordinaten?", _COORD_HINT, "coords"),
-        Step("R", "Radiuskorr.: RL/RR/keine Korr.?", "RL, RR · ENT = keine Korr. (R0)", "choice", "R0",
+        Step("coords", _t("Koordinaten?"), _COORD_HINT, "coords"),
+        Step("R", _t("Radiuskorr.: RL/RR/keine Korr.?"), _t("RL, RR · ENT = keine Korr. (R0)"), "choice", "R0",
              ("RL", "RR", "R0")),
-        Step("F", "Vorschub F=? F MAX = ENT", _F_HINT, "feed", "FMAX"),
-        Step("M", "Zusatz-Funktion M?", "z. B. 3 oder 3 8 · ENT = keine", "m"),
+        Step("F", _t("Vorschub F=? F MAX = ENT"), _F_HINT, "feed", "FMAX"),
+        Step("M", _t("Zusatz-Funktion M?"), _t("z. B. 3 oder 3 8 · ENT = keine"), "m"),
     ],
-    "CC": [Step("coords", "Kreismittelpunkt Koordinaten?", "z. B. X+50 Y+50 · IX = inkremental", "coords",
+    "CC": [Step("coords", _t("Kreismittelpunkt Koordinaten?"), _t("z. B. X+50 Y+50 · IX = inkremental"), "coords",
                 required=True)],
     "C": [
-        Step("coords", "Koordinaten Kreisendpunkt?", _COORD_HINT, "coords", required=True),
-        Step("DR", "Drehsinn? DR-/DR+", "+ = gegen den Uhrzeiger, - = im Uhrzeiger · ENT = DR+", "choice", "+",
+        Step("coords", _t("Koordinaten Kreisendpunkt?"), _COORD_HINT, "coords", required=True),
+        Step("DR", _t("Drehsinn? DR-/DR+"), _t("+ = gegen den Uhrzeiger, - = im Uhrzeiger · ENT = DR+"), "choice", "+",
              ("+", "-")),
-        Step("R", "Radiuskorr.: RL/RR/keine Korr.?", "RL, RR · ENT = keine Korr. (R0)", "choice", "R0",
+        Step("R", _t("Radiuskorr.: RL/RR/keine Korr.?"), _t("RL, RR · ENT = keine Korr. (R0)"), "choice", "R0",
              ("RL", "RR", "R0")),
-        Step("F", "Vorschub F=? F MAX = ENT", _F_HINT, "feed", "FMAX"),
-        Step("M", "Zusatz-Funktion M?", "ENT = keine", "m"),
+        Step("F", _t("Vorschub F=? F MAX = ENT"), _F_HINT, "feed", "FMAX"),
+        Step("M", _t("Zusatz-Funktion M?"), _t("ENT = keine"), "m"),
     ],
     "CR": [
-        Step("coords", "Koordinaten Kreisendpunkt?", _COORD_HINT, "coords", required=True),
-        Step("RAD", "Kreisradius?", "+ = Bogen bis 180°, - = Bogen über 180°", "value", required=True),
-        Step("DR", "Drehsinn? DR-/DR+", "+ = gegen den Uhrzeiger, - = im Uhrzeiger · ENT = DR+", "choice", "+",
+        Step("coords", _t("Koordinaten Kreisendpunkt?"), _COORD_HINT, "coords", required=True),
+        Step("RAD", _t("Kreisradius?"), _t("+ = Bogen bis 180°, - = Bogen über 180°"), "value", required=True),
+        Step("DR", _t("Drehsinn? DR-/DR+"), _t("+ = gegen den Uhrzeiger, - = im Uhrzeiger · ENT = DR+"), "choice", "+",
              ("+", "-")),
-        Step("R", "Radiuskorr.: RL/RR/keine Korr.?", "RL, RR · ENT = keine Korr. (R0)", "choice", "R0",
+        Step("R", _t("Radiuskorr.: RL/RR/keine Korr.?"), _t("RL, RR · ENT = keine Korr. (R0)"), "choice", "R0",
              ("RL", "RR", "R0")),
-        Step("F", "Vorschub F=? F MAX = ENT", _F_HINT, "feed", "FMAX"),
-        Step("M", "Zusatz-Funktion M?", "ENT = keine", "m"),
+        Step("F", _t("Vorschub F=? F MAX = ENT"), _F_HINT, "feed", "FMAX"),
+        Step("M", _t("Zusatz-Funktion M?"), _t("ENT = keine"), "m"),
     ],
     "CT": [
-        Step("coords", "Koordinaten Kreisendpunkt?", _COORD_HINT, "coords", required=True),
-        Step("R", "Radiuskorr.: RL/RR/keine Korr.?", "RL, RR · ENT = keine Korr. (R0)", "choice", "R0",
+        Step("coords", _t("Koordinaten Kreisendpunkt?"), _COORD_HINT, "coords", required=True),
+        Step("R", _t("Radiuskorr.: RL/RR/keine Korr.?"), _t("RL, RR · ENT = keine Korr. (R0)"), "choice", "R0",
              ("RL", "RR", "R0")),
-        Step("F", "Vorschub F=? F MAX = ENT", _F_HINT, "feed", "FMAX"),
-        Step("M", "Zusatz-Funktion M?", "ENT = keine", "m"),
+        Step("F", _t("Vorschub F=? F MAX = ENT"), _F_HINT, "feed", "FMAX"),
+        Step("M", _t("Zusatz-Funktion M?"), _t("ENT = keine"), "m"),
     ],
     "RND": [
-        Step("RAD", "Rundungs-Radius?", "Radius der Rundung zwischen zwei Konturelementen", "value", required=True),
-        Step("F", "Vorschub F?", "nur für die Rundung · ENT = ohne", "feed"),
+        Step("RAD", _t("Rundungs-Radius?"), _t("Radius der Rundung zwischen zwei Konturelementen"), "value", required=True),
+        Step("F", _t("Vorschub F?"), _t("nur für die Rundung · ENT = ohne"), "feed"),
     ],
     "CHF": [
-        Step("LEN", "Fase-Abschnitt?", "Länge der Fase ab der Ecke", "value", required=True),
-        Step("F", "Vorschub F?", "nur für die Fase · ENT = ohne", "feed"),
+        Step("LEN", _t("Fase-Abschnitt?"), _t("Länge der Fase ab der Ecke"), "value", required=True),
+        Step("F", _t("Vorschub F?"), _t("nur für die Fase · ENT = ohne"), "feed"),
     ],
     "TOOL CALL": [
-        Step("T", "Werkzeug-Nummer / Name?", "Nummer oder Name aus der Werkzeugtabelle", "text", required=True),
-        Step("AX", "Spindelachse parallel X/Y/Z?", "ENT = Z", "choice", "Z", ("X", "Y", "Z")),
-        Step("S", "Spindeldrehzahl S=?", "U/min · ENT = ohne", "value"),
-        Step("F", "Vorschub F=?", "mm/min · ENT = ohne", "value"),
-        Step("DL", "Aufmaß Werkzeug-Länge DL?", "ENT = ohne", "value"),
-        Step("DR", "Aufmaß Werkzeug-Radius DR?", "ENT = ohne", "value"),
+        Step("T", _t("Werkzeug-Nummer / Name?"), _t("Nummer oder Name aus der Werkzeugtabelle"), "text", required=True),
+        Step("AX", _t("Spindelachse parallel X/Y/Z?"), _t("ENT = Z"), "choice", "Z", ("X", "Y", "Z")),
+        Step("S", _t("Spindeldrehzahl S=?"), _t("U/min · ENT = ohne"), "value"),
+        Step("F", _t("Vorschub F=?"), _t("mm/min · ENT = ohne"), "value"),
+        Step("DL", _t("Aufmaß Werkzeug-Länge DL?"), _t("ENT = ohne"), "value"),
+        Step("DR", _t("Aufmaß Werkzeug-Radius DR?"), _t("ENT = ohne"), "value"),
     ],
-    "TOOL DEF": [Step("T", "Werkzeug-Nummer / Name?", "Werkzeug vorauswählen", "text", required=True)],
-    "LBL SET": [Step("LBL", "Label-Nummer / Name?", "ENT = nächste freie Nummer", "text", "NEXT")],
+    "TOOL DEF": [Step("T", _t("Werkzeug-Nummer / Name?"), _t("Werkzeug vorauswählen"), "text", required=True)],
+    "LBL SET": [Step("LBL", _t("Label-Nummer / Name?"), _t("ENT = nächste freie Nummer"), "text", "NEXT")],
     "LBL CALL": [
-        Step("LBL", "Label-Nummer / Name?", "", "text", required=True),
-        Step("REP", "Wiederholungen REP?", "Programmteil-Wiederholung · ENT = Unterprogramm", "value"),
+        Step("LBL", _t("Label-Nummer / Name?"), "", "text", required=True),
+        Step("REP", _t("Wiederholungen REP?"), _t("Programmteil-Wiederholung · ENT = Unterprogramm"), "value"),
     ],
-    "STOP": [Step("M", "Zusatz-Funktion M?", "ENT = keine", "m")],
-    "PGM CALL": [Step("PGM", "Programmname?", "z. B. TEIL2.h", "text", required=True)],
+    "STOP": [Step("M", _t("Zusatz-Funktion M?"), _t("ENT = keine"), "m")],
+    "PGM CALL": [Step("PGM", _t("Programmname?"), _t("z. B. TEIL2.h"), "text", required=True)],
 }
 
 ACTION_KIND = {k: k for k in DIALOGS}
@@ -128,7 +130,7 @@ def _sign(v: str) -> str:
 def norm_value(text: str) -> str:
     t = text.strip().replace(" ", "")
     if not VALUE_RE.match(t):
-        raise InputError(f"„{text}“ ist kein Zahlenwert oder Q-Parameter")
+        raise InputError(_t('„{0}“ ist kein Zahlenwert oder Q-Parameter').format(text))
     return _sign(t)
 
 
@@ -144,7 +146,7 @@ def parse_coords(text: str) -> list[tuple[str, bool, str]]:
             rest = t[pos:].strip()
             if not rest:
                 break
-            raise InputError(f"Koordinate nicht verstanden: „{rest}“ (z. B. X+10 IY-5)")
+            raise InputError(_t('Koordinate nicht verstanden: „{0}“ (z. B. X+10 IY-5)').format(rest))
         ax = m.group(2)
         val = _sign(m.group(3))
         out = [c for c in out if c[0] != ax]  # gleiche Achse ersetzt
@@ -166,7 +168,7 @@ def apply(draft: Draft, step: Step, text: str, *, editing: bool = False) -> None
         if k in draft.values:
             return
         if step.required:
-            raise InputError("Eingabe erforderlich")
+            raise InputError(_t("Eingabe erforderlich"))
         if step.ent is not None:
             draft.values[k] = step.ent
         return
@@ -190,18 +192,18 @@ def apply(draft: Draft, step: Step, text: str, *, editing: bool = False) -> None
             v = norm_value(u)
             draft.values[k] = v.lstrip("+") if not v.startswith("-") else v
             if draft.values[k].startswith("-"):
-                raise InputError("Vorschub muss positiv sein")
+                raise InputError(_t("Vorschub muss positiv sein"))
     elif step.kind == "m":
         ms = [m.upper().lstrip("M") for m in re.split(r"[\s,;]+", t) if m]
         if not all(m.isdigit() for m in ms):
-            raise InputError("M-Funktion als Zahl, z. B. 3 oder 3 8")
+            raise InputError(_t("M-Funktion als Zahl, z. B. 3 oder 3 8"))
         draft.values[k] = " ".join("M" + m for m in ms)
     elif step.kind == "text":
         draft.values[k] = t.upper() if re.fullmatch(r"[\w.\-]+", t) and not re.search(r"[a-z]", t) else t
     else:
         v = norm_value(t)
         if step.key in ("S", "REP") and v.startswith("-"):
-            raise InputError("Wert muss positiv sein")
+            raise InputError(_t("Wert muss positiv sein"))
         draft.values[k] = v.lstrip("+") if step.key in ("S", "F", "REP") else v
 
 
@@ -235,7 +237,7 @@ def active_comp(lines: list[str], before: int) -> str | None:
 
 def no_ent(draft: Draft, step: Step) -> None:
     if step.required:
-        raise InputError("Diese Angabe ist erforderlich")
+        raise InputError(_t("Diese Angabe ist erforderlich"))
     draft.values.pop(step.key, None)
 
 

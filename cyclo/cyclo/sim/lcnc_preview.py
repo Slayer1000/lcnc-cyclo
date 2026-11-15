@@ -20,6 +20,8 @@ STAND (experimentell, in der Oberfläche noch nicht aktiv):
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import os
 import tempfile
 
@@ -91,7 +93,7 @@ if AVAILABLE:
 def trace_lcnc(path: str, tools: dict | None = None, initcode: str = "") -> TraceResult:
     """G-Code-Datei mit dem LinuxCNC-Interpreter in Bewegungen zerlegen."""
     if not AVAILABLE:
-        raise RuntimeError("LinuxCNC-Modul gcode nicht verfügbar")
+        raise RuntimeError(_t("LinuxCNC-Modul gcode nicht verfügbar"))
     import numpy as np
 
     canon = _Canon(tools or {})
@@ -104,7 +106,7 @@ def trace_lcnc(path: str, tools: dict | None = None, initcode: str = "") -> Trac
             pass
     res = TraceResult()
     if result > gcode.MIN_ERROR:
-        res.errors.append(f"Zeile {line}: {gcode.strerror(result)}")
+        res.errors.append(_t('Zeile {0}: {1}').format(line, gcode.strerror(result)))
     prog = canon.program
     if prog is None or prog.n_vertices == 0:
         return res

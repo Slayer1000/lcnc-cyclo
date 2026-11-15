@@ -11,6 +11,8 @@ Eigene Bahnberechnung je Zyklus, Vereinfachungen sind vermerkt.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 from dataclasses import dataclass, field
 
@@ -30,7 +32,7 @@ class Tool:
 
     def r(self) -> float:
         if self.radius is None or self.radius <= 0:
-            raise CycleError(f"Werkzeugradius von T{self.number} unbekannt – Werkzeugtabelle prüfen")
+            raise CycleError(_t('Werkzeugradius von T{0} unbekannt – Werkzeugtabelle prüfen').format(self.number))
         return self.radius
 
 
@@ -46,13 +48,13 @@ class P(dict):
     def n(self, q, default=0.0) -> float:
         v = self.get(q, default)
         if isinstance(v, str):
-            raise CycleError(f"Q{q}: Zahlenwert erwartet")
+            raise CycleError(_t('Q{0}: Zahlenwert erwartet').format(q))
         return float(v)
 
     def f(self, q, default=None) -> str:
         v = self.get(q, default)
         if v is None:
-            raise CycleError(f"Vorschub Q{q} fehlt")
+            raise CycleError(_t('Vorschub Q{0} fehlt').format(q))
         return v if isinstance(v, str) else fmt(v)
 
 
@@ -184,7 +186,7 @@ def drill_simple(p: P, t: Tool, e: Emit, num: int):
         if p.n(343, 0) == 1:  # Durchmesser
             ta = t.t_angle or 90.0
             if not t.t_angle:
-                e.warn.append("T-ANGLE fehlt in der Werkzeugtabelle – 90° angenommen")
+                e.warn.append(_t("T-ANGLE fehlt in der Werkzeugtabelle – 90° angenommen"))
             depth = -(p.n(344) / 2) / math.tan(math.radians(ta / 2))
         else:
             depth = p.n(201)
@@ -230,7 +232,7 @@ def drill_peck(p: P, t: Tool, e: Emit, num: int):
     surf, safe, second = heights(p)
     bottom = surf + p.n(201)
     if p.n(201) >= 0:
-        raise CycleError("Tiefe Q201 muss negativ sein")
+        raise CycleError(_t("Tiefe Q201 muss negativ sein"))
     infeed = p.n(202) or abs(p.n(201))
     dec = p.n(212, 0)
     min_inf = p.n(205, 0)
@@ -290,7 +292,7 @@ def drill_mill(p: P, t: Tool, e: Emit, num: int):
     r = t.r()
     path_r = p.n(335) / 2 - r
     if path_r <= 0:
-        raise CycleError("Q335 Solldurchmesser muss größer als der Werkzeugdurchmesser sein")
+        raise CycleError(_t("Q335 Solldurchmesser muss größer als der Werkzeugdurchmesser sein"))
     pitch = p.n(334) or abs(p.n(201))
     ccw = p.n(351, 1) >= 0  # Gleichlauf innen -> CCW
     bottom = surf + p.n(201)
@@ -317,7 +319,7 @@ def tap_rigid(p: P, t: Tool, e: Emit, num: int):
     surf, safe, second = heights(p)
     pitch = p.n(239)
     if pitch == 0:
-        raise CycleError("Q239 Gewindesteigung = 0")
+        raise CycleError(_t("Q239 Gewindesteigung = 0"))
     e.rapid_z(safe)
     if pitch < 0:
         e.raw("M4")
@@ -341,7 +343,7 @@ def thread_mill(p: P, t: Tool, e: Emit, num: int):
     pitch = p.n(239)
     path_r = p.n(335) / 2 - r
     if path_r <= 0:
-        raise CycleError("Q335 Nenndurchmesser zu klein für das Werkzeug")
+        raise CycleError(_t("Q335 Nenndurchmesser zu klein für das Werkzeug"))
     depth = surf + p.n(201)
     climb = p.n(351, 1) >= 0
     right = pitch > 0
@@ -435,7 +437,7 @@ def _plunge(e: Emit, p: P, t: Tool, z_from, z_to, room, f_plunge, ccw):
         e.feed_xy(sx, sy, f_plunge)
     else:
         if mode in (1, 2) and not t.angle:
-            e.warn.append("Eintauchwinkel ANGLE fehlt – Werkzeug taucht senkrecht ein")
+            e.warn.append(_t("Eintauchwinkel ANGLE fehlt – Werkzeug taucht senkrecht ein"))
         e.feed_z(z_to, f_plunge)
 
 
@@ -465,7 +467,7 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
     circ = num == 252
     d0 = R + side
     if min(A, B) - d0 < -1e-9:
-        raise CycleError("Werkzeug zu groß für die Tasche")
+        raise CycleError(_t("Werkzeug zu groß für die Tasche"))
     # Ringbahnen von innen nach außen
     dmax = min(A, B)
     ds = []
@@ -646,7 +648,7 @@ def _clip():
     try:
         import pyclipper
     except ImportError:
-        raise CycleError("Python-Paket 'pyclipper' fehlt")
+        raise CycleError(_t("Python-Paket 'pyclipper' fehlt"))
     return pyclipper
 
 
@@ -667,7 +669,7 @@ def round_slot(p: P, t: Tool, e: Emit, num: int):
     R = t.r()
     rm, w = p.n(375) / 2, p.n(219)
     if w < 2 * R:
-        raise CycleError("Nutbreite Q219 kleiner als Werkzeugdurchmesser")
+        raise CycleError(_t("Nutbreite Q219 kleiner als Werkzeugdurchmesser"))
     a0, open_ = p.n(376, 0), p.n(248)
     ref = int(p.n(367, 0))
     if ref == 0:
@@ -731,7 +733,7 @@ def polygon_stud(p: P, t: Tool, e: Emit, num: int):
         paths = po.Execute(r_round * SCALE)
     else:
         if r_round < 0:
-            e.warn.append("Fase an den Ecken (Q220 < 0) wird noch als scharfe Ecke gefräst")
+            e.warn.append(_t("Fase an den Ecken (Q220 < 0) wird noch als scharfe Ecke gefräst"))
         paths = [path]
     k = max(p.n(370, 1) or 1, 0.0001) * R
     d0 = R + p.n(368, 0)
@@ -779,15 +781,15 @@ def back_bore(p: P, t: Tool, e: Emit, num: int):
     ecc = p.n(251)
     edge = p.n(252)
     if thick <= 0 or ecc <= 0:
-        raise CycleError("Q250 Materialstärke und Q251 Exzentermaß müssen positiv sein")
+        raise CycleError(_t("Q250 Materialstärke und Q251 Exzentermaß müssen positiv sein"))
     d = int(p.n(214, 0))
     if d not in (1, 2, 3, 4):
-        raise CycleError("Q214 Freifahr-Richtung 1..4 angeben (0 ist bei Zyklus 204 nicht erlaubt)")
+        raise CycleError(_t("Q214 Freifahr-Richtung 1..4 angeben (0 ist bei Zyklus 204 nicht erlaubt)"))
     ox, oy = {1: (-ecc, 0.0), 2: (0.0, -ecc), 3: (ecc, 0.0), 4: (0.0, ecc)}[d]
     below = surf - thick - p.n(200) - edge  # Schneide im Sicherheitsabstand unter der Unterkante
     sink = surf - thick + p.n(249) - edge  # Schneide auf Senkungsgrund
     if sink <= below:
-        raise CycleError("Q249 Tiefe Senkung: Senkung liegt unter dem Eintauchpunkt")
+        raise CycleError(_t("Q249 Tiefe Senkung: Senkung liegt unter dem Eintauchpunkt"))
     orient = f"M19 R{fmt(p.n(336, 0))}"
     e.rapid_z(safe)
     e.raw(orient)
@@ -810,14 +812,14 @@ def deep_drill_241(p: P, t: Tool, e: Emit, num: int):
     """241 EINLIPPEN-TIEFBOHREN: Ein-/Ausfahren mit eigener Drehzahl/Drehrichtung, Verweiltiefe."""
     surf, safe, second = heights(p)
     if p.n(201) >= 0:
-        raise CycleError("Tiefe Q201 muss negativ sein")
+        raise CycleError(_t("Tiefe Q201 muss negativ sein"))
     bottom = surf + p.n(201)
     start = surf - p.n(379, 0)
     if start <= bottom:
-        raise CycleError("Q379 Startpunkt liegt unter der Bohrtiefe")
+        raise CycleError(_t("Q379 Startpunkt liegt unter der Bohrtiefe"))
     rot = {3: "M3", 4: "M4", 5: "M5"}.get(int(p.n(426, 5)))
     if rot is None:
-        raise CycleError("Q426 Spindeldrehrichtung 3, 4 oder 5")
+        raise CycleError(_t("Q426 Spindeldrehrichtung 3, 4 oder 5"))
     s_in = p.n(427, 0)
     s_drill = p.n(428, 0)
     f_in = p.f(206)
@@ -924,12 +926,12 @@ def thread_mill_26x(p: P, t: Tool, e: Emit, num: int):
     r = t.r()
     pitch = p.n(239)
     if pitch == 0:
-        raise CycleError("Q239 Gewindesteigung darf nicht 0 sein")
+        raise CycleError(_t("Q239 Gewindesteigung darf nicht 0 sein"))
     pr = p.n(335) / 2 - r
     if pr <= 0:
-        raise CycleError("Q335 Solldurchmesser zu klein für das Werkzeug")
+        raise CycleError(_t("Q335 Solldurchmesser zu klein für das Werkzeug"))
     if p.n(201) >= 0:
-        raise CycleError("Q201 Gewindetiefe muss negativ sein")
+        raise CycleError(_t("Q201 Gewindetiefe muss negativ sein"))
     bottom = surf + p.n(201)
     f_pre = p.f(253)
     f_mill = p.f(207)
@@ -956,7 +958,7 @@ def thread_mill_26x(p: P, t: Tool, e: Emit, num: int):
     if num == 263:
         sink = surf + p.n(356)
         if p.n(356) >= 0:
-            raise CycleError("Q356 Senktiefe muss negativ sein")
+            raise CycleError(_t("Q356 Senktiefe muss negativ sein"))
         if p.n(357, 0) > 0:
             e.feed_z(sink, f_pre)
         else:
@@ -968,7 +970,7 @@ def thread_mill_26x(p: P, t: Tool, e: Emit, num: int):
     else:  # 264: Bohren mit Zustellung, Spanbruch und Vorhalteabstand
         drill_bottom = surf + p.n(356)
         if p.n(356) >= 0:
-            raise CycleError("Q356 Bohrtiefe muss negativ sein")
+            raise CycleError(_t("Q356 Bohrtiefe muss negativ sein"))
         infeed = p.n(202) or abs(p.n(356))
         chip = p.n(257, 0)
         back = p.n(256, 0.2) or 0.2
@@ -1005,9 +1007,9 @@ def thread_mill_outer(p: P, t: Tool, e: Emit, num: int):
     r = t.r()
     pitch = p.n(239)
     if pitch == 0:
-        raise CycleError("Q239 Gewindesteigung darf nicht 0 sein")
+        raise CycleError(_t("Q239 Gewindesteigung darf nicht 0 sein"))
     if p.n(201) >= 0:
-        raise CycleError("Q201 Gewindetiefe muss negativ sein")
+        raise CycleError(_t("Q201 Gewindetiefe muss negativ sein"))
     pr = p.n(335) / 2 + r
     sx = pr + abs(pitch) + r * 0.5  # Startpunkt auf der Hauptachse außerhalb des Zapfens
     bottom = surf + p.n(201)

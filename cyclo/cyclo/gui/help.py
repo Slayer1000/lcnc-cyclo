@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import os
 import re
 
@@ -44,13 +46,13 @@ def to_html(md_text: str, img_width: int = 0) -> str | None:
 class HelpDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Hilfe – LCNC-Cyclo")
+        self.setWindowTitle(_t("Hilfe – LCNC-Cyclo"))
         self.resize(1100, 820)
         lay = QVBoxLayout(self)
         bar = QHBoxLayout()
-        self.btn_back = QPushButton("◀ Zurück")
-        self.btn_fwd = QPushButton("Vor ▶")
-        home = QPushButton("Inhalt")
+        self.btn_back = QPushButton(_t("◀ Zurück"))
+        self.btn_fwd = QPushButton(_t("Vor ▶"))
+        home = QPushButton(_t("Inhalt"))
         for b in (self.btn_back, self.btn_fwd, home):
             bar.addWidget(b)
         bar.addStretch(1)
@@ -70,7 +72,7 @@ class HelpDialog(QDialog):
     def show_page(self, page: str, anchor: str = "", record=True):
         path = os.path.join(HELP_DIR, page)
         if not os.path.exists(path):
-            self.view.setPlainText(f"Hilfe nicht gefunden: {path}")
+            self.view.setPlainText(_t('Hilfe nicht gefunden: {0}').format(path))
             return
         if page != self.current:
             with open(path, encoding="utf-8") as f:

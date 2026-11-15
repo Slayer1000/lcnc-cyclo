@@ -14,6 +14,10 @@ Aufbau des Formulars:
 
 from __future__ import annotations
 
+from ..i18n import N_, _t
+
+_MODE_NAMES = (N_("inkremental"), N_("absolut"))
+
 import re
 
 from PyQt5.QtCore import QByteArray, Qt, QTimer
@@ -146,7 +150,7 @@ class _Tree(QTreeWidget):
 
 
 class CycleFormWS(Workspace):
-    title = "Formular"
+    title = _t("Formular")
     key = "form"
 
     def __init__(self, ctrl, program_ws):
@@ -155,7 +159,7 @@ class CycleFormWS(Workspace):
         self.pws = program_ws
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(6, 6, 6, 6)
-        self.caption = QLabel("Cursor auf einen CYCL DEF-Satz setzen oder Zyklus einfügen")
+        self.caption = QLabel(_t("Cursor auf einen CYCL DEF-Satz setzen oder Zyklus einfügen"))
         self.caption.setFont(QFont("DejaVu Sans", 12, QFont.Bold))
         self.caption.setWordWrap(True)
         lay.addWidget(self.caption)
@@ -171,7 +175,7 @@ class CycleFormWS(Workspace):
             tl.addWidget(self.image, 1)
         else:
             self.image = None
-            tl.addWidget(QLabel("(PyQt5.QtSvg fehlt – keine Hilfsbilder)"))
+            tl.addWidget(QLabel(_t("(PyQt5.QtSvg fehlt – keine Hilfsbilder)")))
         self.prompt = QLabel("")
         self.prompt.setFont(QFont("DejaVu Sans", 13, QFont.Bold))
         self.prompt.setWordWrap(True)
@@ -183,7 +187,7 @@ class CycleFormWS(Workspace):
         split.addWidget(top)
         self.tree = _Tree(self)
         self.tree.setColumnCount(4)
-        self.tree.setHeaderLabels(["Q", "Parameter", "Wert", ""])
+        self.tree.setHeaderLabels(["Q", _t("Parameter"), _t("Wert"), ""])
         self.tree.header().setSectionResizeMode(1, QHeaderView.Stretch)
         self.tree.setRootIsDecorated(True)
         self.tree.setAlternatingRowColors(False)
@@ -192,16 +196,16 @@ class CycleFormWS(Workspace):
         self.tree.setItemDelegateForColumn(2, _ValueDelegate(self))
         self.tree.currentItemChanged.connect(self._current_changed)
         self.tree.itemChanged.connect(self._item_changed)
-        self.tree.itemCollapsed.connect(lambda it: self.collapsed.add(it.text(0)))
-        self.tree.itemExpanded.connect(lambda it: self.collapsed.discard(it.text(0)))
+        self.tree.itemCollapsed.connect(lambda it: self.collapsed.add(it.data(0, Qt.UserRole + 7) or it.text(0)))
+        self.tree.itemExpanded.connect(lambda it: self.collapsed.discard(it.data(0, Qt.UserRole + 7) or it.text(0)))
         split.addWidget(self.tree)
         split.setSizes([400, 300])
         nav = QHBoxLayout()
-        for txt, tip, fn in (("◀", "voriger Parameter (↑)", lambda: self.step(-1)),
-                             ("▶", "nächster Parameter (Enter/↓)", lambda: self.step(+1)),
-                             ("⇞ Zyklus", "derselbe Parameter im vorigen Zyklus (Bild↑)",
+        for txt, tip, fn in (("◀", _t("voriger Parameter (↑)"), lambda: self.step(-1)),
+                             ("▶", _t("nächster Parameter (Enter/↓)"), lambda: self.step(+1)),
+                             (_t("⇞ Zyklus"), _t("derselbe Parameter im vorigen Zyklus (Bild↑)"),
                               lambda: self.same_param_other_cycle(-1)),
-                             ("Zyklus ⇟", "derselbe Parameter im nächsten Zyklus (Bild↓)",
+                             (_t("Zyklus ⇟"), _t("derselbe Parameter im nächsten Zyklus (Bild↓)"),
                               lambda: self.same_param_other_cycle(+1))):
             b = QPushButton(txt)
             b.setToolTip(tip)
@@ -210,17 +214,17 @@ class CycleFormWS(Workspace):
         nav.addStretch(1)
         lay.addLayout(nav)
         row = QHBoxLayout()
-        self.btn_ok = QPushButton("Bestätigen")
-        self.btn_ok.setToolTip("Eingaben prüfen und NC-Satz abschließen (Strg+Enter)")
+        self.btn_ok = QPushButton(_t("Bestätigen"))
+        self.btn_ok.setToolTip(_t("Eingaben prüfen und NC-Satz abschließen (Strg+Enter)"))
         self.btn_ok.setMinimumHeight(38)
         self.btn_ok.setAutoDefault(True)  # Enter auf dem fokussierten Knopf = Bestätigen
         self.btn_ok.setStyleSheet("QPushButton { background: #2f7d32; color: white; font-weight: bold; }")
         self.btn_ok.clicked.connect(self.confirm)
-        self.btn_discard = QPushButton("Verwerfen")
+        self.btn_discard = QPushButton(_t("Verwerfen"))
         self.btn_discard.setMinimumHeight(38)
-        self.btn_discard.setToolTip("Änderungen verwerfen und NC-Satz abschließen")
+        self.btn_discard.setToolTip(_t("Änderungen verwerfen und NC-Satz abschließen"))
         self.btn_discard.clicked.connect(self.discard)
-        self.btn_delete = QPushButton("Zeile löschen")
+        self.btn_delete = QPushButton(_t("Zeile löschen"))
         self.btn_delete.setMinimumHeight(38)
         self.btn_delete.clicked.connect(self.delete_block)
         for b in (self.btn_ok, self.btn_discard, self.btn_delete):
@@ -267,7 +271,7 @@ class CycleFormWS(Workspace):
         if svg is None:
             svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300"><rect width="420" height="300" '
                    'fill="#ffffff"/><text x="210" y="150" font-size="14" fill="#8a9199" text-anchor="middle" '
-                   'font-family="DejaVu Sans">kein Hilfsbild</text></svg>')
+                   'font-family="DejaVu Sans">' + _t("kein Hilfsbild") + '</text></svg>')
         self.image.load(QByteArray(svg.encode()))
 
     def _lines(self):
@@ -332,7 +336,7 @@ class CycleFormWS(Workspace):
         self.snapshot = None
         self.new_block = False
         self.tree.clear()
-        self.caption.setText("Cursor auf einen CYCL DEF-Satz setzen oder Zyklus einfügen")
+        self.caption.setText(_t("Cursor auf einen CYCL DEF-Satz setzen oder Zyklus einfügen"))
         self.prompt.setText("")
         self.info.setText("")
         self._set_buttons(False)
@@ -342,8 +346,8 @@ class CycleFormWS(Workspace):
         self.block = (start, end, num)
         cyc = REGISTRY.get(num)
         self.cycle = cyc
-        impl = "" if (cyc and cyc.impl) else "  ·  Berechnung folgt"
-        self.caption.setText(f"Zyklus {num} {cyc.name if cyc else ''}{impl}")
+        impl = "" if (cyc and cyc.impl) else _t("  ·  Berechnung folgt")
+        self.caption.setText(_t('Zyklus {0} {1}{2}').format(num, cyc.name if cyc else '', impl))
         vals = cycle_values(lines, start, end)
         cur_q = None
         it = self.tree.currentItem()
@@ -353,8 +357,9 @@ class CycleFormWS(Workspace):
         self.tree.clear()
         self.items = {}
         params = cyc.params if cyc else []
-        groups = {g: QTreeWidgetItem([g]) for g in GROUPS}
+        groups = {g: QTreeWidgetItem([_t(g)]) for g in GROUPS}
         for g, gi in groups.items():
+            gi.setData(0, Qt.UserRole + 7, g)
             f = QFont("DejaVu Sans", 11, QFont.Bold)
             gi.setFont(0, f)
             gi.setFirstColumnSpanned(True)
@@ -371,24 +376,24 @@ class CycleFormWS(Workspace):
             it.setFont(2, QFont("DejaVu Sans Mono", self.tree.font().pointSize()))
             if missing:
                 it.setForeground(2, QColor("#b06000"))
-                it.setToolTip(2, "fehlt im Satz – Vorgabewert, wird beim Bestätigen eingetragen")
+                it.setToolTip(2, _t("fehlt im Satz – Vorgabewert, wird beim Bestätigen eingetragen"))
             groups[param_group(p)].addChild(it)
             self.items[p.q] = it
         for g in GROUPS:
             gi = groups[g]
             if gi.childCount():
-                gi.setText(0, f"{g}  ({gi.childCount()})")
+                gi.setText(0, f"{_t(g)}  ({gi.childCount()})")
                 self.tree.addTopLevelItem(gi)
                 gi.setFirstColumnSpanned(True)
-                gi.setExpanded(g not in self.collapsed and f"{g}  ({gi.childCount()})" not in self.collapsed)
+                gi.setExpanded(g not in self.collapsed)
         self.tree.resizeColumnToContents(0)
         for q, it in self.items.items():
             self._check(q)
         self._updating = False
         self._set_buttons(True)
         if not params:
-            self.prompt.setText("Zyklus ohne Q-Parameter")
-            self.info.setText("Eingaben stehen direkt im Satz (z. B. CYCL DEF 10.1 ROT+45).")
+            self.prompt.setText(_t("Zyklus ohne Q-Parameter"))
+            self.info.setText(_t("Eingaben stehen direkt im Satz (z. B. CYCL DEF 10.1 ROT+45)."))
             self._show_image(num, None)
         elif cur_q in self.items:
             self._updating = True
@@ -410,9 +415,9 @@ class CycleFormWS(Workspace):
         self.prompt.setText(f"Q{q}  {p.prompt}")
         parts = []
         if p.range:
-            parts.append(f"Eingabe: {p.range}")
+            parts.append(_t('Eingabe: {0}').format(p.range))
         if p.mode:
-            parts.append(f"wirkt {p.mode}")
+            parts.append(_t('wirkt {0}').format(_t(p.mode)))  # inkremental/absolut
         if p.options:
             parts.append(" · ".join(f"{a} = {b}" for a, b in p.options))
         self.info.setText("\n".join(parts))
@@ -429,18 +434,18 @@ class CycleFormWS(Workspace):
         if p.mode == "text":
             pass
         elif not txt:
-            err = "Eingabe fehlt"
+            err = _t("Eingabe fehlt")
         elif not txt.lstrip("+-").startswith(("Q", "PREDEF", "FAUTO", "FMAX", "FU", "FZ", "#")):
             try:
                 v = float(txt.replace(",", "."))
                 lo, hi = parse_range(p.range)
                 if (lo is not None and v < lo - 1e-9) or (hi is not None and v > hi + 1e-9):
-                    err = f"außerhalb des Eingabebereichs ({p.range.split(' alternativ')[0]})"
+                    err = _t('außerhalb des Eingabebereichs ({0})').format(p.range.split(' alternativ')[0])
                 if p.options and txt.lstrip("+") not in {str(a).lstrip("+") for a, _ in p.options} and \
                         all(re.fullmatch(r"[-+]?\d+", str(a)) for a, _ in p.options):
-                    err = "kein zulässiger Auswahlwert"
+                    err = _t("kein zulässiger Auswahlwert")
             except ValueError:
-                err = "keine gültige Zahl"
+                err = _t("keine gültige Zahl")
         it.setText(0, "⚠" if err else "")
         it.setToolTip(0, err)
         it.setForeground(0, QColor("#d23b2f"))
@@ -528,7 +533,7 @@ class CycleFormWS(Workspace):
         if i >= len(items):
             self.btn_ok.setFocus()
             self.btn_ok.setDefault(True)
-            self.status.setText("Letzter Parameter – mit „Bestätigen“ (Strg+Enter) den Satz abschließen")
+            self.status.setText(_t("Letzter Parameter – mit „Bestätigen“ (Strg+Enter) den Satz abschließen"))
             self.status.setStyleSheet("color: #2f7d32")
             return
         i = max(i, 0)
@@ -549,14 +554,14 @@ class CycleFormWS(Workspace):
             it = self.items[q]
             it.parent().setExpanded(True)
             self.tree.setCurrentItem(it, 2)
-            self.status.setText(f"Nicht übernommen: Q{q} {e}" + (f" (+{len(errs) - 1} weitere)" if len(errs) > 1 else ""))
+            self.status.setText(_t('Nicht übernommen: Q{0} {1}').format(q, e) + (_t(" (+{0} weitere)").format(len(errs) - 1) if len(errs) > 1 else ""))
             self.status.setStyleSheet("color: #d23b2f; font-weight: bold")
             return
         end = self._write_block(self._values_from_form())
         num = self.block[2]
         self.snapshot = None
         self.new_block = False
-        self.status.setText(f"Zyklus {num} übernommen")
+        self.status.setText(_t('Zyklus {0} übernommen').format(num))
         self.status.setStyleSheet("color: #2f7d32; font-weight: bold")
         # Cursor auf den nächsten NC-Satz
         nxt = min(end + 1, self.pws.edit.document().blockCount() - 1)
@@ -588,10 +593,10 @@ class CycleFormWS(Workspace):
         if self.new_block or self.snapshot is None:
             self._replace_block_lines(None)
             self.pws.renumber(keep_line=max(start - 1, 0))
-            msg = "Eingefügter Zyklus verworfen"
+            msg = _t("Eingefügter Zyklus verworfen")
         else:
             self._replace_block_lines(self.snapshot)
-            msg = "Änderungen verworfen"
+            msg = _t("Änderungen verworfen")
             self._set_cursor_line(start + len(self.snapshot) if start + len(self.snapshot) <
                                   self.pws.edit.document().blockCount() else start)
         self._clear()
@@ -609,7 +614,7 @@ class CycleFormWS(Workspace):
         self.pws.renumber(keep_line=min(start, self.pws.edit.document().blockCount() - 1))
         self._clear()
         self._last_key = None
-        self.status.setText("NC-Satz gelöscht")
+        self.status.setText(_t("NC-Satz gelöscht"))
         self.status.setStyleSheet("color: gray")
         self._cursor_moved()
 
@@ -629,10 +634,10 @@ class CycleFormWS(Workspace):
                 vals = cycle_values(lines, blk[0], blk[1])
                 target = vals[q][0] if q in vals else blk[0]
                 self._set_cursor_line(target)
-                self.status.setText("" if q in vals else f"Q{q} kommt in Zyklus {blk[2]} nicht vor")
+                self.status.setText("" if q in vals else _t('Q{0} kommt in Zyklus {1} nicht vor').format(q, blk[2]))
                 self.tree.setFocus()
                 return
-        self.status.setText("kein weiterer Zyklus " + ("danach" if d > 0 else "davor"))
+        self.status.setText((_t("kein weiterer Zyklus danach") if d > 0 else _t("kein weiterer Zyklus davor")))
         self.status.setStyleSheet("color: gray")
 
     def start_dialog(self):

@@ -11,6 +11,8 @@ Q574 maximale Textlänge (0 = beliebig, sonst wird die Schrift verkleinert).
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 
 from .cyclegen import CycleError, Emit, P, Tool, _levels, heights
@@ -90,7 +92,7 @@ def glyph(ch: str):
         return SPACE, []
     spec = _GLYPHS.get(ch.upper()) if ch not in _GLYPHS else _GLYPHS[ch]
     if spec is None:
-        raise CycleError(f"Zeichen '{ch}' ist in der Gravierschrift nicht vorhanden")
+        raise CycleError(_t("Zeichen '{0}' ist in der Gravierschrift nicht vorhanden").format(ch))
     width = 4.0
     if spec.startswith("w"):
         w, spec = spec[1:].split(":", 1)
@@ -122,10 +124,10 @@ _ANCHOR = {0: (0, 0), 1: (0, 0), 2: (0.5, 0), 3: (1, 0), 4: (1, 1), 5: (0.5, 1),
 def engrave_strokes(p: P, text: str):
     """Striche in Werkstückkoordinaten relativ zur Aufrufposition (0, 0)."""
     if not text:
-        raise CycleError("Gravier-Text QS500 ist leer")
+        raise CycleError(_t("Gravier-Text QS500 ist leer"))
     h = p.n(513, 10)
     if h <= 0:
-        raise CycleError("Zeichenhöhe Q513 muss > 0 sein")
+        raise CycleError(_t("Zeichenhöhe Q513 muss > 0 sein"))
     gapf = p.n(514, 0.5)
     strokes, length, chars = layout(text, h, gapf)
     maxlen = p.n(574, 0)
@@ -145,7 +147,7 @@ def engrave_strokes(p: P, text: str):
         return out
     r = p.n(517, 0)
     if r <= 0:
-        raise CycleError("Radius Q517 muss > 0 sein")
+        raise CycleError(_t("Radius Q517 muss > 0 sein"))
     base = r if mode == 1 else r - h  # Grundlinie
     mid = math.pi / 2 + rot
     for x0, w, sts in chars:
@@ -165,7 +167,7 @@ def engrave_225(p: P, text: str, tool: Tool, e: Emit):
     surf, safe, second = heights(p)
     depth = p.n(201)
     if depth >= 0:
-        raise CycleError("Tiefe Q201 muss negativ sein")
+        raise CycleError(_t("Tiefe Q201 muss negativ sein"))
     strokes = engrave_strokes(p, text)
     e.rapid_z(second)
     levels = _levels(surf, surf + depth, p.n(202))

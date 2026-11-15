@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import os
 import re
 
@@ -21,7 +23,7 @@ MONO = QFont("DejaVu Sans Mono")
 
 # ------------------------------------------------------------------ Positionen
 class PositionsWS(Workspace):
-    title = "Positionen"
+    title = _t("Positionen")
     key = "positions"
     MODES = [("IST", "actual"), ("SOLL", "commanded"), ("REFIST", "machine"), ("RESTW", "dtg")]
 
@@ -30,9 +32,9 @@ class PositionsWS(Workspace):
         self.head_label.setText(self.title)
         self.mode = QComboBox()
         for name, _ in self.MODES:
-            self.mode.addItem(name)
+            self.mode.addItem(_t(name))
         self.preset_lbl = QLabel()
-        self.preset_lbl.setToolTip("Aktiver Bezugspunkt (Zeile der Bezugspunkttabelle / LinuxCNC-Nullpunkt)")
+        self.preset_lbl.setToolTip(_t("Aktiver Bezugspunkt (Zeile der Bezugspunkttabelle / LinuxCNC-Nullpunkt)"))
         self.head_tools.addWidget(self.preset_lbl)
         self.head_tools.addWidget(self.mode)
         lay = QVBoxLayout(self.body)
@@ -84,7 +86,7 @@ class PositionsWS(Workspace):
             val.setText(f"{values[i]:+.3f}" if ax in "XYZUVW" else f"{values[i]:+.3f}")
             homed = st.homed[i]
             ref.setText("" if homed else "⊘")
-            ref.setToolTip("Referenziert" if homed else "Nicht referenziert")
+            ref.setToolTip(_t("Referenziert") if homed else _t("Nicht referenziert"))
             ref.setStyleSheet("color: #e8a317; font-size: 16pt")
         self.lbl_t.setText(f"T {st.tool}   L {st.tool_length:.3f}")
         dirs = {1: "M3", -1: "M4", 0: "M5"}
@@ -94,7 +96,7 @@ class PositionsWS(Workspace):
 
 # ------------------------------------------------------------------ Status
 class StatusWS(Workspace):
-    title = "Status"
+    title = _t("Status")
     key = "status"
 
     def __init__(self, ctrl):
@@ -119,12 +121,12 @@ class StatusWS(Workspace):
                 self.fields[key] = v
             return w
 
-        tabs.addTab(form([("prog", "Programm"), ("interp", "Zustand"), ("mode", "Betriebsart"),
-                          ("datum", "Bezugspunkt"), ("ov", "Overrides"), ("tcp", "TCPM / Kinematik"),
-                          ("backend", "Steuerung")]), "Übersicht")
-        tabs.addTab(form([("pos_act", "IST"), ("pos_cmd", "SOLL"), ("pos_ref", "REFIST"), ("pos_dtg", "RESTW")]), "POS")
-        tabs.addTab(form([("tool", "Werkzeug"), ("tool_l", "Länge L"), ("spindle", "Spindel")]), "TOOL")
-        tabs.addTab(form([("gcodes", "Aktive G"), ("mcodes", "Aktive M")]), "CYC/GM")
+        tabs.addTab(form([("prog", _t("Programm")), ("interp", _t("Zustand")), ("mode", _t("Betriebsart")),
+                          ("datum", _t("Bezugspunkt")), ("ov", _t("Overrides")), ("tcp", _t("TCPM / Kinematik")),
+                          ("backend", _t("Steuerung"))]), _t("Übersicht"))
+        tabs.addTab(form([("pos_act", _t("IST")), ("pos_cmd", _t("SOLL")), ("pos_ref", _t("REFIST")), ("pos_dtg", _t("RESTW"))]), "POS")
+        tabs.addTab(form([("tool", _t("Werkzeug")), ("tool_l", _t("Länge L")), ("spindle", _t("Spindel"))]), "TOOL")
+        tabs.addTab(form([("gcodes", _t("Aktive G")), ("mcodes", _t("Aktive M"))]), "CYC/GM")
 
     def attach_pages(self, mgr):
         """Eigene Seiten (gui/pages.py) – es gibt sie nur einmal, sie wandern in den sichtbaren Status."""
@@ -140,14 +142,14 @@ class StatusWS(Workspace):
     def on_state(self, st):
         f = self.fields
         f["prog"].setText(os.path.basename(st.program) or "-")
-        f["interp"].setText({"idle": "Bereit", "reading": "läuft", "paused": "unterbrochen",
-                             "waiting": "wartet"}.get(st.interp, st.interp))
-        f["mode"].setText({"manual": "Manuell", "auto": "Programmlauf", "mdi": "MDI"}.get(st.task_mode, ""))
+        f["interp"].setText({"idle": _t("Bereit"), "reading": _t("läuft"), "paused": _t("unterbrochen"),
+                             "waiting": _t("wartet")}.get(st.interp, st.interp))
+        f["mode"].setText({"manual": _t("Manuell"), "auto": _t("Programmlauf"), "mdi": "MDI"}.get(st.task_mode, ""))
         g = f"G5{3 + st.g5x_index}" if st.g5x_index <= 6 else f"G59.{st.g5x_index - 6}"
         f["datum"].setText(f"{st.g5x_index - 1} ({g})" + (f"  ROT {st.rotation_xy:+.3f}°" if st.rotation_xy else ""))
         f["ov"].setText(f"F {st.feed_override * 100:.0f}%   FMAX {st.rapid_override * 100:.0f}%   "
                         f"S {st.spindle_override * 100:.0f}%")
-        f["tcp"].setText("TCP aktiv (M128)" if st.tcp else "aus")
+        f["tcp"].setText(_t("TCP aktiv (M128)") if st.tcp else _t("aus"))
         f["backend"].setText(st.backend_name)
 
         def axes(vals):
@@ -172,7 +174,7 @@ class FilesWS(Workspace):
     und die mitgelieferten Beispiele (``[CYCLO_FILES] EXAMPLES = 0`` blendet sie aus).
     """
 
-    title = "Datei öffnen"
+    title = _t("Datei öffnen")
     key = "files"
     openRequested = pyqtSignal(str)
     selectRequested = pyqtSignal(str)
@@ -182,7 +184,7 @@ class FilesWS(Workspace):
         self.head_label.setText(self.title)
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(4, 4, 4, 4)
-        self.roots = list(roots or [("Programme", root)])
+        self.roots = list(roots or [(_t("Programme"), root)])
         self.root_bar = QHBoxLayout()
         self.root_bar.setSpacing(6)
         self.root_buttons = {}
@@ -226,7 +228,7 @@ class FilesWS(Workspace):
     def set_root(self, path):
         if not self._reachable(path):
             if self.ctrl is not None:
-                self.ctrl.notify("error", f"Ordner nicht erreichbar: {path}")
+                self.ctrl.notify("error", _t('Ordner nicht erreichbar: {0}').format(path))
             if self.root in self.root_buttons:
                 self.root_buttons[self.root].setChecked(True)
             for p, b in self.root_buttons.items():
@@ -266,7 +268,7 @@ class ToolTableWS(Workspace):
     P              P (Platz)
     """
 
-    title = "Werkzeugverwaltung"
+    title = _t("Werkzeugverwaltung")
     key = "tooltable"
     COLS = ["T", "NAME", "L", "R", "ANGLE", "T-ANGLE", "LCUTS", "P"]
     EXTRA = {"ANGLE": "ANGLE", "T-ANGLE": "TANGLE", "LCUTS": "LCUTS"}
@@ -286,8 +288,8 @@ class ToolTableWS(Workspace):
         self.table.verticalHeader().hide()
         lay.addWidget(self.table)
         row = QHBoxLayout()
-        for text, slot in (("Zeile einfügen", self.add_row), ("Zeile löschen", self.del_row),
-                           ("Neu laden", self.load), ("Speichern", self.save)):
+        for text, slot in ((_t("Zeile einfügen"), self.add_row), (_t("Zeile löschen"), self.del_row),
+                           (_t("Neu laden"), self.load), (_t("Speichern"), self.save)):
             b = QPushButton(text)
             b.clicked.connect(slot)
             row.addWidget(b)
@@ -298,7 +300,7 @@ class ToolTableWS(Workspace):
 
     def load(self):
         self.path = self.ctrl.backend.tool_table_path() if self.ctrl else None
-        self.path_label.setText(self.path or "Keine Werkzeugtabelle (INI [EMCIO] TOOL_TABLE)")
+        self.path_label.setText(self.path or _t("Keine Werkzeugtabelle (INI [EMCIO] TOOL_TABLE)"))
         self.table.setRowCount(0)
         if not self.path or not os.path.exists(self.path):
             return
@@ -375,18 +377,18 @@ class ToolTableWS(Workspace):
                                  if self.table.item(r, c).text().strip())
                 lines.append(f"T{t} P{p} D{rad * 2:+.4f} Z{length:+.4f} ;{name}{' ' + extra if extra else ''}")
         except ValueError as e:
-            QMessageBox.warning(self, "Werkzeugtabelle", f"Ungültiger Wert: {e}")
+            QMessageBox.warning(self, _t("Werkzeugtabelle"), _t('Ungültiger Wert: {0}').format(e))
             return
         with open(self.path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
         self.ctrl.backend.reload_tool_table()
         self.ctrl.set_tools(self.tool_data(), self.tool_names())
-        self.ctrl.notify("info", "Werkzeugtabelle gespeichert")
+        self.ctrl.notify("info", _t("Werkzeugtabelle gespeichert"))
 
 
 # ------------------------------------------------------------------ Startmenü
 class StartMenuWS(Workspace):
-    title = "Startmenü"
+    title = _t("Startmenü")
     key = "startmenu"
 
     def __init__(self, ctrl, modes):
@@ -397,11 +399,11 @@ class StartMenuWS(Workspace):
         head = QLabel("LCNC-Cyclo")
         head.setFont(QFont("DejaVu Sans", 22, QFont.Bold))
         lay.addWidget(head)
-        sub = QLabel("Werkstattorientierte Bedienung für LinuxCNC")
+        sub = QLabel(_t("Werkstattorientierte Bedienung für LinuxCNC"))
         sub.setStyleSheet("color: gray")
         lay.addWidget(sub)
-        note = QLabel("Unabhängiges Projekt – keine Verbindung zu HEIDENHAIN. Auf der Maschine läuft "
-                      "ausschließlich LinuxCNC-G-Code. Hinweise: Hilfe → Über LCNC-Cyclo")
+        note = QLabel(_t("Unabhängiges Projekt – keine Verbindung zu HEIDENHAIN. Auf der Maschine läuft "
+                      "ausschließlich LinuxCNC-G-Code. Hinweise: Hilfe → Über LCNC-Cyclo"))
         note.setStyleSheet("color: gray; font-size: 9pt")
         note.setWordWrap(True)
         lay.addWidget(note)
@@ -427,5 +429,4 @@ class StartMenuWS(Workspace):
         lay.addStretch(1)
 
     def on_state(self, st):
-        self.info.setText(f"Steuerung: {st.backend_name}    Achsen: {st.axes}    "
-                          f"INI: {self.ctrl.ini_path or '-'}")
+        self.info.setText(_t('Steuerung: {0}    Achsen: {1}    INI: {2}').format(st.backend_name, st.axes, self.ctrl.ini_path or '-'))

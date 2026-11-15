@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import json
 import os
 import shlex
@@ -28,23 +30,23 @@ from PyQt5.QtWidgets import QDialog, QLabel, QMessageBox, QPushButton, QVBoxLayo
 from .icons import icon
 
 ACTIONS = [
-    ("gui", "Oberfläche neu starten", "LinuxCNC läuft weiter, die Maschine bleibt eingeschaltet."),
-    ("lcnc_restart", "LinuxCNC neu starten", "Maschine aus, LinuxCNC beenden und neu starten."),
-    ("lcnc_quit", "LinuxCNC beenden", "Maschine aus, LinuxCNC und Oberfläche beenden."),
-    ("reboot", "Rechner neu starten", "Maschine aus, LinuxCNC beenden, dann den Rechner neu starten."),
-    ("poweroff", "Rechner herunterfahren", "Maschine aus, LinuxCNC beenden, dann den Rechner ausschalten."),
+    ("gui", _t("Oberfläche neu starten"), _t("LinuxCNC läuft weiter, die Maschine bleibt eingeschaltet.")),
+    ("lcnc_restart", _t("LinuxCNC neu starten"), _t("Maschine aus, LinuxCNC beenden und neu starten.")),
+    ("lcnc_quit", _t("LinuxCNC beenden"), _t("Maschine aus, LinuxCNC und Oberfläche beenden.")),
+    ("reboot", _t("Rechner neu starten"), _t("Maschine aus, LinuxCNC beenden, dann den Rechner neu starten.")),
+    ("poweroff", _t("Rechner herunterfahren"), _t("Maschine aus, LinuxCNC beenden, dann den Rechner ausschalten.")),
 ]
 
 
 class SystemDialog(QDialog):
     def __init__(self, parent, real: bool):
         super().__init__(parent)
-        self.setWindowTitle("Ausschalten / Neustart")
+        self.setWindowTitle(_t("Ausschalten / Neustart"))
         self.choice = None
         lay = QVBoxLayout(self)
         lay.setContentsMargins(20, 16, 20, 16)
         lay.setSpacing(8)
-        head = QLabel("Was soll passieren?")
+        head = QLabel(_t("Was soll passieren?"))
         f = head.font()
         f.setPointSize(f.pointSize() + 3)
         f.setBold(True)
@@ -58,10 +60,10 @@ class SystemDialog(QDialog):
             b.setObjectName(f"sys_{key}")
             if not real and key != "gui":
                 b.setEnabled(False)
-                b.setToolTip("Nur mit LinuxCNC (nicht in der Simulation ohne LinuxCNC)")
+                b.setToolTip(_t("Nur mit LinuxCNC (nicht in der Simulation ohne LinuxCNC)"))
             b.clicked.connect(lambda _=False, k=key: self._pick(k))
             lay.addWidget(b)
-        cancel = QPushButton("Abbrechen")
+        cancel = QPushButton(_t("Abbrechen"))
         cancel.setMinimumHeight(40)
         cancel.clicked.connect(self.reject)
         lay.addSpacing(6)
@@ -94,14 +96,14 @@ def run(win, key, confirm=True):
     backend = ctrl.backend
     st = backend.poll()
     if st.interp in ("reading", "paused", "waiting") and key != "gui":
-        QMessageBox.warning(win, "Ausschalten", "Es läuft ein Programm. Bitte erst abbrechen (NC-Stopp, Abbruch).")
+        QMessageBox.warning(win, _t("Ausschalten"), _t("Es läuft ein Programm. Bitte erst abbrechen (NC-Stopp, Abbruch)."))
         return
     if key == "gui" and st.interp in ("reading", "paused", "waiting"):
-        QMessageBox.warning(win, "Oberfläche neu starten", "Während ein Programm läuft, nicht möglich.")
+        QMessageBox.warning(win, _t("Oberfläche neu starten"), _t("Während ein Programm läuft, nicht möglich."))
         return
     title = next(t for k, t, _ in ACTIONS if k == key)
     msg = next(h for k, _, h in ACTIONS if k == key)
-    if confirm and QMessageBox.question(win, title, f"{msg}\n\nWirklich ausführen?") != QMessageBox.Yes:
+    if confirm and QMessageBox.question(win, title, _t('{0}\n\nWirklich ausführen?').format(msg)) != QMessageBox.Yes:
         return
 
     if key == "gui":
@@ -118,7 +120,7 @@ def run(win, key, confirm=True):
         if ctrl.ini_path:
             env["INI_FILE_NAME"] = ctrl.ini_path
         win.hide()
-        print("cyclo: Oberfläche wird neu gestartet", file=sys.stderr)
+        print(_t("cyclo: Oberfläche wird neu gestartet"), file=sys.stderr)
         os.execv(sys.executable, _gui_argv())
         return
 

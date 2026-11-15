@@ -9,6 +9,8 @@ Reines Python ohne Qt, damit die Bilder auch in Tests/Dokumentation erzeugt werd
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 
 W, H = 420, 300
@@ -37,19 +39,18 @@ class Svg:
     # Grundelemente ------------------------------------------------------
     def line(self, x1, y1, x2, y2, col="#333", w=1.2, dash=None):
         d = f' stroke-dasharray="{dash}"' if dash else ""
-        self.add(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="{w}"{d}/>')
+        self.add('<line x1="{0:.1f}" y1="{1:.1f}" x2="{2:.1f}" y2="{3:.1f}" stroke="{4}" stroke-width="{5}"{6}/>'.format(x1, y1, x2, y2, col, w, d))
 
     def rect(self, x, y, w, h, fill=MAT, stroke=MAT_EDGE, sw=1.2, rx=0, extra=""):
-        self.add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}" '
-                 f'stroke="{stroke}" stroke-width="{sw}" {extra}/>')
+        self.add('<rect x="{0:.1f}" y="{1:.1f}" width="{2:.1f}" height="{3:.1f}" rx="{4}" fill="{5}" stroke="{6}" stroke-width="{7}" {8}/>'.format(x, y, w, h, rx, fill, stroke, sw, extra))
 
     def path(self, d, fill="none", stroke="#333", sw=1.2, dash=None):
         ds = f' stroke-dasharray="{dash}"' if dash else ""
-        self.add(f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{ds}/>')
+        self.add('<path d="{0}" fill="{1}" stroke="{2}" stroke-width="{3}"{4}/>'.format(d, fill, stroke, sw, ds))
 
     def circle(self, cx, cy, r, fill="none", stroke="#333", sw=1.2, dash=None):
         ds = f' stroke-dasharray="{dash}"' if dash else ""
-        self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{ds}/>')
+        self.add('<circle cx="{0:.1f}" cy="{1:.1f}" r="{2:.1f}" fill="{3}" stroke="{4}" stroke-width="{5}"{6}/>'.format(cx, cy, r, fill, stroke, sw, ds))
 
     def text(self, x, y, s, col="#333", size=12, weight="normal", anchor="middle"):
         self.add(f'<text x="{x:.1f}" y="{y:.1f}" fill="{col}" font-size="{size}" font-weight="{weight}" '
@@ -57,8 +58,7 @@ class Svg:
 
     def arrowhead(self, x, y, ang, col, size=7):
         a1, a2 = ang + math.radians(155), ang - math.radians(155)
-        self.add(f'<polygon points="{x:.1f},{y:.1f} {x + size * math.cos(a1):.1f},{y + size * math.sin(a1):.1f} '
-                 f'{x + size * math.cos(a2):.1f},{y + size * math.sin(a2):.1f}" fill="{col}"/>')
+        self.add('<polygon points="{0:.1f},{1:.1f} {2:.1f},{3:.1f} {4:.1f},{5:.1f}" fill="{6}"/>'.format(x, y, x + size * math.cos(a1), y + size * math.sin(a1), x + size * math.cos(a2), y + size * math.sin(a2), col))
 
     # Maße ---------------------------------------------------------------
     def dim(self, x1, y1, x2, y2, label, q, both=True, lx=None, ly=None, anchor="middle"):
@@ -181,7 +181,7 @@ def drill(hl: set[int], num: int) -> str:
         if q in hl:
             s.dim(x1, y1, x2, y2, lab, q, lx=x1 - 4, ly=(y1 + y2) / 2 + 4, anchor="end")
     if 395 in hl:
-        s.leader((hl_ + hr_) / 2, 196, 290, 215, "Q395 Bezug Spitze/Ø", 395)
+        s.leader((hl_ + hr_) / 2, 196, 290, 215, _t("Q395 Bezug Spitze/Ø"), 395)
     if 343 in hl or 344 in hl or 342 in hl:
         s.hdim(hl_, hr_, top - 6, "Q344" if 344 in hl else "Q343", {343, 344, 342})
     if 336 in hl or 214 in hl:
@@ -189,12 +189,12 @@ def drill(hl: set[int], num: int) -> str:
     if 239 in hl or 335 in hl:  # Gewinde
         s.hdim(hl_ - 4, hr_ + 4, top - 8, "Q335", 335)
         s.text(120, 268, "Q239 Steigung", s.c(239)[0], 12, s.c(239)[2])
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def _topview_frame(s: Svg, x0=10, y0=24, w=230, h=200):
     s.rect(x0, y0, w, h, fill="#f4f6f8", stroke="#c5cbd2")
-    s.text(x0 + 6, y0 + 14, "Draufsicht", "#888", 10, "normal", "start")
+    s.text(x0 + 6, y0 + 14, _t("Draufsicht"), "#888", 10, "normal", "start")
 
 
 def rect_pocket(hl: set[int], num: int, stud=False) -> str:
@@ -205,7 +205,7 @@ def rect_pocket(hl: set[int], num: int, stud=False) -> str:
     ang = -12 if 224 in hl else 0
     w, h, r = 150, 90, 14
     fill = "#ffffff" if not stud else MAT
-    g = f'<g transform="rotate({ang} {cx} {cy})">'
+    g = '<g transform="rotate({0} {1} {2})">'.format(ang, cx, cy)
     s.add(g)
     if stud:
         col, wid, _ = s.c({424, 425})
@@ -230,12 +230,12 @@ def rect_pocket(hl: set[int], num: int, stud=False) -> str:
     if stud and ({424, 425} & hl):
         s.text(cx, cy - h / 2 - 22, "Q424 / Q425 Rohteil", HL, 12, "bold")
     _side_section(s, hl, stud=stud)
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def _side_section(s: Svg, hl, stud=False):
     s.rect(250, 24, 165, 270, fill="#f4f6f8", stroke="#c5cbd2")
-    s.text(256, 38, "Schnitt", "#888", 10, "normal", "start")
+    s.text(256, 38, _t("Schnitt"), "#888", 10, "normal", "start")
     top, depth = 150, 230
     _side_view(s, 262, 410, top, 286, 300, 372, depth, 380, step_y=185 if not stud else None,
                floor_allow=369 if 369 in hl else None, stud=stud, tool=False, q203_inside=True)
@@ -248,7 +248,7 @@ def _side_section(s: Svg, hl, stud=False):
     if 351 in hl:
         s.text(336, 118, "Q351 Gleich-/Gegenlauf", HL, 11, "bold")
     if 370 in hl:
-        s.text(336, 118, "Q370 Überlappung", HL, 11, "bold")
+        s.text(336, 118, _t("Q370 Überlappung"), HL, 11, "bold")
     if 366 in hl:
         s.path("M326,120 l6,6 l-6,6 l6,6 l-6,6", stroke=HL, sw=2.4)
         s.text(340, 140, "Q366", HL, 12, "bold", "start")
@@ -269,7 +269,7 @@ def circ_pocket(hl: set[int], num: int, stud=False) -> str:
     s.hdim(cx - r, cx + r, cy + r + 18, "Q223", 223)
     s.circle(cx, cy, 3, fill="#444")
     _side_section(s, hl, stud=stud)
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def slot(hl: set[int], num: int) -> str:
@@ -278,7 +278,7 @@ def slot(hl: set[int], num: int) -> str:
     _topview_frame(s)
     cx, cy, L, Wd = 125, 124, 170, 46
     ang = -15 if 374 in hl else 0
-    s.add(f'<g transform="rotate({ang} {cx} {cy})">')
+    s.add('<g transform="rotate({0} {1} {2})">'.format(ang, cx, cy))
     s.rect(cx - L / 2, cy - Wd / 2, L, Wd, fill="#ffffff", stroke="#444", sw=1.6, rx=Wd / 2)
     s.add("</g>")
     s.hdim(cx - L / 2, cx + L / 2, cy + Wd / 2 + 26, "Q218", 218)
@@ -289,7 +289,7 @@ def slot(hl: set[int], num: int) -> str:
     if 374 in hl:
         s.text(cx + 40, cy - 40, "Q374 Drehlage", HL, 13, "bold")
     _side_section(s, hl)
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def round_slot(hl: set[int], num: int) -> str:
@@ -318,7 +318,7 @@ def round_slot(hl: set[int], num: int) -> str:
     m = p(R, a1)
     s.text(m[0] + 30, m[1] - 4, "Q219", s.c(219)[0], 12, s.c(219)[2], "start")
     _side_section(s, hl)
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def polygon_stud(hl: set[int], num: int) -> str:
@@ -330,13 +330,13 @@ def polygon_stud(hl: set[int], num: int) -> str:
                    for i in range(6))
     col, wid, _ = s.c(222)
     s.circle(cx, cy, R + 20, stroke=col, sw=wid, dash="5,3")
-    s.add(f'<polygon points="{pts}" fill="{MAT}" stroke="#444" stroke-width="1.6"/>')
+    s.add('<polygon points="{0}" fill="{1}" stroke="#444" stroke-width="1.6"/>'.format(pts, MAT))
     col, wid, _ = s.c(571)
     s.circle(cx, cy, R, stroke=col, sw=wid, dash="2,3")
     s.dim(cx - R, cy + 6, cx + R, cy + 6, "Q571", 571, ly=cy + 22)
-    s.text(cx, 40 + 6, "Q572 Ecken · Q573 In-/Umkreis", s.c({572, 573})[0], 11, s.c({572, 573})[2])
+    s.text(cx, 40 + 6, _t("Q572 Ecken · Q573 In-/Umkreis"), s.c({572, 573})[0], 11, s.c({572, 573})[2])
     _side_section(s, hl, stud=True)
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def face(hl: set[int], num: int) -> str:
@@ -356,7 +356,7 @@ def face(hl: set[int], num: int) -> str:
     s.vdim(x0 + w + 16, y0, y0 + h, "Q219", 219)
     # Schnitt
     s.rect(250, 24, 165, 270, fill="#f4f6f8", stroke="#c5cbd2")
-    s.text(256, 38, "Schnitt", "#888", 10, "normal", "start")
+    s.text(256, 38, _t("Schnitt"), "#888", 10, "normal", "start")
     s.material("M262,286 L262,170 L410,170 L410,286 Z")
     s.rect(262, 150, 148, 20, fill="#e6e9ed", stroke=MAT_EDGE, extra='stroke-dasharray="4,3"')
     s.vdim(290, 150, 170, "Q227→Q386", {227, 386}, side="r")
@@ -366,7 +366,7 @@ def face(hl: set[int], num: int) -> str:
     s.text(336, 200, "Q369", col, 11, fw)
     s.vdim(380, 150, 120, "Q200", 200)
     s.feed_arrow(320, 70, 110, "Q207", 207)
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def pattern_circle(hl: set[int], num: int) -> str:
@@ -394,10 +394,10 @@ def pattern_circle(hl: set[int], num: int) -> str:
         s.text(cx + (rr + 8) * math.cos(a / 2 if ang < 180 else math.radians(200)),
                cy - (rr + 8) * math.sin(a / 2 if ang < 180 else math.radians(200)), lab, col, 12, fw)
     col, wid, fw = s.c({247, 241})
-    s.text(60, 270, "Q247 Winkelschritt · Q241 Anzahl", col, 12, fw, "start")
+    s.text(60, 270, _t("Q247 Winkelschritt · Q241 Anzahl"), col, 12, fw, "start")
     col, wid, fw = s.c({200, 203, 204, 301, 365})
-    s.text(60, 254, "Q200/Q203/Q204 Höhen · Q301 Fahren auf sichere Höhe · Q365 Verfahrart", col, 11, fw, "start")
-    return s.svg(f"Zyklus {num}")
+    s.text(60, 254, _t("Q200/Q203/Q204 Höhen · Q301 Fahren auf sichere Höhe · Q365 Verfahrart"), col, 11, fw, "start")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def pattern_lines(hl: set[int], num: int) -> str:
@@ -413,10 +413,10 @@ def pattern_lines(hl: set[int], num: int) -> str:
     s.hdim(x0, x0 + dx, y0 + 30, "Q237", 237)
     s.vdim(x0 + (nx - 1) * dx + 22, y0, y0 - dy, "Q238", 238)
     col, wid, fw = s.c({242, 243})
-    s.text(250, 60, "Q242 Spalten · Q243 Zeilen", col, 12, fw)
+    s.text(250, 60, _t("Q242 Spalten · Q243 Zeilen"), col, 12, fw)
     col, wid, fw = s.c(224)
     s.text(250, 78, "Q224 Drehlage", col, 12, fw)
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def contour(hl: set[int], num: int) -> str:
@@ -425,7 +425,7 @@ def contour(hl: set[int], num: int) -> str:
     _topview_frame(s)
     s.path("M40,190 L40,70 Q40,50 60,50 L170,50 L215,95 L215,190 Z", fill="#fff", stroke="#444", sw=1.6)
     s.circle(140, 130, 26, fill=MAT, stroke="#444", sw=1.4)
-    s.text(140, 134, "Insel", "#444", 10)
+    s.text(140, 134, _t("Insel"), "#444", 10)
     col, wid, fw = s.c({3, 14, 368})
     s.path("M50,180 L50,72 Q50,60 62,60 L166,60 L205,99 L205,180 Z", stroke=col, sw=wid, dash="4,3")
     s.text(128, 76, "Q3", col, 12, fw)
@@ -434,12 +434,12 @@ def contour(hl: set[int], num: int) -> str:
     s.arrowhead(70, 90, -math.pi / 2, col)
     s.text(80, 160, "Q9", col, 12, fw, "start")
     col, wid, fw = s.c(2)
-    s.text(128, 210, "Q2 · R = seitliche Zustellung", col, 11, fw)
+    s.text(128, 210, _t("Q2 · R = seitliche Zustellung"), col, 11, fw)
     col, wid, fw = s.c(8)
     s.text(200, 112, "Q8", col, 12, fw, "start")
     # Schnitt
     s.rect(250, 24, 165, 270, fill="#f4f6f8", stroke="#c5cbd2")
-    s.text(256, 38, "Schnitt", "#888", 10, "normal", "start")
+    s.text(256, 38, _t("Schnitt"), "#888", 10, "normal", "start")
     top, depth = 150, 235
     s.material(f"M262,286 L262,{top} L295,{top} L295,{depth} L378,{depth} L378,{top} L410,{top} L410,286 Z")
     col, wid, fw = s.c(5)
@@ -453,11 +453,11 @@ def contour(hl: set[int], num: int) -> str:
     s.text(336, depth - 11, "Q4", col, 11, fw)
     col, wid, fw = s.c(7)
     s.line(262, 70, 410, 70, col, wid, "6,3")
-    s.text(266, 66, "Q7 sichere Höhe", col, 11, fw, "start")
+    s.text(266, 66, _t("Q7 sichere Höhe"), col, 11, fw, "start")
     s.feed_arrow(336, 90, 130, "Q11", 11)
     col, wid, fw = s.c({12, 19, 208, 401, 404, 18, 13})
     s.text(336, 270, "Q12 Q18 Q19 Q208", col, 11, fw)
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def coord(hl: set[int], num: int) -> str:
@@ -471,10 +471,10 @@ def coord(hl: set[int], num: int) -> str:
     s.text(ox + 238, oy + 4, "X", "#444", 12)
     s.text(ox - 4, oy - 176, "Y", "#444", 12)
     s.path(f"M{ox + 40},{oy - 30} l70,0 l0,-60 l-35,-25 l-35,25 Z", fill="#e6e9ed", stroke="#888", sw=1.2)
-    label = {8: "Spiegeln", 10: "Drehen ROT", 11: "Maßfaktor SCL", 26: "Maßfaktor achsspezifisch", 7: "Nullpunkt",
-             9: "Verweilzeit", 247: "Bezugspunkt setzen", 13: "Orientierung", 32: "Toleranz"}.get(num, "")
+    label = {8: _t("Spiegeln"), 10: _t("Drehen ROT"), 11: _t("Maßfaktor SCL"), 26: _t("Maßfaktor achsspezifisch"), 7: _t("Nullpunkt"),
+             9: _t("Verweilzeit"), 247: _t("Bezugspunkt setzen"), 13: _t("Orientierung"), 32: _t("Toleranz")}.get(num, "")
     if num == 10:
-        s.add(f'<g transform="rotate(-30 {ox} {oy})">')
+        s.add('<g transform="rotate(-30 {0} {1})">'.format(ox, oy))
         s.path(f"M{ox + 40},{oy - 30} l70,0 l0,-60 l-35,-25 l-35,25 Z", fill="none", stroke=HL, sw=2.2)
         s.add("</g>")
     elif num == 8:
@@ -482,7 +482,7 @@ def coord(hl: set[int], num: int) -> str:
     elif num in (11, 26):
         s.path(f"M{ox + 60},{oy - 45} l105,0 l0,-90 l-52,-37 l-53,37 Z", fill="none", stroke=HL, sw=2.2)
     s.text(320, 60, label, HL, 15, "bold")
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def _teeth(s: Svg, x, y0, y1, depth, step, side, col="#555", sw=1.2):
@@ -556,20 +556,20 @@ def thread(hl: set[int], num: int) -> str:
     # Stirnseitig senken / Senken
     if {358, 359} & hl:
         col, w, fw = s.c({358, 359})
-        s.leader(cx - r_th, top + 4, x0 + 4, top - 40, "Q358 Tiefe / Q359 Versatz stirnseitig", {358, 359})
+        s.leader(cx - r_th, top + 4, x0 + 4, top - 40, _t("Q358 Tiefe / Q359 Versatz stirnseitig"), {358, 359})
     if 357 in hl:
-        s.leader(cx + r_th - 4, ddepth - 10, x1 - 40, ddepth + 12, "Q357 Abstand Seite", 357)
+        s.leader(cx + r_th - 4, ddepth - 10, x1 - 40, ddepth + 12, _t("Q357 Abstand Seite"), 357)
     if 355 in hl:
-        s.text(x0 + 4, top - 80, "Q355 Gänge je Nachsetzen", HL, 12, "bold", "start")
+        s.text(x0 + 4, top - 80, _t("Q355 Gänge je Nachsetzen"), HL, 12, "bold", "start")
     if 360 in hl:
-        s.text(x0 + 4, top - 80, "Q360 Senken vor/nach Gewinde", HL, 12, "bold", "start")
-    for q, lab, y in ((253, "Q253 Vorpositionieren", 60), (207, "Q207 Fräsen", 74), (206, "Q206 Bohren", 88),
+        s.text(x0 + 4, top - 80, _t("Q360 Senken vor/nach Gewinde"), HL, 12, "bold", "start")
+    for q, lab, y in ((253, "Q253 Vorpositionieren", 60), (207, _t("Q207 Fräsen"), 74), (206, "Q206 Bohren", 88),
                       (254, "Q254 Senken", 102), (512, "Q512 Anfahren", 116)):
         if q in hl:
             s.text(x0 + 4, y - 30, lab, HL, 12, "bold", "start")
     if {202, 257, 256, 258} & hl:
-        s.text(x0 + 4, top - 80, "Q202 Zustellung / Q257, Q256, Q258 Spanbruch", HL, 12, "bold", "start")
-    return s.svg(f"Zyklus {num}")
+        s.text(x0 + 4, top - 80, _t("Q202 Zustellung / Q257, Q256, Q258 Spanbruch"), HL, 12, "bold", "start")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def back_bore(hl: set[int], num: int) -> str:
@@ -602,16 +602,16 @@ def back_bore(hl: set[int], num: int) -> str:
     s.line(tx, sec - 14, tx, tip + 4, "#555", 0.8, "6,2,1,2")
     s.vdim(tx + 44, tip - 8, tip, "Q252", 252)
     s.line(x0, bot + 20, x1, bot + 20, "#999", 1, "3,3")
-    s.text(x0 + 2, bot + 32, "Q200 unter der Unterkante", s.c(200)[0], 10, "normal", "start")
+    s.text(x0 + 2, bot + 32, _t("Q200 unter der Unterkante"), s.c(200)[0], 10, "normal", "start")
     s.hdim(cx - ecc - 30, cx - ecc, top + 40, "", 251)
     col, w, fw = s.c(251)
     s.text(cx - ecc - 32, top + 44, "Q251", col, 12, fw, "end")
     if {214, 336} & hl:
-        s.leader(cx - ecc, top + 20, x0 + 4, top + 40, "Q214 Richtung / Q336 Spindelwinkel", {214, 336})
+        s.leader(cx - ecc, top + 20, x0 + 4, top + 40, _t("Q214 Richtung / Q336 Spindelwinkel"), {214, 336})
     for q, lab, y in ((253, "Q253 Vorpositionieren", 40), (254, "Q254 Senken", 54), (255, "Q255 Verweilzeit", 68)):
         col, w, fw = s.c(q)
         s.text(x0 + 4, y, lab, col, 11, fw, "start")
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def ocm_boundary(hl: set[int], num: int) -> str:
@@ -630,17 +630,17 @@ def ocm_boundary(hl: set[int], num: int) -> str:
         s.hdim(cx - 86, cx + 86, cy + 86 + 10, "Q653", 653)
     # Figur (z. B. Insel) im Inneren, Begrenzung als Rand des Bearbeitungsbereichs
     s.circle(cx + 6, cy - 4, 30, fill=MAT, stroke="#444", sw=1.4)
-    s.text(cx + 6, cy - 12, "Figur", "#555", 10)
+    s.text(cx + 6, cy - 12, _t("Figur"), "#555", 10)
     col, wid, fw = s.c(654)
     s.circle(cx, cy, 3, fill=col, stroke=col)
     s.text(cx - 6, cy + 18, "Q654", col, 11, fw, "end")
     col, wid, fw = s.c({655, 656})
     s.line(cx, cy, cx + 6, cy - 4, col, max(wid, 1), "3,2")
     s.text(x := 250, 60, "Q654 Bezug: 0 Figurmitte", s.c(654)[0], 11, s.c(654)[2], "start")
-    s.text(x, 76, "1 Werkstück-Nullpunkt", s.c(654)[0], 11, s.c(654)[2], "start")
+    s.text(x, 76, _t("1 Werkstück-Nullpunkt"), s.c(654)[0], 11, s.c(654)[2], "start")
     s.text(x, 100, "Q655/Q656 Versatz", col, 11, fw, "start")
-    s.text(x, 116, "der Begrenzung", col, 11, fw, "start")
-    return s.svg(f"Zyklus {num}")
+    s.text(x, 116, _t("der Begrenzung"), col, 11, fw, "start")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 def engrave(hl: set[int], num: int) -> str:
@@ -667,7 +667,7 @@ def engrave(hl: set[int], num: int) -> str:
             s.text(px + (-8 if fx == 0 else 8 if fx == 1 else 0), py + (14 if fy == 0 else -6), str(k), ac[0], 10,
                    ac[2], "end" if fx == 0 else "start" if fx == 1 else "middle")
         if 374 in hl:
-            s.text(125, 60, "Q374 Drehlage um den Bezugspunkt", HL, 12, "bold")
+            s.text(125, 60, _t("Q374 Drehlage um den Bezugspunkt"), HL, 12, "bold")
     else:
         import math as _m
         cx, cy, r = 125, 158, 60
@@ -687,14 +687,14 @@ def engrave(hl: set[int], num: int) -> str:
     oc = s.c(516)
     s.text(250, 60, "Q516 Anordnung:", oc[0], 11, oc[2], "start")
     s.text(250, 76, "0 Gerade", oc[0], 11, oc[2], "start")
-    s.text(250, 92, "1 auf Kreisbogen", oc[0], 11, oc[2], "start")
-    s.text(250, 108, "2 innerhalb Kreisbogen", oc[0], 11, oc[2], "start")
+    s.text(250, 92, _t("1 auf Kreisbogen"), oc[0], 11, oc[2], "start")
+    s.text(250, 108, _t("2 innerhalb Kreisbogen"), oc[0], 11, oc[2], "start")
     tc = s.c(500)
     s.text(250, 140, "QS500 Text", tc[0], 11, tc[2], "start")
     dc = s.c({201, 202})
     s.text(250, 164, "Q201 Tiefe,", dc[0], 11, dc[2], "start")
     s.text(250, 180, "Q202 Zustellung", dc[0], 11, dc[2], "start")
-    return s.svg(f"Zyklus {num}")
+    return s.svg(_t('Zyklus {0}').format(num))
 
 
 FAMILY = {}

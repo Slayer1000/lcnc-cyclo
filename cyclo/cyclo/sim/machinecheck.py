@@ -9,6 +9,8 @@ achsparallele Hüllquader entlang der Bahn.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 from dataclasses import dataclass
 
@@ -102,7 +104,7 @@ def _overlap(a, b, gap=0.0):
 
 
 def tool_part(tool_len: float, radius: float) -> Part:
-    return Part("Werkzeug", "tool", "cyl_z", (-tool_len, radius, 0.0, radius), side="tool")
+    return Part(_t("Werkzeug"), "tool", "cyl_z", (-tool_len, radius, 0.0, radius), side="tool")
 
 
 def default_datum(m: Machine, stock) -> tuple:
@@ -157,7 +159,7 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
                 if v is None:
                     continue
                 if v < lo - 1e-6 or v > hi + 1e-6:
-                    add(mv.line, "limit", f"Endschalter {ax}: {v:.1f} außerhalb {lo:g}…{hi:g}")
+                    add(mv.line, "limit", _t('Endschalter {0}: {1:.1f} außerhalb {2:g}…{3:g}').format(ax, v, lo, hi))
             if mv.kind != "rapid" and not head_parts:
                 continue
             heads = [aabb(part_corners(m, p, j)) for p in head_parts]
@@ -166,14 +168,14 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
                 wb = aabb(part_corners(m, p, j))
                 for hp, hb in zip(head_parts, heads):
                     if _overlap(hb, wb, gap=0.5) and _hits(m, hp, j, wb):
-                        add(mv.line, "collision", f"Kollision: {hp.name} mit {p.name}")
+                        add(mv.line, "collision", _t('Kollision: {0} mit {1}').format(hp.name, p.name))
                 if tool_box is not None and _overlap(tool_box, wb, gap=0.5):
-                    add(mv.line, "collision", f"Kollision: Werkzeug mit {p.name}")
+                    add(mv.line, "collision", _t('Kollision: Werkzeug mit {0}').format(p.name))
             if stock_box is not None:
                 # Rohteil fährt mit dem Tisch: in Maschinenkoordinaten um -X/-Y verschoben
                 shift = np.array([-j["X"], -j["Y"], 0.0])
                 rb = (stock_box[0] + shift, stock_box[1] + shift)
                 for hp, hb in zip(head_parts, heads):
                     if _overlap(hb, rb, gap=0.5) and _hits(m, hp, j, rb):
-                        add(mv.line, "collision", f"Kollision: {hp.name} mit Rohteil")
+                        add(mv.line, "collision", _t('Kollision: {0} mit Rohteil').format(hp.name))
     return out

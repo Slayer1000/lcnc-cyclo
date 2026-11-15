@@ -12,6 +12,8 @@ Q351 +1 Gleichlauf (Kreise gegen den Uhrzeigersinn), −1 Gegenlauf.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import math
 
 from .contour import Contour
@@ -71,7 +73,7 @@ def sample(poly, step):
     lens = [math.dist(poly[i], poly[i + 1]) for i in range(len(poly) - 1)]
     total = sum(lens)
     if total <= 0:
-        raise CycleError("Kontur hat die Länge 0")
+        raise CycleError(_t("Kontur hat die Länge 0"))
     n = max(1, math.ceil(total / step - 1e-9))
     out, i, acc = [], 0, 0.0
     for k in range(n + 1):
@@ -116,17 +118,17 @@ def trochoid_slot(p: P, contours: list[Contour], tool: Tool, e: Emit, ct: P | No
     _need_clipper()
     e.rel = False
     if len(contours) != 1:
-        raise CycleError("Zyklus 275: genau ein Konturunterprogramm in Zyklus 14 angeben")
+        raise CycleError(_t("Zyklus 275: genau ein Konturunterprogramm in Zyklus 14 angeben"))
     c = contours[0]
     R = tool.r()
     width = p.n(219)
     allow, allow_z = p.n(368, 0), p.n(369, 0)
     if width < 2 * R - 1e-9:
-        raise CycleError(f"Nutbreite Q219={width:g} kleiner als Werkzeugdurchmesser {2 * R:g}")
+        raise CycleError(_t('Nutbreite Q219={0:g} kleiner als Werkzeugdurchmesser {1:g}').format(width, 2 * R))
     surf, safe, second = heights(p)
     depth = p.n(201)
     if depth >= 0:
-        raise CycleError("Tiefe Q201 muss negativ sein")
+        raise CycleError(_t("Tiefe Q201 muss negativ sein"))
     mode = int(p.n(215, 0))
     climb = p.n(351, 1) >= 0
     step = p.n(436, 0) or 0.3 * R
@@ -140,7 +142,7 @@ def trochoid_slot(p: P, contours: list[Contour], tool: Tool, e: Emit, ct: P | No
         center = offset_line(center, -width / 2)
     rho = width / 2 - allow - R
     if rho < -1e-9:
-        raise CycleError("Werkzeug zu groß für Nutbreite und Aufmaß")
+        raise CycleError(_t("Werkzeug zu groß für Nutbreite und Aufmaß"))
     rho = max(rho, 0.0)
     pts, _ = sample(center, step)
     bottom = surf + depth
@@ -172,7 +174,7 @@ def trochoid_slot(p: P, contours: list[Contour], tool: Tool, e: Emit, ct: P | No
             trochoid_level(bottom + allow_z, bottom, p.f(385))
         loops = wall_loops(center, width / 2 - R, climb)
         if not loops:
-            raise CycleError("Werkzeug zu groß für die Nutbreite")
+            raise CycleError(_t("Werkzeug zu groß für die Nutbreite"))
         for z in _levels(surf, bottom, p.n(338)):
             for loop in loops:
                 # vom nächstgelegenen Punkt der Nutmitte aus anfahren

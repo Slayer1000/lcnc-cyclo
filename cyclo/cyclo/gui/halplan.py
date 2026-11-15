@@ -7,6 +7,8 @@ Bit-Signale leuchten grün, sobald sie TRUE sind.
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import os
 import shutil
 import subprocess
@@ -295,7 +297,7 @@ class PlanView(QGraphicsView):
 class HalPlanWindow(QMainWindow):
     def __init__(self, parent=None, ini_path=None, demo=False):
         super().__init__(parent)
-        self.setWindowTitle("HAL-Plan" + (" (Beispiel)" if demo else ""))
+        self.setWindowTitle(_t("HAL-Plan") + (_t(" (Beispiel)") if demo else ""))
         self.setWindowFlag(Qt.Window)
         self.ini_path, self.demo = ini_path, demo
         self.halcmd = shutil.which("halcmd") or "halcmd"
@@ -314,41 +316,41 @@ class HalPlanWindow(QMainWindow):
         tb = QToolBar()
         self.addToolBar(tb)
         self.search = QLineEdit()
-        self.search.setPlaceholderText("Suchen: Block, Pin oder Signal …")
+        self.search.setPlaceholderText(_t("Suchen: Block, Pin oder Signal …"))
         self.search.setMinimumWidth(260)
         self.search.returnPressed.connect(self.find)
         tb.addWidget(self.search)
-        for title, fn in (("Suchen", self.find), ("Vorwärts verfolgen", lambda: self.trace(True)),
-                          ("Rückwärts verfolgen", lambda: self.trace(False)), ("Markierung aus", self.clear_focus),
-                          ("Alles zeigen", self.fit), ("Neu einlesen", self.reload)):
+        for title, fn in ((_t("Suchen"), self.find), (_t("Vorwärts verfolgen"), lambda: self.trace(True)),
+                          (_t("Rückwärts verfolgen"), lambda: self.trace(False)), (_t("Markierung aus"), self.clear_focus),
+                          (_t("Alles zeigen"), self.fit), (_t("Neu einlesen"), self.reload)):
             b = QPushButton(title)
             b.clicked.connect(fn)
             tb.addWidget(b)
-        self.all_blocks = QCheckBox("Auch unverdrahtete Blöcke")
+        self.all_blocks = QCheckBox(_t("Auch unverdrahtete Blöcke"))
         self.all_blocks.toggled.connect(self.reload)
-        self.all_pins = QCheckBox("Alle Pins")
+        self.all_pins = QCheckBox(_t("Alle Pins"))
         self.all_pins.toggled.connect(self.reload)
-        self.live = QCheckBox("Live")
+        self.live = QCheckBox(_t("Live"))
         self.live.setChecked(not demo)
         self.live.setEnabled(not demo)
         for w in (self.all_blocks, self.all_pins, self.live):
             tb.addWidget(w)
 
         # Bearbeiten
-        eb = QToolBar("Bearbeiten")
+        eb = QToolBar(_t("Bearbeiten"))
         self.addToolBarBreak()
         self.addToolBar(eb)
-        self.edit_btn = QPushButton("Bearbeiten")
+        self.edit_btn = QPushButton(_t("Bearbeiten"))
         self.edit_btn.setCheckable(True)
         self.edit_btn.toggled.connect(self.set_editing)
         eb.addWidget(self.edit_btn)
-        self.add_btn = QPushButton("Block hinzufügen…")
+        self.add_btn = QPushButton(_t("Block hinzufügen…"))
         self.add_btn.clicked.connect(self.add_block_dialog)
-        self.undo_btn = QPushButton("Rückgängig")
+        self.undo_btn = QPushButton(_t("Rückgängig"))
         self.undo_btn.clicked.connect(self.undo)
-        self.apply_btn = QPushButton("Übernehmen")
+        self.apply_btn = QPushButton(_t("Übernehmen"))
         self.apply_btn.clicked.connect(self.apply_changes)
-        self.discard_btn = QPushButton("Verwerfen")
+        self.discard_btn = QPushButton(_t("Verwerfen"))
         self.discard_btn.clicked.connect(self.discard)
         self.edit_state = QLabel()
         for w in (self.add_btn, self.undo_btn, self.apply_btn, self.discard_btn, self.edit_state):
@@ -365,10 +367,10 @@ class HalPlanWindow(QMainWindow):
         side = QWidget()
         sl = QVBoxLayout(side)
         sl.setContentsMargins(0, 0, 0, 0)
-        legend = QLabel("<span style='color:#2fbf55'>●</span> TRUE &nbsp; <span style='color:#8a9199'>●</span> FALSE"
+        legend = QLabel(_t("<span style='color:#2fbf55'>●</span> TRUE &nbsp; <span style='color:#8a9199'>●</span> FALSE"
                         " &nbsp; <span style='color:#3b82d6'>●</span> Zahl &nbsp; <span style='color:#b46ad8'>●</span>"
                         " Ganzzahl &nbsp; <span style='color:#ff9a1f'>●</span> verfolgt &nbsp; "
-                        "<span style='color:#d6336c'>┅</span> neu / nach Neustart")
+                        "<span style='color:#d6336c'>┅</span> neu / nach Neustart"))
         sl.addWidget(legend)
         sl.addWidget(self.info)
         split.addWidget(side)
@@ -415,7 +417,7 @@ class HalPlanWindow(QMainWindow):
             base = self.load_model()
         except Exception as e:  # halcmd fehlt / HAL läuft nicht
             base = HalModel()
-            self.info.setHtml(f"<b>HAL nicht lesbar</b><br>{e}")
+            self.info.setHtml(_t('<b>HAL nicht lesbar</b><br>{0}').format(e))
         if self.editor is None:
             folder = None if self.demo or not self.ini_path else os.path.dirname(self.ini_path)
             self.editor = HalEditor(base, self.lib, None if self.demo else self.ini_path, folder)
@@ -559,13 +561,12 @@ class HalPlanWindow(QMainWindow):
     def trace(self, forward=True):
         s = getattr(self, "current_signal", None)
         if not s:
-            self.info.setHtml("Erst ein Signal anklicken (Draht oder Pin), dann verfolgen.")
+            self.info.setHtml(_t("Erst ein Signal anklicken (Draht oder Pin), dann verfolgen."))
             return
         sigs = self.model.trace(s, forward=forward, depth=6)
         self.set_focus(sigs)
         rich = "".join(f"<li><a href='sig:{x}'>{x}</a></li>" for x in sorted(sigs))
-        self.info.setHtml(f"<b>{'Wirkt auf' if forward else 'Kommt von'}</b> – ausgehend von <b>{s}</b>"
-                          f"<ul>{rich}</ul>" + self.signal_html(s))
+        self.info.setHtml(_t('<b>{0}</b> – ausgehend von <b>{1}</b><ul>{2}</ul>').format('Wirkt auf' if forward else 'Kommt von', s, rich) + self.signal_html(s))
 
     def find(self):
         q = self.search.text().strip().lower()
@@ -588,7 +589,7 @@ class HalPlanWindow(QMainWindow):
             self.select_block(self.pin_block[pin], pin)
             self.view.centerOn(self.items[self.pin_block[pin]])
         else:
-            self.info.setHtml(f"Nichts gefunden: <b>{q}</b>")
+            self.info.setHtml(_t('Nichts gefunden: <b>{0}</b>').format(q))
 
     def _link(self, url):
         t = url.toString()
@@ -610,25 +611,17 @@ class HalPlanWindow(QMainWindow):
         self.update_edit_state()
         if on:
             self.info.setHtml(
-                "<b>Bearbeiten</b><br>"
-                "<b>Verbinden:</b> Pin anklicken (wird orange), dann den Ziel-Pin anklicken – oder vom einen Pin zum "
-                "anderen ziehen. Blöcke verschiebt man jetzt am Kopf.<br>"
-                "<b>Wert setzen:</b> Doppelklick auf einen unverdrahteten Eingang.<br>"
-                "<b>Trennen, Entfernen, alle Pins:</b> Rechtsklick auf Draht oder Block.<br><br>"
-                "Änderungen werden erst vorgemerkt (rot gestrichelt). <b>Übernehmen</b> führt sie in der laufenden "
-                f"HAL aus und speichert sie in <tt>{RT_FILE}</tt> / <tt>{POST_FILE}</tt> neben der INI. Die "
-                "vorhandenen HAL-Dateien bleiben unverändert. Neue Blöcke einer schon geladenen Komponente "
-                "wirken erst nach einem Neustart von LinuxCNC.")
+                _t('<b>Bearbeiten</b><br><b>Verbinden:</b> Pin anklicken (wird orange), dann den Ziel-Pin anklicken – oder vom einen Pin zum anderen ziehen. Blöcke verschiebt man jetzt am Kopf.<br><b>Wert setzen:</b> Doppelklick auf einen unverdrahteten Eingang.<br><b>Trennen, Entfernen, alle Pins:</b> Rechtsklick auf Draht oder Block.<br><br>Änderungen werden erst vorgemerkt (rot gestrichelt). <b>Übernehmen</b> führt sie in der laufenden HAL aus und speichert sie in <tt>{0}</tt> / <tt>{1}</tt> neben der INI. Die vorhandenen HAL-Dateien bleiben unverändert. Neue Blöcke einer schon geladenen Komponente wirken erst nach einem Neustart von LinuxCNC.').format(RT_FILE, POST_FILE))
 
     def update_edit_state(self):
         if not self.editor:
             return
         n = len(self.editor.staged)
-        self.apply_btn.setText(f"Übernehmen ({n})" if n else "Übernehmen")
+        self.apply_btn.setText(_t('Übernehmen ({0})').format(n) if n else _t("Übernehmen"))
         for w in (self.apply_btn, self.discard_btn, self.undo_btn):
             w.setEnabled(bool(n))
         own = len(self.editor.rt) + len(self.editor.post)
-        self.edit_state.setText(f"  {n} vorgemerkt · {own} Einträge in den HAL-Plan-Dateien" if self.editing
+        self.edit_state.setText(_t('  {0} vorgemerkt · {1} Einträge in den HAL-Plan-Dateien').format(n, own) if self.editing
                                 else "")
 
     def _edit(self, fn, *a):
@@ -649,7 +642,7 @@ class HalPlanWindow(QMainWindow):
         for it in self.items.values():
             it.update()
         if self.pick_src:
-            self.statusBar().showMessage(f"Quelle: {pin} – jetzt den Ziel-Pin anklicken (Esc bricht ab)")
+            self.statusBar().showMessage(_t('Quelle: {0} – jetzt den Ziel-Pin anklicken (Esc bricht ab)').format(pin))
         else:
             self.statusBar().clearMessage()
 
@@ -666,7 +659,7 @@ class HalPlanWindow(QMainWindow):
         sig = None
         if not pa.signal and not pb.signal:
             src = pa if pa.dir == "OUT" or pb.dir != "OUT" else pb
-            sig, ok = QInputDialog.getText(self, "Neues Signal", f"Name für das Signal {a} ↔ {b}:",
+            sig, ok = QInputDialog.getText(self, _t("Neues Signal"), _t('Name für das Signal {0} ↔ {1}:').format(a, b),
                                            text=self.editor.signal_name(m, src))
             if not ok:
                 return
@@ -678,29 +671,29 @@ class HalPlanWindow(QMainWindow):
     def ask_value(self, pin):
         p = self.model.pins[pin]
         if p.dir == "OUT" or p.signal:
-            QMessageBox.information(self, "HAL-Plan", "Werte lassen sich nur an unverdrahteten Eingängen setzen.")
+            QMessageBox.information(self, "HAL-Plan", _t("Werte lassen sich nur an unverdrahteten Eingängen setzen."))
             return
         if p.type == "bit":
-            v, ok = QInputDialog.getItem(self, "Wert setzen", pin, ["TRUE", "FALSE"],
+            v, ok = QInputDialog.getItem(self, _t("Wert setzen"), pin, ["TRUE", "FALSE"],
                                          0 if _is_true(self.value_of(p)) else 1, False)
         else:
-            v, ok = QInputDialog.getText(self, "Wert setzen", f"{pin} ({p.type}):", text=self.value_of(p))
+            v, ok = QInputDialog.getText(self, _t("Wert setzen"), f"{pin} ({p.type}):", text=self.value_of(p))
         if ok:
             self._edit(self.editor.set_value, pin, v)
 
     def block_menu(self, block, pin, pos):
         menu = QMenu(self)
         exp = block in self.expanded
-        menu.addAction("Nur verdrahtete Pins" if exp else "Alle Pins zeigen", lambda: self._toggle_expand(block))
+        menu.addAction(_t("Nur verdrahtete Pins") if exp else _t("Alle Pins zeigen"), lambda: self._toggle_expand(block))
         if self.editing:
             p = self.model.pins.get(pin) if pin else None
             if p and p.signal:
-                menu.addAction(f"{p.short} trennen", lambda: self._edit(self.editor.disconnect, pin))
+                menu.addAction(_t("{0} trennen").format(p.short), lambda: self._edit(self.editor.disconnect, pin))
             if p and p.dir != "OUT" and not p.signal:
-                menu.addAction(f"{p.short}: Wert setzen…", lambda: self.ask_value(pin))
+                menu.addAction(_t('{0}: Wert setzen…').format(p.short), lambda: self.ask_value(pin))
             if block in self.editor.own_instances():
                 menu.addSeparator()
-                menu.addAction("Block entfernen", lambda: self._edit(self.editor.remove_block, block))
+                menu.addAction(_t("Block entfernen"), lambda: self._edit(self.editor.remove_block, block))
         menu.exec_(pos)
 
     def _toggle_expand(self, block):
@@ -709,9 +702,9 @@ class HalPlanWindow(QMainWindow):
 
     def wire_menu(self, wire, pos):
         menu = QMenu(self)
-        menu.addAction(f"Signal {wire.signal} auswählen", lambda: self.select_signal(wire.signal))
+        menu.addAction(_t('Signal {0} auswählen').format(wire.signal), lambda: self.select_signal(wire.signal))
         if self.editing:
-            menu.addAction(f"Trennen: {wire.dst}", lambda: self._edit(self.editor.disconnect, wire.dst))
+            menu.addAction(_t('Trennen: {0}').format(wire.dst), lambda: self._edit(self.editor.disconnect, wire.dst))
         menu.exec_(pos)
 
     def undo(self):
@@ -720,7 +713,7 @@ class HalPlanWindow(QMainWindow):
 
     def discard(self):
         if self.editor.staged and QMessageBox.question(
-                self, "HAL-Plan", f"{len(self.editor.staged)} vorgemerkte Änderungen verwerfen?") != QMessageBox.Yes:
+                self, "HAL-Plan", _t('{0} vorgemerkte Änderungen verwerfen?').format(len(self.editor.staged))) != QMessageBox.Yes:
             return
         self.editor.discard()
         self.rebuild()
@@ -731,27 +724,27 @@ class HalPlanWindow(QMainWindow):
             return
         lines = []
         for c in ed.staged:
-            how = "nach Neustart" if c.restart and not c.live else ("sofort, Rest nach Neustart" if c.restart
+            how = _t("nach Neustart") if c.restart and not c.live else (_t("sofort, Rest nach Neustart") if c.restart
                                                                      else "sofort")
             lines.append(f"• {c.desc}  ({how})")
-            lines += [f"      halcmd {' '.join(a)}" for a in c.live]
+            lines += ['      halcmd {0}'.format(' '.join(a)) for a in c.live]
         warn = ""
         if not self.demo and self._machine_on():
-            warn = "\n⚠ Die Maschine ist eingeschaltet. Änderungen wirken sofort auf die laufende Steuerung.\n"
-        where = ("nur in diesem Fenster (Beispieldaten)" if self.demo else
-                 f"in {RT_FILE} / {POST_FILE} (INI-Ordner); die INI bekommt dafür je eine Zeile [HAL]")
-        msg = "\n".join(lines) + f"\n{warn}\nSpeichern: {where}.\n\nJetzt übernehmen?"
-        if QMessageBox.question(self, "HAL-Plan übernehmen", msg) != QMessageBox.Yes:
+            warn = _t("\n⚠ Die Maschine ist eingeschaltet. Änderungen wirken sofort auf die laufende Steuerung.\n")
+        where = (_t("nur in diesem Fenster (Beispieldaten)") if self.demo else
+                 _t('in {0} / {1} (INI-Ordner); die INI bekommt dafür je eine Zeile [HAL]').format(RT_FILE, POST_FILE))
+        msg = "\n".join(lines) + _t('\n{0}\nSpeichern: {1}.\n\nJetzt übernehmen?').format(warn, where)
+        if QMessageBox.question(self, _t("HAL-Plan übernehmen"), msg) != QMessageBox.Yes:
             return
         done, errors, restart, backup = ed.apply(self.halcmd, live=not self.demo)
         self.reload()
-        text = f"{done} Änderung(en) übernommen."
+        text = _t('{0} Änderung(en) übernommen.').format(done)
         if backup:
-            text += f"\nINI ergänzt, Sicherung: {os.path.basename(backup)}"
+            text += _t('\nINI ergänzt, Sicherung: {0}').format(os.path.basename(backup))
         if restart and not self.demo:
-            text += "\nEiniges wirkt erst nach einem Neustart von LinuxCNC (rot gestrichelt)."
+            text += _t("\nEiniges wirkt erst nach einem Neustart von LinuxCNC (rot gestrichelt).")
         if errors:
-            text += "\n\nNicht übernommen:\n" + "\n".join(errors)
+            text += _t("\n\nNicht übernommen:\n") + "\n".join(errors)
             QMessageBox.warning(self, "HAL-Plan", text)
         else:
             QMessageBox.information(self, "HAL-Plan", text)
@@ -776,11 +769,7 @@ class HalPlanWindow(QMainWindow):
     # ------------------------------------------------------------------ Info-Texte
     def overview(self):
         m = self.model
-        return (f"<b>HAL-Plan</b><br>{len(self.items)} Blöcke, {len(m.signals)} Signale"
-                f"{' – Beispieldaten' if self.demo else ''}.<br><br>"
-                "Block oder Draht anklicken zeigt Details. Mausrad zoomt, Ziehen verschiebt, Blöcke lassen sich "
-                "verschieben. <i>Vorwärts verfolgen</i> zeigt, worauf ein Signal wirkt, <i>Rückwärts</i> woher es "
-                "kommt.<br><br>Zahl rechts im Blockkopf: Position im Servo-Thread.")
+        return (_t('<b>HAL-Plan</b><br>{0} Blöcke, {1} Signale{2}.<br><br>Block oder Draht anklicken zeigt Details. Mausrad zoomt, Ziehen verschiebt, Blöcke lassen sich verschieben. <i>Vorwärts verfolgen</i> zeigt, worauf ein Signal wirkt, <i>Rückwärts</i> woher es kommt.<br><br>Zahl rechts im Blockkopf: Position im Servo-Thread.').format(len(self.items), len(m.signals), ' – Beispieldaten' if self.demo else ''))
 
     def signal_html(self, name):
         m = self.model
@@ -789,19 +778,19 @@ class HalPlanWindow(QMainWindow):
 
         def pl(p):
             b = m.pins[p].block if p in m.pins else ""
-            return f"<li><a href='blk:{b}'>{p}</a></li>"
+            return "<li><a href='blk:{0}'>{1}</a></li>".format(b, p)
 
-        return (f"<b>Signal {s.name}</b> ({s.type})<br>Wert: <b>{_fmt(s.value, s.type)}</b>"
-                + (f"<br>Definiert in: {src}" if src else "")
+        return (_t('<b>Signal {0}</b> ({1})<br>Wert: <b>{2}</b>').format(s.name, s.type, _fmt(s.value, s.type))
+                + ('<br>Definiert in: {0}'.format(src) if src else "")
                 + f"<br><br>Treiber:<ul>{pl(s.writer) if s.writer else '<li>– keiner –</li>'}</ul>"
-                + f"Leser:<ul>{''.join(pl(r) for r in s.readers + s.bidir) or '<li>– keiner –</li>'}</ul>")
+                + _t('Leser:<ul>{0}</ul>').format(''.join(pl(r) for r in s.readers + s.bidir) or '<li>– keiner –</li>'))
 
     def pin_html(self, name):
         p = self.model.pins[name]
         doc = _first_sentence(L.pin_doc(self.lib, p.owner, p.short), 400)
         sp = self.model.setp.get(name)
-        return (f"<b>Pin {p.name}</b><br>{p.dir} {p.type}, Wert {_fmt(self.value_of(p), p.type)}"
-                + (f"<br><i>{doc}</i>" if doc else "") + (f"<br>setp in {sp}" if sp else ""))
+        return (_t('<b>Pin {0}</b><br>{1} {2}, Wert {3}').format(p.name, p.dir, p.type, _fmt(self.value_of(p), p.type))
+                + (f"<br><i>{doc}</i>" if doc else "") + ('<br>setp in {0}'.format(sp) if sp else ""))
 
     def block_html(self, name):
         m = self.model
@@ -811,14 +800,13 @@ class HalPlanWindow(QMainWindow):
         for pn in sorted(b.pins, key=lambda n: (m.pins[n].signal is None, n)):
             p = m.pins[pn]
             doc = _first_sentence(L.pin_doc(self.lib, p.owner, p.short))
-            sig = f" → <a href='sig:{p.signal}'>{p.signal}</a>" if p.signal else ""
-            rows.append(f"<p style='margin:2px 0 6px 0'><small>{p.dir}</small> <b>{p.short}</b> = "
-                        f"{_fmt(self.value_of(p), p.type)}{sig}"
-                        + (f"<br><small style='color:gray'>{doc}</small>" if doc else "") + "</p>")
+            sig = " → <a href='sig:{0}'>{1}</a>".format(p.signal, p.signal) if p.signal else ""
+            rows.append("<p style='margin:2px 0 6px 0'><small>{0}</small> <b>{1}</b> = {2}{3}".format(p.dir, p.short, _fmt(self.value_of(p), p.type), sig)
+                        + ("<br><small style='color:gray'>{0}</small>".format(doc) if doc else "") + "</p>")
         fn = ", ".join(f"{t} #{i}" for t, i in b.funct)
-        return (f"<b>{b.name}</b> – Komponente <b>{b.owner}</b>"
+        return (_t('<b>{0}</b> – Komponente <b>{1}</b>').format(b.name, b.owner)
                 + (f"<br><i>{d.get('desc', '')}</i>" if d.get("desc") else "")
-                + (f"<br>Ausführung: {fn}" if fn else "") + "<hr>" + "".join(rows))
+                + ('<br>Ausführung: {0}'.format(fn) if fn else "") + "<hr>" + "".join(rows))
 
 
 def _first_sentence(t: str, n=160) -> str:
@@ -833,11 +821,11 @@ class AddBlockDialog(QDialog):
 
     def __init__(self, parent, lib, threads):
         super().__init__(parent)
-        self.setWindowTitle("Block hinzufügen")
+        self.setWindowTitle(_t("Block hinzufügen"))
         self.lib = lib
         lay = QVBoxLayout(self)
         self.filter = QLineEdit()
-        self.filter.setPlaceholderText("Suchen, z. B. and, timer, scale, debounce, mux …")
+        self.filter.setPlaceholderText(_t("Suchen, z. B. and, timer, scale, debounce, mux …"))
         self.filter.textChanged.connect(self.fill)
         lay.addWidget(self.filter)
         self.list = QListWidget()
@@ -852,8 +840,8 @@ class AddBlockDialog(QDialog):
         self.thread.addItems(threads)
         if "servo-thread" in threads:
             self.thread.setCurrentText("servo-thread")
-        form.addRow("Name", self.name)
-        form.addRow("Thread", self.thread)
+        form.addRow(_t("Name"), self.name)
+        form.addRow(_t("Thread"), self.thread)
         lay.addLayout(form)
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         bb.accepted.connect(self.accept)
@@ -880,7 +868,7 @@ class AddBlockDialog(QDialog):
         rows = "".join(f"<tr><td>{p['dir']}</td><td>{p['type']}</td><td><b>{p['name']}</b></td>"
                        f"<td><small>{_first_sentence(p['doc'], 120)}</small></td></tr>"
                        for p in c["pins"] if p["dir"] != "param")
-        self.desc.setHtml(f"<b>{c['name']}</b><br><i>{c.get('desc', '')}</i><table cellspacing=3>{rows}</table>")
+        self.desc.setHtml(_t('<b>{0}</b><br><i>{1}</i><table cellspacing=3>{2}</table>').format(c['name'], c.get('desc', ''), rows))
         base = c["name"].replace("_", "-")
         if not self.name.isModified():
             self.name.setText(f"{base}-1")

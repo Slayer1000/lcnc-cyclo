@@ -8,6 +8,8 @@ Ansichten (wie Steuerungssimulation):
 
 from __future__ import annotations
 
+from ..i18n import N_, _t
+
 import math
 
 import numpy as np
@@ -33,6 +35,7 @@ from ..sim.timing import Timeline, build_timeline, fmt_time
 from .frame import Workspace
 
 VIEWS = {"ISO": (-35.0, 30.0), "Oben": (0.0, 90.0), "Vorne": (0.0, 0.0), "Seite": (-90.0, 0.0)}
+_VIEW_NAMES = (N_("Oben"), N_("Vorne"), N_("Seite"))   # Anzeige über _t()
 
 
 class SimView(QWidget):
@@ -191,15 +194,15 @@ class SimView(QWidget):
         if self.tool_pos is not None:
             self._tool(p, self.tool_pos)
         p.setPen(QColor(self.pal.text_dim))
-        txt = f"Bewegungen: {len(self.moves)}"
+        txt = _t('Bewegungen: {0}').format(len(self.moves))
         if self.mode == "work" and self.zmap is not None:
-            txt += f"   Abtrag {self.zmap.removed_volume() / 1000:.1f} cm³   Raster {self.zmap.res:.2f} mm"
+            txt += _t('   Abtrag {0:.1f} cm³   Raster {1:.2f} mm').format(self.zmap.removed_volume() / 1000, self.zmap.res)
             if self.diff is not None:
-                txt += "   Soll-Ist: gelb/rot = Restmaterial, blau = zu tief"
-        p.drawText(8, self.height() - 8, txt + "   · Ziehen: drehen · Rechts: verschieben · Rad: Zoom")
+                txt += _t("   Soll-Ist: gelb/rot = Restmaterial, blau = zu tief")
+        p.drawText(8, self.height() - 8, txt + _t("   · Ziehen: drehen · Rechts: verschieben · Rad: Zoom"))
         if self.show_envelope and self.envelope:
             p.setPen(QColor(self.pal.error if outside else self.pal.text_dim))
-            p.drawText(8, 18, ("Außerhalb des Verfahrwegs! " if outside else "") + self.envelope_info)
+            p.drawText(8, 18, (_t("Außerhalb des Verfahrwegs! ") if outside else "") + self.envelope_info)
         p.end()
 
     def _program_bounds(self):
@@ -360,12 +363,12 @@ class SimView(QWidget):
             datum = default_datum(m, self.stock)
             sh = (datum[0] - self.joints["X"], datum[1] - self.joints["Y"], datum[2])
             box = (mn[0] + sh[0], mn[1] + sh[1], mn[2] + sh[2], mx[0] + sh[0], mx[1] + sh[1], mx[2] + sh[2])
-            for poly in _part_faces(Part("Rohteil", "base", "box", box)):
+            for poly in _part_faces(Part(_t("Rohteil"), "base", "box", box)):
                 faces.append((self._depth(np.mean(poly, axis=0), center), poly, (0.66, 0.71, 0.78), 0.9))
             fh = getattr(m, "fixture_height", 0.0)
             if fh > 0:  # Spannmittel unter dem Rohteil (vereinfacht als Block)
                 vb = (box[0] + 5, box[1] - 10, box[2] - fh, box[3] - 5, box[4] + 10, box[2])
-                for poly in _part_faces(Part("Spannmittel", "base", "box", vb)):
+                for poly in _part_faces(Part(_t("Spannmittel"), "base", "box", vb)):
                     faces.append((self._depth(np.mean(poly, axis=0), center), poly, (0.35, 0.45, 0.62), 0.9))
         faces.sort(key=lambda f: -f[0])
         p.setPen(QPen(QColor(0, 0, 0, 60), 0.6) if len(faces) < 1500 else Qt.NoPen)
@@ -455,7 +458,7 @@ def _point_at(mv, f: float):
 
 
 class SimulationWS(Workspace):
-    title = "Simulation"
+    title = _t("Simulation")
     key = "simulation"
     playLine = pyqtSignal(int)  # Programm-Test: aktuelle G-Code-Zeile (-1 = beendet/zurückgesetzt)
 
@@ -464,12 +467,12 @@ class SimulationWS(Workspace):
         self.head_label.setText(self.title)
         self.follow_machine = follow_machine
         self.mode_box = QComboBox()
-        self.mode_box.addItems(["Linien", "Werkstück", "Maschine"])
+        self.mode_box.addItems([_t("Linien"), _t("Werkstück"), _t("Maschine")])
         self.mode_box.currentIndexChanged.connect(self._mode_changed)
         self.head_tools.addWidget(self.mode_box)
         grp = QButtonGroup(self)
         for i, name in enumerate(VIEWS):
-            b = QPushButton(name)
+            b = QPushButton(_t(name))
             b.setCheckable(True)
             b.setChecked(i == 0)
             grp.addButton(b)
@@ -478,14 +481,14 @@ class SimulationWS(Workspace):
         from PyQt5.QtCore import QSettings
 
         self._settings = QSettings("LCNC-Cyclo", "lcnc-cyclo")
-        self.btn_env = QPushButton("Verfahrweg")
+        self.btn_env = QPushButton(_t("Verfahrweg"))
         self.btn_env.setCheckable(True)
-        self.btn_env.setToolTip("Maximalen Verfahrweg der Maschine als gestrichelten Quader zeigen – "
-                                "bezogen auf den aktiven Bezugspunkt und die Werkzeuglänge")
+        self.btn_env.setToolTip(_t("Maximalen Verfahrweg der Maschine als gestrichelten Quader zeigen – "
+                                "bezogen auf den aktiven Bezugspunkt und die Werkzeuglänge"))
         self.btn_env.setChecked(self._settings.value("sim/envelope", False, type=bool))
         self.btn_env.toggled.connect(self._toggle_envelope)
         self.head_tools.addWidget(self.btn_env)
-        self.btn_target = QPushButton("Soll-Ist…")
+        self.btn_target = QPushButton(_t("Soll-Ist…"))
         self.btn_target.clicked.connect(self._load_target)
         self.head_tools.addWidget(self.btn_target)
         lay = QVBoxLayout(self.body)
@@ -514,7 +517,7 @@ class SimulationWS(Workspace):
         ctrl = self.ctrl
         lim = ctrl.travel_limits() if hasattr(ctrl, "travel_limits") else None
         if not lim or not all(a in lim for a in "XYZ"):
-            self.view.set_envelope(None, "Verfahrweg unbekannt (keine Grenzen in INI/Maschinenmodell)")
+            self.view.set_envelope(None, _t("Verfahrweg unbekannt (keine Grenzen in INI/Maschinenmodell)"))
             return
         stock = self.doc.result.stock if (self.doc and self.doc.result) else None
         d = ctrl.current_datum(stock, live=self.follow_machine) if hasattr(ctrl, "current_datum") else (0.0, 0.0, 0.0)
@@ -528,12 +531,12 @@ class SimulationWS(Workspace):
             L = st.tool_length
         mn = (lim["X"][0] - d[0], lim["Y"][0] - d[1], lim["Z"][0] - d[2] - L)
         mx = (lim["X"][1] - d[0], lim["Y"][1] - d[1], lim["Z"][1] - d[2] - L)
-        info = f"Verfahrweg · Nullpunkt X{d[0]:g} Y{d[1]:g} Z{d[2]:g} · Werkzeuglänge {L:g}"
+        info = _t('Verfahrweg · Nullpunkt X{0:g} Y{1:g} Z{2:g} · Werkzeuglänge {3:g}').format(d[0], d[1], d[2], L)
         self.view.set_envelope((mn, mx), info)
         self.view.update()
 
     # ------------------------------------------------------------------ Programm-Test
-    SPEEDS = [("1×", 1.0), ("2×", 2.0), ("5×", 5.0), ("10×", 10.0), ("50×", 50.0), ("Max", 0.0)]
+    SPEEDS = [("1×", 1.0), ("2×", 2.0), ("5×", 5.0), ("10×", 10.0), ("50×", 50.0), (_t("Max"), 0.0)]
 
     def _build_player(self, lay):
         self.timeline: Timeline | None = None
@@ -564,25 +567,25 @@ class SimulationWS(Workspace):
             return b
 
         # kompakte Symbole, Bedeutung im Tooltip
-        self.btn_reset = btn("⏮", "Zurücksetzen: Rohteil neu, Simulation an den Programmanfang", self.player_reset)
-        self.btn_play = btn("▶", "Start / Halt der Simulation", self.player_toggle)
-        self.btn_step = btn("⏭", "Einzelsatz: bis zum Ende des nächsten Satzes", self.player_step)
-        self.btn_to = btn("⇥", "Bis Cursor: bis zum Satz unter dem Cursor simulieren und dort anhalten",
+        self.btn_reset = btn("⏮", _t("Zurücksetzen: Rohteil neu, Simulation an den Programmanfang"), self.player_reset)
+        self.btn_play = btn("▶", _t("Start / Halt der Simulation"), self.player_toggle)
+        self.btn_step = btn("⏭", _t("Einzelsatz: bis zum Ende des nächsten Satzes"), self.player_step)
+        self.btn_to = btn("⇥", _t("Bis Cursor: bis zum Satz unter dem Cursor simulieren und dort anhalten"),
                           self.player_to_cursor)
         for b in (self.btn_reset, self.btn_play, self.btn_step, self.btn_to):
             b.setFixedWidth(34)
         self.speed = QComboBox()
         self.speed.addItems([n for n, _ in self.SPEEDS])
         self.speed.setCurrentIndex(3)
-        self.speed.setToolTip("Geschwindigkeit der Simulation (Max = so schnell wie möglich)")
+        self.speed.setToolTip(_t("Geschwindigkeit der Simulation (Max = so schnell wie möglich)"))
         self.speed.setFixedHeight(26)
         row.addWidget(self.speed)
         self.chk_m1 = QCheckBox("M1")
-        self.chk_m1.setToolTip("Halt bei M1 (wahlweiser Programmhalt)")
+        self.chk_m1.setToolTip(_t("Halt bei M1 (wahlweiser Programmhalt)"))
         row.addWidget(self.chk_m1)
         self.pos_slider = QSlider(Qt.Horizontal)
         self.pos_slider.setRange(0, 1000)
-        self.pos_slider.setToolTip("Position im Programm – ziehen zum Springen")
+        self.pos_slider.setToolTip(_t("Position im Programm – ziehen zum Springen"))
         self.pos_slider.sliderMoved.connect(self._seek)
         row.addWidget(self.pos_slider, 1)
         self.time_lbl = QLabel("–")
@@ -614,10 +617,9 @@ class SimulationWS(Workspace):
                     self._stop_idx[i] = next(t for s_, t in doc.findings if s_ == src)
         tl = self.timeline
         tools = ", ".join(f"T{t}: {fmt_time(v)}" for t, v in sorted(tl.per_tool.items()) if t)
-        self.time_lbl.setToolTip(f"Bearbeitungszeit {fmt_time(tl.total)}\nVorschub {fmt_time(tl.feed_time)} · "
-                                 f"Eilgang {fmt_time(tl.rapid_time)} · Verweil/Wechsel {fmt_time(tl.other_time)}"
+        self.time_lbl.setToolTip(_t('Bearbeitungszeit {0}\nVorschub {1} · Eilgang {2} · Verweil/Wechsel {3}').format(fmt_time(tl.total), fmt_time(tl.feed_time), fmt_time(tl.rapid_time), fmt_time(tl.other_time))
                                  + (f"\n{tools}" if tools else "")
-                                 + "\n(ohne Beschleunigung – die echte Zeit ist etwas länger)")
+                                 + _t("\n(ohne Beschleunigung – die echte Zeit ist etwas länger)"))
         self._update_time_label()
 
     def _update_time_label(self):
@@ -635,8 +637,8 @@ class SimulationWS(Workspace):
         used = sorted({mv.tool for mv in self.doc.trace.moves if mv.tool})
         missing = [t for t in used if t not in tools or not tools[t].get("R") and not tools[t].get("L")]
         if missing:
-            self.ctrl.notify("error", "Programm-Test: Werkzeug " + ", ".join(f"T{t}" for t in missing)
-                             + " fehlt in der Werkzeugtabelle oder hat weder Länge noch Radius")
+            self.ctrl.notify("error", _t("Programm-Test: Werkzeug ") + ", ".join(f"T{t}" for t in missing)
+                             + _t(" fehlt in der Werkzeugtabelle oder hat weder Länge noch Radius"))
         return not missing
 
     def player_reset(self):
@@ -751,11 +753,11 @@ class SimulationWS(Workspace):
             idx, t = self.stop_at, (tl.starts[self.stop_at] if self.stop_at < len(moves) else tl.total)
             self._advance_to(idx, t)
             self.stop_at = None
-            self._pause("Programm-Test: Satz erreicht")
+            self._pause(_t("Programm-Test: Satz erreicht"))
             return
         self._advance_to(idx, t)
         if self.play_idx >= len(moves) and t >= tl.total:
-            self._pause(f"Programm-Test beendet – Bearbeitungszeit {fmt_time(tl.total)}")
+            self._pause(_t('Programm-Test beendet – Bearbeitungszeit {0}').format(fmt_time(tl.total)))
 
     MAX_BUDGET_S = 0.012  # Rechenzeit je Takt (40 ms) bei "Max" – höchstens etwa 30 % eines Kerns
 
@@ -791,11 +793,11 @@ class SimulationWS(Workspace):
                     if kind == "stop" or (kind == "optstop" and self.chk_m1.isChecked()):
                         idx, t = k, tl.starts[k] if k < len(moves) else tl.total
                         self._apply(idx, t)
-                        self._pause("Programm-Test: Programmhalt " + ("M0" if kind == "stop" else "M1"))
+                        self._pause(_t("Programm-Test: Programmhalt ") + ("M0" if kind == "stop" else "M1"))
                         return
                 if k in self._stop_idx and k > self.play_idx:
                     self._apply(k, tl.starts[k] if k < len(moves) else tl.total)
-                    self._pause(f"Programm-Test angehalten: {self._stop_idx[k]}")
+                    self._pause(_t('Programm-Test angehalten: {0}').format(self._stop_idx[k]))
                     return
         self._apply(idx, t)
 
@@ -908,7 +910,7 @@ class SimulationWS(Workspace):
         self.view.update()
 
     def _load_target(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Fertigteil (STL) laden", "", "STL (*.stl *.STL)")
+        path, _ = QFileDialog.getOpenFileName(self, _t("Fertigteil (STL) laden"), "", _t("STL (*.stl *.STL)"))
         if path:
             self.load_target(path)
 
@@ -916,11 +918,11 @@ class SimulationWS(Workspace):
         try:
             self.target_tris = load_stl(path)
         except Exception as e:  # Datei unlesbar
-            self.ctrl.notify("error", f"STL nicht lesbar: {e}")
+            self.ctrl.notify("error", _t('STL nicht lesbar: {0}').format(e))
             return
         self.set_mode("work")
         self._compute_zmap()
-        self.ctrl.notify("info", f"Soll-Ist-Vergleich mit {path.split('/')[-1]}")
+        self.ctrl.notify("info", _t('Soll-Ist-Vergleich mit {0}').format(path.split('/')[-1]))
 
     def set_progress(self, gcode_line):
         """Programmlauf: Abtrag fortlaufend bis zur aktuellen Zeile (nur neue Bewegungen)."""

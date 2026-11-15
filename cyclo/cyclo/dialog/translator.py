@@ -18,6 +18,8 @@ Grundsätze
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import dataclasses
 import math
 import re
@@ -62,7 +64,7 @@ class Message:
     severity: str = "error"  # error | warning
 
     def __str__(self):
-        return f"Zeile {self.line + 1}: {self.text}"
+        return _t('Zeile {0}: {1}').format(self.line + 1, self.text)
 
 
 @dataclass
@@ -143,7 +145,7 @@ class Translator:
         rep_starts = self._find_section_repeats(main)
         sub_labels = {self._label_key(b.data["label"]) for b in subs if b.kind == "LBL" and b.data["label"] != 0}
 
-        self._emit(None, "(Erzeugt vom LCNC-Cyclo Dialog-Uebersetzer - nicht von Hand aendern)")
+        self._emit(None, _t("(Erzeugt vom LCNC-Cyclo Dialog-Uebersetzer - nicht von Hand aendern)"))
         if filename:
             self._emit(None, f"(Quelle: {filename})")
         unit = "G20" if program.unit == "INCH" else "G21"
@@ -160,7 +162,7 @@ class Translator:
                 continue
             if cur_sub is None:
                 if b.kind not in ("STRUCT", "COMMENT", "END_PGM"):
-                    self.msgs.append(Message(b.line, "Satz nach Programmende ausserhalb eines LBL wird ignoriert", "warning"))
+                    self.msgs.append(Message(b.line, _t("Satz nach Programmende ausserhalb eines LBL wird ignoriert"), "warning"))
                 continue
             self._sub_bodies[cur_sub].append(b)
         self._inline_depth = 0
@@ -168,7 +170,7 @@ class Translator:
         self._reset_motion_state()
         self._emit(None, f"G17 {unit} G40 G49 G80 G90 G94 G64")
         if self.cfg.tcp_off_at_start:
-            self._emit(None, f"{self.cfg.m129} (TCP aus zu Programmbeginn)")
+            self._emit(None, _t('{0} (TCP aus zu Programmbeginn)').format(self.cfg.m129))
         open_reps: dict = {}
         self._open_reps = open_reps
         for b in main:
@@ -205,11 +207,11 @@ class Translator:
                 with open(path, encoding="utf-8") as f:
                     lines = f.read().splitlines()
             except OSError:
-                self.msgs.append(Message(0, f"Zyklusdatei {path} fehlt", "warning"))
+                self.msgs.append(Message(0, _t('Zyklusdatei {0} fehlt').format(path), "warning"))
                 continue
             while lines and lines[-1].strip().upper() in ("M2", "M30", "%", ""):
                 lines.pop()
-            ins += [f"(Zyklus {num} eingebettet aus cyclo_cycl{num}.ngc)"] + lines
+            ins += [_t('(Zyklus {0} eingebettet aus cyclo_cycl{1}.ngc)').format(num, num)] + lines
             imap += [None] * (len(lines) + 1)
         pos = 2 if filename else 1
         self.out[pos:pos] = ins
@@ -286,7 +288,7 @@ class Translator:
                 o = self._onum()
                 self._emit(b.line, f"o{o} if [#<_cyclo_skip> EQ 0]")
             if handler is None:
-                self._err(b, f"Satzart {b.kind} wird noch nicht unterstützt")
+                self._err(b, _t('Satzart {0} wird noch nicht unterstützt').format(b.kind))
             else:
                 handler(b, blocks=blocks, sub_labels=sub_labels, rep_starts=rep_starts)
             if b.skip:
@@ -331,16 +333,16 @@ class Translator:
             t = d["tool"]
             if isinstance(t, str):
                 if t not in self.cfg.tool_names:
-                    raise TranslateError(f'Werkzeugname "{t}" nicht in der Werkzeugtabelle')
+                    raise TranslateError(_t('Werkzeugname "{0}" nicht in der Werkzeugtabelle').format(t))
                 t = self.cfg.tool_names[t]
             axis = d.get("axis", "Z")
             if axis != "Z":
-                self._warn(b, f"Werkzeugachse {axis}: LinuxCNC-Längenkorrektur wirkt vorerst nur in Z")
+                self._warn(b, _t('Werkzeugachse {0}: LinuxCNC-Längenkorrektur wirkt vorerst nur in Z').format(axis))
             self.tool_axis = axis
             td = self.cfg.tools.get(t, {})
             self.tool = Tool(t, td.get("R"), td.get("L", 0.0), td.get("ANGLE", 0.0), td.get("T_ANGLE", 0.0))
             if t not in self.cfg.tools and self.cfg.tools:
-                self._warn(b, f"T{t} steht nicht in der Werkzeugtabelle")
+                self._warn(b, _t('T{0} steht nicht in der Werkzeugtabelle').format(t))
             self._emit(b.line, f"T{t} M6")
             self._emit(b.line, f"{PLANE[axis][2]} G43 H{t}")
             self.pos = {a: None for a in self.pos}
@@ -350,7 +352,7 @@ class Translator:
         if "dr" in d:
             n = d["dr"].number()
             if n is None:
-                raise TranslateError("DR mit Q-Parameter wird noch nicht unterstützt")
+                raise TranslateError(_t("DR mit Q-Parameter wird noch nicht unterstützt"))
             self.tool_dr = n
             if self.tool.radius is not None:
                 self.tool.radius += n
@@ -406,9 +408,9 @@ class Translator:
         mode = d["mode"]
         line = b.line
         if self.comp != "R0":
-            raise TranslateError("PLANE bei aktiver Radiuskorrektur nicht erlaubt (erst R0)")
+            raise TranslateError(_t("PLANE bei aktiver Radiuskorrektur nicht erlaubt (erst R0)"))
         if d.get("dist") is not None:
-            self._warn(b, "PLANE: DIST wird ignoriert (Drehpunkt ist die Werkzeugspitze)")
+            self._warn(b, _t("PLANE: DIST wird ignoriert (Drehpunkt ist die Werkzeugspitze)"))
         mb = d.get("mb")
         if mb == "MAX":
             self._emit(line, "G53 G0 Z0 (MB MAX)")
@@ -524,7 +526,7 @@ class Translator:
             self._emit(b.line, f"o{o} endrepeat")
         elif key in sub_labels:
             if self._inline_depth >= 16:
-                raise TranslateError("Unterprogramme zu tief verschachtelt (Rekursion?)")
+                raise TranslateError(_t("Unterprogramme zu tief verschachtelt (Rekursion?)"))
             rep = b.data["rep"]
             o = None
             if rep:
@@ -543,7 +545,7 @@ class Translator:
                 self.pos = {a: None for a in self.pos}
             return
         else:
-            raise TranslateError(f"LBL {b.data['label']} nicht gefunden")
+            raise TranslateError(_t('LBL {0} nicht gefunden').format(b.data['label']))
         self.pos = {a: None for a in self.pos}
 
     # ------------------------------------------------------------ Zyklen
@@ -560,7 +562,7 @@ class Translator:
         if num in (8, 9, 10, 11, 12, 13, 26, 32):
             return self._def_active(b, num, sub, head)
         if cyc is None:
-            raise TranslateError(f"Zyklus {num} ist nicht hinterlegt")
+            raise TranslateError(_t('Zyklus {0} ist nicht hinterlegt').format(num))
         params = b.data["params"]
         values = P()
         for p in cyc.params:
@@ -569,7 +571,7 @@ class Translator:
                 values[p.q] = v.text.strip('"') if v is not None else ""
                 continue
             if v is None:
-                self._warn(b, f"Q{p.q} fehlt, Vorgabewert {p.default:g} verwendet")
+                self._warn(b, _t('Q{0} fehlt, Vorgabewert {1:g} verwendet').format(p.q, p.default))
                 txt, val = _fmt(p.default), p.default
             elif v.text.upper().endswith("PREDEF"):
                 txt, val = _fmt(p.default), p.default
@@ -608,12 +610,12 @@ class Translator:
         if num == 247:
             n = values.get(339)
             if not isinstance(n, float):
-                raise TranslateError("Q339 muss eine Zahl sein")
+                raise TranslateError(_t("Q339 muss eine Zahl sein"))
             # Bezugspunkt-Nummer = Zeile der Bezugspunkttabelle: 0 -> G54 … 8 -> G59.3
             codes = ["G54", "G55", "G56", "G57", "G58", "G59", "G59.1", "G59.2", "G59.3"]
             idx = int(n)
             if not 0 <= idx < len(codes):
-                raise TranslateError("Bezugspunkt 0…8 (LinuxCNC G54…G59.3)")
+                raise TranslateError(_t("Bezugspunkt 0…8 (LinuxCNC G54…G59.3)"))
             self._emit(b.line, codes[idx])
             return
         if cyc.call_active:
@@ -632,7 +634,7 @@ class Translator:
             ang = float(m.group(1)) if m else 0.0
             self.used_rotation = ang != 0 or self.used_rotation
             self._emit(b.line, f"G10 L2 P0 R{_fmt(ang)}")
-            self._warn(b, "Drehung über G10 L2 R: wirkt um den Nullpunkt des aktiven Bezugspunkts")
+            self._warn(b, _t("Drehung über G10 L2 R: wirkt um den Nullpunkt des aktiven Bezugspunkts"))
         elif num == 13:
             m = re.search(r"([-+]?[\d.]+)", h)
             self._emit(b.line, f"M19 R{m.group(1) if m else 0}")
@@ -648,7 +650,7 @@ class Translator:
         elif num in (8, 11, 26):
             self._k_xform(b, num, head)
         else:
-            raise TranslateError(f"Zyklus {num}: noch nicht umgesetzt")
+            raise TranslateError(_t('Zyklus {0}: noch nicht umgesetzt').format(num))
 
     def _tool_for_cycle(self):
         return self.tool
@@ -659,7 +661,7 @@ class Translator:
         d = self.active_cycle.data
         num = d["cycle"]
         if self.comp != "R0":
-            raise TranslateError("Zyklusaufruf mit aktiver Radiuskorrektur RL/RR nicht erlaubt")
+            raise TranslateError(_t("Zyklusaufruf mit aktiver Radiuskorrektur RL/RR nicht erlaubt"))
         if num == 12:
             self._emit(b.line, f"o<{d['pgm']}> call")
             self.pos = {a: None for a in self.pos}
@@ -674,11 +676,11 @@ class Translator:
             if abs(fz - 1.0) > 1e-12:
                 # Zyklus 200 rechnet zur Laufzeit in Z: Höhen und Tiefen hier umrechnen
                 if fz < 0:
-                    raise TranslateError(f"Zyklus {num}: Spiegeln der Werkzeugachse nicht möglich")
+                    raise TranslateError(_t('Zyklus {0}: Spiegeln der Werkzeugachse nicht möglich').format(num))
                 vals = dict(d["values"])
                 vals.update(override or {})
                 if any(isinstance(vals.get(q), tuple) for q in (200, 201, 202, 203, 204)):
-                    raise TranslateError(f"Zyklus {num}: Maßfaktor mit Q-Parametern im Zyklus nicht möglich")
+                    raise TranslateError(_t('Zyklus {0}: Maßfaktor mit Q-Parametern im Zyklus nicht möglich').format(num))
                 override = {q: float(vals.get(q, 0.0)) * fz for q in (200, 201, 202, 204)}
                 override[203] = self._t("Z", float(vals.get(203, 0.0)))
             if override:
@@ -692,7 +694,7 @@ class Translator:
                 values.update(override)
             bad = [q for q, v in values.items() if isinstance(v, tuple)]
             if bad:
-                raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) werden noch nicht unterstützt")
+                raise TranslateError(_t('Zyklus {0}: Q-Parameter als Zyklusparameter (Q{1}) werden noch nicht unterstützt').format(num, bad[0]))
             tool = self._tool_for_cycle()
             xf = self._cycle_xf()
             if xf and tool.radius:
@@ -707,14 +709,14 @@ class Translator:
                 try:
                     lines, warns = generate(num, values, tool, name, xf)
                 except CycleError as e:
-                    raise TranslateError(f"Zyklus {num}: {e}")
+                    raise TranslateError(_t('Zyklus {0}: {1}').format(num, e))
                 for w in warns:
-                    self._warn(b, f"Zyklus {num}: {w}")
-                self._gen_subs += [f"(Zyklus {num} {REGISTRY[num].name}, berechnet)"] + lines
+                    self._warn(b, _t('Zyklus {0}: {1}').format(num, w))
+                self._gen_subs += [_t('(Zyklus {0} {1}, berechnet)').format(num, REGISTRY[num].name)] + lines
                 self._gen_cache[key] = name
             self._emit(b.line, f"o<{name}> call")
         else:
-            raise TranslateError(f"Zyklus {num} {REGISTRY[num].name}: Bahnberechnung folgt (siehe Roadmap)")
+            raise TranslateError(_t('Zyklus {0} {1}: Bahnberechnung folgt (siehe Roadmap)').format(num, REGISTRY[num].name))
         self.pos = {a: None for a in self.pos}
 
     def _call_sl(self, b, num, d):
@@ -723,17 +725,17 @@ class Translator:
         from .slcycles import contour_train, sl_cycle
 
         if self.ct_data is not None and any(isinstance(v, tuple) for v in self.ct_data.values()):
-            raise TranslateError("Zyklus 270: Q-Parameter als Zyklusparameter noch nicht unterstützt")
+            raise TranslateError(_t("Zyklus 270: Q-Parameter als Zyklusparameter noch nicht unterstützt"))
         if not self.sl_contour:
-            raise TranslateError(f"Zyklus {num}: Zyklus 14 KONTUR fehlt")
+            raise TranslateError(_t('Zyklus {0}: Zyklus 14 KONTUR fehlt').format(num))
         if num not in (25, 275) and self.sl_data is None:
-            raise TranslateError(f"Zyklus {num}: Zyklus 20 KONTUR-DATEN fehlt")
+            raise TranslateError(_t('Zyklus {0}: Zyklus 20 KONTUR-DATEN fehlt').format(num))
         values = P(d["values"])
         d20 = P(self.sl_data.data["values"]) if self.sl_data else P()
         for src in (values, d20):
             bad = [q for q, v in src.items() if isinstance(v, tuple)]
             if bad:
-                raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) noch nicht unterstützt")
+                raise TranslateError(_t('Zyklus {0}: Q-Parameter als Zyklusparameter (Q{1}) noch nicht unterstützt').format(num, bad[0]))
         xf = self._cycle_xf()
         ct = P(self.ct_data) if self.ct_data is not None else None
         key = ("sl", id(self.active_cycle), id(self.sl_data), tuple(self.sl_contour), self.tool.number, self.tool.radius,
@@ -760,10 +762,10 @@ class Translator:
                     sl_cycle(num, values, d20, contours, tool, self.cfg.tools, e)
                 e.end(name)
             except (ContourError, CycleError) as ex:
-                raise TranslateError(f"Zyklus {num}: {ex}")
+                raise TranslateError(_t('Zyklus {0}: {1}').format(num, ex))
             for w in e.warn:
-                self._warn(b, f"Zyklus {num}: {w}")
-            self._gen_subs += [f"(Zyklus {num} {REGISTRY[num].name}, berechnet)"] + e.lines
+                self._warn(b, _t('Zyklus {0}: {1}').format(num, w))
+            self._gen_subs += [_t('(Zyklus {0} {1}, berechnet)').format(num, REGISTRY[num].name)] + e.lines
             self._gen_cache[key] = name
         self._emit(b.line, f"o<{name}> call")
         self.pos = {a: None for a in self.pos}
@@ -775,13 +777,13 @@ class Translator:
         from .slcycles import region
 
         if self.ocm_data is None:
-            raise TranslateError(f"Zyklus {num}: zuerst 271 KT DATEN oder eine Figur 127x definieren")
+            raise TranslateError(_t('Zyklus {0}: zuerst 271 KT DATEN oder eine Figur 127x definieren').format(num))
         values = P(d["values"])
         data = P(self.ocm_data)
         for src in (values, data):
             bad = [q for q, v in src.items() if isinstance(v, tuple)]
             if bad:
-                raise TranslateError(f"Zyklus {num}: Q-Parameter als Zyklusparameter (Q{bad[0]}) noch nicht unterstützt")
+                raise TranslateError(_t('Zyklus {0}: Q-Parameter als Zyklusparameter (Q{1}) noch nicht unterstützt').format(num, bad[0]))
         xf = self._cycle_xf()
         tool = self.tool
         try:
@@ -789,7 +791,7 @@ class Translator:
                 u, v, _ = PLANE[self.tool_axis]
                 px, py = self.pos.get(u), self.pos.get(v)
                 if px is None or py is None:
-                    raise TranslateError(f"Zyklus {num}: Figur braucht eine bekannte Position (ohne Q-Parameter)")
+                    raise TranslateError(_t('Zyklus {0}: Figur braucht eine bekannte Position (ohne Q-Parameter)').format(num))
                 fnum, fv = self.ocm_figure
                 poly, center = figure_polygon(fnum, P(fv), px, py)
                 ftype = int(P(fv).n(650, 0))
@@ -798,7 +800,7 @@ class Translator:
                     bnd = boundary_polygon(self.ocm_boundary[0], P(self.ocm_boundary[1]), *center)
                 if ftype == 1:
                     if bnd is None:
-                        raise TranslateError(f"Zyklus {num}: Insel braucht eine Begrenzung (Zyklus 1281/1282)")
+                        raise TranslateError(_t('Zyklus {0}: Insel braucht eine Begrenzung (Zyklus 1281/1282)').format(num))
                     reg = region_from_polys([], [poly], bnd)
                     open_bnd = True
                 elif ftype == 2:
@@ -809,7 +811,7 @@ class Translator:
                            tuple(sorted(self.ocm_boundary[1].items())) if self.ocm_boundary else None)
             else:
                 if not self.sl_contour:
-                    raise TranslateError(f"Zyklus {num}: Zyklus 14 KONTUR fehlt")
+                    raise TranslateError(_t('Zyklus {0}: Zyklus 14 KONTUR fehlt').format(num))
                 contours = [contour_from_blocks(lab, find_label_blocks(self._all_blocks, lab)) for lab in self.sl_contour]
                 open_bnd = int(data.n(569, 0)) == 1
                 if open_bnd:  # erste Kontur = offene Begrenzung, weitere Inseln/Taschen
@@ -820,9 +822,9 @@ class Translator:
                     reg = region(contours)
                 key_geo = ("sl", tuple(self.sl_contour), open_bnd)
         except (ContourError, CycleError) as ex:
-            raise TranslateError(f"Zyklus {num}: {ex}")
+            raise TranslateError(_t('Zyklus {0}: {1}').format(num, ex))
         if not reg:
-            raise TranslateError(f"Zyklus {num}: keine Bearbeitungsfläche (Begrenzung/Figur prüfen)")
+            raise TranslateError(_t('Zyklus {0}: keine Bearbeitungsfläche (Begrenzung/Figur prüfen)').format(num))
         if xf and tool.radius:
             tool = dataclasses.replace(tool, radius=tool.radius / self._rscale(b))
         key = ("ocm", num, id(self.active_cycle), key_geo, tuple(sorted(data.items())), tool.number, tool.radius,
@@ -837,11 +839,11 @@ class Translator:
             try:
                 ocm_cycle(num, values, data, reg, tool, e, open_bnd)
             except CycleError as ex:
-                raise TranslateError(f"Zyklus {num}: {ex}")
+                raise TranslateError(_t('Zyklus {0}: {1}').format(num, ex))
             e.end(name)
             for w in e.warn:
-                self._warn(b, f"Zyklus {num}: {w}")
-            self._gen_subs += [f"(Zyklus {num} {REGISTRY[num].name}, berechnet)"] + e.lines
+                self._warn(b, _t('Zyklus {0}: {1}').format(num, w))
+            self._gen_subs += [_t('(Zyklus {0} {1}, berechnet)').format(num, REGISTRY[num].name)] + e.lines
             self._gen_cache[key] = name
         self._emit(b.line, f"o<{name}> call")
         self.pos = {a: None for a in self.pos}
@@ -861,9 +863,9 @@ class Translator:
     def _pattern_cycle(self, b, num, v):
         """220 MUSTER KREIS / 221 MUSTER LINIEN: ruft den zuletzt definierten Zyklus je Punkt auf."""
         if self.active_cycle is None:
-            raise TranslateError(f"Zyklus {num}: zuerst einen Bearbeitungszyklus definieren")
+            raise TranslateError(_t('Zyklus {0}: zuerst einen Bearbeitungszyklus definieren').format(num))
         if any(isinstance(x, tuple) for x in v.values()):
-            raise TranslateError(f"Zyklus {num}: Q-Parameter als Musterparameter werden noch nicht unterstützt")
+            raise TranslateError(_t('Zyklus {0}: Q-Parameter als Musterparameter werden noch nicht unterstützt').format(num))
         pts = []
         if num == 220:
             n = int(v.get(241, 1))
@@ -877,7 +879,7 @@ class Translator:
                 a = math.radians(a0 + i * step)
                 pts.append((v.get(216, 0.0) + r * math.cos(a), v.get(217, 0.0) + r * math.sin(a)))
             if v.get(365, 0):
-                self._warn(b, "Q365=1 (Kreisbogen zwischen Punkten): es wird geradlinig verfahren")
+                self._warn(b, _t("Q365=1 (Kreisbogen zwischen Punkten): es wird geradlinig verfahren"))
         else:
             rot = math.radians(v.get(224, 0.0))
             for j in range(int(v.get(243, 1))):
@@ -971,7 +973,7 @@ class Translator:
         u, v, _ = PLANE[self.tool_axis]
         fu, fv = abs(self._f(u)), abs(self._f(v))
         if abs(fu - fv) > 1e-9:
-            raise TranslateError("Kreise mit unterschiedlichem Maßfaktor je Achse (Zyklus 26) nicht möglich")
+            raise TranslateError(_t("Kreise mit unterschiedlichem Maßfaktor je Achse (Zyklus 26) nicht möglich"))
         return fu
 
     def _cycle_xf(self) -> dict | None:
@@ -984,17 +986,17 @@ class Translator:
         """CYCL DEF 8.1 / 11.1 / 26.1 auswerten."""
         h = head.upper()
         if re.search(r"Q[LRS]?\d", h):
-            raise TranslateError(f"Zyklus {num}: Q-Parameter werden hier noch nicht unterstützt")
+            raise TranslateError(_t('Zyklus {0}: Q-Parameter werden hier noch nicht unterstützt').format(num))
         if num == 8:
             axes = set(re.findall(r"\b([XYZUVWABC])\b", h))
             if self.tool_axis in axes:
-                raise TranslateError("Zyklus 8: die Werkzeugachse kann nicht gespiegelt werden")
+                raise TranslateError(_t("Zyklus 8: die Werkzeugachse kann nicht gespiegelt werden"))
             self.mirror = {a: (-1.0 if a in axes else 1.0) for a in "XYZ"}
         elif num == 11:
             m = re.search(r"SCL\s*([-+]?[\d.]+)", h)
             f = float(m.group(1)) if m else 1.0
             if f <= 0:
-                raise TranslateError("Zyklus 11: Maßfaktor muss größer 0 sein")
+                raise TranslateError(_t("Zyklus 11: Maßfaktor muss größer 0 sein"))
             self.scale = f
         else:  # 26
             fac = {a: 1.0 for a in "XYZ"}
@@ -1004,12 +1006,11 @@ class Translator:
             for a, val in re.findall(r"CC([XYZ])\s*([-+]?[\d.]+)", h):
                 cen[a] = float(val)
             if any(f <= 0 for f in fac.values()):
-                raise TranslateError("Zyklus 26: Faktoren müssen größer 0 sein")
+                raise TranslateError(_t("Zyklus 26: Faktoren müssen größer 0 sein"))
             self.ascale, self.acenter = fac, cen
         self.pos = {a: None for a in self.pos}
         if self._xf_active():
-            self._emit(b.line, f"(Spiegeln/Maßfaktor aktiv: X{_fmt(self._f('X'))} Y{_fmt(self._f('Y'))} "
-                               f"Z{_fmt(self._f('Z'))})")
+            self._emit(b.line, _t('(Spiegeln/Maßfaktor aktiv: X{0} Y{1} Z{2})').format(_fmt(self._f('X')), _fmt(self._f('Y')), _fmt(self._f('Z'))))
 
     # ------------------------------------------------------------ Bahn
     def _coord_words(self, b: Block, coords: list[Coord], update=True) -> tuple[list[str], dict]:
@@ -1042,13 +1043,13 @@ class Translator:
         if rc is None or rc == self.comp:
             return ""
         if rc in ("R+", "R-"):
-            raise TranslateError("R+/R- (Paraxiale Korrektur) wird nicht unterstützt")
+            raise TranslateError(_t("R+/R- (Paraxiale Korrektur) wird nicht unterstützt"))
         prev, self.comp = self.comp, rc
         if rc == "R0":
             return "G40"
         g = "G41" if (rc == "RL") != self._mirrored() else "G42"  # Spiegeln tauscht die Seite
         if prev != "R0":
-            raise TranslateError("Wechsel RL<->RR ohne R0 dazwischen ist in LinuxCNC nicht möglich")
+            raise TranslateError(_t("Wechsel RL<->RR ohne R0 dazwischen ist in LinuxCNC nicht möglich"))
         if self.tool_dr:
             return f"{g}.1 D[#5410+{_fmt(2 * self.tool_dr)}]"
         return g
@@ -1117,7 +1118,7 @@ class Translator:
             self.pending_corner = arc
         if not words and not comp:
             if not ms:
-                self._warn(b, "L-Satz ohne Koordinaten")
+                self._warn(b, _t("L-Satz ohne Koordinaten"))
         else:
             prefix = "G53 " if 91 in ms else ""
             self._emit(b.line, " ".join(x for x in (prefix + g, comp, *words, fw) if x))
@@ -1128,7 +1129,7 @@ class Translator:
         coords = b.data["coords"]
         if not coords:
             if self.pos[u] is None or self.pos[v] is None:
-                raise TranslateError("CC ohne Koordinaten: letzte Position nicht bekannt")
+                raise TranslateError(_t("CC ohne Koordinaten: letzte Position nicht bekannt"))
             self.cc = (self.pos[u], self.pos[v])
             return
         res = {}
@@ -1137,19 +1138,19 @@ class Translator:
             base = self.cc[0 if c.axis == u else 1] if (self.cc and c.incremental) else None
             if c.incremental:
                 if base is None or val is None:
-                    raise TranslateError("Inkrementaler Kreismittelpunkt nur mit bekanntem vorherigem CC")
+                    raise TranslateError(_t("Inkrementaler Kreismittelpunkt nur mit bekanntem vorherigem CC"))
                 val = base + val
             res[c.axis] = val if val is not None else txt
         # fehlende Achse: letzte Position
         cu = res.get(u, self.pos[u])
         cv = res.get(v, self.pos[v])
         if cu is None or cv is None:
-            raise TranslateError("CC: Mittelpunkt nicht vollständig bestimmbar")
+            raise TranslateError(_t("CC: Mittelpunkt nicht vollständig bestimmbar"))
         self.cc = (cu, cv)
 
     def _k_C(self, b, **_):
         if self.cc is None:
-            raise TranslateError("C ohne vorheriges CC")
+            raise TranslateError(_t("C ohne vorheriges CC"))
         u, v, plane = PLANE[self.tool_axis]
         ms = b.data.get("m", [])
         self._emit_m(b, ms, before=True)
@@ -1186,7 +1187,7 @@ class Translator:
         self._emit_m(b, ms, before=False)
 
     def _k_CT(self, b, **_):
-        raise TranslateError("CT (tangentialer Kreis) folgt mit dem Kontur-Modul")
+        raise TranslateError(_t("CT (tangentialer Kreis) folgt mit dem Kontur-Modul"))
 
     # RND / CHF ------------------------------------------------------------
     def _lookahead_corner(self, b, blocks, start):
@@ -1198,37 +1199,37 @@ class Translator:
             return None
         after = blocks[idx + 2]
         if after.kind != "L":
-            raise TranslateError(f"{nxt.kind}: vorerst nur zwischen zwei Geraden (L) möglich")
+            raise TranslateError(_t('{0}: vorerst nur zwischen zwei Geraden (L) möglich').format(nxt.kind))
         u, v, _ = PLANE[self.tool_axis]
         p0 = (start[u], start[v])
         p1 = (self.pos[u], self.pos[v])
         if None in p0 or None in p1:
-            raise TranslateError(f"{nxt.kind}: Positionen müssen bekannt sein (keine Q-Parameter)")
+            raise TranslateError(_t('{0}: Positionen müssen bekannt sein (keine Q-Parameter)').format(nxt.kind))
         p2 = list(p1)
         for c in after.data["coords"]:
             if c.axis not in (u, v):
                 continue
             val = c.value.number()
             if val is None:
-                raise TranslateError(f"{nxt.kind}: Folgesatz mit Q-Parameter nicht unterstützt")
+                raise TranslateError(_t('{0}: Folgesatz mit Q-Parameter nicht unterstützt').format(nxt.kind))
             i = 0 if c.axis == u else 1
             p2[i] = p1[i] + val if c.incremental else val
         size = nxt.data["size"].number()
         if size is None:
-            raise TranslateError(f"{nxt.kind}: Größe als Q-Parameter nicht unterstützt")
+            raise TranslateError(_t('{0}: Größe als Q-Parameter nicht unterstützt').format(nxt.kind))
         a = (p0[0] - p1[0], p0[1] - p1[1])
         c = (p2[0] - p1[0], p2[1] - p1[1])
         la, lc = math.hypot(*a), math.hypot(*c)
         if la < 1e-9 or lc < 1e-9:
-            raise TranslateError(f"{nxt.kind}: Geraden ohne Länge")
+            raise TranslateError(_t('{0}: Geraden ohne Länge').format(nxt.kind))
         ua, uc = (a[0] / la, a[1] / la), (c[0] / lc, c[1] / lc)
         cosang = max(-1.0, min(1.0, ua[0] * uc[0] + ua[1] * uc[1]))
         ang = math.acos(cosang)
         if ang < 1e-6 or abs(ang - math.pi) < 1e-6:
-            raise TranslateError(f"{nxt.kind}: Geraden sind parallel")
+            raise TranslateError(_t('{0}: Geraden sind parallel').format(nxt.kind))
         d = size / math.tan(ang / 2) if nxt.kind == "RND" else size
         if d > la + 1e-9 or d > lc + 1e-9:
-            raise TranslateError(f"{nxt.kind} {size:g} ist zu groß für die angrenzenden Geraden")
+            raise TranslateError(_t('{0} {1:g} ist zu groß für die angrenzenden Geraden').format(nxt.kind, size))
         t1 = (p1[0] + ua[0] * d, p1[1] + ua[1] * d)
         t2 = (p1[0] + uc[0] * d, p1[1] + uc[1] * d)
         tu, tv = _fmt(self._t(u, t2[0])), _fmt(self._t(v, t2[1]))
@@ -1245,7 +1246,7 @@ class Translator:
 
     def _corner(self, b):
         if not self.pending_corner:
-            raise TranslateError(f"{b.kind} muss zwischen zwei Geraden stehen")
+            raise TranslateError(_t('{0} muss zwischen zwei Geraden stehen').format(b.kind))
         seg, t2 = self.pending_corner
         self.pending_corner = None
         f = b.data.get("feed")

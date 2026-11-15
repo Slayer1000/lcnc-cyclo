@@ -13,6 +13,8 @@ sofort mit ``halcmd`` in der laufenden HAL ausgeführt und erst danach in die Da
 
 from __future__ import annotations
 
+from ..i18n import _t
+
 import copy
 import datetime
 import os
@@ -270,38 +272,38 @@ class HalEditor:
         m = self.model()
         pa, pb = m.pins.get(a), m.pins.get(b)
         if not pa or not pb:
-            raise EditError("Pin nicht gefunden.")
+            raise EditError(_t("Pin nicht gefunden."))
         if a == b:
-            raise EditError("Ein Pin kann nicht mit sich selbst verbunden werden.")
+            raise EditError(_t("Ein Pin kann nicht mit sich selbst verbunden werden."))
         if pa.type and pb.type and pa.type != pb.type:
             hint = ""
             pair = {pa.type, pb.type}
             if pair == {"bit", "float"}:
-                hint = " Dazwischen gehört ein Umwandlungsblock, z. B. conv_bit_float."
+                hint = _t(" Dazwischen gehört ein Umwandlungsblock, z. B. conv_bit_float.")
             elif "float" in pair:
-                hint = " Dazwischen gehört ein Umwandlungsblock, z. B. conv_float_s32 / conv_s32_float."
-            raise EditError(f"Typen passen nicht: {pa.name} ist {pa.type}, {pb.name} ist {pb.type}.{hint}")
+                hint = _t(" Dazwischen gehört ein Umwandlungsblock, z. B. conv_float_s32 / conv_s32_float.")
+            raise EditError(_t('Typen passen nicht: {0} ist {1}, {2} ist {3}.{4}').format(pa.name, pa.type, pb.name, pb.type, hint))
         if pa.signal and pb.signal:
             if pa.signal == pb.signal:
-                raise EditError("Die Pins sind schon verbunden.")
-            raise EditError(f"Beide Pins sind schon verdrahtet ({pa.signal}, {pb.signal}). Erst einen trennen.")
+                raise EditError(_t("Die Pins sind schon verbunden."))
+            raise EditError(_t('Beide Pins sind schon verdrahtet ({0}, {1}). Erst einen trennen.').format(pa.signal, pb.signal))
         if pa.dir == "IN" and pb.dir == "OUT" or (pa.signal is None and pb.signal is not None):
             pa, pb = pb, pa          # pa = Quelle bzw. der schon verdrahtete Pin
         if pa.signal:
             s = m.signals[pa.signal]
             if pb.dir == "OUT" and s.writer:
-                raise EditError(f"Signal {s.name} hat schon einen Treiber ({s.writer}).")
+                raise EditError(_t('Signal {0} hat schon einen Treiber ({1}).').format(s.name, s.writer))
             sig, new = s.name, [pb.name]
         else:
             if pa.dir == "OUT" and pb.dir == "OUT":
-                raise EditError("Zwei Ausgänge können nicht verbunden werden.")
+                raise EditError(_t("Zwei Ausgänge können nicht verbunden werden."))
             sig = signal or self.signal_name(m, pa)
             if not NAME_RE.match(sig.lstrip(":")) or sig in m.signals:
-                raise EditError(f"Signalname „{sig}“ ist ungültig oder schon vergeben.")
+                raise EditError(_t('Signalname „{0}“ ist ungültig oder schon vergeben.').format(sig))
             new = [pa.name, pb.name]
         post = copy.deepcopy(self.cur_post) + [["net", sig] + new]
         ok = self._live_ok(m, new)
-        self._stage(f"Verbinden: {' + '.join(new)} → {sig}", [["net", sig] + new] if ok else [], not ok,
+        self._stage(_t('Verbinden: {0} → {1}').format(' + '.join(new), sig), [["net", sig] + new] if ok else [], not ok,
                     copy.deepcopy(self.cur_rt), post)
         return sig
 
@@ -317,7 +319,7 @@ class HalEditor:
         m = self.model()
         p = m.pins.get(pin)
         if not p or not p.signal:
-            raise EditError("Der Pin ist nicht verdrahtet.")
+            raise EditError(_t("Der Pin ist nicht verdrahtet."))
         post = copy.deepcopy(self.cur_post)
         own = next((t for t in post if t[0] == "net" and len(t) > 2 and t[1] == p.signal and pin in t[2:]), None)
         if own:
@@ -328,39 +330,39 @@ class HalEditor:
             post.append(["unlinkp", pin])
         ok = self._live_ok(m, [pin]) and ((p.signal, pin) not in m.pending_links
                                           or any(c.live and ["net", p.signal] == c.live[0][:2] for c in self.staged))
-        self._stage(f"Trennen: {pin} von {p.signal}", [["unlinkp", pin]] if ok else [], False,
+        self._stage(_t('Trennen: {0} von {1}').format(pin, p.signal), [["unlinkp", pin]] if ok else [], False,
                     copy.deepcopy(self.cur_rt), post)
 
     def set_value(self, pin: str, value: str):
         m = self.model()
         p = m.pins.get(pin)
         if not p:
-            raise EditError("Pin nicht gefunden.")
+            raise EditError(_t("Pin nicht gefunden."))
         if p.dir == "OUT":
-            raise EditError("Ausgänge werden vom Block selbst gesetzt.")
+            raise EditError(_t("Ausgänge werden vom Block selbst gesetzt."))
         if p.signal:
-            raise EditError(f"Der Pin hängt an Signal {p.signal}; sein Wert kommt von dort.")
+            raise EditError(_t('Der Pin hängt an Signal {0}; sein Wert kommt von dort.').format(p.signal))
         value = value.strip()
         if p.type == "bit":
             value = {"1": "TRUE", "0": "FALSE", "true": "TRUE", "false": "FALSE", "ein": "TRUE",
                      "aus": "FALSE"}.get(value.lower(), value.upper())
             if value not in ("TRUE", "FALSE"):
-                raise EditError("Bit-Pins: TRUE oder FALSE.")
+                raise EditError(_t("Bit-Pins: TRUE oder FALSE."))
         else:
             try:
                 float(value)
             except ValueError:
-                raise EditError("Bitte eine Zahl eingeben.") from None
+                raise EditError(_t("Bitte eine Zahl eingeben.")) from None
         post = [t for t in copy.deepcopy(self.cur_post) if not (t[0] == "setp" and t[1] == pin)]
         post.append(["setp", pin, value])
         ok = self._live_ok(m, [pin])
-        self._stage(f"Wert: {pin} = {value}", [["setp", pin, value]] if ok else [], not ok,
+        self._stage(_t('Wert: {0} = {1}').format(pin, value), [["setp", pin, value]] if ok else [], not ok,
                     copy.deepcopy(self.cur_rt), post)
 
     def add_block(self, module: str, name: str, thread="servo-thread") -> str:
         comp = self.lib.get(module)
         if not comp or not comp.get("addable"):
-            raise EditError(f"„{module}“ lässt sich hier nicht hinzufügen.")
+            raise EditError(_t('„{0}“ lässt sich hier nicht hinzufügen.').format(module))
         m = self.model()
         load = copy.deepcopy(self.loads)
         for t in self.cur_rt:
@@ -369,32 +371,31 @@ class HalEditor:
         info = load.get(module)
         loaded_live = any(p.owner == module for p in self.base.pins.values())
         if (info or loaded_live) and not self.twopass:
-            raise EditError(f"{module} ist schon geladen. Weitere Instanzen gehen nur mit [HAL] TWOPASS = on "
-                            "in der INI.")
+            raise EditError(_t('{0} ist schon geladen. Weitere Instanzen gehen nur mit [HAL] TWOPASS = on in der INI.').format(module))
         if info and info["args"]:
-            raise EditError(f"{module} wird mit eigenen Parametern geladen – neue Instanz bitte in der HAL-Datei.")
+            raise EditError(_t('{0} wird mit eigenen Parametern geladen – neue Instanz bitte in der HAL-Datei.').format(module))
         if info and info["form"] == "count":
             name = f"{module}.{info['count']}"
             line = ["loadrt", module, "count=1"]
         else:
             if not NAME_RE.match(name or ""):
-                raise EditError("Name: Buchstaben, Ziffern, - und _, beginnend mit einem Buchstaben.")
+                raise EditError(_t("Name: Buchstaben, Ziffern, - und _, beginnend mit einem Buchstaben."))
             line = ["loadrt", module, f"names={name}"]
         if name in m.blocks or any(p.startswith(name + ".") for p in m.pins):
-            raise EditError(f"„{name}“ gibt es schon.")
+            raise EditError(_t('„{0}“ gibt es schon.').format(name))
         if thread not in (self.base.threads or {thread: 0}):
-            raise EditError(f"Thread {thread} gibt es nicht.")
+            raise EditError(_t('Thread {0} gibt es nicht.').format(thread))
         functs = L.instance_functions(comp, name)
         rt = copy.deepcopy(self.cur_rt) + [line] + [["addf", f, thread] for f in functs]
         live_ok = not info and not loaded_live
         live = ([["loadrt", module, f"names={name}"]] + [["addf", f, thread] for f in functs]) if live_ok else []
-        self._stage(f"Neuer Block: {name} ({module})", live, not live_ok, rt, copy.deepcopy(self.cur_post), name)
+        self._stage(_t('Neuer Block: {0} ({1})').format(name, module), live, not live_ok, rt, copy.deepcopy(self.cur_post), name)
         return name
 
     def remove_block(self, name: str):
         own = self.own_instances()
         if name not in own:
-            raise EditError("Nur Blöcke, die im HAL-Plan angelegt wurden, lassen sich hier entfernen.")
+            raise EditError(_t("Nur Blöcke, die im HAL-Plan angelegt wurden, lassen sich hier entfernen."))
         mod = own[name]
         rt = copy.deepcopy(self.cur_rt)
         for t in rt:
@@ -409,7 +410,7 @@ class HalEditor:
                 if k in ("count", "num_chan"):
                     last = max(n for n, mm in own.items() if mm == mod)
                     if name != last:
-                        raise EditError(f"Bei {mod} lässt sich nur die letzte Instanz ({last}) entfernen.")
+                        raise EditError(_t('Bei {0} lässt sich nur die letzte Instanz ({1}) entfernen.').format(mod, last))
                     if int(v) > 1:
                         t[2] = f"{k}={int(v) - 1}"
                     else:
@@ -430,7 +431,7 @@ class HalEditor:
         if name in self.base.blocks:
             live = [["unlinkp", p] for p in self.base.blocks[name].pins if self.base.pins[p].signal]
             live += [["delf", f] for f, _ in self._functs_live(name)]
-        self._stage(f"Block entfernen: {name}", live, True, rt, post)
+        self._stage(_t('Block entfernen: {0}').format(name), live, True, rt, post)
 
     def _functs_live(self, name):
         out = []
@@ -455,7 +456,7 @@ class HalEditor:
             for argv in (ch.live if live else []):
                 r = subprocess.run([halcmd] + argv, capture_output=True, text=True, timeout=10)
                 if r.returncode:
-                    errors.append(f"{ch.desc}: halcmd {' '.join(argv)}: {(r.stderr or r.stdout).strip()}")
+                    errors.append('{0}: halcmd {1}: {2}'.format(ch.desc, ' '.join(argv), (r.stderr or r.stdout).strip()))
                     failed = True
                     break
             if failed:
@@ -467,8 +468,8 @@ class HalEditor:
         self.staged.clear()
         backup = None
         if self.folder and done:
-            write_cmds(self.path(RT_FILE), self.rt, "Neue Blöcke (loadrt/addf) – als letzte [HAL] HALFILE, mit TWOPASS")
-            write_cmds(self.path(POST_FILE), self.post, "Verbindungen und Werte – als letzte [HAL] POSTGUI_HALFILE")
+            write_cmds(self.path(RT_FILE), self.rt, _t("Neue Blöcke (loadrt/addf) – als letzte [HAL] HALFILE, mit TWOPASS"))
+            write_cmds(self.path(POST_FILE), self.post, _t("Verbindungen und Werte – als letzte [HAL] POSTGUI_HALFILE"))
             if self.ini_path:
                 backup = ensure_ini(self.ini_path)
         return done, errors, restart, backup

@@ -38,9 +38,12 @@ class ToolShape:
         d = d or {}
         r = float(d.get("R", 0) or 0) or 1.0
         name = str(d.get("NAME", "")).upper()
-        if d.get("T_ANGLE"):
+        typ = d.get("TYPE")
+        if typ in ("ball", "probe"):
+            kind = "ball"
+        elif typ in ("drill", "center", "chamfer", "engrave") or (not typ and d.get("T_ANGLE")):
             kind = "drill"
-        elif "KUGEL" in name or "BALL" in name:
+        elif not typ and ("KUGEL" in name or "BALL" in name):
             kind = "ball"
         else:
             kind = "flat"

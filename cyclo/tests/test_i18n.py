@@ -65,7 +65,7 @@ c = Controller(be); theme.apply(app, c.palette); w = MainWindow(c); w.show()
 for m in ("start", "files", "tables", "program", "manual", "run"):
     c.set_mode(m); app.processEvents()
 texts = {b.text() for b in w.findChildren(QPushButton)}
-assert "Save" in texts and "Speichern" not in texts, sorted(texts)[:40]
+assert "Files" in texts and "Dateien" not in texts, sorted(texts)[:40]
 SettingsDialog(w, False, 11)
 from cyclo.gui.halplan import HalPlanWindow
 HalPlanWindow(None, None, demo=True)

@@ -55,6 +55,9 @@ class TranslatorConfig:
     cycle_dir: str | None = None
     # Werkzeugdaten für Zyklen mit Bahnberechnung: {T: {"R":.., "L":.., "ANGLE":.., "T_ANGLE":..}}
     tools: dict = field(default_factory=dict)
+    # Werkzeugdatenbank: Werkzeugnummer -> Platz (= LinuxCNC-Nummer); None = Nummer unverändert
+    tool_pockets: dict | None = None
+    tool_db: object = None  # ToolDB für Schwesterwerkzeuge (resolve)
     # "/"-Sätze (Satz ausblenden) weglassen – Schalter "Überspringen" im Programmlauf
     skip_blocks: bool = False
 
@@ -339,12 +342,24 @@ class Translator:
             if axis != "Z":
                 self._warn(b, _t('Werkzeugachse {0}: LinuxCNC-Längenkorrektur wirkt vorerst nur in Z').format(axis))
             self.tool_axis = axis
+            if self.cfg.tool_db is not None:
+                t0 = t
+                t, notes = self.cfg.tool_db.resolve(t)
+                for n in notes:
+                    self._warn(b, _t(n).format(t0, t))
             td = self.cfg.tools.get(t, {})
             self.tool = Tool(t, td.get("R"), td.get("L", 0.0), td.get("ANGLE", 0.0), td.get("T_ANGLE", 0.0))
             if t not in self.cfg.tools and self.cfg.tools:
                 self._warn(b, _t('T{0} steht nicht in der Werkzeugtabelle').format(t))
-            self._emit(b.line, f"T{t} M6")
-            self._emit(b.line, f"{PLANE[axis][2]} G43 H{t}")
+            p = t
+            if self.cfg.tool_pockets is not None:
+                p = self.cfg.tool_pockets.get(t)
+                if p is None:
+                    raise TranslateError(_t('Werkzeug {0} ist keinem Platz zugeordnet (Tabellen → Platztabelle)')
+                                         .format(t))
+            name = str(td.get("NAME", "")).replace("(", "<").replace(")", ">")
+            self._emit(b.line, f"T{p} M6" + (f" (Werkzeug {t} {name})" if p != t or name else ""))
+            self._emit(b.line, f"{PLANE[axis][2]} G43 H{p}")
             self.pos = {a: None for a in self.pos}
         if "dl" in d:
             txt, _ = self._value(d["dl"])

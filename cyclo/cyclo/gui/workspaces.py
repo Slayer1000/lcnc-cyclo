@@ -5,13 +5,12 @@ from __future__ import annotations
 from ..i18n import _t
 
 import os
-import re
 
 from PyQt5.QtCore import QDir, Qt, pyqtSignal
 from PyQt5.QtGui import QFont
 from PyQt5.QtWidgets import (
-    QComboBox, QFileSystemModel, QFormLayout, QGridLayout, QHBoxLayout, QHeaderView, QLabel, QListWidget,
-    QListWidgetItem, QMessageBox, QPushButton, QSplitter, QStackedWidget, QTableWidget, QTableWidgetItem,
+    QComboBox, QFileSystemModel, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QListWidget,
+    QListWidgetItem, QMessageBox, QPushButton, QSplitter, QStackedWidget,
     QTabWidget, QTreeView, QVBoxLayout, QWidget,
 )
 
@@ -364,140 +363,6 @@ class FilesWS(Workspace):
         p = self.model.filePath(idx)
         if os.path.isfile(p):
             self.openRequested.emit(p)
-
-
-# ------------------------------------------------------------------ Werkzeugtabelle
-_TBL = re.compile(r"([TPXYZABCUVWDIJQ])\s*([-+]?\d*\.?\d+)", re.I)
-
-
-class ToolTableWS(Workspace):
-    """Werkzeugtabelle in Dialog-Spalten, gespeichert im LinuxCNC-Format (.tbl).
-
-    Dialog-Spalte  <-> LinuxCNC
-    T              T (Werkzeugnummer)
-    NAME           erstes Wort im Kommentar
-    L              Z (Längenkorrektur)
-    R              D/2
-    ANGLE, T-ANGLE, LCUTS   als ANGLE=.. TANGLE=.. LCUTS=.. im Kommentar
-    P              P (Platz)
-    """
-
-    title = _t("Werkzeugverwaltung")
-    key = "tooltable"
-    COLS = ["T", "NAME", "L", "R", "ANGLE", "T-ANGLE", "LCUTS", "P"]
-    EXTRA = {"ANGLE": "ANGLE", "T-ANGLE": "TANGLE", "LCUTS": "LCUTS"}
-
-    def __init__(self, ctrl):
-        super().__init__(ctrl)
-        self.head_label.setText(self.title)
-        lay = QVBoxLayout(self.body)
-        lay.setContentsMargins(4, 4, 4, 4)
-        self.path_label = QLabel()
-        self.path_label.setStyleSheet("color: gray")
-        lay.addWidget(self.path_label)
-        self.table = QTableWidget(0, len(self.COLS))
-        self.table.setHorizontalHeaderLabels(self.COLS)
-        self.table.setAlternatingRowColors(True)
-        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
-        self.table.verticalHeader().hide()
-        lay.addWidget(self.table)
-        row = QHBoxLayout()
-        for text, slot in ((_t("Zeile einfügen"), self.add_row), (_t("Zeile löschen"), self.del_row),
-                           (_t("Neu laden"), self.load), (_t("Speichern"), self.save)):
-            b = QPushButton(text)
-            b.clicked.connect(slot)
-            row.addWidget(b)
-        row.addStretch(1)
-        lay.addLayout(row)
-        self.path = None
-        self.load()
-
-    def load(self):
-        self.path = self.ctrl.backend.tool_table_path() if self.ctrl else None
-        self.path_label.setText(self.path or _t("Keine Werkzeugtabelle (INI [EMCIO] TOOL_TABLE)"))
-        self.table.setRowCount(0)
-        if not self.path or not os.path.exists(self.path):
-            return
-        with open(self.path, encoding="utf-8", errors="replace") as f:
-            for line in f:
-                code, _, comment = line.partition(";")
-                words = {k.upper(): float(v) for k, v in _TBL.findall(code)}
-                if "T" not in words:
-                    continue
-                extra = dict(re.findall(r"(ANGLE|TANGLE|LCUTS)=([-+]?\d*\.?\d+)", comment.upper()))
-                name = re.sub(r"\b(ANGLE|TANGLE|LCUTS)=\S+", "", comment).strip()
-                self._append([int(words["T"]), name, words.get("Z", 0.0), words.get("D", 0.0) / 2,
-                              extra.get("ANGLE", ""), extra.get("TANGLE", ""), extra.get("LCUTS", ""),
-                              int(words.get("P", words["T"]))])
-
-    def _append(self, vals):
-        r = self.table.rowCount()
-        self.table.insertRow(r)
-        for c, v in enumerate(vals):
-            it = QTableWidgetItem(f"{v:.4f}" if isinstance(v, float) else str(v))
-            it.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
-            if c != 1:
-                it.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
-            self.table.setItem(r, c, it)
-
-    def add_row(self):
-        used = {int(self.table.item(r, 0).text()) for r in range(self.table.rowCount())}
-        t = next(i for i in range(1, 10000) if i not in used)
-        self._append([t, "", 0.0, 0.0, "", "", "", t])
-
-    def del_row(self):
-        r = self.table.currentRow()
-        if r >= 0:
-            self.table.removeRow(r)
-
-    def tool_data(self) -> dict:
-        """{T: {"R": radius, "L": länge}} für Zyklen und Simulation."""
-        out = {}
-        for r in range(self.table.rowCount()):
-            try:
-                t = int(self.table.item(r, 0).text())
-                d = {"R": float(self.table.item(r, 3).text().replace(",", ".")),
-                     "L": float(self.table.item(r, 2).text().replace(",", "."))}
-                for c, key in ((4, "ANGLE"), (5, "T_ANGLE"), (6, "LCUTS")):
-                    txt = self.table.item(r, c).text().strip()
-                    if txt:
-                        d[key] = float(txt.replace(",", "."))
-                out[t] = d
-            except (ValueError, AttributeError):
-                continue
-        return out
-
-    def tool_names(self) -> dict:
-        out = {}
-        for r in range(self.table.rowCount()):
-            name = self.table.item(r, 1).text().strip().split(" ")[0] if self.table.item(r, 1).text().strip() else ""
-            if name:
-                out[name] = int(self.table.item(r, 0).text())
-        return out
-
-    def save(self):
-        if not self.path:
-            return
-        lines = []
-        try:
-            for r in range(self.table.rowCount()):
-                t = int(self.table.item(r, 0).text())
-                name = self.table.item(r, 1).text()
-                length = float(self.table.item(r, 2).text().replace(",", "."))
-                rad = float(self.table.item(r, 3).text().replace(",", "."))
-                p = int(self.table.item(r, 7).text())
-                extra = " ".join(f"{key}={self.table.item(r, c).text().strip()}"
-                                 for c, key in ((4, "ANGLE"), (5, "TANGLE"), (6, "LCUTS"))
-                                 if self.table.item(r, c).text().strip())
-                lines.append(f"T{t} P{p} D{rad * 2:+.4f} Z{length:+.4f} ;{name}{' ' + extra if extra else ''}")
-        except ValueError as e:
-            QMessageBox.warning(self, _t("Werkzeugtabelle"), _t('Ungültiger Wert: {0}').format(e))
-            return
-        with open(self.path, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
-        self.ctrl.backend.reload_tool_table()
-        self.ctrl.set_tools(self.tool_data(), self.tool_names())
-        self.ctrl.notify("info", _t("Werkzeugtabelle gespeichert"))
 
 
 # ------------------------------------------------------------------ Startmenü

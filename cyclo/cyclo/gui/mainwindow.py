@@ -25,7 +25,8 @@ from .cycleform import CycleFormWS
 from .program import KeyboardWS, ProgramWS
 from .simulation import SimulationWS
 from .presetws import DatumSetWS, GcodeMdiWS, PresetTableWS
-from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS, ToolTableWS
+from .tooltables import PocketWS, ToolDbWS
+from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS
 
 MODES = [
     ("start", _t("Start"), "home"),
@@ -152,7 +153,8 @@ class Controller(QObject):
         self.app_key = ""
         self.docs: list[ProgramDoc] = []
         self.tool_names = {}
-        self.tools = {}
+        self.tools = {}          # Platz (= LinuxCNC-T) -> Daten: Simulation, Bahn, Prüfungen
+        self.tools_db = {}       # Werkzeugnummer -> Daten: Übersetzer/Zyklen
         self.current_doc: ProgramDoc | None = None
         self.run_doc: ProgramDoc | None = None
         self.mdi_doc = self._load_or_create(os.path.join(self.work_dir, "$mdi.h"), "0 BEGIN PGM $MDI MM\n1 L Z+50 R0 FMAX\n2 END PGM $MDI MM\n")
@@ -166,6 +168,7 @@ class Controller(QObject):
             self.presets.load_offsets(backend.coord_offsets())
         except Exception as e:  # Parameterdatei fehlerhaft: Tabelle bleibt leer, Status füllt die aktive Zeile
             self.notify("error", _t('Bezugspunkte nicht gelesen: {0}').format(e))
+        self._open_tooldb(ini)
         self._last_line = -2
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._poll)
@@ -281,9 +284,53 @@ class Controller(QObject):
             self.docsChanged.emit()
         return doc
 
-    def set_tools(self, tools: dict, names: dict):
+    def _open_tooldb(self, ini):
+        from ..tooldb import ToolDB
+
+        base = os.path.dirname(self.ini_path) if self.ini_path else self.work_dir
+        p = ini("CYCLO", "TOOL_DB", "werkzeuge.json")
+        path = p if os.path.isabs(os.path.expanduser(p)) else os.path.join(base, p)
+        if not self.ini_path:   # Simulation ohne LinuxCNC: Datenbank im Arbeitsordner
+            path = os.path.join(self.work_dir, "werkzeuge.json")
+        try:
+            pockets = int(ini("CYCLO", "POCKETS", 99))
+        except (TypeError, ValueError):
+            pockets = 99
+        fresh = not os.path.exists(os.path.expanduser(path))
+        self.tooldb = ToolDB.open(os.path.expanduser(path), self.backend.tool_table_path(), pockets)
+        if fresh and self.tooldb.tools:
+            try:
+                self.tooldb.save()
+            except OSError:
+                pass
+        self.apply_tooldb(save=False)
+
+    def tool_label(self, pocket: int) -> str:
+        """Anzeige zum LinuxCNC-Werkzeug (= Platz): Werkzeugnummer und Name aus der Datenbank."""
+        t = self.tooldb.pockets.get(pocket) if pocket else None
+        if t is None:
+            return f"T{pocket}"
+        name = self.tooldb.tools.get(t, {}).get("NAME", "")
+        return f"T{t}" + (f" {name}" if name else "") + (f" (P{pocket})" if pocket != t else "")
+
+    def apply_tooldb(self, save=True):
+        """Datenbank speichern, LinuxCNC-Tabelle erzeugen und Programme neu übersetzen."""
+        db = self.tooldb
+        if save:
+            db.save()
+            tbl = self.backend.tool_table_path()
+            if tbl and type(self.backend).__name__ != "MockBackend":
+                db.write_lcnc(tbl)
+                self.backend.reload_tool_table()
+        # ohne Datenbank (leer): Werkzeugnummer = LinuxCNC-Nummer wie bisher
+        self.cfg.tool_db = db if db.tools else None
+        self.cfg.tool_pockets = db.pocket_map() if db.tools else None
+        self.set_tools(db.by_pocket(), db.names(), db.by_number())
+
+    def set_tools(self, tools: dict, names: dict, by_number: dict | None = None):
         """Werkzeugdaten aus der Tabelle übernehmen und offene Programme neu berechnen."""
         self.tools, self.tool_names = tools, names
+        self.tools_db = by_number if by_number is not None else tools
         for d in self.docs + [self.mdi_doc] + ([self.run_doc] if self.run_doc and self.run_doc not in self.docs else []):
             self.compile(d)
 
@@ -340,7 +387,7 @@ class Controller(QObject):
     def compile(self, doc):
         """Dialog übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen."""
         self.cfg.tool_names = self.tool_names
-        self.cfg.tools = self.tools
+        self.cfg.tools = self.tools_db
         if doc.kind == "h":
             doc.result = Translator(self.cfg).translate_text(doc.text, os.path.basename(doc.path))
             gcode = doc.result.gcode
@@ -745,10 +792,27 @@ class MainWindow(QMainWindow):
             fbutton(_t("Ordner…"), self._choose_dir),
         ])])
         # Tabellen
-        self.tool_ws = ToolTableWS(c)
-        c.set_tools(self.tool_ws.tool_data(), self.tool_ws.tool_names())
+        self.tool_ws = ToolDbWS(c)
+        self.pocket_ws = PocketWS(c)
+        self.tool_ws.changed.connect(self.pocket_ws.fill)
+        self.pocket_ws.changed.connect(lambda: (self.tool_ws._mark(), self.tool_ws.fill()))
         self.preset_ws = PresetTableWS(c)
-        self._add_mode("tables", [Application("tooltable", _t("Werkzeugverwaltung"), [[self.tool_ws]]),
+        self._add_mode("tables", [Application("tooltable", _t("Werkzeugverwaltung"), [[self.tool_ws]], functions=[
+                                      fbutton(_t("Neues\nWerkzeug"), self.tool_ws.new_tool),
+                                      fbutton(_t("Kopieren"), self.tool_ws.copy_tool),
+                                      fbutton(_t("Löschen"), self.tool_ws.delete_tool),
+                                      fbutton(_t("Platz\nzuweisen…"), self.tool_ws.assign_pocket),
+                                      None,
+                                      fbutton(_t("Verwerfen"), self.tool_ws.reload),
+                                      fbutton(_t("Speichern"), self.tool_ws.save),
+                                  ]),
+                                  Application("pockets", _t("Platztabelle"), [[self.pocket_ws]], functions=[
+                                      fbutton(_t("Werkzeug\nzuweisen…"), lambda: self.pocket_ws.assign()),
+                                      fbutton(_t("Platz leeren"), self.pocket_ws.clear),
+                                      None,
+                                      fbutton(_t("Verwerfen"), self.tool_ws.reload),
+                                      fbutton(_t("Speichern"), self.tool_ws.save),
+                                  ]),
                                   Application("presets", _t("Bezugspunkte"), [[self.preset_ws]], functions=[
                                       fbutton(_t("Bezugspunkt\naktivieren"), self.preset_ws.activate_selected),
                                       fbutton(_t("Zeile\nzurücksetzen"), self.preset_ws.clear_selected),
@@ -860,7 +924,7 @@ class MainWindow(QMainWindow):
                 b.pressed.connect(lambda j=idx, d=d: self._jog(j, d, True))
                 b.released.connect(lambda j=idx, d=d: self._jog(j, d, False))
                 widgets.append(b)
-        widgets += [None, fbutton("T…", lambda: self._mdi_prompt(_t("Werkzeugnummer"), "T{} M6 G43")),
+        widgets += [None, fbutton("T…", self._tool_prompt),
                     fbutton("S…", lambda: self._mdi_prompt(_t("Drehzahl"), "S{} M3")),
                     fbutton(_t("Bezugspunkt\nsetzen"), self._toggle_datum_set),
                     fbutton(_t("Bezugspunkt-\nverwaltung"), self._goto_presets)]
@@ -942,6 +1006,24 @@ class MainWindow(QMainWindow):
             c.backend.jog_cont(axis, direction, speed)
         else:
             c.backend.jog_stop(axis)
+
+    def _tool_prompt(self):
+        """Werkzeug per Nummer oder Name einwechseln (Werkzeugdatenbank -> Platz)."""
+        c = self.ctrl
+        v, ok = QInputDialog.getText(self, _t("Werkzeug"), _t("Werkzeugnummer oder Name:"))
+        if not ok or not v.strip():
+            return
+        v = v.strip()
+        t = int(v) if v.isdigit() else c.tooldb.names().get(v)
+        if t is None:
+            c.notify("error", _t("Werkzeug „{0}“ nicht gefunden").format(v))
+            return
+        t, _notes = c.tooldb.resolve(t)
+        p = c.tooldb.pocket_of(t)
+        if p is None:
+            c.notify("error", _t('Werkzeug {0} ist keinem Platz zugeordnet (Tabellen → Platztabelle)').format(t))
+            return
+        c.backend.mdi([f"T{p} M6 G43"])
 
     def _mdi_prompt(self, label, template):
         v, ok = QInputDialog.getText(self, label, label + ":")
@@ -1054,7 +1136,7 @@ class MainWindow(QMainWindow):
         prog = {"reading": (_t("Programm läuft"), "ok"), "paused": (_t("Unterbrochen"), "warn"),
                 "waiting": (_t("Programm läuft"), "ok")}.get(st.interp)
         self.info.set_chip("prog", prog[0] if prog else "", prog[1] if prog else None)
-        self.info.set_chip("T", f"T {st.tool}")
+        self.info.set_chip("T", self.ctrl.tool_label(st.tool) if st.tool else "T 0")
         self.info.set_chip("S", f"S {st.spindle_speed:.0f}")
         self.info.set_chip("F", f"F {st.feed_rate:.0f}")
         self.info.set_chip("ov", f"F% {st.feed_override * 100:.0f}  S% {st.spindle_override * 100:.0f}")

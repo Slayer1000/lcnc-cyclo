@@ -1,0 +1,481 @@
+"""Tabellen: Werkzeugverwaltung (Datenbank) und Platztabelle."""
+
+from __future__ import annotations
+
+import copy
+
+from PyQt5.QtCore import QSettings, QSize, Qt, pyqtSignal
+from PyQt5.QtWidgets import (
+    QAbstractItemView, QCheckBox, QComboBox, QFormLayout, QFrame, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
+    QLineEdit, QListWidget, QListWidgetItem, QMessageBox, QPushButton, QScrollArea, QSplitter, QTableWidget,
+    QTableWidgetItem, QToolButton, QVBoxLayout, QWidget,
+)
+
+from ..i18n import _t
+from ..tooldb import FIELDS, GROUPS, TYPES, ToolDBError, guess_type, new_tool
+from . import toolicons
+from .frame import Workspace
+
+
+def _num(text: str, typ):
+    text = text.strip().replace(",", ".")
+    if text == "":
+        return None
+    return int(float(text)) if typ is int else float(text)
+
+
+def _fmt(v, typ):
+    if v is None or v == "":
+        return ""
+    if typ is float:
+        return f"{float(v):.4f}".rstrip("0").rstrip(".") if abs(float(v)) < 1e6 else str(v)
+    return str(v)
+
+
+class ToolDbWS(Workspace):
+    """Werkzeugverwaltung: Typen links, Werkzeugliste, Formular mit Gruppen und Favoriten."""
+
+    title = _t("Werkzeugverwaltung")
+    key = "tooltable"
+    changed = pyqtSignal()
+
+    def __init__(self, ctrl):
+        super().__init__(ctrl)
+        self.head_label.setText(self.title)
+        self.settings = QSettings("LCNC-Cyclo", "lcnc-cyclo")
+        self.dirty = False
+        self._loading = False
+        lay = QVBoxLayout(self.body)
+        lay.setContentsMargins(4, 4, 4, 4)
+        self.info = QLabel()
+        self.info.setStyleSheet("color: gray")
+        lay.addWidget(self.info)
+        split = QSplitter()
+        # Typen
+        self.types = QListWidget()
+        self.types.setIconSize(QSize(28, 28))
+        self.types.setMaximumWidth(230)
+        it = QListWidgetItem(_t("Alle Werkzeuge"))
+        it.setData(Qt.UserRole, "")
+        self.types.addItem(it)
+        for key, (name, _shape) in TYPES.items():
+            it = QListWidgetItem(toolicons.icon(key), _t(name))
+            it.setData(Qt.UserRole, key)
+            self.types.addItem(it)
+        self.types.currentRowChanged.connect(lambda _r: self.fill())
+        split.addWidget(self.types)
+        # Liste
+        self.table = QTableWidget(0, 6)
+        self.table.setHorizontalHeaderLabels(["T", _t("Name"), _t("Typ"), "L", "R", _t("Platz")])
+        self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.table.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.table.setIconSize(QSize(24, 24))
+        self.table.verticalHeader().hide()
+        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
+        self.table.setAlternatingRowColors(True)
+        self.table.currentCellChanged.connect(lambda r, *_: self.show_tool(self._row_tool(r)))
+        self.search = QLineEdit()
+        self.search.setPlaceholderText(_t("Suchen: Nummer oder Name …"))
+        self.search.textChanged.connect(lambda _t_: self.fill())
+        mid = QWidget()
+        ml = QVBoxLayout(mid)
+        ml.setContentsMargins(0, 0, 0, 0)
+        ml.addWidget(self.search)
+        ml.addWidget(self.table, 1)
+        split.addWidget(mid)
+        # Formular
+        right = QWidget()
+        rl = QVBoxLayout(right)
+        rl.setContentsMargins(0, 0, 0, 0)
+        top = QHBoxLayout()
+        self.form_title = QLabel()
+        self.form_title.setStyleSheet("font-weight: bold")
+        top.addWidget(self.form_title, 1)
+        self.only_fav = QCheckBox(_t("Nur Favoriten ★"))
+        self.only_fav.setChecked(self.settings.value("tools/only_fav", False, type=bool))
+        self.only_fav.toggled.connect(self._fav_filter)
+        top.addWidget(self.only_fav)
+        rl.addLayout(top)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        self.form_host = QWidget()
+        self.form_lay = QVBoxLayout(self.form_host)
+        self.form_lay.setContentsMargins(2, 2, 2, 2)
+        scroll.setWidget(self.form_host)
+        rl.addWidget(scroll, 1)
+        split.addWidget(right)
+        split.setSizes([200, 520, 460])
+        lay.addWidget(split, 1)
+        self.edits: dict[str, QWidget] = {}
+        self.group_boxes: dict[str, tuple] = {}
+        self._build_form()
+        self.current = None
+        self.fill()
+
+    # ------------------------------------------------------------ Daten
+    @property
+    def db(self):
+        return self.ctrl.tooldb
+
+    def _row_tool(self, r):
+        it = self.table.item(r, 0) if r >= 0 else None
+        return it.data(Qt.UserRole) if it else None
+
+    def fill(self, select=None):
+        db = self.db
+        flt = self.types.currentItem().data(Qt.UserRole) if self.types.currentItem() else ""
+        q = self.search.text().strip().lower()
+        pm = db.pocket_map()
+        sel = select if select is not None else self.current
+        self.table.setRowCount(0)
+        for t in sorted(db.tools):
+            d = db.tools[t]
+            if flt and d.get("TYPE") != flt:
+                continue
+            if q and q not in str(t) and q not in str(d.get("NAME", "")).lower():
+                continue
+            r = self.table.rowCount()
+            self.table.insertRow(r)
+            typ = d.get("TYPE", "other")
+            vals = [str(t), d.get("NAME", ""), _t(TYPES.get(typ, TYPES["other"])[0]), _fmt(d.get("L"), float),
+                    _fmt(d.get("R"), float), str(pm.get(t, "–"))]
+            for c, v in enumerate(vals):
+                it = QTableWidgetItem(v)
+                if c == 0:
+                    it.setIcon(toolicons.icon(typ))
+                    it.setData(Qt.UserRole, t)
+                if c in (0, 3, 4, 5):
+                    it.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                if d.get("TL"):
+                    it.setForeground(Qt.red)
+                self.table.setItem(r, c, it)
+            if t == sel:
+                self.table.setCurrentCell(r, 0)
+        self.table.resizeColumnToContents(0)
+        self.info.setText(_t("{0} Werkzeuge, {1} von {2} Plätzen belegt · Datei: {3}").format(
+            len(db.tools), len(db.pockets), db.n_pockets, db.path or "–") + (_t("  · nicht gespeichert") if self.dirty else ""))
+        if self.table.currentRow() < 0:
+            self.show_tool(None)
+
+    # ------------------------------------------------------------ Formular
+    def _build_form(self):
+        favs = set(self.settings.value("tools/fav_groups", ["tool", "geo"]) or [])
+        for g, gname in GROUPS.items():
+            frame = QFrame()
+            frame.setFrameShape(QFrame.StyledPanel)
+            fl = QVBoxLayout(frame)
+            fl.setContentsMargins(6, 4, 6, 6)
+            head = QHBoxLayout()
+            fold = QToolButton()
+            fold.setText("▾ " + _t(gname))
+            fold.setStyleSheet("QToolButton { border: none; font-weight: bold; }")
+            star = QToolButton()
+            star.setCheckable(True)
+            star.setChecked(g in favs)
+            star.setText("★" if g in favs else "☆")
+            star.setToolTip(_t("Gruppe als Favorit (mit „Nur Favoriten“ nur diese Gruppen zeigen)"))
+            head.addWidget(fold)
+            head.addStretch(1)
+            head.addWidget(star)
+            fl.addLayout(head)
+            body = QWidget()
+            form = QFormLayout(body)
+            form.setContentsMargins(0, 0, 0, 0)
+            for key, (grp, typ, label) in FIELDS.items():
+                if grp != g:
+                    continue
+                if key == "TYPE":
+                    w = QComboBox()
+                    w.setIconSize(QSize(22, 22))
+                    for k, (n, _s) in TYPES.items():
+                        w.addItem(toolicons.icon(k), _t(n), k)
+                    w.currentIndexChanged.connect(lambda _i, k=key: self._edited(k))
+                elif typ is bool:
+                    w = QCheckBox()
+                    w.toggled.connect(lambda _on, k=key: self._edited(k))
+                else:
+                    w = QLineEdit()
+                    w.editingFinished.connect(lambda k=key: self._edited(k))
+                self.edits[key] = w
+                form.addRow(_t(label), w)
+            if g == "tool":
+                self.pocket_lbl = QLabel("–")
+                pb = QPushButton(_t("Platz zuweisen…"))
+                pb.clicked.connect(self.assign_pocket)
+                row = QHBoxLayout()
+                row.addWidget(self.pocket_lbl, 1)
+                row.addWidget(pb)
+                form.addRow(_t("Platz"), row)
+            fl.addWidget(body)
+            fold.clicked.connect(lambda _=False, b=body, f=fold, n=gname: (
+                b.setVisible(not b.isVisible()), f.setText(("▾ " if b.isVisible() else "▸ ") + _t(n))))
+            star.toggled.connect(lambda on, s=star, gg=g: self._star(gg, s, on))
+            self.form_lay.addWidget(frame)
+            self.group_boxes[g] = (frame, star)
+        self.form_lay.addStretch(1)
+        self._fav_filter(self.only_fav.isChecked())
+
+    def _star(self, g, star, on):
+        star.setText("★" if on else "☆")
+        favs = [k for k, (_f, s) in self.group_boxes.items() if s.isChecked()]
+        self.settings.setValue("tools/fav_groups", favs)
+        self._fav_filter(self.only_fav.isChecked())
+
+    def _fav_filter(self, on):
+        self.settings.setValue("tools/only_fav", bool(on))
+        for g, (frame, star) in self.group_boxes.items():
+            frame.setVisible(not on or star.isChecked())
+
+    def show_tool(self, t):
+        self.current = t
+        d = self.db.tools.get(t) if t is not None else None
+        self._loading = True
+        for key, w in self.edits.items():
+            w.setEnabled(d is not None)
+            typ = FIELDS[key][1]
+            v = d.get(key) if d else None
+            if isinstance(w, QComboBox):
+                w.setCurrentIndex(max(0, w.findData(v or "other")))
+            elif isinstance(w, QCheckBox):
+                w.setChecked(bool(v))
+            else:
+                w.setText(_fmt(v, typ))
+        self._loading = False
+        if d is None:
+            self.form_title.setText(_t("Kein Werkzeug gewählt"))
+            self.pocket_lbl.setText("–")
+            return
+        p = self.db.pocket_of(t)
+        self.form_title.setText(f"T{t}  {d.get('NAME', '')}")
+        self.pocket_lbl.setText(_t("Platz {0}").format(p) if p else _t("kein Platz (nicht im Magazin)"))
+
+    def _edited(self, key):
+        if self._loading or self.current is None:
+            return
+        d = self.db.tools[self.current]
+        w = self.edits[key]
+        typ = FIELDS[key][1]
+        try:
+            if isinstance(w, QComboBox):
+                v = w.currentData()
+            elif isinstance(w, QCheckBox):
+                v = w.isChecked()
+            elif typ is str:
+                v = w.text().strip()
+            else:
+                v = _num(w.text(), typ)
+        except ValueError:
+            self.ctrl.notify("error", _t("{0}: keine Zahl").format(key))
+            self.show_tool(self.current)
+            return
+        if key == "T":
+            if v is None or v == self.current:
+                self.show_tool(self.current)
+                return
+            try:
+                self.db.renumber(self.current, int(v))
+            except ToolDBError as e:
+                self.ctrl.notify("error", _t(str(e)))
+                self.show_tool(self.current)
+                return
+            self.current = int(v)
+        elif key == "NAME" and v and any(n == v and t != self.current for n, t in self.db.names().items()):
+            self.ctrl.notify("error", _t("Der Name „{0}“ ist schon vergeben").format(v))
+            self.show_tool(self.current)
+            return
+        else:
+            if v is None or v == "":
+                d.pop(key, None)
+            else:
+                d[key] = v
+        self._mark()
+        self.fill(self.current)
+
+    def _mark(self):
+        self.dirty = True
+        self.changed.emit()
+
+    # ------------------------------------------------------------ Funktionen
+    def new_tool(self):
+        t, ok = QInputDialog.getInt(self, _t("Neues Werkzeug"), _t("Werkzeugnummer:"), self.db.free_number(), 1,
+                                    99999999)
+        if not ok:
+            return
+        if t in self.db.tools:
+            self.ctrl.notify("error", _t("Die Werkzeugnummer ist schon vergeben"))
+            return
+        flt = self.types.currentItem().data(Qt.UserRole) if self.types.currentItem() else ""
+        self.db.add(new_tool(t, TYPE=flt or "endmill"))
+        self._mark()
+        self.fill(t)
+
+    def copy_tool(self):
+        if self.current is None:
+            return
+        t, ok = QInputDialog.getInt(self, _t("Werkzeug kopieren"), _t("Neue Werkzeugnummer:"),
+                                    self.db.free_number(self.current + 1), 1, 99999999)
+        if not ok or t in self.db.tools:
+            return
+        d = copy.deepcopy(self.db.tools[self.current])
+        d["T"] = t
+        d["NAME"] = ""
+        d.pop("CUR_TIME", None)
+        self.db.add(d)
+        self._mark()
+        self.fill(t)
+
+    def delete_tool(self):
+        if self.current is None:
+            return
+        if QMessageBox.question(self, _t("Werkzeug löschen"), _t("Werkzeug {0} aus der Datenbank löschen?").format(
+                self.current)) != QMessageBox.Yes:
+            return
+        self.db.remove(self.current)
+        self.current = None
+        self._mark()
+        self.fill()
+
+    def assign_pocket(self):
+        if self.current is None:
+            return
+        cur = self.db.pocket_of(self.current) or self.db.free_pocket() or 1
+        p, ok = QInputDialog.getInt(self, _t("Platz zuweisen"), _t("Platz für Werkzeug {0} (0 = aus dem Magazin):")
+                                    .format(self.current), cur, 0, self.db.n_pockets)
+        if not ok:
+            return
+        if p == 0:
+            old = self.db.pocket_of(self.current)
+            if old:
+                self.db.assign(old, None)
+        else:
+            occ = self.db.pockets.get(p)
+            if occ and occ != self.current and QMessageBox.question(
+                    self, _t("Platz belegt"), _t("Auf Platz {0} steht Werkzeug {1}. Ersetzen?").format(p, occ)) \
+                    != QMessageBox.Yes:
+                return
+            self.db.assign(p, self.current)
+        self._mark()
+        self.fill(self.current)
+        self.show_tool(self.current)
+
+    def save(self):
+        try:
+            self.ctrl.apply_tooldb()
+        except OSError as e:
+            QMessageBox.warning(self, _t("Werkzeugverwaltung"), str(e))
+            return
+        self.dirty = False
+        self.ctrl.notify("info", _t("Werkzeugdaten gespeichert, Werkzeugtabelle für LinuxCNC erzeugt"))
+        self.fill()
+        self.changed.emit()
+
+    def reload(self):
+        if self.dirty and QMessageBox.question(self, _t("Verwerfen"), _t("Ungespeicherte Änderungen verwerfen?")) \
+                != QMessageBox.Yes:
+            return
+        if self.db.path:
+            try:
+                self.db.load()
+            except (OSError, ValueError):
+                pass
+        self.dirty = False
+        self.ctrl.apply_tooldb(save=False)
+        self.fill()
+        self.changed.emit()
+
+    def import_guess_types(self):
+        for d in self.db.tools.values():
+            if not d.get("TYPE") or d.get("TYPE") == "other":
+                d["TYPE"] = guess_type(d)
+        self._mark()
+        self.fill()
+
+
+class PocketWS(Workspace):
+    """Platztabelle: welches Werkzeug steht auf welchem Platz (LinuxCNC-Nummer = Platz)."""
+
+    title = _t("Platztabelle")
+    key = "pockets"
+    changed = pyqtSignal()
+
+    def __init__(self, ctrl):
+        super().__init__(ctrl)
+        self.head_label.setText(self.title)
+        lay = QVBoxLayout(self.body)
+        lay.setContentsMargins(4, 4, 4, 4)
+        self.info = QLabel(_t("Im NC-Programm steht die Werkzeugnummer (TOOL CALL 9952); LinuxCNC bekommt den "
+                              "Platz (T7). Doppelklick auf einen Platz weist ein Werkzeug zu."))
+        self.info.setWordWrap(True)
+        self.info.setStyleSheet("color: gray")
+        lay.addWidget(self.info)
+        self.table = QTableWidget(0, 6)
+        self.table.setHorizontalHeaderLabels([_t("Platz"), "T", _t("Name"), _t("Typ"), "L", "R"])
+        self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.table.setIconSize(QSize(22, 22))
+        self.table.verticalHeader().hide()
+        self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.Stretch)
+        self.table.setAlternatingRowColors(True)
+        self.table.cellDoubleClicked.connect(lambda r, _c: self.assign(r + 1))
+        lay.addWidget(self.table, 1)
+        self.fill()
+
+    @property
+    def db(self):
+        return self.ctrl.tooldb
+
+    def fill(self):
+        db = self.db
+        cur = self.table.currentRow()
+        self.table.setRowCount(db.n_pockets)
+        for p in range(1, db.n_pockets + 1):
+            t = db.pockets.get(p)
+            d = db.tools.get(t, {}) if t else {}
+            typ = d.get("TYPE", "")
+            vals = [str(p), str(t) if t else "", d.get("NAME", ""),
+                    _t(TYPES[typ][0]) if typ in TYPES else "", _fmt(d.get("L"), float), _fmt(d.get("R"), float)]
+            for c, v in enumerate(vals):
+                it = QTableWidgetItem(v)
+                if c == 1 and t:
+                    it.setIcon(toolicons.icon(typ))
+                if c in (0, 1, 4, 5):
+                    it.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                self.table.setItem(p - 1, c, it)
+        if cur >= 0:
+            self.table.setCurrentCell(cur, 0)
+
+    def selected_pocket(self):
+        r = self.table.currentRow()
+        return r + 1 if r >= 0 else None
+
+    def assign(self, p=None):
+        p = p or self.selected_pocket()
+        if not p:
+            return
+        db = self.db
+        items = [_t("(leer)")] + [f"{t}  {d.get('NAME', '')}  –  {_t(TYPES.get(d.get('TYPE'), TYPES['other'])[0])}"
+                                  + (_t("   [Platz {0}]").format(db.pocket_of(t)) if db.pocket_of(t) else "")
+                                  for t, d in sorted(db.tools.items())]
+        cur = db.pockets.get(p)
+        idx = 0
+        if cur:
+            idx = 1 + sorted(db.tools).index(cur)
+        v, ok = QInputDialog.getItem(self, _t("Platz {0}").format(p), _t("Werkzeug:"), items, idx, False)
+        if not ok:
+            return
+        t = None if v == items[0] else int(v.split()[0])
+        try:
+            db.assign(p, t)
+        except ToolDBError as e:
+            self.ctrl.notify("error", _t(str(e)))
+            return
+        self.fill()
+        self.changed.emit()
+
+    def clear(self):
+        p = self.selected_pocket()
+        if p and self.db.pockets.get(p):
+            self.db.assign(p, None)
+            self.fill()
+            self.changed.emit()

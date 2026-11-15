@@ -137,8 +137,18 @@ def screenshots():
     w.prog_sim.set_mode("lines")
     # Tabellen
     c.set_mode("tables")
+    from cyclo.tooldb import new_tool
+    c.tooldb.add(new_tool(9952, NAME="TORUS_D52", TYPE="torus", L=120.0, R=26.0, R2=6.0, CUT=4))
+    c.tooldb.assign(7, 9952)
+    c.apply_tooldb(save=False)
     w._select_app("tables", "tooltable")
+    w.tool_ws.fill(select=9952)
+    spin(0.3)
     shot("werkzeugtabelle")
+    w._select_app("tables", "pockets")
+    w.pocket_ws.fill()
+    spin(0.3)
+    shot("platztabelle")
     be.machine_on()
     be.home(-1)
     be.state.machine[:3] = [470.0, 241.0, -420.0]

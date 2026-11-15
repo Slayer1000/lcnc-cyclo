@@ -920,7 +920,7 @@ class KeyboardWS(Workspace):
         more = QGroupBox(_t("Weitere"))
         grid = QGridLayout(more)
         for i, k in enumerate(["Q", "M30", "TCPM", "* Gliederung"]):
-            b = QPushButton(k)
+            b = QPushButton(_t("* Gliederung") if k == "* Gliederung" else k)
             b.setFocusPolicy(Qt.NoFocus)
             b.clicked.connect(lambda _=False, key=k: program_ws.insert_block(TEMPLATES[key]))
             grid.addWidget(b, 0, i)

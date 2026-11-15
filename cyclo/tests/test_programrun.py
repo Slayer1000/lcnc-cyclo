@@ -50,3 +50,15 @@ def test_block_scan():
     assert c._scan is None and st.task_mode == "auto" and st.tool == 2
     be.set_optional_stop(False)
     assert not be.poll().optional_stop
+
+
+def test_render_section_and_tool_colors():
+    from cyclo.sim.dexel import ToolShape, ZMap, render
+
+    zm = ZMap.from_stock((0, 0, -10), (20, 10, 0), max_cells=2000)
+    zm.cur_tool = 3
+    zm.cut((5, 5, -2), (15, 5, -2), ToolShape(radius=2.0))
+    assert (zm.tid == 3).any() and (zm.tid == 0).any()
+    a = render(zm, 120, 80, 30, 30, 4.0, (10, 5, -5))
+    b = render(zm, 120, 80, 30, 30, 4.0, (10, 5, -5), tool_colors=True, section=("Y", 5.0))
+    assert a.shape == b.shape and (a != b).any()

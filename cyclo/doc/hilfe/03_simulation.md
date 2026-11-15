@@ -20,6 +20,20 @@ Auswahl oben links im Arbeitsbereich:
 
 ![Maschinenansicht](bilder/simulation_maschine.png)
 
+### Ansicht ▾
+
+Im Kopf der Simulation schaltet **Ansicht ▾** (bleibt gespeichert):
+
+- **Werkzeugwege** – Bahnen über dem Werkstück ein/aus
+- **Rohteilrahmen** – Umriss des Rohteils (`BLK FORM`) gestrichelt über dem bearbeiteten Werkstück
+- **Werkstück nach Werkzeug einfärben** – jede bearbeitete Fläche in der Farbe des Werkzeugs, das sie
+  zuletzt bearbeitet hat; unbearbeitetes Rohteil grau
+- **Schnittansicht** quer zu X oder Y – der vordere Teil wird weggeschnitten, der Regler daneben verschiebt
+  den Schnitt (schaltet automatisch auf die Werkstückansicht)
+- **Rohteil zurücksetzen** – wie ⏮
+
+Die Maschine blendet man über die Auswahl *Linien / Werkstück / Maschine* ein und aus.
+
 ## Verfahrweg einblenden
 
 ![Verfahrweg](bilder/simulation_verfahrweg.png)

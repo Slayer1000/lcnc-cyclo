@@ -61,6 +61,9 @@ class SimView(QWidget):
         self.joints = {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": 0.0}
         self.tool_len = 0.0
         self.show_paths = True
+        self.show_stock_frame = False   # Rohteilrahmen über dem Werkstück
+        self.color_by_tool = False      # bearbeitete Flächen je Werkzeug einfärben
+        self.section = None             # ("X" | "Y", Wert): Schnittansicht
         self.limit = None  # Programm-Test: nur moves[:limit] zeichnen (None = alle)
         self.envelope = None  # (min, max) Verfahrweg der Werkzeugspitze in Programmkoordinaten
         self.show_envelope = False
@@ -170,6 +173,8 @@ class SimView(QWidget):
         self._axes(p)
         if self.mode == "work" and self.zmap is not None:
             self._paint_zmap(p)
+            if self.show_stock_frame and self.stock and "min" in self.stock:
+                self._frame(p, self.stock["min"], self.stock["max"])
         elif self.stock and "min" in self.stock and "max" in self.stock:
             self._box(p, self.stock["min"], self.stock["max"])
         outside = False
@@ -266,7 +271,8 @@ class SimView(QWidget):
     def _paint_zmap(self, p):
         w, h = max(self.width(), 1), max(self.height(), 1)
         q = 2 if self._drag else 1
-        view_key = (w, h, self.az, self.el, self.zoom, self.pan.x(), self.pan.y(), q, id(self.diff))
+        view_key = (w, h, self.az, self.el, self.zoom, self.pan.x(), self.pan.y(), q, id(self.diff),
+                    self.color_by_tool, self.section)
         key = view_key + (id(self.zmap), SimView.zmap_version)
         if key != self._img_key:
             now = time.monotonic()
@@ -281,7 +287,8 @@ class SimView(QWidget):
             else:
                 t0 = time.perf_counter()
                 img = render(self.zmap, w // q, h // q, self.az, self.el, self._scale() / q, self._center,
-                             (self.pan.x() / q, self.pan.y() / q), self.diff)
+                             (self.pan.x() / q, self.pan.y() / q), self.diff, tool_colors=self.color_by_tool,
+                             section=self.section)
                 self._img_arr = np.ascontiguousarray(img)
                 self._img = QImage(self._img_arr.data, w // q, h // q, 4 * (w // q), QImage.Format_RGBA8888)
                 self._img_key = key
@@ -310,6 +317,14 @@ class SimView(QWidget):
         p.drawPolygon(top)
         p.setBrush(Qt.NoBrush)
         p.setPen(QPen(QColor(self.pal.text_dim), 1.2))
+        for a, b in edges:
+            p.drawLine(self._proj(c[a]), self._proj(c[b]))
+
+    def _frame(self, p, mn, mx):
+        """Rohteilrahmen: nur die Kanten, gestrichelt."""
+        c = [(x, y, z) for x in (mn[0], mx[0]) for y in (mn[1], mx[1]) for z in (mn[2], mx[2])]
+        edges = [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)]
+        p.setPen(QPen(QColor(self.pal.text_dim), 1.0, Qt.DashLine))
         for a, b in edges:
             p.drawLine(self._proj(c[a]), self._proj(c[b]))
 
@@ -488,6 +503,7 @@ class SimulationWS(Workspace):
         self.btn_env.setChecked(self._settings.value("sim/envelope", False, type=bool))
         self.btn_env.toggled.connect(self._toggle_envelope)
         self.head_tools.addWidget(self.btn_env)
+        self._build_view_menu()
         self.btn_target = QPushButton(_t("Soll-Ist…"))
         self.btn_target.clicked.connect(self._load_target)
         self.head_tools.addWidget(self.btn_target)
@@ -496,6 +512,8 @@ class SimulationWS(Workspace):
         self.view = SimView(ctrl.palette)
         self.view.machine = getattr(ctrl, "machine", None)
         self.view.show_envelope = self.btn_env.isChecked()
+        for k, a in self._view_actions.items():
+            self._view_option(k, a.isChecked())
         lay.addWidget(self.view, 1)  # die Ansicht bekommt den ganzen Platz, die Leiste nur ihre Höhe
         self._build_player(lay)
         self.doc = None
@@ -503,6 +521,74 @@ class SimulationWS(Workspace):
         self._pending = QTimer(self)
         self._pending.setSingleShot(True)
         self._pending.timeout.connect(self._compute_zmap)
+
+    def _build_view_menu(self):
+        """Schalter der Werkstückansicht (Menü „Ansicht“), Zustand bleibt gespeichert."""
+        from PyQt5.QtWidgets import QMenu, QToolButton
+
+        b = QToolButton()
+        b.setText(_t("Ansicht ▾"))
+        b.setPopupMode(QToolButton.InstantPopup)
+        menu = QMenu(b)
+        self._view_actions = {}
+        for key, text, default in (("paths", _t("Werkzeugwege"), True),
+                                   ("frame", _t("Rohteilrahmen"), False),
+                                   ("toolcolor", _t("Werkstück nach Werkzeug einfärben"), False)):
+            a = menu.addAction(text)
+            a.setCheckable(True)
+            a.setChecked(self._settings.value(f"sim/{key}", default, type=bool))
+            a.toggled.connect(lambda on, k=key: self._view_option(k, on))
+            self._view_actions[key] = a
+        menu.addSeparator()
+        sec = menu.addMenu(_t("Schnittansicht"))
+        from PyQt5.QtWidgets import QActionGroup
+
+        grp = QActionGroup(sec)
+        for key, text in (("", _t("aus")), ("X", _t("Schnitt quer zu X")), ("Y", _t("Schnitt quer zu Y"))):
+            a = sec.addAction(text)
+            a.setCheckable(True)
+            a.setChecked(key == "")
+            grp.addAction(a)
+            a.triggered.connect(lambda _=False, k=key: self._set_section(k))
+        menu.addSeparator()
+        menu.addAction(_t("Rohteil zurücksetzen"), lambda: self.player_reset())
+        b.setMenu(menu)
+        self.head_tools.addWidget(b)
+        self.sec_slider = QSlider(Qt.Horizontal)
+        self.sec_slider.setRange(0, 1000)
+        self.sec_slider.setValue(500)
+        self.sec_slider.setFixedWidth(140)
+        self.sec_slider.setToolTip(_t("Lage des Schnitts"))
+        self.sec_slider.valueChanged.connect(lambda _v: self._set_section(self._sec_axis))
+        self.sec_slider.hide()
+        self.head_tools.addWidget(self.sec_slider)
+        self._sec_axis = ""
+
+    def _view_option(self, key, on):
+        self._settings.setValue(f"sim/{key}", bool(on))
+        v = self.view
+        if key == "paths":
+            v.show_paths = bool(on)
+        elif key == "frame":
+            v.show_stock_frame = bool(on)
+        elif key == "toolcolor":
+            v.color_by_tool = bool(on)
+        v.update()
+
+    def _set_section(self, axis):
+        self._sec_axis = axis
+        self.sec_slider.setVisible(bool(axis))
+        v = self.view
+        st = v.stock or {}
+        if not axis or "min" not in st:
+            v.section = None
+        else:
+            i = 0 if axis == "X" else 1
+            f = self.sec_slider.value() / 1000.0
+            v.section = (axis, st["min"][i] + f * (st["max"][i] - st["min"][i]))
+            if v.mode != "work":
+                self.mode_box.setCurrentIndex(1)   # Schnitt gibt es nur in der Werkstückansicht
+        v.update()
 
     def _toggle_envelope(self, on):
         self._settings.setValue("sim/envelope", bool(on))

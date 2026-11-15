@@ -2588,7 +2588,7 @@ msgstr "Workspaces ▾"
 msgid "NOT-AUS"
 msgstr "E-STOP"
 
-#: cyclo/gui/frame.py:343 cyclo/gui/mainwindow.py:626 cyclo/gui/simulation.py:470
+#: cyclo/gui/frame.py:343 cyclo/gui/mainwindow.py:626 cyclo/gui/simulation.py:485
 msgid "Maschine"
 msgstr "Machine"
 
@@ -3524,7 +3524,7 @@ msgstr ""
 "Select in\n"
 "program run"
 
-#: cyclo/gui/mainwindow.py:786 cyclo/gui/simulation.py:461
+#: cyclo/gui/mainwindow.py:786 cyclo/gui/simulation.py:476
 msgid "Simulation"
 msgstr "Simulation"
 
@@ -3788,7 +3788,7 @@ msgstr "Working plane (PLANE)"
 msgid "Koordinatenumrechnung"
 msgstr "Coordinate transformation"
 
-#: cyclo/gui/ncinsert.py:80 cyclo/gui/simulation.py:366
+#: cyclo/gui/ncinsert.py:80 cyclo/gui/simulation.py:381
 msgid "Rohteil"
 msgstr "Blank"
 
@@ -4092,29 +4092,33 @@ msgstr "PC keys in the Dialog editor: "
 msgid ". Enter auf einem Satz ändert ihn Parameter für Parameter."
 msgstr ". Enter on a block edits it parameter by parameter."
 
-#: cyclo/gui/simulation.py:197
+#: cyclo/gui/simulation.py:1007
+msgid "STL nicht lesbar: {0}"
+msgstr "STL not readable: {0}"
+
+#: cyclo/gui/simulation.py:1011
+msgid "Soll-Ist-Vergleich mit {0}"
+msgstr "Target/actual comparison with {0}"
+
+#: cyclo/gui/simulation.py:202
 msgid "Bewegungen: {0}"
 msgstr "Moves: {0}"
 
-#: cyclo/gui/simulation.py:199
+#: cyclo/gui/simulation.py:204
 msgid "   Abtrag {0:.1f} cm³   Raster {1:.2f} mm"
 msgstr "   Removed {0:.1f} cm³   grid {1:.2f} mm"
 
-#: cyclo/gui/simulation.py:201
+#: cyclo/gui/simulation.py:206
 msgid "   Soll-Ist: gelb/rot = Restmaterial, blau = zu tief"
 msgstr "   Target/actual: yellow/red = residual material, blue = too deep"
 
-#: cyclo/gui/simulation.py:202
+#: cyclo/gui/simulation.py:207
 msgid "   · Ziehen: drehen · Rechts: verschieben · Rad: Zoom"
 msgstr "   · Drag: rotate · Right: pan · Wheel: zoom"
 
-#: cyclo/gui/simulation.py:205
+#: cyclo/gui/simulation.py:210
 msgid "Außerhalb des Verfahrwegs! "
 msgstr "Outside the travel range! "
-
-#: cyclo/gui/simulation.py:371
-msgid "Spannmittel"
-msgstr "Fixture"
 
 #: cyclo/gui/simulation.py:38
 msgid "Oben"
@@ -4128,67 +4132,111 @@ msgstr "Front"
 msgid "Seite"
 msgstr "Side"
 
-#: cyclo/gui/simulation.py:470
+#: cyclo/gui/simulation.py:386
+msgid "Spannmittel"
+msgstr "Fixture"
+
+#: cyclo/gui/simulation.py:485
 msgid "Linien"
 msgstr "Lines"
 
-#: cyclo/gui/simulation.py:470
+#: cyclo/gui/simulation.py:485
 msgid "Werkstück"
 msgstr "Workpiece"
 
-#: cyclo/gui/simulation.py:484
+#: cyclo/gui/simulation.py:499
 msgid "Verfahrweg"
 msgstr "Travel range"
 
-#: cyclo/gui/simulation.py:486
+#: cyclo/gui/simulation.py:501
 msgid "Maximalen Verfahrweg der Maschine als gestrichelten Quader zeigen – bezogen auf den aktiven Bezugspunkt und die Werkzeuglänge"
 msgstr "Show the maximum travel range of the machine as a dashed box – relative to the active datum and the tool length"
 
-#: cyclo/gui/simulation.py:491
+#: cyclo/gui/simulation.py:507
 msgid "Soll-Ist…"
 msgstr "Target/actual…"
 
-#: cyclo/gui/simulation.py:520
+#: cyclo/gui/simulation.py:530
+msgid "Ansicht ▾"
+msgstr "View ▾"
+
+#: cyclo/gui/simulation.py:534
+msgid "Werkzeugwege"
+msgstr "Tool paths"
+
+#: cyclo/gui/simulation.py:535
+msgid "Rohteilrahmen"
+msgstr "Blank frame"
+
+#: cyclo/gui/simulation.py:536
+msgid "Werkstück nach Werkzeug einfärben"
+msgstr "Color workpiece by tool"
+
+#: cyclo/gui/simulation.py:543
+msgid "Schnittansicht"
+msgstr "Section view"
+
+#: cyclo/gui/simulation.py:547 cyclo/gui/workspaces.py:152
+msgid "aus"
+msgstr "off"
+
+#: cyclo/gui/simulation.py:547
+msgid "Schnitt quer zu X"
+msgstr "Section across X"
+
+#: cyclo/gui/simulation.py:547
+msgid "Schnitt quer zu Y"
+msgstr "Section across Y"
+
+#: cyclo/gui/simulation.py:554
+msgid "Rohteil zurücksetzen"
+msgstr "Reset blank"
+
+#: cyclo/gui/simulation.py:561
+msgid "Lage des Schnitts"
+msgstr "Position of the section"
+
+#: cyclo/gui/simulation.py:606
 msgid "Verfahrweg unbekannt (keine Grenzen in INI/Maschinenmodell)"
 msgstr "Travel range unknown (no limits in INI/machine model)"
 
-#: cyclo/gui/simulation.py:534
+#: cyclo/gui/simulation.py:620
 msgid "Verfahrweg · Nullpunkt X{0:g} Y{1:g} Z{2:g} · Werkzeuglänge {3:g}"
 msgstr "Travel range · origin X{0:g} Y{1:g} Z{2:g} · tool length {3:g}"
 
-#: cyclo/gui/simulation.py:539
+#: cyclo/gui/simulation.py:625
 msgid "Max"
 msgstr "Max"
 
-#: cyclo/gui/simulation.py:570
+#: cyclo/gui/simulation.py:656
 msgid "Zurücksetzen: Rohteil neu, Simulation an den Programmanfang"
 msgstr "Reset: new blank, simulation to program start"
 
-#: cyclo/gui/simulation.py:571
+#: cyclo/gui/simulation.py:657
 msgid "Start / Halt der Simulation"
 msgstr "Start / stop the simulation"
 
-#: cyclo/gui/simulation.py:572
+#: cyclo/gui/simulation.py:658
 msgid "Einzelsatz: bis zum Ende des nächsten Satzes"
 msgstr "Single block: up to the end of the next block"
 
-#: cyclo/gui/simulation.py:573
+#: cyclo/gui/simulation.py:659
 msgid "Bis Cursor: bis zum Satz unter dem Cursor simulieren und dort anhalten"
 msgstr "To cursor: simulate up to the block under the cursor and stop there"
 
-#: cyclo/gui/simulation.py:580
+#: cyclo/gui/simulation.py:666
 msgid "Geschwindigkeit der Simulation (Max = so schnell wie möglich)"
 msgstr "Simulation speed (Max = as fast as possible)"
 
-#: cyclo/gui/simulation.py:584
+#: cyclo/gui/simulation.py:670
 msgid "Halt bei M1 (wahlweiser Programmhalt)"
 msgstr "Stop at M1 (optional program stop)"
 
-#: cyclo/gui/simulation.py:588
+#: cyclo/gui/simulation.py:674
 msgid "Position im Programm – ziehen zum Springen"
 msgstr "Position in the program – drag to jump"
 
-#: cyclo/gui/simulation.py:620
+#: cyclo/gui/simulation.py:706
 msgid ""
 "Bearbeitungszeit {0}\n"
 "Vorschub {1} · Eilgang {2} · Verweil/Wechsel {3}"
@@ -4196,7 +4244,7 @@ msgstr ""
 "Machining time {0}\n"
 "Feed {1} · rapid {2} · dwell/change {3}"
 
-#: cyclo/gui/simulation.py:622
+#: cyclo/gui/simulation.py:708
 msgid ""
 "\n"
 "(ohne Beschleunigung – die echte Zeit ist etwas länger)"
@@ -4204,45 +4252,37 @@ msgstr ""
 "\n"
 "(without acceleration – the real time is somewhat longer)"
 
-#: cyclo/gui/simulation.py:640
+#: cyclo/gui/simulation.py:726
 msgid "Programm-Test: Werkzeug "
 msgstr "Program test: tool "
 
-#: cyclo/gui/simulation.py:641
+#: cyclo/gui/simulation.py:727
 msgid " fehlt in der Werkzeugtabelle oder hat weder Länge noch Radius"
 msgstr " is missing in the tool table or has neither length nor radius"
 
-#: cyclo/gui/simulation.py:756
+#: cyclo/gui/simulation.py:842
 msgid "Programm-Test: Satz erreicht"
 msgstr "Program test: block reached"
 
-#: cyclo/gui/simulation.py:760
+#: cyclo/gui/simulation.py:846
 msgid "Programm-Test beendet – Bearbeitungszeit {0}"
 msgstr "Program test finished – machining time {0}"
 
-#: cyclo/gui/simulation.py:796
+#: cyclo/gui/simulation.py:882
 msgid "Programm-Test: Programmhalt "
 msgstr "Program test: program stop "
 
-#: cyclo/gui/simulation.py:800
+#: cyclo/gui/simulation.py:886
 msgid "Programm-Test angehalten: {0}"
 msgstr "Program test stopped: {0}"
 
-#: cyclo/gui/simulation.py:913
+#: cyclo/gui/simulation.py:999
 msgid "Fertigteil (STL) laden"
 msgstr "Load finished part (STL)"
 
-#: cyclo/gui/simulation.py:913
+#: cyclo/gui/simulation.py:999
 msgid "STL (*.stl *.STL)"
 msgstr "STL (*.stl *.STL)"
-
-#: cyclo/gui/simulation.py:921
-msgid "STL nicht lesbar: {0}"
-msgstr "STL not readable: {0}"
-
-#: cyclo/gui/simulation.py:925
-msgid "Soll-Ist-Vergleich mit {0}"
-msgstr "Target/actual comparison with {0}"
 
 #: cyclo/gui/system.py:102
 msgid "Während ein Programm läuft, nicht möglich."
@@ -4389,10 +4429,6 @@ msgstr "waiting"
 #: cyclo/gui/workspaces.py:152
 msgid "TCP aktiv (M128)"
 msgstr "TCP active (M128)"
-
-#: cyclo/gui/workspaces.py:152
-msgid "aus"
-msgstr "off"
 
 #: cyclo/gui/workspaces.py:177
 msgid "Datei öffnen"
@@ -4774,15 +4810,15 @@ msgstr "User"
 msgid "{0}: keine Zahl"
 msgstr "{0}: not a number"
 
-#: cyclo/sim/dexel.py:116
+#: cyclo/sim/dexel.py:119
 msgid "Werkzeug unter Rohteilunterkante (Tisch!)"
 msgstr "Tool below the bottom of the blank (table!)"
 
-#: cyclo/sim/dexel.py:156
+#: cyclo/sim/dexel.py:159
 msgid "Werkzeugschaft/Halter berührt das Werkstück (LCUTS)"
 msgstr "Tool shank/holder touches the workpiece (LCUTS)"
 
-#: cyclo/sim/dexel.py:158 cyclo/sim/dexel.py:190
+#: cyclo/sim/dexel.py:161 cyclo/sim/dexel.py:195
 msgid "Eilgang im Material"
 msgstr "Rapid in material"
 

@@ -65,6 +65,8 @@ class ZMap:
     zbot: float
     h: np.ndarray = None
     events: list = field(default_factory=list)
+    tid: np.ndarray = None      # je Zelle: Werkzeug, das zuletzt abgetragen hat (0 = Rohteil)
+    cur_tool: int = 0
 
     @classmethod
     def from_stock(cls, mn, mx, max_cells=220_000):
@@ -73,6 +75,7 @@ class ZMap:
         nx, ny = max(2, int(math.ceil(w / res))), max(2, int(math.ceil(d / res)))
         z = cls(mn[0], mn[1], res, nx, ny, mx[2], mn[2])
         z.h = np.full((ny, nx), float(mx[2]), dtype=np.float32)
+        z.tid = np.zeros((ny, nx), dtype=np.int32)
         return z
 
     # ------------------------------------------------------------ Geometrie
@@ -157,6 +160,8 @@ class ZMap:
         if rapid and np.any(sub[m] - zc[m] > 0.02):
             self._event(line, "rapid", _t("Eilgang im Material"))
         sub[m] = zc[m]
+        if self.tid is not None:
+            self.tid[j0:j1, i0:i1][m] = self.cur_tool
 
     def _cut_tilted(self, p0, p1, tool, rapid, line, b_deg):
         """Geschwenktes Werkzeug: Kugelkette entlang der Achse (Spitze -> Halter)."""
@@ -189,6 +194,8 @@ class ZMap:
                     if rapid and np.any(sub[mm] - zc[mm] > tol):
                         self._event(line, "rapid", _t("Eilgang im Material"))
                     sub[mm] = zc[mm]
+                    if self.tid is not None:
+                        self.tid[j0:j1, i0:i1][mm] = self.cur_tool
 
     def _event(self, line, kind, text):
         if not any(e.line == line and e.kind == kind for e in self.events):
@@ -200,6 +207,7 @@ class ZMap:
             tool = tools.get(mv.tool)
             if tool is None:
                 continue
+            self.cur_tool = int(mv.tool or 0)
             pts = mv.points
             if not getattr(mv, "start_known", True):
                 pts = pts[-1:] * 2  # Startpunkt unbekannt (nach Werkzeugwechsel): nur Zielpunkt
@@ -275,12 +283,19 @@ def target_heights(zm: ZMap, tris: np.ndarray, offset=(0.0, 0.0, 0.0)) -> np.nda
 STOCK = np.array([168, 182, 199], dtype=np.float32)
 
 
+TOOL_COLORS = np.array([(70, 140, 220), (230, 150, 40), (90, 180, 90), (200, 80, 160), (150, 110, 220),
+                        (40, 180, 180), (220, 90, 70), (160, 160, 60), (110, 110, 110), (240, 120, 160)], float)
+
+
 def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center, pan=(0.0, 0.0),
-           diff: np.ndarray | None = None, tol: float = 0.05) -> np.ndarray:
+           diff: np.ndarray | None = None, tol: float = 0.05, tool_colors: bool = False,
+           section: tuple | None = None) -> np.ndarray:
     """Software-Renderer: Höhenfeld als schattierte Punktwolke (Painter-Verfahren).
 
     Liefert ein RGB-Array (h, w, 3) uint8; Hintergrund = 255 (wird transparent überlagert).
     ``diff`` (simuliert - Soll) färbt Restmaterial gelb/rot und Verletzungen blau.
+    ``tool_colors``: bearbeitete Flächen in der Farbe des Werkzeugs (je T-Nummer), Rohteil grau.
+    ``section``: ("X" | "Y", Wert) – Schnittansicht, der Teil vor dem Schnitt wird weggelassen.
     """
     H = zm.h
     ny, nx = H.shape
@@ -293,7 +308,12 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
     light = np.array([-0.35, -0.55, 0.76])
     shade = np.clip((-gx * light[0] - gy * light[1] + light[2]) / nrm, 0.15, 1.0)
     depthc = (H - zm.zbot) / max(zm.ztop - zm.zbot, 1e-6)
-    col = STOCK[None, None, :] * (0.55 + 0.45 * shade[..., None]) * (0.8 + 0.2 * depthc[..., None])
+    base = STOCK[None, None, :]
+    if tool_colors and zm.tid is not None:
+        cut = zm.tid > 0
+        tc = TOOL_COLORS[(zm.tid - 1) % len(TOOL_COLORS)]
+        base = np.where(cut[..., None], tc, np.array([175, 175, 175], float)[None, None, :])
+    col = base * (0.55 + 0.45 * shade[..., None]) * (0.8 + 0.2 * depthc[..., None])
     if diff is not None:
         rest = np.nan_to_num(diff, nan=0.0)
         over = rest > tol
@@ -304,16 +324,22 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
     xs = zm.x0 + (np.arange(nx) + 0.5) * res
     ys = zm.y0 + (np.arange(ny) + 0.5) * res
     X, Y = np.meshgrid(xs, ys)
-    pts = [(X.ravel(), Y.ravel(), H.ravel(), col.reshape(-1, 3))]
+    keep = np.ones_like(H, dtype=bool)
+    if section is not None:
+        keep = (X >= section[1]) if section[0] == "X" else (Y >= section[1])
+    pts = [(X[keep], Y[keep], H[keep], col[keep])]
     # Seitenwände des Rohteils und steile Wände (Taschen) als gestapelte Punkte
     nb = np.minimum.reduce([np.pad(H, 1, mode="edge")[1:-1, :-2], np.pad(H, 1, mode="edge")[1:-1, 2:],
                             np.pad(H, 1, mode="edge")[:-2, 1:-1], np.pad(H, 1, mode="edge")[2:, 1:-1]])
     edge = np.zeros_like(H, dtype=bool)
     edge[0, :] = edge[-1, :] = True
     edge[:, 0] = edge[:, -1] = True
+    if section is not None:   # Schnittkante: dort bis zur Unterkante zeichnen (Schnittfläche)
+        kp = np.pad(keep, 1, constant_values=True)
+        edge |= keep & ~(kp[1:-1, :-2] & kp[1:-1, 2:] & kp[:-2, 1:-1] & kp[2:, 1:-1])
     low = np.where(edge, zm.zbot, nb)
     drop = H - low
-    wall = drop > res * 1.5
+    wall = (drop > res * 1.5) & keep
     if wall.any():
         wx, wy, wz0, wd = X[wall], Y[wall], H[wall], drop[wall]
         wc = col[wall] * 0.72

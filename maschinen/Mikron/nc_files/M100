@@ -1,125 +1,46 @@
+#!/usr/bin/env python3
+"""M100 – Messwerte vom Werkzeugvoreinstellgerät jetzt einlesen.
+
+LCNC-Cyclo beobachtet den Ordner Werkzeugvermessung ([CYCLO] PRESETTER_DIR, Standard
+"Werkzeugvermessung" neben der INI) selbst und übernimmt neue Zoller-XML-Dateien in die
+Werkzeugdatenbank. M100 legt dort nur eine Anforderungsdatei ab, damit sofort geprüft und eine
+Meldung ausgegeben wird – aus einem Programm, per MDI oder über den HAL-Taster.
+
+Die Werkzeugtabelle wird NICHT mehr direkt geschrieben: die Datenbank (werkzeuge.json) erzeugt sie.
+"""
 import os
-import xml.etree.ElementTree as ET
 import re
+import sys
 
-# Pfade definieren
-SOURCE_DIR = "/mnt/Server/Tooltable/"
-TOOL_TABLE_PATH = "/home/steffen/linuxcnc/configs/Mikron/5axis.tbl"
 
-# Sicherheit: Diese Werkzeugnummern werden niemals angerührt
-EXCLUDED_TOOLS = ["99"]
-
-def get_xml_data(file_path):
-    """Extrahiert T-Nummer, spezifische Werkzeug-Beschreibung, Länge und Durchmesser."""
+def presetter_dir():
+    ini = os.environ.get("INI_FILE_NAME", "")
+    base = os.path.dirname(os.path.abspath(ini)) if ini else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    value, section = "Werkzeugvermessung", ""
     try:
-        tree = ET.parse(file_path)
-        root = tree.getroot()
+        with open(ini, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.strip()
+                m = re.match(r"^\[(.+)\]$", line)
+                if m:
+                    section = m.group(1).strip()
+                elif section == "CYCLO" and re.match(r"^PRESETTER_DIR\s*=", line):
+                    value = line.split("=", 1)[1].split("#")[0].strip()
+    except OSError:
+        pass
+    value = os.path.expanduser(value)
+    return value if os.path.isabs(value) else os.path.join(base, value)
 
-        # In deinem XML liegen die Daten unter <Data><Tool>...
-        # root ist hier <Data>
-        tool_node = root.find("Tool")
-        if tool_node is None:
-            return None
-
-        # 1. T-Nummer (TNo)
-        t_element = tool_node.find("TNo")
-        if t_element is None:
-            return None
-            
-        t_no = t_element.text.strip()
-        
-        # Sicherheits-Check: Messtaster ignorieren
-        if t_no in EXCLUDED_TOOLS:
-            print(f"Info: T{t_no} wird ignoriert (Messtaster-Schutz).")
-            return None
-
-        # 2. Beschreibung (Zweischneider Alu)
-        # Wir suchen explizit das Description-Tag, das direkt unter Tool liegt
-        desc_element = tool_node.find("Description")
-        desc = desc_element.text.strip() if desc_element is not None else "Keine Info"
-
-        z_length = "0.0"
-        diameter = "0.0"
-
-        # 3. Messdaten extrahieren (Suche in allen MeasureResult im gesamten Tool-Zweig)
-        for res in tool_node.findall(".//MeasureResult"):
-            base_name_el = res.find("FieldBaseName")
-            if base_name_el is not None:
-                base_name = base_name_el.text
-                if base_name == "Z":
-                    # Länge Z
-                    z_val = res.find("CalculatedActualRD")
-                    if z_val is not None: z_length = z_val.text
-                elif base_name == "X":
-                    # Durchmesser X
-                    d_val = res.find("CalculatedActualDA")
-                    if d_val is not None: diameter = d_val.text
-
-        return {
-            "T": t_no,
-            "Z": z_length,
-            "D": diameter,
-            "desc": desc
-        }
-    except Exception as e:
-        print(f"Fehler beim Lesen von {file_path}: {e}")
-        return None
-
-def update_lcnc_table(tool_data_list):
-    """Aktualisiert die LinuxCNC Werkzeugtabelle."""
-    if not os.path.exists(TOOL_TABLE_PATH):
-        print(f"Fehler: Tabellen-Datei {TOOL_TABLE_PATH} nicht gefunden.")
-        return
-
-    with open(TOOL_TABLE_PATH, 'r') as f:
-        lines = f.readlines()
-
-    updated_tools = 0
-    for tool in tool_data_list:
-        # Formatierung für LinuxCNC (T, P, Z, D, Kommentar)
-        # Beispiel: T1   P1   Z132.788   D9.530    ;Zweischneider Alu
-        new_line = (f"T{tool['T']:<4} P{tool['T']:<4} "
-                    f"Z{float(tool['Z']):<10.3f} "
-                    f"D{float(tool['D']):<10.3f} "
-                    f";{tool['desc']}\n")
-        
-        found = False
-        for i, line in enumerate(lines):
-            # Suche nach Zeilen, die mit T + Werkzeugnummer beginnen
-            if re.match(rf"^T{tool['T']}\s", line.strip()):
-                lines[i] = new_line
-                found = True
-                updated_tools += 1
-                break
-        
-        if not found:
-            lines.append(new_line)
-            updated_tools += 1
-
-    # Speichern der Änderungen
-    with open(TOOL_TABLE_PATH, 'w') as f:
-        f.writelines(lines)
-    
-    print(f"Update abgeschlossen: {updated_tools} Werkzeuge aktualisiert.")
 
 def main():
-    if not os.path.exists(SOURCE_DIR):
-        print(f"Verzeichnis {SOURCE_DIR} nicht erreichbar.")
-        return
+    d = presetter_dir()
+    try:
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, ".jetzt_einlesen"), "w").close()
+    except OSError as e:
+        print(f"M100: Ordner {d} nicht beschreibbar: {e}", file=sys.stderr)
+    return 0
 
-    all_tool_data = []
-    xml_files = [f for f in os.listdir(SOURCE_DIR) if f.lower().endswith(".xml")]
-    
-    for filename in xml_files:
-        path = os.path.join(SOURCE_DIR, filename)
-        data = get_xml_data(path)
-        if data:
-            all_tool_data.append(data)
-
-    if all_tool_data:
-        update_lcnc_table(all_tool_data)
-    else:
-        print("Keine verarbeitbaren XML-Daten gefunden.")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

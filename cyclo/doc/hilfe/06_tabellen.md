@@ -63,6 +63,37 @@ Herstellers (Schaftfräser, Torusfräser, Kugelfräser, Fasenfräser, Gewindefr�
 überschritten, nimmt `TOOL CALL` das Werkzeug aus RT (auch über mehrere Stufen). Die Übersetzung
 meldet das als Hinweis.
 
+### Werkzeugvermessung (Voreinstellgerät)
+
+Das Werkzeugvoreinstellgerät (Zoller) legt nach jeder Messung eine XML-Datei in den Ordner
+**Werkzeugvermessung** (`[CYCLO] PRESETTER_DIR`, Standard: Ordner `Werkzeugvermessung` neben der INI;
+der Ordner wird beim Start angelegt). LCNC-Cyclo schaut alle 2 Sekunden hinein und übernimmt neue Dateien
+**automatisch**:
+
+* `TNo` ist die Werkzeugnummer in der Werkzeugverwaltung (beliebig groß, z. B. 9952).
+* Länge (Z, `CalculatedActualRD`) → **L**, Durchmesser (X, `CalculatedActualDA`) → **R** = D/2.
+* Die Verschleißkorrekturen DL und DR werden dabei auf 0 gesetzt (`PRESETTER_RESET_CORR = 0` lässt sie stehen).
+* Unbekannte Nummern werden neu angelegt (Name aus der Beschreibung, Typ geraten – bitte prüfen und einem
+  Platz zuordnen).
+* Das Tastsystem (`PROBE_TOOL`, 99) und die Nummern in `PRESETTER_EXCLUDE` werden nie überschrieben.
+
+Danach wird die Datenbank gespeichert, die LinuxCNC-Werkzeugtabelle neu erzeugt und die Datei nach
+`Werkzeugvermessung/importiert/` verschoben (nicht lesbare Dateien nach `fehler/`). Ist der Ordner
+schreibgeschützt (Netzlaufwerk), bleiben die Dateien liegen; geänderte Dateien werden wieder gelesen.
+
+Übernommen wird nur, wenn kein Programm läuft und die Werkzeugverwaltung keine ungespeicherten
+Änderungen hat – sonst erscheint eine Meldung und die Übernahme folgt danach. Wurde das eingewechselte
+Werkzeug neu vermessen, die Korrektur mit `G43` (oder erneutem `TOOL CALL`) neu aktivieren.
+
+**M100** (aus einem Programm, per MDI oder über den Taster auf der Statusseite) liest sofort ein und
+meldet, was übernommen wurde. Ein Beispiel liegt unter `examples/zoller_beispiel.xml`.
+
+| Eintrag (`[CYCLO]`) | Standard | Bedeutung |
+|---|---|---|
+| `PRESETTER_DIR` | `Werkzeugvermessung` | Ordner (relativ zur INI oder absolut); `0` = aus |
+| `PRESETTER_EXCLUDE` | – | weitere geschützte Werkzeugnummern |
+| `PRESETTER_RESET_CORR` | 1 | DL/DR beim Vermessen auf 0 setzen |
+
 ## Platztabelle
 
 ![Platztabelle](bilder/platztabelle.png)

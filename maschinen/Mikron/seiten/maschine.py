@@ -48,6 +48,5 @@ def build(page):
 
     # --- Werkzeugdaten
     w = page.group("Werkzeugdaten")
-    w.button(None, "Zoller-XML laden (M100)", mdi="M100",
-             confirm="Werkzeugdaten aus der Zoller-XML in die Werkzeugtabelle übernehmen?")
-    w.label("Nach dem Import die Werkzeugtabelle neu laden.", color="gray")
+    w.button(None, "Werkzeugvermessung jetzt einlesen (M100)", mdi="M100")
+    w.label("Neue Messungen im Ordner Werkzeugvermessung werden automatisch übernommen.", color="gray")

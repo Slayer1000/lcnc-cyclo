@@ -5,7 +5,9 @@ from __future__ import annotations
 from ..i18n import _t
 
 import os
+import re
 import sys
+import time
 from dataclasses import dataclass, field
 
 from PyQt5.QtCore import QObject, Qt, QTimer, pyqtSignal
@@ -83,6 +85,7 @@ class Controller(QObject):
     docCompiled = pyqtSignal(object)
     presetsChanged = pyqtSignal()
     probeFinished = pyqtSignal(object, object)  # (Result | None, Fehlertext | None)
+    toolDbChanged = pyqtSignal()  # Werkzeugdaten von außen geändert (Werkzeugvermessung)
 
     def __init__(self, backend, ini_path=None, dark=False):
         super().__init__()
@@ -188,6 +191,9 @@ class Controller(QObject):
             self.presetsChanged.emit()
         self._scan_step(st)
         self._probe_step(st)
+        if getattr(self, "presetter", None) is not None and time.monotonic() >= self._presetter_next:
+            self._presetter_next = time.monotonic() + 2.0
+            self.presetter_check(st)
         self.stateChanged.emit(st)
 
     # ---------------------------------------------------------------- Bezugspunkte
@@ -309,6 +315,78 @@ class Controller(QObject):
             except OSError:
                 pass
         self.apply_tooldb(save=False)
+        self._open_presetter(ini, base)
+
+    # ---------------------------------------------------------------- Werkzeugvermessung
+    def _open_presetter(self, ini, base):
+        from ..presetter import PresetterWatch
+
+        self.tooldb_dirty = False
+        self._presetter_next = 0.0
+        self._presetter_waiting = False
+        d = (ini("CYCLO", "PRESETTER_DIR", "Werkzeugvermessung") or "").strip()
+        if not self.ini_path:
+            d = os.path.join(self.work_dir, "Werkzeugvermessung")
+        if not d or d.lower() in ("0", "aus", "off", "no"):
+            self.presetter = None
+            return
+        d = os.path.expanduser(d)
+        if not os.path.isabs(d):
+            d = os.path.join(base, d)
+        self.presetter = PresetterWatch(d, os.path.join(self.work_dir, "werkzeugvermessung.json"))
+        self.presetter.ensure()
+        ex = ini("CYCLO", "PRESETTER_EXCLUDE", "") or ""
+        self.presetter_exclude = {self.probe_number()} | {int(x) for x in re.findall(r"\d+", ex)}
+        self.presetter_reset = str(ini("CYCLO", "PRESETTER_RESET_CORR", "1")).strip() not in ("0", "no", "nein")
+
+    def presetter_check(self, st=None, force=False):
+        """Ordner Werkzeugvermessung prüfen und neue Messwerte übernehmen (nur wenn die Steuerung steht)."""
+        from ..presetter import PresetterError, apply, parse_zoller
+
+        w = getattr(self, "presetter", None)
+        if w is None:
+            if force:
+                self.notify("error", _t("Werkzeugvermessung ist ausgeschaltet ([CYCLO] PRESETTER_DIR)"))
+            return 0
+        if w.triggered():
+            force = True
+        files = w.pending()
+        if not files:
+            if force:
+                self.notify("info", _t("Werkzeugvermessung: keine neuen Messdaten in {0}").format(w.folder))
+            return 0
+        st = st or self.backend.poll()
+        busy = st.interp != "idle" or self.probe_busy() or getattr(self, "_scan", None)
+        if busy or self.tooldb_dirty:
+            if not self._presetter_waiting:
+                self.notify("info", _t("Neue Messdaten vom Voreinstellgerät – werden übernommen, sobald die "
+                                       "Steuerung steht und die Werkzeugverwaltung gespeichert ist"))
+            self._presetter_waiting = True
+            return 0
+        self._presetter_waiting = False
+        msgs, n = [], 0
+        for f in files:
+            try:
+                recs = parse_zoller(f)
+            except PresetterError as e:
+                self.notify("error", _t("Werkzeugvermessung {0}: {1}").format(os.path.basename(f), e))
+                w.done(f, False)
+                continue
+            msgs += apply(self.tooldb, recs, self.presetter_exclude, self.presetter_reset)
+            n += len(recs)
+            w.done(f, True)
+        if n:
+            try:
+                self.apply_tooldb(save=True)
+            except OSError as e:
+                self.notify("error", _t("Werkzeugdaten nicht gespeichert: {0}").format(e))
+            self.toolDbChanged.emit()
+            for m in msgs:
+                self.notify("info", _t("Werkzeugvermessung: ") + m)
+            cur = self.tooldb.pockets.get(st.tool)
+            if cur is not None and any(r.startswith(f"T{cur} ") for r in msgs):
+                self.notify("info", _t("Das eingewechselte Werkzeug wurde neu vermessen – Korrektur mit G43 neu aktivieren"))
+        return n
 
     def tool_label(self, pocket: int) -> str:
         """Anzeige zum LinuxCNC-Werkzeug (= Platz): Werkzeugnummer und Name aus der Datenbank."""

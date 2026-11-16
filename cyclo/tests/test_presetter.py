@@ -1,0 +1,104 @@
+"""Werkzeugvermessung: Zoller-XML aus dem Ordner übernehmen."""
+
+import os
+import shutil
+import sys
+import time
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import pytest  # noqa: E402
+
+from cyclo import presetter  # noqa: E402
+from cyclo.tooldb import ToolDB, new_tool  # noqa: E402
+
+EXAMPLE = os.path.join(os.path.dirname(__file__), "..", "examples", "zoller_beispiel.xml")
+
+
+def zoller(t, z, x, desc="Fraeser", extra=""):
+    return (f"<Data><Tool><TNo>{t}</TNo><Description>{desc}</Description>{extra}"
+            f"<M><MeasureResult><FieldBaseName>Z</FieldBaseName><CalculatedActualRD>{z}</CalculatedActualRD>"
+            f"</MeasureResult><MeasureResult><FieldBaseName>X</FieldBaseName><CalculatedActualDA>{x}"
+            f"</CalculatedActualDA></MeasureResult></M></Tool></Data>")
+
+
+def old(path, s=5):
+    t = time.time() - s
+    os.utime(path, (t, t))
+
+
+def test_parse_and_apply(tmp_path):
+    recs = presetter.parse_zoller(EXAMPLE)
+    assert recs == [{"T": 12, "desc": "Torusfraeser D12 R1", "L": 118.452, "D": 11.986}]
+    db = ToolDB(str(tmp_path / "w.json"), 99)
+    db.add(new_tool(12, NAME="TORUS", TYPE="torus", L=100.0, R=6.0, R2=1.0, DL=0.02, DR=-0.01))
+    db.assign(5, 12)
+    msgs = presetter.apply(db, recs + [{"T": 99, "desc": "Taster", "L": 1.0, "D": 4},
+                                       {"T": 7, "desc": "Bohrer D8,5", "L": 90.0, "D": 8.5}], exclude={99})
+    d = db.tools[12]
+    assert (d["L"], d["R"], d["R2"], d["TYPE"]) == (118.452, 5.993, 1.0, "torus") and "DL" not in d and "DR" not in d
+    assert 99 not in db.tools and db.tools[7]["NAME"] == "Bohrer_D8,5" and db.tools[7]["TYPE"] == "drill"
+    assert "übersprungen" in msgs[1] and "kein Platz" in msgs[2]
+    p = tmp_path / "x.xml"
+    p.write_text(zoller(3, "50,5", "--"))
+    assert presetter.parse_zoller(str(p))[0]["L"] == 50.5 and presetter.parse_zoller(str(p))[0]["D"] is None
+    for bad in ("<Data/>", "<Data><Tool><TNo>3</TNo></Tool></Data>", "<Data><Tool><TNo>x</TNo></Tool></Data>", "<"):
+        p.write_text(bad)
+        with pytest.raises(presetter.PresetterError):
+            presetter.parse_zoller(str(p))
+
+
+def test_watch_moves_and_readonly(tmp_path):
+    w = presetter.PresetterWatch(str(tmp_path / "Werkzeugvermessung"), str(tmp_path / "state.json"))
+    assert w.ensure()
+    f = os.path.join(w.folder, "t12.xml")
+    shutil.copy(EXAMPLE, f)
+    assert w.pending() == []            # gerade geschrieben -> noch warten
+    old(f)
+    assert w.pending() == [f]
+    w.done(f, True)
+    assert w.pending() == [] and len(os.listdir(os.path.join(w.folder, "importiert"))) == 1
+    # Ordner nicht beschreibbar: Datei bleibt liegen, wird gemerkt, nach Änderung wieder gelesen
+    f2 = os.path.join(w.folder, "t13.xml")
+    shutil.copy(EXAMPLE, f2)
+    old(f2)
+    real = shutil.move
+    shutil.move = lambda *a: (_ for _ in ()).throw(OSError("read-only"))
+    try:
+        w.done(f2, True)
+    finally:
+        shutil.move = real
+    assert os.path.exists(f2) and w.pending() == []
+    w2 = presetter.PresetterWatch(w.folder, str(tmp_path / "state.json"))
+    assert w2.pending() == []
+    old(f2, 2)
+    assert w2.pending() == [f2]
+    open(os.path.join(w.folder, presetter.TRIGGER), "w").close()
+    assert w2.triggered() and not w2.triggered()
+
+
+def test_controller(tmp_path, monkeypatch):
+    from PyQt5.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    monkeypatch.setenv("HOME", str(tmp_path))
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller
+    from cyclo.gui.tooltables import ToolDbWS
+
+    c = Controller(MockBackend("XYZ"))
+    assert c.presetter and c.presetter.folder.startswith(str(tmp_path))
+    ws = ToolDbWS(c)
+    c.tooldb.add(new_tool(12, NAME="TORUS", L=100.0, R=6.0))
+    ws._mark()
+    f = os.path.join(c.presetter.folder, "a.xml")
+    shutil.copy(EXAMPLE, f)
+    old(f)
+    assert c.presetter_check() == 0                       # ungespeicherte Änderungen: warten
+    ws.save()
+    assert c.presetter_check() == 1
+    assert c.tooldb.tools[12]["L"] == 118.452 and not os.path.exists(f)
+    import json
+    assert [d["L"] for d in json.load(open(c.tooldb.path))["tools"] if d["T"] == 12] == [118.452]
+    app.processEvents()

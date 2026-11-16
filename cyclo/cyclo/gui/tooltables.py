@@ -46,6 +46,8 @@ class ToolDbWS(Workspace):
         self.settings = QSettings("LCNC-Cyclo", "lcnc-cyclo")
         self.dirty = False
         self._loading = False
+        if hasattr(ctrl, "toolDbChanged"):
+            ctrl.toolDbChanged.connect(self._external_change)
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(4, 4, 4, 4)
         self.info = QLabel()
@@ -295,6 +297,16 @@ class ToolDbWS(Workspace):
 
     def _mark(self):
         self.dirty = True
+        self.ctrl.tooldb_dirty = True
+        self.changed.emit()
+
+    def _external_change(self):
+        """Werkzeugdaten von außen geändert (Werkzeugvermessung)."""
+        self._loading = True
+        try:
+            self.fill()
+        finally:
+            self._loading = False
         self.changed.emit()
 
     # ------------------------------------------------------------ Funktionen
@@ -407,6 +419,7 @@ class ToolDbWS(Workspace):
             QMessageBox.warning(self, _t("Werkzeugverwaltung"), str(e))
             return
         self.dirty = False
+        self.ctrl.tooldb_dirty = False
         self.ctrl.notify("info", _t("Werkzeugdaten gespeichert, Werkzeugtabelle für LinuxCNC erzeugt"))
         self.fill()
         self.changed.emit()
@@ -421,6 +434,7 @@ class ToolDbWS(Workspace):
             except (OSError, ValueError):
                 pass
         self.dirty = False
+        self.ctrl.tooldb_dirty = False
         self.ctrl.apply_tooldb(save=False)
         self.fill()
         self.changed.emit()

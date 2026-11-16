@@ -321,8 +321,45 @@ def m_sphere(p, s, start):
                       c[0], c[1], c[2], rb))
 
 
+def m_kinematics(p, s, start):
+    """Kinematik-Messablauf an der Messkugel über mehrere Winkel der Drehachse (automatisch).
+
+    p: center (Kugelmitte im aktiven Bezugspunkt), d (Kugel-Ø), angles (Liste, Grad), axis ("B"),
+       clear (Sicherheitsabstand über der Kugel zum Schwenken), approach (Starthöhe über der Kugel),
+       safety, tcp_on / tcp_off (z. B. M428 / M429).
+    Je Winkel: hochfahren, schwenken, über die Kugel, absenken (G38.3), Kugel antasten, hochfahren.
+    Ergebnis: points = [(Winkel, X, Y, Z)] der Kugelmitten."""
+    _check(p, ["d", "clear", "approach"])
+    cx, cy, cz = p["center"]
+    ax = p.get("axis", "B")
+    top = cz + p["d"] / 2.0
+    angles = list(p.get("angles") or [])
+    if not angles:
+        raise ProbeError(_t("Keine Winkel angegeben"))
+    if p.get("clear") <= p.get("approach"):
+        raise ProbeError(_t("Sicherheitsabstand muss größer als die Anfahrhöhe sein"))
+    samples = []
+    if p.get("tcp_on"):
+        yield ("mdi", [p["tcp_on"]])
+    for b in angles:
+        yield ("mdi", [f"G90 G0 Z{_f(top + p['clear'])}"])
+        yield ("mdi", [f"G90 G0 {ax}{_f(b)}"])
+        yield ("mdi", [f"G90 G0 X{_f(cx)} Y{_f(cy)}"])
+        st = [cx, cy, top + p["approach"]]
+        yield ("move", _xyz(st))
+        res = yield from m_sphere({"d": p["d"], "safety": p.get("safety", 5.0), "points": p.get("points", 4)}, s, st)
+        v = res.values
+        samples.append((float(b), v["X"], v["Y"], v["Z"]))
+    yield ("mdi", [f"G90 G0 Z{_f(top + p['clear'])}"])
+    yield ("mdi", [f"G90 G0 {ax}0"])
+    if p.get("tcp_off"):
+        yield ("mdi", [p["tcp_off"]])
+    return Result({}, samples, _t("Kinematik: {0} Winkel gemessen").format(len(samples)))
+
+
 RUNNERS = {"edge": m_edge, "corner": m_corner, "circle": m_circle, "slot": m_slot, "rect": m_rect,
-           "rotation": m_rotation, "calib": m_calib, "sphere": m_sphere}
+           "rotation": m_rotation, "calib": m_calib, "sphere": m_sphere,
+           "kinematics": m_kinematics}
 
 
 def method(key, params, settings, start):
@@ -378,6 +415,9 @@ class ProbeRunner:
                 self.fail(str(e))
                 return
             self._op = op
+            if op[0] == "mdi":     # freie Sätze (Drehachse schwenken, TCP ein/aus), warten bis fertig
+                self._start(list(op[1]), "mdi")
+                return
             if op[0] != "move":
                 self._start(None, "probe")
                 return
@@ -442,3 +482,5 @@ class ProbeRunner:
             self._start([f"G90 G1 {words} F{self.s.fast:g}"], "retract")
         elif self._phase == "retract":
             self._send({"pos": list(st.actual[:3]), "probed": self._last})
+        elif self._phase == "mdi":
+            self._send({"pos": list(st.actual[:3]), "probed": None})

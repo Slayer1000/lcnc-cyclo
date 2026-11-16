@@ -114,9 +114,16 @@ Schritte bekommen ein ✓. Alles wird in `kalibrieraufbau.json` neben der Werkze
 5. **Taster an der Kugel:** Taster mittig über die Kugel, *Kugel antasten* (oben, vier Punkte am
    Äquator, oben nachmessen). Ergebnis: Kugelmitte und wirksamer Tasterradius; *Tasterradius
    speichern* und einmal wiederholen.
-6. **Kinematik:** TCP einschalten (M128), Kugel bei B=0 messen, dann bei weiteren B-Winkeln (z. B. −45,
-   −20, +20, +45; jeweils Taster wieder über die Kugel fahren). *Auswerten* zeigt die richtige
-   Pivot-Länge, den Fehler des B-Nullpunkts, den Restfehler und die Wanderung in Y.
+6. **Kinematik:** Die Kugel wird bei mehreren B-Winkeln mit TCP gemessen.
+   *Automatisch messen:* B-Winkel eintragen (B=0 wird immer mitgemessen), Sicherheitsabstand zum
+   Schwenken und Anfahrhöhe über der Kugel. Je Winkel fährt die Steuerung mit TCP (M128) auf den
+   Sicherheitsabstand hoch, schwenkt B, positioniert über die Kugelmitte aus Schritt 5, senkt mit
+   Kollisionsüberwachung (G38.3) auf die Anfahrhöhe ab und tastet die Kugel an; am Ende zurück auf B0
+   und TCP aus (M129). Winkel außerhalb des Verfahrbereichs werden abgelehnt. *Abbrechen* oder
+   NC-Stopp beenden den Ablauf sofort.
+   *Von Hand:* TCP ein, B schwenken, Taster über die Kugel, *Kugel bei aktuellem B messen*.
+   *Auswerten* (beim automatischen Ablauf sofort) zeigt die richtige Pivot-Länge, den Fehler des
+   B-Nullpunkts, den Restfehler und die Wanderung in Y.
 
 Die Werte werden derzeit angezeigt und im Protokoll gespeichert; eintragen in HAL (Pivot-Länge) bzw.
 INI (`HOME_OFFSET` der B-Achse) von Hand. Bei großen B-Winkeln darauf achten, dass der Tasterschaft

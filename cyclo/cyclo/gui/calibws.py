@@ -171,12 +171,23 @@ class CalibWS(Workspace):
         return w
 
     def _page_kin(self):
-        w, v = self._page(_t("TCP einschalten (M128), Kugel bei B=0 messen, dann bei weiteren B-Winkeln (z. B. −45, "
-                             "−20, +20, +45): B schwenken, Taster wieder über die Kugel fahren, „Kugel bei aktuellem "
-                             "B messen“. Ist die Kinematik richtig, bleibt die Kugelmitte stehen; aus ihrer Wanderung "
-                             "folgen Pivot-Länge und B-Nullpunkt."))
+        w, v = self._page(_t("Die Kugel wird bei mehreren B-Winkeln mit TCP gemessen. Ist die Kinematik richtig, "
+                             "bleibt die Kugelmitte stehen; aus ihrer Wanderung folgen Pivot-Länge und B-Nullpunkt. "
+                             "<b>Automatisch:</b> Taster über die Kugel fahren, Start – je Winkel wird hochgefahren, "
+                             "geschwenkt, über die Kugel positioniert, abgesenkt und angetastet (Schritt 5 muss "
+                             "erledigt sein). <b>Von Hand:</b> TCP ein (M128), B schwenken, Taster über die Kugel, "
+                             "„Kugel bei aktuellem B messen“."))
+        fl = QFormLayout()
+        self.ed_angles = QLineEdit("0, -45, -20, 20, 45")
+        self.ed_clear = QLineEdit("60")
+        self.ed_appr = QLineEdit("10")
+        fl.addRow(_t("B-Winkel (°)"), self.ed_angles)
+        fl.addRow(_t("Sicherheitsabstand zum Schwenken über der Kugel"), self.ed_clear)
+        fl.addRow(_t("Anfahrhöhe über der Kugel"), self.ed_appr)
+        v.addLayout(fl)
+        self._btn(v, _t("Automatisch messen (alle Winkel)"), self.measure_kin_auto, True)
         self._btn(v, _t("Kugel bei aktuellem B messen"), lambda: self._probe(
-            "kin", {"d": self.fx.sphere_d, "safety": 5.0, "points": 4}), True)
+            "kin", {"d": self.fx.sphere_d, "safety": 5.0, "points": 4}))
         self.kin_tbl = QTableWidget(0, 4)
         self.kin_tbl.setHorizontalHeaderLabels(["B", "X", "Y", "Z"])
         self.kin_tbl.verticalHeader().hide()
@@ -257,7 +268,7 @@ class CalibWS(Workspace):
         return tuple(wcs[i] + st.g5x_offset[i] for i in range(3))
 
     def _probe(self, what, params):
-        key = {"top": "edge", "kin": "sphere", "length": "calib"}.get(what, what)
+        key = {"top": "edge", "kin": "sphere", "length": "calib", "kinauto": "kinematics"}.get(what, what)
         if self.ctrl.start_probe(key, params):
             self._pending = what
             self._say(_t("Antasten läuft …"))
@@ -287,6 +298,11 @@ class CalibWS(Workspace):
                 v["DL"]))
         elif what == "sphere":
             fx.sphere_center = self._machine_point((v["X"], v["Y"], v["Z"]), st)
+        elif what == "kinauto":
+            self.samples = [tuple(x) for x in result.points]
+            self._refresh()
+            self.evaluate()
+            return
         elif what == "kin":
             b = st.actual["XYZABCUVW".index("B")] if "B" in self.ctrl.axes else 0.0
             self.samples.append((b, v["X"], v["Y"], v["Z"]))
@@ -386,6 +402,36 @@ class CalibWS(Workspace):
             self._say(_t("Erst messen"), True)
             return False
         return self.ctrl.apply_probe_calibration(r)
+
+    def measure_kin_auto(self):
+        sc = self.fx.sphere_center
+        if not sc:
+            self._say(_t("Erst die Kugel antasten (Schritt 5)"), True)
+            return False
+        if "B" not in self.ctrl.axes:
+            self._say(_t("Die Maschine hat keine B-Achse"), True)
+            return False
+        try:
+            angles = [float(x) for x in self.ed_angles.text().replace(";", ",").split(",") if x.strip()]
+            clear, appr = _num(self.ed_clear), _num(self.ed_appr)
+        except (TypeError, ValueError):
+            self._say(_t("Winkel und Abstände als Zahlen eingeben"), True)
+            return False
+        if 0.0 not in angles:
+            angles.insert(0, 0.0)
+        m = self.ctrl.machine
+        lo, hi = (m.limits.get("B", (-360.0, 360.0)) if m is not None else (-360.0, 360.0))
+        bad = [a for a in angles if not lo <= a <= hi]
+        if bad:
+            self._say(_t("Winkel außerhalb des Verfahrbereichs: {0}").format(", ".join(f"{a:g}" for a in bad)), True)
+            return False
+        st = self.ctrl.backend.poll()
+        center = tuple(sc[i] - st.g5x_offset[i] for i in range(3))
+        cfg = self.ctrl.cfg
+        self.samples = []
+        return self._probe("kinauto", {"center": center, "d": self.fx.sphere_d, "angles": angles, "axis": "B",
+                                       "clear": clear, "approach": appr, "safety": 5.0, "points": 4,
+                                       "tcp_on": cfg.m128, "tcp_off": cfg.m129})
 
     def clear_samples(self):
         self.samples.clear()

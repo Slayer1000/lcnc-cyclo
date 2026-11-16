@@ -2741,18 +2741,34 @@ msgid "Tasterradius speichern"
 msgstr "Save probe radius"
 
 #: cyclo/gui/calibws.py:174
-msgid "TCP einschalten (M128), Kugel bei B=0 messen, dann bei weiteren B-Winkeln (z. B. −45, −20, +20, +45): B schwenken, Taster wieder über die Kugel fahren, „Kugel bei aktuellem B messen“. Ist die Kinematik richtig, bleibt die Kugelmitte stehen; aus ihrer Wanderung folgen Pivot-Länge und B-Nullpunkt."
-msgstr "Switch TCP on (M128), measure the sphere at B=0, then at further B angles (e.g. −45, −20, +20, +45): tilt B, move the probe above the sphere again, \"Measure sphere at current B\". If the kinematics is correct, the sphere centre stays put; its drift gives pivot length and B zero."
+msgid "Die Kugel wird bei mehreren B-Winkeln mit TCP gemessen. Ist die Kinematik richtig, bleibt die Kugelmitte stehen; aus ihrer Wanderung folgen Pivot-Länge und B-Nullpunkt. <b>Automatisch:</b> Taster über die Kugel fahren, Start – je Winkel wird hochgefahren, geschwenkt, über die Kugel positioniert, abgesenkt und angetastet (Schritt 5 muss erledigt sein). <b>Von Hand:</b> TCP ein (M128), B schwenken, Taster über die Kugel, „Kugel bei aktuellem B messen“."
+msgstr "The sphere is measured with TCP at several B angles. If the kinematics is correct, the sphere centre stays put; its drift gives pivot length and B zero. <b>Automatic:</b> move the probe above the sphere, start – for each angle the head retracts, tilts, positions above the sphere, lowers and probes (step 5 must be done). <b>Manual:</b> TCP on (M128), tilt B, probe above the sphere, \"Measure sphere at current B\"."
 
-#: cyclo/gui/calibws.py:178
+#: cyclo/gui/calibws.py:184
+msgid "B-Winkel (°)"
+msgstr "B angles (°)"
+
+#: cyclo/gui/calibws.py:185
+msgid "Sicherheitsabstand zum Schwenken über der Kugel"
+msgstr "Clearance above the sphere for tilting"
+
+#: cyclo/gui/calibws.py:186
+msgid "Anfahrhöhe über der Kugel"
+msgstr "Approach height above the sphere"
+
+#: cyclo/gui/calibws.py:188
+msgid "Automatisch messen (alle Winkel)"
+msgstr "Measure automatically (all angles)"
+
+#: cyclo/gui/calibws.py:189
 msgid "Kugel bei aktuellem B messen"
 msgstr "Measure sphere at current B"
 
-#: cyclo/gui/calibws.py:185
+#: cyclo/gui/calibws.py:196
 msgid "Auswerten"
 msgstr "Evaluate"
 
-#: cyclo/gui/calibws.py:187
+#: cyclo/gui/calibws.py:198
 msgid "Messungen löschen"
 msgstr "Clear measurements"
 
@@ -2768,99 +2784,115 @@ msgstr "2  Locate set-up"
 msgid "3  Planfläche fräsen"
 msgstr "3  Mill reference face"
 
-#: cyclo/gui/calibws.py:220
-msgid "Klotzecke (Maschine): X{0:.3f} Y{1:.3f} Z{2:.3f}"
-msgstr "Block corner (machine): X{0:.3f} Y{1:.3f} Z{2:.3f}"
-
-#: cyclo/gui/calibws.py:221
-msgid "Noch nicht eingemessen"
-msgstr "Not located yet"
-
-#: cyclo/gui/calibws.py:222
-msgid "Gefräste Fläche bei Z{0:.4f} (Maschine)"
-msgstr "Milled face at Z{0:.4f} (machine)"
-
-#: cyclo/gui/calibws.py:225
-msgid "Kugelmitte (Maschine): X{0:.4f} Y{1:.4f} Z{2:.4f}"
-msgstr "Sphere centre (machine): X{0:.4f} Y{1:.4f} Z{2:.4f}"
-
 #: cyclo/gui/calibws.py:23
 msgid "4  Tasterlänge"
 msgstr "4  Probe length"
+
+#: cyclo/gui/calibws.py:231
+msgid "Klotzecke (Maschine): X{0:.3f} Y{1:.3f} Z{2:.3f}"
+msgstr "Block corner (machine): X{0:.3f} Y{1:.3f} Z{2:.3f}"
+
+#: cyclo/gui/calibws.py:232
+msgid "Noch nicht eingemessen"
+msgstr "Not located yet"
+
+#: cyclo/gui/calibws.py:233
+msgid "Gefräste Fläche bei Z{0:.4f} (Maschine)"
+msgstr "Milled face at Z{0:.4f} (machine)"
+
+#: cyclo/gui/calibws.py:236
+msgid "Kugelmitte (Maschine): X{0:.4f} Y{1:.4f} Z{2:.4f}"
+msgstr "Sphere centre (machine): X{0:.4f} Y{1:.4f} Z{2:.4f}"
 
 #: cyclo/gui/calibws.py:24
 msgid "5  Taster an der Kugel"
 msgstr "5  Probe on the sphere"
 
-#: cyclo/gui/calibws.py:247
-msgid "Bitte alle Maße als Zahl eingeben"
-msgstr "Please enter all dimensions as numbers"
-
 #: cyclo/gui/calibws.py:25
 msgid "6  Kinematik (B-Achse)"
 msgstr "6  Kinematics (B axis)"
 
-#: cyclo/gui/calibws.py:252
+#: cyclo/gui/calibws.py:258
+msgid "Bitte alle Maße als Zahl eingeben"
+msgstr "Please enter all dimensions as numbers"
+
+#: cyclo/gui/calibws.py:263
 msgid "Aufbau gespeichert"
 msgstr "Set-up saved"
 
-#: cyclo/gui/calibws.py:263
+#: cyclo/gui/calibws.py:274
 msgid "Antasten läuft …"
 msgstr "Probing …"
 
-#: cyclo/gui/calibws.py:286
+#: cyclo/gui/calibws.py:297
 msgid "Längenabweichung {0:+.4f} mm – „Kalibrierung speichern“ übernimmt sie"
 msgstr "Length deviation {0:+.4f} mm – \"Save calibration\" applies it"
 
-#: cyclo/gui/calibws.py:300
+#: cyclo/gui/calibws.py:316
 msgid "Erst Ecke und Oberkante antasten"
 msgstr "Probe corner and top face first"
 
-#: cyclo/gui/calibws.py:338
+#: cyclo/gui/calibws.py:354
 msgid "Keinen Kalibrierfräser gewählt (Fräser in der Werkzeugverwaltung anlegen)"
 msgstr "No calibration cutter selected (create the cutter in the tool management)"
 
-#: cyclo/gui/calibws.py:344
+#: cyclo/gui/calibws.py:360
 msgid "Werkzeug {0} steht auf keinem Platz"
 msgstr "Tool {0} is not in any pocket"
 
-#: cyclo/gui/calibws.py:349
+#: cyclo/gui/calibws.py:365
 msgid "S und F als Zahl eingeben"
 msgstr "Enter S and F as numbers"
-
-#: cyclo/gui/calibws.py:361
-msgid "Programm {0} erzeugt und gewählt – im Bezugspunkt Klotzecke starten"
-msgstr "Program {0} created and selected – start it in the block-corner datum"
-
-#: cyclo/gui/calibws.py:368
-msgid "Erst die Oberkante antasten (Schritt 2)"
-msgstr "Probe the top face first (step 2)"
 
 #: cyclo/gui/calibws.py:37 cyclo/gui/mainwindow.py:1118 cyclo/gui/probews.py:345
 msgid "Kalibrieren"
 msgstr "Calibrate"
 
-#: cyclo/gui/calibws.py:373
+#: cyclo/gui/calibws.py:377
+msgid "Programm {0} erzeugt und gewählt – im Bezugspunkt Klotzecke starten"
+msgstr "Program {0} created and selected – start it in the block-corner datum"
+
+#: cyclo/gui/calibws.py:384
+msgid "Erst die Oberkante antasten (Schritt 2)"
+msgstr "Probe the top face first (step 2)"
+
+#: cyclo/gui/calibws.py:389
 msgid "Gefräste Fläche bei Z{0:.4f} (Maschine) übernommen"
 msgstr "Milled face at Z{0:.4f} (machine) taken over"
 
-#: cyclo/gui/calibws.py:378
+#: cyclo/gui/calibws.py:394
 msgid "Erst die Planfläche fräsen (Schritt 3)"
 msgstr "Mill the reference face first (step 3)"
 
-#: cyclo/gui/calibws.py:386
+#: cyclo/gui/calibws.py:402
 msgid "Erst messen"
 msgstr "Measure first"
 
-#: cyclo/gui/calibws.py:399
+#: cyclo/gui/calibws.py:409
+msgid "Erst die Kugel antasten (Schritt 5)"
+msgstr "Probe the sphere first (step 5)"
+
+#: cyclo/gui/calibws.py:412
+msgid "Die Maschine hat keine B-Achse"
+msgstr "The machine has no B axis"
+
+#: cyclo/gui/calibws.py:418
+msgid "Winkel und Abstände als Zahlen eingeben"
+msgstr "Enter angles and distances as numbers"
+
+#: cyclo/gui/calibws.py:426
+msgid "Winkel außerhalb des Verfahrbereichs: {0}"
+msgstr "Angles outside the travel range: {0}"
+
+#: cyclo/gui/calibws.py:445
 msgid "Mindestens 3 Messungen, eine davon bei B=0"
 msgstr "At least 3 measurements, one of them at B=0"
 
-#: cyclo/gui/calibws.py:413
+#: cyclo/gui/calibws.py:459
 msgid "Pivot-Länge: {0:.4f} → <b>{1:.4f}</b> mm (Fehler {2:+.4f})<br>B-Nullpunkt: Fehler <b>{3:+.4f}°</b><br>Restfehler {4:.4f} mm · Wanderung in Y {5:.4f} mm"
 msgstr "Pivot length: {0:.4f} → <b>{1:.4f}</b> mm (error {2:+.4f})<br>B zero: error <b>{3:+.4f}°</b><br>Residual {4:.4f} mm · drift in Y {5:.4f} mm"
 
-#: cyclo/gui/calibws.py:420
+#: cyclo/gui/calibws.py:466
 msgid "Ausgewertet – Werte in HAL/INI eintragen (automatisches Übernehmen folgt)"
 msgstr "Evaluated – enter the values in HAL/INI (automatic transfer will follow)"
 
@@ -6094,25 +6126,37 @@ msgstr "Length deviation {0:+.4f} (measured Z{1:+.4f})"
 msgid "Kugel: Mitte X{0:+.4f} Y{1:+.4f} Z{2:+.4f}  wirksamer Tasterradius {3:.4f}"
 msgstr "Sphere: centre X{0:+.4f} Y{1:+.4f} Z{2:+.4f}  effective probe radius {3:.4f}"
 
-#: cyclo/probing.py:420
-msgid "Antasten abgebrochen: Maschine aus"
-msgstr "Probing aborted: machine off"
+#: cyclo/probing.py:338
+msgid "Keine Winkel angegeben"
+msgstr "No angles given"
 
-#: cyclo/probing.py:430
-msgid "Unerwartete Berührung beim Positionieren – Antasten abgebrochen"
-msgstr "Unexpected contact while positioning – probing aborted"
+#: cyclo/probing.py:340
+msgid "Sicherheitsabstand muss größer als die Anfahrhöhe sein"
+msgstr "Clearance must be larger than the approach height"
 
-#: cyclo/probing.py:435
-msgid "Keine Berührung innerhalb von {0:g} mm"
-msgstr "No contact within {0:g} mm"
+#: cyclo/probing.py:357
+msgid "Kinematik: {0} Winkel gemessen"
+msgstr "Kinematics: {0} angles measured"
 
 #: cyclo/probing.py:46
 msgid "Position / Kante"
 msgstr "Position / edge"
 
+#: cyclo/probing.py:460
+msgid "Antasten abgebrochen: Maschine aus"
+msgstr "Probing aborted: machine off"
+
 #: cyclo/probing.py:47
 msgid "Ecke"
 msgstr "Corner"
+
+#: cyclo/probing.py:470
+msgid "Unerwartete Berührung beim Positionieren – Antasten abgebrochen"
+msgstr "Unexpected contact while positioning – probing aborted"
+
+#: cyclo/probing.py:475
+msgid "Keine Berührung innerhalb von {0:g} mm"
+msgstr "No contact within {0:g} mm"
 
 #: cyclo/probing.py:48
 msgid "Mitte Bohrung / Zapfen"

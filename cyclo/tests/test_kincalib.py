@@ -168,6 +168,18 @@ def test_calib_page(tmp_path, monkeypatch):
         wait()
     r = ws.evaluate()
     assert r and abs(r["dP"]) < 1e-2 and abs(r["dB_deg"]) < 1e-2
+    # automatischer Ablauf über alle Winkel
+    ws.ed_angles.setText("-45, 20, 45")
+    ws.ed_clear.setText("40")
+    be.state.machine[:3] = [sph[0] + 3, sph[1], sph[2] + 30]
+    assert ws.measure_kin_auto()
+    wait()
+    assert [round(x[0]) for x in ws.samples] == [0, -45, 20, 45]
+    assert all(x[1] == pytest.approx(sph[0], abs=2e-3) for x in ws.samples)
+    assert "Pivot" in ws.kin_lbl.text()
+    assert be.state.actual[4] == pytest.approx(0.0)             # zurück auf B0
+    ws.ed_angles.setText("0, 500")
+    assert not ws.measure_kin_auto()                          # außerhalb des Verfahrbereichs
     assert os.path.exists(c.fixture_path)
     from cyclo.gui.simulation import fixture_faces
     assert len(fixture_faces(c.machine, fx, {"X": 0, "Y": 0})) > 20 if c.machine else True

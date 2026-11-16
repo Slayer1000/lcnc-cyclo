@@ -104,7 +104,7 @@ Beim Übersetzen und beim Abtrag wird geprüft; Funde erscheinen als Meldung mit
 * **Kollision** von Kopf, Spindel und Werkzeug mit Tisch, Schlitten und Rohteil (Maschinenmodell).
 
 In der Betriebsart Programmieren gibt es keinen echten Bezugspunkt. Die Simulation legt das Rohteil
-deshalb mittig auf den Tisch, bei der Slayer 1000 auf ein angenommenes 100-mm-Spannmittel.
+deshalb mittig auf den Tisch, bei der Mikron VCE 1000 auf ein angenommenes 100-mm-Spannmittel.
 
 ## Soll-Ist-Vergleich
 

@@ -24,7 +24,7 @@
 7 L X+55 Y+75 R0 FMAX M99
 8 * - Auf einem Kreisbogen um X120 Y35
 9 CYCL DEF 225 GRAVIEREN ~
-  QS500="SLAYER 1000" ;Text ~
+  QS500="MIKRON VCE 1000" ;Text ~
   Q200=+2 ;Sicherheitsabstand ~
   Q201=-0.4 ;Tiefe ~
   Q202=+0.4 ;Max. Zustellung ~

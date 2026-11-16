@@ -5,7 +5,7 @@
     python3 tools/make_help.py --zyklen   # nur Zyklenreferenz (ohne Qt-Fenster)
 
 Die Oberfläche läuft dafür offscreen mit der Simulation ohne LinuxCNC und dem
-Maschinenmodell der Slayer_1000. Ergebnis in ``doc/hilfe`` (Markdown, liest GitHub und
+Maschinenmodell der Mikron VCE 1000. Ergebnis in ``doc/hilfe`` (Markdown, liest GitHub und
 die Hilfe in der Oberfläche).
 """
 
@@ -29,7 +29,7 @@ EX = os.path.join(ROOT, "examples")
 # --------------------------------------------------------------------- Bildschirmfotos
 def screenshots():
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-    os.environ["CYCLO_MACHINE"] = "slayer1000"
+    os.environ["CYCLO_MACHINE"] = "mikron"
     home = tempfile.mkdtemp(prefix="cyclohelp")
     os.environ["HOME"] = home
     os.environ["CYCLO_PAGES"] = os.path.join(ROOT, "..", "maschinen", "Mikron", "seiten", "maschine.py")
@@ -44,7 +44,7 @@ def screenshots():
 
     app = QApplication.instance() or QApplication(["cyclo"])
     tbl = os.path.join(home, "tool.tbl")
-    shutil.copy(os.path.join(ROOT, "..", "configs", "sim", "cyclo", "cyclo_slayer1000", "tool.tbl"), tbl)
+    shutil.copy(os.path.join(ROOT, "..", "configs", "sim", "cyclo", "cyclo_MikronSIM", "tool.tbl"), tbl)
     be = MockBackend(axes="XYZB", tool_table=tbl, subroutine_path=[NGC_DIR])
     c = Controller(be)
     theme.apply(app, c.palette)
@@ -222,7 +222,7 @@ def screenshots():
     shot("programmlauf")
     c.nc_stop()
     c.nc_stop()
-    # Eigene Seite unter Status (Seite der Slayer 1000, einige Anzeigen zum Zeigen eingeschaltet)
+    # Eigene Seite unter Status (Seite der Mikron VCE 1000, einige Anzeigen zum Zeigen eingeschaltet)
     from cyclo.gui.workspaces import StatusWS
 
     c.set_mode("manual")

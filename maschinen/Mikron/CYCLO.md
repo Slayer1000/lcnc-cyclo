@@ -1,6 +1,6 @@
-# Mikron / Slayer 1000 unter LCNC-Cyclo
+# Mikron VCE 1000 unter LCNC-Cyclo
 
-Start: `cyclo-start ~/…/maschinen/Mikron/Mikron.ini` – zeigt zuerst den Schritt *Slayer 1000
+Start: `cyclo-start ~/…/maschinen/Mikron/Mikron.ini` – zeigt zuerst den Schritt *Mikron
 vorbereiten* (`[CYCLO_START]`): Maschine einschalten, Referenztaste drücken, die Antriebe referenzieren
 selbst; erst danach startet LinuxCNC und übernimmt EtherCAT. Wer `linuxcnc Mikron.ini` direkt startet,
 bekommt den Schritt nicht.

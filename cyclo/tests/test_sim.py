@@ -117,12 +117,12 @@ def test_plane_orient_rejects_y_tilt():
     assert t.errors and "nicht erreichbar" in t.errors[0]
 
 
-def test_slayer1000_model_from_cad():
+def test_mikron_model_from_cad():
     """Eigene Maschine: Verfahrwege/Pivot aus INI/HAL, Geometrie aus dem STEP (STL je Baugruppe)."""
     from cyclo.machines import MACHINES
     from cyclo.sim.machinecheck import default_datum, part_corners
 
-    m = MACHINES["slayer1000"]()
+    m = MACHINES["mikron"]()
     assert m.limits["X"] == (0.0, 1025.0) and m.limits["Z"] == (-580.0, 0.0) and m.pivot_length == 103.757
     names = {p.name for p in m.parts}
     assert {"Maschinenkörper", "X-Tisch", "Spindelkopf"} <= names

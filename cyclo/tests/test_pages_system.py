@@ -20,7 +20,7 @@ from cyclo.gui.mainwindow import Controller, MainWindow  # noqa: E402
 
 REPO = os.path.join(HERE, "..", "..")
 PAGE_REAL = os.path.join(REPO, "maschinen", "Mikron", "seiten", "maschine.py")
-PAGE_SIM = os.path.join(REPO, "configs", "sim", "cyclo", "cyclo_slayer1000", "seiten", "maschine_sim.py")
+PAGE_SIM = os.path.join(REPO, "configs", "sim", "cyclo", "cyclo_MikronSIM", "seiten", "maschine_sim.py")
 
 
 def _spin(app, seconds):

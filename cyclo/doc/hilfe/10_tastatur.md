@@ -26,7 +26,7 @@ blockiert nie: Liest am PC niemand mit, verwirft er die Meldungen, die USB-Tasta
 | Programmieren (`Load_Prog`) | Programmieren |
 | Programm-Test (`RUN_Prog`) | Programmieren mit Simulation |
 | PGM MGT (`PGM_MGT`) | Dateien |
-| X Y Z IV V | Achsbuchstabe in die Eingabe (IV/V = 4./5. Achse der Maschine, bei der Slayer 1000 B) |
+| X Y Z IV V | Achsbuchstabe in die Eingabe (IV/V = 4./5. Achse der Maschine, bei der Mikron VCE 1000 B) |
 | Q · P · I | Zeichen in die Eingabe |
 | CE | Eingabefeld leeren |
 | Ist-Position übernehmen (Fadenkreuz) | nach einer Achstaste den aktuellen Wert der Achse in die Eingabe, z. B. `X` → `X+123.456` |

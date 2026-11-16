@@ -1,4 +1,4 @@
-"""Beispielseite für die Simulation der Slayer 1000 (Vorlage für eigene Seiten).
+"""Beispielseite für die Simulation der Mikron VCE 1000 (Vorlage für eigene Seiten).
 
 Pins: cyclo.maschine_sim.<name>, verbunden in cyclo_postgui.hal.
 Die Seite der echten Maschine liegt unter maschinen/Mikron/seiten/maschine.py.

@@ -1,4 +1,4 @@
-"""HAL-Plan: Modell aus halcmd-Ausgaben (Schnappschuss der Slayer-Simulation) und Fenster."""
+"""HAL-Plan: Modell aus halcmd-Ausgaben (Schnappschuss der Mikron-Simulation) und Fenster."""
 
 import os
 import sys

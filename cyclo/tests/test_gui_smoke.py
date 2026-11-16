@@ -186,7 +186,7 @@ def test_simulation_travel_envelope(tmp_path):
     """Verfahrweg als Quader: Grenzen − Nullpunkt, Z zusätzlich − Werkzeuglänge; außerhalb erkannt."""
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     os.environ["HOME"] = str(tmp_path)
-    os.environ["CYCLO_MACHINE"] = "slayer1000"
+    os.environ["CYCLO_MACHINE"] = "mikron"
     try:
         be = MockBackend(axes="XYZB", subroutine_path=[NGC_DIR])
         ctrl = Controller(be)

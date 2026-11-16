@@ -36,10 +36,10 @@ python3 -m cyclo --mock --open examples/BOHREN_200.h
 3. **Programmlauf → Programm wählen…** und **NC-Start**.
 
 Mit LinuxCNC startet die Oberfläche über die INI (`[DISPLAY] DISPLAY = lcnc-cyclo`), z. B. die
-Simulation der Slayer 1000:
+Simulation der Mikron VCE 1000:
 
 ```sh
-linuxcnc configs/sim/cyclo/cyclo_slayer1000/cyclo_slayer1000.ini
+linuxcnc configs/sim/cyclo/cyclo_MikronSIM/cyclo_MikronSIM.ini
 ```
 
 In der Oberfläche öffnet die **?**-Taste oben rechts (oder **F1**) diese Hilfe.

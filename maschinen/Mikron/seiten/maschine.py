@@ -1,4 +1,4 @@
-"""Seite "Maschine" für die Slayer 1000 (Nachbau des alten Axis-Panels ohne Easy Probe).
+"""Seite "Maschine" für die Mikron VCE 1000 (Nachbau des alten Axis-Panels ohne Easy Probe).
 
 HAL-Pins: cyclo.maschine.<name> – verbunden in cyclo_postgui.hal (eingetragen in Mikron.ini).
 """

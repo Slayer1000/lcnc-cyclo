@@ -16,7 +16,7 @@ und mit `cyclo-start meine_maschine.ini` starten (oder wie gewohnt `linuxcnc mei
 
 | Konfiguration | Maschine |
 |---|---|
-| `cyclo_slayer1000/cyclo_slayer1000.ini` | Slayer 1000: X 1025, Y 524, Z 580, B-Schwenkkopf ±120°, 5axiskins, Pivot 103,757 mm, manueller Werkzeugwechsel |
+| `cyclo_MikronSIM/cyclo_MikronSIM.ini` | Mikron VCE 1000: X 1025, Y 524, Z 580, B-Schwenkkopf ±120°, xyzbh-kins, Pivot 103,757 mm, manueller Werkzeugwechsel |
 | `cyclo_4achs_xyzb/cyclo_4achs.ini` | Modell Fahrständer XYZ + B-Kopf (Kinematik `xyzbh-kins`) |
 | `cyclo_5achs/cyclo_5achs.ini` | XYZ + A-Schwenkbrücke + C-Rundtisch |
 
@@ -34,13 +34,13 @@ python3 -m cyclo --mock [--open examples/BOHREN_200.h] [--dark] [--font 12] [--s
 | `--mode run` | Start-Betriebsart (`start`, `files`, `tables`, `program`, `manual`, `run`) |
 | `--dark`, `--font n`, `--size BxH\|full` | Darstellung |
 
-Umgebungsvariable `CYCLO_MACHINE=slayer1000` wählt das Maschinenmodell auch ohne INI.
+Umgebungsvariable `CYCLO_MACHINE=mikron` wählt das Maschinenmodell auch ohne INI.
 
 ## INI-Einträge
 
 ```ini
 [CYCLO]
-MACHINE_MODEL = slayer1000   # Maschinenmodell für Simulation und Kollisionsprüfung (xyzb, slayer1000)
+MACHINE_MODEL = mikron   # Maschinenmodell für Simulation und Kollisionsprüfung (xyzb, mikron)
 WORK_DIR = ~/.lcnc-cyclo           # MDI-Programme, erzeugter G-Code, Kommentare der Bezugspunkte
 M128 = M428                  # M-Funktion für TCPM ein (Remap/switchkins)
 M129 = M429                  # TCPM aus
@@ -128,7 +128,7 @@ Position im Servo-Thread.
 - Mausrad zoomt, Ziehen verschiebt die Ansicht, Blöcke lassen sich mit der Maus umstellen.
   **Auch unverdrahtete Blöcke** und **Alle Pins** blenden den Rest ein.
 
-Ohne LinuxCNC (Simulation) öffnet sich der HAL-Plan mit Beispieldaten der Slayer-Konfiguration.
+Ohne LinuxCNC (Simulation) öffnet sich der HAL-Plan mit Beispieldaten der Mikron-Konfiguration.
 
 #### Bearbeiten
 
@@ -179,7 +179,7 @@ referenzieren und EtherCAT das blockieren würde, sobald LinuxCNC läuft. Dafür
 
 ```ini
 [CYCLO_START]
-TITLE = Slayer 1000 vorbereiten
+TITLE = Mikron vorbereiten
 MESSAGE = 1. Hauptschalter ein, Not-Aus entriegeln.|2. Referenztaste drücken.|3. Wenn alle Achsen stehen: LinuxCNC starten.
 CHECK = ./pruefe_antriebe.sh   # optional: Befehl, Rückgabewert 0 = bereit (wird wiederholt)
 CHECK_PERIOD = 1.0             # Sekunden zwischen zwei Prüfungen
@@ -272,11 +272,11 @@ zum Testen um. Fehler in einer Seite stehen in ihrem Reiter, die Oberfläche lä
 
 ![Eigene Seite](bilder/seite_maschine.png)
 
-Seite der echten Slayer 1000 (altes Panel ohne Easy Probe): `maschinen/Mikron/seiten/maschine.py` mit
+Seite der echten Mikron VCE 1000 (altes Panel ohne Easy Probe): `maschinen/Mikron/seiten/maschine.py` mit
 `maschinen/Mikron/cyclo_postgui.hal`;
-Beispiel für die Simulation: `configs/sim/cyclo/cyclo_slayer1000/seiten/maschine_sim.py`.
+Beispiel für die Simulation: `configs/sim/cyclo/cyclo_MikronSIM/seiten/maschine_sim.py`.
 
-## Maschinenmodell Slayer 1000
+## Maschinenmodell Mikron VCE 1000
 
 Das 3D-Modell stammt aus dem CAD der Maschine (`4achs.step`, je Baugruppe als STL). An der Maschine
 gemessen: Tischmitte bei X 510 / Y 281, Spindelnase 699 mm über dem Tisch bei Z 0. Die Simulation

@@ -229,10 +229,10 @@ Sattel Y 500, Z 700, Schwenkkopf B ±180° (Achse ∥ Y), Pivotlänge 150 mm. Ne
 `src/emc/kinematics/xyzbh-kins.c` (switchkins: Identität ↔ TCP über M429/M428, auf der
 Steuerung nachgerechnet). Geometrie in `cyclo/cyclo/machines`.
 
-**`configs/sim/cyclo/cyclo_slayer1000`** – die echte Maschine: Achsen, Verfahrwege, 5axiskins
-(`coordinates=xyzbcw`, C/W nur Kinematik), Pivot 103,757 mm und M428/M429 wie in
-`Slayer_1000.ini/.hal`; 3D-Modell aus `4achs.step` als STL je Baugruppe
-(`cyclo/cyclo/machines/slayer1000`, Werkzeug `cyclo/tools/step2stl.py`), gemeinsam für vismach
+**`configs/sim/cyclo/cyclo_MikronSIM`** – die echte Maschine als Simulation (Befehl
+`cyclo-MikronSIM`): Achsen, Verfahrwege, Pivot 103,757 mm wie in der alten Mikron-Konfiguration
+(Axis), Kinematik `xyzbh-kins` (XYZ + B-Kopf ohne Hilfsachsen), M428/M429 als TCP an/aus; 3D-Modell aus `4achs.step` als STL je Baugruppe
+(`cyclo/cyclo/machines/mikron`, Werkzeug `cyclo/tools/step2stl.py`), gemeinsam für vismach
 (`cyclo/bin/cyclo_vismach.py <modell>`), Maschinenansicht und Kollisionsprüfung (Netzpunkte).
 In der Sim mit PLANE-Beispiel ausgeführt (SPB+30 → B−30, C bleibt 0).
 

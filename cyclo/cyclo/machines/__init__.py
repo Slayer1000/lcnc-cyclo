@@ -124,10 +124,10 @@ def xyzb_fahrstaender() -> Machine:
     return m
 
 
-def slayer1000() -> Machine:
-    """Slayer_1000: Fahrständer-Fräse XYZ + B-Schwenkkopf (Haas-VF-Z-Kopf, Micron-Drehachse ∥ Y).
+def mikron() -> Machine:
+    """Mikron VCE 1000: Fahrständer-Fräse XYZ + B-Schwenkkopf (Haas-VF-Z-Kopf, Mikron-Drehachse ∥ Y).
 
-    Verfahrwege, Pivotlänge und Kinematik aus Slayer_1000.ini/.hal (5axiskins, C und W nur
+    Verfahrwege, Pivotlänge und Kinematik aus der alten Mikron-Konfiguration (Axis-Version mit 5axiskins, C und W nur
     für die Kinematik): X 0…1025, Y 0…524, Z −580…0, B ±120°, Pivot 103,757 mm.
     Geometrie aus 4achs.step (Autodesk-Export), je Baugruppe ein STL.
 
@@ -140,7 +140,7 @@ def slayer1000() -> Machine:
     NOSE_TABLE_Z0 = 699.0  # Spindelnase über Tisch bei Z0 (gemessen: 700 mm bei Z+1; Z−580 -> 119 mm)
     zc = -NOSE_TABLE_Z0
     m = Machine(
-        name="Slayer_1000 XYZ+B",
+        name="Mikron VCE 1000 XYZ+B",
         axes="XYZB",
         limits={"X": (0.0, 1025.0), "Y": (0.0, 524.0), "Z": (-580.0, 0.0), "B": (-120.0, 120.0)},
         pivot=(0.0, 0.0, P),
@@ -148,14 +148,14 @@ def slayer1000() -> Machine:
         table_top=zc,
         table_center=(CAD_X, CAD_Y),
         # Spannmittel 100 mm: die Spindelnase kommt nur bis 119 mm über den Tisch (Z −580), flach
-        # aufgelegte Teile erreichen kurze Werkzeuge nicht. Passt zum G54 in cyclo_slayer1000.var.
+        # aufgelegte Teile erreichen kurze Werkzeuge nicht. Passt zum G54 in cyclo_MikronSIM.var.
         fixture_height=100.0,
         view_center=(0.0, 250.0, -250.0),
         view_size=2300.0,
     )
 
     def mp(name, link, stem, color, side, origin):
-        return Part(name, link, "mesh", (f"slayer1000/{stem}.stl", f"slayer1000/{stem}_grob.stl"), color, side,
+        return Part(name, link, "mesh", (f"mikron/{stem}.stl", f"mikron/{stem}_grob.stl"), color, side,
                     origin)
 
     base = (0.0, 0.0, zc)
@@ -175,4 +175,4 @@ def slayer1000() -> Machine:
     return m
 
 
-MACHINES = {"xyzb": xyzb_fahrstaender, "slayer1000": slayer1000}
+MACHINES = {"xyzb": xyzb_fahrstaender, "mikron": mikron, "slayer1000": mikron}

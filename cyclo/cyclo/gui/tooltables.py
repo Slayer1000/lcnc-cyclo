@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import copy
+import os
 
 from PyQt5.QtCore import QSettings, QSize, Qt, pyqtSignal
 from PyQt5.QtWidgets import (
-    QAbstractItemView, QCheckBox, QComboBox, QFormLayout, QFrame, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
+    QAbstractItemView, QCheckBox, QComboBox, QFileDialog, QFormLayout, QFrame, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
     QLineEdit, QListWidget, QListWidgetItem, QMessageBox, QPushButton, QScrollArea, QSplitter, QTableWidget,
     QTableWidgetItem, QToolButton, QVBoxLayout, QWidget,
 )
@@ -309,6 +310,46 @@ class ToolDbWS(Workspace):
         self.db.add(new_tool(t, TYPE=flt or "endmill"))
         self._mark()
         self.fill(t)
+
+    def import_din4000(self):
+        """Herstellerdaten (DIN-4000-XML) übernehmen."""
+        start = QSettings().value("tools/import_dir", os.path.expanduser("~"))
+        paths, _f = QFileDialog.getOpenFileNames(self, _t("Werkzeugdaten importieren (DIN 4000)"), start,
+                                                 _t("DIN-4000-XML (*.xml *.XML);;Alle Dateien (*)"))
+        if not paths:
+            return
+        QSettings().setValue("tools/import_dir", os.path.dirname(paths[0]))
+        first, ok = QInputDialog.getInt(self, _t("Werkzeugdaten importieren"),
+                                        _t("Neue Werkzeuge ab Nummer:"), self.db.free_number(), 1, 99999999)
+        if ok:
+            self.import_paths(paths, first)
+
+    def import_paths(self, paths, first=None):
+        from ..din4000 import Din4000Error, import_files
+
+        done, errors = [], []
+        for p in paths:
+            try:
+                done += import_files(self.db, [p], first)
+            except Din4000Error as e:
+                errors.append(f"{os.path.basename(p)}: {e}")
+        if done:
+            self._mark()
+            self.fill(done[0][0])
+        lines = []
+        for t, what, notes in done:
+            d = self.db.tools[t]
+            state = _t("neu") if what == "neu" else _t("aktualisiert")
+            lines.append(f"T{t} {d.get('NAME', '')} ({_t(TYPES.get(d.get('TYPE'), ('?',))[0])}, "
+                         f"Ø{2 * float(d.get('R') or 0):g}) – {state}")
+            lines += ["    " + n for n in notes]
+        lines += errors
+        msg = _t("{0} Werkzeug(e) übernommen – noch nicht gespeichert.").format(len(done))
+        self.ctrl.notify("error" if errors and not done else "info", msg)
+        self.last_import = (done, errors)
+        if not getattr(self, "quiet", False):
+            QMessageBox.information(self, _t("Werkzeugdaten importieren"), msg + "\n\n" + "\n".join(lines))
+        return done, errors
 
     def copy_tool(self):
         if self.current is None:

@@ -28,7 +28,33 @@ Nummern** (z. B. 9952). LinuxCNC selbst sieht nur die Werkzeuge, die auf einem *
 | NMAX, CUT | Maximaldrehzahl, Schneidenzahl |
 | TIME1, CUR_TIME, TL, RT | Standzeit, aktuelle Zeit, gesperrt, Schwesterwerkzeug |
 
-Funktionen: *Neues Werkzeug*, *Kopieren*, *Löschen*, *Platz zuweisen…*, *Verwerfen*, *Speichern*.
+Funktionen: *Neues Werkzeug*, *Kopieren*, *Löschen*, *Platz zuweisen…*, *Importieren (DIN 4000)…*,
+*Verwerfen*, *Speichern*.
+
+### Herstellerdaten importieren (DIN 4000)
+
+Werkzeughersteller bieten zu ihren Artikeln Datensätze im **DIN-4000-XML-Format** zum Download an
+(oft neben STEP- und DXF-Dateien). *Importieren (DIN 4000)…* liest eine oder mehrere dieser Dateien
+und legt die Werkzeuge ab der angegebenen Nummer an. Übernommen wird:
+
+| DIN-4000-Merkmal | Bedeutung | Werkzeugverwaltung |
+|---|---|---|
+| BLD (Grundform), F72, G1 | Eckfräser, Winkelfräser, Gewindefräser …; Eckausführung, Eckenradius | Typ, R2 |
+| A1 | Schneidendurchmesser | R = A1/2 |
+| B2 / B3 | Schneidenlänge / Kraglänge | LCUTS / LU |
+| F21 | Schneiden am Umfang | CUT |
+| E1 / E4 | Einstellwinkel / Eintauchwinkel | T-ANGLE / ANGLE |
+| D32, D6 | Gewindesteigung, Drehzahl max. | PITCH, NMAX |
+| J21, J23, Hersteller | Bestellnummer, Beschreibung | NAME, ORDER, DOC, MFR |
+
+Die Grundform wird für Fräser mit Schaft (Sachmerkmal-Liste DIN 4000-82) genau ausgewertet: ein Eckfräser
+mit Eckenradius wird zum Torusfräser, mit Eckenradius = Radius zum Kugelfräser. Bei anderen Listen
+(z. B. Bohrer) wird der Typ aus der Produktbezeichnung abgeleitet – bitte prüfen. Alle Merkmale der
+Datei bleiben zusätzlich am Werkzeug gespeichert.
+
+**Die Länge L** steht nicht in den Herstellerdaten (sie hängt von der Aufnahme ab) – nach dem Import
+messen und eintragen. Wird eine Datei mit derselben Bestellnummer erneut importiert, werden nur die
+Herstellerdaten aktualisiert; Nummer, Name, Länge, Korrekturen, Standzeit und Platz bleiben.
 
 **Schwesterwerkzeug:** Ist ein Werkzeug gesperrt (TL) oder hat es seine Standzeit TIME1
 überschritten, nimmt `TOOL CALL` das Werkzeug aus RT (auch über mehrere Stufen). Die Übersetzung

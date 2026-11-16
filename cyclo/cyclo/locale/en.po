@@ -1820,7 +1820,7 @@ msgstr "Q356 countersink depth must be negative"
 msgid "Q356 Bohrtiefe muss negativ sein"
 msgstr "Q356 drilling depth must be negative"
 
-#: cyclo/dialog/cycles.py:133 cyclo/tooldb.py:70
+#: cyclo/dialog/cycles.py:133 cyclo/tooldb.py:72
 msgid "Geometrie"
 msgstr "Geometry"
 
@@ -2416,6 +2416,42 @@ msgstr "Q365=1 (arc between points): moves on a straight line"
 msgid "Kreise mit unterschiedlichem Maßfaktor je Achse (Zyklus 26) nicht möglich"
 msgstr "Circles with different scaling factors per axis (cycle 26) are not possible"
 
+#: cyclo/din4000.py:114
+msgid "DIN-4000-Datei nicht lesbar: {0}"
+msgstr "DIN 4000 file not readable: {0}"
+
+#: cyclo/din4000.py:117
+msgid "Keine Werkzeugdaten (<Tool>) in der Datei"
+msgstr "No tool data (<Tool>) in the file"
+
+#: cyclo/din4000.py:140
+msgid "Keine DIN-4000-Daten in der Datei"
+msgstr "No DIN 4000 data in the file"
+
+#: cyclo/din4000.py:148
+msgid "Unbekannte Grundform BLD={0}"
+msgstr "Unknown basic shape BLD={0}"
+
+#: cyclo/din4000.py:185
+msgid "Sachmerkmal-Liste {0}: Typ aus der Bezeichnung geraten"
+msgstr "Property list {0}: type guessed from the designation"
+
+#: cyclo/din4000.py:194
+msgid "Schneidendurchmesser A1 fehlt"
+msgstr "Cutting diameter A1 missing"
+
+#: cyclo/din4000.py:198
+msgid "Zwei Eckenradien (F72=3): G1={0} als R2 übernommen, Stirnradius G7={1}"
+msgstr "Two corner radii (F72=3): G1={0} used as R2, face radius G7={1}"
+
+#: cyclo/din4000.py:205
+msgid "Eckenfase {0} mm × {1}° nicht übernommen"
+msgstr "Corner chamfer {0} mm × {1}° not imported"
+
+#: cyclo/din4000.py:226
+msgid "Länge L messen (nicht in den Herstellerdaten)"
+msgstr "Measure length L (not in the manufacturer data)"
+
 #: cyclo/gui/cycleform.py:153 cyclo/gui/mainwindow.py:961
 msgid "Formular"
 msgstr "Form"
@@ -2892,7 +2928,7 @@ msgstr "Add block"
 msgid "Suchen, z. B. and, timer, scale, debounce, mux …"
 msgstr "Search, e.g. and, timer, scale, debounce, mux …"
 
-#: cyclo/gui/halplan.py:843 cyclo/gui/tooltables.py:69 cyclo/gui/tooltables.py:413
+#: cyclo/gui/halplan.py:843 cyclo/gui/tooltables.py:70 cyclo/gui/tooltables.py:454
 msgid "Name"
 msgstr "Name"
 
@@ -3628,7 +3664,7 @@ msgstr ""
 msgid "Ordner…"
 msgstr "Folder…"
 
-#: cyclo/gui/mainwindow.py:919 cyclo/gui/tooltables.py:38 cyclo/gui/tooltables.py:366
+#: cyclo/gui/mainwindow.py:919 cyclo/gui/tooltables.py:39 cyclo/gui/tooltables.py:407
 msgid "Werkzeugverwaltung"
 msgstr "Tool management"
 
@@ -3652,7 +3688,15 @@ msgstr ""
 "Assign\n"
 "pocket…"
 
-#: cyclo/gui/mainwindow.py:928 cyclo/gui/tooltables.py:398
+#: cyclo/gui/mainwindow.py:924
+msgid ""
+"Importieren\n"
+"(DIN 4000)…"
+msgstr ""
+"Import\n"
+"(DIN 4000)…"
+
+#: cyclo/gui/mainwindow.py:928 cyclo/gui/tooltables.py:439
 msgid "Platztabelle"
 msgstr "Pocket table"
 
@@ -4658,127 +4702,155 @@ msgstr "Power off"
 msgid "Es läuft ein Programm. Bitte erst abbrechen (NC-Stopp, Abbruch)."
 msgstr "A program is running. Please cancel it first (NC stop, abort)."
 
-#: cyclo/gui/tooltables.py:156
+#: cyclo/gui/tooltables.py:157
 msgid "{0} Werkzeuge, {1} von {2} Plätzen belegt · Datei: {3}"
 msgstr "{0} tools, {1} of {2} pockets occupied · file: {3}"
 
-#: cyclo/gui/tooltables.py:157
+#: cyclo/gui/tooltables.py:158
 msgid "  · nicht gespeichert"
 msgstr "  · not saved"
 
-#: cyclo/gui/tooltables.py:177
+#: cyclo/gui/tooltables.py:178
 msgid "Gruppe als Favorit (mit „Nur Favoriten“ nur diese Gruppen zeigen)"
 msgstr "Group as favorite (with “Favorites only” only these groups are shown)"
 
-#: cyclo/gui/tooltables.py:204
+#: cyclo/gui/tooltables.py:205
 msgid "Platz zuweisen…"
 msgstr "Assign pocket…"
 
-#: cyclo/gui/tooltables.py:246
+#: cyclo/gui/tooltables.py:247
 msgid "Kein Werkzeug gewählt"
 msgstr "No tool selected"
 
-#: cyclo/gui/tooltables.py:251
+#: cyclo/gui/tooltables.py:252
 msgid "kein Platz (nicht im Magazin)"
 msgstr "no pocket (not in the magazine)"
 
-#: cyclo/gui/tooltables.py:269 cyclo/machineparams.py:69
+#: cyclo/gui/tooltables.py:270 cyclo/machineparams.py:69
 msgid "{0}: keine Zahl"
 msgstr "{0}: not a number"
 
-#: cyclo/gui/tooltables.py:284
+#: cyclo/gui/tooltables.py:285
 msgid "Der Name „{0}“ ist schon vergeben"
 msgstr "The name “{0}” is already in use"
 
-#: cyclo/gui/tooltables.py:301
+#: cyclo/gui/tooltables.py:302
 msgid "Neues Werkzeug"
 msgstr "New tool"
 
-#: cyclo/gui/tooltables.py:301
+#: cyclo/gui/tooltables.py:302
 msgid "Werkzeugnummer:"
 msgstr "Tool number:"
 
-#: cyclo/gui/tooltables.py:306 cyclo/tooldb.py:162
+#: cyclo/gui/tooltables.py:307 cyclo/tooldb.py:164
 msgid "Die Werkzeugnummer ist schon vergeben"
 msgstr "The tool number is already in use"
 
-#: cyclo/gui/tooltables.py:316
+#: cyclo/gui/tooltables.py:317
+msgid "Werkzeugdaten importieren (DIN 4000)"
+msgstr "Import tool data (DIN 4000)"
+
+#: cyclo/gui/tooltables.py:318
+msgid "DIN-4000-XML (*.xml *.XML);;Alle Dateien (*)"
+msgstr "DIN 4000 XML (*.xml *.XML);;All files (*)"
+
+#: cyclo/gui/tooltables.py:322 cyclo/gui/tooltables.py:351
+msgid "Werkzeugdaten importieren"
+msgstr "Import tool data"
+
+#: cyclo/gui/tooltables.py:323
+msgid "Neue Werkzeuge ab Nummer:"
+msgstr "New tools from number:"
+
+#: cyclo/gui/tooltables.py:342
+msgid "neu"
+msgstr "new"
+
+#: cyclo/gui/tooltables.py:342
+msgid "aktualisiert"
+msgstr "updated"
+
+#: cyclo/gui/tooltables.py:347
+msgid "{0} Werkzeug(e) übernommen – noch nicht gespeichert."
+msgstr "{0} tool(s) imported – not saved yet."
+
+#: cyclo/gui/tooltables.py:357
 msgid "Werkzeug kopieren"
 msgstr "Copy tool"
 
-#: cyclo/gui/tooltables.py:316
+#: cyclo/gui/tooltables.py:357
 msgid "Neue Werkzeugnummer:"
 msgstr "New tool number:"
 
-#: cyclo/gui/tooltables.py:331
+#: cyclo/gui/tooltables.py:372
 msgid "Werkzeug löschen"
 msgstr "Delete tool"
 
-#: cyclo/gui/tooltables.py:331
+#: cyclo/gui/tooltables.py:372
 msgid "Werkzeug {0} aus der Datenbank löschen?"
 msgstr "Delete tool {0} from the database?"
 
-#: cyclo/gui/tooltables.py:343
+#: cyclo/gui/tooltables.py:384
 msgid "Platz zuweisen"
 msgstr "Assign pocket"
 
-#: cyclo/gui/tooltables.py:343
+#: cyclo/gui/tooltables.py:384
 msgid "Platz für Werkzeug {0} (0 = aus dem Magazin):"
 msgstr "Pocket for tool {0} (0 = out of the magazine):"
 
-#: cyclo/gui/tooltables.py:354
+#: cyclo/gui/tooltables.py:395
 msgid "Platz belegt"
 msgstr "Pocket occupied"
 
-#: cyclo/gui/tooltables.py:354
+#: cyclo/gui/tooltables.py:395
 msgid "Auf Platz {0} steht Werkzeug {1}. Ersetzen?"
 msgstr "Pocket {0} holds tool {1}. Replace?"
 
-#: cyclo/gui/tooltables.py:369
+#: cyclo/gui/tooltables.py:410
 msgid "Werkzeugdaten gespeichert, Werkzeugtabelle für LinuxCNC erzeugt"
 msgstr "Tool data saved, LinuxCNC tool table generated"
 
-#: cyclo/gui/tooltables.py:374
+#: cyclo/gui/tooltables.py:415
 msgid "Ungespeicherte Änderungen verwerfen?"
 msgstr "Discard unsaved changes?"
 
-#: cyclo/gui/tooltables.py:407
+#: cyclo/gui/tooltables.py:448
 msgid "Im NC-Programm steht die Werkzeugnummer (TOOL CALL 9952); LinuxCNC bekommt den Platz (T7). Doppelklick auf einen Platz weist ein Werkzeug zu."
 msgstr "The NC program contains the tool number (TOOL CALL 9952); LinuxCNC receives the pocket (T7). Double-click a pocket to assign a tool."
 
-#: cyclo/gui/tooltables.py:457
+#: cyclo/gui/tooltables.py:498
 msgid "(leer)"
 msgstr "(empty)"
 
-#: cyclo/gui/tooltables.py:458
+#: cyclo/gui/tooltables.py:499
 msgid "   [Platz {0}]"
 msgstr "   [pocket {0}]"
 
-#: cyclo/gui/tooltables.py:464
+#: cyclo/gui/tooltables.py:505
 msgid "Werkzeug:"
 msgstr "Tool:"
 
-#: cyclo/gui/tooltables.py:464 cyclo/gui/tooltables.py:251
+#: cyclo/gui/tooltables.py:505 cyclo/gui/tooltables.py:252
 msgid "Platz {0}"
 msgstr "Pocket {0}"
 
-#: cyclo/gui/tooltables.py:58
+#: cyclo/gui/tooltables.py:59
 msgid "Alle Werkzeuge"
 msgstr "All tools"
 
-#: cyclo/gui/tooltables.py:69 cyclo/gui/tooltables.py:413
+#: cyclo/gui/tooltables.py:70 cyclo/gui/tooltables.py:454
 msgid "Typ"
 msgstr "Type"
 
-#: cyclo/gui/tooltables.py:69 cyclo/gui/tooltables.py:413 cyclo/gui/tooltables.py:209
+#: cyclo/gui/tooltables.py:70 cyclo/gui/tooltables.py:454 cyclo/gui/tooltables.py:210
 msgid "Platz"
 msgstr "Pocket"
 
-#: cyclo/gui/tooltables.py:79
+#: cyclo/gui/tooltables.py:80
 msgid "Suchen: Nummer oder Name …"
 msgstr "Search: number or name …"
 
-#: cyclo/gui/tooltables.py:95
+#: cyclo/gui/tooltables.py:96
 msgid "Nur Favoriten ★"
 msgstr "Favorites only ★"
 
@@ -5382,23 +5454,23 @@ msgstr "Too many moves for the preview"
 msgid "Ausdruck nicht lesbar: {0!r}"
 msgstr "Expression not readable: {0!r}"
 
-#: cyclo/tooldb.py:152
+#: cyclo/tooldb.py:154
 msgid "Werkzeugnummer muss größer als 0 sein"
 msgstr "Tool number must be greater than 0"
 
-#: cyclo/tooldb.py:189
+#: cyclo/tooldb.py:191
 msgid "Platz außerhalb des Magazins"
 msgstr "Pocket outside the magazine"
 
-#: cyclo/tooldb.py:194
+#: cyclo/tooldb.py:196
 msgid "Werkzeug nicht in der Datenbank"
 msgstr "Tool not in the database"
 
-#: cyclo/tooldb.py:218
+#: cyclo/tooldb.py:220
 msgid "Werkzeug {0} ist gesperrt bzw. verbraucht und hat kein Schwesterwerkzeug"
 msgstr "Tool {0} is locked or worn and has no sister tool"
 
-#: cyclo/tooldb.py:220
+#: cyclo/tooldb.py:222
 msgid "Werkzeug {0} gesperrt/verbraucht – Schwesterwerkzeug {1}"
 msgstr "Tool {0} locked/worn – sister tool {1}"
 
@@ -5479,81 +5551,89 @@ msgid "Kommentar"
 msgstr "Comment"
 
 #: cyclo/tooldb.py:50
+msgid "Hersteller"
+msgstr "Manufacturer"
+
+#: cyclo/tooldb.py:51
+msgid "Bestellnummer"
+msgstr "Order number"
+
+#: cyclo/tooldb.py:52
 msgid "Länge L (mm)"
 msgstr "Length L (mm)"
 
-#: cyclo/tooldb.py:51
+#: cyclo/tooldb.py:53
 msgid "Radius R (mm)"
 msgstr "Radius R (mm)"
 
-#: cyclo/tooldb.py:52
+#: cyclo/tooldb.py:54
 msgid "Eckenradius R2 (mm)"
 msgstr "Corner radius R2 (mm)"
 
-#: cyclo/tooldb.py:53
+#: cyclo/tooldb.py:55
 msgid "Schneidenlänge LCUTS (mm)"
 msgstr "Cutting length LCUTS (mm)"
 
-#: cyclo/tooldb.py:54
+#: cyclo/tooldb.py:56
 msgid "Nutzlänge LU (mm)"
 msgstr "Usable length LU (mm)"
 
-#: cyclo/tooldb.py:55
+#: cyclo/tooldb.py:57
 msgid "Spitzenwinkel T-ANGLE (°)"
 msgstr "Point angle T-ANGLE (°)"
 
-#: cyclo/tooldb.py:56
+#: cyclo/tooldb.py:58
 msgid "Eintauchwinkel ANGLE (°)"
 msgstr "Plunge angle ANGLE (°)"
 
-#: cyclo/tooldb.py:57
+#: cyclo/tooldb.py:59
 msgid "Steigung PITCH (mm)"
 msgstr "Pitch PITCH (mm)"
 
-#: cyclo/tooldb.py:58
+#: cyclo/tooldb.py:60
 msgid "Anzahl Schneiden CUT"
 msgstr "Number of teeth CUT"
 
-#: cyclo/tooldb.py:59
+#: cyclo/tooldb.py:61
 msgid "Aufmaß Länge DL (mm)"
 msgstr "Delta length DL (mm)"
 
-#: cyclo/tooldb.py:60
+#: cyclo/tooldb.py:62
 msgid "Aufmaß Radius DR (mm)"
 msgstr "Delta radius DR (mm)"
 
-#: cyclo/tooldb.py:61
+#: cyclo/tooldb.py:63
 msgid "Aufmaß Eckenradius DR2 (mm)"
 msgstr "Delta corner radius DR2 (mm)"
 
-#: cyclo/tooldb.py:62
+#: cyclo/tooldb.py:64
 msgid "Max. Drehzahl NMAX (1/min)"
 msgstr "Max. speed NMAX (rpm)"
 
-#: cyclo/tooldb.py:63
+#: cyclo/tooldb.py:65
 msgid "Max. Standzeit TIME1 (min)"
 msgstr "Max. tool life TIME1 (min)"
 
-#: cyclo/tooldb.py:64
+#: cyclo/tooldb.py:66
 msgid "Aktuelle Standzeit CUR_TIME (min)"
 msgstr "Current tool life CUR_TIME (min)"
 
-#: cyclo/tooldb.py:65
+#: cyclo/tooldb.py:67
 msgid "Gesperrt TL"
 msgstr "Locked TL"
 
-#: cyclo/tooldb.py:66
+#: cyclo/tooldb.py:68
 msgid "Schwesterwerkzeug RT"
 msgstr "Sister tool RT"
 
-#: cyclo/tooldb.py:71
+#: cyclo/tooldb.py:73
 msgid "Korrektur"
 msgstr "Compensation"
 
-#: cyclo/tooldb.py:72
+#: cyclo/tooldb.py:74
 msgid "Technologie"
 msgstr "Technology"
 
-#: cyclo/tooldb.py:73
+#: cyclo/tooldb.py:75
 msgid "Standzeit / Schwesterwerkzeug"
 msgstr "Tool life / sister tool"

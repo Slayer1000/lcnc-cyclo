@@ -47,6 +47,8 @@ FIELDS = {
     "NAME": ("tool", str, N_("Name (TOOL CALL \"NAME\")")),
     "TYPE": ("tool", str, N_("Werkzeugtyp")),
     "DOC": ("tool", str, N_("Kommentar")),
+    "MFR": ("tool", str, N_("Hersteller")),
+    "ORDER": ("tool", str, N_("Bestellnummer")),
     "L": ("geo", float, N_("Länge L (mm)")),
     "R": ("geo", float, N_("Radius R (mm)")),
     "R2": ("geo", float, N_("Eckenradius R2 (mm)")),

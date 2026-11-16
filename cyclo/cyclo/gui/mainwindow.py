@@ -921,7 +921,7 @@ class MainWindow(QMainWindow):
                                       fbutton(_t("Kopieren"), self.tool_ws.copy_tool),
                                       fbutton(_t("Löschen"), self.tool_ws.delete_tool),
                                       fbutton(_t("Platz\nzuweisen…"), self.tool_ws.assign_pocket),
-                                      None,
+                                      fbutton(_t("Importieren\n(DIN 4000)…"), self.tool_ws.import_din4000),
                                       fbutton(_t("Verwerfen"), self.tool_ws.reload),
                                       fbutton(_t("Speichern"), self.tool_ws.save),
                                   ]),

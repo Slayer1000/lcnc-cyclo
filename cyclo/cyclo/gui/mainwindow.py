@@ -559,6 +559,9 @@ class Controller(QObject):
                 return
             if st.interp != "idle":
                 return
+            if getattr(self, "tooldb_dirty", False):
+                self.notify("error", _t("Werkzeugverwaltung hat ungespeicherte Änderungen – erst speichern"))
+                return
             self.compile(self.run_doc)
             if self.run_doc.result is not None and self.run_doc.result.errors:
                 self.notify("error", _t("Programm enthält Übersetzungsfehler – Start gesperrt"))
@@ -576,6 +579,8 @@ class Controller(QObject):
         doc = self.run_doc
         if doc is None:
             raise ValueError(_t("Kein Programm gewählt"))
+        if getattr(self, "tooldb_dirty", False):
+            raise ValueError(_t("Werkzeugverwaltung hat ungespeicherte Änderungen – erst speichern"))
         self.compile(doc)
         if doc.result is not None and doc.result.errors:
             raise ValueError(_t("Programm enthält Übersetzungsfehler – Start gesperrt"))

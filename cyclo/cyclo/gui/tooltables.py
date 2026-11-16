@@ -5,7 +5,8 @@ from __future__ import annotations
 import copy
 import os
 
-from PyQt5.QtCore import QSettings, QSize, Qt, pyqtSignal
+from PyQt5.QtCore import QSettings, QSize, Qt, QTimer, pyqtSignal
+from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QFileDialog, QFormLayout, QFrame, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
     QLineEdit, QListWidget, QListWidgetItem, QMessageBox, QPushButton, QScrollArea, QSplitter, QTableWidget,
@@ -299,6 +300,12 @@ class ToolDbWS(Workspace):
         self.dirty = True
         self.ctrl.tooldb_dirty = True
         self.changed.emit()
+        # Programme sofort mit den geänderten Daten übersetzen (LinuxCNC-Tabelle erst beim Speichern)
+        if not hasattr(self, "_live"):
+            self._live = QTimer(self)
+            self._live.setSingleShot(True)
+            self._live.timeout.connect(lambda: self.ctrl.apply_tooldb(save=False))
+        self._live.start(400)
 
     def _external_change(self):
         """Werkzeugdaten von außen geändert (Werkzeugvermessung)."""
@@ -534,3 +541,155 @@ class PocketWS(Workspace):
             self.db.assign(p, None)
             self.fill()
             self.changed.emit()
+
+
+class ToolPicker(QWidget):
+    """Werkzeugauswahl rechts neben dem Programm (Cursor auf TOOL CALL): blättern, suchen, Nummer übernehmen."""
+
+    picked = pyqtSignal(int)
+
+    def __init__(self, ctrl):
+        super().__init__()
+        self.ctrl = ctrl
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        self.caption = QLabel(_t("Werkzeug wählen"))
+        f = self.caption.font()
+        f.setPointSize(12)
+        f.setBold(True)
+        self.caption.setFont(f)
+        lay.addWidget(self.caption)
+        row = QHBoxLayout()
+        self.search = QLineEdit()
+        self.search.setPlaceholderText(_t("Suchen: Nummer oder Name …"))
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(lambda _t_: self.fill())
+        row.addWidget(self.search, 1)
+        self.type = QComboBox()
+        self.type.addItem(_t("Alle Typen"), "")
+        for k, (name, _shape) in TYPES.items():
+            self.type.addItem(toolicons.icon(k), _t(name), k)
+        self.type.currentIndexChanged.connect(lambda _i: self.fill())
+        row.addWidget(self.type)
+        self.only_pocket = QCheckBox(_t("nur im Magazin"))
+        self.only_pocket.toggled.connect(lambda _b: self.fill())
+        row.addWidget(self.only_pocket)
+        lay.addLayout(row)
+        self.table = QTableWidget(0, 6)
+        self.table.setHorizontalHeaderLabels(["T", _t("Name"), _t("Typ"), "Ø", "L", _t("Platz")])
+        self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.table.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.table.setIconSize(QSize(22, 22))
+        self.table.verticalHeader().hide()
+        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
+        self.table.setAlternatingRowColors(True)
+        self.table.cellDoubleClicked.connect(lambda _r, _c: self.take())
+        self.table.currentCellChanged.connect(lambda *_a: self._details())
+        lay.addWidget(self.table, 1)
+        self.detail = QLabel("")
+        self.detail.setWordWrap(True)
+        self.detail.setTextFormat(Qt.RichText)
+        lay.addWidget(self.detail)
+        self.btn = QPushButton(_t("Werkzeug übernehmen"))
+        self.btn.setMinimumHeight(38)
+        self.btn.setStyleSheet("QPushButton { background: #2f7d32; color: white; font-weight: bold; }")
+        self.btn.clicked.connect(self.take)
+        lay.addWidget(self.btn)
+        self._current = None
+        if hasattr(ctrl, "toolDbChanged"):
+            ctrl.toolDbChanged.connect(self.fill)
+
+    @property
+    def db(self):
+        return self.ctrl.tooldb
+
+    def show_for(self, current):
+        """current: Werkzeugnummer oder Name aus dem Satz (oder None)."""
+        db = self.db
+        t = None
+        if isinstance(current, str) and current.strip():
+            s = current.strip().strip('"')
+            if s.isdigit():
+                t = int(s)
+            else:
+                t = next((n for n, d in db.tools.items() if d.get("NAME", "").upper() == s.upper()), None)
+        elif isinstance(current, int):
+            t = current
+        self._current = t
+        self.fill(select=t)
+
+    def fill(self, select=None):
+        db = self.db
+        sel = select if select is not None else self.selected()
+        q = self.search.text().strip().upper()
+        typ = self.type.currentData()
+        rows = []
+        for t, d in sorted(db.tools.items()):
+            p = db.pocket_of(t)
+            if typ and d.get("TYPE") != typ:
+                continue
+            if self.only_pocket.isChecked() and p is None:
+                continue
+            if q and q not in str(t) and q not in d.get("NAME", "").upper() and q not in d.get("DOC", "").upper():
+                continue
+            rows.append((t, d, p))
+        self.table.setRowCount(len(rows))
+        sel_row = -1
+        for r, (t, d, p) in enumerate(rows):
+            typ_ = d.get("TYPE", "")
+            vals = [str(t), d.get("NAME", ""), _t(TYPES[typ_][0]) if typ_ in TYPES else "",
+                    _fmt(2 * float(d["R"]), float) if d.get("R") not in (None, "") else "", _fmt(d.get("L"), float),
+                    str(p) if p is not None else "–"]
+            for c, v in enumerate(vals):
+                it = QTableWidgetItem(v)
+                if c == 0:
+                    it.setIcon(toolicons.icon(typ_))
+                    it.setData(Qt.UserRole, t)
+                if c in (0, 3, 4, 5):
+                    it.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                if p is None or d.get("TL"):
+                    it.setForeground(QColor("#c0392b") if d.get("TL") else QColor("#8a8f96"))
+                self.table.setItem(r, c, it)
+            if t == sel:
+                sel_row = r
+        if sel_row >= 0:
+            self.table.setCurrentCell(sel_row, 0)
+            self.table.scrollToItem(self.table.item(sel_row, 0), QAbstractItemView.PositionAtCenter)
+        self._details()
+
+    def selected(self):
+        it = self.table.item(self.table.currentRow(), 0) if self.table.currentRow() >= 0 else None
+        return it.data(Qt.UserRole) if it else None
+
+    def _details(self):
+        t = self.selected()
+        d = self.db.tools.get(t) if t is not None else None
+        if not d:
+            self.detail.setText("")
+            self.btn.setEnabled(False)
+            return
+        self.btn.setEnabled(True)
+        p = self.db.pocket_of(t)
+        parts = [f"<b>T{t} {d.get('NAME', '')}</b>"]
+        geo = []
+        for k, lab in (("R", "R"), ("R2", "R2"), ("L", "L"), ("LCUTS", "LCUTS"), ("CUT", _t("Schneiden"))):
+            if d.get(k) not in (None, ""):
+                geo.append(f"{lab} {_fmt(d[k], float)}")
+        if geo:
+            parts.append(" · ".join(geo))
+        if d.get("DOC"):
+            parts.append(d["DOC"])
+        if p is None:
+            parts.append("<span style='color:#c0392b'>" + _t("Steht auf keinem Platz – in der Platztabelle "
+                                                            "zuordnen, sonst kann das Programm nicht laufen") + "</span>")
+        else:
+            parts.append(_t("Platz {0}").format(p))
+        if d.get("TL"):
+            parts.append("<span style='color:#c0392b'>" + _t("gesperrt") + "</span>")
+        self.detail.setText("<br>".join(parts))
+
+    def take(self):
+        t = self.selected()
+        if t is not None:
+            self.picked.emit(t)

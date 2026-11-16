@@ -83,6 +83,10 @@ def screenshots():
     if len(keys) > 2:
         f.tree.setCurrentItem(f.items[keys[2]])
     shot("programmieren")
+    # Werkzeugauswahl neben dem Programm (Cursor auf TOOL CALL)
+    cursor_to(e, "TOOL CALL")
+    spin(0.3)
+    shot("werkzeugauswahl")
     # Dialog-Eingabe: neuer L-Satz
     cursor_to(e, "L ")
     e.setFocus()

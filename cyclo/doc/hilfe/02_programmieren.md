@@ -91,6 +91,19 @@ Unterprogramme (`o<…> sub`), Werkzeugwechsel (`T… M6`), Kommentare der Form 
 
 Ein eingefügter Zyklus öffnet sofort das Formular.
 
+## Werkzeugauswahl
+
+![Werkzeugauswahl](bilder/werkzeugauswahl.png)
+
+Steht der Cursor auf einem `TOOL CALL` oder `TOOL DEF` (auch während der Dialogfrage
+„Werkzeug-Nummer / Name?“), zeigt die rechte Seite statt des Zyklus-Formulars die Werkzeuge aus der
+Werkzeugverwaltung: suchen (Nummer, Name, Kommentar), nach Typ filtern, *nur im Magazin* zeigt nur
+Werkzeuge mit Platz. Das Werkzeug im Satz ist vorgewählt; darunter stehen seine Daten.
+
+Doppelklick oder *Werkzeug übernehmen* trägt die Nummer in den Satz ein – im laufenden Dialog als
+Eingabe, danach geht es mit der nächsten Frage weiter. Grau = steht auf keinem Platz (Programm kann so
+nicht laufen), rot = gesperrt.
+
 ## Zyklus-Formular
 
 Steht der Cursor auf einem `CYCL DEF`, zeigt der Arbeitsbereich **Formular** alle Parameter des

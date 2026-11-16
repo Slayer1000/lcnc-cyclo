@@ -24,7 +24,7 @@ from PyQt5.QtCore import QByteArray, Qt, QTimer
 from PyQt5.QtGui import QColor, QFont, QKeySequence, QTextCursor
 from PyQt5.QtWidgets import (
     QAbstractItemView, QComboBox, QHBoxLayout, QShortcut, QHeaderView, QLabel, QLineEdit, QPushButton, QSizePolicy,
-    QSplitter, QStyledItemDelegate, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
+    QSplitter, QStackedWidget, QStyledItemDelegate, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
 try:
@@ -64,6 +64,8 @@ from ..dialog.format import (
     cycle_values, find_cycle_block, format_cycle_block, norm_value, parse_range,
 )
 from .frame import Workspace
+
+_TOOL_RX = re.compile(r'^\s*\d*\s*/?\s*(TOOL\s+(?:CALL|DEF))\b\s*("[^"]*"|\d+(?:\.\d+)?|[A-Za-z_][\w.\-]*)?', re.I)
 from .helpimages import help_svg
 
 _CYC = re.compile(r"^\s*\d*\s*CYCL DEF\s+(\d+)", re.I)
@@ -157,7 +159,13 @@ class CycleFormWS(Workspace):
         super().__init__(ctrl)
         self.head_label.setText(self.title)
         self.pws = program_ws
-        lay = QVBoxLayout(self.body)
+        outer = QVBoxLayout(self.body)
+        outer.setContentsMargins(0, 0, 0, 0)
+        self.stack = QStackedWidget()
+        outer.addWidget(self.stack)
+        self.cycle_page = QWidget()
+        self.stack.addWidget(self.cycle_page)
+        lay = QVBoxLayout(self.cycle_page)
         lay.setContentsMargins(6, 6, 6, 6)
         self.caption = QLabel(_t("Cursor auf einen CYCL DEF-Satz setzen oder Zyklus einfügen"))
         self.caption.setFont(QFont("DejaVu Sans", 12, QFont.Bold))
@@ -255,6 +263,17 @@ class CycleFormWS(Workspace):
         self._step_timer.setSingleShot(True)
         self._step_timer.setInterval(0)
         self._step_timer.timeout.connect(lambda: self.step(+1, edit=True))
+        # Werkzeugauswahl, solange der Cursor auf TOOL CALL / TOOL DEF steht
+        from .tooltables import ToolPicker
+
+        self.tool_page = QWidget()
+        tl2 = QVBoxLayout(self.tool_page)
+        tl2.setContentsMargins(6, 6, 6, 6)
+        self.picker = ToolPicker(ctrl)
+        self.picker.picked.connect(self.take_tool)
+        tl2.addWidget(self.picker)
+        self.stack.addWidget(self.tool_page)
+        self._tool_line = None
         self.pws.edit.cursorPositionChanged.connect(self._cursor_moved)
         self._set_buttons(False)
         self._show_image(None, None)
@@ -298,10 +317,36 @@ class CycleFormWS(Workspace):
             self.pws.edit.setTextCursor(QTextCursor(blk))
 
     # --------------------------------------------------------------- Satz laden
+    def _tool_call_on(self, line):
+        """Steht in der Zeile ein TOOL CALL/TOOL DEF? -> (Werkzeug-Text oder "", Spanne im Text) sonst None."""
+        blk = self.pws.edit.document().findBlockByNumber(line)
+        m = _TOOL_RX.match(blk.text()) if blk.isValid() else None
+        if not m:
+            return None
+        v = m.group(2) or ""
+        if not v or v.upper() in ("X", "Y", "Z"):    # nur Spindelachse, noch kein Werkzeug
+            return "", (m.end(1), m.end(1))
+        return v, m.span(2)
+
     def _cursor_moved(self):
         if self._updating:
             return
         line = self.pws.edit.textCursor().blockNumber()
+        tc = self._tool_call_on(line)
+        if tc is not None:
+            if self.block is not None:
+                self._clear()
+            if self._tool_line != (line, tc[0]):
+                self._tool_line = (line, tc[0])
+                self.picker.caption.setText(_t("Werkzeug wählen – Doppelklick oder „Werkzeug übernehmen“"))
+                self.picker.show_for(tc[0])
+            self.stack.setCurrentWidget(self.tool_page)
+            self.head_label.setText(_t("Werkzeuge"))
+            return
+        if self._tool_line is not None:
+            self._tool_line = None
+            self.stack.setCurrentWidget(self.cycle_page)
+            self.head_label.setText(self.title)
         lines = self._lines()
         blk = find_cycle_block(lines, line)
         if blk is None:
@@ -327,6 +372,26 @@ class CycleFormWS(Workspace):
                     self._updating = False
                     self._show_param(q)
                 break
+
+    def take_tool(self, t: int):
+        """Gewähltes Werkzeug in den TOOL CALL übernehmen (im laufenden Dialog als Eingabe)."""
+        pws = self.pws
+        dlg = getattr(pws, "dlg", None)
+        if dlg is not None and dlg["draft"].steps[dlg["i"]].key == "T":
+            pws.dbar.input.setText(str(t))
+            pws.dialog_action("ENT")
+            return
+        line = pws.current_line()
+        tc = self._tool_call_on(line)
+        if tc is None:
+            return
+        text = pws.edit.document().findBlockByNumber(line).text()
+        a, b = tc[1]
+        new = text[:a] + (" " if a == b else "") + str(t) + text[b:]
+        pws._replace_line(line, new)
+        self._tool_line = None
+        pws.edit.setTextCursor(QTextCursor(pws.edit.document().findBlockByNumber(line)))
+        pws.set_status(_t("Werkzeug {0} übernommen").format(t))
 
     def _clear(self):
         self._last_key = None  # sonst wird derselbe Zyklus beim Zurückkehren nicht neu geladen

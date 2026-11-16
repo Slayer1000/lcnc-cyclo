@@ -107,6 +107,10 @@ steht höchstens auf einem Platz.
 Platz ergeben eine Fehlermeldung. Das gilt für Wechsler und für Handwechsel gleichermaßen – beim
 Handwechsel ist die Platznummer einfach die Nummer, die LinuxCNC beim Wechsel anzeigt.
 
+Änderungen in Werkzeugverwaltung und Platztabelle gelten für die Übersetzung **sofort**, auch vor dem
+Speichern. Ein Programm starten (oder Satzvorlauf) geht aber erst nach *Speichern* – vorher kennt
+LinuxCNC die neuen Plätze nicht.
+
 *Speichern* schreibt die Datenbank und erzeugt daraus die LinuxCNC-Werkzeugtabelle
 (`[EMCIO] TOOL_TABLE`) neu (Kommentar mit Name und `DB=`-Nummer); LinuxCNC lädt sie danach neu.
 Die Tabelle von LinuxCNC nicht mehr von Hand bearbeiten.

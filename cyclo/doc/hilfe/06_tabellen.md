@@ -65,10 +65,17 @@ meldet das als Hinweis.
 
 ### Werkzeugvermessung (Voreinstellgerät)
 
-Das Werkzeugvoreinstellgerät (Zoller) legt nach jeder Messung eine XML-Datei in den Ordner
+Das Werkzeugvoreinstellgerät (z. B. Zoller, Haimer usw.) legt nach jeder Messung eine Datei in den
+Ordner
 **Werkzeugvermessung** (`[CYCLO] PRESETTER_DIR`, Standard: Ordner `Werkzeugvermessung` neben der INI;
 der Ordner wird beim Start angelegt). LCNC-Cyclo schaut alle 2 Sekunden hinein und übernimmt neue Dateien
-**automatisch**:
+**automatisch**.
+
+Derzeit wird das XML-Format von **Zoller** unterstützt (Angaben unten beziehen sich darauf). Andere
+Hersteller lassen sich einbinden, sofern ihr Gerät die Messwerte in einem lesbaren Format ausgibt
+(z. B. XML, CSV oder ähnlich).
+
+Zoller-XML:
 
 * `TNo` ist die Werkzeugnummer in der Werkzeugverwaltung (beliebig groß, z. B. 9952).
 * Länge (Z, `CalculatedActualRD`) → **L**, Durchmesser (X, `CalculatedActualDA`) → **R** = D/2.

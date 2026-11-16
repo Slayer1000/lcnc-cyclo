@@ -27,6 +27,15 @@ Nummern** (z. B. 9952). LinuxCNC selbst sieht nur die Werkzeuge, die auf einem *
 | DL, DR, DR2 | Verschleißkorrekturen (werden zu L, R, R2 addiert) |
 | NMAX, CUT | Maximaldrehzahl, Schneidenzahl |
 | TIME1, CUR_TIME, TL, RT | Standzeit, aktuelle Zeit, gesperrt, Schwesterwerkzeug |
+| TMAT | Schneidstoff (HM, HSS …) für die allgemeine Schnittdatentabelle |
+| MFR, ORDER | Hersteller, Bestellnummer (z. B. aus dem Import) |
+
+**Schnittwerte am Werkzeug:** In der Gruppe *Technologie* lassen sich je Werkzeug beliebig viele
+**Schnittdaten-Presets** hinterlegen – Name, Werkstoff (Name, Gruppe wie N1 oder leer = alle),
+Bearbeitung, vc, fz bzw. f/U, n, F, F Eintauchen, Kühlung; *+ Preset* / *− Preset* fügt hinzu bzw.
+löscht. Beim `TOOL CALL` schlägt die Werkzeugauswahl daraus S und F für den Werkstoff des Programms
+vor (siehe [Schnittdaten](#schnittdaten)). Beim Import einer Fusion-Werkzeugbibliothek werden die
+Presets aus Fusion übernommen.
 
 Funktionen: *Neues Werkzeug*, *Kopieren*, *Löschen*, *Platz zuweisen…*, *Werkzeuge importieren…* (DIN 4000, Fusion),
 *Verwerfen*, *Speichern*.

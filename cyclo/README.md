@@ -46,6 +46,13 @@ Referenz anfahren* → *Alle Achsen* → *Programmlauf* → *Programm wählen* �
 * Simulation: Linien, **Abtrag** (Werkstück), **Maschine**, Soll-Ist mit STL
 * Prüfungen: Endschalter, Eilgang im Material, Schaft/Halter, Kopf/Tisch-Kollision
 * Sim-Maschinen: 4-Achs XYZ+B-Schwenkkopf (eigene Kinematik), 5-Achs XYZAC
+* Werkzeugverwaltung mit beliebigen Nummern, Platztabelle, Schwesterwerkzeugen und **Schnittwerten
+  direkt am Werkzeug** (Presets je Werkstoff); Import von Herstellerdaten (DIN 4000) und
+  Fusion-Werkzeugbibliotheken; Messwerte vom Voreinstellgerät (Zoller-XML) automatisch übernehmen
+* Schnittdaten: Werkstoffe (P/M/K/N/S/H), Schnittdatentabelle; S und F beim `TOOL CALL` aus `WMAT`
+* Antasten (Kante, Ecke, Bohrung/Zapfen, Nut/Steg, Rechteck, Drehung, Kugel, Taster kalibrieren)
+* **AMC – Automated Machine Calibration**: Kalibrieraufbau mit Messkugel, Tasterlänge über
+  plangefräste Fläche, Kinematik des Schwenkkopfs (Pivot-Länge, B-Nullpunkt) automatisch messen
 
 ## Mit LinuxCNC (4-Achs-Maschine XYZ+B)
 

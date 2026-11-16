@@ -1,4 +1,4 @@
-"""Manuell → Kalibrieren: Kalibrieraufbau, Tasterlänge über gefräste Fläche, Taster an der Kugel,
+"""Manuell → AMC (Automated Machine Calibration): Kalibrieraufbau, Tasterlänge über gefräste Fläche, Taster an der Kugel,
 Kinematik (Schwenkkopf B) an der Messkugel."""
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def _num(ed, default=None):
 
 
 class CalibWS(Workspace):
-    title = _t("Kalibrieren")
+    title = "AMC – Automated Machine Calibration"
     key = "calib"
 
     def __init__(self, ctrl):

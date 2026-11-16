@@ -1115,12 +1115,6 @@ class MainWindow(QMainWindow):
                 mk, mg,
                 fbutton(_t("Speichern"), lambda: c.save_doc(c.mdi_doc)),
             ]),
-            Application("calib", _t("Kalibrieren"), [[self.calib_ws], [PositionsWS(c, compact=True), self.calib_sim]],
-                        functions=[
-                fbutton(_t("Abbrechen"), c.cancel_probe),
-                None,
-                fbutton(_t("Tastsystem\neinwechseln"), self._probe_tool_change),
-            ]),
             Application("probe", _t("Antasten"), [[self.probe_ws], [PositionsWS(c, compact=True), self.probe_res]],
                         functions=[
                 fbutton(_t("Antasten\nstarten"), self.probe_ws.start),
@@ -1134,6 +1128,12 @@ class MainWindow(QMainWindow):
                 fbutton(_t("Alle Achsen"), lambda: c.backend.home(-1)),
                 None,
                 *[fbutton(_t('Achse {0}').format(a), lambda _=False, j=i: c.backend.home(j)) for i, a in enumerate(c.axes)],
+            ]),
+            Application("calib", "AMC", [[self.calib_ws], [PositionsWS(c, compact=True), self.calib_sim]],
+                        functions=[
+                fbutton(_t("Abbrechen"), c.cancel_probe),
+                None,
+                fbutton(_t("Tastsystem\neinwechseln"), self._probe_tool_change),
             ]),
         ]
         self._add_mode("manual", manual_apps)

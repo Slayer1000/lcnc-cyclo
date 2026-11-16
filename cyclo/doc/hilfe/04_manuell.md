@@ -92,9 +92,11 @@ Einstellungen (INI, Abschnitt `[CYCLO]`):
 | `PROBE_SEARCH` | 20 | maximaler Antastweg mm |
 | `PROBE_RETRACT` | 2 | Rückzug mm |
 
-## Kalibrieren (Kalibrieraufbau und Kinematik)
+## AMC – Automated Machine Calibration (Kalibrieraufbau und Kinematik)
 
-![Kalibrieren](bilder/kalibrieren.png)
+![AMC](bilder/kalibrieren.png)
+
+Reiter **AMC** (letzter Reiter im Handbetrieb).
 
 Ausmessen der Maschinenkinematik an einer Messkugel – bei einem Schwenkkopf B die Pivot-Länge
 (Spindelnase bis B-Drehachse) und der B-Nullpunkt. Der Kalibrieraufbau besteht aus einem Alu-Klotz

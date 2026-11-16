@@ -61,7 +61,8 @@ def visible_fields(key, p):
          "slot": ["kind", "axis"] + ([] if inside else ["w", "depth", "safety"]),
          "rect": ["kind"] + ([] if inside else ["w", "h", "depth", "safety"]),
          "rotation": ["dir", "dist"],
-         "calib": ["calib"] + (["ring"] if p.get("kind", "radius") == "radius" else ["zref"])}[key]
+         "calib": ["calib"] + (["ring"] if p.get("kind", "radius") == "radius" else ["zref"]),
+         "sphere": ["points", "d", "safety"]}[key]
     return f + ["search", "feed", "retract"]
 
 
@@ -160,6 +161,18 @@ def draw_method(p: QPainter, key: str, prm: dict, w: float, h: float):
             p.drawLine(st, b)
             _arrow(p, a, QPointF(a.x() - 7 * sx, a.y()))
             _arrow(p, b, QPointF(b.x(), b.y() + 7 * sy))
+    elif key == "sphere":
+        p.setPen(QPen(PART_EDGE, 2))
+        p.setBrush(PART)
+        p.drawRect(QRectF(46, 70, 8, 25))                         # Stiel
+        g = QPainterPath()
+        g.addEllipse(P(50, 52), 22, 22)
+        _part(p, g)
+        _probe(p, P(50, 86), pr)
+        _arrow(p, P(50, 80), P(50, 76))
+        for sx in (-1, 1):
+            _probe(p, P(50 + 34 * sx, 48), pr)
+            _arrow(p, P(50 + 29 * sx, 48), P(50 + 24 * sx, 48))
     elif key in ("circle", "calib"):
         if key == "calib" and prm.get("kind", "radius") == "length":
             _part(p, QRectF(10, 60, 80, 30))
@@ -430,7 +443,8 @@ class ProbeWS(Workspace):
 
 RESULT_KEYS = [("X", N_("Mitte / Position X")), ("Y", N_("Mitte / Position Y")), ("Z", N_("Position Z")),
                ("D", N_("Durchmesser")), ("W", N_("Breite X / Nutbreite")), ("H", N_("Breite Y")),
-               ("ROT", N_("Drehung (°)")), ("R", N_("Kugelradius")), ("DL", N_("Längenabweichung"))]
+               ("ROT", N_("Drehung (°)")), ("R", N_("Kugelradius")), ("RB", N_("Tasterradius an der Kugel")),
+               ("DL", N_("Längenabweichung"))]
 SETTABLE = ("X", "Y", "Z", "ROT")
 
 
@@ -531,7 +545,7 @@ class ProbeResultWS(Workspace):
         return self.ctrl.apply_probe(self.result, soll, self.target.currentData())
 
     def save_calibration(self):
-        if not self.result or not ({"R", "DL"} & set(self.result.values)):
+        if not self.result or not ({"R", "RB", "DL"} & set(self.result.values)):
             self.ctrl.notify("info", _t("Zuerst das Tastsystem kalibrieren"))
             return False
         return self.ctrl.apply_probe_calibration(self.result)

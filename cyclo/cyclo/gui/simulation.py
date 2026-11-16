@@ -58,6 +58,7 @@ class SimView(QWidget):
         self.zmap: ZMap | None = None
         self.diff = None
         self.machine = None
+        self.fixture = None
         self.joints = {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": 0.0}
         self.tool_len = 0.0
         self.show_paths = True
@@ -385,6 +386,8 @@ class SimView(QWidget):
                 vb = (box[0] + 5, box[1] - 10, box[2] - fh, box[3] - 5, box[4] + 10, box[2])
                 for poly in _part_faces(Part(_t("Spannmittel"), "base", "box", vb)):
                     faces.append((self._depth(np.mean(poly, axis=0), center), poly, (0.35, 0.45, 0.62), 0.9))
+        for poly, col in fixture_faces(m, getattr(self, "fixture", None), self.joints):
+            faces.append((self._depth(np.mean(poly, axis=0), center), poly, col, 0.95))
         faces.sort(key=lambda f: -f[0])
         p.setPen(QPen(QColor(0, 0, 0, 60), 0.6) if len(faces) < 1500 else Qt.NoPen)
         for _, pts, col, shade in faces:
@@ -421,6 +424,42 @@ class SimView(QWidget):
         f = 1.15 if e.angleDelta().y() > 0 else 1 / 1.15
         self.zoom = max(0.1, min(50.0, self.zoom * f))
         self.update()
+
+
+def fixture_faces(m, fx, joints):
+    """Kalibrieraufbau (Klotz, Stiel, Kugel) in der Maschinenansicht; fährt mit dem Tisch.
+    Ohne Einmessung: mittig auf dem Tisch."""
+    from ..machines import Part
+
+    if fx is None or m is None or not getattr(fx, "show", True):
+        return []
+    bx, by, bz = fx.block
+    c = fx.corner
+    if c and None not in c:
+        cx, cy, cz = c
+    else:
+        tx, ty = getattr(m, "table_center", (0.0, 0.0))
+        cx, cy, cz = tx - bx / 2, ty - by / 2, m.table_top + bz
+    sh = (cx - joints.get("X", 0.0), cy - joints.get("Y", 0.0), cz)
+    out = []
+    blk = Part("Klotz", "base", "box", (sh[0], sh[1], sh[2] - bz, sh[0] + bx, sh[1] + by, sh[2]))
+    out += [(f, (0.80, 0.82, 0.86)) for f in _part_faces(blk)]
+    x0, y0, fw, fh = fx.face
+    pl = Part("Planfläche", "base", "box", (sh[0] + x0, sh[1] + y0, sh[2], sh[0] + x0 + fw, sh[1] + y0 + fh,
+                                              sh[2] + 0.3))
+    out += [(f, (0.55, 0.75, 0.90)) for f in _part_faces(pl)]
+    sx, sy, sz = (sh[0] + fx.sphere[0], sh[1] + fx.sphere[1], sh[2] + fx.sphere[2])
+    rs = fx.sphere_d / 2
+    stem = Part("Stiel", "base", "cyl_z", (0.0, fx.stem_d / 2, sz - sh[2] - rs * 0.6, fx.stem_d / 2),
+                origin=(sx, sy, sh[2]))
+    out += [(f, (0.45, 0.45, 0.48)) for f in _part_faces(stem)]
+    n = 6                                   # Kugel als Stapel aus Kegelstümpfen
+    for k in range(n):
+        a1, a2 = math.pi * (k / n - 0.5), math.pi * ((k + 1) / n - 0.5)
+        ball = Part("Kugel", "base", "cyl_z", (rs * math.sin(a1), max(rs * math.cos(a1), 0.01),
+                                              rs * math.sin(a2), max(rs * math.cos(a2), 0.01)), origin=(sx, sy, sz))
+        out += [(f, (0.92, 0.92, 0.95)) for f in _part_faces(ball)]
+    return out
 
 
 def _part_faces(part):
@@ -511,6 +550,9 @@ class SimulationWS(Workspace):
         lay.setContentsMargins(0, 0, 0, 0)
         self.view = SimView(ctrl.palette)
         self.view.machine = getattr(ctrl, "machine", None)
+        self.view.fixture = getattr(ctrl, "fixture", None)
+        if hasattr(ctrl, "fixtureChanged"):
+            ctrl.fixtureChanged.connect(self.view.update)
         self.view.show_envelope = self.btn_env.isChecked()
         for k, a in self._view_actions.items():
             self._view_option(k, a.isChecked())

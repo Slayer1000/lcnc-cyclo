@@ -1,0 +1,421 @@
+"""Manuell → Kalibrieren: Kalibrieraufbau, Tasterlänge über gefräste Fläche, Taster an der Kugel,
+Kinematik (Schwenkkopf B) an der Messkugel."""
+
+from __future__ import annotations
+
+import os
+
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QFont
+from PyQt5.QtWidgets import (
+    QComboBox, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPushButton, QStackedWidget,
+    QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
+)
+
+from .. import kincalib as K
+from ..i18n import N_, _t
+from .frame import Workspace
+
+STEPS = [
+    ("setup", N_("1  Aufbau beschreiben")),
+    ("locate", N_("2  Aufbau einmessen")),
+    ("face", N_("3  Planfläche fräsen")),
+    ("length", N_("4  Tasterlänge")),
+    ("sphere", N_("5  Taster an der Kugel")),
+    ("kin", N_("6  Kinematik (B-Achse)")),
+]
+
+
+def _num(ed, default=None):
+    t = ed.text().strip().replace(",", ".")
+    if not t:
+        return default
+    return float(t)
+
+
+class CalibWS(Workspace):
+    title = _t("Kalibrieren")
+    key = "calib"
+
+    def __init__(self, ctrl):
+        super().__init__(ctrl)
+        self.head_label.setText(self.title)
+        self.fx = ctrl.fixture
+        self._pending = None
+        self.samples: list = []      # Kinematik: (B, Kugelmitte x, y, z)
+        lay = QHBoxLayout(self.body)
+        lay.setContentsMargins(8, 8, 8, 8)
+        self.steps = QListWidget()
+        self.steps.setFixedWidth(250)
+        f = self.steps.font()
+        f.setPointSize(11)
+        self.steps.setFont(f)
+        for _k, name in STEPS:
+            self.steps.addItem(_t(name))
+        lay.addWidget(self.steps)
+        right = QVBoxLayout()
+        self.stack = QStackedWidget()
+        right.addWidget(self.stack, 1)
+        self.status = QLabel("")
+        self.status.setWordWrap(True)
+        self.status.setTextFormat(Qt.RichText)
+        right.addWidget(self.status)
+        lay.addLayout(right, 1)
+        for k, _n in STEPS:
+            self.stack.addWidget(getattr(self, f"_page_{k}")())
+        self.steps.currentRowChanged.connect(self._show)
+        self.steps.setCurrentRow(0)
+        ctrl.probeFinished.connect(self._probe_done)
+        self._refresh()
+
+    # ------------------------------------------------------------ Seiten
+    def _page(self, text):
+        w = QWidget()
+        v = QVBoxLayout(w)
+        lab = QLabel(text)
+        lab.setWordWrap(True)
+        lab.setTextFormat(Qt.RichText)
+        v.addWidget(lab)
+        return w, v
+
+    def _btn(self, v, text, fn, primary=False):
+        b = QPushButton(text)
+        b.setMinimumHeight(38)
+        if primary:
+            b.setStyleSheet("QPushButton { background: #2f7d32; color: white; font-weight: bold; }")
+        b.clicked.connect(fn)
+        v.addWidget(b)
+        return b
+
+    def _page_setup(self):
+        w, v = self._page(_t("Maße des Kalibrieraufbaus: Alu-Klotz mit Planfläche und Messkugel auf Stiel. Alle "
+                             "Lagen beziehen sich auf die Klotzecke X−/Y− an der Oberkante."))
+        g = QGridLayout()
+        self.ed = {}
+        rows = [("block", _t("Klotz X / Y / Z"), 3), ("face", _t("Planfläche X0 / Y0 / Länge / Breite"), 4),
+                ("depth", _t("Abfräsen um"), 1), ("sphere_d", _t("Kugeldurchmesser"), 1),
+                ("sphere", _t("Kugelmitte X / Y / Z über Oberkante"), 3), ("stem_d", _t("Stieldurchmesser"), 1)]
+        for r, (k, lab, n) in enumerate(rows):
+            g.addWidget(QLabel(lab), r, 0)
+            eds = []
+            for i in range(n):
+                e = QLineEdit()
+                e.setAlignment(Qt.AlignRight)
+                e.setMaximumWidth(100)
+                g.addWidget(e, r, 1 + i)
+                eds.append(e)
+            self.ed[k] = eds
+        v.addLayout(g)
+        self.setup_warn = QLabel("")
+        self.setup_warn.setWordWrap(True)
+        self.setup_warn.setStyleSheet("color: #c0392b")
+        v.addWidget(self.setup_warn)
+        self._btn(v, _t("Übernehmen und speichern"), self.save_setup, True)
+        v.addStretch(1)
+        return w
+
+    def _page_locate(self):
+        w, v = self._page(_t("Tastsystem einwechseln. <b>Ecke:</b> Taster diagonal vor die Klotzecke X−/Y− fahren, "
+                             "etwa 10 mm Abstand, unter die Oberkante. <b>Oberkante:</b> Taster über die Planfläche "
+                             "fahren. Danach den Bezugspunkt auf die Klotzecke setzen – das Planfräsprogramm "
+                             "arbeitet darin."))
+        self._btn(v, _t("Ecke X−/Y− antasten"), lambda: self._probe("corner", {"corner": "--", "offset": 10.0,
+                                                                                 "inside": False}), True)
+        self._btn(v, _t("Oberkante antasten (Z−)"), lambda: self._probe("top", {"dir": "Z-"}), True)
+        self._btn(v, _t("Bezugspunkt auf Klotzecke setzen (X0 Y0 Z0)"), self.set_datum_corner)
+        self.locate_lbl = QLabel("")
+        v.addWidget(self.locate_lbl)
+        v.addStretch(1)
+        return w
+
+    def _page_face(self):
+        w, v = self._page(_t("Mit einem vermessenen Kalibrierfräser wird die Planfläche abgefräst. Das Programm "
+                             "arbeitet im Bezugspunkt Klotzecke (Schritt 2). Nach dem Fräsen hier bestätigen – die "
+                             "Höhe der Fläche ist dann genau bekannt."))
+        fl = QFormLayout()
+        self.tool_box = QComboBox()
+        fl.addRow(_t("Kalibrierfräser"), self.tool_box)
+        self.ed_s, self.ed_f = QLineEdit(), QLineEdit()
+        fl.addRow(_t("Drehzahl S"), self.ed_s)
+        fl.addRow(_t("Vorschub F"), self.ed_f)
+        v.addLayout(fl)
+        self.tool_box.currentIndexChanged.connect(lambda _i: self._suggest_sf())
+        self._btn(v, _t("Planfräsprogramm erzeugen und im Programmlauf wählen"), self.make_face_program, True)
+        self._btn(v, _t("Fläche ist gefräst – Höhe übernehmen"), self.face_done)
+        self.face_lbl = QLabel("")
+        v.addWidget(self.face_lbl)
+        v.addStretch(1)
+        return w
+
+    def _page_length(self):
+        w, v = self._page(_t("Tastsystem einwechseln und über die gefräste Fläche fahren (wenige mm). Gemessen wird "
+                             "die Abweichung der Tasterlänge; „Kalibrierung speichern“ trägt die neue Länge L in die "
+                             "Werkzeugverwaltung ein."))
+        self._btn(v, _t("Länge messen"), self.measure_length, True)
+        self._btn(v, _t("Kalibrierung speichern"), self.save_probe_cal)
+        self.len_lbl = QLabel("")
+        v.addWidget(self.len_lbl)
+        v.addStretch(1)
+        return w
+
+    def _page_sphere(self):
+        w, v = self._page(_t("Taster mittig über die Kugel fahren, etwa 10 mm über die Oberkante. Gemessen wird oben "
+                             "und rundum am Äquator. Ergebnis: Kugelmitte und wirksamer Tasterradius. Nach dem "
+                             "Speichern einmal wiederholen – die Mitte stimmt dann genau."))
+        self._btn(v, _t("Kugel antasten"), lambda: self._probe("sphere", {"d": self.fx.sphere_d, "safety": 5.0,
+                                                                          "points": 4}), True)
+        self._btn(v, _t("Tasterradius speichern"), self.save_probe_cal)
+        self.sph_lbl = QLabel("")
+        v.addWidget(self.sph_lbl)
+        v.addStretch(1)
+        return w
+
+    def _page_kin(self):
+        w, v = self._page(_t("TCP einschalten (M128), Kugel bei B=0 messen, dann bei weiteren B-Winkeln (z. B. −45, "
+                             "−20, +20, +45): B schwenken, Taster wieder über die Kugel fahren, „Kugel bei aktuellem "
+                             "B messen“. Ist die Kinematik richtig, bleibt die Kugelmitte stehen; aus ihrer Wanderung "
+                             "folgen Pivot-Länge und B-Nullpunkt."))
+        self._btn(v, _t("Kugel bei aktuellem B messen"), lambda: self._probe(
+            "kin", {"d": self.fx.sphere_d, "safety": 5.0, "points": 4}), True)
+        self.kin_tbl = QTableWidget(0, 4)
+        self.kin_tbl.setHorizontalHeaderLabels(["B", "X", "Y", "Z"])
+        self.kin_tbl.verticalHeader().hide()
+        v.addWidget(self.kin_tbl, 1)
+        row = QHBoxLayout()
+        b1 = QPushButton(_t("Auswerten"))
+        b1.clicked.connect(self.evaluate)
+        b2 = QPushButton(_t("Messungen löschen"))
+        b2.clicked.connect(self.clear_samples)
+        row.addWidget(b1)
+        row.addWidget(b2)
+        v.addLayout(row)
+        self.kin_lbl = QLabel("")
+        self.kin_lbl.setWordWrap(True)
+        self.kin_lbl.setTextFormat(Qt.RichText)
+        big = QFont()
+        big.setPointSize(12)
+        self.kin_lbl.setFont(big)
+        v.addWidget(self.kin_lbl)
+        return w
+
+    # ------------------------------------------------------------ Anzeige
+    def _show(self, i):
+        self.stack.setCurrentIndex(i)
+        if STEPS[i][0] == "face":
+            self._fill_tools()
+
+    def _refresh(self):
+        fx = self.fx
+        for k, eds in self.ed.items():
+            val = getattr(fx, k)
+            vals = val if isinstance(val, (tuple, list)) else (val,)
+            for e, x in zip(eds, vals):
+                e.setText(f"{x:g}")
+        self.setup_warn.setText("\n".join(fx.check()))
+        done = {"setup": not fx.check(), "locate": fx.corner is not None, "face": fx.face_z is not None,
+                "sphere": fx.sphere_center is not None, "kin": len(self.samples) >= 3}
+        for i, (k, name) in enumerate(STEPS):
+            self.steps.item(i).setText(("✓ " if done.get(k) else "    ") + _t(name))
+        c = fx.corner
+        self.locate_lbl.setText(_t("Klotzecke (Maschine): X{0:.3f} Y{1:.3f} Z{2:.3f}").format(*c) if c and None not in c
+                                else _t("Noch nicht eingemessen"))
+        self.face_lbl.setText(_t("Gefräste Fläche bei Z{0:.4f} (Maschine)").format(fx.face_z) if fx.face_z is not None
+                              else "")
+        sc = fx.sphere_center
+        self.sph_lbl.setText(_t("Kugelmitte (Maschine): X{0:.4f} Y{1:.4f} Z{2:.4f}").format(*sc) if sc else "")
+        self.kin_tbl.setRowCount(len(self.samples))
+        for r, smp in enumerate(self.samples):
+            for c_, val in enumerate(smp):
+                it = QTableWidgetItem(f"{val:+.4f}" if c_ else f"{val:+.3f}")
+                it.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                self.kin_tbl.setItem(r, c_, it)
+
+    def _say(self, text, error=False):
+        self.status.setText(("<b style='color:#c0392b'>" if error else "<b>") + text + "</b>")
+
+    # ------------------------------------------------------------ Aktionen
+    def save_setup(self):
+        try:
+            fx = self.fx
+            fx.block = tuple(_num(e) for e in self.ed["block"])
+            fx.face = tuple(_num(e) for e in self.ed["face"])
+            fx.depth = _num(self.ed["depth"][0])
+            fx.sphere_d = _num(self.ed["sphere_d"][0])
+            fx.sphere = tuple(_num(e) for e in self.ed["sphere"])
+            fx.stem_d = _num(self.ed["stem_d"][0])
+        except (TypeError, ValueError):
+            self._say(_t("Bitte alle Maße als Zahl eingeben"), True)
+            return False
+        self.ctrl.save_fixture()
+        self._refresh()
+        warn = fx.check()
+        self._say("; ".join(warn) if warn else _t("Aufbau gespeichert"), bool(warn))
+        return not warn
+
+    def _machine_point(self, wcs, st=None):
+        st = st or self.ctrl.backend.poll()
+        return tuple(wcs[i] + st.g5x_offset[i] for i in range(3))
+
+    def _probe(self, what, params):
+        key = {"top": "edge", "kin": "sphere", "length": "calib"}.get(what, what)
+        if self.ctrl.start_probe(key, params):
+            self._pending = what
+            self._say(_t("Antasten läuft …"))
+            return True
+        return False
+
+    def _probe_done(self, result, error):
+        what, self._pending = self._pending, None
+        if what is None:
+            return
+        if error:
+            self._say(error, True)
+            return
+        st = self.ctrl.backend.poll()
+        v = result.values
+        fx = self.fx
+        self.last = result
+        if what == "corner":
+            mp = self._machine_point((v["X"], v["Y"], 0.0), st)
+            z = fx.corner[2] if fx.corner else None
+            fx.corner = (mp[0], mp[1], z)
+        elif what == "top":
+            z = self._machine_point((0, 0, v["Z"]), st)[2]
+            fx.corner = (fx.corner[0], fx.corner[1], z) if fx.corner else (None, None, z)
+        elif what == "length":
+            self.len_lbl.setText(_t("Längenabweichung {0:+.4f} mm – „Kalibrierung speichern“ übernimmt sie").format(
+                v["DL"]))
+        elif what == "sphere":
+            fx.sphere_center = self._machine_point((v["X"], v["Y"], v["Z"]), st)
+        elif what == "kin":
+            b = st.actual["XYZABCUVW".index("B")] if "B" in self.ctrl.axes else 0.0
+            self.samples.append((b, v["X"], v["Y"], v["Z"]))
+        self.ctrl.save_fixture()
+        self._refresh()
+        self._say(result.text)
+
+    def set_datum_corner(self):
+        c = self.fx.corner
+        if not c or None in c:
+            self._say(_t("Erst Ecke und Oberkante antasten"), True)
+            return False
+        st = self.ctrl.backend.poll()
+        vals = {a: st.actual[i] - (c[i] - st.g5x_offset[i]) for i, a in enumerate("XYZ")}
+        return self.ctrl.set_datum(vals)
+
+    def _fill_tools(self):
+        cur = self.tool_box.currentData()
+        self.tool_box.blockSignals(True)
+        self.tool_box.clear()
+        db = self.ctrl.tooldb
+        for t, d in sorted(db.tools.items()):
+            if d.get("TYPE") in ("endmill", "torus", "face"):
+                self.tool_box.addItem(f"T{t} {d.get('NAME', '')}  Ø{2 * float(d.get('R') or 0):g}", t)
+        i = self.tool_box.findData(self.fx.cal_tool if cur is None else cur)
+        self.tool_box.setCurrentIndex(max(0, i))
+        self.tool_box.blockSignals(False)
+        self._suggest_sf()
+
+    def _suggest_sf(self):
+        from ..cutdata import CutDataError, suggest
+
+        t = self.tool_box.currentData()
+        d = self.ctrl.tooldb.tools.get(t) if t is not None else None
+        s, f = 3000, 600
+        if d is not None:
+            try:
+                r = suggest(self.ctrl.cutdata, d, "AlMg3")
+                if r:
+                    s, f = r[0], r[1]
+            except CutDataError:
+                pass
+        self.ed_s.setText(str(s))
+        self.ed_f.setText(str(f))
+
+    def make_face_program(self):
+        t = self.tool_box.currentData()
+        if t is None:
+            self._say(_t("Keinen Kalibrierfräser gewählt (Fräser in der Werkzeugverwaltung anlegen)"), True)
+            return None
+        if self.fx.check():
+            self._say("; ".join(self.fx.check()), True)
+            return None
+        if self.ctrl.tooldb.pocket_of(t) is None and self.ctrl.tooldb.tools:
+            self._say(_t("Werkzeug {0} steht auf keinem Platz").format(t), True)
+            return None
+        try:
+            s, f = int(_num(self.ed_s, 3000)), int(_num(self.ed_f, 600))
+        except ValueError:
+            self._say(_t("S und F als Zahl eingeben"), True)
+            return None
+        self.fx.cal_tool = t
+        self.ctrl.save_fixture()
+        path = os.path.join(self.ctrl.program_dir, "KALIBRIERUNG_PLANEN.h")
+        try:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(K.face_program(self.fx, t, s, f) + "\n")
+        except OSError as e:
+            self._say(str(e), True)
+            return None
+        self.ctrl.select_run_doc(path)
+        self._say(_t("Programm {0} erzeugt und gewählt – im Bezugspunkt Klotzecke starten").format(
+            os.path.basename(path)))
+        return path
+
+    def face_done(self):
+        c = self.fx.corner
+        if not c or c[2] is None:
+            self._say(_t("Erst die Oberkante antasten (Schritt 2)"), True)
+            return False
+        self.fx.face_z = c[2] - self.fx.depth
+        self.ctrl.save_fixture()
+        self._refresh()
+        self._say(_t("Gefräste Fläche bei Z{0:.4f} (Maschine) übernommen").format(self.fx.face_z))
+        return True
+
+    def measure_length(self):
+        if self.fx.face_z is None:
+            self._say(_t("Erst die Planfläche fräsen (Schritt 3)"), True)
+            return False
+        st = self.ctrl.backend.poll()
+        return self._probe("length", {"kind": "length", "zref": self.fx.face_z - st.g5x_offset[2]})
+
+    def save_probe_cal(self):
+        r = getattr(self, "last", None)
+        if r is None or not ({"DL", "RB"} & set(r.values)):
+            self._say(_t("Erst messen"), True)
+            return False
+        return self.ctrl.apply_probe_calibration(r)
+
+    def clear_samples(self):
+        self.samples.clear()
+        self.kin_lbl.setText("")
+        self._refresh()
+
+    def evaluate(self):
+        m = self.ctrl.machine
+        zero = [s for s in self.samples if abs(s[0]) < 1e-3]
+        if not zero or len(self.samples) < 3:
+            self._say(_t("Mindestens 3 Messungen, eine davon bei B=0"), True)
+            return None
+        _t_, d = self.ctrl.probe_tool()
+        piv = m.pivot_length if m is not None else 0.0
+        L = piv + float((d or {}).get("L") or 0.0)
+        z0 = zero[-1]
+        smp = [(b, (x - z0[1], z - z0[3])) for b, x, _y, z in self.samples]
+        try:
+            r = K.solve_pivot(smp, L, getattr(m, "b_direction", 1.0))
+        except ValueError as e:
+            self._say(str(e), True)
+            return None
+        dy = max(abs(s[2] - z0[2]) for s in self.samples)
+        self.kin_lbl.setText(
+            _t("Pivot-Länge: {0:.4f} → <b>{1:.4f}</b> mm (Fehler {2:+.4f})<br>B-Nullpunkt: Fehler <b>{3:+.4f}°</b>"
+               "<br>Restfehler {4:.4f} mm · Wanderung in Y {5:.4f} mm").format(piv, piv + r["dP"], r["dP"],
+                                                                              r["dB_deg"], r["rms"], dy))
+        self.fx.history.append({"pivot": piv, "dP": r["dP"], "dB": r["dB_deg"], "rms": r["rms"],
+                                "samples": self.samples[:]})
+        self.ctrl.save_fixture()
+        self._refresh()
+        self._say(_t("Ausgewertet – Werte in HAL/INI eintragen (automatisches Übernehmen folgt)"))
+        return r

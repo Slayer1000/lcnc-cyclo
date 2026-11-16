@@ -50,6 +50,7 @@ METHODS = {
     "rect": N_("Mitte Rechtecktasche / -zapfen"),
     "rotation": N_("Drehung über Kante"),
     "calib": N_("Tastsystem kalibrieren"),
+    "sphere": N_("Kugel (Mitte, Taster an Kugel kalibrieren)"),
 }
 
 DIRS = {"X+": (1, 0, 0), "X-": (-1, 0, 0), "Y+": (0, 1, 0), "Y-": (0, -1, 0), "Z-": (0, 0, -1)}
@@ -282,8 +283,46 @@ def m_calib(p, s, start):
     return Result({"DL": dl}, [], _t("Längenabweichung {0:+.4f} (gemessen Z{1:+.4f})").format(dl, pr[2]))
 
 
+def m_sphere(p, s, start):
+    """Messkugel: Start über der Kugel (ungefähr mittig, über der Oberkante).
+    p: d = Kugeldurchmesser, safety, points (4). Oben antasten, dann am Äquator ringsum, oben nachmessen.
+    Ergebnis: X/Y/Z Kugelmitte, D (Kugel), RB = wirksamer Kugelradius des Tasters aus der Ausgleichskugel."""
+    from .kincalib import fit_sphere
+
+    _check(p, ["d", "safety"])
+    rs, r = p["d"] / 2.0, s.ball_r
+    n = int(p.get("points", 4))
+    res = yield ("probe", (0, 0, -1), s.search)
+    top = res["probed"]
+    yield ("move", _xyz(start))
+    ztip = top[2] - rs - r          # Spitze so tief, dass die Tasterkugel am Äquator liegt
+    pts = [(top[0], top[1], top[2] + r)]
+    off = rs + r + p["safety"]
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        ca, sa = math.cos(a), math.sin(a)
+        x, y = top[0] + off * ca, top[1] + off * sa
+        yield ("move", {"X": x, "Y": y, "Z": start[2]})
+        yield ("move", {"X": x, "Y": y, "Z": ztip})
+        res = yield ("probe", (-ca, -sa, 0.0), p["safety"] + s.search)
+        q = res["probed"]
+        pts.append((q[0], q[1], q[2] + r))
+        yield ("move", {"X": res["pos"][0], "Y": res["pos"][1], "Z": start[2]})
+    c, rho = fit_sphere(pts)
+    yield ("move", {"X": c[0], "Y": c[1], "Z": start[2]})       # oben genau über der Mitte nachmessen
+    res = yield ("probe", (0, 0, -1), s.search)
+    q = res["probed"]
+    pts.append((q[0], q[1], q[2] + r))
+    yield ("move", {"X": c[0], "Y": c[1], "Z": start[2]})
+    c, rho = fit_sphere(pts)
+    rb = rho - rs
+    return Result({"X": c[0], "Y": c[1], "Z": c[2], "D": 2 * rs, "RB": rb}, [list(c)],
+                  _t("Kugel: Mitte X{0:+.4f} Y{1:+.4f} Z{2:+.4f}  wirksamer Tasterradius {3:.4f}").format(
+                      c[0], c[1], c[2], rb))
+
+
 RUNNERS = {"edge": m_edge, "corner": m_corner, "circle": m_circle, "slot": m_slot, "rect": m_rect,
-           "rotation": m_rotation, "calib": m_calib}
+           "rotation": m_rotation, "calib": m_calib, "sphere": m_sphere}
 
 
 def method(key, params, settings, start):

@@ -92,6 +92,36 @@ Einstellungen (INI, Abschnitt `[CYCLO]`):
 | `PROBE_SEARCH` | 20 | maximaler Antastweg mm |
 | `PROBE_RETRACT` | 2 | Rückzug mm |
 
+## Kalibrieren (Kalibrieraufbau und Kinematik)
+
+![Kalibrieren](bilder/kalibrieren.png)
+
+Ausmessen der Maschinenkinematik an einer Messkugel – bei einem Schwenkkopf B die Pivot-Länge
+(Spindelnase bis B-Drehachse) und der B-Nullpunkt. Der Kalibrieraufbau besteht aus einem Alu-Klotz
+mit Planfläche und einer Messkugel auf Stiel; er erscheint in der Maschinenansicht der Simulation
+(vor dem Einmessen mittig auf dem Tisch). Die Schritte links arbeiten der Reihe nach ab, erledigte
+Schritte bekommen ein ✓. Alles wird in `kalibrieraufbau.json` neben der Werkzeugdatenbank gespeichert.
+
+1. **Aufbau beschreiben:** Klotz X/Y/Z, Planfläche (Lage und Größe auf dem Klotz), Abfräsen um,
+   Kugeldurchmesser (vom Kalibrierschein), Kugelmitte über der Klotzecke X−/Y−/Oberkante, Stiel.
+   Die Seite warnt, wenn Kugel oder Stiel in der Planfläche stehen.
+2. **Aufbau einmessen:** Ecke X−/Y− und Oberkante antasten, dann *Bezugspunkt auf Klotzecke setzen*.
+3. **Planfläche fräsen:** Kalibrierfräser wählen (vermessen, aus der Werkzeugverwaltung), S/F kommen
+   aus den Schnittdaten für Alu. Das Programm `KALIBRIERUNG_PLANEN.h` (Zyklus 233) wird erzeugt und im
+   Programmlauf gewählt. Nach dem Fräsen *Fläche ist gefräst* – ihre Höhe ist damit genau bekannt.
+4. **Tasterlänge:** Taster über die gefräste Fläche, *Länge messen*, *Kalibrierung speichern* – L des
+   Tasters in der Werkzeugverwaltung wird korrigiert.
+5. **Taster an der Kugel:** Taster mittig über die Kugel, *Kugel antasten* (oben, vier Punkte am
+   Äquator, oben nachmessen). Ergebnis: Kugelmitte und wirksamer Tasterradius; *Tasterradius
+   speichern* und einmal wiederholen.
+6. **Kinematik:** TCP einschalten (M128), Kugel bei B=0 messen, dann bei weiteren B-Winkeln (z. B. −45,
+   −20, +20, +45; jeweils Taster wieder über die Kugel fahren). *Auswerten* zeigt die richtige
+   Pivot-Länge, den Fehler des B-Nullpunkts, den Restfehler und die Wanderung in Y.
+
+Die Werte werden derzeit angezeigt und im Protokoll gespeichert; eintragen in HAL (Pivot-Länge) bzw.
+INI (`HOME_OFFSET` der B-Achse) von Hand. Bei großen B-Winkeln darauf achten, dass der Tasterschaft
+die Kugel nicht berührt.
+
 ## MDI
 
 MDI führt einzelne Sätze aus, wahlweise in **Dialog** oder direkt in **LinuxCNC-G-Code** –

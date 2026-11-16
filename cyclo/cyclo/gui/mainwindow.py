@@ -27,6 +27,7 @@ from .cycleform import CycleFormWS
 from .program import KeyboardWS, ProgramWS
 from .simulation import SimulationWS
 from .presetws import DatumSetWS, GcodeMdiWS, PresetTableWS
+from .calibws import CalibWS
 from .cutdataws import CutDataWS
 from .probews import ProbeResultWS, ProbeWS
 from .tooltables import PocketWS, ToolDbWS
@@ -86,7 +87,8 @@ class Controller(QObject):
     docCompiled = pyqtSignal(object)
     presetsChanged = pyqtSignal()
     probeFinished = pyqtSignal(object, object)  # (Result | None, Fehlertext | None)
-    toolDbChanged = pyqtSignal()  # Werkzeugdaten von außen geändert (Werkzeugvermessung)
+    toolDbChanged = pyqtSignal()
+    fixtureChanged = pyqtSignal()  # Werkzeugdaten von außen geändert (Werkzeugvermessung)
 
     def __init__(self, backend, ini_path=None, dark=False):
         super().__init__()
@@ -326,6 +328,14 @@ class Controller(QObject):
         except (OSError, ValueError) as e:
             self.notify("error", _t("Schnittdaten nicht lesbar: {0}").format(e))
             self.cutdata = CutData(cp)
+        from ..kincalib import Fixture
+
+        self.fixture_path = os.path.join(os.path.dirname(os.path.abspath(os.path.expanduser(path))),
+                                         "kalibrieraufbau.json")
+        try:
+            self.fixture = Fixture.load(self.fixture_path)
+        except (OSError, ValueError, TypeError):
+            self.fixture = Fixture()
         self.apply_tooldb(save=False)
         self._open_presetter(ini, base)
 
@@ -399,6 +409,13 @@ class Controller(QObject):
             if cur is not None and any(r.startswith(f"T{cur} ") for r in msgs):
                 self.notify("info", _t("Das eingewechselte Werkzeug wurde neu vermessen – Korrektur mit G43 neu aktivieren"))
         return n
+
+    def save_fixture(self):
+        try:
+            self.fixture.save(self.fixture_path)
+        except OSError as e:
+            self.notify("error", _t("Kalibrieraufbau nicht gespeichert: {0}").format(e))
+        self.fixtureChanged.emit()
 
     def tool_label(self, pocket: int) -> str:
         """Anzeige zum LinuxCNC-Werkzeug (= Platz): Werkzeugnummer und Name aus der Datenbank."""
@@ -785,8 +802,8 @@ class Controller(QObject):
         if d is None:
             self.notify("error", _t("Kein Tastsystem eingewechselt"))
             return False
-        if "R" in result.values:
-            d["R"] = round(result.values["R"] - float(d.get("DR") or 0), 4)
+        if "R" in result.values or "RB" in result.values:
+            d["R"] = round(result.values.get("RB", result.values.get("R")) - float(d.get("DR") or 0), 4)
             msg = _t("Tastsystem {0}: Radius R = {1:.4f} gespeichert").format(t, d["R"])
         elif "DL" in result.values:
             d["L"] = round(float(d.get("L") or 0) + result.values["DL"], 4)
@@ -1081,6 +1098,9 @@ class MainWindow(QMainWindow):
         self.gmdi_ws = GcodeMdiWS(c)
         self.datum_ws = DatumSetWS(c)
         self.probe_ws = ProbeWS(c)
+        self.calib_ws = CalibWS(c)
+        self.calib_sim = SimulationWS(c, follow_machine=True)
+        self.calib_sim.set_mode("machine") if c.machine is not None else None
         self.probe_res = ProbeResultWS(c)
         mk = fbutton(_t("Dialog"), lambda: self._mdi_kind("h"), checkable=True, checked=True)
         mg = fbutton("G-Code", lambda: self._mdi_kind("ngc"), checkable=True)
@@ -1094,6 +1114,12 @@ class MainWindow(QMainWindow):
                 fbutton(_t("Satz ausführen (NC-Start)"), c.run_mdi_block),
                 mk, mg,
                 fbutton(_t("Speichern"), lambda: c.save_doc(c.mdi_doc)),
+            ]),
+            Application("calib", _t("Kalibrieren"), [[self.calib_ws], [PositionsWS(c, compact=True), self.calib_sim]],
+                        functions=[
+                fbutton(_t("Abbrechen"), c.cancel_probe),
+                None,
+                fbutton(_t("Tastsystem\neinwechseln"), self._probe_tool_change),
             ]),
             Application("probe", _t("Antasten"), [[self.probe_ws], [PositionsWS(c, compact=True), self.probe_res]],
                         functions=[

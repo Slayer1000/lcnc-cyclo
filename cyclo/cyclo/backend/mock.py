@@ -36,6 +36,17 @@ class MockPart:
         return d
 
 
+class MockSphere:
+    """Messkugel (Maschinenkoordinaten) für das Antasten in der Simulation, optional mit Klotz darunter."""
+
+    def __init__(self, center, d, block=None):
+        self.c, self.r, self.block = tuple(center), d / 2.0, block
+
+    def sdf(self, p):
+        d = math.dist(p, self.c) - self.r
+        return min(d, self.block.sdf(p)) if self.block else d
+
+
 class MockBackend(Backend):
     name = _t("Simulation (ohne LinuxCNC)")
 

@@ -102,16 +102,18 @@ class CalibWS(Workspace):
                 e = QLineEdit()
                 e.setAlignment(Qt.AlignRight)
                 e.setMaximumWidth(100)
+                e.textEdited.connect(lambda _t_: self._preview())
                 g.addWidget(e, r, 1 + i)
                 eds.append(e)
             self.ed[k] = eds
         v.addLayout(g)
+        self.setup_sketch = FixtureSketch(self.fx, "setup")
+        v.addWidget(self.setup_sketch, 1)
         self.setup_warn = QLabel("")
         self.setup_warn.setWordWrap(True)
         self.setup_warn.setStyleSheet("color: #c0392b")
         v.addWidget(self.setup_warn)
         self._btn(v, _t("Übernehmen und speichern"), self.save_setup, True)
-        v.addStretch(1)
         return w
 
     def _page_locate(self):
@@ -119,13 +121,14 @@ class CalibWS(Workspace):
                              "etwa 10 mm Abstand, unter die Oberkante. <b>Oberkante:</b> Taster über die Planfläche "
                              "fahren. Danach den Bezugspunkt auf die Klotzecke setzen – das Planfräsprogramm "
                              "arbeitet darin."))
+        self.locate_sketch = FixtureSketch(self.fx, "locate")
+        v.addWidget(self.locate_sketch, 1)
         self._btn(v, _t("Ecke X−/Y− antasten"), lambda: self._probe("corner", {"corner": "--", "offset": 10.0,
                                                                                  "inside": False}), True)
         self._btn(v, _t("Oberkante antasten (Z−)"), lambda: self._probe("top", {"dir": "Z-"}), True)
         self._btn(v, _t("Bezugspunkt auf Klotzecke setzen (X0 Y0 Z0)"), self.set_datum_corner)
         self.locate_lbl = QLabel("")
         v.addWidget(self.locate_lbl)
-        v.addStretch(1)
         return w
 
     def _page_face(self):
@@ -223,6 +226,8 @@ class CalibWS(Workspace):
             for e, x in zip(eds, vals):
                 e.setText(f"{x:g}")
         self.setup_warn.setText("\n".join(fx.check()))
+        self.setup_sketch.update()
+        self.locate_sketch.update()
         done = {"setup": not fx.check(), "locate": fx.corner is not None, "face": fx.face_z is not None,
                 "sphere": fx.sphere_center is not None, "kin": len(self.samples) >= 3}
         for i, (k, name) in enumerate(STEPS):
@@ -245,6 +250,25 @@ class CalibWS(Workspace):
         self.status.setText(("<b style='color:#c0392b'>" if error else "<b>") + text + "</b>")
 
     # ------------------------------------------------------------ Aktionen
+    def _preview(self):
+        """Skizze beim Tippen mitführen (gespeichert wird erst mit „Übernehmen“)."""
+        import copy
+
+        tmp = copy.copy(self.fx)
+        try:
+            tmp.block = tuple(_num(e) for e in self.ed["block"])
+            tmp.face = tuple(_num(e) for e in self.ed["face"])
+            tmp.depth = _num(self.ed["depth"][0])
+            tmp.sphere_d = _num(self.ed["sphere_d"][0])
+            tmp.sphere = tuple(_num(e) for e in self.ed["sphere"])
+            tmp.stem_d = _num(self.ed["stem_d"][0])
+            if min(tmp.block + (tmp.sphere_d, tmp.stem_d)) <= 0:
+                return
+        except (TypeError, ValueError):
+            return
+        self.setup_sketch.fx = tmp
+        self.setup_sketch.update()
+
     def save_setup(self):
         try:
             fx = self.fx
@@ -258,6 +282,7 @@ class CalibWS(Workspace):
             self._say(_t("Bitte alle Maße als Zahl eingeben"), True)
             return False
         self.ctrl.save_fixture()
+        self.setup_sketch.fx = fx
         self._refresh()
         warn = fx.check()
         self._say("; ".join(warn) if warn else _t("Aufbau gespeichert"), bool(warn))
@@ -465,3 +490,177 @@ class CalibWS(Workspace):
         self._refresh()
         self._say(_t("Ausgewertet – Werte in HAL/INI eintragen (automatisches Übernehmen folgt)"))
         return r
+
+
+# ---------------------------------------------------------------- Skizzen
+class FixtureSketch(QWidget):
+    """Skizze des Kalibrieraufbaus: Draufsicht (links) und Seitenansicht (rechts).
+    mode "setup": Maße beschriften; mode "locate": Antastpunkte, Bezugspunkt."""
+
+    def __init__(self, fx, mode="setup"):
+        super().__init__()
+        self.fx, self.mode = fx, mode
+        self.setMinimumHeight(230)
+
+    def paintEvent(self, _ev):
+        from PyQt5.QtCore import QPointF, QRectF
+        from PyQt5.QtGui import QColor, QPainter, QPen, QPolygonF
+
+        fx = self.fx
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        W, H = self.width(), self.height()
+        bx, by, bz = fx.block
+        sx, sy, sz = fx.sphere
+        rs = fx.sphere_d / 2
+        x0, y0, fw, fh = fx.face
+        part, edge, face_c = QColor("#c9ced6"), QColor("#4a5160"), QColor("#7fb3e0")
+        ball, red, blue, dim = QColor("#eeeeee"), QColor("#d13a2f"), QColor("#1f6fd1"), QColor("#555")
+        font = p.font()
+        font.setPointSize(9)
+        p.setFont(font)
+
+        def arrow(a, b, col, w=2.0):
+            import math
+            p.setPen(QPen(col, w))
+            p.drawLine(a, b)
+            ang = math.atan2(b.y() - a.y(), b.x() - a.x())
+            s = 8
+            pts = [b, QPointF(b.x() - s * math.cos(ang - 0.4), b.y() - s * math.sin(ang - 0.4)),
+                   QPointF(b.x() - s * math.cos(ang + 0.4), b.y() - s * math.sin(ang + 0.4))]
+            p.setBrush(col)
+            p.setPen(Qt.NoPen)
+            p.drawPolygon(QPolygonF(pts))
+            p.setBrush(Qt.NoBrush)
+
+        def dim_line(a, b, text, off=(0, 0), align=Qt.AlignCenter):
+            p.setPen(QPen(dim, 1, Qt.DashLine))
+            p.drawLine(a, b)
+            p.setPen(dim)
+            m = QPointF((a.x() + b.x()) / 2 + off[0], (a.y() + b.y()) / 2 + off[1])
+            if align == Qt.AlignRight:
+                p.drawText(QRectF(m.x() - 80, m.y() - 9, 80, 18), Qt.AlignRight | Qt.AlignVCenter, text)
+            elif align == Qt.AlignLeft:
+                p.drawText(QRectF(m.x(), m.y() - 9, 80, 18), Qt.AlignLeft | Qt.AlignVCenter, text)
+            else:
+                p.drawText(QRectF(m.x() - 60, m.y() - 9, 120, 18), Qt.AlignCenter, text)
+
+        # --- Draufsicht (links): Y nach oben
+        half = W * 0.52
+        ext_x = max(bx, sx + rs) + 30
+        ext_y = max(by, sy + rs) + 30
+        bot = 35 if self.mode == "setup" else 62
+        sc = min((half - 90) / ext_x, (H - 40 - bot) / ext_y)
+        ox, oy = 70, H - bot
+
+        def T(x, y):
+            return QPointF(ox + x * sc, oy - y * sc)
+
+        p.setPen(dim)
+        p.drawText(QRectF(0, 2, half, 16), Qt.AlignCenter, _t("Draufsicht"))
+        p.setPen(QPen(edge, 1.5))
+        p.setBrush(part)
+        p.drawRect(QRectF(T(0, by), T(bx, 0)))
+        p.setBrush(face_c)
+        p.setPen(QPen(edge, 1, Qt.DashLine))
+        p.drawRect(QRectF(T(x0, y0 + fh), T(x0 + fw, y0)))
+        p.setPen(QPen(edge, 1.2))
+        p.setBrush(ball)
+        p.drawEllipse(T(sx, sy), rs * sc, rs * sc)
+        p.setBrush(Qt.NoBrush)
+        if self.mode == "setup":
+            dim_line(T(0, -10), T(bx, -10), f"X {bx:g}", (0, 10))
+            dim_line(T(-10, 0), T(-10, by), f"Y {by:g}", (-6, 0), Qt.AlignRight)
+            p.setPen(QColor("#1f4e8c"))
+            fr = QRectF(T(x0, y0 + fh), T(x0 + fw, y0))
+            p.drawText(QRectF(fr.x(), fr.y() + 4, fr.width(), 18), Qt.AlignCenter, _t("Planfläche"))
+            dim_line(T(0, sy), T(sx - rs, sy), f"X {sx:g}", (0, -10))
+            dim_line(T(sx, 0), T(sx, sy - rs), f"Y {sy:g}", (4, 0), Qt.AlignLeft)
+            p.setPen(dim)
+            p.drawText(QRectF(T(sx + rs, sy + rs).x() + 2, T(sx, sy + rs).y() - 16, 90, 16), Qt.AlignLeft,
+                       f"Ø {fx.sphere_d:g}")
+        else:
+            o0 = T(0, 0)               # Taster diagonal vor der Ecke (Abstände in Pixeln, nicht maßstäblich)
+            c = QPointF(o0.x() - 30, o0.y() + 30)
+            p.setPen(QPen(blue, 1))
+            p.setBrush(blue)
+            p.drawEllipse(c, 5, 5)
+            p.setBrush(Qt.NoBrush)
+            a1 = QPointF(c.x(), o0.y() - 25)      # in Y auf die X-Fläche versetzen, dann +X antasten
+            a2 = QPointF(o0.x() + 25, c.y())      # in X versetzen, dann +Y antasten
+            p.setPen(QPen(blue, 1, Qt.DotLine))
+            p.drawLine(c, a1)
+            p.drawLine(c, a2)
+            arrow(a1, QPointF(o0.x() - 3, a1.y()), red)
+            arrow(a2, QPointF(a2.x(), o0.y() + 3), red)
+            p.setPen(red)
+            p.drawText(QRectF(c.x() - 10, c.y() + 6, 120, 16), Qt.AlignLeft, _t("Ecke X−/Y−"))
+            q = T(x0 + fw / 2, y0 + fh / 2)
+            p.setPen(QPen(blue, 1))
+            p.setBrush(blue)
+            p.drawEllipse(q, 5, 5)
+            p.setBrush(Qt.NoBrush)
+            p.setPen(red)
+            p.drawText(QRectF(q.x() + 8, q.y() - 8, 90, 16), Qt.AlignLeft, _t("Oberkante Z−"))
+        # Bezugspunkt
+        o = T(0, 0)
+        p.setPen(QPen(QColor("#2f7d32"), 2))
+        p.drawEllipse(o, 6, 6)
+        p.drawLine(QPointF(o.x() - 9, o.y()), QPointF(o.x() + 9, o.y()))
+        p.drawLine(QPointF(o.x(), o.y() - 9), QPointF(o.x(), o.y() + 9))
+        if self.mode == "setup":
+            p.drawText(QRectF(o.x() + 8, o.y() + 2, 70, 16), Qt.AlignLeft, "X0 Y0")
+        else:
+            p.drawText(QRectF(o.x() + 8, o.y() - 22, 70, 16), Qt.AlignLeft, "X0 Y0")
+
+        # --- Seitenansicht (rechts): Blick von vorn (X nach rechts, Z nach oben)
+        ext_z = bz + sz + rs + 20
+        sc2 = min((W - half - 70) / ext_x, (H - 60) / ext_z)
+        ox2, oy2 = half + 60, H - 30
+
+        def S(x, z):          # z relativ zur Oberkante
+            return QPointF(ox2 + x * sc2, oy2 - (z + bz) * sc2)
+
+        p.setPen(dim)
+        p.drawText(QRectF(half, 2, W - half, 16), Qt.AlignCenter, _t("Ansicht von vorn"))
+        p.setPen(QPen(edge, 1.5))
+        p.setBrush(part)
+        p.drawRect(QRectF(S(0, 0), S(bx, -bz)))
+        p.setBrush(face_c)
+        p.drawRect(QRectF(S(x0, 0), S(x0 + fw, -min(fx.depth * 10, bz * 0.15))))
+        p.setBrush(QColor("#888"))
+        sw = fx.stem_d / 2
+        p.drawRect(QRectF(S(sx - sw, sz - rs * 0.6), S(sx + sw, 0)))
+        p.setBrush(ball)
+        p.drawEllipse(S(sx, sz), rs * sc2, rs * sc2)
+        p.setBrush(Qt.NoBrush)
+        if self.mode == "setup":
+            dim_line(S(bx + 8, 0), S(bx + 8, -bz), f"Z {bz:g}", (22, 0))
+            dim_line(S(sx + rs + 8, 0), S(sx + rs + 8, sz), f"{sz:g}", (18, 0))
+            p.setPen(QPen(dim, 1, Qt.DotLine))
+            p.drawLine(S(0, 0), S(bx + 15, 0))
+            p.drawLine(S(sx, sz), S(sx + rs + 15, sz))
+            p.setPen(dim)
+            p.drawText(QRectF(S(x0, 0).x(), S(0, 0).y() - 18, 140, 16), Qt.AlignLeft,
+                       _t("abfräsen {0:g}").format(fx.depth))
+        else:
+            e0 = S(0, 0)
+            c = QPointF(e0.x() - 30, S(0, -bz * 0.4).y())
+            p.setPen(QPen(blue, 1))
+            p.setBrush(blue)
+            p.drawEllipse(c, 5, 5)
+            p.setBrush(Qt.NoBrush)
+            arrow(QPointF(c.x() + 6, c.y()), QPointF(e0.x() - 3, c.y()), red)
+            p.setPen(red)
+            p.drawText(QRectF(c.x() - 30, c.y() + 8, 120, 16), Qt.AlignLeft, _t("unter Oberkante"))
+            q = S(x0 + fw / 2, 12)
+            p.setPen(QPen(blue, 1))
+            p.setBrush(blue)
+            p.drawEllipse(q, 5, 5)
+            p.setBrush(Qt.NoBrush)
+            arrow(QPointF(q.x(), q.y() + 6), QPointF(q.x(), S(0, 1).y()), red)
+        o2 = S(0, 0)
+        p.setPen(QPen(QColor("#2f7d32"), 2))
+        p.drawEllipse(o2, 6, 6)
+        p.drawText(QRectF(o2.x() - 34, o2.y() - 22, 40, 16), Qt.AlignLeft, "Z0")
+        p.end()

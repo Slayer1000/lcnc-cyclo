@@ -92,6 +92,8 @@ DIALOGS: dict[str, list[Step]] = {
         Step("DL", _t("Aufmaß Werkzeug-Länge DL?"), _t("ENT = ohne"), "value"),
         Step("DR", _t("Aufmaß Werkzeug-Radius DR?"), _t("ENT = ohne"), "value"),
     ],
+    "WMAT": [Step("M", _t("Werkstoff?"), _t("Name aus der Werkstoffliste (Tabellen → Schnittdaten) oder Gruppe wie N1"),
+                  "text", required=True)],
     "TOOL DEF": [Step("T", _t("Werkzeug-Nummer / Name?"), _t("Werkzeug vorauswählen"), "text", required=True)],
     "LBL SET": [Step("LBL", _t("Label-Nummer / Name?"), _t("ENT = nächste freie Nummer"), "text", "NEXT")],
     "LBL CALL": [
@@ -282,6 +284,8 @@ def format_draft(d: Draft, next_label: int = 1) -> str:
         return s
     if k == "TOOL DEF":
         return f"TOOL DEF {v.get('T', '')}"
+    if k == "WMAT":
+        return f'WMAT "{str(v.get("M", "")).strip().strip(chr(34))}"'
     if k == "LBL SET":
         lbl = v.get("LBL", "NEXT")
         return f"LBL {next_label if lbl == 'NEXT' else lbl}"
@@ -364,6 +368,8 @@ def _parse_body(body: str) -> Draft | None:
             else:
                 return None
         return d
+    if m2 := re.fullmatch(r'WMAT\s+"([^"]*)"', body, re.I):
+        return Draft("WMAT", {"M": m2.group(1)})
     if m2 := re.fullmatch(r"TOOL DEF\s+(\S+)", body, re.I):
         return Draft("TOOL DEF", {"T": m2.group(1)})
     if m2 := re.fullmatch(r"LBL\s+(\S+)", body, re.I):

@@ -83,8 +83,22 @@ def screenshots():
     if len(keys) > 2:
         f.tree.setCurrentItem(f.items[keys[2]])
     shot("programmieren")
-    # Werkzeugauswahl neben dem Programm (Cursor auf TOOL CALL)
+    # Werkzeugauswahl neben dem Programm (Cursor auf TOOL CALL) mit Schnittdaten für WMAT
+    from cyclo.tooldb import new_tool as _nt
+
+    c.tooldb.add(_nt(9952, NAME="TORUS_D12_R1", TYPE="torus", R=6.0, R2=1.0, L=88.0, CUT=4, TMAT="HM",
+                     PRESETS=[{"NAME": "Alu", "WMAT": "N", "VC": 350.0, "FZ": 0.06},
+                              {"NAME": "Stahl", "WMAT": "P", "VC": 120.0, "FZ": 0.04},
+                              {"NAME": "Edelstahl", "WMAT": "M", "VC": 80.0, "FZ": 0.03}]))
+    c.tooldb.assign(12, 9952)
+    c.apply_tooldb(save=False)
+    lines = e.toPlainText().split("\n")
+    k = next(i for i, ln in enumerate(lines) if "BLK FORM 0.2" in ln)
+    lines.insert(k + 1, f'{k + 1} WMAT "AlMg3"')
+    e.setPlainText("\n".join(lines))
+    w.prog_ws.renumber(keep_line=k + 1) if hasattr(w.prog_ws, "renumber") else None
     cursor_to(e, "TOOL CALL")
+    w.form_ws.picker.show_for(9952)
     spin(0.3)
     shot("werkzeugauswahl")
     # Dialog-Eingabe: neuer L-Satz
@@ -149,6 +163,10 @@ def screenshots():
     w.tool_ws.fill(select=9952)
     spin(0.3)
     shot("werkzeugtabelle")
+    w._select_app("tables", "cutdata")
+    w.cut_ws.tabs.setCurrentWidget(w.cut_ws.mat)
+    spin(0.3)
+    shot("schnittdaten")
     w._select_app("tables", "pockets")
     w.pocket_ws.fill()
     spin(0.3)

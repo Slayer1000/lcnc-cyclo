@@ -62,6 +62,7 @@ FIELDS = {
     "DR": ("corr", float, N_("Aufmaß Radius DR (mm)")),
     "DR2": ("corr", float, N_("Aufmaß Eckenradius DR2 (mm)")),
     "NMAX": ("tech", float, N_("Max. Drehzahl NMAX (1/min)")),
+    "TMAT": ("tech", str, N_("Schneidstoff TMAT")),
     "TIME1": ("life", float, N_("Max. Standzeit TIME1 (min)")),
     "CUR_TIME": ("life", float, N_("Aktuelle Standzeit CUR_TIME (min)")),
     "TL": ("life", bool, N_("Gesperrt TL")),

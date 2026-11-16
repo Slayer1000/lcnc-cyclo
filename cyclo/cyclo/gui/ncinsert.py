@@ -71,7 +71,8 @@ def catalog() -> Node:
         _fn("PATTERN DEF", "PATTERN DEF ~\n  POS1 (X+| Y+0 Z+0)"),
     ])
     path = Node(_t("Bahnfunktionen"), [_fn(k, TEMPLATES[k]) for k in ("L", "CC", "C", "CR", "CT", "RND", "CHF")])
-    tool = Node(_t("Werkzeug"), [_fn("TOOL CALL", TEMPLATES["TOOL CALL"])])
+    tool = Node(_t("Werkzeug"), [_fn("TOOL CALL", TEMPLATES["TOOL CALL"]),
+                                 _fn(_t("WMAT (Werkstoff für Schnittdaten)"), TEMPLATES["WMAT"])])
     lbl = Node(_t("Unterprogramme / Wiederholungen"), [_fn("LBL SET", TEMPLATES["LBL SET"]),
                                                    _fn("LBL CALL", TEMPLATES["LBL CALL"])])
     spec = Node(_t("Sonderfunktionen"), [

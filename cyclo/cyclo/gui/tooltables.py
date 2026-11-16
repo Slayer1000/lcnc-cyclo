@@ -13,7 +13,7 @@ from PyQt5.QtWidgets import (
     QTableWidgetItem, QToolButton, QVBoxLayout, QWidget,
 )
 
-from ..i18n import _t
+from ..i18n import N_, _t
 from ..tooldb import FIELDS, GROUPS, TYPES, ToolDBError, guess_type, new_tool
 from . import toolicons
 from .frame import Workspace
@@ -203,6 +203,8 @@ class ToolDbWS(Workspace):
                     w.editingFinished.connect(lambda k=key: self._edited(k))
                 self.edits[key] = w
                 form.addRow(_t(label), w)
+            if g == "tech":
+                self._build_presets(form)
             if g == "tool":
                 self.pocket_lbl = QLabel("–")
                 pb = QPushButton(_t("Platz zuweisen…"))
@@ -219,6 +221,90 @@ class ToolDbWS(Workspace):
             self.group_boxes[g] = (frame, star)
         self.form_lay.addStretch(1)
         self._fav_filter(self.only_fav.isChecked())
+
+    PRESET_COLS = [("NAME", N_("Name")), ("WMAT", N_("Werkstoff")), ("OP", N_("Bearbeitung")), ("VC", "vc"),
+                   ("FZ", "fz"), ("FN", "f/U"), ("N", "n"), ("VF", "F"), ("VF_PLUNGE", N_("F Eintauchen")),
+                   ("COOLANT", N_("Kühlung"))]
+
+    def _build_presets(self, form):
+        """Schnittdaten-Presets des Werkzeugs (wie in Fusion): je Werkstoff/Bearbeitung vc, fz …"""
+        from PyQt5.QtWidgets import QCompleter
+
+        if "TMAT" in self.edits:
+            names = list(getattr(getattr(self.ctrl, "cutdata", None), "tmats", []) or [])
+            comp = QCompleter(names, self)
+            comp.setCaseSensitivity(Qt.CaseInsensitive)
+            self.edits["TMAT"].setCompleter(comp)
+        lab = QLabel(_t("Schnittdaten-Presets (Werkstoff: Name, Gruppe wie N1 oder leer = alle)"))
+        lab.setWordWrap(True)
+        form.addRow(lab)
+        self.presets = QTableWidget(0, len(self.PRESET_COLS))
+        self.presets.setHorizontalHeaderLabels([_t(n) for _k, n in self.PRESET_COLS])
+        self.presets.verticalHeader().hide()
+        self.presets.setMinimumHeight(140)
+        self.presets.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
+        self.presets.itemChanged.connect(self._preset_edited)
+        form.addRow(self.presets)
+        row = QHBoxLayout()
+        for txt, fn in ((_t("+ Preset"), self.add_preset), (_t("− Preset"), self.del_preset)):
+            b = QPushButton(txt)
+            b.clicked.connect(fn)
+            row.addWidget(b)
+        row.addStretch(1)
+        form.addRow(row)
+
+    def _show_presets(self, d):
+        if not hasattr(self, "presets"):
+            return
+        self._loading = True
+        pr = (d or {}).get("PRESETS") or []
+        self.presets.setRowCount(len(pr))
+        for r, p in enumerate(pr):
+            for c, (k, _n) in enumerate(self.PRESET_COLS):
+                v = p.get(k)
+                txt = "" if v in (None, "") else (f"{v:.4g}" if isinstance(v, float) else str(v))
+                self.presets.setItem(r, c, QTableWidgetItem(txt))
+        self.presets.setEnabled(d is not None)
+        self._loading = False
+
+    def _preset_edited(self, it):
+        if self._loading or self.current is None:
+            return
+        d = self.db.tools[self.current]
+        pr = d.setdefault("PRESETS", [])
+        r, c = it.row(), it.column()
+        if r >= len(pr):
+            return
+        k = self.PRESET_COLS[c][0]
+        txt = it.text().strip()
+        if k in ("NAME", "WMAT", "OP", "COOLANT"):
+            pr[r][k] = txt
+        else:
+            try:
+                pr[r][k] = float(txt.replace(",", ".")) if txt else None
+            except ValueError:
+                self.ctrl.notify("error", _t("{0}: keine Zahl").format(k))
+                self._show_presets(d)
+                return
+        self._mark()
+
+    def add_preset(self):
+        if self.current is None:
+            return
+        d = self.db.tools[self.current]
+        d.setdefault("PRESETS", []).append({"NAME": _t("Neu"), "WMAT": "", "OP": ""})
+        self._show_presets(d)
+        self._mark()
+
+    def del_preset(self):
+        if self.current is None:
+            return
+        r = self.presets.currentRow()
+        pr = self.db.tools[self.current].get("PRESETS") or []
+        if 0 <= r < len(pr):
+            del pr[r]
+            self._show_presets(self.db.tools[self.current])
+            self._mark()
 
     def _star(self, g, star, on):
         star.setText("★" if on else "☆")
@@ -246,6 +332,7 @@ class ToolDbWS(Workspace):
             else:
                 w.setText(_fmt(v, typ))
         self._loading = False
+        self._show_presets(d)
         if d is None:
             self.form_title.setText(_t("Kein Werkzeug gewählt"))
             self.pocket_lbl.setText("–")
@@ -331,26 +418,35 @@ class ToolDbWS(Workspace):
         self.fill(t)
 
     def import_din4000(self):
-        """Herstellerdaten (DIN-4000-XML) übernehmen."""
+        """Herstellerdaten (DIN-4000-XML) oder Fusion-Werkzeugbibliothek (JSON) übernehmen."""
         start = QSettings().value("tools/import_dir", os.path.expanduser("~"))
-        paths, _f = QFileDialog.getOpenFileNames(self, _t("Werkzeugdaten importieren (DIN 4000)"), start,
-                                                 _t("DIN-4000-XML (*.xml *.XML);;Alle Dateien (*)"))
+        paths, _f = QFileDialog.getOpenFileNames(
+            self, _t("Werkzeugdaten importieren"), start,
+            _t("Werkzeugdaten (*.xml *.XML *.json *.JSON);;DIN-4000-XML (*.xml *.XML);;"
+               "Fusion-Werkzeugbibliothek (*.json *.JSON);;Alle Dateien (*)"))
         if not paths:
             return
         QSettings().setValue("tools/import_dir", os.path.dirname(paths[0]))
-        first, ok = QInputDialog.getInt(self, _t("Werkzeugdaten importieren"),
-                                        _t("Neue Werkzeuge ab Nummer:"), self.db.free_number(), 1, 99999999)
-        if ok:
-            self.import_paths(paths, first)
+        first = None
+        if any(not p.lower().endswith(".json") for p in paths):
+            first, ok = QInputDialog.getInt(self, _t("Werkzeugdaten importieren"),
+                                            _t("Neue Werkzeuge ab Nummer:"), self.db.free_number(), 1, 99999999)
+            if not ok:
+                return
+        self.import_paths(paths, first)
 
     def import_paths(self, paths, first=None):
+        from ..cutdata import CutDataError, import_fusion
         from ..din4000 import Din4000Error, import_files
 
         done, errors = [], []
         for p in paths:
             try:
-                done += import_files(self.db, [p], first)
-            except Din4000Error as e:
+                if p.lower().endswith(".json"):
+                    done += import_fusion(self.db, p, None if first is None else first)
+                else:
+                    done += import_files(self.db, [p], first)
+            except (Din4000Error, CutDataError) as e:
                 errors.append(f"{os.path.basename(p)}: {e}")
         if done:
             self._mark()
@@ -591,6 +687,23 @@ class ToolPicker(QWidget):
         self.detail.setWordWrap(True)
         self.detail.setTextFormat(Qt.RichText)
         lay.addWidget(self.detail)
+        # Schnittdaten für den Werkstoff des Programms (WMAT)
+        self.wmat = None
+        self.wmat_lbl = QLabel("")
+        self.wmat_lbl.setWordWrap(True)
+        lay.addWidget(self.wmat_lbl)
+        crow = QHBoxLayout()
+        crow.addWidget(QLabel(_t("Schnittdaten:")))
+        self.cut = QComboBox()
+        self.cut.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.cut.setMinimumContentsLength(20)
+        self.cut.currentIndexChanged.connect(lambda _i: self._cut_info())
+        crow.addWidget(self.cut, 1)
+        lay.addLayout(crow)
+        self.cut_info = QLabel("")
+        self.cut_info.setWordWrap(True)
+        self.cut_info.setStyleSheet("color: gray")
+        lay.addWidget(self.cut_info)
         self.btn = QPushButton(_t("Werkzeug übernehmen"))
         self.btn.setMinimumHeight(38)
         self.btn.setStyleSheet("QPushButton { background: #2f7d32; color: white; font-weight: bold; }")
@@ -603,6 +716,49 @@ class ToolPicker(QWidget):
     @property
     def db(self):
         return self.ctrl.tooldb
+
+    def set_wmat(self, wmat):
+        self.wmat = wmat
+        cd = getattr(self.ctrl, "cutdata", None)
+        if not wmat:
+            self.wmat_lbl.setText(_t("Kein Werkstoff im Programm (WMAT) – es gelten allgemeine Presets"))
+        else:
+            g = cd.group_of(wmat) if cd else None
+            self.wmat_lbl.setText(_t("Werkstoff: <b>{0}</b>").format(wmat) + (f" ({g})" if g else
+                                  " – " + _t("unbekannt, in Tabellen → Schnittdaten anlegen")))
+
+    def _fill_cut(self):
+        from ..cutdata import CutDataError, candidates, suggest
+
+        self.cut.blockSignals(True)
+        self.cut.clear()
+        self.cut.addItem(_t("S/F nicht ändern"), None)
+        t = self.selected()
+        cd = getattr(self.ctrl, "cutdata", None)
+        d = self.db.tools.get(t) if t is not None else None
+        best = 0
+        if d and cd is not None:
+            for i, c in enumerate(candidates(cd, d, self.wmat)):
+                try:
+                    r = suggest(cd, d, self.wmat, choice=i)
+                except CutDataError as e:
+                    self.cut.addItem(f"{c['label']} – {e}", None)
+                    continue
+                if r:
+                    self.cut.addItem(f"S{r[0]} F{r[1]}  ·  {r[2]}", r)
+                    if not best:
+                        best = self.cut.count() - 1
+        self.cut.setCurrentIndex(best)
+        self.cut.blockSignals(False)
+        self._cut_info()
+
+    def _cut_info(self):
+        r = self.cut.currentData()
+        self.cut_info.setText("; ".join(r[3]) if r and r[3] else "")
+
+    def selected_cut(self):
+        """(S, F, Text, Hinweise) der gewählten Schnittdaten oder None."""
+        return self.cut.currentData()
 
     def show_for(self, current):
         """current: Werkzeugnummer oder Name aus dem Satz (oder None)."""
@@ -668,6 +824,7 @@ class ToolPicker(QWidget):
         if not d:
             self.detail.setText("")
             self.btn.setEnabled(False)
+            self._fill_cut()
             return
         self.btn.setEnabled(True)
         p = self.db.pocket_of(t)
@@ -688,6 +845,7 @@ class ToolPicker(QWidget):
         if d.get("TL"):
             parts.append("<span style='color:#c0392b'>" + _t("gesperrt") + "</span>")
         self.detail.setText("<br>".join(parts))
+        self._fill_cut()
 
     def take(self):
         t = self.selected()

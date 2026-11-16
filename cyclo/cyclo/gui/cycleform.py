@@ -337,8 +337,11 @@ class CycleFormWS(Workspace):
             if self.block is not None:
                 self._clear()
             if self._tool_line != (line, tc[0]):
+                from ..cutdata import program_wmat
+
                 self._tool_line = (line, tc[0])
                 self.picker.caption.setText(_t("Werkzeug wählen – Doppelklick oder „Werkzeug übernehmen“"))
+                self.picker.set_wmat(program_wmat(self._lines(), line))
                 self.picker.show_for(tc[0])
             self.stack.setCurrentWidget(self.tool_page)
             self.head_label.setText(_t("Werkzeuge"))
@@ -375,9 +378,15 @@ class CycleFormWS(Workspace):
 
     def take_tool(self, t: int):
         """Gewähltes Werkzeug in den TOOL CALL übernehmen (im laufenden Dialog als Eingabe)."""
+        from ..cutdata import apply_to_tool_call
+
         pws = self.pws
+        cut = self.picker.selected_cut()
         dlg = getattr(pws, "dlg", None)
         if dlg is not None and dlg["draft"].steps[dlg["i"]].key == "T":
+            if cut and dlg["draft"].kind == "TOOL CALL":
+                dlg["draft"].values["S"] = str(cut[0])
+                dlg["draft"].values["F"] = str(cut[1])
             pws.dbar.input.setText(str(t))
             pws.dialog_action("ENT")
             return
@@ -388,6 +397,8 @@ class CycleFormWS(Workspace):
         text = pws.edit.document().findBlockByNumber(line).text()
         a, b = tc[1]
         new = text[:a] + (" " if a == b else "") + str(t) + text[b:]
+        if cut and re.search(r"TOOL\s+CALL", new, re.I):
+            new = apply_to_tool_call(new, cut[0], cut[1])
         pws._replace_line(line, new)
         self._tool_line = None
         pws.edit.setTextCursor(QTextCursor(pws.edit.document().findBlockByNumber(line)))

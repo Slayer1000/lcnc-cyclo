@@ -383,6 +383,10 @@ class Translator:
         if words:
             self._emit(b.line, " ".join(words))
 
+    def _k_WMAT(self, b, **_):
+        # Werkstoff: nur für die Schnittdaten beim Programmieren; im G-Code als Kommentar
+        self._emit(b.line, f"(Werkstoff {b.data['material'].replace('(', '<').replace(')', '>')})")
+
     def _k_TOOL_DEF(self, b, **_):
         self._warn(b, "TOOL DEF (Werkzeug vorbereiten) wird ignoriert")
 

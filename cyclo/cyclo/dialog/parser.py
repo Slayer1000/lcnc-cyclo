@@ -212,6 +212,12 @@ def parse_block(start: int, end: int, raw: str) -> Block | None:
                 d[k.lower()] = Value(t[len(k):])
             else:
                 raise ParseError(start, f"Unbekanntes Wort im TOOL CALL: {tok}")
+    elif re.match(r"WMAT\b", up):
+        blk.kind = "WMAT"
+        mm = re.match(r'WMAT\s+"([^"]*)"\s*$', text, re.I)
+        if not mm:
+            raise ParseError(start, 'WMAT erwartet einen Werkstoff in Anführungszeichen: WMAT "AlMg3"')
+        blk.data["material"] = mm.group(1)
     elif up.startswith("TOOL DEF"):
         blk.kind = "TOOL_DEF"
         blk.data["tool"] = tokens[2] if len(tokens) > 2 else None

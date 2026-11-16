@@ -27,6 +27,7 @@ from .cycleform import CycleFormWS
 from .program import KeyboardWS, ProgramWS
 from .simulation import SimulationWS
 from .presetws import DatumSetWS, GcodeMdiWS, PresetTableWS
+from .cutdataws import CutDataWS
 from .probews import ProbeResultWS, ProbeWS
 from .tooltables import PocketWS, ToolDbWS
 from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS
@@ -314,6 +315,17 @@ class Controller(QObject):
                 self.tooldb.save()
             except OSError:
                 pass
+        from ..cutdata import CutData
+
+        cp = ini("CYCLO", "CUT_DATA", "schnittdaten.json") or "schnittdaten.json"
+        cp = os.path.expanduser(cp)
+        if not os.path.isabs(cp):
+            cp = os.path.join(os.path.dirname(os.path.abspath(os.path.expanduser(path))), cp)
+        try:
+            self.cutdata = CutData.open(cp)
+        except (OSError, ValueError) as e:
+            self.notify("error", _t("Schnittdaten nicht lesbar: {0}").format(e))
+            self.cutdata = CutData(cp)
         self.apply_tooldb(save=False)
         self._open_presetter(ini, base)
 
@@ -996,6 +1008,7 @@ class MainWindow(QMainWindow):
         # Tabellen
         self.tool_ws = ToolDbWS(c)
         self.pocket_ws = PocketWS(c)
+        self.cut_ws = CutDataWS(c)
         self.tool_ws.changed.connect(self.pocket_ws.fill)
         self.pocket_ws.changed.connect(lambda: (self.tool_ws._mark(), self.tool_ws.fill()))
         self.preset_ws = PresetTableWS(c)
@@ -1004,7 +1017,7 @@ class MainWindow(QMainWindow):
                                       fbutton(_t("Kopieren"), self.tool_ws.copy_tool),
                                       fbutton(_t("Löschen"), self.tool_ws.delete_tool),
                                       fbutton(_t("Platz\nzuweisen…"), self.tool_ws.assign_pocket),
-                                      fbutton(_t("Importieren\n(DIN 4000)…"), self.tool_ws.import_din4000),
+                                      fbutton(_t("Werkzeuge\nimportieren…"), self.tool_ws.import_din4000),
                                       fbutton(_t("Verwerfen"), self.tool_ws.reload),
                                       fbutton(_t("Speichern"), self.tool_ws.save),
                                   ]),
@@ -1014,6 +1027,15 @@ class MainWindow(QMainWindow):
                                       None,
                                       fbutton(_t("Verwerfen"), self.tool_ws.reload),
                                       fbutton(_t("Speichern"), self.tool_ws.save),
+                                  ]),
+                                  Application("cutdata", _t("Schnittdaten"), [[self.cut_ws]], functions=[
+                                      fbutton(_t("Zeile\neinfügen"), self.cut_ws.add_row),
+                                      fbutton(_t("Zeile\nlöschen"), self.cut_ws.del_row),
+                                      fbutton(_t("Importieren\n(.TAB/.CDT)…"), lambda: self.cut_ws.import_tnc()),
+                                      fbutton(_t("Exportieren\n(.TAB)…"), lambda: self.cut_ws.export_tnc()),
+                                      None,
+                                      fbutton(_t("Verwerfen"), self.cut_ws.reload),
+                                      fbutton(_t("Speichern"), self.cut_ws.save),
                                   ]),
                                   Application("presets", _t("Bezugspunkte"), [[self.preset_ws]], functions=[
                                       fbutton(_t("Bezugspunkt\naktivieren"), self.preset_ws.activate_selected),

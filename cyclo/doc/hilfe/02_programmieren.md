@@ -104,6 +104,9 @@ Doppelklick oder *Werkzeug übernehmen* trägt die Nummer in den Satz ein – im
 Eingabe, danach geht es mit der nächsten Frage weiter. Grau = steht auf keinem Platz (Programm kann so
 nicht laufen), rot = gesperrt.
 
+Steht im Programm vorher ein `WMAT "Werkstoff"`, schlägt die Auswahl dazu Drehzahl und Vorschub
+vor (siehe [Schnittdaten](06_tabellen.md#schnittdaten)); sie werden beim Übernehmen mit eingetragen.
+
 ## Zyklus-Formular
 
 Steht der Cursor auf einem `CYCL DEF`, zeigt der Arbeitsbereich **Formular** alle Parameter des

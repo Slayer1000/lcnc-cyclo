@@ -55,7 +55,7 @@ class _Highlighter(QSyntaxHighlighter):
 class DialogHighlighter(_Highlighter):
     @staticmethod
     def _rules(pal):
-        kw = r"\b(BEGIN PGM|END PGM|BLK FORM|TOOL CALL|TOOL DEF|CALL LBL|CALL PGM|LBL|REP|L|CC|C|CR|CT|RND|CHF|" \
+        kw = r"\b(BEGIN PGM|END PGM|BLK FORM|TOOL CALL|TOOL DEF|WMAT|CALL LBL|CALL PGM|LBL|REP|L|CC|C|CR|CT|RND|CHF|" \
              r"R0|RL|RR|FMAX|FAUTO|DR[+-]|STOP|FUNCTION|TCPM|RESET|PLANE|FN \d+:|TRANS DATUM|PATTERN DEF|" \
              r"SPATIAL|PROJECTED|EULER|VECTOR|POINTS|RELATIV|AXIAL|MOVE|TURN|STAY)(?=\s|$|\d|[+-])"
         return [

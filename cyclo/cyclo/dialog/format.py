@@ -40,6 +40,7 @@ TEMPLATES = {
     "LBL SET": "LBL |",
     "LBL CALL": "CALL LBL |",
     "TOOL CALL": "TOOL CALL | Z S1000 F500",
+    "WMAT": 'WMAT "|"',
     "CYCL CALL": "CYCL CALL",
     "Q": "Q| = ",
     "STOP": "STOP",

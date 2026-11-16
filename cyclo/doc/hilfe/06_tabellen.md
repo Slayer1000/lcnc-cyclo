@@ -2,7 +2,7 @@
 
 [← Inhalt](README.md)
 
-Die Betriebsart **Tabellen** hat die Anwendungen **Werkzeugverwaltung**, **Platztabelle** und **Bezugspunkte**.
+Die Betriebsart **Tabellen** hat die Anwendungen **Werkzeugverwaltung**, **Platztabelle**, **Schnittdaten** und **Bezugspunkte**.
 
 ## Werkzeugverwaltung
 
@@ -28,7 +28,7 @@ Nummern** (z. B. 9952). LinuxCNC selbst sieht nur die Werkzeuge, die auf einem *
 | NMAX, CUT | Maximaldrehzahl, Schneidenzahl |
 | TIME1, CUR_TIME, TL, RT | Standzeit, aktuelle Zeit, gesperrt, Schwesterwerkzeug |
 
-Funktionen: *Neues Werkzeug*, *Kopieren*, *Löschen*, *Platz zuweisen…*, *Importieren (DIN 4000)…*,
+Funktionen: *Neues Werkzeug*, *Kopieren*, *Löschen*, *Platz zuweisen…*, *Werkzeuge importieren…* (DIN 4000, Fusion),
 *Verwerfen*, *Speichern*.
 
 ### Herstellerdaten importieren (DIN 4000)
@@ -124,6 +124,45 @@ Die Tabelle von LinuxCNC nicht mehr von Hand bearbeiten.
 
 Beim ersten Start ohne Datenbank werden die Werkzeuge der LinuxCNC-Tabelle übernommen
 (Werkzeug n auf Platz n).
+
+## Schnittdaten
+
+![Schnittdaten](bilder/schnittdaten.png)
+
+Drehzahl S und Vorschub F werden **beim Programmieren** berechnet und stehen sichtbar im `TOOL CALL`.
+Dafür gibt es zwei Quellen, die zusammenspielen:
+
+1. **Presets am Werkzeug** (Werkzeugverwaltung, Gruppe *Technologie*): beliebig viele Einträge mit
+   Name, Werkstoff, Bearbeitung, vc, fz (Fräser) bzw. f/U (Bohrer), n, F, F Eintauchen, Kühlung –
+   wie die Schnittdaten einer Fusion-Werkzeugbibliothek. Werkstoff leer = gilt für alle.
+2. **Schnittdatentabelle** (Tabellen → *Schnittdaten*): je Werkstoff × Schneidstoff vc und
+   Vorschub für Schruppen (VC1/F1) und Schlichten (VC2/F2). Sie gilt für Werkzeuge ohne eigenes
+   Preset; der Schneidstoff kommt aus dem Feld **TMAT** des Werkzeugs (HM, HSS, …).
+
+Im Programm legt `WMAT "AlMg3"` den Werkstoff fest (NC-Funktion einfügen → Werkzeug). Steht der
+Cursor danach auf einem `TOOL CALL`, zeigt die Werkzeugauswahl unter *Schnittdaten* die passenden
+Einträge mit fertigem S und F – der beste ist vorgewählt. *Werkzeug übernehmen* schreibt Nummer, S
+und F in den Satz (bzw. als Vorgabe in die Dialogfragen). *S/F nicht ändern* lässt S und F stehen.
+
+Gesucht wird in dieser Reihenfolge: Werkstoffname bzw. weiterer Name (z. B. „V2A“) → Werkstoffgruppe
+(z. B. N1) → Hauptgruppe (N). Allgemeine Namen wie *Alu*, *Stahl*, *Edelstahl*, *Guss*, *Messing*
+– so heißen Presets oft in Fusion – sind den Gruppen zugeordnet. Gerechnet wird
+n = vc · 1000 / (π · D), F = n · fz · Schneiden (Fräser), F = n · f (Bohrwerkzeuge) und
+F = S · Steigung (Gewindebohrer); NMAX des Werkzeugs begrenzt die Drehzahl.
+
+**Werkstoffe:** Liste mit Name, Gruppe und weiteren Namen; ergänzen nach Bedarf. Der Reiter
+*Werkstoffgruppen* zeigt die Einteilung P1…P6 (Stahl), M1…M3 (nichtrostend), K1…K3 (Guss),
+N1…N7 (NE-Metalle, Kunststoffe, Verbund), S1…S4 (warmfest, Titan), H1…H4 (gehärtet) mit Festigkeit
+und Härte.
+
+**Austausch:** *Importieren (.TAB/.CDT)* liest Schnittdatentabellen der Klartext-Steuerungen (Spalten
+WMAT, TMAT, VC1, F1, VC2, F2) und Werkstofftabellen (WMAT.TAB); *Exportieren* schreibt sie in diesem
+Format. Fusion-Werkzeugbibliotheken (.json, aus der Fusion-Werkzeugbibliothek exportiert) liest
+*Werkzeuge importieren…* in der Werkzeugverwaltung – mit Geometrie, Schneidstoff, Halterlänge als L
+und allen Presets. Ein erneuter Import desselben Werkzeugs (gleiche Fusion-ID) aktualisiert die Daten,
+Name, Länge, Korrekturen und Standzeit bleiben.
+
+Ablage: `schnittdaten.json` neben der Werkzeugdatenbank (`[CYCLO] CUT_DATA`).
 
 ## Bezugspunkte
 

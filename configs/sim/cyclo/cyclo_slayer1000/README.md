@@ -1,8 +1,10 @@
 # Slayer_1000 – Simulation der eigenen Maschine
 
-Achsen, Verfahrwege, Kinematik und Pivotlänge wie in `Slayer_1000.ini` / `Slayer_1000.hal`
-(5axiskins `coordinates=xyzbcw`, C und W nur für die Kinematik, M428 = TCP, M429 = Achsen
-direkt). Das 3D-Modell (Maschinenansicht von LCNC-Cyclo) stammt aus
+Achsen, Verfahrwege und Pivotlänge wie in `Slayer_1000.ini` / `Slayer_1000.hal`. Kinematik:
+`xyzbh-kins sparm=identityfirst` (4 Achsen XYZB, Start ohne TCP, M428 = TCP ein, M429 = Achsen
+direkt; Pivotlänge `xyzbh-kins.pivot-length` 103,757 mm). Die Geometrie ist dieselbe wie
+`5axiskins` bei C = 0, das an der Maschine noch läuft (dort mit den Hilfsachsen C und W und
+`pivotsum.in0`); die Umstellung der Maschine folgt. Das 3D-Modell (Maschinenansicht von LCNC-Cyclo) stammt aus
 `4achs.step` und liegt als STL je Baugruppe in `cyclo/cyclo/machines/slayer1000/`.
 
     linuxcnc configs/sim/cyclo/cyclo_slayer1000/cyclo_slayer1000.ini

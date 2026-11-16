@@ -2,7 +2,7 @@
 
 Achsen, Verfahrwege, Kinematik und Pivotlänge wie in `Slayer_1000.ini` / `Slayer_1000.hal`
 (5axiskins `coordinates=xyzbcw`, C und W nur für die Kinematik, M428 = TCP, M429 = Achsen
-direkt). Das 3D-Modell (vismach und Maschinenansicht von LCNC-Cyclo) stammt aus
+direkt). Das 3D-Modell (Maschinenansicht von LCNC-Cyclo) stammt aus
 `4achs.step` und liegt als STL je Baugruppe in `cyclo/cyclo/machines/slayer1000/`.
 
     linuxcnc configs/sim/cyclo/cyclo_slayer1000/cyclo_slayer1000.ini

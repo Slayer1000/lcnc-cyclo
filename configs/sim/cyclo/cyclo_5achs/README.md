@@ -1,7 +1,7 @@
 # 5-Achs-Simulationsmaschine für LCNC-Cyclo
 
 Tisch-Tisch-Maschine XYZ + A (Schwenkbrücke um X, -100°…+50°) + C (Rundtisch, endlos).
-Läuft komplett ohne Hardware (`basic_sim.tcl`), mit 3D-Maschinenmodell (vismach) und
+Läuft komplett ohne Hardware (`basic_sim.tcl`), mit 3D-Maschinenmodell in der Maschinenansicht von LCNC-Cyclo (das vismach-Fenster startet nur `cyclo_5achs_axis.ini`) und
 umschaltbarer Kinematik, damit `M128`/`FUNCTION TCPM` getestet werden kann.
 
 | Datei | Zweck |

@@ -109,3 +109,13 @@ def test_gui_import(tmp_path):
     assert [d[0] for d in done] == [50] and len(errors) == 1 and ws.dirty
     assert ws.current == 50
     app.processEvents()
+
+
+def test_example_file(tmp_path):
+    """Die mitgelieferte Beispieldatei (fiktiver Hersteller) importiert vollständig."""
+    f = os.path.join(os.path.dirname(__file__), "..", "examples", "werkzeuge_din4000_beispiel.xml")
+    db = ToolDB(str(tmp_path / "w.json"), 99)
+    done = din4000.import_files(db, [f], 100)
+    assert [t for t, _w, _n in done] == [100, 101, 102, 103, 104]
+    assert [db.tools[t]["TYPE"] for t in range(100, 105)] == ["endmill", "torus", "ball", "chamfer", "threadmill"]
+    assert db.tools[104]["PITCH"] == 1.25 and db.tools[103]["T_ANGLE"] == 90.0

@@ -56,6 +56,9 @@ Datei bleiben zusätzlich am Werkzeug gespeichert.
 messen und eintragen. Wird eine Datei mit derselben Bestellnummer erneut importiert, werden nur die
 Herstellerdaten aktualisiert; Nummer, Name, Länge, Korrekturen, Standzeit und Platz bleiben.
 
+Zum Ausprobieren liegt `examples/werkzeuge_din4000_beispiel.xml` bei: fünf Werkzeuge eines erfundenen
+Herstellers (Schaftfräser, Torusfräser, Kugelfräser, Fasenfräser, Gewindefräser).
+
 **Schwesterwerkzeug:** Ist ein Werkzeug gesperrt (TL) oder hat es seine Standzeit TIME1
 überschritten, nimmt `TOOL CALL` das Werkzeug aus RT (auch über mehrere Stufen). Die Übersetzung
 meldet das als Hinweis.

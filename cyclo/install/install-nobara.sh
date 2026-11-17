@@ -292,9 +292,12 @@ info "Startbefehle in ~/.local/bin anlegen"
 bash "$CYCLO_DIR/cyclo/install/make-launchers.sh" "$CYCLO_DIR" "$BRANCH"
 
 # Maschinentastatur (Arduino Giga): udev-Regel -> /dev/cyclo-tastatur, Upload-Rechte, Gruppe dialout
-sudo install -m 644 "$CYCLO_DIR/cyclo/firmware/99-cyclo-tastatur.rules" /etc/udev/rules.d/
+# (WSL ohne udev: Regel trotzdem ablegen, Neuladen nur wenn udevadm vorhanden)
+sudo install -D -m 644 "$CYCLO_DIR/cyclo/firmware/99-cyclo-tastatur.rules" /etc/udev/rules.d/99-cyclo-tastatur.rules
 sudo rm -f /etc/udev/rules.d/99-tnc-tastatur.rules
-sudo udevadm control --reload-rules && sudo udevadm trigger || true
+if command -v udevadm >/dev/null; then
+  { sudo udevadm control --reload-rules && sudo udevadm trigger; } 2>/dev/null || true
+fi
 id -nG "$USER" | grep -qw dialout || { sudo usermod -aG dialout "$USER"; warn "Gruppe dialout ergänzt – einmal ab- und wieder anmelden."; }
 
 # --- 7. Tests --------------------------------------------------------------

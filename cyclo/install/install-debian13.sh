@@ -21,6 +21,10 @@
 # und du trägst ihn einmal bei GitHub ein.
 #
 # Zielordner änderbar:  CYCLO_DIR=~/cnc/lcnc-cyclo bash install-lcnc-cyclo.sh
+#
+# Tester (nur Lesezugriff): nicht direkt aufrufen, sondern lcnc-cyclo-tester.sh –
+# das richtet den Zugang ein, prüft ihn, klont und ruft dieses Skript mit
+# CYCLO_REPO_URL auf (dann keine Git-Identität, keine SSH-Einrichtung hier).
 # ---------------------------------------------------------------------------
 set -euo pipefail
 
@@ -36,12 +40,13 @@ CYCLO_DIR="${CYCLO_DIR:-$HOME/lcnc-cyclo}"
 RUN_TESTS=1
 USE_SSH=1
 CLONE_DEPTH=(--depth 1)
+REPO_OVERRIDE="${CYCLO_REPO_URL:-}"   # vom Tester-Skript gesetzt
 for a in "$@"; do
   case "$a" in
     --no-tests) RUN_TESTS=0 ;;
     --https)    USE_SSH=0 ;;
     --full)     CLONE_DEPTH=() ;;
-    -h|--help) sed -n 2,26p "$0"; exit 0 ;;
+    -h|--help) sed -n 2,30p "$0"; exit 0 ;;
     *) echo "Unbekannte Option: $a" >&2; exit 1 ;;
   esac
 done
@@ -92,11 +97,11 @@ sudo apt-get install -y --no-install-recommends \
 
 # --- 1b. Git-Identität und SSH-Zugang zu GitHub ---------------------------
 info "Git einrichten"
-if [ -z "$(git config --global user.name || true)" ]; then
+if [ -z "$REPO_OVERRIDE" ] && [ -z "$(git config --global user.name || true)" ]; then
   read -rp "Git-Name für Commits (z. B. Vorname Nachname): " gname
   [ -n "$gname" ] && git config --global user.name "$gname"
 fi
-if [ -z "$(git config --global user.email || true)" ]; then
+if [ -z "$REPO_OVERRIDE" ] && [ -z "$(git config --global user.email || true)" ]; then
   read -rp "Git-E-Mail für Commits (wie bei GitHub): " gmail
   [ -n "$gmail" ] && git config --global user.email "$gmail"
 fi
@@ -110,7 +115,7 @@ github_ssh_ok() {
   [[ "$out" == *"successfully authenticated"* ]]
 }
 
-if [ $USE_SSH -eq 1 ]; then
+if [ $USE_SSH -eq 1 ] && [ -z "$REPO_OVERRIDE" ]; then
   info "SSH-Zugang zu GitHub"
   mkdir -p "$HOME/.ssh"; chmod 700 "$HOME/.ssh"
   # GitHub-Hostschlüssel eintragen (verhindert die yes/no-Rückfrage)
@@ -197,7 +202,8 @@ AGENT
   fi
 fi
 
-if [ $USE_SSH -eq 1 ]; then REPO_URL="$REPO_SSH"; else REPO_URL="$REPO_HTTPS"; fi
+if [ -n "$REPO_OVERRIDE" ]; then REPO_URL="$REPO_OVERRIDE"
+elif [ $USE_SSH -eq 1 ]; then REPO_URL="$REPO_SSH"; else REPO_URL="$REPO_HTTPS"; fi
 
 # --- 2. Repo holen / aktualisieren ----------------------------------------
 if [ -d "$CYCLO_DIR/.git" ]; then
@@ -245,53 +251,7 @@ cd ..
 
 # --- 6. Startbefehle -------------------------------------------------------
 info "Startbefehle in ~/.local/bin anlegen"
-mkdir -p "$HOME/.local/bin"
-
-# je Simulationsmaschine ein Befehl: configs/sim/cyclo/cyclo_<name>/cyclo_*.ini -> cyclo-<name>
-rm -f "$HOME/.local/bin/"cyclo-*   # alte Befehle (z. B. umbenannte Maschinen) entfernen
-rm -f "$HOME/.local/bin/"tnc-*     # Befehle der Vorgängerversion (linuxcncTNC)
-for ini in "$CYCLO_DIR"/configs/sim/cyclo/cyclo_*/cyclo_*.ini; do
-  case "$ini" in *_axis.ini) continue ;; esac
-  name="$(basename "$(dirname "$ini")")"; name="${name#cyclo_}"; name="${name%_xyzb}"
-  cat > "$HOME/.local/bin/cyclo-$name" <<EOF
-#!/usr/bin/env bash
-# LinuxCNC-Simulation mit LCNC-Cyclo-Oberfläche: $(basename "$ini")
-. "$CYCLO_DIR/scripts/rip-environment"
-exec lcnc-cyclo-start "$ini"
-EOF
-done
-
-cat > "$HOME/.local/bin/cyclo-start" <<EOF
-#!/usr/bin/env bash
-# LinuxCNC mit LCNC-Cyclo für eine eigene Maschine starten (mit optionalem Vorstart-Schritt [CYCLO_START])
-# Aufruf: cyclo-start ~/linuxcnc/configs/<maschine>/<maschine>.ini
-. "$CYCLO_DIR/scripts/rip-environment"
-exec lcnc-cyclo-start "\$@"
-EOF
-
-cat > "$HOME/.local/bin/cyclo-mock" <<EOF
-#!/usr/bin/env bash
-# LCNC-Cyclo-Oberfläche ohne LinuxCNC (Achsen simuliert)
-# Aufruf: cyclo-mock [Programm.h]
-cd "$CYCLO_DIR/cyclo"
-exec python3 -m cyclo --mock --open "\${1:-examples/BOHREN_200.h}"
-EOF
-
-cat > "$HOME/.local/bin/cyclo-update" <<EOF
-#!/usr/bin/env bash
-# Neuesten Stand holen und neu bauen
-set -e
-cd "$CYCLO_DIR"
-git pull --ff-only origin $BRANCH
-cd src && make -j"\$(nproc)" && sudo make setuid
-EOF
-
-chmod +x "$HOME/.local/bin/"cyclo-*
-# Verknüpfungen in /usr/local/bin – liegt immer im PATH, sofort nutzbar ohne neues Terminal
-for f in "$HOME/.local/bin/"cyclo-*; do
-  sudo ln -sf "$f" "/usr/local/bin/$(basename "$f")"
-done
-sudo find /usr/local/bin -maxdepth 1 \( -name 'cyclo-*' -o -name 'tnc-*' \) -xtype l -delete   # verwaiste Verknüpfungen
+bash "$CYCLO_DIR/cyclo/install/make-launchers.sh" "$CYCLO_DIR" "$BRANCH"
 
 # Maschinentastatur (Arduino Giga): udev-Regel -> /dev/cyclo-tastatur, Upload-Rechte, Gruppe dialout
 sudo install -m 644 "$CYCLO_DIR/cyclo/firmware/99-cyclo-tastatur.rules" /etc/udev/rules.d/

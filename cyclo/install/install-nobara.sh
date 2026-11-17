@@ -289,53 +289,7 @@ cd ..
 
 # --- 6. Startbefehle -------------------------------------------------------
 info "Startbefehle in ~/.local/bin anlegen"
-mkdir -p "$HOME/.local/bin"
-
-# je Simulationsmaschine ein Befehl: configs/sim/cyclo/cyclo_<name>/cyclo_*.ini -> cyclo-<name>
-rm -f "$HOME/.local/bin/"cyclo-*   # alte Befehle (z. B. umbenannte Maschinen) entfernen
-rm -f "$HOME/.local/bin/"tnc-*     # Befehle der Vorgängerversion (linuxcncTNC)
-for ini in "$CYCLO_DIR"/configs/sim/cyclo/cyclo_*/cyclo_*.ini; do
-  case "$ini" in *_axis.ini) continue ;; esac
-  name="$(basename "$(dirname "$ini")")"; name="${name#cyclo_}"; name="${name%_xyzb}"
-  cat > "$HOME/.local/bin/cyclo-$name" <<EOF
-#!/usr/bin/env bash
-# LinuxCNC-Simulation mit LCNC-Cyclo-Oberfläche: $(basename "$ini")
-. "$CYCLO_DIR/scripts/rip-environment"
-exec lcnc-cyclo-start "$ini"
-EOF
-done
-
-cat > "$HOME/.local/bin/cyclo-start" <<EOF
-#!/usr/bin/env bash
-# LinuxCNC mit LCNC-Cyclo für eine eigene Maschine starten (mit optionalem Vorstart-Schritt [CYCLO_START])
-# Aufruf: cyclo-start ~/linuxcnc/configs/<maschine>/<maschine>.ini
-. "$CYCLO_DIR/scripts/rip-environment"
-exec lcnc-cyclo-start "\$@"
-EOF
-
-cat > "$HOME/.local/bin/cyclo-mock" <<EOF
-#!/usr/bin/env bash
-# LCNC-Cyclo-Oberfläche ohne LinuxCNC (Achsen simuliert)
-# Aufruf: cyclo-mock [Programm.h]
-cd "$CYCLO_DIR/cyclo"
-exec python3 -m cyclo --mock --open "\${1:-examples/BOHREN_200.h}"
-EOF
-
-cat > "$HOME/.local/bin/cyclo-update" <<EOF
-#!/usr/bin/env bash
-# Neuesten Stand holen und neu bauen
-set -e
-cd "$CYCLO_DIR"
-git pull --ff-only origin $BRANCH
-cd src && make -j"\$(nproc)" && sudo make setuid
-EOF
-
-chmod +x "$HOME/.local/bin/"cyclo-*
-# Verknüpfungen in /usr/local/bin – liegt immer im PATH, sofort nutzbar ohne neues Terminal
-for f in "$HOME/.local/bin/"cyclo-*; do
-  sudo ln -sf "$f" "/usr/local/bin/$(basename "$f")"
-done
-sudo find /usr/local/bin -maxdepth 1 \( -name 'cyclo-*' -o -name 'tnc-*' \) -xtype l -delete   # verwaiste Verknüpfungen
+bash "$CYCLO_DIR/cyclo/install/make-launchers.sh" "$CYCLO_DIR" "$BRANCH"
 
 # Maschinentastatur (Arduino Giga): udev-Regel -> /dev/cyclo-tastatur, Upload-Rechte, Gruppe dialout
 sudo install -m 644 "$CYCLO_DIR/cyclo/firmware/99-cyclo-tastatur.rules" /etc/udev/rules.d/

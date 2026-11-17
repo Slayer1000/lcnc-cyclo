@@ -349,13 +349,28 @@ class OemBar(QFrame):
         self.estop.clicked.connect(ctrl.toggle_estop)
         self.power = _tool_button(_t("Maschine"), "power", checkable=True)
         self.power.clicked.connect(ctrl.toggle_power)
-        self.sp_cw = _tool_button(_t("Spindel ↻"), "spindle", size=24)
+        # Spindel: der aktive Zustand (M3 / M4 / M5) leuchtet, auch wenn ihn das Programm setzt
+        self.sp_cw = _tool_button("M3 ↻", "spindle", checkable=True, size=22)
+        self.sp_cw.setToolTip(_t("Spindel rechts (M3)"))
         self.sp_cw.clicked.connect(lambda: ctrl.backend.spindle(1, ctrl.manual_speed))
-        self.sp_off = _tool_button(_t("Spindel 0"), "spindle", size=24)
+        self.sp_ccw = _tool_button("M4 ↺", "spindle", checkable=True, size=22)
+        self.sp_ccw.setToolTip(_t("Spindel links (M4)"))
+        self.sp_ccw.clicked.connect(lambda: ctrl.backend.spindle(-1, ctrl.manual_speed))
+        self.sp_off = _tool_button(_t("M5 Spindel 0"), "spindle", checkable=True, size=22)
+        self.sp_off.setToolTip(_t("Spindel aus (M5)"))
         self.sp_off.clicked.connect(lambda: ctrl.backend.spindle(0))
         self.cool = _tool_button(_t("Kühlmittel"), "coolant", checkable=True, size=24)
         self.cool.clicked.connect(lambda on: ctrl.backend.coolant(on))
-        for b in (self.estop, self.power, self.sp_cw, self.sp_off, self.cool):
+        for b in (self.estop, self.power):
+            b.setFixedWidth(96)
+            lay.addWidget(b)
+        row = QHBoxLayout()
+        row.setSpacing(4)
+        for b in (self.sp_cw, self.sp_ccw):
+            b.setFixedWidth(46)
+            row.addWidget(b)
+        lay.addLayout(row)
+        for b in (self.sp_off, self.cool):
             b.setFixedWidth(96)
             lay.addWidget(b)
 
@@ -396,6 +411,10 @@ class OemBar(QFrame):
         self.power.setChecked(st.machine_on)
         self.power.setEnabled(not st.estop)
         self.cool.setChecked(st.coolant)
+        d = st.spindle_dir
+        self.sp_cw.setChecked(d > 0)
+        self.sp_ccw.setChecked(d < 0)
+        self.sp_off.setChecked(d == 0)
         self.start.setEnabled(st.machine_on)
 
 

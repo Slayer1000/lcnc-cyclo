@@ -74,7 +74,7 @@ QMainWindow, #Central {{ background: {p.bg}; }}
     padding: 4px; font-size: {font_pt - 3}pt;
 }}
 #ModeBar QToolButton:hover, #OemBar QToolButton:hover {{ background: rgba(255,255,255,0.08); }}
-#ModeBar QToolButton:checked {{ background: {p.bar_active}; color: white; }}
+#ModeBar QToolButton:checked, #OemBar QToolButton:checked {{ background: {p.bar_active}; color: white; }}
 #ModeBar #Clock {{ color: {p.bar_fg}; font-size: {font_pt - 2}pt; }}
 #OemBar QToolButton#NcStart {{ background: {p.ok}; color: white; font-weight: bold; }}
 #OemBar QToolButton#NcStop {{ background: {p.error}; color: white; font-weight: bold; }}

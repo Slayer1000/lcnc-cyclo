@@ -144,7 +144,7 @@ def test_send_failure_keeps_report(tmp_path):
 
 def test_dialog_and_bug_button(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
-    monkeypatch.setenv("CYCLO_BUGREPORT_URL", "")
+    monkeypatch.setattr(br, "target_url", lambda: "")
     monkeypatch.setattr(br, "REPORT_DIR", str(tmp_path / "berichte"))
     from PyQt5.QtWidgets import QApplication, QToolButton
 

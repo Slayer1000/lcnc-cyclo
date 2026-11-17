@@ -19,7 +19,7 @@
 9 L Z-10 R0 FMAX M91 M5 ; Werkzeugwechsel: Z in Maschinenkoordinaten hoch
 10 * - Kontur mit Rundungen
 11 TOOL CALL 2 Z S4000 F600
-12 L X-10 Y+10 Z+2 R0 FMAX
+12 L X-10 Y+10 Z+2 R0 FMAX M3
 13 L Z-3 F200
 14 L X+10 Y+10 RL F600
 15 L Y+90

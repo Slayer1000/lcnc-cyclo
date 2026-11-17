@@ -131,6 +131,7 @@ class Translator:
         self.ascale = {"X": 1.0, "Y": 1.0, "Z": 1.0}
         self.acenter = {"X": 0.0, "Y": 0.0, "Z": 0.0}
         self.tcp = False  # TCP-Kinematik aktiv (M128/FUNCTION TCPM)
+        self.spindle = None  # None = unbekannt (Programmanfang), False = aus, True = M3/M4
         self.plane = False  # geschwenkte Bearbeitungsebene aktiv (G68.2)
         self.plane_tcp = False  # TCP wurde von PLANE eingeschaltet
         self.plane_shift = False  # G52 in der geschwenkten Ebene
@@ -359,6 +360,7 @@ class Translator:
                                          .format(t))
             name = str(td.get("NAME", "")).replace("(", "<").replace(")", ">")
             self._emit(b.line, f"T{p} M6" + (f" (Werkzeug {t} {name})" if p != t or name else ""))
+            self.spindle = False  # Werkzeugwechsel hält die Spindel an
             self._emit(b.line, f"{PLANE[axis][2]} G43 H{p}")
             self.pos = {a: None for a in self.pos}
         if "dl" in d:
@@ -674,9 +676,15 @@ class Translator:
     def _tool_for_cycle(self):
         return self.tool
 
+    def _check_spindle(self, b):
+        if self.spindle is False:
+            self._warn(b, _t("Spindel steht: nach TOOL CALL bzw. M5 fehlt M3/M4"))
+            self.spindle = None  # je Abschnitt nur einmal warnen
+
     def _call_cycle(self, b, override=None):
         if self.active_cycle is None:
             raise TranslateError("Zyklusaufruf ohne vorherige CYCL DEF")
+        self._check_spindle(b)
         d = self.active_cycle.data
         num = d["cycle"]
         if self.comp != "R0":
@@ -1082,10 +1090,13 @@ class Translator:
             if not self.tool_feed:
                 raise TranslateError("FAUTO ohne F im TOOL CALL")
             self.feed_text = self.tool_feed
+            self._check_spindle(b)
             return "G1", f"F{self.tool_feed}"
         if isinstance(f, Value):
             self.feed_text = self._value(f)[0]
+            self._check_spindle(b)
             return "G1", f"F{self.feed_text}"
+        self._check_spindle(b)
         return "G1", ""
 
     def _emit_m(self, b: Block, ms: list[int], before: bool):
@@ -1102,8 +1113,10 @@ class Translator:
                 pass  # Programmende -> M2 am Dateiende
             elif m == 13:
                 words += ["M3", "M8"]
+                self.spindle = True
             elif m == 14:
                 words += ["M4", "M8"]
+                self.spindle = True
             elif m == 128:
                 words.append(self.cfg.m128)
                 self.tcp, self.plane_tcp = True, False
@@ -1114,6 +1127,10 @@ class Translator:
                 self._warn(b, f"M{m} (Rundachsen wegoptimiert) wird ignoriert")
             else:
                 words.append(f"M{m}")
+                if m in (3, 4):
+                    self.spindle = True
+                elif m == 5:
+                    self.spindle = False
         if words:
             # LinuxCNC erlaubt nur je ein M aus derselben modalen Gruppe pro Zeile
             for w in words:

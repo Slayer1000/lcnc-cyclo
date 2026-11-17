@@ -53,7 +53,7 @@
   Q366=+1 ;Eintauchen ~
   Q385=+500 ;Vorschub Schlichten ~
   Q439=+0 ;Vorschubbezug
-11 L X+50 Y+40 FMAX M99
+11 L X+50 Y+40 FMAX M3 M99
 12 CYCL DEF 252 KREISTASCHE ~
   Q215=+0 ;Umfang ~
   Q223=+40 ;Durchmesser ~

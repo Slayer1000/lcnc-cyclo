@@ -1,0 +1,90 @@
+"""Persönliche Einstellungen (je Benutzer) – ~/.config/lcnc-cyclo/einstellungen.json.
+
+Neue Option: einen Eintrag in ``OPTIONS`` ergänzen. Die Einstellungsseite baut sich daraus
+selbst auf (Gruppe = Reiter), abgefragt wird mit ``prefs.get("schluessel")``.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass, field
+
+from .i18n import _t
+
+PATH = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "lcnc-cyclo",
+                    "einstellungen.json")
+
+
+@dataclass
+class Option:
+    key: str
+    group: str          # Reiter auf der Einstellungsseite
+    label: str
+    default: object
+    help: str = ""
+    choices: list = field(default_factory=list)  # [(Wert, Text)] für Auswahllisten
+    minimum: float | None = None
+    maximum: float | None = None
+
+
+def _options() -> list[Option]:
+    return [
+        Option("auto_g43", _t("Bedienung"), _t("Werkzeuglänge im Handbetrieb automatisch einrechnen (G43)"), False,
+               _t("Ist ein Werkzeug eingewechselt, aber seine Längenkorrektur nicht aktiv (z. B. nach dem "
+                  "Einschalten), schaltet Cyclo im Handbetrieb G43 ein. Die Positionsanzeige zeigt dann immer "
+                  "die Werkzeugspitze, wie an einer TNC. Aus: LinuxCNC-Verhalten, die Anzeige bezieht sich bis "
+                  "zum ersten TOOL CALL bzw. G43 auf die Spindelnase.")),
+    ]
+
+
+OPTIONS: list[Option] = []
+_values: dict = {}
+_loaded_from: str | None = None
+
+
+def options() -> list[Option]:
+    if not OPTIONS:
+        OPTIONS.extend(_options())
+    return OPTIONS
+
+
+def _load(path: str = None):
+    global _values, _loaded_from
+    path = path or PATH
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        _values = data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        _values = {}
+    _loaded_from = path
+
+
+def get(key: str):
+    if _loaded_from != PATH:
+        _load()
+    if key in _values:
+        return _values[key]
+    for o in options():
+        if o.key == key:
+            return o.default
+    raise KeyError(key)
+
+
+def set_many(values: dict, path: str = None):
+    """Werte übernehmen und speichern (nur bekannte Schlüssel, Vorgaben werden nicht gespeichert)."""
+    if _loaded_from != (path or PATH):
+        _load(path)
+    known = {o.key: o for o in options()}
+    for k, v in values.items():
+        if k not in known:
+            continue
+        if v == known[k].default:
+            _values.pop(k, None)
+        else:
+            _values[k] = v
+    path = path or PATH
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(_values, f, indent=2, ensure_ascii=False)

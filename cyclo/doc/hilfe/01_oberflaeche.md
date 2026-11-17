@@ -39,8 +39,20 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
 
 ## Einstellungen
 
-**Einstell.** in der Steuerungsleiste: *Darstellung* Hell / Dunkelmodus und *Schriftgröße*. Beides
-gilt sofort. Startoptionen dazu in [Einrichten](09_einrichten.md).
+**Einstell.** in der Steuerungsleiste öffnet die Einstellungen mit mehreren Reitern:
+
+- **Darstellung**: Hell / Dunkelmodus, Schriftgröße und Sprache. Gilt sofort, die Sprache nach dem
+  Neustart der Oberfläche. Startoptionen dazu in [Einrichten](09_einrichten.md).
+- **Bedienung**: persönliche Einstellungen, die jeder Benutzer für sich festlegt. Sie liegen in
+  `~/.config/lcnc-cyclo/einstellungen.json`, nicht in der Maschinenkonfiguration.
+  - *Werkzeuglänge im Handbetrieb automatisch einrechnen (G43)*: Ist ein Werkzeug eingewechselt,
+    seine Längenkorrektur aber nicht aktiv (z. B. nach dem Einschalten), schaltet Cyclo im
+    Handbetrieb G43 ein. Die Positionsanzeige zeigt dann immer die Werkzeugspitze, wie an einer
+    TNC. Ausgeschaltet (Vorgabe) gilt das LinuxCNC-Verhalten: bis zum ersten TOOL CALL bzw. G43
+    bezieht sich die Anzeige auf die Spindelnase. Beim Setzen eines Bezugspunkts in Z wird die
+    Werkzeuglänge in jedem Fall berücksichtigt.
+- **Maschine**: Maschinenparameter, Diagnose (HAL-Plan, HAL-Werkzeuge) und Test der
+  Maschinentastatur.
 
 ## Ausschalten
 

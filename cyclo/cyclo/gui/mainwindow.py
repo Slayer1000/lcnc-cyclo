@@ -88,6 +88,7 @@ class Controller(QObject):
     presetsChanged = pyqtSignal()
     probeFinished = pyqtSignal(object, object)  # (Result | None, Fehlertext | None)
     toolDbChanged = pyqtSignal()
+    prefsChanged = pyqtSignal()
     fixtureChanged = pyqtSignal()  # Werkzeugdaten von außen geändert (Werkzeugvermessung)
 
     def __init__(self, backend, ini_path=None, dark=False):
@@ -194,10 +195,30 @@ class Controller(QObject):
             self.presetsChanged.emit()
         self._scan_step(st)
         self._probe_step(st)
+        self._auto_g43(st)
         if getattr(self, "presetter", None) is not None and time.monotonic() >= self._presetter_next:
             self._presetter_next = time.monotonic() + 2.0
             self.presetter_check(st)
         self.stateChanged.emit(st)
+
+    def _auto_g43(self, st):
+        """Einstellung "auto_g43": im Handbetrieb Längenkorrektur des eingewechselten Werkzeugs einschalten.
+        Je Werkzeug/Länge nur ein Versuch, damit bei einem Fehler keine Schleife entsteht."""
+        from .. import prefs
+
+        if not prefs.get("auto_g43"):
+            return
+        if not (st.connected and st.machine_on and st.interp == "idle" and self.mode == "manual"):
+            return
+        if getattr(self, "_probe", None) or self.backend.mdi_busy():
+            return
+        need, L = self._tool_length_missing(st)
+        key = (st.tool, L)
+        if not need or getattr(self, "_g43_tried", None) == key:
+            return
+        self._g43_tried = key
+        self.backend.mdi(["G43"])
+        self.notify("info", _t("Werkzeuglängenkorrektur für T{0} eingeschaltet (G43, L={1:g})").format(st.tool, L))
 
     # ---------------------------------------------------------------- Bezugspunkte
     def _mdi_ok(self) -> bool:
@@ -969,7 +990,20 @@ class SettingsDialog(QDialog):
     def __init__(self, parent, dark, font):
         super().__init__(parent)
         self.setWindowTitle(_t("Einstellungen"))
-        lay = QFormLayout(self)
+        self.setMinimumWidth(620)
+        from PyQt5.QtWidgets import QTabWidget
+
+        outer = QVBoxLayout(self)
+        self.tabs = QTabWidget()
+        outer.addWidget(self.tabs)
+
+        def page(title):
+            w = QWidget()
+            f = QFormLayout(w)
+            self.tabs.addTab(w, title)
+            return f
+
+        lay = page(_t("Darstellung"))
         self.mode = QComboBox()
         self.mode.addItems([_t("Hell"), _t("Dunkelmodus")])
         self.mode.setCurrentIndex(1 if dark else 0)
@@ -986,10 +1020,12 @@ class SettingsDialog(QDialog):
         self.lang.setCurrentIndex(max(0, self.lang.findData(i18n.current())))
         label = _t("Sprache")
         lay.addRow(label if label == "Language" else label + " / Language", self.lang)
-        from PyQt5.QtWidgets import QHBoxLayout, QPushButton, QWidget
+        from PyQt5.QtWidgets import QPushButton
 
         from . import paramdialog
 
+        self.pref_widgets = self._build_prefs(page)
+        lay = page(_t("Maschine"))
         pb = QPushButton(_t("Maschinenparameter…"))
         pb.setMinimumHeight(38)
         pb.clicked.connect(lambda: paramdialog.ParamDialog(self, parent.ctrl).exec_())
@@ -1026,7 +1062,60 @@ class SettingsDialog(QDialog):
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
-        lay.addRow(bb)
+        outer.addWidget(bb)
+
+    def _build_prefs(self, page):
+        """Persönliche Einstellungen aus prefs.OPTIONS – je Gruppe ein Reiter."""
+        from PyQt5.QtWidgets import QCheckBox, QDoubleSpinBox, QLabel, QLineEdit
+
+        from .. import prefs
+
+        widgets, pages = {}, {}
+        for o in prefs.options():
+            if o.group not in pages:
+                pages[o.group] = page(o.group)
+            f = pages[o.group]
+            v = prefs.get(o.key)
+            if o.choices:
+                w = QComboBox()
+                for val, text in o.choices:
+                    w.addItem(text, val)
+                w.setCurrentIndex(max(0, w.findData(v)))
+                f.addRow(o.label, w)
+            elif isinstance(o.default, bool):
+                w = QCheckBox(o.label)
+                w.setChecked(bool(v))
+                f.addRow(w)
+            elif isinstance(o.default, (int, float)):
+                w = QDoubleSpinBox() if isinstance(o.default, float) else QSpinBox()
+                w.setRange(o.minimum if o.minimum is not None else -1e6, o.maximum if o.maximum is not None else 1e6)
+                w.setValue(v)
+                f.addRow(o.label, w)
+            else:
+                w = QLineEdit(str(v))
+                f.addRow(o.label, w)
+            if o.help:
+                h = QLabel(o.help)
+                h.setWordWrap(True)
+                h.setStyleSheet("color: gray; margin-left: 24px; margin-bottom: 8px;")
+                f.addRow(h)
+            widgets[o.key] = w
+        return widgets
+
+    def pref_values(self) -> dict:
+        from PyQt5.QtWidgets import QCheckBox, QComboBox as _CB, QLineEdit
+
+        out = {}
+        for k, w in self.pref_widgets.items():
+            if isinstance(w, QCheckBox):
+                out[k] = w.isChecked()
+            elif isinstance(w, _CB):
+                out[k] = w.currentData()
+            elif isinstance(w, QLineEdit):
+                out[k] = w.text()
+            else:
+                out[k] = w.value()
+        return out
 
 
 def _restart_note(lang):
@@ -1583,6 +1672,13 @@ class MainWindow(QMainWindow):
         if key == "settings":
             dlg = SettingsDialog(self, self.ctrl.palette is theme.DARK, self.font_pt)
             if dlg.exec_():
+                from .. import prefs
+
+                try:
+                    prefs.set_many(dlg.pref_values())
+                except OSError as e:
+                    self._notify("error", _t("Einstellungen nicht gespeichert: {0}").format(e))
+                self.ctrl.prefsChanged.emit()
                 self.font_pt = dlg.font.value()
                 dark = dlg.mode.currentIndex() == 1
                 self.ctrl.palette = theme.DARK if dark else theme.LIGHT

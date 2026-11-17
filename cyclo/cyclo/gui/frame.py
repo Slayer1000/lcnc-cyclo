@@ -88,6 +88,7 @@ class ModeBar(QFrame):
 # --------------------------------------------------------------------- 2
 class InfoBar(QFrame):
     helpRequested = pyqtSignal()
+    bugRequested = pyqtSignal()
 
     def __init__(self):
         super().__init__()
@@ -118,6 +119,12 @@ class InfoBar(QFrame):
         self.menu = QMenu(self)
         self.bell.setMenu(self.menu)
         lay.addWidget(self.bell)
+        bb = QToolButton()
+        bb.setIcon(icon("bug", "#6b737b"))
+        bb.setIconSize(QSize(26, 26))
+        bb.setToolTip(_t("Fehler melden"))
+        bb.clicked.connect(self.bugRequested)
+        lay.addWidget(bb)
         hb = QToolButton()
         hb.setIcon(icon("help", "#6b737b"))
         hb.setIconSize(QSize(26, 26))

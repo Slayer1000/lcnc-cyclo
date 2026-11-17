@@ -62,3 +62,22 @@ HEIDENHAIN und TNC sind Marken der DR. JOHANNES HEIDENHAIN GmbH. LCNC-Cyclo ist 
 Projekt; es steht in keiner Verbindung zur DR. JOHANNES HEIDENHAIN GmbH und wird von ihr weder
 unterstützt noch geprüft. Die Namen werden nur genannt, um die Herkunft der Bedienidee und die
 Kompatibilität zu beschreiben.
+
+## Fehler melden
+
+Der Käfer oben rechts neben der Hilfe öffnet einen Fehlerbericht. Vor dem Öffnen wird ein
+Bildschirmfoto gemacht. Im Dialog trägst du deinen Namen und eine kurze Beschreibung ein: was du
+gemacht hast, was passiert ist und was du erwartet hättest. Das NC-Programm geht nur mit, wenn du
+das Häkchen setzt.
+
+Mitgeschickt werden außerdem die letzten Bedienschritte (geklickte Knöpfe und Reiter,
+Sondertasten, Betriebsart, MDI-Befehle, Start/Stopp, Meldungen; eingetippter Text nicht), der
+Maschinenzustand, die Version, die INI und die LinuxCNC-Logs.
+
+Mit **Senden** geht der Bericht direkt an das Projekt. Klappt das nicht (keine Verbindung), bleibt
+er in `~/lcnc-cyclo-berichte` liegen und wird beim nächsten erfolgreichen Senden mitgeschickt.
+**Nur speichern** legt ihn dort ab, ohne zu senden.
+
+Tritt ein Fehler in der Oberfläche auf, bietet das Hinweisfenster direkt **Fehler melden…** an.
+Wurde LCNC-Cyclo beim letzten Mal nicht sauber beendet (Absturz), fragt es beim nächsten Start
+nach einem Bericht. Das Bedienprotokoll bis zum Absturz ist dann schon gesichert.

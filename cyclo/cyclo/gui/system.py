@@ -121,6 +121,9 @@ def run(win, key, confirm=True):
             env["INI_FILE_NAME"] = ctrl.ini_path
         win.hide()
         print(_t("cyclo: Oberfläche wird neu gestartet"), file=sys.stderr)
+        sess = getattr(ctrl, "session", None)
+        if sess is not None:
+            sess.end()  # gewollter Neustart ist kein Absturz
         os.execv(sys.executable, _gui_argv())
         return
 

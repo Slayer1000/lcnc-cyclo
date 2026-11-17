@@ -988,6 +988,7 @@ class MainWindow(QMainWindow):
         self.modebar.backRequested.connect(self._back)
         self.modebar.toolRequested.connect(self._tool)
         self.info.helpRequested.connect(self._help)
+        self.info.bugRequested.connect(self._bug_report)
         from PyQt5.QtGui import QKeySequence
         from PyQt5.QtWidgets import QShortcut
 
@@ -1630,6 +1631,11 @@ class MainWindow(QMainWindow):
         from .matrixkbd import KeyboardTestDialog
 
         KeyboardTestDialog(self.matrix, self.matrix_dispatch, self).exec_()
+
+    def _bug_report(self):
+        from .bugreportdlg import open_report
+
+        open_report(self, self.ctrl)
 
     def _help(self):
         """Hilfe zur aktuellen Betriebsart; im Programmieren mit Zyklus im Formular direkt zum Zyklus."""

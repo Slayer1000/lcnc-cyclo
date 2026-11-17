@@ -84,6 +84,15 @@ def _draw(name: str, p: QPainter, c: QColor):
         p.drawArc(QRectF(12, 9, 8, 8), 0, 180 * 16)
         p.drawLine(QPointF(20, 13), QPointF(16, 18))
         p.drawPoint(QPointF(16, 23))
+    elif name == "bug":
+        p.drawEllipse(QRectF(10, 11, 12, 16))           # Körper
+        p.drawEllipse(QRectF(12.5, 6, 7, 6))            # Kopf
+        p.drawLine(QPointF(16, 13), QPointF(16, 27))    # Flügelnaht
+        p.drawLine(QPointF(14, 7), QPointF(11, 3))      # Fühler
+        p.drawLine(QPointF(18, 7), QPointF(21, 3))
+        for y, dx in ((15, 6), (19, 7), (23, 6)):       # Beine
+            p.drawLine(QPointF(10.5, y), QPointF(10.5 - dx, y - 2))
+            p.drawLine(QPointF(21.5, y), QPointF(21.5 + dx, y - 2))
     elif name == "max":
         p.drawRect(QRectF(7, 7, 18, 18))
     elif name == "close":

@@ -32,11 +32,12 @@ def install_excepthook():
             return
         busy.append(1)
         try:
-            from PyQt5.QtWidgets import QApplication, QMessageBox
+            from PyQt5.QtWidgets import QApplication
 
             if QApplication.instance():
-                QMessageBox.warning(None, _t("Fehler in der Oberfläche"),
-                                    _t('{0}: {1}\n\nDie Oberfläche läuft weiter. Details stehen im Terminal – bitte melden.').format(etype.__name__, value))
+                from .gui.bugreportdlg import report_exception
+
+                report_exception(text, _t("Fehler in der Oberfläche"), f"{etype.__name__}: {value}")
         except Exception:
             pass
         finally:
@@ -74,6 +75,22 @@ def main(argv=None):
 
     app = QApplication(sys.argv[:1])
     install_excepthook()
+    from . import bugreport
+
+    session = None
+    crashed = None
+    if not (args.screenshot or os.environ.get("CYCLO_SCREENSHOT") or os.environ.get("CYCLO_NO_SESSION")):
+        session = bugreport.Session()
+        crashed = session.start()
+        app.aboutToQuit.connect(session.end)
+        # LinuxCNC beendet die Oberfläche mit SIGTERM: sauber schließen statt "Absturz" zu hinterlassen
+        import signal
+
+        signal.signal(signal.SIGTERM, lambda *_: app.quit())
+        signal.signal(signal.SIGINT, lambda *_: app.quit())
+        tick = QTimer(app)  # Python-Signalbehandlung braucht gelegentlich die Kontrolle
+        tick.timeout.connect(lambda: None)
+        tick.start(500)
     app.setApplicationName("LCNC-Cyclo")
     ini = None if args.mock else args.ini or os.environ.get("INI_FILE_NAME")
     try:
@@ -93,8 +110,14 @@ def main(argv=None):
         os.nice(int(ctrl.ini_value("CYCLO", "NICE", "5")))
     except (OSError, ValueError):
         pass
+    ctrl.session = session
     theme.apply(app, ctrl.palette, args.font)
     win = MainWindow(ctrl, args.font)
+    from .gui import bugreportdlg
+
+    bugreportdlg.attach(app, ctrl, win)
+    if crashed:
+        QTimer.singleShot(2000, lambda: bugreportdlg.offer_crash(win, ctrl, crashed))
     if args.size == "full":
         win.showFullScreen()
     else:

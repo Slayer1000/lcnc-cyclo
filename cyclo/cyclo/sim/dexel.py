@@ -11,8 +11,8 @@ Prüfungen wie in der Steuerungssimulation:
 Soll-Ist: Fertigteil als STL rastern und mit dem simulierten Werkstück vergleichen.
 
 Grenze des Höhenfelds: Hinterschnitte (z. B. mit B = 90°) sind nicht darstellbar. Dafür
-ist ein Tri-Dexel-Modell vorgesehen (Fahrplan), dessen Rechenkern in Rust neben
-SolidCraft entstehen soll.
+ist ein Tri-Dexel-Modell vorgesehen (Fahrplan), dessen Rechenkern später in Rust
+(optional über SolidCraft, siehe ARCHITEKTUR.md) entstehen kann.
 """
 
 from __future__ import annotations

@@ -24,9 +24,9 @@ echter LinuxCNC-G-Code.
 └──────┬────────────┘            └─────────┬──────────┘     └──────┬───────────────────────┘
        │ CALL o<cyclo_cyclNNN>               │ Netze, Abstände       │ NML
 ┌──────▼────────────┐            ┌─────────▼──────────┐     ┌──────▼───────────────────────┐
-│ cyclo/ngc/*.ngc     │            │ solidcraft/ (Rust) │     │ LinuxCNC (unverändert):      │
-│ Zyklen als        │            │ B-Rep-Kern, STEP,  │     │ rs274ngc-Interpreter, task,  │
-│ O-Wort-Unterprog. │            │ Booleans, Abstand *│     │ motion, Kinematik, HAL       │
+│ cyclo/ngc/*.ngc     │            │ SolidCraft (opt.) *│     │ LinuxCNC (unverändert):      │
+│ Zyklen als        │            │ separat installiert│     │ rs274ngc-Interpreter, task,  │
+│ O-Wort-Unterprog. │            │ STEP, Booleans     │     │ motion, Kinematik, HAL       │
 └───────────────────┘            └────────────────────┘     └──────────────────────────────┘
                                                                         * = in Arbeit / geplant
 ```
@@ -205,10 +205,14 @@ Q-Zuweisungen).
 | 4 ✔ (einfach) | **Kollision** | Eilgang im Material, Schaft/Halter über LCUTS, Werkzeug unter Rohteil; Maschinenbauteile Kopf/Schlitten/Werkzeug gegen Tisch/Sattel/Rohteil (Hüllquader). Exakte Netze (parry3d/SolidCraft) und Spannmittel folgen |
 | 5 ✔ (STL) | Soll-Ist-Vergleich | STL-Fertigteil rastern, Differenz farbig (gelb/rot Restmaterial, blau zu tief). STEP über SolidCraft folgt |
 
-## 5. SolidCraft als CAD-Kern (`solidcraft/`)
+## 5. SolidCraft als optionaler CAD-Kern
 
-Per `git subtree` eingebunden (Upstream-Stand im Branch `solidcraft-upstream`, Aktualisieren:
-`git subtree pull --prefix=solidcraft <url> main --squash`). Lizenz: Geometrie-/IO-Code MIT/Apache.
+SolidCraft ist **nicht** Teil dieses Repos (bis 17.11.2026 lag es als `solidcraft/` per Subtree
+hier, wurde aber nie benutzt). Geplant ist es als Option: Wer die CAD-Funktionen braucht,
+installiert SolidCraft parallel (eigenes Repo bzw. eigener Fork für nötige Anpassungen) und trägt
+den Pfad in den Einstellungen ein. Erst dann blendet LCNC-Cyclo die zugehörigen Funktionen ein
+(STEP-Import, Soll-Ist mit STEP, exakte Kollision); ohne SolidCraft bleibt alles wie bisher.
+Lizenz: Geometrie-/IO-Code MIT/Apache.
 Die **Optik** (UI-Kit, Theme, Symbole, Name) steht unter der *SolidCraft Brand Licence* – wir
 nutzen nur Kern und Import/Export, nicht das Aussehen.
 
@@ -219,7 +223,7 @@ Aufgaben im Projekt:
 - Booleans/Abstände für Abtrag-Nachbereitung, STL-Export des simulierten Werkstücks.
 
 Anbindung in zwei Stufen: (1) `solidcraft-cli` als Prozess (Skripte/JSON, kein Build-Zwang
-für die GUI); (2) eigenes Crate `cyclo-bridge` im SolidCraft-Workspace mit **pyo3**-Bindings für
+für die GUI); (2) eigenes Crate `cyclo-bridge` im eigenen SolidCraft-Fork mit **pyo3**-Bindings für
 direkte Aufrufe aus Python (Netz holen, Kontur extrahieren, Abstand).
 
 ## 6. Test-Maschinen

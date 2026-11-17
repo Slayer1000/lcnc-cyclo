@@ -22,7 +22,7 @@ Gegenüber diesem Stand gibt es nur:
 
 Alles andere ist neu hinzugekommen und liegt in eigenen Ordnern, die LinuxCNC nicht verwendet:
 `cyclo/` (Oberfläche, Übersetzer, Simulation, Hilfe), `configs/sim/cyclo/` (Simulations-
-konfigurationen), `maschinen/` (Konfiguration der eigenen Maschine) und `solidcraft/` (CAD-Kern).
+konfigurationen), und `maschinen/` (Konfiguration der eigenen Maschine).
 Interpreter, Bahnplaner, Motion, HAL, Treiber und alle anderen Kinematiken sind unverändert;
 Funktionen wie die geschwenkte Bearbeitungsebene (`G68.2`, `G53.1`) oder die M428/M429-Remaps
 kommen aus dem offiziellen LinuxCNC. Die Oberfläche spricht mit LinuxCNC nur über die

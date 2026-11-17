@@ -6,8 +6,9 @@ jeder Zugang lässt sich einzeln wieder entziehen.
 
 ## Ablauf
 
-1. Dem Tester die Datei `cyclo/install/lcnc-cyclo-tester.sh` schicken (z. B. per Discord als
-   Anhang). Aus dem Repo herunterladen kann er sie noch nicht.
+1. Der Tester holt das Skript aus dem öffentlichen Repo `Slayer1000/lcnc-cyclo-tester`
+   (Anleitung dort in der README). Das Skript dort ist eine Kopie von
+   `cyclo/install/lcnc-cyclo-tester.sh`: bei Änderungen hier bitte dort mit aktualisieren.
 2. Der Tester startet sie in Debian 13 (unter WSL2 oder nativ):
 
        bash lcnc-cyclo-tester.sh

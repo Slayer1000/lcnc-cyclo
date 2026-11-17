@@ -242,16 +242,38 @@ class Controller(QObject):
             return False
         st = self.backend.poll()
         target = st.g5x_index - 1 if nr is None else nr
-        self.backend.mdi([self.presets.set_datum(values, nr)])
+        lines = [self.presets.set_datum(values, nr)]
+        tl = st.tool_length
+        if "Z" in values:
+            # Z bezieht sich immer auf die Werkzeugspitze (wie an der TNC). LinuxCNC rechnet bei G10 L20
+            # mit der aktiven Längenkorrektur – ist sie aus (G49, z. B. nach dem Einschalten), würde die
+            # Spindelnase zum Nullpunkt. Deshalb vorher G43 für das eingewechselte Werkzeug.
+            need, tl = self._tool_length_missing(st)
+            if need:
+                lines.insert(0, "G43")
+                self.notify("info", _t("Werkzeuglängenkorrektur für T{0} eingeschaltet (G43, L={1:g})").format(st.tool, tl))
+        self.backend.mdi(lines)
         if target != st.g5x_index - 1:  # nicht aktive Zeile: Status liefert sie nicht, selbst nachrechnen
             row = self.presets.rows[target]
             for a, v in values.items():
                 i = AXES.index(a)
-                row.values[i] = st.machine[i] - v - (st.tool_length if a == "Z" else 0.0)
+                row.values[i] = st.machine[i] - v - (tl if a == "Z" else 0.0)
         self.presetsChanged.emit()
         self.notify("info", _t("Bezugspunkt {} ({}) gesetzt: {}").format(
             target, code(target), " ".join(f"{a}={v:g}" for a, v in values.items())))
         return True
+
+    def _tool_length_missing(self, st) -> tuple[bool, float]:
+        """(Längenkorrektur fehlt?, Länge des eingewechselten Werkzeugs). Fehlt, wenn ein Werkzeug mit
+        Länge in der Spindel ist, die aktive Korrektur aber nicht dazu passt (G49 oder anderes H)."""
+        if st.tool <= 0:
+            return False, st.tool_length
+        d = self.tools.get(st.tool) or {}
+        try:
+            L = float(d.get("L") or 0.0)
+        except (TypeError, ValueError):
+            return False, st.tool_length
+        return abs(st.tool_length - L) > 1e-4, L
 
     def run_gcode_mdi(self, text: str) -> bool:
         """Direkter LinuxCNC-G-Code aus der MDI-Zeile (mehrere Sätze mit ';' getrennt)."""

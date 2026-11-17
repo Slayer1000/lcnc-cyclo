@@ -15,7 +15,7 @@ import math
 import numpy as np
 import time
 
-from PyQt5.QtCore import QPointF, Qt, QTimer, pyqtSignal
+from PyQt5.QtCore import QPointF, QRectF, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QImage, QPainter, QPen, QPolygonF
 from PyQt5.QtWidgets import (
     QButtonGroup,
@@ -68,6 +68,7 @@ class SimView(QWidget):
         self.limit = None  # Programm-Test: nur moves[:limit] zeichnen (None = alle)
         self.envelope = None  # (min, max) Verfahrweg der Werkzeugspitze in Programmkoordinaten
         self.show_envelope = False
+        self.datum_label = ""  # z. B. "0 (G54)" – Nullpunkt des Programms
         self.envelope_info = ""
         self.tool_lengths = {}  # T -> L, damit jede Bewegung mit ihrem Werkzeug gegen Z geprüft wird
         self._img = None
@@ -178,6 +179,7 @@ class SimView(QWidget):
                 self._frame(p, self.stock["min"], self.stock["max"])
         elif self.stock and "min" in self.stock and "max" in self.stock:
             self._box(p, self.stock["min"], self.stock["max"])
+        self._datum(p)
         outside = False
         if self.show_envelope and self.envelope:
             outside = self._paint_envelope(p)
@@ -306,6 +308,25 @@ class SimView(QWidget):
             p.setPen(QPen(QColor(c), 2))
             p.drawLine(a, b)
             p.drawText(b + QPointF(3, -3), t)
+
+    def _datum(self, p):
+        """Werkstück-Nullpunkt des Programms (X0 Y0 Z0): Achsenkreuz mit Kreissymbol und Bezeichnung."""
+        L = max(8.0, self._fit * 0.07)
+        o = self._proj((0.0, 0.0, 0.0))
+        for d, c in (((L, 0, 0), "#d23b2f"), ((0, L, 0), "#2e9a47"), ((0, 0, L), "#1f6fc5")):
+            p.setPen(QPen(QColor(c), 2.4))
+            p.drawLine(o, self._proj(d))
+        r = 7.0
+        p.setPen(QPen(QColor(self.pal.text), 1.4))
+        p.setBrush(QColor(self.pal.editor_bg))
+        p.drawEllipse(o, r, r)
+        p.setBrush(QColor(self.pal.text))  # zwei gefüllte Viertel wie das übliche Nullpunktsymbol
+        rect = QRectF(o.x() - r, o.y() - r, 2 * r, 2 * r)
+        p.drawPie(rect, 0, 90 * 16)
+        p.drawPie(rect, 180 * 16, 90 * 16)
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QColor(self.pal.text))
+        p.drawText(o + QPointF(r + 4, r + 12), _t("Nullpunkt") + (f" {self.datum_label}" if self.datum_label else ""))
 
     def _box(self, p, mn, mx):
         c = [(x, y, z) for x in (mn[0], mx[0]) for y in (mn[1], mx[1]) for z in (mn[2], mx[2])]
@@ -640,9 +661,16 @@ class SimulationWS(Workspace):
 
     def _update_envelope(self, st=None):
         """Verfahrweg in Programmkoordinaten: Grenze − Nullpunkt (in Z zusätzlich − Werkzeuglänge)."""
+        ctrl = self.ctrl
+        try:
+            from ..presets import code
+
+            nr = (st or ctrl.backend.poll()).g5x_index - 1
+            self.view.datum_label = f"{nr} ({code(nr)})"
+        except Exception:
+            self.view.datum_label = ""
         if not self.view.show_envelope:
             return
-        ctrl = self.ctrl
         lim = ctrl.travel_limits() if hasattr(ctrl, "travel_limits") else None
         if not lim or not all(a in lim for a in "XYZ"):
             self.view.set_envelope(None, _t("Verfahrweg unbekannt (keine Grenzen in INI/Maschinenmodell)"))

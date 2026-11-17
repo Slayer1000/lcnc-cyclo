@@ -331,6 +331,14 @@ def fbutton(text, slot=None, checkable=False, checked=False):
     return b
 
 
+class OverrideSlider(QSlider):
+    """Override-Poti: Doppelklick setzt auf 100 % zurück."""
+
+    def mouseDoubleClickEvent(self, ev):
+        self.setValue(100)
+        ev.accept()
+
+
 # --------------------------------------------------------------------- 5
 class OemBar(QFrame):
     """Maschinenherstellerleiste: NOT-AUS, Maschine EIN, Spindel, Kühlmittel,
@@ -378,7 +386,8 @@ class OemBar(QFrame):
         self.sliders = {}
         for key, label, maxv in (("F", "F%", 150), ("FMAX", "FMAX", 100), ("S", "S%", 150)):
             col = QVBoxLayout()
-            s = QSlider(Qt.Vertical)
+            s = OverrideSlider(Qt.Vertical)
+            s.setToolTip(_t("Doppelklick: 100 %"))
             s.setRange(0, maxv)
             s.setValue(100)
             s.setMinimumHeight(120)

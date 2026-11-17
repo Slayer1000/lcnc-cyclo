@@ -518,8 +518,59 @@ class Controller(QObject):
         self.compile(doc)
         self.docsChanged.emit()
 
-    def compile(self, doc):
-        """Dialog übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen."""
+    # Werkzeugfelder ohne Einfluss auf G-Code und Bahn: Änderungen daran lösen kein Neuübersetzen aus
+    _TOOL_IGNORE = {"DOC", "MFR", "ORDER", "TMAT", "PRESETS"}
+
+    @classmethod
+    def _tool_sig(cls, d) -> tuple:
+        return tuple(sorted((k, repr(v)) for k, v in (d or {}).items() if k not in cls._TOOL_IGNORE))
+
+    def _compile_key(self, doc):
+        """Alles, wovon das Ergebnis abhängt. Werkzeuge nur, soweit das Programm sie benutzt –
+        hatte der letzte Lauf Fehler oder keine Bahn, zählen alle (z. B. Werkzeug neu zugeordnet)."""
+        used = getattr(doc, "_tools_used", None)
+        db = self.tools_db or {}
+        pockets = self.tools or {}
+        if used is None:
+            tools_db = tuple(sorted((k, self._tool_sig(v)) for k, v in db.items()))
+            tools_p = tuple(sorted((k, self._tool_sig(v)) for k, v in pockets.items()))
+        else:
+            tools_db = tuple((k, self._tool_sig(db.get(k))) for k in sorted(used[0]))
+            tools_p = tuple((k, self._tool_sig(pockets.get(k))) for k in sorted(used[1]))
+        pmap = self.cfg.tool_pockets
+        cfg = tuple(sorted((k, v) for k, v in vars(self.cfg).items()
+                           if isinstance(v, (bool, int, float, str, type(None)))))
+        return (doc.kind, doc.path, doc.text, cfg, tools_db, tools_p,
+                tuple(sorted((self.tool_names or {}).items(), key=lambda kv: str(kv[0]))),
+                tuple(sorted(pmap.items())) if isinstance(pmap, dict) else repr(pmap),
+                id(self.machine), self.current_datum(None) if self.machine is not None else None)
+
+    def _with_sisters(self, numbers: set) -> set:
+        """Schwesterwerkzeuge (RT-Verweise, gleicher Name) mitnehmen – ihre Standzeit entscheidet mit."""
+        db = self.tools_db or {}
+        out, todo = set(numbers), list(numbers)
+        names = {str(db.get(n, {}).get("NAME", "")) for n in numbers} - {""}
+        out |= {k for k, v in db.items() if str(v.get("NAME", "")) in names}
+        todo = list(out)
+        while todo:
+            n = todo.pop()
+            rt = (db.get(n) or {}).get("RT")
+            for k, v in db.items():
+                if (k not in out) and (k == rt or v.get("RT") == n):
+                    out.add(k)
+                    todo.append(k)
+        return out
+
+    def compile(self, doc, force=False):
+        """Dialog übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen.
+        Unverändert (gleicher Text, gleiche benutzte Werkzeugdaten) wird nichts neu berechnet."""
+        try:
+            key = self._compile_key(doc)
+        except Exception:
+            key = None
+        if not force and key is not None and getattr(doc, "_compile_key", None) == key \
+                and getattr(doc, "trace", None) is not None:
+            return
         self.cfg.tool_names = self.tool_names
         self.cfg.tools = self.tools_db
         if doc.kind == "h":
@@ -545,6 +596,25 @@ class Controller(QObject):
 
             for f in check_program(self.machine, doc.trace.moves, self.tools, datum, stock):
                 doc.findings.append((doc.gcode_line_to_source(f.line), f.text))
+        # benutzte Werkzeuge merken (DB-Nummern aus TOOL CALL, LinuxCNC-Plätze aus der Bahn)
+        ok = doc.trace.moves and not doc.trace_errors and not (
+            doc.result and any(getattr(m, "severity", "") == "error" for m in doc.result.messages))
+        if ok:
+            pockets = {mv.tool for mv in doc.trace.moves if mv.tool}
+            numbers = set(getattr(doc.result, "tools_called", set()) or set()) if doc.result else set()
+            if self.cfg.tool_pockets and not numbers:
+                inv = {}
+                for num, pk in self.cfg.tool_pockets.items():
+                    inv.setdefault(pk, set()).add(num)
+                numbers = set().union(*(inv.get(pk, {pk}) for pk in pockets)) if pockets else set()
+            numbers = self._with_sisters(numbers or pockets)
+            doc._tools_used = (numbers, pockets)
+        else:
+            doc._tools_used = None
+        try:
+            doc._compile_key = self._compile_key(doc)
+        except Exception:
+            doc._compile_key = None
         self.docCompiled.emit(doc)
 
     def current_datum(self, stock=None, live=False):

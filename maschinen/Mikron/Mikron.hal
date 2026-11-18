@@ -20,7 +20,7 @@ initf lcec.activate servo-thread
 addf lcec.read-all servo-thread
 
 setp    hm2_7i76e.0.watchdog.timeout_ns 5000000
-loadrt pid names=pid.b,pid.c,pid.s
+loadrt pid names=pid.b,pid.s
 
 addf hm2_7i76e.0.read          servo-thread
 addf motion-command-handler   servo-thread
@@ -288,54 +288,7 @@ net b-neg-limit     =>  joint.3.neg-lim-sw-in
 net b-pos-limit     =>  joint.3.pos-lim-sw-in
 
 
-#*******************
-#  AXIS C JOINT 4
-#*******************
-
-setp   pid.c.Pgain     [JOINT_4]P
-setp   pid.c.Igain     [JOINT_4]I
-setp   pid.c.Dgain     [JOINT_4]D
-setp   pid.c.bias      [JOINT_4]BIAS
-setp   pid.c.FF0       [JOINT_4]FF0
-setp   pid.c.FF1       [JOINT_4]FF1
-setp   pid.c.FF2       [JOINT_4]FF2
-setp   pid.c.deadband  [JOINT_4]DEADBAND
-setp   pid.c.maxoutput [JOINT_4]MAX_OUTPUT
-setp   pid.c.error-previous-target true
-
-net c-index-enable  =>  pid.c.index-enable
-net c-pos-cmd       =>  pid.c.command
-net c-pos-fb        =>  pid.c.feedback
-net c-output        <=  pid.c.output
-
-# Schritt-Gen Signale/Setup
-
-#setp   [HMOT](CARD0).stepgen.04.dirsetup        [JOINT_4]DIRSETUP
-#setp   [HMOT](CARD0).stepgen.04.dirhold         [JOINT_4]DIRHOLD
-#setp   [HMOT](CARD0).stepgen.04.steplen         [JOINT_4]STEPLEN
-#setp   [HMOT](CARD0).stepgen.04.stepspace       [JOINT_4]STEPSPACE
-#setp   [HMOT](CARD0).stepgen.04.position-scale  [JOINT_4]STEP_SCALE
-#setp   [HMOT](CARD0).stepgen.04.step_type        0
-# Position control mode (0) and velocity control mode (1).
-#setp   [HMOT](CARD0).stepgen.04.control-type     0
-#setp   [HMOT](CARD0).stepgen.04.maxaccel         [JOINT_4]STEPGEN_MAXACCEL
-#setp   [HMOT](CARD0).stepgen.04.maxvel           [JOINT_4]STEPGEN_MAXVEL
-
-# ---closedloop stepper signals velocity control mode---
-
-#net c-output     <= [HMOT](CARD0).stepgen.04.velocity-cmd
-#net c-pos-fb     <= [HMOT](CARD0).encoder.04.position
-#net c-pos-fb     => joint.4.motor-pos-fb
-
-# ---openloop stepper signals position control mode ---
-
-#net c-pos-cmd    => [HMOT](CARD0).stepgen.04.position-cmd
-#net c-pos-fb     <= [HMOT](CARD0).stepgen.04.position-fb
-#net c-pos-fb     => joint.4.motor-pos-fb
-
-# ---enable stepgen---
-
-#net c-enable     => [HMOT](CARD0).stepgen.04.enable
+# (Achse C / Gelenk 4 entfällt mit xyzbh-kins)
 
 # ---Einrichtung Referenzfahrt / Signale der Endschalter---
 

@@ -231,8 +231,10 @@ def _frame(xd, zd):
 class Tracer:
     def __init__(self, subroutine_path: list[str] | None = None, max_moves: int = 500000, arc_seg_deg: float = 6.0,
                  tool_lengths: dict | None = None, tool_radii: dict | None = None, orient=None,
-                 work_offset=None):
+                 work_offset=None, params: dict | None = None):
         self.subpath = subroutine_path or []
+        # Startwerte nummerierter Parameter (z. B. G28/G30-Position #5161…, #5181… aus der .var-Datei)
+        self.start_params = dict(params or {})
         # Lage des G5x-Nullpunkts in Maschinenkoordinaten (X, Y, Z): macht G53-Bewegungen berechenbar
         self.work_offset = work_offset
         # orient(normale) -> {"B": winkel, ...}: Drehachsstellung für G53.x (Maschinenmodell)
@@ -310,7 +312,7 @@ class Tracer:
     def trace_text(self, text: str, path: str = "", start_pos=None) -> TraceResult:
         self.res = TraceResult()
         self.globals: dict = {}
-        self.numbered: dict = {}
+        self.numbered: dict = dict(self.start_params)
         self.subs: dict = {}
         self.pos = list(start_pos) if start_pos else [0.0] * 9
         self.absolute = True
@@ -470,7 +472,7 @@ class Tracer:
                 out.append((ch, self._get(m.group(0))))
                 i += m.end()
             else:
-                m = re.match(r"[-+]?\d*\.?\d+", s[i:])
+                m = re.match(r"[-+]?(?:\d+\.?\d*|\.\d+)", s[i:])  # 0.  .5  1.25  -3
                 if not m:
                     raise ValueError(_t('Zahl nach {0} erwartet').format(ch))
                 out.append((ch, float(m.group(0))))
@@ -702,6 +704,16 @@ class Tracer:
                 self._flush_comp(None)
                 self.comp = (side, rad) if rad > 0 else None
                 self.comp_buf = []
+        home = 28.0 if 28.0 in gset else 30.0 if 30.0 in gset else None
+        if home is not None:
+            self._home_move(home, words, target, has_axis, main_line)
+            return False
+        if gset & {28.1, 30.1}:  # aktuelle Lage als G28-/G30-Position merken (Maschinenkoordinaten)
+            base = 5161 if 28.1 in gset else 5181
+            if self.work_offset is not None and self.twp is None and self.known:
+                for k in range(3):
+                    self.numbered[base + k] = self.pos[k] + self.work_offset[k] + (self.tlo if k == 2 else 0.0)
+            return False
         if has_axis and 53.0 in gs and self.work_offset is not None and self.twp is None and self.known:
             # Maschinenkoordinaten bei bekanntem Nullpunkt: in G5x-Koordinaten umrechnen
             tgt = list(self.pos)
@@ -732,6 +744,31 @@ class Tracer:
             self._flush_comp(exit_mv)
             self.comp = None
         return False
+
+    def _home_move(self, home, words, target, has_axis, line):
+        """G28/G30 wie LinuxCNC: Eilgang zum Zwischenpunkt (Achsworte, G90/G91 beachtet), dann die
+        genannten Achsen – ohne Achsworte alle – im Eilgang zur gespeicherten Position
+        (#5161… bzw. #5181…, Maschinenkoordinaten)."""
+        if has_axis:
+            if self.known:
+                self._add(Move("rapid", line, [tuple(self.pos[:6]), tuple(target[:6])], self.feed, self.tool))
+            # unbekannte Startlage (z. B. G28 G91 Z0. am Programmanfang): Zwischenpunkt nur übernehmen –
+            # eine Fahrt dorthin wäre geraten und würde falsche Endschalter-Meldungen erzeugen
+            self.pos = list(target)
+        named = [AXES.index(l) for l, _ in words if l in AXES]
+        axes = named or list(range(len(AXES)))
+        base = 5161 if home == 28.0 else 5181
+        if self.work_offset is None or self.twp is not None:
+            self.known = False  # Lage der Referenzposition im Werkstücksystem unbekannt
+            return
+        tgt = list(self.pos)
+        for k in axes:
+            if k >= 6:
+                continue
+            m = float(self.numbered.get(base + k, 0.0))
+            tgt[k] = m - (self.work_offset[k] + (self.tlo if k == 2 else 0.0)) if k < 3 else m
+        self._add(Move("rapid", line, [tuple(self.pos[:6]), tuple(tgt[:6])], self.feed, self.tool))
+        self.pos = tgt
 
     # -- Werkzeugradiuskorrektur G41/G42 (wie LinuxCNC: Außenecken Bogen, Innenecken Schnittpunkt)
     def _flush_comp(self, exit_mv):
@@ -804,11 +841,16 @@ class Tracer:
             exit_mv.points[0] = tuple(prev[:6])
             self.res.moves.append(self._xf(exit_mv))
 
+    # Ebenen wie in LinuxCNC: (erste Achse, zweite Achse, Mittelpunkt-Wörter); die dritte Achse läuft
+    # als Schraubenlinie mit. G18 rechnet in der Reihenfolge Z, X (Drehsinn von +Y aus gesehen).
+    _PLANES = {17: (0, 1, "I", "J"), 18: (2, 0, "K", "I"), 19: (1, 2, "J", "K")}
+
     def _arc(self, target, ij, r, line):
-        if self.plane != 17:
+        if self.plane not in self._PLANES:
             raise ValueError(_t("Bögen vorerst nur in G17"))
-        sx, sy = self.pos[0], self.pos[1]
-        ex, ey = target[0], target[1]
+        a_, b_, ca, cb = self._PLANES[self.plane]
+        sx, sy = self.pos[a_], self.pos[b_]
+        ex, ey = target[a_], target[b_]
         cw = self.motion == 2
         if r is not None:
             dx, dy = ex - sx, ey - sy
@@ -821,7 +863,7 @@ class Tracer:
             sgn = (1 if cw else -1) * (1 if r > 0 else -1)
             cx, cy = mx + sgn * h * dy / d, my - sgn * h * dx / d
         else:
-            cx, cy = sx + ij.get("I", 0.0), sy + ij.get("J", 0.0)
+            cx, cy = sx + ij.get(ca, 0.0), sy + ij.get(cb, 0.0)
         a0 = math.atan2(sy - cy, sx - cx)
         a1 = math.atan2(ey - cy, ex - cx)
         rad = math.hypot(sx - cx, sy - cy)
@@ -841,10 +883,10 @@ class Tracer:
             t = i / n
             a = a0 + sweep * t
             p = list(self.pos[:6])
-            p[0] = cx + rad * math.cos(a)
-            p[1] = cy + rad * math.sin(a)
-            for k in range(2, 6):
+            for k in range(6):
                 p[k] = self.pos[k] + (target[k] - self.pos[k]) * t
+            p[a_] = cx + rad * math.cos(a)
+            p[b_] = cy + rad * math.sin(a)
             pts.append(tuple(p))
         pts[-1] = tuple(target[:6])
         self._add(Move("arc", line, pts, self.feed, self.tool))

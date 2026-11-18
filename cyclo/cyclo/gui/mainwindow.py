@@ -128,6 +128,8 @@ class Controller(QObject):
                                      or 0) or None
         except (TypeError, ValueError):
             _cd.MACHINE_NMAX = None
+        pf = ini("RS274NGC", "PARAMETER_FILE", "") or ""
+        self.param_file = (pf if os.path.isabs(pf) else os.path.join(os.path.dirname(ini_path), pf)) if pf and ini_path else ""
         sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
         self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
         m129 = ini("CYCLO", "M129", "M429")
@@ -573,7 +575,28 @@ class Controller(QObject):
                 tuple(sorted((self.tool_names or {}).items(), key=lambda kv: str(kv[0]))),
                 tuple(sorted(pmap.items())) if isinstance(pmap, dict) else repr(pmap),
                 self._machine_sig(), self.current_datum(None) if self.machine is not None else None,
-                self._called_files(doc))
+                self._called_files(doc), tuple(sorted(self._home_params().items())))
+
+    def _home_params(self) -> dict:
+        """Gespeicherte G28/G30-Positionen (#5161–5166, #5181–5186) aus der Parameterdatei der INI
+        ([RS274NGC] PARAMETER_FILE) – die Simulation fährt G28/G30 damit wie LinuxCNC an."""
+        path = getattr(self, "param_file", "") or ""
+        try:
+            st = os.stat(path)
+        except OSError:
+            return {}
+        key = (path, st.st_mtime_ns, st.st_size)
+        if getattr(self, "_home_cache", (None,))[0] != key:
+            vals = {}
+            try:
+                for ln in open(path, encoding="utf-8", errors="replace"):
+                    f = ln.split()
+                    if len(f) >= 2 and f[0].isdigit() and (5161 <= int(f[0]) <= 5166 or 5181 <= int(f[0]) <= 5186):
+                        vals[int(f[0])] = float(f[1])
+            except (OSError, ValueError):
+                vals = {}
+            self._home_cache = (key, vals)
+        return dict(self._home_cache[1])
 
     def _machine_sig(self):
         m = self.machine
@@ -644,7 +667,7 @@ class Controller(QObject):
         doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
                            tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()},
                            orient=self.machine.orient if self.machine is not None else None,
-                           work_offset=datum).trace_text(gcode, doc.gcode_path)
+                           work_offset=datum, params=self._home_params()).trace_text(gcode, doc.gcode_path)
         doc.trace_errors = list(doc.trace.errors)
         doc.findings = []
         if self.machine is not None and doc.trace.moves:

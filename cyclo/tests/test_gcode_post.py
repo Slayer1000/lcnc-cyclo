@@ -118,3 +118,13 @@ def test_controller_tracks_g28_1(tmp_path, monkeypatch):
     # LinuxCNC schreibt die .var neu (beim Beenden): ihre Werte gelten wieder
     var.write_text("5161\t1.000000\n5162\t2.000000\n5163\t3.000000\n")
     assert c._home_params()[5162] == 2.0
+
+
+def test_arc_p_turns():
+    """P bei G2/G3: Anzahl Umläufe (Schraubenlinie mit mehreren Windungen)."""
+    one = _pts("G0 X10 Y0 Z0\nG17 G3 X10 Y0 Z-6 I-10 J0 F100").moves[-1].points
+    three = _pts("G0 X10 Y0 Z0\nG17 G3 X10 Y0 Z-6 I-10 J0 P3 F100").moves[-1].points
+    assert len(three) > 2.5 * len(one)
+    # nach einem Umlauf (ein Drittel der Punkte) liegt Z bei -2 und XY wieder am Start
+    p = three[len(three) // 3]
+    assert abs(p[2] + 2.0) < 0.2 and math.hypot(p[0] - 10, p[1]) < 1.5

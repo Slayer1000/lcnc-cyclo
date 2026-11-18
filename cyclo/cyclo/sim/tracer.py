@@ -738,7 +738,8 @@ class Tracer:
             return False
         if has_axis:
             if self.motion in (2, 3):
-                self._arc(target, ij, r, main_line)
+                pw = next((v for l, v in words if l == "P"), None)
+                self._arc(target, ij, r, main_line, turns=int(round(pw)) if pw is not None else 1)
             else:
                 self._add(Move("rapid" if self.motion == 0 else "feed", main_line,
                                [tuple(self.pos[:6]), tuple(target[:6])], self.feed, self.tool))
@@ -849,7 +850,7 @@ class Tracer:
     # als Schraubenlinie mit. G18 rechnet in der Reihenfolge Z, X (Drehsinn von +Y aus gesehen).
     _PLANES = {17: (0, 1, "I", "J"), 18: (2, 0, "K", "I"), 19: (1, 2, "J", "K")}
 
-    def _arc(self, target, ij, r, line):
+    def _arc(self, target, ij, r, line, turns: int = 1):
         if self.plane not in self._PLANES:
             raise ValueError(_t("Bögen vorerst nur in G17"))
         a_, b_, ca, cb = self._PLANES[self.plane]
@@ -880,6 +881,9 @@ class Tracer:
             sweep = a1 - a0
             if sweep <= 1e-9:
                 sweep += 2 * math.pi
+        if turns < 1:
+            raise ValueError(_t("P beim Bogen muss eine ganze Zahl ≥ 1 sein"))
+        sweep += math.copysign(2 * math.pi * (turns - 1), sweep)  # P = Anzahl Umläufe (LinuxCNC)
         seg = self.arc_seg if self.comp is None else math.radians(0.5)  # unter G41/G42 feiner (Eckpunkte genau)
         n = max(2, int(abs(sweep) / seg) + 1)
         pts = []

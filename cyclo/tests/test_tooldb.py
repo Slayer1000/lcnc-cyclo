@@ -96,3 +96,39 @@ def test_tool_ws(tmp_path, monkeypatch):
     ws.save()
     assert C.saved == 1 and not ws.dirty
     app.processEvents()
+
+
+def test_typed_value_saved_without_leaving_field(tmp_path):
+    """Softkeys nehmen keinen Fokus: eingetippte Werte müssen trotzdem gespeichert werden (auch 0)."""
+    import json
+
+    from PyQt5.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])  # noqa: F841
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller
+    from cyclo.gui.tooltables import ToolDbWS
+    from cyclo.tooldb import ToolDB
+
+    p = str(tmp_path / "werkzeuge.json")
+    db = ToolDB(p)
+    db.tools = {4: {"T": 4, "NAME": "HSS", "TYPE": "MILL", "L": 141.354, "R": 1.795, "T_ANGLE": 3.0},
+                5: {"T": 5, "NAME": "F6", "TYPE": "MILL", "L": 80.0, "R": 3.0}}
+    db.save()
+    c = Controller(MockBackend("XYZ"))
+    c.tooldb = ToolDB.open(p)
+    w = ToolDbWS(c)
+    w.fill()
+    w.show_tool(4)
+    w.edits["T_ANGLE"].setText("0")  # getippt, Feld nicht verlassen
+    w.edits["ANGLE"].setText("5")
+    w.save()
+    t4 = {t["T"]: t for t in json.load(open(p))["tools"]}[4]
+    assert t4["T_ANGLE"] == 0.0 and t4["ANGLE"] == 5.0
+    w.edits["R"].setText("2,5")  # Wechsel auf anderes Werkzeug übernimmt ebenfalls
+    w.show_tool(5)
+    assert c.tooldb.tools[4]["R"] == 2.5
+    w.show_tool(4)
+    w.edits["L"].setText("abc")  # keine Zahl: nicht speichern, alter Wert bleibt
+    w.save()
+    assert {t["T"]: t for t in json.load(open(p))["tools"]}[4]["L"] == 141.354

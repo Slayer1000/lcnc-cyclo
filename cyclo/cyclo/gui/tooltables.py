@@ -317,7 +317,42 @@ class ToolDbWS(Workspace):
         for g, (frame, star) in self.group_boxes.items():
             frame.setVisible(not on or star.isChecked())
 
+    def commit_pending(self) -> bool:
+        """Eingetippte, aber noch nicht übernommene Werte übernehmen. Ein Feld übernimmt seinen Wert
+        sonst erst beim Verlassen – die Softkeys (z. B. Speichern) nehmen keinen Fokus an, dann ginge
+        die letzte Eingabe verloren. Gibt False zurück, wenn ein Wert keine Zahl ist."""
+        if self._loading or self.current is None or self.current not in self.db.tools:
+            return True
+        d = self.db.tools[self.current]
+        pending = {}
+        for key, w in self.edits.items():
+            if not isinstance(w, QLineEdit) or key == "T":
+                continue
+            typ = FIELDS[key][1]
+            if w.text().strip() != _fmt(d.get(key), typ):
+                pending[key] = w.text()
+        if not pending:
+            return True
+        for key, text in pending.items():
+            typ = FIELDS[key][1]
+            try:
+                v = text.strip() if typ is str else _num(text, typ)
+            except ValueError:
+                self.ctrl.notify("error", _t("{0}: keine Zahl").format(key))
+                return False
+            if key == "NAME" and v and any(n == v and t != self.current for n, t in self.db.names().items()):
+                self.ctrl.notify("error", _t("Der Name „{0}“ ist schon vergeben").format(v))
+                return False
+            if v is None or v == "":
+                d.pop(key, None)
+            else:
+                d[key] = v
+        self._mark()
+        return True
+
     def show_tool(self, t):
+        if t != self.current:
+            self.commit_pending()
         self.current = t
         d = self.db.tools.get(t) if t is not None else None
         self._loading = True
@@ -405,6 +440,7 @@ class ToolDbWS(Workspace):
 
     # ------------------------------------------------------------ Funktionen
     def new_tool(self):
+        self.commit_pending()
         t, ok = QInputDialog.getInt(self, _t("Neues Werkzeug"), _t("Werkzeugnummer:"), self.db.free_number(), 1,
                                     99999999)
         if not ok:
@@ -467,6 +503,7 @@ class ToolDbWS(Workspace):
         return done, errors
 
     def copy_tool(self):
+        self.commit_pending()
         if self.current is None:
             return
         t, ok = QInputDialog.getInt(self, _t("Werkzeug kopieren"), _t("Neue Werkzeugnummer:"),
@@ -482,6 +519,7 @@ class ToolDbWS(Workspace):
         self.fill(t)
 
     def delete_tool(self):
+        self.commit_pending()
         if self.current is None:
             return
         if QMessageBox.question(self, _t("Werkzeug löschen"), _t("Werkzeug {0} aus der Datenbank löschen?").format(
@@ -493,6 +531,7 @@ class ToolDbWS(Workspace):
         self.fill()
 
     def assign_pocket(self):
+        self.commit_pending()
         if self.current is None:
             return
         cur = self.db.pocket_of(self.current) or self.db.free_pocket() or 1
@@ -516,6 +555,8 @@ class ToolDbWS(Workspace):
         self.show_tool(self.current)
 
     def save(self):
+        if not self.commit_pending():
+            return
         try:
             self.ctrl.apply_tooldb()
         except OSError as e:

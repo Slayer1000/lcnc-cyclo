@@ -22,7 +22,7 @@ from ..dialog.expr import try_eval
 from ..dialog.format import new_program
 from ..sim.tracer import Tracer
 from . import theme
-from .frame import AppBar, Application, FunctionBar, InfoBar, OemBar, ModeBar, fbutton
+from .frame import AppBar, Application, CurrentOnlyStack, FunctionBar, InfoBar, OemBar, ModeBar, fbutton
 from .cycleform import CycleFormWS
 from .program import KeyboardWS, ProgramWS
 from .simulation import SimulationWS
@@ -1242,7 +1242,7 @@ class MainWindow(QMainWindow):
         mid.addWidget(self.info)
         self.appbar = AppBar()
         mid.addWidget(self.appbar)
-        self.stack = QStackedWidget()
+        self.stack = CurrentOnlyStack()  # Mindestgröße nur von der gezeigten Betriebsart
         mid.addWidget(self.stack, 1)
         self.fbar = FunctionBar()
         mid.addWidget(self.fbar)
@@ -1431,7 +1431,7 @@ class MainWindow(QMainWindow):
                     self.state_listeners.append(ws)
 
     def _add_mode(self, key, apps):
-        st = QStackedWidget()
+        st = CurrentOnlyStack()
         for a in apps:
             st.addWidget(a)
         self.stack.addWidget(st)

@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from ..i18n import _t
 
-from PyQt5.QtCore import QDateTime, QSize, Qt, QTimer, pyqtSignal
+from PyQt5.QtCore import QDateTime, QEvent, QSize, Qt, QTimer, pyqtSignal
 from PyQt5.QtWidgets import (
-    QButtonGroup, QFrame, QHBoxLayout, QLabel, QMenu, QPushButton, QSizePolicy, QSlider,
-    QSplitter, QTabBar, QToolButton, QVBoxLayout, QWidget,
+    QAbstractButton, QButtonGroup, QComboBox, QFrame, QHBoxLayout, QLabel, QMenu, QPushButton, QSizePolicy, QSlider,
+    QSplitter, QStackedWidget, QTabBar, QToolButton, QVBoxLayout, QWidget,
 )
 
 from .icons import icon
@@ -97,7 +97,9 @@ class InfoBar(QFrame):
         lay = QHBoxLayout(self)
         lay.setContentsMargins(12, 4, 8, 4)
         lay.setSpacing(8)
-        self.title = QLabel(_t("Start"))
+        # Titel und Herkunftsanzeige dürfen schrumpfen (werden abgeschnitten), damit die Zeile das
+        # Fenster nie über den Bildschirm hinaus verbreitert
+        self.title = ShrinkLabel(_t("Start"), 140)
         self.title.setObjectName("ModeTitle")
         lay.addWidget(self.title)
         lay.addSpacing(24)
@@ -108,8 +110,9 @@ class InfoBar(QFrame):
             self.chips[key] = c
             lay.addWidget(c)
         lay.addStretch(1)
-        self.backend = QLabel("")
+        self.backend = ShrinkLabel("", 0)
         self.backend.setStyleSheet("color: gray;")
+        self.backend.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         lay.addWidget(self.backend)
         self.bell = QToolButton()
         self.bell.setIcon(icon("bell", "#6b737b"))
@@ -162,6 +165,179 @@ class InfoBar(QFrame):
 
 
 # --------------------------------------------------------------------- 4
+class ShrinkLabel(QLabel):
+    """Label, das bei Platz seine volle Breite bekommt, bei Platzmangel aber bis auf min_w
+    schrumpft (wird dann abgeschnitten) – bestimmt nie allein die Fensterbreite."""
+
+    def __init__(self, text="", min_w=60):
+        super().__init__(text)
+        self._min_w = min_w
+
+    def minimumSizeHint(self):
+        h = super().minimumSizeHint()
+        return QSize(min(self._min_w, h.width()), h.height())
+
+
+class CurrentOnlyStack(QStackedWidget):
+    """QStackedWidget, dessen Mindestgröße nur die sichtbare Seite bestimmt (Qt nimmt sonst die
+    größte aller Seiten – eine breite, gerade nicht gezeigte Anwendung machte das Fenster breiter
+    als den Bildschirm)."""
+
+    def __init__(self):
+        super().__init__()
+        self.currentChanged.connect(self._sync)
+
+    def addWidget(self, w):
+        i = super().addWidget(w)
+        self._sync()
+        return i
+
+    def _sync(self, *_):
+        cur = self.currentWidget()
+        for i in range(self.count()):
+            w = self.widget(i)
+            if w is cur:
+                w.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)
+            else:
+                w.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Ignored)
+        self.updateGeometry()
+
+    def minimumSizeHint(self):
+        cur = self.currentWidget()
+        return cur.minimumSizeHint() if cur is not None else super().minimumSizeHint()
+
+    def sizeHint(self):
+        cur = self.currentWidget()
+        return cur.sizeHint() if cur is not None else super().sizeHint()
+
+
+class OverflowBar(QWidget):
+    """Werkzeugleiste in der Kopfzeile, die nie breiter als ihr Platz wird.
+
+    Passen nicht alle Knöpfe, werden die hinteren ausgeblendet und stehen im Menü „⋯“.
+    Was die Anwendung selbst aus- oder einblendet (z. B. Schnitt-Schieberegler), wird beachtet.
+    Gleiche Schnittstelle wie bisher: addWidget, insertWidget, setSpacing.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self._lay = QHBoxLayout(self)
+        self._lay.setContentsMargins(0, 0, 0, 0)
+        self._lay.setSpacing(4)
+        self._items: list = []
+        self._want: dict = {}
+        self._busy = False
+        self.more = QToolButton()
+        self.more.setText("⋯")
+        self.more.setToolTip(_t("Weitere Funktionen"))
+        self.more.setPopupMode(QToolButton.InstantPopup)
+        self.more.setMenu(QMenu(self.more))
+        self.more.menu().aboutToShow.connect(self._fill_menu)
+        self.more.hide()
+        self._lay.addStretch(1)  # Knöpfe rechtsbündig, nicht gestreckt
+        self._lay.addWidget(self.more)
+        self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self._pending = False
+
+    # Schnittstelle wie QHBoxLayout
+    def setSpacing(self, n):
+        self._lay.setSpacing(n)
+
+    def addWidget(self, w, *a):
+        self.insertWidget(len(self._items), w)
+
+    def insertWidget(self, index, w, *a):
+        self._items.insert(index, w)
+        # nur ausdrücklich ausgeblendete Widgets bleiben aus (neue Widgets ohne Eltern gelten in Qt
+        # bis zum ersten Anzeigen ebenfalls als "hidden")
+        self._want[id(w)] = not (w.isHidden() and w.testAttribute(Qt.WA_WState_ExplicitShowHide))
+        self._lay.insertWidget(index + 1, w)
+        w.installEventFilter(self)
+        self._relayout_later()
+
+    def count(self):
+        return len(self._items)
+
+    def minimumSizeHint(self):
+        return QSize(self.more.sizeHint().width(), super().minimumSizeHint().height())
+
+    def sizeHint(self):
+        sp = self._lay.spacing()
+        wid = sum(w.sizeHint().width() + sp for w in self._items if self._want.get(id(w)))
+        return QSize(wid, super().sizeHint().height())
+
+    def eventFilter(self, obj, ev):
+        if not self._busy and ev.type() in (QEvent.ShowToParent, QEvent.HideToParent) and id(obj) in self._want:
+            self._want[id(obj)] = ev.type() == QEvent.ShowToParent
+            self.updateGeometry()
+            self._relayout_later()
+        return False
+
+    def resizeEvent(self, ev):
+        super().resizeEvent(ev)
+        self._relayout()
+
+    def _relayout_later(self):
+        if not self._pending:
+            self._pending = True
+            QTimer.singleShot(0, self._relayout)
+
+    def _relayout(self):
+        self._pending = False
+        sp = self._lay.spacing()
+        wanted = [w for w in self._items if self._want.get(id(w))]
+        widths = [w.sizeHint().width() + sp for w in wanted]
+        avail = self.width()
+        overflow = sum(widths) > avail
+        if overflow:
+            avail -= self.more.sizeHint().width() + sp
+        self._busy = True
+        try:
+            x = 0
+            self._over = []
+            fits = True
+            for w in self._items:
+                if not self._want.get(id(w)):
+                    w.setVisible(False)
+                    continue
+                need = w.sizeHint().width() + sp
+                fits = fits and (x + need <= avail or not overflow)
+                w.setVisible(fits)
+                if fits:
+                    x += need
+                else:
+                    self._over.append(w)
+            self.more.setVisible(bool(self._over))
+        finally:
+            self._busy = False
+
+    def _fill_menu(self):
+        m = self.more.menu()
+        m.clear()
+        for w in getattr(self, "_over", []):
+            if isinstance(w, QAbstractButton):
+                text = w.text().replace("\n", " ").strip() or w.toolTip()
+                sub = w.menu() if hasattr(w, "menu") else None
+                if sub is not None:
+                    sm = m.addMenu(text)
+                    for act in sub.actions():
+                        sm.addAction(act)
+                    continue
+                a = m.addAction(w.icon(), text)
+                a.setEnabled(w.isEnabled())
+                if w.isCheckable():
+                    a.setCheckable(True)
+                    a.setChecked(w.isChecked())
+                a.triggered.connect(lambda _=False, b=w: b.click())
+            elif isinstance(w, QComboBox):
+                sm = m.addMenu(w.toolTip() or w.currentText())
+                for i in range(w.count()):
+                    a = sm.addAction(w.itemText(i))
+                    a.setCheckable(True)
+                    a.setChecked(i == w.currentIndex())
+                    a.triggered.connect(lambda _=False, c=w, i=i: c.setCurrentIndex(i))
+
+
 class Workspace(QFrame):
     """Arbeitsbereich mit Kopfzeile (Titel, Maximieren, Schließen)."""
 
@@ -183,12 +359,10 @@ class Workspace(QFrame):
         self.head.setFixedHeight(36)
         hl = QHBoxLayout(self.head)
         hl.setContentsMargins(10, 2, 4, 2)
-        self.head_label = QLabel(self.title)
+        self.head_label = ShrinkLabel(self.title, 50)
         hl.addWidget(self.head_label)
-        self.head_tools = QHBoxLayout()
-        self.head_tools.setSpacing(4)
-        hl.addStretch(1)
-        hl.addLayout(self.head_tools)
+        self.head_tools = OverflowBar()  # nie breiter als der Platz – Rest im Menü „⋯“
+        hl.addWidget(self.head_tools, 1)
         for name, sig in (("max", self.maximizeRequested), ("close", self.closeRequested)):
             b = QToolButton()
             b.setIcon(icon(name, "#6b737b", 20))
@@ -314,11 +488,62 @@ class FunctionBar(QFrame):
             if f is None:
                 self.lay.addSpacing(18)
                 continue
-            if isinstance(f, QWidget):
-                self.lay.addWidget(f)
-                continue
+            if isinstance(f, QPushButton) and f.property("full_text") is None:
+                f.setProperty("full_text", f.text())
             self.lay.addWidget(f)
         self.lay.addStretch(1)
+        QTimer.singleShot(0, self._fit)
+
+    # Die Softkey-Leiste bestimmt nie die Fensterbreite: reicht der Platz nicht, werden einzeilige
+    # Beschriftungen zweizeilig und die Knöpfe schmaler.
+    def minimumSizeHint(self):
+        return QSize(200, super().minimumSizeHint().height())
+
+    def resizeEvent(self, ev):
+        super().resizeEvent(ev)
+        self._fit()
+
+    def _buttons(self):
+        return [self.lay.itemAt(i).widget() for i in range(self.lay.count())
+                if isinstance(self.lay.itemAt(i).widget(), QPushButton)]
+
+    @staticmethod
+    def _wrap(text):
+        if "\n" in text or " " not in text:
+            return text
+        mid = len(text) / 2
+        i = min((k for k, ch in enumerate(text) if ch == " "), key=lambda k: abs(k - mid))
+        return text[:i] + "\n" + text[i + 1:]
+
+    def _fit(self):
+        bs = self._buttons()
+        if not bs:
+            return
+        for b in bs:
+            b.setText(b.property("full_text") or b.text())
+            if b.property("full_pt") is None:
+                b.setProperty("full_pt", b.font().pointSizeF())
+            b.setStyleSheet("")
+            b.setMinimumWidth(96)  # wie bisher, solange Platz ist
+            b.setMaximumWidth(16777215)
+        m = self.lay.contentsMargins()
+        avail = self.width() - m.left() - m.right()
+
+        def need():
+            return sum(max(b.minimumWidth(), b.sizeHint().width()) for b in bs) + self.lay.spacing() * len(bs) + 18 * 2
+        if need() > avail:
+            for b in bs:
+                b.setMinimumWidth(0)
+                b.setText(self._wrap(b.text()))
+        for scale in (0.9, 0.8):
+            if need() <= avail:
+                break
+            for b in bs:  # Schriftgröße kommt aus dem Theme-Stylesheet, daher auch hier per Stylesheet
+                b.setStyleSheet(f"font-size: {b.property('full_pt') * scale:.1f}pt; padding: 6px 6px;")
+        if need() > avail:
+            share = max(48, (avail - self.lay.spacing() * len(bs)) // len(bs))
+            for b in bs:
+                b.setMaximumWidth(share)
 
 
 def fbutton(text, slot=None, checkable=False, checked=False):

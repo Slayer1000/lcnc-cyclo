@@ -294,3 +294,72 @@ def test_matrix_requests_pots_after_ident():
     assert kb.last_pots == (100, 90)
     kb.close()
     os.close(master)
+
+
+
+def test_window_never_wider_than_needed():
+    """Dialogzeile, Schnittansicht, breite Kopfzeilen und ausgeblendete Anwendungen dürfen das
+    Fenster nicht verbreitern (vorher schoben sie den rechten Rand aus dem Bildschirm)."""
+    from types import SimpleNamespace
+
+    from PyQt5.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller, MainWindow
+    from cyclo.gui.program import DialogBar
+    from cyclo.gui.simulation import SimulationWS
+
+    c = Controller(MockBackend("XYZ"))
+    w = MainWindow(c)
+    w.resize(1280, 800)
+    w.show()
+    for mode in ("program", "manual", "run", "tables", "files"):
+        c.set_mode(mode)
+        app.processEvents()
+        assert w.minimumSizeHint().width() <= 1280, mode
+    c.set_mode("program")
+    step = SimpleNamespace(prompt="Werkzeug-Nummer / Name?", choices=[], kind="text", key="T",
+                           hint="Nummer oder Name aus der Werkzeugtabelle " * 4)
+    for bar in w.findChildren(DialogBar):
+        bar.show_step("TOOL CALL", step, "2")
+    for sim in w.findChildren(SimulationWS):
+        sim._set_section("X")
+    app.processEvents()
+    assert w.minimumSizeHint().width() <= 1280
+    assert w.width() <= 1280
+
+
+def test_overflow_bar():
+    from PyQt5.QtWidgets import QApplication, QPushButton, QSlider
+
+    app = QApplication.instance() or QApplication([])
+    from cyclo.gui.frame import OverflowBar
+
+    bar = OverflowBar()
+    bs = [QPushButton(f"Knopf {i}") for i in range(6)]
+    for b in bs:
+        bar.addWidget(b)
+    sl = QSlider()
+    sl.hide()  # von der Anwendung ausgeblendet: bleibt aus
+    bar.addWidget(sl)
+    bar.resize(2000, 30)
+    bar.show()
+    app.processEvents()
+    assert all(b.isVisible() for b in bs) and not bar.more.isVisible() and not sl.isVisible()
+    bar.resize(300, 30)
+    app.processEvents()
+    assert bar.more.isVisible() and not all(b.isVisible() for b in bs) and bs[0].isVisible()
+    bar._fill_menu()
+    texts = [a.text() for a in bar.more.menu().actions()]
+    assert "Knopf 5" in texts and "Knopf 0" not in texts
+    clicked = []
+    bs[5].clicked.connect(lambda: clicked.append(1))
+    next(a for a in bar.more.menu().actions() if a.text() == "Knopf 5").trigger()
+    assert clicked == [1]
+    sl.show()  # Anwendung blendet wieder ein: wird berücksichtigt
+    bar.resize(2000, 30)
+    app.processEvents()
+    app.processEvents()
+    assert sl.isVisible()
+    assert bar.minimumSizeHint().width() < 100

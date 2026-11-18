@@ -119,7 +119,7 @@ QSplitter::handle {{ background: {p.bg}; }}
 #FunctionBar {{ background: {p.bg}; border-top: 1px solid {p.border}; }}
 #FunctionBar QPushButton {{
     background: {p.button}; border: 1px solid {p.border}; border-radius: 5px;
-    padding: 8px 14px; min-height: 34px; min-width: 96px;
+    padding: 8px 10px; min-height: 34px; min-width: 48px;
 }}
 #FunctionBar QPushButton:hover {{ background: {p.button_hover}; }}
 #FunctionBar QPushButton:pressed, #FunctionBar QPushButton:checked {{ background: {p.button_pressed}; border-color: {p.accent}; }}

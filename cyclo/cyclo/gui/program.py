@@ -11,14 +11,14 @@ from PyQt5.QtCore import QEvent, QRegularExpression, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QSyntaxHighlighter, QTextCharFormat, QTextCursor, QTextFormat
 from PyQt5.QtWidgets import (
     QAbstractItemView, QButtonGroup, QFrame, QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
-    QListWidget, QPlainTextEdit, QPushButton, QSplitter, QTextEdit, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
+    QListWidget, QPlainTextEdit, QPushButton, QSizePolicy, QSplitter, QTextEdit, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
     QWidget,
 )
 
 from ..dialog import guided as kd
 from ..dialog.cycles import template_for
 from ..dialog.format import TEMPLATES, renumber
-from .frame import Workspace
+from .frame import ShrinkLabel, Workspace
 from .keys import ACTIONS, KeyMap
 
 _BLOCKNR = re.compile(r"^\s*(\d+)\s*")
@@ -197,12 +197,15 @@ class DialogBar(QFrame):
         lay.setContentsMargins(8, 4, 8, 4)
         lay.setSpacing(2)
         row = QHBoxLayout()
-        self.prompt = QLabel("")
+        # Frage und Hinweis brechen um und bestimmen nie die Mindestbreite – sonst schiebt eine
+        # lange Zeile das ganze Fenster über den Bildschirmrand hinaus
+        self.prompt = ShrinkLabel("", 80)
         self.prompt.setFont(QFont("DejaVu Sans", 12, QFont.Bold))
         row.addWidget(self.prompt)
         self.input = _DialogInput(self)
         self.input.setFont(QFont("DejaVu Sans Mono", 12))
-        self.input.setMinimumWidth(220)
+        self.input.setMinimumWidth(110)
+        self.input.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)  # bekommt den Restplatz
         row.addWidget(self.input, 1)
         self.choices = QHBoxLayout()
         row.addLayout(self.choices)
@@ -214,6 +217,8 @@ class DialogBar(QFrame):
         lay.addLayout(row)
         self.hint = QLabel("")
         self.hint.setStyleSheet("color: gray")
+        self.hint.setWordWrap(True)
+        self.hint.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Minimum)
         lay.addWidget(self.hint)
         self.hide()
 

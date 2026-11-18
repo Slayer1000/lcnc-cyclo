@@ -82,4 +82,4 @@ def test_settings_dialog_tabs(tmp_path, monkeypatch):
     cb = d.pref_widgets["auto_g43"]
     assert isinstance(cb, QCheckBox) and not cb.isChecked()
     cb.setChecked(True)
-    assert d.pref_values() == {"auto_g43": True}
+    assert d.pref_values()["auto_g43"] is True and d.pref_values()["show_sysload"] is False

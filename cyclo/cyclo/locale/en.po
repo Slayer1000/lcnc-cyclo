@@ -3350,43 +3350,59 @@ msgstr "Workspace"
 msgid "Arbeitsbereiche ▾"
 msgstr "Workspaces ▾"
 
-#: cyclo/gui/frame.py:356 cyclo/gui/mainwindow.py:1584
+#: cyclo/gui/frame.py:391
+msgid "RT = isolierte Kerne ({0}), GUI = Kerne der Oberfläche ({1})"
+msgstr "RT = isolated cores ({0}), GUI = interface cores ({1})"
+
+#: cyclo/gui/frame.py:392
+msgid "Je Kern: {0}"
+msgstr "Per core: {0}"
+
+#: cyclo/gui/frame.py:393
+msgid "Arbeitsspeicher: {0:.1f} von {1:.1f} GB"
+msgstr "Memory: {0:.1f} of {1:.1f} GB"
+
+#: cyclo/gui/frame.py:394
+msgid "Keine isolierten Kerne (isolcpus) gefunden."
+msgstr "No isolated cores (isolcpus) found."
+
+#: cyclo/gui/frame.py:411 cyclo/gui/mainwindow.py:1584
 msgid "NOT-AUS"
 msgstr "E-STOP"
 
-#: cyclo/gui/frame.py:358 cyclo/gui/mainwindow.py:1028 cyclo/gui/mainwindow.py:1032
+#: cyclo/gui/frame.py:413 cyclo/gui/mainwindow.py:1028 cyclo/gui/mainwindow.py:1032
 msgid "Maschine"
 msgstr "Machine"
 
-#: cyclo/gui/frame.py:362
+#: cyclo/gui/frame.py:417
 msgid "Spindel rechts (M3)"
 msgstr "Spindle clockwise (M3)"
 
-#: cyclo/gui/frame.py:365
+#: cyclo/gui/frame.py:420
 msgid "Spindel links (M4)"
 msgstr "Spindle counter-clockwise (M4)"
 
-#: cyclo/gui/frame.py:367
+#: cyclo/gui/frame.py:422
 msgid "M5 Spindel 0"
 msgstr "M5 Spindle 0"
 
-#: cyclo/gui/frame.py:368
+#: cyclo/gui/frame.py:423
 msgid "Spindel aus (M5)"
 msgstr "Spindle off (M5)"
 
-#: cyclo/gui/frame.py:370
+#: cyclo/gui/frame.py:425
 msgid "Kühlmittel"
 msgstr "Coolant"
 
-#: cyclo/gui/frame.py:390
+#: cyclo/gui/frame.py:445
 msgid "Doppelklick: 100 %"
 msgstr "Double-click: 100 %"
 
-#: cyclo/gui/frame.py:407
+#: cyclo/gui/frame.py:462
 msgid "NC-Start"
 msgstr "NC start"
 
-#: cyclo/gui/frame.py:410
+#: cyclo/gui/frame.py:465
 msgid "NC-Stopp"
 msgstr "NC stop"
 
@@ -6080,7 +6096,7 @@ msgstr "Spindle override maximum"
 msgid "Spindel-Override mindestens"
 msgstr "Spindle override minimum"
 
-#: cyclo/machineparams.py:168 cyclo/machineparams.py:170
+#: cyclo/machineparams.py:168 cyclo/machineparams.py:170 cyclo/prefs.py:38
 msgid "Anzeige"
 msgstr "Display"
 
@@ -6195,6 +6211,14 @@ msgstr "Apply tool length automatically in manual mode (G43)"
 #: cyclo/prefs.py:34
 msgid "Ist ein Werkzeug eingewechselt, aber seine Längenkorrektur nicht aktiv (z. B. nach dem Einschalten), schaltet Cyclo im Handbetrieb G43 ein. Die Positionsanzeige zeigt dann immer die Werkzeugspitze, wie an einer TNC. Aus: LinuxCNC-Verhalten, die Anzeige bezieht sich bis zum ersten TOOL CALL bzw. G43 auf die Spindelnase."
 msgstr "If a tool is loaded but its length compensation is not active (e.g. after power-on), Cyclo switches on G43 in manual mode. The position display then always shows the tool tip, as on a TNC. Off: LinuxCNC behaviour, the display refers to the spindle nose until the first TOOL CALL or G43."
+
+#: cyclo/prefs.py:38
+msgid "Systemlast unten rechts anzeigen"
+msgstr "Show system load in the bottom right corner"
+
+#: cyclo/prefs.py:39
+msgid "Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. Die Kernnummern stehen im Tooltip."
+msgstr "Shows below NC stop the load of the isolated real-time cores (RT), the cores used by the interface (GUI) and the memory in use (RAM). Yellow from 60 %, red from 85 %. The core numbers are shown in the tooltip."
 
 #: cyclo/presetter.py:102
 msgid "T{0}: keine Messwerte (Z/X) in der Datei"

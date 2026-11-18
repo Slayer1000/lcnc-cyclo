@@ -339,6 +339,61 @@ class OverrideSlider(QSlider):
         ev.accept()
 
 
+class SysLoadLabel(QLabel):
+    """Systemlast (RT-Kerne, GUI-Kerne, RAM) – Einstellung "show_sysload"."""
+
+    def __init__(self):
+        super().__init__()
+        self.setObjectName("SysLoad")
+        self.setFixedWidth(96)
+        self.setTextFormat(Qt.RichText)
+        self.setStyleSheet("font-size: 9pt;")
+        self._sampler = None
+        self._timer = QTimer(self, interval=1000, timeout=self.refresh)
+        self.apply_pref()
+
+    def apply_pref(self):
+        from .. import prefs
+
+        on = bool(prefs.get("show_sysload"))
+        self.setVisible(on)
+        if on and not self._timer.isActive():
+            from ..sysload import Sampler
+
+            self._sampler = Sampler()
+            self._timer.start()
+            QTimer.singleShot(300, self.refresh)
+        elif not on:
+            self._timer.stop()
+
+    @staticmethod
+    def _pct(v):
+        if v is None:
+            return "–"
+        col = "#d23b2f" if v >= 85 else "#e0a020" if v >= 60 else ""
+        txt = f"{v:3.0f} %"
+        return f'<span style="color:{col}">{txt}</span>' if col else txt
+
+    def refresh(self):
+        if self._sampler is None:
+            return
+        ld = self._sampler.sample()
+        gb = 1024 ** 3
+        rows = [("RT", self._pct(ld.rt)), ("GUI", self._pct(ld.gui)), ("RAM", self._pct(ld.mem_pct))]
+        self.setText("<table width='100%' cellspacing='0'>" + "".join(
+            f"<tr><td>{k}</td><td align='right'>{v}</td></tr>" for k, v in rows) + "</table>")
+
+        def cpus(c):
+            return ", ".join(str(n) for n in sorted(c)) or "–"
+
+        per = " · ".join(f"{n}: {v:.0f} %" for n, v in sorted(ld.per_cpu.items()))
+        self.setToolTip(
+            _t("RT = isolierte Kerne ({0}), GUI = Kerne der Oberfläche ({1})").format(cpus(ld.rt_cpus), cpus(ld.gui_cpus))
+            + "\n" + _t("Je Kern: {0}").format(per)
+            + "\n" + _t("Arbeitsspeicher: {0:.1f} von {1:.1f} GB").format(ld.mem_used / gb, ld.mem_total / gb)
+            + ("" if ld.rt_cpus else "\n" + _t("Keine isolierten Kerne (isolcpus) gefunden.")))
+
+
 # --------------------------------------------------------------------- 5
 class OemBar(QFrame):
     """Maschinenherstellerleiste: NOT-AUS, Maschine EIN, Spindel, Kühlmittel,
@@ -414,6 +469,9 @@ class OemBar(QFrame):
             b.setFixedWidth(96)
             b.setMinimumHeight(72)
             lay.addWidget(b)
+        self.load = SysLoadLabel()
+        lay.addWidget(self.load)
+        ctrl.prefsChanged.connect(self.load.apply_pref)
 
     def on_state(self, st):
         self.estop.setChecked(st.estop)

@@ -51,6 +51,12 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
     TNC. Ausgeschaltet (Vorgabe) gilt das LinuxCNC-Verhalten: bis zum ersten TOOL CALL bzw. G43
     bezieht sich die Anzeige auf die Spindelnase. Beim Setzen eines Bezugspunkts in Z wird die
     Werkzeuglänge in jedem Fall berücksichtigt.
+- **Anzeige**:
+  - *Systemlast unten rechts anzeigen*: unter NC-Stopp drei Zeilen, jede Sekunde neu. **RT** ist
+    die mittlere Last der isolierten Echtzeit-Kerne (`isolcpus`), **GUI** die der übrigen Kerne,
+    auf denen die Oberfläche läuft, **RAM** der belegte Arbeitsspeicher. Gelb ab 60 %, rot ab
+    85 %. Der Tooltip zeigt die Kernnummern und die Last je Kern. Ohne isolierte Kerne steht bei
+    RT ein Strich.
 - **Maschine**: Maschinenparameter, Diagnose (HAL-Plan, HAL-Werkzeuge) und Test der
   Maschinentastatur.
 

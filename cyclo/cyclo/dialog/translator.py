@@ -1227,7 +1227,10 @@ class Translator:
 
     # RND / CHF ------------------------------------------------------------
     def _lookahead_corner(self, b, blocks, start):
-        idx = next((i for i, x in enumerate(blocks) if x is b), None)
+        # Satzindex über eine einmal je Satzliste gebaute Tabelle (vorher lineare Suche je Satz: O(n²))
+        if getattr(self, "_idx_of", (None,))[0] is not blocks:
+            self._idx_of = (blocks, {id(x): i for i, x in enumerate(blocks)})
+        idx = self._idx_of[1].get(id(b))
         if idx is None or idx + 2 >= len(blocks):
             return None
         nxt = blocks[idx + 1]

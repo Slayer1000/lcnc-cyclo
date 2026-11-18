@@ -81,3 +81,18 @@ er in `~/lcnc-cyclo-berichte` liegen und wird beim nächsten erfolgreichen Sende
 Tritt ein Fehler in der Oberfläche auf, bietet das Hinweisfenster direkt **Fehler melden…** an.
 Wurde LCNC-Cyclo beim letzten Mal nicht sauber beendet (Absturz), fragt es beim nächsten Start
 nach einem Bericht. Das Bedienprotokoll bis zum Absturz ist dann schon gesichert.
+
+## Berechnete Programme zwischenspeichern
+
+Beim Öffnen übersetzt LCNC-Cyclo ein Programm, berechnet die Bahn für die Simulation und prüft
+sie gegen Endschalter und Maschinenbauteile. Das Ergebnis wird in `~/.cache/lcnc-cyclo/berechnet`
+abgelegt. Beim nächsten Öffnen wird es von dort geladen, wenn eine Prüfsumme über alle Einflüsse
+passt: Programmtext, Daten der benutzten Werkzeuge, Einstellungen, Nullpunkt, Maschinenmodell,
+aufgerufene Programme und Stand von Cyclo und Zyklen. Ändert sich davon etwas, wird neu gerechnet.
+
+Der Ordner wird auf 300 MB begrenzt, die ältesten Einträge werden zuerst gelöscht. Er kann
+jederzeit gelöscht werden, dann wird beim nächsten Öffnen einfach neu gerechnet.
+
+Zum Messen gibt es ein großes Testprogramm: `python3 tools/make_perf_program.py` erzeugt
+`examples/PERF_GEHAEUSE.h` (alle Beispiele, Bohrbild mit 300 Bohrungen, 3D-Schlichten mit
+18.000 Sätzen).

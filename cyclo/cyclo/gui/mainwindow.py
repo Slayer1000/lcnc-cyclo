@@ -564,7 +564,32 @@ class Controller(QObject):
         return (doc.kind, doc.path, doc.text, cfg, tools_db, tools_p,
                 tuple(sorted((self.tool_names or {}).items(), key=lambda kv: str(kv[0]))),
                 tuple(sorted(pmap.items())) if isinstance(pmap, dict) else repr(pmap),
-                id(self.machine), self.current_datum(None) if self.machine is not None else None)
+                self._machine_sig(), self.current_datum(None) if self.machine is not None else None,
+                self._called_files(doc))
+
+    def _machine_sig(self):
+        m = self.machine
+        if m is None:
+            return None
+        if getattr(self, "_msig", (None,))[0] is not m:
+            self._msig = (m, repr(m))
+        return self._msig[1]
+
+    _CALL_RX = re.compile(r'CALL\s+PGM\s+("?)([^"\s;]+)\1|\bo<([^>]+)>\s*call', re.I)
+
+    def _called_files(self, doc):
+        """Stand (Größe, Änderungszeit) von aufgerufenen Programmen – ändern sie sich, gilt das Ergebnis nicht mehr."""
+        out = []
+        base = os.path.dirname(doc.path or "")
+        for m in self._CALL_RX.finditer(doc.text or ""):
+            name = m.group(2) or (m.group(3) + ".ngc")
+            for d in [base] + list(self.subpath or []):
+                p = name if os.path.isabs(name) else os.path.join(d, name)
+                if os.path.isfile(p):
+                    st = os.stat(p)
+                    out.append((p, st.st_size, st.st_mtime_ns))
+                    break
+        return tuple(sorted(set(out)))
 
     def _with_sisters(self, numbers: set) -> set:
         """Schwesterwerkzeuge (RT-Verweise, gleicher Name) mitnehmen – ihre Standzeit entscheidet mit."""
@@ -591,6 +616,8 @@ class Controller(QObject):
             key = None
         if not force and key is not None and getattr(doc, "_compile_key", None) == key \
                 and getattr(doc, "trace", None) is not None:
+            return
+        if not force and self._cache_restore(doc):
             return
         self.cfg.tool_names = self.tool_names
         self.cfg.tools = self.tools_db
@@ -636,7 +663,59 @@ class Controller(QObject):
             doc._compile_key = self._compile_key(doc)
         except Exception:
             doc._compile_key = None
+        self._cache_save(doc)
         self.docCompiled.emit(doc)
+
+    # ---------------------------------------------------------------- Zwischenspeicher auf der Platte
+    def _cache_ids(self, doc):
+        from .. import compilecache as cc
+
+        sid = cc.source_id(doc.path, doc.kind, doc.text)
+        return cc, sid
+
+    def _cache_check(self, doc) -> str:
+        from .. import compilecache as cc
+
+        return cc.digest((cc.code_version(self.subpath or ()), self._compile_key(doc)))
+
+    def _cache_save(self, doc):
+        if not getattr(doc, "_compile_key", None):
+            return
+        try:
+            cc, sid = self._cache_ids(doc)
+            cc.store(sid, {"check": self._cache_check(doc), "tools_used": doc._tools_used, "result": doc.result,
+                           "trace": doc.trace, "trace_errors": doc.trace_errors, "findings": doc.findings,
+                           "gcode": doc.result.gcode if doc.result else None})
+        except Exception:
+            pass
+
+    def _cache_restore(self, doc) -> bool:
+        """Ergebnis aus dem Zwischenspeicher übernehmen, wenn die Prüfsumme passt."""
+        try:
+            cc, sid = self._cache_ids(doc)
+            entry = cc.load(sid)
+            if not entry:
+                return False
+            saved_used = getattr(doc, "_tools_used", None)
+            doc._tools_used = entry["tools_used"]
+            if self._cache_check(doc) != entry["check"]:
+                doc._tools_used = saved_used
+                return False
+        except Exception:
+            return False
+        doc.result, doc.trace = entry["result"], entry["trace"]
+        doc.trace_errors, doc.findings = entry["trace_errors"], entry["findings"]
+        base = os.path.splitext(os.path.basename(doc.path))[0]
+        doc.gcode_path = os.path.join(self.work_dir, "ngc", base.replace("$", "_") + ".ngc")
+        gcode = entry["gcode"] if doc.kind == "h" else doc.text
+        try:
+            with open(doc.gcode_path, "w", encoding="utf-8") as f:
+                f.write(gcode or "")
+        except OSError:
+            return False
+        doc._compile_key = self._compile_key(doc)
+        self.docCompiled.emit(doc)
+        return True
 
     def current_datum(self, stock=None, live=False):
         """Nullpunkt in Maschinenkoordinaten: mit LinuxCNC (oder live=True, Manuell/Programmlauf) der

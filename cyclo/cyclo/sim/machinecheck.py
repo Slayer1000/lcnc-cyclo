@@ -117,6 +117,58 @@ def default_datum(m: Machine, stock) -> tuple:
     return (tx - (mn[0] + mx[0]) / 2, ty - (mn[1] + mx[1]) / 2, top - mn[2])
 
 
+def _trans(link: str, J: np.ndarray) -> np.ndarray:
+    """Verschiebeanteil von link_transform für viele Stellungen J (N×4: X, Y, Z, B)."""
+    T = np.zeros((len(J), 3))
+    if link == "y":
+        T[:, 1] = -J[:, 1]
+    elif link == "x":
+        T[:, 0], T[:, 1] = -J[:, 0], -J[:, 1]
+    elif link in ("z", "b", "tool"):
+        T[:, 2] = J[:, 2]
+    return T
+
+
+def _part_boxes(m: Machine, p: Part, J: np.ndarray, B_keys, B_vals):
+    """Hüllquader (lo, hi) eines Bauteils für alle Stellungen J – Drehanteil je B-Wert nur einmal."""
+    corners = _box_corners(p)
+    lo = np.empty((len(J), 3))
+    hi = np.empty((len(J), 3))
+    for k, b in enumerate(B_vals):
+        R, t0 = link_transform(m, p.link, {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": b})
+        c = corners @ R.T + t0
+        sel = B_keys == k
+        lo[sel], hi[sel] = c.min(axis=0), c.max(axis=0)
+    T = _trans(p.link, J)
+    return lo + T, hi + T
+
+
+def _overlaps(alo, ahi, blo, bhi, gap=0.0) -> np.ndarray:
+    return np.all(alo < bhi - gap, axis=1) & np.all(blo < ahi - gap, axis=1)
+
+
+def _samples(moves, every_mm):
+    """Prüfpunkte wie bisher: Zwischenpunkte alle every_mm, Startpunkt nur ohne bekannten Anfang."""
+    rows, meta = [], []
+    for mi, mv in enumerate(moves):
+        pts = mv.points if mv.start_known else mv.points[-1:]
+        if not mv.start_known:
+            q = pts[0]
+            rows.append((q[0], q[1], q[2], q[4] if len(q) > 4 else 0.0))
+            meta.append(mi)
+        for a, b in zip(pts[:-1], pts[1:]):
+            ln = math.dist(a[:3], b[:3])
+            n = max(1, int(ln / every_mm))
+            ba = b[4] if len(b) > 4 else 0.0
+            aa = a[4] if len(a) > 4 else 0.0
+            for k in range(1, n + 1):
+                f = k / n
+                rows.append((a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f,
+                             aa + (ba - aa) * f if len(a) > 4 and len(b) > 4 else 0.0))
+                meta.append(mi)
+    return np.array(rows, dtype=float).reshape(-1, 4), np.array(meta, dtype=int)
+
+
 def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=None, limits=None,
                   every_mm=5.0, max_findings=20) -> list[Finding]:
     """Bahn gegen Endschalter und Maschinenbauteile prüfen.
@@ -124,6 +176,10 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
     datum: Lage des Werkstück-Nullpunkts in Maschinenkoordinaten (G54).
     stock: {"min":..,"max":..} in Werkstückkoordinaten (für Kopf-gegen-Rohteil).
     tools: {T: {"R":.., "L":..}}.
+
+    Gerechnet wird für alle Prüfpunkte auf einmal (numpy); nur Punkte mit Hüllquader-Treffer
+    werden einzeln genau geprüft. Ergebnis wie bei der punktweisen Prüfung: je Endschalter-Achse
+    der erste Verstoß und die erste Kollision, in Bahnreihenfolge.
     """
     limits = limits or m.limits
     out: list[Finding] = []
@@ -141,41 +197,84 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
         seen.add(key)
         out.append(Finding(line, kind, text))
 
-    for mv in moves:
+    Q, owner = _samples(moves, every_mm)
+    if not len(Q):
+        return out
+    TL = np.zeros(len(moves))
+    TR = np.zeros(len(moves))
+    for mi, mv in enumerate(moves):
         td = tools.get(mv.tool, {})
-        tl = float(td.get("L", 0.0) or 0.0)
-        tr = float(td.get("R", 0.0) or 0.0)
-        pts = mv.points if mv.start_known else mv.points[-1:]
-        samples = [tuple(pts[0][:6])] if not mv.start_known else []
-        for a, b in zip(pts[:-1], pts[1:]):
-            ln = math.dist(a[:3], b[:3])
-            n = max(1, int(ln / every_mm))
-            samples += [tuple(a[i] + (b[i] - a[i]) * k / n for i in range(min(len(a), 6))) for k in range(1, n + 1)]
-        for q in samples:
-            j = {"X": q[0] + datum[0], "Y": q[1] + datum[1], "Z": q[2] + datum[2] + tl,
-                 "B": q[4] if len(q) > 4 else 0.0}
-            for ax, (lo, hi) in limits.items():
-                v = j.get(ax)
-                if v is None:
+        TL[mi] = float(td.get("L", 0.0) or 0.0)
+        TR[mi] = float(td.get("R", 0.0) or 0.0)
+    tl, tr = TL[owner], TR[owner]
+    J = np.column_stack([Q[:, 0] + datum[0], Q[:, 1] + datum[1], Q[:, 2] + datum[2] + tl, Q[:, 3]])
+    axes = {"X": 0, "Y": 1, "Z": 2, "B": 3}
+
+    events = []  # (Prüfpunkt, Rang im Punkt, Satz, Art, Text)
+    for rank, (ax, (lo, hi)) in enumerate(limits.items()):
+        if ax not in axes:
+            continue
+        v = J[:, axes[ax]]
+        bad = np.nonzero((v < lo - 1e-6) | (v > hi + 1e-6))[0]
+        if len(bad):
+            i = int(bad[0])
+            events.append((i, rank, moves[owner[i]].line, "limit",
+                           _t('Endschalter {0}: {1:.1f} außerhalb {2:g}…{3:g}').format(ax, J[i, axes[ax]], lo, hi)))
+
+    rapid = np.array([mv.kind == "rapid" for mv in moves])[owner]
+    active = rapid | bool(head_parts)
+    if np.any(active):
+        Bk = np.round(J[:, 3], 6)
+        B_vals, B_keys = np.unique(Bk, return_inverse=True)
+        heads = [_part_boxes(m, hp, J, B_keys, B_vals) for hp in head_parts]
+        cand = np.zeros(len(J), dtype=bool)
+        for p in work_parts:
+            wlo, whi = _part_boxes(m, p, J, B_keys, B_vals)
+            for hlo, hhi in heads:
+                cand |= _overlaps(hlo, hhi, wlo, whi, 0.5)
+            # Werkzeug: Hüllquader je (L, R) und B
+            for (L, R) in set(zip(tl.tolist(), tr.tolist())):
+                if L <= 0:
                     continue
-                if v < lo - 1e-6 or v > hi + 1e-6:
-                    add(mv.line, "limit", _t('Endschalter {0}: {1:.1f} außerhalb {2:g}…{3:g}').format(ax, v, lo, hi))
-            if mv.kind != "rapid" and not head_parts:
-                continue
-            heads = [aabb(part_corners(m, p, j)) for p in head_parts]
-            tool_box = aabb(part_corners(m, tool_part(tl, tr), j)) if tl > 0 else None
-            for p in work_parts:
-                wb = aabb(part_corners(m, p, j))
-                for hp, hb in zip(head_parts, heads):
-                    if _overlap(hb, wb, gap=0.5) and _hits(m, hp, j, wb):
-                        add(mv.line, "collision", _t('Kollision: {0} mit {1}').format(hp.name, p.name))
-                if tool_box is not None and _overlap(tool_box, wb, gap=0.5):
-                    add(mv.line, "collision", _t('Kollision: Werkzeug mit {0}').format(p.name))
-            if stock_box is not None:
-                # Rohteil fährt mit dem Tisch: in Maschinenkoordinaten um -X/-Y verschoben
-                shift = np.array([-j["X"], -j["Y"], 0.0])
-                rb = (stock_box[0] + shift, stock_box[1] + shift)
-                for hp, hb in zip(head_parts, heads):
-                    if _overlap(hb, rb, gap=0.5) and _hits(m, hp, j, rb):
-                        add(mv.line, "collision", _t('Kollision: {0} mit Rohteil').format(hp.name))
+                sel = (tl == L) & (tr == R)
+                tp = tool_part(L, R)
+                tlo, thi = _part_boxes(m, tp, J[sel], B_keys[sel], B_vals)
+                c = np.zeros(len(J), dtype=bool)
+                c[sel] = _overlaps(tlo, thi, wlo[sel], whi[sel], 0.5)
+                cand |= c
+        if stock_box is not None and heads:
+            slo = stock_box[0] - np.column_stack([J[:, 0], J[:, 1], np.zeros(len(J))])
+            shi = stock_box[1] - np.column_stack([J[:, 0], J[:, 1], np.zeros(len(J))])
+            for hlo, hhi in heads:
+                cand |= _overlaps(hlo, hhi, slo, shi, 0.5)
+        cand &= active
+        # Kandidaten in Bahnreihenfolge genau prüfen (wie die punktweise Prüfung), erster Treffer zählt
+        for i in np.nonzero(cand)[0]:
+            hit = _exact_collision(m, J[i], float(tl[i]), float(tr[i]), work_parts, head_parts, stock_box)
+            if hit:
+                events.append((int(i), len(limits), moves[owner[i]].line, "collision", hit))
+                break
+
+    for _, _, line, kind, text in sorted(events, key=lambda e: (e[0], e[1])):
+        add(line, kind, text)
     return out
+
+
+def _exact_collision(m, Jrow, tl, tr, work_parts, head_parts, stock_box):
+    j = {"X": Jrow[0], "Y": Jrow[1], "Z": Jrow[2], "B": Jrow[3]}
+    heads = [aabb(part_corners(m, p, j)) for p in head_parts]
+    tool_box = aabb(part_corners(m, tool_part(tl, tr), j)) if tl > 0 else None
+    for p in work_parts:
+        wb = aabb(part_corners(m, p, j))
+        for hp, hb in zip(head_parts, heads):
+            if _overlap(hb, wb, gap=0.5) and _hits(m, hp, j, wb):
+                return _t('Kollision: {0} mit {1}').format(hp.name, p.name)
+        if tool_box is not None and _overlap(tool_box, wb, gap=0.5):
+            return _t('Kollision: Werkzeug mit {0}').format(p.name)
+    if stock_box is not None:
+        shift = np.array([-j["X"], -j["Y"], 0.0])
+        rb = (stock_box[0] + shift, stock_box[1] + shift)
+        for hp, hb in zip(head_parts, heads):
+            if _overlap(hb, rb, gap=0.5) and _hits(m, hp, j, rb):
+                return _t('Kollision: {0} mit Rohteil').format(hp.name)
+    return None

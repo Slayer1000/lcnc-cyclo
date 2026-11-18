@@ -10,6 +10,9 @@ Konzept und Fahrplan: [ARCHITEKTUR.md](ARCHITEKTUR.md).
 > enthalten. HEIDENHAIN und TNC sind Marken der DR. JOHANNES HEIDENHAIN GmbH; LCNC-Cyclo ist ein
 > unabhängiges Projekt ohne Verbindung zu ihr. Details: [Über LCNC-Cyclo](doc/hilfe/11_hinweise.md).
 
+
+Offene Punkte und Pläne: [TODO.md](TODO.md).
+
 ## Installation (Abhängigkeiten, Build, Startbefehle)
 
 | System | Skript |

@@ -5,6 +5,7 @@ from __future__ import annotations
 from ..i18n import _t
 
 import os
+import json
 import re
 import sys
 import time
@@ -128,6 +129,26 @@ class Controller(QObject):
                                      or 0) or None
         except (TypeError, ValueError):
             _cd.MACHINE_NMAX = None
+        # Rückzugspunkte G28/G30, die Cyclo während des Laufs mitbekommt (LinuxCNC schreibt die .var erst beim Beenden)
+        self.home_store = os.path.join(ini_dir, "rueckzugspunkte.json")
+        try:
+            with open(self.home_store, encoding="utf-8") as f:
+                self._home_live = json.load(f)
+        except (OSError, ValueError):
+            self._home_live = {}
+        self._home_mdi_pending = False
+        self._home_run = None
+        _orig_mdi = backend.mdi
+
+        def _mdi_spy(lines, *a, **k):
+            for ln in lines:
+                m = self._HOME_SET_RX.search(str(ln).split(";")[0].split("(")[0])
+                if m:
+                    self._home_mdi_pending = True
+                    self._home_mdi_last = int(m.group(1))
+            return _orig_mdi(lines, *a, **k)
+
+        backend.mdi = _mdi_spy
         pf = ini("RS274NGC", "PARAMETER_FILE", "") or ""
         self.param_file = (pf if os.path.isabs(pf) else os.path.join(os.path.dirname(ini_path), pf)) if pf and ini_path else ""
         sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
@@ -206,6 +227,7 @@ class Controller(QObject):
         self._scan_step(st)
         self._probe_step(st)
         self._auto_g43(st)
+        self._home_track(st)
         if getattr(self, "presetter", None) is not None and time.monotonic() >= self._presetter_next:
             self._presetter_next = time.monotonic() + 2.0
             self.presetter_check(st)
@@ -577,9 +599,59 @@ class Controller(QObject):
                 self._machine_sig(), self.current_datum(None) if self.machine is not None else None,
                 self._called_files(doc), tuple(sorted(self._home_params().items())))
 
+    _HOME_SET_RX = re.compile(r"\bG\s*0*(28|30)\.1\b", re.I)
+
+    def _home_track(self, st):
+        """Rückzugspunkte mitschreiben: nach MDI G28.1/G30.1 die Maschinenposition, nach einem
+        vollständig gelaufenen Programm die Werte, die es laut Bahnberechnung gesetzt hat."""
+        if self._home_mdi_pending and st.interp == "idle" and not self.backend.mdi_busy():
+            self._home_mdi_pending = False
+            base = 5161 if self._home_mdi_kind() == 28 else 5181
+            self._home_save({base + k: float(st.machine[k]) for k in range(6)})
+        run = self._home_run
+        if run is not None:
+            if st.interp != "idle":
+                run["started"] = True
+            elif run["started"]:
+                self._home_run = None
+                if not run["aborted"] and run["values"]:
+                    self._home_save(run["values"])
+
+    def _home_mdi_kind(self) -> int:
+        return getattr(self, "_home_mdi_last", 28)
+
+    def _home_save(self, values: dict):
+        vals = dict(self._home_live.get("values", {}))
+        vals.update({str(k): v for k, v in values.items()})
+        self._home_live = {"time": time.time(), "values": vals}
+        try:
+            with open(self.home_store, "w", encoding="utf-8") as f:
+                json.dump(self._home_live, f, indent=1)
+        except OSError:
+            pass
+        self.notify("info", _t("Rückzugspunkt gespeichert – die Simulation fährt G28/G30 jetzt dorthin"))
+        for d in list(getattr(self, "docs", [])):  # Bahnen mit G28/G30 neu berechnen (Zwischenspeicher prüft selbst)
+            if "G28" in d.text.upper() or "G30" in d.text.upper():
+                try:
+                    self.compile(d)
+                except Exception:
+                    pass
+
     def _home_params(self) -> dict:
-        """Gespeicherte G28/G30-Positionen (#5161–5166, #5181–5186) aus der Parameterdatei der INI
-        ([RS274NGC] PARAMETER_FILE) – die Simulation fährt G28/G30 damit wie LinuxCNC an."""
+        """G28/G30-Positionen (#5161…, #5181…, Maschinenkoordinaten) wie LinuxCNC sie gerade kennt:
+        aus der Parameterdatei der INI ([RS274NGC] PARAMETER_FILE), überlagert von den Werten, die
+        Cyclo seit dem letzten Schreiben dieser Datei mitbekommen hat (G28.1/G30.1)."""
+        vals = self._home_params_file()
+        live = getattr(self, "_home_live", {}) or {}
+        try:
+            ftime = os.stat(self.param_file).st_mtime if getattr(self, "param_file", "") else 0.0
+        except OSError:
+            ftime = 0.0
+        if live.get("values") and float(live.get("time", 0)) > ftime:
+            vals.update({int(k): float(v) for k, v in live["values"].items()})
+        return vals
+
+    def _home_params_file(self) -> dict:
         path = getattr(self, "param_file", "") or ""
         try:
             st = os.stat(path)
@@ -820,6 +892,8 @@ class Controller(QObject):
                 return
             self.backend.program_open(self.run_doc.gcode_path)
             self.backend.run(0, self.single_block)
+            hs = getattr(self.run_doc.trace, "home_set", None) if self.run_doc.trace else None
+            self._home_run = {"values": dict(hs or {}), "started": False, "aborted": False}
         elif self.mode == "manual" and self.app_key == "mdi":
             self.run_mdi_block()
 
@@ -1046,6 +1120,8 @@ class Controller(QObject):
             self.backend.pause()
         else:
             self.backend.abort()
+            if self._home_run is not None:
+                self._home_run["aborted"] = True
 
     def set_mdi_kind(self, kind: str):
         """MDI im Dialog ("h") oder direkt in LinuxCNC-G-Code ("ngc")."""

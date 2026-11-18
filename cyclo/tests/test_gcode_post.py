@@ -76,3 +76,45 @@ def test_g30_and_g28_1():
 def test_g28_without_known_datum():
     r = _pts("G90\nG0 X1 Y2 Z3\nG28 G91 Z0.\nG90\nG0 X5")  # ohne Maschinenmodell: Lage danach unbekannt
     assert r.moves[-1].points[-1][0] == 5 and not r.moves[-1].start_known
+
+
+def test_controller_tracks_g28_1(tmp_path, monkeypatch):
+    """G28.1 per MDI und aus einem gelaufenen Programm: Cyclo merkt sich den Punkt, die Simulation
+    fährt G28 dorthin – auch bevor LinuxCNC seine .var-Datei (erst beim Beenden) schreibt."""
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PyQt5.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])  # noqa: F841
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller
+
+    var = tmp_path / "m.var"
+    var.write_text("5161\t0.000000\n5162\t0.000000\n5163\t0.000000\n")
+    os.utime(var, (1, 1))  # alt: Werte von Cyclo sind neuer
+    be = MockBackend("XYZ")
+    c = Controller(be)
+    c.param_file = str(var)
+    c.home_store = str(tmp_path / "rueckzugspunkte.json")
+    c._home_live = {}
+    assert c._home_params()[5162] == 0.0
+    be.state.machine_on = True
+    be.state.machine = [100.0, -250.0, -20.0] + [0.0] * 6
+    be.mdi(["G28.1"])
+    c._poll()
+    p = c._home_params()
+    assert (p[5161], p[5162], p[5163]) == (100.0, -250.0, -20.0)
+    assert os.path.exists(c.home_store)
+    # Programm setzt G30-Punkt, läuft vollständig
+    c._home_run = {"values": {5183: -5.0}, "started": False, "aborted": False}
+    be.state.interp = "reading"
+    c._home_track(be.state)
+    be.state.interp = "idle"
+    c._home_track(be.state)
+    assert c._home_params()[5183] == -5.0
+    # abgebrochener Lauf ändert nichts
+    c._home_run = {"values": {5183: -99.0}, "started": True, "aborted": True}
+    c._home_track(be.state)
+    assert c._home_params()[5183] == -5.0
+    # LinuxCNC schreibt die .var neu (beim Beenden): ihre Werte gelten wieder
+    var.write_text("5161\t1.000000\n5162\t2.000000\n5163\t3.000000\n")
+    assert c._home_params()[5162] == 2.0

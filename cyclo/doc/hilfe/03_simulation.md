@@ -55,6 +55,22 @@ Die Einstellung bleibt gespeichert.
 Ansichten: **ISO, Oben, Vorne, Seite**. Maus: linke Taste ziehen = drehen, rechte Taste = verschieben,
 Rad = zoomen.
 
+### G-Code aus dem CAM (z. B. Fusion 360)
+
+G-Code-Programme aus einem Postprozessor werden direkt simuliert, auch mit Zahlen wie `Z0.` oder
+`Y.5` und mit Bögen in G18/G19 (Ein- und Ausfahrbögen).
+
+**G28/G30** fahren wie in LinuxCNC: zuerst auf den Zwischenpunkt der Achsworte (G90 oder G91
+beachtet), dann die genannten Achsen – ohne Achsworte alle – zur gespeicherten Position in
+Maschinenkoordinaten (#5161 ff. bzw. #5181 ff.). Diese Position setzt `G28.1` bzw. `G30.1` an der
+aktuellen Stelle. LinuxCNC speichert sie in der `.var`-Datei aber erst beim Beenden; damit die
+Simulation den neuen Punkt sofort kennt, schreibt Cyclo ihn selbst mit (MDI `G28.1`/`G30.1` oder
+ein Programm, das sie setzt und vollständig läuft) und legt ihn als `rueckzugspunkte.json` neben die
+INI. Sobald LinuxCNC die `.var` neu geschrieben hat, gelten wieder deren Werte.
+
+Achtung bei `G28 X0 Y0 Z0` mit G90: der Zwischenpunkt ist dann der Werkstück-Nullpunkt – die
+Simulation zeigt diese Fahrt so, wie die Maschine sie fahren würde.
+
 ## Programm-Test (Simulation abspielen)
 
 ![Programm-Test](bilder/programmtest.png)

@@ -55,6 +55,8 @@ class TraceResult:
     # Ereignisse ohne Bewegung für Programm-Test/Zeit: (Bewegungsindex davor, Art, Wert, G-Code-Zeile)
     # Art: "dwell" (Sekunden), "stop" (M0), "optstop" (M1), "toolchange" (Werkzeugnummer)
     events: list = field(default_factory=list)
+    # vom Programm mit G28.1/G30.1 gesetzte Rückzugspunkte {5161: Maschinenwert, …}
+    home_set: dict = field(default_factory=dict)
 
 
 # ----------------------------------------------------------------- Ausdrücke
@@ -711,8 +713,10 @@ class Tracer:
         if gset & {28.1, 30.1}:  # aktuelle Lage als G28-/G30-Position merken (Maschinenkoordinaten)
             base = 5161 if 28.1 in gset else 5181
             if self.work_offset is not None and self.twp is None and self.known:
-                for k in range(3):
-                    self.numbered[base + k] = self.pos[k] + self.work_offset[k] + (self.tlo if k == 2 else 0.0)
+                for k in range(6):
+                    v = self.pos[k] + (self.work_offset[k] + (self.tlo if k == 2 else 0.0) if k < 3 else 0.0)
+                    self.numbered[base + k] = v
+                    self.res.home_set[base + k] = v
             return False
         if has_axis and 53.0 in gs and self.work_offset is not None and self.twp is None and self.known:
             # Maschinenkoordinaten bei bekanntem Nullpunkt: in G5x-Koordinaten umrechnen

@@ -63,7 +63,7 @@ LinuxCNC selbst bleibt unverändert. Die Ansicht **G-Code** im Programm zeigt da
 | `PLANE RESET` | `G69`, TCP aus |
 
 Braucht die LinuxCNC-Kinematik mit geschwenkter Ebene (Master-Stand); bei der Mikron VCE 1000 mit
-`xyzbh-kins` (Simulation) bzw. `5axiskins` (Maschine, bis zur Umstellung) und B-Kopf. Beispiel `examples/4ACHS_PLANE.h`.
+`xyzbh-kins` und B-Kopf. Beispiel `examples/4ACHS_PLANE.h`.
 
 ## Noch nicht umgesetzt
 

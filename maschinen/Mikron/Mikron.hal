@@ -42,15 +42,13 @@ addf and_home_x        servo-thread
 
 # external output signals
 
-#switchkins fehlende c achse
-net c1 joint.4.motor-pos-fb joint.4.motor-pos-cmd
-net w1 joint.5.motor-pos-fb joint.5.motor-pos-cmd
+# xyzbh-kins: keine Hilfsachsen C/W mehr (vorher Gelenk 4/5 kurzgeschlossen, Sicherung Mikron.hal.5axiskins)
 
 # net for control of motion.switchkins-type
 net :kinstype-select <= motion.analog-out-03 => motion.switchkins-type
 
-# compute pivot-length needed for 5axiskins
-# according to gui pivot_len and tool z offset
+# xyzbh-kins: Pivot-Länge (Spindelnase bis B-Drehachse) und aktive Werkzeuglänge getrennt.
+# :pivot-len (Summe) bleibt nur für die Anzeige auf der Maschinenseite.
 loadrt sum2 names=pivotsum
 addf pivotsum servo-thread
 
@@ -61,7 +59,10 @@ net :tool-len <= motion.tooloffset.z
 net :tool-len => pivotsum.in1
 
 net :pivot-len <= pivotsum.out
-net :pivot-len => 5axiskins.pivot-length
+setp xyzbh-kins.pivot-length 103.757
+net :tool-len => xyzbh-kins.tool-length
+# B-Drehsinn: falls die Spitze bei TCP in die falsche Richtung ausweicht, umkehren:
+# setp xyzbh-kins.b-direction -1
 
 net :tool-diam <= halui.tool.diameter
 
@@ -303,7 +304,6 @@ setp   pid.c.maxoutput [JOINT_4]MAX_OUTPUT
 setp   pid.c.error-previous-target true
 
 net c-index-enable  =>  pid.c.index-enable
-net c-enable        =>  pid.c.enable
 net c-pos-cmd       =>  pid.c.command
 net c-pos-fb        =>  pid.c.feedback
 net c-output        <=  pid.c.output
@@ -323,29 +323,22 @@ net c-output        <=  pid.c.output
 
 # ---closedloop stepper signals velocity control mode---
 
-#net c-pos-cmd    <= joint.4.motor-pos-cmd
-#net c-vel-cmd    <= joint.4.vel-cmd
 #net c-output     <= [HMOT](CARD0).stepgen.04.velocity-cmd
 #net c-pos-fb     <= [HMOT](CARD0).encoder.04.position
 #net c-pos-fb     => joint.4.motor-pos-fb
 
 # ---openloop stepper signals position control mode ---
 
-#net c-pos-cmd    <= joint.4.motor-pos-cmd
 #net c-pos-cmd    => [HMOT](CARD0).stepgen.04.position-cmd
 #net c-pos-fb     <= [HMOT](CARD0).stepgen.04.position-fb
 #net c-pos-fb     => joint.4.motor-pos-fb
 
 # ---enable stepgen---
 
-net c-enable     <= joint.4.amp-enable-out
 #net c-enable     => [HMOT](CARD0).stepgen.04.enable
 
 # ---Einrichtung Referenzfahrt / Signale der Endschalter---
 
-net c-home-sw       =>  joint.4.home-sw-in
-net c-neg-limit     =>  joint.4.neg-lim-sw-in
-net c-pos-limit     =>  joint.4.pos-lim-sw-in
 
 
 #*******************
@@ -525,7 +518,7 @@ net :yhomes-JAT   lcec.0.7.Y-Statuswort-Referenz_gefunden       => and_home_y.in
 net homesetzeny =>   and_home_y.out  halui.joint.1.home
 
 net :zhomes-JAT   lcec.0.7.Z-Statuswort-Referenz_gefunden       => and_home_z.in1
-net homesetzenz =>   and_home_z.out  halui.joint.2.home halui.joint.4.home   halui.joint.5.home 
+net homesetzenz =>   and_home_z.out  halui.joint.2.home 
 
 
 

@@ -1,6 +1,6 @@
 ;M428 by remap: TCP ein – kinstype 0 = 5axiskins (wie in der LinuxCNC-Dokumentation)
 o<428remap>sub
-  #<kinstype> = 0
+  #<kinstype> = 1  ; xyzbh-kins identityfirst: 1 = TCP, 0 = Identität
   #<SWITCHKINS_PIN> = 3  ; set N as required: motion.analog-out-0N
 
 o1 if [exists [#<_hal[motion.switchkins-type]>]]

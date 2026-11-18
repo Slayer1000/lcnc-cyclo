@@ -29,7 +29,8 @@ def test_read_mikron_params(tmp_path):
     assert ps[("AXIS_X", "MAX_LIMIT")].shown() == "1025.0"                # wie in der INI
     assert ps[("JOINT_3", "BACKLASH")].value is None                    # B: nicht gesetzt
     assert ps[("CHANGE_POSITION", "Z")].shown() == "-300"
-    assert {p.group for p in ps.values()} >= {"Achse X", "Achse B", "Achse W", "Bahn", "Werkzeugwechsel"}
+    assert {p.group for p in ps.values()} >= {"Achse X", "Achse B", "Bahn", "Werkzeugwechsel"}
+    assert "Achse W" not in {p.group for p in ps.values()}  # xyzbh-kins: keine Hilfsachsen mehr
 
 
 def test_write_keeps_rest_of_file(tmp_path):

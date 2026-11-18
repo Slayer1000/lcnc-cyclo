@@ -23,10 +23,18 @@ Axis.
 
 ## Hinweise
 
-* **TCP:** wie in der LinuxCNC-Dokumentation `M428` = TCP ein (switchkins Typ 0 = 5axiskins),
-  `M429` = TCP aus (Typ 1 = Identität). Früher war es an dieser Maschine umgekehrt (Remaps geändert am
-  14.11.2026) – eigene Programme, die `M429` für TCP ein benutzen, auf `M428` umstellen.
-  `[CYCLO]`: `M128 = M428`, `M129 = M429`, `TCP_PIN = kinstype.is-0`.
+* **Kinematik:** seit 18.11.2026 `xyzbh-kins sparm=identityfirst` (X Y Z + B-Schwenkkopf, 4 Gelenke,
+  keine Hilfsachsen C/W mehr). Vorher `5axiskins coordinates=xyzbcw` mit 6 Gelenken; die alten
+  Dateien liegen als `Mikron.ini.5axiskins`, `Mikron.hal.5axiskins`, `cyclo_postgui.hal.5axiskins`
+  und `macros/5axiskins/` daneben (zurück: diese über die aktuellen kopieren).
+  Pivot-Länge 103,757 mm (`setp xyzbh-kins.pivot-length`), Werkzeuglänge kommt aus
+  `motion.tooloffset.z`. **An der Maschine prüfen:** B schwenken mit TCP ein – die Spitze muss
+  stehen bleiben. Weicht sie in die falsche Richtung aus, in `Mikron.hal`
+  `setp xyzbh-kins.b-direction -1` eintragen.
+* **TCP:** wie in der LinuxCNC-Dokumentation `M428` = TCP ein (switchkins Typ 1 = xyzbh-kins),
+  `M429` = TCP aus (Typ 0 = Identität, Startzustand). Früher war es an dieser Maschine umgekehrt
+  (Remaps geändert am 14.11.2026) – eigene Programme, die `M429` für TCP ein benutzen, auf `M428`
+  umstellen. `[CYCLO]`: `M128 = M428`, `M129 = M429`, `TCP_PIN = kinstype.is-1`.
 * In der alten `custom_postgui.hal` waren *Druckluft 4 bar* und *6 bar* an den Leuchten vertauscht
   beschriftet; auf der Seite gehört jede Leuchte zum gleichnamigen Signal.
 * *Taster ein* ist jetzt ein Schalter (der alte PyVCP-Knopf war ein Taster). Der unbenutzte Knopf

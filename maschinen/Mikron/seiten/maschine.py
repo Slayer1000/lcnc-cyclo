@@ -11,9 +11,9 @@ RED = "#d23b2f"
 def build(page):
     top = page.row()
 
-    # --- Kinematik (switchkins): M428 = TCP ein (Typ 0), M429 = TCP aus (Typ 1)
+    # --- Kinematik xyzbh-kins (sparm=identityfirst): Typ 0 = Achsen direkt, Typ 1 = TCP
     k = top.group("Kinematik")
-    k.state("Aktiv", {"kins-0": "TCP ein", "kins-1": "TCP aus", "kins-2": "Benutzer"})
+    k.state("Aktiv", {"kins-0": "TCP aus", "kins-1": "TCP ein", "kins-2": "Benutzer"})
     r = k.row()
     r.button(None, "TCP ein (M428)", mdi="M428")
     r.button(None, "TCP aus (M429)", mdi="M429")
@@ -21,7 +21,7 @@ def build(page):
 
     # --- Gelenkwerte
     j = top.group("Gelenke (Maschinenkoordinaten)")
-    for i, (axis, unit) in enumerate((("X", "mm"), ("Y", "mm"), ("Z", "mm"), ("B", "°"), ("C", "°"))):
+    for i, (axis, unit) in enumerate((("X", "mm"), ("Y", "mm"), ("Z", "mm"), ("B", "°"))):
         j.number(f"joint{i}", axis, fmt="{:+.4f}", unit=unit)
 
     # --- Maschinenzustand

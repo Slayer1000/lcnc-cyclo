@@ -41,19 +41,14 @@ Ist die Änderung an der Maschine zu langsam, Programm an den TOOL CALLs aufteil
 geänderten Abschnitt neu rechnen (Zustand je Abschnitt merken: modale Werte, Q-Parameter,
 Nullpunktverschiebung/Spiegeln, Tracer-Zustand).
 
-### 5. Höchstdrehzahl eintragen
-Schnittdaten begrenzen die Drehzahl jetzt auf die Maschine. In `Mikron.ini` fehlt der Wert noch:
-`[SPINDLE_0] MAX_FORWARD_VELOCITY = <Höchstdrehzahl>` (oder in den Maschinenparametern unter
-Spindel → Drehzahl höchstens).
-
 ## Funktionen
 
-### 6. SolidCraft als Option
+### 5. SolidCraft als Option
 SolidCraft parallel installieren (eigener Fork in eigenem Repo), Pfad in den Einstellungen
 eintragen; erst dann werden die Funktionen eingeblendet: STEP-Import, Soll-Ist mit STEP-Modell,
 genaue Kollisionsprüfung mit Netzen. Ohne SolidCraft bleibt alles wie jetzt.
 
-### 7. Weitere Punkte aus dem TNC7-Abgleich
+### 6. Weitere Punkte aus dem TNC7-Abgleich
 Nur Bedienideen übernehmen, keine Grafiken oder Texte des Herstellers.
 
 **Q-Info (Programmlauf).** Fenster mit den aktuellen Werten der Q-Parameter (Q, QL, QR, QS) und
@@ -97,15 +92,18 @@ Quittieren mit Knopf oder NC-Start (`iocontrol.0.tool-change` / `tool-changed`,
 
 ## Dokumentation
 
-### 8. Hilfe auf Englisch
+### 7. Hilfe auf Englisch
 Oberfläche ist übersetzt, die Hilfeseiten (`doc/hilfe`) noch nicht. Ablage als `doc/help/en`,
 Hilfe-Knopf wählt nach Sprache.
 
 ## Optional
 
-### 9. xyzbh-kins an LinuxCNC weitergeben
+### 8. xyzbh-kins an LinuxCNC weitergeben
 Pull Request an LinuxCNC mit Manpage, Sim-Konfiguration (vismach), Test und englischen
 Kommentaren. Geht nur mit ausdrücklicher Freigabe raus.
+
+## Erledigt
+- Höchstdrehzahl Mikron 12.000 1/min in `Mikron.ini` und `cyclo_MikronSIM.ini` (`[SPINDLE_0] MAX_FORWARD_VELOCITY`)
 
 ## Gestrichen
 - Tester-Skript für Debian 12: Zielsystem ist Debian 13.

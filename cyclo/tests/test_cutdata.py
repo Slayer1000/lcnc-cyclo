@@ -174,3 +174,19 @@ def test_gui_tool_call_with_cutdata(tmp_path, monkeypatch):
     assert c.cutdata.materials[0]["GROUP"] == "P1"
     assert ws.save() and os.path.exists(c.cutdata.path)
     app.processEvents()
+
+
+def test_machine_spindle_max(monkeypatch):
+    from cyclo import cutdata
+
+    tool = {"R": 1.0, "CUT": 2, "TYP": "MILL"}  # D2: 200 m/min -> 31831 1/min
+    monkeypatch.setattr(cutdata, "MACHINE_NMAX", 12000.0)
+    r = cutdata.calc(tool, vc=200, fz=0.02)
+    assert r["S"] == 12000 and r["F"] == round(12000 * 0.02 * 2)
+    assert any("Maschinenhöchstdrehzahl" in n for n in r["notes"])
+    r = cutdata.calc({**tool, "NMAX": 8000}, vc=200, fz=0.02)  # Werkzeug enger als Maschine
+    assert r["S"] == 8000 and any("NMAX" in n for n in r["notes"])
+    r = cutdata.calc({**tool, "NMAX": 20000}, vc=200, fz=0.02)  # Maschine enger als Werkzeug
+    assert r["S"] == 12000
+    monkeypatch.setattr(cutdata, "MACHINE_NMAX", None)
+    assert cutdata.calc(tool, vc=200, fz=0.02)["S"] == 31831

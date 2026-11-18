@@ -120,6 +120,14 @@ class Controller(QObject):
         if str(ini("CYCLO_FILES", "EXAMPLES", "1")).strip().lower() not in ("0", "nein", "no", "false") and \
                 all(os.path.abspath(p) != os.path.abspath(examples) for _, p in self.file_roots):
             self.file_roots.append((_t("Beispiele"), examples))
+        # Höchstdrehzahl für die Schnittdatenberechnung: [CYCLO] SPINDLE_MAX, sonst [SPINDLE_0] MAX_FORWARD_VELOCITY
+        from .. import cutdata as _cd
+
+        try:
+            _cd.MACHINE_NMAX = float(ini("CYCLO", "SPINDLE_MAX", "") or ini("SPINDLE_0", "MAX_FORWARD_VELOCITY", "")
+                                     or 0) or None
+        except (TypeError, ValueError):
+            _cd.MACHINE_NMAX = None
         sp = ini("RS274NGC", "SUBROUTINE_PATH", "") or ""
         self.subpath = [NGC_DIR] + [os.path.abspath(os.path.join(ini_dir, p)) for p in sp.split(":") if p]
         m129 = ini("CYCLO", "M129", "M429")

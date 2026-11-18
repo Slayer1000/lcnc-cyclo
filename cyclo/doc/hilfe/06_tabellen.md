@@ -164,7 +164,7 @@ Gesucht wird in dieser Reihenfolge: Werkstoffname bzw. weiterer Name (z. B. „V
 (z. B. N1) → Hauptgruppe (N). Allgemeine Namen wie *Alu*, *Stahl*, *Edelstahl*, *Guss*, *Messing*
 – so heißen Presets oft in Fusion – sind den Gruppen zugeordnet. Gerechnet wird
 n = vc · 1000 / (π · D), F = n · fz · Schneiden (Fräser), F = n · f (Bohrwerkzeuge) und
-F = S · Steigung (Gewindebohrer); NMAX des Werkzeugs begrenzt die Drehzahl.
+F = S · Steigung (Gewindebohrer); Die Drehzahl wird auf NMAX des Werkzeugs und auf die Höchstdrehzahl der Maschine begrenzt (der kleinere Wert gilt, der Vorschub wird anteilig mit verringert). Die Maschinengrenze steht in der INI unter `[SPINDLE_0] MAX_FORWARD_VELOCITY` (in den Maschinenparametern: Spindel → Drehzahl höchstens) oder abweichend unter `[CYCLO] SPINDLE_MAX`.
 
 **Werkstoffe:** Liste mit Name, Gruppe und weiteren Namen; ergänzen nach Bedarf. Der Reiter
 *Werkstoffgruppen* zeigt die Einteilung P1…P6 (Stahl), M1…M3 (nichtrostend), K1…K3 (Guss),

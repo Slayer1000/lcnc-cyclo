@@ -192,8 +192,14 @@ def _kind(tool):
     return "tooth"
 
 
+# Höchstdrehzahl der Maschine (1/min), gesetzt beim Start aus der INI – None = keine Grenze
+MACHINE_NMAX: float | None = None
+
+
 def calc(tool: dict, vc=None, fz=None, fn=None, n=None, vf=None) -> dict:
-    """Drehzahl und Vorschub aus vc und fz/fn (oder direkt n, F) für dieses Werkzeug."""
+    """Drehzahl und Vorschub aus vc und fz/fn (oder direkt n, F) für dieses Werkzeug.
+    Die Drehzahl wird auf NMAX des Werkzeugs und die Höchstdrehzahl der Maschine begrenzt;
+    der Vorschub folgt dabei (gleicher Zahnvorschub)."""
     r = (_f(tool.get("R")) or 0) + (_f(tool.get("DR")) or 0)
     d = 2 * r
     z = int(_f(tool.get("CUT")) or 0)
@@ -205,11 +211,17 @@ def calc(tool: dict, vc=None, fz=None, fn=None, n=None, vf=None) -> dict:
     if n is None:
         raise CutDataError(_t("Keine Schnittgeschwindigkeit/Drehzahl"))
     nmax = _f(tool.get("NMAX"))
-    if nmax and n > nmax:
-        notes.append(_t("Drehzahl auf NMAX {0:g} begrenzt").format(nmax))
+    mmax = MACHINE_NMAX if MACHINE_NMAX and MACHINE_NMAX > 0 else None
+    limit, why = None, ""
+    if nmax and (not mmax or nmax <= mmax):
+        limit, why = nmax, _t("Drehzahl auf NMAX {0:g} begrenzt").format(nmax)
+    elif mmax:
+        limit, why = mmax, _t("Drehzahl auf Maschinenhöchstdrehzahl {0:g} begrenzt").format(mmax)
+    if limit and n > limit:
+        notes.append(why)
         if vf:
-            vf = vf * nmax / n
-        n = nmax
+            vf = vf * limit / n
+        n = limit
     n = float(round(n))   # mit der programmierten Drehzahl weiterrechnen (Gewinde: F = S · P)
     kind = _kind(tool)
     if kind == "tap":

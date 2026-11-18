@@ -44,7 +44,7 @@ def screenshots():
 
     app = QApplication.instance() or QApplication(["cyclo"])
     tbl = os.path.join(home, "tool.tbl")
-    shutil.copy(os.path.join(ROOT, "..", "configs", "sim", "cyclo", "cyclo_MikronSIM", "tool.tbl"), tbl)
+    shutil.copy(os.path.join(ROOT, "..", "configs", "sim", "cyclo", "cyclo_MikronSIM", "tool.tbl.vorlage"), tbl)
     be = MockBackend(axes="XYZB", tool_table=tbl, subroutine_path=[NGC_DIR])
     c = Controller(be)
     theme.apply(app, c.palette)

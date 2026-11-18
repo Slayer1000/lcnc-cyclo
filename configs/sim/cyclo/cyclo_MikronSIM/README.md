@@ -28,7 +28,7 @@ Hinweis: Die Eckpunkte liegen teils außerhalb der Software-Endschalter aus der 
 Die Spindelnase kommt bei Z −580 nur bis 119 mm über den Tisch. Ein flach aufgelegtes Teil
 erreichen kurze Werkzeuge deshalb nicht. Die Simulation nimmt ein **Spannmittel von 100 mm** an
 (Schraubstock, `fixture_height` in `mikron()`): Rohteil-Unterkante 100 mm über dem Tisch,
-mittig auf der Tischmitte. Passend dazu setzt `cyclo_MikronSIM.var` den Nullpunkt **G54
+mittig auf der Tischmitte. Passend dazu setzt `cyclo_MikronSIM.var` (beim ersten Start aus `cyclo_MikronSIM.var.vorlage` angelegt) den Nullpunkt **G54
 X460 Y231 Z−579** – Werkstück-Nullpunkt links vorne oben für die Beispiele mit Rohteil
 100 × 100 × 20 (`BLK FORM` X0…100, Y0…100, Z−20…0). An der echten Maschine setzt du den
 Bezugspunkt wie gewohnt per Antasten.

@@ -8,7 +8,7 @@ umschaltbarer Kinematik, damit `M128`/`FUNCTION TCPM` getestet werden kann.
 |---|---|
 | `cyclo_5achs.ini` | Start mit LCNC-Cyclo |
 | `cyclo_5achs_axis.ini` | gleiche Maschine mit Axis (Vergleich/Fehlersuche) |
-| `tool.tbl` | Werkzeugtabelle (Name = Kommentar, wird für `TOOL CALL "NAME"` genutzt) |
+| `tool.tbl.vorlage` | Vorlage der Werkzeugtabelle, beim ersten Start als `tool.tbl` angelegt (Name = Kommentar, wird für `TOOL CALL "NAME"` genutzt) |
 
 Start im Run-in-Place-Build:
 

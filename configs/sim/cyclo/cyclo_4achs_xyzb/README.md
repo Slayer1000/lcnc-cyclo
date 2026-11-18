@@ -8,7 +8,7 @@ Modell der eigenen Fräse: Fahrständer-Bauweise, **Tisch X 1000 mm**, **Sattel 
 | `cyclo_4achs.ini` | Start mit LCNC-Cyclo |
 | `cyclo_4achs_axis.ini` | gleiche Maschine mit Axis |
 | `machine_gui.py` | 3D-Modell (vismach) – nur für `cyclo_4achs_axis.ini`; LCNC-Cyclo zeigt die Maschine selbst |
-| `tool.tbl` | Werkzeugtabelle inkl. Dialog-Spalten im Kommentar (`ANGLE=`, `TANGLE=`, `LCUTS=`) |
+| `tool.tbl.vorlage` | Vorlage der Werkzeugtabelle, beim ersten Start als `tool.tbl` angelegt, inkl. Dialog-Spalten im Kommentar (`ANGLE=`, `TANGLE=`, `LCUTS=`) |
 
 **Kinematik `xyzbh-kins`** (neu in `src/emc/kinematics/xyzbh-kins.c`), umschaltbar:
 

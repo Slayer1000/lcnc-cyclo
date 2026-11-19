@@ -11,6 +11,7 @@ LinuxCNC selbst bleibt unverändert. Die Ansicht **G-Code** im Programm zeigt da
 |---|---|---|
 | `BEGIN PGM … MM` / `END PGM` | Kopf `G17 G21 G40 G49 G80 G90 G94 G64` / `M2` | `INCH` → `G20` |
 | `BLK FORM 0.1 Z …` / `0.2 …` | Kommentar | Rohteil für die Simulation |
+| `BLK FORM CYLINDER Z R40 L20 DIST+0 RI10` | Kommentar | rundes Rohteil bzw. Rohr (`D`/`DI` statt `R`/`RI` möglich); Achse `Z` stehend, `X`/`Y` liegend; entlang der Achse von `DIST−L` bis `DIST`; die Achse geht durch den Nullpunkt, `X`/`Y`/`Z` danach verschieben sie (Cyclo-Erweiterung) |
 | `L X+10 IY+5 RL F200` | `G1 G41 X10 Y… F200` | inkremental (`IX`) wird statisch oder zur Laufzeit gerechnet |
 | `FMAX` / `FAUTO` | `G0` / Vorschub aus `TOOL CALL` | FMAX gilt nur im Satz |
 | `CC X Y` + `C X Y DR±` | `G2`/`G3` mit I/J | |

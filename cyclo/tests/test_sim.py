@@ -138,3 +138,30 @@ def test_mikron_model_from_cad():
     d = default_datum(m, {"min": (0, 0, -40), "max": (120, 80, 0)})
     assert d == (m.table_center[0] - 60, m.table_center[1] - 40, m.table_top + m.fixture_height + 40)
     assert m.orient((0.5, 0.0, 0.866))["B"] == pytest.approx(-30, abs=0.01)
+
+
+def test_cylinder_stock_heightfield_and_render():
+    """BLK FORM CYLINDER: stehendes Rohr als Ring, liegender Zylinder mit gewölbter Oberseite."""
+    from cyclo.dialog.translator import cylinder_stock
+
+    st = cylinder_stock("Z", ["R40", "L30", "DIST+0", "RI10"])
+    zm = ZMap.from_stock_dict(st)
+    j, i = zm.ny // 2, zm.nx // 2
+    assert np.isnan(zm.h[j, i])                    # Bohrung
+    assert np.isnan(zm.h[0, 0])                    # Ecke außerhalb des Kreises
+    ring = int((25 - zm.x0) / zm.res)
+    assert zm.h[j, ring] == pytest.approx(0)
+    # Planfräsen über die ganze Fläche: Abtrag nur im Ring, kein Eilgang-Fehler außerhalb
+    rows = "".join(f"G1 Y{y} F500\nG1 X{60 if k % 2 == 0 else -60}\n" for k, y in enumerate(range(-45, 50, 8)))
+    t = Tracer().trace_text("T1\nG0 X-60 Y-50 Z5\nG0 Z-2\n" + rows + "M2\n")
+    zm.run(t.moves, {1: ToolShape(5)})
+    assert not [e for e in zm.events if e.kind == "rapid"]
+    vol = zm.removed_volume()
+    assert 0 < vol < 3.2 * (40 ** 2 - 10 ** 2) * 2
+    img = render(zm, 200, 150, -35, 30, 1.5, (0, 0, -15))
+    assert img.shape[:2] == (150, 200)
+    lie = ZMap.from_stock_dict(cylinder_stock("X", ["D40", "L100", "DIST+50"], {"Z": -20}))
+    jc = int((0 - lie.y0) / lie.res)
+    assert np.nanmax(lie.h) == pytest.approx(0, abs=0.05)       # Scheitel bei Z0
+    assert lie.h[jc, lie.nx // 2] == pytest.approx(0, abs=0.05)
+    assert lie.h[0, lie.nx // 2] < -15                          # Flanke fällt ab

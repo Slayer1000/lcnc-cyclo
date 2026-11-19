@@ -1,4 +1,4 @@
-"""Dialog „Rohteil aus Modell“: fester oder relativer Quader um das CAD-Modell, mit Vorschau."""
+"""Dialog „Rohteil aus Modell“: Quader, Zylinder oder Rohr (fest oder relativ) um das CAD-Modell, mit Vorschau."""
 
 from __future__ import annotations
 
@@ -31,13 +31,14 @@ def _spin(val=0.0, lo=-10000.0, hi=10000.0, suffix=" mm"):
 
 
 class StockDialog(QDialog):
-    """Rohteil festlegen. preview(min, max) wird bei jeder Änderung gesendet."""
-    preview = pyqtSignal(object, object)
+    """Rohteil festlegen. preview(rohteil) wird bei jeder Änderung gesendet (dict wie die Übersetzung)."""
+    preview = pyqtSignal(object)
 
-    def __init__(self, lo, hi, parent=None):
+    def __init__(self, lo, hi, parent=None, verts=None):
         super().__init__(parent)
         self.setWindowTitle(_t("Rohteil aus Modell"))
         self.lo, self.hi = tuple(lo), tuple(hi)
+        self.verts = verts
         self._settings = QSettings("LCNC-Cyclo", "lcnc-cyclo")
         try:
             spec = ST.from_dict(json.loads(self._settings.value("cad/stock", "{}") or "{}"))
@@ -51,6 +52,10 @@ class StockDialog(QDialog):
         self.mode = QComboBox()
         self.mode.addItem(_t("Relative Quadergröße (Modell + Aufmaß)"), "relative")
         self.mode.addItem(_t("Quader mit fester Größe"), "fixed")
+        self.mode.addItem(_t("Relative Zylindergröße"), "cyl_rel")
+        self.mode.addItem(_t("Zylinder mit fester Größe"), "cyl_fixed")
+        self.mode.addItem(_t("Rohr mit relativer Größe"), "tube_rel")
+        self.mode.addItem(_t("Rohr mit fester Größe"), "tube_fixed")
         top.addRow(_t("Modus"), self.mode)
         lay.addLayout(top)
         self.stack = QStackedWidget()
@@ -114,6 +119,39 @@ class StockDialog(QDialog):
         fl.addWidget(g2)
         self.stack.addWidget(fix)
 
+        # Zylinder / Rohr
+        cyl = QWidget()
+        cl = QFormLayout(cyl)
+        self.rot = QComboBox()
+        self.rot.addItem(_t("Z – stehend"), "Z")
+        self.rot.addItem(_t("X – liegend"), "X")
+        self.rot.addItem(_t("Y – liegend"), "Y")
+        self.rot.setCurrentIndex(max(self.rot.findData(spec.rot), 0))
+        cl.addRow(_t("Achse"), self.rot)
+        self.diam = _spin(spec.diameter, 0.001, 100000)
+        self.inner = _spin(spec.inner, 0, 100000)
+        self.length = _spin(spec.length, 0.001, 100000)
+        self.cyl_pos = QComboBox()
+        for k, t in (("hi", N_("bündig oben/hinten")), ("center", N_("Mitte")), ("lo", N_("bündig unten/vorne"))):
+            self.cyl_pos.addItem(_t(t), k)
+        self.cyl_pos.setCurrentIndex(max(self.cyl_pos.findData(spec.cyl_pos), 0))
+        self.cyl_off = _spin(spec.cyl_pos_offset)
+        self.radial = _spin(spec.radial, 0)
+        self.end_hi = _spin(spec.end_hi, 0)
+        self.end_lo = _spin(spec.end_lo, 0)
+        self.cyl_rows = {}
+        for key, label, w in (("diam", _t("Durchmesser"), self.diam), ("inner", _t("Innendurchmesser"), self.inner),
+                              ("length", _t("Länge"), self.length), ("pos", _t("Lage entlang der Achse"), self.cyl_pos),
+                              ("off", _t("Versatz"), self.cyl_off), ("radial", _t("Aufmaß radial"), self.radial),
+                              ("end_hi", _t("Aufmaß oben/hinten"), self.end_hi),
+                              ("end_lo", _t("Aufmaß unten/vorne"), self.end_lo)):
+            lab = QLabel(label)
+            cl.addRow(lab, w)
+            self.cyl_rows[key] = (lab, w)
+        if spec.mode not in ("cyl_fixed", "tube_fixed"):  # Vorschlag aus dem Modell
+            self._suggest_cylinder()
+        self.stack.addWidget(cyl)
+
         bot = QFormLayout()
         self.round_to = QComboBox()
         for v, t in ((0.0, _t("nicht runden")), (0.5, "0,5 mm"), (1.0, "1 mm"), (5.0, "5 mm"), (10.0, "10 mm")):
@@ -135,11 +173,24 @@ class StockDialog(QDialog):
 
         self.mode.setCurrentIndex(max(self.mode.findData(spec.mode), 0))
         self.off_mode.setCurrentIndex(max(self.off_mode.findData(spec.offset_mode), 0))
-        for w in [self.mode, self.off_mode, self.round_to, *self.pos]:
+        for w in [self.mode, self.off_mode, self.round_to, *self.pos, self.rot, self.cyl_pos]:
             w.currentIndexChanged.connect(lambda _i: self._update())
-        for w in [self.side, self.top_, self.bottom, *self.each, *self.size, *self.pos_off]:
+        self.rot.currentIndexChanged.connect(lambda _i: self._suggest_cylinder())
+        for w in [self.side, self.top_, self.bottom, *self.each, *self.size, *self.pos_off,
+                  self.diam, self.inner, self.length, self.cyl_off, self.radial, self.end_hi, self.end_lo]:
             w.valueChanged.connect(lambda _v: self._update())
         self._update()
+
+    def _suggest_cylinder(self):
+        """Feste Größe vorbelegen: kleinster umschließender Zylinder um das Modell."""
+        st = ST.compute_shape(self.lo, self.hi, ST.StockSpec(mode="tube_rel", rot=self.rot.currentData()),
+                              self.verts)
+        ax = "XYZ".index(st["rot"])
+        for w, v in ((self.diam, 2 * st["r"]), (self.inner, 2 * st["ri"]),
+                     (self.length, st["max"][ax] - st["min"][ax])):
+            w.blockSignals(True)
+            w.setValue(round(v, 3))
+            w.blockSignals(False)
 
     def spec(self) -> ST.StockSpec:
         return ST.StockSpec(
@@ -147,14 +198,28 @@ class StockDialog(QDialog):
             side=self.side.value(), top=self.top_.value(), bottom=self.bottom.value(),
             each=tuple(s.value() for s in self.each),
             size=tuple(s.value() for s in self.size), pos=tuple(c.currentData() for c in self.pos),
-            pos_offset=tuple(s.value() for s in self.pos_off), round_to=float(self.round_to.currentData()))
+            pos_offset=tuple(s.value() for s in self.pos_off), round_to=float(self.round_to.currentData()),
+            rot=self.rot.currentData(), diameter=self.diam.value(), inner=self.inner.value(),
+            length=self.length.value(), cyl_pos=self.cyl_pos.currentData(), cyl_pos_offset=self.cyl_off.value(),
+            radial=self.radial.value(), end_hi=self.end_hi.value(), end_lo=self.end_lo.value())
+
+    def result(self) -> dict:
+        return ST.compute_shape(self.lo, self.hi, self.spec(), self.verts)
 
     def result_box(self):
-        return ST.compute(self.lo, self.hi, self.spec())
+        st = self.result()
+        return st["min"], st["max"]
 
     def _update(self):
-        fixed = self.mode.currentData() == "fixed"
-        cur = 1 if fixed else 0
+        mode = self.mode.currentData()
+        cur = {"relative": 0, "fixed": 1}.get(mode, 2)
+        if cur == 2:
+            fixed_c, tube = mode.endswith("_fixed"), mode.startswith("tube")
+            vis = {"diam": fixed_c, "inner": fixed_c and tube, "length": fixed_c, "pos": fixed_c, "off": fixed_c,
+                   "radial": not fixed_c, "end_hi": not fixed_c, "end_lo": not fixed_c}
+            for k, (lab, w) in self.cyl_rows.items():
+                lab.setVisible(vis[k])
+                w.setVisible(vis[k])
         if self.stack.currentIndex() != cur or not getattr(self, "_sized", False):
             from PyQt5.QtWidgets import QSizePolicy
 
@@ -167,14 +232,16 @@ class StockDialog(QDialog):
         om = self.off_mode.currentData()
         self.sides_box.setVisible(om == "sides")
         self.each_box.setVisible(om == "each")
-        mn, mx = self.result_box()
+        st = self.result()
+        mn, mx = st["min"], st["max"]
         fmt = lambda v: f"{v:+.3f}".rstrip("0").rstrip(".")  # noqa: E731
-        txt = _t("Rohteil: X {0} … {1}   Y {2} … {3}   Z {4} … {5}").format(
-            fmt(mn[0]), fmt(mx[0]), fmt(mn[1]), fmt(mx[1]), fmt(mn[2]), fmt(mx[2]))
-        if not ST.covers_model(mn, mx, self.lo, self.hi):
+        txt = "  ".join(ST.blk_form_lines(st)) if st.get("shape") == "cylinder" else \
+            _t("Rohteil: X {0} … {1}   Y {2} … {3}   Z {4} … {5}").format(
+                fmt(mn[0]), fmt(mx[0]), fmt(mn[1]), fmt(mx[1]), fmt(mn[2]), fmt(mx[2]))
+        if not ST.covers(st, self.lo, self.hi, self.verts):
             txt += "\n" + _t("Achtung: Das Modell ragt aus dem Rohteil heraus.")
         self.result_lbl.setText(txt)
-        self.preview.emit(mn, mx)
+        self.preview.emit(st)
 
     def accept(self):
         self._settings.setValue("cad/stock", json.dumps(ST.to_dict(self.spec())))

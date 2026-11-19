@@ -3,11 +3,18 @@
 Alle Maße in Programmkoordinaten (Modell bereits auf den Bezugspunkt gelegt).
 
 Modi:
-  fixed     Quader mit fester Größe: Breite/Tiefe/Höhe, Lage je Achse zum Modell
-  relative  Relative Quadergröße: Modell-Begrenzungsquader plus Aufmaß
-            (keins | seitlich + oben/unten | jede Seite einzeln)
-Beide: auf ein Inkrement aufrunden (Zuwachs in X/Y je zur Hälfte auf beide Seiten, in Z nach unten,
-damit die Oberkante – meist der Bezug – bleibt).
+  fixed       Quader mit fester Größe: Breite/Tiefe/Höhe, Lage je Achse zum Modell
+  relative    Relative Quadergröße: Modell-Begrenzungsquader plus Aufmaß
+              (keins | seitlich + oben/unten | jede Seite einzeln)
+  cyl_fixed   Zylinder mit fester Größe: Durchmesser, Länge, Lage entlang der Achse
+  cyl_rel     Relative Zylindergröße: kleinster Zylinder um die Modellpunkte + radiales Aufmaß und
+              Aufmaß an beiden Enden
+  tube_fixed  Rohr mit fester Größe: zusätzlich Innendurchmesser
+  tube_rel    Rohr mit relativer Größe: Innendurchmesser aus dem kleinsten Abstand der Modellpunkte
+              zur Achse, Aufmaß radial innen und außen
+Zylinder und Rohr: Achse Z (stehend) oder X/Y (liegend), durch die Mitte des Modells.
+Aufrunden: Quader wie oben (X/Y je zur Hälfte, Z nach unten), Zylinder auf den Durchmesser
+(Innendurchmesser abgerundet), Länge an der unteren/hinteren Seite.
 """
 
 from __future__ import annotations
@@ -36,7 +43,17 @@ class StockSpec:
     size: tuple = (100.0, 100.0, 20.0)
     pos: tuple = ("center", "center", "hi")
     pos_offset: tuple = (0.0, 0.0, 0.0)
-    # beide
+    # Zylinder/Rohr
+    rot: str = "Z"                              # Achse des Zylinders
+    diameter: float = 100.0
+    inner: float = 0.0                          # Innendurchmesser (Rohr)
+    length: float = 50.0
+    cyl_pos: str = "hi"                         # Lage entlang der Achse: hi (oben/hinten) | center | lo
+    cyl_pos_offset: float = 0.0
+    radial: float = 0.0                         # relativ: radiales Aufmaß (Rohr: innen und außen)
+    end_hi: float = 0.0                         # relativ: Aufmaß am oberen/hinteren Ende
+    end_lo: float = 0.0                         # relativ: Aufmaß am unteren/vorderen Ende
+    # alle
     round_to: float = 0.0
     extra: dict = field(default_factory=dict)
 
@@ -93,6 +110,86 @@ def compute(lo, hi, spec: StockSpec):
     return tuple(round(v, 4) for v in mn), tuple(round(v, 4) for v in mx)
 
 
+def compute_shape(lo, hi, spec: StockSpec, verts=None) -> dict:
+    """Rohteil als Beschreibung wie die Übersetzung sie liefert:
+    {"min", "max", "axis", ["shape": "cylinder", "rot", "r", "ri", "center"]}."""
+    if spec.mode in ("fixed", "relative"):
+        mn, mx = compute(lo, hi, spec)
+        return {"min": mn, "max": mx, "axis": "Z"}
+    lo, hi = list(map(float, lo)), list(map(float, hi))
+    ax = "XYZ".index(spec.rot if spec.rot in ("X", "Y", "Z") else "Z")
+    a1, a2 = [i for i in range(3) if i != ax]
+    c1, c2 = (lo[a1] + hi[a1]) / 2, (lo[a2] + hi[a2]) / 2
+    tube = spec.mode.startswith("tube")
+    if spec.mode.endswith("_fixed"):
+        r = max(float(spec.diameter), 0.0) / 2
+        ri = max(float(spec.inner), 0.0) / 2 if tube else 0.0
+        length = max(float(spec.length), 0.0)
+        o = float(spec.cyl_pos_offset)
+        if spec.cyl_pos == "lo":
+            a_lo = lo[ax] - o
+            a_hi = a_lo + length
+        elif spec.cyl_pos == "center":
+            m = (lo[ax] + hi[ax]) / 2 + o
+            a_lo, a_hi = m - length / 2, m + length / 2
+        else:
+            a_hi = hi[ax] + o
+            a_lo = a_hi - length
+    else:
+        if verts is not None and len(verts):
+            import numpy as np
+
+            V = np.asarray(verts, dtype=float)
+            d = np.hypot(V[:, a1] - c1, V[:, a2] - c2)
+            rmax, rmin = float(d.max()), float(d.min())
+        else:  # ohne Punkte: Ecken des Quaders
+            rmax = math.hypot((hi[a1] - lo[a1]) / 2, (hi[a2] - lo[a2]) / 2)
+            rmin = 0.0
+        r = rmax + float(spec.radial)
+        ri = max(rmin - float(spec.radial), 0.0) if tube else 0.0
+        a_lo = lo[ax] - float(spec.end_lo)
+        a_hi = hi[ax] + float(spec.end_hi)
+    if spec.round_to > 0:
+        r = _round_up(2 * r, spec.round_to) / 2
+        if ri > 0:
+            ri = math.floor(2 * ri / spec.round_to + 1e-9) * spec.round_to / 2
+        length = a_hi - a_lo
+        a_lo -= _round_up(length, spec.round_to) - length
+    if ri >= r:
+        ri = 0.0
+    center = [0.0] * 3
+    center[a1], center[a2], center[ax] = c1, c2, (a_lo + a_hi) / 2
+    mn, mx = [0.0] * 3, [0.0] * 3
+    mn[ax], mx[ax] = a_lo, a_hi
+    mn[a1], mx[a1] = c1 - r, c1 + r
+    mn[a2], mx[a2] = c2 - r, c2 + r
+    rnd = lambda v: round(v, 4)  # noqa: E731
+    return {"min": tuple(map(rnd, mn)), "max": tuple(map(rnd, mx)), "axis": "Z", "shape": "cylinder",
+            "rot": "XYZ"[ax], "r": rnd(r), "ri": rnd(ri), "center": tuple(map(rnd, center))}
+
+
+def blk_form_lines(st: dict) -> list[str]:
+    """Dialog-Sätze (ohne Satznummer) für das Rohteil."""
+    def f(v):
+        v = round(float(v), 4)
+        t = f"{v:+.4f}".rstrip("0").rstrip(".")
+        return "+0" if t in ("+", "-", "-0") else t
+    if st.get("shape") == "cylinder":
+        rot = st["rot"]
+        ax = "XYZ".index(rot)
+        words = [f"BLK FORM CYLINDER {rot}", f"D{f(2 * st['r'])[1:]}", f"L{f(st['max'][ax] - st['min'][ax])[1:]}",
+                 f"DIST{f(st['max'][ax])}"]
+        if st.get("ri"):
+            words.append(f"DI{f(2 * st['ri'])[1:]}")
+        for i, a in enumerate("XYZ"):  # Achse nicht durch den Nullpunkt: Lage angeben
+            if i != ax and abs(st["center"][i]) > 1e-6:
+                words.append(f"{a}{f(st['center'][i])}")
+        return [" ".join(words)]
+    mn, mx = st["min"], st["max"]
+    return [f"BLK FORM 0.1 Z X{f(mn[0])} Y{f(mn[1])} Z{f(mn[2])}",
+            f"BLK FORM 0.2 X{f(mx[0])} Y{f(mx[1])} Z{f(mx[2])}"]
+
+
 def covers_model(mn, mx, lo, hi, tol=1e-6) -> bool:
     """Liegt das Modell vollständig im Rohteil?"""
     return all(mn[a] <= lo[a] + tol and mx[a] >= hi[a] - tol for a in range(3))
@@ -108,3 +205,21 @@ def from_dict(d: dict | None) -> StockSpec:
         if hasattr(s, k) and k != "extra":
             setattr(s, k, tuple(v) if isinstance(v, list) else v)
     return s
+
+
+def covers(st: dict, lo, hi, verts=None, tol=1e-3) -> bool:
+    """Liegt das Modell vollständig im Rohteil (Quader oder Zylinder/Rohr)?"""
+    if st.get("shape") != "cylinder":
+        return covers_model(st["min"], st["max"], lo, hi, tol)
+    import numpy as np
+
+    ax = "XYZ".index(st["rot"])
+    a1, a2 = [i for i in range(3) if i != ax]
+    if verts is None or not len(verts):
+        lo_, hi_ = list(lo), list(hi)
+        verts = [(x, y, z) for x in (lo_[0], hi_[0]) for y in (lo_[1], hi_[1]) for z in (lo_[2], hi_[2])]
+    V = np.asarray(verts, dtype=float)
+    c = st["center"]
+    d = np.hypot(V[:, a1] - c[a1], V[:, a2] - c[a2])
+    inside_ax = (V[:, ax] >= st["min"][ax] - tol) & (V[:, ax] <= st["max"][ax] + tol)
+    return bool(inside_ax.all() and (d <= st["r"] + tol).all() and (d >= (st.get("ri") or 0) - tol).all())

@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest  # noqa: E402
 
-from cyclo.cad.stock import StockSpec, compute, covers_model, from_dict, to_dict  # noqa: E402
+from cyclo.cad.stock import (StockSpec, blk_form_lines, compute, compute_shape, covers, covers_model,  # noqa: E402
+                             from_dict, to_dict)
 
 LO, HI = (-26.9, -19.7, -10.0), (49.7, 19.7, 0.0)
 
@@ -61,10 +62,40 @@ def test_stock_dialog_preview_and_result(tmp_path):
 
     d = StockDialog(LO, HI)
     seen = []
-    d.preview.connect(lambda mn, mx: seen.append((mn, mx)))
+    d.preview.connect(lambda st: seen.append((st["min"], st["max"])))
     d.off_mode.setCurrentIndex(d.off_mode.findData("sides"))
     d.side.setValue(2.0)
     assert seen and seen[-1][0][0] == pytest.approx(-28.9)
     d.mode.setCurrentIndex(d.mode.findData("fixed"))
     d.size[0].setValue(10)
     assert "ragt" in d.result_lbl.text()
+    d.mode.setCurrentIndex(d.mode.findData("tube_fixed"))
+    d.diam.setValue(200)
+    d.inner.setValue(10)
+    st = d.result()
+    assert st["shape"] == "cylinder" and st["r"] == pytest.approx(100) and st["ri"] == pytest.approx(5)
+    assert "CYLINDER" in d.result_lbl.text()
+
+
+@pytest.mark.parametrize("mode,rot", [("cyl_rel", "Z"), ("cyl_fixed", "X"), ("tube_rel", "Y"), ("tube_fixed", "Z")])
+def test_cylinder_modes_roundtrip(mode, rot):
+    from cyclo.dialog.translator import preview_stock
+    from cyclo.sim.dexel import ZMap
+
+    spec = StockSpec(mode=mode, rot=rot, diameter=120, inner=20, length=30, radial=1, end_hi=1, end_lo=2,
+                     round_to=0.0)
+    st = compute_shape(LO, HI, spec)
+    assert st["shape"] == "cylinder" and st["rot"] == rot
+    if mode.endswith("rel"):
+        assert covers(st, LO, HI)
+    if mode == "tube_fixed":
+        assert st["ri"] == pytest.approx(10)
+    if mode.startswith("tube"):
+        assert 0 <= st["ri"] < st["r"]
+    lines = blk_form_lines(st)
+    back = preview_stock("\n".join("0 " + ln for ln in lines))
+    assert back["rot"] == rot and back["r"] == pytest.approx(st["r"], abs=1e-3)
+    for a, b in zip(back["min"], st["min"]):
+        assert a == pytest.approx(b, abs=1e-3)
+    z = ZMap.from_stock_dict(back, max_cells=20_000)
+    assert z.h.size

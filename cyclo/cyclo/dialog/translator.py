@@ -328,7 +328,13 @@ class Translator:
                 (mn[i] + vals.get(a, 0.0)) if incr.get(a) else vals.get(a, 0.0) for i, a in enumerate("XYZ")
             )
         else:
-            self._warn(b, "BLK FORM CYLINDER: Simulation zeigt vorerst Quader")
+            try:
+                cyl = cylinder_stock(b.data.get("tool_axis", "Z"), b.data.get("extra", []),
+                                     {c.axis: c.value.number() for c in b.data["coords"]})
+            except ValueError as ex:
+                raise TranslateError(str(ex))
+            self.stock.clear()
+            self.stock.update(cyl)
 
     def _k_TOOL_CALL(self, b, **_):
         d = b.data
@@ -1306,6 +1312,39 @@ def translate(text: str, filename: str = "", config: TranslatorConfig | None = N
     return Translator(config).translate_text(text, filename)
 
 
+def cylinder_stock(rot_axis: str, extra, center: dict | None = None) -> dict:
+    """BLK FORM CYLINDER <Achse> R|D… L… [DIST…] [RI|DI…] [X… Y… Z…] -> Rohteil-Beschreibung.
+
+    Die Achse geht durch den Nullpunkt (X/Y/Z-Angaben verschieben sie – Erweiterung von Cyclo).
+    Entlang der Achse reicht der Zylinder von DIST−L bis DIST (Standard DIST = 0, also bis zum Nullpunkt)."""
+    rot = (rot_axis or "Z").upper()
+    vals = {}
+    for tok in extra or []:
+        m = re.fullmatch(r"(DIST|RI|DI|R|D|L)([-+]?\d*\.?\d+)", str(tok).upper())
+        if not m:
+            raise ValueError(_t("BLK FORM CYLINDER: unbekanntes Wort {0}").format(tok))
+        vals[m.group(1)] = float(m.group(2))
+    r = vals["R"] if "R" in vals else vals.get("D", 0.0) / 2
+    ri = vals["RI"] if "RI" in vals else vals.get("DI", 0.0) / 2
+    length = vals.get("L", 0.0)
+    if r <= 0 or length <= 0:
+        raise ValueError(_t("BLK FORM CYLINDER: Radius/Durchmesser und Länge L angeben"))
+    if ri >= r:
+        raise ValueError(_t("BLK FORM CYLINDER: Innenradius muss kleiner als der Außenradius sein"))
+    dist = vals.get("DIST", 0.0)
+    ax = "XYZ".index(rot)
+    c = [float((center or {}).get(a, 0.0)) for a in "XYZ"]
+    mn, mx = [0.0] * 3, [0.0] * 3
+    for i in range(3):
+        if i == ax:
+            mn[i], mx[i] = dist - length, dist
+        else:
+            mn[i], mx[i] = c[i] - r, c[i] + r
+    c[ax] = dist - length / 2
+    return {"min": tuple(mn), "max": tuple(mx), "axis": "Z", "shape": "cylinder", "rot": rot,
+            "r": r, "ri": ri, "center": tuple(c)}
+
+
 _BLK_RX = re.compile(r"BLK\s+FORM\s+(0\.1|0\.2)\s*(?:[XYZ]\s+)?((?:\s*I?[XYZ][-+]?\d*\.?\d+)+)", re.I)
 _BLK_COORD = re.compile(r"(I?)([XYZ])([-+]?\d*\.?\d+)", re.I)
 
@@ -1316,6 +1355,15 @@ def preview_stock(text: str) -> dict | None:
     mn = mx = None
     axis = "Z"
     for line in text.splitlines()[:60]:
+        mc = re.search(r"BLK\s+FORM\s+CYLINDER\s+([XYZ])\s+(.*)", line, re.I)
+        if mc:
+            toks = mc.group(2).split()
+            extra = [t for t in toks if not re.fullmatch(r"[XYZ][-+]?\d*\.?\d+", t, re.I)]
+            cen = {t[0].upper(): float(t[1:]) for t in toks if re.fullmatch(r"[XYZ][-+]?\d*\.?\d+", t, re.I)}
+            try:
+                return cylinder_stock(mc.group(1), extra, cen)
+            except ValueError:
+                return None
         m = _BLK_RX.search(line)
         if not m:
             continue

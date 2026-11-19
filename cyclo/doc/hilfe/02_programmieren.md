@@ -164,6 +164,13 @@ Standardansichten wie in der Simulation.
   (in Z: Oberkante), jeweils mit Versatz. Ragt das Teil heraus, warnt der Dialog.
 * *Aufrunden auf* – Rohteilgröße auf 0,5/1/5/10 mm aufrunden; in X/Y je zur Hälfte auf beide Seiten,
   in Z nach unten, damit die Oberkante bleibt.
+* *Relative Zylindergröße* / *Zylinder mit fester Größe* – rundes Rohteil mit Achse Z (stehend) oder
+  X/Y (liegend). Relativ: kleinster Zylinder um das Teil plus radialem Aufmaß und Aufmaß an beiden
+  Enden; fest: Durchmesser und Länge, entlang der Achse bündig oben/hinten, mittig oder unten/vorne
+  mit Versatz.
+* *Rohr mit relativer / fester Größe* – wie Zylinder, zusätzlich mit Innendurchmesser.
+  Ergebnis ist ein Satz `BLK FORM CYLINDER …`. Die Simulation zeigt das Rohr stehend mit Bohrung;
+  bei liegendem Rohr ist die Bohrung im Höhenfeld nicht darstellbar (nur die gewölbte Oberseite).
 
 Die Einstellungen bleiben für das nächste Mal gespeichert.
 

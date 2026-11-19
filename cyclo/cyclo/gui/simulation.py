@@ -176,9 +176,9 @@ class SimView(QWidget):
         if self.mode == "work" and self.zmap is not None:
             self._paint_zmap(p)
             if self.show_stock_frame and self.stock and "min" in self.stock:
-                self._frame(p, self.stock["min"], self.stock["max"])
+                self._stock_outline(p, self.stock, dashed=True)
         elif self.stock and "min" in self.stock and "max" in self.stock:
-            self._box(p, self.stock["min"], self.stock["max"])
+            self._stock_outline(p, self.stock, dashed=False)
         self._datum(p)
         outside = False
         if self.show_envelope and self.envelope:
@@ -327,6 +327,45 @@ class SimView(QWidget):
         p.setBrush(Qt.NoBrush)
         p.setPen(QColor(self.pal.text))
         p.drawText(o + QPointF(r + 4, r + 12), _t("Nullpunkt") + (f" {self.datum_label}" if self.datum_label else ""))
+
+    def _stock_outline(self, p, st, dashed):
+        """Rohteil zeichnen: Quader oder Zylinder/Rohr (BLK FORM CYLINDER)."""
+        if st.get("shape") != "cylinder":
+            return self._frame(p, st["min"], st["max"]) if dashed else self._box(p, st["min"], st["max"])
+        rot = "XYZ".index(st.get("rot", "Z"))
+        a1, a2 = [i for i in range(3) if i != rot]
+        c, r, ri = st["center"], float(st["r"]), float(st.get("ri") or 0.0)
+        ends = (st["min"][rot], st["max"][rot])
+        n = 64
+
+        def ring(rad, at):
+            pts = []
+            for k in range(n + 1):
+                t = 2 * math.pi * k / n
+                q = list(c)
+                q[a1] = c[a1] + rad * math.cos(t)
+                q[a2] = c[a2] + rad * math.sin(t)
+                q[rot] = at
+                pts.append(self._proj(tuple(q)))
+            return QPolygonF(pts)
+        pen = QPen(QColor(self.pal.text_dim), 1.0 if dashed else 1.2, Qt.DashLine if dashed else Qt.SolidLine)
+        if not dashed:  # Deckfläche leicht füllen
+            fill = QColor(self.pal.text_dim)
+            fill.setAlpha(28)
+            p.setBrush(fill)
+            p.setPen(Qt.NoPen)
+            p.drawPolygon(ring(r, ends[1]))
+        p.setBrush(Qt.NoBrush)
+        p.setPen(pen)
+        rings = [ring(r, e) for e in ends] + ([ring(ri, e) for e in ends] if ri > 0 else [])
+        for pg in rings:
+            p.drawPolyline(pg)
+        # Mantellinien: die beiden äußersten Punkte der Ellipse in Bildschirm-x und -y
+        top, bot = rings[0], rings[1]
+        for key in (lambda q: q.x(), lambda q: q.y()):
+            for pick in (min, max):
+                k = pick(range(n), key=lambda i: key(top[i]))
+                p.drawLine(top[k], bot[k])
 
     def _box(self, p, mn, mx):
         c = [(x, y, z) for x in (mn[0], mx[0]) for y in (mn[1], mx[1]) for z in (mn[2], mx[2])]
@@ -810,7 +849,7 @@ class SimulationWS(Workspace):
         self.play_t = 0.0
         self.play_idx = 0
         st = self.doc.result.stock if (self.doc and self.doc.result) else None
-        self.play_zmap = ZMap.from_stock(st["min"], st["max"]) if st and "max" in st else None
+        self.play_zmap = ZMap.from_stock_dict(st) if st and "max" in st else None
         self._zmap_idx = 0
         if self.view.mode == "work":
             self.view.zmap = self.play_zmap
@@ -1015,7 +1054,7 @@ class SimulationWS(Workspace):
         if self.view.mode == "work" and getattr(self, "testing", False) and self.play_zmap is not None:
             if getattr(self, "_zmap_idx", 0) != self.play_idx:  # im Linienmodus nicht mitgerechnet: nachholen
                 st = self.doc.result.stock
-                self.play_zmap = ZMap.from_stock(st["min"], st["max"])
+                self.play_zmap = ZMap.from_stock_dict(st)
                 self.play_zmap.run(self.doc.trace.moves, self._tools(), 0, self.play_idx)
                 self._zmap_idx = self.play_idx
                 SimView.zmap_version += 1
@@ -1061,7 +1100,7 @@ class SimulationWS(Workspace):
         st = doc.result.stock if (doc and doc.result) else None
         if not doc or not doc.trace or not st or "max" not in st:
             return
-        zm = ZMap.from_stock(st["min"], st["max"])
+        zm = ZMap.from_stock_dict(st)
         moves = doc.trace.moves
         if upto_line is not None and upto_line >= 0:
             moves = [m for m in moves if m.line <= upto_line]
@@ -1099,7 +1138,7 @@ class SimulationWS(Workspace):
                 st = self.doc.result.stock if self.doc.result else None
                 if not st or "max" not in st:
                     return
-                self.view.zmap = ZMap.from_stock(st["min"], st["max"])
+                self.view.zmap = ZMap.from_stock_dict(st)
                 self._run_doc, self._idx = self.doc, 0
             # bis zur ersten Bewegung der aktuellen Zeile vorrücken (Wiederholungen laufen der Reihe nach)
             j = self._idx

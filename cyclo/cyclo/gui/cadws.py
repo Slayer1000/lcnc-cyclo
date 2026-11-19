@@ -88,7 +88,7 @@ class CadView(SimView):
         p.fillRect(self.rect(), QColor(self.pal.editor_bg))
         self._axes(p)
         if self.stock and "min" in self.stock and "max" in self.stock:
-            self._frame(p, self.stock["min"], self.stock["max"])
+            self._stock_outline(p, self.stock, dashed=True)
         if self.model is not None and len(self.model.T):
             self._paint_model(p)
         self._datum(p)
@@ -444,35 +444,35 @@ class CadWS(Workspace):
         from .stockdlg import StockDialog
 
         old = self.view.stock
-        dlg = StockDialog(m.lo, m.hi, self)
+        dlg = StockDialog(m.lo, m.hi, self, verts=getattr(m, "V", None))
 
-        def show(mn, mx):
-            self.view.stock = {"min": tuple(mn), "max": tuple(mx), "axis": "Z"}
+        def show(st):
+            self.view.stock = dict(st)
             self.view.update()
         dlg.preview.connect(show)
-        mn, mx = dlg.result_box()
-        show(mn, mx)
+        show(dlg.result())
         if dlg.exec_():
-            mn, mx = dlg.result_box()
-            self.write_stock(mn, mx)
+            self.write_stock(dlg.result())
         else:
             self.view.stock = old
             self.view.update()
 
-    def write_stock(self, lo, hi):
-        """BLK FORM 0.1/0.2 setzen bzw. ersetzen."""
+    def write_stock(self, st):
+        """BLK FORM (Quader 0.1/0.2 oder CYLINDER) setzen bzw. vorhandene Sätze ersetzen."""
         import re
 
-        b1 = f"BLK FORM 0.1 Z X{TD._xy(lo[0])} Y{TD._xy(lo[1])} Z{TD._xy(lo[2])}"
-        b2 = f"BLK FORM 0.2 X{TD._xy(hi[0])} Y{TD._xy(hi[1])} Z{TD._xy(hi[2])}"
+        from ..cad.stock import blk_form_lines
+
+        new = ["0 " + ln for ln in blk_form_lines(st)]
         lines = self.pws.text().splitlines()
-        i1 = next((i for i, l in enumerate(lines) if re.search(r"BLK FORM 0\.1", l, re.I)), None)
-        i2 = next((i for i, l in enumerate(lines) if re.search(r"BLK FORM 0\.2", l, re.I)), None)
-        if i1 is not None and i2 is not None:
-            lines[i1], lines[i2] = "0 " + b1, "0 " + b2
+        idx = [i for i, l in enumerate(lines) if re.search(r"\bBLK\s+FORM\b", l, re.I)]
+        if idx:
+            at = idx[0]
+            for i in reversed(idx):
+                del lines[i]
         else:
             at = next((i + 1 for i, l in enumerate(lines) if re.search(r"BEGIN PGM", l, re.I)), 0)
-            lines[at:at] = ["0 " + b1, "0 " + b2]
+        lines[at:at] = new
         self._set_program("\n".join(lines) + "\n", None)
         self.status.setText(_t("Rohteil aus dem Modell gesetzt"))
 

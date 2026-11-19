@@ -79,6 +79,26 @@ class ZMap:
         z = cls(mn[0], mn[1], res, nx, ny, mx[2], mn[2])
         z.h = np.full((ny, nx), float(mx[2]), dtype=np.float32)
         z.tid = np.zeros((ny, nx), dtype=np.int32)
+        z.h0 = None
+        return z
+
+    @classmethod
+    def from_stock_dict(cls, st: dict, max_cells=220_000):
+        """Rohteil aus der Übersetzung: Quader oder Zylinder/Rohr (BLK FORM CYLINDER).
+        Zellen ohne Material sind NaN. Stehender Zylinder: Kreis bzw. Ring; liegender Zylinder:
+        gewölbte Oberseite (eine Bohrung im liegenden Rohr ist im Höhenfeld nicht darstellbar)."""
+        z = cls.from_stock(st["min"], st["max"], max_cells)
+        if st.get("shape") == "cylinder":
+            X, Y = z._cell_xy(0, z.nx, 0, z.ny)
+            c, r, ri, rot = st["center"], float(st["r"]), float(st.get("ri") or 0.0), st.get("rot", "Z")
+            if rot == "Z":
+                d = np.hypot(X - c[0], Y - c[1])
+                z.h[(d > r) | (d < ri)] = np.nan
+            else:
+                q = (Y - c[1]) if rot == "X" else (X - c[0])
+                top = c[2] + np.sqrt(np.maximum(r * r - q * q, 0.0))
+                z.h[:] = np.where(np.abs(q) <= r, top, np.nan).astype(np.float32)
+        z.h0 = z.h.copy()
         return z
 
     # ------------------------------------------------------------ Geometrie
@@ -221,7 +241,9 @@ class ZMap:
 
     # ------------------------------------------------------------ Volumen
     def removed_volume(self) -> float:
-        return float(np.sum(self.ztop - self.h)) * self.res * self.res
+        h0 = getattr(self, "h0", None)
+        base = h0 if h0 is not None else self.ztop
+        return float(np.nansum(base - self.h)) * self.res * self.res
 
 
 # =========================================================================== STL / Soll-Ist
@@ -300,7 +322,8 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
     ``tool_colors``: bearbeitete Flächen in der Farbe des Werkzeugs (je T-Nummer), Rohteil grau.
     ``section``: ("X" | "Y", Wert) – Schnittansicht, der Teil vor dem Schnitt wird weggelassen.
     """
-    H = zm.h
+    empty = np.isnan(zm.h)   # kein Material (runde Rohteile)
+    H = np.where(empty, zm.zbot, zm.h) if empty.any() else zm.h
     ny, nx = H.shape
     res = zm.res
     gx = np.zeros_like(H)
@@ -330,6 +353,7 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
     keep = np.ones_like(H, dtype=bool)
     if section is not None:
         keep = (X >= section[1]) if section[0] == "X" else (Y >= section[1])
+    keep &= ~empty
     pts = [(X[keep], Y[keep], H[keep], col[keep])]
     # Seitenwände des Rohteils und steile Wände (Taschen) als gestapelte Punkte
     nb = np.minimum.reduce([np.pad(H, 1, mode="edge")[1:-1, :-2], np.pad(H, 1, mode="edge")[1:-1, 2:],
@@ -337,6 +361,9 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
     edge = np.zeros_like(H, dtype=bool)
     edge[0, :] = edge[-1, :] = True
     edge[:, 0] = edge[:, -1] = True
+    if empty.any():  # Rand zu leeren Zellen: Wand bis zur Unterkante
+        ep = np.pad(empty, 1, constant_values=False)
+        edge |= ep[1:-1, :-2] | ep[1:-1, 2:] | ep[:-2, 1:-1] | ep[2:, 1:-1]
     if section is not None:   # Schnittkante: dort bis zur Unterkante zeichnen (Schnittfläche)
         kp = np.pad(keep, 1, constant_values=True)
         edge |= keep & ~(kp[1:-1, :-2] & kp[1:-1, 2:] & kp[:-2, 1:-1] & kp[2:, 1:-1])

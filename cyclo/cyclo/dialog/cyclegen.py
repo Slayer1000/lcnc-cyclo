@@ -12,6 +12,7 @@ Eigene Bahnberechnung je Zyklus, Vereinfachungen sind vermerkt.
 from __future__ import annotations
 
 from ..i18n import _t
+from . import pathgeom as pg
 
 import math
 from dataclasses import dataclass, field
@@ -118,14 +119,19 @@ class Emit:
     def raw(self, s):
         self.lines.append(s)
 
+    def _put(self, line):
+        """Doppelte Eilgangzeilen unterdrücken."""
+        if not (self.lines and self.lines[-1] == line):
+            self.lines.append(line)
+
     def rapid_z(self, z):
-        self.lines.append(f"G0 Z{fmt(self._tz(z))}")
+        self._put(f"G0 Z{fmt(self._tz(z))}")
 
     def feed_z(self, z, f):
         self.lines.append(f"G1 Z{fmt(self._tz(z))} F{f}")
 
     def rapid_xy(self, x, y):
-        self.lines.append(f"G0 {self._xy(x, y)}")
+        self._put(f"G0 {self._xy(x, y)}")
         self.cur = (x, y)
 
     def feed_xy(self, x, y, f=None, z=None):
@@ -423,17 +429,11 @@ def _levels(top, bottom, step):
 
 
 def _plunge(e: Emit, p: P, t: Tool, z_from, z_to, room, f_plunge, ccw):
+    """Senkrecht oder pendelnd eintauchen (Nut/Zapfen). Taschen nutzen _helix_in."""
     mode = int(p.n(366, 0)) if 366 in p else 0
     if mode == 1 and t.angle > 0 and room > 0.3:
-        rh = min(t.r() * 0.75, room)
-        pitch = 2 * math.pi * rh * math.tan(math.radians(t.angle))
         sx, sy = e.cur
-        e.feed_xy(sx + rh, sy, f_plunge)
-        z = z_from
-        while z > z_to + 1e-6:
-            z = max(z - pitch, z_to)
-            e.arc(sx + rh, sy, sx, sy, ccw, f_plunge, z=z)
-        e.arc(sx + rh, sy, sx, sy, ccw, f_plunge)
+        _helix_in(e, t, sx, sy, min(t.r() * 0.75, room), z_from, z_to, f_plunge, ccw)
         e.feed_xy(sx, sy, f_plunge)
     else:
         if mode in (1, 2) and not t.angle:
@@ -441,8 +441,56 @@ def _plunge(e: Emit, p: P, t: Tool, z_from, z_to, room, f_plunge, ccw):
         e.feed_z(z_to, f_plunge)
 
 
+def _helix_in(e: Emit, t: Tool, sx, sy, rh, z_from, z_to, f, ccw, start_at=None):
+    """Helix um (sx, sy) mit Radius rh von z_from nach z_to, gleichbleibende Steigung (Winkel ANGLE),
+    danach ein ebener Vollkreis. Erwartet das Werkzeug über dem Startpunkt (sx+rh, sy) bzw. start_at.
+    Gibt (Endpunkt, Tangente) zurück."""
+    pitch = 2 * math.pi * rh * math.tan(math.radians(t.angle))
+    a = 0.0 if start_at is None else start_at
+    sgn = 1 if ccw else -1
+    p0 = (sx + rh * math.cos(a), sy + rh * math.sin(a))
+    e.feed_xy(*p0, f)
+    total = max(z_from - z_to, 0.0) / pitch * 2 * math.pi  # Drehwinkel bis zur Tiefe
+    done = 0.0
+    while total - done > 1e-6:
+        step = min(math.pi, total - done)  # höchstens Halbkreise: eindeutige Bögen
+        done += step
+        ang = a + sgn * done
+        z = z_from - (z_from - z_to) * done / total
+        e.arc(sx + rh * math.cos(ang), sy + rh * math.sin(ang), sx, sy, ccw, f, z=z)
+    ang = a + sgn * done
+    for _ in range(2):  # ebener Vollkreis in zwei Hälften
+        ang += sgn * math.pi
+        e.arc(sx + rh * math.cos(ang), sy + rh * math.sin(ang), sx, sy, ccw, f)
+    u = (math.cos(ang), math.sin(ang))
+    tan = (-u[1], u[0]) if ccw else (u[1], -u[0])
+    return (sx + rh * u[0], sy + rh * u[1]), tan, ang
+
+
+def _sdf_rrect(x, y, a, b, r):
+    """Vorzeichenbehafteter Abstand zum abgerundeten Rechteck (negativ = innen)."""
+    r = max(0.0, min(r, a, b))
+    qx, qy = abs(x) - (a - r), abs(y) - (b - r)
+    return math.hypot(max(qx, 0.0), max(qy, 0.0)) + min(max(qx, qy), 0.0) - r
+
+
+def _segs_inside(start, segs, region, tol=1e-4):
+    if not segs:
+        return True
+    return all(region(x, y) <= tol for x, y in pg.sample_segs(start, segs, 0.05))
+
+
+def _out_normal(tan, ccw):
+    """Normale nach außen (bei Gleichlauf in der Tasche = gegen den Uhrzeigersinn: rechts)."""
+    return (tan[1], -tan[0]) if ccw else (-tan[1], tan[0])
+
+
 def pocket(p: P, t: Tool, e: Emit, num: int):
-    """251 RECHTECKTASCHE, 252 KREISTASCHE, 253 NUTENFRAESEN."""
+    """251 RECHTECKTASCHE, 252 KREISTASCHE, 253 NUTENFRAESEN.
+
+    Schruppen von innen nach außen: Helix in der Mitte, Ringe mit tangentialen S-Übergängen,
+    deren Startpunkte entlang der Kontur weiterwandern; Ringecken gerundet. Schlichten der Wand
+    mit tangentialem An- und Abfahrbogen."""
     surf, safe, second = heights(p)
     R = t.r()
     side = p.n(368, 0)
@@ -468,59 +516,186 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
     d0 = R + side
     if min(A, B) - d0 < -1e-9:
         raise CycleError(_t("Werkzeug zu groß für die Tasche"))
-    # Ringbahnen von innen nach außen
+    rmin = 0.064 * R  # kleinster Eckenradius der Innenringe (keine scharfen Richtungswechsel)
     dmax = min(A, B)
     ds = []
     d = d0
     while d < dmax - 1e-6:
         ds.append(d)
         d += k
-    ds = list(reversed(ds))
-    loops = []
+    ds = list(reversed(ds))  # innen zuerst
+
+    # Ringe als (Loop, Bereichsfunktion) im lokalen System (Taschenmitte = 0,0)
+    rings = []
     if circ:
         for d in ds:
-            loops.append(circle_loop(A - d, ccw))
+            rho = A - d
+            rings.append((pg.Loop(*circle_loop(rho, ccw)), lambda x, y, rho=rho: math.hypot(x, y) - rho))
     else:
-        loops.append(rrect_loop(max(A - dmax, 0), 0.0, 0.0, ccw))  # Mittellinie
+        if A - dmax > 1e-6:  # längliche Tasche: schmaler Innenring statt Mittellinie (keine Umkehr)
+            b_in = max((dmax - ds[-1]) / 2, rmin) if ds else 0.0
+            if ds and dmax - b_in > ds[-1] + 1e-6:
+                rings.append((pg.Loop(*rrect_loop(A - dmax + b_in, b_in, rmin, ccw)), None))
+            else:
+                rings.append((pg.Loop(*rrect_loop(A - dmax, 0.0, 0.0, ccw)), None))
         for d in ds:
-            loops.append(rrect_loop(A - d, B - d, Rc - d, ccw))
+            a_, b_, r_ = A - d, B - d, max(Rc - d, rmin)
+            rings.append((pg.Loop(*rrect_loop(a_, b_, r_, ccw)),
+                          lambda x, y, a_=a_, b_=b_, r_=r_: _sdf_rrect(x, y, a_, b_, r_)))
+    rings = [rg for rg in rings if rg[0].prims]
+    wall = rings[-1][1] if rings else (lambda x, y: 0.0)
 
-    def at(pt):
-        return pt[0] + cx, pt[1] + cy
+    def link(p_end, t_end, loop, region, drift=1.5):
+        """S-Übergang auf die nächste Bahn; Startpunkt wandert in Fahrtrichtung weiter."""
+        n_out = _out_normal(t_end, ccw)
+        for dr in (drift, drift / 2, 0.0):
+            q = (p_end[0] + k * n_out[0] + dr * k * t_end[0], p_end[1] + k * n_out[1] + dr * k * t_end[1])
+            i, u, pt, tan = loop.nearest(q)
+            st, segs = loop.rotated(i, u)
+            tr = pg.biarc(p_end, t_end, st, tan)
+            if tr is not None and pg.max_sweep(p_end, tr) <= math.radians(150) and _segs_inside(p_end, tr, region):
+                return tr, (st, segs)
+        i, u, pt, tan = loop.nearest(p_end)
+        st, segs = loop.rotated(i, u)
+        return [("L", st[0], st[1])], (st, segs)
 
-    def run_loops(z, f_mill, lps):
-        for (st, segs) in lps:
-            e.feed_xy(*at(st), f_mill)
-            e.path([(s[0], *at(s[1:3]), *(at(s[3:5]) + (s[5],))) if s[0] == "A" else (s[0], *at(s[1:3]))
-                    for s in segs])
+    def ring_path(p_end, t_end):
+        """Alle Ringe ab (p_end, t_end) als eine zusammenhängende Segmentliste."""
+        return ring_path_from(0, p_end, t_end)
+
+    def at(s):
+        if s[0] == "L":
+            return ("L", s[1] + cx, s[2] + cy)
+        return ("A", s[1] + cx, s[2] + cy, s[3] + cx, s[4] + cy, s[5])
+
+    def emit(segs, f):
+        e.path([at(s) for s in pg.merge_lines(e.cur and (e.cur[0] - cx, e.cur[1] - cy), segs)], f)
+
+    lift = max(min(p.n(200), 1.0), 0.2)
+
+    def lead_out(p_end, t_end, region, z, f, ra):
+        """Tangential nach innen wegfahren und dabei auf z+lift anheben."""
+        n_in = (-_out_normal(t_end, ccw)[0], -_out_normal(t_end, ccw)[1])
+        while ra > 0.05:
+            c = (p_end[0] + ra * n_in[0], p_end[1] + ra * n_in[1])
+            q = (c[0] + ra * t_end[0], c[1] + ra * t_end[1])
+            seg = [("A", q[0], q[1], c[0], c[1], ccw)]
+            if _segs_inside(p_end, seg, region):
+                s = at(seg[0])
+                e.arc(s[1], s[2], s[3], s[4], s[5], f, z=z + lift)
+                return
+            ra /= 2
+        e.feed_z(z + lift, f)
 
     bottom_rough = surf + p.n(201) + p.n(369, 0)
     bottom = surf + p.n(201)
     room = (dmax - d0)
-    e.rapid_z(safe)
-    e.rapid_xy(cx, cy)
-    if phase in (0, 1):
-        z_prev = surf
-        e.rapid_z(surf + p.n(200))
-        for z in _levels(surf, bottom_rough, p.n(202)):
+    mode = int(p.n(366, 0)) if 366 in p else 0
+    helix = mode == 1 and t.angle > 0 and room > 0.3
+    rh = min(0.95 * R, room)
+
+    def rough_level(z_from, z, f_plunge, f_mill):
+        if helix:
+            e.rapid_xy(cx + rh, cy)
+            if first:
+                e.feed_z(z_from, f_plunge)
+            else:
+                e.rapid_z(z_from)
+            (hx, hy), tan, _ = _helix_in(e, t, cx, cy, rh, z_from, z, f_plunge, ccw)
+            p_end = (hx - cx, hy - cy)
+        else:
+            if mode in (1, 2) and not t.angle:
+                e.warn.append(_t("Eintauchwinkel ANGLE fehlt – Werkzeug taucht senkrecht ein"))
             e.rapid_xy(cx, cy)
-            _plunge(e, p, t, z_prev, z, room, p.f(206), ccw)
-            run_loops(z, p.f(207), loops)
-            z_prev = z
-            e.feed_xy(cx, cy, p.f(207))
+            if not first:
+                e.rapid_z(z_from)
+            e.feed_z(z, f_plunge)
+            p_end, tan = (0.0, 0.0), (1.0, 0.0)
+            if rings:
+                lp = rings[0][0]
+                st = lp.start
+                e.feed_xy(st[0] + cx, st[1] + cy, f_mill)
+                emit(lp.rotated(0, 0.0)[1], f_mill)
+                p_end, tan = st, lp.at_start_tangent()
+                segs, p_end, tan = ring_path_from(1, p_end, tan)
+                emit(segs, f_mill)
+                return p_end, tan
+        segs, p_end, tan = ring_path(p_end, tan)
+        emit(segs, f_mill)
+        return p_end, tan
+
+    def ring_path_from(i0, p_end, t_end):
+        out = []
+        for loop, region in rings[i0:]:
+            tr, (st, segs) = link(p_end, t_end, loop, region or wall)
+            out += tr + segs
+            p_end = st
+            t_end = pg.Loop(st, segs).at_start_tangent()
+        return out, p_end, t_end
+
+    e.rapid_z(safe)
+    if phase in (0, 1):
+        z_from = surf + min(lift, p.n(200))  # Helix beginnt knapp über der Oberfläche
+        first = True
+        for z in _levels(surf, bottom_rough, p.n(202)):
+            p_end, tan = rough_level(z_from, z, p.f(206), p.f(207))
+            lead_out(p_end, tan, wall, z, p.f(207), min(0.5 * R, k))
+            z_from = z + lift
+            first = False
     if phase in (0, 2):
         f_fin = p.f(385) if 385 in p else p.f(207)
         if p.n(369, 0) > 0:  # Boden schlichten
+            e.rapid_z(min(safe, bottom + lift + p.n(369, 0)))
             e.rapid_xy(cx, cy)
             e.feed_z(bottom, p.f(206))
-            run_loops(bottom, f_fin, loops)
-        # Seite schlichten (Bahn mit Werkzeugradius, ohne Aufmaß)
-        fin = circle_loop(A - R, ccw) if circ else rrect_loop(A - R, B - R, Rc - R, ccw)
+            p_end, tan = (0.0, 0.0), (1.0, 0.0)
+            if rings:
+                lp = rings[0][0]
+                e.feed_xy(lp.start[0] + cx, lp.start[1] + cy, f_fin)
+                emit(lp.rotated(0, 0.0)[1], f_fin)
+                segs, p_end, tan = ring_path_from(1, lp.start, lp.at_start_tangent())
+                emit(segs, f_fin)
+            lead_out(p_end, tan, wall, bottom, f_fin, min(0.5 * R, k))
+        # Seite schlichten (Bahn mit Werkzeugradius, ohne Aufmaß), tangential an- und abfahren
+        if circ:
+            fin = pg.Loop(*circle_loop(A - R, ccw))
+            freg = lambda x, y: math.hypot(x, y) - (A - R)  # noqa: E731
+        else:
+            fa, fb, fr = A - R, B - R, Rc - R
+            fin = pg.Loop(*rrect_loop(fa, fb, fr, ccw))
+            freg = lambda x, y: _sdf_rrect(x, y, fa, fb, fr)  # noqa: E731
+        st = fin.start
+        tn = fin.at_start_tangent()
+        n_in = (-_out_normal(tn, ccw)[0], -_out_normal(tn, ccw)[1])
+        ra = min(R, max(min(A, B) - R, 0.0))
+        lead = None
+        while ra > 0.05:
+            c = (st[0] + ra * n_in[0], st[1] + ra * n_in[1])
+            l0 = (c[0] - ra * tn[0], c[1] - ra * tn[1])
+            l1 = (c[0] + ra * tn[0], c[1] + ra * tn[1])
+            seg_in = [("A", st[0], st[1], c[0], c[1], ccw)]
+            seg_out = [("A", l1[0], l1[1], c[0], c[1], ccw)]
+            if freg(*l0) <= 1e-4 and _segs_inside(l0, seg_in, freg) and _segs_inside(st, seg_out, freg):
+                lead = (l0, seg_in, seg_out)
+                break
+            ra /= 2
+        e.rapid_z(safe)
         for z in _levels(surf, bottom, p.n(338, 0)):
-            e.feed_xy(cx, cy, f_fin)
+            if lead:
+                l0, seg_in, seg_out = lead
+                e.rapid_xy(l0[0] + cx, l0[1] + cy)
+            else:
+                e.rapid_xy(cx, cy)
+            e.rapid_z(min(safe, z + lift) if z < surf else safe)
             e.feed_z(z, p.f(206))
-            run_loops(z, f_fin, [fin])
-        e.feed_xy(cx, cy, f_fin)
+            if lead:
+                emit(seg_in, f_fin)
+            else:
+                e.feed_xy(st[0] + cx, st[1] + cy, f_fin)
+            emit(fin.rotated(0, 0.0)[1], f_fin)
+            if lead:
+                emit(seg_out, f_fin)
+            e.feed_z(z + lift, f_fin)
     e.rapid_z(safe)
     retract(e, safe, second)
 

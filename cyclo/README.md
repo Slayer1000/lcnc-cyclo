@@ -12,6 +12,7 @@ Konzept und Fahrplan: [ARCHITEKTUR.md](ARCHITEKTUR.md).
 
 
 Offene Punkte und Pläne: [TODO.md](TODO.md).
+Zyklen gegen CAM-Ausgabe abgleichen (Ablauf und Stand): [doc/zyklenabgleich.md](doc/zyklenabgleich.md).
 
 ## Installation (Abhängigkeiten, Build, Startbefehle)
 

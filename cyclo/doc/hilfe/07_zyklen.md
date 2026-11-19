@@ -497,6 +497,15 @@ von innen nach außen mit Bahnüberlappung Q370, Eintauchen nach Q366 (senkrecht
 pendelnd mit dem Eintauchwinkel des Werkzeugs), Schlichten von Seite (Q368) und Boden (Q369)
 mit Q385. Q215 wählt Schruppen/Schlichten/beides. Lage bezogen auf Q367.
 
+Bahnführung beim Schruppen: Die Helix (Durchmesser knapp unter dem Werkzeugdurchmesser,
+Steigung = Eintauchwinkel des Werkzeugs) beginnt 1 mm über der Oberfläche bzw. über der
+vorigen Ebene. Die Ringe sind über tangentiale S-Bögen verbunden; der Startpunkt jedes Rings
+wandert dabei in Fahrtrichtung weiter, damit keine Marke an einer Stelle entsteht. Innenringe
+haben an den Ecken einen kleinen Mindestradius (6,4 % des Werkzeugradius), weiter außen den
+Eckenradius Q220 minus Abstand zur Wand. Nach jeder Ebene fährt das Werkzeug mit einem Bogen
+tangential nach innen weg und hebt dabei ab. Die Wand wird mit tangentialem An- und
+Abfahrbogen geschlichtet. 252 und 253 nutzen dieselbe Bahnführung.
+
 ![Zyklus 251](bilder/zyklen/251.svg)
 
 *Umsetzung:* berechnet

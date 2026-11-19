@@ -399,3 +399,95 @@ def test_225_text_param_roundtrip():
     assert vals[500][1] == '"Teil 4"' and vals[513][1] == "+8"
     with pytest.raises(AssertionError):
         run(_engrave_prog("A{B"))
+
+
+# --------------------------------------------------------------- Taschenstrategie (Abgleich mit CAM)
+SQUARE = {**POCKET, **{218: 80, 219: 80, 220: 18, 202: 4, 366: 1, 200: 5}}
+
+
+def _arc_radii(gcode):
+    return [round(math.hypot(float(i), float(j)), 3)
+            for i, j in re.findall(r"^G[23] .*I(-?[\d.]+) J(-?[\d.]+)", gcode, re.M)]
+
+
+def _planar_turns(t):
+    """Größter Richtungswechsel (Grad) zwischen aufeinanderfolgenden Bahnpunkten in einer Ebene."""
+    worst, run_ = 0.0, []
+    for m in t.moves:
+        if m.kind == "rapid":
+            run_ = []
+            continue
+        for p in m.points:
+            if not run_ or math.dist(p[:2], run_[-1][:2]) > 1e-4 or abs(p[2] - run_[-1][2]) > 1e-6:
+                run_.append(p)
+            if len(run_) >= 3:
+                a, b, c = run_[-3:]
+                if abs(a[2] - b[2]) < 1e-6 and abs(b[2] - c[2]) < 1e-6:
+                    u, v = (b[0] - a[0], b[1] - a[1]), (c[0] - b[0], c[1] - b[1])
+                    worst = max(worst, abs(math.degrees(math.atan2(u[0] * v[1] - u[1] * v[0],
+                                                                   u[0] * v[0] + u[1] * v[1]))))
+    return worst
+
+
+def test_pocket_ring_corners_follow_wall_radius():
+    r, t = run(cyc(251, "RECHTECKTASCHE", SQUARE, "L X+50 Y+50 FMAX M99"))
+    radii = set(_arc_radii(r.gcode))
+    assert 0.32 in radii          # Innenringe: kleiner Mindestradius statt scharfer Ecke
+    assert {3.0, 8.0, 13.0} <= radii  # Außenringe: Eckenradius minus Abstand zur Wand
+
+
+def test_pocket_transitions_tangent():
+    """Keine scharfen Richtungswechsel beim Schruppen (S-Übergänge, gerundete Ecken)."""
+    r, t = run(cyc(251, "RECHTECKTASCHE", SQUARE, "L X+50 Y+50 FMAX M99"))
+    assert _planar_turns(t) < 10
+    for params in ({**SQUARE, **{351: -1}}, {**POCKET, **{366: 1, 220: 8}}):
+        r, t = run(cyc(251, "RECHTECKTASCHE", params))
+        assert _planar_turns(t) < 10
+
+
+def test_pocket_stays_inside_wall():
+    from cyclo.dialog.cyclegen import _sdf_rrect
+    for params in (SQUARE, {**SQUARE, **{351: -1, 224: 30}}, {**POCKET, **{366: 1, 220: 0}}):
+        r, t = run(cyc(251, "RECHTECKTASCHE", params, "L X+50 Y+50 FMAX M99"))
+        a, b = params[218] / 2 - 5, params[219] / 2 - 5
+        rc = max(params[220] - 5, 0)
+        ang = -math.radians(params[224])
+        for m in t.moves:
+            for p in (m.points if m.kind != "rapid" else []):
+                if p[2] < -1e-3:
+                    x, y = p[0] - 50, p[1] - 50
+                    x, y = x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang)
+                    assert _sdf_rrect(x, y, a, b, rc) < 1e-3, p
+
+
+def test_pocket_helix_constant_pitch_from_just_above_surface():
+    r, t = run(cyc(251, "RECHTECKTASCHE", SQUARE, "L X+50 Y+50 FMAX M99"))
+    pr = 0.95 * 5
+    helix = [m for m in t.moves if m.kind == "arc" and m.points[0][2] - m.points[-1][2] > 1e-6
+             and all(abs(math.hypot(p[0] - 50, p[1] - 50) - pr) < 1e-3 for p in m.points)]
+    assert helix
+    assert helix[0].points[0][2] == pytest.approx(1.0, abs=1e-6)  # nicht vom Sicherheitsabstand aus
+    for m in helix:  # gleichbleibende Steigung = Werkzeug-Eintauchwinkel 3°
+        xy = sum(math.dist(a[:2], b[:2]) for a, b in zip(m.points, m.points[1:]))
+        drop = m.points[0][2] - m.points[-1][2]
+        assert math.degrees(math.atan(drop / xy)) == pytest.approx(3, abs=0.1)
+
+
+def test_pocket_finish_tangential_and_no_duplicate_rapids():
+    r, t = run(cyc(251, "RECHTECKTASCHE", SQUARE, "L X+50 Y+50 FMAX M99"))
+    body = r.gcode[r.gcode.index("o<cyc251_1> sub"):r.gcode.index("endsub")].splitlines()
+    assert not any(a == b and a.startswith("G0") for a, b in zip(body, body[1:]))
+    # Wand schlichten: Anfahrbogen endet tangential auf der Wandbahn (X = 35 relativ)
+    i = next(k for k, ln in enumerate(body) if "F500" in ln)
+    assert body[i].startswith("G3") and "X[#<cx>+35]" in body[i]
+
+
+def test_circular_pocket_rings_tangent():
+    C = {215: 0, 223: 60, 368: 0, 207: 800, 351: 1, 201: -10, 202: 5, 369: 0, 206: 150, 338: 0,
+         200: 2, 203: 0, 204: 50, 370: 1, 366: 1, 385: 500, 439: 0}
+    r, t = run(cyc(252, "KREISTASCHE", C))
+    assert _planar_turns(t) < 10
+    for m in t.moves:
+        for p in (m.points if m.kind != "rapid" else []):
+            if p[2] < -1e-3:
+                assert math.hypot(p[0], p[1]) <= 25 + 1e-3

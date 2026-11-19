@@ -290,17 +290,26 @@ def adaptive_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False):
                     n_in = (-h_in[1] / hn, h_in[0] / hn) if climb else (h_in[1] / hn, -h_in[0] / hn)
                     ent = None
                     for dd in (k, 1.5 * k, 2 * k, 3 * k, 4 * k, 6 * k):
-                        cand = (tgt[0] + n_in[0] * dd, tgt[1] + n_in[1] * dd)
-                        if inside(core_l, cand) and ad.prims_free(
-                                core_l, [ad.Prim("L", cand, tgt)], skip_end=k + 0.5, allowed=allowed_l):
-                            ent = cand
+                        for back in (0.0, 1.0, 2.0):  # etwas zurück entlang der Bahn: tangential einlaufen
+                            cand = (tgt[0] + n_in[0] * dd - h_in[0] / hn * back * dd,
+                                    tgt[1] + n_in[1] * dd - h_in[1] / hn * back * dd)
+                            if not inside(core_l, cand):
+                                continue
+                            hc = (tgt[0] - cand[0], tgt[1] - cand[1])
+                            for prims in ad.dubins(cand, hc, tgt, h_in, ra):
+                                if ad.prims_free(core_l, prims, skip_end=k + 0.5, allowed=allowed_l):
+                                    ent = (cand, prims)
+                                    break
+                            if ent:
+                                break
+                        if ent:
                             break
                     e.rapid_z(safe)
                     if ent is not None:
-                        e.rapid_xy(*ent)
+                        e.rapid_xy(*ent[0])
                         e.rapid_z(min(safe, z + 1.0))
                         e.feed_z(z, f_plunge)
-                        e.feed_xy(*tgt, f_mill)
+                        _emit_link(e, ent[1], z, 0.0, f_mill, rise=False, fall=False)
                     else:  # kein geräumter Platz in der Nähe: langsam senkrecht eintauchen
                         e.rapid_xy(*tgt)
                         e.rapid_z(min(safe, top))

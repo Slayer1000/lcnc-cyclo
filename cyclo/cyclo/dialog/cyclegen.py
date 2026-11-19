@@ -441,6 +441,13 @@ def _plunge(e: Emit, p: P, t: Tool, z_from, z_to, room, f_plunge, ccw):
         e.feed_z(z_to, f_plunge)
 
 
+def _helix_start_angle(t: Tool, rh, z_from, z_to, ccw, end_at):
+    """Startwinkel, damit Helix samt ebenem Vollkreis bei end_at endet."""
+    pitch = 2 * math.pi * rh * math.tan(math.radians(t.angle))
+    total = max(z_from - z_to, 0.0) / pitch * 2 * math.pi + 2 * math.pi
+    return end_at - (1 if ccw else -1) * total
+
+
 def _helix_in(e: Emit, t: Tool, sx, sy, rh, z_from, z_to, f, ccw, start_at=None):
     """Helix um (sx, sy) mit Radius rh von z_from nach z_to, gleichbleibende Steigung (Winkel ANGLE),
     danach ein ebener Vollkreis. Erwartet das Werkzeug über dem Startpunkt (sx+rh, sy) bzw. start_at.
@@ -593,8 +600,44 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
     mode = int(p.n(366, 0)) if 366 in p else 0
     helix = mode == 1 and t.angle > 0 and room > 0.3
     rh = min(0.95 * R, room)
+    rh2 = min(0.95 * R, room / 2)  # Kreistasche: Helix neben der Mitte
+    if circ:
+        helix = helix and rh2 > 0.3
+
+    def spiral():
+        """Kreistasche: Spirale aus Halbkreisen (Mitte abwechselnd versetzt), ab der Mitte bis zur
+        Wandbahn, dort ein Vollkreis. Durchgehend tangential, ohne Übergänge."""
+        rho_max = A - d0
+        rhos = [r_ for r_ in (rho_max - i * k for i in range(1, 100000)) if r_ > 0.5 * k][::-1] + [rho_max]
+        if rho_max <= 1e-6:
+            return [], (0.0, 0.0), (0.0, 1.0 if ccw else -1.0)
+        sg = 1.0 if ccw else -1.0
+        segs, prev = [], 0.0
+        for r_ in rhos:
+            segs.append(("A", r_, 0.0, (r_ - prev) / 2, 0.0, ccw))   # unterer/oberer Halbbogen nach +X
+            segs.append(("A", -r_, 0.0, 0.0, 0.0, ccw))             # Halbkreis um die Mitte nach -X
+            prev = r_
+        segs.append(("A", rho_max, 0.0, 0.0, 0.0, ccw))             # Wandbahn schließen
+        return segs, (rho_max, 0.0), (0.0, sg)
 
     def rough_level(z_from, z, f_plunge, f_mill):
+        if circ:
+            segs, p_end, tan = spiral()
+            if helix:
+                hc = rh2  # Helixmitte versetzt: Helix endet tangential im Spiralanfang (Taschenmitte)
+                a0 = _helix_start_angle(t, rh2, z_from, z, ccw, math.pi)
+                e.rapid_xy(cx + hc + rh2 * math.cos(a0), cy + rh2 * math.sin(a0))
+                e.feed_z(z_from, f_plunge) if first else e.rapid_z(z_from)
+                _helix_in(e, t, cx + hc, cy, rh2, z_from, z, f_plunge, ccw, start_at=a0)
+            else:
+                if mode in (1, 2) and not t.angle:
+                    e.warn.append(_t("Eintauchwinkel ANGLE fehlt – Werkzeug taucht senkrecht ein"))
+                e.rapid_xy(cx, cy)
+                if not first:
+                    e.rapid_z(z_from)
+                e.feed_z(z, f_plunge)
+            emit(segs, f_mill)
+            return p_end, tan
         if helix:
             e.rapid_xy(cx + rh, cy)
             if first:
@@ -649,7 +692,10 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
             e.rapid_xy(cx, cy)
             e.feed_z(bottom, p.f(206))
             p_end, tan = (0.0, 0.0), (1.0, 0.0)
-            if rings:
+            if circ:
+                segs, p_end, tan = spiral()
+                emit(segs, f_fin)
+            elif rings:
                 lp = rings[0][0]
                 e.feed_xy(lp.start[0] + cx, lp.start[1] + cy, f_fin)
                 emit(lp.rotated(0, 0.0)[1], f_fin)

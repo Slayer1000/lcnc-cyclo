@@ -491,3 +491,20 @@ def test_circular_pocket_rings_tangent():
         for p in (m.points if m.kind != "rapid" else []):
             if p[2] < -1e-3:
                 assert math.hypot(p[0], p[1]) <= 25 + 1e-3
+
+
+def test_circular_pocket_half_circle_spiral():
+    """252: Spirale aus Halbkreisen, Helix neben der Mitte endet tangential im Spiralanfang."""
+    C = {215: 1, 223: 80, 368: 0, 207: 800, 351: 1, 201: -10, 202: 10, 369: 0, 206: 150, 338: 0,
+         200: 2, 203: 0, 204: 50, 370: 1, 366: 1, 385: 500, 439: 0}
+    r, t = run(cyc(252, "KREISTASCHE", C))
+    body = r.gcode[r.gcode.index("o<cyc252_1> sub"):r.gcode.index("endsub")]
+    mill = [ln for ln in body.splitlines() if "F800" in ln or (ln.startswith("G3") and "Z" not in ln)]
+    i0 = next(i for i, ln in enumerate(mill) if "F800" in ln)
+    spiral = mill[i0:i0 + 15]
+    assert all(ln.startswith("G3") for ln in spiral)        # nur Bögen, keine Geraden
+    assert "X[#<cx>+5] Y#<cy> I2.5 J0" in spiral[0]          # erster Halbbogen ab der Mitte
+    assert "X[#<cx>+35] Y#<cy> I35 J0" in spiral[-1]         # Wandbahn als Vollkreis geschlossen
+    assert _planar_turns(t) < 10
+    helix = [m for m in t.moves if m.kind == "arc" and m.points[0][2] - m.points[-1][2] > 1e-6]
+    assert helix[-1].points[-1][:2] == pytest.approx((0, 0), abs=1e-3)

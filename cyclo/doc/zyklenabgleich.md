@@ -41,7 +41,7 @@ Bitte:
 | Zyklus | Thema | Stand |
 |---|---|---|
 | 251 | Rechtecktasche | angeglichen: gerundete Ringecken, S-Übergänge mit wanderndem Start, Helix ab 1 mm über Oberfläche, tangentiales Wegfahren/Schlichten |
-| 252 | Kreistasche | über 251 mitgezogen, eigener Abgleich offen |
+| 252 | Kreistasche | angeglichen: Halbkreis-Spirale ohne Übergänge, Helix neben der Mitte endet tangential im Spiralanfang, Vollkreis an der Wand, tangential wegfahren |
 | 253 | Nut | über 251 mitgezogen, eigener Abgleich offen (schmale Nut: Helix klein, pendelnd prüfen) |
 | 254 | Bogennut | offen |
 | 256 | Rechteckzapfen | offen |

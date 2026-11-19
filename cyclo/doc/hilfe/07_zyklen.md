@@ -504,7 +504,7 @@ wandert dabei in Fahrtrichtung weiter, damit keine Marke an einer Stelle entsteh
 haben an den Ecken einen kleinen Mindestradius (6,4 % des Werkzeugradius), weiter außen den
 Eckenradius Q220 minus Abstand zur Wand. Nach jeder Ebene fährt das Werkzeug mit einem Bogen
 tangential nach innen weg und hebt dabei ab. Die Wand wird mit tangentialem An- und
-Abfahrbogen geschlichtet. 252 und 253 nutzen dieselbe Bahnführung.
+Abfahrbogen geschlichtet. 253 nutzt dieselbe Bahnführung, 252 eine eigene (siehe dort).
 
 ![Zyklus 251](bilder/zyklen/251.svg)
 
@@ -539,6 +539,12 @@ Abfahrbogen geschlichtet. 252 und 253 nutzen dieselbe Bahnführung.
 ### 252 KREISTASCHE
 
 Kreistasche Durchmesser Q223, sonst wie 251.
+
+Bahnführung beim Schruppen: Die Helix liegt neben der Mitte und endet tangential in der
+Taschenmitte. Von dort läuft eine Spirale aus Halbkreisen nach außen, deren Mittelpunkte
+abwechselnd in der Taschenmitte und um den halben Bahnabstand versetzt liegen. So gibt es
+keine Übergänge zwischen den Bahnen. Außen schließt ein Vollkreis auf der Wandbahn ab, danach
+fährt das Werkzeug mit einem Bogen nach innen weg und hebt dabei ab.
 
 ![Zyklus 252](bilder/zyklen/252.svg)
 

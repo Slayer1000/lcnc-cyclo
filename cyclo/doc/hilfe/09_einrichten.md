@@ -236,6 +236,11 @@ Komponente zusammen. Komponenten mit eigenen Ladeparametern (Mesa, EtherCAT, lin
 Für den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step) braucht Cyclo das
 Kommandozeilenprogramm `solidcraft-cli` von SolidCraft. Es wird nicht mitinstalliert:
 
+- **Flatpak** (z. B. unter Nobara): In den Einstellungen einfach `flatpak` eintragen (oder
+  `flatpak:<App-ID>`, Vorgabe `io.tangencylabs.solidcraft`). Cyclo ruft dann
+  `flatpak run --command=solidcraft-cli …` auf und gibt dabei den Ordner der STEP-Datei (nur lesen)
+  und seinen Arbeitsordner unter `~/.cache/lcnc-cyclo/cad` frei – sonst sähe das Flatpak nur
+  `~/Dokumente` und ein eigenes `/tmp`.
 - Paket der SolidCraft-Seite (AppImage, `.deb`): Das AppImage legt beim ersten Start `solidcraft-cli`
   in `~/.local/bin` an, das `.deb` installiert es nach `/usr/bin`.
 - Oder aus dem eigenen Fork bauen (braucht Rust ab 1.95 über `rustup`, gut 8 GB Arbeitsspeicher, auf
@@ -243,8 +248,8 @@ Kommandozeilenprogramm `solidcraft-cli` von SolidCraft. Es wird nicht mitinstall
   `git clone https://github.com/Slayer1000/solidcraft && cd solidcraft && cargo build --release -p solidcraft-cli`
   – das Programm liegt danach in `target/release/solidcraft-cli`.
 
-Dann unter *Einstellungen → CAD* den Pfad eintragen (Datei, Ordner oder nur `solidcraft-cli`, wenn
-es im Suchpfad liegt). Cyclo ruft es nur beim Laden einer STEP-Datei auf, nie während der
+Dann unter *Einstellungen → CAD* den Pfad eintragen (Datei, Ordner, nur `solidcraft-cli`, wenn
+es im Suchpfad liegt, oder `flatpak`). Cyclo ruft es nur beim Laden einer STEP-Datei auf, nie während der
 Bearbeitung; auf dem Steuerungsrechner muss es also nicht installiert sein.
 
 ## Schritt vor dem Start

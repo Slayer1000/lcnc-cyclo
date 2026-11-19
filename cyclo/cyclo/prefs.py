@@ -41,7 +41,7 @@ def _options() -> list[Option]:
                   "Die Kernnummern stehen im Tooltip.")),
         Option("solidcraft_cli", _t("CAD"), _t("SolidCraft (Pfad zu solidcraft-cli)"), "",
                _t("Optional. SolidCraft separat installieren und hier das Programm solidcraft-cli (oder seinen "
-                  "Ordner) eintragen. Erst dann zeigt Programmieren den Arbeitsbereich „CAD-Modell“: STEP-Dateien "
+                  "Ordner) eintragen, beim Flatpak einfach „flatpak“. Erst dann zeigt Programmieren den Arbeitsbereich „CAD-Modell“: STEP-Dateien "
                   "laden, Bohrungen, Taschen, Planflächen und Konturen anklicken und als Zyklus übernehmen. "
                   "Leer = aus.")),
     ]

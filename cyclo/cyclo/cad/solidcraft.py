@@ -43,9 +43,26 @@ def configured_path() -> str:
         return ""
 
 
+FLATPAK_ID = "io.tangencylabs.solidcraft"
+
+
+def flatpak_app(cli: str) -> str | None:
+    """Einstellung ``flatpak`` bzw. ``flatpak:<App-ID>`` → App-ID, sonst None."""
+    c = (cli or "").strip()
+    if c.lower() == "flatpak":
+        return FLATPAK_ID
+    if c.lower().startswith("flatpak:"):
+        return c.split(":", 1)[1].strip() or FLATPAK_ID
+    return None
+
+
 def cli_path(path: str | None = None) -> str | None:
-    """Ausführbares ``solidcraft-cli`` aus den Einstellungen (Datei oder Ordner), sonst None."""
-    p = os.path.expanduser(path if path is not None else configured_path())
+    """Ausführbares ``solidcraft-cli`` aus den Einstellungen (Datei oder Ordner), sonst None.
+    ``flatpak`` (oder ``flatpak:<App-ID>``) nimmt das CLI aus dem installierten Flatpak."""
+    raw = path if path is not None else configured_path()
+    if flatpak_app(raw):
+        return raw.strip() if shutil.which("flatpak") else None
+    p = os.path.expanduser(raw)
     if not p:
         return None
     if os.path.isdir(p):
@@ -76,9 +93,19 @@ def cache_dir(digest: str) -> str:
     return os.path.join(CACHE, f"{digest}-{CACHE_VERSION}")
 
 
-def _run(cli: str, args: list[str], cwd: str):
+def _command(cli: str, dirs: list[str]) -> list[str]:
+    """Aufruf: direkt oder über ``flatpak run``. Das Flatpak sieht sonst nur ~/Dokumente und hat
+    ein eigenes /tmp – die STEP-Datei und der Arbeitsordner werden deshalb freigegeben."""
+    app = flatpak_app(cli)
+    if not app:
+        return [cli]
+    return ["flatpak", "run", "--command=solidcraft-cli", *[f"--filesystem={d}" for d in dirs], app]
+
+
+def _run(cli: str, args: list[str], cwd: str, dirs: list[str] = ()):
     try:
-        r = subprocess.run([cli, *args], cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT_S)
+        r = subprocess.run([*_command(cli, list(dirs)), *args], cwd=cwd, capture_output=True, text=True,
+                           timeout=TIMEOUT_S)
     except subprocess.TimeoutExpired as e:
         raise CadError(_t("SolidCraft antwortet nicht (Zeitlimit {0} s)").format(TIMEOUT_S)) from e
     except OSError as e:
@@ -98,12 +125,15 @@ def convert(path: str, out_dir: str, cli: str | None = None) -> tuple[str, str]:
         raise CadError(_t("SolidCraft ist nicht eingerichtet (Einstellungen → CAD)"))
     os.makedirs(out_dir, exist_ok=True)
     src = os.path.abspath(path)
-    with tempfile.TemporaryDirectory(prefix="cyclo-cad-") as tmp:
+    work = os.path.join(CACHE, "tmp")       # nicht /tmp: das Flatpak hat ein eigenes
+    os.makedirs(work, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="cyclo-cad-", dir=work) as tmp:
+        dirs = [tmp, os.path.dirname(src) + ":ro"]
         mesh = os.path.join(tmp, "model.3mf")
         script = os.path.join(tmp, "export.json")
         with open(script, "w", encoding="utf-8") as f:
             json.dump([{"command": "file.export", "params": {"path": mesh, "format": "3mf-tagged"}}], f)
-        _run(cli, ["run", script, "--in", src, "--quiet", "--allow-errors"], tmp)
+        _run(cli, ["run", script, "--in", src, "--quiet", "--allow-errors"], tmp, dirs)
         if not os.path.isfile(mesh):
             raise CadError(_t("SolidCraft hat kein Netz geschrieben"))
         names = [b.name for b in threemf.read(mesh)]
@@ -111,7 +141,7 @@ def convert(path: str, out_dir: str, cli: str | None = None) -> tuple[str, str]:
         with open(script2, "w", encoding="utf-8") as f:
             json.dump([{"command": "model.faces", "params": {"body": n}} for n in names], f)
         res = os.path.join(tmp, "faces.json.out")
-        _run(cli, ["run", script2, "--in", src, "--results", "--json-out", res, "--allow-errors"], tmp)
+        _run(cli, ["run", script2, "--in", src, "--results", "--json-out", res, "--allow-errors"], tmp, dirs)
         with open(res, encoding="utf-8") as f:
             results = json.load(f)
         faces = {}

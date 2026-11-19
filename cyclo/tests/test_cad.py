@@ -278,6 +278,46 @@ else:
     assert len(m2.faces) == len(m1.faces)
 
 
+def test_flatpak_call(tmp_path, monkeypatch):
+    """Einstellung „flatpak“: Aufruf über flatpak run mit freigegebener STEP-Datei und Arbeitsordner."""
+    from cyclo.cad import solidcraft
+
+    assert solidcraft.flatpak_app("flatpak") == solidcraft.FLATPAK_ID
+    assert solidcraft.flatpak_app("flatpak:org.x.Y") == "org.x.Y"
+    assert solidcraft.flatpak_app("/usr/bin/solidcraft-cli") is None
+    cmd = solidcraft._command("flatpak", ["/a", "/b:ro"])
+    assert cmd == ["flatpak", "run", "--command=solidcraft-cli", "--filesystem=/a", "--filesystem=/b:ro",
+                   solidcraft.FLATPAK_ID]
+    log = tmp_path / "flatpak.txt"
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    fp = bindir / "flatpak"
+    fp.write_text(f"""#!/usr/bin/env python3
+import json, shutil, sys
+a = sys.argv[1:]
+open({str(log)!r}, "a").write(" ".join(a) + "\\n")
+a = a[a.index({solidcraft.FLATPAK_ID!r}) + 1:]
+script = json.load(open(a[1]))
+if "--results" in a:
+    faces = json.load(open({FACES!r}))["faces"]
+    json.dump([{{"faces": faces[s["params"]["body"]]}} for s in script], open(a[a.index("--json-out") + 1], "w"))
+else:
+    shutil.copy({MESH!r}, script[0]["params"]["path"])
+""")
+    fp.chmod(0o755)
+    monkeypatch.setenv("PATH", str(bindir) + os.pathsep + os.environ.get("PATH", ""))
+    monkeypatch.setattr(solidcraft, "CACHE", str(tmp_path / "cache"))
+    assert solidcraft.cli_path("flatpak") == "flatpak"
+    step = tmp_path / "teile" / "teil.step"
+    step.parent.mkdir()
+    step.write_text("ISO-10303-21;")
+    m = solidcraft.load(str(step), cli="flatpak")
+    assert len(F.recognize(m)["holes"]) == 7
+    calls = log.read_text().splitlines()
+    assert len(calls) == 2 and all(f"--filesystem={step.parent}:ro" in c for c in calls)
+    assert all(str(tmp_path / "cache" / "tmp") in c for c in calls)
+
+
 @pytest.mark.skipif(not os.environ.get("CYCLO_SOLIDCRAFT"), reason="CYCLO_SOLIDCRAFT=<solidcraft-cli> nicht gesetzt")
 def test_real_solidcraft(tmp_path, monkeypatch):
     """Mit echtem SolidCraft: Testteil bauen, als STEP schreiben und über Cyclo wieder einlesen."""

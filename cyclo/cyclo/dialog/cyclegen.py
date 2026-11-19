@@ -540,7 +540,7 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
             rings.append((pg.Loop(*circle_loop(rho, ccw)), lambda x, y, rho=rho: math.hypot(x, y) - rho))
     else:
         if A - dmax > 1e-6:  # längliche Tasche: schmaler Innenring statt Mittellinie (keine Umkehr)
-            b_in = max((dmax - ds[-1]) / 2, rmin) if ds else 0.0
+            b_in = rmin  # dünne Schleife um die Mittellinie (Abstand zum nächsten Ring <= k)
             if ds and dmax - b_in > ds[-1] + 1e-6:
                 rings.append((pg.Loop(*rrect_loop(A - dmax + b_in, b_in, rmin, ccw)), None))
             else:
@@ -554,6 +554,9 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
 
     def link(p_end, t_end, loop, region, drift=1.5):
         """S-Übergang auf die nächste Bahn; Startpunkt wandert in Fahrtrichtung weiter."""
+        i, u, pt, tan = loop.nearest(p_end)
+        if math.dist(pt, p_end) < 1e-6 and tan[0] * t_end[0] + tan[1] * t_end[1] > 0.999:
+            return [], loop.rotated(i, u)  # liegt schon tangential auf der Bahn
         n_out = _out_normal(t_end, ccw)
         for dr in (drift, drift / 2, 0.0):
             q = (p_end[0] + k * n_out[0] + dr * k * t_end[0], p_end[1] + k * n_out[1] + dr * k * t_end[1])
@@ -638,7 +641,15 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
                 e.feed_z(z, f_plunge)
             emit(segs, f_mill)
             return p_end, tan
-        if helix:
+        if helix and num == 253:
+            # Nut: Helix am Ende der Mittellinie, endet tangential an deren Anfang
+            hx0 = -(A - dmax) - rmin + rh  # Helix endet in der Spitze der Innenschleife
+            a0 = _helix_start_angle(t, rh, z_from, z, ccw, math.pi)
+            e.rapid_xy(cx + hx0 + rh * math.cos(a0), cy + rh * math.sin(a0))
+            e.feed_z(z_from, f_plunge) if first else e.rapid_z(z_from)
+            _helix_in(e, t, cx + hx0, cy, rh, z_from, z, f_plunge, ccw, start_at=a0)
+            p_end, tan = (hx0 - rh, 0.0), (0.0, -1.0 if ccw else 1.0)
+        elif helix:
             e.rapid_xy(cx + rh, cy)
             if first:
                 e.feed_z(z_from, f_plunge)

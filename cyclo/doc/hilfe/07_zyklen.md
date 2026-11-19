@@ -504,7 +504,7 @@ wandert dabei in Fahrtrichtung weiter, damit keine Marke an einer Stelle entsteh
 haben an den Ecken einen kleinen Mindestradius (6,4 % des Werkzeugradius), weiter außen den
 Eckenradius Q220 minus Abstand zur Wand. Nach jeder Ebene fährt das Werkzeug mit einem Bogen
 tangential nach innen weg und hebt dabei ab. Die Wand wird mit tangentialem An- und
-Abfahrbogen geschlichtet. 253 nutzt dieselbe Bahnführung, 252 eine eigene (siehe dort).
+Abfahrbogen geschlichtet. 253 nutzt dieselbe Bahnführung (Helix am Nutende), 252 eine eigene (siehe dort).
 
 ![Zyklus 251](bilder/zyklen/251.svg)
 
@@ -576,6 +576,10 @@ fährt das Werkzeug mit einem Bogen nach innen weg und hebt dabei ab.
 
 Gerade Nut Länge Q218, Breite Q219, gedreht um Q374. Pendelndes oder helixförmiges
 Eintauchen in der Nut, Schlichten der Wände.
+
+Bahnführung beim Schruppen: Die Helix sitzt am Ende der Nut-Mittellinie und endet tangential in
+einer dünnen Schleife um die Mittellinie. Von dort führt ein S-Bogen auf die Wandbahn; danach
+fährt das Werkzeug mit einem Bogen nach innen weg und hebt dabei ab.
 
 ![Zyklus 253](bilder/zyklen/253.svg)
 

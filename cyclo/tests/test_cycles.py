@@ -508,3 +508,21 @@ def test_circular_pocket_half_circle_spiral():
     assert _planar_turns(t) < 10
     helix = [m for m in t.moves if m.kind == "arc" and m.points[0][2] - m.points[-1][2] > 1e-6]
     assert helix[-1].points[-1][:2] == pytest.approx((0, 0), abs=1e-3)
+
+
+@pytest.mark.parametrize("width", [20, 12])
+def test_slot_helix_at_end_and_tangent(width):
+    """253: Helix am Ende der Mittellinie, dünne Innenschleife, S-Übergang zur Wandbahn."""
+    from cyclo.dialog.cyclegen import _sdf_rrect
+    S = {215: 0, 218: 60, 219: width, 368: 0, 374: 0, 367: 0, 207: 500, 351: 1, 201: -10, 202: 10,
+         369: 0, 206: 150, 338: 0, 200: 2, 203: 0, 204: 50, 366: 1, 385: 500, 439: 0}
+    r, t = run(cyc(253, "NUT", S))
+    assert _planar_turns(t) < 10
+    b = width / 2
+    helix = [m for m in t.moves if m.kind == "arc" and m.points[0][2] - m.points[-1][2] > 1e-6]
+    ex, ey = helix[-1].points[-1][:2]
+    assert ex == pytest.approx(-(30 - b) - 0.064 * 5, abs=1e-3) and ey == pytest.approx(0, abs=1e-3)
+    for m in t.moves:
+        for p in (m.points if m.kind != "rapid" else []):
+            if p[2] < -1e-3:
+                assert _sdf_rrect(p[0], p[1], 30 - 5, b - 5, b - 5) < 1e-3, p

@@ -1,6 +1,6 @@
 # LCNC-Cyclo – offene Punkte
 
-Stand: 18.11.2026. Erledigtes wird gestrichen bzw. ins Changelog übernommen.
+Stand: 19.11.2026. Erledigtes wird gestrichen bzw. ins Changelog übernommen.
 
 ## An der Maschine (Mikron VCE 1000)
 
@@ -48,6 +48,18 @@ SolidCraft parallel installieren (eigener Fork in eigenem Repo), Pfad in den Ein
 eintragen; erst dann werden die Funktionen eingeblendet: STEP-Import, Soll-Ist mit STEP-Modell,
 genaue Kollisionsprüfung mit Netzen. Ohne SolidCraft bleibt alles wie jetzt.
 
+**Als Nächstes dran:** STEP-Import über SolidCraft und Werkzeuge, mit denen die Geometrie des
+Modells direkt in den Zyklen genutzt wird:
+- [ ] STEP über SolidCraft importieren und in der Ansicht anzeigen (Lage zum Bezugspunkt einstellbar)
+- [ ] **Taschen anklicken:** Tasche im Modell wählen → Zyklus (z. B. 251/252, bei Freiform SL-Kontur)
+      wird mit Lage, Maßen, Tiefe und Eckenradius vorbelegt
+- [ ] **Konturen übernehmen:** Kante/Fläche wählen → Dialog-Kontur (`LBL`) für SL-Zyklen bzw. 25
+- [ ] **Bohrbilder:** Bohrung anklicken → Positionen als `PATTERN DEF` bzw. Punktetabelle;
+      optional **alle Bohrungen gleichen Durchmessers automatisch mitwählen** (auf Wunsch, abwählbar),
+      Durchmesser und Tiefe gehen in den Bohr-/Gewindezyklus
+- [ ] Planflächen/Stufen: Höhe und Umriss für Planen (232) bzw. Absatz übernehmen
+- [ ] Gewählte Geometrie im Zyklusformular sichtbar markieren; Änderung am Modell → Hinweis im Programm
+
 ### 6. Weitere Punkte aus dem TNC7-Abgleich
 Nur Bedienideen übernehmen, keine Grafiken oder Texte des Herstellers.
 
@@ -89,6 +101,24 @@ Hilfe-Knopf öffnet die Seite zur aktuellen Anwendung).
 separaten LinuxCNC-Fenster: Meldung mit Werkzeugnummer, Name, Platz, Symbol und Länge/Radius,
 Quittieren mit Knopf oder NC-Start (`iocontrol.0.tool-change` / `tool-changed`,
 `tool-prep-number`). Optional: Hinweis, wenn das Werkzeug nicht vermessen ist.
+
+### 6a. Später: MCP-Server – Dialogprogramm aus STEP-Modell (nach 5.)
+Ein MCP-Server (Python, Paket `mcp`) gibt einer KI wie Claude Zugriff auf LCNC-Cyclo. Die KI plant
+und schreibt das Dialogprogramm, die Simulation prüft es. Baut auf dem STEP-Import (5.) auf.
+
+Werkzeuge des Servers:
+- `step_laden` – Modell über SolidCraft einlesen
+- `features_erkennen` – Bohrungen, Taschen, Stufen, Planflächen, Konturen als Liste (aus 5.)
+- `werkzeuge_lesen` – Werkzeugtabelle und Schnittdaten-Presets
+- `programm_schreiben` – Dialogprogramm mit den eigenen Zyklen
+- `pruefen` – `dialog2ngc` + Simulation: Kollision, Endschalter, Eilgang im Material, Soll-Ist
+
+Ablauf: Rohteil/Aufspannung festlegen → Programm schreiben → prüfen → korrigieren, bis die
+Simulation sauber ist. Ergebnis ist ein normales Dialogprogramm, das der Bediener ansieht und
+freigibt – nie direkt an die Maschine. Anfangen mit prismatischen Teilen von einer Seite
+(Planen, Bohrbilder, Rechteck-/Kreistaschen), danach Konturen und mehrere Seiten mit PLANE.
+Aufwand: Server und Anbindung wenige Tage; Feature-Erkennung und Zuverlässigkeit sind der
+eigentliche Aufwand.
 
 ## Dokumentation
 

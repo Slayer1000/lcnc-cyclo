@@ -28,6 +28,25 @@ exec lcnc-cyclo-start "$ini"
 EOF
 done
 
+# je übernommene eigene Maschine (cyclo-neue-maschine): ~/linuxcnc/configs/cyclo_<name>/cyclo_<name>.ini -> cyclo-<name>
+for ini in "$HOME"/linuxcnc/configs/cyclo_*/cyclo_*.ini; do
+  [ -f "$ini" ] || continue
+  name="$(basename "$(dirname "$ini")")"; name="${name#cyclo_}"
+  cat > "$BIN/cyclo-$name" <<EOF
+#!/usr/bin/env bash
+# Eigene Maschine mit LCNC-Cyclo-Oberfläche (Kopie, Original unverändert): $ini
+. "$CYCLO_DIR/scripts/rip-environment"
+exec lcnc-cyclo-start "$ini"
+EOF
+done
+
+cat > "$BIN/cyclo-neue-maschine" <<EOF
+#!/usr/bin/env bash
+# Vorhandene LinuxCNC-Maschine als Kopie für LCNC-Cyclo übernehmen (Original bleibt unverändert)
+# Aufruf: cyclo-neue-maschine ~/linuxcnc/configs/<maschine>/<maschine>.ini [name]
+exec python3 "$CYCLO_DIR/cyclo/install/maschine_uebernehmen.py" "\$@"
+EOF
+
 cat > "$BIN/cyclo-start" <<EOF
 #!/usr/bin/env bash
 # LinuxCNC mit LCNC-Cyclo für eine eigene Maschine starten (mit optionalem Vorstart-Schritt [CYCLO_START])

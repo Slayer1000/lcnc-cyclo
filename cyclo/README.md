@@ -23,7 +23,8 @@ Offene Punkte und Pläne: [TODO.md](TODO.md).
 Die Skripte richten Git über SSH ein (Schlüssel erzeugen und bei GitHub eintragen),
 holen bzw. aktualisieren das Repo, installieren alle Pakete, bauen LinuxCNC als
 Run-in-Place (`uspace`), führen die Tests aus und legen Befehle an: `cyclo-mock`,
-je Simulationsmaschine `cyclo-<name>` (z. B. `cyclo-MikronSIM`) und `cyclo-update`.
+je Simulationsmaschine `cyclo-<name>` (z. B. `cyclo-MikronSIM`), `cyclo-neue-maschine` (eigene LinuxCNC-Maschine als
+Kopie übernehmen, siehe [Hilfe → Einrichten](doc/hilfe/09_einrichten.md#eigene-maschine-einbinden)) und `cyclo-update`.
 Aus einem Checkout gestartet bauen sie genau diesen Checkout. Optionen: `--no-tests`,
 `--https` (ohne SSH), `--full` (komplette Historie).
 

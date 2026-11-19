@@ -36,6 +36,66 @@ python3 -m cyclo --mock [--open examples/BOHREN_200.h] [--dark] [--font 12] [--s
 
 Umgebungsvariable `CYCLO_MACHINE=mikron` wählt das Maschinenmodell auch ohne INI.
 
+## Eigene Maschine einbinden
+
+So bringst du eine Maschine, die schon mit LinuxCNC läuft (z. B. mit Axis), unter LCNC-Cyclo.
+**Die vorhandene Konfiguration wird nur kopiert, am Original wird nichts geändert** – die Maschine
+startet danach weiter wie gewohnt mit der alten Oberfläche.
+
+**1. Kopie anlegen**
+
+```sh
+cyclo-neue-maschine ~/linuxcnc/configs/meine_fraese/meine_fraese.ini   [name]
+```
+
+Das legt `~/linuxcnc/configs/cyclo_<name>/` an (ohne Name: Name der INI) und darin
+`cyclo_<name>.ini`. In der Kopie wird angepasst:
+
+| Was | Warum |
+|---|---|
+| `[DISPLAY] DISPLAY = lcnc-cyclo` | neue Oberfläche; der alte Eintrag bleibt als Kommentar stehen |
+| PyVCP/GladeVCP-Panels und POSTGUI-HAL-Dateien mit Panel-Pins auskommentiert | die alten Panels gibt es unter LCNC-Cyclo nicht, LinuxCNC würde sonst beim Start abbrechen |
+| `[FILTER]` für `.h` | Dialogprogramme laufen über `dialog2ngc` |
+| `[RS274NGC] SUBROUTINE_PATH` | Zyklenordner von LCNC-Cyclo vorne angefügt |
+| `[CYCLO]` | Arbeitsordner und auskommentierte Vorlagen für TCP und Maschinenmodell |
+| Pfade | Pfade aus dem Ordner hinaus werden absolut; Nullpunkt-Datei und Werkzeugtabelle werden in die Kopie geholt, damit die Kopie nie in Dateien des Originals schreibt |
+
+Das Skript listet jede Änderung auf; Zeilen mit **PRÜFEN** brauchen deine Aufmerksamkeit. Gibt es
+den Zielordner schon, bricht es ab, statt etwas zu überschreiben.
+
+**2. Ausgelassene Signale nachtragen**
+
+Wurde eine POSTGUI-HAL-Datei auskommentiert, prüfen, ob darin außer Panel-Pins noch andere Signale
+verbunden werden (Spindel, Kühlmittel, Taster …). Diese in eine eigene Datei in der Kopie übernehmen
+und dort als `POSTGUI_HALFILE` eintragen. Bedienelemente und Anzeigen der alten Panels lassen sich als
+[eigene Seiten unter Status](#eigene-seiten-unter-status) nachbauen.
+
+**3. `[CYCLO]` ergänzen** (in `cyclo_<name>.ini`, siehe [INI-Einträge](#ini-einträge))
+
+* Maschine mit Schwenkachsen und TCP (switchkins): `M128`, `M129`, `TCP_PIN` passend zu den eigenen
+  Remaps eintragen.
+* `MACHINE_MODEL`: Es gibt bisher nur die Modelle `xyzb` und `mikron`. Ohne Eintrag fehlt nur die
+  Maschinenansicht mit Kopf/Tisch-Kollision; Linien, Abtrag und Endschalterprüfung laufen trotzdem.
+* `LANGUAGE = en` für englische Oberfläche.
+
+**4. Starten**
+
+```sh
+cyclo-<name>
+```
+
+Der Befehl wird beim Übernehmen angelegt und bleibt bei `cyclo-update` erhalten.
+
+**5. Erst trocken testen**
+
+Bevor Material auf dem Tisch liegt: Not-Aus, Referenzfahrt, Handbetrieb in allen Achsen,
+Werkzeugwechsel, Spindel und Kühlmittel prüfen, dann ein Programm ohne Werkstück mit Abstand über dem
+Tisch laufen lassen. Die Zyklen sind eigene Entwicklungen und noch im Test – Ergebnis in der
+Simulation ansehen, bevor es an die Maschine geht.
+
+**Zurück zur alten Oberfläche:** einfach die Original-INI starten (`linuxcnc meine_fraese.ini`).
+**Kopie entfernen:** Ordner `~/linuxcnc/configs/cyclo_<name>` löschen und `cyclo-update` ausführen.
+
 ## INI-Einträge
 
 ```ini

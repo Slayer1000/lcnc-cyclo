@@ -1094,9 +1094,17 @@ Q369, Sicherheitshöhe Q260. Q569 = 1: die erste Kontur ist die Begrenzung (offe
 
 ### 272 KT RAEUMEN
 
-Konturtasche räumen: Material im Bereich (Figur oder Kontur) wird mit konstanter Eingriffsbreite
-(Q370 × Werkzeugradius) ausgeräumt, Eintauchen helixförmig mit dem Eintauchwinkel des
-Werkzeugs, bei offener Begrenzung von außen.
+Konturtasche räumen: Material im Bereich (Figur oder Kontur) wird adaptiv mit gleichbleibender
+Eingriffsbreite (höchstens Q370 × Werkzeugradius) ausgeräumt.
+
+- Geschlossene Tasche: Helix im Mittelpunkt des größten freien Kreises (Durchmesser knapp unter
+  dem Werkzeugdurchmesser, Steigung = Eintauchwinkel des Werkzeugs), danach eine Spirale nach
+  außen, bis sie die Wand berührt.
+- Offene Begrenzung: Eintauchen neben dem Rohteil, kein Eintauchen ins Material.
+- Restmaterial (Ecken, Engstellen, um Inseln): Fräsbahnen als wachsende Fronten. Jede neue Front
+  liegt höchstens Q370 × R vor dem bereits geräumten Bereich, so bleibt der Eingriff auch in
+  Ecken und schmalen Bereichen begrenzt – kein Vollnutschnitt.
+- Verbindungen innerhalb geräumter Fläche 0,2 mm angehoben, sonst über den Sicherheitsabstand.
 
 ![Zyklus 272](bilder/zyklen/272.svg)
 

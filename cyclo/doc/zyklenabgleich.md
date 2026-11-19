@@ -51,5 +51,6 @@ Bitte:
 | 262–267 | Gewindefräsen | offen |
 | 220, 221 | Punktemuster | offen (nur Positionierung) |
 | 232, 233 | Planfräsen | offen |
-| 14, 20–25, 270–274, 277, 1271 ff. | Konturtaschen, Konturzug | offen |
+| 272 | KT Räumen | neu entwickelt: adaptives Räumen (Helix, Spirale, wachsende Fronten, offene Begrenzung von außen); gegen Fusion 2D-Adaptiv 80 × 80 R18 und freie Kontur verglichen |
+| 14, 20–25, 270, 271, 273, 274, 277, 1271 ff. | übrige Konturtaschen, Konturzug | offen |
 | 275 | Wirbelnut | offen |

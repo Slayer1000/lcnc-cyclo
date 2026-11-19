@@ -11,8 +11,9 @@ Umsetzung auf der Geometrie der SL-Zyklen (pyclipper):
   * 274 Schlichten Seite: Wände auf Endmaß (Restaufmaß Q14), Zustellung Q338.
   * 277 Anfasen: Werkzeugmitte um (Kegelradius an der Oberfläche − Fasenbreite) neben der Kante.
 
-Nicht nachgebildet: die trochoidalen Bahnen mit konstantem Eingriffswinkel (hier
-konturparallel mit kleiner Zustellung), Restmaterial (Q438), Zustellstrategie Q575.
+272 geschlossene Tasche: adaptives Räumen mit gleichbleibender Eingriffsbreite k (adaptive.py):
+Helix, Spirale, Restmaterial wandparallel von innen nach außen, angehobene Verbindungen.
+Nicht nachgebildet: Restmaterial (Q438), Zustellstrategie Q575.
 """
 
 from __future__ import annotations
@@ -185,7 +186,11 @@ def _outward_point(reg_float, pt, dist):
     return pt[0] + dx / ln * dist, pt[1] + dy / ln * dist
 
 
-def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
+def adaptive_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False):
+    """Adaptives Räumen mit gleichbleibender Eingriffsbreite (siehe adaptive.py). Geschlossene Tasche:
+    Helix + Spirale; offene Begrenzung: Eintauchen neben dem Material, Fronten von außen."""
+    from . import adaptive as ad
+    from .cyclegen import _helix_in, _helix_start_angle
     R = tool.r()
     allow = data.n(368, 0)
     surf, depth = data.n(203), data.n(201)
@@ -196,13 +201,18 @@ def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
     clear = max(data.n(260, safe), safe)
     k = max(p.n(370, 0.4), 0.04) * R
     climb = p.n(351, 1) >= 0
-    levels = loops_for(reg, R + allow, k, ccw_pocket=climb)
-    if not levels:
+    if open_bnd:
+        plans = ad.plan_open(reg, R, allow, k, climb)
+        for pl in plans:
+            pl["open"] = True
+    else:
+        allowed = offset(reg, R + allow)
+        if not allowed:
+            raise CycleError(_t("Werkzeug zu groß für die Kontur"))
+        rh_max = 0.95 * R if tool.angle else 0.0
+        plans = ad.plan(allowed, R, k, climb, rh_max)
+    if not plans:
         raise CycleError(_t("Werkzeug zu groß für die Kontur"))
-    allowed = levels[0][2]
-    rings = []
-    for _, polys, _ in (levels if open_bnd else reversed(levels)):
-        rings += polys
     f_mill = p.f(207)
     f_plunge = _num_feed(f_mill, p.n(568, 0.5))
     f_pre = p.f(253) if p.n(253, 0) < 99999 else None
@@ -212,46 +222,76 @@ def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
         e.raw(f"S{fmt(s)}")
     if not tool.angle and not open_bnd:
         e.warn.append(_t("Eintauchwinkel ANGLE fehlt in der Werkzeugtabelle – Werkzeug taucht senkrecht ein"))
-    reg_f = [_flt(path) for path in reg]
+    lift = 0.2
     e.rapid_z(clear)
     prev_z = surf
     for zi, z in enumerate(_levels(surf, bottom, p.n(202))):
-        cur = None
-        for ring in rings:
-            ring = _rotate_to_nearest(ring, cur)
-            start = ring[0]
-            if cur is None or not _segment_inside(allowed, cur, start):
-                if cur is not None:
-                    e.rapid_z(safe)
-                if open_bnd:  # außerhalb des Materials senkrecht zustellen
-                    ox, oy = _outward_point(reg_f, start, R + allow + 2)
-                    e.rapid_xy(ox, oy)
-                    e.rapid_z(safe)
-                    e.feed_z(z, f_pre or f_plunge)
-                    e.feed_xy(*start, f_mill)
-                else:
-                    e.rapid_xy(*start)
-                    e.rapid_z(safe)
-                    top = prev_z + 0.5 if zi else safe
-                    e.feed_z(top, f_pre or f_plunge)
-                    if s_plunge and s_plunge != s:
-                        e.raw(f"S{fmt(s_plunge)}")
-                    rh = 0.5 * R
-                    circ_ok = tool.angle and all(inside(allowed, pt) for pt in _circle(start[0] - rh, start[1], rh, 16))
-                    if circ_ok:
-                        _helix_down(e, start[0], start[1], top, z, rh, tool.angle, f_plunge, climb)
-                    else:
-                        e.feed_z(z, f_plunge)
-                    if s_plunge and s_plunge != s:
-                        e.raw(f"S{fmt(s)}")
+        for pl in plans:
+            c, rh = pl["center"], pl["rh"]
+            top = prev_z + 0.5 if zi else min(safe, surf + 1.0)
+            if s_plunge and s_plunge != s:
+                e.raw(f"S{fmt(s_plunge)}")
+            if pl.get("open"):
+                cleared = pl["cleared0"]
+                e.rapid_z(safe)
+                e.cur = None  # erstes Stück: neben dem Material eintauchen
+            elif rh > 0:
+                a0 = _helix_start_angle(tool, rh, top, z, climb, 0.0)
+                e.rapid_xy(c[0] + rh * math.cos(a0), c[1] + rh * math.sin(a0))
+                e.rapid_z(safe)
+                e.feed_z(top, f_pre or f_plunge)
+                _helix_in(e, tool, c[0], c[1], rh, top, z, f_plunge, climb, start_at=a0)
+                cleared = ad.disc(c[0], c[1], rh + R, 96)
             else:
-                e.feed_xy(*start, f_mill)
-            for i, pt in enumerate(ring[1:]):
-                e.feed_xy(*pt, f_mill if i == 0 else None)
-            cur = ring[-1]
+                e.rapid_xy(*c)
+                e.rapid_z(safe)
+                e.feed_z(top, f_pre or f_plunge)
+                e.feed_z(z, f_plunge)
+                cleared = ad.disc(c[0], c[1], R, 96)
+            if s_plunge and s_plunge != s:
+                e.raw(f"S{fmt(s)}")
+            if pl["spiral"]:
+                for i, pt in enumerate(pl["spiral"][1:]):
+                    e.feed_xy(*pt, f_mill if i == 0 else None)
+                cleared = ad.union(cleared, ad.buffer_open([pl["spiral"]], R))
+            for seg in pl["segments"]:
+                core = offset(cleared, R - ad.TOL_MAT)
+                start = seg.pts[0]
+                entry = None
+                if seg.closed and not inside(core, start):
+                    # geschlossene Bahn ganz im Material: von innen (geräumte Seite) anfahren
+                    a, b = seg.pts[0], seg.pts[1]
+                    tx, ty = b[0] - a[0], b[1] - a[1]
+                    ln = math.hypot(tx, ty) or 1.0
+                    nx, ny = (-ty / ln, tx / ln) if climb else (ty / ln, -tx / ln)
+                    entry = (a[0] + nx * k, a[1] + ny * k)
+                tgt = entry or start
+                cur = e.cur
+                via = ad.free_link(core, cur, tgt, c) if cur is not None else None
+                if via is not None:
+                    if math.dist(cur, tgt) > 1e-6:
+                        e.feed_z(z + lift, f_mill)
+                        for w in via:
+                            e.feed_xy(*w, f_mill)
+                        e.feed_z(z, f_mill)
+                else:
+                    e.rapid_z(safe)
+                    e.rapid_xy(*tgt)
+                    e.rapid_z(min(safe, z + 1.0))
+                    e.feed_z(z, f_plunge)
+                if entry:
+                    e.feed_xy(*start, f_mill)
+                for i, pt in enumerate(seg.pts[1:]):
+                    e.feed_xy(*pt, f_mill if i == 0 else None)
+                cleared = ad.union(cleared, ad.buffer_open([seg.pts], R))
+            e.feed_z(z + lift, f_mill)
+            e.rapid_z(safe)
         prev_z = z
-        e.rapid_z(safe)
     e.rapid_z(clear)
+
+
+def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
+    return adaptive_272(e, reg, tool, p, data, open_bnd)
 
 
 def floor_273(e: Emit, reg, tool: Tool, p: P, data: P):

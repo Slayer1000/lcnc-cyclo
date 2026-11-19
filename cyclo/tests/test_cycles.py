@@ -526,3 +526,115 @@ def test_slot_helix_at_end_and_tangent(width):
         for p in (m.points if m.kind != "rapid" else []):
             if p[2] < -1e-3:
                 assert _sdf_rrect(p[0], p[1], 30 - 5, b - 5, b - 5) < 1e-3, p
+
+
+# --------------------------------------------------------------- 272 adaptives Räumen
+def _kt(figs, call_xy=(50, 50), q370=1, q202=10, extra="", contour=None):
+    blocks = list(figs) + [_q(272, "KT RAEUMEN", Q202=q202, Q370=q370, Q207=1000, Q351=1)]
+    if contour:
+        return _ocm(blocks, call="CYCL CALL", extra=contour)
+    return _ocm(blocks, call=f"L X+{call_xy[0]} Y+{call_xy[1]} R0 FMAX M99")
+
+
+def _material_sim(t, inside_mat, bbox, R=5.0, h=0.2):
+    """Abtrag auf einem Raster nachrechnen: -> (Restfläche mm², Umschlingungen in Grad je Bahnpunkt)."""
+    import numpy as np
+    x0, y0, x1, y1 = bbox
+    xs, ys = np.arange(x0, x1, h) + h / 2, np.arange(y0, y1, h) + h / 2
+    X, Y = np.meshgrid(xs, ys)
+    mat = inside_mat(X, Y)
+    zb = min(p[2] for m in t.moves if m.kind != "rapid" for p in m.points)
+    ang = np.linspace(0, 2 * math.pi, 72, endpoint=False)
+    eng = []
+    for m in t.moves:
+        if m.kind == "rapid":
+            continue
+        for a, b in zip(m.points, m.points[1:]):
+            if min(a[2], b[2]) > zb + 4:
+                continue
+            n = max(1, int(math.dist(a[:2], b[:2]) / 0.25))
+            for i in range(1, n + 1):
+                x, y = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
+                if a[2] <= zb + 0.01 and b[2] <= zb + 0.01:
+                    px, py = x + (R - 0.1) * np.cos(ang), y + (R - 0.1) * np.sin(ang)
+                    ii, jj = ((px - x0) / h).astype(int), ((py - y0) / h).astype(int)
+                    ok = (ii >= 0) & (ii < mat.shape[1]) & (jj >= 0) & (jj < mat.shape[0])
+                    eng.append(mat[jj[ok], ii[ok]].sum() / len(ang) * 360)
+                i0, i1 = max(int((x - R - x0) / h), 0), int((x + R - x0) / h) + 1
+                j0, j1 = max(int((y - R - y0) / h), 0), int((y + R - y0) / h) + 1
+                sub = mat[j0:j1, i0:i1]
+                sub[(X[j0:j1, i0:i1] - x) ** 2 + (Y[j0:j1, i0:i1] - y) ** 2 <= R * R] = False
+    return mat.sum() * h * h, np.array(eng)
+
+
+def _rrect_inside(cx, cy, a, b, r):
+    import numpy as np
+
+    def f(X, Y):
+        qx, qy = np.abs(X - cx) - (a - r), np.abs(Y - cy) - (b - r)
+        return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r < 0
+    return f
+
+
+@pytest.mark.parametrize("rc,rest_max", [(18, 0.5), (0, 4 * (25 - math.pi * 25 / 4) + 1.5)])
+def test_272_adaptive_pocket_engagement_and_rest(rc, rest_max):
+    """272 geschlossene Tasche: Helix + Spirale + Fronten – Eingriff begrenzt, nichts bleibt stehen."""
+    import numpy as np
+    from cyclo.dialog.cyclegen import _sdf_rrect
+    fig = _q(1271, "KT RECHTECK", Q650=0, Q218=80, Q219=80, Q220=rc, Q201=-10, Q368=0, Q369=0)
+    r, t = run(_kt([fig]))
+    for m in t.moves:  # nie in die Wand
+        if m.kind != "rapid":
+            for p in m.points:
+                if p[2] < -1e-3:
+                    assert _sdf_rrect(p[0] - 50, p[1] - 50, 35, 35, max(rc - 5, 0)) < 0.01, p
+    rest, eng = _material_sim(t, _rrect_inside(50, 50, 40, 40, rc), (10, 10, 90, 90))
+    assert rest < rest_max
+    assert np.percentile(eng, 99) <= 100 and eng.max() <= 125
+
+
+def test_272_adaptive_narrow_pocket_no_slotting():
+    import numpy as np
+    fig = _q(1271, "KT RECHTECK", Q650=0, Q218=200, Q219=40, Q220=6, Q201=-10, Q368=0, Q369=0)
+    r, t = run(_kt([fig], call_xy=(110, 30)))
+    rest, eng = _material_sim(t, _rrect_inside(110, 30, 100, 20, 6), (10, 10, 210, 50))
+    assert rest < 0.5
+    assert np.percentile(eng, 99) <= 100 and eng.max() <= 130
+
+
+def test_272_adaptive_island_and_open_boundary():
+    """Offene Begrenzung mit Insel: Eintauchen neben dem Material, Insel bleibt um R frei."""
+    import numpy as np
+    fig = _q(1272, "KT KREIS", Q650=1, Q223=30, Q201=-8, Q368=0, Q369=0)
+    bnd = _q(1281, "KT BEGRENZUNG RECHTECK", Q651=80, Q652=60)
+    r, t = run(_kt([fig, bnd]))
+    first_plunge = next(p for m in t.moves if m.kind != "rapid" for p in m.points if p[2] < -1e-3)
+    fx, fy = abs(first_plunge[0] - 50) - 40, abs(first_plunge[1] - 50) - 30
+    assert math.hypot(max(fx, 0), max(fy, 0)) >= 5  # eintauchen neben dem Rohteil
+    for m in t.moves:
+        if m.kind != "rapid":
+            for p in m.points:
+                if p[2] < -1e-3:
+                    assert math.hypot(p[0] - 50, p[1] - 50) >= 15 + 5 - 0.01, p
+
+    def mat(X, Y):
+        return (np.abs(X - 50) < 40) & (np.abs(Y - 50) < 30) & (np.hypot(X - 50, Y - 50) > 15)
+    rest, eng = _material_sim(t, mat, (10, 20, 90, 80))
+    assert rest < 0.5
+    assert np.percentile(eng, 99) <= 100
+
+
+def test_272_adaptive_contour_island_closed_pocket():
+    import numpy as np
+    contour = ("90 LBL 1\n91 L X+10 Y+10 RL\n92 L X+90\n93 L Y+90\n94 L X+10\n95 L Y+10\n96 LBL 0\n"
+               "97 LBL 2\n98 L X+50 Y+35 RL\n99 L X+35 Y+50\n100 L X+50 Y+65\n101 L X+65 Y+50\n"
+               "102 L X+50 Y+35\n103 LBL 0\n")
+    defs = ["CYCL DEF 14.0 KONTUR", "CYCL DEF 14.1 KONTURLABEL 1 /2",
+            _q(271, "KT DATEN", Q201=-10, Q368=0, Q369=0, Q569=0)]
+    r, t = run(_kt(defs, contour=contour))
+
+    def mat(X, Y):
+        return (np.abs(X - 50) < 40) & (np.abs(Y - 50) < 40) & (np.abs(X - 50) + np.abs(Y - 50) > 15)
+    rest, eng = _material_sim(t, mat, (10, 10, 90, 90))
+    assert rest < 4 * (25 - math.pi * 25 / 4) + 3  # nur die scharfen Ecken (Werkzeugradius)
+    assert np.percentile(eng, 99) <= 110

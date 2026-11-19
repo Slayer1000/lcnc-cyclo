@@ -22,7 +22,11 @@ Der Schalter **Dialog-Editor** im Kopf des Programms schaltet zwischen
 
 * **Ein** – Eingabe über Funktionstasten mit Dialog, wie an der Steuerung. Der Text ist schreibgeschützt,
   Pfeiltasten bewegen den Cursor satzweise.
-* **Aus** – freier Texteditor (Kopieren, Einfügen, beliebig tippen).
+* **Aus** – freier Texteditor (Kopieren, Einfügen, beliebig tippen). Während des Tippens wird nur das
+  Rohteil (BLK FORM) in der Simulation nachgeführt; Übersetzung, Bahn und Simulation werden erst beim
+  Wiedereinschalten des Dialog-Editors neu berechnet. Bis dahin steht im Kopf der gelbe Knopf
+  **Neu berechnen**, mit dem man das jederzeit auslösen kann. Vor NC-Start wird immer neu berechnet.
+  Wer lieber sofort neu rechnen lässt: *Einstellungen → Bedienung*.
 
 ![Dialog für einen L-Satz](bilder/dialog_l.png)
 
@@ -148,8 +152,20 @@ beim nächsten Mal sofort.
 **Lage zum Bezugspunkt.** *Werkzeugachse* legt fest, welche Modellachse nach oben zeigt, *Drehung um
 Z* dreht das Teil auf dem Tisch, *Bezug am Modell* wählt den Punkt, der am Werkstück-Nullpunkt
 liegt (Ecke links vorne oben, Mitte oben, Ecke links vorne unten oder der Nullpunkt der CAD-Datei),
-*liegt bei* verschiebt ihn. *Rohteil (BLK FORM) aus Modell* setzt das Rohteil auf die Ausdehnung des
-Teils.
+*liegt bei* verschiebt ihn. Oben im Kopf wählen *ISO*, *Oben*, *Vorne* und *Seite* die
+Standardansichten wie in der Simulation.
+
+**Rohteil aus Modell.** *Rohteil (BLK FORM) aus Modell…* öffnet einen Dialog mit Vorschau im Modell:
+
+* *Relative Quadergröße* – Begrenzungsquader des Teils plus Aufmaß: kein Aufmaß, seitlich (X/Y)
+  und oben/unten getrennt, oder jede der sechs Seiten einzeln.
+* *Quader mit fester Größe* – Breite, Tiefe und Höhe des vorhandenen Rohmaterials; je Achse
+  liegt das Rohteil bündig links/vorne/unten, mittig, bündig rechts/hinten/oben oder zum Nullpunkt
+  (in Z: Oberkante), jeweils mit Versatz. Ragt das Teil heraus, warnt der Dialog.
+* *Aufrunden auf* – Rohteilgröße auf 0,5/1/5/10 mm aufrunden; in X/Y je zur Hälfte auf beide Seiten,
+  in Z nach unten, damit die Oberkante bleibt.
+
+Die Einstellungen bleiben für das nächste Mal gespeichert.
 
 **Anklicken.** Ein Klick auf eine Fläche wählt die passende Geometrie (Auswahl *Automatisch*,
 *Bohrung*, *Tasche*, *Planfläche* oder *Kontur*); mit Umschalt kommen weitere Bohrungen dazu. Die

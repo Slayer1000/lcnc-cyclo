@@ -363,3 +363,39 @@ def test_overflow_bar():
     app.processEvents()
     assert sl.isVisible()
     assert bar.minimumSizeHint().width() < 100
+
+
+def test_free_text_edit_defers_compile(tmp_path):
+    """Freier Texteditor: nur Rohteil sofort, Übersetzung erst beim Einschalten des Dialog-Editors."""
+    import shutil
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    be = MockBackend(subroutine_path=[NGC_DIR])
+    ctrl = Controller(be)
+    theme.apply(app, ctrl.palette)
+    win = MainWindow(ctrl)
+    win.show()
+    path = str(tmp_path / "B.h")
+    shutil.copy(EX, path)
+    ctrl.open_in_editor(path)
+    doc = ctrl.current_doc
+    _spin(app, 0.3)
+    calls = []
+    orig = ctrl.compile
+    ctrl.compile = lambda d, force=False: (calls.append(d), orig(d, force))[1]
+    win.prog_ws.btn_dialog.setChecked(False)
+    text = win.prog_ws.text()
+    new = text.replace("BLK FORM 0.2 X+100", "BLK FORM 0.2 X+120", 1)
+    assert new != text
+    win.prog_ws.edit.setPlainText(new)
+    _spin(app, 0.8)
+    assert calls == []                      # nicht neu übersetzt
+    assert doc.stale
+    assert doc.result.stock["max"][0] == pytest.approx(120)   # Rohteil sofort
+    assert win.prog_ws._stale
+    win.prog_ws.btn_dialog.setChecked(True)  # Dialog-Editor ein -> jetzt berechnen
+    _spin(app, 0.3)
+    assert calls and not doc.stale
+    assert not win.prog_ws._stale
+    win.close()

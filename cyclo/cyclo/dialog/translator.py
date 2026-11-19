@@ -1304,3 +1304,35 @@ class Translator:
 
 def translate(text: str, filename: str = "", config: TranslatorConfig | None = None) -> Result:
     return Translator(config).translate_text(text, filename)
+
+
+_BLK_RX = re.compile(r"BLK\s+FORM\s+(0\.1|0\.2)\s*(?:[XYZ]\s+)?((?:\s*I?[XYZ][-+]?\d*\.?\d+)+)", re.I)
+_BLK_COORD = re.compile(r"(I?)([XYZ])([-+]?\d*\.?\d+)", re.I)
+
+
+def preview_stock(text: str) -> dict | None:
+    """Rohteil (BLK FORM 0.1/0.2) schnell aus dem Programmtext lesen – ohne Übersetzung.
+    Für die Anzeige, während der freie Texteditor aktiv ist. -> {"min", "max", "axis"} oder None"""
+    mn = mx = None
+    axis = "Z"
+    for line in text.splitlines()[:60]:
+        m = _BLK_RX.search(line)
+        if not m:
+            continue
+        head = re.search(r"BLK\s+FORM\s+0\.1\s+([XYZ])\b", line, re.I)
+        if head:
+            axis = head.group(1).upper()
+        vals, incr = {}, {}
+        body = m.group(2)
+        for i_, a, v in _BLK_COORD.findall(body):
+            vals[a.upper()] = float(v)
+            incr[a.upper()] = bool(i_)
+        if m.group(1) == "0.1":
+            mn = tuple(vals.get(a, 0.0) for a in "XYZ")
+        else:
+            base = mn or (0.0, 0.0, 0.0)
+            mx = tuple((base[k] + vals.get(a, 0.0)) if incr.get(a) else vals.get(a, 0.0)
+                       for k, a in enumerate("XYZ"))
+    if mn is None or mx is None:
+        return None
+    return {"min": mn, "max": mx, "axis": axis}

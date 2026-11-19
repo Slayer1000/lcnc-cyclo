@@ -1024,6 +1024,16 @@ class SimulationWS(Workspace):
             self._compute_zmap()
         self.view.update()
 
+    def preview_stock(self, doc):
+        """Nur das Rohteil neu zeichnen (Text im freien Editor geändert, Bahn noch alt)."""
+        if doc is not self.doc or doc is None or doc.result is None:
+            return
+        self.view.stock = doc.result.stock
+        self.view.zmap = None
+        if self.view.mode == "work":
+            self._pending.start(150)
+        self.view.update()
+
     def set_program(self, doc):
         if getattr(self, "testing", False) or getattr(self, "playing", False):
             self.player_end_test()

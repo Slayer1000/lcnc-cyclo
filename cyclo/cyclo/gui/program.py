@@ -356,6 +356,7 @@ class ProgramWS(Workspace):
     title = _t("Programm")
     key = "program"
     textChanged = pyqtSignal()
+    recomputeRequested = pyqtSignal()  # Übersetzung/Bahn neu berechnen (nach freiem Texteditor)
 
     def __init__(self, ctrl, read_only=False):
         super().__init__(ctrl)
@@ -379,6 +380,15 @@ class ProgramWS(Workspace):
         self.btn_dialog.toggled.connect(self._dialog_mode_changed)
         self.btn_dialog.setVisible(not read_only)
         self.head_tools.insertWidget(0, self.btn_dialog)
+        self.btn_recalc = QPushButton(_t("Neu berechnen"))
+        self.btn_recalc.setToolTip(_t("Programm wurde im freien Texteditor geändert: Übersetzung, Bahn und "
+                                      "Simulation jetzt aktualisieren (geschieht sonst beim Einschalten des "
+                                      "Dialog-Editors und vor NC-Start)"))
+        self.btn_recalc.setStyleSheet("QPushButton{background:#f5c542;color:#000;font-weight:bold}")
+        self.btn_recalc.clicked.connect(self._request_recompute)
+        self.btn_recalc.hide()
+        self.head_tools.insertWidget(0, self.btn_recalc)
+        self._stale = False
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
@@ -622,8 +632,22 @@ class ProgramWS(Workspace):
     def dialog_enabled(self) -> bool:
         return (not self.read_only and self.btn_dialog.isChecked() and not (self.doc and self.doc.kind == "ngc"))
 
+    def show_stale(self, stale: bool):
+        """Hinweis: Text geändert, Rest noch nicht neu berechnet."""
+        self._stale = bool(stale)
+        self.btn_recalc.setVisible(self._stale and not self.read_only)
+        if self._stale:
+            self.set_status(_t("Geändert – Rohteil aktualisiert, Bahn und Simulation werden beim Einschalten "
+                               "des Dialog-Editors neu berechnet (oder „Neu berechnen“)."))
+
+    def _request_recompute(self):
+        self._timer.stop()
+        self.recomputeRequested.emit()
+
     def _dialog_mode_changed(self, on):
         on = self.dialog_enabled()
+        if on and getattr(self, "_stale", False):
+            self._request_recompute()  # nach freiem Bearbeiten: jetzt alles berechnen
         if on:
             self.edit.setReadOnly(True)
             self.edit.setTextInteractionFlags(Qt.TextSelectableByKeyboard | Qt.TextSelectableByMouse)

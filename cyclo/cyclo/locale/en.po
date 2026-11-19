@@ -1534,7 +1534,7 @@ msgstr "Bottom to top"
 msgid "Wechselnd"
 msgstr "Alternating"
 
-#: cyclo/dialog/catalog.py:277 cyclo/gui/mainwindow.py:1565
+#: cyclo/dialog/catalog.py:277 cyclo/gui/mainwindow.py:1589
 msgid "Drehzahl"
 msgstr "Spindle speed"
 
@@ -2082,7 +2082,7 @@ msgstr "Slot width Q219 smaller than tool diameter"
 msgid "Fase an den Ecken (Q220 < 0) wird noch als scharfe Ecke gefräst"
 msgstr "Chamfer at the corners (Q220 < 0) is still milled as a sharp corner"
 
-#: cyclo/dialog/cycles.py:133 cyclo/gui/cadws.py:307 cyclo/tooldb.py:73
+#: cyclo/dialog/cycles.py:133 cyclo/gui/cadws.py:320 cyclo/tooldb.py:73
 msgid "Geometrie"
 msgstr "Geometry"
 
@@ -2162,7 +2162,7 @@ msgstr "“{0}” is not a numeric value or Q parameter"
 msgid "Koordinate nicht verstanden: „{0}“ (z. B. X+10 IY-5)"
 msgstr "Coordinate not understood: “{0}” (e.g. X+10 IY-5)"
 
-#: cyclo/dialog/guided.py:173 cyclo/gui/program.py:814
+#: cyclo/dialog/guided.py:173 cyclo/gui/program.py:838
 msgid "Eingabe erforderlich"
 msgstr "Input required"
 
@@ -2570,7 +2570,7 @@ msgstr "Tool axis {0}: LinuxCNC length compensation currently only works in Z"
 msgid "T{0} steht nicht in der Werkzeugtabelle"
 msgstr "T{0} is not in the tool table"
 
-#: cyclo/dialog/translator.py:359 cyclo/gui/mainwindow.py:1661 cyclo/gui/mainwindow.py:1670
+#: cyclo/dialog/translator.py:359 cyclo/gui/mainwindow.py:1685 cyclo/gui/mainwindow.py:1694
 msgid "Werkzeug {0} ist keinem Platz zugeordnet (Tabellen → Platztabelle)"
 msgstr "Tool {0} is not assigned to a pocket (Tables → Pocket table)"
 
@@ -2778,7 +2778,7 @@ msgstr "Send"
 msgid "Nur speichern"
 msgstr "Save only"
 
-#: cyclo/gui/bugreportdlg.py:172 cyclo/gui/mainwindow.py:1497 cyclo/gui/mainwindow.py:1510
+#: cyclo/gui/bugreportdlg.py:172 cyclo/gui/mainwindow.py:1521 cyclo/gui/mainwindow.py:1534
 msgid "Abbrechen"
 msgstr "Cancel"
 
@@ -2830,7 +2830,7 @@ msgstr "The last session (started {0}) did not end cleanly. The operation log up
 msgid "CAD-Modell"
 msgstr "CAD model"
 
-#: cyclo/gui/cadws.py:230 cyclo/gui/mainwindow.py:1449
+#: cyclo/gui/cadws.py:230 cyclo/gui/mainwindow.py:1473
 msgid "Öffnen…"
 msgstr "Open…"
 
@@ -2850,25 +2850,17 @@ msgstr "All same Ø"
 msgid "Beim Anklicken einer Bohrung alle Bohrungen mit gleichem Durchmesser mitwählen"
 msgstr "When a hole is clicked, also select all holes with the same diameter"
 
-#: cyclo/gui/cadws.py:282
+#: cyclo/gui/cadws.py:293
 msgid "Werkzeugachse"
 msgstr "Tool axis"
 
-#: cyclo/gui/cadws.py:283
+#: cyclo/gui/cadws.py:294
 msgid "Drehung um Z"
 msgstr "Rotation about Z"
 
-#: cyclo/gui/cadws.py:284
+#: cyclo/gui/cadws.py:295
 msgid "Bezug am Modell"
 msgstr "Reference on the model"
-
-#: cyclo/gui/cadws.py:294
-msgid "liegt bei"
-msgstr "is at"
-
-#: cyclo/gui/cadws.py:299
-msgid "Rohteil (BLK FORM) aus Modell"
-msgstr "Workpiece blank (BLK FORM) from model"
 
 #: cyclo/gui/cadws.py:30
 msgid "Automatisch"
@@ -2878,17 +2870,25 @@ msgstr "Automatic"
 msgid "Bohrung"
 msgstr "Bore"
 
+#: cyclo/gui/cadws.py:305
+msgid "liegt bei"
+msgstr "is at"
+
 #: cyclo/gui/cadws.py:31 cyclo/gui/calibws.py:576
 msgid "Planfläche"
 msgstr "Reference face"
 
-#: cyclo/gui/cadws.py:31 cyclo/gui/cadws.py:464
+#: cyclo/gui/cadws.py:31 cyclo/gui/cadws.py:501
 msgid "Kontur"
 msgstr "Contour"
 
-#: cyclo/gui/cadws.py:316 cyclo/gui/cadws.py:536
-msgid "Fläche im Modell anklicken oder in der Liste wählen"
-msgstr "Click a face in the model or choose from the list"
+#: cyclo/gui/cadws.py:310
+msgid "Rohteil (BLK FORM) aus Modell…"
+msgstr "Workpiece blank (BLK FORM) from model…"
+
+#: cyclo/gui/cadws.py:311
+msgid "Rohteil als relativen Quader (Modell + Aufmaß) oder Quader fester Größe um das Modell legen, mit Vorschau"
+msgstr "Place the blank around the model as a relative box (model + stock) or a fixed-size box, with preview"
 
 #: cyclo/gui/cadws.py:32
 msgid "Modell +Z oben"
@@ -2902,17 +2902,9 @@ msgstr "Model −Z up"
 msgid "Modell +Y oben"
 msgstr "Model +Y up"
 
-#: cyclo/gui/cadws.py:321
-msgid "Zyklus für die gewählte Geometrie"
-msgstr "Cycle for the selected geometry"
-
-#: cyclo/gui/cadws.py:323
-msgid "Ins Programm"
-msgstr "Insert"
-
-#: cyclo/gui/cadws.py:325
-msgid "Zyklus mit den Werten aus dem Modell hinter dem Cursorsatz einfügen"
-msgstr "Insert the cycle with the values from the model after the block at the cursor"
+#: cyclo/gui/cadws.py:329 cyclo/gui/cadws.py:573
+msgid "Fläche im Modell anklicken oder in der Liste wählen"
+msgstr "Click a face in the model or choose from the list"
 
 #: cyclo/gui/cadws.py:33
 msgid "Modell −Y oben"
@@ -2926,6 +2918,18 @@ msgstr "Model +X up"
 msgid "Modell −X oben"
 msgstr "Model −X up"
 
+#: cyclo/gui/cadws.py:334
+msgid "Zyklus für die gewählte Geometrie"
+msgstr "Cycle for the selected geometry"
+
+#: cyclo/gui/cadws.py:336
+msgid "Ins Programm"
+msgstr "Insert"
+
+#: cyclo/gui/cadws.py:338
+msgid "Zyklus mit den Werten aus dem Modell hinter dem Cursorsatz einfügen"
+msgstr "Insert the cycle with the values from the model after the block at the cursor"
+
 #: cyclo/gui/cadws.py:34
 msgid "Ecke links vorne oben"
 msgstr "Front left top corner"
@@ -2933,14 +2937,6 @@ msgstr "Front left top corner"
 #: cyclo/gui/cadws.py:34
 msgid "Mitte oben"
 msgstr "Top centre"
-
-#: cyclo/gui/cadws.py:343
-msgid "CAD-Modell öffnen"
-msgstr "Open CAD model"
-
-#: cyclo/gui/cadws.py:343
-msgid "CAD ({0})"
-msgstr "CAD ({0})"
 
 #: cyclo/gui/cadws.py:35
 msgid "Ecke links vorne unten"
@@ -2950,139 +2946,147 @@ msgstr "Front left bottom corner"
 msgid "Modell-Nullpunkt"
 msgstr "Model origin"
 
-#: cyclo/gui/cadws.py:350
+#: cyclo/gui/cadws.py:361
+msgid "CAD-Modell öffnen"
+msgstr "Open CAD model"
+
+#: cyclo/gui/cadws.py:361
+msgid "CAD ({0})"
+msgstr "CAD ({0})"
+
+#: cyclo/gui/cadws.py:368
 msgid "Lade {0} über SolidCraft …"
 msgstr "Loading {0} via SolidCraft …"
 
-#: cyclo/gui/cadws.py:363
+#: cyclo/gui/cadws.py:381
 msgid "Nicht geladen: {0}"
 msgstr "Not loaded: {0}"
 
-#: cyclo/gui/cadws.py:364
+#: cyclo/gui/cadws.py:382
 msgid "CAD-Modell nicht geladen: {0}"
 msgstr "CAD model not loaded: {0}"
 
-#: cyclo/gui/cadws.py:375
+#: cyclo/gui/cadws.py:393
 msgid "{0} geladen"
 msgstr "{0} loaded"
 
-#: cyclo/gui/cadws.py:408
+#: cyclo/gui/cadws.py:426
 msgid "Lage: {0} · {1} · {2} bei X{3:g} Y{4:g} Z{5:g}"
 msgstr "Position: {0} · {1} · {2} at X{3:g} Y{4:g} Z{5:g}"
 
-#: cyclo/gui/cadws.py:411
+#: cyclo/gui/cadws.py:429
 msgid "Klicken zum Einstellen"
 msgstr "Click to adjust"
 
-#: cyclo/gui/cadws.py:440
+#: cyclo/gui/cadws.py:477
 msgid "Rohteil aus dem Modell gesetzt"
 msgstr "Workpiece blank set from the model"
 
-#: cyclo/gui/cadws.py:448
+#: cyclo/gui/cadws.py:485
 msgid "Bohrungen"
 msgstr "Holes"
 
-#: cyclo/gui/cadws.py:457
+#: cyclo/gui/cadws.py:494
 msgid "  · von unten"
 msgstr "  · from below"
 
-#: cyclo/gui/cadws.py:463
+#: cyclo/gui/cadws.py:500
 msgid "Taschen"
 msgstr "Pockets"
 
-#: cyclo/gui/cadws.py:464
+#: cyclo/gui/cadws.py:501
 msgid "Rechteck"
 msgstr "Rectangle"
 
-#: cyclo/gui/cadws.py:464
+#: cyclo/gui/cadws.py:501
 msgid "Kreis"
 msgstr "Circle"
 
-#: cyclo/gui/cadws.py:464 cyclo/gui/probews.py:70 cyclo/probing.py:222
+#: cyclo/gui/cadws.py:501 cyclo/gui/probews.py:70 cyclo/probing.py:222
 msgid "Nut"
 msgstr "Slot"
 
-#: cyclo/gui/cadws.py:471
+#: cyclo/gui/cadws.py:508
 msgid "Planflächen / Absätze"
 msgstr "Flat faces / shoulders"
 
-#: cyclo/gui/cadws.py:477
+#: cyclo/gui/cadws.py:514
 msgid "Im Programm übernommen"
 msgstr "Used in the program"
 
-#: cyclo/gui/cadws.py:500
+#: cyclo/gui/cadws.py:537
 msgid "Fläche {0}: {1} – keine passende Geometrie"
 msgstr "Face {0}: {1} – no matching geometry"
 
-#: cyclo/gui/cadws.py:547
+#: cyclo/gui/cadws.py:584
 msgid "{0} Bohrung(en) Ø{1}"
 msgstr "{0} hole(s) Ø{1}"
 
-#: cyclo/gui/cadws.py:551
+#: cyclo/gui/cadws.py:588
 msgid "251 Rechtecktasche"
 msgstr "251 Rectangular pocket"
 
-#: cyclo/gui/cadws.py:551
+#: cyclo/gui/cadws.py:588
 msgid "252 Kreistasche"
 msgstr "252 Circular pocket"
 
-#: cyclo/gui/cadws.py:551
+#: cyclo/gui/cadws.py:588
 msgid "253 Nut"
 msgstr "253 Slot"
 
-#: cyclo/gui/cadws.py:552 cyclo/gui/cadws.py:555
+#: cyclo/gui/cadws.py:589 cyclo/gui/cadws.py:592
 msgid "SL-Kontur (14/20/22)"
 msgstr "SL contour (14/20/22)"
 
-#: cyclo/gui/cadws.py:556
+#: cyclo/gui/cadws.py:593
 msgid "Tasche: {0}"
 msgstr "Pocket: {0}"
 
-#: cyclo/gui/cadws.py:558
+#: cyclo/gui/cadws.py:595
 msgid "232 Planen"
 msgstr "232 Face milling"
 
-#: cyclo/gui/cadws.py:559
+#: cyclo/gui/cadws.py:596
 msgid "Planfläche: {0}"
 msgstr "Flat face: {0}"
 
-#: cyclo/gui/cadws.py:562
+#: cyclo/gui/cadws.py:599
 msgid "SL-Kontur innen (14/20/22)"
 msgstr "SL contour inside (14/20/22)"
 
-#: cyclo/gui/cadws.py:563
+#: cyclo/gui/cadws.py:600
 msgid "Konturzug 25 (außen)"
 msgstr "Contour train 25 (outside)"
 
-#: cyclo/gui/cadws.py:563
+#: cyclo/gui/cadws.py:600
 msgid "Nur Kontur (LBL)"
 msgstr "Contour only (LBL)"
 
-#: cyclo/gui/cadws.py:565
+#: cyclo/gui/cadws.py:602
 msgid "Kontur: {0}"
 msgstr "Contour: {0}"
 
-#: cyclo/gui/cadws.py:578
+#: cyclo/gui/cadws.py:615
 msgid "Kontur-Tasche"
 msgstr "Contour pocket"
 
-#: cyclo/gui/cadws.py:603
+#: cyclo/gui/cadws.py:640
 msgid "Eingefügt: {0}"
 msgstr "Inserted: {0}"
 
-#: cyclo/gui/cadws.py:639
+#: cyclo/gui/cadws.py:676
 msgid "CAD-Modell nicht gefunden: {0}"
 msgstr "CAD model not found: {0}"
 
-#: cyclo/gui/cadws.py:670
+#: cyclo/gui/cadws.py:707
 msgid "Diese Geometrie gibt es im Modell so nicht mehr – Zyklus prüfen"
 msgstr "This geometry no longer exists in the model – check the cycle"
 
-#: cyclo/gui/cadws.py:679
+#: cyclo/gui/cadws.py:716
 msgid "CAD-Modell geändert: {0} übernommene Geometrie(n) nicht mehr gefunden – Zyklen prüfen"
 msgstr "CAD model changed: {0} geometry item(s) taken over no longer found – check the cycles"
 
-#: cyclo/gui/cadws.py:680
+#: cyclo/gui/cadws.py:717
 msgid "CAD-Modell-Datei wurde geändert – übernommene Werte prüfen"
 msgstr "The CAD model file has changed – check the values taken over"
 
@@ -3454,7 +3458,7 @@ msgstr "vc finishing"
 msgid "fz/f Schlichten"
 msgstr "fz/f finishing"
 
-#: cyclo/gui/cutdataws.py:26 cyclo/gui/mainwindow.py:1416
+#: cyclo/gui/cutdataws.py:26 cyclo/gui/mainwindow.py:1433
 msgid "Schnittdaten"
 msgstr "Cutting data"
 
@@ -3486,7 +3490,7 @@ msgstr "Material groups"
 msgid "{0}: keine Zahl"
 msgstr "{0}: not a number"
 
-#: cyclo/gui/cycleform.py:155 cyclo/gui/mainwindow.py:1456
+#: cyclo/gui/cycleform.py:155 cyclo/gui/mainwindow.py:1480
 msgid "Formular"
 msgstr "Form"
 
@@ -3550,7 +3554,7 @@ msgstr "Confirm"
 msgid "Eingaben prüfen und NC-Satz abschließen (Strg+Enter)"
 msgstr "Check entries and finish the NC block (Ctrl+Enter)"
 
-#: cyclo/gui/cycleform.py:238 cyclo/gui/halplan.py:353 cyclo/gui/mainwindow.py:1406
+#: cyclo/gui/cycleform.py:238 cyclo/gui/halplan.py:353 cyclo/gui/mainwindow.py:1423
 msgid "Verwerfen"
 msgstr "Discard"
 
@@ -3714,11 +3718,11 @@ msgstr "Status"
 msgid "Rechner"
 msgstr "Calculator"
 
-#: cyclo/gui/frame.py:640 cyclo/gui/mainwindow.py:1794
+#: cyclo/gui/frame.py:640 cyclo/gui/mainwindow.py:1827
 msgid "NOT-AUS"
 msgstr "E-STOP"
 
-#: cyclo/gui/frame.py:642 cyclo/gui/mainwindow.py:1214 cyclo/gui/mainwindow.py:1218
+#: cyclo/gui/frame.py:642 cyclo/gui/mainwindow.py:1231 cyclo/gui/mainwindow.py:1235
 msgid "Maschine"
 msgstr "Machine"
 
@@ -3730,7 +3734,7 @@ msgstr "Spindle clockwise (M3)"
 msgid "Spindel links (M4)"
 msgstr "Spindle counter-clockwise (M4)"
 
-#: cyclo/gui/frame.py:65 cyclo/gui/mainwindow.py:1455 cyclo/gui/program.py:888
+#: cyclo/gui/frame.py:65 cyclo/gui/mainwindow.py:1479 cyclo/gui/program.py:912
 msgid "Tastatur"
 msgstr "Keyboard"
 
@@ -4266,107 +4270,115 @@ msgstr "Cancel dialog / delete block"
 msgid "Auswahlliste / Satz ändern"
 msgstr "Selection list / edit block"
 
-#: cyclo/gui/mainwindow.py:1043
+#: cyclo/gui/mainwindow.py:1002
+msgid "Satzvorlauf abgebrochen"
+msgstr "Block scan cancelled"
+
+#: cyclo/gui/mainwindow.py:1013
+msgid "Satzvorlauf: Start ab Satz {0}"
+msgstr "Block scan: start at block {0}"
+
+#: cyclo/gui/mainwindow.py:1060
 msgid "Erst Referenz anfahren"
 msgstr "Home the machine first"
 
-#: cyclo/gui/mainwindow.py:1046
+#: cyclo/gui/mainwindow.py:1063
 msgid "Steuerung arbeitet – Antasten nicht möglich"
 msgstr "Control is busy – probing not possible"
 
-#: cyclo/gui/mainwindow.py:1049
+#: cyclo/gui/mainwindow.py:1066
 msgid "Kein Tastsystem eingewechselt (Werkzeug {0}, Typ Tastsystem)"
 msgstr "No touch probe in the spindle (tool {0}, type touch probe)"
 
-#: cyclo/gui/mainwindow.py:1054
+#: cyclo/gui/mainwindow.py:1071
 msgid "Antasten gestartet"
 msgstr "Probing started"
 
-#: cyclo/gui/mainwindow.py:1059
+#: cyclo/gui/mainwindow.py:1076
 msgid "Antasten abgebrochen"
 msgstr "Probing aborted"
 
-#: cyclo/gui/mainwindow.py:1093
+#: cyclo/gui/mainwindow.py:1110
 msgid "Keine Achse zum Übernehmen gewählt"
 msgstr "No axis selected to apply"
 
-#: cyclo/gui/mainwindow.py:1100
+#: cyclo/gui/mainwindow.py:1117
 msgid "Kein Tastsystem eingewechselt"
 msgstr "No touch probe in the spindle"
 
-#: cyclo/gui/mainwindow.py:1104
+#: cyclo/gui/mainwindow.py:1121
 msgid "Tastsystem {0}: Radius R = {1:.4f} gespeichert"
 msgstr "Touch probe {0}: radius R = {1:.4f} saved"
 
-#: cyclo/gui/mainwindow.py:1107
+#: cyclo/gui/mainwindow.py:1124
 msgid "Tastsystem {0}: Länge L = {1:.4f} gespeichert"
 msgstr "Touch probe {0}: length L = {1:.4f} saved"
 
-#: cyclo/gui/mainwindow.py:113 cyclo/gui/workspaces.py:186
+#: cyclo/gui/mainwindow.py:115 cyclo/gui/workspaces.py:186
 msgid "Programme"
 msgstr "Programs"
 
-#: cyclo/gui/mainwindow.py:1152
+#: cyclo/gui/mainwindow.py:1169
 msgid "Zeile enthält keinen G-Code"
 msgstr "Line contains no G-code"
 
-#: cyclo/gui/mainwindow.py:1168
+#: cyclo/gui/mainwindow.py:1185
 msgid "Satz erzeugt keinen G-Code"
 msgstr "Block produces no G-code"
 
-#: cyclo/gui/mainwindow.py:1178
+#: cyclo/gui/mainwindow.py:1195
 msgid "Einstellungen"
 msgstr "Settings"
 
-#: cyclo/gui/mainwindow.py:1192 cyclo/gui/mainwindow.py:1199
+#: cyclo/gui/mainwindow.py:1209 cyclo/gui/mainwindow.py:1216
 msgid "Darstellung"
 msgstr "Appearance"
 
-#: cyclo/gui/mainwindow.py:1194
+#: cyclo/gui/mainwindow.py:1211
 msgid "Hell"
 msgstr "Light"
 
-#: cyclo/gui/mainwindow.py:1194
+#: cyclo/gui/mainwindow.py:1211
 msgid "Dunkelmodus"
 msgstr "Dark mode"
 
-#: cyclo/gui/mainwindow.py:1200
+#: cyclo/gui/mainwindow.py:1217
 msgid "Schriftgröße"
 msgstr "Font size"
 
-#: cyclo/gui/mainwindow.py:1207 cyclo/gui/mainwindow.py:1313
+#: cyclo/gui/mainwindow.py:1224 cyclo/gui/mainwindow.py:1330
 msgid "Sprache"
 msgstr "Language"
 
-#: cyclo/gui/mainwindow.py:1215
+#: cyclo/gui/mainwindow.py:1232
 msgid "Maschinenparameter…"
 msgstr "Machine parameters…"
 
-#: cyclo/gui/mainwindow.py:1224
+#: cyclo/gui/mainwindow.py:1241
 msgid "HAL-Plan (Blockschaltbild)…"
 msgstr "HAL plan (block diagram)…"
 
-#: cyclo/gui/mainwindow.py:1224
+#: cyclo/gui/mainwindow.py:1241
 msgid "HAL-Plan (Beispiel)…"
 msgstr "HAL plan (example)…"
 
-#: cyclo/gui/mainwindow.py:123
+#: cyclo/gui/mainwindow.py:125
 msgid "Beispiele"
 msgstr "Examples"
 
-#: cyclo/gui/mainwindow.py:1242
+#: cyclo/gui/mainwindow.py:1259
 msgid "Diagnose"
 msgstr "Diagnostics"
 
-#: cyclo/gui/mainwindow.py:1245
+#: cyclo/gui/mainwindow.py:1262
 msgid "Matrixtastatur testen…"
 msgstr "Test matrix keyboard…"
 
-#: cyclo/gui/mainwindow.py:1247
+#: cyclo/gui/mainwindow.py:1264
 msgid "Maschinentastatur"
 msgstr "Machine keyboard"
 
-#: cyclo/gui/mainwindow.py:1312
+#: cyclo/gui/mainwindow.py:1329
 msgid ""
 "Die Sprache wechselt beim Neustart der Oberfläche. LinuxCNC läuft weiter.\n"
 "\n"
@@ -4376,41 +4388,41 @@ msgstr ""
 "\n"
 "Restart now?"
 
-#: cyclo/gui/mainwindow.py:1323
+#: cyclo/gui/mainwindow.py:1340
 msgid "LCNC-Cyclo – LCNC-Cyclo-Oberfläche für LinuxCNC"
 msgstr "LCNC-Cyclo – LCNC-Cyclo user interface for LinuxCNC"
 
-#: cyclo/gui/mainwindow.py:1379 cyclo/gui/workspaces.py:370
+#: cyclo/gui/mainwindow.py:1396 cyclo/gui/workspaces.py:370
 msgid "Startmenü"
 msgstr "Start menu"
 
-#: cyclo/gui/mainwindow.py:1383
+#: cyclo/gui/mainwindow.py:1400
 msgid "Dateiverwaltung"
 msgstr "File manager"
 
-#: cyclo/gui/mainwindow.py:1385
+#: cyclo/gui/mainwindow.py:1402
 msgid "Öffnen (Programmieren)"
 msgstr "Open (Programming)"
 
-#: cyclo/gui/mainwindow.py:1386
+#: cyclo/gui/mainwindow.py:1403
 msgid "Wählen (Programmlauf)"
 msgstr "Select (Program run)"
 
-#: cyclo/gui/mainwindow.py:1387
+#: cyclo/gui/mainwindow.py:1404
 msgid "Favorit ☆/★"
 msgstr "Favorite ☆/★"
 
-#: cyclo/gui/mainwindow.py:1388 cyclo/gui/mainwindow.py:1403 cyclo/gui/workspaces.py:290
+#: cyclo/gui/mainwindow.py:1405 cyclo/gui/mainwindow.py:1420 cyclo/gui/workspaces.py:290
 msgid "Löschen"
 msgstr "Delete"
 
-#: cyclo/gui/mainwindow.py:1389
+#: cyclo/gui/mainwindow.py:1406
 msgid ""
 "Wieder-\n"
 "herstellen"
 msgstr "Restore"
 
-#: cyclo/gui/mainwindow.py:1390
+#: cyclo/gui/mainwindow.py:1407
 msgid ""
 "Papierkorb\n"
 "leeren"
@@ -4418,15 +4430,15 @@ msgstr ""
 "Empty\n"
 "trash"
 
-#: cyclo/gui/mainwindow.py:1391
+#: cyclo/gui/mainwindow.py:1408
 msgid "Ordner…"
 msgstr "Folder…"
 
-#: cyclo/gui/mainwindow.py:1400 cyclo/gui/tooltables.py:40 cyclo/gui/tooltables.py:563
+#: cyclo/gui/mainwindow.py:1417 cyclo/gui/tooltables.py:40 cyclo/gui/tooltables.py:563
 msgid "Werkzeugverwaltung"
 msgstr "Tool management"
 
-#: cyclo/gui/mainwindow.py:1401
+#: cyclo/gui/mainwindow.py:1418
 msgid ""
 "Neues\n"
 "Werkzeug"
@@ -4434,11 +4446,11 @@ msgstr ""
 "New\n"
 "tool"
 
-#: cyclo/gui/mainwindow.py:1402
+#: cyclo/gui/mainwindow.py:1419
 msgid "Kopieren"
 msgstr "Copy"
 
-#: cyclo/gui/mainwindow.py:1404
+#: cyclo/gui/mainwindow.py:1421
 msgid ""
 "Platz\n"
 "zuweisen…"
@@ -4446,7 +4458,7 @@ msgstr ""
 "Assign\n"
 "pocket…"
 
-#: cyclo/gui/mainwindow.py:1405
+#: cyclo/gui/mainwindow.py:1422
 msgid ""
 "Werkzeuge\n"
 "importieren…"
@@ -4454,11 +4466,11 @@ msgstr ""
 "Import\n"
 "tools…"
 
-#: cyclo/gui/mainwindow.py:1409 cyclo/gui/tooltables.py:597
+#: cyclo/gui/mainwindow.py:1426 cyclo/gui/tooltables.py:597
 msgid "Platztabelle"
 msgstr "Pocket table"
 
-#: cyclo/gui/mainwindow.py:1410
+#: cyclo/gui/mainwindow.py:1427
 msgid ""
 "Werkzeug\n"
 "zuweisen…"
@@ -4466,11 +4478,11 @@ msgstr ""
 "Assign\n"
 "tool…"
 
-#: cyclo/gui/mainwindow.py:1411
+#: cyclo/gui/mainwindow.py:1428
 msgid "Platz leeren"
 msgstr "Clear pocket"
 
-#: cyclo/gui/mainwindow.py:1417
+#: cyclo/gui/mainwindow.py:1434
 msgid ""
 "Zeile\n"
 "einfügen"
@@ -4478,7 +4490,7 @@ msgstr ""
 "Insert\n"
 "row"
 
-#: cyclo/gui/mainwindow.py:1418
+#: cyclo/gui/mainwindow.py:1435
 msgid ""
 "Zeile\n"
 "löschen"
@@ -4486,7 +4498,7 @@ msgstr ""
 "Delete\n"
 "row"
 
-#: cyclo/gui/mainwindow.py:1419
+#: cyclo/gui/mainwindow.py:1436
 msgid ""
 "Importieren\n"
 "(.TAB/.CDT)…"
@@ -4494,7 +4506,7 @@ msgstr ""
 "Import\n"
 "(.TAB/.CDT)…"
 
-#: cyclo/gui/mainwindow.py:1420
+#: cyclo/gui/mainwindow.py:1437
 msgid ""
 "Exportieren\n"
 "(.TAB)…"
@@ -4502,11 +4514,11 @@ msgstr ""
 "Export\n"
 "(.TAB)…"
 
-#: cyclo/gui/mainwindow.py:1425 cyclo/gui/presetws.py:41
+#: cyclo/gui/mainwindow.py:1442 cyclo/gui/presetws.py:41
 msgid "Bezugspunkte"
 msgstr "Datums"
 
-#: cyclo/gui/mainwindow.py:1426
+#: cyclo/gui/mainwindow.py:1443
 msgid ""
 "Bezugspunkt\n"
 "aktivieren"
@@ -4514,7 +4526,7 @@ msgstr ""
 "Activate\n"
 "datum"
 
-#: cyclo/gui/mainwindow.py:1427
+#: cyclo/gui/mainwindow.py:1444
 msgid ""
 "Zeile\n"
 "zurücksetzen"
@@ -4522,7 +4534,7 @@ msgstr ""
 "Reset\n"
 "row"
 
-#: cyclo/gui/mainwindow.py:1444
+#: cyclo/gui/mainwindow.py:1468
 msgid ""
 "CAD-\n"
 "Modell"
@@ -4530,19 +4542,19 @@ msgstr ""
 "CAD\n"
 "model"
 
-#: cyclo/gui/mainwindow.py:1448 cyclo/gui/mainwindow.py:1384
+#: cyclo/gui/mainwindow.py:1472 cyclo/gui/mainwindow.py:1401
 msgid "Hinzufügen"
 msgstr "Add"
 
-#: cyclo/gui/mainwindow.py:1450 cyclo/gui/mainwindow.py:1492 cyclo/gui/mainwindow.py:1407
+#: cyclo/gui/mainwindow.py:1474 cyclo/gui/mainwindow.py:1516 cyclo/gui/mainwindow.py:1424
 msgid "Speichern"
 msgstr "Save"
 
-#: cyclo/gui/mainwindow.py:1451 cyclo/gui/paramdialog.py:98
+#: cyclo/gui/mainwindow.py:1475 cyclo/gui/paramdialog.py:98
 msgid "Schließen"
 msgstr "Close"
 
-#: cyclo/gui/mainwindow.py:1453
+#: cyclo/gui/mainwindow.py:1477
 msgid ""
 "NC-Funktion\n"
 "einfügen"
@@ -4550,7 +4562,7 @@ msgstr ""
 "Insert\n"
 "NC function"
 
-#: cyclo/gui/mainwindow.py:1454
+#: cyclo/gui/mainwindow.py:1478
 msgid ""
 "Programm-\n"
 "Test"
@@ -4558,7 +4570,7 @@ msgstr ""
 "Program\n"
 "test"
 
-#: cyclo/gui/mainwindow.py:1458
+#: cyclo/gui/mainwindow.py:1482
 msgid ""
 "Satznummern\n"
 "neu"
@@ -4566,7 +4578,7 @@ msgstr ""
 "Renumber\n"
 "blocks"
 
-#: cyclo/gui/mainwindow.py:1459
+#: cyclo/gui/mainwindow.py:1483
 msgid ""
 "Im Programm-\n"
 "lauf wählen"
@@ -4574,27 +4586,27 @@ msgstr ""
 "Select in\n"
 "program run"
 
-#: cyclo/gui/mainwindow.py:1467 cyclo/gui/simulation.py:536
+#: cyclo/gui/mainwindow.py:1491 cyclo/gui/simulation.py:536
 msgid "Simulation"
 msgstr "Simulation"
 
-#: cyclo/gui/mainwindow.py:1481 cyclo/gui/program.py:366 cyclo/gui/program.py:450
+#: cyclo/gui/mainwindow.py:1505 cyclo/gui/program.py:367 cyclo/gui/program.py:460
 msgid "Dialog"
 msgstr "Dialog"
 
-#: cyclo/gui/mainwindow.py:1484 cyclo/machineparams.py:156 cyclo/machineparams.py:158
+#: cyclo/gui/mainwindow.py:1508 cyclo/machineparams.py:156 cyclo/machineparams.py:158
 msgid "Handbetrieb"
 msgstr "Manual operation"
 
-#: cyclo/gui/mainwindow.py:1490
+#: cyclo/gui/mainwindow.py:1514
 msgid "Satz ausführen (NC-Start)"
 msgstr "Execute block (NC start)"
 
-#: cyclo/gui/mainwindow.py:1494 cyclo/gui/probews.py:292
+#: cyclo/gui/mainwindow.py:1518 cyclo/gui/probews.py:292
 msgid "Antasten"
 msgstr "Probing"
 
-#: cyclo/gui/mainwindow.py:1496
+#: cyclo/gui/mainwindow.py:1520
 msgid ""
 "Antasten\n"
 "starten"
@@ -4602,7 +4614,7 @@ msgstr ""
 "Start\n"
 "probing"
 
-#: cyclo/gui/mainwindow.py:1500
+#: cyclo/gui/mainwindow.py:1524
 msgid ""
 "Kalibrierung\n"
 "speichern"
@@ -4610,7 +4622,7 @@ msgstr ""
 "Save\n"
 "calibration"
 
-#: cyclo/gui/mainwindow.py:1501 cyclo/gui/mainwindow.py:1512
+#: cyclo/gui/mainwindow.py:1525 cyclo/gui/mainwindow.py:1536
 msgid ""
 "Tastsystem\n"
 "einwechseln"
@@ -4618,35 +4630,35 @@ msgstr ""
 "Load\n"
 "touch probe"
 
-#: cyclo/gui/mainwindow.py:1503
+#: cyclo/gui/mainwindow.py:1527
 msgid "Referenz anfahren"
 msgstr "Reference axes"
 
-#: cyclo/gui/mainwindow.py:1504
+#: cyclo/gui/mainwindow.py:1528
 msgid "Alle Achsen"
 msgstr "All axes"
 
-#: cyclo/gui/mainwindow.py:1506 cyclo/machineparams.py:185
+#: cyclo/gui/mainwindow.py:1530 cyclo/machineparams.py:185
 msgid "Achse {0}"
 msgstr "Axis {0}"
 
-#: cyclo/gui/mainwindow.py:1519
+#: cyclo/gui/mainwindow.py:1543
 msgid "Einzelsatz"
 msgstr "Single block"
 
-#: cyclo/gui/mainwindow.py:1521
+#: cyclo/gui/mainwindow.py:1545
 msgid "Halt bei M1"
 msgstr "Stop at M1"
 
-#: cyclo/gui/mainwindow.py:1526
+#: cyclo/gui/mainwindow.py:1550
 msgid "Programm wählen…"
 msgstr "Select program…"
 
-#: cyclo/gui/mainwindow.py:1529
+#: cyclo/gui/mainwindow.py:1553
 msgid "Überspringen /"
 msgstr "Skip /"
 
-#: cyclo/gui/mainwindow.py:1530
+#: cyclo/gui/mainwindow.py:1554
 msgid ""
 "GOTO\n"
 "Satznummer"
@@ -4654,7 +4666,7 @@ msgstr ""
 "GOTO\n"
 "block number"
 
-#: cyclo/gui/mainwindow.py:1532
+#: cyclo/gui/mainwindow.py:1556
 msgid ""
 "Öffnen im\n"
 "Editor"
@@ -4662,19 +4674,19 @@ msgstr ""
 "Open in\n"
 "editor"
 
-#: cyclo/gui/mainwindow.py:1533
+#: cyclo/gui/mainwindow.py:1557
 msgid "Interner Stopp"
 msgstr "Internal stop"
 
-#: cyclo/gui/mainwindow.py:1552
+#: cyclo/gui/mainwindow.py:1576
 msgid "kontinuierlich"
 msgstr "continuous"
 
-#: cyclo/gui/mainwindow.py:1554
+#: cyclo/gui/mainwindow.py:1578
 msgid " Schritt:"
 msgstr " Step:"
 
-#: cyclo/gui/mainwindow.py:1566 cyclo/gui/mainwindow.py:1499 cyclo/gui/mainwindow.py:1429
+#: cyclo/gui/mainwindow.py:1590 cyclo/gui/mainwindow.py:1523 cyclo/gui/mainwindow.py:1446
 msgid ""
 "Bezugspunkt\n"
 "setzen"
@@ -4682,7 +4694,7 @@ msgstr ""
 "Set\n"
 "datum"
 
-#: cyclo/gui/mainwindow.py:1567
+#: cyclo/gui/mainwindow.py:1591
 msgid ""
 "Bezugspunkt-\n"
 "verwaltung"
@@ -4690,119 +4702,119 @@ msgstr ""
 "Datum\n"
 "management"
 
-#: cyclo/gui/mainwindow.py:1576
+#: cyclo/gui/mainwindow.py:1600
 msgid "Ausgeblendete Sätze (/) werden übersprungen"
 msgstr "Hidden blocks (/) are skipped"
 
-#: cyclo/gui/mainwindow.py:1577
+#: cyclo/gui/mainwindow.py:1601
 msgid "Ausgeblendete Sätze (/) werden ausgeführt"
 msgstr "Hidden blocks (/) are executed"
 
-#: cyclo/gui/mainwindow.py:1580
+#: cyclo/gui/mainwindow.py:1604
 msgid "GOTO Satznummer"
 msgstr "GOTO block number"
 
-#: cyclo/gui/mainwindow.py:1580
+#: cyclo/gui/mainwindow.py:1604
 msgid "Satznummer:"
 msgstr "Block number:"
 
-#: cyclo/gui/mainwindow.py:1590
+#: cyclo/gui/mainwindow.py:1614
 msgid "Satz {0} nicht gefunden"
 msgstr "Block {0} not found"
 
-#: cyclo/gui/mainwindow.py:1601
+#: cyclo/gui/mainwindow.py:1625
 msgid "Programm ab Satz {0} starten."
 msgstr "Start the program at block {0}."
 
-#: cyclo/gui/mainwindow.py:1602
+#: cyclo/gui/mainwindow.py:1626
 msgid "Zuerst wird angefahren (MDI):"
 msgstr "First the following approach is executed (MDI):"
 
-#: cyclo/gui/mainwindow.py:1603
+#: cyclo/gui/mainwindow.py:1627
 msgid "Danach läuft das Programm ab diesem Satz. Override auf niedrige Werte stellen und die Anfahrbewegung beobachten."
 msgstr "Then the program runs from this block. Set the overrides low and watch the approach movement."
 
-#: cyclo/gui/mainwindow.py:1604
+#: cyclo/gui/mainwindow.py:1628
 msgid "Jetzt starten?"
 msgstr "Start now?"
 
-#: cyclo/gui/mainwindow.py:1605 cyclo/gui/mainwindow.py:1531
+#: cyclo/gui/mainwindow.py:1629 cyclo/gui/mainwindow.py:1555
 msgid "Satzvorlauf"
 msgstr "Block scan"
 
-#: cyclo/gui/mainwindow.py:1650 cyclo/gui/ncinsert.py:74 cyclo/gui/workspaces.py:127
+#: cyclo/gui/mainwindow.py:1674 cyclo/gui/ncinsert.py:74 cyclo/gui/workspaces.py:127
 msgid "Werkzeug"
 msgstr "Tool"
 
-#: cyclo/gui/mainwindow.py:1650
+#: cyclo/gui/mainwindow.py:1674
 msgid "Werkzeugnummer oder Name:"
 msgstr "Tool number or name:"
 
-#: cyclo/gui/mainwindow.py:1656
+#: cyclo/gui/mainwindow.py:1680
 msgid "Werkzeug „{0}“ nicht gefunden"
 msgstr "Tool “{0}” not found"
 
-#: cyclo/gui/mainwindow.py:1730
+#: cyclo/gui/mainwindow.py:1754
 msgid "(kein Programm)"
 msgstr "(no program)"
 
-#: cyclo/gui/mainwindow.py:1796
+#: cyclo/gui/mainwindow.py:1829
 msgid "Maschine AUS"
 msgstr "Machine OFF"
 
-#: cyclo/gui/mainwindow.py:1798
+#: cyclo/gui/mainwindow.py:1831
 msgid "Referenz fehlt"
 msgstr "Not referenced"
 
-#: cyclo/gui/mainwindow.py:1800 cyclo/gui/workspaces.py:144
+#: cyclo/gui/mainwindow.py:1833 cyclo/gui/workspaces.py:144
 msgid "Bereit"
 msgstr "Ready"
 
-#: cyclo/gui/mainwindow.py:1801 cyclo/gui/mainwindow.py:1802
+#: cyclo/gui/mainwindow.py:1834 cyclo/gui/mainwindow.py:1835
 msgid "Programm läuft"
 msgstr "Program running"
 
-#: cyclo/gui/mainwindow.py:1801
+#: cyclo/gui/mainwindow.py:1834
 msgid "Unterbrochen"
 msgstr "Interrupted"
 
-#: cyclo/gui/mainwindow.py:1890
+#: cyclo/gui/mainwindow.py:1923
 msgid "Einstellungen nicht gespeichert: {0}"
 msgstr "Settings not saved: {0}"
 
-#: cyclo/gui/mainwindow.py:1899 cyclo/gui/mainwindow.py:1902
+#: cyclo/gui/mainwindow.py:1932 cyclo/gui/mainwindow.py:1935
 msgid "Taschenrechner"
 msgstr "Calculator"
 
-#: cyclo/gui/mainwindow.py:1899
+#: cyclo/gui/mainwindow.py:1932
 msgid "Formel (z. B. 25*SIN(30) + SQRT(16)):"
 msgstr "Formula (e.g. 25*SIN(30) + SQRT(16)):"
 
-#: cyclo/gui/mainwindow.py:1902
+#: cyclo/gui/mainwindow.py:1935
 msgid "Ungültig"
 msgstr "Invalid"
 
-#: cyclo/gui/mainwindow.py:1922
+#: cyclo/gui/mainwindow.py:1955
 msgid "Maschinentastatur {0}{1}"
 msgstr "Machine keyboard {0}{1}"
 
-#: cyclo/gui/mainwindow.py:1924
+#: cyclo/gui/mainwindow.py:1957
 msgid "Maschinentastatur verbunden: {0}"
 msgstr "Machine keyboard connected: {0}"
 
-#: cyclo/gui/mainwindow.py:1962
+#: cyclo/gui/mainwindow.py:1995
 msgid "{0}: nur in Programmieren oder MDI"
 msgstr "{0}: only in Programming or MDI"
 
-#: cyclo/gui/mainwindow.py:1986
+#: cyclo/gui/mainwindow.py:2019
 msgid "Taste {0}: ohne Funktion"
 msgstr "Key {0}: no function"
 
-#: cyclo/gui/mainwindow.py:2007
+#: cyclo/gui/mainwindow.py:2040
 msgid "Ist-Position übernehmen: zuerst die Achstaste drücken (z. B. X)"
 msgstr "Capture actual position: press the axis key first (e.g. X)"
 
-#: cyclo/gui/mainwindow.py:203
+#: cyclo/gui/mainwindow.py:205
 msgid ""
 "(MDI: Satz mit NC-Start ausfuehren)\n"
 "G54\n"
@@ -4814,43 +4826,43 @@ msgstr ""
 "G0 G53 Z0\n"
 "G28.1\n"
 
-#: cyclo/gui/mainwindow.py:2056
+#: cyclo/gui/mainwindow.py:2089
 msgid "Programm öffnen"
 msgstr "Open program"
 
-#: cyclo/gui/mainwindow.py:2057
+#: cyclo/gui/mainwindow.py:2090
 msgid "NC-Programme (*.h *.H *.ngc *.nc);;Alle (*)"
 msgstr "NC programs (*.h *.H *.ngc *.nc);;All (*)"
 
-#: cyclo/gui/mainwindow.py:2062
+#: cyclo/gui/mainwindow.py:2095
 msgid "Ordner"
 msgstr "Folder"
 
-#: cyclo/gui/mainwindow.py:210
+#: cyclo/gui/mainwindow.py:212
 msgid "Bezugspunkte nicht gelesen: {0}"
 msgstr "Datums not read: {0}"
 
-#: cyclo/gui/mainwindow.py:253 cyclo/gui/mainwindow.py:307
+#: cyclo/gui/mainwindow.py:255 cyclo/gui/mainwindow.py:309
 msgid "Werkzeuglängenkorrektur für T{0} eingeschaltet (G43, L={1:g})"
 msgstr "Tool length compensation for T{0} switched on (G43, L={1:g})"
 
-#: cyclo/gui/mainwindow.py:259
+#: cyclo/gui/mainwindow.py:261
 msgid "Maschine einschalten, um Bezugspunkte zu ändern"
 msgstr "Switch the machine on to change datums"
 
-#: cyclo/gui/mainwindow.py:262
+#: cyclo/gui/mainwindow.py:264
 msgid "Steuerung arbeitet – Bezugspunkte erst nach Programmende ändern"
 msgstr "Control is busy – change datums only after program end"
 
-#: cyclo/gui/mainwindow.py:272
+#: cyclo/gui/mainwindow.py:274
 msgid "Bezugspunkt {0} ({1}) aktiviert"
 msgstr "Datum {0} ({1}) activated"
 
-#: cyclo/gui/mainwindow.py:315
+#: cyclo/gui/mainwindow.py:317
 msgid "Bezugspunkt {} ({}) gesetzt: {}"
 msgstr "Datum {} ({}) set: {}"
 
-#: cyclo/gui/mainwindow.py:404
+#: cyclo/gui/mainwindow.py:406
 msgid "Schnittdaten nicht lesbar: {0}"
 msgstr "Cutting data not readable: {0}"
 
@@ -4870,7 +4882,7 @@ msgstr ""
 "Program\n"
 "run"
 
-#: cyclo/gui/mainwindow.py:446
+#: cyclo/gui/mainwindow.py:448
 msgid "Werkzeugvermessung ist ausgeschaltet ([CYCLO] PRESETTER_DIR)"
 msgstr "Tool presetting is switched off ([CYCLO] PRESETTER_DIR)"
 
@@ -4882,109 +4894,101 @@ msgstr "Files"
 msgid "Tabellen"
 msgstr "Tables"
 
-#: cyclo/gui/mainwindow.py:45 cyclo/gui/mainwindow.py:1445 cyclo/gui/mainwindow.py:1734
+#: cyclo/gui/mainwindow.py:45 cyclo/gui/mainwindow.py:1469 cyclo/gui/mainwindow.py:1758
 msgid "Programmieren"
 msgstr "Programming"
 
-#: cyclo/gui/mainwindow.py:453
+#: cyclo/gui/mainwindow.py:455
 msgid "Werkzeugvermessung: keine neuen Messdaten in {0}"
 msgstr "Tool presetting: no new data in {0}"
-
-#: cyclo/gui/mainwindow.py:459
-msgid "Neue Messdaten vom Voreinstellgerät – werden übernommen, sobald die Steuerung steht und die Werkzeugverwaltung gespeichert ist"
-msgstr "New presetter data – will be applied once the control is idle and the tool management is saved"
 
 #: cyclo/gui/mainwindow.py:46 cyclo/gui/mainwindow.py:42 cyclo/gui/workspaces.py:146
 msgid "Manuell"
 msgstr "Manual"
 
-#: cyclo/gui/mainwindow.py:46 cyclo/gui/mainwindow.py:1523 cyclo/gui/workspaces.py:146
+#: cyclo/gui/mainwindow.py:46 cyclo/gui/mainwindow.py:1547 cyclo/gui/workspaces.py:146
 msgid "Programmlauf"
 msgstr "Program run"
 
-#: cyclo/gui/mainwindow.py:469
+#: cyclo/gui/mainwindow.py:461
+msgid "Neue Messdaten vom Voreinstellgerät – werden übernommen, sobald die Steuerung steht und die Werkzeugverwaltung gespeichert ist"
+msgstr "New presetter data – will be applied once the control is idle and the tool management is saved"
+
+#: cyclo/gui/mainwindow.py:471
 msgid "Werkzeugvermessung {0}: {1}"
 msgstr "Tool presetting {0}: {1}"
 
-#: cyclo/gui/mainwindow.py:479
+#: cyclo/gui/mainwindow.py:481
 msgid "Werkzeugdaten nicht gespeichert: {0}"
 msgstr "Tool data not saved: {0}"
 
-#: cyclo/gui/mainwindow.py:482
+#: cyclo/gui/mainwindow.py:484
 msgid "Werkzeugvermessung: "
 msgstr "Tool presetting: "
 
-#: cyclo/gui/mainwindow.py:485
+#: cyclo/gui/mainwindow.py:487
 msgid "Das eingewechselte Werkzeug wurde neu vermessen – Korrektur mit G43 neu aktivieren"
 msgstr "The tool in the spindle was re-measured – reactivate the offset with G43"
 
-#: cyclo/gui/mainwindow.py:492
+#: cyclo/gui/mainwindow.py:494
 msgid "Kalibrieraufbau nicht gespeichert: {0}"
 msgstr "Calibration set-up not saved: {0}"
 
-#: cyclo/gui/mainwindow.py:534 cyclo/gui/mainwindow.py:543
+#: cyclo/gui/mainwindow.py:536 cyclo/gui/mainwindow.py:545
 msgid "Neue Datei"
 msgstr "New file"
 
-#: cyclo/gui/mainwindow.py:534
+#: cyclo/gui/mainwindow.py:536
 msgid "Programmname (Dialog .h oder G-Code .ngc):"
 msgstr "Program name (Dialog .h or G-code .ngc):"
 
-#: cyclo/gui/mainwindow.py:543
+#: cyclo/gui/mainwindow.py:545
 msgid "Datei existiert bereits."
 msgstr "File already exists."
 
-#: cyclo/gui/mainwindow.py:564
+#: cyclo/gui/mainwindow.py:566
 msgid "{0} gespeichert"
 msgstr "{0} saved"
 
-#: cyclo/gui/mainwindow.py:632
+#: cyclo/gui/mainwindow.py:648
 msgid "Rückzugspunkt gespeichert – die Simulation fährt G28/G30 jetzt dorthin"
 msgstr "Retract point saved – the simulation now moves G28/G30 there"
 
-#: cyclo/gui/mainwindow.py:848
+#: cyclo/gui/mainwindow.py:865
 msgid "Simulation: "
 msgstr "Simulation: "
 
-#: cyclo/gui/mainwindow.py:869
+#: cyclo/gui/mainwindow.py:886
 msgid "{0}: {1} Fehler – bitte im Programmieren korrigieren"
 msgstr "{0}: {1} errors – please correct in Programming"
 
-#: cyclo/gui/mainwindow.py:907 cyclo/gui/mainwindow.py:1611 cyclo/gui/mainwindow.py:879
+#: cyclo/gui/mainwindow.py:924 cyclo/gui/mainwindow.py:1635 cyclo/gui/mainwindow.py:896
 msgid "Kein Programm gewählt"
 msgstr "No program selected"
 
-#: cyclo/gui/mainwindow.py:909 cyclo/gui/mainwindow.py:887
+#: cyclo/gui/mainwindow.py:926 cyclo/gui/mainwindow.py:904
 msgid "Werkzeugverwaltung hat ungespeicherte Änderungen – erst speichern"
 msgstr "Tool management has unsaved changes – save first"
 
-#: cyclo/gui/mainwindow.py:912 cyclo/gui/mainwindow.py:891
+#: cyclo/gui/mainwindow.py:929 cyclo/gui/mainwindow.py:908
 msgid "Programm enthält Übersetzungsfehler – Start gesperrt"
 msgstr "Program contains translation errors – start blocked"
 
-#: cyclo/gui/mainwindow.py:918
+#: cyclo/gui/mainwindow.py:935
 msgid "Dieser Satz erzeugt keinen G-Code – bitte einen anderen Satz wählen"
 msgstr "This block produces no G-code – please select another block"
 
-#: cyclo/gui/mainwindow.py:944
+#: cyclo/gui/mainwindow.py:961
 msgid "Der Satz liegt in einem Unterprogramm (LBL) – Satzvorlauf nur im Hauptprogramm"
 msgstr "The block lies in a subprogram (LBL) – block scan only in the main program"
 
-#: cyclo/gui/mainwindow.py:948
+#: cyclo/gui/mainwindow.py:965
 msgid "Nach diesem Satz folgt keine Bewegung mehr"
 msgstr "No more motion follows after this block"
 
-#: cyclo/gui/mainwindow.py:977
+#: cyclo/gui/mainwindow.py:994
 msgid "Satzvorlauf: Anfahren …"
 msgstr "Block scan: approaching …"
-
-#: cyclo/gui/mainwindow.py:985
-msgid "Satzvorlauf abgebrochen"
-msgstr "Block scan cancelled"
-
-#: cyclo/gui/mainwindow.py:996
-msgid "Satzvorlauf: Start ab Satz {0}"
-msgstr "Block scan: start at block {0}"
 
 #: cyclo/gui/matrixkbd.py:224
 msgid "Maschinentastatur testen"
@@ -5026,7 +5030,7 @@ msgstr "Potentiometers: F% {0}   S% {1}"
 msgid "keine Antwort"
 msgstr "no response"
 
-#: cyclo/gui/ncinsert.py:107 cyclo/gui/program.py:932
+#: cyclo/gui/ncinsert.py:107 cyclo/gui/program.py:956
 msgid "NC-Funktion einfügen"
 msgstr "Insert NC function"
 
@@ -5090,7 +5094,7 @@ msgstr "Machining cycles"
 msgid "Zyklus-Aufruf"
 msgstr "Cycle call"
 
-#: cyclo/gui/ncinsert.py:73 cyclo/gui/ncinsert.py:99 cyclo/gui/program.py:903
+#: cyclo/gui/ncinsert.py:73 cyclo/gui/ncinsert.py:99 cyclo/gui/program.py:927
 msgid "Bahnfunktionen"
 msgstr "Path functions"
 
@@ -5438,7 +5442,7 @@ msgstr "Measurement result"
 msgid "Noch nicht gemessen"
 msgstr "Not measured yet"
 
-#: cyclo/gui/probews.py:467
+#: cyclo/gui/probews.py:467 cyclo/gui/stockdlg.py:95
 msgid "Größe"
 msgstr "Quantity"
 
@@ -5518,11 +5522,11 @@ msgstr "   ·   ENT confirm, Shift+Enter NO ENT, End = END, Esc = cancel"
 msgid "Programm"
 msgstr "Program"
 
-#: cyclo/gui/program.py:374
+#: cyclo/gui/program.py:375
 msgid "Dialog-Editor"
 msgstr "Dialog editor"
 
-#: cyclo/gui/program.py:377
+#: cyclo/gui/program.py:378
 msgid ""
 "Ein: Eingabe über Funktionstasten und Dialog\n"
 "Aus: freier Texteditor"
@@ -5530,87 +5534,99 @@ msgstr ""
 "On: input via function keys and dialog\n"
 "Off: free text editor"
 
-#: cyclo/gui/program.py:412
+#: cyclo/gui/program.py:383
+msgid "Neu berechnen"
+msgstr "Recalculate"
+
+#: cyclo/gui/program.py:384
+msgid "Programm wurde im freien Texteditor geändert: Übersetzung, Bahn und Simulation jetzt aktualisieren (geschieht sonst beim Einschalten des Dialog-Editors und vor NC-Start)"
+msgstr "The program was changed in the free text editor: update translation, toolpath and simulation now (otherwise done when the dialog editor is switched on and before NC start)"
+
+#: cyclo/gui/program.py:422
 msgid "Gliederung"
 msgstr "Structure"
 
-#: cyclo/gui/program.py:415
+#: cyclo/gui/program.py:425
 msgid "Werkzeugaufrufe, Zyklen und Labels des Programms – Klick springt zum Satz"
 msgstr "Tool calls, cycles and labels of the program – click jumps to the block"
 
-#: cyclo/gui/program.py:455
+#: cyclo/gui/program.py:465
 msgid "Programm – {0}"
 msgstr "Program – {0}"
 
-#: cyclo/gui/program.py:487
+#: cyclo/gui/program.py:497
 msgid "⚠ Zeile {0}: {1}"
 msgstr "⚠ Line {0}: {1}"
 
-#: cyclo/gui/program.py:656
+#: cyclo/gui/program.py:640
+msgid "Geändert – Rohteil aktualisiert, Bahn und Simulation werden beim Einschalten des Dialog-Editors neu berechnet (oder „Neu berechnen“)."
+msgstr "Changed – blank updated; toolpath and simulation are recalculated when the dialog editor is switched on (or \"Recalculate\")."
+
+#: cyclo/gui/program.py:680
 msgid "Taste „{0}“ ist im Dialog-Editor nicht belegt – Satz über Funktionstaste beginnen (z. B. {1} = L)."
 msgstr "Key “{0}” has no function in the Dialog editor – start a block with a function key (e.g. {1} = L)."
 
-#: cyclo/gui/program.py:706
+#: cyclo/gui/program.py:730
 msgid "{0}: noch nicht verfügbar"
 msgstr "{0}: not available yet"
 
-#: cyclo/gui/program.py:758
+#: cyclo/gui/program.py:782
 msgid "Zyklus: Werte im Formular eingeben, Abschluss mit „Bestätigen“"
 msgstr "Cycle: enter values in the form, finish with “Confirm”"
 
-#: cyclo/gui/program.py:762
+#: cyclo/gui/program.py:786
 msgid "Dieser Satz kann nicht im Dialog geändert werden – Dialog-Editor ausschalten, um ihn als Text zu bearbeiten."
 msgstr "This block cannot be edited in the dialog – switch off the Dialog editor to edit it as text."
 
-#: cyclo/gui/program.py:831 cyclo/gui/program.py:819
+#: cyclo/gui/program.py:855 cyclo/gui/program.py:843
 msgid "Satz {0} übernommen"
 msgstr "Block {0} applied"
 
-#: cyclo/gui/program.py:848
+#: cyclo/gui/program.py:872
 msgid "Eingabe abgebrochen"
 msgstr "Input cancelled"
 
-#: cyclo/gui/program.py:879
+#: cyclo/gui/program.py:903
 msgid "Satz gelöscht (Strg+Z stellt ihn wieder her)"
 msgstr "Block deleted (Ctrl+Z restores it)"
 
-#: cyclo/gui/program.py:903
+#: cyclo/gui/program.py:927
 msgid "Programmfunktionen"
 msgstr "Program functions"
 
-#: cyclo/gui/program.py:925
+#: cyclo/gui/program.py:949
 msgid "Weitere"
 msgstr "More"
 
-#: cyclo/gui/program.py:928
+#: cyclo/gui/program.py:952
 msgid "* Gliederung"
 msgstr "* Structure"
 
-#: cyclo/gui/program.py:933
+#: cyclo/gui/program.py:957
 msgid "Satznummern neu"
 msgstr "Renumber blocks"
 
-#: cyclo/gui/program.py:950
+#: cyclo/gui/program.py:974
 msgid "PC-Tasten im Dialog-Editor: "
 msgstr "PC keys in the Dialog editor: "
 
-#: cyclo/gui/program.py:951
+#: cyclo/gui/program.py:975
 msgid ". Enter auf einem Satz ändert ihn Parameter für Parameter."
 msgstr ". Enter on a block edits it parameter by parameter."
 
-#: cyclo/gui/simulation.py:1069
+#: cyclo/gui/simulation.py:1079
 msgid "Fertigteil (STL) laden"
 msgstr "Load finished part (STL)"
 
-#: cyclo/gui/simulation.py:1069
+#: cyclo/gui/simulation.py:1079
 msgid "STL (*.stl *.STL)"
 msgstr "STL (*.stl *.STL)"
 
-#: cyclo/gui/simulation.py:1077
+#: cyclo/gui/simulation.py:1087
 msgid "STL nicht lesbar: {0}"
 msgstr "STL not readable: {0}"
 
-#: cyclo/gui/simulation.py:1081
+#: cyclo/gui/simulation.py:1091
 msgid "Soll-Ist-Vergleich mit {0}"
 msgstr "Target/actual comparison with {0}"
 
@@ -5789,6 +5805,130 @@ msgstr "Program test: program stop "
 #: cyclo/gui/simulation.py:956
 msgid "Programm-Test angehalten: {0}"
 msgstr "Program test stopped: {0}"
+
+#: cyclo/gui/stockdlg.py:100
+msgid "Breite (X)"
+msgstr "Width (X)"
+
+#: cyclo/gui/stockdlg.py:100
+msgid "Tiefe (Y)"
+msgstr "Depth (Y)"
+
+#: cyclo/gui/stockdlg.py:100
+msgid "Höhe (Z)"
+msgstr "Height (Z)"
+
+#: cyclo/gui/stockdlg.py:103
+msgid "Lage zum Modell"
+msgstr "Position relative to model"
+
+#: cyclo/gui/stockdlg.py:123
+msgid "nicht runden"
+msgstr "no rounding"
+
+#: cyclo/gui/stockdlg.py:126
+msgid "Rohteilgröße auf das Inkrement aufrunden – in X/Y je zur Hälfte auf beide Seiten, in Z nach unten (die Oberkante bleibt)"
+msgstr "Round the blank size up to the increment – in X/Y half on each side, in Z downwards (the top stays)"
+
+#: cyclo/gui/stockdlg.py:128
+msgid "Aufrunden auf"
+msgstr "Round up to"
+
+#: cyclo/gui/stockdlg.py:134
+msgid "BLK FORM setzen"
+msgstr "Set BLK FORM"
+
+#: cyclo/gui/stockdlg.py:167
+msgid "Rohteil: X {0} … {1}   Y {2} … {3}   Z {4} … {5}"
+msgstr "Blank: X {0} … {1}   Y {2} … {3}   Z {4} … {5}"
+
+#: cyclo/gui/stockdlg.py:170
+msgid "Achtung: Das Modell ragt aus dem Rohteil heraus."
+msgstr "Warning: the model sticks out of the blank."
+
+#: cyclo/gui/stockdlg.py:19
+msgid "Versatz von links (−X)"
+msgstr "Offset from left (−X)"
+
+#: cyclo/gui/stockdlg.py:19 cyclo/gui/stockdlg.py:21 cyclo/gui/stockdlg.py:23
+msgid "Mitte"
+msgstr "Center"
+
+#: cyclo/gui/stockdlg.py:19
+msgid "Versatz von rechts (+X)"
+msgstr "Offset from right (+X)"
+
+#: cyclo/gui/stockdlg.py:20 cyclo/gui/stockdlg.py:22
+msgid "Versatz vom Nullpunkt"
+msgstr "Offset from zero point"
+
+#: cyclo/gui/stockdlg.py:21
+msgid "Versatz von vorne (−Y)"
+msgstr "Offset from front (−Y)"
+
+#: cyclo/gui/stockdlg.py:21
+msgid "Versatz von hinten (+Y)"
+msgstr "Offset from back (+Y)"
+
+#: cyclo/gui/stockdlg.py:23
+msgid "Versatz von oben (+Z)"
+msgstr "Offset from top (+Z)"
+
+#: cyclo/gui/stockdlg.py:23
+msgid "Versatz von unten (−Z)"
+msgstr "Offset from bottom (−Z)"
+
+#: cyclo/gui/stockdlg.py:24
+msgid "Oberkante vom Nullpunkt"
+msgstr "Top from zero point"
+
+#: cyclo/gui/stockdlg.py:43
+msgid "Rohteil aus Modell"
+msgstr "Blank from model"
+
+#: cyclo/gui/stockdlg.py:52
+msgid "Modell: {0} × {1} × {2} mm"
+msgstr "Model: {0} × {1} × {2} mm"
+
+#: cyclo/gui/stockdlg.py:56
+msgid "Relative Quadergröße (Modell + Aufmaß)"
+msgstr "Relative box size (model + stock)"
+
+#: cyclo/gui/stockdlg.py:57
+msgid "Quader mit fester Größe"
+msgstr "Fixed-size box"
+
+#: cyclo/gui/stockdlg.py:58
+msgid "Modus"
+msgstr "Mode"
+
+#: cyclo/gui/stockdlg.py:67
+msgid "Kein Aufmaß"
+msgstr "No stock"
+
+#: cyclo/gui/stockdlg.py:68
+msgid "Seitlich und oben/unten"
+msgstr "Sides and top/bottom"
+
+#: cyclo/gui/stockdlg.py:69
+msgid "Jede Seite einzeln"
+msgstr "Each side separately"
+
+#: cyclo/gui/stockdlg.py:70
+msgid "Aufmaß"
+msgstr "Stock"
+
+#: cyclo/gui/stockdlg.py:75
+msgid "Seitlich (X/Y)"
+msgstr "Sides (X/Y)"
+
+#: cyclo/gui/stockdlg.py:76
+msgid "Oben (+Z)"
+msgstr "Top (+Z)"
+
+#: cyclo/gui/stockdlg.py:77
+msgid "Unten (−Z)"
+msgstr "Bottom (−Z)"
 
 #: cyclo/gui/system.py:102
 msgid "Während ein Programm läuft, nicht möglich."
@@ -6432,7 +6572,7 @@ msgstr "Spindle override maximum"
 msgid "Spindel-Override mindestens"
 msgstr "Spindle override minimum"
 
-#: cyclo/machineparams.py:168 cyclo/machineparams.py:170 cyclo/prefs.py:38
+#: cyclo/machineparams.py:168 cyclo/machineparams.py:170 cyclo/prefs.py:43
 msgid "Anzeige"
 msgstr "Display"
 
@@ -6536,7 +6676,7 @@ msgstr "Minimum spindle speed"
 msgid "Anwender"
 msgstr "User"
 
-#: cyclo/prefs.py:33
+#: cyclo/prefs.py:33 cyclo/prefs.py:38
 msgid "Bedienung"
 msgstr "Operation"
 
@@ -6549,22 +6689,30 @@ msgid "Ist ein Werkzeug eingewechselt, aber seine Längenkorrektur nicht aktiv (
 msgstr "If a tool is loaded but its length compensation is not active (e.g. after power-on), Cyclo switches on G43 in manual mode. The position display then always shows the tool tip, as on a TNC. Off: LinuxCNC behaviour, the display refers to the spindle nose until the first TOOL CALL or G43."
 
 #: cyclo/prefs.py:38
+msgid "Bei ausgeschaltetem Dialog-Editor sofort neu berechnen"
+msgstr "Recalculate immediately while the dialog editor is off"
+
+#: cyclo/prefs.py:39
+msgid "Aus (Standard): Im freien Texteditor wird während des Tippens nur das Rohteil (BLK FORM) nachgeführt. Übersetzung, Bahn und Simulation werden erst beim Wiedereinschalten des Dialog-Editors oder mit „Neu berechnen“ aktualisiert – das spart bei großen Programmen viel Rechenzeit. Vor NC-Start wird immer neu berechnet."
+msgstr "Off (default): in the free text editor only the blank (BLK FORM) is updated while typing. Translation, toolpath and simulation are updated when the dialog editor is switched back on or with \"Recalculate\" – this saves a lot of computing time with large programs. Before NC start everything is always recalculated."
+
+#: cyclo/prefs.py:43
 msgid "Systemlast unten rechts anzeigen"
 msgstr "Show system load in the bottom right corner"
 
-#: cyclo/prefs.py:39
+#: cyclo/prefs.py:44
 msgid "Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. Die Kernnummern stehen im Tooltip."
 msgstr "Shows below NC stop the load of the isolated real-time cores (RT), the cores used by the interface (GUI) and the memory in use (RAM). Yellow from 60 %, red from 85 %. The core numbers are shown in the tooltip."
 
-#: cyclo/prefs.py:42
+#: cyclo/prefs.py:47
 msgid "CAD"
 msgstr "CAD"
 
-#: cyclo/prefs.py:42
+#: cyclo/prefs.py:47
 msgid "SolidCraft (Pfad zu solidcraft-cli)"
 msgstr "SolidCraft (path to solidcraft-cli)"
 
-#: cyclo/prefs.py:43
+#: cyclo/prefs.py:48
 msgid "Optional. SolidCraft separat installieren und hier das Programm solidcraft-cli (oder seinen Ordner) eintragen, beim Flatpak einfach „flatpak“. Erst dann zeigt Programmieren den Arbeitsbereich „CAD-Modell“: STEP-Dateien laden, Bohrungen, Taschen, Planflächen und Konturen anklicken und als Zyklus übernehmen. Leer = aus."
 msgstr "Optional. Install SolidCraft separately and enter the solidcraft-cli program (or its folder) here, or simply “flatpak” for the Flatpak. Only then does Programming show the “CAD model” workspace: load STEP files, click holes, pockets, flat faces and contours and take them over as cycles. Empty = off."
 

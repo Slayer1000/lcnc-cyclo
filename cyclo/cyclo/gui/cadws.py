@@ -241,6 +241,17 @@ class CadWS(Workspace):
         self.same_d.setChecked(True)
         self.same_d.toggled.connect(lambda _on: self._reselect())
         self.head_tools.addWidget(self.same_d)
+        from PyQt5.QtWidgets import QButtonGroup
+
+        from .simulation import VIEWS
+        self._view_grp = QButtonGroup(self)
+        for i, name in enumerate(VIEWS):  # Standardansichten wie in der Simulation
+            vb = QPushButton(_t(name))
+            vb.setCheckable(True)
+            vb.setChecked(i == 0)
+            self._view_grp.addButton(vb)
+            vb.clicked.connect(lambda _=False, n=name: self._set_view(n))
+            self.head_tools.addWidget(vb)
 
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(0, 0, 0, 0)
@@ -296,7 +307,9 @@ class CadWS(Workspace):
             w.currentIndexChanged.connect(lambda _i: self._placement_changed())
         for s in self.off:
             s.valueChanged.connect(lambda _v: self._placement_changed())
-        bstock = QPushButton(_t("Rohteil (BLK FORM) aus Modell"))
+        bstock = QPushButton(_t("Rohteil (BLK FORM) aus Modell…"))
+        bstock.setToolTip(_t("Rohteil als relativen Quader (Modell + Aufmaß) oder Quader fester Größe "
+                             "um das Modell legen, mit Vorschau"))
         bstock.clicked.connect(self.stock_from_model)
         fl.addRow(bstock)
         sl.addWidget(g)
@@ -335,6 +348,11 @@ class CadWS(Workspace):
         self.pws.textChanged.connect(self._program_edited)
 
     # ---------------------------------------------------------------- Laden
+    def _set_view(self, name):
+        self.view.set_view(name)
+        self.view._mkey = None
+        self.view.update()
+
     def open_dialog(self):
         from ..cad.solidcraft import SUFFIXES
 
@@ -419,13 +437,32 @@ class CadWS(Workspace):
         self._recognize()
 
     def stock_from_model(self):
-        """BLK FORM aus der Ausdehnung des Modells (in Programmkoordinaten) setzen bzw. ersetzen."""
-        import re
-
+        """Dialog: Rohteil als festen oder relativen Quader um das Modell festlegen (mit Vorschau)."""
         m = self.model
         if m is None:
             return
-        lo, hi = m.lo, m.hi
+        from .stockdlg import StockDialog
+
+        old = self.view.stock
+        dlg = StockDialog(m.lo, m.hi, self)
+
+        def show(mn, mx):
+            self.view.stock = {"min": tuple(mn), "max": tuple(mx), "axis": "Z"}
+            self.view.update()
+        dlg.preview.connect(show)
+        mn, mx = dlg.result_box()
+        show(mn, mx)
+        if dlg.exec_():
+            mn, mx = dlg.result_box()
+            self.write_stock(mn, mx)
+        else:
+            self.view.stock = old
+            self.view.update()
+
+    def write_stock(self, lo, hi):
+        """BLK FORM 0.1/0.2 setzen bzw. ersetzen."""
+        import re
+
         b1 = f"BLK FORM 0.1 Z X{TD._xy(lo[0])} Y{TD._xy(lo[1])} Z{TD._xy(lo[2])}"
         b2 = f"BLK FORM 0.2 X{TD._xy(hi[0])} Y{TD._xy(hi[1])} Z{TD._xy(hi[2])}"
         lines = self.pws.text().splitlines()

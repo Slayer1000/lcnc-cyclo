@@ -35,6 +35,11 @@ def _options() -> list[Option]:
                   "Einschalten), schaltet Cyclo im Handbetrieb G43 ein. Die Positionsanzeige zeigt dann immer "
                   "die Werkzeugspitze, wie an einer TNC. Aus: LinuxCNC-Verhalten, die Anzeige bezieht sich bis "
                   "zum ersten TOOL CALL bzw. G43 auf die Spindelnase.")),
+        Option("text_live_compile", _t("Bedienung"), _t("Bei ausgeschaltetem Dialog-Editor sofort neu berechnen"), False,
+               _t("Aus (Standard): Im freien Texteditor wird während des Tippens nur das Rohteil (BLK FORM) "
+                  "nachgeführt. Übersetzung, Bahn und Simulation werden erst beim Wiedereinschalten des "
+                  "Dialog-Editors oder mit „Neu berechnen“ aktualisiert – das spart bei großen Programmen "
+                  "viel Rechenzeit. Vor NC-Start wird immer neu berechnet.")),
         Option("show_sysload", _t("Anzeige"), _t("Systemlast unten rechts anzeigen"), False,
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "

@@ -17,7 +17,7 @@ from PyQt5.QtWidgets import (
     QInputDialog, QLabel, QMainWindow, QMessageBox, QSpinBox, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from .. import NGC_DIR, CYCLO_ROOT
+from .. import NGC_DIR, CYCLO_ROOT, prefs
 from ..dialog import Translator, TranslatorConfig
 from ..dialog.expr import try_eval
 from ..dialog.format import new_program
@@ -57,6 +57,7 @@ class ProgramDoc:
     gcode_path: str = ""
     modified: bool = False
     findings: list = field(default_factory=list)  # (Quellzeile, Text) aus Maschinenprüfung/Simulation
+    stale: bool = False  # Text geändert, Übersetzung/Bahn noch nicht neu berechnet (freier Texteditor)
 
     @property
     def name(self):
@@ -86,6 +87,7 @@ class Controller(QObject):
     currentDocChanged = pyqtSignal(object)
     runDocChanged = pyqtSignal(object)
     docCompiled = pyqtSignal(object)
+    stockPreview = pyqtSignal(object)  # Dokument: Rohteil aus dem Text, Rest noch nicht neu berechnet
     presetsChanged = pyqtSignal()
     probeFinished = pyqtSignal(object, object)  # (Result | None, Fehlertext | None)
     toolDbChanged = pyqtSignal()
@@ -563,12 +565,26 @@ class Controller(QObject):
         self.docsChanged.emit()
         self.notify("info", _t("{0} gespeichert").format(os.path.basename(doc.path)))
 
-    def update_text(self, doc, text):
+    def update_text(self, doc, text, defer=False):
+        """Programmtext übernehmen. defer: nur das Rohteil nachführen, Übersetzung und Bahn erst
+        mit compile() (Dialog-Editor wieder ein, „Neu berechnen“, NC-Start)."""
         if doc is None or doc.text == text:
             return
         doc.text = text
         doc.modified = True
-        self.compile(doc)
+        if defer and doc.kind == "h":
+            doc.stale = True
+            from ..dialog.translator import preview_stock
+
+            st = preview_stock(text)
+            if st is not None and doc.result is not None:
+                try:
+                    doc.result.stock = st
+                except Exception:
+                    pass
+            self.stockPreview.emit(doc)
+        else:
+            self.compile(doc)
         self.docsChanged.emit()
 
     # Werkzeugfelder ohne Einfluss auf G-Code und Bahn: Änderungen daran lösen kein Neuübersetzen aus
@@ -713,6 +729,7 @@ class Controller(QObject):
     def compile(self, doc, force=False):
         """Dialog übersetzen, G-Code-Datei schreiben und Bahn für die Simulation berechnen.
         Unverändert (gleicher Text, gleiche benutzte Werkzeugdaten) wird nichts neu berechnet."""
+        doc.stale = False
         try:
             key = self._compile_key(doc)
         except Exception:
@@ -1430,9 +1447,16 @@ class MainWindow(QMainWindow):
                                   ])])
         # Programmieren
         self.prog_ws = ProgramWS(c)
-        self.prog_ws.textChanged.connect(lambda: c.update_text(c.current_doc, self.prog_ws.text()))
+        self.prog_ws.textChanged.connect(lambda: c.update_text(
+            c.current_doc, self.prog_ws.text(),
+            defer=not self.prog_ws.dialog_enabled() and not prefs.get("text_live_compile")))
+        self.prog_ws.recomputeRequested.connect(self._recompute_program)
+        c.stockPreview.connect(lambda d: self.prog_ws.show_stale(bool(getattr(d, "stale", False)))
+                               if d is c.current_doc else None)
+        c.docCompiled.connect(lambda d: self.prog_ws.show_stale(False) if d is c.current_doc else None)
         self.prog_ws.edit.cursorPositionChanged.connect(self._prog_cursor)
         self.prog_sim = SimulationWS(c)
+        c.stockPreview.connect(self.prog_sim.preview_stock)
         self.prog_sim.playLine.connect(self._on_play_line)
         self.kbd_ws = KeyboardWS(c, self.prog_ws)
         self.form_ws = CycleFormWS(c, self.prog_ws)
@@ -1761,6 +1785,15 @@ class MainWindow(QMainWindow):
         self.prog_ws.edit.show_exec(doc.gcode_line_to_source(gline) if gline >= 0 else -1)
         if doc.kind != "ngc":
             self.prog_ws.gview.show_exec(gline)
+
+    def _recompute_program(self):
+        c = self.ctrl
+        doc = c.current_doc
+        if doc is None:
+            return
+        if self.prog_ws.text() != doc.text:
+            c.update_text(doc, self.prog_ws.text())
+        c.compile(doc)
 
     def _prog_cursor(self):
         doc = self.ctrl.current_doc

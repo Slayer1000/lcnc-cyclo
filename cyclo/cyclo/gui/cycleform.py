@@ -171,6 +171,13 @@ class CycleFormWS(Workspace):
         self.caption.setFont(QFont("DejaVu Sans", 12, QFont.Bold))
         self.caption.setWordWrap(True)
         lay.addWidget(self.caption)
+        self.cad_note = QLabel("")
+        self.cad_note.setWordWrap(True)
+        self.cad_note.setStyleSheet("color: white; background: #2f7d32; border-radius: 4px; padding: 3px 8px;")
+        self.cad_note.setToolTip(_t("Werte stammen aus dem CAD-Modell; die Flächen sind im Arbeitsbereich "
+                                    "CAD-Modell grün markiert"))
+        self.cad_note.hide()
+        lay.addWidget(self.cad_note)
         split = QSplitter(Qt.Vertical)
         lay.addWidget(split, 1)
         top = QWidget()
@@ -277,6 +284,18 @@ class CycleFormWS(Workspace):
         self.pws.edit.cursorPositionChanged.connect(self._cursor_moved)
         self._set_buttons(False)
         self._show_image(None, None)
+
+    on_cad_marker = None   # Rückruf (Kennungen | None): Geometrie im CAD-Modell markieren
+
+    def _show_cad_marker(self, mk):
+        """Zyklus stammt aus dem CAD-Modell (Markierung „; CAD … #…“ davor): Hinweis zeigen."""
+        if mk is None:
+            self.cad_note.hide()
+        else:
+            self.cad_note.setText(_t("◆ Aus CAD-Modell: {0}").format(mk[0]))
+            self.cad_note.show()
+        if self.on_cad_marker:
+            self.on_cad_marker(mk[1] if mk else None)
 
     # --------------------------------------------------------------- Hilfen
     def _set_buttons(self, on):
@@ -413,6 +432,7 @@ class CycleFormWS(Workspace):
         self.new_block = False
         self.tree.clear()
         self.caption.setText(_t("Cursor auf einen CYCL DEF-Satz setzen oder Zyklus einfügen"))
+        self._show_cad_marker(None)
         self.prompt.setText("")
         self.info.setText("")
         self._set_buttons(False)
@@ -424,6 +444,9 @@ class CycleFormWS(Workspace):
         self.cycle = cyc
         impl = "" if (cyc and cyc.impl) else _t("  ·  Berechnung folgt")
         self.caption.setText(_t('Zyklus {0} {1}{2}').format(num, cyc.name if cyc else '', impl))
+        from ..cad.todialog import marker_for_block
+
+        self._show_cad_marker(marker_for_block("\n".join(lines), start))
         vals = cycle_values(lines, start, end)
         cur_q = None
         it = self.tree.currentItem()

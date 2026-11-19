@@ -1437,9 +1437,14 @@ class MainWindow(QMainWindow):
         self.kbd_ws = KeyboardWS(c, self.prog_ws)
         self.form_ws = CycleFormWS(c, self.prog_ws)
         self.prog_ws.on_cycle_inserted = self.form_ws.start_dialog
+        from .cadws import CadWS
+
+        self.cad_ws = CadWS(c, self.prog_ws)
+        self.form_ws.on_cad_marker = self.cad_ws.focus_signatures
+        self.cad_btn = fbutton(_t("CAD-\nModell"), self._toggle_cad)
         self.prog_app = Application("editor", _t("Programmieren"),
-                                    [[self.prog_ws], [self.form_ws, self.prog_sim], [self.kbd_ws]],
-                                    hidden=("keyboard",), functions=[
+                                    [[self.prog_ws], [self.form_ws, self.prog_sim], [self.cad_ws], [self.kbd_ws]],
+                                    hidden=("keyboard", "cad"), functions=[
             fbutton(_t("Hinzufügen"), c.new_doc),
             fbutton(_t("Öffnen…"), self._open_dialog),
             fbutton(_t("Speichern"), lambda: c.save_doc(c.current_doc)),
@@ -1449,10 +1454,13 @@ class MainWindow(QMainWindow):
             fbutton(_t("Programm-\nTest"), self._program_test),
             fbutton(_t("Tastatur"), lambda: self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())),
             fbutton(_t("Formular"), lambda: self.prog_app.set_visible(self.form_ws, self.form_ws.isHidden())),
+            self.cad_btn,
             fbutton(_t("Satznummern\nneu"), lambda: self.prog_ws.renumber()),
             fbutton(_t("Im Programm-\nlauf wählen"), lambda: c.current_doc and c.select_run_doc(c.current_doc.path)),
         ])
         self._add_mode("program", [self.prog_app])
+        self._update_cad_available()
+        c.prefsChanged.connect(self._update_cad_available)
         # Manuell
         pos_hand = PositionsWS(c)
         sim_hand = SimulationWS(c, follow_machine=True)
@@ -1724,6 +1732,22 @@ class MainWindow(QMainWindow):
         self.appbar.fill_ws_menu(self.prog_app)
         self.fbar.set_functions(self.prog_app.functions)
         self.info.title.setText(_t("Programmieren"))
+
+    def _update_cad_available(self):
+        """Arbeitsbereich CAD-Modell nur mit eingerichtetem SolidCraft (Einstellungen → CAD)."""
+        from ..cad import solidcraft
+
+        on = solidcraft.available()
+        self.cad_btn.setProperty("unavailable", not on)
+        self.cad_ws.available = on
+        if not on and not self.cad_ws.isHidden():
+            self.prog_app.set_visible(self.cad_ws, False)
+        if getattr(self.ctrl, "mode", None) == "program":
+            self.fbar.set_functions(self.prog_app.functions)
+            self.appbar.fill_ws_menu(self.prog_app)
+
+    def _toggle_cad(self):
+        self.prog_app.set_visible(self.cad_ws, self.cad_ws.isHidden())
 
     def _program_test(self):
         """Programm-Test: Simulation einblenden und an den Programmanfang setzen (Start in der Simulation)."""

@@ -44,21 +44,14 @@ Nullpunktverschiebung/Spiegeln, Tracer-Zustand).
 ## Funktionen
 
 ### 5. SolidCraft als Option
-SolidCraft parallel installieren (eigener Fork in eigenem Repo), Pfad in den Einstellungen
-eintragen; erst dann werden die Funktionen eingeblendet: STEP-Import, Soll-Ist mit STEP-Modell,
-genaue Kollisionsprüfung mit Netzen. Ohne SolidCraft bleibt alles wie jetzt.
-
-**Als Nächstes dran:** STEP-Import über SolidCraft und Werkzeuge, mit denen die Geometrie des
-Modells direkt in den Zyklen genutzt wird:
-- [ ] STEP über SolidCraft importieren und in der Ansicht anzeigen (Lage zum Bezugspunkt einstellbar)
-- [ ] **Taschen anklicken:** Tasche im Modell wählen → Zyklus (z. B. 251/252, bei Freiform SL-Kontur)
-      wird mit Lage, Maßen, Tiefe und Eckenradius vorbelegt
-- [ ] **Konturen übernehmen:** Kante/Fläche wählen → Dialog-Kontur (`LBL`) für SL-Zyklen bzw. 25
-- [ ] **Bohrbilder:** Bohrung anklicken → Positionen als `PATTERN DEF` bzw. Punktetabelle;
-      optional **alle Bohrungen gleichen Durchmessers automatisch mitwählen** (auf Wunsch, abwählbar),
-      Durchmesser und Tiefe gehen in den Bohr-/Gewindezyklus
-- [ ] Planflächen/Stufen: Höhe und Umriss für Planen (232) bzw. Absatz übernehmen
-- [ ] Gewählte Geometrie im Zyklusformular sichtbar markieren; Änderung am Modell → Hinweis im Programm
+STEP-Import über SolidCraft ist umgesetzt (Arbeitsbereich *CAD-Modell* in Programmieren, siehe
+Erledigt). Offen:
+- [ ] Test an echten Teilen (eigene STEP-Dateien, auch aus Fusion 360) und mit SolidCraft-Paket statt Eigenbau
+- [ ] Bearbeitung aus anderen Richtungen: Werkzeugachse auf eine angeklickte Fläche → `PLANE` + Zyklus
+- [ ] Taschen mit Bodenrundung/Fase: Wandkontur statt Bodenkontur, Eckenradius erkennen
+- [ ] Soll-Ist-Vergleich mit dem STEP-Modell (statt STL) und genaue Kollisionsprüfung mit Netzen
+- [ ] Spannmittel als STEP für die Kollision (gehört zu 11 – Spannmittel einmessen)
+- [ ] Gewinde aus dem Modell (kosmetische Gewinde aus STEP lesen, wenn SolidCraft sie liefert)
 
 ### 6. Weitere Punkte aus dem TNC7-Abgleich
 Nur Bedienideen übernehmen, keine Grafiken oder Texte des Herstellers.
@@ -133,6 +126,12 @@ Pull Request an LinuxCNC mit Manpage, Sim-Konfiguration (vismach), Test und engl
 Kommentaren. Geht nur mit ausdrücklicher Freigabe raus.
 
 ## Erledigt
+- STEP-Import über SolidCraft (19.11.2026): Pfad zu `solidcraft-cli` unter Einstellungen → CAD, dann
+  Arbeitsbereich *CAD-Modell*: Modell anzeigen, Lage zum Bezugspunkt einstellbar, Rohteil aus Modell;
+  Bohrungen anklicken → Bohr-/Gewindezyklus mit `PATTERN DEF` (alle gleichen Ø, abwählbar; Kreis als CIRC);
+  Taschen → 251/252/253 bzw. SL-Kontur mit Inseln; Planfläche/Absatz → 232; Konturen → `LBL` (SL bzw. 25);
+  Markierung `; CAD … #kennung`, Formular zeigt *Aus CAD-Modell* und die Flächen grün;
+  Prüfung nach Modell- oder Lageänderung (⚠ in der Liste, Meldung). SolidCraft-Fork unverändert.
 - Höchstdrehzahl Mikron 12.000 1/min in `Mikron.ini` und `cyclo_MikronSIM.ini` (`[SPINDLE_0] MAX_FORWARD_VELOCITY`)
 
 ## Gestrichen

@@ -48,6 +48,8 @@ Referenz anfahren* → *Alle Achsen* → *Programmlauf* → *Programm wählen* �
 * 58 Zyklen (Bohren, Gewinde, Taschen, SL, Konturtaschen, Gravieren …), dialoggeführtes Formular mit Hilfsbildern
 * `PLANE` (SPATIAL, PROJECTED, EULER, VECTOR, POINTS, RELATIV, AXIAL, RESET; MOVE/TURN/STAY) über die
   geschwenkte Bearbeitungsebene `G68.2`/`G53.x` von LinuxCNC, Beispiel `examples/4ACHS_PLANE.h`
+* **CAD-Modell (STEP, optional über SolidCraft)**: Bohrungen, Taschen, Planflächen und Konturen anklicken →
+  Zyklus mit `PATTERN DEF` bzw. `LBL`-Kontur, Lage zum Bezugspunkt einstellbar
 * Simulation: Linien, **Abtrag** (Werkstück), **Maschine**, Soll-Ist mit STL
 * Prüfungen: Endschalter, Eilgang im Material, Schaft/Halter, Kopf/Tisch-Kollision
 * Sim-Maschinen: 4-Achs XYZ+B-Schwenkkopf (eigene Kinematik), 5-Achs XYZAC

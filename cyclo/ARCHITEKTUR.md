@@ -226,6 +226,23 @@ Anbindung in zwei Stufen: (1) `solidcraft-cli` als Prozess (Skripte/JSON, kein B
 für die GUI); (2) eigenes Crate `cyclo-bridge` im eigenen SolidCraft-Fork mit **pyo3**-Bindings für
 direkte Aufrufe aus Python (Netz holen, Kontur extrahieren, Abstand).
 
+**Stufe 1 umgesetzt (`cyclo/cyclo/cad`, Arbeitsbereich *CAD-Modell* in Programmieren):**
+
+```
+teil.step ──solidcraft-cli run──▶ model.3mf (3mf-tagged: Flächennummer je Dreieck)
+          ──solidcraft-cli run --results──▶ model.faces je Körper (Ebene, Zylinder: Achse, Radius)
+                     │  ~/.cache/lcnc-cyclo/cad/<sha1>/ (Zwischenspeicher)
+                     ▼
+cad/model.py     Netz + Topologie (Halbkanten, Randzüge, Innen-/Außenkante), Lage → Programmkoordinaten
+cad/features.py  Bohrungen, Taschen (251/252/253/frei), Planflächen/Absätze, Konturen (L, CC/C)
+cad/todialog.py  CYCL DEF + PATTERN DEF / M99 / LBL; Markierung `; CAD … #kennung`, Kopf `; CAD-MODELL`
+gui/cadws.py     Ansicht (Software-Zeichnung, Anklicken), Lage, Liste, Einfügen, Prüfung nach Modelländerung
+```
+
+Ohne Eintrag in den Einstellungen (Reiter *CAD*, `solidcraft_cli`) ist der Arbeitsbereich
+ausgeblendet. Der SolidCraft-Fork braucht dafür keine Änderung. Offen: Bearbeitung aus anderen
+Richtungen (`PLANE`), Soll-Ist und Kollision mit STEP, MCP-Server (TODO 6a).
+
 ## 6. Test-Maschinen
 
 **`configs/sim/cyclo/cyclo_4achs_xyzb`** – Modell der eigenen Fräse: Fahrständer, Tisch X 1000,
@@ -266,4 +283,4 @@ reine Software (`basic_sim.tcl`). Zum Vergleich dieselbe Maschine mit Axis
    Muster `PATTERN DEF`, Koordinatenumrechnungen
 4. Abtragssimulation (Dexel) in Programmieren und Programmlauf
 5. 5-Achs: ✔ `PLANE` (alle Arten, MOVE/TURN/STAY), ✔ Maschinenmodell; offen: `FUNCTION TCPM` Optionen, `M140`, `M144`
-6. Kollision, CAD-Import über SolidCraft, Antastzyklen (4xx) mit Simulations-Tastsystem
+6. Kollision, ✔ CAD-Import über SolidCraft (STEP → Zyklen, von oben), Antastzyklen (4xx) mit Simulations-Tastsystem

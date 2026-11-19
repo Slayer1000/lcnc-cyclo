@@ -1,0 +1,724 @@
+"""Arbeitsbereich „CAD-Modell“ (Programmieren): STEP über SolidCraft laden, Lage einstellen,
+Geometrie anklicken und als Zyklus, PATTERN DEF oder Dialog-Kontur ins Programm übernehmen.
+
+Nur sichtbar, wenn SolidCraft in den Einstellungen (Reiter *CAD*) eingetragen ist.
+"""
+
+from __future__ import annotations
+
+import math
+import os
+import time
+
+import numpy as np
+from PyQt5.QtCore import QPointF, QThread, Qt, pyqtSignal
+from PyQt5.QtGui import QColor, QImage, QPainter, QPen, QPolygonF
+from PyQt5.QtWidgets import (
+    QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
+    QPushButton, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
+)
+
+from ..cad import features as F
+from ..cad import todialog as TD
+from ..cad.model import Placement
+from ..i18n import N_, _t
+from .frame import Workspace
+from .simulation import SimView
+
+FEAT_ROLE = Qt.UserRole + 1
+
+PICK_KINDS = (("auto", N_("Automatisch")), ("hole", N_("Bohrung")), ("pocket", N_("Tasche")),
+              ("plane", N_("Planfläche")), ("contour", N_("Kontur")))
+UP_TEXT = (("+Z", N_("Modell +Z oben")), ("-Z", N_("Modell −Z oben")), ("+Y", N_("Modell +Y oben")),
+           ("-Y", N_("Modell −Y oben")), ("+X", N_("Modell +X oben")), ("-X", N_("Modell −X oben")))
+REF_TEXT = (("top_min", N_("Ecke links vorne oben")), ("top_center", N_("Mitte oben")),
+            ("bottom_min", N_("Ecke links vorne unten")), ("origin", N_("Modell-Nullpunkt")))
+POCKET_CYCLES = {"rect": 251, "circle": 252, "slot": 253, "free": 22}
+
+
+class CadView(SimView):
+    """3D-Ansicht des Modells (Software-Zeichnung wie die Maschinenansicht) mit Anklicken von Flächen."""
+    picked = pyqtSignal(int, bool)      # Fläche (gid), Umschalt gedrückt
+
+    def __init__(self, pal):
+        super().__init__(pal)
+        self.model = None
+        self.selected: set[int] = set()
+        self.marked: set[int] = set()     # aus dem Formular (Markierung im Programm)
+        self.hover = -1
+        self._mimg = None
+        self._mkey = None
+        self._press = None
+        self.setMouseTracking(False)
+
+    def set_model(self, m):
+        self.model = m
+        self.selected = set()
+        self.marked = set()
+        self._mkey = None
+        if m is not None:
+            self.set_data([], self.stock, (tuple(m.lo), tuple(m.hi)))
+        else:
+            self.set_data([], self.stock, None)
+
+    def refresh(self):
+        self._mkey = None
+        if self.model is not None:
+            self._bounds = (tuple(self.model.lo), tuple(self.model.hi))
+            self._fit_view()
+        self.update()
+
+    # ---------------------------------------------------------------- Zeichnen
+    def _scale(self, fit=None):
+        return min(self.width(), self.height()) * 0.8 / (fit or self._fit) * self.zoom
+
+    def _view_dir(self):
+        a, e = math.radians(self.az), math.radians(self.el)
+        return np.array([-math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)])
+
+    def _screen_tris(self):
+        m = self.model
+        S = self._proj_many(m.V, self._center, None)
+        front = m.tri_n @ self._view_dir() > -1e-9
+        return S, front
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.fillRect(self.rect(), QColor(self.pal.editor_bg))
+        self._axes(p)
+        if self.stock and "min" in self.stock and "max" in self.stock:
+            self._frame(p, self.stock["min"], self.stock["max"])
+        if self.model is not None and len(self.model.T):
+            self._paint_model(p)
+        self._datum(p)
+        p.setPen(QColor(self.pal.text_dim))
+        txt = self.model.info() if self.model is not None else _t("Kein Modell geladen")
+        p.drawText(8, self.height() - 8, txt + _t("   · Klick: Fläche wählen · Umschalt: dazu · Ziehen: drehen"))
+        p.end()
+
+    def _paint_model(self, p):
+        w, h = max(self.width(), 1), max(self.height(), 1)
+        key = (w, h, self.az, self.el, self.zoom, self.pan.x(), self.pan.y(), self._center, self._fit,
+               tuple(sorted(self.selected)), tuple(sorted(self.marked)), id(self.model), self.model.placement.to_text(),
+               bool(self._drag))
+        if key != self._mkey:
+            img = QImage(w, h, QImage.Format_ARGB32_Premultiplied)
+            img.fill(Qt.transparent)
+            q = QPainter(img)
+            q.setRenderHint(QPainter.Antialiasing, not self._drag)
+            self._draw_tris(q)
+            q.end()
+            self._mimg, self._mkey = img, key
+        p.drawImage(0, 0, self._mimg)
+
+    def _draw_tris(self, q):
+        m = self.model
+        S, front = self._screen_tris()
+        T = m.T
+        idx = np.flatnonzero(front)
+        P2 = S[T[idx]]
+        area = 0.5 * np.abs((P2[:, 1, 0] - P2[:, 0, 0]) * (P2[:, 2, 1] - P2[:, 0, 1])
+                            - (P2[:, 2, 0] - P2[:, 0, 0]) * (P2[:, 1, 1] - P2[:, 0, 1]))
+        keep = area > (0.6 if self._drag else 0.05)
+        idx, P2 = idx[keep], P2[keep]
+        depth = self._depth_many(m.tri_c[idx], self._center)
+        order = np.argsort(-depth)
+        light = np.array((-0.3, -0.5, 0.8)) / np.linalg.norm((-0.3, -0.5, 0.8))
+        shade = 0.45 + 0.55 * np.clip(np.abs(m.tri_n[idx] @ light), 0, 1)
+        base = np.array([0.72, 0.76, 0.82])
+        sel = np.array([0.95, 0.55, 0.10])
+        mark = np.array([0.30, 0.70, 0.35])
+        fids = m.tri_face[idx]
+        is_sel = np.isin(fids, list(self.selected)) if self.selected else np.zeros(len(idx), bool)
+        is_mark = np.isin(fids, list(self.marked)) if self.marked else np.zeros(len(idx), bool)
+        col = np.where(is_sel[:, None], sel, np.where(is_mark[:, None], mark, base)) * shade[:, None]
+        col = np.clip(col * 255, 0, 255).astype(int)
+        q.setPen(Qt.NoPen)
+        last = None
+        for k in order.tolist():
+            c = tuple(col[k])
+            if c != last:
+                q.setBrush(QColor(*c))
+                last = c
+            a, b, cc = P2[k]
+            q.drawPolygon(QPolygonF([QPointF(a[0], a[1]), QPointF(b[0], b[1]), QPointF(cc[0], cc[1])]))
+        # Kanten zwischen Flächen (B-rep-Kanten) dünn nachziehen
+        he_f = m.tri_face[np.arange(len(m.he_opp)) // 3]
+        opp = m.he_opp
+        edge = (opp < 0) | (m.tri_face[np.maximum(opp, 0)] != he_f)
+        edge &= (m.he_a < m.he_b) | (opp < 0)
+        vis = front[np.arange(len(opp)) // 3] | np.where(opp >= 0, front[np.maximum(opp, 0)], False)
+        sel_e = np.flatnonzero(edge & vis)
+        if len(sel_e) < 60000:
+            q.setPen(QPen(QColor(40, 45, 52, 150), 0.8))
+            A, B = S[m.he_a[sel_e]], S[m.he_b[sel_e]]
+            for (x1, y1), (x2, y2) in zip(A.tolist(), B.tolist()):
+                q.drawLine(QPointF(x1, y1), QPointF(x2, y2))
+
+    # ---------------------------------------------------------------- Anklicken
+    def pick(self, x: float, y: float) -> int:
+        """Fläche unter dem Bildschirmpunkt (vorderstes Dreieck) → gid oder -1."""
+        m = self.model
+        if m is None or not len(m.T):
+            return -1
+        S, front = self._screen_tris()
+        idx = np.flatnonzero(front)
+        P = S[m.T[idx]]
+        a, b, c = P[:, 0], P[:, 1], P[:, 2]
+        v0, v1 = b - a, c - a
+        v2 = np.array([x, y]) - a
+        den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]
+        ok = np.abs(den) > 1e-12
+        den = np.where(ok, den, 1.0)
+        u = (v2[:, 0] * v1[:, 1] - v1[:, 0] * v2[:, 1]) / den
+        v = (v0[:, 0] * v2[:, 1] - v2[:, 0] * v0[:, 1]) / den
+        hit = ok & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+        if not hit.any():
+            return -1
+        hi = idx[hit]
+        uu, vv = u[hit], v[hit]
+        D = self._depth_many(m.V[m.T[hi]].reshape(-1, 3), self._center).reshape(-1, 3)
+        d = D[:, 0] * (1 - uu - vv) + D[:, 1] * uu + D[:, 2] * vv
+        return int(m.tri_face[hi[int(np.argmin(d))]])
+
+    def mousePressEvent(self, e):
+        self._press = (e.pos(), time.monotonic())
+        super().mousePressEvent(e)
+
+    def mouseReleaseEvent(self, e):
+        pr = self._press
+        self._press = None
+        super().mouseReleaseEvent(e)
+        if pr and e.button() == Qt.LeftButton and (e.pos() - pr[0]).manhattanLength() <= 4:
+            g = self.pick(e.pos().x(), e.pos().y())
+            self.picked.emit(g, bool(e.modifiers() & Qt.ShiftModifier))
+
+
+class _Loader(QThread):
+    done = pyqtSignal(object, str)
+
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+
+    def run(self):
+        from ..cad import solidcraft
+
+        try:
+            m = solidcraft.load(self.path)
+            self.done.emit(m, "")
+        except Exception as e:   # Datei/Programmfehler → Meldung in der Oberfläche
+            self.done.emit(None, str(e))
+
+
+class CadWS(Workspace):
+    title = _t("CAD-Modell")
+    key = "cad"
+
+    def __init__(self, ctrl, program_ws):
+        super().__init__(ctrl)
+        self.head_label.setText(self.title)
+        self.pws = program_ws
+        self.model = None
+        self.model_path = ""
+        self.recog = {"holes": [], "pockets": [], "planes": []}
+        self.current = None           # gewähltes Feature (oder Liste gleicher Bohrungen)
+        self._loader = None
+        self._loaded_for = None
+
+        b = QPushButton(_t("Öffnen…"))
+        b.setToolTip(_t("STEP-/IGES-Datei über SolidCraft laden"))
+        b.clicked.connect(self.open_dialog)
+        self.head_tools.addWidget(b)
+        self.pick_kind = QComboBox()
+        for k, t in PICK_KINDS:
+            self.pick_kind.addItem(_t(t), k)
+        self.pick_kind.setToolTip(_t("Was beim Anklicken gewählt wird"))
+        self.head_tools.addWidget(self.pick_kind)
+        self.same_d = QCheckBox(_t("Alle gleichen Ø"))
+        self.same_d.setToolTip(_t("Beim Anklicken einer Bohrung alle Bohrungen mit gleichem Durchmesser mitwählen"))
+        self.same_d.setChecked(True)
+        self.same_d.toggled.connect(lambda _on: self._reselect())
+        self.head_tools.addWidget(self.same_d)
+
+        lay = QVBoxLayout(self.body)
+        lay.setContentsMargins(0, 0, 0, 0)
+        split = QSplitter(Qt.Horizontal)
+        lay.addWidget(split)
+        self.view = CadView(ctrl.palette)
+        self.view.picked.connect(self._picked)
+        split.addWidget(self.view)
+        side = QWidget()
+        sl = QVBoxLayout(side)
+        sl.setContentsMargins(4, 4, 4, 4)
+        split.addWidget(side)
+        split.setStretchFactor(0, 3)
+        split.setStretchFactor(1, 2)
+        split.setSizes([620, 360])
+        side.setMinimumWidth(260)
+
+        from PyQt5.QtWidgets import QToolButton
+
+        self.place_btn = QToolButton()
+        self.place_btn.setCheckable(True)
+        self.place_btn.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+        self.place_btn.setArrowType(Qt.RightArrow)
+        self.place_btn.setStyleSheet("QToolButton { border: none; text-align: left; }")
+        self.place_btn.toggled.connect(self._toggle_place)
+        sl.addWidget(self.place_btn)
+        g = QGroupBox()
+        self.place_box = g
+        fl = QFormLayout(g)
+        self.up = QComboBox()
+        for k, t in UP_TEXT:
+            self.up.addItem(_t(t), k)
+        self.rot = QComboBox()
+        for a in (0, 90, 180, 270):
+            self.rot.addItem(f"{a}°", float(a))
+        self.ref = QComboBox()
+        for k, t in REF_TEXT:
+            self.ref.addItem(_t(t), k)
+        fl.addRow(_t("Werkzeugachse"), self.up)
+        fl.addRow(_t("Drehung um Z"), self.rot)
+        fl.addRow(_t("Bezug am Modell"), self.ref)
+        row = QHBoxLayout()
+        self.off = []
+        for a in "XYZ":
+            s = QDoubleSpinBox()
+            s.setRange(-10000, 10000)
+            s.setDecimals(3)
+            s.setPrefix(f"{a} ")
+            row.addWidget(s)
+            self.off.append(s)
+        fl.addRow(_t("liegt bei"), row)
+        for w in (self.up, self.rot, self.ref):
+            w.currentIndexChanged.connect(lambda _i: self._placement_changed())
+        for s in self.off:
+            s.valueChanged.connect(lambda _v: self._placement_changed())
+        bstock = QPushButton(_t("Rohteil (BLK FORM) aus Modell"))
+        bstock.clicked.connect(self.stock_from_model)
+        fl.addRow(bstock)
+        sl.addWidget(g)
+        g.hide()
+        self._place_summary()
+
+        self.tree = QTreeWidget()
+        self.tree.setHeaderLabels([_t("Geometrie"), ""])
+        self.tree.setColumnCount(2)
+        from PyQt5.QtWidgets import QHeaderView
+
+        self.tree.header().setSectionResizeMode(0, QHeaderView.Stretch)
+        self.tree.header().setSectionResizeMode(1, QHeaderView.ResizeToContents)
+        self.tree.header().setStretchLastSection(False)
+        self.tree.itemClicked.connect(self._tree_clicked)
+        sl.addWidget(self.tree, 1)
+        self.info = QLabel(_t("Fläche im Modell anklicken oder in der Liste wählen"))
+        self.info.setWordWrap(True)
+        sl.addWidget(self.info)
+        r2 = QHBoxLayout()
+        self.cycle = QComboBox()
+        self.cycle.setToolTip(_t("Zyklus für die gewählte Geometrie"))
+        r2.addWidget(self.cycle, 1)
+        self.btn_insert = QPushButton(_t("Ins Programm"))
+        self.btn_insert.setMinimumHeight(36)
+        self.btn_insert.setToolTip(_t("Zyklus mit den Werten aus dem Modell hinter dem Cursorsatz einfügen"))
+        self.btn_insert.clicked.connect(self.insert)
+        r2.addWidget(self.btn_insert)
+        sl.addLayout(r2)
+        self.status = QLabel("")
+        self.status.setWordWrap(True)
+        sl.addWidget(self.status)
+        self._set_choice(None)
+        if hasattr(ctrl, "currentDocChanged"):
+            ctrl.currentDocChanged.connect(lambda _d: self.sync_program())
+        self.pws.textChanged.connect(self._program_edited)
+
+    # ---------------------------------------------------------------- Laden
+    def open_dialog(self):
+        from ..cad.solidcraft import SUFFIXES
+
+        start = os.path.dirname(self.model_path) if self.model_path else ""
+        pats = " ".join(f"*{s} *{s.upper()}" for s in SUFFIXES) + " *.3mf"
+        path, _ = QFileDialog.getOpenFileName(self, _t("CAD-Modell öffnen"), start, _t("CAD ({0})").format(pats))
+        if path:
+            self.load(path)
+
+    def load(self, path: str, placement: Placement | None = None, wait: bool = False):
+        if self._loader is not None and self._loader.isRunning():
+            return
+        self.status.setText(_t("Lade {0} über SolidCraft …").format(os.path.basename(path)))
+        self._pending_place = placement
+        self._loader = _Loader(path)
+        self._loader.done.connect(lambda m, err, p=path: self._loaded(p, m, err))
+        self._loader.start()
+        if wait:
+            self._loader.wait()
+            from PyQt5.QtWidgets import QApplication
+
+            QApplication.processEvents()
+
+    def _loaded(self, path, m, err):
+        if m is None:
+            self.status.setText(_t("Nicht geladen: {0}").format(err))
+            self.ctrl.notify("error", _t("CAD-Modell nicht geladen: {0}").format(err))
+            return
+        self.model, self.model_path = m, path
+        self._loaded_for = getattr(self.ctrl, "current_doc", None)
+        pl = self._pending_place
+        if pl is not None:
+            self._show_placement(pl)
+        m.set_placement(self._placement())
+        self.view.stock = self._stock()
+        self.view.set_model(m)
+        self._recognize()
+        self.status.setText(_t("{0} geladen").format(os.path.basename(path)))
+        self.check_markers()
+
+    def _stock(self):
+        doc = getattr(self.ctrl, "current_doc", None)
+        res = getattr(doc, "result", None)
+        return getattr(res, "stock", None) if res else None
+
+    # ---------------------------------------------------------------- Lage
+    def _placement(self) -> Placement:
+        return Placement(self.up.currentData(), float(self.rot.currentData()), self.ref.currentData(),
+                         tuple(s.value() for s in self.off))
+
+    def _show_placement(self, pl: Placement):
+        for w in (self.up, self.rot, self.ref, *self.off):
+            w.blockSignals(True)
+        self.up.setCurrentIndex(max(0, self.up.findData(pl.up)))
+        i = self.rot.findData(float(pl.rot) % 360.0)
+        self.rot.setCurrentIndex(max(0, i))
+        self.ref.setCurrentIndex(max(0, self.ref.findData(pl.ref)))
+        for s, v in zip(self.off, pl.offset):
+            s.setValue(v)
+        for w in (self.up, self.rot, self.ref, *self.off):
+            w.blockSignals(False)
+        self._place_summary()
+
+    def _toggle_place(self, on):
+        self.place_box.setVisible(on)
+        self.place_btn.setArrowType(Qt.DownArrow if on else Qt.RightArrow)
+
+    def _place_summary(self):
+        ref = dict(REF_TEXT).get(self.ref.currentData(), "")
+        x, y, z = (s.value() for s in self.off)
+        txt = _t("Lage: {0} · {1} · {2} bei X{3:g} Y{4:g} Z{5:g}").format(
+            self.up.currentData(), self.rot.currentText(), _t(ref), x, y, z)
+        self.place_btn.setText(txt)
+        self.place_btn.setToolTip(txt + "\n" + _t("Klicken zum Einstellen"))
+
+    def _placement_changed(self):
+        self._place_summary()
+        if self.model is None:
+            return
+        self.model.set_placement(self._placement())
+        self.view.refresh()
+        self._recognize()
+
+    def stock_from_model(self):
+        """BLK FORM aus der Ausdehnung des Modells (in Programmkoordinaten) setzen bzw. ersetzen."""
+        import re
+
+        m = self.model
+        if m is None:
+            return
+        lo, hi = m.lo, m.hi
+        b1 = f"BLK FORM 0.1 Z X{TD._xy(lo[0])} Y{TD._xy(lo[1])} Z{TD._xy(lo[2])}"
+        b2 = f"BLK FORM 0.2 X{TD._xy(hi[0])} Y{TD._xy(hi[1])} Z{TD._xy(hi[2])}"
+        lines = self.pws.text().splitlines()
+        i1 = next((i for i, l in enumerate(lines) if re.search(r"BLK FORM 0\.1", l, re.I)), None)
+        i2 = next((i for i, l in enumerate(lines) if re.search(r"BLK FORM 0\.2", l, re.I)), None)
+        if i1 is not None and i2 is not None:
+            lines[i1], lines[i2] = "0 " + b1, "0 " + b2
+        else:
+            at = next((i + 1 for i, l in enumerate(lines) if re.search(r"BEGIN PGM", l, re.I)), 0)
+            lines[at:at] = ["0 " + b1, "0 " + b2]
+        self._set_program("\n".join(lines) + "\n", None)
+        self.status.setText(_t("Rohteil aus dem Modell gesetzt"))
+
+    # ---------------------------------------------------------------- Erkennen
+    def _recognize(self):
+        m = self.model
+        self.recog = F.recognize(m) if m is not None else {"holes": [], "pockets": [], "planes": []}
+        self.tree.clear()
+        hs = self.recog["holes"]
+        top = QTreeWidgetItem([_t("Bohrungen"), str(len(hs))])
+        groups = {}
+        for h in hs:
+            groups.setdefault(round(h.diameter, 3), []).append(h)
+        for d, lst in sorted(groups.items(), key=lambda kv: -kv[0]):
+            th = TD.thread_for(d)
+            gi = QTreeWidgetItem([f"Ø{d:g}" + (f"  (M{th[0]:g}?)" if th else ""), f"{len(lst)}×"])
+            gi.setData(0, FEAT_ROLE, [h for h in lst if h.from_top] or lst)
+            for h in lst:
+                it = QTreeWidgetItem([h.describe() + ("" if h.from_top else _t("  · von unten")), ""])
+                it.setData(0, FEAT_ROLE, h)
+                gi.addChild(it)
+            top.addChild(gi)
+        self.tree.addTopLevelItem(top)
+        ps = self.recog["pockets"]
+        top2 = QTreeWidgetItem([_t("Taschen"), str(len(ps))])
+        names = {"rect": _t("Rechteck"), "circle": _t("Kreis"), "slot": _t("Nut"), "free": _t("Kontur")}
+        for p in ps:
+            it = QTreeWidgetItem([f"{names[p.shape]}  {p.describe()}", ""])
+            it.setData(0, FEAT_ROLE, p)
+            top2.addChild(it)
+        self.tree.addTopLevelItem(top2)
+        pl = self.recog["planes"]
+        top3 = QTreeWidgetItem([_t("Planflächen / Absätze"), str(len(pl))])
+        for f in pl:
+            it = QTreeWidgetItem([f.describe(), ""])
+            it.setData(0, FEAT_ROLE, f)
+            top3.addChild(it)
+        self.tree.addTopLevelItem(top3)
+        self.mark_item = QTreeWidgetItem([_t("Im Programm übernommen"), ""])
+        self.tree.addTopLevelItem(self.mark_item)
+        for t in (top, top2, top3, self.mark_item):
+            t.setExpanded(True)
+        self.tree.resizeColumnToContents(1)
+        self._set_choice(None)
+        self.check_markers()
+
+    def _picked(self, gid, add):
+        m = self.model
+        if m is None:
+            return
+        if gid < 0:
+            self._set_choice(None)
+            return
+        kind = self.pick_kind.currentData()
+        if kind == "auto":
+            kind = F.auto_kind(m, gid, self.recog["holes"])
+        feat = F.feature_for_face(m, gid, kind, self.recog["holes"]) if kind else None
+        if feat is None:
+            f = m.faces[gid]
+            self.view.selected = {gid}
+            self.view.update()
+            self.info.setText(_t("Fläche {0}: {1} – keine passende Geometrie").format(f.index, f.kind))
+            self._set_choice(None, keep_sel=True)
+            return
+        if isinstance(feat, F.Hole) and self.same_d.isChecked():
+            feat = F.same_diameter(self.recog["holes"], feat) or [feat]
+        if add and isinstance(self.current, list) and isinstance(feat, (F.Hole, list)):
+            more = feat if isinstance(feat, list) else [feat]
+            feat = self.current + [h for h in more if h not in self.current]
+        elif add and isinstance(self.current, F.Hole) and isinstance(feat, F.Hole):
+            feat = [self.current, feat]
+        self._set_choice(feat)
+
+    def _tree_clicked(self, it, _col=0):
+        f = it.data(0, FEAT_ROLE)
+        if f is not None:
+            self._set_choice(f)
+
+    def _reselect(self):
+        cur = self.current
+        if isinstance(cur, F.Hole) and self.same_d.isChecked():
+            self._set_choice(F.same_diameter(self.recog["holes"], cur) or [cur])
+        elif isinstance(cur, list) and cur and not self.same_d.isChecked():
+            self._set_choice(cur[0])
+
+    def _set_choice(self, feat, keep_sel=False):
+        self.current = feat
+        self.cycle.clear()
+        if not keep_sel:
+            gids = set()
+            for f in (feat if isinstance(feat, list) else [feat] if feat is not None else []):
+                gids |= set(f.faces)
+            self.view.selected = gids
+            self.view.update()
+        if feat is None:
+            self.btn_insert.setEnabled(False)
+            if not keep_sel:
+                self.info.setText(_t("Fläche im Modell anklicken oder in der Liste wählen"))
+            return
+        self.btn_insert.setEnabled(True)
+        if isinstance(feat, (F.Hole, list)):
+            hs = feat if isinstance(feat, list) else [feat]
+            th = TD.thread_for(hs[0].diameter)
+            for num, name in TD.DRILL_CYCLES.items():
+                if num in TD.THREAD_CYCLES and not th:
+                    continue
+                self.cycle.addItem(f"{num} {_t(name)}", num)
+            ds = sorted({h.diameter for h in hs})
+            self.info.setText(_t("{0} Bohrung(en) Ø{1}").format(len(hs), "/".join(f"{d:g}" for d in ds))
+                              + "\n" + hs[0].describe())
+        elif isinstance(feat, F.Pocket):
+            num = POCKET_CYCLES[feat.shape]
+            label = {251: _t("251 Rechtecktasche"), 252: _t("252 Kreistasche"), 253: _t("253 Nut"),
+                     22: _t("SL-Kontur (14/20/22)")}[num]
+            self.cycle.addItem(label, num)
+            if num != 22:
+                self.cycle.addItem(_t("SL-Kontur (14/20/22)"), 22)
+            self.info.setText(_t("Tasche: {0}").format(feat.describe()))
+        elif isinstance(feat, F.PlaneFace):
+            self.cycle.addItem(_t("232 Planen"), 232)
+            self.info.setText(_t("Planfläche: {0}").format(feat.describe()))
+        elif isinstance(feat, F.ContourFeature):
+            if feat.inside:
+                self.cycle.addItem(_t("SL-Kontur innen (14/20/22)"), 22)
+            self.cycle.addItem(_t("Konturzug 25 (außen)") if not feat.inside else _t("Nur Kontur (LBL)"),
+                               25 if not feat.inside else 0)
+            self.info.setText(_t("Kontur: {0}").format(feat.describe()))
+
+    # ---------------------------------------------------------------- Einfügen
+    def snippet(self, feat=None, cycle=None) -> TD.Snippet | None:
+        feat = feat if feat is not None else self.current
+        cycle = cycle if cycle is not None else self.cycle.currentData()
+        text = self.pws.text()
+        lbl = TD.next_label(text)
+        if isinstance(feat, (F.Hole, list)):
+            hs = feat if isinstance(feat, list) else [feat]
+            return TD.holes_snippet(hs, int(cycle or 200))
+        if isinstance(feat, F.Pocket):
+            if cycle == 22 and feat.shape != "free":
+                return TD.sl_snippet(feat.outline, feat.islands, feat.ztop, feat.zfloor, lbl, _t("Kontur-Tasche"),
+                                     [feat])
+            return TD.pocket_snippet(feat, lbl)
+        if isinstance(feat, F.PlaneFace):
+            return TD.plane_snippet(feat, TD.stock_top(text))
+        if isinstance(feat, F.ContourFeature):
+            if cycle == 0:
+                c = feat.contours[0]
+                lines = TD.contour_lines(c if c.area > 0 else c.reversed(), lbl, "RL")
+                return TD.Snippet([TD.marker("Kontur", [feat]), f"; Kontur in LBL {lbl}"], lines, "LBL")
+            return TD.contour_snippet(feat, lbl)
+        return None
+
+    def insert(self):
+        if self.model is None or self.current is None:
+            return
+        snip = self.snippet()
+        if snip is None:
+            return
+        doc = getattr(self.ctrl, "current_doc", None)
+        header = TD.model_line(self.model_path, self.model.placement, self.model.digest or "",
+                               getattr(doc, "path", None))
+        new, line = TD.insert_into(self.pws.text(), self.pws.current_line(), snip, header)
+        # Cursor auf die erste Zeile des Zyklus (Formular zeigt ihn); weiteres Einfügen kommt hinter die Gruppe
+        self._set_program(new, line + 1)
+        self.status.setText(_t("Eingefügt: {0}").format(snip.title))
+        self.check_markers()
+
+    def _set_program(self, text, goto_line):
+        from PyQt5.QtGui import QTextCursor
+
+        ed = self.pws.edit
+        c = QTextCursor(ed.document())
+        c.beginEditBlock()
+        c.select(QTextCursor.Document)
+        c.insertText(text)
+        c.endEditBlock()
+        if goto_line is not None:
+            blk = ed.document().findBlockByNumber(goto_line)
+            if blk.isValid():
+                ed.setTextCursor(QTextCursor(blk))
+
+    # ---------------------------------------------------------------- Programm ↔ Modell
+    def sync_program(self):
+        """Programm gewechselt: steht ein CAD-Modell im Kopf, dieses (mit Lage) laden."""
+        text = self.pws.text()
+        found = TD.find_model_line(text)
+        doc = getattr(self.ctrl, "current_doc", None)
+        self.view.stock = self._stock()
+        if not found:
+            self.check_markers()
+            return
+        _i, rel, rest = found
+        base = os.path.dirname(os.path.abspath(getattr(doc, "path", "") or "."))
+        path = rel if os.path.isabs(rel) else os.path.join(base, rel)
+        pl = Placement.from_text(rest)
+        if os.path.abspath(path) == os.path.abspath(self.model_path or "") and self.model is not None:
+            self._show_placement(pl)
+            self._placement_changed()
+            return
+        if not os.path.isfile(path):
+            self.status.setText(_t("CAD-Modell nicht gefunden: {0}").format(rel))
+            return
+        if self.isVisible():
+            self.load(path, pl)
+
+    def _program_edited(self):
+        if self.model is not None:
+            self.check_markers()
+
+    def check_markers(self):
+        """Markierungen im Programm gegen das geladene Modell prüfen (✔ vorhanden / ⚠ geändert)."""
+        import re
+
+        text = self.pws.text()
+        marks = TD.markers(text)
+        item = getattr(self, "mark_item", None)
+        if item is None:
+            return []
+        item.takeChildren()
+        sigs = self._all_signatures()
+        out = []
+        found = TD.find_model_line(text)
+        changed_file = False
+        if found and self.model is not None and self.model.digest:
+            m = re.search(r"PRUEF\s+([0-9a-f]+)", found[2])
+            changed_file = bool(m) and not self.model.digest.startswith(m.group(1))
+        for line, what, ss in marks:
+            ok = all(s in sigs for s in ss) if self.model is not None else None
+            out.append((line, what, ok))
+            it = QTreeWidgetItem([f"{line}: {what}", "–" if ok is None else ("✔" if ok else "⚠")])
+            if ok is False:
+                it.setToolTip(0, _t("Diese Geometrie gibt es im Modell so nicht mehr – Zyklus prüfen"))
+                it.setForeground(0, QColor(self.ctrl.palette.error) if hasattr(self.ctrl, "palette") else QColor("red"))
+            item.addChild(it)
+        bad = [o for o in out if o[2] is False]
+        item.setText(1, f"{len(out)}" + (f" · ⚠{len(bad)}" if bad else ""))
+        if (bad or changed_file) and self.model is not None:
+            key = (self.model_path, len(bad), changed_file)
+            if key != getattr(self, "_warned", None):
+                self._warned = key
+                msg = _t("CAD-Modell geändert: {0} übernommene Geometrie(n) nicht mehr gefunden – Zyklen prüfen").format(
+                    len(bad)) if bad else _t("CAD-Modell-Datei wurde geändert – übernommene Werte prüfen")
+                self.ctrl.notify("error", msg)   # rot in den Meldungen: Zyklen prüfen
+        return out
+
+    def _all_signatures(self) -> dict:
+        if self.model is None:
+            return {}
+        key = (id(self.model), self.model.placement.to_text())
+        if getattr(self, "_sig_key", None) == key:
+            return self._sig_cache
+        out = {}
+        for h in self.recog["holes"]:
+            out[h.signature()] = h
+        for p in self.recog["pockets"]:
+            out[p.signature()] = p
+        for f in self.recog["planes"]:
+            out[f.signature()] = f
+        m = self.model
+        for f in m.faces:   # Konturen und Planflächen beliebiger Flächen
+            if f.horizontal:
+                for k in ("contour", "plane", "pocket"):
+                    ft = F.feature_for_face(m, f.gid, k, self.recog["holes"])
+                    if ft is not None:
+                        out.setdefault(ft.signature(), ft)
+        self._sig_key, self._sig_cache = key, out
+        return out
+
+    def focus_signatures(self, sigs):
+        """Formular steht auf einem Zyklus aus dem Modell: zugehörige Flächen grün markieren."""
+        if self.model is None:
+            return
+        allsig = self._all_signatures() if sigs else {}
+        gids = set()
+        for s in sigs or []:
+            f = allsig.get(s)
+            if f is not None:
+                gids |= set(f.faces)
+        if gids != self.view.marked:
+            self.view.marked = gids
+            self.view.update()
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        if self.model is None or self._loaded_for is not getattr(self.ctrl, "current_doc", None):
+            self.sync_program()

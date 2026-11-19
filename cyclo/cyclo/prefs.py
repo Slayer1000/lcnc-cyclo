@@ -39,6 +39,11 @@ def _options() -> list[Option]:
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "
                   "Die Kernnummern stehen im Tooltip.")),
+        Option("solidcraft_cli", _t("CAD"), _t("SolidCraft (Pfad zu solidcraft-cli)"), "",
+               _t("Optional. SolidCraft separat installieren und hier das Programm solidcraft-cli (oder seinen "
+                  "Ordner) eintragen. Erst dann zeigt Programmieren den Arbeitsbereich „CAD-Modell“: STEP-Dateien "
+                  "laden, Bohrungen, Taschen, Planflächen und Konturen anklicken und als Zyklus übernehmen. "
+                  "Leer = aus.")),
     ]
 
 

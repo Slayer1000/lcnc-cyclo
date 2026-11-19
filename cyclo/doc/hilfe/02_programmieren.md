@@ -9,7 +9,8 @@ links das **Programm**, in der Mitte **Formular** und **Simulation**, ein- und a
 Bildschirm-**Tastatur**.
 
 Funktionsleiste: *Hinzufügen* (neues Programm), *Öffnen…*, *Speichern*, *Schließen*,
-*NC-Funktion einfügen*, *Programm-Test* ([Simulation abspielen](03_simulation.md#programm-test-simulation-abspielen)), *Tastatur*, *Formular*, *Satznummern neu*, *Im Programmlauf wählen*.
+*NC-Funktion einfügen*, *Programm-Test* ([Simulation abspielen](03_simulation.md#programm-test-simulation-abspielen)), *Tastatur*, *Formular*,
+*CAD-Modell* (nur mit SolidCraft, siehe [unten](#cad-modell-step)), *Satznummern neu*, *Im Programmlauf wählen*.
 
 Programme werden beim Tippen laufend übersetzt (kurz nach der letzten Eingabe). Fehler stehen rot
 markiert im Editor und in der Liste unter dem Programm – ein Klick springt zur Zeile. Ein Programm
@@ -129,6 +130,54 @@ Auswahlparameter (z. B. Fräsart) haben eine Liste.
 Steht nur die Kopfzeile `CYCL DEF 200 BOHREN` im Programm, ergänzt das Formular alle Parameter.
 
 Beschreibung aller Zyklen: [Zyklen](07_zyklen.md).
+
+## CAD-Modell (STEP)
+
+![CAD-Modell: Bohrungen und Kontur-Tasche aus dem Modell übernommen](bilder/cad_modell.png)
+
+Optional: Ist **SolidCraft** installiert und in den Einstellungen (Reiter **CAD**) der Pfad zu
+`solidcraft-cli` eingetragen, zeigt die Funktionsleiste *CAD-Modell*. Der Arbeitsbereich lädt
+STEP- oder IGES-Dateien (*Öffnen…*), zeigt das Teil in Programmkoordinaten und übernimmt angeklickte
+Geometrie mit Lage, Maßen und Tiefe als Zyklus ins Programm. Ohne SolidCraft bleibt alles wie bisher.
+
+SolidCraft wird nur als Programm aufgerufen: Es liest die Datei und gibt das Netz mit den
+Flächennummern sowie die Art jeder Fläche (Ebene, Zylinder mit Achse und Radius) zurück. Erkennen
+und Programmieren macht Cyclo selbst. Eine einmal geladene Datei wird zwischengespeichert und öffnet
+beim nächsten Mal sofort.
+
+**Lage zum Bezugspunkt.** *Werkzeugachse* legt fest, welche Modellachse nach oben zeigt, *Drehung um
+Z* dreht das Teil auf dem Tisch, *Bezug am Modell* wählt den Punkt, der am Werkstück-Nullpunkt
+liegt (Ecke links vorne oben, Mitte oben, Ecke links vorne unten oder der Nullpunkt der CAD-Datei),
+*liegt bei* verschiebt ihn. *Rohteil (BLK FORM) aus Modell* setzt das Rohteil auf die Ausdehnung des
+Teils.
+
+**Anklicken.** Ein Klick auf eine Fläche wählt die passende Geometrie (Auswahl *Automatisch*,
+*Bohrung*, *Tasche*, *Planfläche* oder *Kontur*); mit Umschalt kommen weitere Bohrungen dazu. Die
+Liste rechts zeigt alles Erkannte, ein Klick dort wählt ebenfalls.
+
+| Geometrie | wird zu |
+|---|---|
+| Bohrung (Wand anklicken) | Bohr- oder Gewindezyklus (200, 201, 203, 205, 208, 240, 207, 209, 262) mit `PATTERN DEF` und `CYCL CALL PAT`. Tiefe Q201 bis zum tiefsten Punkt der Bohrung (mit Bohrspitze), Oberfläche Q203, bei 208/262 der Durchmesser. Gewindezyklen bei Durchmessern eines Regelgewindes (Nenn- oder Kernloch-Ø) mit Steigung. *Alle gleichen Ø* wählt alle Bohrungen dieses Durchmessers mit (abwählbar); unterschiedliche Höhen oder Tiefen bekommen je einen eigenen Zyklus. Gleichmäßig auf einem Kreis verteilte Bohrungen werden `CIRC`, sonst `POS` (höchstens 9 je `PATTERN DEF`). |
+| Tasche (Boden oder Wand anklicken) | Rechteck mit Eckenradius, auch gedreht → **251**; Kreis → **252**; Nut → **253**; jede andere Form (und mit Inseln) → SL-Kontur **14/20/22** mit `LBL`-Konturen. Lage, Länge, Breite, Drehung, Tiefe und Oberfläche aus dem Modell. |
+| Planfläche / Absatz | **232** Planen: Startpunkt und Größe aus dem Umriss, Ende Z = Höhe der Fläche, Start Z = Rohteil-Oberseite (`BLK FORM`). |
+| Kontur (waagrechte Fläche oder Wand) | `LBL` mit L/CC/C; innen als SL-Tasche, außen (z. B. Zapfen) als Konturzug **25**. |
+
+Eingefügt wird hinter dem Satz unter dem Cursor; Konturen (`LBL`) kommen ans Programmende vor
+`END PGM` (fehlt `M30`, wird es davor ergänzt). Vorschübe, Zustellungen und Sicherheitsabstände
+stehen auf den Vorgaben – im Formular anpassen.
+
+**Markierung.** Vor jeder übernommenen Bearbeitung steht eine Kommentarzeile `; CAD … #kennung`,
+im Programmkopf `; CAD-MODELL "datei.step" …` mit Datei, Lage und Prüfsumme. Steht der Cursor auf
+einem solchen Zyklus, zeigt das Formular *◆ Aus CAD-Modell* und die Flächen sind im Modell grün.
+Öffnet man das Programm wieder, lädt *CAD-Modell* die Datei mit derselben Lage. Wurde das Modell
+inzwischen geändert, meldet Cyclo das; in der Liste *Im Programm übernommen* sind Bearbeitungen,
+deren Geometrie es so nicht mehr gibt, mit ⚠ markiert.
+
+Zum Ausprobieren: `examples/cad/TESTTEIL.step` (Taschen, Nut, Absatz, Bohrungen).
+
+Grenzen derzeit: Bearbeitung nur von oben (Werkzeugachse Z, ohne `PLANE`), Taschen mit
+Bodenrundung werden als Kontur am Boden übernommen, Gewinde im Modell (nur kosmetisch) werden über
+den Durchmesser erkannt.
 
 ## G-Code-Ansicht
 

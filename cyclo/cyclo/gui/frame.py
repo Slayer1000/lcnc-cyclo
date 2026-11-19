@@ -463,6 +463,8 @@ class AppBar(QFrame):
     def fill_ws_menu(self, app):
         self.ws_menu.clear()
         for ws in app.workspaces:
+            if getattr(ws, "available", True) is False:   # z. B. CAD-Modell ohne SolidCraft
+                continue
             a = self.ws_menu.addAction(ws.title)
             a.setCheckable(True)
             a.setChecked(not ws.isHidden())
@@ -487,6 +489,8 @@ class FunctionBar(QFrame):
         for f in functions:
             if f is None:
                 self.lay.addSpacing(18)
+                continue
+            if f.property("unavailable"):   # Funktion derzeit ausgeblendet (z. B. CAD ohne SolidCraft)
                 continue
             if isinstance(f, QPushButton) and f.property("full_text") is None:
                 f.setProperty("full_text", f.text())

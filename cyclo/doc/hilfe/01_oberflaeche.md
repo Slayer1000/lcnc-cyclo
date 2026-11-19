@@ -57,6 +57,8 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
     auf denen die Oberfläche läuft, **RAM** der belegte Arbeitsspeicher. Gelb ab 60 %, rot ab
     85 %. Der Tooltip zeigt die Kernnummern und die Last je Kern. Ohne isolierte Kerne steht bei
     RT ein Strich.
+- **CAD**: *SolidCraft (Pfad zu solidcraft-cli)* – optional; erst mit diesem Eintrag gibt es in
+  Programmieren den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step). Leer = aus.
 - **Maschine**: Maschinenparameter, Diagnose (HAL-Plan, HAL-Werkzeuge) und Test der
   Maschinentastatur.
 

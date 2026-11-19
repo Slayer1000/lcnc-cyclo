@@ -231,6 +231,22 @@ Komponente zusammen. Komponenten mit eigenen Ladeparametern (Mesa, EtherCAT, lin
 
 ![HAL-Plan: Block mit Pin-Beschreibungen](bilder/halplan_block.png)
 
+## SolidCraft (optional, CAD-Modell)
+
+Für den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step) braucht Cyclo das
+Kommandozeilenprogramm `solidcraft-cli` von SolidCraft. Es wird nicht mitinstalliert:
+
+- Paket der SolidCraft-Seite (AppImage, `.deb`): Das AppImage legt beim ersten Start `solidcraft-cli`
+  in `~/.local/bin` an, das `.deb` installiert es nach `/usr/bin`.
+- Oder aus dem eigenen Fork bauen (braucht Rust ab 1.95 über `rustup`, gut 8 GB Arbeitsspeicher, auf
+  kleinen Rechnern mit `-j1`):
+  `git clone https://github.com/Slayer1000/solidcraft && cd solidcraft && cargo build --release -p solidcraft-cli`
+  – das Programm liegt danach in `target/release/solidcraft-cli`.
+
+Dann unter *Einstellungen → CAD* den Pfad eintragen (Datei, Ordner oder nur `solidcraft-cli`, wenn
+es im Suchpfad liegt). Cyclo ruft es nur beim Laden einer STEP-Datei auf, nie während der
+Bearbeitung; auf dem Steuerungsrechner muss es also nicht installiert sein.
+
 ## Schritt vor dem Start
 
 Manche Maschinen müssen vorbereitet sein, bevor LinuxCNC startet – z. B. wenn die Antriebe selbst

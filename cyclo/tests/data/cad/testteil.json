@@ -1,0 +1,39 @@
+{"commands": [
+  {"command": "sketch.create", "params": {"plane": "XY", "name": "Grund"}},
+  {"command": "sketch.rectangle.two_point", "params": {"p0": [0, 0], "p1": [160, 80]}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "solid.extrude", "params": {"distance": 30, "body_name": "Teil"}},
+
+  {"command": "sketch.create", "params": {"plane": "XY", "offset": 30, "name": "Rechteck"}},
+  {"command": "sketch.rectangle.rounded", "params": {"p0": [15, 25.5], "p1": [55, 50.5], "radius": 5}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "solid.extrude", "params": {"distance": 8, "direction": "negative", "operation": "cut"}},
+
+  {"command": "sketch.create", "params": {"plane": "XY", "offset": 30, "name": "Kreis"}},
+  {"command": "sketch.circle.center", "params": {"center": [85, 38], "diameter": 30}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "solid.extrude", "params": {"distance": 6, "direction": "negative", "operation": "cut"}},
+
+  {"command": "sketch.create", "params": {"plane": "XY", "offset": 30, "name": "Nut"}},
+  {"command": "sketch.slot.center_to_center", "params": {"p0": [34, 60], "p1": [86, 64], "width": 8}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "solid.extrude", "params": {"distance": 4, "direction": "negative", "operation": "cut"}},
+
+  {"command": "sketch.create", "params": {"plane": "XY", "offset": 30, "name": "Absatz"}},
+  {"command": "sketch.rectangle.two_point", "params": {"p0": [-1, 70], "p1": [161, 81]}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "solid.extrude", "params": {"distance": 5, "direction": "negative", "operation": "cut"}},
+
+  {"command": "sketch.create", "params": {"plane": "XY", "offset": 30, "name": "LTasche"}},
+  {"command": "sketch.line", "params": {"points": [[125, 20], [155, 20], [155, 60], [140, 60], [140, 40], [125, 40]], "closed": true}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "solid.extrude", "params": {"distance": 5, "direction": "negative", "operation": "cut"}},
+
+  {"command": "solid.hole", "params": {"position": [10, 10, 30], "diameter": 6.8}},
+  {"command": "solid.hole", "params": {"position": [110, 10, 30], "diameter": 6.8}},
+  {"command": "solid.hole", "params": {"position": [10, 60, 30], "diameter": 6.8}},
+  {"command": "solid.hole", "params": {"position": [110, 60, 30], "diameter": 6.8}},
+  {"command": "solid.hole", "params": {"position": [45, 10, 30], "diameter": 10, "depth": 12, "type": "drilled"}},
+  {"command": "solid.hole", "params": {"position": [75, 10, 30], "diameter": 10, "depth": 12, "type": "drilled"}},
+  {"command": "solid.hole", "params": {"position": [140, 10, 30], "diameter": 5, "depth": 8}}
+]}

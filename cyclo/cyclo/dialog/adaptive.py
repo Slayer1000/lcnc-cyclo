@@ -322,9 +322,10 @@ def plan_component(comp, R, k, climb, rh_max, init=None):
         rh = 0.0
         cleared = disc(c[0], c[1], R, 96)
         front = intersect(disc(c[0], c[1], 0.01, 8), comp)
-    cleared = union(cleared, difference(_box(comp, 10), offset(comp, -R)))  # jenseits der Wand: kein Material
+    outside = difference(_box(comp, 10), offset(comp, -R))  # jenseits der Wand: kein Material
+    cleared = union(cleared, outside)
     total = _area(comp)
-    e_lim = math.degrees(math.acos(max(-1.0, 1 - k / R))) + 20
+    e_lim = min(math.degrees(math.acos(max(-1.0, 1 - k / R))) + 40, 160)
     segs_by_front = []
     n = 0
     while front and _area(front) < total - 1e-3 and n < 5000:
@@ -401,7 +402,7 @@ def plan_component(comp, R, k, climb, rh_max, init=None):
             end = sg.pts[-1]
     for sg in order:
         sg.pts = douglas_peucker(sg.pts)
-    return dict(center=c, r_in=r_in, rh=rh, cleared0=init[0] if init is not None else None, spiral=douglas_peucker(sp, 0.002) if sp else [], segments=order)
+    return dict(comp=comp, outside=outside, center=c, r_in=r_in, rh=rh, cleared0=init[0] if init is not None else None, spiral=douglas_peucker(sp, 0.002) if sp else [], segments=order)
 
 
 def plan(allowed, R, k, climb, rh_max):
@@ -462,3 +463,147 @@ def free_link(core, a, b, center):
             if segment_free(core, a, w) and segment_free(core, w, b):
                 return [w, b]
     return None
+
+
+# --------------------------------------------------------------------------- weiche Verbindungen
+class Prim:
+    """Bahnelement: Gerade ("L") oder Kreisbogen ("A", Mittelpunkt c, Bogenwinkel sweep, + = gegen Uhrzeiger)."""
+    __slots__ = ("kind", "p0", "p1", "c", "sweep", "length")
+
+    def __init__(self, kind, p0, p1, c=None, sweep=0.0):
+        self.kind, self.p0, self.p1, self.c, self.sweep = kind, p0, p1, c, sweep
+        self.length = math.dist(p0, p1) if kind == "L" else abs(sweep) * math.dist(p0, c)
+
+    def at(self, f):
+        if self.kind == "L":
+            return (self.p0[0] + (self.p1[0] - self.p0[0]) * f, self.p0[1] + (self.p1[1] - self.p0[1]) * f)
+        r = math.dist(self.p0, self.c)
+        a = math.atan2(self.p0[1] - self.c[1], self.p0[0] - self.c[0]) + self.sweep * f
+        return (self.c[0] + r * math.cos(a), self.c[1] + r * math.sin(a))
+
+    def split(self, f):
+        m = self.at(f)
+        if self.kind == "L":
+            return Prim("L", self.p0, m), Prim("L", m, self.p1)
+        return Prim("A", self.p0, m, self.c, self.sweep * f), Prim("A", m, self.p1, self.c, self.sweep * (1 - f))
+
+
+def _unit(v):
+    n = math.hypot(*v)
+    return (v[0] / n, v[1] / n) if n > 1e-12 else (1.0, 0.0)
+
+
+def _lft(v):
+    return (-v[1], v[0])
+
+
+def _arc(p, c, q, left):
+    a0 = math.atan2(p[1] - c[1], p[0] - c[0])
+    a1 = math.atan2(q[1] - c[1], q[0] - c[0])
+    sw = (a1 - a0) % (2 * math.pi) if left else -((a0 - a1) % (2 * math.pi))
+    if abs(sw) > 2 * math.pi - 1e-7:
+        sw = 0.0
+    return Prim("A", p, q, c, sw) if abs(sw) > 1e-9 and math.dist(p, q) > 1e-9 else None
+
+
+def dubins(p0, h0, p1, h1, r):
+    """Kürzeste Wege Bogen–Gerade–Bogen (Radius r) von p0/Richtung h0 nach p1/Richtung h1,
+    nach Länge sortiert. -> Liste von Prim-Listen"""
+    h0, h1 = _unit(h0), _unit(h1)
+    out = []
+    for s0 in (True, False):        # True = Linkskurve
+        for s1 in (True, False):
+            n0, n1 = _lft(h0), _lft(h1)
+            c0 = (p0[0] + (r if s0 else -r) * n0[0], p0[1] + (r if s0 else -r) * n0[1])
+            c1 = (p1[0] + (r if s1 else -r) * n1[0], p1[1] + (r if s1 else -r) * n1[1])
+            v = (c1[0] - c0[0], c1[1] - c0[1])
+            D = math.hypot(*v)
+            if s0 == s1:
+                if D < 1e-9:
+                    continue
+                h = _unit(v)
+            else:
+                if D < 2 * r:
+                    continue
+                phi = math.atan2(v[1], v[0])
+                th = phi + (1 if s0 else -1) * math.asin(2 * r / D)
+                h = (math.cos(th), math.sin(th))
+            lh = _lft(h)
+            t0 = (c0[0] - (r if s0 else -r) * lh[0], c0[1] - (r if s0 else -r) * lh[1])
+            t1 = (c1[0] - (r if s1 else -r) * lh[0], c1[1] - (r if s1 else -r) * lh[1])
+            prims = [_arc(p0, c0, t0, s0), Prim("L", t0, t1) if math.dist(t0, t1) > 1e-9 else None,
+                     _arc(t1, c1, p1, s1)]
+            prims = [q for q in prims if q is not None]
+            out.append((sum(q.length for q in prims), prims))
+    out.sort(key=lambda x: x[0])
+    return [p for _, p in out]
+
+
+def prims_free(core, prims, step=0.3, skip_end=0.0, allowed=None):
+    """Bahnelemente in geräumter Fläche; das letzte Stück (skip_end) darf ins Material einlaufen,
+    muss aber innerhalb der zulässigen Fläche (allowed) bleiben."""
+    if not core:
+        return False
+    pts, tail = [], []
+    end = prims[-1].p1
+    for q in prims:
+        n = max(1, int(q.length / step))
+        for p in (q.at(i / n) for i in range(n + 1)):
+            (pts if math.dist(p, end) >= skip_end else tail).append(p)
+    if tail and skip_end > 0:
+        if allowed is None:
+            return False
+        A, B = _edges(allowed)
+        if not _inside_np(np.asarray(tail), A, B).all():
+            return False
+    if not pts:
+        return True
+    A, B = _edges(core)
+    return bool(_inside_np(np.asarray(pts), A, B).all())
+
+
+def smooth_link(core, p0, h0, p1, h1, r, center=None, allowed=None):
+    """Weiche Verbindung durch geräumte Fläche (Bögen Radius r, wie Aus-/Einfahrbögen) oder None.
+    Geht es nicht direkt, über einen Zwischenpunkt Richtung Flächenmitte."""
+    if math.dist(p0, p1) < 1e-6:
+        return []
+
+    def direct(a, ha, b, hb):
+        for rr in (r, r / 2):
+            for prims in dubins(a, ha, b, hb, rr):
+                if prims_free(core, prims, skip_end=1.5 * rr if b is p1 else 0.0, allowed=allowed):
+                    return prims
+        return None
+    res = direct(p0, h0, p1, h1)
+    if res is not None or center is None:
+        return res
+    for t in (0.2, 0.4, 0.6, 0.8):
+        for w in ((p0[0] + (center[0] - p0[0]) * t, p0[1] + (center[1] - p0[1]) * t),
+                  (p1[0] + (center[0] - p1[0]) * t, p1[1] + (center[1] - p1[1]) * t)):
+            hw = (p1[0] - w[0], p1[1] - w[1])
+            a = direct(p0, h0, w, hw)
+            if a is None:
+                continue
+            b = direct(w, hw, p1, h1)
+            if b is not None:
+                return a + b
+    return None
+
+
+def lead_arc(core, p, h, r, left, into, allowed=None):
+    """Viertelkreis zur geräumten Seite: into=False Ausfahren ab p, into=True Einfahren nach p."""
+    h = _unit(h)
+    n = _lft(h) if left else (h[1], -h[0])
+    c = (p[0] + r * n[0], p[1] + r * n[1])
+    if into:  # Bogen endet tangential in p
+        q = (c[0] - r * h[0], c[1] - r * h[1])
+        prims = [_arc(q, c, p, left)]
+    else:
+        q = (c[0] + r * h[0], c[1] + r * h[1])
+        prims = [_arc(p, c, q, left)]
+    prims = [x for x in prims if x is not None]
+    if prims and prims_free(core, prims, skip_end=min(1.2 * r, 2.0) if into else 0.0, allowed=allowed):
+        return prims
+    if into and r < 8:  # Einfahren: größeren Bogen aus der geräumten Fläche versuchen
+        return lead_arc(core, p, h, r * 2, left, into, allowed)
+    return lead_arc(core, p, h, r / 2, left, into, allowed) if not into and r > 0.3 else None

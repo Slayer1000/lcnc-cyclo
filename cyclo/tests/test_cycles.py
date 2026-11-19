@@ -638,3 +638,28 @@ def test_272_adaptive_contour_island_closed_pocket():
     rest, eng = _material_sim(t, mat, (10, 10, 90, 90))
     assert rest < 4 * (25 - math.pi * 25 / 4) + 3  # nur die scharfen Ecken (Werkzeugradius)
     assert np.percentile(eng, 99) <= 110
+    isl = [(50, 35), (65, 50), (50, 65), (35, 50)]
+
+    def dist_isl(x, y):
+        best = 1e9
+        for (ax, ay), (bx, by) in zip(isl, isl[1:] + isl[:1]):
+            tt = max(0.0, min(1.0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
+            best = min(best, math.hypot(x - ax - tt * (bx - ax), y - ay - tt * (by - ay)))
+        return best
+    for m in t.moves:  # auch Verbindungen (angehoben) nie durch die Insel
+        if m.kind != "rapid":
+            for p in m.points:
+                if p[2] < -1e-3:
+                    assert dist_isl(p[0], p[1]) >= 5 - 0.01, p
+
+
+def test_272_adaptive_rounded_links_and_entries():
+    """Wie CAM: Aus-/Einfahren und Verbinden über Bögen, angehoben um 0,2 mm, kaum Rückzüge."""
+    fig = _q(1271, "KT RECHTECK", Q650=0, Q218=80, Q219=80, Q220=18, Q201=-10, Q368=0, Q369=0)
+    r, t = run(_kt([fig]))
+    body = r.gcode[r.gcode.index("o<cyc272_1> sub"):r.gcode.index("o<cyc272_1> endsub")].splitlines()
+    retracts = [ln for ln in body if re.match(r"G0 Z2$", ln)]
+    assert len(retracts) <= 2  # Start und Ende
+    arcs_lift = [ln for ln in body if re.match(r"G[23] .*Z-9\.8", ln)]
+    assert len(arcs_lift) >= 4
+    assert not any(re.match(r"G1 Z-10\b", ln) for ln in body[10:])  # kein senkrechtes Eintauchen auf Tiefe

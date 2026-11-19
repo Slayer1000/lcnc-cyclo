@@ -223,6 +223,7 @@ def adaptive_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False):
     if not tool.angle and not open_bnd:
         e.warn.append(_t("Eintauchwinkel ANGLE fehlt in der Werkzeugtabelle – Werkzeug taucht senkrecht ein"))
     lift = 0.2
+    ra = max(0.2 * R, 0.5)  # Radius der Aus-/Einfahr- und Verbindungsbögen
     e.rapid_z(clear)
     prev_z = surf
     for zi, z in enumerate(_levels(surf, bottom, p.n(202))):
@@ -250,15 +251,21 @@ def adaptive_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False):
                 cleared = ad.disc(c[0], c[1], R, 96)
             if s_plunge and s_plunge != s:
                 e.raw(f"S{fmt(s)}")
+            cleared = ad.union(cleared, pl["outside"])
+            last_h = None
             if pl["spiral"]:
                 for i, pt in enumerate(pl["spiral"][1:]):
                     e.feed_xy(*pt, f_mill if i == 0 else None)
+                sp = pl["spiral"]
+                last_h = (sp[-1][0] - sp[-2][0], sp[-1][1] - sp[-2][1])
                 cleared = ad.union(cleared, ad.buffer_open([pl["spiral"]], R))
+            allowed_l = offset(pl["comp"], -0.01)
             for seg in pl["segments"]:
                 core = offset(cleared, R - ad.TOL_MAT)
+                core_l = ad.intersect(core, allowed_l)  # Verbindungen: geräumt und innerhalb der Wand
                 start = seg.pts[0]
                 entry = None
-                if seg.closed and not inside(core, start):
+                if seg.closed and not inside(core_l, start):
                     # geschlossene Bahn ganz im Material: von innen (geräumte Seite) anfahren
                     a, b = seg.pts[0], seg.pts[1]
                     tx, ty = b[0] - a[0], b[1] - a[1]
@@ -266,28 +273,89 @@ def adaptive_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False):
                     nx, ny = (-ty / ln, tx / ln) if climb else (ty / ln, -tx / ln)
                     entry = (a[0] + nx * k, a[1] + ny * k)
                 tgt = entry or start
+                h_in = ((start[0] - tgt[0], start[1] - tgt[1]) if entry else
+                        (seg.pts[1][0] - start[0], seg.pts[1][1] - start[1]))
                 cur = e.cur
-                via = ad.free_link(core, cur, tgt, c) if cur is not None else None
-                if via is not None:
-                    if math.dist(cur, tgt) > 1e-6:
-                        e.feed_z(z + lift, f_mill)
-                        for w in via:
-                            e.feed_xy(*w, f_mill)
-                        e.feed_z(z, f_mill)
+                link = (ad.smooth_link(core_l, cur, last_h, tgt, h_in, ra, c, allowed_l)
+                        if cur is not None and last_h is not None else None)
+                if link is None and cur is not None:
+                    via = ad.free_link(core_l, cur, tgt, c)
+                    link = [ad.Prim("L", a, b) for a, b in zip([cur] + via[:-1], via)] if via else None
+                if link is not None:
+                    _emit_link(e, link, z, lift, f_mill)
                 else:
+                    lead = ad.lead_arc(core_l, tgt, h_in, ra, climb, into=True, allowed=allowed_l)
+                    hn = math.hypot(*h_in) or 1.0
+                    back = (tgt[0] - 2.0 * h_in[0] / hn, tgt[1] - 2.0 * h_in[1] / hn)
+                    ramp = not lead and inside(core_l, back)
                     e.rapid_z(safe)
-                    e.rapid_xy(*tgt)
+                    e.rapid_xy(*(lead[0].p0 if lead else back if ramp else tgt))
                     e.rapid_z(min(safe, z + 1.0))
-                    e.feed_z(z, f_plunge)
+                    if lead:  # weich auf Tiefe einfahren
+                        e.feed_z(z + lift, f_plunge)
+                        _emit_link(e, lead, z, lift, f_mill, rise=False)
+                    elif ramp:  # schräg in Fahrtrichtung auf Tiefe
+                        e.feed_xy(*tgt, f_plunge, z=z)
+                    else:
+                        e.feed_z(z, f_plunge)
                 if entry:
                     e.feed_xy(*start, f_mill)
                 for i, pt in enumerate(seg.pts[1:]):
                     e.feed_xy(*pt, f_mill if i == 0 else None)
+                last_h = (seg.pts[-1][0] - seg.pts[-2][0], seg.pts[-1][1] - seg.pts[-2][1])
                 cleared = ad.union(cleared, ad.buffer_open([seg.pts], R))
-            e.feed_z(z + lift, f_mill)
+            # tangential ausfahren und dabei abheben
+            out = (ad.lead_arc(ad.intersect(offset(cleared, R - ad.TOL_MAT), offset(pl["comp"], -0.01)), e.cur, last_h, ra, climb, into=False)
+                   if e.cur is not None and last_h is not None else None)
+            if out:
+                _emit_link(e, out, z, lift, f_mill, fall=False)
+            else:
+                e.feed_z(z + lift, f_mill)
             e.rapid_z(safe)
         prev_z = z
     e.rapid_z(clear)
+
+
+def _emit_link(e: Emit, prims, z, lift, f, rise=True, fall=True):
+    """Verbindung abfahren: auf dem ersten Stück um lift anheben, auf dem letzten wieder absenken.
+    Kurze gerade Anschlüsse bleiben auf Tiefe."""
+    total = sum(q.length for q in prims)
+    if total < 1e-9:
+        return
+    if rise and fall and total < 3.0 and all(q.kind == "L" for q in prims):
+        for i, q in enumerate(prims):
+            e.feed_xy(q.p1[0], q.p1[1], f if i == 0 else None)
+        return
+    lr = min(math.pi / 2 * max((q.length / abs(q.sweep) for q in prims if q.kind == "A"), default=1.0),
+             total / 2 if rise and fall else total)
+    cuts = []
+    if rise:
+        cuts.append(lr)
+    if fall:
+        cuts.append(total - lr)
+    pieces, s = [], 0.0
+    for q in prims:  # an den Knickpunkten des Höhenverlaufs teilen
+        for cpos in sorted(cuts):
+            if s + 1e-9 < cpos < s + q.length - 1e-9:
+                a, b = q.split((cpos - s) / q.length)
+                pieces.append(a)
+                s += a.length
+                q = b
+        pieces.append(q)
+        s += q.length
+
+    def zat(pos):
+        up = min(1.0, pos / lr) if rise else 1.0
+        dn = min(1.0, (total - pos) / lr) if fall else 1.0
+        return z + lift * min(up, dn)
+    s = 0.0
+    for i, q in enumerate(pieces):
+        s += q.length
+        zz = zat(s)
+        if q.kind == "L":
+            e.feed_xy(q.p1[0], q.p1[1], f if i == 0 else None, z=zz)
+        else:
+            e.arc(q.p1[0], q.p1[1], q.c[0], q.c[1], q.sweep > 0, f if i == 0 else None, z=zz)
 
 
 def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):

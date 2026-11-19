@@ -1104,7 +1104,10 @@ Eingriffsbreite (höchstens Q370 × Werkzeugradius) ausgeräumt.
 - Restmaterial (Ecken, Engstellen, um Inseln): Fräsbahnen als wachsende Fronten. Jede neue Front
   liegt höchstens Q370 × R vor dem bereits geräumten Bereich, so bleibt der Eingriff auch in
   Ecken und schmalen Bereichen begrenzt – kein Vollnutschnitt.
-- Verbindungen innerhalb geräumter Fläche 0,2 mm angehoben, sonst über den Sicherheitsabstand.
+- Aus- und Einfahren tangential über Bögen (Radius 0,2 × R, mindestens 0,5 mm): beim Ausfahren
+  0,2 mm anheben, die Verbindung durch geräumte Fläche aus Bogen–Gerade–Bogen, beim Einfahren
+  wieder auf Tiefe absenken. Nur wenn kein Weg durch geräumte Fläche führt, über den
+  Sicherheitsabstand – dann schräg oder im Bogen auf Tiefe statt senkrecht.
 
 ![Zyklus 272](bilder/zyklen/272.svg)
 

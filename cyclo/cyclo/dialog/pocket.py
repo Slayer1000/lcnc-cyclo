@@ -283,6 +283,28 @@ def adaptive_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False):
                     link = [ad.Prim("L", a, b) for a, b in zip([cur] + via[:-1], via)] if via else None
                 if link is not None:
                     _emit_link(e, link, z, lift, f_mill)
+                elif not inside(core_l, tgt):
+                    # Startpunkt liegt im Material: neben ihm in geräumter Fläche eintauchen,
+                    # dann von der geräumten Seite seitlich anfahren
+                    hn = math.hypot(*h_in) or 1.0
+                    n_in = (-h_in[1] / hn, h_in[0] / hn) if climb else (h_in[1] / hn, -h_in[0] / hn)
+                    ent = None
+                    for dd in (k, 1.5 * k, 2 * k, 3 * k, 4 * k, 6 * k):
+                        cand = (tgt[0] + n_in[0] * dd, tgt[1] + n_in[1] * dd)
+                        if inside(core_l, cand) and ad.prims_free(
+                                core_l, [ad.Prim("L", cand, tgt)], skip_end=k + 0.5, allowed=allowed_l):
+                            ent = cand
+                            break
+                    e.rapid_z(safe)
+                    if ent is not None:
+                        e.rapid_xy(*ent)
+                        e.rapid_z(min(safe, z + 1.0))
+                        e.feed_z(z, f_plunge)
+                        e.feed_xy(*tgt, f_mill)
+                    else:  # kein geräumter Platz in der Nähe: langsam senkrecht eintauchen
+                        e.rapid_xy(*tgt)
+                        e.rapid_z(min(safe, top))
+                        e.feed_z(z, f_plunge)
                 else:
                     lead = ad.lead_arc(core_l, tgt, h_in, ra, climb, into=True, allowed=allowed_l)
                     hn = math.hypot(*h_in) or 1.0

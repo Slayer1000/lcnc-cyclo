@@ -663,3 +663,14 @@ def test_272_adaptive_rounded_links_and_entries():
     arcs_lift = [ln for ln in body if re.match(r"G[23] .*Z-9\.8", ln)]
     assert len(arcs_lift) >= 4
     assert not any(re.match(r"G1 Z-10\b", ln) for ln in body[10:])  # kein senkrechtes Eintauchen auf Tiefe
+
+
+@pytest.mark.parametrize("q370", [0.3, 0.6, 1.0, 1.5])
+def test_272_no_rapid_into_material(q370):
+    """Abtragssimulation: nach einem Rückzug nie im Eilgang ins Material (Fehler bei Q370=0,6)."""
+    from cyclo.sim.dexel import ToolShape, ZMap
+    fig = _q(1271, "KT RECHTECK", Q650=0, Q218=80, Q219=80, Q220=18, Q201=-10, Q368=0, Q369=0)
+    r, t = run(_kt([fig], q370=q370))
+    zm = ZMap.from_stock((0, 0, -20), (100, 100, 0))
+    zm.run(t.moves, {2: ToolShape(5)})
+    assert not [e for e in zm.events if e.kind == "rapid"]

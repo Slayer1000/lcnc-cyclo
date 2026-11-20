@@ -181,6 +181,19 @@ def test_holes_to_pattern(m):
     assert "Q239=+1.25 ;" in "\n".join(tap.main) and "M8" in tap.main[0]
 
 
+def test_large_holes_as_circular_pocket(m):
+    """Bohrungen ab Ø12 lassen sich als Kreistasche 252 (mit Punktemuster) übernehmen."""
+    hs = [h for h in F.holes(m) if abs(h.diameter - 10) < 1e-3]
+    snip = TD.holes_snippet(hs, 252)
+    text = program(snip)
+    assert "CYCL DEF 252" in text and "Q223=+10 ;" in text and "CYCL CALL PAT FMAX" in text
+    pts = run(text)
+    for h in hs:
+        near = [p for p in pts if (p[0] - h.x) ** 2 + (p[1] - h.y) ** 2 <= (h.diameter / 2) ** 2 + 1e-6]
+        assert near and min(p[2] for p in near) == pytest.approx(h.zcyl, abs=1e-3)
+    assert all(min((p[0] - h.x) ** 2 + (p[1] - h.y) ** 2 for h in hs) <= 9 + 1e-6 for p in pts)  # R=2: in Ø10
+
+
 def test_circle_pattern():
     import math as _m
 
@@ -438,6 +451,11 @@ def test_gui_cad_workspace(tmp_path, monkeypatch):
     h = next(h for h in ws.recog["holes"] if abs(h.diameter - 6.8) < 1e-3)
     ws._picked(h.faces[0], False)
     assert isinstance(ws.current, list) and len(ws.current) == 4
+    assert ws.cycle.findData(252) < 0                          # Ø6.8: keine Kreistasche angeboten
+    big = F.Hole("hole", list(h.faces), "", 50.0, 40.0, 40.0, 0.0, -30.0, -30.0, True)
+    ws._set_choice(big)
+    assert ws.cycle.currentData() == 252 and ws.cycle.findData(200) > 0   # Ø40: Kreistasche zuerst
+    ws._picked(h.faces[0], False)
     ws.insert()
     assert ws.pws.text().count("POS") == 4
     # Formular auf dem eingefügten Zyklus: Hinweis und grüne Markierung im Modell

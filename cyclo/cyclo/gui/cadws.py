@@ -937,6 +937,8 @@ class CadWS(Workspace):
         if isinstance(feat, (F.Hole, list)):
             hs = feat if isinstance(feat, list) else [feat]
             th = TD.thread_for(hs[0].diameter)
+            if max(h.diameter for h in hs) > TD.HOLE_POCKET_D:   # große Bohrung: auch als Kreistasche
+                self.cycle.addItem(_t("252 Kreistasche"), 252)
             for num, name in TD.DRILL_CYCLES.items():
                 if num in TD.THREAD_CYCLES and not th:
                     continue

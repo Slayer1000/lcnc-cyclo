@@ -32,6 +32,7 @@ DRILL_CYCLES = {
     262: N_("Gewindefräsen"),
 }
 THREAD_CYCLES = (207, 209, 262)
+HOLE_POCKET_D = 12.0      # ab diesem Ø werden Bohrungen auch als Kreistasche (252) angeboten
 
 # ISO-Regelgewinde: Nenndurchmesser, Steigung, Kernlochbohrer
 METRIC = [(1.6, 0.35, 1.25), (2, 0.4, 1.6), (2.5, 0.45, 2.05), (3, 0.5, 2.5), (4, 0.7, 3.3), (5, 0.8, 4.2),
@@ -139,7 +140,10 @@ def pattern_lines(pts) -> list[list[str]]:
 
 
 def holes_snippet(hs: list[Hole], cycle: int = 200, overrides: dict | None = None) -> Snippet:
-    """Bohrungen gleichen Ø: je Höhe/Tiefe ein Zyklus mit PATTERN DEF und CYCL CALL PAT."""
+    """Bohrungen gleichen Ø: je Höhe/Tiefe ein Zyklus mit PATTERN DEF und CYCL CALL PAT.
+    cycle 252: große Bohrungen als Kreistasche (Tiefe = zylindrischer Teil)."""
+    if cycle == 252:
+        return _holes_as_pockets(hs, overrides)
     groups: dict[tuple, list[Hole]] = {}
     for h in hs:
         groups.setdefault((round(h.ztop, 3), round(h.depth if cycle not in THREAD_CYCLES else h.ztop - h.zcyl, 3)),
@@ -168,6 +172,22 @@ def holes_snippet(hs: list[Hole], cycle: int = 200, overrides: dict | None = Non
             main.append("CYCL CALL PAT FMAX")
     title = f"{DRILL_CYCLES.get(cycle, cycle)} · {len(hs)} Bohrung(en)"
     return Snippet(main, [], title)
+
+
+def _holes_as_pockets(hs: list[Hole], overrides: dict | None = None) -> Snippet:
+    groups: dict[tuple, list[Hole]] = {}
+    for h in hs:
+        groups.setdefault((round(h.diameter, 4), round(h.ztop, 3), round(h.ztop - h.zcyl, 3)), []).append(h)
+    main = []
+    for (d, ztop, depth), grp in sorted(groups.items(), key=lambda kv: (-kv[0][1], kv[0][2], kv[0][0])):
+        v = {201: -depth, 203: ztop, 223: d}
+        v.update(overrides or {})
+        main.append(marker(f"Kreistasche Ø{d:g} x{len(grp)}", grp))
+        main += cycle_text(252, v)
+        for blk in pattern_lines([(h.x, h.y) for h in grp]):
+            main += blk
+            main.append("CYCL CALL PAT FMAX")
+    return Snippet(main, [], f"252 Kreistasche · {len(hs)} Bohrung(en)")
 
 
 # --------------------------------------------------------------------------- Konturen als LBL

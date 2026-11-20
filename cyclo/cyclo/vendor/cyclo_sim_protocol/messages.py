@@ -50,7 +50,9 @@ def _job_id(d, path):
 @dataclass
 class Hello:
     """Erste Nachricht beider Seiten. ``features`` z. B. ``heightfield``, ``vulkan``, ``cache``.
-    ``token``: Zugangsschlüssel des Clients für den Netzbetrieb (nur Client -> Server, sonst leer)."""
+    ``token``: Zugangsschlüssel des Clients für den Netzbetrieb (nur Client -> Server, sonst leer).
+    ``quality``: Empfehlung des Dienstes aus seinem Leistungstest (nur Server), z. B.
+    ``{"max_cells": 4000000, "levels": […], "ziel_s": 2, "date": "…", "schaetzung": {"220000": 0.4, …}}``."""
 
     TYPE = "hello"
     role: str
@@ -60,13 +62,21 @@ class Hello:
     features: list = field(default_factory=list)
     gpu: str = ""
     token: str = ""
+    quality: dict = field(default_factory=dict)
 
     def to_dict(self):
         d = {"type": self.TYPE, "role": self.role, "name": self.name, "protocol": self.protocol,
              "engine": self.engine, "features": list(self.features), "gpu": self.gpu}
         if self.token:
             d["token"] = self.token
+        if self.quality:
+            d["quality"] = dict(self.quality)
         return d
+
+    @property
+    def recommended_cells(self) -> int | None:
+        v = self.quality.get("max_cells") if isinstance(self.quality, dict) else None
+        return int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and 1000 <= v <= 200_000_000 else None
 
     def __repr__(self):  # Schlüssel nie in Logs
         return (f"Hello(role={self.role!r}, name={self.name!r}, protocol={self.protocol}, engine={self.engine!r}, "
@@ -74,13 +84,14 @@ class Hello:
 
     @classmethod
     def from_dict(cls, d, path="hello"):
-        check_keys(d, {"type", "role", "name", "protocol", "engine", "features", "gpu", "token"}, path)
+        check_keys(d, {"type", "role", "name", "protocol", "engine", "features", "gpu", "token", "quality"}, path)
         return cls(as_str(req(d, "role", path), f"{path}.role", choices={"client", "server"}),
                    as_str(req(d, "name", path), f"{path}.name"),
                    as_int(req(d, "protocol", path), f"{path}.protocol", 1),
                    opt(d, "engine", as_str, path, ""),
                    [as_str(x, f"{path}.features[{i}]") for i, x in enumerate(as_list(d.get("features") or [], f"{path}.features"))],
-                   opt(d, "gpu", as_str, path, ""), opt(d, "token", as_str, path, ""))
+                   opt(d, "gpu", as_str, path, ""), opt(d, "token", as_str, path, ""),
+                   as_dict(d.get("quality") or {}, f"{path}.quality"))
 
 
 @_register
@@ -189,8 +200,9 @@ class Finding:
 class Snapshot:
     """Zwischenstand des Werkstücks nach Bewegung ``move`` (Zeilen ``line_from``…``line_to``).
 
-    ``format`` beschreibt den Binärteil: ``heightfield`` (siehe ``heightfield.py``, Metadaten in
-    ``meta``). Später: ``mesh``. ``final`` = Endzustand.
+    ``format`` beschreibt den Binärteil: ``heightfield`` (ganzes Höhenfeld, siehe ``heightfield.py``) oder
+    ``heightfield_delta`` (nur das geänderte Rechteck gegenüber dem vorigen Zwischenstand bzw. dem
+    Rohteil); Metadaten in ``meta``. Später: ``mesh``. ``final`` = Endzustand.
     """
 
     TYPE = "snapshot"
@@ -218,7 +230,7 @@ class Snapshot:
                 as_int(req(d, "line_from", path), f"{path}.line_from", 0),
                 as_int(req(d, "line_to", path), f"{path}.line_to", 0),
                 opt(d, "tool", as_int, path, 0, lo=0),
-                as_str(req(d, "format", path), f"{path}.format", choices={"heightfield", "mesh"}),
+                as_str(req(d, "format", path), f"{path}.format", choices={"heightfield", "heightfield_delta", "mesh"}),
                 as_dict(req(d, "meta", path), f"{path}.meta"), opt(d, "final", as_bool, path, False))
         if s.line_to < s.line_from:
             raise ProtocolError("line_to kleiner als line_from", f"{path}.line_to")

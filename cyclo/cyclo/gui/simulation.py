@@ -38,6 +38,40 @@ VIEWS = {"ISO": (-35.0, 30.0), "Oben": (0.0, 90.0), "Vorne": (0.0, 0.0), "Seite"
 _VIEW_NAMES = (N_("Oben"), N_("Vorne"), N_("Seite"))   # Anzeige über _t()
 
 
+def display_zmap(zm: ZMap, diff=None, max_cells: int = 400_000):
+    """``zm`` zum Zeichnen verkleinert (ab ``max_cells`` Zellen): je Block die tiefste Höhe, damit schmale
+    Nuten und Bohrungen sichtbar bleiben. Werkzeugkarte und Soll-Ist werden mit verkleinert.
+    Das Ergebnis wird je ``zm``-Stand zwischengespeichert."""
+    n = zm.h.size
+    if n <= max_cells:
+        return zm, diff
+    k = int(math.ceil(math.sqrt(n / max_cells)))
+    key = (id(zm), SimView.zmap_version, k, id(diff))
+    cache = getattr(display_zmap, "_cache", None)
+    if cache is not None and cache[0] == key:
+        return cache[1], cache[2]
+    ny, nx = zm.h.shape
+    py, px = (-ny) % k, (-nx) % k
+
+    def blocks(a, fill):
+        a = np.pad(a, ((0, py), (0, px)), constant_values=fill)
+        return a.reshape((ny + py) // k, k, (nx + px) // k, k)
+
+    with np.errstate(all="ignore"):
+        import warnings
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)  # Blöcke ganz ohne Material -> NaN
+            h = np.nanmin(blocks(zm.h, np.nan), axis=(1, 3)).astype(np.float32)
+    small = ZMap(zm.x0, zm.y0, zm.res * k, h.shape[1], h.shape[0], zm.ztop, zm.zbot)
+    small.h = h
+    tid = getattr(zm, "tid", None)
+    small.tid = tid[::k, ::k][:h.shape[0], :h.shape[1]].copy() if tid is not None else None
+    d = diff[::k, ::k][:h.shape[0], :h.shape[1]] if diff is not None else None
+    display_zmap._cache = (key, small, d)
+    return small, d
+
+
 class SimView(QWidget):
     RENDER_MIN_S = 0.25  # Abtragsbild beim Abspielen höchstens 4× je Sekunde neu
     zmap_version = 0
@@ -273,6 +307,10 @@ class SimView(QWidget):
             self._polys, self._poly_key = polys, key
         return self._polys
 
+    # Feinere Raster (Simulationsdienst, Qualität „Sehr fein“ …) zum Zeichnen verkleinern: Die Rechenzeit
+    # des Software-Renderers wächst mit der Zellenzahl, das Bild wird darüber kaum besser.
+    RENDER_MAX_CELLS = 400_000
+
     def _paint_zmap(self, p):
         w, h = max(self.width(), 1), max(self.height(), 1)
         q = 2 if self._drag else 1
@@ -291,8 +329,9 @@ class SimView(QWidget):
                     self._render_timer.start(int(wait * 1000) + 1)
             else:
                 t0 = time.perf_counter()
-                img = render(self.zmap, w // q, h // q, self.az, self.el, self._scale() / q, self._center,
-                             (self.pan.x() / q, self.pan.y() / q), self.diff, tool_colors=self.color_by_tool,
+                zm, diff = display_zmap(self.zmap, self.diff, self.RENDER_MAX_CELLS)
+                img = render(zm, w // q, h // q, self.az, self.el, self._scale() / q, self._center,
+                             (self.pan.x() / q, self.pan.y() / q), diff, tool_colors=self.color_by_tool,
                              section=self.section)
                 self._img_arr = np.ascontiguousarray(img)
                 self._img = QImage(self._img_arr.data, w // q, h // q, 4 * (w // q), QImage.Format_RGBA8888)
@@ -633,6 +672,7 @@ class SimulationWS(Workspace):
         self._pending.timeout.connect(self._compute_zmap)
         self._remote = None
         self._remote_job = None
+        self._remote_tl = None  # (doc, RemoteTimeline, Schlüssel, Befunde, Bahn)
         self._remote_warned = False
         self._bridge = _RemoteBridge(self)
         self._bridge.message.connect(self._on_remote)
@@ -862,7 +902,7 @@ class SimulationWS(Workspace):
         self.play_t = 0.0
         self.play_idx = 0
         st = self.doc.result.stock if (self.doc and self.doc.result) else None
-        self.play_zmap = ZMap.from_stock_dict(st) if st and "max" in st else None
+        self.play_zmap = self._new_zmap(st) if st and "max" in st else None
         self._zmap_idx = 0
         if self.view.mode == "work":
             self.view.zmap = self.play_zmap
@@ -976,14 +1016,14 @@ class SimulationWS(Workspace):
         # Abtrag in kleinen Stücken rechnen, bis das Budget verbraucht ist (nicht über den nächsten Halt)
         t0 = time.perf_counter()
         i = self.play_idx
-        tools = self._tools()
         halts = [k for k in list(self.timeline.stops) + list(self._stop_idx) if k > i]
         if self.stop_at is not None and self.stop_at > i:
             halts.append(self.stop_at)
         end = min([len(moves)] + halts)
+        step = 4 if self._active_timeline() is None else 64  # mit Dienst: Änderungen eintragen ist billig
         while i < end and time.perf_counter() - t0 < self.MAX_BUDGET_S:
-            j = min(end, i + 4)
-            self.play_zmap.run(moves, tools, i, j)
+            j = min(end, i + step)
+            self._zmap_run(self.play_zmap, i, j)
             i = j
         if i > self.play_idx:
             self._zmap_idx = i
@@ -1014,7 +1054,7 @@ class SimulationWS(Workspace):
         idx = max(0, min(idx, len(moves)))
         done = getattr(self, "_zmap_idx", 0)
         if self.play_zmap is not None and idx > done and self.view.mode == "work":
-            self.play_zmap.run(moves, self._tools(), max(self.play_idx, done), idx)
+            self._zmap_run(self.play_zmap, max(self.play_idx, done), idx)
             self._zmap_idx = idx
             SimView.zmap_version += 1
         self.play_idx = idx
@@ -1067,8 +1107,8 @@ class SimulationWS(Workspace):
         if self.view.mode == "work" and getattr(self, "testing", False) and self.play_zmap is not None:
             if getattr(self, "_zmap_idx", 0) != self.play_idx:  # im Linienmodus nicht mitgerechnet: nachholen
                 st = self.doc.result.stock
-                self.play_zmap = ZMap.from_stock_dict(st)
-                self.play_zmap.run(self.doc.trace.moves, self._tools(), 0, self.play_idx)
+                self.play_zmap = self._new_zmap(st)
+                self._zmap_run(self.play_zmap, 0, self.play_idx)
                 self._zmap_idx = self.play_idx
                 SimView.zmap_version += 1
             self.view.zmap = self.play_zmap
@@ -1135,34 +1175,50 @@ class SimulationWS(Workspace):
 
     # ---------------------------------------------------------------- Simulationsdienst (cyclo-simd)
     def _start_remote(self, doc, st) -> bool:
-        """Abtrag im Simulationsdienst rechnen lassen. False = lokal rechnen (aus, nicht möglich)."""
+        """Abtrag im Simulationsdienst rechnen lassen. False = lokal rechnen (aus, nicht möglich).
+
+        Der Dienst schickt die Änderungen am Werkstück abschnittsweise (``RemoteTimeline``): daraus
+        entstehen das Ergebnis, der Programm-Test und die Live-Anzeige beim Fräsen."""
         from .. import prefs
 
         if prefs.get("sim_service") != "service" or getattr(self.ctrl, "machine_model", None) is None:
             return False
         try:
-            from ..sim.remote import RemoteSim, build_job
+            from ..sim.remote import RemoteSim, build_job, snapshot_step
 
             with open(doc.gcode_path, encoding="utf-8") as f:
                 gcode = f.read()
             ctrl = self.ctrl
             job = build_job(gcode, doc.gcode_path, getattr(ctrl, "tools", {}), st, ctrl.current_datum(st),
                             ctrl.machine_model, ctrl.machine, ctrl.travel_limits(), ctrl._home_params(),
-                            getattr(ctrl, "rapid_mm_min", 10000.0))
+                            getattr(ctrl, "rapid_mm_min", 10000.0),
+                            snapshot_moves=snapshot_step(len(doc.trace.moves)))
         except Exception as ex:  # Auftrag nicht baubar -> lokal, aber Grund zeigen
             self._remote_warn(_t("Simulationsdienst: Auftrag nicht erstellt ({0}) – rechne lokal").format(ex))
             return False
-        if self._remote_job is not None and self._remote_job[0] is doc and self._remote_job[2].key() == job.key():
+        quality = str(prefs.get("sim_service_quality") or "auto")
+        key = (job.key(), quality)
+        if self._remote_job is not None and self._remote_job[0] is doc and self._remote_job[4] == key:
             return True  # derselbe Auftrag läuft schon
+        tl = self._remote_tl
+        if tl is not None and tl[0] is doc and tl[2] == key and tl[1].complete and tl[4] is doc.trace:
+            self._apply_zmap(doc, tl[1].final_zmap(), tl[3])  # schon fertig gerechnet
+            return True
         addr = str(prefs.get("sim_service_address") or "")
         token = str(prefs.get("sim_service_token") or "")
         if self._remote is None or (self._remote.address, self._remote.token) != (addr, token):
             if self._remote is not None:
                 self._remote.close()
             self._remote = RemoteSim(addr, token)
-        self._remote_job = (doc, st, job, {"events": [], "zmap": None})
+        self._remote_job = (doc, st, job, {"events": [], "tl": None}, key)
         bridge, jid = self._bridge, job.job_id
-        self._remote.submit(job, lambda m, p: bridge.message.emit(jid, m, p))
+
+        def prepare(j, hello, q=quality):
+            from ..sim.remote import resolve_cells
+
+            j.settings.max_cells = resolve_cells(q, hello)
+
+        self._remote.submit(job, lambda m, p: bridge.message.emit(jid, m, p), prepare)
         self.view.remote_note = _t("Simulationsdienst rechnet …")
         self.view.update()
         return True
@@ -1178,10 +1234,14 @@ class SimulationWS(Workspace):
             self._remote_warned = True
             self.ctrl.notify("info", text)
 
+    def _busy_elsewhere(self) -> bool:
+        """Programm-Test oder Live-Anzeige zeigt gerade einen Zwischenstand – nicht mit dem Endstand überschreiben."""
+        return bool(getattr(self, "testing", False)) or time.monotonic() - getattr(self, "_live_t", -1e9) < 5.0
+
     def _on_remote(self, jid, msg, payload):
         if self._remote_job is None or self._remote_job[2].job_id != jid:
             return  # Antwort auf einen inzwischen ersetzten Auftrag
-        doc, st, job, acc = self._remote_job
+        doc, st, job, acc, key = self._remote_job
         if doc is not self.doc:
             return
         t = msg.TYPE
@@ -1190,30 +1250,61 @@ class SimulationWS(Workspace):
             self.view.update()
         elif t == "finding":
             acc["events"].append((msg.line, msg.text))
-        elif t == "snapshot" and msg.final:
-            from ..sim.remote import zmap_from_snapshot
+        elif t == "snapshot":
+            from ..sim.remote import RemoteTimeline
 
             try:
-                acc["zmap"] = zmap_from_snapshot(msg.meta, payload, st, job.settings.max_cells)
+                if acc["tl"] is None:
+                    acc["tl"] = RemoteTimeline(st, job.settings.max_cells)  # max_cells nach prepare()
+                    self._remote_tl = (doc, acc["tl"], key, acc["events"], doc.trace)
+                acc["tl"].add(msg, payload)
             except Exception as ex:
+                self._remote.cancel()
                 self._remote_job = None
+                self._remote_tl = None
+                self.view.remote_note = ""
                 self._remote_warn(_t("Simulationsdienst: Ergebnis unlesbar ({0}) – rechne lokal").format(ex))
                 self._compute_zmap(local=True)
         elif t == "result":
             self._remote_job = None
-            self.view.remote_note = _t("Simulationsdienst: {0:.1f} s").format(msg.compute_s) if msg.ok else ""
             self._remote_warned = False  # nach Erfolg wieder einmal warnen dürfen
-            if acc["zmap"] is not None:
-                self._apply_zmap(doc, acc["zmap"], acc["events"])
+            tl = acc["tl"]
+            if msg.ok and tl is not None and tl.complete:
+                self.view.remote_note = _t("Simulationsdienst: {0:.1f} s").format(msg.compute_s)
+                if self._busy_elsewhere():
+                    if acc["events"] and hasattr(self.ctrl, "add_sim_findings"):
+                        self.ctrl.add_sim_findings(doc, acc["events"])
+                else:
+                    self._apply_zmap(doc, tl.final_zmap(), acc["events"])
             else:
+                self.view.remote_note = ""
                 self.view.update()
         elif t == "error":
             self._remote_job = None
             self.view.remote_note = ""
             if msg.code == "cancelled":
                 return
+            self._remote_tl = None
             self._remote_warn(_t("{0} – rechne lokal").format(msg.text))
             self._compute_zmap(local=True)
+
+    # Zwischenstände: aus dem Dienst, wenn vorhanden, sonst selbst rechnen
+    def _active_timeline(self):
+        tl = self._remote_tl  # gilt nur für genau diese Bahn (nach neuer Übersetzung: neue Bahn, neuer Auftrag)
+        return tl[1] if tl is not None and tl[0] is self.doc and tl[4] is getattr(self.doc, "trace", None) else None
+
+    def _new_zmap(self, st):
+        tl = self._active_timeline()
+        return tl.new_zmap() if tl is not None else ZMap.from_stock_dict(st)
+
+    def _zmap_run(self, zm, start: int, stop: int):
+        """``zm`` (Stand nach ``start`` Bewegungen) auf den Stand nach ``stop`` Bewegungen bringen."""
+        moves = self.doc.trace.moves
+        tl = self._active_timeline()
+        if tl is not None:
+            start = tl.advance(zm, start, stop)
+        if stop > start:
+            zm.run(moves, self._tools(), start, stop)
 
     def _load_target(self):
         path, _ = QFileDialog.getOpenFileName(self, _t("Fertigteil (STL) laden"), "", _t("STL (*.stl *.STL)"))
@@ -1232,6 +1323,7 @@ class SimulationWS(Workspace):
 
     def set_progress(self, gcode_line):
         """Programmlauf: Abtrag fortlaufend bis zur aktuellen Zeile (nur neue Bewegungen)."""
+        self._live_t = time.monotonic()
         self.view.done_line = gcode_line
         if self.view.mode == "work" and self.doc is not None and self.doc.trace:
             moves = self.doc.trace.moves
@@ -1239,14 +1331,14 @@ class SimulationWS(Workspace):
                 st = self.doc.result.stock if self.doc.result else None
                 if not st or "max" not in st:
                     return
-                self.view.zmap = ZMap.from_stock_dict(st)
+                self.view.zmap = self._new_zmap(st)
                 self._run_doc, self._idx = self.doc, 0
             # bis zur ersten Bewegung der aktuellen Zeile vorrücken (Wiederholungen laufen der Reihe nach)
             j = self._idx
             while j < len(moves) and moves[j].line != gcode_line:
                 j += 1
             if j < len(moves) and j > self._idx:
-                self.view.zmap.run(moves, self._tools(), self._idx, j)
+                self._zmap_run(self.view.zmap, self._idx, j)
                 self._idx = j
                 SimView.zmap_version += 1
         self.view.update()

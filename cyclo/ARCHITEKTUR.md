@@ -210,7 +210,10 @@ Q-Zuweisungen).
 `sim/remote.py` baut den Auftrag (G-Code, Werkzeuge, Rohteil, Nullpunkt, Maschine mit
 Modell-Prüfsumme) und spricht im Hintergrund-Thread über einen Unix-Socket oder per WebSocket im
 Haus-LAN (mit Zugangsschlüssel) mit dem Dienst; das
-Ergebnis-Höhenfeld wird wieder eine `ZMap`. Der Dienst rechnet mit genau diesem `cyclo/sim`, das
+Dienst schickt die Änderungen am Werkstück abschnittsweise (`RemoteTimeline`); daraus entstehen
+Ergebnis, Programm-Test und Live-Anzeige (Änderungen eintragen, Rest der Bewegungen lokal – bitgleich).
+Qualität (Zellen) nach Einstellung oder Empfehlung aus dem Leistungstest des Dienstes; sehr feine
+Raster zeichnet `SimView` verkleinert (`display_zmap`). Der Dienst rechnet mit genau diesem `cyclo/sim`, das
 Ergebnis ist bitgleich (`tests/test_remote_sim.py`). Ist er nicht erreichbar, rechnet die
 Oberfläche selbst. Das Schnittstellenpaket liegt als Kopie in `cyclo/vendor/cyclo_sim_protocol`
 (nicht hier ändern, siehe `cyclo/vendor/README.md`).

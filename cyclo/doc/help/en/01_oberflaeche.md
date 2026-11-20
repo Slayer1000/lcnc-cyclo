@@ -65,7 +65,14 @@ status line at the bottom and stay in the list behind the **bell** in the inform
     user interface stays responsive; progress is shown at the bottom of the simulation. If the
     service cannot be reached or reports an error, the user interface computes it itself as before
     and shows a notice once. Travel limits and machine collisions are still checked by the user
-    interface.
+    interface. The service also supplies the intermediate states: the program test (play, single
+    block, slider) and the workpiece view while machining show material removal without computing it
+    on this computer.
+  - *Quality in the service*: how finely the service computes – *Automatic* (default: recommendation
+    from the performance test the service runs on its computer), *Normal* (as in the user
+    interface), *Fine*, *Very fine* or *Highest*. Finer levels show small steps and residual material
+    more accurately but need more computing time in the service. For drawing, the user interface
+    reduces very fine grids so it stays responsive; the status line shows the computed grid.
   - *Simulation service address*: service on this computer – path to its socket, empty = default
     (`$XDG_RUNTIME_DIR/cyclo-simd.sock`). Service on an additional computer or server in the local
     network – `ws://host:port`, e.g. `ws://192.168.21.50:8765`.

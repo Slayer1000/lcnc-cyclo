@@ -50,6 +50,18 @@ def _options() -> list[Option]:
                   "niedrigster Priorität oder auf einem anderen Rechner. Die Oberfläche bleibt flüssig. Ist der "
                   "Dienst nicht erreichbar, rechnet die Oberfläche wie bisher selbst."),
                choices=[("local", _t("In der Oberfläche")), ("service", _t("Im Simulationsdienst cyclo-simd"))]),
+        Option("sim_service_quality", _t("Simulation"), _t("Qualität im Dienst"), "auto",
+               _t("Wie fein der Simulationsdienst den Abtrag rechnet (Zellen des Rasters). Automatisch: die "
+                  "Empfehlung aus dem Leistungstest des Dienst-Rechners. Feinere Stufen zeigen kleine Absätze, "
+                  "Restmaterial und Oberflächen genauer, brauchen aber mehr Rechenzeit im Dienst und mehr "
+                  "Daten im Netz. Die Anzeige verkleinert sehr feine Raster beim Zeichnen, damit die Oberfläche "
+                  "flüssig bleibt; Abtrag und Befunde kommen aus der feinen Rechnung. Rechnet die Oberfläche "
+                  "selbst (Dienst aus oder nicht erreichbar), gilt immer „Normal“."),
+               choices=[("auto", _t("Automatisch (Leistungstest des Dienstes)")),
+                        ("220000", _t("Normal – wie in der Oberfläche (220 000 Zellen)")),
+                        ("1000000", _t("Fein (1 Mio. Zellen)")),
+                        ("4000000", _t("Sehr fein (4 Mio. Zellen)")),
+                        ("16000000", _t("Höchste (16 Mio. Zellen)"))]),
         Option("sim_service_address", _t("Simulation"), _t("Adresse des Simulationsdienstes"), "",
                _t("Dienst auf diesem Rechner: Pfad zu seinem Socket, z. B. /run/cyclo-simd/cyclo-simd.sock; leer = "
                   "Standard ($XDG_RUNTIME_DIR/cyclo-simd.sock). Dienst auf einem anderen Rechner im Haus-LAN: "

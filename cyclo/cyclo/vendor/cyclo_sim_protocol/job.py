@@ -21,7 +21,7 @@ TOOL_TYPES = {
 }
 STOCK_SHAPES = {"box", "cylinder"}
 CHECKS = {"limits", "collision", "rapid", "holder", "below"}
-SNAPSHOT_MODES = {"none", "toolchange", "lines"}
+SNAPSHOT_MODES = {"none", "toolchange", "lines", "moves"}
 GPU_MODES = {"auto", "off", "on"}
 ZERO6 = (0.0,) * 6
 
@@ -346,7 +346,9 @@ class Settings:
     """Wie genau und was gerechnet wird. Alles hier ändert das Ergebnis und zählt zum Cache-Schlüssel.
 
     ``resolution``: Rasterweite des Höhenfelds in mm (``None`` = automatisch über ``max_cells``).
-    ``snapshots``: Zwischenstände bei jedem Werkzeugwechsel, alle ``snapshot_lines`` Zeilen oder keine.
+    ``snapshots``: Zwischenstände bei jedem Werkzeugwechsel, alle ``snapshot_lines`` Zeilen, keine – oder
+    ``moves``: alle ``snapshot_moves`` Bewegungen als **Änderung** zum vorigen Stand (``heightfield_delta``),
+    für Programm-Test und Live-Anzeige beim Fräsen.
     ``gpu``: ``auto`` = Vulkan nutzen, wenn vorhanden; ``off`` = nur CPU; ``on`` = Fehler ohne GPU.
     """
 
@@ -355,6 +357,7 @@ class Settings:
     checks: tuple = ("limits", "collision", "rapid", "holder", "below")
     snapshots: str = "toolchange"
     snapshot_lines: int = 500
+    snapshot_moves: int = 1
     rapid_mm_min: float = 10000.0
     toolchange_s: float = 10.0
     gpu: str = "auto"
@@ -362,12 +365,14 @@ class Settings:
     def to_dict(self) -> dict:
         return {"resolution": self.resolution, "max_cells": self.max_cells, "checks": sorted(self.checks),
                 "snapshots": self.snapshots, "snapshot_lines": self.snapshot_lines,
+                "snapshot_moves": self.snapshot_moves,
                 "rapid_mm_min": self.rapid_mm_min, "toolchange_s": self.toolchange_s, "gpu": self.gpu}
 
     @classmethod
     def from_dict(cls, d, path="settings") -> "Settings":
         d = as_dict(d, path)
-        check_keys(d, {"resolution", "max_cells", "checks", "snapshots", "snapshot_lines", "rapid_mm_min",
+        check_keys(d, {"resolution", "max_cells", "checks", "snapshots", "snapshot_lines", "snapshot_moves",
+                       "rapid_mm_min",
                        "toolchange_s", "gpu"}, path)
         s = cls()
         s.resolution = opt(d, "resolution", as_num, path, None, lo=0.01, hi=50)
@@ -377,6 +382,7 @@ class Settings:
                                      for i, c in enumerate(as_list(d["checks"], f"{path}.checks"))}))
         s.snapshots = opt(d, "snapshots", as_str, path, s.snapshots, choices=SNAPSHOT_MODES)
         s.snapshot_lines = opt(d, "snapshot_lines", as_int, path, s.snapshot_lines, lo=1)
+        s.snapshot_moves = opt(d, "snapshot_moves", as_int, path, s.snapshot_moves, lo=1)
         s.rapid_mm_min = opt(d, "rapid_mm_min", as_num, path, s.rapid_mm_min, lo=1)
         s.toolchange_s = opt(d, "toolchange_s", as_num, path, s.toolchange_s, lo=0)
         s.gpu = opt(d, "gpu", as_str, path, s.gpu, choices=GPU_MODES)

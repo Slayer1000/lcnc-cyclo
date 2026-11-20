@@ -49,8 +49,9 @@ def setup():
                 tool_radii={t: d["R"] for t, d in tools.items()}, orient=m.orient, work_offset=datum,
                 params={5161: 0.0}).trace_text(gcode, "ZYKLEN_TASCHEN.ngc")
     zm = ZMap.from_stock_dict(r.stock)
-    zm.run(tr.moves, {t: ToolShape.from_table(d) for t, d in tools.items()})
-    return {"job": job, "stock": r.stock, "zmap": zm, "machine": m}
+    shapes = {t: ToolShape.from_table(d) for t, d in tools.items()}
+    zm.run(tr.moves, shapes)
+    return {"job": job, "stock": r.stock, "zmap": zm, "machine": m, "moves": tr.moves, "shapes": shapes}
 
 
 def test_build_job(setup):
@@ -59,7 +60,7 @@ def test_build_job(setup):
     assert job.machine.model == "mikron" and job.machine.axes == "XYZB"
     assert job.machine.model_sha256 == remote.model_sha256("mikron") and len(job.machine.model_sha256) == 64
     assert set(job.settings.checks) == set(remote.REMOTE_CHECKS)
-    assert job.settings.snapshots == "none"
+    assert job.settings.snapshots == "moves" and job.settings.snapshot_moves == 1
     assert {t.pocket for t in job.tools} == {1, 2, 3, 4, 5, 6}
     assert job.start.params == {5161: 0.0}
     assert Job.from_dict(job.to_dict()).key() == job.key()
@@ -85,12 +86,20 @@ def test_parse_address(monkeypatch):
         remote.parse_address("http://192.168.21.50:8765")
 
 
+def delta_frames(job, zmap, stock):
+    """Wie der Dienst: eine Änderung vom Rohteil bis zum Stand ``zmap`` (Raster aus job.settings.max_cells)."""
+    base = ZMap.from_stock_dict(stock, job.settings.max_cells)
+    meta, data = heightfield.pack_delta(base.h, zmap.h, zmap.tid, base.tid)
+    return encode_frame(Snapshot(job.job_id, 0, 475, 1, 665, 2, "heightfield_delta", meta, True), data)
+
+
 # ------------------------------------------------------------------ Test-Dienst
 class FakeService:
     """Antwortet auf jeden Auftrag mit einem vorgegebenen Höhenfeld; ``delay`` vor dem Ergebnis."""
 
-    def __init__(self, path, zmap, delay=0.0):
+    def __init__(self, path, zmap, delay=0.0, stock=None, quality=None):
         self.path, self.zmap, self.delay = path, zmap, delay
+        self.stock, self.quality = stock, quality or {}
         self.jobs, self.disconnects = [], 0
         self.srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         self.srv.bind(path)
@@ -115,15 +124,14 @@ class FakeService:
                     return
                 for msg, _ in r.feed(data):
                     if msg.TYPE == "hello":
-                        c.sendall(encode_frame(Hello("server", "fake", 1, "fake")))
+                        c.sendall(encode_frame(Hello("server", "fake", 1, "fake", quality=self.quality)))
                     elif msg.TYPE == "job":
                         j = msg.job
                         self.jobs.append(j)
                         c.sendall(encode_frame(Accepted(j.job_id, "k" * 64)))
                         c.sendall(encode_frame(Progress(j.job_id, 50, "remove", 3)))
                         time.sleep(self.delay)
-                        meta, data_ = heightfield.pack(self.zmap)
-                        c.sendall(encode_frame(Snapshot(j.job_id, 0, 1, 1, 9, 2, "heightfield", meta, True), data_))
+                        c.sendall(delta_frames(j, self.zmap, self.stock))
                         from cyclo.vendor.cyclo_sim_protocol import Finding
 
                         c.sendall(encode_frame(Finding(j.job_id, "rapid", 616, "Eilgang im Material")))
@@ -150,15 +158,16 @@ def _collect(rs, job, timeout=5.0):
 
 def test_remote_sim_roundtrip(setup, tmp_path):
     sock = str(tmp_path / "s.sock")
-    svc = FakeService(sock, setup["zmap"])
+    svc = FakeService(sock, setup["zmap"], stock=setup["stock"])
     try:
         got = _collect(remote.RemoteSim(sock), setup["job"])
         types = [m.TYPE for m, _ in got]
         assert types == ["accepted", "progress", "snapshot", "finding", "result"]
         assert svc.jobs[0].job_id == setup["job"].job_id
-        snap, payload = got[2]
-        zm = remote.zmap_from_snapshot(snap.meta, payload, setup["stock"])
-        assert zm.removed_volume() == pytest.approx(setup["zmap"].removed_volume())
+        tl = remote.RemoteTimeline(setup["stock"], setup["job"].settings.max_cells)
+        tl.add(*got[2])
+        assert tl.complete
+        assert tl.final_zmap().removed_volume() == pytest.approx(setup["zmap"].removed_volume())
     finally:
         svc.close()
 
@@ -170,7 +179,7 @@ def test_remote_sim_unreachable(setup, tmp_path):
 
 def test_remote_sim_new_job_replaces_old(setup, tmp_path):
     sock = str(tmp_path / "s.sock")
-    svc = FakeService(sock, setup["zmap"], delay=1.0)
+    svc = FakeService(sock, setup["zmap"], delay=1.0, stock=setup["stock"])
     try:
         rs = remote.RemoteSim(sock)
         old = []
@@ -225,7 +234,7 @@ def test_simulation_ws_uses_service_and_falls_back(setup, tmp_path, monkeypatch)
     # 2) Dienst läuft -> Ergebnis kommt vom Dienst
     marker = ZMap.from_stock_dict(setup["stock"])
     marker.h[:] = marker.ztop - 1.0  # eindeutig: überall 1 mm abgetragen
-    svc = FakeService(sock, marker)
+    svc = FakeService(sock, marker, stock=setup["stock"])
     try:
         sim.view.zmap = None
         sim._compute_zmap()
@@ -271,13 +280,35 @@ def test_real_service_matches_local(setup, tmp_path):
             got = _collect(rs, setup["job"], timeout=60)
             last = got[-1][0]
             assert last.TYPE == "result" and last.ok, (rs.address, last)
-            snap, payload = next((m, pl) for m, pl in got if m.TYPE == "snapshot" and m.final)
-            zm = remote.zmap_from_snapshot(snap.meta, payload, setup["stock"])
+            tl = remote.RemoteTimeline(setup["stock"], setup["job"].settings.max_cells)
+            for m, pl in got:
+                if m.TYPE == "snapshot":
+                    tl.add(m, pl)
+            assert tl.complete
+            zm = tl.final_zmap()
             assert np.array_equal(np.isnan(zm.h), np.isnan(loc.h))
             assert np.array_equal(np.nan_to_num(zm.h), np.nan_to_num(loc.h))  # bitgenau gleich
             assert np.array_equal(zm.tid, loc.tid)
             lines = sorted(m.line for m, _ in got if m.TYPE == "finding")
             assert lines == sorted(e.line for e in loc.events)
+            # Zwischenstände: Änderungen bis k + lokal weiter == lokal von vorn (Programm-Test, Live-Anzeige)
+            moves, tools = setup["moves"], setup["shapes"]
+            for k in (1, 37, 150, 299, 400, len(moves) - 1):
+                a = tl.new_zmap()
+                done = tl.advance(a, 0, k)
+                a.run(moves, tools, done, k)
+                b = ZMap.from_stock_dict(setup["stock"])
+                b.run(moves, tools, 0, k)
+                assert np.array_equal(np.nan_to_num(a.h), np.nan_to_num(b.h)), k
+                assert np.array_equal(a.tid, b.tid), k
+            # stückweise vorwärts wie beim Abspielen
+            a, done = tl.new_zmap(), 0
+            for k in range(0, len(moves) + 1, 7):
+                d2 = tl.advance(a, done, k)
+                a.run(moves, tools, d2, k)
+                done = k
+            a.run(moves, tools, done, len(moves))
+            assert np.array_equal(np.nan_to_num(a.h), np.nan_to_num(loc.h))
     finally:
         p.terminate()
         p.wait(5)
@@ -287,11 +318,11 @@ def test_real_service_matches_local(setup, tmp_path):
 class FakeWSService:
     """Wie FakeService, aber per WebSocket und mit Zugangsschlüssel."""
 
-    def __init__(self, zmap, token="", delay=0.0):
+    def __init__(self, zmap, token="", delay=0.0, stock=None):
         websockets = pytest.importorskip("websockets")  # noqa: F841
         from websockets.sync.server import serve
 
-        self.zmap, self.token, self.delay = zmap, token, delay
+        self.zmap, self.token, self.delay, self.stock = zmap, token, delay, stock
         self.jobs, self.closed = [], 0
         self.srv = serve(self._conn, "127.0.0.1", 0, max_size=None, compression=None)
         self.url = f"ws://127.0.0.1:{self.srv.socket.getsockname()[1]}"
@@ -315,8 +346,7 @@ class FakeWSService:
                     self.jobs.append(j)
                     ws.send(encode_frame(Accepted(j.job_id, "k" * 64)))
                     time.sleep(self.delay)
-                    meta, data = heightfield.pack(self.zmap)
-                    ws.send(encode_frame(Snapshot(j.job_id, 0, 1, 1, 9, 2, "heightfield", meta, True), data))
+                    ws.send(delta_frames(j, self.zmap, self.stock))
                     ws.send(encode_frame(Finding(j.job_id, "rapid", 616, "Eilgang im Material")))
                     ws.send(encode_frame(Result(j.job_id, "k" * 64, True, 10.0, compute_s=0.1)))
         except ConnectionClosed:
@@ -327,12 +357,13 @@ class FakeWSService:
 
 
 def test_remote_sim_websocket_with_token(setup):
-    svc = FakeWSService(setup["zmap"], token="geheim")
+    svc = FakeWSService(setup["zmap"], token="geheim", stock=setup["stock"])
     try:
         got = _collect(remote.RemoteSim(svc.url, "geheim"), setup["job"])
         assert [m.TYPE for m, _ in got] == ["accepted", "snapshot", "finding", "result"]
-        zm = remote.zmap_from_snapshot(got[1][0].meta, got[1][1], setup["stock"])
-        assert zm.removed_volume() == pytest.approx(setup["zmap"].removed_volume())
+        tl = remote.RemoteTimeline(setup["stock"], setup["job"].settings.max_cells)
+        tl.add(*got[1])
+        assert tl.final_zmap().removed_volume() == pytest.approx(setup["zmap"].removed_volume())
         bad = _collect(remote.RemoteSim(svc.url, "falsch"), setup["job"])
         assert bad[-1][0].TYPE == "error" and bad[-1][0].code == "denied"
     finally:
@@ -340,7 +371,7 @@ def test_remote_sim_websocket_with_token(setup):
 
 
 def test_remote_sim_websocket_cancel_and_unreachable(setup):
-    svc = FakeWSService(setup["zmap"], delay=1.5)
+    svc = FakeWSService(setup["zmap"], delay=1.5, stock=setup["stock"])
     try:
         rs = remote.RemoteSim(svc.url)
         old = []
@@ -355,3 +386,110 @@ def test_remote_sim_websocket_cancel_and_unreachable(setup):
         svc.close()
     got = _collect(remote.RemoteSim("ws://127.0.0.1:9"), setup["job"])  # niemand da
     assert got and got[-1][0].code == "unreachable"
+
+
+# ------------------------------------------------------------------ Qualität, Zeitleiste in der Oberfläche
+def test_resolve_cells_and_snapshot_step():
+    h = Hello("server", "s", 1, quality={"max_cells": 4_000_000})
+    assert remote.resolve_cells("auto", h) == 4_000_000
+    assert remote.resolve_cells("auto", Hello("server", "s", 1)) == 220_000
+    assert remote.resolve_cells("auto", None) == 220_000
+    assert remote.resolve_cells("1000000", h) == 1_000_000
+    assert remote.snapshot_step(476) == 1 and remote.snapshot_step(30_000) == 20
+
+
+def test_display_zmap_downsamples_keeping_grooves():
+    QtWidgets = pytest.importorskip("PyQt5.QtWidgets")  # noqa: F841
+    from cyclo.gui.simulation import display_zmap
+
+    zm = ZMap.from_stock((0, 0, -10), (100, 100, 0), 4_000_000)
+    zm.h[:, 500] = -5.0  # Nut eine Zelle breit
+    small, d = display_zmap(zm, None, 400_000)
+    assert small.h.size <= 400_000 and small.res > zm.res
+    assert float(np.nanmin(small.h)) == -5.0  # Nut bleibt sichtbar
+    same, _ = display_zmap(small, None, 400_000)
+    assert same is small
+
+
+def _gui(tmp_path, monkeypatch, quality="auto"):
+    QtWidgets = pytest.importorskip("PyQt5.QtWidgets")
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from cyclo import prefs
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller, MainWindow
+
+    monkeypatch.setattr(prefs, "PATH", str(tmp_path / "einstellungen.json"))
+    sock = str(tmp_path / "s.sock")
+    prefs.set_many({"sim_service": "service", "sim_service_address": sock, "sim_service_quality": quality})
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("CYCLO_MACHINE", "mikron")
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    be = MockBackend(axes="XYZB", subroutine_path=[NGC_DIR])
+    ctrl = Controller(be)
+    ctrl.set_tools(ToolDB.open(None, os.path.join(EXAMPLES, "tool.tbl")).by_pocket(), {})
+    win = MainWindow(ctrl)
+    win.show()
+
+    def spin(cond, seconds=5.0):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end and not cond():
+            app.processEvents()
+            time.sleep(0.01)
+
+    return ctrl, win, sock, spin
+
+
+def test_quality_setting_reaches_service(setup, tmp_path, monkeypatch):
+    from cyclo import prefs
+
+    for quality, expect in (("auto", 1_000_000), ("4000000", 4_000_000)):
+        ctrl, win, sock, spin = _gui(tmp_path, monkeypatch, quality)
+        marker = ZMap.from_stock_dict(setup["stock"], expect)
+        marker.h[:] = marker.ztop - 1.0
+        svc = FakeService(sock, marker, stock=setup["stock"], quality={"max_cells": 1_000_000})
+        try:
+            sim = win.prog_sim
+            ctrl.open_in_editor(os.path.join(EXAMPLES, "ZYKLEN_TASCHEN.h"))
+            sim.set_mode("work")
+            spin(lambda: sim.view.zmap is not None and sim.view.zmap.h.size > 300_000)
+            assert svc.jobs and svc.jobs[-1].settings.max_cells == expect
+            assert sim.view.zmap.h.size > 300_000  # feines Raster vom Dienst …
+            sim.view.grab()  # … wird verkleinert gezeichnet (kein Fehler, kein Hänger)
+        finally:
+            svc.close()
+            win.close()
+            os.unlink(sock)
+    prefs.set_many({"sim_service": "local", "sim_service_address": "", "sim_service_quality": "auto"})
+
+
+def test_player_uses_service_timeline_and_keeps_test_view(setup, tmp_path, monkeypatch):
+    from cyclo import prefs
+
+    ctrl, win, sock, spin = _gui(tmp_path, monkeypatch)
+    marker = ZMap.from_stock_dict(setup["stock"])
+    marker.h[:] = marker.ztop - 1.0  # Stand nach Bewegung 475 (letzte): überall 1 mm tiefer
+    svc = FakeService(sock, marker, stock=setup["stock"])
+    try:
+        sim = win.prog_sim
+        ctrl.open_in_editor(os.path.join(EXAMPLES, "ZYKLEN_TASCHEN.h"))
+        sim.set_mode("work")
+        spin(lambda: sim._active_timeline() is not None and sim._active_timeline().complete)
+        tl = sim._active_timeline()
+        assert tl is not None and tl.complete
+        # Programm-Test bis ans Ende: der letzte Stand kommt aus dem Dienst (Marker), nicht aus lokaler Rechnung
+        sim.player_reset()
+        n = len(sim.doc.trace.moves)
+        sim._apply(n, sim.timeline.total)
+        assert float(np.nanmax(sim.play_zmap.h)) == pytest.approx(marker.ztop - 1.0)
+        # Ein spätes Ergebnis darf den Programm-Test nicht mit dem Endstand überschreiben
+        sim.player_reset()
+        sim._apply(10, sim.timeline.starts[10])
+        before = sim.view.zmap
+        sim._remote_tl = None
+        sim._compute_zmap()
+        spin(lambda: sim._remote_job is None, 3.0)
+        assert sim.view.zmap is before
+    finally:
+        svc.close()
+        win.close()
+        prefs.set_many({"sim_service": "local", "sim_service_address": "", "sim_service_quality": "auto"})

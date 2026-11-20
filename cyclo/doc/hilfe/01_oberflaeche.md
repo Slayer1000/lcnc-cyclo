@@ -65,7 +65,14 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
     im Haus-LAN. Die Oberfläche bleibt dabei flüssig; unten in der Simulation steht der
     Fortschritt. Ist der Dienst nicht erreichbar oder meldet einen Fehler, rechnet die Oberfläche
     wie bisher selbst und zeigt einmal einen Hinweis. Endschalter und Maschinenkollision prüft
-    die Oberfläche weiterhin selbst.
+    die Oberfläche weiterhin selbst. Der Dienst liefert auch die Zwischenstände: Programm-Test
+    (Abspielen, Einzelsatz, Schieberegler) und die Werkstückansicht beim Fräsen zeigen den Abtrag,
+    ohne ihn auf diesem Rechner zu rechnen.
+  - *Qualität im Dienst*: wie fein der Dienst rechnet – *Automatisch* (Vorgabe: Empfehlung aus dem
+    Leistungstest, den der Dienst auf seinem Rechner macht), *Normal* (wie in der Oberfläche), *Fein*,
+    *Sehr fein* oder *Höchste*. Feinere Stufen zeigen kleine Absätze und Restmaterial genauer, brauchen
+    aber mehr Rechenzeit im Dienst. Zum Zeichnen verkleinert die Oberfläche sehr feine Raster, damit sie
+    flüssig bleibt; die Statuszeile zeigt das gerechnete Raster.
   - *Adresse des Simulationsdienstes*: Dienst auf diesem Rechner – Pfad zu seinem Socket, leer =
     Standard (`$XDG_RUNTIME_DIR/cyclo-simd.sock`). Dienst auf einem Zusatzrechner oder Server im
     Haus-LAN – `ws://rechner:port`, z. B. `ws://192.168.21.50:8765`.

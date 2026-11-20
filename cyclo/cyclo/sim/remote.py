@@ -178,8 +178,9 @@ def _num(d, k):
 
 def build_job(gcode: str, name: str, tools: dict, stock: dict, datum, model: str, machine=None,
               limits: dict | None = None, params: dict | None = None, rapid_mm_min: float = 10000.0,
-              max_cells: int = 220_000, client: str = "lcnc-cyclo") -> Job:
-    """Auftrag aus dem Zustand der Oberfläche.
+              max_cells: int = 220_000, client: str = "lcnc-cyclo", snapshot_moves: int = 1) -> Job:
+    """Auftrag aus dem Zustand der Oberfläche. Der Dienst schickt alle ``snapshot_moves`` Bewegungen die
+    Änderung am Werkstück (``RemoteTimeline``) – für Ergebnis, Programm-Test und Live-Anzeige zugleich.
 
     ``tools``: Platz -> Werkzeugdaten wie ``ToolDB.by_pocket()`` (R/L mit Aufmaß schon eingerechnet).
     ``stock``: ``Translator.stock``. ``datum``: Nullpunkt X/Y/Z in Maschinenkoordinaten.
@@ -208,8 +209,8 @@ def build_job(gcode: str, name: str, tools: dict, stock: dict, datum, model: str
               program=Program(gcode, name=os.path.basename(name or "programm.ngc")), machine=jm, tools=jtools,
               stock=st, offsets=Offsets(work=work),
               start=Start(params={int(k): float(v) for k, v in (params or {}).items() if 1 <= int(k) <= 5999}),
-              settings=Settings(max_cells=int(max_cells), checks=REMOTE_CHECKS, snapshots="none",
-                                rapid_mm_min=float(rapid_mm_min)))
+              settings=Settings(max_cells=int(max_cells), checks=REMOTE_CHECKS, snapshots="moves",
+                                snapshot_moves=max(1, int(snapshot_moves)), rapid_mm_min=float(rapid_mm_min)))
     return Job.from_dict(job.to_dict())  # selbst prüfen: Fehler hier statt im Dienst
 
 
@@ -224,6 +225,88 @@ def zmap_from_snapshot(meta: dict, payload: bytes, stock: dict, max_cells: int =
     if tid is not None:
         zm.tid = np.array(tid, dtype=np.int32)
     return zm
+
+
+QUALITY_LEVELS = [220_000, 1_000_000, 4_000_000, 16_000_000]
+MAX_SNAPSHOTS = 1500  # so viele Änderungen je Programm höchstens (Speicher, Übertragung)
+
+
+def snapshot_step(n_moves: int) -> int:
+    """Alle wie viele Bewegungen eine Änderung kommt: höchstens ``MAX_SNAPSHOTS`` je Programm."""
+    return max(1, -(-int(n_moves) // MAX_SNAPSHOTS))
+
+
+def resolve_cells(setting, hello: Hello | None) -> int:
+    """Einstellung *Qualität im Dienst* -> Zellen. ``auto``: Empfehlung des Dienstes (Leistungstest)."""
+    if str(setting) == "auto":
+        rec = hello.recommended_cells if hello is not None else None
+        return int(rec) if rec else QUALITY_LEVELS[0]
+    try:
+        return max(1000, int(setting))
+    except (TypeError, ValueError):
+        return QUALITY_LEVELS[0]
+
+
+class RemoteTimeline:
+    """Werkstück-Stände aus dem Dienst: Rohteil + Änderungen (``heightfield_delta``) je Abschnitt.
+
+    ``advance(zm, done, target)`` trägt in ``zm`` (Stand nach ``done`` Bewegungen) alle Änderungen bis
+    höchstens ``target`` Bewegungen ein und liefert die Anzahl Bewegungen, für die ``zm`` jetzt stimmt –
+    den Rest rechnet der Aufrufer selbst (wenige Bewegungen). Das Ergebnis ist bitgleich zur lokalen
+    Rechnung, weil der Dienst dieselbe Simulation benutzt.
+    """
+
+    def __init__(self, stock: dict, max_cells: int):
+        self.stock, self.max_cells = stock, int(max_cells)
+        base = ZMap.from_stock_dict(stock, self.max_cells)
+        self.shape = base.h.shape
+        self.res = base.res
+        self._moves: list[int] = []   # Anzahl Bewegungen nach dem Abschnitt (move + 1)
+        self._deltas: list = []       # (meta, payload)
+        self.complete = False
+        self.bytes = 0
+
+    def add(self, snap, payload: bytes):
+        if snap.format != "heightfield_delta":
+            raise ProtocolError(f"Zwischenstand im Format {snap.format!r} nicht erwartet")
+        if (snap.meta.get("ny"), snap.meta.get("nx")) != self.shape:
+            raise ProtocolError(_t("Raster des Dienstes passt nicht zur Oberfläche (anderer Stand von lcnc-cyclo?)"))
+        count = int(snap.move) + 1
+        if self._moves and count < self._moves[-1]:
+            raise ProtocolError("Zwischenstände nicht in Reihenfolge")
+        self._moves.append(count)
+        self._deltas.append((snap.meta, payload))
+        self.bytes += len(payload)
+        if snap.final:
+            self.complete = True
+
+    @property
+    def covered(self) -> int:
+        """Bis zu so vielen Bewegungen liegen Änderungen vor."""
+        return self._moves[-1] if self._moves else 0
+
+    def new_zmap(self) -> ZMap:
+        return ZMap.from_stock_dict(self.stock, self.max_cells)
+
+    def fits(self, zm) -> bool:
+        return zm is not None and zm.h.shape == self.shape and abs(zm.res - self.res) < 1e-12
+
+    def advance(self, zm, done: int, target: int) -> int:
+        import bisect
+
+        if not self.fits(zm) or target <= done:
+            return done
+        k0 = bisect.bisect_right(self._moves, done)
+        k1 = bisect.bisect_right(self._moves, target)
+        for k in range(k0, k1):
+            meta, payload = self._deltas[k]
+            heightfield.apply_delta(zm.h, zm.tid, meta, payload)
+        return self._moves[k1 - 1] if k1 > k0 else done
+
+    def final_zmap(self) -> ZMap:
+        zm = self.new_zmap()
+        self.advance(zm, 0, self.covered)
+        return zm
 
 
 # ------------------------------------------------------------------ Verbindung
@@ -245,12 +328,14 @@ class RemoteSim:
         self._gen = 0
         self.server: Hello | None = None
 
-    def submit(self, job: Job, on_message) -> int:
+    def submit(self, job: Job, on_message, prepare=None) -> int:
+        """``prepare(job, hello)``: nach dem ``hello`` des Dienstes, vor dem Senden – z. B. die Qualität
+        aus dessen Empfehlung setzen (``resolve_cells``)."""
         with self._lock:
             self._abort_locked()
             self._gen += 1
             gen = self._gen
-        threading.Thread(target=self._run, args=(gen, job, on_message), daemon=True,
+        threading.Thread(target=self._run, args=(gen, job, on_message, prepare), daemon=True,
                          name=f"cyclo-simd {job.job_id}").start()
         return gen
 
@@ -269,7 +354,7 @@ class RemoteSim:
     def _current(self, gen):
         return gen == self._gen
 
-    def _run(self, gen, job, on_message):
+    def _run(self, gen, job, on_message, prepare=None):
         def deliver(msg, payload=b""):
             if self._current(gen):
                 on_message(msg, payload)
@@ -307,6 +392,8 @@ class RemoteSim:
                         got_hello = True
                         self.server = msg
                         link.set_timeout(None)  # Rechnen darf dauern; Abbruch über cancel()
+                        if prepare is not None:
+                            prepare(job, msg)
                         link.send(encode_frame(JobMessage(job)))
                         continue
                     if getattr(msg, "job_id", job.job_id) not in (job.job_id, None):

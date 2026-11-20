@@ -213,7 +213,9 @@ Die Einstellungen bleiben für das nächste Mal gespeichert.
 
 **Anklicken.** Ein Klick auf eine Fläche wählt die passende Geometrie (Auswahl *Automatisch*,
 *Bohrung*, *Tasche*, *Planfläche* oder *Kontur*); mit Umschalt kommen weitere Bohrungen dazu. Die
-Liste rechts zeigt alles Erkannte, ein Klick dort wählt ebenfalls.
+Liste rechts zeigt alles Erkannte, ein Klick dort wählt ebenfalls. Den Zyklus wählt der Knopf links
+neben *Ins Programm*: er öffnet ein Menü (Taschen, Bohren und Gewinde getrennt), das immer ganz auf
+den Bildschirm passt.
 
 | Geometrie | wird zu |
 |---|---|
@@ -221,6 +223,7 @@ Liste rechts zeigt alles Erkannte, ein Klick dort wählt ebenfalls.
 | Tasche (Boden oder Wand anklicken) | Rechteck mit Eckenradius, auch gedreht → **251**; Kreis → **252**; Nut → **253**; jede andere Form (und mit Inseln) → SL-Kontur **14/20/22** mit `LBL`-Konturen. Lage, Länge, Breite, Drehung, Tiefe und Oberfläche aus dem Modell. |
 | Planfläche / Absatz | **232** Planen: Startpunkt und Größe aus dem Umriss, Ende Z = Höhe der Fläche, Start Z = Rohteil-Oberseite (`BLK FORM`). |
 | Kontur (waagrechte Fläche oder Wand) | `LBL` mit L/CC/C; innen als SL-Tasche, außen (z. B. Zapfen) als Konturzug **25**. |
+| Außenkontur (Außenwand anklicken oder in der Liste) | Umriss der Unterseite des Teils als Konturzug **25** (RR, gegen den Uhrzeiger), Q5 = Oberkante, Q1 = ganze Höhe des Teils. |
 
 Eingefügt wird hinter dem Satz unter dem Cursor; Konturen (`LBL`) kommen ans Programmende vor
 `END PGM` (fehlt `M30`, wird es davor ergänzt). Vorschübe, Zustellungen und Sicherheitsabstände

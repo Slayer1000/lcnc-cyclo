@@ -138,6 +138,20 @@ def test_contour_from_wall_has_arcs(m):
     assert abs(area) == pytest.approx(40 * 25 - (4 - math.pi) * 25, abs=0.05)
 
 
+def test_outer_contour(m):
+    """Außenkontur des Teils: Umriss der Unterseite über die ganze Höhe, auch durch Anklicken einer Außenwand."""
+    oc = F.recognize(m)["outer"][0]
+    assert not oc.inside and oc.z == pytest.approx(-30, abs=1e-3) and oc.ztop == pytest.approx(0, abs=1e-3)
+    assert oc.contours[0].area == pytest.approx(160 * 80, rel=1e-6)          # gegen den Uhrzeiger
+    wall = oc.faces[0]
+    assert m.faces[wall].vertical and F.auto_kind(m, wall, F.holes(m)) == "contour"
+    assert F.feature_for_face(m, wall, "contour").signature() == oc.signature()
+    text = program(TD.contour_snippet(oc, TD.next_label("")))
+    assert "CYCL DEF 25" in text and "Q1=-30 ;" in text
+    pts = run(text)
+    assert min(p[2] for p in pts) == pytest.approx(-30, abs=1e-3)
+
+
 def test_auto_pick(m):
     hs = F.holes(m)
     h = next(h for h in hs if abs(h.diameter - 10) < 1e-3)
@@ -455,6 +469,10 @@ def test_gui_cad_workspace(tmp_path, monkeypatch):
     big = F.Hole("hole", list(h.faces), "", 50.0, 40.0, 40.0, 0.0, -30.0, -30.0, True)
     ws._set_choice(big)
     assert ws.cycle.currentData() == 252 and ws.cycle.findData(200) > 0   # Ø40: Kreistasche zuerst
+    ws.cycle.setCurrentIndex(ws.cycle.findData(203))
+    assert ws.cycle.currentData() == 203 and ws.cycle.text().startswith("203")
+    ws._set_choice(ws.recog["outer"][0])                                   # Außenkontur aus der Liste
+    assert ws.cycle.currentData() == 25 and ws.view.selected == set(ws.recog["outer"][0].faces)
     ws._picked(h.faces[0], False)
     ws.insert()
     assert ws.pws.text().count("POS") == 4

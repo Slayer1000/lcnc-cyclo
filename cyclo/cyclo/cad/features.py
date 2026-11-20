@@ -281,7 +281,8 @@ class ContourFeature(Feature):
 
     def describe(self) -> str:
         n = sum(len(c.elements) for c in self.contours)
-        return f"{'innen' if self.inside else 'außen'}  {n} Elemente  Z{_c(self.z):+.3f}"
+        t = f"{'innen' if self.inside else 'außen'}  {n} Elemente  Z{_c(self.z):+.3f}"
+        return t if self.inside else t + f"  T{_c(self.ztop - self.z):.3g}"
 
 
 # --------------------------------------------------------------------------- Bohrungen
@@ -540,8 +541,13 @@ def planes(m: CadModel) -> list[PlaneFace]:
 
 # --------------------------------------------------------------------------- Konturen
 def contour_for_face(m: CadModel, gid: int) -> ContourFeature | None:
-    """Waagrechte Fläche: ihre Randzüge. Senkrechte Wand: Rand der angrenzenden waagrechten Fläche."""
+    """Waagrechte Fläche: ihre Randzüge. Senkrechte Wand: Rand der angrenzenden waagrechten Fläche.
+    Außenwand des Teils: die Außenkontur (über die ganze Höhe)."""
     f = m.faces[gid]
+    if f.vertical:
+        oc = outer_contour(m)
+        if oc is not None and gid in oc.faces:
+            return oc
     target = None
     if f.horizontal:
         target = f
@@ -568,13 +574,33 @@ def contour_for_face(m: CadModel, gid: int) -> ContourFeature | None:
     return ContourFeature("contour", [target.gid], "", cs, inside, float(target.zmax), float(ztop))
 
 
+def outer_contour(m: CadModel) -> ContourFeature | None:
+    """Außenkontur des Teils: äußerer Randzug der Unterseite (von oben gesehen), Tiefe von der
+    Oberkante bis zur Unterseite. Die Flächen sind die Außenwände (zum Markieren/Anklicken)."""
+    if not len(m.faces):
+        return None
+    zb = float(m.lo[2])
+    cands = [f for f in m.faces if f.horizontal and f.normal[2] < 0 and abs(f.zmin - zb) < 1e-3 and len(f.tris)]
+    if not cands:
+        return None
+    bottom = max(cands, key=lambda f: f.area)
+    cs = face_contours(m, bottom.gid)
+    outer, _inner = _outer_loop(m, bottom.gid)
+    if not cs or outer is None:
+        return None
+    walls = sorted({int(m.tri_face[e.opp]) for e in outer if e.opp >= 0})
+    c = max((c.reversed() for c in cs), key=lambda c: abs(c.area))
+    return ContourFeature("contour", walls or [bottom.gid], "Außenkontur", [c], False, zb, float(m.hi[2]))
+
+
 def recognize(m: CadModel) -> dict:
     """Alles Erkannte für die Liste: flache große „Bohrungen“ zählen als Kreistasche, kleine
     Kreistaschen als Bohrung (anklicken lässt sich beides über die Auswahl)."""
     hs = [h for h in holes(m) if h.tip or h.through or h.diameter < POCKET_MIN_D]
     ps = [p for p in pockets(m) if not (p.shape == "circle" and 2 * p.radius < POCKET_MIN_D
                                         and any(set(h.faces) & set(p.faces) for h in hs))]
-    return {"holes": hs, "pockets": ps, "planes": planes(m)}
+    oc = outer_contour(m)
+    return {"holes": hs, "pockets": ps, "planes": planes(m), "outer": [oc] if oc is not None else []}
 
 
 def feature_for_face(m: CadModel, gid: int, kind: str, all_holes=None):

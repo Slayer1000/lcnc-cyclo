@@ -322,6 +322,87 @@ class CadView(SimView):
             self.picked.emit(g, bool(e.modifiers() & Qt.ShiftModifier))
 
 
+class CycleChooser(QPushButton):
+    """Zyklusauswahl als Knopf mit Popup-Menü (passt sich dem Bildschirm an, statt wie eine lange
+    Klappliste unten herauszuragen). Bietet die von QComboBox genutzten Methoden."""
+    currentIndexChanged = pyqtSignal(int)
+
+    def __init__(self):
+        super().__init__()
+        self._items: list = []          # (Text, Daten) oder None = Trennlinie
+        self._cur = -1
+        self.setStyleSheet("QPushButton { text-align: left; padding-left: 8px; }")
+        self.clicked.connect(self.show_menu)
+        self._refresh()
+
+    def _entries(self):
+        return [it for it in self._items if it is not None]
+
+    def clear(self):
+        self._items, self._cur = [], -1
+        self._refresh()
+
+    def addItem(self, text, data=None):
+        self._items.append((text, data))
+        if self._cur < 0:
+            self._cur = 0
+        self._refresh()
+
+    def addSeparator(self):
+        if self._items and self._items[-1] is not None:
+            self._items.append(None)
+
+    def count(self):
+        return len(self._entries())
+
+    def itemData(self, i):
+        return self._entries()[i][1]
+
+    def itemText(self, i):
+        return self._entries()[i][0]
+
+    def findData(self, data):
+        return next((i for i, (_t_, d) in enumerate(self._entries()) if d == data), -1)
+
+    def currentIndex(self):
+        return self._cur
+
+    def currentData(self):
+        return self.itemData(self._cur) if 0 <= self._cur < self.count() else None
+
+    def currentText(self):
+        return self.itemText(self._cur) if 0 <= self._cur < self.count() else ""
+
+    def setCurrentIndex(self, i):
+        if 0 <= i < self.count() and i != self._cur:
+            self._cur = i
+            self._refresh()
+            self.currentIndexChanged.emit(i)
+
+    def _refresh(self):
+        self.setText((self.currentText() or "–") + "  ▾")
+        self.setEnabled(self.count() > 0)
+
+    def show_menu(self):
+        from PyQt5.QtWidgets import QMenu
+
+        m = QMenu(self)
+        k = 0
+        for it in self._items:
+            if it is None:
+                m.addSeparator()
+                continue
+            a = m.addAction(it[0])
+            a.setCheckable(True)
+            a.setChecked(k == self._cur)
+            a.setData(k)
+            k += 1
+        m.setMinimumWidth(self.width())
+        a = m.exec_(self.mapToGlobal(self.rect().bottomLeft()))   # Qt schiebt das Menü in den Bildschirm
+        if a is not None:
+            self.setCurrentIndex(int(a.data()))
+
+
 class _Loader(QThread):
     done = pyqtSignal(object, str)
 
@@ -349,7 +430,7 @@ class CadWS(Workspace):
         self.pws = program_ws
         self.model = None
         self.model_path = ""
-        self.recog = {"holes": [], "pockets": [], "planes": []}
+        self.recog = {"holes": [], "pockets": [], "planes": [], "outer": []}
         self.current = None           # gewähltes Feature (oder Liste gleicher Bohrungen)
         self._loader = None
         self._loaded_for = None
@@ -521,7 +602,7 @@ class CadWS(Workspace):
         self.info.setWordWrap(True)
         sl.addWidget(self.info)
         r2 = QHBoxLayout()
-        self.cycle = QComboBox()
+        self.cycle = CycleChooser()
         self.cycle.setToolTip(_t("Zyklus für die gewählte Geometrie"))
         r2.addWidget(self.cycle, 1)
         self.btn_insert = QPushButton(_t("Ins Programm"))
@@ -840,7 +921,7 @@ class CadWS(Workspace):
     # ---------------------------------------------------------------- Erkennen
     def _recognize(self):
         m = self.model
-        self.recog = F.recognize(m) if m is not None else {"holes": [], "pockets": [], "planes": []}
+        self.recog = F.recognize(m) if m is not None else {"holes": [], "pockets": [], "planes": [], "outer": []}
         self.tree.clear()
         hs = self.recog["holes"]
         top = QTreeWidgetItem([_t("Bohrungen"), str(len(hs))])
@@ -872,9 +953,16 @@ class CadWS(Workspace):
             it.setData(0, FEAT_ROLE, f)
             top3.addChild(it)
         self.tree.addTopLevelItem(top3)
+        oc = self.recog.get("outer", [])
+        top4 = QTreeWidgetItem([_t("Außenkontur"), str(len(oc))])
+        for c in oc:
+            it = QTreeWidgetItem([c.describe(), ""])
+            it.setData(0, FEAT_ROLE, c)
+            top4.addChild(it)
+        self.tree.addTopLevelItem(top4)
         self.mark_item = QTreeWidgetItem([_t("Im Programm übernommen"), ""])
         self.tree.addTopLevelItem(self.mark_item)
-        for t in (top, top2, top3, self.mark_item):
+        for t in (top, top2, top3, top4, self.mark_item):
             t.setExpanded(True)
         self.tree.resizeColumnToContents(1)
         self._set_choice(None)
@@ -939,10 +1027,15 @@ class CadWS(Workspace):
             th = TD.thread_for(hs[0].diameter)
             if max(h.diameter for h in hs) > TD.HOLE_POCKET_D:   # große Bohrung: auch als Kreistasche
                 self.cycle.addItem(_t("252 Kreistasche"), 252)
+                self.cycle.addSeparator()
             for num, name in TD.DRILL_CYCLES.items():
-                if num in TD.THREAD_CYCLES and not th:
+                if num in TD.THREAD_CYCLES:
                     continue
                 self.cycle.addItem(f"{num} {_t(name)}", num)
+            if th:
+                self.cycle.addSeparator()
+                for num in TD.THREAD_CYCLES:
+                    self.cycle.addItem(f"{num} {_t(TD.DRILL_CYCLES[num])}", num)
             ds = sorted({h.diameter for h in hs})
             self.info.setText(_t("{0} Bohrung(en) Ø{1}").format(len(hs), "/".join(f"{d:g}" for d in ds))
                               + "\n" + hs[0].describe())
@@ -1094,6 +1187,8 @@ class CadWS(Workspace):
             out[p.signature()] = p
         for f in self.recog["planes"]:
             out[f.signature()] = f
+        for c in self.recog.get("outer", []):
+            out[c.signature()] = c
         m = self.model
         for f in m.faces:   # Konturen und Planflächen beliebiger Flächen
             if f.horizontal:

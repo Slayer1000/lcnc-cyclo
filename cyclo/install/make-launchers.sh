@@ -63,6 +63,12 @@ cd "$CYCLO_DIR/cyclo"
 exec python3 -m cyclo --mock --open "\${1:-examples/BOHREN_200.h}"
 EOF
 
+cat > "$BIN/cyclo-solidcraft-add" <<EOF
+#!/usr/bin/env bash
+# SolidCraft (CAD-Modell, optional) installieren oder aktualisieren – Hilfe: cyclo-solidcraft-add --help
+exec bash "$CYCLO_DIR/cyclo/install/solidcraft-add.sh" "\$@"
+EOF
+
 cat > "$BIN/cyclo-update" <<EOF
 #!/usr/bin/env bash
 # Neuesten Stand holen, neu bauen und Startbefehle auffrischen

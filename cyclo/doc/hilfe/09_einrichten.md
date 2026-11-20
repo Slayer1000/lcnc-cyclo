@@ -234,23 +234,36 @@ Komponente zusammen. Komponenten mit eigenen Ladeparametern (Mesa, EtherCAT, lin
 ## SolidCraft (optional, CAD-Modell)
 
 Für den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step) braucht Cyclo das
-Kommandozeilenprogramm `solidcraft-cli` von SolidCraft. Es wird nicht mitinstalliert:
+Kommandozeilenprogramm `solidcraft-cli` von SolidCraft. Es wird nicht mitinstalliert. Am
+einfachsten im Terminal:
 
-- **Flatpak** (z. B. unter Nobara): In den Einstellungen einfach `flatpak` eintragen (oder
-  `flatpak:<App-ID>`, Vorgabe `io.tangencylabs.solidcraft`). Cyclo ruft dann
-  `flatpak run --command=solidcraft-cli …` auf und gibt dabei den Ordner der STEP-Datei (nur lesen)
-  und seinen Arbeitsordner unter `~/.cache/lcnc-cyclo/cad` frei – sonst sähe das Flatpak nur
-  `~/Dokumente` und ein eigenes `/tmp`.
-- Paket der SolidCraft-Seite (AppImage, `.deb`): Das AppImage legt beim ersten Start `solidcraft-cli`
-  in `~/.local/bin` an, das `.deb` installiert es nach `/usr/bin`.
-- Oder aus dem eigenen Fork bauen (braucht Rust ab 1.95 über `rustup`, gut 8 GB Arbeitsspeicher, auf
-  kleinen Rechnern mit `-j1`):
-  `git clone https://github.com/Slayer1000/solidcraft && cd solidcraft && cargo build --release -p solidcraft-cli`
-  – das Programm liegt danach in `target/release/solidcraft-cli`.
+    cyclo-solidcraft-add
 
-Dann unter *Einstellungen → CAD* den Pfad eintragen (Datei, Ordner, nur `solidcraft-cli`, wenn
-es im Suchpfad liegt, oder `flatpak`). Cyclo ruft es nur beim Laden einer STEP-Datei auf, nie während der
-Bearbeitung; auf dem Steuerungsrechner muss es also nicht installiert sein.
+Das Skript erkennt das System (Debian/Ubuntu oder Nobara/Fedora) und eine schon vorhandene
+SolidCraft-Installation. Ist SolidCraft schon da, aktualisiert es sie auf dieselbe Art; sonst fragt es:
+
+| Art | was passiert | gut für |
+|---|---|---|
+| **paket** (empfohlen) | `.deb` bzw. `.rpm` der SolidCraft-Seite laden, Prüfsumme prüfen, mit apt/dnf installieren (sudo) | Debian 13, Nobara |
+| **flatpak** | SolidCraft-Repo eintragen und das Flatpak installieren bzw. aktualisieren (nur dieser Benutzer); ein aus einer `.flatpak`-Datei installiertes Flatpak bekommt dabei eine Update-Quelle | wer Flatpak nutzt |
+| **appimage** | AppImage nach `~/.local/lib/lcnc-cyclo`, einmal entpackt (kein sudo, kein FUSE nötig) | ohne Root-Rechte |
+| **quelle** | eigenen Fork `Slayer1000/solidcraft` nach `~/solidcraft` holen und `solidcraft-cli` bauen (Rust über rustup; bei wenig RAM langsamer, aber sparsamer) | eigene Änderungen an SolidCraft |
+
+Danach trägt es den Aufruf unter *Einstellungen → CAD* ein und prüft ihn mit
+`examples/cad/TESTTEIL.step`. Cyclo danach neu starten.
+
+Weitere Aufrufe: `cyclo-solidcraft-add --pruefen` (Stand anzeigen und testen), `--update`, `--neu`
+(auch wenn aktuell), `--art paket|flatpak|appimage|quelle`, `--entfernen`, `--ja` (keine
+Rückfragen), `--repo`/`--zweig`/`--ordner` für den Eigenbau, `--help`.
+
+Von Hand geht es auch: unter *Einstellungen → CAD* den Pfad zu `solidcraft-cli` eintragen
+(Datei, Ordner oder nur `solidcraft-cli`, wenn es im Suchpfad liegt) oder `flatpak` (bzw.
+`flatpak:<App-ID>`, Vorgabe `io.tangencylabs.solidcraft`). Beim Flatpak gibt Cyclo den Ordner der
+STEP-Datei (nur lesen) und seinen Arbeitsordner unter `~/.cache/lcnc-cyclo/cad` frei – sonst sähe
+das Flatpak nur `~/Dokumente` und ein eigenes `/tmp`.
+
+Cyclo ruft SolidCraft nur beim Laden einer STEP-Datei auf, nie während der Bearbeitung; auf dem
+Steuerungsrechner muss es also nicht installiert sein.
 
 ## Schritt vor dem Start
 

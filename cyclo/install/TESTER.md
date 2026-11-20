@@ -23,7 +23,7 @@ jeder Zugang lässt sich einzeln wieder entziehen.
 4. Der Tester drückt im wartenden Skript Enter (oder startet es neu). Ist das Repo erreichbar,
    holt das Skript den aktuellen Stand (`--depth 1`), installiert alles und baut LinuxCNC mit
    LCNC-Cyclo. Danach gibt es die Befehle `cyclo-mock`, `cyclo-MikronSIM` usw. und
-   `cyclo-update` zum Aktualisieren.
+   `cyclo-update` zum Aktualisieren. Optional für STEP-Dateien (CAD-Modell): `cyclo-solidcraft-add`.
 
 Zugang entziehen: denselben Deploy Key bei GitHub löschen.
 

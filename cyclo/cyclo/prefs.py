@@ -44,6 +44,15 @@ def _options() -> list[Option]:
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "
                   "Die Kernnummern stehen im Tooltip.")),
+        Option("sim_service", _t("Simulation"), _t("Abtragssimulation rechnen"), "local",
+               _t("In der Oberfläche (Standard): wie bisher auf diesem Rechner, im Prozess der Oberfläche. "
+                  "Im Simulationsdienst: Der Abtrag wird vom Dienst cyclo-simd gerechnet – auf diesem Rechner mit "
+                  "niedrigster Priorität oder auf einem anderen Rechner. Die Oberfläche bleibt flüssig. Ist der "
+                  "Dienst nicht erreichbar, rechnet die Oberfläche wie bisher selbst."),
+               choices=[("local", _t("In der Oberfläche")), ("service", _t("Im Simulationsdienst cyclo-simd"))]),
+        Option("sim_service_address", _t("Simulation"), _t("Adresse des Simulationsdienstes"), "",
+               _t("Pfad zum Socket des Dienstes, z. B. /run/cyclo-simd/cyclo-simd.sock. Leer = Standard "
+                  "($XDG_RUNTIME_DIR/cyclo-simd.sock). Adressen anderer Rechner im Netz folgen.")),
         Option("cad_orbit_center", _t("CAD"), _t("Umkreisen um"), "cursor",
                _t("Drehpunkt beim Drehen der CAD-Ansicht mit der Maus: der Punkt des Modells unter dem "
                   "Cursor (Standard; neben dem Modell die Modellmitte) oder immer die Modellmitte."),

@@ -15,7 +15,7 @@ import math
 import numpy as np
 import time
 
-from PyQt5.QtCore import QPointF, QRectF, Qt, QTimer, pyqtSignal
+from PyQt5.QtCore import QObject, QPointF, QRectF, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QImage, QPainter, QPen, QPolygonF
 from PyQt5.QtWidgets import (
     QButtonGroup,
@@ -207,6 +207,8 @@ class SimView(QWidget):
             txt += _t('   Abtrag {0:.1f} cm³   Raster {1:.2f} mm').format(self.zmap.removed_volume() / 1000, self.zmap.res)
             if self.diff is not None:
                 txt += _t("   Soll-Ist: gelb/rot = Restmaterial, blau = zu tief")
+        if getattr(self, "remote_note", ""):
+            txt += "   " + self.remote_note
         p.drawText(8, self.height() - 8, txt + _t("   · Ziehen: drehen · Rechts: verschieben · Rad: Zoom"))
         if self.show_envelope and self.envelope:
             p.setPen(QColor(self.pal.error if outside else self.pal.text_dim))
@@ -571,6 +573,12 @@ def _point_at(mv, f: float):
     return pts[-1], list(pts)
 
 
+class _RemoteBridge(QObject):
+    """Nachrichten des Simulationsdienstes aus dem Hintergrund-Thread in den GUI-Thread."""
+
+    message = pyqtSignal(str, object, object)  # job_id, Nachricht, Binärteil
+
+
 class SimulationWS(Workspace):
     title = _t("Simulation")
     key = "simulation"
@@ -623,6 +631,11 @@ class SimulationWS(Workspace):
         self._pending = QTimer(self)
         self._pending.setSingleShot(True)
         self._pending.timeout.connect(self._compute_zmap)
+        self._remote = None
+        self._remote_job = None
+        self._remote_warned = False
+        self._bridge = _RemoteBridge(self)
+        self._bridge.message.connect(self._on_remote)
 
     def _build_view_menu(self):
         """Schalter der Werkstückansicht (Menü „Ansicht“), Zustand bleibt gespeichert."""
@@ -1079,6 +1092,7 @@ class SimulationWS(Workspace):
         self.doc = doc
         self.timeline = None
         if doc is None:
+            self._remote_cancel()
             self.view.set_data([], None, None)
             self.view.zmap = None
             return
@@ -1095,24 +1109,110 @@ class SimulationWS(Workspace):
     def _tools(self):
         return {t: ToolShape.from_table(d) for t, d in getattr(self.ctrl, "tools", {}).items()}
 
-    def _compute_zmap(self, upto_line=None):
+    def _compute_zmap(self, upto_line=None, local=False):
         doc = self.doc
         st = doc.result.stock if (doc and doc.result) else None
         if not doc or not doc.trace or not st or "max" not in st:
+            return
+        if upto_line is None and not local and self._start_remote(doc, st):
             return
         zm = ZMap.from_stock_dict(st)
         moves = doc.trace.moves
         if upto_line is not None and upto_line >= 0:
             moves = [m for m in moves if m.line <= upto_line]
         zm.run(moves, self._tools())
+        self._apply_zmap(doc, zm, [(e.line, e.text) for e in zm.events])
+
+    def _apply_zmap(self, doc, zm, events):
         self.view.zmap = zm
         SimView.zmap_version += 1
         self.view.diff = None
         if self.target_tris is not None:
             self.view.diff = zm.h - target_heights(zm, self.target_tris)
-        if zm.events and hasattr(self.ctrl, "add_sim_findings"):
-            self.ctrl.add_sim_findings(doc, [(e.line, e.text) for e in zm.events])
+        if events and hasattr(self.ctrl, "add_sim_findings"):
+            self.ctrl.add_sim_findings(doc, events)
         self.view.update()
+
+    # ---------------------------------------------------------------- Simulationsdienst (cyclo-simd)
+    def _start_remote(self, doc, st) -> bool:
+        """Abtrag im Simulationsdienst rechnen lassen. False = lokal rechnen (aus, nicht möglich)."""
+        from .. import prefs
+
+        if prefs.get("sim_service") != "service" or getattr(self.ctrl, "machine_model", None) is None:
+            return False
+        try:
+            from ..sim.remote import RemoteSim, build_job
+
+            with open(doc.gcode_path, encoding="utf-8") as f:
+                gcode = f.read()
+            ctrl = self.ctrl
+            job = build_job(gcode, doc.gcode_path, getattr(ctrl, "tools", {}), st, ctrl.current_datum(st),
+                            ctrl.machine_model, ctrl.machine, ctrl.travel_limits(), ctrl._home_params(),
+                            getattr(ctrl, "rapid_mm_min", 10000.0))
+        except Exception as ex:  # Auftrag nicht baubar -> lokal, aber Grund zeigen
+            self._remote_warn(_t("Simulationsdienst: Auftrag nicht erstellt ({0}) – rechne lokal").format(ex))
+            return False
+        if self._remote_job is not None and self._remote_job[0] is doc and self._remote_job[2].key() == job.key():
+            return True  # derselbe Auftrag läuft schon
+        addr = str(prefs.get("sim_service_address") or "")
+        if self._remote is None or self._remote.address != addr:
+            if self._remote is not None:
+                self._remote.close()
+            self._remote = RemoteSim(addr)
+        self._remote_job = (doc, st, job, {"events": [], "zmap": None})
+        bridge, jid = self._bridge, job.job_id
+        self._remote.submit(job, lambda m, p: bridge.message.emit(jid, m, p))
+        self.view.remote_note = _t("Simulationsdienst rechnet …")
+        self.view.update()
+        return True
+
+    def _remote_cancel(self):
+        if self._remote is not None:
+            self._remote.cancel()
+        self._remote_job = None
+        self.view.remote_note = ""
+
+    def _remote_warn(self, text):
+        if not self._remote_warned:
+            self._remote_warned = True
+            self.ctrl.notify("info", text)
+
+    def _on_remote(self, jid, msg, payload):
+        if self._remote_job is None or self._remote_job[2].job_id != jid:
+            return  # Antwort auf einen inzwischen ersetzten Auftrag
+        doc, st, job, acc = self._remote_job
+        if doc is not self.doc:
+            return
+        t = msg.TYPE
+        if t == "progress":
+            self.view.remote_note = _t("Simulationsdienst {0:.0f} %").format(msg.percent)
+            self.view.update()
+        elif t == "finding":
+            acc["events"].append((msg.line, msg.text))
+        elif t == "snapshot" and msg.final:
+            from ..sim.remote import zmap_from_snapshot
+
+            try:
+                acc["zmap"] = zmap_from_snapshot(msg.meta, payload, st, job.settings.max_cells)
+            except Exception as ex:
+                self._remote_job = None
+                self._remote_warn(_t("Simulationsdienst: Ergebnis unlesbar ({0}) – rechne lokal").format(ex))
+                self._compute_zmap(local=True)
+        elif t == "result":
+            self._remote_job = None
+            self.view.remote_note = _t("Simulationsdienst: {0:.1f} s").format(msg.compute_s) if msg.ok else ""
+            self._remote_warned = False  # nach Erfolg wieder einmal warnen dürfen
+            if acc["zmap"] is not None:
+                self._apply_zmap(doc, acc["zmap"], acc["events"])
+            else:
+                self.view.update()
+        elif t == "error":
+            self._remote_job = None
+            self.view.remote_note = ""
+            if msg.code == "cancelled":
+                return
+            self._remote_warn(_t("{0} – rechne lokal").format(msg.text))
+            self._compute_zmap(local=True)
 
     def _load_target(self):
         path, _ = QFileDialog.getOpenFileName(self, _t("Fertigteil (STL) laden"), "", _t("STL (*.stl *.STL)"))

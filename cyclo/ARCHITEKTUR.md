@@ -205,6 +205,15 @@ Q-Zuweisungen).
 | 4 ✔ (einfach) | **Kollision** | Eilgang im Material, Schaft/Halter über LCUTS, Werkzeug unter Rohteil; Maschinenbauteile Kopf/Schlitten/Werkzeug gegen Tisch/Sattel/Rohteil (Hüllquader). Exakte Netze (parry3d/SolidCraft) und Spannmittel folgen |
 | 5 ✔ (STL) | Soll-Ist-Vergleich | STL-Fertigteil rastern, Differenz farbig (gelb/rot Restmaterial, blau zu tief). STEP über SolidCraft folgt |
 
+**Simulationsdienst (optional):** Der Abtrag kann statt im Oberflächen-Prozess im eigenen Dienst
+[cyclo-simd](https://github.com/Slayer1000/cyclo-simd) laufen (Einstellungen → Simulation).
+`sim/remote.py` baut den Auftrag (G-Code, Werkzeuge, Rohteil, Nullpunkt, Maschine mit
+Modell-Prüfsumme) und spricht im Hintergrund-Thread über einen Unix-Socket mit dem Dienst; das
+Ergebnis-Höhenfeld wird wieder eine `ZMap`. Der Dienst rechnet mit genau diesem `cyclo/sim`, das
+Ergebnis ist bitgleich (`tests/test_remote_sim.py`). Ist er nicht erreichbar, rechnet die
+Oberfläche selbst. Das Schnittstellenpaket liegt als Kopie in `cyclo/vendor/cyclo_sim_protocol`
+(nicht hier ändern, siehe `cyclo/vendor/README.md`).
+
 ## 5. SolidCraft als optionaler CAD-Kern
 
 SolidCraft ist **nicht** Teil dieses Repos (bis 17.11.2026 lag es als `solidcraft/` per Subtree

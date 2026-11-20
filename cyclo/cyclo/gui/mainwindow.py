@@ -173,6 +173,7 @@ class Controller(QObject):
 
         model = os.environ.get("CYCLO_MACHINE") or ini("CYCLO", "MACHINE_MODEL", None if ini_path else "xyzb")
         self.machine = MACHINES[model]() if model in MACHINES else None
+        self.machine_model = model if model in MACHINES else None
         # Eigene Seiten unter Status ([CYCLO_PAGES] PAGE = datei.py, mehrfach; zum Testen auch CYCLO_PAGES=a.py:b.py)
         self.ini_dir = ini_dir
         self.page_files = list(backend.ini_values("CYCLO_PAGES", "PAGE")) + \
@@ -861,11 +862,16 @@ class Controller(QObject):
         return lim
 
     def add_sim_findings(self, doc, events):
+        new = False
         for gline, text in events:
             item = (doc.gcode_line_to_source(gline), _t("Simulation: ") + text)
             if item not in doc.findings:
                 doc.findings.append(item)
-        self.docCompiled.emit(doc)
+                new = True
+        # Nur bei neuen Befunden melden: docCompiled setzt die Simulation neu auf (set_program), die dann
+        # wieder rechnet und dieselben Befunde meldet – ohne diese Prüfung eine Endlosschleife.
+        if new:
+            self.docCompiled.emit(doc)
 
     # ---------------------------------------------------------------- Maschine
     def toggle_estop(self):

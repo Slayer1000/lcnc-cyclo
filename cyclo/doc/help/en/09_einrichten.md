@@ -345,7 +345,7 @@ computing time.
 On the additional computer:
 
     systemctl status cyclo-simd                     # is the service running?
-    journalctl -u cyclo-simd -f                     # log: graphics card, performance test, connections
+    sudo journalctl -u cyclo-simd -f                # log: graphics card, performance test, connections
 
 Measure the computing power again (e.g. after fitting a graphics card), then restart the service:
 

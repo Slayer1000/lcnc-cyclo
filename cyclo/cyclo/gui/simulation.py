@@ -1192,7 +1192,8 @@ class SimulationWS(Workspace):
             job = build_job(gcode, doc.gcode_path, getattr(ctrl, "tools", {}), st, ctrl.current_datum(st),
                             ctrl.machine_model, ctrl.machine, ctrl.travel_limits(), ctrl._home_params(),
                             getattr(ctrl, "rapid_mm_min", 10000.0),
-                            snapshot_moves=snapshot_step(len(doc.trace.moves)))
+                            snapshot_moves=snapshot_step(len(doc.trace.moves)),
+                            subpath=getattr(ctrl, "subpath", None))
         except Exception as ex:  # Auftrag nicht baubar -> lokal, aber Grund zeigen
             self._remote_warn(_t("Simulationsdienst: Auftrag nicht erstellt ({0}) – rechne lokal").format(ex))
             return False
@@ -1276,9 +1277,12 @@ class SimulationWS(Workspace):
                         self.ctrl.add_sim_findings(doc, acc["events"])
                 else:
                     self._apply_zmap(doc, tl.final_zmap(), acc["events"])
-            else:
+            else:  # Dienst konnte nicht rechnen (z. B. Fehler im Programm aus seiner Sicht) -> selbst rechnen
                 self.view.remote_note = ""
-                self.view.update()
+                self._remote_tl = None
+                why = "; ".join(msg.errors[:2]) if msg.errors else _t("kein Ergebnis")
+                self._remote_warn(_t("Simulationsdienst: {0} – rechne lokal").format(why))
+                self._compute_zmap(local=True)
         elif t == "error":
             self._remote_job = None
             self.view.remote_note = ""

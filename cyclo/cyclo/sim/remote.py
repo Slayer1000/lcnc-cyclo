@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import socket
 import threading
 import uuid
@@ -178,7 +179,8 @@ def _num(d, k):
 
 def build_job(gcode: str, name: str, tools: dict, stock: dict, datum, model: str, machine=None,
               limits: dict | None = None, params: dict | None = None, rapid_mm_min: float = 10000.0,
-              max_cells: int = 220_000, client: str = "lcnc-cyclo", snapshot_moves: int = 1) -> Job:
+              max_cells: int = 220_000, client: str = "lcnc-cyclo", snapshot_moves: int = 1,
+              subpath=None) -> Job:
     """Auftrag aus dem Zustand der Oberfläche. Der Dienst schickt alle ``snapshot_moves`` Bewegungen die
     Änderung am Werkstück (``RemoteTimeline``) – für Ergebnis, Programm-Test und Live-Anzeige zugleich.
 
@@ -206,12 +208,45 @@ def build_job(gcode: str, name: str, tools: dict, stock: dict, datum, model: str
         jm.b_direction = -1.0 if machine.b_direction < 0 else 1.0
         jm.fixture_height = float(machine.fixture_height)
     job = Job(job_id=uuid.uuid4().hex[:16], client=client,
-              program=Program(gcode, name=os.path.basename(name or "programm.ngc")), machine=jm, tools=jtools,
+              program=Program(gcode, name=os.path.basename(name or "programm.ngc"),
+                              files=collect_subroutines(gcode, subpath)), machine=jm, tools=jtools,
               stock=st, offsets=Offsets(work=work),
               start=Start(params={int(k): float(v) for k, v in (params or {}).items() if 1 <= int(k) <= 5999}),
               settings=Settings(max_cells=int(max_cells), checks=REMOTE_CHECKS, snapshots="moves",
                                 snapshot_moves=max(1, int(snapshot_moves)), rapid_mm_min=float(rapid_mm_min)))
     return Job.from_dict(job.to_dict())  # selbst prüfen: Fehler hier statt im Dienst
+
+
+_CALL = re.compile(r"o\s*<\s*([^>]+?)\s*>\s*call", re.I)
+_SUB = re.compile(r"o\s*<\s*([^>]+?)\s*>\s*sub\b", re.I)
+
+
+def collect_subroutines(gcode: str, subpath, limit: int = 200) -> dict:
+    """Externe Unterprogramme (``o<name> call``), die das Programm aus dem Suchpfad der Steuerung lädt –
+    der Dienst kennt die Ordner der Maschinenkonfiguration nicht, also kommen sie mit in den Auftrag.
+    Rekursiv; im Programm selbst definierte (``o<name> sub``) bleiben weg. -> {"name.ngc": Inhalt}"""
+    files, todo, seen = {}, [gcode], set()
+    while todo and len(files) < limit:
+        text = todo.pop()
+        local = {m.lower() for m in _SUB.findall(text)}
+        for name in _CALL.findall(text):
+            key = name.lower()
+            if key in local or key in seen:
+                continue
+            seen.add(key)
+            for d in subpath or ():
+                for fn in (name + ".ngc", key + ".ngc"):
+                    p = os.path.join(d, fn)
+                    if os.path.isfile(p):
+                        with open(p, encoding="utf-8", errors="replace") as f:
+                            body = f.read()
+                        files[fn] = body
+                        todo.append(body)
+                        break
+                else:
+                    continue
+                break
+    return files
 
 
 def zmap_from_snapshot(meta: dict, payload: bytes, stock: dict, max_cells: int = 220_000) -> ZMap:

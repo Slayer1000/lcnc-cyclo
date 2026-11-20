@@ -493,3 +493,53 @@ def test_player_uses_service_timeline_and_keeps_test_view(setup, tmp_path, monke
         svc.close()
         win.close()
         prefs.set_many({"sim_service": "local", "sim_service_address": "", "sim_service_quality": "auto"})
+
+
+def test_collect_subroutines(tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir(), b.mkdir()
+    (a / "tasche.ngc").write_text("o<tasche> sub\no<hilfe> call\no<tasche> endsub\n")
+    (b / "hilfe.ngc").write_text("o<hilfe> sub\nG0 X0\no<hilfe> endsub\n")
+    g = "o<lokal> sub\nG1 X1\no<lokal> endsub\nO<TASCHE> CALL [1]\no<lokal> call\no<fehlt> call\nM2\n"
+    files = remote.collect_subroutines(g, [str(a), str(b)])
+    assert set(files) == {"TASCHE.ngc", "hilfe.ngc"} or set(files) == {"tasche.ngc", "hilfe.ngc"}
+    assert "endsub" in files["hilfe.ngc"]
+
+
+def test_failed_service_result_falls_back_to_local(setup, tmp_path, monkeypatch):
+    """Rechnet der Dienst nicht (result ok = false), rechnet die Oberfläche selbst und sagt warum."""
+    from cyclo import prefs
+
+    ctrl, win, sock, spin = _gui(tmp_path, monkeypatch)
+
+    class FailingService(FakeService):
+        def _conn(self, c):
+            r = FrameReader()
+            try:
+                while True:
+                    data = c.recv(65536)
+                    if not data:
+                        return
+                    for msg, _ in r.feed(data):
+                        if msg.TYPE == "hello":
+                            c.sendall(encode_frame(Hello("server", "fake", 1, "fake")))
+                        elif msg.TYPE == "job":
+                            c.sendall(encode_frame(Result(msg.job.job_id, "k" * 64, False,
+                                                          errors=["Unterprogramm o<xyz> nicht gefunden"])))
+            except OSError:
+                pass
+
+    svc = FailingService(sock, setup["zmap"], stock=setup["stock"])
+    notes = []
+    monkeypatch.setattr(ctrl, "notifier", lambda k, t: notes.append(t))
+    try:
+        sim = win.prog_sim
+        ctrl.open_in_editor(os.path.join(EXAMPLES, "ZYKLEN_TASCHEN.h"))
+        sim.set_mode("work")
+        spin(lambda: sim.view.zmap is not None)
+        assert sim.view.zmap is not None and sim.view.zmap.removed_volume() > 0  # lokal gerechnet
+        assert any("o<xyz>" in n for n in notes)
+    finally:
+        svc.close()
+        win.close()
+        prefs.set_many({"sim_service": "local", "sim_service_address": "", "sim_service_quality": "auto"})

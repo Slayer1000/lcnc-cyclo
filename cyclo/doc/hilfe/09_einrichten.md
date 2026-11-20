@@ -337,7 +337,7 @@ Unten in der Simulation steht beim Rechnen „Simulationsdienst … %“, danach
 Auf dem Zusatzrechner:
 
     systemctl status cyclo-simd                     # läuft der Dienst?
-    journalctl -u cyclo-simd -f                     # Log: Grafikkarte, Leistungstest, Verbindungen
+    sudo journalctl -u cyclo-simd -f                # Log: Grafikkarte, Leistungstest, Verbindungen
 
 Rechenleistung neu messen (z. B. nach Einbau einer Grafikkarte), danach den Dienst neu starten:
 

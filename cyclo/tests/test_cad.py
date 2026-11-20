@@ -10,6 +10,7 @@ import os
 import shutil
 import sys
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -380,6 +381,26 @@ def test_gui_cad_workspace(tmp_path, monkeypatch):
     r = next(p for p in ws.recog["pockets"] if p.shape == "rect")
     s = ws.view._proj((r.x + 5, r.y + 3, r.zfloor))
     assert ws.view.pick(s.x(), s.y()) == r.floor
+    pt = ws.view.pick_point(s.x(), s.y())                # 3D-Punkt unter dem Cursor
+    assert pt is not None and abs(pt[2] - r.zfloor) < 1e-6
+    # Freies Drehen um den Punkt unter dem Cursor: der Punkt bleibt stehen, auch über Kopf
+    from PyQt5.QtCore import QEvent, QPointF, Qt
+    from PyQt5.QtGui import QMouseEvent
+    vw = ws.view
+
+    def mouse(kind, dx, dy):
+        QtWidgets.QApplication.sendEvent(vw, QMouseEvent(kind, QPointF(int(s.x()) + dx, int(s.y()) + dy),
+                                                         Qt.LeftButton, Qt.LeftButton, Qt.NoModifier))
+    mouse(QEvent.MouseButtonPress, 0, 0)
+    for k in range(1, 30):
+        mouse(QEvent.MouseMove, 4 * k, 9 * k)
+    s2 = vw._proj(tuple(pt))
+    assert abs(s2.x() - int(s.x())) < 1.5 and abs(s2.y() - int(s.y())) < 1.5
+    assert vw._R[1][2] < 0                                # Z zeigt jetzt nach unten: frei, nicht begrenzt
+    mouse(QEvent.MouseButtonRelease, 116, 261)
+    assert np.allclose(vw._R @ vw._R.T, np.eye(3))
+    ws.view.set_view("Oben")
+    app.processEvents()
     ws._picked(r.floor, False)
     assert isinstance(ws.current, F.Pocket) and ws.cycle.currentData() == 251
     ws.pws.goto_line(3)

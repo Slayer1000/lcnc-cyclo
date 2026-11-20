@@ -44,6 +44,14 @@ def _options() -> list[Option]:
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "
                   "Die Kernnummern stehen im Tooltip.")),
+        Option("cad_orbit_center", _t("CAD"), _t("Umkreisen um"), "cursor",
+               _t("Drehpunkt beim Drehen der CAD-Ansicht mit der Maus: der Punkt des Modells unter dem "
+                  "Cursor (Standard; neben dem Modell die Modellmitte) oder immer die Modellmitte."),
+               choices=[("cursor", _t("Unter dem Cursor")), ("center", _t("Modellmitte"))]),
+        Option("cad_orbit_style", _t("CAD"), _t("Drehstil"), "free",
+               _t("Frei (Standard): das Modell folgt der Maus in jede Richtung, auch über Kopf. "
+                  "Drehteller: waagrecht ziehen dreht um die senkrechte Achse (Z), Z bleibt oben."),
+               choices=[("free", _t("Frei")), ("turntable", _t("Drehteller"))]),
         Option("solidcraft_cli", _t("CAD"), _t("SolidCraft (Pfad zu solidcraft-cli)"), "",
                _t("Optional. SolidCraft separat installieren und hier das Programm solidcraft-cli (oder seinen "
                   "Ordner) eintragen, beim Flatpak einfach „flatpak“. Erst dann zeigt Programmieren den Arbeitsbereich „CAD-Modell“: STEP-Dateien "

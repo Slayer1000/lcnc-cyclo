@@ -155,6 +155,12 @@ liegt (Ecke links vorne oben, Mitte oben, Ecke links vorne unten oder der Nullpu
 *liegt bei* verschiebt ihn. Oben im Kopf wählen *ISO*, *Oben*, *Vorne* und *Seite* die
 Standardansichten wie in der Simulation.
 
+**Ansicht drehen.** Mit gedrückter linker Taste ziehen dreht das Modell frei in jede Richtung, auch
+über Kopf, und zwar um den Punkt des Modells unter dem Cursor (neben dem Modell um die Modellmitte).
+Das Mausrad zoomt zum Cursor, die rechte oder mittlere Taste verschiebt. Unter *Einstellungen → CAD*
+lassen sich *Umkreisen um* (Unter dem Cursor / Modellmitte) und *Drehstil* (Frei / Drehteller, Z bleibt
+oben) umstellen.
+
 **Rohteil aus Modell.** *Rohteil (BLK FORM) aus Modell…* öffnet einen Dialog mit Vorschau im Modell:
 
 * *Relative Quadergröße* – Begrenzungsquader des Teils plus Aufmaß: kein Aufmaß, seitlich (X/Y)

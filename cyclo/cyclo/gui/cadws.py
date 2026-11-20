@@ -18,6 +18,7 @@ from PyQt5.QtWidgets import (
     QPushButton, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
+from .. import prefs
 from ..cad import features as F
 from ..cad import todialog as TD
 from ..cad.model import Placement
@@ -36,6 +37,21 @@ REF_TEXT = (("top_min", N_("Ecke links vorne oben")), ("top_center", N_("Mitte o
 POCKET_CYCLES = {"rect": 251, "circle": 252, "slot": 253, "free": 22}
 
 
+def _view_matrix(az: float, el: float) -> np.ndarray:
+    """Blickmatrix wie die Simulation (Azimut/Elevation): Zeilen rechts, oben, Tiefe (vom Betrachter weg)."""
+    a, e = math.radians(az), math.radians(el)
+    return np.array([[math.cos(a), -math.sin(a), 0.0],
+                     [math.sin(a) * math.sin(e), math.cos(a) * math.sin(e), math.cos(e)],
+                     [math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), -math.sin(e)]])
+
+
+def _rodrigues(axis, ang: float) -> np.ndarray:
+    k = np.asarray(axis, float)
+    k = k / (np.linalg.norm(k) or 1.0)
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + math.sin(ang) * K + (1 - math.cos(ang)) * K @ K
+
+
 class CadView(SimView):
     """3D-Ansicht des Modells (Software-Zeichnung wie die Maschinenansicht) mit Anklicken von Flächen."""
     picked = pyqtSignal(int, bool)      # Fläche (gid), Umschalt gedrückt
@@ -49,7 +65,76 @@ class CadView(SimView):
         self._mimg = None
         self._mkey = None
         self._press = None
+        self._R = _view_matrix(self.az, self.el)   # Welt -> Bildschirm (Zeilen: rechts, oben, Tiefe)
+        self._last = None
         self.setMouseTracking(False)
+
+    # ---------------------------------------------------------------- Ansicht
+    def set_view(self, name):
+        super().set_view(name)
+        self._R = _view_matrix(self.az, self.el)
+
+    def _scr(self, Q):
+        """Bildschirmpunkte (…, 2) für Punkte relativ zur Mitte."""
+        R, sc = self._R, self._scale()
+        sx = self.width() / 2 + (Q @ R[0]) * sc + self.pan.x()
+        sy = self.height() / 2 - (Q @ R[1]) * sc + self.pan.y()
+        return sx, sy
+
+    def _proj(self, p, center=None, fit=None):
+        c = center or self._center
+        q = np.array((p[0] - c[0], p[1] - c[1], p[2] - c[2]))
+        R, sc = self._R, self._scale(fit)
+        return QPointF(self.width() / 2 + float(q @ R[0]) * sc + self.pan.x(),
+                       self.height() / 2 - float(q @ R[1]) * sc + self.pan.y())
+
+    def _proj_many(self, P, center, fit):
+        Q = np.asarray(P, float) - np.asarray(center)
+        R, sc = self._R, self._scale(fit)
+        sx = self.width() / 2 + (Q @ R[0]) * sc + self.pan.x()
+        sy = self.height() / 2 - (Q @ R[1]) * sc + self.pan.y()
+        return np.stack([sx, sy], axis=-1)
+
+    def _depth(self, p, center):
+        return float((np.asarray(p, float) - np.asarray(center)) @ self._R[2])
+
+    def _depth_many(self, P, center):
+        return (np.asarray(P, float) - np.asarray(center)) @ self._R[2]
+
+    def _rotate(self, axis, deg, pivot):
+        """Ansicht um eine Weltachse durch pivot drehen; pivot bleibt auf dem Bildschirm stehen."""
+        q = np.asarray(pivot, float) - np.asarray(self._center)
+        before = self._R @ q
+        R = self._R @ _rodrigues(axis, math.radians(deg))
+        u, _s, vt = np.linalg.svd(R)          # gegen schleichende Verzerrung nachorthonormieren
+        self._R = u @ vt
+        after = self._R @ q
+        sc = self._scale()
+        self.pan += QPointF((before[0] - after[0]) * sc, -(before[1] - after[1]) * sc)
+
+    def pick_point(self, x: float, y: float):
+        """3D-Punkt des Modells unter dem Bildschirmpunkt (vorderstes Dreieck) oder None."""
+        m = self.model
+        if m is None or not len(m.T):
+            return None
+        S, front = self._screen_tris()
+        idx = np.flatnonzero(front)
+        P = S[m.T[idx]]
+        a, b, c = P[:, 0], P[:, 1], P[:, 2]
+        v0, v1 = b - a, c - a
+        v2 = np.array([x, y]) - a
+        den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]
+        ok = np.abs(den) > 1e-12
+        den = np.where(ok, den, 1.0)
+        u = (v2[:, 0] * v1[:, 1] - v1[:, 0] * v2[:, 1]) / den
+        v = (v0[:, 0] * v2[:, 1] - v2[:, 0] * v0[:, 1]) / den
+        hit = ok & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+        if not hit.any():
+            return None
+        hi, uu, vv = idx[hit], u[hit], v[hit]
+        W = m.V[m.T[hi]]                                   # (n, 3, 3)
+        pts = W[:, 0] * (1 - uu - vv)[:, None] + W[:, 1] * uu[:, None] + W[:, 2] * vv[:, None]
+        return pts[int(np.argmin(self._depth_many(pts, self._center)))]
 
     def set_model(self, m):
         self.model = m
@@ -73,8 +158,7 @@ class CadView(SimView):
         return min(self.width(), self.height()) * 0.8 / (fit or self._fit) * self.zoom
 
     def _view_dir(self):
-        a, e = math.radians(self.az), math.radians(self.el)
-        return np.array([-math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)])
+        return -self._R[2]
 
     def _screen_tris(self):
         m = self.model
@@ -99,7 +183,7 @@ class CadView(SimView):
 
     def _paint_model(self, p):
         w, h = max(self.width(), 1), max(self.height(), 1)
-        key = (w, h, self.az, self.el, self.zoom, self.pan.x(), self.pan.y(), self._center, self._fit,
+        key = (w, h, self._R.tobytes(), self.zoom, self.pan.x(), self.pan.y(), self._center, self._fit,
                tuple(sorted(self.selected)), tuple(sorted(self.marked)), id(self.model), self.model.placement.to_text(),
                bool(self._drag))
         if key != self._mkey:
@@ -185,6 +269,39 @@ class CadView(SimView):
     def mousePressEvent(self, e):
         self._press = (e.pos(), time.monotonic())
         super().mousePressEvent(e)
+        self._last = e.pos()
+        self._pivot = self._center
+        if e.button() == Qt.LeftButton and prefs.get("cad_orbit_center") != "center":
+            pt = self.pick_point(e.pos().x(), e.pos().y())
+            if pt is not None:
+                self._pivot = tuple(float(v) for v in pt)
+
+    def mouseMoveEvent(self, e):
+        if not self._drag:
+            return
+        if self._drag[1] != Qt.LeftButton:
+            super().mouseMoveEvent(e)
+            return
+        d = e.pos() - self._last
+        self._last = e.pos()
+        if d.isNull():
+            return
+        if prefs.get("cad_orbit_style") == "turntable":
+            self._rotate((0.0, 0.0, 1.0), d.x() * 0.4, self._pivot)
+        else:
+            self._rotate(self._R[1], d.x() * 0.4, self._pivot)   # um die Bildschirm-Senkrechte
+        self._rotate(self._R[0], d.y() * 0.4, self._pivot)        # um die Bildschirm-Waagrechte
+        self.update()
+
+    def wheelEvent(self, e):
+        """Zoom zum Cursor: der Punkt unter der Maus bleibt stehen."""
+        f = 1.15 if e.angleDelta().y() > 0 else 1 / 1.15
+        z = max(0.1, min(50.0, self.zoom * f))
+        f = z / self.zoom
+        mx, my = e.pos().x() - self.width() / 2, e.pos().y() - self.height() / 2
+        self.pan = QPointF(mx - (mx - self.pan.x()) * f, my - (my - self.pan.y()) * f)
+        self.zoom = z
+        self.update()
 
     def mouseReleaseEvent(self, e):
         pr = self._press

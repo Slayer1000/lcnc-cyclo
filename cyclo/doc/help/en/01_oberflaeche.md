@@ -77,7 +77,7 @@ status line at the bottom and stay in the list behind the **bell** in the inform
     (`$XDG_RUNTIME_DIR/cyclo-simd.sock`). Service on an additional computer or server in the local
     network – `ws://host:port`, e.g. `ws://192.168.21.50:8765`.
   - *Simulation service access key*: only for a service on the network; the same key as configured
-    for the service. Setting up the additional computer: see the cyclo-simd README.
+    for the service. Setting up the additional computer: [simulation service](09_einrichten.md#simulation-service-optional-additional-computer).
 - **CAD**:
   - *SolidCraft (path to solidcraft-cli)* – optional; only with this entry does Programming offer
     the [CAD model](02_programmieren.md#cad-model-step) workspace. Empty = off.

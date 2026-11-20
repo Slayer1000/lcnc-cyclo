@@ -275,6 +275,119 @@ only see `~/Documents` and its own `/tmp`.
 Cyclo calls SolidCraft only when loading a STEP file, never during machining; so it does not have
 to be installed on the control computer.
 
+## Simulation service (optional, additional computer)
+
+Material removal in the simulation can be computed in the separate service
+[cyclo-simd](https://github.com/Slayer1000/cyclo-simd) instead of on the control computer – on an
+additional computer in the local network (ideally with a graphics card) or on a server. The user
+interface only sends a job and shows the result: the result, the program test and the workpiece view
+while machining come from the service, and the control computer is not slowed down. The control never
+depends on the service: if it cannot be reached, the user interface computes as before and shows a
+notice once.
+
+### Setting up the additional computer
+
+Requirements:
+
+* Debian 13 on the additional computer, in the **local network** (never on the machine's
+  EtherCAT/Mesa network)
+* a graphics card with Vulkan (AMD, Intel incl. Arc, Nvidia) is recommended but not required –
+  without one the service computes on the CPU
+* SSH access to GitHub for this user (both repositories are private)
+
+In a terminal on the additional computer, **as a normal user** (not with `sudo` – otherwise git uses
+root's SSH key):
+
+    sudo mkdir -p /opt/cyclo-simd && sudo chown "$USER": /opt/cyclo-simd
+    git clone git@github.com:Slayer1000/cyclo-simd.git /opt/cyclo-simd
+    /opt/cyclo-simd/install/install-zusatzrechner.sh
+
+The script
+
+1. installs the packages (Python, numpy, websockets, Vulkan drivers),
+2. fetches lcnc-cyclo into `/opt/lcnc-cyclo` (simulation and machine models),
+3. creates the Python environment with `wgpu` (Vulkan),
+4. sets up the user `cyclo-simd`, the configuration `/etc/cyclo-simd/config.toml`, the access key
+   `/etc/cyclo-simd/schluessel` and the systemd service `cyclo-simd`, and starts it,
+5. finally shows the **address** and **access key** for Cyclo.
+
+On first start the service measures its computing power (a few seconds) and recommends a quality
+from it (see below).
+
+| Option | Meaning |
+|---|---|
+| `--adresse IP` | local network address the service binds to (otherwise detected automatically) |
+| `--port N` | port (default 8765) |
+| `--lcnc-cyclo DIR` | use an existing lcnc-cyclo copy instead of cloning |
+| `--lcnc-cyclo-stand REF` | branch, tag or commit of lcnc-cyclo (default `master`) |
+| `--ohne-grafikkarte` | CPU only |
+| `--trocken` | only show what would be done |
+| `--hilfe` | all options |
+
+The script can be run again at any time; the existing configuration and key are kept.
+
+### Enabling it in Cyclo
+
+On the control under *Settings → Simulation*:
+
+* *Compute material removal*: **In the cyclo-simd simulation service**
+* *Simulation service address*: the address shown by the script, e.g. `ws://192.168.21.50:8765`
+* *Simulation service access key*: the key shown
+  (on the additional computer at any time: `sudo cat /etc/cyclo-simd/schluessel`)
+* *Quality in the service*: **Automatic** uses the recommendation from the performance test;
+  *Normal*, *Fine*, *Very fine* and *Highest* set the grid resolution
+
+While computing, the bottom of the simulation shows "Simulation service … %", afterwards the
+computing time.
+
+### Checking
+
+On the additional computer:
+
+    systemctl status cyclo-simd                     # is the service running?
+    journalctl -u cyclo-simd -f                     # log: graphics card, performance test, connections
+
+Measure the computing power again (e.g. after fitting a graphics card), then restart the service:
+
+    sudo -u cyclo-simd /opt/cyclo-simd/venv/bin/python -m cyclo_simd leistungstest \
+        --config /etc/cyclo-simd/config.toml
+    sudo systemctl restart cyclo-simd
+
+From the control computer, if cyclo-simd is cloned there:
+
+    python3 -m cyclo_simd senden examples/auftrag_taschen.json \
+        --adresse ws://192.168.21.50:8765 --schluessel …
+
+### Updating
+
+**lcnc-cyclo on the additional computer must be at the same version as on the control** – otherwise
+the service rejects jobs (machine model does not match) and Cyclo computes itself. After an update on
+the control, also run here:
+
+    git -C /opt/cyclo-simd pull
+    /opt/cyclo-simd/install/install-zusatzrechner.sh
+
+The script brings `/opt/lcnc-cyclo` to `master` (other version: `--lcnc-cyclo-stand`).
+
+### Notes
+
+* **Graphics card:** `vulkaninfo --summary` must list it. Older AMD graphics (e.g. in the HP t620)
+  often run under Linux with the old radeon driver without Vulkan – the script detects this and
+  names the GRUB entries. Intel Arc needs *Resizable BAR* enabled in the BIOS.
+* **Security:** the service only accepts connections with the correct key. The key is sent
+  unencrypted over the network – sufficient in your own local network; never expose the port to the
+  internet. With an active firewall (ufw) the script shows the matching rule.
+* **Service on the control computer itself:** also possible (local socket, leave the address in Cyclo
+  empty); then use `niedrig = true` in the configuration so it only uses idle time and stays off the
+  real-time cores.
+
+| Notice in Cyclo | Cause |
+|---|---|
+| *Simulation service not reachable* | service stopped, wrong address, firewall, computer in the wrong network |
+| *access key missing or wrong* | check the key in the settings |
+| *machine model … different version* | keep lcnc-cyclo the same on the additional computer and the control (Updating) |
+| *service grid does not match* | same as above |
+
 ## Step before start
 
 Some machines must be prepared before LinuxCNC starts – e.g. if the drives home themselves and

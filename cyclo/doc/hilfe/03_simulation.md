@@ -108,6 +108,8 @@ Die Abtragsdarstellung wird ohne Grafikkarte berechnet. Damit die Steuerung nie 
 * Bei *Max* rechnet die Simulation je Takt nur ein festes Zeitstück und gibt den Rest frei.
 * Die Oberfläche läuft mit niedrigerer Priorität als die LinuxCNC-Prozesse (`[CYCLO] NICE`). Der
   Echtzeit-Servotakt von LinuxCNC hängt ohnehin nicht von der Oberfläche ab.
+* Ganz vom Steuerungsrechner weg: Der [Simulationsdienst](09_einrichten.md#simulationsdienst-optional-zusatzrechner)
+  rechnet den Abtrag auf einem Zusatzrechner (gern mit Grafikkarte), auch für Programm-Test und Programmlauf.
 
 ## Prüfungen
 

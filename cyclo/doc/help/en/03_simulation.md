@@ -109,6 +109,8 @@ to wait:
 * With *Max* the simulation computes only a fixed slice of time per cycle and releases the rest.
 * The user interface runs at a lower priority than the LinuxCNC processes (`[CYCLO] NICE`). The
   real-time servo thread of LinuxCNC does not depend on the user interface anyway.
+* Off the control computer entirely: the [simulation service](09_einrichten.md#simulation-service-optional-additional-computer)
+  computes material removal on an additional computer (ideally with a graphics card), also for the program test and program run.
 
 ## Checks
 

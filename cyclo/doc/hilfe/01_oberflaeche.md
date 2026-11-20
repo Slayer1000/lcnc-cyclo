@@ -77,7 +77,7 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
     Standard (`$XDG_RUNTIME_DIR/cyclo-simd.sock`). Dienst auf einem Zusatzrechner oder Server im
     Haus-LAN – `ws://rechner:port`, z. B. `ws://192.168.21.50:8765`.
   - *Zugangsschlüssel des Simulationsdienstes*: nur für einen Dienst im Netz; derselbe Schlüssel wie
-    beim Dienst. Einrichten des Zusatzrechners: README von cyclo-simd.
+    beim Dienst. Einrichten des Zusatzrechners: [Simulationsdienst](09_einrichten.md#simulationsdienst-optional-zusatzrechner).
 - **CAD**:
   - *SolidCraft (Pfad zu solidcraft-cli)* – optional; erst mit diesem Eintrag gibt es in
     Programmieren den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step). Leer = aus.

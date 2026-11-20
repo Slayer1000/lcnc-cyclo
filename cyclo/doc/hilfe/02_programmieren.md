@@ -149,11 +149,32 @@ Flächennummern sowie die Art jeder Fläche (Ebene, Zylinder mit Achse und Radiu
 und Programmieren macht Cyclo selbst. Eine einmal geladene Datei wird zwischengespeichert und öffnet
 beim nächsten Mal sofort.
 
-**Lage zum Bezugspunkt.** *Werkzeugachse* legt fest, welche Modellachse nach oben zeigt, *Drehung um
-Z* dreht das Teil auf dem Tisch, *Bezug am Modell* wählt den Punkt, der am Werkstück-Nullpunkt
-liegt (Ecke links vorne oben, Mitte oben, Ecke links vorne unten oder der Nullpunkt der CAD-Datei),
-*liegt bei* verschiebt ihn. Oben im Kopf wählen *ISO*, *Oben*, *Vorne* und *Seite* die
-Standardansichten wie in der Simulation.
+**Werkstück-Koordinatensystem (Lage).** Damit Bohrungen, Taschen und Planflächen richtig erkannt
+werden, muss die Werkzeugachse des Programms (+Z) zum Teil passen – auch wenn das Modell in der
+CAD-Datei anders liegt.
+
+* *Ausrichtung*
+  * *Modellausrichtung* – *Werkzeugachse* wählt, welche Modellachse nach oben zeigt.
+  * *Z-Achse/-Ebene und X-Achse* – bei *Z-Achse* auf *Auswählen* drücken und eine Fläche im Modell
+    anklicken: bei einer Ebene wird ihre Normale die Z-Achse (die angeklickte Fläche zeigt also nach
+    oben zur Spindel), bei einer Bohrung oder einem Zylinder die Achse. Ebenso optional die *X-Achse*
+    (Ebene: Normale, Zylinder: Achse); ohne Auswahl wird die X-Achse des Modells genommen (senkrecht
+    zu Z gestellt). *umkehren* dreht die jeweilige Achse um.
+  * *Z-Achse/-Ebene und Y-Achse* und *X- und Y-Achse* entsprechend.
+* *Drehung um Z* dreht das Teil danach auf dem Tisch in 90°-Schritten.
+* *Ursprung*
+  * *Punkt auf Modellrahmen* – einer der 27 Punkte des Begrenzungsquaders: je Achse links/Mitte/rechts,
+    vorne/Mitte/hinten, unten/Mitte/oben (Standard: links vorne oben).
+  * *Punkt auf Rohteilrahmen* – derselbe Punkt auf dem Rohteil (BLK FORM). Modell und BLK FORM werden
+    gemeinsam verschoben, sodass dieser Punkt der Nullpunkt wird. Reihenfolge daher: Ausrichtung,
+    dann *Rohteil (BLK FORM) aus Modell…*, dann Ursprung auf dem Rohteil.
+  * *Ausgewählter Punkt* – *Auswählen* und ins Modell klicken: auf einer Bohrung wird die Mitte am
+    oberen Ende genommen, sonst der nächste Eckpunkt der Fläche (bis 12 Pixel) oder der Klickpunkt.
+  * *Modellursprung* – der Nullpunkt der CAD-Datei.
+* *liegt bei* verschiebt den Ursprung zusätzlich.
+
+Die Lage steht im Programmkopf in der Zeile `; CAD-MODELL …` und wird beim Öffnen wiederhergestellt.
+Oben im Kopf wählen *ISO*, *Oben*, *Vorne* und *Seite* die Standardansichten wie in der Simulation.
 
 **Ansicht drehen.** Mit gedrückter linker Taste ziehen dreht das Modell frei in jede Richtung, auch
 über Kopf, und zwar um den Punkt des Modells unter dem Cursor (neben dem Modell um die Modellmitte).

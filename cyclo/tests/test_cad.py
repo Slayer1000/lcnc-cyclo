@@ -44,7 +44,34 @@ def test_placement_top_corner_at_datum(m):
     assert (m2.hi[0] - m2.lo[0]) == pytest.approx(80, abs=1e-6)       # um 90° gedreht
     assert (m2.lo[0] + m2.hi[0]) / 2 == pytest.approx(5, abs=1e-6)
     p = Placement.from_text(Placement("+Y", 270.0, "bottom_min", (1, -2.5, 3)).to_text())
-    assert (p.up, p.rot, p.ref, p.offset) == ("+Y", 270.0, "bottom_min", (1.0, -2.5, 3.0))
+    assert (p.up, p.rot, p.ref, p.offset) == ("+Y", 270.0, "box_lll", (1.0, -2.5, 3.0))
+
+
+def test_wcs_from_picked_axes():
+    """Werkstück-Koordinatensystem aus angeklickten Richtungen: Teil liegt anders herum im Modell."""
+    from cyclo.cad.model import axes_rotation, box_point
+
+    R = axes_rotation("zx", (0, -1, 0), (1, 0.3, 0))          # Modell −Y wird Werkzeugachse
+    assert np.allclose(R @ R.T, np.eye(3)) and np.allclose(R @ (0, -1, 0), (0, 0, 1))
+    assert np.allclose(R @ (1, 0, 0), (1, 0, 0))
+    R2 = axes_rotation("zy", z=(0, 0, 1), y=(1, 0, 0))            # Modell X wird Programm Y
+    assert np.allclose(R2 @ (1, 0, 0), (0, 1, 0))
+    R3 = axes_rotation("xy", x=(0, 1, 0), y=(-1, 0, 0))
+    assert np.allclose(R3 @ (0, 0, 1), (0, 0, 1)) and np.allclose(R3 @ (0, 1, 0), (1, 0, 0))
+    assert list(box_point((0, 0, 0), (10, 20, 30), "chl")) == [5, 20, 0]
+    pl = Placement(orient="zx", zdir=(0, -1, 0), xdir=(1, 0, 0), zinv=True, ref="point",
+                   point=(1.5, -2, 3), stock_ref="cch")
+    back = Placement.from_text(pl.to_text())
+    assert (back.orient, back.zdir, back.xdir, back.zinv, back.xinv, back.ref, back.point, back.stock_ref) == \
+        ("zx", (0.0, -1.0, 0.0), (1.0, 0.0, 0.0), True, False, "point", (1.5, -2.0, 3.0), "cch")
+    assert Placement.from_text("OBEN+Z ROT+0 BEZUG TOP_CENTER X+0 Y+0 Z+0").ref == "box_cch"   # alte Programme
+    # Modell mit −Y nach oben: Bohrungen (vorher in Z) sind dann waagrecht, Höhe = 80 (Modell-Y)
+    m = model(pl=Placement(orient="zx", zdir=(0, -1, 0), xdir=(1, 0, 0), ref="box_llh"))
+    assert (m.hi[2] - m.lo[2]) == pytest.approx(80, abs=1e-6) and m.hi[2] == pytest.approx(0, abs=1e-6)
+    # ausgewählter Punkt als Nullpunkt
+    p0 = model().to_model((10, 10, 0))
+    m3 = model(pl=Placement(ref="point", point=tuple(p0)))
+    assert np.allclose(m3.to_program(p0), 0, atol=1e-9)
 
 
 def test_holes(m):
@@ -199,7 +226,7 @@ def test_markers_and_header(m):
     line = next(i for i, l in enumerate(text.splitlines()) if "CYCL DEF 251" in l)
     assert TD.marker_for_block(text, line)[1] == [r.signature()]
     hdr = TD.find_model_line(text)
-    assert hdr[1] == "t.step" and Placement.from_text(hdr[2]).ref == "top_min"
+    assert hdr[1] == "t.step" and Placement.from_text(hdr[2]).ref == "box_llh"
     # zweites Einfügen ersetzt die Kopfzeile statt sie zu verdoppeln
     text2, _ = TD.insert_into(text, 3, TD.pocket_snippet(r), '; CAD-MODELL "u.step" OBEN+Z ROT+90')
     assert text2.count("CAD-MODELL") == 1 and '"u.step"' in text2
@@ -423,7 +450,50 @@ def test_gui_cad_workspace(tmp_path, monkeypatch):
     # Lage ändern → übernommene Geometrie passt nicht mehr
     ws.off[0].setValue(3.0)
     assert not any(ok for _l, _w, ok in ws.check_markers())
+    ws.off[0].setValue(0.0)
+    # Werkstück-Koordinatensystem: Seitenfläche als Z-Achse anklicken → Teil liegt auf der Seite
+    ws.orient.setCurrentIndex(ws.orient.findData("zx"))
+    assert ws.pick_btn["z"].isVisibleTo(ws) or not ws.place_box.isVisible()
+    side = next(f for f in ws.model.faces if f.kind == "plane" and f.normal[1] < -0.999)
+    ws.pick_btn["z"].setChecked(True)
+    ws._picked(side.gid, False)
+    assert not ws.pick_btn["z"].isChecked()
+    assert ws.model.faces[side.gid].normal[2] == pytest.approx(1, abs=1e-6)
+    assert ws.model.hi[2] - ws.model.lo[2] == pytest.approx(80, abs=1e-3)
+    ws.inv["z"].setChecked(True)                              # umkehren: Fläche zeigt nach unten
+    assert ws.model.faces[side.gid].normal[2] == pytest.approx(-1, abs=1e-6)
+    top = next(f for f in ws.model.faces if f.kind == "plane" and f.normal[1] < -0.999)  # alte Oberseite
+    ws.pick_btn["z"].setChecked(True)
+    ws._picked(top.gid, False)                                # wieder richtig herum
+    assert ws.model.faces[top.gid].normal[2] == pytest.approx(1, abs=1e-6) and len(ws.recog["holes"]) == 7
+    assert "WKS ZX" in ws._placement().to_text()
+    # Ursprung: Bohrungsmitte anklicken
+    h = next(h for h in ws.recog["holes"] if abs(h.diameter - 10) < 1e-3)
+    ws.origin.setCurrentIndex(ws.origin.findData("point"))     # startet Auswahl
+    assert ws.pick_btn["point"].isChecked()
+    ws.view.last_point = None
+    ws._picked(h.faces[0], False)
+    hh = next(x for x in ws.recog["holes"] if abs(x.diameter - 10) < 1e-3)
+    assert (hh.x, hh.y) == (pytest.approx(0, abs=1e-6), pytest.approx(0, abs=1e-6))
+    # Ursprung auf den Rohteilrahmen (Mitte oben): Modell und BLK FORM wandern zusammen
+    ws.origin.setCurrentIndex(ws.origin.findData("box"))
+    for c, ch in zip(ws.boxpt, "llh"):
+        c.setCurrentIndex(c.findData(ch))
+    assert ws.model.lo[0] == pytest.approx(0, abs=1e-6)       # Rohteil im Programm: X0…160 Y0…80 Z-30…0
+    for c, ch in zip(ws.boxpt, "cch"):
+        c.blockSignals(True)
+        c.setCurrentIndex(c.findData(ch))
+        c.blockSignals(False)
+    ws.origin.setCurrentIndex(ws.origin.findData("stock"))
+    app.processEvents()
+    assert ws.model.lo[0] == pytest.approx(-80, abs=1e-6) and ws.model.hi[2] == pytest.approx(0, abs=1e-6)
+    assert "BLK FORM 0.1 Z X-80 Y-40 Z-30" in ws.pws.text() and "BLK FORM 0.2 X+80 Y+40 Z+0" in ws.pws.text()
+    assert "ROHTEILPKT CCH" in ws._placement().to_text()
     win.grab().save(str(tmp_path / "cad.png"))
     if os.environ.get("CYCLO_SHOT_CAD"):
         win.grab().save(os.environ["CYCLO_SHOT_CAD"])
+    if os.environ.get("CYCLO_SHOT_WKS"):
+        ws.place_btn.setChecked(True)
+        app.processEvents()
+        ws.grab().save(os.environ["CYCLO_SHOT_WKS"])
     win.close()

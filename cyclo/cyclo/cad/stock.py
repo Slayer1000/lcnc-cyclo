@@ -223,3 +223,13 @@ def covers(st: dict, lo, hi, verts=None, tol=1e-3) -> bool:
     d = np.hypot(V[:, a1] - c[a1], V[:, a2] - c[a2])
     inside_ax = (V[:, ax] >= st["min"][ax] - tol) & (V[:, ax] <= st["max"][ax] + tol)
     return bool(inside_ax.all() and (d <= st["r"] + tol).all() and (d >= (st.get("ri") or 0) - tol).all())
+
+
+def shifted(st: dict, d) -> dict:
+    """Rohteil um d verschieben (Quader oder Zylinder)."""
+    out = dict(st)
+    out["min"] = tuple(float(a) + float(b) for a, b in zip(st["min"], d))
+    out["max"] = tuple(float(a) + float(b) for a, b in zip(st["max"], d))
+    if st.get("center") is not None:
+        out["center"] = tuple(float(a) + float(b) for a, b in zip(st["center"], d))
+    return out

@@ -32,8 +32,16 @@ PICK_KINDS = (("auto", N_("Automatisch")), ("hole", N_("Bohrung")), ("pocket", N
               ("plane", N_("Planfläche")), ("contour", N_("Kontur")))
 UP_TEXT = (("+Z", N_("Modell +Z oben")), ("-Z", N_("Modell −Z oben")), ("+Y", N_("Modell +Y oben")),
            ("-Y", N_("Modell −Y oben")), ("+X", N_("Modell +X oben")), ("-X", N_("Modell −X oben")))
-REF_TEXT = (("top_min", N_("Ecke links vorne oben")), ("top_center", N_("Mitte oben")),
-            ("bottom_min", N_("Ecke links vorne unten")), ("origin", N_("Modell-Nullpunkt")))
+ORIENT_TEXT = (("model", N_("Modellausrichtung")), ("zx", N_("Z-Achse/-Ebene und X-Achse")),
+               ("zy", N_("Z-Achse/-Ebene und Y-Achse")), ("xy", N_("X- und Y-Achse")))
+ORIGIN_TEXT = (("box", N_("Punkt auf Modellrahmen")), ("stock", N_("Punkt auf Rohteilrahmen")),
+               ("point", N_("Ausgewählter Punkt")), ("origin", N_("Modellursprung")))
+BOX_TEXT = ((N_("links"), N_("Mitte"), N_("rechts")), (N_("vorne"), N_("Mitte"), N_("hinten")),
+            (N_("unten"), N_("Mitte"), N_("oben")))
+AXIS_PICK_TEXT = {"z": N_("Fläche für die Z-Achse anklicken (Ebene: Normale, Zylinder/Bohrung: Achse)"),
+                  "x": N_("Fläche für die X-Achse anklicken (Ebene: Normale, Zylinder: Achse)"),
+                  "y": N_("Fläche für die Y-Achse anklicken (Ebene: Normale, Zylinder: Achse)"),
+                  "point": N_("Punkt am Modell anklicken (Bohrung: Mitte oben, Ecke: nächster Eckpunkt)")}
 POCKET_CYCLES = {"rect": 251, "circle": 252, "slot": 253, "free": 22}
 
 
@@ -67,6 +75,7 @@ class CadView(SimView):
         self._press = None
         self._R = _view_matrix(self.az, self.el)   # Welt -> Bildschirm (Zeilen: rechts, oben, Tiefe)
         self._last = None
+        self.last_point = None
         self.setMouseTracking(False)
 
     # ---------------------------------------------------------------- Ansicht
@@ -309,6 +318,7 @@ class CadView(SimView):
         super().mouseReleaseEvent(e)
         if pr and e.button() == Qt.LeftButton and (e.pos() - pr[0]).manhattanLength() <= 4:
             g = self.pick(e.pos().x(), e.pos().y())
+            self.last_point = self.pick_point(e.pos().x(), e.pos().y())
             self.picked.emit(g, bool(e.modifiers() & Qt.ShiftModifier))
 
 
@@ -398,30 +408,93 @@ class CadWS(Workspace):
         g = QGroupBox()
         self.place_box = g
         fl = QFormLayout(g)
+        fl.setRowWrapPolicy(QFormLayout.WrapLongRows)   # schmale Seitenleiste: Feld unter die Beschriftung
+        fl.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
+        self._prow = {}
+
+        def addrow(key, label, w):
+            lab = QLabel(label)
+            fl.addRow(lab, w)
+            self._prow[key] = (lab, w)
+
+        self.orient = QComboBox()
+        for k, t in ORIENT_TEXT:
+            self.orient.addItem(_t(t), k)
+        self.orient.setToolTip(_t("Werkstück-Koordinatensystem: Achsen aus der Lage im Modell oder durch "
+                                  "Anklicken von Flächen festlegen"))
+        addrow("orient", _t("Ausrichtung"), self.orient)
         self.up = QComboBox()
         for k, t in UP_TEXT:
             self.up.addItem(_t(t), k)
+        addrow("up", _t("Werkzeugachse"), self.up)
+        self._axes = {"z": None, "x": None, "y": None}   # angeklickte Richtungen in Modellkoordinaten
+        self._pick_target = None
+        self.pick_btn, self.pick_lbl, self.inv = {}, {}, {}
+        for ax in "zxy":
+            w = QWidget()
+            hl = QHBoxLayout(w)
+            hl.setContentsMargins(0, 0, 0, 0)
+            pb = QPushButton(_t("Auswählen"))
+            pb.setCheckable(True)
+            pb.toggled.connect(lambda on, a=ax: self._start_pick(a, on))
+            lb = QLabel("–")
+            hl.addWidget(pb)
+            hl.addWidget(lb, 1)
+            self.pick_btn[ax], self.pick_lbl[ax] = pb, lb
+            addrow(ax, _t("{0}-Achse").format(ax.upper()), w)
+            cb = QCheckBox()
+            cb.toggled.connect(lambda _on: self._placement_changed())
+            self.inv[ax] = cb
+            addrow(ax + "inv", _t("{0}-Achse umkehren").format(ax.upper()), cb)
         self.rot = QComboBox()
         for a in (0, 90, 180, 270):
             self.rot.addItem(f"{a}°", float(a))
-        self.ref = QComboBox()
-        for k, t in REF_TEXT:
-            self.ref.addItem(_t(t), k)
-        fl.addRow(_t("Werkzeugachse"), self.up)
-        fl.addRow(_t("Drehung um Z"), self.rot)
-        fl.addRow(_t("Bezug am Modell"), self.ref)
-        row = QHBoxLayout()
+        addrow("rot", _t("Drehung um Z"), self.rot)
+        self.origin = QComboBox()
+        for k, t in ORIGIN_TEXT:
+            self.origin.addItem(_t(t), k)
+        addrow("origin", _t("Ursprung"), self.origin)
+        bw = QWidget()
+        bl = QHBoxLayout(bw)
+        bl.setContentsMargins(0, 0, 0, 0)
+        self.boxpt = []
+        for i, texts in enumerate(BOX_TEXT):
+            c = QComboBox()
+            for code, t in zip("lch", texts):
+                c.addItem(_t(t), code)
+            c.setCurrentIndex(2 if i == 2 else 0)
+            bl.addWidget(c)
+            self.boxpt.append(c)
+        addrow("boxpt", _t("Punkt"), bw)
+        pw = QWidget()
+        pl_ = QHBoxLayout(pw)
+        pl_.setContentsMargins(0, 0, 0, 0)
+        pb = QPushButton(_t("Auswählen"))
+        pb.setCheckable(True)
+        pb.toggled.connect(lambda on: self._start_pick("point", on))
+        self._point = None
+        self.pick_btn["point"] = pb
+        self.pick_lbl["point"] = QLabel("–")
+        pl_.addWidget(pb)
+        pl_.addWidget(self.pick_lbl["point"], 1)
+        addrow("point", _t("Punkt am Modell"), pw)
+        row = QWidget()
+        rl = QHBoxLayout(row)
+        rl.setContentsMargins(0, 0, 0, 0)
         self.off = []
         for a in "XYZ":
             s = QDoubleSpinBox()
             s.setRange(-10000, 10000)
             s.setDecimals(3)
             s.setPrefix(f"{a} ")
-            row.addWidget(s)
+            rl.addWidget(s)
             self.off.append(s)
-        fl.addRow(_t("liegt bei"), row)
-        for w in (self.up, self.rot, self.ref):
+        addrow("off", _t("liegt bei"), row)
+        for w in (self.orient, self.up, self.rot):
             w.currentIndexChanged.connect(lambda _i: self._placement_changed())
+        self.origin.currentIndexChanged.connect(lambda _i: self._origin_changed())
+        for c in self.boxpt:
+            c.currentIndexChanged.connect(lambda _i: self._origin_changed())
         for s in self.off:
             s.valueChanged.connect(lambda _v: self._placement_changed())
         bstock = QPushButton(_t("Rohteil (BLK FORM) aus Modell…"))
@@ -431,6 +504,7 @@ class CadWS(Workspace):
         fl.addRow(bstock)
         sl.addWidget(g)
         g.hide()
+        self._place_rows()
         self._place_summary()
 
         self.tree = QTreeWidget()
@@ -517,35 +591,205 @@ class CadWS(Workspace):
 
     # ---------------------------------------------------------------- Lage
     def _placement(self) -> Placement:
-        return Placement(self.up.currentData(), float(self.rot.currentData()), self.ref.currentData(),
-                         tuple(s.value() for s in self.off))
+        org = self.origin.currentData()
+        code = "".join(c.currentData() for c in self.boxpt)
+        ref = {"origin": "origin", "point": "point"}.get(org, "box_" + code)
+        if org == "stock":
+            ref = "box_llh"                     # Bezug intern: Modellrahmen, Verschiebung aus dem Rohteil
+        if org == "point" and self._point is None:
+            ref = "box_llh"
+        orient = self.orient.currentData()
+        ax = {k: (tuple(float(c) for c in v) if v is not None else None) for k, v in self._axes.items()}
+        return Placement(self.up.currentData(), float(self.rot.currentData()), ref,
+                         tuple(s.value() for s in self.off), orient=orient,
+                         zdir=ax["z"], xdir=ax["x"], ydir=ax["y"],
+                         zinv=self.inv["z"].isChecked(), xinv=self.inv["x"].isChecked(),
+                         yinv=self.inv["y"].isChecked(),
+                         point=tuple(float(c) for c in self._point) if self._point is not None else None,
+                         stock_ref=code if org == "stock" else "")
 
     def _show_placement(self, pl: Placement):
-        for w in (self.up, self.rot, self.ref, *self.off):
+        ws = (self.orient, self.up, self.rot, self.origin, *self.boxpt, *self.off, *self.inv.values())
+        for w in ws:
             w.blockSignals(True)
+        self.orient.setCurrentIndex(max(0, self.orient.findData(pl.orient)))
         self.up.setCurrentIndex(max(0, self.up.findData(pl.up)))
-        i = self.rot.findData(float(pl.rot) % 360.0)
-        self.rot.setCurrentIndex(max(0, i))
-        self.ref.setCurrentIndex(max(0, self.ref.findData(pl.ref)))
+        self.rot.setCurrentIndex(max(0, self.rot.findData(float(pl.rot) % 360.0)))
+        self._axes = {"z": pl.zdir, "x": pl.xdir, "y": pl.ydir}
+        for k in "zxy":
+            self.inv[k].setChecked(bool(getattr(pl, k + "inv")))
+            self.pick_lbl[k].setText(_t("gewählt") if self._axes[k] is not None else "–")
+        self._point = pl.point
+        self.pick_lbl["point"].setText(_t("gewählt") if pl.point is not None else "–")
+        if pl.stock_ref:
+            org, code = "stock", pl.stock_ref
+        elif pl.ref.startswith("box_"):
+            org, code = "box", pl.ref[4:]
+        else:
+            org, code = pl.ref, None
+        self.origin.setCurrentIndex(max(0, self.origin.findData(org)))
+        if code:
+            for c, ch in zip(self.boxpt, code):
+                c.setCurrentIndex(max(0, c.findData(ch)))
         for s, v in zip(self.off, pl.offset):
             s.setValue(v)
-        for w in (self.up, self.rot, self.ref, *self.off):
+        for w in ws:
             w.blockSignals(False)
+        self._place_rows()
         self._place_summary()
+
+    def _place_rows(self):
+        o, org = self.orient.currentData(), self.origin.currentData()
+        need = {"model": "", "zx": "zx", "zy": "zy", "xy": "xy"}[o]
+        vis = {"orient": True, "up": o == "model", "rot": True, "origin": True,
+               "boxpt": org in ("box", "stock"), "point": org == "point", "off": org != "stock"}
+        for ax in "zxy":
+            vis[ax] = vis[ax + "inv"] = ax in need
+        for k, (lab, w) in self._prow.items():
+            lab.setVisible(vis.get(k, True))
+            w.setVisible(vis.get(k, True))
+
+    def _start_pick(self, target, on):
+        for k, b in self.pick_btn.items():     # immer nur eine Auswahl aktiv
+            if k != target and b.isChecked():
+                b.blockSignals(True)
+                b.setChecked(False)
+                b.blockSignals(False)
+        self._pick_target = target if on else None
+        if on:
+            self.status.setText(_t(AXIS_PICK_TEXT[target]))
+
+    def _pick_for_place(self, gid) -> bool:
+        """Klick im Modell während „Auswählen“ (Achse oder Punkt) → True, wenn verbraucht."""
+        tgt, m = self._pick_target, self.model
+        if tgt is None or m is None:
+            return False
+        self.pick_btn[tgt].blockSignals(True)
+        self.pick_btn[tgt].setChecked(False)
+        self.pick_btn[tgt].blockSignals(False)
+        self._pick_target = None
+        if gid < 0:
+            self.status.setText(_t("Keine Fläche getroffen"))
+            return True
+        f = m.faces[gid]
+        if tgt == "point":
+            p = self._snap_point(f, self.view.last_point)
+            if p is None:
+                return True
+            self._point = m.to_model(p)
+            self.pick_lbl["point"].setText(_t("Fläche {0}").format(f.index))
+            self.origin.blockSignals(True)
+            self.origin.setCurrentIndex(self.origin.findData("point"))
+            self.origin.blockSignals(False)
+            for s in self.off:                      # gewählter Punkt wird Nullpunkt
+                s.blockSignals(True)
+                s.setValue(0.0)
+                s.blockSignals(False)
+        else:
+            v = self._face_dir(f, tgt)
+            if v is None:
+                self.status.setText(_t("Fläche {0}: keine Richtung (Ebene oder Zylinder wählen)").format(f.index))
+                return True
+            self._axes[tgt] = tuple(float(c) for c in m.dir_to_model(v))
+            self.inv[tgt].blockSignals(True)
+            self.inv[tgt].setChecked(False)
+            self.inv[tgt].blockSignals(False)
+            self.pick_lbl[tgt].setText(_t("Fläche {0} ({1})").format(
+                f.index, _t("Ebene") if f.kind == "plane" else _t("Zylinder") if f.kind == "cyl" else f.kind))
+        self.view.selected = {gid}
+        self._placement_changed()
+        self.status.setText(_t("Werkstück-Koordinatensystem geändert"))
+        return True
+
+    def _face_dir(self, f, tgt):
+        """Richtung einer Fläche in Programmkoordinaten: Ebene → Normale, Zylinder → Achse."""
+        if f.kind == "plane" and f.normal is not None:
+            return np.asarray(f.normal, float)
+        if f.kind == "cyl" and f.axis is not None:
+            a = np.asarray(f.axis, float)
+            ref = {"z": 2, "x": 0, "y": 1}[tgt]
+            return -a if a[ref] < -1e-9 else a      # möglichst in die bisherige Achsrichtung
+        m = self.model
+        if len(f.tris):
+            n = (m.tri_n[f.tris] * m.tri_area[f.tris][:, None]).sum(axis=0)
+            if np.linalg.norm(n) > 1e-9:
+                return n / np.linalg.norm(n)
+        return None
+
+    def _snap_point(self, f, p):
+        """Angeklickten Punkt einrasten: Zylinder → Achse am oberen Ende, sonst nächster Eckpunkt
+        der Fläche (bis 12 Pixel), sonst der Klickpunkt selbst."""
+        m = self.model
+        if f.kind == "cyl" and f.axis is not None and f.origin is not None and len(f.tris):
+            a, o = np.asarray(f.axis, float), np.asarray(f.origin, float)
+            t = (m.V[m.T[f.tris]].reshape(-1, 3) - o) @ a
+            ends = [o + a * t.min(), o + a * t.max()]
+            return max(ends, key=lambda q: q[2])
+        if p is None:
+            return None
+        if len(f.tris):
+            vid = np.unique(m.T[f.tris])
+            S = self.view._proj_many(m.V[vid], self.view._center, None)
+            sp = self.view._proj_many(np.asarray(p)[None], self.view._center, None)[0]
+            d = np.hypot(*(S - sp).T)
+            k = int(np.argmin(d))
+            if d[k] <= 12:
+                return m.V[vid[k]]
+        return np.asarray(p, float)
+
+    def _origin_changed(self):
+        if self.origin.currentData() == "point" and self._point is None:
+            self.pick_btn["point"].setChecked(True)
+        if self.origin.currentData() == "stock":
+            self._origin_to_stock()
+            return
+        self._placement_changed()
+
+    def _origin_to_stock(self):
+        """Ursprung auf einen Punkt des Rohteilrahmens legen: Modell und BLK FORM gemeinsam verschieben."""
+        from ..cad.model import box_point
+        from ..cad.stock import shifted
+
+        from ..dialog.translator import preview_stock
+
+        st = preview_stock(self.pws.text()) or self._stock()   # Programmtext ist immer aktuell
+        if not st or "min" not in st:
+            self.status.setText(_t("Kein Rohteil (BLK FORM) im Programm – zuerst „Rohteil aus Modell…“"))
+            self._placement_changed()
+            return
+        code = "".join(c.currentData() for c in self.boxpt)
+        d = -box_point(st["min"], st["max"], code)
+        if np.linalg.norm(d) > 1e-9:
+            for s, v in zip(self.off, d):
+                s.blockSignals(True)
+                s.setValue(s.value() + float(v))
+                s.blockSignals(False)
+            self._placement_changed()
+            self.write_stock(shifted(st, d))
+            self.view.stock = shifted(st, d)
+            self.view.update()
+        else:
+            self._placement_changed()
 
     def _toggle_place(self, on):
         self.place_box.setVisible(on)
         self.place_btn.setArrowType(Qt.DownArrow if on else Qt.RightArrow)
 
     def _place_summary(self):
-        ref = dict(REF_TEXT).get(self.ref.currentData(), "")
+        o = self.orient.currentData()
+        ori = self.up.currentData() if o == "model" else _t(dict(ORIENT_TEXT)[o])
+        org = self.origin.currentData()
+        ref = _t(dict(ORIGIN_TEXT)[org])
+        if org in ("box", "stock"):
+            ref += " " + "/".join(_t(BOX_TEXT[i]["lch".index(c.currentData())]) for i, c in enumerate(self.boxpt))
         x, y, z = (s.value() for s in self.off)
         txt = _t("Lage: {0} · {1} · {2} bei X{3:g} Y{4:g} Z{5:g}").format(
-            self.up.currentData(), self.rot.currentText(), _t(ref), x, y, z)
+            ori, self.rot.currentText(), ref, x, y, z)
         self.place_btn.setText(txt)
         self.place_btn.setToolTip(txt + "\n" + _t("Klicken zum Einstellen"))
 
     def _placement_changed(self):
+        self._place_rows()
         self._place_summary()
         if self.model is None:
             return
@@ -638,7 +882,7 @@ class CadWS(Workspace):
 
     def _picked(self, gid, add):
         m = self.model
-        if m is None:
+        if m is None or self._pick_for_place(gid):
             return
         if gid < 0:
             self._set_choice(None)

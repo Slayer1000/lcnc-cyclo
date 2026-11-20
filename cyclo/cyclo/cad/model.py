@@ -20,7 +20,10 @@ import numpy as np
 from .threemf import MeshBody
 
 UP_CHOICES = ("+Z", "-Z", "+Y", "-Y", "+X", "-X")
-REF_CHOICES = ("origin", "top_min", "top_center", "bottom_min")
+REF_CHOICES = ("origin", "top_min", "top_center", "bottom_min")   # ältere Namen, weiter lesbar
+_LEGACY_REF = {"top_min": "box_llh", "top_center": "box_cch", "bottom_min": "box_lll"}
+ORIENT_CHOICES = ("model", "zx", "zy", "xy")   # Modellausrichtung | Z+X | Z+Y | X+Y angeklickt
+_BOX_RE = r"box_[lch]{3}"
 
 
 def _rx(deg):
@@ -46,18 +49,59 @@ _UP = {"+Z": np.eye(3), "-Z": _rx(180), "+Y": _rx(90), "-Y": _rx(-90), "+X": _ry
 
 @dataclass
 class Placement:
-    """Lage des Modells zum Programm-Nullpunkt."""
-    up: str = "+Z"                 # Modellachse, die nach oben (Werkzeugachse +Z) zeigt
-    rot: float = 0.0               # Drehung um Z danach (Grad)
-    ref: str = "top_min"           # Bezugspunkt am Modell: origin | top_min | top_center | bottom_min
-    offset: tuple = (0.0, 0.0, 0.0)  # Lage dieses Punkts in Programmkoordinaten
+    """Lage des Modells zum Programm-Nullpunkt (Werkstück-Koordinatensystem).
+
+    Ausrichtung: ``orient == "model"`` – Modellachse ``up`` zeigt nach +Z, danach ``rot`` um Z;
+    sonst aus zwei angeklickten Richtungen (in Modellkoordinaten) ``zdir``/``xdir``/``ydir``,
+    jeweils mit ``zinv``/``xinv``/``yinv`` umkehrbar.
+    Ursprung: ``ref`` = ``origin`` (Modell-Nullpunkt), ``box_XYZ`` (Punkt auf dem Modellrahmen,
+    je Achse l/c/h = min/Mitte/max) oder ``point`` (``point`` in Modellkoordinaten);
+    dieser Punkt liegt bei ``offset`` in Programmkoordinaten."""
+    up: str = "+Z"
+    rot: float = 0.0
+    ref: str = "box_llh"
+    offset: tuple = (0.0, 0.0, 0.0)
+    orient: str = "model"
+    zdir: tuple | None = None
+    xdir: tuple | None = None
+    ydir: tuple | None = None
+    zinv: bool = False
+    xinv: bool = False
+    yinv: bool = False
+    point: tuple | None = None
+    stock_ref: str = ""            # nur Anzeige: Ursprung wurde auf den Rohteilrahmen gelegt (z. B. "llh")
+
+    def __post_init__(self):
+        self.ref = _LEGACY_REF.get(self.ref, self.ref)
 
     def rotation(self) -> np.ndarray:
-        return _rz(self.rot) @ _UP.get(self.up, np.eye(3))
+        if self.orient == "model":
+            return _rz(self.rot) @ _UP.get(self.up, np.eye(3))
+        R = axes_rotation(self.orient, self._v(self.zdir, self.zinv), self._v(self.xdir, self.xinv),
+                          self._v(self.ydir, self.yinv))
+        return _rz(self.rot) @ R if R is not None else _rz(self.rot) @ _UP.get(self.up, np.eye(3))
+
+    @staticmethod
+    def _v(v, inv):
+        if v is None:
+            return None
+        a = np.asarray(v, dtype=float)
+        return -a if inv else a
 
     def to_text(self) -> str:
         ox, oy, oz = self.offset
-        return f"OBEN{self.up} ROT{self.rot:+g} BEZUG {self.ref.upper()} X{ox:+g} Y{oy:+g} Z{oz:+g}"
+        t = f"OBEN{self.up} ROT{self.rot:+g} BEZUG {self.ref.upper()} X{ox:+g} Y{oy:+g} Z{oz:+g}"
+        if self.orient != "model":
+            t += f" WKS {self.orient.upper()}"
+            for name, v, inv in (("ZA", self.zdir, self.zinv), ("XA", self.xdir, self.xinv),
+                                 ("YA", self.ydir, self.yinv)):
+                if v is not None:
+                    t += f" {name}({_vec_txt(v)})" + ("INV" if inv else "")
+        if self.ref == "point" and self.point is not None:
+            t += f" PUNKT({_vec_txt(self.point)})"
+        if self.stock_ref:
+            t += f" ROHTEILPKT {self.stock_ref.upper()}"
+        return t
 
     @classmethod
     def from_text(cls, text: str) -> "Placement":
@@ -71,14 +115,83 @@ class Placement:
         if m:
             p.rot = float(m.group(1))
         m = re.search(r"BEZUG\s+(\w+)", text, re.I)
-        if m and m.group(1).lower() in REF_CHOICES:
-            p.ref = m.group(1).lower()
+        if m:
+            r = m.group(1).lower()
+            r = _LEGACY_REF.get(r, r)
+            if r in ("origin", "point") or re.fullmatch(_BOX_RE, r):
+                p.ref = r
         off = []
         for a in "XYZ":
             m = re.search(rf"\b{a}([+-]\d+(?:\.\d*)?)", text, re.I)
             off.append(float(m.group(1)) if m else 0.0)
         p.offset = tuple(off)
+        m = re.search(r"\bWKS\s+(ZX|ZY|XY)\b", text, re.I)
+        if m:
+            p.orient = m.group(1).lower()
+        num = r"[+-]?\d+(?:\.\d*)?(?:e[+-]?\d+)?"
+        vec = rf"\(\s*({num})\s*,\s*({num})\s*,\s*({num})\s*\)"
+        for name, attr in (("ZA", "z"), ("XA", "x"), ("YA", "y")):
+            m = re.search(rf"\b{name}{vec}(INV)?", text, re.I)
+            if m:
+                setattr(p, attr + "dir", tuple(float(m.group(i)) for i in (1, 2, 3)))
+                setattr(p, attr + "inv", bool(m.group(4)))
+        m = re.search(rf"\bPUNKT{vec}", text, re.I)
+        if m:
+            p.point = tuple(float(m.group(i)) for i in (1, 2, 3))
+        m = re.search(r"\bROHTEILPKT\s+([LCH]{3})\b", text, re.I)
+        if m:
+            p.stock_ref = m.group(1).lower()
         return p
+
+
+def _vec_txt(v) -> str:
+    return ",".join(f"{float(c):.6g}" for c in v)
+
+
+def _unit(v):
+    if v is None:
+        return None
+    v = np.asarray(v, dtype=float)
+    n = float(np.linalg.norm(v))
+    return v / n if n > 1e-12 else None
+
+
+def _perp(z):
+    """Irgendeine Richtung senkrecht zu z (für fehlende oder parallele zweite Achse)."""
+    a = np.array((1.0, 0, 0)) if abs(z[0]) < 0.9 else np.array((0, 1.0, 0))
+    return _unit(a - np.dot(a, z) * z)
+
+
+def axes_rotation(orient: str, z=None, x=None, y=None):
+    """Drehmatrix Modell → Programm aus angeklickten Richtungen (Zeilen = Programmachsen X, Y, Z)
+    oder None, wenn die Hauptachse fehlt."""
+    z, x, y = _unit(z), _unit(x), _unit(y)
+    if orient == "xy":
+        if x is None:
+            return None
+        if y is None or abs(np.dot(x, y)) > 0.999:
+            y = _perp(x)
+        y = _unit(y - np.dot(y, x) * x)
+        z = np.cross(x, y)
+    else:
+        if z is None:
+            return None
+        if orient == "zy":
+            if y is None or abs(np.dot(y, z)) > 0.999:
+                y = _perp(z)
+            y = _unit(y - np.dot(y, z) * z)
+            x = np.cross(y, z)
+        else:
+            if x is None or abs(np.dot(x, z)) > 0.999:
+                x = _perp(z)
+            x = _unit(x - np.dot(x, z) * z)
+        y = np.cross(z, x)
+    return np.vstack([x, y, z])
+
+
+def box_point(mn, mx, code: str) -> np.ndarray:
+    """Punkt auf einem Quader: code je Achse l/c/h (min/Mitte/max), z. B. "llh" = links vorne oben."""
+    return np.array([{"l": a, "c": (a + b) / 2, "h": b}[c] for a, b, c in zip(mn, mx, code)], dtype=float)
 
 
 @dataclass
@@ -244,12 +357,12 @@ class CadModel:
         mn, mx = Vr.min(axis=0), Vr.max(axis=0)
         if pl.ref == "origin":
             ref = np.zeros(3)
-        elif pl.ref == "top_center":
-            ref = np.array([(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, mx[2]])
-        elif pl.ref == "bottom_min":
-            ref = np.array([mn[0], mn[1], mn[2]])
+        elif pl.ref == "point" and pl.point is not None:
+            ref = R @ np.asarray(pl.point, dtype=float)
+        elif pl.ref.startswith("box_") and len(pl.ref) == 7:
+            ref = box_point(mn, mx, pl.ref[4:])
         else:
-            ref = np.array([mn[0], mn[1], mx[2]])
+            ref = box_point(mn, mx, "llh")
         t = np.asarray(pl.offset, dtype=float) - ref
         self.R, self.t = R, t
         self.V = Vr + t
@@ -265,6 +378,13 @@ class CadModel:
 
     def to_program(self, p):
         return np.asarray(p, dtype=float) @ self.R.T + self.t
+
+    def to_model(self, p):
+        """Programmkoordinaten → Modellkoordinaten."""
+        return (np.asarray(p, dtype=float) - self.t) @ self.R
+
+    def dir_to_model(self, v):
+        return np.asarray(v, dtype=float) @ self.R
 
     # ------------------------------------------------------------------ Flächen
     def _analyse(self):

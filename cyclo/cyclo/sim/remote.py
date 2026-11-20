@@ -24,7 +24,7 @@ import numpy as np
 
 from ..vendor.cyclo_sim_protocol import (
     PROTOCOL_VERSION, Error, FrameReader, Hello, Job, JobMessage, Machine, Offsets, Program, ProtocolError,
-    Settings, Start, Stock, Tool, encode_frame, heightfield,
+    Settings, Start, Stock, Tool, decode_frame, encode_frame, heightfield,
 )
 from ..vendor.cyclo_sim_protocol.job import TOOL_TYPES, ZERO6
 from ..i18n import _t
@@ -33,7 +33,7 @@ from .dexel import ZMap
 # In der Oberfläche prüft die Bahn-Übersetzung Endschalter und Maschinenkollision schon selbst;
 # der Dienst übernimmt die Abtragsprüfungen (wie bisher ``ZMap.events``).
 REMOTE_CHECKS = ("rapid", "holder", "below")
-CONNECT_TIMEOUT = 1.5  # s – länger warten lohnt nicht, dann rechnet die Oberfläche selbst
+CONNECT_TIMEOUT = 2.0  # s – länger warten lohnt nicht, dann rechnet die Oberfläche selbst
 
 
 def default_address() -> str:
@@ -42,16 +42,99 @@ def default_address() -> str:
     return os.path.join(run, "cyclo-simd.sock") if run else f"/tmp/cyclo-simd-{os.getuid()}.sock"
 
 
-def parse_address(addr: str) -> str:
-    """Adresse aus den Einstellungen -> Socket-Pfad. Leer = Standard. (Netz-Adressen folgen mit Schritt 4.)"""
+def parse_address(addr: str) -> tuple[str, str]:
+    """Adresse aus den Einstellungen -> (``unix``, Pfad) oder (``ws``, URL). Leer = Standard-Socket."""
     addr = (addr or "").strip()
     if not addr:
-        return default_address()
+        return "unix", default_address()
+    if addr.startswith(("ws://", "wss://")):
+        return "ws", addr
+    if "://" in addr:
+        raise ValueError(_t("Adresse {0!r}: erwartet Socket-Pfad oder ws://rechner:port").format(addr))
     if addr.startswith("unix:"):
         addr = addr[5:]
-    if "://" in addr:
-        raise ValueError(f"Netzadresse {addr!r} wird noch nicht unterstützt (nur lokaler Socket)")
-    return os.path.expanduser(addr)
+    return "unix", os.path.expanduser(addr)
+
+
+class _UnixLink:
+    def __init__(self, path):
+        self.where = path
+        self.s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        self.s.settimeout(CONNECT_TIMEOUT)
+        try:
+            self.s.connect(path)
+        except OSError:
+            self.s.close()
+            raise
+        self.reader = FrameReader()
+
+    def send(self, data: bytes):
+        self.s.sendall(data)
+
+    def set_timeout(self, t):
+        self.s.settimeout(t)
+
+    def recv(self):
+        data = self.s.recv(1 << 16)
+        if not data:
+            raise ConnectionError(_t("Dienst hat die Verbindung beendet"))
+        return self.reader.feed(data)
+
+    def abort(self):
+        """Aus einem anderen Thread: Verbindung sofort trennen (blockierendes recv kehrt zurück)."""
+        try:
+            self.s.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+
+    def close(self):
+        try:
+            self.s.close()
+        except OSError:
+            pass
+
+
+class _WSLink:
+    def __init__(self, url):
+        try:
+            from websockets.sync.client import connect
+        except ImportError:
+            raise OSError(_t("für Netzadressen fehlt python3-websockets (apt install python3-websockets)"))
+        self.where = url
+        self.ws = connect(url, open_timeout=CONNECT_TIMEOUT, max_size=None, compression=None)
+        self.timeout = CONNECT_TIMEOUT
+
+    def send(self, data: bytes):
+        self.ws.send(data)
+
+    def set_timeout(self, t):
+        self.timeout = t
+
+    def recv(self):
+        from websockets.exceptions import ConnectionClosed
+
+        try:
+            data = self.ws.recv(timeout=self.timeout)
+        except ConnectionClosed:
+            raise ConnectionError(_t("Dienst hat die Verbindung beendet"))
+        except TimeoutError:
+            raise OSError(_t("keine Antwort"))
+        if isinstance(data, str):
+            raise ProtocolError("Textnachricht statt Binärrahmen")
+        return [decode_frame(data)]
+
+    def abort(self):
+        try:
+            self.ws.close()
+        except Exception:
+            pass
+
+    close = abort
+
+
+def _connect(address: str):
+    kind, target = parse_address(address)
+    return _WSLink(target) if kind == "ws" else _UnixLink(target)
 
 
 # ------------------------------------------------------------------ Maschinenmodell-Prüfsumme
@@ -147,22 +230,24 @@ def zmap_from_snapshot(meta: dict, payload: bytes, stock: dict, max_cells: int =
 class RemoteSim:
     """Schickt Aufträge an den Dienst, immer nur einer gleichzeitig.
 
-    ``submit(job, on_message)`` bricht einen noch laufenden Auftrag ab (Verbindung schließen ->
+    ``submit(job, on_message)`` bricht einen noch laufenden Auftrag ab (Verbindung trennen ->
     der Dienst bricht ab) und startet den neuen in einem Hintergrund-Thread. ``on_message(msg, payload)``
     bekommt alle Antworten; zum Schluss ``result`` oder ``error``. Fehler der Verbindung kommen als
     ``Error`` mit Code ``unreachable`` bzw. ``connection`` (nur hier, nicht im Protokoll).
+    ``address``: Socket-Pfad (leer = Standard) oder ``ws://rechner:port``; ``token``: Zugangsschlüssel.
     """
 
-    def __init__(self, address: str = ""):
+    def __init__(self, address: str = "", token: str = ""):
         self.address = address
+        self.token = token
         self._lock = threading.Lock()
-        self._sock = None
+        self._link = None
         self._gen = 0
         self.server: Hello | None = None
 
     def submit(self, job: Job, on_message) -> int:
         with self._lock:
-            self._close_locked()
+            self._abort_locked()
             self._gen += 1
             gen = self._gen
         threading.Thread(target=self._run, args=(gen, job, on_message), daemon=True,
@@ -172,18 +257,14 @@ class RemoteSim:
     def cancel(self):
         with self._lock:
             self._gen += 1
-            self._close_locked()
+            self._abort_locked()
 
     close = cancel
 
-    def _close_locked(self):
-        if self._sock is not None:
-            try:
-                self._sock.shutdown(socket.SHUT_RDWR)
-            except OSError:
-                pass
-            self._sock.close()
-            self._sock = None
+    def _abort_locked(self):
+        if self._link is not None:
+            self._link.abort()
+            self._link = None
 
     def _current(self, gen):
         return gen == self._gen
@@ -193,37 +274,30 @@ class RemoteSim:
             if self._current(gen):
                 on_message(msg, payload)
 
-        try:
-            path = parse_address(self.address)
-        except ValueError as ex:
-            deliver(Error("protocol", str(ex), job.job_id))
-            return
-        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        s.settimeout(CONNECT_TIMEOUT)
-        try:
-            s.connect(path)
-        except OSError as ex:
-            s.close()
-            err = Error("protocol", _t("Simulationsdienst nicht erreichbar ({0}): {1}").format(path, ex.strerror or ex),
-                        job.job_id)
-            err.code = "unreachable"
+        def fail(code, text):
+            err = Error("protocol", text, job.job_id)
+            err.code = code  # nur hier: unreachable / connection
             deliver(err)
+
+        try:
+            link = _connect(self.address)
+        except ValueError as ex:
+            fail("unreachable", str(ex))
+            return
+        except Exception as ex:  # OSError, Handshake-Fehler, Zeitüberschreitung …
+            fail("unreachable", _t("Simulationsdienst nicht erreichbar ({0}): {1}").format(
+                self.address or parse_address("")[1], getattr(ex, "strerror", None) or ex))
             return
         with self._lock:
             if not self._current(gen):
-                s.close()
+                link.close()
                 return
-            self._sock = s
+            self._link = link
         try:
-            s.sendall(encode_frame(Hello("client", "lcnc-cyclo", PROTOCOL_VERSION)))
-            reader = FrameReader()
+            link.send(encode_frame(Hello("client", "lcnc-cyclo", PROTOCOL_VERSION, token=self.token)))
             got_hello = False
-            s.settimeout(CONNECT_TIMEOUT)
             while True:
-                data = s.recv(1 << 16)
-                if not data:
-                    raise ConnectionError("Dienst hat die Verbindung beendet")
-                for msg, payload in reader.feed(data):
+                for msg, payload in link.recv():
                     if not got_hello:
                         if isinstance(msg, Error):
                             deliver(msg)
@@ -232,24 +306,19 @@ class RemoteSim:
                             raise ProtocolError(f"hello erwartet, {msg.TYPE} erhalten")
                         got_hello = True
                         self.server = msg
-                        s.settimeout(None)  # Rechnen darf dauern; Abbruch über cancel()
-                        s.sendall(encode_frame(JobMessage(job)))
+                        link.set_timeout(None)  # Rechnen darf dauern; Abbruch über cancel()
+                        link.send(encode_frame(JobMessage(job)))
                         continue
                     if getattr(msg, "job_id", job.job_id) not in (job.job_id, None):
                         continue
                     deliver(msg, payload)
                     if msg.TYPE in ("result", "error"):
                         return
-        except (OSError, ConnectionError, ProtocolError) as ex:
+        except Exception as ex:
             if self._current(gen):
-                err = Error("protocol", _t("Verbindung zum Simulationsdienst: {0}").format(ex), job.job_id)
-                err.code = "connection"
-                deliver(err)
+                fail("connection", _t("Verbindung zum Simulationsdienst: {0}").format(ex))
         finally:
             with self._lock:
-                if self._sock is s:
-                    self._sock = None
-            try:
-                s.close()
-            except OSError:
-                pass
+                if self._link is link:
+                    self._link = None
+            link.close()

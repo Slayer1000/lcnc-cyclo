@@ -264,7 +264,7 @@ info "Python-/Qt-Pakete für LCNC-Cyclo, Simulation und Tests"
 RUN_RPMS=(
   python3-qt5 python3-qscintilla-qt5 python3-pyopengl python3-numpy python3-pyclipper
   python3-configobj python3-markdown python3-gobject python3-cairo python3-xlib
-  python3-tkinter python3-pytest python3-pip gtksourceview4 xcb-util-cursor
+  python3-tkinter python3-pytest python3-pip gtksourceview4 xcb-util-cursor python3-websockets
 )
 dnf_install "${RUN_RPMS[@]}"
 # was dnf nicht hat, per pip (Benutzer) nachziehen

@@ -51,8 +51,12 @@ def _options() -> list[Option]:
                   "Dienst nicht erreichbar, rechnet die Oberfläche wie bisher selbst."),
                choices=[("local", _t("In der Oberfläche")), ("service", _t("Im Simulationsdienst cyclo-simd"))]),
         Option("sim_service_address", _t("Simulation"), _t("Adresse des Simulationsdienstes"), "",
-               _t("Pfad zum Socket des Dienstes, z. B. /run/cyclo-simd/cyclo-simd.sock. Leer = Standard "
-                  "($XDG_RUNTIME_DIR/cyclo-simd.sock). Adressen anderer Rechner im Netz folgen.")),
+               _t("Dienst auf diesem Rechner: Pfad zu seinem Socket, z. B. /run/cyclo-simd/cyclo-simd.sock; leer = "
+                  "Standard ($XDG_RUNTIME_DIR/cyclo-simd.sock). Dienst auf einem anderen Rechner im Haus-LAN: "
+                  "ws://rechner:port, z. B. ws://192.168.21.50:8765.")),
+        Option("sim_service_token", _t("Simulation"), _t("Zugangsschlüssel des Simulationsdienstes"), "",
+               _t("Nur für einen Dienst im Netz (ws://…): derselbe Schlüssel wie beim Dienst "
+                  "(python3 -m cyclo_simd schluessel). Leer, wenn der Dienst keinen verlangt.")),
         Option("cad_orbit_center", _t("CAD"), _t("Umkreisen um"), "cursor",
                _t("Drehpunkt beim Drehen der CAD-Ansicht mit der Maus: der Punkt des Modells unter dem "
                   "Cursor (Standard; neben dem Modell die Modellmitte) oder immer die Modellmitte."),

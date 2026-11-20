@@ -60,13 +60,17 @@ status line at the bottom and stay in the list behind the **bell** in the inform
   - *Compute material removal*: *In the user interface* (default) as before, or *In the cyclo-simd
     simulation service*. The service is a separate program
     ([cyclo-simd](https://github.com/Slayer1000/cyclo-simd)) that computes material removal in
-    another process – on this computer at lowest priority or later on an additional computer. The
+    another process – on this computer at lowest priority or on an additional computer in the local
+    network. The
     user interface stays responsive; progress is shown at the bottom of the simulation. If the
     service cannot be reached or reports an error, the user interface computes it itself as before
     and shows a notice once. Travel limits and machine collisions are still checked by the user
     interface.
-  - *Simulation service address*: path to its socket, empty = default
-    (`$XDG_RUNTIME_DIR/cyclo-simd.sock`).
+  - *Simulation service address*: service on this computer – path to its socket, empty = default
+    (`$XDG_RUNTIME_DIR/cyclo-simd.sock`). Service on an additional computer or server in the local
+    network – `ws://host:port`, e.g. `ws://192.168.21.50:8765`.
+  - *Simulation service access key*: only for a service on the network; the same key as configured
+    for the service. Setting up the additional computer: see the cyclo-simd README.
 - **CAD**:
   - *SolidCraft (path to solidcraft-cli)* – optional; only with this entry does Programming offer
     the [CAD model](02_programmieren.md#cad-model-step) workspace. Empty = off.

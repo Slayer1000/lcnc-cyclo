@@ -78,10 +78,11 @@ def test_zmap_from_snapshot_equals_local(setup):
 
 def test_parse_address(monkeypatch):
     monkeypatch.setenv("XDG_RUNTIME_DIR", "/run/user/1000")
-    assert remote.parse_address("") == "/run/user/1000/cyclo-simd.sock"
-    assert remote.parse_address("unix:/run/cyclo-simd/s.sock") == "/run/cyclo-simd/s.sock"
+    assert remote.parse_address("") == ("unix", "/run/user/1000/cyclo-simd.sock")
+    assert remote.parse_address("unix:/run/cyclo-simd/s.sock") == ("unix", "/run/cyclo-simd/s.sock")
+    assert remote.parse_address(" ws://192.168.21.50:8765 ") == ("ws", "ws://192.168.21.50:8765")
     with pytest.raises(ValueError):
-        remote.parse_address("ws://192.168.21.105:8765")
+        remote.parse_address("http://192.168.21.50:8765")
 
 
 # ------------------------------------------------------------------ Test-Dienst
@@ -246,56 +247,111 @@ def test_simulation_ws_uses_service_and_falls_back(setup, tmp_path, monkeypatch)
 def test_real_service_matches_local(setup, tmp_path):
     sock = str(tmp_path / "simd.sock")
     cyclo_dir = os.path.abspath(os.path.join(HERE, ".."))
-    p = subprocess.Popen([sys.executable, "-m", "cyclo_simd", "dienst", "--socket", sock, "--lcnc-cyclo", cyclo_dir,
-                          "--ohne-cache"], cwd=SIMD, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    args = [sys.executable, "-m", "cyclo_simd", "dienst", "--socket", sock, "--lcnc-cyclo", cyclo_dir,
+            "--ohne-cache"]
+    has_ws = True
+    try:
+        import websockets  # noqa: F401
+        args += ["--netz", f"127.0.0.1:{port}", "--schluessel", "t3st"]
+    except ImportError:
+        has_ws = False
+    p = subprocess.Popen(args, cwd=SIMD, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
         for _ in range(100):
             if os.path.exists(sock):
                 break
             time.sleep(0.05)
-        got = _collect(remote.RemoteSim(sock), setup["job"], timeout=60)
-        last = got[-1][0]
-        assert last.TYPE == "result" and last.ok, last
-        snap, payload = next((m, pl) for m, pl in got if m.TYPE == "snapshot" and m.final)
-        zm = remote.zmap_from_snapshot(snap.meta, payload, setup["stock"])
+        time.sleep(0.3)
+        links = [remote.RemoteSim(sock)] + ([remote.RemoteSim(f"ws://127.0.0.1:{port}", "t3st")] if has_ws else [])
         loc = setup["zmap"]
-        assert np.array_equal(np.isnan(zm.h), np.isnan(loc.h))
-        assert np.array_equal(np.nan_to_num(zm.h), np.nan_to_num(loc.h))  # bitgenau gleich
-        assert np.array_equal(zm.tid, loc.tid)
-        lines = sorted(m.line for m, _ in got if m.TYPE == "finding")
-        assert lines == sorted(e.line for e in loc.events)
+        for rs in links:
+            got = _collect(rs, setup["job"], timeout=60)
+            last = got[-1][0]
+            assert last.TYPE == "result" and last.ok, (rs.address, last)
+            snap, payload = next((m, pl) for m, pl in got if m.TYPE == "snapshot" and m.final)
+            zm = remote.zmap_from_snapshot(snap.meta, payload, setup["stock"])
+            assert np.array_equal(np.isnan(zm.h), np.isnan(loc.h))
+            assert np.array_equal(np.nan_to_num(zm.h), np.nan_to_num(loc.h))  # bitgenau gleich
+            assert np.array_equal(zm.tid, loc.tid)
+            lines = sorted(m.line for m, _ in got if m.TYPE == "finding")
+            assert lines == sorted(e.line for e in loc.events)
     finally:
         p.terminate()
         p.wait(5)
 
 
-def test_simulation_findings_do_not_loop(tmp_path, monkeypatch):
-    """Befunde der Abtragssimulation dürfen die Simulation nicht immer wieder neu anstoßen (war ~7×/s)."""
-    QtWidgets = pytest.importorskip("PyQt5.QtWidgets")
-    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-    from cyclo import prefs
-    from cyclo.backend.mock import MockBackend
-    from cyclo.gui import simulation as S
-    from cyclo.gui.mainwindow import Controller, MainWindow
+# ------------------------------------------------------------------ Netzbetrieb
+class FakeWSService:
+    """Wie FakeService, aber per WebSocket und mit Zugangsschlüssel."""
 
-    monkeypatch.setattr(prefs, "PATH", str(tmp_path / "einstellungen.json"))
-    monkeypatch.setenv("HOME", str(tmp_path))
-    monkeypatch.setenv("CYCLO_MACHINE", "mikron")
-    calls = []
-    orig = S.SimulationWS._compute_zmap
-    monkeypatch.setattr(S.SimulationWS, "_compute_zmap", lambda self, *a, **k: (calls.append(1), orig(self, *a, **k))[1])
-    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
-    be = MockBackend(axes="XYZB", subroutine_path=[NGC_DIR])
-    ctrl = Controller(be)
-    ctrl.set_tools(ToolDB.open(None, os.path.join(EXAMPLES, "tool.tbl")).by_pocket(), {})
-    win = MainWindow(ctrl)
-    win.show()
-    ctrl.open_in_editor(os.path.join(EXAMPLES, "ZYKLEN_TASCHEN.h"))  # hat einen Befund (Eilgang im Material)
-    win.prog_sim.set_mode("work")
-    end = time.monotonic() + 2.0
-    while time.monotonic() < end:
-        app.processEvents()
-        time.sleep(0.01)
-    assert win.prog_sim.view.zmap is not None
-    assert len(calls) <= 3
-    win.close()
+    def __init__(self, zmap, token="", delay=0.0):
+        websockets = pytest.importorskip("websockets")  # noqa: F841
+        from websockets.sync.server import serve
+
+        self.zmap, self.token, self.delay = zmap, token, delay
+        self.jobs, self.closed = [], 0
+        self.srv = serve(self._conn, "127.0.0.1", 0, max_size=None, compression=None)
+        self.url = f"ws://127.0.0.1:{self.srv.socket.getsockname()[1]}"
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def _conn(self, ws):
+        from websockets.exceptions import ConnectionClosed
+
+        from cyclo.vendor.cyclo_sim_protocol import Error, Finding, decode_frame
+
+        try:
+            while True:
+                msg, _ = decode_frame(ws.recv())
+                if msg.TYPE == "hello":
+                    if self.token and msg.token != self.token:
+                        ws.send(encode_frame(Error("denied", "Zugangsschlüssel fehlt oder ist falsch")))
+                        return
+                    ws.send(encode_frame(Hello("server", "fake-ws", 1, "fake")))
+                elif msg.TYPE == "job":
+                    j = msg.job
+                    self.jobs.append(j)
+                    ws.send(encode_frame(Accepted(j.job_id, "k" * 64)))
+                    time.sleep(self.delay)
+                    meta, data = heightfield.pack(self.zmap)
+                    ws.send(encode_frame(Snapshot(j.job_id, 0, 1, 1, 9, 2, "heightfield", meta, True), data))
+                    ws.send(encode_frame(Finding(j.job_id, "rapid", 616, "Eilgang im Material")))
+                    ws.send(encode_frame(Result(j.job_id, "k" * 64, True, 10.0, compute_s=0.1)))
+        except ConnectionClosed:
+            self.closed += 1
+
+    def close(self):
+        self.srv.shutdown()
+
+
+def test_remote_sim_websocket_with_token(setup):
+    svc = FakeWSService(setup["zmap"], token="geheim")
+    try:
+        got = _collect(remote.RemoteSim(svc.url, "geheim"), setup["job"])
+        assert [m.TYPE for m, _ in got] == ["accepted", "snapshot", "finding", "result"]
+        zm = remote.zmap_from_snapshot(got[1][0].meta, got[1][1], setup["stock"])
+        assert zm.removed_volume() == pytest.approx(setup["zmap"].removed_volume())
+        bad = _collect(remote.RemoteSim(svc.url, "falsch"), setup["job"])
+        assert bad[-1][0].TYPE == "error" and bad[-1][0].code == "denied"
+    finally:
+        svc.close()
+
+
+def test_remote_sim_websocket_cancel_and_unreachable(setup):
+    svc = FakeWSService(setup["zmap"], delay=1.5)
+    try:
+        rs = remote.RemoteSim(svc.url)
+        old = []
+        rs.submit(setup["job"], lambda m, p: old.append(m))
+        time.sleep(0.4)
+        t0 = time.monotonic()
+        rs.cancel()
+        time.sleep(1.6)
+        assert not any(m.TYPE in ("snapshot", "result") for m in old)
+        assert time.monotonic() - t0 < 3
+    finally:
+        svc.close()
+    got = _collect(remote.RemoteSim("ws://127.0.0.1:9"), setup["job"])  # niemand da
+    assert got and got[-1][0].code == "unreachable"

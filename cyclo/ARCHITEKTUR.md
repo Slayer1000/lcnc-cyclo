@@ -208,7 +208,8 @@ Q-Zuweisungen).
 **Simulationsdienst (optional):** Der Abtrag kann statt im Oberflächen-Prozess im eigenen Dienst
 [cyclo-simd](https://github.com/Slayer1000/cyclo-simd) laufen (Einstellungen → Simulation).
 `sim/remote.py` baut den Auftrag (G-Code, Werkzeuge, Rohteil, Nullpunkt, Maschine mit
-Modell-Prüfsumme) und spricht im Hintergrund-Thread über einen Unix-Socket mit dem Dienst; das
+Modell-Prüfsumme) und spricht im Hintergrund-Thread über einen Unix-Socket oder per WebSocket im
+Haus-LAN (mit Zugangsschlüssel) mit dem Dienst; das
 Ergebnis-Höhenfeld wird wieder eine `ZMap`. Der Dienst rechnet mit genau diesem `cyclo/sim`, das
 Ergebnis ist bitgleich (`tests/test_remote_sim.py`). Ist er nicht erreichbar, rechnet die
 Oberfläche selbst. Das Schnittstellenpaket liegt als Kopie in `cyclo/vendor/cyclo_sim_protocol`

@@ -32,7 +32,7 @@ FINDING_KINDS = {
     "program",    # Fehler im Programm (Interpreter)
 }
 PHASES = {"queued", "interpret", "remove", "check", "done"}
-ERROR_CODES = {"protocol", "version", "bad_job", "busy", "cancelled", "no_gpu", "internal"}
+ERROR_CODES = {"protocol", "version", "denied", "bad_job", "busy", "cancelled", "no_gpu", "internal"}
 
 _REGISTRY: dict = {}
 
@@ -49,7 +49,8 @@ def _job_id(d, path):
 @_register
 @dataclass
 class Hello:
-    """Erste Nachricht beider Seiten. ``features`` z. B. ``heightfield``, ``vulkan``, ``cache``."""
+    """Erste Nachricht beider Seiten. ``features`` z. B. ``heightfield``, ``vulkan``, ``cache``.
+    ``token``: Zugangsschlüssel des Clients für den Netzbetrieb (nur Client -> Server, sonst leer)."""
 
     TYPE = "hello"
     role: str
@@ -58,20 +59,28 @@ class Hello:
     engine: str = ""
     features: list = field(default_factory=list)
     gpu: str = ""
+    token: str = ""
 
     def to_dict(self):
-        return {"type": self.TYPE, "role": self.role, "name": self.name, "protocol": self.protocol,
-                "engine": self.engine, "features": list(self.features), "gpu": self.gpu}
+        d = {"type": self.TYPE, "role": self.role, "name": self.name, "protocol": self.protocol,
+             "engine": self.engine, "features": list(self.features), "gpu": self.gpu}
+        if self.token:
+            d["token"] = self.token
+        return d
+
+    def __repr__(self):  # Schlüssel nie in Logs
+        return (f"Hello(role={self.role!r}, name={self.name!r}, protocol={self.protocol}, engine={self.engine!r}, "
+                f"token={'***' if self.token else ''!r})")
 
     @classmethod
     def from_dict(cls, d, path="hello"):
-        check_keys(d, {"type", "role", "name", "protocol", "engine", "features", "gpu"}, path)
+        check_keys(d, {"type", "role", "name", "protocol", "engine", "features", "gpu", "token"}, path)
         return cls(as_str(req(d, "role", path), f"{path}.role", choices={"client", "server"}),
                    as_str(req(d, "name", path), f"{path}.name"),
                    as_int(req(d, "protocol", path), f"{path}.protocol", 1),
                    opt(d, "engine", as_str, path, ""),
                    [as_str(x, f"{path}.features[{i}]") for i, x in enumerate(as_list(d.get("features") or [], f"{path}.features"))],
-                   opt(d, "gpu", as_str, path, ""))
+                   opt(d, "gpu", as_str, path, ""), opt(d, "token", as_str, path, ""))
 
 
 @_register

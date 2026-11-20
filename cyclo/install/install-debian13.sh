@@ -235,7 +235,7 @@ sudo apt-get build-dep -y -P nodoc --arch-only .
 info "Python-/Qt-Pakete für LCNC-Cyclo, Simulation und Tests"
 sudo apt-get install -y --no-install-recommends \
   python3-pyqt5 python3-pyqt5.qtopengl python3-pyqt5.qtsvg python3-pyqt5.qsci \
-  python3-opengl python3-numpy python3-pyclipper python3-configobj python3-markdown \
+  python3-opengl python3-numpy python3-pyclipper python3-configobj python3-markdown python3-websockets \
   python3-gi python3-gi-cairo gir1.2-gtk-3.0 python3-xlib python3-tk \
   python3-pytest tclx bwidget libgl1 libglu1-mesa \
   libxcb-xinerama0 libxkbcommon-x11-0 libxcb-cursor0

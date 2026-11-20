@@ -61,13 +61,16 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
   - *Abtragssimulation rechnen*: *In der Oberfläche* (Vorgabe) wie bisher, oder *Im
     Simulationsdienst cyclo-simd*. Der Dienst ist ein eigenes Programm
     ([cyclo-simd](https://github.com/Slayer1000/cyclo-simd)), das den Abtrag in einem anderen
-    Prozess rechnet – auf diesem Rechner mit niedrigster Priorität oder später auf einem
-    Zusatzrechner. Die Oberfläche bleibt dabei flüssig; unten in der Simulation steht der
+    Prozess rechnet – auf diesem Rechner mit niedrigster Priorität oder auf einem Zusatzrechner
+    im Haus-LAN. Die Oberfläche bleibt dabei flüssig; unten in der Simulation steht der
     Fortschritt. Ist der Dienst nicht erreichbar oder meldet einen Fehler, rechnet die Oberfläche
     wie bisher selbst und zeigt einmal einen Hinweis. Endschalter und Maschinenkollision prüft
     die Oberfläche weiterhin selbst.
-  - *Adresse des Simulationsdienstes*: Pfad zu seinem Socket, leer = Standard
-    (`$XDG_RUNTIME_DIR/cyclo-simd.sock`).
+  - *Adresse des Simulationsdienstes*: Dienst auf diesem Rechner – Pfad zu seinem Socket, leer =
+    Standard (`$XDG_RUNTIME_DIR/cyclo-simd.sock`). Dienst auf einem Zusatzrechner oder Server im
+    Haus-LAN – `ws://rechner:port`, z. B. `ws://192.168.21.50:8765`.
+  - *Zugangsschlüssel des Simulationsdienstes*: nur für einen Dienst im Netz; derselbe Schlüssel wie
+    beim Dienst. Einrichten des Zusatzrechners: README von cyclo-simd.
 - **CAD**:
   - *SolidCraft (Pfad zu solidcraft-cli)* – optional; erst mit diesem Eintrag gibt es in
     Programmieren den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step). Leer = aus.

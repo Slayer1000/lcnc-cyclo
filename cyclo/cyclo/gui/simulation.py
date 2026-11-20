@@ -1155,10 +1155,11 @@ class SimulationWS(Workspace):
         if self._remote_job is not None and self._remote_job[0] is doc and self._remote_job[2].key() == job.key():
             return True  # derselbe Auftrag läuft schon
         addr = str(prefs.get("sim_service_address") or "")
-        if self._remote is None or self._remote.address != addr:
+        token = str(prefs.get("sim_service_token") or "")
+        if self._remote is None or (self._remote.address, self._remote.token) != (addr, token):
             if self._remote is not None:
                 self._remote.close()
-            self._remote = RemoteSim(addr)
+            self._remote = RemoteSim(addr, token)
         self._remote_job = (doc, st, job, {"events": [], "zmap": None})
         bridge, jid = self._bridge, job.job_id
         self._remote.submit(job, lambda m, p: bridge.message.emit(jid, m, p))

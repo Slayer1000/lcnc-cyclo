@@ -533,3 +533,49 @@ def test_gui_cad_workspace(tmp_path, monkeypatch):
         app.processEvents()
         ws.grab().save(os.environ["CYCLO_SHOT_WKS"])
     win.close()
+
+
+def test_gui_cad_insert_without_program_creates_file(tmp_path, monkeypatch):
+    """Ohne offenes Programm legt „Ins Programm“ ein Dialogprogramm mit dem Namen der CAD-Datei an."""
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    QtWidgets = pytest.importorskip("PyQt5.QtWidgets")
+
+    from cyclo import NGC_DIR, prefs
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller, MainWindow
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setattr(prefs, "PATH", str(tmp_path / "einstellungen.json"))
+    exe = tmp_path / "solidcraft-cli"
+    exe.write_text("#!/bin/sh\nexit 1\n")
+    exe.chmod(0o755)
+    prefs.set_many({"solidcraft_cli": str(exe)}, str(tmp_path / "einstellungen.json"))
+    ctrl = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+    progs = tmp_path / "progs"
+    progs.mkdir()
+    ctrl.program_dir = str(progs)
+    win = MainWindow(ctrl)
+    win.show()
+    for d in list(ctrl.docs):
+        ctrl.close_doc(d)
+    assert ctrl.current_doc is None
+    win._toggle_cad()
+    ws = win.cad_ws
+    shutil.copy(MESH, tmp_path / "Halter Zylinder.3mf")
+    shutil.copy(FACES, tmp_path / "Halter Zylinder.faces.json")
+    (progs / "Halter_Zylinder.h").write_text("0 BEGIN PGM X MM\n1 END PGM X MM\n")   # schon belegt
+    ws.load(str(tmp_path / "Halter Zylinder.3mf"), wait=True)
+    h = next(h for h in ws.recog["holes"] if abs(h.diameter - 6.8) < 1e-3)
+    ws._picked(h.faces[0], False)
+    ws.insert()
+    app.processEvents()
+    doc = ctrl.current_doc
+    assert doc is not None and os.path.basename(doc.path) == "Halter_Zylinder_2.h"
+    assert "BEGIN PGM HALTER_ZYLINDER_2 MM" in ws.pws.text() and "CYCL DEF 200" in ws.pws.text()
+    assert "BLK FORM 0.1 Z X+0 Y+0 Z-30" in ws.pws.text() and "BLK FORM 0.2 X+160 Y+80 Z+0" in ws.pws.text()
+    win.prog_ws._timer.timeout.emit()        # Text sofort ins Dokument (sonst nach 400 ms)
+    ctrl.save_doc(doc)
+    saved = open(doc.path, encoding="utf-8").read()
+    assert "CYCL DEF 200" in saved and "; CAD-MODELL" in saved and "Halter Zylinder.3mf" in saved
+    win.close()

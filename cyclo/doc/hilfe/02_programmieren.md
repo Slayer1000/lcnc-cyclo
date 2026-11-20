@@ -225,6 +225,8 @@ den Bildschirm passt.
 | Kontur (waagrechte Fläche oder Wand) | `LBL` mit L/CC/C; innen als SL-Tasche, außen (z. B. Zapfen) als Konturzug **25**. |
 | Außenkontur (Außenwand anklicken oder in der Liste) | Umriss der Unterseite des Teils als Konturzug **25** (RR, gegen den Uhrzeiger), Q5 = Oberkante, Q1 = ganze Höhe des Teils. |
 
+Ist noch kein Programm offen, legt *Ins Programm* (oder *Rohteil aus Modell…*) automatisch ein Dialogprogramm im Programmordner an, benannt nach der CAD-Datei (`Halter.step` → `Halter.h`, ist der Name belegt: `Halter_2.h` …; Leerzeichen werden zu `_`), mit dem Begrenzungsquader des Modells als `BLK FORM`. Es lässt sich dann normal speichern.
+
 Eingefügt wird hinter dem Satz unter dem Cursor; Konturen (`LBL`) kommen ans Programmende vor
 `END PGM` (fehlt `M30`, wird es davor ergänzt). Vorschübe, Zustellungen und Sicherheitsabstände
 stehen auf den Vorgaben – im Formular anpassen.

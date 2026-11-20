@@ -905,6 +905,7 @@ class CadWS(Workspace):
 
         from ..cad.stock import blk_form_lines
 
+        self._ensure_doc()
         new = ["0 " + ln for ln in blk_form_lines(st)]
         lines = self.pws.text().splitlines()
         idx = [i for i, l in enumerate(lines) if re.search(r"\bBLK\s+FORM\b", l, re.I)]
@@ -1081,9 +1082,41 @@ class CadWS(Workspace):
             return TD.contour_snippet(feat, lbl)
         return None
 
+    def _ensure_doc(self):
+        """Kein Programm offen: neues Dialogprogramm anlegen, benannt nach der CAD-Datei
+        (TEIL.step → TEIL.h im Programmordner, bei Bedarf TEIL_2.h …), damit es gespeichert werden kann."""
+        ctrl = self.ctrl
+        if getattr(ctrl, "current_doc", None) is not None or not hasattr(ctrl, "open_in_editor"):
+            return getattr(ctrl, "current_doc", None)
+        import re
+
+        from ..dialog.format import new_program
+
+        stem = os.path.splitext(os.path.basename(self.model_path or ""))[0] or "CAD"
+        stem = re.sub(r"[^\w\-]+", "_", stem).strip("_") or "CAD"
+        folder = getattr(ctrl, "program_dir", "") or os.path.dirname(self.model_path or ".")
+        path, k = os.path.join(folder, stem + ".h"), 2
+        while os.path.exists(path):
+            path, k = os.path.join(folder, f"{stem}_{k}.h"), k + 1
+        old = self.pws.text().strip()
+        name = os.path.splitext(os.path.basename(path))[0].upper()   # BEGIN PGM = Dateiname
+        text = old + "\n" if "BEGIN PGM" in old.upper() else new_program(name)
+        if "BEGIN PGM" not in old.upper() and self.model is not None:   # Rohteil = Begrenzungsquader des Modells
+            from ..cad.stock import blk_form_lines
+
+            l1, l2 = blk_form_lines({"min": tuple(self.model.lo), "max": tuple(self.model.hi)})
+            text = f"0 BEGIN PGM {name} MM\n1 {l1}\n2 {l2}\n3 END PGM {name} MM\n"
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+        ctrl.open_in_editor(path)
+        if hasattr(ctrl, "notify"):
+            ctrl.notify("info", _t("Neues Programm {0} angelegt").format(os.path.basename(path)))
+        return getattr(ctrl, "current_doc", None)
+
     def insert(self):
         if self.model is None or self.current is None:
             return
+        self._ensure_doc()
         snip = self.snippet()
         if snip is None:
             return

@@ -115,9 +115,12 @@ eigentliche Aufwand.
 
 ## Dokumentation
 
-### 7. Hilfe auf Englisch
-Oberfläche ist übersetzt, die Hilfeseiten (`doc/hilfe`) noch nicht. Ablage als `doc/help/en`,
-Hilfe-Knopf wählt nach Sprache.
+### 7. Restliche Bilder der englischen Hilfe
+`cad_modell.png` (braucht SolidCraft), `maschinenparameter.png` und `vorstart.png` erzeugt
+`make_help.py` nicht; die englische Hilfe zeigt dafür noch die deutschen Bilder. Auf dem eigenen
+Rechner bzw. an der Maschine mit englischer Oberfläche aufnehmen und nach `doc/help/en/bilder/`
+legen (Verweise in `02_`/`09_` dann auf `bilder/…` ändern). `vorstart.png` zeigt außerdem noch den
+alten Namen „Slayer 1000“ – deutsches Bild ebenfalls neu aufnehmen.
 
 ## Optional
 
@@ -126,6 +129,12 @@ Pull Request an LinuxCNC mit Manpage, Sim-Konfiguration (vismach), Test und engl
 Kommentaren. Geht nur mit ausdrücklicher Freigabe raus.
 
 ## Erledigt
+- Hilfe auf Englisch (20.11.2026): `doc/help/en` mit denselben Dateinamen und festen Ankern wie
+  `doc/hilfe`; das Hilfe-Fenster wählt nach Sprache der Oberfläche (fehlende Seite → deutsch).
+  `make_help.py --lang en` erzeugt Zyklenreferenz (`tools/zyklen_texte_en.py`), Hilfsbilder und
+  Bildschirmfotos auf Englisch. Test prüft Seiten, Bilder, Links und Anker in allen Sprachen.
+  Dabei: neuere Zyklentexte (251/252/253/272) aus der Hilfe zurück nach `zyklen_texte.py`,
+  fehlende Übersetzungen in Katalog und Hilfsbildern ergänzt, toter Link `#ini-einträge` behoben.
 - STEP-Import über SolidCraft (19.11.2026): Pfad zu `solidcraft-cli` unter Einstellungen → CAD, dann
   Arbeitsbereich *CAD-Modell*: Modell anzeigen, Lage zum Bezugspunkt einstellbar, Rohteil aus Modell;
   Bohrungen anklicken → Bohr-/Gewindezyklus mit `PATTERN DEF` (alle gleichen Ø, abwählbar; Kreis als CIRC);

@@ -42,7 +42,8 @@ Simulation der Mikron VCE 1000:
 linuxcnc configs/sim/cyclo/cyclo_MikronSIM/cyclo_MikronSIM.ini
 ```
 
-In der Oberfläche öffnet die **?**-Taste oben rechts (oder **F1**) diese Hilfe.
+In der Oberfläche öffnet die **?**-Taste oben rechts (oder **F1**) diese Hilfe – in der Sprache der
+Oberfläche ([English help](../help/en/README.md)).
 
 ---
 Diese Hilfe wird teilweise erzeugt: `python3 tools/make_help.py` (Bildschirmfotos und

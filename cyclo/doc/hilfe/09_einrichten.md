@@ -70,7 +70,7 @@ verbunden werden (Spindel, Kühlmittel, Taster …). Diese in eine eigene Datei 
 und dort als `POSTGUI_HALFILE` eintragen. Bedienelemente und Anzeigen der alten Panels lassen sich als
 [eigene Seiten unter Status](#eigene-seiten-unter-status) nachbauen.
 
-**3. `[CYCLO]` ergänzen** (in `cyclo_<name>.ini`, siehe [INI-Einträge](#ini-einträge))
+**3. `[CYCLO]` ergänzen** (in `cyclo_<name>.ini`, siehe [INI-Einträge](#ini-eintrage))
 
 * Maschine mit Schwenkachsen und TCP (switchkins): `M128`, `M129`, `TCP_PIN` passend zu den eigenen
   Remaps eintragen.
@@ -137,14 +137,18 @@ sonst Deutsch. Für einen Test genügt auch `CYCLO_LANG=en`.
 Die Programme bleiben in jeder Sprache gleich (`TOOL CALL`, `L X+10`, `CYCL DEF 200 BOHREN` …), ein
 deutsch geschriebenes Programm läuft also auch unter der englischen Oberfläche. Nur die Kurzkommentare
 hinter den Q-Parametern schreibt das Formular in der eingestellten Sprache; beim Einlesen sind sie egal.
-Meldungen von LinuxCNC selbst kommen in der Sprache von LinuxCNC. Die Hilfe gibt es bisher nur auf
-Deutsch.
+Meldungen von LinuxCNC selbst kommen in der Sprache von LinuxCNC. Die Hilfe erscheint in der Sprache
+der Oberfläche (`doc/help/<sprache>`, Deutsch in `doc/hilfe`); fehlt eine Seite in dieser Sprache,
+kommt die deutsche.
 
 **Übersetzungen pflegen:** Die Texte stehen deutsch im Code (`_t("…")`), die Übersetzungen in
 `cyclo/cyclo/locale/<sprache>.po` – bearbeitbar z. B. mit Poedit. Nach Änderungen am Code gleicht
 `python3 tools/i18n_extract.py` die Dateien ab; `--missing en` listet, was noch fehlt. Eine neue Sprache:
 `.po`-Datei anlegen und in `cyclo/i18n.py` bei `LANGUAGES` eintragen. Fehlt eine Übersetzung, erscheint
 der deutsche Text. Eigene Seiten (`seiten/*.py`) können dasselbe nutzen: `from cyclo.i18n import _t`.
+Die Hilfeseiten einer Sprache liegen in `doc/help/<sprache>` mit denselben Dateinamen wie in
+`doc/hilfe`; die festen Anker (`<a id="zyklus-200">`, `<a id="bezugspunkte">`) müssen gleich bleiben,
+der Hilfe-Knopf springt dorthin. Wer eine deutsche Seite ändert, sollte die englische mitziehen.
 
 ## Maschinenparameter
 
@@ -380,8 +384,10 @@ nimmt ein 100-mm-Spannmittel an; in der Sim-Konfiguration steht passend dazu G54
 ## Hilfe neu erzeugen
 
 ```sh
-python3 tools/make_help.py          # Bildschirmfotos und Zyklenreferenz
-python3 tools/make_help.py --zyklen # nur Zyklenreferenz
+python3 tools/make_help.py                 # Bildschirmfotos und Zyklenreferenz
+python3 tools/make_help.py --zyklen        # nur Zyklenreferenz
+python3 tools/make_help.py --lang en       # englische Hilfe (doc/help/en)
 ```
 
-Die Zyklentexte stehen in `tools/zyklen_texte.py`, die Hilfsbilder kommen aus `cyclo/gui/helpimages.py`.
+Die Zyklentexte stehen in `tools/zyklen_texte.py` bzw. `tools/zyklen_texte_en.py`, die Hilfsbilder
+kommen aus `cyclo/gui/helpimages.py`. Die übrigen Seiten sind von Hand geschrieben.

@@ -1,7 +1,13 @@
-"""Hilfe-Fenster: zeigt die Markdown-Hilfe aus ``doc/hilfe`` (Bilder, Querverweise, Zyklus-Anker)."""
+"""Hilfe-Fenster: zeigt die Markdown-Hilfe (Bilder, Querverweise, Zyklus-Anker).
+
+Deutsch liegt in ``doc/hilfe``, andere Sprachen in ``doc/help/<sprache>`` mit denselben
+Dateinamen und denselben festen Ankern (``zyklus-200``, ``bezugspunkte`` …). Fehlt eine Seite in
+der eingestellten Sprache, wird die deutsche gezeigt.
+"""
 
 from __future__ import annotations
 
+from .. import i18n
 from ..i18n import _t
 
 import os
@@ -13,7 +19,21 @@ from PyQt5.QtWidgets import QDialog, QHBoxLayout, QPushButton, QTextBrowser, QVB
 
 from .. import CYCLO_ROOT
 
-HELP_DIR = os.path.join(CYCLO_ROOT, "doc", "hilfe")
+HELP_DIR = os.path.join(CYCLO_ROOT, "doc", "hilfe")          # Deutsch (Ausgangssprache)
+HELP_ROOT = os.path.join(CYCLO_ROOT, "doc", "help")          # weitere Sprachen: help/<sprache>
+
+
+def help_dir(lang: str | None = None) -> str:
+    """Hilfeordner der Sprache (Vorgabe: Sprache der Oberfläche), sonst der deutsche."""
+    lang = (lang or i18n.current() or "de")[:2]
+    d = os.path.join(HELP_ROOT, lang)
+    return d if lang != "de" and os.path.isdir(d) else HELP_DIR
+
+
+def page_path(page: str, lang: str | None = None) -> str:
+    """Pfad einer Hilfeseite in der Sprache; fehlt sie dort, die deutsche."""
+    p = os.path.join(help_dir(lang), page)
+    return p if os.path.exists(p) else os.path.join(HELP_DIR, page)
 
 # Betriebsart -> Kapitel (F1 / ?)
 CHAPTER = {"start": "README.md", "files": "01_oberflaeche.md", "tables": "06_tabellen.md",
@@ -67,19 +87,20 @@ class HelpDialog(QDialog):
         self.btn_fwd.clicked.connect(lambda: self._step(1))
         home.clicked.connect(lambda: self.show_page("README.md"))
         self.current = ""
+        self.current_path = ""
 
     # ------------------------------------------------------------------
     def show_page(self, page: str, anchor: str = "", record=True):
-        path = os.path.join(HELP_DIR, page)
+        path = page_path(page)
         if not os.path.exists(path):
             self.view.setPlainText(_t('Hilfe nicht gefunden: {0}').format(path))
             return
-        if page != self.current:
+        if path != self.current_path:
             with open(path, encoding="utf-8") as f:
                 md = f.read()
             html = to_html(md, max(1000, min(1400, self.view.viewport().width() - 30)))
             self.view.document().setBaseUrl(QUrl.fromLocalFile(path))
-            self.view.setSearchPaths([HELP_DIR])
+            self.view.setSearchPaths([os.path.dirname(path)])
             if html is None:  # ohne python-markdown: Qt wandelt, Bildschirmfotos trotzdem verkleinern
                 from PyQt5.QtGui import QTextDocument
 
@@ -88,7 +109,7 @@ class HelpDialog(QDialog):
                 w = max(1000, min(1400, self.view.viewport().width() - 30))
                 html = re.sub(r'<img src="([^"]+\.png)"', rf'<img width="{w}" src="\1"', tmp.toHtml())
             self.view.setHtml(html)
-            self.current = page
+            self.current, self.current_path = page, path
         if anchor:
             self.view.scrollToAnchor(anchor)
         else:
@@ -111,7 +132,11 @@ class HelpDialog(QDialog):
             return
         target = url.toString()
         page, _, anchor = target.partition("#")
-        page = os.path.basename(page) if page else self.current
+        if "/" in page.replace("\\", "/"):   # Verweis in einen anderen Ordner (z. B. andere Sprache)
+            base = os.path.dirname(self.current_path) if self.current_path else HELP_DIR
+            page = os.path.normpath(os.path.join(base, url.toLocalFile() if url.isLocalFile() else page))
+        else:
+            page = page or self.current
         if not page.endswith(".md"):
             QDesktopServices.openUrl(url)
             return

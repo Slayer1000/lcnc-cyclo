@@ -69,4 +69,4 @@ Braucht die LinuxCNC-Kinematik mit geschwenkter Ebene (Master-Stand); bei der Mi
 ## Noch nicht umgesetzt
 
 Sprünge `FN 9–12 … GOTO`, Polarkoordinaten `LP/CP`, FK-Programmierung, `M140`, `M144`, Zyklus 18,
-Zylindermantel 27–29/39, Antastzyklen, Satzvorlauf.
+Zylindermantel 27–29/39, Antastzyklen im Programm (`TCH PROBE`).

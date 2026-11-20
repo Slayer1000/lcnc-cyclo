@@ -185,10 +185,10 @@ def drill(hl: set[int], num: int) -> str:
     if 343 in hl or 344 in hl or 342 in hl:
         s.hdim(hl_, hr_, top - 6, "Q344" if 344 in hl else "Q343", {343, 344, 342})
     if 336 in hl or 214 in hl:
-        s.leader(hr_, 230, 300, 250, "Q336 / Q214 Freifahren", {336, 214})
+        s.leader(hr_, 230, 300, 250, _t("Q336 / Q214 Freifahren"), {336, 214})
     if 239 in hl or 335 in hl:  # Gewinde
         s.hdim(hl_ - 4, hr_ + 4, top - 8, "Q335", 335)
-        s.text(120, 268, "Q239 Steigung", s.c(239)[0], 12, s.c(239)[2])
+        s.text(120, 268, _t("Q239 Steigung"), s.c(239)[0], 12, s.c(239)[2])
     return s.svg(_t('Zyklus {0}').format(num))
 
 
@@ -228,7 +228,7 @@ def rect_pocket(hl: set[int], num: int, stud=False) -> str:
         s.text(cx + 72, cy - 6, "Q224", HL, 13, "bold", "start")
         s.line(cx, cy, cx + 70, cy, "#999", 1, "3,3")
     if stud and ({424, 425} & hl):
-        s.text(cx, cy - h / 2 - 22, "Q424 / Q425 Rohteil", HL, 12, "bold")
+        s.text(cx, cy - h / 2 - 22, _t("Q424 / Q425 Rohteil"), HL, 12, "bold")
     _side_section(s, hl, stud=stud)
     return s.svg(_t('Zyklus {0}').format(num))
 
@@ -246,7 +246,7 @@ def _side_section(s: Svg, hl, stud=False):
         col = HL
         s.text(336, 118, "Q207 / Q385", col, 12, "bold")
     if 351 in hl:
-        s.text(336, 118, "Q351 Gleich-/Gegenlauf", HL, 11, "bold")
+        s.text(336, 118, _t("Q351 Gleich-/Gegenlauf"), HL, 11, "bold")
     if 370 in hl:
         s.text(336, 118, _t("Q370 Überlappung"), HL, 11, "bold")
     if 366 in hl:
@@ -287,7 +287,7 @@ def slot(hl: set[int], num: int) -> str:
     s.circle(cx, cy, 4, fill=col, stroke=col)
     s.text(cx, cy - 10, "Q367", col, 12, fw)
     if 374 in hl:
-        s.text(cx + 40, cy - 40, "Q374 Drehlage", HL, 13, "bold")
+        s.text(cx + 40, cy - 40, _t("Q374 Drehlage"), HL, 13, "bold")
     _side_section(s, hl)
     return s.svg(_t('Zyklus {0}').format(num))
 
@@ -415,7 +415,7 @@ def pattern_lines(hl: set[int], num: int) -> str:
     col, wid, fw = s.c({242, 243})
     s.text(250, 60, _t("Q242 Spalten · Q243 Zeilen"), col, 12, fw)
     col, wid, fw = s.c(224)
-    s.text(250, 78, "Q224 Drehlage", col, 12, fw)
+    s.text(250, 78, _t("Q224 Drehlage"), col, 12, fw)
     return s.svg(_t('Zyklus {0}').format(num))
 
 
@@ -552,7 +552,7 @@ def thread(hl: set[int], num: int) -> str:
     col, w, fw = s.c(351)
     s.path(f"M{cx - 30},{bottom - 6} A30,9 0 1,0 {cx + 30},{bottom - 6}", stroke=col, sw=w)
     s.arrowhead(cx + 30, bottom - 6, -math.pi / 2, col)
-    s.text(cx, bottom + 10, "Q351 Gleich-/Gegenlauf", col, 11, fw)
+    s.text(cx, bottom + 10, _t("Q351 Gleich-/Gegenlauf"), col, 11, fw)
     # Stirnseitig senken / Senken
     if {358, 359} & hl:
         col, w, fw = s.c({358, 359})
@@ -563,8 +563,8 @@ def thread(hl: set[int], num: int) -> str:
         s.text(x0 + 4, top - 80, _t("Q355 Gänge je Nachsetzen"), HL, 12, "bold", "start")
     if 360 in hl:
         s.text(x0 + 4, top - 80, _t("Q360 Senken vor/nach Gewinde"), HL, 12, "bold", "start")
-    for q, lab, y in ((253, "Q253 Vorpositionieren", 60), (207, _t("Q207 Fräsen"), 74), (206, "Q206 Bohren", 88),
-                      (254, "Q254 Senken", 102), (512, "Q512 Anfahren", 116)):
+    for q, lab, y in ((253, _t("Q253 Vorpositionieren"), 60), (207, _t("Q207 Fräsen"), 74), (206, _t("Q206 Bohren"), 88),
+                      (254, _t("Q254 Senken"), 102), (512, _t("Q512 Anfahren"), 116)):
         if q in hl:
             s.text(x0 + 4, y - 30, lab, HL, 12, "bold", "start")
     if {202, 257, 256, 258} & hl:
@@ -608,7 +608,7 @@ def back_bore(hl: set[int], num: int) -> str:
     s.text(cx - ecc - 32, top + 44, "Q251", col, 12, fw, "end")
     if {214, 336} & hl:
         s.leader(cx - ecc, top + 20, x0 + 4, top + 40, _t("Q214 Richtung / Q336 Spindelwinkel"), {214, 336})
-    for q, lab, y in ((253, "Q253 Vorpositionieren", 40), (254, "Q254 Senken", 54), (255, "Q255 Verweilzeit", 68)):
+    for q, lab, y in ((253, _t("Q253 Vorpositionieren"), 40), (254, _t("Q254 Senken"), 54), (255, _t("Q255 Verweilzeit"), 68)):
         col, w, fw = s.c(q)
         s.text(x0 + 4, y, lab, col, 11, fw, "start")
     return s.svg(_t('Zyklus {0}').format(num))
@@ -636,9 +636,9 @@ def ocm_boundary(hl: set[int], num: int) -> str:
     s.text(cx - 6, cy + 18, "Q654", col, 11, fw, "end")
     col, wid, fw = s.c({655, 656})
     s.line(cx, cy, cx + 6, cy - 4, col, max(wid, 1), "3,2")
-    s.text(x := 250, 60, "Q654 Bezug: 0 Figurmitte", s.c(654)[0], 11, s.c(654)[2], "start")
+    s.text(x := 250, 60, _t("Q654 Bezug: 0 Figurmitte"), s.c(654)[0], 11, s.c(654)[2], "start")
     s.text(x, 76, _t("1 Werkstück-Nullpunkt"), s.c(654)[0], 11, s.c(654)[2], "start")
-    s.text(x, 100, "Q655/Q656 Versatz", col, 11, fw, "start")
+    s.text(x, 100, _t("Q655/Q656 Versatz"), col, 11, fw, "start")
     s.text(x, 116, _t("der Begrenzung"), col, 11, fw, "start")
     return s.svg(_t('Zyklus {0}').format(num))
 
@@ -685,15 +685,15 @@ def engrave(hl: set[int], num: int) -> str:
             s.path("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts), stroke=col, sw=max(wid, 1.8))
         s.circle(cx, cy, 3, fill="#444")
     oc = s.c(516)
-    s.text(250, 60, "Q516 Anordnung:", oc[0], 11, oc[2], "start")
-    s.text(250, 76, "0 Gerade", oc[0], 11, oc[2], "start")
+    s.text(250, 60, _t("Q516 Anordnung:"), oc[0], 11, oc[2], "start")
+    s.text(250, 76, _t("0 Gerade"), oc[0], 11, oc[2], "start")
     s.text(250, 92, _t("1 auf Kreisbogen"), oc[0], 11, oc[2], "start")
     s.text(250, 108, _t("2 innerhalb Kreisbogen"), oc[0], 11, oc[2], "start")
     tc = s.c(500)
     s.text(250, 140, "QS500 Text", tc[0], 11, tc[2], "start")
     dc = s.c({201, 202})
-    s.text(250, 164, "Q201 Tiefe,", dc[0], 11, dc[2], "start")
-    s.text(250, 180, "Q202 Zustellung", dc[0], 11, dc[2], "start")
+    s.text(250, 164, _t("Q201 Tiefe,"), dc[0], 11, dc[2], "start")
+    s.text(250, 180, _t("Q202 Zustellung"), dc[0], 11, dc[2], "start")
     return s.svg(_t('Zyklus {0}').format(num))
 
 

@@ -1,0 +1,99 @@
+# User interface layout
+
+[← Contents](README.md)
+
+![Programming](bilder/programmieren.png)
+
+The user interface is divided into fixed areas:
+
+| Area | Position | Content |
+|---|---|---|
+| **Control bar** | left | Back, the operating modes (Start, Files, Tables, Programming, Manual, Program run), below them Status, Calculator, on-screen keyboard, Settings and the clock |
+| **Information bar** | top | active operating mode and application, status fields (machine, program, T, S, F, overrides, TCPM), control (LinuxCNC or simulation), messages (bell), help **?** |
+| **Application bar** | below the information bar | tabs of the applications of the operating mode (e.g. *Manual operation · MDI · Reference axes*) or of the open programs; on the right the **Workspaces** menu |
+| **Workspaces** | centre | positions, program, form, simulation, status, tables … – arranged in columns |
+| **Function bar** | bottom | buttons of the active application (like the soft keys) |
+| **Manufacturer bar** | right | E-STOP, machine ON, spindle, coolant, override controls F% / FMAX / S%, **NC start**, **NC stop** |
+
+## Operating modes
+
+| Operating mode | Applications | Used for |
+|---|---|---|
+| Start | Start menu | tiles to the operating modes, machine info |
+| Files | File manager | create programs, open them (→ Programming) or select them (→ Program run), change folders; on the left favorites (★), recent files and trash |
+| Tables | Tool management, pocket table, cutting data, datums | [Tables](06_tabellen.md) |
+| Programming | one tab per open program | [Programming](02_programmieren.md), [Simulation](03_simulation.md) |
+| Manual | Manual operation, MDI, Reference axes | [Manual operation](04_manuell.md) |
+| Program run | Program run | [Program run](05_programmlauf.md) |
+
+## Adjusting workspaces
+
+* Every workspace has **□** (maximize / restore) and **×** (hide) at its top right.
+* **Workspaces ▾** in the application bar shows and hides workspaces.
+* The column widths can be dragged at the dividing lines.
+
+## Messages
+
+Errors (e.g. translation errors, limit switches, LinuxCNC error messages) appear briefly in the
+status line at the bottom and stay in the list behind the **bell** in the information bar.
+
+## Settings
+
+**Settings** in the control bar opens the settings with several tabs:
+
+- **Appearance**: light / dark mode, font size and language. Takes effect immediately, the language
+  after the user interface has been restarted. Related start options in [Setup](09_einrichten.md).
+- **Operation**: personal settings that every user chooses for themselves. They are stored in
+  `~/.config/lcnc-cyclo/einstellungen.json`, not in the machine configuration.
+  - *Apply tool length automatically in manual mode (G43)*: if a tool is loaded but its length
+    compensation is not active (e.g. after switching on), Cyclo switches on G43 in manual mode.
+    The position display then always shows the tool tip, as on a TNC. Switched off (default), the
+    LinuxCNC behaviour applies: until the first TOOL CALL or G43 the display refers to the spindle
+    nose. When a datum is set in Z, the tool length is always taken into account.
+- **Display**:
+  - *Show system load in the bottom right corner*: three lines below NC stop, updated every
+    second. **RT** is the average load of the isolated real-time cores (`isolcpus`), **GUI** that
+    of the other cores on which the user interface runs, **RAM** the memory in use. Yellow from
+    60 %, red from 85 %. The tooltip shows the core numbers and the load per core. Without isolated
+    cores RT shows a dash.
+- **CAD**:
+  - *SolidCraft (path to solidcraft-cli)* – optional; only with this entry does Programming offer
+    the [CAD model](02_programmieren.md#cad-model-step) workspace. Empty = off.
+  - *Orbit around*: pivot point when rotating the CAD view with the mouse – *Under the cursor*
+    (default; next to the model the model centre) or always the *Model centre*.
+  - *Rotation style*: *Free* (default; the model follows the mouse in every direction, even upside
+    down) or *Turntable* (dragging horizontally rotates about the vertical axis, Z stays up).
+- **Machine**: machine parameters, diagnostics (HAL plan, HAL tools) and test of the machine
+  keyboard.
+
+## Switching off
+
+**Off** (at the bottom of the control bar) restarts the user interface or LinuxCNC or shuts down
+the computer – see [Setup](09_einrichten.md#switching-off-and-restarting).
+
+## Manufacturer bar
+
+| Key | Effect |
+|---|---|
+| E-STOP | releases or sets the emergency stop (LinuxCNC `estop`) |
+| Machine | machine on / off |
+| Spindle ↻ / Spindle 0 | spindle clockwise at manual speed (1000 rpm) / off; other speeds via *S…* in manual operation |
+| Coolant | coolant on / off |
+| F% · FMAX · S% | feed rate, rapid traverse and spindle speed override |
+| NC start | in program run: start or continue the program; in MDI: execute the block |
+| NC stop | first a hold (pause), pressing it a second time aborts |
+
+
+## Favorites, recent files, trash
+
+In **Files** there are three lists to the left of the folder tree:
+
+- **★ Favorites** – select a file and press **Favorite ☆/★**; pressing it again removes it.
+- **🕘 Recent files** – the programs opened or selected in program run most recently (25).
+- **🗑 Trash** – **Delete** moves files here. **Restore** puts them back in their old place (if the
+  name is already taken there, with the suffix “(wiederhergestellt)”). They are only gone for good
+  after **Empty trash**.
+
+Double-clicking in favorites and recent files opens the program. Everything is kept in the working
+folder of the user interface (`[CYCLO] WORK_DIR`, default `~/.lcnc-cyclo`: `dateien.json`,
+`papierkorb/`).

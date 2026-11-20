@@ -1,0 +1,165 @@
+# Manual operation
+
+[← Contents](README.md)
+
+The **Manual** operating mode has three applications: **Manual operation**, **MDI** and
+**Reference axes**.
+
+## Reference axes
+
+After switching on the machine: *All axes* or *Axis X / Y / …* individually. Axes that have not
+been referenced show the sign ⊘ in the positions.
+
+## Manual operation
+
+![Manual operation with Set datum](bilder/bezugspunkt_setzen.png)
+
+* **Positions** – axis values in large digits; choice of display: *ACTL* (workpiece coordinates),
+  *NOML*, *RFACTL* (machine coordinates), *DIST* (distance to go). The active datum is shown at the
+  top, e.g. `⌖ 0 (G54)`. Below it tool, length, spindle speed, feed rate.
+* **Status** – program, state, operating mode, datum, overrides, TCPM; tabs POS, TOOL, CYC/GM.
+* **Simulation** – follows the machine.
+
+Function bar:
+
+| Button | Effect |
+|---|---|
+| Step | *continuous* or increment 1 / 0.1 / 0.01 / 0.001 mm |
+| X− X+ Y− … | jogging: keep pressed (continuous) or one step |
+| T… | load a tool (`T n M6 G43`) |
+| S… | switch on the spindle with a speed |
+| Set datum | shows/hides the *Set datum* area |
+| Datum management | jumps to the [datum table](06_tabellen.md#bezugspunkte) |
+
+### Set datum
+
+1. Move the tool to the reference edge or face (touch off, edge finder, gauge).
+2. In the **Set datum** area enter, in the field of the axis, the value that the **current
+   position** is to have – e.g. `X = −5` with a 10 mm edge finder at the left edge, or `Z = 0` on
+   the surface.
+3. **Set X** (or Enter in the field). The **0** key sets the axis to 0 immediately, *X Y Z = 0* all
+   three, *Apply all entries* all fields that have been filled in.
+
+In Z the **tool tip** applies: the length of the loaded tool is taken into account.
+
+The value is written into the **active datum** or – selection *In datum* at the top – into another
+row of the datum table without activating it. Technically this is `G10 L20`; afterwards the values
+are in the table and in LinuxCNC.
+
+Prerequisite: machine switched on, no program active (LinuxCNC also requires referenced axes).
+
+## Probing
+
+![Probing](bilder/antasten.png)
+
+Measuring with a switching touch probe (3D probe) and setting the datum. Prerequisites: machine
+switched on and referenced, touch probe loaded (*Load touch probe*, tool `[CYCLO] PROBE_TOOL`,
+default **99**, type *Touch probe* in [tool management](06_tabellen.md#tool-management)), probe input
+connected to `motion.probe-input` in HAL.
+
+**Procedure:** move the probe by hand in front of / above the measuring point → select the
+measuring method → parameters → *Start probing*. The result appears on the right. Enter nominal
+values, tick the axes, select the datum → *Set datum*.
+
+| Method | Start position | Result |
+|---|---|---|
+| Position / edge | in front of the face, direction X±, Y±, Z− | position of the face |
+| Corner, outside | diagonally outside the corner, below the top edge | X and Y of the corner (offset = how far the probe moves along the face before each measurement) |
+| Corner, inside | in the pocket near the corner | X and Y of the corner |
+| Center of bore | roughly in the centre, at measuring depth | centre X/Y and diameter (3 or 4 points) |
+| Center of boss | above the centre, above the boss | as above; give the approximate diameter, lowering and set-up clearance |
+| Center of slot / web | in the slot or above the web | centre in X or Y and width |
+| Center of rectangular pocket / boss | in the pocket or above the boss | centre X/Y, width X and Y |
+| Rotation from edge | in front of the edge; second point at *Distance* along the edge | angle of the edge, can be applied as basic rotation (ROT) |
+| Calibrate touch probe | in the ring gauge (ring Ø) or above a face of known height | effective ball radius or length error; *Save calibration* writes R or L into tool management |
+
+Measuring uses `G38.2`, positioning `G38.3`: if the probe makes unexpected contact while
+positioning, the machine stops and probing is aborted. After every contact the probe moves back by
+the *Retract*. In X/Y the ball radius is taken into account (tool management R+DR), in Z the
+underside of the ball measures (length L to the underside of the ball). *Cancel* or NC stop end
+probing immediately.
+
+Measure and apply the **rotation** first, then the corner or centre – a changed basic rotation
+rotates the coordinate system about the datum.
+
+Settings (INI, section `[CYCLO]`):
+
+| Entry | Default | Meaning |
+|---|---|---|
+| `PROBE_TOOL` | 99 | tool number of the touch probe |
+| `PROBE_FEED` | 100 | probing feed rate mm/min |
+| `PROBE_FAST` | 1000 | positioning feed rate mm/min |
+| `PROBE_SEARCH` | 20 | maximum probing distance mm |
+| `PROBE_RETRACT` | 2 | retract mm |
+
+## AMC – Automated Machine Calibration (calibration set-up and kinematics)
+
+![AMC](bilder/kalibrieren.png)
+
+Tab **AMC** (last tab in manual operation).
+
+Measuring the machine kinematics on a calibration sphere – for a B swivel head the pivot length
+(spindle nose to B axis of rotation) and the B zero point. The calibration set-up consists of an
+aluminium block with a reference face and a calibration sphere on a stem; it appears in the machine
+view of the simulation (before it has been measured, in the middle of the table). The steps on the
+left are worked through in order, completed steps get a ✓. Everything is stored in
+`kalibrieraufbau.json` next to the tool database.
+
+1. **Describe the set-up:** block X/Y/Z, reference face (position and size on the block), mill off
+   by, sphere diameter (from the calibration certificate), sphere centre above the block corner
+   X−/Y−/top edge, stem. The page warns if the sphere or stem is inside the reference face.
+2. **Measure the set-up:** probe corner X−/Y− and top edge, then *Set datum on block corner*.
+3. **Mill the reference face:** select the calibration cutter (measured, from tool management),
+   S/F come from the cutting data for aluminium. The program `KALIBRIERUNG_PLANEN.h` (cycle 233) is
+   generated and selected in program run. After milling, *Face is milled* – its height is now
+   known exactly.
+4. **Probe length:** probe above the milled face, *Measure length*, *Save calibration* – L of the
+   probe in tool management is corrected.
+5. **Probe on the sphere:** probe centrally above the sphere, *Probe sphere* (top, four points on
+   the equator, top again). Result: sphere centre and effective probe radius; *Save probe radius*
+   and repeat once.
+6. **Kinematics:** the sphere is measured at several B angles with TCP.
+   *Automatic measurement:* enter the B angles (B=0 is always measured as well), the set-up
+   clearance for swivelling and the approach height above the sphere. For each angle the control
+   moves up to the set-up clearance with TCP (M128), swivels B, positions above the sphere centre
+   from step 5, lowers to the approach height with collision monitoring (G38.3) and probes the
+   sphere; at the end back to B0 and TCP off (M129). Angles outside the travel range are rejected.
+   *Cancel* or NC stop end the procedure immediately.
+   *By hand:* TCP on, swivel B, probe above the sphere, *Measure sphere at current B*.
+   *Evaluate* (immediately with the automatic procedure) shows the correct pivot length, the error
+   of the B zero point, the residual error and the drift in Y.
+
+The values are currently displayed and stored in the log; enter them by hand in HAL (pivot length)
+or the INI (`HOME_OFFSET` of the B axis). With large B angles make sure that the probe shank does not
+touch the sphere.
+
+## MDI
+
+MDI executes single blocks, either in **Dialog** or directly in **LinuxCNC G-code** – switch
+*Dialog | G-code* in the function bar.
+
+![MDI dialog](bilder/mdi_dialog.png)
+
+**Dialog:** the MDI program `$mdi.h` is edited as in Programming (function keys, dialog).
+**NC start** or *Execute block* executes the block under the cursor.
+
+![MDI G-code](bilder/mdi_gcode.png)
+
+**G-code:**
+
+* The MDI program `$mdi.ngc` contains any LinuxCNC blocks. **NC start** executes the cursor line,
+  with selected lines all selected lines one after the other. Comment lines are skipped.
+* The **MDI line** at the bottom executes an input immediately with **Enter** – e.g. `G54`,
+  `G28.1`, `G0 G53 Z0`, `G10 L20 P0 Z0`, `M19 R0`. Separate several blocks with `;`. ↑/↓ scrolls
+  through the history, a double-click on a history entry puts it into the line.
+
+Examples of direct G-code:
+
+| Input | Effect |
+|---|---|
+| `G54` … `G59.3` | activate datum 0 … 8 |
+| `G10 L20 P0 X0 Y0` | the current position becomes X0 Y0 in the active datum |
+| `G10 L2 P2 X100 Y50 Z-300` | set datum 1 (G55) directly |
+| `G28.1` / `G28` | store the current position as reference point / move to it |
+| `G0 G53 Z0` | to Z0 in machine coordinates |
+| `T3 M6 G43` | load tool 3 with length compensation |

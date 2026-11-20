@@ -3,10 +3,12 @@
 
     python3 tools/make_help.py            # alles
     python3 tools/make_help.py --zyklen   # nur Zyklenreferenz (ohne Qt-Fenster)
+    python3 tools/make_help.py --lang en  # englische Hilfe (doc/help/en)
 
 Die Oberfläche läuft dafür offscreen mit der Simulation ohne LinuxCNC und dem
-Maschinenmodell der Mikron VCE 1000. Ergebnis in ``doc/hilfe`` (Markdown, liest GitHub und
-die Hilfe in der Oberfläche).
+Maschinenmodell der Mikron VCE 1000. Ergebnis in ``doc/hilfe`` bzw. ``doc/help/<sprache>``
+(Markdown, liest GitHub und die Hilfe in der Oberfläche). Die übrigen Seiten sind von Hand
+geschrieben; die englischen haben dieselben Dateinamen und festen Anker wie die deutschen.
 """
 
 from __future__ import annotations
@@ -24,6 +26,25 @@ sys.path.insert(0, ROOT)
 HELP = os.path.join(ROOT, "doc", "hilfe")
 IMG = os.path.join(HELP, "bilder")
 EX = os.path.join(ROOT, "examples")
+LANG = "de"
+
+
+def set_lang(lang: str):
+    """Sprache der Oberfläche und Zielordner festlegen – vor dem Laden der Oberflächenmodule."""
+    global HELP, IMG, LANG
+    from cyclo import i18n
+
+    LANG = i18n.set_language(lang)
+    if LANG != lang:
+        sys.exit(f"Sprache {lang!r} nicht vorhanden (cyclo/locale/{lang}.po)")
+    if LANG != "de":
+        HELP = os.path.join(ROOT, "doc", "help", LANG)
+        IMG = os.path.join(HELP, "bilder")
+
+
+def L(de: str, en: str) -> str:
+    """Beispieldaten in den Bildschirmfotos passend zur Sprache."""
+    return en if LANG == "en" else de
 
 
 # --------------------------------------------------------------------- Bildschirmfotos
@@ -175,9 +196,9 @@ def screenshots():
     be.home(-1)
     be.state.machine[:3] = [470.0, 241.0, -420.0]
     c.write_preset(0, {"X": 460.0, "Y": 231.0, "Z": -579.0})
-    c.presets.set_doc(0, "Schraubstock Mitte")
+    c.presets.set_doc(0, L("Schraubstock Mitte", "Vise centre"))
     c.write_preset(1, {"X": 120.0, "Y": 40.0, "Z": -560.0})
-    c.presets.set_doc(1, "Spannplatte links")
+    c.presets.set_doc(1, L("Spannplatte links", "Fixture plate left"))
     w._goto_presets()
     shot("bezugspunkte")
     # Manuell: Bezugspunkt setzen, MDI
@@ -287,10 +308,16 @@ def cycles():
     from cyclo.gui.helpimages import help_svg
     from cyclo.dialog.cycles import IMPLEMENTED, REGISTRY
 
-    from zyklen_texte import CHAPTER_ORDER, TEXTS
+    if LANG == "en":
+        from zyklen_texte_en import CHAPTER_ORDER, CHAPTER_NAMES, HEAD, KINDS, TEXTS
+    else:
+        from zyklen_texte import CHAPTER_ORDER, TEXTS
+        CHAPTER_NAMES = {}
+        HEAD = None
+        KINDS = None
 
     os.makedirs(os.path.join(IMG, "zyklen"), exist_ok=True)
-    out = ["# Zyklen", "",
+    out = HEAD or ["# Zyklen", "",
            "Alle Zyklen, die LCNC-Cyclo in LinuxCNC-G-Code übersetzt. Die Beschreibungen und Bilder sind "
            "eigene Texte und Zeichnungen; Parameternamen, Fragen und Eingabebereiche sind ebenfalls eigene Formulierungen. "
            "Im Formular (Programmieren) zeigt jedes Feld dasselbe Bild mit dem gerade bearbeiteten Maß orange "
@@ -298,36 +325,38 @@ def cycles():
            "Umsetzung: **G-Code-Unterprogramm** = LinuxCNC rechnet zur Laufzeit; **berechnet** = Bahn wird beim "
            "Übersetzen erzeugt und relativ zur Aufrufposition eingebettet; **wirkt sofort** = Koordinaten"
            "umrechnung oder Daten für spätere Zyklen (DEF-aktiv).", ""]
-    kinds = {"ngc": "G-Code-Unterprogramm", "python": "berechnet", "def": "wirkt sofort"}
+    out = list(out)
+    kinds = KINDS or {"ngc": "G-Code-Unterprogramm", "python": "berechnet", "def": "wirkt sofort"}
+    W = (lambda de, en: en) if LANG == "en" else (lambda de, en: de)
     by_chapter: dict[str, list[int]] = {}
     for n in sorted(IMPLEMENTED):
         by_chapter.setdefault(TEXTS.get(n, {}).get("kapitel", REGISTRY[n].chapter), []).append(n)
     order = [c for c in CHAPTER_ORDER if c in by_chapter] + [c for c in by_chapter if c not in CHAPTER_ORDER]
-    out.append("## Übersicht")
+    out.append(W("## Übersicht", "## Overview"))
     out.append("")
     for ch in order:
         links = ", ".join(f"[{n} {REGISTRY[n].name}](#zyklus-{n})" for n in by_chapter[ch])
-        out.append(f"- **{ch}:** {links}")
+        out.append(f"- **{CHAPTER_NAMES.get(ch, ch)}:** {links}")
     out.append("")
     for ch in order:
-        out += [f"## {ch}", ""]
+        out += [f"## {CHAPTER_NAMES.get(ch, ch)}", ""]
         for n in by_chapter[ch]:
             cyc = REGISTRY[n]
             t = TEXTS.get(n, {})
             out += [f'<a id="zyklus-{n}"></a>', "", f"### {n} {cyc.name}", ""]
-            out.append(t.get("text", "").strip() or "*(Beschreibung folgt)*")
+            out.append(t.get("text", "").strip() or W("*(Beschreibung folgt)*", "*(description to follow)*"))
             out.append("")
             svg = help_svg(n)
             if svg:
                 path = os.path.join(IMG, "zyklen", f"{n}.svg")
                 with open(path, "w", encoding="utf-8") as fh:
                     fh.write(svg)
-                out += [f"![Zyklus {n}](bilder/zyklen/{n}.svg)", ""]
-            out.append(f"*Umsetzung:* {kinds.get(IMPLEMENTED[n], IMPLEMENTED[n])}"
+                out += [f"![{W('Zyklus', 'Cycle')} {n}](bilder/zyklen/{n}.svg)", ""]
+            out.append(f"*{W('Umsetzung', 'Implementation')}:* {kinds.get(IMPLEMENTED[n], IMPLEMENTED[n])}"
                        + (f" – {t['hinweis']}" if t.get("hinweis") else ""))
             out.append("")
             if cyc.params:
-                out += ["| Parameter | Bedeutung | Eingabe |", "|---|---|---|"]
+                out += [W("| Parameter | Bedeutung | Eingabe |", "| Parameter | Meaning | Input |"), "|---|---|---|"]
                 for p in cyc.params:
                     q = f"QS{p.q}" if p.mode == "text" else f"Q{p.q}"
                     rng = (p.range or "").replace("|", "/")
@@ -336,18 +365,20 @@ def cycles():
                     out.append(f"| {q} | {p.label} | {rng} |")
                 out.append("")
             if t.get("beispiel"):
-                out += ["Beispiel:", "", "```", t["beispiel"].strip("\n"), "```", ""]
+                out += [W("Beispiel:", "Example:"), "", "```", t["beispiel"].strip("\n"), "```", ""]
     with open(os.path.join(HELP, "07_zyklen.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(out))
-    print(f"  07_zyklen.md ({len(IMPLEMENTED)} Zyklen)")
+    print(f"  {os.path.relpath(HELP, ROOT)}/07_zyklen.md ({len(IMPLEMENTED)} Zyklen)")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--zyklen", action="store_true", help="nur Zyklenreferenz")
     ap.add_argument("--bilder", action="store_true", help="nur Bildschirmfotos")
+    ap.add_argument("--lang", default="de", help="Sprache: de (doc/hilfe) oder en (doc/help/en)")
     a = ap.parse_args()
     sys.path.insert(0, HERE)
+    set_lang(a.lang)
     if not a.bilder:
         cycles()
     if not a.zyklen:

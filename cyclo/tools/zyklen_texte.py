@@ -93,12 +93,31 @@ Nenndurchmesser Q335."""),
 Rechtecktasche Q218 × Q219 mit Eckenradius Q220 und Drehlage Q224. Schruppen spiralförmig
 von innen nach außen mit Bahnüberlappung Q370, Eintauchen nach Q366 (senkrecht, helix- oder
 pendelnd mit dem Eintauchwinkel des Werkzeugs), Schlichten von Seite (Q368) und Boden (Q369)
-mit Q385. Q215 wählt Schruppen/Schlichten/beides. Lage bezogen auf Q367."""),
+mit Q385. Q215 wählt Schruppen/Schlichten/beides. Lage bezogen auf Q367.
+
+Bahnführung beim Schruppen: Die Helix (Durchmesser knapp unter dem Werkzeugdurchmesser,
+Steigung = Eintauchwinkel des Werkzeugs) beginnt 1 mm über der Oberfläche bzw. über der
+vorigen Ebene. Die Ringe sind über tangentiale S-Bögen verbunden; der Startpunkt jedes Rings
+wandert dabei in Fahrtrichtung weiter, damit keine Marke an einer Stelle entsteht. Innenringe
+haben an den Ecken einen kleinen Mindestradius (6,4 % des Werkzeugradius), weiter außen den
+Eckenradius Q220 minus Abstand zur Wand. Nach jeder Ebene fährt das Werkzeug mit einem Bogen
+tangential nach innen weg und hebt dabei ab. Die Wand wird mit tangentialem An- und
+Abfahrbogen geschlichtet. 253 nutzt dieselbe Bahnführung (Helix am Nutende), 252 eine eigene (siehe dort)."""),
     252: dict(kapitel=T, text="""
-Kreistasche Durchmesser Q223, sonst wie 251."""),
+Kreistasche Durchmesser Q223, sonst wie 251.
+
+Bahnführung beim Schruppen: Die Helix liegt neben der Mitte und endet tangential in der
+Taschenmitte. Von dort läuft eine Spirale aus Halbkreisen nach außen, deren Mittelpunkte
+abwechselnd in der Taschenmitte und um den halben Bahnabstand versetzt liegen. So gibt es
+keine Übergänge zwischen den Bahnen. Außen schließt ein Vollkreis auf der Wandbahn ab, danach
+fährt das Werkzeug mit einem Bogen nach innen weg und hebt dabei ab."""),
     253: dict(kapitel=T, text="""
 Gerade Nut Länge Q218, Breite Q219, gedreht um Q374. Pendelndes oder helixförmiges
-Eintauchen in der Nut, Schlichten der Wände."""),
+Eintauchen in der Nut, Schlichten der Wände.
+
+Bahnführung beim Schruppen: Die Helix sitzt am Ende der Nut-Mittellinie und endet tangential in
+einer dünnen Schleife um die Mittellinie. Von dort führt ein S-Bogen auf die Wandbahn; danach
+fährt das Werkzeug mit einem Bogen nach innen weg und hebt dabei ab."""),
     254: dict(kapitel=T, text="""
 Runde Nut auf einem Teilkreis (Mitte Q216/Q217, Teilkreisdurchmesser Q375, Startwinkel Q376,
 Öffnungswinkel Q248), Breite Q219. Mehrere Nuten mit Winkelschritt Q378 und Anzahl Q377."""),
@@ -164,9 +183,20 @@ Q385 geschlichtet (runde Nutenden)."""),
 Konturtaschen-Daten für freie Konturen aus Zyklus 14: Oberfläche Q203, Tiefe Q201, Aufmaße Q368/
 Q369, Sicherheitshöhe Q260. Q569 = 1: die erste Kontur ist die Begrenzung (offene Tasche)."""),
     272: dict(kapitel=O, text="""
-Konturtasche räumen: Material im Bereich (Figur oder Kontur) wird mit konstanter Eingriffsbreite
-(Q370 × Werkzeugradius) ausgeräumt, Eintauchen helixförmig mit dem Eintauchwinkel des
-Werkzeugs, bei offener Begrenzung von außen.""",
+Konturtasche räumen: Material im Bereich (Figur oder Kontur) wird adaptiv mit gleichbleibender
+Eingriffsbreite (höchstens Q370 × Werkzeugradius) ausgeräumt.
+
+- Geschlossene Tasche: Helix im Mittelpunkt des größten freien Kreises (Durchmesser knapp unter
+  dem Werkzeugdurchmesser, Steigung = Eintauchwinkel des Werkzeugs), danach eine Spirale nach
+  außen, bis sie die Wand berührt.
+- Offene Begrenzung: Eintauchen neben dem Rohteil, kein Eintauchen ins Material.
+- Restmaterial (Ecken, Engstellen, um Inseln): Fräsbahnen als wachsende Fronten. Jede neue Front
+  liegt höchstens Q370 × R vor dem bereits geräumten Bereich, so bleibt der Eingriff auch in
+  Ecken und schmalen Bereichen begrenzt – kein Vollnutschnitt.
+- Aus- und Einfahren tangential über Bögen (Radius 0,2 × R, mindestens 0,5 mm): beim Ausfahren
+  0,2 mm anheben, die Verbindung durch geräumte Fläche aus Bogen–Gerade–Bogen, beim Einfahren
+  wieder auf Tiefe absenken. Nur wenn kein Weg durch geräumte Fläche führt, über den
+  Sicherheitsabstand – dann schräg oder im Bogen auf Tiefe statt senkrecht.""",
               hinweis="Annäherung: Versatzbahnen statt der echten Trochoidalbahn"),
     273: dict(kapitel=O, text="""
 Boden schlichten: Boden auf Endmaß, Seitenaufmaß bleibt stehen."""),

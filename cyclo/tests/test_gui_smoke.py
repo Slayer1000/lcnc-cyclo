@@ -167,19 +167,79 @@ def test_help_opens_context_page(tmp_path):
     d.close()
 
 
+def _help_dirs():
+    from cyclo.gui.help import HELP_DIR, HELP_ROOT
+
+    langs = sorted(d for d in os.listdir(HELP_ROOT) if os.path.isdir(os.path.join(HELP_ROOT, d)))
+    return [HELP_DIR] + [os.path.join(HELP_ROOT, d) for d in langs]
+
+
+def _anchors(md_text):
+    """IDs, die das Hilfe-Fenster als Sprungziel kennt: feste <a id> und Überschriften (toc)."""
+    import re as _re
+
+    import markdown
+
+    html = markdown.markdown(md_text, extensions=["tables", "fenced_code", "toc"])
+    return set(_re.findall(r'<a id="([^"]+)"', md_text)) | set(_re.findall(r'<h[1-6] id="([^"]+)"', html))
+
+
 def test_help_pages_and_images_exist():
     import re as _re
 
     from cyclo.gui.help import HELP_DIR
     from cyclo.dialog.cycles import IMPLEMENTED
 
-    pages = sorted(f for f in os.listdir(HELP_DIR) if f.endswith(".md"))
-    text = {p: open(os.path.join(HELP_DIR, p), encoding="utf-8").read() for p in pages}
-    for p, t in text.items():
-        for target in _re.findall(r"\]\(([^)#]+\.(?:md|png|svg))", t):
-            assert os.path.exists(os.path.join(HELP_DIR, target)), (p, target)
-    for n in IMPLEMENTED:
-        assert f'<a id="zyklus-{n}"></a>' in text["07_zyklen.md"], n
+    pytest.importorskip("markdown")
+    de_pages = sorted(f for f in os.listdir(HELP_DIR) if f.endswith(".md"))
+    for d in _help_dirs():
+        pages = sorted(f for f in os.listdir(d) if f.endswith(".md"))
+        assert pages == de_pages, d       # jede Sprache hat dieselben Seiten
+        text = {p: open(os.path.join(d, p), encoding="utf-8").read() for p in pages}
+        anchors = {p: _anchors(t) for p, t in text.items()}
+        for p, t in text.items():
+            for target, _, anchor in _re.findall(r"\]\(([^)#\s]*\.(?:md|png|svg))?(#([^)\s]+))?\)", t):
+                if not target and not anchor:
+                    continue
+                path = os.path.normpath(os.path.join(d, target)) if target else os.path.join(d, p)
+                assert os.path.exists(path), (d, p, target)
+                if anchor and path.endswith(".md"):
+                    have = anchors[os.path.basename(path)] if os.path.dirname(path) == d else _anchors(open(path, encoding="utf-8").read())
+                    assert anchor in have, (d, p, target, anchor)
+        for n in IMPLEMENTED:
+            assert f'<a id="zyklus-{n}"></a>' in text["07_zyklen.md"], (d, n)
+        # Sprungziele aus der Oberfläche (F1 / ?)
+        assert "bezugspunkte" in anchors["06_tabellen.md"], d
+
+
+def test_help_language(tmp_path):
+    """Hilfe in der Sprache der Oberfläche, fehlende Seite deutsch, Sprung zwischen den Sprachen."""
+    from PyQt5 import QtCore
+
+    from cyclo import i18n
+    from cyclo.gui import help as h
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    old = i18n.current()
+    try:
+        i18n.set_language("en")
+        assert h.help_dir() == os.path.join(h.HELP_ROOT, "en")
+        assert h.page_path("04_manuell.md").startswith(os.path.join(h.HELP_ROOT, "en"))
+        assert h.page_path("gibt_es_nicht.md").startswith(h.HELP_DIR)
+        d = h.HelpDialog()
+        d.show_page("06_tabellen.md", "bezugspunkte")
+        assert "datum table" in d.view.toPlainText()
+        d._link(QtCore.QUrl("../../hilfe/README.md"))
+        assert d.current_path == os.path.join(h.HELP_DIR, "README.md")
+        d._link(QtCore.QUrl("../help/en/README.md"))
+        assert d.current_path == os.path.join(h.HELP_ROOT, "en", "README.md")
+        d._link(QtCore.QUrl("02_programmieren.md#structure"))
+        assert d.current_path == os.path.join(h.HELP_ROOT, "en", "02_programmieren.md")
+        d.close()
+        i18n.set_language("de")
+        assert h.help_dir() == h.HELP_DIR
+    finally:
+        i18n.set_language(old)
 
 
 def test_simulation_travel_envelope(tmp_path):

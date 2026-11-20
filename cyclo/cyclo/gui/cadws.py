@@ -14,8 +14,8 @@ import numpy as np
 from PyQt5.QtCore import QPointF, QThread, Qt, pyqtSignal
 from PyQt5.QtGui import QColor, QImage, QPainter, QPen, QPolygonF
 from PyQt5.QtWidgets import (
-    QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
-    QPushButton, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
+    QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFrame, QGroupBox, QHBoxLayout, QLabel,
+    QPushButton, QSizePolicy, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
 from .. import prefs
@@ -488,15 +488,19 @@ class CadWS(Workspace):
         sl.addWidget(self.place_btn)
         g = QGroupBox()
         self.place_box = g
-        fl = QFormLayout(g)
-        fl.setRowWrapPolicy(QFormLayout.WrapLongRows)   # schmale Seitenleiste: Feld unter die Beschriftung
-        fl.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
+        fl = QVBoxLayout(g)                 # schmale Seitenleiste: Beschriftung über dem Feld
+        fl.setSpacing(4)
         self._prow = {}
 
         def addrow(key, label, w):
-            lab = QLabel(label)
-            fl.addRow(lab, w)
-            self._prow[key] = (lab, w)
+            row = QWidget()
+            rl_ = QVBoxLayout(row)
+            rl_.setContentsMargins(0, 0, 0, 0)
+            rl_.setSpacing(1)
+            rl_.addWidget(QLabel(label))
+            rl_.addWidget(w)
+            fl.addWidget(row)
+            self._prow[key] = (row, row)    # ausgeblendete Zeilen nehmen keinen Platz
 
         self.orient = QComboBox()
         for k, t in ORIENT_TEXT:
@@ -544,6 +548,8 @@ class CadWS(Workspace):
             for code, t in zip("lch", texts):
                 c.addItem(_t(t), code)
             c.setCurrentIndex(2 if i == 2 else 0)
+            c.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+            c.setMinimumWidth(50)
             bl.addWidget(c)
             self.boxpt.append(c)
         addrow("boxpt", _t("Punkt"), bw)
@@ -568,6 +574,8 @@ class CadWS(Workspace):
             s.setRange(-10000, 10000)
             s.setDecimals(3)
             s.setPrefix(f"{a} ")
+            s.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+            s.setMinimumWidth(50)
             rl.addWidget(s)
             self.off.append(s)
         addrow("off", _t("liegt bei"), row)
@@ -578,13 +586,27 @@ class CadWS(Workspace):
             c.currentIndexChanged.connect(lambda _i: self._origin_changed())
         for s in self.off:
             s.valueChanged.connect(lambda _v: self._placement_changed())
-        bstock = QPushButton(_t("Rohteil (BLK FORM) aus Modell…"))
+        bstock = QPushButton(_t("Rohteil aus Modell…"))
         bstock.setToolTip(_t("Rohteil als relativen Quader (Modell + Aufmaß) oder Quader fester Größe "
                              "um das Modell legen, mit Vorschau"))
         bstock.clicked.connect(self.stock_from_model)
-        fl.addRow(bstock)
-        sl.addWidget(g)
-        g.hide()
+        bstock.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+        bstock.setMinimumWidth(60)
+        fl.addWidget(bstock)
+        from PyQt5.QtWidgets import QScrollArea
+
+        for cb in g.findChildren(QComboBox):          # Klapplisten dürfen schmal werden
+            cb.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            cb.setMinimumContentsLength(4)
+
+        # Lage in einem Rollbereich: bei wenig Höhe rollt er, statt die Felder zusammenzuquetschen
+        self.place_scroll = QScrollArea()
+        self.place_scroll.setWidget(g)
+        self.place_scroll.setWidgetResizable(True)
+        self.place_scroll.setFrameShape(QFrame.NoFrame)
+        self.place_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        sl.addWidget(self.place_scroll)
+        self.place_scroll.hide()
         self._place_rows()
         self._place_summary()
 
@@ -597,6 +619,7 @@ class CadWS(Workspace):
         self.tree.header().setSectionResizeMode(1, QHeaderView.ResizeToContents)
         self.tree.header().setStretchLastSection(False)
         self.tree.itemClicked.connect(self._tree_clicked)
+        self.tree.setMinimumHeight(120)
         sl.addWidget(self.tree, 1)
         self.info = QLabel(_t("Fläche im Modell anklicken oder in der Liste wählen"))
         self.info.setWordWrap(True)
@@ -605,6 +628,8 @@ class CadWS(Workspace):
         self.cycle = CycleChooser()
         self.cycle.setToolTip(_t("Zyklus für die gewählte Geometrie"))
         r2.addWidget(self.cycle, 1)
+        self.cycle.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)   # langer Zyklusname drückt den Knopf nicht weg
+        self.cycle.setMinimumWidth(80)
         self.btn_insert = QPushButton(_t("Ins Programm"))
         self.btn_insert.setMinimumHeight(36)
         self.btn_insert.setToolTip(_t("Zyklus mit den Werten aus dem Modell hinter dem Cursorsatz einfügen"))
@@ -719,6 +744,12 @@ class CadWS(Workspace):
         self._place_rows()
         self._place_summary()
 
+    def _fit_place(self):
+        """Rollbereich so hoch wie der Inhalt (höchstens), die Geometrieliste bekommt den Rest."""
+        if hasattr(self, "place_scroll"):
+            self.place_box.adjustSize()
+            self.place_scroll.setMaximumHeight(self.place_box.sizeHint().height() + 2)
+
     def _place_rows(self):
         o, org = self.orient.currentData(), self.origin.currentData()
         need = {"model": "", "zx": "zx", "zy": "zy", "xy": "xy"}[o]
@@ -729,6 +760,7 @@ class CadWS(Workspace):
         for k, (lab, w) in self._prow.items():
             lab.setVisible(vis.get(k, True))
             w.setVisible(vis.get(k, True))
+        self._fit_place()
 
     def _start_pick(self, target, on):
         for k, b in self.pick_btn.items():     # immer nur eine Auswahl aktiv
@@ -853,7 +885,8 @@ class CadWS(Workspace):
             self._placement_changed()
 
     def _toggle_place(self, on):
-        self.place_box.setVisible(on)
+        self.place_scroll.setVisible(on)
+        self._fit_place()
         self.place_btn.setArrowType(Qt.DownArrow if on else Qt.RightArrow)
 
     def _place_summary(self):

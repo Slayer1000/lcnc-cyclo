@@ -489,7 +489,7 @@ def test_gui_cad_workspace(tmp_path, monkeypatch):
     ws.off[0].setValue(0.0)
     # Werkstück-Koordinatensystem: Seitenfläche als Z-Achse anklicken → Teil liegt auf der Seite
     ws.orient.setCurrentIndex(ws.orient.findData("zx"))
-    assert ws.pick_btn["z"].isVisibleTo(ws) or not ws.place_box.isVisible()
+    assert ws.pick_btn["z"].isVisibleTo(ws.place_box)
     side = next(f for f in ws.model.faces if f.kind == "plane" and f.normal[1] < -0.999)
     ws.pick_btn["z"].setChecked(True)
     ws._picked(side.gid, False)

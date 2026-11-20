@@ -57,8 +57,13 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
     auf denen die Oberfläche läuft, **RAM** der belegte Arbeitsspeicher. Gelb ab 60 %, rot ab
     85 %. Der Tooltip zeigt die Kernnummern und die Last je Kern. Ohne isolierte Kerne steht bei
     RT ein Strich.
-- **CAD**: *SolidCraft (Pfad zu solidcraft-cli)* – optional; erst mit diesem Eintrag gibt es in
-  Programmieren den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step). Leer = aus.
+- **CAD**:
+  - *SolidCraft (Pfad zu solidcraft-cli)* – optional; erst mit diesem Eintrag gibt es in
+    Programmieren den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step). Leer = aus.
+  - *Umkreisen um*: Drehpunkt beim Drehen der CAD-Ansicht mit der Maus – *Unter dem Cursor*
+    (Vorgabe; neben dem Modell die Modellmitte) oder immer die *Modellmitte*.
+  - *Drehstil*: *Frei* (Vorgabe; das Modell folgt der Maus in jede Richtung, auch über Kopf) oder
+    *Drehteller* (waagrecht ziehen dreht um die senkrechte Achse, Z bleibt oben).
 - **Maschine**: Maschinenparameter, Diagnose (HAL-Plan, HAL-Werkzeuge) und Test der
   Maschinentastatur.
 

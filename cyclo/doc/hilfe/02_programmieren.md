@@ -147,7 +147,7 @@ Beschreibung aller Zyklen: [Zyklen](07_zyklen.md).
 
 ## CAD-Modell (STEP)
 
-![CAD-Modell: Bohrungen und Kontur-Tasche aus dem Modell übernommen](bilder/cad_modell.png)
+![CAD-Modell: Lage aufgeklappt, Bohrungen und Rechtecktasche übernommen, Außenkontur gewählt](bilder/cad_modell.png)
 
 Optional: Ist **SolidCraft** installiert und in den Einstellungen (Reiter **CAD**) der Pfad zu
 `solidcraft-cli` eingetragen, zeigt die Funktionsleiste *CAD-Modell*. Der Arbeitsbereich lädt
@@ -159,9 +159,24 @@ Flächennummern sowie die Art jeder Fläche (Ebene, Zylinder mit Achse und Radiu
 und Programmieren macht Cyclo selbst. Eine einmal geladene Datei wird zwischengespeichert und öffnet
 beim nächsten Mal sofort.
 
+**Ablauf in Kürze.**
+
+1. *CAD-Modell* in der Funktionsleiste einblenden, *Öffnen…* und die STEP-Datei wählen.
+2. *Lage* aufklappen (Zeile oben rechts „Lage: …“) und das Werkstück-Koordinatensystem einstellen:
+   Ausrichtung (welche Seite oben liegt) und Ursprung (wo der Nullpunkt sitzt).
+3. *Rohteil aus Modell…* – Quader, Zylinder oder Rohr um das Teil legen (schreibt `BLK FORM`).
+4. Optional: Ursprung auf *Punkt auf Rohteilrahmen* stellen.
+5. Geometrie im Modell oder in der Liste anklicken, Zyklus wählen, *Ins Programm*. Ist noch kein
+   Programm offen, wird eines angelegt (siehe unten).
+6. Reihenfolge der Bearbeitungen bei Bedarf in der [Gliederung](#gliederung) verschieben, Werte im
+   Formular anpassen, speichern.
+
 **Werkstück-Koordinatensystem (Lage).** Damit Bohrungen, Taschen und Planflächen richtig erkannt
 werden, muss die Werkzeugachse des Programms (+Z) zum Teil passen – auch wenn das Modell in der
-CAD-Datei anders liegt.
+CAD-Datei anders liegt. Die Einstellungen stehen im Bereich *Lage*, der sich mit einem Klick auf die
+Zeile „Lage: …“ auf- und zuklappt; die Zeile selbst zeigt die aktuelle Lage in Kurzform. Ist wenig
+Platz, rollt der Bereich, die Geometrieliste darunter bleibt sichtbar. Jede Änderung wirkt sofort:
+Modell, Nullpunkt-Symbol und erkannte Geometrie werden neu berechnet.
 
 * *Ausrichtung*
   * *Modellausrichtung* – *Werkzeugachse* wählt, welche Modellachse nach oben zeigt.
@@ -177,7 +192,7 @@ CAD-Datei anders liegt.
     vorne/Mitte/hinten, unten/Mitte/oben (Standard: links vorne oben).
   * *Punkt auf Rohteilrahmen* – derselbe Punkt auf dem Rohteil (BLK FORM). Modell und BLK FORM werden
     gemeinsam verschoben, sodass dieser Punkt der Nullpunkt wird. Reihenfolge daher: Ausrichtung,
-    dann *Rohteil (BLK FORM) aus Modell…*, dann Ursprung auf dem Rohteil.
+    dann *Rohteil aus Modell…*, dann Ursprung auf dem Rohteil.
   * *Ausgewählter Punkt* – *Auswählen* und ins Modell klicken: auf einer Bohrung wird die Mitte am
     oberen Ende genommen, sonst der nächste Eckpunkt der Fläche (bis 12 Pixel) oder der Klickpunkt.
   * *Modellursprung* – der Nullpunkt der CAD-Datei.
@@ -192,7 +207,7 @@ Das Mausrad zoomt zum Cursor, die rechte oder mittlere Taste verschiebt. Unter *
 lassen sich *Umkreisen um* (Unter dem Cursor / Modellmitte) und *Drehstil* (Frei / Drehteller, Z bleibt
 oben) umstellen.
 
-**Rohteil aus Modell.** *Rohteil (BLK FORM) aus Modell…* öffnet einen Dialog mit Vorschau im Modell:
+**Rohteil aus Modell.** *Rohteil aus Modell…* (unten im Bereich *Lage*) öffnet einen Dialog mit Vorschau im Modell:
 
 * *Relative Quadergröße* – Begrenzungsquader des Teils plus Aufmaß: kein Aufmaß, seitlich (X/Y)
   und oben/unten getrennt, oder jede der sechs Seiten einzeln.
@@ -209,11 +224,13 @@ oben) umstellen.
   Ergebnis ist ein Satz `BLK FORM CYLINDER …`. Die Simulation zeigt das Rohr stehend mit Bohrung;
   bei liegendem Rohr ist die Bohrung im Höhenfeld nicht darstellbar (nur die gewölbte Oberseite).
 
-Die Einstellungen bleiben für das nächste Mal gespeichert.
+Mit *BLK FORM setzen* werden vorhandene `BLK FORM`-Sätze im Programm ersetzt (sonst hinter
+`BEGIN PGM` eingefügt). Die Einstellungen bleiben für das nächste Mal gespeichert.
 
 **Anklicken.** Ein Klick auf eine Fläche wählt die passende Geometrie (Auswahl *Automatisch*,
 *Bohrung*, *Tasche*, *Planfläche* oder *Kontur*); mit Umschalt kommen weitere Bohrungen dazu. Die
-Liste rechts zeigt alles Erkannte, ein Klick dort wählt ebenfalls. Den Zyklus wählt der Knopf links
+Liste rechts zeigt alles Erkannte (*Bohrungen* nach Durchmesser, *Taschen*, *Planflächen / Absätze*,
+*Außenkontur*, *Im Programm übernommen*), ein Klick dort wählt ebenfalls. Den Zyklus wählt der Knopf links
 neben *Ins Programm*: er öffnet ein Menü (Taschen, Bohren und Gewinde getrennt), das immer ganz auf
 den Bildschirm passt.
 
@@ -240,9 +257,11 @@ deren Geometrie es so nicht mehr gibt, mit ⚠ markiert.
 
 Zum Ausprobieren: `examples/cad/TESTTEIL.step` (Taschen, Nut, Absatz, Bohrungen).
 
-Grenzen derzeit: Bearbeitung nur von oben (Werkzeugachse Z, ohne `PLANE`), Taschen mit
-Bodenrundung werden als Kontur am Boden übernommen, Gewinde im Modell (nur kosmetisch) werden über
-den Durchmesser erkannt.
+Grenzen derzeit: Bearbeitung nur von oben (Werkzeugachse Z, ohne `PLANE`) – für eine andere Seite
+das Koordinatensystem neu ausrichten und ein eigenes Programm anlegen; Achsen und Punkte werden über
+Flächen gewählt, nicht über Kanten; Taschen mit Bodenrundung werden als Kontur am Boden übernommen;
+Gewinde im Modell (nur kosmetisch) werden über den Durchmesser erkannt; die Außenkontur ist der
+Umriss der Unterseite.
 
 ## G-Code-Ansicht
 

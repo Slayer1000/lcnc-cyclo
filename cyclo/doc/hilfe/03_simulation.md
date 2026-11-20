@@ -13,7 +13,7 @@ Auswahl oben links im Arbeitsbereich:
 | Darstellung | Zeigt |
 |---|---|
 | **Linien** | Rohteil (`BLK FORM`) als Rahmen, Eilgang orange gestrichelt, Vorschub blau, bereits gefahrene Bahn grün, Werkzeug |
-| **Werkstück** | Materialabtrag: das Rohteil wird mit den Werkzeugen aus der Werkzeugtabelle (Radius, Schneidenlänge, Spitzenwinkel) bearbeitet |
+| **Werkstück** | Materialabtrag: das Rohteil wird mit den Werkzeugen aus der Werkzeugtabelle (Radius, Schneidenlänge, Spitzenwinkel) bearbeitet; rundes Rohteil (`BLK FORM CYLINDER`) stehend als Scheibe bzw. Ring, liegend mit gewölbter Oberseite (die Bohrung eines liegenden Rohrs ist nicht darstellbar) |
 | **Maschine** | Maschinenmodell mit Tisch, Achsen, Kopf und Rohteil in der Spannung, bewegt nach der Bahn |
 
 ![Abtrag](bilder/simulation_werkstueck.png)

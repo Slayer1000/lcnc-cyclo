@@ -82,6 +82,16 @@ Satznummer. Ein Klick springt im Programm zu diesem Satz. Der Eintrag, in dessen
 aus und ein; die Breite lässt sich an der Trennlinie ziehen. Bei G-Code-Dateien erscheinen
 Unterprogramme (`o<…> sub`), Werkzeugwechsel (`T… M6`), Kommentare der Form `(* Text)` und `M30`.
 
+**Reihenfolge ändern.** Einen Eintrag in der Gliederung mit der Maus an eine andere Stelle ziehen,
+mit **Strg+↑/↓** (oder Alt+↑/↓) verschieben oder über das Kontextmenü *Nach oben/unten verschieben*.
+Verschoben wird immer der ganze Abschnitt bis zum nächsten Eintrag: der Zyklus mit seinen Q-Parametern,
+`PATTERN DEF`, `CYCL CALL` bzw. `M99` und den Verfahrsätzen danach, dazu die direkt davor stehenden
+`;`-Kommentare (z. B. die Markierung aus dem CAD-Modell). Konturzyklen 14 und 20 bleiben mit dem
+folgenden Zyklus (z. B. 22) zusammen. Programmkopf (`BEGIN PGM`, `BLK FORM`), `END PGM` und Sätze mit
+`M2`/`M30` bleiben fest; Labels hinter `M30` lassen sich nur untereinander tauschen. Die Satznummern
+werden neu vergeben, **Rückgängig** stellt die alte Reihenfolge in einem Schritt wieder her. Gilt für
+Dialogprogramme, nicht für G-Code-Dateien.
+
 ## NC-Funktion einfügen
 
 ![NC-Funktion einfügen](bilder/nc_einfuegen.png)

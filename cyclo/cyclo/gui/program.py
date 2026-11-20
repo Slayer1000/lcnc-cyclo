@@ -287,6 +287,78 @@ def outline_items(text: str, ngc: bool = False) -> list[tuple[int, str, str, str
     return out
 
 
+_MOVABLE = ("CYCL DEF", "TOOL CALL", "LBL", "*")
+_BARRIER = re.compile(r"\b(M0?2|M30)\b", re.I)
+_GLUE = re.compile(r"^(14|20)\b")          # Konturdefinition/-daten gehören zum folgenden Zyklus
+
+
+def outline_units(text: str) -> list[dict]:
+    """Abschnitte des Dialogprogramms für die Gliederung: je Werkzeugaufruf, Zyklus, Label oder
+    Kommentar ein Abschnitt bis zum nächsten – mit den direkt davor stehenden ;-Kommentaren
+    (z. B. Markierung aus dem CAD). Programmanfang/-ende und Sätze mit M2/M30 bleiben fest.
+    -> [{"start", "end", "movable", "line"}] (end exklusiv, line = Zeile des Gliederungseintrags)"""
+    lines = text.split("\n")
+
+    def body(i):
+        m = _BLOCKNR.match(lines[i])
+        return lines[i][m.end():] if m else lines[i].strip()
+
+    items = outline_items(text)
+    entry = {ln: (kind, label) for ln, _nr, kind, label in items}
+    starts = []                                   # (Zeile, beweglich, Eintragszeile, Text)
+    cont = False
+    for i in range(len(lines)):
+        if i in entry:
+            kind, label = entry[i]
+            mov = kind in _MOVABLE
+            st = i
+            if mov:
+                while st - 1 > 0 and body(st - 1).startswith(";") and (st - 1) not in entry \
+                        and not (starts and starts[-1][0] == st - 1) and not lines[st - 2].rstrip().endswith("~"):
+                    st -= 1
+            starts.append((st, mov, i, label if kind == "CYCL DEF" else ""))
+        elif not cont and _BARRIER.search(body(i)) and not body(i).startswith(";"):
+            starts.append((i, False, i, ""))
+        cont = lines[i].rstrip().endswith("~")
+    starts.sort()
+    units = []
+    for k, (st, mov, ln, lab) in enumerate(starts):
+        end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
+        units.append({"start": st, "end": end, "movable": mov, "line": ln, "glue": bool(_GLUE.match(lab))})
+    if units and units[0]["start"] > 0:
+        units.insert(0, {"start": 0, "end": units[0]["start"], "movable": False, "line": 0, "glue": False})
+    merged = []
+    for u in units:                              # 14/20 mit dem folgenden Zyklus zusammenhalten
+        if merged and merged[-1].pop("_glue_next", False) and u["movable"]:
+            merged[-1]["end"] = u["end"]
+            merged[-1]["_glue_next"] = u["glue"]
+            continue
+        u = dict(u)
+        u["_glue_next"] = u.pop("glue") and u["movable"]
+        merged.append(u)
+    for u in merged:
+        u.pop("_glue_next", None)
+    return merged
+
+
+def move_unit(text: str, line: int, step: int):
+    """Abschnitt, der die Zeile enthält, um einen Abschnitt nach oben (-1) oder unten (+1) tauschen.
+    -> (neuer Text, neue Startzeile) oder None, wenn nicht möglich."""
+    units = outline_units(text)
+    k = next((i for i, u in enumerate(units) if u["start"] <= line < u["end"]), None)
+    if k is None or not units[k]["movable"]:
+        return None
+    j = k + step
+    if not 0 <= j < len(units) or not units[j]["movable"]:
+        return None
+    a, b = (units[j], units[k]) if step < 0 else (units[k], units[j])
+    lines = text.split("\n")
+    seg_a, seg_b = lines[a["start"]:a["end"]], lines[b["start"]:b["end"]]
+    lines[a["start"]:b["end"]] = seg_b + seg_a
+    new_start = a["start"] if step < 0 else a["start"] + len(seg_b)
+    return "\n".join(lines), new_start
+
+
 class Outline(QTreeWidget):
     """Gliederung links neben dem Programm: Klick springt zum Satz, der Satz unter dem Cursor ist markiert."""
 
@@ -305,6 +377,11 @@ class Outline(QTreeWidget):
         self.header().setSectionResizeMode(1, QHeaderView.ResizeToContents)
         self.itemClicked.connect(self._clicked)
         self.setMinimumWidth(150)
+        self.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.customContextMenuRequested.connect(self._menu)
+        self.setDragDropMode(QAbstractItemView.InternalMove)
+        self.setToolTip(_t("Klick springt zum Satz · Ziehen oder Strg+↑/↓ verschiebt den Abschnitt "
+                           "(Zyklus mit Aufruf, Werkzeugaufruf, Label)"))
 
     def rebuild(self, text: str, ngc: bool):
         self.blockSignals(True)
@@ -339,12 +416,55 @@ class Outline(QTreeWidget):
         self.blockSignals(True)
         self.clearSelection()
         if cur is not None:
+            self.setCurrentItem(cur)
             cur.setSelected(True)
             self.scrollToItem(cur)
         self.blockSignals(False)
 
     def _clicked(self, it, _col=0):
         self.pws.goto_line(it.data(0, Qt.UserRole))
+
+    # Reihenfolge ändern: Kontextmenü, Strg/Alt + Pfeil, Ziehen und Ablegen
+    def _line(self, it=None):
+        it = it or (self.selectedItems() or [None])[0] or self.currentItem()
+        return it.data(0, Qt.UserRole) if it is not None else None
+
+    def _menu(self, pos):
+        from PyQt5.QtWidgets import QMenu
+
+        it = self.itemAt(pos)
+        if it is None or not self.pws.can_move():
+            return
+        line = self._line(it)
+        m = QMenu(self)
+        up = m.addAction(_t("Nach oben verschieben") + "\tStrg+↑")
+        down = m.addAction(_t("Nach unten verschieben") + "\tStrg+↓")
+        up.setEnabled(move_unit(self.pws.text(), line, -1) is not None)
+        down.setEnabled(move_unit(self.pws.text(), line, +1) is not None)
+        a = m.exec_(self.viewport().mapToGlobal(pos))
+        if a in (up, down):
+            self.pws.move_section(line, -1 if a is up else 1)
+
+    def keyPressEvent(self, e):
+        if e.key() in (Qt.Key_Up, Qt.Key_Down) and e.modifiers() & (Qt.ControlModifier | Qt.AltModifier):
+            line = self._line()
+            if line is not None:
+                self.pws.move_section(line, -1 if e.key() == Qt.Key_Up else 1)
+            e.accept()
+            return
+        super().keyPressEvent(e)
+
+    def dropEvent(self, e):
+        src, it = self._line(), self.itemAt(e.pos())
+        e.ignore()                                   # Qt soll die Liste nicht selbst umsortieren
+        if src is None or it is None:
+            return
+        units = outline_units(self.pws.text())
+        idx = lambda ln: next((i for i, u in enumerate(units) if u["start"] <= ln < u["end"]), None)  # noqa: E731
+        a, b = idx(src), idx(self._line(it))
+        if a is None or b is None or a == b:
+            return
+        self.pws.move_section(src, b - a)
 
 
 class ProgramWS(Workspace):
@@ -554,6 +674,36 @@ class ProgramWS(Workspace):
         """Gliederung anbieten (MDI braucht sie nicht)."""
         self.btn_outline.setVisible(on)
         self.btn_outline.setChecked(on)
+
+    def can_move(self) -> bool:
+        return not self.read_only and not (self.doc and self.doc.kind == "ngc")
+
+    def move_section(self, line: int, steps: int) -> bool:
+        """Abschnitt der Gliederung (Zyklus samt Aufruf und CAD-Markierung, Werkzeugaufruf, Label)
+        um steps Abschnitte verschieben – ein Rückgängig-Schritt."""
+        if not self.can_move() or not steps:
+            return False
+        if self.dlg:
+            self._close_dialog()
+        text, start = self.text(), line
+        for _ in range(abs(steps)):
+            r = move_unit(text, start, 1 if steps > 0 else -1)
+            if r is None:
+                break
+            text, start = r
+        if text == self.text():
+            return False
+        c = QTextCursor(self.edit.document())
+        c.beginEditBlock()
+        c.select(QTextCursor.Document)
+        c.insertText(text)
+        c.endEditBlock()
+        self.renumber(keep_line=start, join=True)
+        self._rebuild_outline()
+        self.outline.follow(start)
+        self.goto_line(start)
+        self.outline.setFocus()
+        return True
 
     def _rebuild_outline(self):
         self.outline.rebuild(self.text(), bool(self.doc and self.doc.kind == "ngc"))

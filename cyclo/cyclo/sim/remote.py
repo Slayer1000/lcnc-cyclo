@@ -27,7 +27,7 @@ from ..vendor.cyclo_sim_protocol import (
     PROTOCOL_VERSION, Error, FrameReader, Hello, Job, JobMessage, Machine, Offsets, Program, ProtocolError,
     Settings, Start, Stock, Tool, decode_frame, encode_frame, heightfield,
 )
-from ..vendor.cyclo_sim_protocol.job import TOOL_TYPES, ZERO6
+from ..vendor.cyclo_sim_protocol.job import TOOL_TYPES, ZERO6, Holder
 from ..i18n import _t
 from .dexel import ZMap
 
@@ -180,7 +180,7 @@ def _num(d, k):
 def build_job(gcode: str, name: str, tools: dict, stock: dict, datum, model: str, machine=None,
               limits: dict | None = None, params: dict | None = None, rapid_mm_min: float = 10000.0,
               max_cells: int = 220_000, client: str = "lcnc-cyclo", snapshot_moves: int = 1,
-              subpath=None) -> Job:
+              subpath=None, checks=None, holders=None) -> Job:
     """Auftrag aus dem Zustand der Oberfläche. Der Dienst schickt alle ``snapshot_moves`` Bewegungen die
     Änderung am Werkstück (``RemoteTimeline``) – für Ergebnis, Programm-Test und Live-Anzeige zugleich.
 
@@ -189,13 +189,21 @@ def build_job(gcode: str, name: str, tools: dict, stock: dict, datum, model: str
     ``machine``: ``cyclo.machines.Machine`` (Achsen, Pivot, B-Richtung, Spannmittel), ``model``: Schlüssel
     in ``MACHINES``.
     """
+    checks = REMOTE_CHECKS if checks is None else tuple(sorted(set(checks) & set(REMOTE_CHECKS)))
     jtools = []
     for pocket, d in sorted(tools.items()):
         typ = str(d.get("TYPE") or "")
+        holder = None
+        stack = holders(d) if (holders and "holder" in checks) else None
+        if stack:
+            segs = [x for x in stack if max(x[2], x[3]) > 0]
+            if segs:
+                holder = Holder(R=max(max(x[2], x[3]) for x in segs), L=-min(x[1] for x in segs),
+                                profile=[tuple(float(v) for v in x) for x in stack])
         jtools.append(Tool(pocket=int(pocket), R=max(float(d.get("R") or 0.0), 0.0), L=float(d.get("L") or 0.0),
                            NAME=str(d.get("NAME") or ""), TYPE=typ if typ in TOOL_TYPES else "other",
                            R2=min(max(_num(d, "R2") or 0.0, 0.0), max(float(d.get("R") or 0.0), 0.0)),
-                           LCUTS=_num(d, "LCUTS"), T_ANGLE=_num(d, "T_ANGLE")))
+                           LCUTS=_num(d, "LCUTS"), T_ANGLE=_num(d, "T_ANGLE"), holder=holder))
     st = Stock.from_dict({k: list(v) if isinstance(v, tuple) else v for k, v in stock.items()}) if stock else None
     work = [tuple(float(x) for x in datum[:3]) + (0.0, 0.0, 0.0)] + [ZERO6] * 8
     jm = Machine(model, axes=getattr(machine, "axes", "XYZ") if machine is not None else "XYZ",
@@ -212,7 +220,7 @@ def build_job(gcode: str, name: str, tools: dict, stock: dict, datum, model: str
                               files=collect_subroutines(gcode, subpath)), machine=jm, tools=jtools,
               stock=st, offsets=Offsets(work=work),
               start=Start(params={int(k): float(v) for k, v in (params or {}).items() if 1 <= int(k) <= 5999}),
-              settings=Settings(max_cells=int(max_cells), checks=REMOTE_CHECKS, snapshots="moves",
+              settings=Settings(max_cells=int(max_cells), checks=checks, snapshots="moves",
                                 snapshot_moves=max(1, int(snapshot_moves)), rapid_mm_min=float(rapid_mm_min)))
     return Job.from_dict(job.to_dict())  # selbst prüfen: Fehler hier statt im Dienst
 

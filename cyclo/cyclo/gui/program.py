@@ -808,7 +808,9 @@ class ProgramWS(Workspace):
                 self.edit.setTextInteractionFlags(Qt.TextEditorInteraction)
 
     def eventFilter(self, obj, ev):
-        if obj is self.edit and ev.type() == QEvent.KeyPress and self.dialog_enabled():
+        # beim Aufräumen (Fenster wird gelöscht) kann der Python-Teil schon weg sein – Ausnahme hier
+        # bricht Qt sonst hart ab
+        if obj is getattr(self, "edit", None) and ev.type() == QEvent.KeyPress and self.dialog_enabled():
             return self._editor_key(ev)
         return super().eventFilter(obj, ev)
 

@@ -32,6 +32,37 @@ class ToolShape:
     kind: str = "flat"  # flat | ball | drill
     tip_angle: float = 118.0
     lcuts: float | None = None  # Schneidenlänge (Schaftprüfung)
+    # Halter als Rotationskörper: (L, ((z0, z1, r0, r1), …)) – z ab Bezugslinie nach unten (≤ 0),
+    # L = Werkzeuglänge (Spitze -> Bezugslinie). None = kein Halter bekannt.
+    holder: tuple | None = None
+
+    def holder_underside(self, d: np.ndarray):
+        """Unterkante des Halters über der Werkzeugspitze im Abstand d von der Achse (NaN = kein Halter)."""
+        out = np.full(d.shape, np.nan, dtype=np.float64)
+        if not self.holder:
+            return out
+        L, segs = self.holder
+        for z0, z1, r0, r1 in segs:
+            if max(r0, r1) <= 0:
+                continue
+            zb, hh = L + z1, z0 - z1
+            if r0 > r1:   # nach oben breiter (Kegel): Unterkante steigt mit d
+                u = np.where(d <= r1, zb, zb + (d - r1) / (r0 - r1) * hh)
+            else:
+                u = np.full(d.shape, zb)
+            u = np.where(d <= max(r0, r1), u, np.nan)
+            out = np.fmin(out, u)
+        return out
+
+    @property
+    def holder_radius(self) -> float:
+        return max((max(s[2], s[3]) for s in self.holder[1]), default=0.0) if self.holder else 0.0
+
+    @property
+    def holder_low(self) -> float:
+        """Tiefster Punkt des Halters über der Spitze."""
+        return min((self.holder[0] + s[1] for s in self.holder[1] if max(s[2], s[3]) > 0), default=1e9) \
+            if self.holder else 1e9
 
     @classmethod
     def from_table(cls, d: dict | None):
@@ -47,13 +78,18 @@ class ToolShape:
             kind = "ball"
         else:
             kind = "flat"
-        return cls(r, kind, float(d.get("T_ANGLE") or 118.0), d.get("LCUTS"))
+        holder = None
+        stack = d.get("HOLDER_STACK")
+        L = float(d.get("L") or 0.0)
+        if stack and L > 0:
+            holder = (L, tuple((float(a), float(b), float(c), float(e)) for a, b, c, e in stack))
+        return cls(r, kind, float(d.get("T_ANGLE") or 118.0), d.get("LCUTS"), holder)
 
 
 @dataclass
 class Event:
     line: int
-    kind: str  # rapid | holder | below
+    kind: str  # rapid | holder (Schaft/Halter) | below
     text: str
 
 
@@ -70,6 +106,8 @@ class ZMap:
     events: list = field(default_factory=list)
     tid: np.ndarray = None      # je Zelle: Werkzeug, das zuletzt abgetragen hat (0 = Rohteil)
     cur_tool: int = 0
+    # gemeldete Prüfungen (Einstellungen → Prüfungen): rapid, below, holder
+    checks: frozenset = frozenset({"rapid", "below", "holder"})
 
     @classmethod
     def from_stock(cls, mn, mx, max_cells=220_000):
@@ -140,6 +178,8 @@ class ZMap:
             return
         if min(z0, z1) < self.zbot - 1e-6:
             self._event(line, "below", _t("Werkzeug unter Rohteilunterkante (Tisch!)"))
+        if tool.holder and "holder" in self.checks and min(z0, z1) + tool.holder_low < self.ztop:
+            self._holder_check(x0, y0, z0, x1, y1, z1, tool, line)
         L = math.hypot(x1 - x0, y1 - y0)
         if abs(z1 - z0) < 1e-6 or L < 1e-9:
             # waagerecht (exakt über Abstand zur Strecke) oder senkrecht (Endpunkt)
@@ -186,6 +226,38 @@ class ZMap:
         if self.tid is not None:
             self.tid[j0:j1, i0:i1][m] = self.cur_tool
 
+    def _holder_check(self, x0, y0, z0, x1, y1, z1, tool, line):
+        """Halterkontur gegen das Material vor dieser Bewegung (Rampe: abschnittsweise, tiefste Höhe)."""
+        R = tool.holder_radius
+        L = math.hypot(x1 - x0, y1 - y0)
+        n = max(1, int(math.ceil(abs(z1 - z0) / max(self.res, 1.0)))) if L > 1e-9 else 1
+        for k in range(n):
+            xa, ya = x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n
+            xb, yb = x0 + (x1 - x0) * (k + 1) / n, y0 + (y1 - y0) * (k + 1) / n
+            z = min(z0 + (z1 - z0) * k / n, z0 + (z1 - z0) * (k + 1) / n)
+            i0 = max(int(math.floor((min(xa, xb) - R - self.x0) / self.res)), 0)
+            i1 = min(int(math.ceil((max(xa, xb) + R - self.x0) / self.res)) + 1, self.nx)
+            j0 = max(int(math.floor((min(ya, yb) - R - self.y0) / self.res)), 0)
+            j1 = min(int(math.ceil((max(ya, yb) + R - self.y0) / self.res)) + 1, self.ny)
+            if i0 >= i1 or j0 >= j1:
+                continue
+            sub = self.h[j0:j1, i0:i1]
+            if not np.nanmax(sub, initial=-1e9) > z + tool.holder_low:
+                continue
+            X, Y = self._cell_xy(i0, i1, j0, j1)
+            dx, dy = xb - xa, yb - ya
+            ll = dx * dx + dy * dy
+            if ll < 1e-12:
+                d = np.hypot(X - xa, Y - ya)
+            else:
+                t = np.clip(((X - xa) * dx + (Y - ya) * dy) / ll, 0, 1)
+                d = np.hypot(X - (xa + t * dx), Y - (ya + t * dy))
+            u = tool.holder_underside(d)
+            with np.errstate(invalid="ignore"):
+                if np.any(sub > z + u + max(0.02, self.res * 0.1)):
+                    self._event(line, "holder", _t("Werkzeughalter berührt das Werkstück"))
+                    return
+
     def _cut_tilted(self, p0, p1, tool, rapid, line, b_deg):
         """Geschwenktes Werkzeug: Kugelkette entlang der Achse (Spitze -> Halter)."""
         b = math.radians(b_deg)
@@ -221,6 +293,8 @@ class ZMap:
                         self.tid[j0:j1, i0:i1][mm] = self.cur_tool
 
     def _event(self, line, kind, text):
+        if kind not in self.checks:
+            return
         if not any(e.line == line and e.kind == kind for e in self.events):
             self.events.append(Event(line, kind, text))
 

@@ -26,6 +26,7 @@ class Option:
     choices: list = field(default_factory=list)  # [(Wert, Text)] für Auswahllisten
     minimum: float | None = None
     maximum: float | None = None
+    requires: str = ""   # nur wirksam, wenn diese (Ja/Nein-)Option an ist – sonst ausgegraut
 
 
 def _options() -> list[Option]:
@@ -69,6 +70,29 @@ def _options() -> list[Option]:
         Option("sim_service_token", _t("Simulation"), _t("Zugangsschlüssel des Simulationsdienstes"), "",
                _t("Nur für einen Dienst im Netz (ws://…): derselbe Schlüssel wie beim Dienst "
                   "(python3 -m cyclo_simd schluessel). Leer, wenn der Dienst keinen verlangt.")),
+        Option("machine_3d", _t("Prüfungen"), _t("Maschine als 3D-Modell verwenden"), True,
+               _t("Zeigt in der Simulation die Ansicht „Maschine“ (Tisch, Spannmittel, Kopf mit Achsstellung) und "
+                  "ermöglicht die Maschinenkollision. Aus: keine Maschinenansicht, keine Maschinenkollision – "
+                  "Rechenweg, Schwenkachsen und Verfahrbereich bleiben trotzdem richtig.")),
+        Option("check_collision", _t("Prüfungen"),
+               _t("Maschinenkollision: Kopf und Werkzeug gegen Tisch, Spannmittel und Rohteil"), True,
+               _t("Prüft die ganze Bahn mit dem Maschinenmodell. Braucht ein Maschinenmodell, das zur eigenen "
+                  "Maschine passt."), requires="machine_3d"),
+        Option("check_limits", _t("Prüfungen"), _t("Verfahrbereich (Software-Endschalter)"), True,
+               _t("Meldet, wenn eine Achse ihren Verfahrbereich verlässt (Grenzen aus der INI bzw. dem "
+                  "Maschinenmodell, bezogen auf den Nullpunkt).")),
+        Option("check_rapid", _t("Prüfungen"), _t("Eilgang im Material"), True,
+               _t("Aus der Abtragssimulation: Eilgang (G0) schneidet Material.")),
+        Option("check_below", _t("Prüfungen"), _t("Werkzeug unter Rohteilunterkante (Tisch)"), True,
+               _t("Aus der Abtragssimulation: die Werkzeugspitze geht unter das Rohteil – meist in den Tisch "
+                  "oder das Spannmittel.")),
+        Option("check_holder", _t("Prüfungen"), _t("Schaft und Halter gegen Werkstück"), True,
+               _t("Aus der Abtragssimulation: Material oberhalb der Schneidenlänge (LCUTS) bzw. an der "
+                  "Halterkontur. Der Halter kommt aus Tabellen → Halter, zugeordnet im Werkzeug (Feld Halter); "
+                  "Werkzeuge ohne Halter werden nur über LCUTS geprüft. Bei geschwenkter B-Achse wird bisher "
+                  "nur der Schaft geprüft.")),
+        Option("show_holder", _t("Prüfungen"), _t("Halter in der Maschinenansicht zeichnen"), True,
+               _t("Zeichnet den zugeordneten Halter über dem Werkzeug."), requires="machine_3d"),
         Option("cad_orbit_center", _t("CAD"), _t("Umkreisen um"), "cursor",
                _t("Drehpunkt beim Drehen der CAD-Ansicht mit der Maus: der Punkt des Modells unter dem "
                   "Cursor (Standard; neben dem Modell die Modellmitte) oder immer die Modellmitte."),
@@ -106,6 +130,34 @@ def _load(path: str = None):
     except (OSError, ValueError):
         _values = {}
     _loaded_from = path
+
+
+SIM_CHECKS = {"check_rapid": "rapid", "check_below": "below", "check_holder": "holder"}
+
+PRESETS = {
+    # Umfang -> Werte der Prüf-Optionen (Einstellungen → Prüfungen, Schnellwahl)
+    "all": {"machine_3d": True, "check_collision": True, "check_limits": True, "check_rapid": True,
+            "check_below": True, "check_holder": True, "show_holder": True},
+    "work": {"machine_3d": False, "check_collision": False, "check_limits": True, "check_rapid": True,
+             "check_below": True, "check_holder": True, "show_holder": False},
+    "basic": {"machine_3d": False, "check_collision": False, "check_limits": True, "check_rapid": True,
+              "check_below": True, "check_holder": False, "show_holder": False},
+    "off": {"machine_3d": False, "check_collision": False, "check_limits": False, "check_rapid": False,
+            "check_below": False, "check_holder": False, "show_holder": False},
+}
+
+
+def enabled(key: str) -> bool:
+    """Option an – und die Option, von der sie abhängt (``requires``), auch."""
+    o = next((o for o in options() if o.key == key), None)
+    if o is None or not get(key):
+        return False
+    return not o.requires or enabled(o.requires)
+
+
+def sim_checks() -> frozenset:
+    """Abtragsprüfungen, die gemeldet werden sollen (``ZMap.checks``, Auftrag an den Dienst)."""
+    return frozenset(v for k, v in SIM_CHECKS.items() if enabled(k))
 
 
 def get(key: str):

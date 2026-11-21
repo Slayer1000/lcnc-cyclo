@@ -95,6 +95,8 @@ class SimView(QWidget):
         self.fixture = None
         self.joints = {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": 0.0}
         self.tool_len = 0.0
+        self.holder = None          # Halterkontur des aktuellen Werkzeugs (Maschinenansicht)
+        self.show_holder = True
         self.show_paths = True
         self.show_stock_frame = False   # Rohteilrahmen über dem Werkstück
         self.color_by_tool = False      # bearbeitete Flächen je Werkzeug einfärben
@@ -452,6 +454,9 @@ class SimView(QWidget):
         faces = []
         center, fit = tuple(m.view_center), m.view_size
         parts = list(m.parts) + [tool_part(max(self.tool_len, 60.0), max(self.tool_radius, 4.0))]
+        if self.show_holder and self.holder:
+            parts += [Part(_t("Halter"), "tool", "cyl_z", (z1, r1, z0, r0), (0.45, 0.62, 0.45), "tool")
+                      for z0, z1, r0, r1 in self.holder if max(r0, r1) > 0]
         light = np.array((-0.3, -0.5, 0.8)) / np.linalg.norm((-0.3, -0.5, 0.8))
         for part in parts:
             R, t = link_transform(m, part.link, self.joints)
@@ -661,6 +666,9 @@ class SimulationWS(Workspace):
         if hasattr(ctrl, "fixtureChanged"):
             ctrl.fixtureChanged.connect(self.view.update)
         self.view.show_envelope = self.btn_env.isChecked()
+        if hasattr(ctrl, "prefsChanged"):
+            ctrl.prefsChanged.connect(self.apply_prefs)
+        self.apply_prefs()
         for k, a in self._view_actions.items():
             self._view_option(k, a.isChecked())
         lay.addWidget(self.view, 1)  # die Ansicht bekommt den ganzen Platz, die Leiste nur ihre Höhe
@@ -1078,6 +1086,7 @@ class SimulationWS(Workspace):
             td = getattr(self.ctrl, "tools", {}).get(mv.tool, {})
             self.view.tool_radius = float(td.get("R", 3.0) or 3.0)
             self.view.tool_len = float(td.get("L", 0.0) or 0.0)
+            self.view.holder = self._holder(td)
             self.playLine.emit(mv.line)
             self._machine_joints(q, mv.tool)
         else:
@@ -1099,10 +1108,28 @@ class SimulationWS(Workspace):
         self.view.joints = {"X": q[0] + d[0], "Y": q[1] + d[1], "Z": q[2] + d[2] + self.view.tool_len,
                             "B": q[4] if len(q) > 4 else 0.0}
 
+    def apply_prefs(self):
+        """Einstellungen → Prüfungen: Ansicht „Maschine“ nur mit 3D-Maschinenmodell, Halter zeichnen."""
+        from .. import prefs
+
+        on = prefs.enabled("machine_3d") and getattr(self.ctrl, "machine", None) is not None
+        item = self.mode_box.model().item(2)
+        if item is not None:
+            item.setEnabled(on)
+        if not on and self.mode_box.currentIndex() == 2:
+            self.mode_box.setCurrentIndex(1)
+        self.view.show_holder = prefs.enabled("show_holder")
+        self.view.update()
+
     def set_mode(self, name):
         self.mode_box.setCurrentIndex({"lines": 0, "work": 1, "machine": 2}[name])
 
     def _mode_changed(self, idx):
+        from .. import prefs
+
+        if idx == 2 and not prefs.enabled("machine_3d"):
+            self.mode_box.setCurrentIndex(1)
+            return
         self.view.mode = ("lines", "work", "machine")[idx]
         if self.view.mode == "work" and getattr(self, "testing", False) and self.play_zmap is not None:
             if getattr(self, "_zmap_idx", 0) != self.play_idx:  # im Linienmodus nicht mitgerechnet: nachholen
@@ -1147,7 +1174,23 @@ class SimulationWS(Workspace):
             self._pending.start(150)
 
     def _tools(self):
-        return {t: ToolShape.from_table(d) for t, d in getattr(self.ctrl, "tools", {}).items()}
+        hs = getattr(self.ctrl, "holder_stack", None)
+        out = {}
+        for t, d in getattr(self.ctrl, "tools", {}).items():
+            stack = hs(d) if hs else None
+            out[t] = ToolShape.from_table(dict(d, HOLDER_STACK=stack) if stack else d)
+        return out
+
+    def _holder(self, td):
+        hs = getattr(self.ctrl, "holder_stack", None)
+        return hs(td, check=False) if hs else None
+
+    @staticmethod
+    def _checked(zm):
+        from .. import prefs
+
+        zm.checks = prefs.sim_checks()
+        return zm
 
     def _compute_zmap(self, upto_line=None, local=False):
         doc = self.doc
@@ -1156,7 +1199,7 @@ class SimulationWS(Workspace):
             return
         if upto_line is None and not local and self._start_remote(doc, st):
             return
-        zm = ZMap.from_stock_dict(st)
+        zm = self._checked(ZMap.from_stock_dict(st))
         moves = doc.trace.moves
         if upto_line is not None and upto_line >= 0:
             moves = [m for m in moves if m.line <= upto_line]
@@ -1193,7 +1236,8 @@ class SimulationWS(Workspace):
                             ctrl.machine_model, ctrl.machine, ctrl.travel_limits(), ctrl._home_params(),
                             getattr(ctrl, "rapid_mm_min", 10000.0),
                             snapshot_moves=snapshot_step(len(doc.trace.moves)),
-                            subpath=getattr(ctrl, "subpath", None))
+                            subpath=getattr(ctrl, "subpath", None), checks=prefs.sim_checks(),
+                            holders=getattr(ctrl, "holder_stack", None))
         except Exception as ex:  # Auftrag nicht baubar -> lokal, aber Grund zeigen
             self._remote_warn(_t("Simulationsdienst: Auftrag nicht erstellt ({0}) – rechne lokal").format(ex))
             return False
@@ -1250,7 +1294,10 @@ class SimulationWS(Workspace):
             self.view.remote_note = _t("Simulationsdienst {0:.0f} %").format(msg.percent)
             self.view.update()
         elif t == "finding":
-            acc["events"].append((msg.line, msg.text))
+            from .. import prefs
+
+            if msg.kind in prefs.sim_checks():
+                acc["events"].append((msg.line, msg.text))
         elif t == "snapshot":
             from ..sim.remote import RemoteTimeline
 
@@ -1299,7 +1346,7 @@ class SimulationWS(Workspace):
 
     def _new_zmap(self, st):
         tl = self._active_timeline()
-        return tl.new_zmap() if tl is not None else ZMap.from_stock_dict(st)
+        return self._checked(tl.new_zmap() if tl is not None else ZMap.from_stock_dict(st))
 
     def _zmap_run(self, zm, start: int, stop: int):
         """``zm`` (Stand nach ``start`` Bewegungen) auf den Stand nach ``stop`` Bewegungen bringen."""
@@ -1370,6 +1417,7 @@ class SimulationWS(Workspace):
             td = getattr(self.ctrl, "tools", {}).get(last.tool, {})
             self.view.tool_len = float(td.get("L", 0.0))
             self.view.tool_radius = float(td.get("R", 3.0))
+            self.view.holder = self._holder(td)
             self.view.joints = {"X": q[0] + d[0], "Y": q[1] + d[1], "Z": q[2] + d[2] + self.view.tool_len,
                                 "B": q[4] if len(q) > 4 else 0.0}
         self._update_envelope()

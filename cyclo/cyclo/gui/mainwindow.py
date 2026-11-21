@@ -214,6 +214,9 @@ class Controller(QObject):
         except Exception as e:  # Parameterdatei fehlerhaft: Tabelle bleibt leer, Status füllt die aktive Zeile
             self.notify("error", _t('Bezugspunkte nicht gelesen: {0}').format(e))
         self._open_tooldb(ini)
+        self._check_sig = self.check_signature()
+        self.prefsChanged.connect(self.recheck)
+        self.holderDbChanged.connect(lambda: self.recheck(force=True))
         self._last_line = -2
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._poll)
@@ -533,8 +536,35 @@ class Controller(QObject):
         """Werkzeugdaten aus der Tabelle übernehmen und offene Programme neu berechnen."""
         self.tools, self.tool_names = tools, names
         self.tools_db = by_number if by_number is not None else tools
-        for d in self.docs + [self.mdi_doc] + ([self.run_doc] if self.run_doc and self.run_doc not in self.docs else []):
+        for d in self._open_docs():
             self.compile(d)
+
+    def _open_docs(self):
+        return self.docs + [self.mdi_doc] + ([self.run_doc] if self.run_doc and self.run_doc not in self.docs else [])
+
+    def check_signature(self):
+        return tuple(bool(prefs.enabled(k)) for k in ("machine_3d", "check_collision", "check_limits", "check_rapid",
+                                                       "check_below", "check_holder"))
+
+    def recheck(self, force=False):
+        """Prüfumfang oder Halter geändert: offene Programme neu prüfen (Befunde, Simulation)."""
+        sig = self.check_signature()
+        if not force and sig == getattr(self, "_check_sig", None):
+            return
+        self._check_sig = sig
+        for d in self._open_docs():
+            if getattr(d, "trace", None) is not None or getattr(d, "result", None) is not None:
+                self.compile(d, force=True)
+
+    def holder_stack(self, d: dict, check=True):
+        """Halterkontur (z0, z1, r0, r1 ab Bezugslinie) für Werkzeugdaten mit HOLDER – oder None.
+        check=True: nur, wenn die Halterprüfung eingeschaltet ist."""
+        db = getattr(self, "holderdb", None)
+        hid = (d or {}).get("HOLDER")
+        if db is None or not hid or hid not in db.holders or (check and not prefs.enabled("check_holder")):
+            return None
+        st = db.stack(db.holders[hid])
+        return [(s["z0"], s["z1"], s["r0"], s["r1"]) for s in st] or None
 
     def open_in_editor(self, path):
         doc = self.load_doc(path)
@@ -626,7 +656,8 @@ class Controller(QObject):
                 tuple(sorted((self.tool_names or {}).items(), key=lambda kv: str(kv[0]))),
                 tuple(sorted(pmap.items())) if isinstance(pmap, dict) else repr(pmap),
                 self._machine_sig(), self.current_datum(None) if self.machine is not None else None,
-                self._called_files(doc), tuple(sorted(self._home_params().items())))
+                self._called_files(doc), tuple(sorted(self._home_params().items())),
+                (prefs.enabled("check_limits"), prefs.enabled("check_collision")))
 
     _HOME_SET_RX = re.compile(r"\bG\s*0*(28|30)\.1\b", re.I)
 
@@ -772,10 +803,14 @@ class Controller(QObject):
                            work_offset=datum, params=self._home_params()).trace_text(gcode, doc.gcode_path)
         doc.trace_errors = list(doc.trace.errors)
         doc.findings = []
-        if self.machine is not None and doc.trace.moves:
+        lim_on, col_on = prefs.enabled("check_limits"), prefs.enabled("check_collision")
+        if self.machine is not None and doc.trace.moves and (lim_on or col_on):
             from ..sim.machinecheck import check_program
 
-            for f in check_program(self.machine, doc.trace.moves, self.tools, datum, stock):
+            tools = {t: (dict(d, HOLDER_STACK=hs) if (hs := self.holder_stack(d, check=False)) else d)
+                     for t, d in self.tools.items()} if col_on else self.tools
+            for f in check_program(self.machine, doc.trace.moves, tools, datum, stock,
+                                   check_limits=lim_on, check_collision=col_on):
                 doc.findings.append((doc.gcode_line_to_source(f.line), f.text))
         # benutzte Werkzeuge merken (DB-Nummern aus TOOL CALL, LinuxCNC-Plätze aus der Bahn)
         ok = doc.trace.moves and not doc.trace_errors and not (
@@ -1321,10 +1356,61 @@ class SettingsDialog(QDialog):
                 h.setStyleSheet("color: gray; margin-left: 24px; margin-bottom: 8px;")
                 f.addRow(h)
             widgets[o.key] = w
+        for o in prefs.options():
+            parent = widgets.get(o.requires) if o.requires else None
+            if isinstance(parent, QCheckBox):
+                w = widgets[o.key]
+                parent.toggled.connect(w.setEnabled)
+                w.setEnabled(parent.isChecked())
+        chk = next((o.group for o in prefs.options() if o.key == "machine_3d"), None)
+        if chk in pages:
+            self._add_check_presets(pages[chk], widgets)
         addr = next((o for o in prefs.options() if o.key == "sim_service_address"), None)
         if addr is not None and addr.group in pages:
             self._add_sim_probe(pages[addr.group], widgets)
         return widgets
+
+    def _add_check_presets(self, form, widgets):
+        """Einstellungen → Prüfungen: Schnellwahl des Umfangs, setzt die Häkchen darunter."""
+        from PyQt5.QtWidgets import QCheckBox
+
+        from .. import prefs
+
+        box = QComboBox()
+        for key, text in (("", _t("Eigene Auswahl")), ("all", _t("Alles – Maschine, Halter, Werkstück")),
+                          ("work", _t("Ohne Maschinenmodell – Werkstück, Halter, Verfahrbereich")),
+                          ("basic", _t("Grundprüfungen – Eilgang, Tisch, Verfahrbereich")),
+                          ("off", _t("Keine Prüfungen"))):
+            box.addItem(text, key)
+
+        def current():
+            vals = {k: widgets[k].isChecked() for k in prefs.PRESETS["all"] if isinstance(widgets.get(k), QCheckBox)}
+            return next((k for k, p in prefs.PRESETS.items() if p == vals), "")
+
+        def apply(_i):
+            key = box.currentData()
+            for k, v in prefs.PRESETS.get(key, {}).items():
+                w = widgets.get(k)
+                if isinstance(w, QCheckBox):
+                    w.blockSignals(True)
+                    w.setChecked(v)
+                    w.blockSignals(False)
+            for o in prefs.options():
+                if o.requires and isinstance(widgets.get(o.requires), QCheckBox):
+                    widgets[o.key].setEnabled(widgets[o.requires].isChecked())
+
+        def sync(*_a):
+            box.blockSignals(True)
+            box.setCurrentIndex(max(0, box.findData(current())))
+            box.blockSignals(False)
+
+        sync()
+        box.currentIndexChanged.connect(apply)
+        for k in prefs.PRESETS["all"]:
+            if isinstance(widgets.get(k), QCheckBox):
+                widgets[k].toggled.connect(sync)
+        form.insertRow(0, _t("Umfang"), box)
+        self.check_preset = box
 
     def _add_sim_probe(self, form, widgets):
         """Einstellungen → Simulation: „Verbindung prüfen“ mit den eingetragenen (noch nicht gespeicherten) Werten."""

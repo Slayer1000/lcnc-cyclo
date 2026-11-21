@@ -143,7 +143,7 @@ pocket n).
 
 ## Holders
 
-Tool holders for preview and (soon) collision checking. A holder is described as a body of
+Tool holders for preview and collision checking (Settings → Checks). A holder is described as a body of
 revolution, from the **reference line** (where tool length L is measured – spindle nose or face)
 downwards:
 

@@ -143,7 +143,7 @@ Beim ersten Start ohne Datenbank werden die Werkzeuge der LinuxCNC-Tabelle über
 
 ## Halter
 
-Werkzeughalter für Vorschau und (demnächst) Kollisionsprüfung. Ein Halter wird als Rotationskörper
+Werkzeughalter für Vorschau und Kollisionsprüfung (Einstellungen → Prüfungen). Ein Halter wird als Rotationskörper
 beschrieben, von der **Bezugslinie** (dort, wo die Werkzeuglänge L gemessen wird – Spindelnase bzw.
 Planfläche) nach unten:
 

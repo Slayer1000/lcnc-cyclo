@@ -95,19 +95,39 @@ class Program:
 # --------------------------------------------------------------------------- Werkzeuge
 @dataclass
 class Holder:
-    """Werkzeughalter als Zylinder über der Nutzlänge (für die Halter-Kollision)."""
+    """Werkzeughalter für die Halter-Kollision. ``R``/``L``: umhüllender Zylinder (größter Radius,
+    Länge ab der Bezugslinie nach unten). ``profile`` (optional): genaue Kontur als Rotationskörper,
+    Liste ``[z0, z1, r0, r1]`` – ``z`` ab der Bezugslinie nach unten (≤ 0, z1 < z0), ``r0`` oben, ``r1`` unten
+    (gleich = Zylinder, verschieden = Kegel)."""
 
     R: float
     L: float
+    profile: list | None = None
 
     def to_dict(self):
-        return {"R": self.R, "L": self.L}
+        d = {"R": self.R, "L": self.L}
+        if self.profile:
+            d["profile"] = [list(x) for x in self.profile]
+        return d
 
     @classmethod
     def from_dict(cls, d, path):
         d = as_dict(d, path)
-        check_keys(d, {"R", "L"}, path)
-        return cls(as_num(req(d, "R", path), f"{path}.R", 0), as_num(req(d, "L", path), f"{path}.L", 0))
+        check_keys(d, {"R", "L", "profile"}, path)
+        prof = None
+        if d.get("profile") is not None:
+            prof = []
+            for i, row in enumerate(as_list(d["profile"], f"{path}.profile")):
+                p = f"{path}.profile[{i}]"
+                row = as_list(row, p)
+                if len(row) != 4:
+                    raise ProtocolError("4 Zahlen erwartet: z0, z1, r0, r1", p)
+                z0, z1 = as_num(row[0], p, hi=0), as_num(row[1], p, hi=0)
+                r0, r1 = as_num(row[2], p, 0), as_num(row[3], p, 0)
+                if z1 > z0:
+                    raise ProtocolError("z1 muss unter z0 liegen", p)
+                prof.append((z0, z1, r0, r1))
+        return cls(as_num(req(d, "R", path), f"{path}.R", 0), as_num(req(d, "L", path), f"{path}.L", 0), prof)
 
 
 @dataclass

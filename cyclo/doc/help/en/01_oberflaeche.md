@@ -81,6 +81,23 @@ status line at the bottom and stay in the list behind the **bell** in the inform
   - **Test connection**: connects with the values entered (even if not saved yet) and shows the
     service name, engine, graphics card and the recommended quality from the benchmark – or why it
     fails (not reachable, wrong key …).
+- **Checks**: what simulation and checking do when computing. At the top the quick choice *Scope*:
+  *Everything*, *Without machine model*, *Basic checks*, *No checks* – or single tick boxes (then it
+  shows *Custom selection*).
+
+  | Check | Source | Needs |
+  |---|---|---|
+  | *Machine as 3D model* | “Machine” view in the simulation | machine model (`[CYCLO] MACHINE_MODEL`) |
+  | *Machine collision* | toolpath against head, table, fixture, stock; with a holder also holder against table | 3D model on |
+  | *Travel range* | toolpath against the software limits | – |
+  | *Rapid in material* | material removal simulation | – |
+  | *Tool below stock bottom* | material removal simulation | – |
+  | *Shank and holder against workpiece* | material removal simulation: LCUTS and holder contour | holder in the tool (field *Holder*) for the contour |
+  | *Holder in the machine view* | display only | 3D model on |
+
+  Switched-off checks cost no computing time and do not appear in the findings; open programs are
+  checked again after applying. The simulation service also computes only the enabled checks. The
+  holder contour is not yet checked with a tilted B axis (only the shank via LCUTS there).
 - **CAD**:
   - *SolidCraft (path to solidcraft-cli)* – optional; only with this entry does Programming offer
     the [CAD model](02_programmieren.md#cad-model-step) workspace. Empty = off.

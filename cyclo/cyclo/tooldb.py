@@ -233,6 +233,8 @@ class ToolDB:
         for k in ("ANGLE", "T_ANGLE", "LCUTS", "R2", "PITCH"):
             if d.get(k) not in (None, ""):
                 out[k] = float(d[k])
+        if d.get("HOLDER"):
+            out["HOLDER"] = str(d["HOLDER"])
         return out
 
     def by_number(self) -> dict:

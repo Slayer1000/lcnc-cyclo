@@ -566,3 +566,21 @@ def test_probe(setup, tmp_path):
         assert "4.000.000" in remote.describe_hello(h)
     finally:
         fs.close()
+
+
+def test_build_job_checks_and_holder(setup):
+    s = setup
+    stack = [(0.0, -15.9, 31.8, 31.8), (-15.9, -55.9, 20.0, 15.0)]
+    job = remote.build_job("T1 M6\nG0 X0 Y0 Z50\nM2\n", "x.ngc", {1: {"R": 5, "L": 80, "HOLDER": "H1"},
+                                                                 2: {"R": 3, "L": 60}},
+                           s["stock"], (0, 0, 0), "mikron", None, None, {}, checks={"rapid", "holder"},
+                           holders=lambda d: stack if d.get("HOLDER") else None)
+    assert set(job.settings.checks) == {"rapid", "holder"}
+    t1, t2 = sorted(job.tools, key=lambda t: t.pocket)
+    assert t1.holder.R == pytest.approx(31.8) and t1.holder.L == pytest.approx(55.9)
+    assert [tuple(x) for x in t1.holder.profile] == stack and t2.holder is None
+    assert Job.from_dict(job.to_dict()).tools[0].holder.profile == t1.holder.profile
+    # Halterprüfung aus: kein Halter im Auftrag
+    job = remote.build_job("M2\n", "x.ngc", {1: {"R": 5, "L": 80, "HOLDER": "H1"}}, s["stock"], (0, 0, 0),
+                           "mikron", None, None, {}, checks={"rapid"}, holders=lambda d: stack)
+    assert job.tools[0].holder is None and set(job.settings.checks) == {"rapid"}

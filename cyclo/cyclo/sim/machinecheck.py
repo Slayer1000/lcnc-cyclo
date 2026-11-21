@@ -107,6 +107,15 @@ def tool_part(tool_len: float, radius: float) -> Part:
     return Part(_t("Werkzeug"), "tool", "cyl_z", (-tool_len, radius, 0.0, radius), side="tool")
 
 
+def holder_part(stack) -> Part | None:
+    """Halter als umhüllender Zylinder (Bezugslinie bis Halterunterkante, größter Radius)."""
+    segs = [x for x in (stack or ()) if max(x[2], x[3]) > 0]
+    if not segs:
+        return None
+    return Part(_t("Halter"), "tool", "cyl_z", (min(x[1] for x in segs), max(max(x[2], x[3]) for x in segs), 0.0,
+                                                max(max(x[2], x[3]) for x in segs)), side="tool")
+
+
 def default_datum(m: Machine, stock) -> tuple:
     """Werkstück mittig auf dem Tisch bzw. auf dem Spannmittel (für die Prüfung im Programmieren)."""
     tx, ty = getattr(m, "table_center", (0.0, 0.0))
@@ -170,7 +179,7 @@ def _samples(moves, every_mm):
 
 
 def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=None, limits=None,
-                  every_mm=5.0, max_findings=20) -> list[Finding]:
+                  every_mm=5.0, max_findings=20, check_limits=True, check_collision=True) -> list[Finding]:
     """Bahn gegen Endschalter und Maschinenbauteile prüfen.
 
     datum: Lage des Werkstück-Nullpunkts in Maschinenkoordinaten (G54).
@@ -202,16 +211,23 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
         return out
     TL = np.zeros(len(moves))
     TR = np.zeros(len(moves))
+    TH = np.zeros(len(moves), dtype=int)   # Index in hparts (0 = kein Halter)
+    hparts = [None]
     for mi, mv in enumerate(moves):
         td = tools.get(mv.tool, {})
         TL[mi] = float(td.get("L", 0.0) or 0.0)
         TR[mi] = float(td.get("R", 0.0) or 0.0)
-    tl, tr = TL[owner], TR[owner]
+        hp = holder_part(td.get("HOLDER_STACK"))
+        if hp is not None:
+            if hp not in hparts:
+                hparts.append(hp)
+            TH[mi] = hparts.index(hp)
+    tl, tr, th = TL[owner], TR[owner], TH[owner]
     J = np.column_stack([Q[:, 0] + datum[0], Q[:, 1] + datum[1], Q[:, 2] + datum[2] + tl, Q[:, 3]])
     axes = {"X": 0, "Y": 1, "Z": 2, "B": 3}
 
     events = []  # (Prüfpunkt, Rang im Punkt, Satz, Art, Text)
-    for rank, (ax, (lo, hi)) in enumerate(limits.items()):
+    for rank, (ax, (lo, hi)) in enumerate(limits.items() if check_limits else ()):
         if ax not in axes:
             continue
         v = J[:, axes[ax]]
@@ -223,7 +239,7 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
 
     rapid = np.array([mv.kind == "rapid" for mv in moves])[owner]
     active = rapid | bool(head_parts)
-    if np.any(active):
+    if check_collision and np.any(active):
         Bk = np.round(J[:, 3], 6)
         B_vals, B_keys = np.unique(Bk, return_inverse=True)
         heads = [_part_boxes(m, hp, J, B_keys, B_vals) for hp in head_parts]
@@ -242,6 +258,12 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
                 c = np.zeros(len(J), dtype=bool)
                 c[sel] = _overlaps(tlo, thi, wlo[sel], whi[sel], 0.5)
                 cand |= c
+            for k in range(1, len(hparts)):
+                sel = th == k
+                hlo_, hhi_ = _part_boxes(m, hparts[k], J[sel], B_keys[sel], B_vals)
+                c = np.zeros(len(J), dtype=bool)
+                c[sel] = _overlaps(hlo_, hhi_, wlo[sel], whi[sel], 0.5)
+                cand |= c
         if stock_box is not None and heads:
             slo = stock_box[0] - np.column_stack([J[:, 0], J[:, 1], np.zeros(len(J))])
             shi = stock_box[1] - np.column_stack([J[:, 0], J[:, 1], np.zeros(len(J))])
@@ -250,7 +272,8 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
         cand &= active
         # Kandidaten in Bahnreihenfolge genau prüfen (wie die punktweise Prüfung), erster Treffer zählt
         for i in np.nonzero(cand)[0]:
-            hit = _exact_collision(m, J[i], float(tl[i]), float(tr[i]), work_parts, head_parts, stock_box)
+            hit = _exact_collision(m, J[i], float(tl[i]), float(tr[i]), work_parts, head_parts, stock_box,
+                                   hparts[int(th[i])])
             if hit:
                 events.append((int(i), len(limits), moves[owner[i]].line, "collision", hit))
                 break
@@ -260,12 +283,15 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
     return out
 
 
-def _exact_collision(m, Jrow, tl, tr, work_parts, head_parts, stock_box):
+def _exact_collision(m, Jrow, tl, tr, work_parts, head_parts, stock_box, holder=None):
     j = {"X": Jrow[0], "Y": Jrow[1], "Z": Jrow[2], "B": Jrow[3]}
     heads = [aabb(part_corners(m, p, j)) for p in head_parts]
     tool_box = aabb(part_corners(m, tool_part(tl, tr), j)) if tl > 0 else None
+    holder_box = aabb(part_corners(m, holder, j)) if holder is not None else None
     for p in work_parts:
         wb = aabb(part_corners(m, p, j))
+        if holder_box is not None and _overlap(holder_box, wb, gap=0.5):
+            return _t('Kollision: Halter mit {0}').format(p.name)
         for hp, hb in zip(head_parts, heads):
             if _overlap(hb, wb, gap=0.5) and _hits(m, hp, j, wb):
                 return _t('Kollision: {0} mit {1}').format(hp.name, p.name)

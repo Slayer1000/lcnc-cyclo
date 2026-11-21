@@ -81,6 +81,24 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
   - **Verbindung prüfen**: verbindet sich mit den eingetragenen Werten (auch noch nicht gespeichert)
     und zeigt Name des Dienstes, Rechenkern, Grafikkarte und die empfohlene Qualität aus dem
     Leistungstest – oder den Grund, warum es nicht klappt (nicht erreichbar, Schlüssel falsch …).
+- **Prüfungen**: was Simulation und Prüfung beim Berechnen machen. Oben die Schnellwahl *Umfang*:
+  *Alles*, *Ohne Maschinenmodell*, *Grundprüfungen*, *Keine Prüfungen* – oder einzelne Häkchen
+  (dann steht dort *Eigene Auswahl*).
+
+  | Prüfung | Woher | Braucht |
+  |---|---|---|
+  | *Maschine als 3D-Modell* | Ansicht „Maschine“ in der Simulation | Maschinenmodell (`[CYCLO] MACHINE_MODEL`) |
+  | *Maschinenkollision* | Bahn gegen Kopf, Tisch, Spannmittel, Rohteil; mit Halter auch Halter gegen Tisch | 3D-Modell an |
+  | *Verfahrbereich* | Bahn gegen die Software-Endschalter | – |
+  | *Eilgang im Material* | Abtragssimulation | – |
+  | *Werkzeug unter Rohteilunterkante* | Abtragssimulation | – |
+  | *Schaft und Halter gegen Werkstück* | Abtragssimulation: LCUTS und Halterkontur | Halter im Werkzeug (Feld *Halter*) für die Kontur |
+  | *Halter in der Maschinenansicht* | nur Anzeige | 3D-Modell an |
+
+  Ausgeschaltete Prüfungen kosten keine Rechenzeit und erscheinen nicht in den Befunden; offene
+  Programme werden nach dem Übernehmen neu geprüft. Auch der Simulationsdienst rechnet nur die
+  eingeschalteten Prüfungen. Die Halterkontur wird bei geschwenkter B-Achse noch nicht geprüft
+  (dort nur der Schaft über LCUTS).
 - **CAD**:
   - *SolidCraft (Pfad zu solidcraft-cli)* – optional; erst mit diesem Eintrag gibt es in
     Programmieren den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step). Leer = aus.

@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 _APP = []
+_KEEP = []
 
 from cyclo.holderdb import INTERFACES, HolderDB, new_holder
 from cyclo import holderimport
@@ -90,6 +91,7 @@ def test_mesh_cylinder_stack():
 
 def test_holder_ws_smoke(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("HOME", str(tmp_path))
     from PyQt5.QtWidgets import QApplication
 
     _APP.append(QApplication.instance() or QApplication([]))
@@ -117,3 +119,4 @@ def test_holder_ws_smoke(tmp_path, monkeypatch):
     ws.view.grab()
     ws.copy_holder()
     assert len(c.holderdb.holders) == 2
+    _KEEP.append((c, w))   # erst am Ende freigeben (Qt-Objekte nicht mitten in anderen Tests einsammeln)

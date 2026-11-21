@@ -58,6 +58,12 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
     85 %. Der Tooltip zeigt die Kernnummern und die Last je Kern. Ohne isolierte Kerne steht bei
     RT ein Strich.
 - **Simulation**:
+  - *Werkzeug in der Simulation*: **Pfeil** (schnelle Markierung), **Fräswerkzeug** (Schneide gelb,
+    Schaft grau, in echter Form – Kugel, Bohrerspitze, Eckenradius, auch geschwenkt) oder **Halter mit
+    Fräswerkzeug** (zusätzlich der zugeordnete Halter aus Tabellen → Halter, grün).
+  - Klick auf einen Befund in der Meldungsliste (Kollision, Eilgang im Material, Halter …) springt
+    im Programm-Test an die Stelle: der Abtrag läuft bis dorthin, das Werkzeug steht dort, wo es
+    passiert.
   - *Abtragssimulation rechnen*: *In der Oberfläche* (Vorgabe) wie bisher, oder *Im
     Simulationsdienst cyclo-simd*. Der Dienst ist ein eigenes Programm
     ([cyclo-simd](https://github.com/Slayer1000/cyclo-simd)), das den Abtrag in einem anderen

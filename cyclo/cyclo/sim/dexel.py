@@ -107,6 +107,7 @@ class Event:
     line: int
     kind: str  # rapid | holder (Schaft/Halter) | below
     text: str
+    pos: tuple | None = None   # Werkzeugspitze (x, y, z, b) bei der Feststellung – zum Hinspringen
 
 
 @dataclass
@@ -185,6 +186,7 @@ class ZMap:
     # ------------------------------------------------------------ Abtrag
     def cut(self, p0, p1, tool: ToolShape, rapid=False, line=-1, b_deg=0.0):
         """Bewegung p0 -> p1 (Werkzeugspitze, x y z) abtragen; Ereignisse sammeln."""
+        self._at = (p1[0], p1[1], p1[2], b_deg)   # Ort für Befunde (genauer, wo bekannt)
         if abs(b_deg) > 0.01:
             return self._cut_tilted(p0, p1, tool, rapid, line, b_deg)
         r = tool.radius
@@ -235,9 +237,9 @@ class ZMap:
         if not m.any():
             return
         if tool.lcuts and np.any(sub[m] > z + tool.lcuts + 1e-3):
-            self._event(line, "holder", _t("Werkzeugschaft/Halter berührt das Werkstück (LCUTS)"))
+            self._event(line, "holder", _t("Werkzeugschaft/Halter berührt das Werkstück (LCUTS)"), (xa, ya, z, 0.0))
         if rapid and np.any(sub[m] - zc[m] > 0.02):
-            self._event(line, "rapid", _t("Eilgang im Material"))
+            self._event(line, "rapid", _t("Eilgang im Material"), (xa, ya, z, 0.0))
         sub[m] = zc[m]
         if self.tid is not None:
             self.tid[j0:j1, i0:i1][m] = self.cur_tool
@@ -271,7 +273,7 @@ class ZMap:
             u = tool.holder_underside(d)
             with np.errstate(invalid="ignore"):
                 if np.any(sub > z + u + max(0.02, self.res * 0.1)):
-                    self._event(line, "holder", _t("Werkzeughalter berührt das Werkstück"))
+                    self._event(line, "holder", _t("Werkzeughalter berührt das Werkstück"), (xa, ya, z, 0.0))
                     return
 
     def _body_check_tilted(self, p0, p1, tool, line, b_deg):
@@ -331,7 +333,7 @@ class ZMap:
                 k = int(np.argmax(hit.reshape(len(cand), -1).any(axis=1)))
                 self._event(line, "holder", _t("Werkzeughalter berührt das Werkstück") if
                             tool.holder and cand[k][0] >= tool.holder_low - 1e-6 else
-                            _t("Werkzeugschaft/Halter berührt das Werkstück (LCUTS)"))
+                            _t("Werkzeugschaft/Halter berührt das Werkstück (LCUTS)"), (c[0], c[1], c[2], b_deg))
                 return
 
     def _cut_tilted(self, p0, p1, tool, rapid, line, b_deg):
@@ -370,11 +372,13 @@ class ZMap:
                     if self.tid is not None:
                         self.tid[j0:j1, i0:i1][mm] = self.cur_tool
 
-    def _event(self, line, kind, text):
+    def _event(self, line, kind, text, pos=None):
         if kind not in self.checks:
             return
         if not any(e.line == line and e.kind == kind for e in self.events):
-            self.events.append(Event(line, kind, text))
+            if pos is None:
+                pos = getattr(self, "_at", None)
+            self.events.append(Event(line, kind, text, tuple(float(v) for v in pos) if pos is not None else None))
 
     def run(self, moves, tools: dict, start=0, stop=None):
         """Bewegungen moves[start:stop] abtragen. tools: {T: ToolShape}."""

@@ -24,6 +24,7 @@ class Finding:
     line: int
     kind: str  # limit | collision
     text: str
+    pos: tuple | None = None   # Werkzeugspitze im Programm (x, y, z, b), wo es auftritt
 
 
 def _box_corners(p: Part):
@@ -199,12 +200,12 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
     if stock and "min" in stock and "max" in stock:
         stock_box = (np.array(stock["min"]) + datum, np.array(stock["max"]) + datum)
 
-    def add(line, kind, text):
+    def add(line, kind, text, pos=None):
         key = (kind, text.split(":")[0])
         if key in seen or len(out) >= max_findings:
             return
         seen.add(key)
-        out.append(Finding(line, kind, text))
+        out.append(Finding(line, kind, text, pos))
 
     Q, owner = _samples(moves, every_mm)
     if not len(Q):
@@ -278,8 +279,8 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
                 events.append((int(i), len(limits), moves[owner[i]].line, "collision", hit))
                 break
 
-    for _, _, line, kind, text in sorted(events, key=lambda e: (e[0], e[1])):
-        add(line, kind, text)
+    for i, _, line, kind, text in sorted(events, key=lambda e: (e[0], e[1])):
+        add(line, kind, text, tuple(float(v) for v in Q[i]))
     return out
 
 

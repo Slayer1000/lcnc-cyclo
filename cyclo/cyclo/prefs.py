@@ -51,6 +51,12 @@ def _options() -> list[Option]:
                   "niedrigster Priorität oder auf einem anderen Rechner. Die Oberfläche bleibt flüssig. Ist der "
                   "Dienst nicht erreichbar, rechnet die Oberfläche wie bisher selbst."),
                choices=[("local", _t("In der Oberfläche")), ("service", _t("Im Simulationsdienst cyclo-simd"))]),
+        Option("sim_tool_display", _t("Simulation"), _t("Werkzeug in der Simulation"), "tool",
+               _t("Pfeil: schnelle Markierung an der Spitze. Fräswerkzeug: Schneide und Schaft in echter Form "
+                  "(Kugel, Bohrerspitze, Eckenradius, Schwenkwinkel). Halter mit Fräswerkzeug: zusätzlich der "
+                  "zugeordnete Halter aus Tabellen → Halter."),
+               choices=[("arrow", _t("Pfeil")), ("tool", _t("Fräswerkzeug")),
+                        ("holder", _t("Halter mit Fräswerkzeug"))]),
         Option("sim_service_quality", _t("Simulation"), _t("Qualität im Dienst"), "auto",
                _t("Wie fein der Simulationsdienst den Abtrag rechnet (Zellen des Rasters). Automatisch: die "
                   "Empfehlung aus dem Leistungstest des Dienst-Rechners. Feinere Stufen zeigen kleine Absätze, "

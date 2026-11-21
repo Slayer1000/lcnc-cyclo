@@ -96,6 +96,9 @@ class SimView(QWidget):
         self.joints = {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": 0.0}
         self.tool_len = 0.0
         self.holder = None          # Halterkontur des aktuellen Werkzeugs (Maschinenansicht)
+        self.tool_display = "arrow"  # Werkzeug in Linien/Werkstück: arrow | tool | holder
+        self.tool_data = None       # Werkzeugdaten (R, L, TYPE, LCUTS …) für die Körperanzeige
+        self.tool_b = 0.0
         self.show_holder = True
         self.show_paths = True
         self.show_stock_frame = False   # Rohteilrahmen über dem Werkstück
@@ -433,6 +436,8 @@ class SimView(QWidget):
             p.drawLine(self._proj(c[a]), self._proj(c[b]))
 
     def _tool(self, p, pos):
+        if self.tool_display in ("tool", "holder") and self.tool_data:
+            return self._tool_body(p, pos)
         r = self.tool_radius
         tip = self._proj(pos)
         top = self._proj((pos[0], pos[1], pos[2] + r * 6))
@@ -444,6 +449,36 @@ class SimView(QWidget):
         p.setPen(QPen(QColor("#555"), 1))
         p.drawPolygon(QPolygonF([left, right, tip]))
         p.drawLine(top, tip)
+
+    def _tool_body(self, p, pos):
+        """Werkzeug (und Halter) als schattierter Körper an der Spitze, mit Schwenkwinkel."""
+        from ..sim import toolbody
+
+        key = (repr(sorted((self.tool_data or {}).items())), self.tool_display, repr(self.holder))
+        if getattr(self, "_body_key", None) != key:
+            self._body_prof = toolbody.profile(self.tool_data, self.holder, self.tool_display == "holder")
+            self._body_key = key
+        fl = toolbody.faces(self._body_prof, pos, self.tool_b or 0.0)
+        if not fl:
+            return
+        a, e = math.radians(self.az), math.radians(self.el)
+        away = np.array((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), -math.sin(e)))  # vom Betrachter weg
+        light = np.array((-0.3, -0.5, 0.8)) / np.linalg.norm((-0.3, -0.5, 0.8))
+        cols = {toolbody.CUT: QColor("#d9b43c"), toolbody.SHANK: QColor("#9aa3ad"),
+                toolbody.HOLDER: QColor("#7a9a7a")}
+        items = []
+        for part, f, nrm in fl:
+            if float(nrm @ away) >= 0:   # Rückseite
+                continue
+            sh = 0.55 + 0.45 * abs(float(nrm @ light))
+            items.append((float(self._depth_many(f.mean(axis=0), self._center)), part, f, sh))
+        items.sort(key=lambda it: -it[0])
+        p.setPen(Qt.NoPen)
+        for _d, part, f, sh in items:
+            c = cols.get(part, QColor("#999"))
+            p.setBrush(QColor(int(c.red() * sh), int(c.green() * sh), int(c.blue() * sh), 240))
+            scr = self._proj_many(f, self._center, None)
+            p.drawPolygon(QPolygonF([QPointF(float(x), float(y)) for x, y in scr]))
 
     # Maschinenansicht ---------------------------------------------------------
     def _paint_machine(self, p):
@@ -1087,6 +1122,8 @@ class SimulationWS(Workspace):
             self.view.tool_radius = float(td.get("R", 3.0) or 3.0)
             self.view.tool_len = float(td.get("L", 0.0) or 0.0)
             self.view.holder = self._holder(td)
+            self.view.tool_data = td or None
+            self.view.tool_b = q[4] if len(q) > 4 else 0.0
             self.playLine.emit(mv.line)
             self._machine_joints(q, mv.tool)
         else:
@@ -1108,6 +1145,48 @@ class SimulationWS(Workspace):
         self.view.joints = {"X": q[0] + d[0], "Y": q[1] + d[1], "Z": q[2] + d[2] + self.view.tool_len,
                             "B": q[4] if len(q) > 4 else 0.0}
 
+    def locate_finding(self, doc, line, text):
+        """(Bewegungsindex, Anteil) für einen Befund: an der gemeldeten Stelle, sonst Anfang des Satzes."""
+        moves = doc.trace.moves if doc and doc.trace else []
+        if not moves:
+            return None
+        gline, pos = (getattr(doc, "finding_pos", {}) or {}).get((line, text), (None, None))
+        cand = [i for i, mv in enumerate(moves) if gline is not None and mv.line == gline]
+        if not cand:
+            cand = [i for i, mv in enumerate(moves) if doc.gcode_line_to_source(mv.line) == line]
+        if not cand:
+            return None
+        if pos is None:
+            return cand[0], 0.0
+        best = None
+        for i in cand:
+            mv = moves[i]
+            n = 40
+            for k in range(n + 1):
+                q, _ = _point_at(mv, k / n)
+                d = math.dist(q[:3], pos[:3])
+                if best is None or d < best[0] - 1e-9:
+                    best = (d, i, k / n)
+        return best[1], best[2]
+
+    def jump_to_finding(self, doc, line, text):
+        """Klick auf einen Befund: Programm-Test bis dorthin, Werkzeug steht an der Stelle."""
+        if self.follow_machine or doc is None or doc is not self.doc:
+            return False
+        if self.timeline is None:
+            self._prepare_timeline()
+        loc = self.locate_finding(doc, line, text)
+        if self.timeline is None or loc is None:
+            return False
+        idx, f = loc
+        if self.playing:
+            self._pause()
+        if not self.testing or idx < self.play_idx:
+            self.player_reset()
+        t = self.timeline.starts[idx] + f * self.timeline.durations[idx]
+        self._apply(idx, t)
+        return True
+
     def apply_prefs(self):
         """Einstellungen → Prüfungen: Ansicht „Maschine“ nur mit 3D-Maschinenmodell, Halter zeichnen."""
         from .. import prefs
@@ -1119,6 +1198,7 @@ class SimulationWS(Workspace):
         if not on and self.mode_box.currentIndex() == 2:
             self.mode_box.setCurrentIndex(1)
         self.view.show_holder = prefs.enabled("show_holder")
+        self.view.tool_display = str(prefs.get("sim_tool_display") or "tool")
         self.view.update()
 
     def set_mode(self, name):
@@ -1204,7 +1284,7 @@ class SimulationWS(Workspace):
         if upto_line is not None and upto_line >= 0:
             moves = [m for m in moves if m.line <= upto_line]
         zm.run(moves, self._tools())
-        self._apply_zmap(doc, zm, [(e.line, e.text) for e in zm.events])
+        self._apply_zmap(doc, zm, [(e.line, e.text, e.pos) for e in zm.events])
 
     def _apply_zmap(self, doc, zm, events):
         self.view.zmap = zm
@@ -1255,7 +1335,7 @@ class SimulationWS(Workspace):
             if self._remote is not None:
                 self._remote.close()
             self._remote = RemoteSim(addr, token)
-        self._remote_job = (doc, st, job, {"events": [], "tl": None}, key)
+        self._remote_job = (doc, st, job, {"events": [], "tl": None, "datum": tuple(job.offsets.work[job.offsets.active][:3])}, key)
         bridge, jid = self._bridge, job.job_id
 
         def prepare(j, hello, q=quality):
@@ -1297,7 +1377,12 @@ class SimulationWS(Workspace):
             from .. import prefs
 
             if msg.kind in prefs.sim_checks():
-                acc["events"].append((msg.line, msg.text))
+                pos = None
+                if msg.position:   # Maschinenkoordinaten -> Programm (wie die lokale Rechnung)
+                    d = acc.get("datum") or (0.0, 0.0, 0.0)
+                    q = list(msg.position) + [0.0] * 6
+                    pos = (q[0] - d[0], q[1] - d[1], q[2] - d[2], q[4])
+                acc["events"].append((msg.line, msg.text, pos))
         elif t == "snapshot":
             from ..sim.remote import RemoteTimeline
 
@@ -1409,6 +1494,9 @@ class SimulationWS(Workspace):
             return
         q = last.points[-1]
         self.view.tool_pos = q[:3]
+        td0 = getattr(self.ctrl, "tools", {}).get(last.tool, {})
+        self.view.tool_data, self.view.holder = td0 or None, self._holder(td0)
+        self.view.tool_b = q[4] if len(q) > 4 else 0.0
         m = self.view.machine
         if m is not None:
             from ..sim.machinecheck import default_datum
@@ -1417,7 +1505,6 @@ class SimulationWS(Workspace):
             td = getattr(self.ctrl, "tools", {}).get(last.tool, {})
             self.view.tool_len = float(td.get("L", 0.0))
             self.view.tool_radius = float(td.get("R", 3.0))
-            self.view.holder = self._holder(td)
             self.view.joints = {"X": q[0] + d[0], "Y": q[1] + d[1], "Z": q[2] + d[2] + self.view.tool_len,
                                 "B": q[4] if len(q) > 4 else 0.0}
         self._update_envelope()
@@ -1431,8 +1518,11 @@ class SimulationWS(Workspace):
         if self.follow_machine:
             pos = (st.actual[0], st.actual[1], st.actual[2])
             j = {"X": st.machine[0], "Y": st.machine[1], "Z": st.machine[2], "B": st.machine[4]}
-            if pos != self.view.tool_pos or j != self.view.joints:
+            td = getattr(self.ctrl, "tools", {}).get(getattr(st, "tool", 0), {}) or None
+            if pos != self.view.tool_pos or j != self.view.joints or td is not self.view.tool_data:
                 self.view.tool_pos = pos
                 self.view.joints = j
                 self.view.tool_len = st.tool_length
+                self.view.tool_data, self.view.holder = td, self._holder(td or {})
+                self.view.tool_b = st.machine[4]
                 self.view.update()

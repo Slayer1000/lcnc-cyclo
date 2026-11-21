@@ -57,6 +57,11 @@ status line at the bottom and stay in the list behind the **bell** in the inform
     60 %, red from 85 %. The tooltip shows the core numbers and the load per core. Without isolated
     cores RT shows a dash.
 - **Simulation**:
+  - *Tool in the simulation*: **Arrow** (quick marker), **Milling tool** (cutting part yellow, shank
+    grey, in its real shape – ball, drill point, corner radius, also tilted) or **Holder with milling
+    tool** (additionally the assigned holder from Tables → Holders, green).
+  - Clicking a finding in the message list (collision, rapid in material, holder …) jumps there in
+    the program test: material removal runs up to that point and the tool stands where it happens.
   - *Compute material removal*: *In the user interface* (default) as before, or *In the cyclo-simd
     simulation service*. The service is a separate program
     ([cyclo-simd](https://github.com/Slayer1000/cyclo-simd)) that computes material removal in

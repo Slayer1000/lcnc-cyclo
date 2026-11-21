@@ -616,6 +616,7 @@ class ProgramWS(Workspace):
             for line, text in self.doc.findings:
                 self.msg.addItem(_t('⚠ Zeile {0}: {1}').format(line + 1, text))
                 self.msg.item(self.msg.count() - 1).setData(Qt.UserRole, line)
+                self.msg.item(self.msg.count() - 1).setData(Qt.UserRole + 1, text)
                 errors.setdefault(line, text)
         self.msg.setVisible(self.msg.count() > 0)
         self.edit.set_markers(errors=errors)
@@ -627,6 +628,10 @@ class ProgramWS(Workspace):
             self.edit.setTextCursor(QTextCursor(blk))
             self.edit.centerCursor()
             self.edit.setFocus()
+        text = item.data(Qt.UserRole + 1)
+        if text and line is not None and hasattr(self.ctrl, "findingSelected"):
+            # Befund (Kollision, Eilgang im Material …): Simulation springt an die Stelle
+            self.ctrl.findingSelected.emit(self.doc, int(line), str(text))
 
     def _switch(self, idx):
         self.edit.setVisible(idx == 0)

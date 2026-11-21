@@ -1,5 +1,6 @@
 """Einstellbare Prüfungen und Halterkontur in der Simulation."""
 
+import math
 import os
 import sys
 
@@ -191,3 +192,74 @@ def test_body_profile():
     assert prof[-1] == (pytest.approx(24.1), pytest.approx(44.1), 15.0, 20.0)
     assert ToolShape.from_table({"R": 5, "LCUTS": 10}).body_profile() == [(10.0, 40.0, 5, 5)]
     assert ToolShape(5).body_profile() == []
+
+
+def test_toolbody_profile_and_faces():
+    import numpy as np
+
+    from cyclo.sim import toolbody
+
+    pr = toolbody.profile({"R": 5, "L": 120, "LCUTS": 20, "TYPE": "ball"}, STACK)
+    parts = [p for p, _ in pr]
+    assert parts[0] == toolbody.CUT and toolbody.SHANK in parts and parts.count(toolbody.HOLDER) == 3
+    assert pr[0][1][0] == (0.0, 0.0) and pr[0][1][-1] == (20.0, 5)
+    assert pr[1][1][-1][0] == pytest.approx(120 - 75.9)         # Schaft bis zur Halterunterkante
+    assert [p for p, _ in toolbody.profile({"R": 5, "L": 80}, STACK, with_holder=False)] == [
+        toolbody.CUT, toolbody.SHANK]
+    drill = toolbody.profile({"R": 3, "L": 50, "TYPE": "drill", "T_ANGLE": 118}, None)
+    assert drill[0][1][1][0] == pytest.approx(3 / np.tan(np.radians(59)))
+    # Flächen: geschwenkt liegt die Achse wie in der Abtragssimulation bei (-sin B, 0, cos B)
+    fl = toolbody.faces(toolbody.profile({"R": 5, "L": 50, "LCUTS": 50}, None), (10, 20, 0), 30.0)
+    top = max((f for _, f, _ in fl), key=lambda f: f.mean(axis=0)[2]).mean(axis=0)
+    assert top[0] < 10 - 20 and top[2] > 40
+    for _, f, n in fl:   # Normalen zeigen von der Achse weg bzw. nach oben/unten
+        assert abs(np.linalg.norm(n) - 1) < 1e-9
+
+
+def test_click_finding_jumps_simulation(tmp_path, monkeypatch):
+    monkeypatch.setattr(prefs, "PATH", str(tmp_path / "e.json"))
+    monkeypatch.setenv("HOME", str(tmp_path))
+    import time
+
+    from PyQt5.QtCore import Qt
+    from PyQt5.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    _APP.append(app)
+    from cyclo import NGC_DIR
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller, MainWindow
+
+    c = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+    w = MainWindow(c)
+    w.show()
+    t = 1
+    if t not in c.tools:
+        c.tools[t] = {"R": 5.0, "L": 50.0, "TYPE": "endmill"}
+    src = (f"0 BEGIN PGM K MM\n1 BLK FORM 0.1 Z X+0 Y+0 Z-20\n2 BLK FORM 0.2 X+100 Y+100 Z+0\n"
+           f"3 TOOL CALL {t} Z S2000\n4 L X+20 Y+50 Z+10 R0 FMAX\n5 L Z+2 FMAX\n6 L X+80 Z-3 FMAX\n"
+           f"7 L Z+50 FMAX\n8 END PGM K MM\n")
+    p = tmp_path / "kollision.h"
+    p.write_text(src)
+    w.prog_sim.set_mode("work")   # Abtrag (Befunde aus der Abtragssimulation)
+    c.open_in_editor(str(p))
+    end = time.monotonic() + 20
+    doc = c.current_doc
+    while time.monotonic() < end and not any("Eilgang" in txt for _, txt in doc.findings):
+        app.processEvents()
+        time.sleep(0.02)
+    item = next((it for it in (w.prog_ws.msg.item(i) for i in range(w.prog_ws.msg.count()))
+                 if "Eilgang" in it.text()), None)
+    assert item is not None, (doc.findings, doc.result and [str(m) for m in doc.result.messages],
+                              doc.trace_errors, doc.trace and len(doc.trace.moves), w.prog_sim.isHidden())
+    line, text = item.data(Qt.UserRole), item.data(Qt.UserRole + 1)
+    gline, pos = doc.finding_pos[(line, text)]
+    assert pos is not None
+    w.prog_ws._jump_to_message(item)
+    sim = w.prog_sim
+    assert sim.testing
+    mv = doc.trace.moves[sim.play_idx]
+    assert mv.line == gline and mv.kind == "rapid"
+    assert sim.view.tool_pos is not None and math.dist(sim.view.tool_pos[:3], pos[:3]) < 3.0
+    assert not w.prog_sim.isHidden()
+    _close(c, w)

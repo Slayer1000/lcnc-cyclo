@@ -88,6 +88,7 @@ class Controller(QObject):
     currentDocChanged = pyqtSignal(object)
     runDocChanged = pyqtSignal(object)
     docCompiled = pyqtSignal(object)
+    findingSelected = pyqtSignal(object, int, str)  # Dokument, Quellzeile, Befundtext (Klick in der Liste)
     stockPreview = pyqtSignal(object)  # Dokument: Rohteil aus dem Text, Rest noch nicht neu berechnet
     presetsChanged = pyqtSignal()
     probeFinished = pyqtSignal(object, object)  # (Result | None, Fehlertext | None)
@@ -803,6 +804,7 @@ class Controller(QObject):
                            work_offset=datum, params=self._home_params()).trace_text(gcode, doc.gcode_path)
         doc.trace_errors = list(doc.trace.errors)
         doc.findings = []
+        doc.finding_pos = {}   # (Satz, Text) -> (G-Code-Zeile, Spitze x y z b) – zum Hinspringen in der Simulation
         lim_on, col_on = prefs.enabled("check_limits"), prefs.enabled("check_collision")
         if self.machine is not None and doc.trace.moves and (lim_on or col_on):
             from ..sim.machinecheck import check_program
@@ -811,7 +813,9 @@ class Controller(QObject):
                      for t, d in self.tools.items()} if col_on else self.tools
             for f in check_program(self.machine, doc.trace.moves, tools, datum, stock,
                                    check_limits=lim_on, check_collision=col_on):
-                doc.findings.append((doc.gcode_line_to_source(f.line), f.text))
+                item = (doc.gcode_line_to_source(f.line), f.text)
+                doc.findings.append(item)
+                doc.finding_pos[item] = (f.line, f.pos)
         # benutzte Werkzeuge merken (DB-Nummern aus TOOL CALL, LinuxCNC-Plätze aus der Bahn)
         ok = doc.trace.moves and not doc.trace_errors and not (
             doc.result and any(getattr(m, "severity", "") == "error" for m in doc.result.messages))
@@ -853,6 +857,7 @@ class Controller(QObject):
             cc, sid = self._cache_ids(doc)
             cc.store(sid, {"check": self._cache_check(doc), "tools_used": doc._tools_used, "result": doc.result,
                            "trace": doc.trace, "trace_errors": doc.trace_errors, "findings": doc.findings,
+                           "finding_pos": getattr(doc, "finding_pos", {}),
                            "gcode": doc.result.gcode if doc.result else None})
         except Exception:
             pass
@@ -873,6 +878,7 @@ class Controller(QObject):
             return False
         doc.result, doc.trace = entry["result"], entry["trace"]
         doc.trace_errors, doc.findings = entry["trace_errors"], entry["findings"]
+        doc.finding_pos = dict(entry.get("finding_pos") or {})
         base = os.path.splitext(os.path.basename(doc.path))[0]
         doc.gcode_path = os.path.join(self.work_dir, "ngc", base.replace("$", "_") + ".ngc")
         gcode = entry["gcode"] if doc.kind == "h" else doc.text
@@ -910,11 +916,15 @@ class Controller(QObject):
 
     def add_sim_findings(self, doc, events):
         new = False
-        for gline, text in events:
+        fp = doc.__dict__.setdefault("finding_pos", {})
+        for ev in events:
+            gline, text = ev[0], ev[1]
             item = (doc.gcode_line_to_source(gline), _t("Simulation: ") + text)
             if item not in doc.findings:
                 doc.findings.append(item)
                 new = True
+            if item not in fp or (fp[item][1] is None and len(ev) > 2 and ev[2] is not None):
+                fp[item] = (gline, ev[2] if len(ev) > 2 else None)
         # Nur bei neuen Befunden melden: docCompiled setzt die Simulation neu auf (set_program), die dann
         # wieder rechnet und dieselben Befunde meldet – ohne diese Prüfung eine Endlosschleife.
         if new:
@@ -1609,6 +1619,7 @@ class MainWindow(QMainWindow):
         self.prog_sim = SimulationWS(c)
         c.stockPreview.connect(self.prog_sim.preview_stock)
         self.prog_sim.playLine.connect(self._on_play_line)
+        c.findingSelected.connect(self._show_finding)
         self.kbd_ws = KeyboardWS(c, self.prog_ws)
         self.form_ws = CycleFormWS(c, self.prog_ws)
         self.prog_ws.on_cycle_inserted = self.form_ws.start_dialog
@@ -1928,6 +1939,13 @@ class MainWindow(QMainWindow):
         """Programm-Test: Simulation einblenden und an den Programmanfang setzen (Start in der Simulation)."""
         self.prog_app.set_visible(self.prog_sim, True)
         self.prog_sim.player_reset()
+
+    def _show_finding(self, doc, line, text):
+        """Befund angeklickt: Simulation einblenden und an die Stelle springen."""
+        if doc is None or doc.trace is None or not doc.trace.moves:
+            return
+        self.prog_app.set_visible(self.prog_sim, True)
+        self.prog_sim.jump_to_finding(doc, line, text)
 
     def _on_play_line(self, gline):
         doc = self.ctrl.current_doc

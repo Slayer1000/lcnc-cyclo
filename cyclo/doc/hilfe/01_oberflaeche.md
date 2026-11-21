@@ -97,8 +97,7 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
 
   Ausgeschaltete Prüfungen kosten keine Rechenzeit und erscheinen nicht in den Befunden; offene
   Programme werden nach dem Übernehmen neu geprüft. Auch der Simulationsdienst rechnet nur die
-  eingeschalteten Prüfungen. Die Halterkontur wird bei geschwenkter B-Achse noch nicht geprüft
-  (dort nur der Schaft über LCUTS).
+  eingeschalteten Prüfungen. Schaft und Halter werden auch bei geschwenkter B-Achse geprüft.
 - **CAD**:
   - *SolidCraft (Pfad zu solidcraft-cli)* – optional; erst mit diesem Eintrag gibt es in
     Programmieren den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step). Leer = aus.

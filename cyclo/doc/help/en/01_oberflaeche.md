@@ -96,8 +96,8 @@ status line at the bottom and stay in the list behind the **bell** in the inform
   | *Holder in the machine view* | display only | 3D model on |
 
   Switched-off checks cost no computing time and do not appear in the findings; open programs are
-  checked again after applying. The simulation service also computes only the enabled checks. The
-  holder contour is not yet checked with a tilted B axis (only the shank via LCUTS there).
+  checked again after applying. The simulation service also computes only the enabled checks. Shank and
+  holder are also checked with a tilted B axis.
 - **CAD**:
   - *SolidCraft (path to solidcraft-cli)* – optional; only with this entry does Programming offer
     the [CAD model](02_programmieren.md#cad-model-step) workspace. Empty = off.

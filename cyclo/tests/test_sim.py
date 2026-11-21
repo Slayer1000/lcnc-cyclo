@@ -98,7 +98,9 @@ def test_plane_example_on_b_head():
     src = open(os.path.join(os.path.dirname(__file__), "..", "examples", "4ACHS_PLANE.h")).read()
     r = translate(src)
     assert not r.errors
-    tools = {1: {"R": 3, "L": 40, "T_ANGLE": 118, "LCUTS": 30}, 3: {"R": 10, "L": 60, "LCUTS": 8}}
+    # T3 schneidet die Schräge bis ca. 11 mm tief entlang der Achse: Schneidenlänge 15 (mit 8 meldet die
+    # Schaftprüfung zu Recht „Schaft im Material“)
+    tools = {1: {"R": 3, "L": 40, "T_ANGLE": 118, "LCUTS": 30}, 3: {"R": 10, "L": 60, "LCUTS": 15}}
     t = Tracer([NGC_DIR], tool_lengths={k: v["L"] for k, v in tools.items()}, orient=m.orient).trace_text(r.gcode)
     assert not t.errors, t.errors
     assert any(abs(p[4] + 30) < 1e-6 for mv in t.moves for p in mv.points)  # SPB+30 -> B-30 auf diesem Kopf

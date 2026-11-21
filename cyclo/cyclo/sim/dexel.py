@@ -54,6 +54,22 @@ class ToolShape:
             out = np.fmin(out, u)
         return out
 
+    def body_profile(self):
+        """Teile über der Schneide als Rotationskörper entlang der Werkzeugachse ab der Spitze:
+        [(s0, s1, rho0, rho1)] (s0 < s1, rho0 bei s0). Schaft ab LCUTS, dann die Halterkontur."""
+        out = []
+        top = self.holder_low if self.holder else None
+        if self.lcuts:
+            s1 = top if top is not None and top < 1e8 else self.lcuts + 6 * self.radius
+            if s1 > self.lcuts:
+                out.append((float(self.lcuts), float(s1), self.radius, self.radius))
+        if self.holder:
+            L, segs = self.holder
+            for z0, z1, r0, r1 in segs:
+                if max(r0, r1) > 0 and z0 > z1:
+                    out.append((L + z1, L + z0, r1, r0))
+        return out
+
     @property
     def holder_radius(self) -> float:
         return max((max(s[2], s[3]) for s in self.holder[1]), default=0.0) if self.holder else 0.0
@@ -258,8 +274,70 @@ class ZMap:
                     self._event(line, "holder", _t("Werkzeughalter berührt das Werkstück"))
                     return
 
+    def _body_check_tilted(self, p0, p1, tool, line, b_deg):
+        """Schaft (über LCUTS) und Halter bei geschwenkter Achse gegen das Material vor der Bewegung.
+
+        Der Körper wird in Scheiben quer zur Achse zerlegt (Abstand ds); je Scheibe und Zelle die Höhe,
+        in der die senkrechte Zellsäule die Scheibe schneidet. Material darüber = Berührung."""
+        prof = tool.body_profile()
+        b = math.radians(b_deg)
+        az = math.cos(b)
+        if not prof or az < 0.05:   # (fast) waagrechte Achse: Säulen schneiden Scheiben nicht in einem Punkt
+            return
+        ax, ay = -math.sin(b), 0.0
+        sb = abs(math.sin(b))
+        ds = max(self.res, 1.0)
+        discs = []
+        for s0, s1, r0, r1 in prof:
+            n = max(1, int(math.ceil((s1 - s0) / ds)))
+            for k in range(n + 1):
+                t = k / n
+                discs.append((s0 + (s1 - s0) * t, r0 + (r1 - r0) * t))
+        smin = min(d[0] for d in discs)
+        rmax = max(d[1] for d in discs)
+        tol = 0.1 + self.res
+        stride = max(1, int(round(0.5 / self.res)))
+        L = math.dist(p0[:3], p1[:3])
+        n = max(1, int(math.ceil(L / max(self.res * 2, 2.0))))
+        for k in range(n + 1):
+            t = k / n
+            c = [p0[i] + (p1[i] - p0[i]) * t for i in range(3)]
+            # tiefster Punkt des ganzen Körpers über dem höchsten Material? -> nichts zu prüfen
+            if c[2] + smin * az - rmax * sb >= self.ztop:
+                continue
+            # höchstes Material unter dem ganzen Körper (ein Fenster) – Scheiben darüber sofort weglassen
+            xs = [c[0] + ax * sd for sd, _ in (discs[0], discs[-1])]
+            i0, i1, j0, j1 = self._window((min(xs) + max(xs)) / 2, c[1],
+                                          rmax + (max(xs) - min(xs)) / 2)
+            if i0 >= i1 or j0 >= j1:
+                continue
+            sub = self.h[j0:j1, i0:i1]
+            hmax = float(np.nanmax(sub, initial=-1e9))
+            cand = [(sd, rho) for sd, rho in discs if c[2] + az * sd - rho * sb + tol < hmax]
+            if not cand:
+                continue
+            X, Y = self._cell_xy(i0, i1, j0, j1)
+            # Zellen ausdünnen (etwa 0,5 mm): Halter/Schaft sind groß, Rechenzeit bleibt klein
+            sub, X, Y = sub[::stride, ::stride], X[::stride, ::stride], Y[::stride, ::stride]
+            sd = np.array([d[0] for d in cand])[:, None, None]
+            rho = np.array([d[1] for d in cand])[:, None, None]
+            dx = X[None] - (c[0] + ax * sd)
+            dy = Y[None] - (c[1] + ay * sd)
+            # Punkt der Scheibenebene über (X, Y): (p - q)·a = 0
+            dz = -(dx * ax + dy * ay) / az
+            inside = dx * dx + dy * dy + dz * dz <= rho * rho
+            hit = inside & (sub[None] > c[2] + az * sd + dz + tol)
+            if hit.any():
+                k = int(np.argmax(hit.reshape(len(cand), -1).any(axis=1)))
+                self._event(line, "holder", _t("Werkzeughalter berührt das Werkstück") if
+                            tool.holder and cand[k][0] >= tool.holder_low - 1e-6 else
+                            _t("Werkzeugschaft/Halter berührt das Werkstück (LCUTS)"))
+                return
+
     def _cut_tilted(self, p0, p1, tool, rapid, line, b_deg):
         """Geschwenktes Werkzeug: Kugelkette entlang der Achse (Spitze -> Halter)."""
+        if "holder" in self.checks and (tool.lcuts or tool.holder):
+            self._body_check_tilted(p0, p1, tool, line, b_deg)
         b = math.radians(b_deg)
         ax = (-math.sin(b), 0.0, math.cos(b))
         r = tool.radius

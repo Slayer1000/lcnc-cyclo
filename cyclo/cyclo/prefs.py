@@ -89,8 +89,7 @@ def _options() -> list[Option]:
         Option("check_holder", _t("Prüfungen"), _t("Schaft und Halter gegen Werkstück"), True,
                _t("Aus der Abtragssimulation: Material oberhalb der Schneidenlänge (LCUTS) bzw. an der "
                   "Halterkontur. Der Halter kommt aus Tabellen → Halter, zugeordnet im Werkzeug (Feld Halter); "
-                  "Werkzeuge ohne Halter werden nur über LCUTS geprüft. Bei geschwenkter B-Achse wird bisher "
-                  "nur der Schaft geprüft.")),
+                  "Werkzeuge ohne Halter werden nur über LCUTS geprüft. Gilt auch bei geschwenkter B-Achse.")),
         Option("show_holder", _t("Prüfungen"), _t("Halter in der Maschinenansicht zeichnen"), True,
                _t("Zeichnet den zugeordneten Halter über dem Werkzeug."), requires="machine_3d"),
         Option("cad_orbit_center", _t("CAD"), _t("Umkreisen um"), "cursor",

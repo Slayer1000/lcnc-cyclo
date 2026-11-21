@@ -152,3 +152,42 @@ def _close(c, *widgets):
         x.close()
         x.deleteLater()
     QApplication.processEvents()
+
+
+class _Mv:
+    def __init__(self, a, b, line=1, kind="feed"):
+        self.points, self.kind, self.tool, self.line, self.start_known = [a, b], kind, 1, line, True
+
+
+def _tilted(tool, moves, checks=None):
+    zm = ZMap.from_stock(*STOCK)
+    if checks is not None:
+        zm.checks = frozenset(checks)
+    zm.run(moves, {1: tool})
+    return [(e.kind, e.text) for e in zm.events]
+
+
+def test_tilted_shank_and_holder():
+    T = lambda **k: ToolShape.from_table(dict({"R": 5, "L": 80}, **k))  # noqa: E731
+    flat = [_Mv((50, -20, -3, 0, 30), (50, 100, -3, 0, 30))]
+    assert _tilted(T(LCUTS=20), flat) == []
+    plunge = [_Mv((50, 40, 10, 0, 30), (50, 40, -30, 0, 30))]
+    ev = _tilted(T(LCUTS=10), plunge)
+    assert ev and ev[0][0] == "holder" and "LCUTS" in ev[0][1]
+    assert _tilted(T(LCUTS=10), plunge, checks={"rapid", "below"}) == []
+    # Halter Ø60 20 mm über der Spitze: bei 45° setzt er auf, senkrecht und bei 10° nicht
+    st = [(0.0, -60.0, 30.0, 30.0)]
+    for b, hit in ((45, True), (-45, True), (0, False), (10, False)):
+        ev = _tilted(T(LCUTS=15, HOLDER_STACK=st), [_Mv((50, -20, -3, 0, b), (50, 100, -3, 0, b))])
+        assert bool(ev) == hit, (b, ev)
+        if hit:
+            assert "halter" in ev[0][1].lower() and "LCUTS" not in ev[0][1]
+
+
+def test_body_profile():
+    t = ToolShape.from_table({"R": 5, "L": 100, "LCUTS": 20, "HOLDER_STACK": STACK})
+    prof = t.body_profile()
+    assert prof[0] == (20.0, pytest.approx(24.1), 5, 5)          # Schaft bis zur Halterunterkante
+    assert prof[-1] == (pytest.approx(24.1), pytest.approx(44.1), 15.0, 20.0)
+    assert ToolShape.from_table({"R": 5, "LCUTS": 10}).body_profile() == [(10.0, 40.0, 5, 5)]
+    assert ToolShape(5).body_profile() == []

@@ -674,3 +674,23 @@ def test_272_no_rapid_into_material(q370):
     zm = ZMap.from_stock((0, 0, -20), (100, 100, 0))
     zm.run(t.moves, {2: ToolShape(5)})
     assert not [e for e in zm.events if e.kind == "rapid"]
+
+
+def test_slot_253_finish_lead_in_not_in_allowance():
+    """Nut 253 mit Seitenaufmaß: der Schlicht-Anfahrpunkt liegt im geschruppten Feld, nicht im Endbogen
+    auf der Fertigbahn (sonst Eilgang ins Aufmaß – Befund „Eilgang im Material“)."""
+    import os
+
+    from cyclo.dialog.translator import TranslatorConfig, translate
+    from cyclo.sim.dexel import ToolShape, ZMap
+    from cyclo.sim.tracer import Tracer
+
+    radii = {2: 5, 3: 10, 4: 4, 5: 3}
+    path = os.path.join(os.path.dirname(__file__), "..", "examples", "ZYKLEN_TASCHEN.h")
+    r = translate(open(path).read(), "ZYKLEN_TASCHEN.h",
+                  TranslatorConfig(tools={k: {"R": radii.get(k, 5), "L": 50} for k in range(10)}))
+    assert not r.errors
+    t = Tracer(tool_lengths={k: 50 for k in range(10)}).trace_text(r.gcode)
+    zm = ZMap.from_stock_dict(r.stock)
+    zm.run(t.moves, {k: ToolShape(radii.get(k, 5)) for k in range(10)})
+    assert [(e.line, e.kind) for e in zm.events] == []

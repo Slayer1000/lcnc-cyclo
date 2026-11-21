@@ -721,6 +721,12 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
             fa, fb, fr = A - R, B - R, Rc - R
             fin = pg.Loop(*rrect_loop(fa, fb, fr, ccw))
             freg = lambda x, y: _sdf_rrect(x, y, fa, fb, fr)  # noqa: E731
+            if fin.prims and fin.prims[0][0] == "A":
+                # Nut: Start läge im Endbogen – dort passt kein Anfahrbogen ins geschruppte Feld.
+                # Stattdessen Mitte der längsten Geraden.
+                lines = [i for i, pr in enumerate(fin.prims) if pr[0] == "L"]
+                if lines:
+                    fin = pg.Loop(*fin.rotated(max(lines, key=lambda i: fin.prims[i][5]), 0.5))
         st = fin.start
         tn = fin.at_start_tangent()
         n_in = (-_out_normal(tn, ccw)[0], -_out_normal(tn, ccw)[1])
@@ -732,7 +738,10 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
             l1 = (c[0] + ra * tn[0], c[1] + ra * tn[1])
             seg_in = [("A", st[0], st[1], c[0], c[1], ccw)]
             seg_out = [("A", l1[0], l1[1], c[0], c[1], ccw)]
-            if freg(*l0) <= 1e-4 and _segs_inside(l0, seg_in, freg) and _segs_inside(st, seg_out, freg):
+            # Eintauchpunkt im geschruppten Feld: mindestens um das Seitenaufmaß von der Fertigbahn weg
+            # (sonst taucht das Werkzeug im Eilgang ins Aufmaß – „Eilgang im Material“)
+            if freg(*l0) <= min(1e-4, -side + 1e-4) and _segs_inside(l0, seg_in, freg) \
+                    and _segs_inside(st, seg_out, freg):
                 lead = (l0, seg_in, seg_out)
                 break
             ra /= 2

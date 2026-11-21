@@ -78,6 +78,9 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
     Haus-LAN – `ws://rechner:port`, z. B. `ws://192.168.21.50:8765`.
   - *Zugangsschlüssel des Simulationsdienstes*: nur für einen Dienst im Netz; derselbe Schlüssel wie
     beim Dienst. Einrichten des Zusatzrechners: [Simulationsdienst](09_einrichten.md#simulationsdienst-optional-zusatzrechner).
+  - **Verbindung prüfen**: verbindet sich mit den eingetragenen Werten (auch noch nicht gespeichert)
+    und zeigt Name des Dienstes, Rechenkern, Grafikkarte und die empfohlene Qualität aus dem
+    Leistungstest – oder den Grund, warum es nicht klappt (nicht erreichbar, Schlüssel falsch …).
 - **CAD**:
   - *SolidCraft (Pfad zu solidcraft-cli)* – optional; erst mit diesem Eintrag gibt es in
     Programmieren den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step). Leer = aus.

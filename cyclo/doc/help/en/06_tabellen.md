@@ -141,6 +141,44 @@ any more.
 At the first start without a database the tools of the LinuxCNC table are taken over (tool n in
 pocket n).
 
+## Holders
+
+Tool holders for preview and (soon) collision checking. A holder is described as a body of
+revolution, from the **reference line** (where tool length L is measured – spindle nose or face)
+downwards:
+
+1. **Interface** – the part that is always the same (SK30, SK40, SK50, BT40, HSK-A50/63/100). The
+   template already contains flange/collar (shown in grey as “fixed”). The taper sits inside the
+   spindle and is not described.
+2. **Segments** below it, top to bottom: `D1 H1`, `D2 H2` … – diameter and height of a cylinder per
+   row. With *D bottom* the row becomes a cone (e.g. collet nut, shrink chuck). `D = 0` is a gap.
+   **Row +** takes over the last diameter, ↑/↓ move rows.
+
+The preview on the right shows the holder in section with dimensions, length and largest diameter –
+and the first tool assigned to this holder. Hints (e.g. holder longer than the tool) appear below
+the table.
+
+**Interfaces…** opens the templates. The supplied values are **guide values** – check and adjust them
+once against your own holder or the manufacturer data; changed templates are stored in the holder
+database (*Guide values* resets). Own interfaces via *New interface…*.
+
+**Import (STEP/DXF)…** reads a manufacturer's holder file:
+
+- **DXF**: half or full section of the holder (lines, arcs, polylines, splines). The centre line is
+  searched for; choose the *holder axis* manually if needed.
+- **STEP/IGES** (via SolidCraft, Settings → CAD), **STL**, **3MF**: the model is unrolled around the
+  axis (largest radius per height); cylinder faces from STEP give exact diameters.
+
+In the dialog: *Flip* if the interface is at the bottom of the file (otherwise detected
+automatically at the flange side); *Omit taper/shank above the flange* cuts off the spindle taper;
+*Distance reference line → holder* for holders without interface template. The detected segments can
+then be edited like manual ones – e.g. switch to interface SK40 and delete the top rows.
+
+Linking tool and holder: in **Tool management**, group *Geometry*, field **Holder**.
+
+The database is stored next to the tool database in `halter.json` (other name: `[CYCLO] HOLDER_DB`
+in the INI).
+
 ## Cutting data
 
 ![Cutting data](bilder/schnittdaten.png)

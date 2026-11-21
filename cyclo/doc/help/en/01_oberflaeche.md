@@ -78,6 +78,9 @@ status line at the bottom and stay in the list behind the **bell** in the inform
     network – `ws://host:port`, e.g. `ws://192.168.21.50:8765`.
   - *Simulation service access key*: only for a service on the network; the same key as configured
     for the service. Setting up the additional computer: [simulation service](09_einrichten.md#simulation-service-optional-additional-computer).
+  - **Test connection**: connects with the values entered (even if not saved yet) and shows the
+    service name, engine, graphics card and the recommended quality from the benchmark – or why it
+    fails (not reachable, wrong key …).
 - **CAD**:
   - *SolidCraft (path to solidcraft-cli)* – optional; only with this entry does Programming offer
     the [CAD model](02_programmieren.md#cad-model-step) workspace. Empty = off.

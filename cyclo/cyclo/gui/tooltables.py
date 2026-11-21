@@ -49,6 +49,8 @@ class ToolDbWS(Workspace):
         self._loading = False
         if hasattr(ctrl, "toolDbChanged"):
             ctrl.toolDbChanged.connect(self._external_change)
+        if hasattr(ctrl, "holderDbChanged"):
+            ctrl.holderDbChanged.connect(self.holders_changed)
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(4, 4, 4, 4)
         self.info = QLabel()
@@ -194,6 +196,10 @@ class ToolDbWS(Workspace):
                     w.setIconSize(QSize(22, 22))
                     for k, (n, _s) in TYPES.items():
                         w.addItem(toolicons.icon(k), _t(n), k)
+                    w.currentIndexChanged.connect(lambda _i, k=key: self._edited(k))
+                elif key == "HOLDER":
+                    w = QComboBox()
+                    self._fill_holders(w)
                     w.currentIndexChanged.connect(lambda _i, k=key: self._edited(k))
                 elif typ is bool:
                     w = QCheckBox()
@@ -350,6 +356,23 @@ class ToolDbWS(Workspace):
         self._mark()
         return True
 
+    def _fill_holders(self, w=None):
+        w = w or self.edits.get("HOLDER")
+        if w is None:
+            return
+        db = getattr(self.ctrl, "holderdb", None)
+        w.blockSignals(True)
+        w.clear()
+        w.addItem(_t("– kein Halter –"), "")
+        if db is not None:
+            for hid in sorted(db.holders, key=lambda k: (len(k), k)):
+                w.addItem(db.label(hid), hid)
+        w.blockSignals(False)
+
+    def holders_changed(self):
+        self._fill_holders()
+        self.show_tool(self.current)
+
     def show_tool(self, t):
         if t != self.current:
             self.commit_pending()
@@ -360,7 +383,13 @@ class ToolDbWS(Workspace):
             w.setEnabled(d is not None)
             typ = FIELDS[key][1]
             v = d.get(key) if d else None
-            if isinstance(w, QComboBox):
+            if key == "HOLDER":
+                i = w.findData(v or "")
+                if i < 0:   # Halter nicht (mehr) in der Datenbank
+                    w.addItem(_t("{0} (fehlt)").format(v), v)
+                    i = w.count() - 1
+                w.setCurrentIndex(i)
+            elif isinstance(w, QComboBox):
                 w.setCurrentIndex(max(0, w.findData(v or "other")))
             elif isinstance(w, QCheckBox):
                 w.setChecked(bool(v))

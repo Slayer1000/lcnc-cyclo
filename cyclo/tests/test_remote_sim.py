@@ -269,7 +269,7 @@ def test_real_service_matches_local(setup, tmp_path):
         has_ws = False
     p = subprocess.Popen(args, cwd=SIMD, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
-        for _ in range(100):
+        for _ in range(300):  # Start kann unter Last dauern
             if os.path.exists(sock):
                 break
             time.sleep(0.05)
@@ -543,3 +543,26 @@ def test_failed_service_result_falls_back_to_local(setup, tmp_path, monkeypatch)
         svc.close()
         win.close()
         prefs.set_many({"sim_service": "local", "sim_service_address": "", "sim_service_quality": "auto"})
+
+
+# ------------------------------------------------------------------ Verbindung prüfen
+def test_probe(setup, tmp_path):
+    svc = FakeWSService(setup["zmap"], token="geheim", stock=setup["stock"])
+    try:
+        h, err = remote.probe(svc.url, "geheim")
+        assert err is None and h.name == "fake-ws"
+        assert "fake-ws" in remote.describe_hello(h)
+        h, err = remote.probe(svc.url, "falsch")
+        assert h is None and "Zugangsschlüssel" in err
+    finally:
+        svc.close()
+    h, err = remote.probe("ws://127.0.0.1:9")
+    assert h is None and err
+    p = str(tmp_path / "s.sock")
+    fs = FakeService(p, setup["zmap"], quality={"max_cells": 4_000_000})
+    try:
+        h, err = remote.probe(p)
+        assert err is None and h.recommended_cells == 4_000_000
+        assert "4.000.000" in remote.describe_hello(h)
+    finally:
+        fs.close()

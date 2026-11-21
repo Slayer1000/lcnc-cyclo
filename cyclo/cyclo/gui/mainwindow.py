@@ -32,6 +32,7 @@ from .calibws import CalibWS
 from .cutdataws import CutDataWS
 from .probews import ProbeResultWS, ProbeWS
 from .tooltables import PocketWS, ToolDbWS
+from .holderws import HolderWS
 from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS
 
 MODES = [
@@ -91,6 +92,7 @@ class Controller(QObject):
     presetsChanged = pyqtSignal()
     probeFinished = pyqtSignal(object, object)  # (Result | None, Fehlertext | None)
     toolDbChanged = pyqtSignal()
+    holderDbChanged = pyqtSignal()
     prefsChanged = pyqtSignal()
     fixtureChanged = pyqtSignal()  # Werkzeugdaten von außen geändert (Werkzeugvermessung)
 
@@ -414,6 +416,16 @@ class Controller(QObject):
             self.fixture = Fixture.load(self.fixture_path)
         except (OSError, ValueError, TypeError):
             self.fixture = Fixture()
+        from ..holderdb import HolderDB, HolderDBError
+
+        hp = os.path.expanduser(ini("CYCLO", "HOLDER_DB", "halter.json") or "halter.json")
+        if not os.path.isabs(hp):
+            hp = os.path.join(os.path.dirname(os.path.abspath(os.path.expanduser(path))), hp)
+        try:
+            self.holderdb = HolderDB.open(hp)
+        except HolderDBError as e:
+            self.notify("error", _t("Halterdatenbank nicht lesbar: {0}").format(e))
+            self.holderdb = HolderDB(hp)
         self.apply_tooldb(save=False)
         self._open_presetter(ini, base)
 
@@ -1309,7 +1321,44 @@ class SettingsDialog(QDialog):
                 h.setStyleSheet("color: gray; margin-left: 24px; margin-bottom: 8px;")
                 f.addRow(h)
             widgets[o.key] = w
+        addr = next((o for o in prefs.options() if o.key == "sim_service_address"), None)
+        if addr is not None and addr.group in pages:
+            self._add_sim_probe(pages[addr.group], widgets)
         return widgets
+
+    def _add_sim_probe(self, form, widgets):
+        """Einstellungen → Simulation: „Verbindung prüfen“ mit den eingetragenen (noch nicht gespeicherten) Werten."""
+        from PyQt5.QtWidgets import QApplication, QLabel, QPushButton
+
+        btn = QPushButton(_t("Verbindung prüfen"))
+        out = QLabel()
+        out.setWordWrap(True)
+        out.setTextInteractionFlags(Qt.TextSelectableByMouse)
+
+        def run():
+            from ..sim.remote import describe_hello, probe
+
+            a = widgets.get("sim_service_address")
+            k = widgets.get("sim_service_token")
+            out.setStyleSheet("color: gray")
+            out.setText(_t("Prüfe …"))
+            QApplication.setOverrideCursor(Qt.WaitCursor)
+            QApplication.processEvents()
+            try:
+                hello, err = probe(a.text().strip() if a else "", k.text().strip() if k else "")
+            finally:
+                QApplication.restoreOverrideCursor()
+            if hello is not None:
+                out.setStyleSheet("color: #2e8b3a")
+                out.setText("✔ " + describe_hello(hello))
+            else:
+                out.setStyleSheet("color: #c03030")
+                out.setText("✘ " + _t("Keine Verbindung: {0}").format(err) + "\n"
+                            + _t("Die Oberfläche rechnet dann selbst – die Maschine läuft trotzdem."))
+
+        btn.clicked.connect(run)
+        form.addRow(btn, out)
+        self.sim_probe = (btn, out)
 
     def pref_values(self) -> dict:
         from PyQt5.QtWidgets import QCheckBox, QComboBox as _CB, QLineEdit
@@ -1420,6 +1469,7 @@ class MainWindow(QMainWindow):
         self.tool_ws.changed.connect(self.pocket_ws.fill)
         self.pocket_ws.changed.connect(lambda: (self.tool_ws._mark(), self.tool_ws.fill()))
         self.preset_ws = PresetTableWS(c)
+        self.holder_ws = HolderWS(c)
         self._add_mode("tables", [Application("tooltable", _t("Werkzeugverwaltung"), [[self.tool_ws]], functions=[
                                       fbutton(_t("Neues\nWerkzeug"), self.tool_ws.new_tool),
                                       fbutton(_t("Kopieren"), self.tool_ws.copy_tool),
@@ -1435,6 +1485,15 @@ class MainWindow(QMainWindow):
                                       None,
                                       fbutton(_t("Verwerfen"), self.tool_ws.reload),
                                       fbutton(_t("Speichern"), self.tool_ws.save),
+                                  ]),
+                                  Application("holders", _t("Halter"), [[self.holder_ws]], functions=[
+                                      fbutton(_t("Neuer\nHalter"), lambda: self.holder_ws.new_holder()),
+                                      fbutton(_t("Kopieren"), self.holder_ws.copy_holder),
+                                      fbutton(_t("Löschen"), self.holder_ws.delete_holder),
+                                      fbutton(_t("Importieren\n(STEP/DXF)…"), lambda: self.holder_ws.import_file()),
+                                      fbutton(_t("Schnitt-\nstellen…"), self.holder_ws.edit_interfaces),
+                                      fbutton(_t("Verwerfen"), self.holder_ws.reload),
+                                      fbutton(_t("Speichern"), self.holder_ws.save),
                                   ]),
                                   Application("cutdata", _t("Schnittdaten"), [[self.cut_ws]], functions=[
                                       fbutton(_t("Zeile\neinfügen"), self.cut_ws.add_row),

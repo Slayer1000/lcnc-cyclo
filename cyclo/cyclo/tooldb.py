@@ -58,6 +58,7 @@ FIELDS = {
     "ANGLE": ("geo", float, N_("Eintauchwinkel ANGLE (°)")),
     "PITCH": ("geo", float, N_("Steigung PITCH (mm)")),
     "CUT": ("geo", int, N_("Anzahl Schneiden CUT")),
+    "HOLDER": ("geo", str, N_("Halter")),
     "DL": ("corr", float, N_("Aufmaß Länge DL (mm)")),
     "DR": ("corr", float, N_("Aufmaß Radius DR (mm)")),
     "DR2": ("corr", float, N_("Aufmaß Eckenradius DR2 (mm)")),

@@ -141,6 +141,45 @@ Die Tabelle von LinuxCNC nicht mehr von Hand bearbeiten.
 Beim ersten Start ohne Datenbank werden die Werkzeuge der LinuxCNC-Tabelle übernommen
 (Werkzeug n auf Platz n).
 
+## Halter
+
+Werkzeughalter für Vorschau und (demnächst) Kollisionsprüfung. Ein Halter wird als Rotationskörper
+beschrieben, von der **Bezugslinie** (dort, wo die Werkzeuglänge L gemessen wird – Spindelnase bzw.
+Planfläche) nach unten:
+
+1. **Schnittstelle** – der immer gleiche Teil (SK30, SK40, SK50, BT40, HSK-A50/63/100). Die
+   Vorlage bringt Flansch/Bund schon mit (grau angezeigt unter „fest“). Der Kegel steckt in der
+   Spindel und wird nicht beschrieben.
+2. **Segmente** darunter, von oben nach unten: `D1 H1`, `D2 H2` … – je Zeile Durchmesser und Höhe
+   eines Zylinders. Mit *D unten* wird die Zeile ein Kegel (z. B. Spannzangenmutter, Schrumpffutter).
+   `D = 0` ist ein Freiraum. **Zeile +** übernimmt den letzten Durchmesser, ↑/↓ verschieben.
+
+Die Vorschau rechts zeigt den Halter im Schnitt mit Maßen, Länge und größtem Durchmesser – und das
+erste Werkzeug, dem dieser Halter zugeordnet ist. Hinweise (z. B. Halter länger als das Werkzeug)
+stehen unter der Tabelle.
+
+**Schnittstellen…** öffnet die Vorlagen. Die mitgelieferten Werte sind **Richtwerte** – einmal mit
+dem eigenen Halter bzw. den Herstellerdaten prüfen und anpassen; geänderte Vorlagen werden in der
+Halterdatenbank gespeichert (*Richtwerte* setzt zurück). Eigene Schnittstellen über *Neue Schnittstelle…*.
+
+**Importieren (STEP/DXF)…** liest eine Halter-Datei des Herstellers:
+
+- **DXF**: Halbschnitt oder Vollschnitt des Halters (Linien, Bögen, Polylinien, Splines). Die
+  Mittellinie wird gesucht; *Halterachse* bei Bedarf von Hand wählen.
+- **STEP/IGES** (über SolidCraft, Einstellungen → CAD), **STL**, **3MF**: das Modell wird um die
+  Achse abgerollt (größter Radius je Höhe); Zylinderflächen aus STEP geben exakte Durchmesser.
+
+Im Dialog: *Umdrehen*, falls die Schnittstelle unten in der Datei liegt (sonst automatisch an der
+Flanschseite erkannt); *Kegel/Schaft oberhalb des Flansches weglassen* schneidet den Spindelkegel ab;
+*Abstand Bezugslinie → Halter* für Halter ohne Schnittstellenvorlage. Die erkannten Segmente lassen
+sich danach wie von Hand angelegte bearbeiten – z. B. auf Schnittstelle SK40 umstellen und die
+oberen Zeilen löschen.
+
+Werkzeug und Halter verbinden: in der **Werkzeugverwaltung**, Gruppe *Geometrie*, Feld **Halter**.
+
+Die Datenbank liegt neben der Werkzeugdatenbank in `halter.json` (anderer Name: `[CYCLO] HOLDER_DB`
+in der INI).
+
 ## Schnittdaten
 
 ![Schnittdaten](bilder/schnittdaten.png)

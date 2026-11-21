@@ -282,6 +282,50 @@ def resolve_cells(setting, hello: Hello | None) -> int:
         return QUALITY_LEVELS[0]
 
 
+def probe(address: str = "", token: str = "", timeout: float = 4.0):
+    """Verbindung prüfen: verbinden, ``hello`` tauschen, trennen. Liefert ``(hello, None)`` oder
+    ``(None, Fehlertext)`` – für *Einstellungen → Simulation → Verbindung prüfen*."""
+    try:
+        link = _connect(address)
+    except ValueError as ex:
+        return None, str(ex)
+    except Exception as ex:
+        return None, _t("nicht erreichbar ({0}): {1}").format(address or parse_address("")[1],
+                                                              getattr(ex, "strerror", None) or ex)
+    try:
+        link.set_timeout(timeout)
+        link.send(encode_frame(Hello("client", "lcnc-cyclo", PROTOCOL_VERSION, token=token)))
+        while True:
+            for msg, _payload in link.recv():
+                if isinstance(msg, Hello):
+                    return msg, None
+                if isinstance(msg, Error):
+                    if msg.code == "denied":
+                        return None, _t("Zugangsschlüssel falsch oder fehlt: {0}").format(msg.text)
+                    if msg.code == "version":
+                        return None, _t("Protokollversion passt nicht: {0}").format(msg.text)
+                    return None, f"{msg.code}: {msg.text}"
+                return None, _t("unerwartete Antwort: {0}").format(msg.TYPE)
+    except Exception as ex:
+        return None, _t("Verbindung: {0}").format(ex)
+    finally:
+        link.close()
+
+
+def describe_hello(h: Hello) -> str:
+    """Kurztext für die Anzeige: Dienst, Rechenkern, Grafikkarte, empfohlene Qualität."""
+    lines = [_t("Verbunden mit {0}").format(h.name or "cyclo-simd")]
+    if h.engine:
+        lines.append(_t("Rechenkern: {0}").format(h.engine))
+    lines.append(_t("Grafikkarte: {0}").format(h.gpu) if h.gpu else _t("Grafikkarte: keine (rechnet auf der CPU)"))
+    rec = h.recommended_cells
+    if rec:
+        lines.append(_t("Empfohlene Qualität: {0} Zellen").format(f"{rec:,}".replace(",", ".")))
+    else:
+        lines.append(_t("Noch kein Leistungstest auf dem Dienst"))
+    return "\n".join(lines)
+
+
 class RemoteTimeline:
     """Werkstück-Stände aus dem Dienst: Rohteil + Änderungen (``heightfield_delta``) je Abschnitt.
 

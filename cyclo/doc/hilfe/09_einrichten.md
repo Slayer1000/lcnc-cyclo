@@ -359,7 +359,12 @@ an der Steuerung also auch hier:
     git -C /opt/cyclo-simd pull
     /opt/cyclo-simd/install/install-zusatzrechner.sh
 
-Das Skript bringt `/opt/lcnc-cyclo` auf `master` (anderer Stand: `--lcnc-cyclo-stand`).
+Das Skript bringt `/opt/lcnc-cyclo` auf `master` (anderer Stand: `--lcnc-cyclo-stand`) und startet den
+Dienst neu. Ob alles passt, zeigt in Cyclo Einstellungen → Simulation → **Verbindung prüfen**
+(Rechenkern mit dem Stand von lcnc-cyclo, Grafikkarte, empfohlene Qualität).
+
+Beim Hochfahren wartet der Dienst bis zu einer Minute, bis das Netzwerk die Adresse aus der
+Konfiguration hat – Meldungen „could not bind“ direkt nach dem Booten sind damit erledigt.
 
 ### Hinweise
 

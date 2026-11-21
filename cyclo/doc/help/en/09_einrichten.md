@@ -367,7 +367,12 @@ the control, also run here:
     git -C /opt/cyclo-simd pull
     /opt/cyclo-simd/install/install-zusatzrechner.sh
 
-The script brings `/opt/lcnc-cyclo` to `master` (other version: `--lcnc-cyclo-stand`).
+The script brings `/opt/lcnc-cyclo` to `master` (other version: `--lcnc-cyclo-stand`) and restarts the
+service. Settings → Simulation → **Test connection** in Cyclo shows whether everything fits (engine
+with the lcnc-cyclo version, graphics card, recommended quality).
+
+At boot the service waits up to one minute until the network has the address from the configuration –
+“could not bind” messages right after booting are thus gone.
 
 ### Notes
 

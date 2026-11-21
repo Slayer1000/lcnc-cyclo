@@ -120,8 +120,21 @@ number:
 * **Limit switch** – every axis against the travel ranges from the INI (in the programming
   simulation with an assumed workpiece position, in operation with the active datum),
 * **Rapid in material**,
-* **Shank/holder in material** – deeper than the cutting length `LCUTS`,
-* **Collision** of head, spindle and tool with table, slides and blank (machine model).
+* **Tool below stock bottom** (table, fixture),
+* **Shank and holder in material** – material above the cutting length `LCUTS` and at the holder
+  contour from [Tables → Holders](06_tabellen.md#holders), also with a tilted B axis,
+* **Collision** of head, spindle, tool and holder with table, slides and blank (machine model).
+
+Which checks run is set in Settings → **Checks** – individually or with the quick choice
+(everything, without machine model, basic checks, none). Switched-off checks cost no computing time.
+
+**Click on a message** in the list below the program: the editor jumps to the block, the simulation
+runs the program test up to that point and the tool stands where the collision or the rapid in
+material happens (material removal in the *Workpiece* view). ▶ continues from there.
+
+Depending on the setting (Settings → Simulation) the simulation shows the tool as an **Arrow**, as a
+**Milling tool** in its real shape (cutting part yellow, shank grey; ball, drill point, corner radius,
+also tilted) or as **Holder with milling tool**.
 
 In the Programming operating mode there is no real datum. The simulation therefore places the blank
 in the middle of the table, on the Mikron VCE 1000 on an assumed 100 mm clamping device.

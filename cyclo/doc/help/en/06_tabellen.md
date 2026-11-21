@@ -24,6 +24,7 @@ Tool management is a database of its own with **any number of tools and any tool
 | T, NAME, TYPE, DOC | number, name (for `TOOL CALL "NAME"`), type, comment |
 | L, R, R2 | length, radius, corner radius |
 | LCUTS, LU | cutting length, usable length |
+| HOLDER | holder from [Tables → Holders](#holders) (checking and display) |
 | T-ANGLE, ANGLE, PITCH | point angle, plunge angle, pitch (thread) |
 | DL, DR, DR2 | wear compensation (added to L, R, R2) |
 | NMAX, CUT | maximum speed, number of teeth |

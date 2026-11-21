@@ -23,6 +23,7 @@ Nummern** (z. B. 9952). LinuxCNC selbst sieht nur die Werkzeuge, die auf einem *
 | T, NAME, TYPE, DOC | Nummer, Name (für `TOOL CALL "NAME"`), Typ, Kommentar |
 | L, R, R2 | Länge, Radius, Eckenradius |
 | LCUTS, LU | Schneidenlänge, nutzbare Länge |
+| HOLDER | Halter aus [Tabellen → Halter](#halter) (Prüfung und Anzeige) |
 | T-ANGLE, ANGLE, PITCH | Spitzenwinkel, Eintauchwinkel, Steigung (Gewinde) |
 | DL, DR, DR2 | Verschleißkorrekturen (werden zu L, R, R2 addiert) |
 | NMAX, CUT | Maximaldrehzahl, Schneidenzahl |

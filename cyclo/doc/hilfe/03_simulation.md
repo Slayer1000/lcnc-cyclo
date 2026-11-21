@@ -118,8 +118,21 @@ Beim Übersetzen und beim Abtrag wird geprüft; Funde erscheinen als Meldung mit
 * **Endschalter** – jede Achse gegen die Verfahrwege aus der INI (in der Programmier-Simulation mit
   angenommener Werkstücklage, im Betrieb mit dem aktiven Bezugspunkt),
 * **Eilgang im Material**,
-* **Schaft/Halter im Material** – tiefer als die Schneidenlänge `LCUTS`,
-* **Kollision** von Kopf, Spindel und Werkzeug mit Tisch, Schlitten und Rohteil (Maschinenmodell).
+* **Werkzeug unter Rohteilunterkante** (Tisch, Spannmittel),
+* **Schaft und Halter im Material** – Material oberhalb der Schneidenlänge `LCUTS` und an der
+  Halterkontur aus [Tabellen → Halter](06_tabellen.md#halter), auch bei geschwenkter B-Achse,
+* **Kollision** von Kopf, Spindel, Werkzeug und Halter mit Tisch, Schlitten und Rohteil (Maschinenmodell).
+
+Welche Prüfungen laufen, steht in Einstellungen → **Prüfungen** – einzeln oder per Schnellwahl
+(alles, ohne Maschinenmodell, Grundprüfungen, keine). Abgeschaltete Prüfungen kosten keine Rechenzeit.
+
+**Klick auf eine Meldung** in der Liste unter dem Programm: Der Editor springt auf den Satz, die
+Simulation läuft im Programm-Test bis zu dieser Stelle und das Werkzeug steht dort, wo die Kollision
+bzw. der Eilgang im Material passiert (Abtrag in der Ansicht *Werkstück*). Mit ▶ geht es von dort weiter.
+
+Das Werkzeug zeigt die Simulation je nach Einstellung (Einstellungen → Simulation) als **Pfeil**, als
+**Fräswerkzeug** in echter Form (Schneide gelb, Schaft grau; Kugel, Bohrerspitze, Eckenradius, auch
+geschwenkt) oder als **Halter mit Fräswerkzeug**.
 
 In der Betriebsart Programmieren gibt es keinen echten Bezugspunkt. Die Simulation legt das Rohteil
 deshalb mittig auf den Tisch, bei der Mikron VCE 1000 auf ein angenommenes 100-mm-Spannmittel.

@@ -227,6 +227,17 @@ Zyklusbahnen werden mit umgerechnet.""", hinweis="im Übersetzer gerechnet, Linu
     247: dict(kapitel=K, text="""
 Bezugspunkt aus der Bezugspunkttabelle aktivieren: Q339 = Zeilennummer 0…8 (G54…G59.3)."""),
     # ---------------------------------------------------------------- Sonder
+    2028: dict(kapitel=X, text="""
+LCNC-Cyclo-eigener Zyklus (keine Heidenhain-Nummer): fährt wie LinuxCNC `G28`/`G30` die gespeicherte
+Position in Maschinenkoordinaten an – **immer zuerst Z**, dann je nach Q597 X/Y und die Drehachsen,
+ohne Zwischenpunkt. Q596: 0 = Grundstellung (`G28`, Position #5161…), 1 = 2. Position (`G30`, #5181…,
+z. B. Wechsel- oder Parkposition). Gesetzt werden die Positionen in LinuxCNC mit `G28.1`/`G30.1` bzw.
+in der Parameterdatei; ohne Eintrag ist es der Maschinennullpunkt (Referenz). Typisch am
+Programmanfang und -ende – die Simulation startet dann an der richtigen Stelle statt auf dem
+Werkstücknullpunkt.""", hinweis="`G91 G28 Z0`, `G28 X0 Y0`, `G90`",
+               beispiel="""CYCL DEF 2028 GRUNDSTELLUNG ~
+  Q596=+0 ;Position ~
+  Q597=+1 ;Achsen"""),
     9: dict(kapitel=X, text="Verweilzeit in Sekunden.", hinweis="G4"),
     12: dict(kapitel=X, text="Programm als Zyklus festlegen, das mit CYCL CALL / M99 aufgerufen wird.",
              hinweis="o<name> call"),

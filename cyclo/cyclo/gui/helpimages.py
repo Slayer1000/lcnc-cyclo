@@ -485,6 +485,34 @@ def coord(hl: set[int], num: int) -> str:
     return s.svg(_t('Zyklus {0}').format(num))
 
 
+def home(hl: set[int], num: int) -> str:
+    """2028 GRUNDSTELLUNG: Seitenansicht – erst Z hoch, dann X/Y zur gespeicherten Position."""
+    s = Svg(hl)
+    s.hatch_defs()
+    s.rect(10, 24, 410, 270, fill="#f4f6f8", stroke="#c5cbd2")
+    s.text(16, 38, _t("Ansicht von vorn"), "#888", 10, "normal", "start")
+    s.material("M60,280 L60,230 L230,230 L230,280 Z")           # Werkstück
+    s.rect(40, 280, 360, 8, fill="#cfd5dc", stroke="#9aa3ad")    # Tisch
+    # Werkzeug unten am Werkstück
+    tx, ty = 150, 212
+    s.rect(tx - 7, ty - 60, 14, 60, fill="#d9b43c", stroke="#8a7020")
+    s.rect(tx - 16, ty - 90, 32, 30, fill="#9aa3ad", stroke="#5b636c")
+    hx, hy = 350, 70   # gespeicherte Position (Maschinenkoordinaten)
+    col, wid, fw = s.c(596)
+    s.circle(hx, hy, 6, fill="none", stroke=col, sw=wid + 0.8)
+    s.line(hx - 10, hy, hx + 10, hy, col, 1)
+    s.line(hx, hy - 10, hx, hy + 10, col, 1)
+    s.text(hx, hy - 14, _t("G28 / G30 (Q596)"), col, 11, fw)
+    col, wid, fw = s.c(597)
+    s.line(tx, ty - 92, tx, hy, col, wid + 0.6, "6,3")             # 1. Z hoch
+    s.arrowhead(tx, hy, -math.pi / 2, col)
+    s.text(tx - 8, (ty - 92 + hy) / 2, _t("1. Z"), col, 12, fw, "end")
+    s.line(tx, hy, hx - 8, hy, col, wid + 0.6, "6,3")              # 2. X/Y
+    s.arrowhead(hx - 8, hy, 0, col)
+    s.text((tx + hx) / 2, hy - 8, _t("2. X/Y (Q597)"), col, 12, fw)
+    return s.svg(_t('Zyklus {0}').format(num))
+
+
 def _teeth(s: Svg, x, y0, y1, depth, step, side, col="#555", sw=1.2):
     """Gewindeprofil (Zickzack) an der senkrechten Linie x von y0 bis y1."""
     d = f"M{x},{y0}"
@@ -725,6 +753,7 @@ for n in (14, 20, 21, 22, 23, 24, 25, 270, 271, 272, 273, 274, 275, 276, 277):
     FAMILY[n] = contour
 for n in (7, 8, 9, 10, 11, 13, 26, 32, 247):
     FAMILY[n] = coord
+FAMILY[2028] = home
 
 
 def help_svg(cycle: int, q: int | None = None) -> str | None:

@@ -14,7 +14,7 @@ Umsetzung: **G-Code-Unterprogramm** = LinuxCNC rechnet zur Laufzeit; **berechnet
 - **SL-Konturen:** [14 KONTUR](#zyklus-14), [20 KONTURDATEN](#zyklus-20), [21 VORBOHREN](#zyklus-21), [22 RAEUMEN](#zyklus-22), [23 BODEN SCHLICHTEN](#zyklus-23), [24 SEITE SCHLICHTEN](#zyklus-24), [25 KONTURZUG](#zyklus-25), [270 KONTURZUG AN/AB](#zyklus-270), [275 KONTURNUT TROCHOIDAL](#zyklus-275)
 - **Konturtaschen:** [271 KT DATEN](#zyklus-271), [272 KT RAEUMEN](#zyklus-272), [273 KT BODEN SCHLICHTEN](#zyklus-273), [274 KT SEITE SCHLICHTEN](#zyklus-274), [277 KT FASE](#zyklus-277), [1271 KT RECHTECK](#zyklus-1271), [1272 KT KREIS](#zyklus-1272), [1273 KT NUT/STEG](#zyklus-1273), [1278 KT VIELECK](#zyklus-1278), [1281 KT BEGRENZUNG RECHTECK](#zyklus-1281), [1282 KT BEGRENZUNG KREIS](#zyklus-1282)
 - **Koordinatenumrechnung:** [8 SPIEGELN](#zyklus-8), [10 DREHUNG](#zyklus-10), [11 MASSFAKTOR](#zyklus-11), [26 MASSFAKTOR ACHSWEISE](#zyklus-26), [247 BEZUGSPUNKT](#zyklus-247)
-- **Sonderzyklen:** [9 VERWEILZEIT](#zyklus-9), [12 PGM CALL](#zyklus-12), [13 ORIENTIERUNG](#zyklus-13), [32 TOLERANZ](#zyklus-32), [225 GRAVIEREN](#zyklus-225)
+- **Sonderzyklen:** [9 VERWEILZEIT](#zyklus-9), [12 PGM CALL](#zyklus-12), [13 ORIENTIERUNG](#zyklus-13), [32 TOLERANZ](#zyklus-32), [225 GRAVIEREN](#zyklus-225), [2028 GRUNDSTELLUNG](#zyklus-2028)
 
 ## Bohren
 
@@ -1473,4 +1473,33 @@ CYCL DEF 225 GRAVIEREN ~
   Q201=-0.3 ;TIEFE ~
   ...
 L X+50 Y+20 R0 FMAX M99
+```
+
+<a id="zyklus-2028"></a>
+
+### 2028 GRUNDSTELLUNG
+
+LCNC-Cyclo-eigener Zyklus (keine Heidenhain-Nummer): fährt wie LinuxCNC `G28`/`G30` die gespeicherte
+Position in Maschinenkoordinaten an – **immer zuerst Z**, dann je nach Q597 X/Y und die Drehachsen,
+ohne Zwischenpunkt. Q596: 0 = Grundstellung (`G28`, Position #5161…), 1 = 2. Position (`G30`, #5181…,
+z. B. Wechsel- oder Parkposition). Gesetzt werden die Positionen in LinuxCNC mit `G28.1`/`G30.1` bzw.
+in der Parameterdatei; ohne Eintrag ist es der Maschinennullpunkt (Referenz). Typisch am
+Programmanfang und -ende – die Simulation startet dann an der richtigen Stelle statt auf dem
+Werkstücknullpunkt.
+
+![Zyklus 2028](bilder/zyklen/2028.svg)
+
+*Umsetzung:* wirkt sofort – `G91 G28 Z0`, `G28 X0 Y0`, `G90`
+
+| Parameter | Bedeutung | Eingabe |
+|---|---|---|
+| Q596 | Position | 0...1 – 0: Grundstellung (G28, Referenzpunkt), 1: 2. Position (G30, z. B. Wechselposition) |
+| Q597 | Achsen | 0...2 – 0: Nur Z (Werkzeugachse), 1: Erst Z, dann X und Y, 2: Erst Z, dann X, Y und Drehachsen |
+
+Beispiel:
+
+```
+CYCL DEF 2028 GRUNDSTELLUNG ~
+  Q596=+0 ;Position ~
+  Q597=+1 ;Achsen
 ```

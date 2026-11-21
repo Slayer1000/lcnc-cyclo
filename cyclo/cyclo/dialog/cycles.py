@@ -76,7 +76,7 @@ def _fmt_default(v: float) -> str:
 
 
 # DEF-aktive Zyklen: wirken beim Lesen, ohne CYCL CALL
-DEF_ACTIVE = {7, 8, 9, 10, 11, 12, 13, 14, 20, 26, 32, 247, 270, 271}
+DEF_ACTIVE = {7, 8, 9, 10, 11, 12, 13, 14, 20, 26, 32, 247, 270, 271, 2028}
 
 REGISTRY: dict[int, Cycle] = {}
 
@@ -101,7 +101,7 @@ def register(c: Cycle) -> Cycle:
 
 # Zyklus 200 als LinuxCNC-Unterprogramm (Laufzeit-Q-Parameter)
 IMPLEMENTED[200] = "ngc"
-for _n in (14, 20, 8, 9, 10, 11, 12, 13, 26, 32, 220, 221, 247, 270, 271, 1271, 1272, 1273, 1278, 1281, 1282):
+for _n in (14, 20, 8, 9, 10, 11, 12, 13, 26, 32, 220, 221, 247, 270, 271, 2028, 1271, 1272, 1273, 1278, 1281, 1282):
     IMPLEMENTED[_n] = "def"
 for _n in (201, 202, 203, 205, 206, 207, 208, 209, 240, 262, 251, 252, 253, 256, 257, 232, 233,
            21, 22, 23, 24, 25, 254, 258, 204, 241, 263, 264, 265, 267, 272, 273, 274, 277, 275, 225):

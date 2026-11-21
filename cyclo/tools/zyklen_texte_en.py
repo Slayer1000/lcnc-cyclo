@@ -237,6 +237,17 @@ paths are converted as well.""", hinweis="calculated in the translator, LinuxCNC
     247: dict(text="""
 Activate a datum from the datum table: Q339 = row number 0…8 (G54…G59.3)."""),
     # ---------------------------------------------------------------- Special
+    2028: dict(text="""
+LCNC-Cyclo's own cycle (not a Heidenhain number): like LinuxCNC `G28`/`G30` it moves to the stored
+position in machine coordinates – **always Z first**, then, depending on Q597, X/Y and the rotary
+axes, without an intermediate point. Q596: 0 = home position (`G28`, position #5161…), 1 = 2nd position
+(`G30`, #5181…, e.g. change or park position). The positions are set in LinuxCNC with `G28.1`/`G30.1`
+or in the parameter file; without an entry it is the machine zero (reference). Typically at the start
+and end of the program – the simulation then starts at the right place instead of at the workpiece
+datum.""", hinweis="`G91 G28 Z0`, `G28 X0 Y0`, `G90`",
+               beispiel="""CYCL DEF 2028 GRUNDSTELLUNG ~
+  Q596=+0 ;Position ~
+  Q597=+1 ;Achsen"""),
     9: dict(text="Dwell time in seconds.", hinweis="G4"),
     12: dict(text="Define a program as a cycle that is called with CYCL CALL / M99.", hinweis="o<name> call"),
     13: dict(text="Orient the spindle to an angle.", hinweis="M19 R"),

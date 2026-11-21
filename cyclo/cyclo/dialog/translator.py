@@ -645,8 +645,28 @@ class Translator:
                 raise TranslateError(_t("Bezugspunkt 0…8 (LinuxCNC G54…G59.3)"))
             self._emit(b.line, codes[idx])
             return
+        if num == 2028:
+            return self._home_cycle(b, values)
         if cyc.call_active:
             self.active_cycle = b
+
+    def _home_cycle(self, b, values):
+        """2028 GRUNDSTELLUNG: wie LinuxCNC G28/G30 – erst Z, dann (wahlweise) X/Y und Drehachsen auf die
+        gespeicherte Position (#5161… bzw. #5181…, Maschinenkoordinaten). G91 mit 0 = ohne Zwischenpunkt."""
+        pos, axes = values.get(596, 0.0), values.get(597, 1.0)
+        if not isinstance(pos, float) or not isinstance(axes, float):
+            raise TranslateError(_t("Q596/Q597 müssen Zahlen sein"))
+        g = "G30" if int(pos) == 1 else "G28"
+        if self.comp != "R0":
+            raise TranslateError(_t("Grundstellung bei aktiver Radiuskorrektur nicht erlaubt (erst R0)"))
+        self._emit(b.line, f"G91 {g} Z0")
+        if int(axes) >= 1:
+            self._emit(b.line, f"{g} X0 Y0")
+        if int(axes) >= 2:
+            rot = "".join(f" {a}0" for a in self.cfg.rotary_axes.upper() if a in "ABC")
+            if rot:
+                self._emit(b.line, f"{g}{rot}")
+        self._emit(b.line, "G90")
 
     def _def_active(self, b, num, sub, head):
         """Koordinatenumrechnung und Sonderzyklen mit eigener Satzsyntax."""

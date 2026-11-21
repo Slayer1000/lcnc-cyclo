@@ -694,3 +694,31 @@ def test_slot_253_finish_lead_in_not_in_allowance():
     zm = ZMap.from_stock_dict(r.stock)
     zm.run(t.moves, {k: ToolShape(radii.get(k, 5)) for k in range(10)})
     assert [(e.line, e.kind) for e in zm.events] == []
+
+
+def test_cycle_2028_home_position():
+    from cyclo.dialog.cycles import REGISTRY, template_for
+    from cyclo.dialog.translator import translate
+    from cyclo.sim.tracer import Tracer
+
+    assert REGISTRY[2028].name == "GRUNDSTELLUNG" and not REGISTRY[2028].call_active
+    assert "Q596=+0" in template_for(2028) and "Q597=+1" in template_for(2028)
+    src = ("0 BEGIN PGM T MM\n1 CYCL DEF 2028 GRUNDSTELLUNG ~\n  Q596=+0 ;Position ~\n  Q597=+1 ;Achsen\n"
+           "2 L X+10 Y+10 R0 FMAX\n3 L Z+5 FMAX\n4 CYCL DEF 2028 GRUNDSTELLUNG ~\n  Q596=+1 ;Position ~\n"
+           "  Q597=+2 ;Achsen\n5 END PGM T MM\n")
+    r = translate(src, "t.h")
+    assert not r.errors
+    g = [ln for ln in r.gcode_lines if ln and not ln.startswith("(")]
+    i = g.index("G91 G28 Z0")
+    assert g[i:i + 3] == ["G91 G28 Z0", "G28 X0 Y0", "G90"]
+    j = g.index("G91 G30 Z0")
+    assert g[j:j + 4] == ["G91 G30 Z0", "G30 X0 Y0", "G30 B0", "G90"]
+    # Simulation: Start an der G28-Position (Maschinennull) statt auf dem Werkstücknullpunkt
+    t = Tracer(work_offset=(460, 231, -329), params={5181: 100, 5182: 50, 5183: -10}).trace_text(r.gcode)
+    first_known = next(m for m in t.moves if m.start_known)
+    assert first_known.points[0][2] == pytest.approx(329)
+    last = t.moves[-1].points[-1]
+    assert last[:3] == pytest.approx((100 - 460, 50 - 231, -10 + 329))
+    # mit Radiuskorrektur verboten
+    bad = "0 BEGIN PGM T MM\n1 L X+0 Y+0 RL F100\n2 CYCL DEF 2028 GRUNDSTELLUNG ~\n  Q596=+0 ;P ~\n  Q597=+0 ;A\n3 END PGM T MM\n"
+    assert translate(bad, "t.h").errors

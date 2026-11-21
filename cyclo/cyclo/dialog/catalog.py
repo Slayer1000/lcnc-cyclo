@@ -280,6 +280,12 @@ Q: dict[int, QDef] = {
     579: _num(_t("Faktor Eintauchdrehzahl"), _t("Faktor für die Drehzahl beim Eintauchen?"), 1, 0.2, 1.5),
     595: _sel(_t("Schlichtart"), _t("Wie wird der Boden geschlichtet?"), 1,
               (("0", _t("Gleiche Bahnabstände")), ("1", _t("Gleicher Eingriff")))),
+    # LCNC-Cyclo-eigen (Zyklus 2028 GRUNDSTELLUNG)
+    596: _sel(_t("Position"), _t("Welche gespeicherte Position wird angefahren?"), 0,
+              (("0", _t("Grundstellung (G28, Referenzpunkt)")), ("1", _t("2. Position (G30, z. B. Wechselposition)")))),
+    597: _sel(_t("Achsen"), _t("Welche Achsen fahren dorthin? Z fährt immer zuerst."), 1,
+              (("0", _t("Nur Z (Werkzeugachse)")), ("1", _t("Erst Z, dann X und Y")),
+               ("2", _t("Erst Z, dann X, Y und Drehachsen")))),
     650: _sel(_t("Figurart"), _t("Ist die Figur eine Tasche, eine Insel oder eine Planfläche?"), 1,
               (("0", _t("Tasche")), ("1", _t("Insel")), ("2", _t("Begrenzung zum Planfräsen"))), g=G),
     651: QDef(_t("Länge"), _t("Länge der Begrenzung in der 1. Achse?"), 50, 0.001, 9999.999),
@@ -428,6 +434,8 @@ CYCLES: dict[int, tuple[str, str, tuple[int, ...]]] = {
     1278: ("KT VIELECK", "kt", (650, 573, 571, 572, 660, 220, 224, 203, 201, 368, 369, 260, 578)),
     1281: ("KT BEGRENZUNG RECHTECK", "kt", (651, 652, 654, 655, 656)),
     1282: ("KT BEGRENZUNG KREIS", "kt", (653, 654, 655, 656)),
+    # 2000…: LCNC-Cyclo-eigene Zyklen für den LinuxCNC-Unterbau (keine Heidenhain-Nummern)
+    2028: ("GRUNDSTELLUNG", "sonder", (596, 597)),
 }
 
 

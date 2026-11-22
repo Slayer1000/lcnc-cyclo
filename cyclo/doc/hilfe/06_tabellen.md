@@ -212,7 +212,8 @@ jeder Körper eine **Rolle** – *Grundkörper*, *fester Backen*, *loser Backen*
 *Oben im Modell* (meist +Z) und die *Öffnungsrichtung* (automatisch vom festen zum losen Backen);
 die Vorschau zeigt die Achsen. *Größte Öffnung* begrenzt den Weg des losen Backens, *Spannstufe der
 Backen* ist die Auflagehöhe bei Stufenbacken. STEP liest Cyclo selbst (ebene Flächen genau, gekrümmte
-über ihren Rand angenähert); eine STL-Datei ist ein Körper.
+über ihren Rand angenähert); eine STL-Datei ist ein Körper. Zum Ausprobieren:
+`examples/spannmittel/NC_Schraubstock.step` (Grundkörper, fester und loser Backen).
 
 **Backensatz importieren…** fügt einem Schraubstock weitere Backen hinzu – die Datei enthält nur den
 festen und den losen Backen; sie werden an ihrer Spannfläche und Unterkante ausgerichtet.

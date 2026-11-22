@@ -170,3 +170,17 @@ def test_fixture_ws_and_controller(tmp_path, monkeypatch):
     if c.machine is not None:
         assert c.machine.fixture is None
     _APP.append((c, w, d))
+
+
+def test_example_vise_step():
+    """Beispiel-Schraubstock aus dem Repo (selbst gezeichnet, Fusion 360): Rollen und Bezugssystem."""
+    p = os.path.join(os.path.dirname(__file__), "..", "examples", "spannmittel", "NC_Schraubstock.step")
+    b = fi.read_step_solids(p)
+    assert [fi.guess_role(n) for n, _ in b] == ["base", "fixed", "loose"]
+    roles = {fi.guess_role(n): t for n, t in b}
+    R, o = fi.frame_from_jaws(roles["fixed"], roles["loose"])
+    assert np.allclose(R[1], (0, -1, 0)) and np.allclose(o, (82.5, -110, 115))
+    loose, y0 = fi.close_loose(fi.to_frame(roles["loose"], R, o))
+    assert y0 == pytest.approx(-0.21, abs=0.01)
+    lo, hi = loose.reshape(-1, 3).min(axis=0), loose.reshape(-1, 3).max(axis=0)
+    assert np.allclose(lo, (-82.5, 0, 0)) and np.allclose(hi, (82.5, 100, 48))

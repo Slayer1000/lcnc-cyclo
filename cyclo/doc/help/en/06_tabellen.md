@@ -211,7 +211,8 @@ the top centre).
 and the *opening direction* (automatically from the fixed to the movable jaw); the preview shows the
 axes. *Largest opening* limits the travel of the movable jaw, *clamping step of the jaws* is the support
 height of step jaws. Cyclo reads STEP itself (planar faces exactly, curved faces approximated by their
-boundary); an STL file is one body.
+boundary); an STL file is one body. To try it out:
+`examples/spannmittel/NC_Schraubstock.step` (base body, fixed and movable jaw).
 
 **Import jaw set…** adds further jaws to a vise – the file contains only the fixed and the movable jaw;
 they are aligned at their clamping face and bottom.

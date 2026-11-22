@@ -15,6 +15,12 @@ Nullpunkte (`linuxcnc.var`, `5axis.var`) und Werkzeugtabelle (`5axis.tbl`) schre
 Sie sind nicht in Git (`.gitignore`); im Repo liegen nur `*.vorlage`, aus denen `cyclo-start` fehlende
 Dateien anlegt. Ein `git pull` überschreibt also nie Nullpunkte oder Werkzeuge der Maschine.
 
+Genauso die Spannmitteltabelle `spannmittel.json` (*Tabellen → Spannmittel*): Die Vorlage enthält den
+**NC-Schraubstock 165** (aus `cyclo/examples/spannmittel/NC_Schraubstock.step`), aber **nicht
+aufgespannt** – die Lage auf dem Tisch ist an der Maschine noch nicht vermessen. Im Bereich *Aufspannung* „Dieses
+Spannmittel ist aufgespannt“ anhaken und die *Lage* (feste Spannfläche, Mitte, Auflage) samt Drehung
+eintragen, dann rechnet die Kollisionsprüfung mit dem Schraubstock.
+
 Ablagen unter *Dateien*: Programme (`~/linuxcnc/nc_files`), Server (`/mnt/datenpool/NC_Files`, siehe
 `[CYCLO_FILES]`) und die mitgelieferten Beispiele.
 

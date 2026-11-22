@@ -68,7 +68,7 @@ def read_ini(path):
 
 
 def seed_runtime_files(ini_path):
-    """Nullpunkt- und Werkzeugdatei aus der Vorlage anlegen, wenn sie fehlen.
+    """Nullpunkt-, Werkzeug- und Spannmitteldatei aus der Vorlage anlegen, wenn sie fehlen.
 
     Diese Dateien schreibt LinuxCNC im Betrieb; im Repo liegen sie nur als ``<datei>.vorlage``,
     damit Updates (git pull) nie die Nullpunkte und Werkzeuge der Maschine überschreiben."""
@@ -76,7 +76,8 @@ def seed_runtime_files(ini_path):
 
     data = read_ini(ini_path)
     base = os.path.dirname(ini_path)
-    names = [data.get("RS274NGC", {}).get("PARAMETER_FILE"), data.get("EMCIO", {}).get("TOOL_TABLE")]
+    names = [data.get("RS274NGC", {}).get("PARAMETER_FILE"), data.get("EMCIO", {}).get("TOOL_TABLE"),
+             data.get("CYCLO", {}).get("FIXTURE_DB", "spannmittel.json")]
     for name in filter(None, names):
         path = os.path.join(base, os.path.expanduser(name))
         if not os.path.exists(path) and os.path.exists(path + ".vorlage"):

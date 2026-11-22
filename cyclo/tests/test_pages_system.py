@@ -153,3 +153,26 @@ def test_start_program_seeds_runtime_files(tmp_path):
     start.seed_runtime_files(str(ini))
     assert (tmp_path / "m.var").read_text() == "5221 1.0\n"
     assert (tmp_path / "m.tbl").read_text() == "T9 P9 D9\n"
+
+
+def test_start_program_seeds_fixture_db(tmp_path):
+    import lcnc_cyclo_start as start
+
+    ini = tmp_path / "m.ini"
+    ini.write_text("[CYCLO]\n")
+    (tmp_path / "spannmittel.json.vorlage").write_text('{"version":1}')
+    start.seed_runtime_files(str(ini))
+    assert (tmp_path / "spannmittel.json").read_text() == '{"version":1}'
+
+
+def test_config_fixture_templates_load():
+    import os
+    from cyclo.fixturedb import FixtureDB
+
+    root = os.path.join(os.path.dirname(__file__), "..", "..")
+    for rel, mounted in (("configs/sim/cyclo/cyclo_MikronSIM", True), ("maschinen/Mikron", False)):
+        db = FixtureDB(os.path.join(root, rel, "spannmittel.json.vorlage"))
+        db.load()
+        fx = db.fixtures["S1"]
+        assert fx["KIND"] == "vise" and fx["JAWSETS"] and fx["MAX_OPEN"] > 300
+        assert bool(db.setup.get("FIXTURE")) == mounted

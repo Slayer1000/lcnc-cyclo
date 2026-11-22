@@ -844,10 +844,15 @@ def face(p: P, t: Tool, e: Emit, num: int):
         ff = f_fin if (allow > 0 and z == bottom and li == len(levels) - 1) else f
         e.rapid_xy(x0 - over, ys[0])
         e.feed_z(z, f_pre)
+        # Mäander: Bahnwechsel tangential über einen Halbkreis (Radius = halbe Zustellung)
+        # statt eckig quer zu fahren – wie die Bahnverbindung im CAM (Fusion).
         left = True
         for i, y in enumerate(ys):
             if i:
-                e.feed_xy(x0 - over if left else x0 + L + over, y, ff)
+                xe = x0 - over if left else x0 + L + over
+                dy = y - ys[i - 1]
+                dx = 1 if not left else -1  # Fahrrichtung der eben beendeten Bahn
+                e.arc(xe, y, xe, ys[i - 1] + dy / 2, dx * dy > 0, ff)
             e.feed_xy(x0 + L + over if left else x0 - over, y, ff)
             left = not left
         e.rapid_z(safe)

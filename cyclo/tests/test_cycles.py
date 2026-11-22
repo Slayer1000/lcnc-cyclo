@@ -722,3 +722,19 @@ def test_cycle_2028_home_position():
     # mit Radiuskorrektur verboten
     bad = "0 BEGIN PGM T MM\n1 L X+0 Y+0 RL F100\n2 CYCL DEF 2028 GRUNDSTELLUNG ~\n  Q596=+0 ;P ~\n  Q597=+0 ;A\n3 END PGM T MM\n"
     assert translate(bad, "t.h").errors
+
+
+def test_face_meander_connects_rows_with_half_circles():
+    """Planen: Bahnwechsel tangential über Halbkreise (r = halbe Zustellung), nicht eckig."""
+    p = {389: 0, 225: 0, 226: 0, 227: 0, 386: -1, 218: 100, 219: 30, 202: 5, 369: 0, 370: 0.7,
+         207: 1000, 385: 800, 253: 300, 200: 2, 357: 2, 204: 50}
+    r, t = run(cyc(232, "PLANEN", p))
+    sub = r.gcode[r.gcode.find("o<cyc232"):r.gcode.find("endsub")]
+    arcs = re.findall(r"^(G[23]) X(\S+) Y\S+ I0 J1\.6667", sub, re.M)
+    assert len(arcs) == 9  # 10 Bahnen -> 9 Verbindungen
+    # rechts gegen den Uhrzeigersinn hoch, links im Uhrzeigersinn
+    assert all(g == ("G3" if float(x) > 50 else "G2") for g, x in arcs)
+    # keine reine Querfahrt in Y mehr auf Fräshöhe
+    assert not re.search(r"^G1 X(\S+) Y\S+ F\S+\nG1 X\1 ", sub, re.M)
+    pts = feed_pts(t)
+    assert max(p[0] for p in pts) == pytest.approx(100 + 7 + 1.6667, abs=1e-3)

@@ -483,12 +483,13 @@ class SimView(QWidget):
     # Maschinenansicht ---------------------------------------------------------
     def _paint_machine(self, p):
         from ..machines import Part
-        from ..sim.machinecheck import link_transform, tool_part
+        from ..sim.machinecheck import fixture_parts, link_transform, tool_part
 
         m = self.machine
         faces = []
         center, fit = tuple(m.view_center), m.view_size
-        parts = list(m.parts) + [tool_part(max(self.tool_len, 60.0), max(self.tool_radius, 4.0))]
+        parts = list(m.parts) + fixture_parts(m, self.stock) + [
+            tool_part(max(self.tool_len, 60.0), max(self.tool_radius, 4.0))]
         if self.show_holder and self.holder:
             parts += [Part(_t("Halter"), "tool", "cyl_z", (z1, r1, z0, r0), (0.45, 0.62, 0.45), "tool")
                       for z0, z1, r0, r1 in self.holder if max(r0, r1) > 0]
@@ -523,7 +524,7 @@ class SimView(QWidget):
             for poly in _part_faces(Part(_t("Rohteil"), "base", "box", box)):
                 faces.append((self._depth(np.mean(poly, axis=0), center), poly, (0.66, 0.71, 0.78), 0.9))
             fh = getattr(m, "fixture_height", 0.0)
-            if fh > 0:  # Spannmittel unter dem Rohteil (vereinfacht als Block)
+            if fh > 0 and getattr(m, "fixture", None) is None:  # angenommenes Spannmittel (vereinfacht als Block)
                 vb = (box[0] + 5, box[1] - 10, box[2] - fh, box[3] - 5, box[4] + 10, box[2])
                 for poly in _part_faces(Part(_t("Spannmittel"), "base", "box", vb)):
                     faces.append((self._depth(np.mean(poly, axis=0), center), poly, (0.35, 0.45, 0.62), 0.9))

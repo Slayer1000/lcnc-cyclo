@@ -137,7 +137,9 @@ Depending on the setting (Settings → Simulation) the simulation shows the tool
 also tilted) or as **Holder with milling tool**.
 
 In the Programming operating mode there is no real datum. The simulation therefore places the blank
-in the middle of the table, on the Mikron VCE 1000 on an assumed 100 mm clamping device.
+in the middle of the table, on the Mikron VCE 1000 on an assumed 100 mm clamping device – or, if a
+fixture is mounted under [Tables → Fixtures](06_tabellen.md#fixtures), against its fixed jaw; the
+movable jaw moves to the blank, and base body and jaws are included in the collision check.
 
 ## Target/actual comparison
 

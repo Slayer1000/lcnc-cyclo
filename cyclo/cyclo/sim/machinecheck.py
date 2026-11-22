@@ -117,8 +117,24 @@ def holder_part(stack) -> Part | None:
                                                 max(max(x[2], x[3]) for x in segs)), side="tool")
 
 
+def fixture_parts(m: Machine, stock=None) -> list:
+    """Körper des aufgespannten Spannmittels als Werkstück-seitige Bauteile auf dem Tisch (Glied „x“)."""
+    fx = getattr(m, "fixture", None)
+    if fx is None:
+        return []
+    from ..machines import TriPart
+
+    cols = {"base": (0.35, 0.45, 0.62), "fixed": (0.45, 0.55, 0.72), "loose": (0.55, 0.62, 0.78)}
+    out = []
+    for (name, part, _t0), (_n, tris) in zip(fx.bodies, fx.table_tris(stock)):
+        out.append(TriPart(name or _t("Spannmittel"), "x", tris, cols.get(part, (0.4, 0.5, 0.65))))
+    return out
+
+
 def default_datum(m: Machine, stock) -> tuple:
     """Werkstück mittig auf dem Tisch bzw. auf dem Spannmittel (für die Prüfung im Programmieren)."""
+    if getattr(m, "fixture", None) is not None:
+        return m.fixture.stock_datum(stock)
     tx, ty = getattr(m, "table_center", (0.0, 0.0))
     top = m.table_top + getattr(m, "fixture_height", 0.0)
     if not stock or "min" not in stock:
@@ -194,7 +210,7 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
     limits = limits or m.limits
     out: list[Finding] = []
     seen = set()
-    work_parts = [p for p in m.parts if p.side == "work"]
+    work_parts = [p for p in m.parts if p.side == "work"] + fixture_parts(m, stock)
     head_parts = [p for p in m.parts if p.side == "tool"]
     stock_box = None
     if stock and "min" in stock and "max" in stock:

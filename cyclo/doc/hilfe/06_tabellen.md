@@ -195,6 +195,39 @@ eingetragenen L verschwindet die Markierung.
 Die Datenbank liegt neben der Werkzeugdatenbank in `halter.json` (anderer Name: `[CYCLO] HOLDER_DB`
 in der INI).
 
+## Spannmittel
+
+Schraubstöcke und Vorrichtungen für die Maschinenansicht der Simulation und die Kollisionsprüfung.
+
+**Aufbau:** Ein Schraubstock besteht aus dem **Grundkörper** und einem oder mehreren **Backensätzen**
+(fester + loser Backen, z. B. glatt, Stufenbacken, weiche Backen). Jedes Spannmittel hat ein eigenes
+Bezugssystem: Ursprung = Spannfläche des festen Backens, Mitte über die Breite, Auflage
+(Unterkante der Backen); +Y = Richtung, in die der lose Backen aufgeht; +Z = oben. Der lose Backen
+wird geschlossen gespeichert – die Simulation schiebt ihn auf die Rohteilbreite in Öffnungsrichtung.
+*Vorrichtung / Pratzen* sind feste Spannmittel ohne losen Backen (Ursprung oben in der Mitte).
+
+**Importieren (STEP/STL)…** liest ein Modell. In einer STEP-Datei mit mehreren Volumenkörpern bekommt
+jeder Körper eine **Rolle** – *Grundkörper*, *fester Backen*, *loser Backen* oder *weglassen*
+(vorbelegt nach dem Namen im Modell, z. B. „fester Backen“). Daraus bestimmt Cyclo das Bezugssystem:
+*Oben im Modell* (meist +Z) und die *Öffnungsrichtung* (automatisch vom festen zum losen Backen);
+die Vorschau zeigt die Achsen. *Größte Öffnung* begrenzt den Weg des losen Backens, *Spannstufe der
+Backen* ist die Auflagehöhe bei Stufenbacken. STEP liest Cyclo selbst (ebene Flächen genau, gekrümmte
+über ihren Rand angenähert); eine STL-Datei ist ein Körper.
+
+**Backensatz importieren…** fügt einem Schraubstock weitere Backen hinzu – die Datei enthält nur den
+festen und den losen Backen; sie werden an ihrer Spannfläche und Unterkante ausgerichtet.
+
+**Aufspannung:** *Dieses Spannmittel ist aufgespannt* setzt das gewählte Spannmittel mit dem gewählten
+Backensatz auf den Tisch (immer nur eins). *Lage* = Ursprung des Spannmittels in Maschinenkoordinaten
+wie ein Bezugspunkt (leer: mittig auf dem Tisch), *Drehung um Z*, *Unterlage* = Werkstückunterkante
+über der Auflage (Parallelunterlagen; leer = Spannstufe des Backensatzes).
+
+Mit Aufspannung legt die Programmier-Simulation das Rohteil (`BLK FORM`) an den festen Backen,
+mittig über die Breite und auf die Unterlage; der lose Backen fährt an das Rohteil. Die
+Kollisionsprüfung rechnet Kopf, Werkzeug und Halter gegen Grundkörper und beide Backen. Ist das
+Rohteil breiter als die größte Öffnung, gibt es einen Hinweis. Gespeichert wird in `spannmittel.json`
+neben der Werkzeugdatenbank (anderer Name: `[CYCLO] FIXTURE_DB`).
+
 ## Schnittdaten
 
 ![Schnittdaten](bilder/schnittdaten.png)

@@ -135,7 +135,10 @@ Das Werkzeug zeigt die Simulation je nach Einstellung (Einstellungen → Simulat
 geschwenkt) oder als **Halter mit Fräswerkzeug**.
 
 In der Betriebsart Programmieren gibt es keinen echten Bezugspunkt. Die Simulation legt das Rohteil
-deshalb mittig auf den Tisch, bei der Mikron VCE 1000 auf ein angenommenes 100-mm-Spannmittel.
+deshalb mittig auf den Tisch, bei der Mikron VCE 1000 auf ein angenommenes 100-mm-Spannmittel – oder,
+wenn unter [Tabellen → Spannmittel](06_tabellen.md#spannmittel) ein Spannmittel aufgespannt ist, an
+dessen festen Backen; der lose Backen fährt ans Rohteil, und Grundkörper und Backen gehen in die
+Kollisionsprüfung ein.
 
 ## Soll-Ist-Vergleich
 

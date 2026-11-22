@@ -76,9 +76,15 @@ des Modells an und zeigt je X/Y/Z/Drehung eine Ampel (rot = unbestimmt, orange =
 grün = bestimmt) und die geschätzte Abweichung je Tastpunkt. Zum Schluss „Aktiven Bezugspunkt
 korrigieren“ (G54 und Grunddrehung).
 
-**11 – Spannmittel einmessen.** Schraubstock, Spannpratzen oder Vorrichtung als Modell in die
-Kollisionsprüfung aufnehmen und ihre Lage am Tisch antasten (ähnlich „Werkstück einrichten“).
-Damit warnt die Simulation auch vor Kollisionen mit dem Spannmittel.
+**11 – Spannmittel einmessen.** Spannmittel-Datenbank, Import (STEP mit Rollen, Backensätze),
+Aufspannung mit Lage/Drehung/Unterlage, loser Backen am Rohteil und Kollision sind fertig
+(Tabellen → Spannmittel, 22.11.2026). Offen:
+- [ ] Lage antasten: Ablauf im Manuell-Betrieb (Spannfläche fester Backen, Oberkante, zweiter Punkt für die
+      Drehung) schreibt Lage und Drehung der Aufspannung
+- [ ] Spannmittel auch in der Ansicht *Werkstück* zeigen und Werkzeug/Halter genau gegen die Netze prüfen
+      (bisher Hüllquader der Körper)
+- [ ] mehrere Spannmittel gleichzeitig (Pratzen, zwei Schraubstöcke)
+- [ ] gekrümmte Flächen und Löcher in STEP genau (über SolidCraft)
 
 **12 – Grafisch programmieren.** Konturen in einer Skizze zeichnen (Linien, Bögen, Bemaßung,
 Bedingungen wie tangential/parallel) und als Dialog-Kontur (L, CC, C, CR, RND, CHF) ins Programm

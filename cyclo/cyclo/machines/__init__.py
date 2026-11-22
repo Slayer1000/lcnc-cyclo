@@ -56,6 +56,25 @@ class Part:
         return load_stl(os.path.join(HERE, f)) + np.asarray(self.origin, dtype=float)
 
 
+class TriPart(Part):
+    """Bauteil aus Dreiecken im Speicher (Spannmittel) – wie shape "mesh", ohne STL-Datei."""
+
+    def __init__(self, name, link, tris, color=(0.35, 0.45, 0.62), side="work"):
+        import hashlib
+
+        t = np.ascontiguousarray(np.asarray(tris, dtype=float).reshape(-1, 3, 3))
+        super().__init__(name, link, "mesh", ("mem", hashlib.md5(t.tobytes()).hexdigest()), color, side)
+        self.tris = t
+
+    def mesh(self, coarse: bool = False) -> np.ndarray:
+        return self.tris
+
+    def __eq__(self, other):
+        return self is other
+
+    __hash__ = object.__hash__
+
+
 @dataclass
 class Machine:
     name: str
@@ -70,6 +89,8 @@ class Machine:
     table_center: tuple = (0.0, 0.0)  # Achsstellung X/Y, bei der die Tischmitte unter der Spindel steht
     view_center: tuple = (0.0, 200.0, -300.0)  # Mittelpunkt/Größe für die Maschinenansicht
     view_size: float = 2600.0
+    # aufgespanntes Spannmittel (fixturedb.Placement) oder None – nicht in repr (Signatur extra)
+    fixture: object = field(default=None, repr=False, compare=False)
 
     @property
     def pivot_length(self) -> float:

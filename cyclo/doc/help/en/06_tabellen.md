@@ -194,6 +194,39 @@ The mark disappears with the first measured or manually entered L.
 The database is stored next to the tool database in `halter.json` (other name: `[CYCLO] HOLDER_DB`
 in the INI).
 
+## Fixtures
+
+Vises and fixtures for the machine view of the simulation and for collision checking.
+
+**Structure:** A vise consists of the **base body** and one or more **jaw sets** (fixed + movable
+jaw, e.g. plain, step jaws, soft jaws). Every fixture has its own coordinate system: origin = clamping
+face of the fixed jaw, centre across the width, support (bottom of the jaws); +Y = direction in which
+the movable jaw opens; +Z = up. The movable jaw is stored closed – the simulation moves it to the stock
+width in the opening direction. *Fixture / clamps* are fixed fixtures without a movable jaw (origin at
+the top centre).
+
+**Import (STEP/STL)…** reads a model. In a STEP file with several solids every body gets a **role** –
+*base body*, *fixed jaw*, *movable jaw* or *leave out* (preset from the name in the model, e.g.
+“fester Backen”). From this Cyclo determines the coordinate system: *Up in the model* (usually +Z)
+and the *opening direction* (automatically from the fixed to the movable jaw); the preview shows the
+axes. *Largest opening* limits the travel of the movable jaw, *clamping step of the jaws* is the support
+height of step jaws. Cyclo reads STEP itself (planar faces exactly, curved faces approximated by their
+boundary); an STL file is one body.
+
+**Import jaw set…** adds further jaws to a vise – the file contains only the fixed and the movable jaw;
+they are aligned at their clamping face and bottom.
+
+**Setup:** *This fixture is mounted* puts the selected fixture with the selected jaw set on the table
+(only one at a time). *Position* = origin of the fixture in machine coordinates like a datum (empty:
+centred on the table), *rotation about Z*, *support* = workpiece bottom above the support (parallels;
+empty = clamping step of the jaw set).
+
+With a setup the programming simulation places the stock (`BLK FORM`) against the fixed jaw, centred
+across the width and on the support; the movable jaw moves to the stock. Collision checking computes
+head, tool and holder against the base body and both jaws. If the stock is wider than the largest
+opening there is a hint. Stored in `spannmittel.json` next to the tool database (other name:
+`[CYCLO] FIXTURE_DB`).
+
 ## Cutting data
 
 ![Cutting data](bilder/schnittdaten.png)

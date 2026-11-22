@@ -33,6 +33,7 @@ from .cutdataws import CutDataWS
 from .probews import ProbeResultWS, ProbeWS
 from .tooltables import PocketWS, ToolDbWS
 from .holderws import HolderWS
+from .fixturews import FixtureWS
 from .workspaces import FilesWS, PositionsWS, StartMenuWS, StatusWS
 
 MODES = [
@@ -94,6 +95,7 @@ class Controller(QObject):
     probeFinished = pyqtSignal(object, object)  # (Result | None, Fehlertext | None)
     toolDbChanged = pyqtSignal()
     holderDbChanged = pyqtSignal()
+    clampChanged = pyqtSignal()   # Aufspannung/Spannmittel geändert
     prefsChanged = pyqtSignal()
     fixtureChanged = pyqtSignal()  # Werkzeugdaten von außen geändert (Werkzeugvermessung)
 
@@ -217,6 +219,7 @@ class Controller(QObject):
         self._open_tooldb(ini)
         self._check_sig = self.check_signature()
         self.prefsChanged.connect(self.recheck)
+        self.prefsChanged.connect(self.apply_clamp)
         self.holderDbChanged.connect(lambda: self.recheck(force=True))
         self._last_line = -2
         self.timer = QTimer(self)
@@ -430,6 +433,17 @@ class Controller(QObject):
         except HolderDBError as e:
             self.notify("error", _t("Halterdatenbank nicht lesbar: {0}").format(e))
             self.holderdb = HolderDB(hp)
+        from ..fixturedb import FixtureDB, FixtureDBError
+
+        fp = os.path.expanduser(ini("CYCLO", "FIXTURE_DB", "spannmittel.json") or "spannmittel.json")
+        if not os.path.isabs(fp):
+            fp = os.path.join(os.path.dirname(os.path.abspath(os.path.expanduser(path))), fp)
+        try:
+            self.clampdb = FixtureDB.open(fp)
+        except FixtureDBError as e:
+            self.notify("error", _t("Spannmittel-Datenbank nicht lesbar: {0}").format(e))
+            self.clampdb = FixtureDB(fp)
+        self.apply_clamp(recheck=False)
         self.apply_tooldb(save=False)
         self._open_presetter(ini, base)
 
@@ -556,6 +570,30 @@ class Controller(QObject):
         for d in self._open_docs():
             if getattr(d, "trace", None) is not None or getattr(d, "result", None) is not None:
                 self.compile(d, force=True)
+
+    def apply_clamp(self, recheck=True):
+        """Aufspannung (Tabellen → Spannmittel) ans Maschinenmodell hängen: Simulation, Kollision, Lage
+        des Rohteils im Programmieren."""
+        import json as _json
+
+        from ..fixturedb import placement
+
+        db = getattr(self, "clampdb", None)
+        m = self.machine
+        pl = placement(db, m) if db is not None and m is not None and prefs.enabled("machine_3d") else None
+        if m is not None:
+            m.fixture = pl
+        sig = ""
+        if pl is not None:
+            fx = db.fixtures.get(db.setup.get("FIXTURE"), {})
+            sig = _json.dumps([db.setup, fx.get("MAX_OPEN"), len(fx.get("BASE") or []),
+                               [(j.get("ID"), len(j.get("FIXED") or []), len(j.get("LOOSE") or []), j.get("STEP"))
+                                for j in fx.get("JAWSETS", [])]], sort_keys=True, default=str)
+        changed = sig != getattr(self, "_clamp_sig", "")
+        self._clamp_sig = sig
+        if changed and recheck:
+            self.recheck(force=True)
+            self.clampChanged.emit()
 
     def holder_stack(self, d: dict, check=True):
         """Halterkontur (z0, z1, r0, r1 ab Bezugslinie) für Werkzeugdaten mit HOLDER – oder None.
@@ -737,7 +775,7 @@ class Controller(QObject):
             return None
         if getattr(self, "_msig", (None,))[0] is not m:
             self._msig = (m, repr(m))
-        return self._msig[1]
+        return self._msig[1] + getattr(self, "_clamp_sig", "")
 
     _CALL_RX = re.compile(r'CALL\s+PGM\s+("?)([^"\s;]+)\1|\bo<([^>]+)>\s*call', re.I)
 
@@ -1566,6 +1604,7 @@ class MainWindow(QMainWindow):
         self.pocket_ws.changed.connect(lambda: (self.tool_ws._mark(), self.tool_ws.fill()))
         self.preset_ws = PresetTableWS(c)
         self.holder_ws = HolderWS(c)
+        self.fixture_ws = FixtureWS(c)
         self._add_mode("tables", [Application("tooltable", _t("Werkzeugverwaltung"), [[self.tool_ws]], functions=[
                                       fbutton(_t("Neues\nWerkzeug"), self.tool_ws.new_tool),
                                       fbutton(_t("Kopieren"), self.tool_ws.copy_tool),
@@ -1590,6 +1629,14 @@ class MainWindow(QMainWindow):
                                       fbutton(_t("Schnitt-\nstellen…"), self.holder_ws.edit_interfaces),
                                       fbutton(_t("Verwerfen"), self.holder_ws.reload),
                                       fbutton(_t("Speichern"), self.holder_ws.save),
+                                  ]),
+                                  Application("fixtures", _t("Spannmittel"), [[self.fixture_ws]], functions=[
+                                      fbutton(_t("Importieren\n(STEP/STL)…"), lambda: self.fixture_ws.import_file()),
+                                      fbutton(_t("Backensatz\nimportieren…"), lambda: self.fixture_ws.import_jaws()),
+                                      fbutton(_t("Kopieren"), self.fixture_ws.copy_fixture),
+                                      fbutton(_t("Löschen"), self.fixture_ws.delete_fixture),
+                                      fbutton(_t("Verwerfen"), self.fixture_ws.reload),
+                                      fbutton(_t("Speichern"), self.fixture_ws.save),
                                   ]),
                                   Application("cutdata", _t("Schnittdaten"), [[self.cut_ws]], functions=[
                                       fbutton(_t("Zeile\neinfügen"), self.cut_ws.add_row),

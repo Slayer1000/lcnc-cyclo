@@ -654,61 +654,62 @@ def _bspline(deg, ctrl, mults, knots, n=40):
     return np.asarray(out)
 
 
-def read_step_native(path):
-    """Kanten eines STEP-Modells als 3D-Linienzüge, ohne CAD-Kern (für Halter: rotationssymmetrisch,
-    die Kanten beschreiben die Kontur). -> (Linienzüge, Kreise [(Mitte, Normale, Radius)], Platzierungen
-    {Name: (Ursprung, z, x)})."""
-    raw = _step_entities(path)
-    cache = {}
+class StepReader:
+    """Kleiner STEP-Leser (AP203/214, ohne CAD-Kern): Punkte, Platzierungen und Kanten als Linienzüge."""
 
-    def get(i):
-        if i not in cache:
-            t, a = raw.get(i, ("", ""))
-            cache[i] = (t, _step_args(a) if t else [])
-        return cache[i]
+    def __init__(self, path):
+        self.raw = _step_entities(path)
+        self.cache = {}
 
+    def get(self, i):
+        if i not in self.cache:
+            t, a = self.raw.get(i, ("", ""))
+            self.cache[i] = (t, _step_args(a) if t else [])
+        return self.cache[i]
+
+    @staticmethod
     def ref(v):
         return v[1] if isinstance(v, tuple) and v and v[0] == "ref" else None
 
-    def point(i):
-        t, a = get(i)
+    def ids(self, typ):
+        return [i for i, (t, _a) in self.raw.items() if t == typ]
+
+    def point(self, i):
+        t, a = self.get(i)
         if t == "VERTEX_POINT":
-            return point(ref(a[1]))
+            return self.point(self.ref(a[1]))
         return np.asarray(a[1], float) if t == "CARTESIAN_POINT" else None
 
-    def direction(i):
-        t, a = get(i)
+    def direction(self, i):
+        t, a = self.get(i)
         v = np.asarray(a[1], float)
         return v / (np.linalg.norm(v) or 1.0)
 
-    def placement(i):
-        t, a = get(i)
-        o = point(ref(a[1]))
-        z = direction(ref(a[2])) if ref(a[2]) else np.array((0.0, 0.0, 1.0))
-        x = direction(ref(a[3])) if len(a) > 3 and ref(a[3]) else None
+    def placement(self, i):
+        t, a = self.get(i)
+        o = self.point(self.ref(a[1]))
+        z = self.direction(self.ref(a[2])) if self.ref(a[2]) else np.array((0.0, 0.0, 1.0))
+        x = self.direction(self.ref(a[3])) if len(a) > 3 and self.ref(a[3]) else None
         if x is None or abs(float(x @ z)) > 0.99:
             x = np.cross(z, (1.0, 0.0, 0.0) if abs(z[0]) < 0.9 else (0.0, 1.0, 0.0))
         x = x - (x @ z) * z
         return o, z, x / np.linalg.norm(x)
 
-    polys, circles = [], []
-    for i, (t, a) in raw.items():
-        if t != "EDGE_CURVE":
-            continue
-        _, args = get(i)
-        p1, p2, cv = point(ref(args[1])), point(ref(args[2])), ref(args[3])
+    def edge(self, i):
+        """EDGE_CURVE -> (Punkte von Ecke 1 nach Ecke 2, Kreis (Mitte, Normale, Radius) oder None)."""
+        _, args = self.get(i)
+        p1, p2, cv = self.point(self.ref(args[1])), self.point(self.ref(args[2])), self.ref(args[3])
         same = str(args[4]).strip(".").upper() != "F" if len(args) > 4 else True
-        ct, ca = get(cv)
+        ct, ca = self.get(cv)
         while ct in ("SURFACE_CURVE", "SEAM_CURVE", "TRIMMED_CURVE"):
-            cv = ref(ca[1])
-            ct, ca = get(cv)
+            cv = self.ref(ca[1])
+            ct, ca = self.get(cv)
         if p1 is None or p2 is None:
-            continue
+            return None, None
         if ct == "CIRCLE":
-            o, z, x = placement(ref(ca[1]))
+            o, z, x = self.placement(self.ref(ca[1]))
             rad = float(ca[2])
             y = np.cross(z, x)
-            circles.append((o, z, rad))
             s0, s1 = (p1, p2) if same else (p2, p1)
             a0 = math.atan2(float((s0 - o) @ y), float((s0 - o) @ x))
             a1 = math.atan2(float((s1 - o) @ y), float((s1 - o) @ x))
@@ -716,25 +717,47 @@ def read_step_native(path):
             if sweep < 1e-9:
                 sweep = 2 * math.pi
             ang = a0 + np.linspace(0, sweep, max(3, int(sweep / (math.pi / 32)) + 1))
-            polys.append(o + rad * (np.cos(ang)[:, None] * x + np.sin(ang)[:, None] * y))
-        elif ct == "B_SPLINE_CURVE_WITH_KNOTS":
-            ctrl = [point(ref(v)) for v in ca[2]]
+            pts = o + rad * (np.cos(ang)[:, None] * x + np.sin(ang)[:, None] * y)
+            return (pts if same else pts[::-1]), (o, z, rad)
+        if ct == "B_SPLINE_CURVE_WITH_KNOTS":
+            ctrl = [self.point(self.ref(v)) for v in ca[2]]
             if all(c is not None for c in ctrl):
-                polys.append(_bspline(ca[1], ctrl, ca[6], ca[7]))
-        else:   # LINE, Polylinie, sonstige: gerade zwischen den Ecken
-            polys.append(np.array([p1, p2]))
-    places = {}
-    for i, (t, a) in raw.items():
-        if t == "AXIS2_PLACEMENT_3D":
-            nm = _step_args(a)[0]
+                pts = _bspline(ca[1], ctrl, ca[6], ca[7])
+                if not same:
+                    pts = pts[::-1]
+                if np.linalg.norm(pts[0] - p1) > np.linalg.norm(pts[-1] - p1):
+                    pts = pts[::-1]
+                return pts, None
+        return np.array([p1, p2]), None   # LINE, sonstige: gerade zwischen den Ecken
+
+    def places(self):
+        out = {}
+        for i in self.ids("AXIS2_PLACEMENT_3D"):
+            nm = self.get(i)[1][0]
             if isinstance(nm, str) and nm.strip():
                 try:
-                    places[nm.strip().upper()] = placement(i)
+                    out[nm.strip().upper()] = self.placement(i)
                 except Exception:
                     pass
+        return out
+
+
+def read_step_native(path):
+    """Kanten eines STEP-Modells als 3D-Linienzüge, ohne CAD-Kern (für Halter: rotationssymmetrisch,
+    die Kanten beschreiben die Kontur). -> (Linienzüge, Kreise [(Mitte, Normale, Radius)], Platzierungen
+    {Name: (Ursprung, z, x)})."""
+    rd = StepReader(path)
+    polys, circles = [], []
+    for i in rd.ids("EDGE_CURVE"):
+        pts, circ = rd.edge(i)
+        if pts is None:
+            continue
+        polys.append(pts)
+        if circ is not None:
+            circles.append(circ)
     if not polys:
         raise HolderImportError(_t("Keine Kanten im STEP-Modell gefunden"))
-    return polys, circles, places
+    return polys, circles, rd.places()
 
 
 def envelope_step(path, source="") -> Envelope:

@@ -24,7 +24,8 @@ Tool management is a database of its own with **any number of tools and any tool
 | T, NAME, TYPE, DOC | number, name (for `TOOL CALL "NAME"`), type, comment |
 | L, R, R2 | length, radius, corner radius |
 | LCUTS, LU | cutting length, usable length |
-| HOLDER | holder from [Tables → Holders](#holders) (checking and display) |
+| HOLDER | holder from [Tables → Holders](#holders) (checking and display); below it the stick-out length |
+| L_EST | L only calculated (holder + stick-out), not measured yet |
 | T-ANGLE, ANGLE, PITCH | point angle, plunge angle, pitch (thread) |
 | DL, DR, DR2 | wear compensation (added to L, R, R2) |
 | NMAX, CUT | maximum speed, number of teeth |
@@ -183,7 +184,12 @@ automatically at the flange side); *Omit taper/shank above the flange* cuts off 
 *Distance reference line → holder* for holders without interface template. The detected segments can
 then be edited like manual ones – e.g. switch to interface SK40 and delete the top rows.
 
-Linking tool and holder: in **Tool management**, group *Geometry*, field **Holder**.
+Linking tool and holder: in **Tool management**, group *Geometry*, field **Holder**. Below it is the
+**stick-out length** = L − holder length (tip to holder bottom). If L is measured it is only displayed –
+with a hint if it is smaller than the cutting length `LCUTS`. If the tool is not measured yet, enter the
+stick-out and Cyclo sets L = holder length + stick-out. This L is marked as *calculated* (tick box
+*L calculated*); the program test reports at the `TOOL CALL` that it must be measured before milling.
+The mark disappears with the first measured or manually entered L.
 
 The database is stored next to the tool database in `halter.json` (other name: `[CYCLO] HOLDER_DB`
 in the INI).

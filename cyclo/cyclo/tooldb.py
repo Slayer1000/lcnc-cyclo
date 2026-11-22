@@ -59,6 +59,7 @@ FIELDS = {
     "PITCH": ("geo", float, N_("Steigung PITCH (mm)")),
     "CUT": ("geo", int, N_("Anzahl Schneiden CUT")),
     "HOLDER": ("geo", str, N_("Halter")),
+    "L_EST": ("geo", bool, N_("L gerechnet (Halter + Auskragung, nicht gemessen)")),
     "DL": ("corr", float, N_("Aufmaß Länge DL (mm)")),
     "DR": ("corr", float, N_("Aufmaß Radius DR (mm)")),
     "DR2": ("corr", float, N_("Aufmaß Eckenradius DR2 (mm)")),
@@ -235,6 +236,8 @@ class ToolDB:
                 out[k] = float(d[k])
         if d.get("HOLDER"):
             out["HOLDER"] = str(d["HOLDER"])
+        if d.get("L_EST"):
+            out["L_EST"] = True
         return out
 
     def by_number(self) -> dict:

@@ -130,6 +130,7 @@ def apply(db, recs, exclude=(), reset_corr=True) -> list[str]:
         parts = []
         if r["L"] is not None:
             d["L"] = round(r["L"], 4)
+            d.pop("L_EST", None)   # gemessen
             parts.append(f"L={d['L']:.3f}")
         if r["D"] is not None and r["D"] > 0:
             d["R"] = round(r["D"] / 2, 4)

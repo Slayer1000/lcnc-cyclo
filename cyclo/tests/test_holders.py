@@ -211,3 +211,53 @@ def test_step_native(tmp_path):
     assert env.gauge is None
     segs, _ = env.segments()
     assert [round(s["D"]) for s in segs] == [60, 40]
+
+
+def test_stickout_in_tool_management(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    from PyQt5.QtWidgets import QApplication
+
+    _APP.append(QApplication.instance() or QApplication([]))
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller, MainWindow
+
+    c = Controller(MockBackend("XYZ"))
+    w = MainWindow(c)
+    h = c.holderdb.add(new_holder("", NAME="ER32", INTERFACE="", SEGMENTS=[{"D": 63.55, "H": 19.1},
+                                                                         {"D": 40, "H": 60.9}]))
+    c.holderDbChanged.emit()
+    tw = w.tool_ws
+    t = tw.db.add_tool() if hasattr(tw.db, "add_tool") else None
+    if t is None:
+        t = max(tw.db.tools or {0: 0}) + 1
+        tw.db.tools[t] = {"T": t, "NAME": "TEST", "R": 5.0}
+    d = tw.db.tools[t]
+    d.pop("L", None)
+    d["LCUTS"] = 30.0
+    tw.show_tool(t)
+    assert not tw.stickout.isEnabled()                 # ohne Halter nichts zu rechnen
+    tw.edits["HOLDER"].setCurrentIndex(tw.edits["HOLDER"].findData(h["ID"]))
+    assert tw.stickout.isEnabled() and tw.stickout.text() == ""
+    tw.stickout.setText("45")
+    tw.stickout.textEdited.emit("45")
+    tw._stickout_edited()
+    d = tw.db.tools[t]
+    assert d["L"] == pytest.approx(125.0) and d["L_EST"] is True
+    assert "gerechnet" in tw.stickout_hint.text() and tw.edits["L_EST"].isChecked()
+    # Auskragung kürzer als die Schneide
+    tw.stickout.setText("20")
+    tw.stickout.textEdited.emit("20")
+    tw._stickout_edited()
+    assert d["L"] == pytest.approx(100.0) and "LCUTS" in tw.stickout_hint.text()
+    # L von Hand gemessen: nicht mehr gerechnet, Auskragung wird angezeigt
+    tw.edits["L"].setText("127.5")
+    tw._edited("L")
+    assert "L_EST" not in d and tw.stickout.text() == "47.5" and "gerechnet" not in tw.stickout_hint.text()
+    # Übersetzer warnt bei gerechneter Länge
+    from cyclo.dialog.translator import TranslatorConfig, translate
+
+    r = translate("0 BEGIN PGM X MM\n1 TOOL CALL 7 Z S1000\n2 END PGM X MM\n", "x.h",
+                  TranslatorConfig(tools={7: {"R": 5, "L": 125, "L_EST": True}}))
+    assert any("gerechnet" in str(m) for m in r.messages)
+    _KEEP.append((c, w))

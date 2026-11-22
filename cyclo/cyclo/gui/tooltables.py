@@ -209,6 +209,8 @@ class ToolDbWS(Workspace):
                     w.editingFinished.connect(lambda k=key: self._edited(k))
                 self.edits[key] = w
                 form.addRow(_t(label), w)
+                if key == "HOLDER":
+                    self._build_stickout(form)
             if g == "tech":
                 self._build_presets(form)
             if g == "tool":
@@ -337,6 +339,8 @@ class ToolDbWS(Workspace):
             typ = FIELDS[key][1]
             if w.text().strip() != _fmt(d.get(key), typ):
                 pending[key] = w.text()
+        if getattr(self, "_stickout_typed", False):   # Auskraglänge getippt, Feld noch nicht verlassen
+            self._stickout_edited()
         if not pending:
             return True
         for key, text in pending.items():
@@ -355,6 +359,78 @@ class ToolDbWS(Workspace):
                 d[key] = v
         self._mark()
         return True
+
+    def _build_stickout(self, form):
+        """Unter „Halter“: Auskraglänge = L − Halterlänge. Ohne gemessenes L: Eingabe setzt L."""
+        self.stickout = QLineEdit()
+        self.stickout.setPlaceholderText(_t("L − Halterlänge"))
+        self.stickout.setToolTip(_t("Wie weit das Werkzeug aus dem Halter ragt (Spitze bis Halterunterkante).\n"
+                                    "Eingabe setzt L = Halterlänge + Auskragung (als gerechnet markiert, "
+                                    "bis L gemessen ist)."))
+        self.stickout.editingFinished.connect(self._stickout_edited)
+        self.stickout.textEdited.connect(lambda _t: setattr(self, "_stickout_typed", True))
+        self.stickout_hint = QLabel()
+        self.stickout_hint.setWordWrap(True)
+        self.stickout_hint.setStyleSheet("color: #c07000")
+        form.addRow(_t("Auskraglänge"), self.stickout)
+        form.addRow("", self.stickout_hint)
+
+    def _holder_len(self, d):
+        db = getattr(self.ctrl, "holderdb", None)
+        hid = (d or {}).get("HOLDER")
+        if db is None or not hid or hid not in db.holders:
+            return None
+        return db.length(db.holders[hid])
+
+    def _show_stickout(self, d):
+        if not hasattr(self, "stickout"):
+            return
+        self._stickout_typed = False
+        hl = self._holder_len(d)
+        self.stickout.setEnabled(hl is not None)
+        L = float((d or {}).get("L") or 0.0)
+        hint = ""
+        if hl is None:
+            self.stickout.setText("")
+        elif L > 0:
+            so = L - hl
+            self.stickout.setText(_fmt(round(so, 3), float))
+            lc = float((d or {}).get("LCUTS") or 0.0)
+            if so <= 0:
+                hint = _t("Werkzeug ragt nicht aus dem Halter (L kleiner als der Halter).")
+            elif lc > so + 1e-6:
+                hint = _t("Auskragung kleiner als die Schneidenlänge LCUTS – Schneide steckt im Halter.")
+        else:
+            self.stickout.setText("")
+        if d is not None and d.get("L_EST"):
+            hint = (hint + "\n" if hint else "") + _t("L ist gerechnet, nicht gemessen – vor dem Fräsen messen.")
+        self.stickout_hint.setText(hint)
+        self.stickout_hint.setVisible(bool(hint))
+
+    def _stickout_edited(self):
+        typed, self._stickout_typed = getattr(self, "_stickout_typed", False), False
+        if not typed or self._loading or self.current is None or self.current not in self.db.tools:
+            return
+        d = self.db.tools[self.current]
+        hl = self._holder_len(d)
+        text = self.stickout.text().strip()
+        if hl is None or not text:
+            self._show_stickout(d)
+            return
+        try:
+            so = _num(text, float)
+        except ValueError:
+            self.ctrl.notify("error", _t("Auskraglänge: keine Zahl"))
+            self._show_stickout(d)
+            return
+        L = round(hl + so, 3)
+        if abs(L - float(d.get("L") or 0.0)) < 1e-9:
+            return
+        d["L"] = L
+        d["L_EST"] = True
+        self._mark()
+        self.show_tool(self.current)   # erst die Felder (sonst hielte commit_pending das alte L für eine Eingabe)
+        self.fill(self.current)
 
     def _fill_holders(self, w=None):
         w = w or self.edits.get("HOLDER")
@@ -397,6 +473,7 @@ class ToolDbWS(Workspace):
                 w.setText(_fmt(v, typ))
         self._loading = False
         self._show_presets(d)
+        self._show_stickout(d)
         if d is None:
             self.form_title.setText(_t("Kein Werkzeug gewählt"))
             self.pocket_lbl.setText("–")
@@ -444,7 +521,11 @@ class ToolDbWS(Workspace):
                 d.pop(key, None)
             else:
                 d[key] = v
+            if key == "L":
+                d.pop("L_EST", None)   # von Hand eingetragen bzw. gemessen
         self._mark()
+        if key in ("L", "HOLDER", "LCUTS", "L_EST"):
+            self._show_stickout(d)
         self.fill(self.current)
 
     def _mark(self):

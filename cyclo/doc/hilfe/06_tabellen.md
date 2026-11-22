@@ -23,7 +23,8 @@ Nummern** (z. B. 9952). LinuxCNC selbst sieht nur die Werkzeuge, die auf einem *
 | T, NAME, TYPE, DOC | Nummer, Name (für `TOOL CALL "NAME"`), Typ, Kommentar |
 | L, R, R2 | Länge, Radius, Eckenradius |
 | LCUTS, LU | Schneidenlänge, nutzbare Länge |
-| HOLDER | Halter aus [Tabellen → Halter](#halter) (Prüfung und Anzeige) |
+| HOLDER | Halter aus [Tabellen → Halter](#halter) (Prüfung und Anzeige); darunter die Auskraglänge |
+| L_EST | L nur gerechnet (Halter + Auskragung), noch nicht gemessen |
 | T-ANGLE, ANGLE, PITCH | Spitzenwinkel, Eintauchwinkel, Steigung (Gewinde) |
 | DL, DR, DR2 | Verschleißkorrekturen (werden zu L, R, R2 addiert) |
 | NMAX, CUT | Maximaldrehzahl, Schneidenzahl |
@@ -184,6 +185,12 @@ sich danach wie von Hand angelegte bearbeiten – z. B. auf Schnittstelle SK40 u
 oberen Zeilen löschen.
 
 Werkzeug und Halter verbinden: in der **Werkzeugverwaltung**, Gruppe *Geometrie*, Feld **Halter**.
+Darunter steht die **Auskraglänge** = L − Halterlänge (Spitze bis Halterunterkante). Ist L gemessen,
+wird sie nur angezeigt – mit Hinweis, wenn sie kleiner als die Schneidenlänge `LCUTS` ist. Ist das
+Werkzeug noch nicht gemessen, trägt man die Auskragung ein und Cyclo setzt L = Halterlänge + Auskragung.
+Dieses L ist als *gerechnet* markiert (Häkchen *L gerechnet*); der Programmtest meldet beim
+`TOOL CALL`, dass vor dem Fräsen gemessen werden muss. Mit dem ersten gemessenen bzw. von Hand
+eingetragenen L verschwindet die Markierung.
 
 Die Datenbank liegt neben der Werkzeugdatenbank in `halter.json` (anderer Name: `[CYCLO] HOLDER_DB`
 in der INI).

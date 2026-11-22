@@ -358,6 +358,9 @@ class Translator:
             self.tool = Tool(t, td.get("R"), td.get("L", 0.0), td.get("ANGLE", 0.0), td.get("T_ANGLE", 0.0))
             if t not in self.cfg.tools and self.cfg.tools:
                 self._warn(b, _t('T{0} steht nicht in der Werkzeugtabelle').format(t))
+            elif td.get("L_EST"):
+                self._warn(b, _t('T{0}: Länge nur gerechnet (Halter + Auskragung) – vor dem Fräsen messen')
+                           .format(t))
             p = t
             if self.cfg.tool_pockets is not None:
                 p = self.cfg.tool_pockets.get(t)

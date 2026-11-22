@@ -71,6 +71,7 @@ wählen → *Bezugspunkt setzen*.
 | Mitte Nut / Steg | in der Nut bzw. über dem Steg | Mitte in X oder Y und Breite |
 | Mitte Rechtecktasche / -zapfen | in der Tasche bzw. über dem Zapfen | Mitte X/Y, Breite X und Y |
 | Drehung über Kante | vor der Kante; zweiter Punkt um *Abstand* entlang der Kante | Winkel der Kante, als Grunddrehung (ROT) übernehmbar |
+| Lage Spannmittel (Schraubstock) | zwischen den Backen vor der Spannfläche des festen Backens | Ursprung und Drehung des Schraubstocks für die Aufspannung, siehe unten |
 | Tastsystem kalibrieren | im Lehrring (Ring-Ø) bzw. über einer Fläche mit bekannter Höhe | wirksamer Kugelradius bzw. Längenfehler; *Kalibrierung speichern* schreibt R bzw. L in die Werkzeugverwaltung |
 
 Gemessen wird mit `G38.2`, positioniert mit `G38.3`: berührt der Taster beim Positionieren
@@ -81,6 +82,31 @@ Antasten sofort.
 
 Erst die **Drehung** messen und übernehmen, dann die Ecke oder Mitte – eine geänderte Grunddrehung
 dreht das Koordinatensystem um den Nullpunkt.
+
+### Lage Spannmittel antasten
+
+Misst, wo der Schraubstock auf dem Tisch steht, und trägt das als Aufspannung unter
+[Tabellen → Spannmittel](06_tabellen.md#spannmittel) ein. Simulation und Kollisionsprüfung rechnen dann
+mit der echten Lage. Der Bezugspunkt bleibt unverändert. Gemessen wird das Spannmittel, das dort
+aufgespannt ist; steht nur eins in der Tabelle, dieses.
+
+1. Schraubstock etwas öffnen. Taster zwischen die Backen fahren: einige Millimeter vor die
+   Spannfläche des festen Backens, unter seine Oberkante und über den Grundkörper. Quer möglichst in
+   die Mitte des Backens.
+2. Methode *Lage Spannmittel* wählen, *Antastrichtung* zur Spannfläche hin (X±, Y±).
+3. *Abstand der Punkte*: so weit fährt der Taster für den zweiten Punkt entlang der Spannfläche
+   (Vorzeichen = Richtung). Daraus kommt die Drehung. Der Abstand muss auf den Backen passen.
+4. *Mitte quer*: **Startposition** nimmt die Startposition als Mitte. **Backenseiten antasten** fährt
+   über den festen Backen hoch (Höhe aus dem Backensatz + *Sicherheitsabstand*) und tastet beide
+   Stirnseiten an. Das ist genauer und vergleicht nebenbei die Backenbreite mit dem Backensatz.
+5. *Antasten starten*. Ablauf: 1. Punkt auf der Spannfläche, 2. Punkt um den Abstand versetzt,
+   Oberkante Grundkörper (Z−) an der Startposition, wahlweise die beiden Seiten. Danach steht der
+   Taster wieder an der Startposition.
+6. *Spannmittellage setzen* trägt Ursprung (Spannfläche, Mitte, Oberkante Grundkörper =
+   Auflage) und Drehung ein und speichert `spannmittel.json`.
+
+Die Lage wird über den aktiven Bezugspunkt in Maschinenkoordinaten umgerechnet, eine Grunddrehung ist
+berücksichtigt, ein G92-Versatz nicht.
 
 Einstellungen (INI, Abschnitt `[CYCLO]`):
 

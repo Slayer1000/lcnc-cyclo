@@ -299,6 +299,8 @@ class FixtureWS(Workspace):
         self.dirty = False
         self._loading = False
         self.current = None
+        if hasattr(ctrl, "clampProbed"):
+            ctrl.clampProbed.connect(self._probed)
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(4, 4, 4, 4)
         split = QSplitter()
@@ -565,6 +567,11 @@ class FixtureWS(Workspace):
         self._apply()
         self._hint()
         self.fill(self.current)
+
+    def _probed(self):
+        """Lage wurde angetastet (Controller hat Aufspannung eingetragen und gespeichert)."""
+        fid = (self.db.setup or {}).get("FIXTURE")
+        self.fill(fid if fid in self.db.fixtures else self.current)
 
     def _apply(self):
         if hasattr(self.ctrl, "apply_clamp"):

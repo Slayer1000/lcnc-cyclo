@@ -35,6 +35,7 @@ class Result:
     values: dict = field(default_factory=dict)   # X, Y, Z (Bezugspunkt), D, W, H, ROT, R, L, DL …
     points: list = field(default_factory=list)   # Berührpunkte (Werkstück, Kugelradius korrigiert)
     text: str = ""
+    method: str = ""                             # "fixture": Lage eines Spannmittels statt Bezugspunkt
 
 
 class ProbeError(Exception):
@@ -49,6 +50,7 @@ METHODS = {
     "slot": N_("Mitte Nut / Steg"),
     "rect": N_("Mitte Rechtecktasche / -zapfen"),
     "rotation": N_("Drehung über Kante"),
+    "fixture": N_("Lage Spannmittel (Schraubstock)"),
     "calib": N_("Tastsystem kalibrieren"),
     "sphere": N_("Kugel (Mitte, Taster an Kugel kalibrieren)"),
 }
@@ -262,6 +264,87 @@ def m_rotation(p, s, start):
     return Result({"ROT": a}, [c1, c2], _t("Drehung der Kante: {0:+.4f}°").format(a))
 
 
+def m_fixture(p, s, start):
+    """Lage eines Schraubstocks (Spannmittel-System, siehe fixturedb): Start zwischen den Backen vor der
+    Spannfläche des festen Backens, unter seiner Oberkante und über dem Grundkörper.
+
+    p: dir = Antastrichtung zur Spannfläche (X±, Y±), dist = Abstand des zweiten Punkts entlang der
+    Fläche (für die Drehung, Vorzeichen = Richtung), center = "start" (Mitte quer = Startposition) |
+    "sides" (Seiten des festen Backens antasten; braucht jaw = {x0, x1, y0, h} aus dem Backensatz und
+    safety). Ergebnis im aktiven Bezugspunkt: X, Y, Z = Ursprung (Spannfläche, Mitte, Oberkante
+    Grundkörper = Auflage), ROT = Drehung des Spannmittels um Z, bei "sides" W = Backenbreite."""
+    d = DIRS[p.get("dir", "Y-")]
+    if d[2]:
+        raise ProbeError(_t("Die Spannfläche wird in X oder Y angetastet"))
+    dist = float(p.get("dist") or 0)
+    if abs(dist) < 1:
+        raise ProbeError(_t("Abstand der Punkte zu klein"))
+    sides = p.get("center") == "sides"
+    jaw = p.get("jaw") or {}
+    if sides:
+        if not jaw or jaw.get("h", 0) <= 0 or jaw.get("x1", 0) <= jaw.get("x0", 0):
+            raise ProbeError(_t("Backenmaße unbekannt – Backensatz in Tabellen → Spannmittel prüfen"))
+        _check(p, ["safety"])
+    v0 = (-d[0], -d[1])               # Öffnungsrichtung (vom festen Backen weg)
+    u0 = (v0[1], -v0[0])              # quer, so dass u × v = +Z
+    # 1. und 2. Punkt auf der Spannfläche
+    p1 = yield from _probe_from_start(start, d, s)
+    s2 = [start[0] + dist * u0[0], start[1] + dist * u0[1], start[2]]
+    yield ("move", _xyz(s2))
+    p2 = yield from _probe_from_start(s2, d, s)
+    yield ("move", _xyz(start))
+    c1, c2 = contact(p1, d, s.ball_r), contact(p2, d, s.ball_r)
+    tx, ty = c2[0] - c1[0], c2[1] - c1[1]
+    n = math.hypot(tx, ty)
+    tx, ty = tx / n, ty / n
+    v = (ty, -tx) if ty * v0[0] - tx * v0[1] > 0 else (-ty, tx)
+    u = (v[1], -v[0])
+    if u[0] * u0[0] + u[1] * u0[1] < math.cos(math.radians(45)):
+        raise ProbeError(_t("Spannfläche um mehr als 45° gedreht – Antastrichtung prüfen"))
+    # Oberkante Grundkörper (Auflage) zwischen den Backen
+    pz = yield from _probe_from_start(start, (0, 0, -1), s)
+    zs = pz[2]
+
+    def on_face(q):  # Lotfußpunkt auf der Spannfläche
+        k = (q[0] - c1[0]) * u[0] + (q[1] - c1[1]) * u[1]
+        return (c1[0] + k * u[0], c1[1] + k * u[1])
+
+    f0 = on_face(start)
+    org = f0
+    vals, pts, extra = {}, [c1, c2, [start[0], start[1], zs]], ""
+    if sides:
+        x0, x1, y0, h = float(jaw["x0"]), float(jaw["x1"]), float(jaw.get("y0", -10)), float(jaw["h"])
+        safe = zs + h + p["safety"]
+        yin = max(y0 / 2.0, -15.0)                     # in den Backen hinein (hinter der Spannfläche)
+        zmid = zs + min(h / 2.0, max(h - 5.0, 1.0))
+        yield ("move", {"X": start[0], "Y": start[1], "Z": safe})
+        q = []
+        for e, sg in ((x1, 1), (x0, -1)):
+            off = e + sg * (p["safety"] + s.ball_r)
+            ax = f0[0] + off * u[0] + yin * v[0]
+            ay = f0[1] + off * u[1] + yin * v[1]
+            yield ("move", {"X": ax, "Y": ay, "Z": safe})
+            yield ("move", {"X": ax, "Y": ay, "Z": zmid})
+            dd = (-sg * u[0], -sg * u[1], 0.0)
+            res = yield ("probe", dd, p["safety"] + s.search)
+            c = contact(res["probed"], dd, s.ball_r)
+            pts.append(c)
+            q.append((c[0] - f0[0]) * u[0] + (c[1] - f0[1]) * u[1])
+            yield ("move", {"X": res["pos"][0], "Y": res["pos"][1], "Z": safe})
+        yield ("move", {"X": start[0], "Y": start[1], "Z": safe})
+        yield ("move", _xyz(start))
+        uo = ((q[0] - x1) + (q[1] - x0)) / 2.0
+        org = (f0[0] + uo * u[0], f0[1] + uo * u[1])
+        vals["W"] = q[0] - q[1]
+        if abs(vals["W"] - (x1 - x0)) > 1.0:
+            extra = "  " + _t("Achtung: Backenbreite {0:.2f} statt {1:.2f} mm laut Backensatz").format(
+                vals["W"], x1 - x0)
+    a = math.degrees(math.atan2(-v[0], v[1]))
+    vals.update({"X": org[0], "Y": org[1], "Z": zs, "ROT": a})
+    return Result(vals, pts, _t("Spannmittel: Ursprung X{0:+.4f} Y{1:+.4f} Z{2:+.4f}  Drehung {3:+.4f}°").format(
+        org[0], org[1], zs, a) + extra, method="fixture")
+
+
 def m_calib(p, s, start):
     """p: kind = radius (im Lehrring mit Durchmesser ring) | length (auf Fläche mit Höhe zref im
     aktiven Bezugspunkt)."""
@@ -358,12 +441,23 @@ def m_kinematics(p, s, start):
 
 
 RUNNERS = {"edge": m_edge, "corner": m_corner, "circle": m_circle, "slot": m_slot, "rect": m_rect,
-           "rotation": m_rotation, "calib": m_calib, "sphere": m_sphere,
+           "rotation": m_rotation, "fixture": m_fixture, "calib": m_calib, "sphere": m_sphere,
            "kinematics": m_kinematics}
 
 
 def method(key, params, settings, start):
     return RUNNERS[key](params, settings, list(start[:3]))
+
+
+def fixture_origin_machine(values, g5x, rotation_xy):
+    """Ergebnis von m_fixture (aktiver Bezugspunkt) -> Lage für die Aufspannung: Ursprung in
+    Maschinenkoordinaten wie ein Bezugspunkt (Werkzeugspitze) und Drehung um Z. G92 bleibt unberücksichtigt."""
+    a = math.radians(rotation_xy)
+    x, y = values["X"], values["Y"]
+    org = [g5x[0] + x * math.cos(a) - y * math.sin(a), g5x[1] + x * math.sin(a) + y * math.cos(a),
+           g5x[2] + values["Z"]]
+    rot = (rotation_xy + values["ROT"] + 180.0) % 360.0 - 180.0
+    return [round(v, 4) for v in org], round(rot, 4)
 
 
 # ---------------------------------------------------------------- Ausführung

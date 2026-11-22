@@ -493,9 +493,10 @@ Beispiel für die Simulation: `configs/sim/cyclo/cyclo_MikronSIM/seiten/maschine
 ## Maschinenmodell Mikron VCE 1000
 
 Das 3D-Modell stammt aus dem CAD der Maschine (`4achs.step`, je Baugruppe als STL). An der Maschine
-gemessen: Tischmitte bei X 510 / Y 281, Spindelnase 699 mm über dem Tisch bei Z 0. Die Simulation
-nimmt ein 100-mm-Spannmittel an; in der Sim-Konfiguration steht passend dazu G54 = X460 Y231 Z−579
-(Rohteil 100 × 100 × 20 mittig).
+gemessen: Tischmitte bei X 510 / Y 281, Spindelnase 699 mm über dem Tisch bei Z 0. Ohne Aufspannung
+nimmt die Simulation ein 100-mm-Spannmittel an. In der Sim-Konfiguration ist der NC-Schraubstock aus
+den Beispielen mittig aufgespannt; passend dazu steht G54 = X460 Y91 Z−564 (Rohteil 100 × 100 × 20
+am festen Backen).
 
 ## Hilfe neu erzeugen
 

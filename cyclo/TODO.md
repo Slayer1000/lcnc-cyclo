@@ -50,7 +50,7 @@ Erledigt). Offen:
 - [ ] Bearbeitung aus anderen Richtungen: Werkzeugachse auf eine angeklickte Fläche → `PLANE` + Zyklus
 - [ ] Taschen mit Bodenrundung/Fase: Wandkontur statt Bodenkontur, Eckenradius erkennen
 - [ ] Soll-Ist-Vergleich mit dem STEP-Modell (statt STL) und genaue Kollisionsprüfung mit Netzen
-- [ ] Spannmittel als STEP für die Kollision (gehört zu 11 – Spannmittel einmessen)
+- [x] Spannmittel als STEP für die Kollision (gehört zu 11 – Spannmittel einmessen)
 - [ ] Gewinde aus dem Modell (kosmetische Gewinde aus STEP lesen, wenn SolidCraft sie liefert)
 
 ### 6. Weitere Punkte aus dem TNC7-Abgleich
@@ -79,8 +79,9 @@ korrigieren“ (G54 und Grunddrehung).
 **11 – Spannmittel einmessen.** Spannmittel-Datenbank, Import (STEP mit Rollen, Backensätze),
 Aufspannung mit Lage/Drehung/Unterlage, loser Backen am Rohteil und Kollision sind fertig
 (Tabellen → Spannmittel, 22.11.2026). Offen:
-- [ ] Lage antasten: Ablauf im Manuell-Betrieb (Spannfläche fester Backen, Oberkante, zweiter Punkt für die
-      Drehung) schreibt Lage und Drehung der Aufspannung
+- [x] Lage antasten: Antasten → *Lage Spannmittel* (Spannfläche fester Backen mit 2 Punkten für die Drehung,
+      Oberkante Grundkörper, wahlweise beide Backenseiten für die Mitte) → *Spannmittellage setzen*
+      (22.11.2026)
 - [ ] Spannmittel auch in der Ansicht *Werkstück* zeigen und Werkzeug/Halter genau gegen die Netze prüfen
       (bisher Hüllquader der Körper)
 - [ ] mehrere Spannmittel gleichzeitig (Pratzen, zwei Schraubstöcke)

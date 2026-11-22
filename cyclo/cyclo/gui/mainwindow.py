@@ -96,6 +96,7 @@ class Controller(QObject):
     toolDbChanged = pyqtSignal()
     holderDbChanged = pyqtSignal()
     clampChanged = pyqtSignal()   # Aufspannung/Spannmittel geändert
+    clampProbed = pyqtSignal()    # Lage des Spannmittels angetastet und eingetragen
     prefsChanged = pyqtSignal()
     fixtureChanged = pyqtSignal()  # Werkzeugdaten von außen geändert (Werkzeugvermessung)
 
@@ -1168,8 +1169,71 @@ class Controller(QObject):
                 self.probe_number()))
             return False
         s = settings or self.probe_settings()
+        if key == "fixture":
+            fx, js = self.probe_fixture()
+            if fx is None:
+                self.notify("error", _t("Kein Spannmittel gewählt – unter Tabellen → Spannmittel anlegen "
+                                        "bzw. „aufgespannt“ anhaken"))
+                return False
+            params = dict(params, jaw=self.fixture_jaw_dims(js))
         self._probe = ProbeRunner(self.backend, method(key, params, s, st.actual), s)
         self.notify("info", _t("Antasten gestartet"))
+        return True
+
+    def probe_fixture(self):
+        """Spannmittel, dessen Lage angetastet wird: das aufgespannte, sonst das einzige in der Tabelle.
+        -> (Spannmittel, Backensatz) oder (None, None)"""
+        from ..fixturedb import FixtureDB
+
+        db = getattr(self, "clampdb", None)
+        if db is None or not db.fixtures:
+            return None, None
+        s = db.setup or {}
+        fx = db.fixtures.get(s.get("FIXTURE"))
+        if fx is None:
+            if len(db.fixtures) != 1:
+                return None, None
+            fx = next(iter(db.fixtures.values()))
+            return fx, FixtureDB.jawset(fx)
+        return fx, FixtureDB.jawset(fx, s.get("JAWSET"))
+
+    @staticmethod
+    def fixture_jaw_dims(js):
+        """Maße des festen Backens im Spannmittel-System: x0, x1 (Breite), y0 (Tiefe, < 0), h (Höhe)."""
+        from ..fixturedb import _tris_in, bbox
+
+        t = _tris_in((js or {}).get("FIXED"))
+        if not len(t):
+            return {}
+        lo, hi = bbox(t)
+        return {"x0": float(lo[0]), "x1": float(hi[0]), "y0": float(lo[1]), "h": float(hi[2])}
+
+    def apply_fixture_probe(self, result) -> bool:
+        """Angetastete Lage als Aufspannung eintragen (Tabellen → Spannmittel) und speichern."""
+        from ..probing import fixture_origin_machine
+
+        fx, js = self.probe_fixture()
+        if fx is None:
+            self.notify("error", _t("Kein Spannmittel in Tabellen → Spannmittel"))
+            return False
+        st = self.backend.poll()
+        org, rot = fixture_origin_machine(result.values, st.g5x_offset[:3], st.rotation_xy)
+        db = self.clampdb
+        old = db.setup or {}
+        setup = {"FIXTURE": fx["ID"], "JAWSET": (js or {}).get("ID"), "ROT": rot, "ORIGIN": org}
+        if old.get("FIXTURE") == fx["ID"] and old.get("SUPPORT") is not None:
+            setup["SUPPORT"] = old["SUPPORT"]
+        db.setup.clear()
+        db.setup.update({k: v for k, v in setup.items() if v is not None})
+        try:
+            db.save()
+        except OSError as e:
+            self.notify("error", _t("Spannmittel nicht gespeichert: {0}").format(e))
+            return False
+        self.apply_clamp()
+        self.clampProbed.emit()
+        self.notify("info", _t("Lage von {0} eingetragen: X{1:.3f} Y{2:.3f} Z{3:.3f}, Drehung {4:.3f}°").format(
+            fx.get("NAME", fx["ID"]), org[0], org[1], org[2], rot))
         return True
 
     def cancel_probe(self):
@@ -1732,6 +1796,7 @@ class MainWindow(QMainWindow):
                 fbutton(_t("Bezugspunkt\nsetzen"), self.probe_res.apply),
                 fbutton(_t("Kalibrierung\nspeichern"), self.probe_res.save_calibration),
                 fbutton(_t("Tastsystem\neinwechseln"), self._probe_tool_change),
+                fbutton(_t("Spannmittel-\nlage setzen"), self.probe_res.apply_fixture),
             ]),
             Application("ref", _t("Referenz anfahren"), [[PositionsWS(c)]], functions=[
                 fbutton(_t("Alle Achsen"), lambda: c.backend.home(-1)),

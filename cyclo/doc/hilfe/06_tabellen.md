@@ -221,7 +221,8 @@ festen und den losen Backen; sie werden an ihrer Spannfläche und Unterkante aus
 **Aufspannung:** *Dieses Spannmittel ist aufgespannt* setzt das gewählte Spannmittel mit dem gewählten
 Backensatz auf den Tisch (immer nur eins). *Lage* = Ursprung des Spannmittels in Maschinenkoordinaten
 wie ein Bezugspunkt (leer: mittig auf dem Tisch), *Drehung um Z*, *Unterlage* = Werkstückunterkante
-über der Auflage (Parallelunterlagen; leer = Spannstufe des Backensatzes).
+über der Auflage (Parallelunterlagen; leer = Spannstufe des Backensatzes). Lage und Drehung trägst du
+von Hand ein oder tastest sie im Manuell-Betrieb an: [Antasten → Lage Spannmittel](04_manuell.md#lage-spannmittel-antasten).
 
 Mit Aufspannung legt die Programmier-Simulation das Rohteil (`BLK FORM`) an den festen Backen,
 mittig über die Breite und auf die Unterlage; der lose Backen fährt an das Rohteil. Die

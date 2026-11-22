@@ -61,6 +61,7 @@ def visible_fields(key, p):
          "slot": ["kind", "axis"] + ([] if inside else ["w", "depth", "safety"]),
          "rect": ["kind"] + ([] if inside else ["w", "h", "depth", "safety"]),
          "rotation": ["dir", "dist"],
+         "fixture": ["dir", "dist", "center"] + (["safety"] if p.get("center") == "sides" else []),
          "calib": ["calib"] + (["ring"] if p.get("kind", "radius") == "radius" else ["zref"]),
          "sphere": ["points", "d", "safety"]}[key]
     return f + ["search", "feed", "retract"]
@@ -256,6 +257,50 @@ def draw_method(p: QPainter, key: str, prm: dict, w: float, h: float):
                 _arrow(p, QPointF(c.x(), c.y() - 6 * sg), QPointF(c.x(), c.y() - 18 * sg))
             else:
                 _arrow(p, QPointF(c.x() + 6 * sg, c.y()), QPointF(c.x() + 18 * sg, c.y()))
+    elif key == "fixture":
+        _draw_fixture(p, prm, P, pr)
+    p.restore()
+
+
+FIXTURE_ROT = {"Y-": 0, "X+": 90, "Y+": 180, "X-": -90}
+
+
+def _draw_fixture(p: QPainter, prm, P, pr):
+    """Draufsicht Schraubstock: Antasten von der Öffnung her gegen den festen Backen (unten im Bild bei
+    Richtung Y−), 2 Punkte auf der Spannfläche, Z auf dem Grundkörper, wahlweise die Backenseiten."""
+    d = prm.get("dir") if prm.get("dir") in FIXTURE_ROT else "Y-"
+    p.save()
+    p.translate(50, 50)
+    p.rotate(-FIXTURE_ROT[d])
+    p.translate(-50, -50)
+
+    def R(x0, y0, x1, y1):
+        return QRectF(P(x0, y1), P(x1, y0))
+
+    p.setPen(QPen(PART_EDGE, 0.6))
+    p.setBrush(QBrush(PART.lighter(125)))
+    p.drawRect(R(16, 6, 84, 96))
+    _part(p, R(22, 10, 78, 30))
+    _part(p, R(22, 74, 78, 94))
+    sg = -1 if float(prm.get("dist") or 0) < 0 else 1
+    for x in (50, 50 + 24 * sg):
+        _probe(p, P(x, 46), pr)
+        _arrow(p, P(x, 41), P(x, 32))
+    p.setPen(QPen(ARROW, 1.2))
+    p.setBrush(Qt.NoBrush)
+    p.drawEllipse(P(50, 46), 8.5, 8.5)
+    f = QFont()
+    f.setPointSizeF(5)
+    p.setFont(f)
+    p.save()
+    p.translate(P(62, 57))
+    p.rotate(FIXTURE_ROT[d])                  # Schrift aufrecht
+    p.drawText(QRectF(-7, -4, 14, 8), Qt.AlignCenter, "Z−")
+    p.restore()
+    if prm.get("center") == "sides":
+        for x, s_ in ((12, 1), (88, -1)):
+            _probe(p, P(x, 20), pr * 0.8)
+            _arrow(p, P(x + 3 * s_, 20), P(x + 7 * s_, 20))
     p.restore()
 
 
@@ -342,6 +387,7 @@ class ProbeWS(Workspace):
         choice("kind", _t("Art"), [(False, ""), (True, "")])
         choice("axis", _t("Messrichtung"), [("X", "X"), ("Y", "Y")])
         choice("points", _t("Punkte"), [(4, "4"), (3, "3")])
+        choice("center", _t("Mitte quer"), [("start", _t("Startposition")), ("sides", _t("Backenseiten antasten"))])
         choice("calib", _t("Kalibrieren"), [("radius", _t("Radius im Ring")), ("length", _t("Länge auf Fläche"))])
         for key, (label, dflt) in NUM_FIELDS.items():
             lab = QLabel(_t(label))
@@ -377,7 +423,7 @@ class ProbeWS(Workspace):
     def params(self) -> dict:
         key = self.method_key
         p = {"inside": bool(self._choice("kind"))}
-        if key == "rotation":
+        if key in ("rotation", "fixture"):
             p["dir"] = self._choice("dir") if self._choice("dir") != "Z-" else "Y+"
         else:
             p["dir"] = self._choice("dir")
@@ -385,6 +431,7 @@ class ProbeWS(Workspace):
         p["axis"] = self._choice("axis")
         p["points"] = self._choice("points")
         p["kind"] = self._choice("calib")
+        p["center"] = self._choice("center")
         for k in NUM_FIELDS:
             try:
                 p[k] = float(self.rows[k][1].text().replace(",", "."))
@@ -453,6 +500,11 @@ class ProbeResultWS(Workspace):
 
     title = _t("Messergebnis")
     key = "proberesult"
+    HINT = _t("Der Bezugspunkt wird so gesetzt, dass die gemessene Stelle den Sollwert erhält. "
+              "Eine Drehung wird als Grunddrehung (ROT) eingetragen.")
+    HINT_FIXTURE = _t("Lage des Spannmittels: Ursprung (Spannfläche fester Backen, Mitte, Oberkante "
+                      "Grundkörper) und Drehung. „Spannmittellage setzen“ trägt sie unter Tabellen → "
+                      "Spannmittel als Aufspannung ein; der Bezugspunkt bleibt unverändert.")
 
     def __init__(self, ctrl):
         super().__init__(ctrl)
@@ -488,7 +540,9 @@ class ProbeResultWS(Workspace):
                 grid.addWidget(chk, r, 3)
             self.rows[k] = (lab, val, soll, chk)
         lay.addLayout(grid)
-        tl = QHBoxLayout()
+        self.target_row = QWidget()
+        tl = QHBoxLayout(self.target_row)
+        tl.setContentsMargins(0, 0, 0, 0)
         tl.addWidget(QLabel(_t("In Bezugspunkt:")))
         self.target = QComboBox()
         self.target.addItem(_t("aktiver Bezugspunkt"), None)
@@ -496,9 +550,8 @@ class ProbeResultWS(Workspace):
             self.target.addItem(preset_name(nr), nr)
         tl.addWidget(self.target)
         tl.addStretch(1)
-        lay.addLayout(tl)
-        hint = QLabel(_t("Der Bezugspunkt wird so gesetzt, dass die gemessene Stelle den Sollwert erhält. "
-                         "Eine Drehung wird als Grunddrehung (ROT) eingetragen."))
+        lay.addWidget(self.target_row)
+        self.hint = hint = QLabel(self.HINT)
         hint.setWordWrap(True)
         hint.setStyleSheet("color: gray")
         lay.addWidget(hint)
@@ -512,13 +565,16 @@ class ProbeResultWS(Workspace):
             return
         self.result = result
         vals = result.values if result else {}
+        fixture = bool(result and result.method == "fixture")
         if result:
             self.text.setText(result.text)
+        self.target_row.setVisible(not fixture)
+        self.hint.setText(self.HINT_FIXTURE if fixture else self.HINT)
         for k, (lab, val, soll, chk) in self.rows.items():
             on = k in vals
             for w in (lab, val, soll, chk):
                 if w is not None:
-                    w.setVisible(on or not result)
+                    w.setVisible((on or not result) and not (fixture and w in (soll, chk)))
             val.setText(f"{vals[k]:+.4f}" if on else "")
             if chk is not None:
                 chk.setChecked(on)
@@ -527,6 +583,8 @@ class ProbeResultWS(Workspace):
         if not self.result:
             self.ctrl.notify("info", _t("Noch nicht gemessen"))
             return False
+        if self.result.method == "fixture":
+            return self.apply_fixture()
         soll, rot = {}, None
         for k, (_lab, _val, ed, chk) in self.rows.items():
             if chk is None or not chk.isChecked() or k not in self.result.values:
@@ -543,6 +601,12 @@ class ProbeResultWS(Workspace):
         if rot is not None:
             return self.ctrl.apply_probe(self.result, {}, self.target.currentData(), rot_soll=rot)
         return self.ctrl.apply_probe(self.result, soll, self.target.currentData())
+
+    def apply_fixture(self):
+        if not self.result or self.result.method != "fixture":
+            self.ctrl.notify("info", _t("Zuerst mit „Lage Spannmittel“ antasten"))
+            return False
+        return self.ctrl.apply_fixture_probe(self.result)
 
     def save_calibration(self):
         if not self.result or not ({"R", "RB", "DL"} & set(self.result.values)):

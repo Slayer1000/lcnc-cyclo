@@ -139,7 +139,7 @@ def test_settings_preset_combo_and_recheck(tmp_path, monkeypatch):
     h = c.holderdb.add(__import__("cyclo.holderdb", fromlist=["new_holder"]).new_holder(
         "", INTERFACE="SK40", SEGMENTS=[{"D": 40, "H": 30}]))
     st = c.holder_stack({"HOLDER": h["ID"]})
-    assert st and st[-1][1] == pytest.approx(-15.9 - 30, abs=0.01)
+    assert st and st[-1][1] == pytest.approx(-(3.2 + 15.9) - 30, abs=0.01)   # SK40: Bund + Flansch
     prefs.set_many({"check_holder": False})
     assert c.holder_stack({"HOLDER": h["ID"]}) is None and c.holder_stack({"HOLDER": h["ID"]}, check=False)
     _close(c, w, d)

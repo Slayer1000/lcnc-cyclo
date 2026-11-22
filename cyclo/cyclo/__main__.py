@@ -46,6 +46,30 @@ def install_excepthook():
     sys.excepthook = hook
 
 
+def _gc_in_main_thread(app):
+    """Garbage Collector nur im Hauptthread laufen lassen.
+
+    Sonst kann er in einem Hintergrund-Thread (Simulationsdienst, Rechnungen) zufällig Qt-Fenster aus
+    Referenzzyklen löschen – das stürzt hart ab. Automatik aus, stattdessen alle 0,5 s im Hauptthread."""
+    import gc
+
+    from PyQt5.QtCore import QTimer
+
+    gc.disable()
+    t = QTimer(app)
+
+    def collect():
+        c0, c1, c2 = gc.get_count()
+        t0, t1, t2 = gc.get_threshold()
+        if c0 > t0:
+            gen = 2 if c2 > t2 else 1 if c1 > t1 else 0
+            gc.collect(gen)
+
+    t.timeout.connect(collect)
+    t.start(500)
+    app._gc_timer = t
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cyclo", description=_t("LCNC-Cyclo-Oberfläche für LinuxCNC"))
     ap.add_argument("-ini", "--ini", dest="ini", help="LinuxCNC-INI-Datei (wird von linuxcnc übergeben)")
@@ -75,6 +99,7 @@ def main(argv=None):
 
     app = QApplication(sys.argv[:1])
     install_excepthook()
+    _gc_in_main_thread(app)
     from . import bugreport
 
     session = None

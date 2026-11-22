@@ -29,9 +29,11 @@ from .i18n import N_
 # mit den Herstellerdaten prüfen und unter „Schnittstellen…“ anpassen – gespeichert wird in der Datenbank.
 INTERFACES = {
     "": {"NAME": N_("Keine (alles selbst beschreiben)"), "GAP": 0.0, "SEGMENTS": []},
-    "SK30": {"NAME": "SK30 (DIN 69871)", "GAP": 0.0, "SEGMENTS": [{"D": 50.0, "H": 15.9}]},
-    "SK40": {"NAME": "SK40 (DIN 69871)", "GAP": 0.0, "SEGMENTS": [{"D": 63.55, "H": 15.9}]},
-    "SK50": {"NAME": "SK50 (DIN 69871)", "GAP": 0.0, "SEGMENTS": [{"D": 97.5, "H": 15.9}]},
+    # SK nach DIN 69871: Flansch 3,2 mm unter der Bezugsebene (Ø44,45 beim SK40); SK40-Werte aus der
+    # ISO-13399-Zeichnung eines Herstellers (Bund Ø44,67 bis zum Flansch)
+    "SK30": {"NAME": "SK30 (DIN 69871)", "GAP": 3.2, "SEGMENTS": [{"D": 50.0, "H": 15.9}]},
+    "SK40": {"NAME": "SK40 (DIN 69871)", "GAP": 0.0, "SEGMENTS": [{"D": 44.7, "H": 3.2}, {"D": 63.55, "H": 15.9}]},
+    "SK50": {"NAME": "SK50 (DIN 69871)", "GAP": 3.2, "SEGMENTS": [{"D": 97.5, "H": 15.9}]},
     "BT40": {"NAME": "BT40 (MAS 403)", "GAP": 0.0, "SEGMENTS": [{"D": 63.0, "H": 22.0}]},
     "HSK-A50": {"NAME": "HSK-A50 (DIN 69893)", "GAP": 0.0, "SEGMENTS": [{"D": 50.0, "H": 20.0}]},
     "HSK-A63": {"NAME": "HSK-A63 (DIN 69893)", "GAP": 0.0, "SEGMENTS": [{"D": 63.0, "H": 26.0}]},

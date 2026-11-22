@@ -167,10 +167,17 @@ Halterdatenbank gespeichert (*Richtwerte* setzt zurück). Eigene Schnittstellen 
 
 - **DXF**: Halbschnitt oder Vollschnitt des Halters (Linien, Bögen, Polylinien, Splines). Die
   Mittellinie wird gesucht; *Halterachse* bei Bedarf von Hand wählen.
-- **STEP/IGES** (über SolidCraft, Einstellungen → CAD), **STL**, **3MF**: das Modell wird um die
+- **Herstellerdaten nach ISO 13399** (die üblichen Downloads „2D-Zeichnung nach ISO/DTS 13399-70 (DXF)“
+  und „3D-Modell nach DIN 4003 / ISO 13399 (STP)“): Lage und Richtung kommen aus der Datei – die
+  Bezugsebene (Messpunkt der Werkzeuglänge) ist der Ursprung, der Kegel bleibt weg. Bei der DXF zählt
+  nur die Ebene *NOCUT* (Kontur), Rahmen und Maße nicht. STEP-Dateien liest Cyclo selbst (ohne SolidCraft).
+- **STEP/IGES** (STEP ohne ISO-Angaben selbst, sonst über SolidCraft, Einstellungen → CAD), **STL**, **3MF**: das Modell wird um die
   Achse abgerollt (größter Radius je Höhe); Zylinderflächen aus STEP geben exakte Durchmesser.
 
-Im Dialog: *Umdrehen*, falls die Schnittstelle unten in der Datei liegt (sonst automatisch an der
+Im Dialog: *Schnittstelle* – *Keine* übernimmt die ganze Kontur aus der Datei (genau nach Hersteller);
+mit z. B. *SK40* kommen Bund und Flansch aus der eigenen Vorlage und aus der Datei nur der Teil darunter.
+*Einstiche füllen bis* füllt Nuten (Greifernut im Flansch, Gewindefreistiche) – für die Kollision zählt
+nur die Hülle. *Umdrehen*, falls die Schnittstelle unten in der Datei liegt (sonst automatisch an der
 Flanschseite erkannt); *Kegel/Schaft oberhalb des Flansches weglassen* schneidet den Spindelkegel ab;
 *Abstand Bezugslinie → Halter* für Halter ohne Schnittstellenvorlage. Die erkannten Segmente lassen
 sich danach wie von Hand angelegte bearbeiten – z. B. auf Schnittstelle SK40 umstellen und die

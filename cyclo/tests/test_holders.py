@@ -120,3 +120,94 @@ def test_holder_ws_smoke(tmp_path, monkeypatch):
     ws.copy_holder()
     assert len(c.holderdb.holders) == 2
     _KEEP.append((c, w))   # erst am Ende freigeben (Qt-Objekte nicht mitten in anderen Tests einsammeln)
+
+
+def _iso_dxf(path):
+    """Halbschnitt wie ISO 13399-70: Ebene NOCUT, Achse x, Ursprung = Bezugsebene; dazu Kegel (SK3) und
+    Rahmen (INFTOTAL), die nicht zählen dürfen."""
+    nocut = [((0, 0), (0, 22.2)), ((0, 22.2), (3.2, 22.2)), ((3.2, 22.2), (3.2, 31.8)), ((3.2, 31.8), (7.5, 31.8)),
+             ((7.5, 31.8), (9.0, 28.0)), ((9.0, 28.0), (13.0, 28.0)), ((13.0, 28.0), (14.5, 31.8)),  # Greifernut
+             ((14.5, 31.8), (19.1, 31.8)), ((19.1, 31.8), (19.1, 16.0)), ((19.1, 16.0), (40.0, 16.0)),
+             ((40.0, 16.0), (80.0, 12.0)), ((80.0, 12.0), (80.0, 0)), ((80.0, 0), (0, 0))]
+    ents = []
+    for a, b in nocut:
+        ents.append(["0", "LINE", "8", "NOCUT", "10", str(a[0]), "20", str(a[1]), "11", str(b[0]), "21", str(b[1])])
+    ents.append(["0", "LINE", "8", "SK3", "10", "-67", "20", "-12", "11", "0", "21", "-22"])
+    ents.append(["0", "LINE", "8", "INFTOTAL", "10", "-110", "20", "90", "11", "150", "21", "90"])
+    _dxf(path, ents)
+
+
+def test_iso13399_dxf(tmp_path):
+    p = str(tmp_path / "iso.dxf")
+    _iso_dxf(p)
+    env = holderimport.load(p)
+    assert env.gauge == 0.0 and env.down == 1.0
+    segs, gap = env.segments(tol=0.1, fill=10, merge_d=0.5)
+    assert gap == 0.0
+    assert [round(s["D"], 1) for s in segs] == [44.4, 63.6, 32.0, 32.0]   # Greifernut zugefüllt
+    assert [round(s["H"], 1) for s in segs] == [3.2, 15.9, 20.9, 40.0]
+    assert segs[-1]["D2"] == pytest.approx(24.0, abs=0.1)
+    # eigene SK40-Vorlage (Bund 4 + Flansch 16,1): aus der Datei nur der Teil darunter
+    segs, gap = env.segments(tol=0.1, fill=10, merge_d=0.5, skip=20.1)
+    assert segs[0]["D"] == pytest.approx(32.0) and sum(s["H"] for s in segs) == pytest.approx(59.9, abs=0.15)
+    # ohne Füllen: Nut sichtbar
+    segs, _ = env.segments(tol=0.1)
+    assert min(s.get("D2", s["D"]) for s in segs[:6]) < 57
+
+
+def _step_holder(path, mcs=True):
+    """Kleines STEP wie ISO 13399: Flansch Ø60×5 ab der Bezugsebene, darunter Ø40×25 (Achse x)."""
+    L = []
+    n = [100]
+
+    def e(txt):
+        n[0] += 1
+        L.append(f"#{n[0]}={txt};")
+        return n[0]
+
+    def pt(x, y, z):
+        return e(f"CARTESIAN_POINT('',({x:.3f},{y:.3f},{z:.3f}))")
+
+    def dr(x, y, z):
+        return e(f"DIRECTION('',({x:.1f},{y:.1f},{z:.1f}))")
+
+    xdir = dr(1, 0, 0)
+    ydir = dr(0, 1, 0)
+
+    def circle(x, r):
+        c = e(f"CIRCLE('',#{e(f'AXIS2_PLACEMENT_3D({chr(39)}{chr(39)},#{pt(x, 0, 0)},#{xdir},#{ydir})')},{r:.3f})")
+        v = e(f"VERTEX_POINT('',#{pt(x, r, 0)})")
+        e(f"EDGE_CURVE('',#{v},#{v},#{c},.T.)")
+
+    def line(a, b):
+        va, vb = e(f"VERTEX_POINT('',#{pt(*a)})"), e(f"VERTEX_POINT('',#{pt(*b)})")
+        ln = e(f"LINE('',#{pt(*a)},#{e(f'VECTOR({chr(39)}{chr(39)},#{xdir},1.)')})")
+        e(f"EDGE_CURVE('',#{va},#{vb},#{ln},.T.)")
+
+    for x, r in ((0, 30), (5, 30), (5, 20), (30, 20)):
+        circle(x, r)
+    line((0, 30, 0), (5, 30, 0))
+    line((5, 20, 0), (30, 20, 0))
+    line((5, 20, 0), (5, 30, 0))
+    if mcs:
+        line((-60, 0, 10), (0, 0, 22))   # Kegel oberhalb der Bezugsebene: zählt nicht
+        e(f"AXIS2_PLACEMENT_3D('MCS',#{pt(0, 0, 0)},#{dr(-1, 0, 0)},#{ydir})")
+    with open(path, "w") as fh:
+        fh.write("ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n" + "\n".join(L) + "\nENDSEC;\nEND-ISO-10303-21;\n")
+
+
+def test_step_native(tmp_path):
+    p = str(tmp_path / "h.stp")
+    _step_holder(p)
+    env = holderimport.load(p)
+    assert env.gauge == 0.0 and "MCS" in env.axis
+    segs, gap = env.segments()
+    assert gap == 0.0
+    assert [(round(s["D"], 2), round(s["H"], 2)) for s in segs] == [(60.0, 5.0), (40.0, 25.0)]
+    # ohne MCS: Achse aus den Kreisen, Lage über den Flansch
+    p2 = str(tmp_path / "h2.stp")
+    _step_holder(p2, mcs=False)
+    env = holderimport.load(p2)
+    assert env.gauge is None
+    segs, _ = env.segments()
+    assert [round(s["D"]) for s in segs] == [60, 40]

@@ -241,9 +241,23 @@ class ImportDialog(QDialog):
         self.tol = QDoubleSpinBox()
         self.tol.setRange(0.01, 2)
         self.tol.setDecimals(2)
-        self.tol.setValue(0.05)
+        self.tol.setValue(0.1)
         self.tol.setSuffix(" mm")
         form.addRow(_t("Toleranz Kontur"), self.tol)
+        self.fill = QDoubleSpinBox()
+        self.fill.setRange(0, 50)
+        self.fill.setDecimals(1)
+        self.fill.setValue(10.0)
+        self.fill.setSuffix(" mm")
+        self.fill.setToolTip(_t("Nuten und Einstiche bis zu dieser Breite zufüllen (z. B. Greifernut) – "
+                                "für die Kollision zählt nur die Hülle. 0 = genau wie in der Datei."))
+        form.addRow(_t("Einstiche füllen bis"), self.fill)
+        self.itf = QComboBox()
+        for k, v in db.interfaces.items():
+            self.itf.addItem(_t("Keine – ganze Kontur aus der Datei") if not k else f"{k} – {v.get('NAME', k)}", k)
+        self.itf.setToolTip(_t("Mit Schnittstelle: Flansch/Bund kommen aus der eigenen Vorlage (Tabellen → "
+                               "Halter → Schnittstellen…), aus der Datei nur der Teil darunter."))
+        form.addRow(_t("Schnittstelle"), self.itf)
         right.addLayout(form)
         self.info = QLabel()
         self.info.setWordWrap(True)
@@ -262,8 +276,9 @@ class ImportDialog(QDialog):
         self.axis.currentIndexChanged.connect(self._load)
         for w in (self.flip, self.cut):
             w.toggled.connect(self._update)
-        for w in (self.gap, self.tol):
+        for w in (self.gap, self.tol, self.fill):
             w.valueChanged.connect(self._update)
+        self.itf.currentIndexChanged.connect(self._update)
         self._load()
 
     def _load(self):
@@ -275,18 +290,48 @@ class ImportDialog(QDialog):
             self.info.setText(_t("Nicht lesbar: {0}").format(ex))
             self.view.set_data([])
 
+    def _itf(self):
+        """(Schlüssel, Länge ab Bezugslinie, Lage der Flanschoberkante ab Bezugslinie) der gewählten Vorlage."""
+        k = self.itf.currentData() or ""
+        it = self.db.interfaces.get(k, {})
+        segs = it.get("SEGMENTS", []) or []
+        gap = float(it.get("GAP", 0.0) or 0.0)
+        total = gap + sum(float(x.get("H", 0)) for x in segs)
+        z, ztop, dmax = gap, gap, -1.0
+        for x in segs:
+            if float(x.get("D", 0)) > dmax:
+                dmax, ztop = float(x.get("D", 0)), z
+            z += float(x.get("H", 0))
+        return k, total, ztop
+
     def _update(self):
         if self.env is None:
             return
-        self.segs, self.gap_value = self.env.segments(self.flip.isChecked() or None, self.cut.isChecked(),
-                                                      self.gap.value(), self.tol.value())
-        h = new_holder("", SEGMENTS=self.segs, GAP=self.gap_value)
+        known = self.env.gauge is not None and not self.flip.isChecked()
+        for w in (self.cut, self.gap):
+            w.setEnabled(not known)
+        key, itf_len, itf_top = self._itf()
+        if known:
+            skip = itf_len
+        else:
+            skip = max(itf_len - itf_top, 0.0) if key else 0.0
+        self.segs, self.gap_value = self.env.segments(
+            self.flip.isChecked() or None, self.cut.isChecked(), self.gap.value(), self.tol.value(),
+            skip=skip, fill=self.fill.value(), merge_d=max(0.5, 5 * self.tol.value()))
+        h = new_holder("", SEGMENTS=self.segs, GAP=self.gap_value, INTERFACE=key)
         st = self.db.stack(h)
-        # ganze Hülle der Datei grau dahinter (gleiche Lage: Flanschoberkante bzw. Halteranfang = 0)
-        r, _p0, _s = self.env.oriented(self.flip.isChecked() or None)
-        k = self.env.taper_cut(r) if self.cut.isChecked() else 0
-        step = max(1, len(r) // 400)
-        extra = [(-(i - k) * self.hi.BIN - self.gap_value, float(r[i])) for i in range(0, len(r), step)]
+        # ganze Hülle der Datei grau dahinter, in derselben Lage zur Bezugslinie
+        step_ = 1
+        if known:
+            r, _sg = self.env.from_gauge()
+            z0 = 0.0
+        else:
+            r, _p0, _s = self.env.oriented(self.flip.isChecked() or None)
+            k = self.env.taper_cut(r) if self.cut.isChecked() else 0
+            r = r[k:]
+            z0 = -itf_top if key else -self.gap.value()
+        step_ = max(1, len(r) // 400)
+        extra = [(z0 - i * self.hi.BIN, float(r[i])) for i in range(0, len(r), step_)]
         self.view.set_data(st, extra=extra)
         self.table.set_segments(self.segs)
         msg = [_t("{0} Segmente, Länge {1} mm, Achse {2}").format(len(self.segs), _f(-st[-1]["z1"]) if st else 0,
@@ -295,8 +340,9 @@ class ImportDialog(QDialog):
         self.info.setText("\n".join(msg))
 
     def holder(self) -> dict:
-        return new_holder("", NAME=self.name.text().strip(), INTERFACE="", GAP=self.gap_value,
-                          SEGMENTS=copy.deepcopy(self.segs), SOURCE=self.env.source if self.env else "")
+        return new_holder("", NAME=self.name.text().strip(), INTERFACE=self.itf.currentData() or "",
+                          GAP=self.gap_value, SEGMENTS=copy.deepcopy(self.segs),
+                          SOURCE=self.env.source if self.env else "")
 
 
 # ============================================================================ Schnittstellen

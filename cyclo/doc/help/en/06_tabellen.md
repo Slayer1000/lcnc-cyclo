@@ -167,10 +167,18 @@ database (*Guide values* resets). Own interfaces via *New interface…*.
 
 - **DXF**: half or full section of the holder (lines, arcs, polylines, splines). The centre line is
   searched for; choose the *holder axis* manually if needed.
-- **STEP/IGES** (via SolidCraft, Settings → CAD), **STL**, **3MF**: the model is unrolled around the
+- **Manufacturer data according to ISO 13399** (the usual downloads “2D drawing according to ISO/DTS
+  13399-70 (DXF)” and “3D model according to DIN 4003 / ISO 13399 (STP)”): position and direction come
+  from the file – the reference plane (where the tool length is measured) is the origin, the taper is
+  left out. In the DXF only the layer *NOCUT* (contour) counts, not frame and dimensions. Cyclo reads
+  STEP files itself (without SolidCraft).
+- **STEP/IGES** (STEP without ISO data itself, otherwise via SolidCraft, Settings → CAD), **STL**, **3MF**: the model is unrolled around the
   axis (largest radius per height); cylinder faces from STEP give exact diameters.
 
-In the dialog: *Flip* if the interface is at the bottom of the file (otherwise detected
+In the dialog: *Interface* – *None* takes the whole contour from the file (exactly as the
+manufacturer gives it); with e.g. *SK40* collar and flange come from your own template and only the part
+below from the file. *Fill grooves up to* fills grooves (gripper groove in the flange, thread
+undercuts) – only the envelope matters for collisions. *Flip* if the interface is at the bottom of the file (otherwise detected
 automatically at the flange side); *Omit taper/shank above the flange* cuts off the spindle taper;
 *Distance reference line → holder* for holders without interface template. The detected segments can
 then be edited like manual ones – e.g. switch to interface SK40 and delete the top rows.

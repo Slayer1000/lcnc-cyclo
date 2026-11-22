@@ -1,6 +1,6 @@
 # LCNC-Cyclo – offene Punkte
 
-Stand: 19.11.2026. Erledigtes wird gestrichen bzw. ins Changelog übernommen.
+Stand: 22.11.2026. Erledigtes wird gestrichen bzw. ins Changelog übernommen.
 
 ## An der Maschine (Mikron VCE 1000)
 
@@ -112,6 +112,17 @@ freigibt – nie direkt an die Maschine. Anfangen mit prismatischen Teilen von e
 (Planen, Bohrbilder, Rechteck-/Kreistaschen), danach Konturen und mehrere Seiten mit PLANE.
 Aufwand: Server und Anbindung wenige Tage; Feature-Erkennung und Zuverlässigkeit sind der
 eigentliche Aufwand.
+
+### 6b. Werkzeugvermessung in der Maschine (Laser/Taster) und „L gerechnet“
+Ist L nur aus Halterlänge + Auskragung gerechnet (`L_EST`, Werkzeugverwaltung unter *Halter*), nimmt
+bisher nur das Voreinstellgerät (Zoller) oder ein von Hand eingetragenes L die Markierung weg. Die
+Messung mit dem Tastsystem in der Maschine trägt die Länge als Korrektur auf das alte L ein, die
+Markierung bleibt stehen. Mit Laservermessung an der Maschine:
+
+- [ ] Messung in der Maschine (Laser oder Werkzeugtaster) setzt L absolut und löscht `L_EST`
+- [ ] Ergebnis in Werkzeugdatenbank und LinuxCNC-Werkzeugtabelle zurückschreiben, mit Meldung
+      „L gemessen: alt → neu“ (große Abweichung zur gerechneten Länge hervorheben)
+- [ ] optional: Bruchkontrolle/Verschleiß über DL bei Lasermessung
 
 ## Dokumentation
 

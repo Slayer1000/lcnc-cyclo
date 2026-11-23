@@ -383,7 +383,8 @@ def _emit_link(e: Emit, prims, z, lift, f, rise=True, fall=True):
     for i, q in enumerate(pieces):
         s += q.length
         zz = zat(s)
-        if q.kind == "L":
+        if q.kind == "L" or math.dist(q.p0, q.p1) < 1e-3:
+            # sehr kurzer Bogen: als Gerade – gleiche Endpunkte im G-Code wären sonst ein Vollkreis
             e.feed_xy(q.p1[0], q.p1[1], f if i == 0 else None, z=zz)
         else:
             e.arc(q.p1[0], q.p1[1], q.c[0], q.c[1], q.sweep > 0, f if i == 0 else None, z=zz)
@@ -393,14 +394,28 @@ def rough_272(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd: bool):
     return adaptive_272(e, reg, tool, p, data, open_bnd)
 
 
-def floor_273(e: Emit, reg, tool: Tool, p: P, data: P):
+def floor_273(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False):
     R = tool.r()
     surf, depth = data.n(203), data.n(201)
     bottom = surf + depth
     safe = surf + p.n(200, 2)
     clear = max(data.n(260, safe), safe)
     k = max(p.n(370, 1.0), 0.04) * R
-    levels = loops_for(reg, R + data.n(368, 0), k, ccw_pocket=True)
+    if open_bnd:
+        # offene Begrenzung: außerhalb der Begrenzung ist Luft – die Werkzeugmitte darf bis R − 0,2 über die
+        # Kante hinaus, nur die Inseln halten R + Aufmaß (sonst bleibt am Rand und in schmalen Stegen zwischen
+        # Kante und Insel Boden stehen)
+        from . import adaptive as ad
+        outer, holes = [], []
+        for comp in ad.components(reg):
+            outer.append(comp[0])
+            holes += [list(reversed(h)) for h in comp[1:]]
+        centers = offset(outer, -(R - 0.2))
+        if holes:
+            centers = ad.difference(centers, offset(holes, -(R + data.n(368, 0))))
+        levels = loops_for(centers, 0.0, k, ccw_pocket=True)
+    else:
+        levels = loops_for(reg, R + data.n(368, 0), k, ccw_pocket=True)
     if not levels:
         raise CycleError(_t("Werkzeug zu groß für die Kontur"))
     allowed = levels[0][2]
@@ -490,7 +505,7 @@ def ocm_cycle(num: int, p: P, data: P, reg, tool: Tool, e: Emit, open_bnd: bool)
     if num == 272:
         rough_272(e, reg, tool, p, data, open_bnd)
     elif num == 273:
-        floor_273(e, reg, tool, p, data)
+        floor_273(e, reg, tool, p, data, open_bnd)
     elif num == 274:
         side_274(e, reg, tool, p, data)
     elif num == 277:

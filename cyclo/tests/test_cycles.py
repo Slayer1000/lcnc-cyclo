@@ -738,3 +738,36 @@ def test_face_meander_connects_rows_with_half_circles():
     assert not re.search(r"^G1 X(\S+) Y\S+ F\S+\nG1 X\1 ", sub, re.M)
     pts = feed_pts(t)
     assert max(p[0] for p in pts) == pytest.approx(100 + 7 + 1.6667, abs=1e-3)
+
+
+def test_emit_link_tiny_arc_is_no_full_circle():
+    """Verbindungsbogen mit fast gleichem Start/Ende: als Gerade ausgeben – im G-Code wären gleiche
+    Endpunkte sonst ein Vollkreis (fuhr bei Vergleichsteil T4 durch die Taschenwand)."""
+    from cyclo.dialog.adaptive import Prim
+    from cyclo.dialog.cyclegen import Emit
+    from cyclo.dialog.pocket import _emit_link
+    e = Emit(rel=False)
+    e.cur = (10.0, 10.0)
+    c = (9.0, 10.0)
+    a = 1e-5
+    p1 = (c[0] + math.cos(a), c[1] + math.sin(a))
+    _emit_link(e, [Prim("L", (10.0, 10.0), (10.0, 10.0 + 1e-6)), Prim("A", (10.0, 10.0), p1, c, a)], -5, 0.2, 1000)
+    assert not any(ln.startswith(("G2", "G3")) for ln in e.lines)
+
+
+def test_273_open_boundary_floor_between_island_and_stock_edge():
+    """273 mit offener Begrenzung: schmaler Steg (4 mm) zwischen Insel und Rohteilkante wird am Boden
+    geschlichtet – das Werkzeug darf über die Kante hinaus."""
+    from cyclo.sim.dexel import ToolShape, ZMap
+    import numpy as np
+    fig = _q(1272, "KT KREIS", Q650=1, Q223=72, Q367=0, Q203=0, Q201=-5, Q368=0, Q369=0, Q260=50)
+    bnd = _q(1281, "KT BEGRENZUNG RECHTECK", Q651=80, Q652=80, Q654=0, Q655=0, Q656=0)
+    fin = _q(273, "KT BODEN SCHLICHTEN", Q370=1, Q385=800)
+    r, t = run(_ocm([fig, bnd, fin], call="L X+50 Y+50 R0 FMAX M99"))
+    zm = ZMap.from_stock((10, 10, -20), (90, 90, 0))
+    zm.run(t.moves, {2: ToolShape(5)})
+    X = zm.x0 + (np.arange(zm.nx) + 0.5) * zm.res
+    Y = zm.y0 + (np.arange(zm.ny) + 0.5) * zm.res
+    gx, gy = np.meshgrid(X, Y)
+    gap = np.hypot(gx - 50, gy - 50) > 36.5
+    assert np.nanmax(zm.h[gap]) < -4.95

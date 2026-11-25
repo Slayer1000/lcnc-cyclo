@@ -838,7 +838,9 @@ def _floor_rings(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False, island
         cur, head = prims[-1].p1, prims[-1].heading(True)
     e.rapid_z(safe)
     e.rapid_z(clear)
-    if _rings_high_engagement(ref, R, k, cut_log, material=reg):
+    # Vollschnitt im Bodenaufmaß ist erst bei nennenswerter Schnitttiefe kritisch: Meldung nur bei
+    # Q369 > 0,1 · Werkzeugdurchmesser (Entscheidung 25.11.2026); gemessen wird nur dann
+    if data.n(369, 0) > 0.2 * R and _rings_high_engagement(ref, R, k, cut_log, material=reg):
         e.warn.append(_t("Engstelle: Umschlingung über dem Sollwert (Bodenschlichten konturparallel Q595=0) – "
                          "Vorschub dort nicht abgesenkt, Q595=1 oder kleineres Werkzeug verwenden"))
 

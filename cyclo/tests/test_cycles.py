@@ -1837,7 +1837,7 @@ def test_helix_rounded_arcs_never_exceed_half_circle(radius, ccw, mirror):
 def test_273_high_engagement_warns(strategy):
     from cyclo.dialog.pocket import region_from_polys
     isl = [(-10, -14.98), (10, -14.98), (10, 5), (-10, 5)]
-    e, t = _ocm3(region_from_polys([_rect_at(80, 50)], [isl]), 273, pq={595: strategy}, dq={369: 1})
+    e, t = _ocm3(region_from_polys([_rect_at(80, 50)], [isl]), 273, pq={595: strategy}, dq={369: 1.5})
     assert any("Umschlingung über dem Sollwert" in w for w in e.warn)   # beide Strategien messen jetzt
     assert min(p[2] for m in t.moves for p in m.points) == pytest.approx(-5)
 
@@ -1929,3 +1929,12 @@ def test_27x_mirror_keeps_climb_milling(cycle):
     # Gleichlauf in einer Tasche = gegen den Uhrzeigersinn in Maschinenkoordinaten, gespiegelt oder nicht
     assert share_g3(e1.lines) > 0.8
     assert share_g3(e2.lines) > 0.8
+
+
+@pytest.mark.parametrize("allowance,warn", [(0.2, False), (1.0, False), (1.01, True), (1.5, True)])
+def test_273_rings_full_slot_warning_only_above_tenth_of_diameter(allowance, warn):
+    """Q595=0: Vollschnitt-Meldung erst bei Bodenaufmaß Q369 > 0,1 · D (hier D10 -> 1 mm)."""
+    from cyclo.dialog.pocket import region_from_polys
+    isl = [(-10, -14.98), (10, -14.98), (10, 5), (-10, 5)]
+    e, t = _ocm3(region_from_polys([_rect_at(80, 50)], [isl]), 273, pq={595: 0}, dq={369: allowance})
+    assert any("Umschlingung über dem Sollwert" in w for w in e.warn) is warn

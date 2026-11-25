@@ -17,7 +17,7 @@ from ..i18n import _t
 import math
 
 from .contour import Contour
-from .cyclegen import CycleError, Emit, P, Tool, _levels, heights
+from .cyclegen import q351, CycleError, Emit, P, Tool, _levels, heights
 from .slcycles import SCALE, _flt, _int, _need_clipper
 
 try:
@@ -130,7 +130,7 @@ def trochoid_slot(p: P, contours: list[Contour], tool: Tool, e: Emit, ct: P | No
     if depth >= 0:
         raise CycleError(_t("Tiefe Q201 muss negativ sein"))
     mode = int(p.n(215, 0))
-    climb = p.n(351, 1) >= 0
+    climb = q351(p, e) >= 0
     step = p.n(436, 0) or 0.3 * R
     comp = c.comp
     if ct is not None:

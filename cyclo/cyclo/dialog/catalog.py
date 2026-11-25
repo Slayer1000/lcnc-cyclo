@@ -278,7 +278,7 @@ Q: dict[int, QDef] = {
     577: _num(_t("Faktor Anfahrradius"), _t("Faktor für den An- und Abfahrradius?"), 0.2, 0.15, 0.99),
     578: _num(_t("Faktor Innenecken"), _t("Faktor für den Radius in Innenecken?"), 0.2, 0.05, 0.99),
     579: _num(_t("Faktor Eintauchdrehzahl"), _t("Faktor für die Drehzahl beim Eintauchen?"), 1, 0.2, 1.5),
-    595: _sel(_t("Schlichtart"), _t("Wie wird der Boden geschlichtet?"), 1,
+    595: _sel(_t("Schlichtart"), _t("Wie wird der Boden geschlichtet?"), 0,
               (("0", _t("Gleiche Bahnabstände")), ("1", _t("Gleicher Eingriff")))),
     # LCNC-Cyclo-eigen (Zyklus 2028 GRUNDSTELLUNG)
     596: _sel(_t("Position"), _t("Welche gespeicherte Position wird angefahren?"), 0,

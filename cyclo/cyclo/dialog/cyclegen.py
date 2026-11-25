@@ -37,6 +37,13 @@ class Tool:
         return self.radius
 
 
+def q351(p, e) -> float:
+    """Fräsrichtung Q351 im Werkstück: bei gespiegelter Bearbeitung (Zyklus 8, eine Achse) dreht die Spiegelung
+    den Umlaufsinn um – damit Gleichlauf Gleichlauf bleibt, wird Q351 dann umgekehrt."""
+    v = p.n(351, 1)
+    return -v if e.mirrored else v
+
+
 def fmt(v: float) -> str:
     if abs(v) < 5e-7:
         return "0"
@@ -300,7 +307,7 @@ def drill_mill(p: P, t: Tool, e: Emit, num: int):
     if path_r <= 0:
         raise CycleError(_t("Q335 Solldurchmesser muss größer als der Werkzeugdurchmesser sein"))
     pitch = p.n(334) or abs(p.n(201))
-    ccw = p.n(351, 1) >= 0  # Gleichlauf innen -> CCW
+    ccw = q351(p, e) >= 0  # Gleichlauf innen -> CCW
     bottom = surf + p.n(201)
     f = p.f(206)
     e.rapid_z(safe)
@@ -351,7 +358,7 @@ def thread_mill(p: P, t: Tool, e: Emit, num: int):
     if path_r <= 0:
         raise CycleError(_t("Q335 Nenndurchmesser zu klein für das Werkzeug"))
     depth = surf + p.n(201)
-    climb = p.n(351, 1) >= 0
+    climb = q351(p, e) >= 0
     right = pitch > 0
     up = (climb and right) or (not climb and not right)  # Gleichlauf+Rechtsgewinde: von unten nach oben
     ccw = climb
@@ -459,16 +466,50 @@ def _helix_in(e: Emit, t: Tool, sx, sy, rh, z_from, z_to, f, ccw, start_at=None)
     e.feed_xy(*p0, f)
     total = max(z_from - z_to, 0.0) / pitch * 2 * math.pi  # Drehwinkel bis zur Tiefe
     done = 0.0
+    if z_from - z_to > 1e-9 and not total > 1e-6:
+        # Steigung unendlich oder negativ (ANGLE ≥ 90° oder < 0): die Schleife unten liefe nicht und
+        # das Werkzeug bliebe auf z_from. Die Endtiefe wird erzwungen – senkrecht mit dem Eintauchvorschub.
+        e.feed_z(z_to, f)
+    def rounded_xy(x, y):
+        x, y = e._rot(x, y)
+        return (float(fmt(e.fx * x + (0 if e.rel else e.ox))),
+                float(fmt(e.fy * y + (0 if e.rel else e.oy))))
+
+    def arc(a0, a1, z0=None, z1=None, split=0):
+        # Entscheidend sind die gerundeten XY/IJ-Wörter nach Drehung, Spiegelung und Maßfaktor.
+        # Nur tatsächlich zu große Halbkreise teilen; reguläre Ausgaben bleiben unverändert.
+        x, y = sx + rh * math.cos(a1), sy + rh * math.sin(a1)
+        p0, p1 = rounded_xy(*e.cur), rounded_xy(x, y)
+        i, j = e._rot(sx - e.cur[0], sy - e.cur[1])
+        cx, cy = p0[0] + float(fmt(i * e.fx)), p0[1] + float(fmt(j * e.fy))
+        b0, b1 = math.atan2(p0[1] - cy, p0[0] - cx), math.atan2(p1[1] - cy, p1[0] - cx)
+        sweep = ((b1 - b0) if ccw != e.mirrored else (b0 - b1)) % (2 * math.pi)
+        if p0 == p1 or sweep > math.pi + 1e-12:
+            if split >= 10:
+                raise CycleError(_t("Helixbogen bei dieser Ausgabeauflösung nicht sicher darstellbar"))
+            mid = (a0 + a1) / 2
+            zm = None if z1 is None else (z0 + z1) / 2
+            arc(a0, mid, z0, zm, split + 1)
+            arc(mid, a1, zm, z1, split + 1)
+        else:
+            e.arc(x, y, sx, sy, ccw, f, z=z1)
+
     while total - done > 1e-6:
         step = min(math.pi, total - done)  # höchstens Halbkreise: eindeutige Bögen
+        prev = done
         done += step
         ang = a + sgn * done
         z = z_from - (z_from - z_to) * done / total
-        e.arc(sx + rh * math.cos(ang), sy + rh * math.sin(ang), sx, sy, ccw, f, z=z)
+        if step * rh < 1e-3:
+            # winziger Restbogen: Anfang und Ende wären im G-Code gleich = ungewollter Vollkreis
+            e.feed_xy(sx + rh * math.cos(ang), sy + rh * math.sin(ang), f, z=z)
+        else:
+            arc(a + sgn * prev, ang, z_from - (z_from - z_to) * prev / total, z)
     ang = a + sgn * done
     for _ in range(2):  # ebener Vollkreis in zwei Hälften
+        prev = ang
         ang += sgn * math.pi
-        e.arc(sx + rh * math.cos(ang), sy + rh * math.sin(ang), sx, sy, ccw, f)
+        arc(prev, ang)
     u = (math.cos(ang), math.sin(ang))
     tan = (-u[1], u[0]) if ccw else (u[1], -u[0])
     return (sx + rh * u[0], sy + rh * u[1]), tan, ang
@@ -502,7 +543,7 @@ def pocket(p: P, t: Tool, e: Emit, num: int):
     R = t.r()
     side = p.n(368, 0)
     k = max(p.n(370, 1) or 1, 0.0001) * R
-    ccw = p.n(351, 1) >= 0  # Gleichlauf in der Tasche: gegen den Uhrzeigersinn
+    ccw = q351(p, e) >= 0  # Gleichlauf in der Tasche: gegen den Uhrzeigersinn
     phase = int(p.n(215, 0))
     if num == 251:
         A, B, Rc = p.n(218) / 2, p.n(219) / 2, p.n(220, 0)
@@ -772,7 +813,7 @@ def stud(p: P, t: Tool, e: Emit, num: int):
     R = t.r()
     side = p.n(368, 0)
     k = max(p.n(370, 1) or 1, 0.0001) * R
-    ccw = p.n(351, 1) < 0  # Gleichlauf außen: im Uhrzeigersinn
+    ccw = q351(p, e) < 0  # Gleichlauf außen: im Uhrzeigersinn
     if num == 256:
         A, B, Rc = p.n(218) / 2, p.n(219) / 2, p.n(220, 0)
         BA, BB = p.n(424) / 2, p.n(425) / 2
@@ -926,7 +967,7 @@ def round_slot(p: P, t: Tool, e: Emit, num: int):
         cx, cy = -rm * math.cos(ang), -rm * math.sin(ang)
     count = max(1, int(p.n(377, 1)))
     step = p.n(378, 0) or (360.0 / count if count > 1 else 0.0)
-    climb = p.n(351, 1) >= 0
+    climb = q351(p, e) >= 0
     e.rapid_z(safe)
     for n in range(count):
         s0 = math.radians(a0 + n * step)
@@ -986,7 +1027,7 @@ def polygon_stud(p: P, t: Tool, e: Emit, num: int):
     d_out = max(p.n(222) / 2 - rc, 0) + R + 2.0
     steps = max(1, math.ceil((d_out - d0) / k))
     ds = [d0 + (d_out - d0) * j / steps for j in range(steps, -1, -1)]
-    climb_cw = p.n(351, 1) >= 0  # außen Gleichlauf = im Uhrzeigersinn
+    climb_cw = q351(p, e) >= 0  # außen Gleichlauf = im Uhrzeigersinn
     bottom = surf + p.n(201) + p.n(369, 0)
     e.rapid_z(safe)
     first = True

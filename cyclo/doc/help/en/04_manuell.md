@@ -47,6 +47,40 @@ Function bar:
 | S… | switch on the spindle with a speed |
 | Set datum | shows/hides the *Set datum* area |
 | Datum management | jumps to the [datum table](06_tabellen.md#bezugspunkte) |
+| Park position | moves to the [park position](#park-position) |
+
+### Gamepad (Xbox controller)
+
+A gamepad moves the machine in the *Manual* operating mode – convenient as long as there is no
+machine keyboard with a handwheel. Xbox controllers work via USB, wireless adapter and Bluetooth
+(drivers `xpad` or `xpadneo`); other controllers work too, you then teach the assignment.
+
+**Safety:** the machine only moves while the **enabling button (LB)** is held. Releasing it,
+changing the operating mode, unplugging the controller or a running program/MDI stops at once.
+The machine never moves while the settings window is open.
+
+| Control | Default assignment |
+|---|---|
+| **LB** (hold) | enabling button |
+| Left stick | X and Y, stepless (stick up = Y+) |
+| Right stick | up/down = Z+/Z−, left/right = 4th axis (e.g. B) |
+| **RT** | faster, fully pressed up to rapid |
+| D-pad | X / Y one step each |
+| Y / A | Z+ / Z− one step |
+| X / B | step size smaller / larger (0.001 … 10, starts at 0.1) |
+| View | stop (all movements) |
+| Menu | open Manual operation |
+
+The stick deflection acts quadratically: a small deflection = very slow for touching off, full =
+jog feed rate (`[DISPLAY] DEFAULT_LINEAR_VELOCITY`), with RT up to rapid.
+
+*Settings → Gamepad* shows the controller live (pressed buttons light up, sticks show their
+deflection) and the assignment (tab *Gamepad assignment*): press *Teach* in the row, then press the button on the controller
+or move the stick or trigger in the direction. Also there: gamepad on/off, enabling button
+required, stick dead zone, device (`auto` = first `/dev/input/js*`).
+
+No controller found? `ls /dev/input/js*` – if it is missing, `sudo modprobe joydev` (permanently:
+`echo joydev | sudo tee /etc/modules-load.d/joydev.conf`).
 
 ### Set datum
 

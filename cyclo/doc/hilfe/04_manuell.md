@@ -46,6 +46,40 @@ Funktionsleiste:
 | S… | Spindel mit Drehzahl einschalten |
 | Bezugspunkt setzen | blendet den Bereich *Bezugspunkt setzen* ein/aus |
 | Bezugspunktverwaltung | springt zur [Bezugspunkttabelle](06_tabellen.md#bezugspunkte) |
+| Parkposition | fährt die [Parkposition](#parkposition) an |
+
+### Gamepad (Xbox-Controller)
+
+Ein Gamepad verfährt die Maschine in der Betriebsart *Manuell* – bequem, solange keine
+Maschinentastatur mit Handrad da ist. Xbox-Controller gehen per USB, Funkempfänger und Bluetooth
+(Treiber `xpad` bzw. `xpadneo`); andere Controller auch, die Belegung lernt man dann.
+
+**Sicherheit:** Gefahren wird nur, solange die **Zustimmtaste (LB)** gehalten wird. Loslassen,
+Wechsel der Betriebsart, Abziehen des Controllers oder ein laufendes Programm/MDI halten sofort an.
+Im Einstellungsfenster fährt die Maschine nie.
+
+| Bedienelement | Standardbelegung |
+|---|---|
+| **LB** (halten) | Zustimmtaste |
+| Linker Stick | X und Y stufenlos (Stick hoch = Y+) |
+| Rechter Stick | hoch/runter = Z+/Z−, links/rechts = 4. Achse (z. B. B) |
+| **RT** | schneller, voll gedrückt bis Eilgang |
+| Steuerkreuz | X / Y je ein Schritt |
+| Y / A | Z+ / Z− ein Schritt |
+| X / B | Schrittweite kleiner / größer (0,001 … 10, Start 0,1) |
+| View | Stopp (alle Bewegungen) |
+| Menu | Handbetrieb öffnen |
+
+Der Stickausschlag wirkt quadratisch: wenig Ausschlag = sehr langsam zum Ankratzen, voll =
+Tippvorschub (`[DISPLAY] DEFAULT_LINEAR_VELOCITY`), mit RT bis zum Eilgang.
+
+*Einstellungen → Gamepad* zeigt den Controller live (gedrückte Tasten leuchten, Sticks zeigen den
+Ausschlag) und die Belegung (Reiter *Gamepad-Belegung*): *Lernen* in der Zeile drücken, dann die Taste am Controller drücken
+bzw. Stick oder Trigger in die Richtung bewegen. Dort auch: Gamepad an/aus, Zustimmtaste nötig,
+Totzone der Sticks, Gerät (`auto` = erstes `/dev/input/js*`).
+
+Kein Controller gefunden? `ls /dev/input/js*` – fehlt es, `sudo modprobe joydev` (dauerhaft:
+`echo joydev | sudo tee /etc/modules-load.d/joydev.conf`).
 
 ### Bezugspunkt setzen
 

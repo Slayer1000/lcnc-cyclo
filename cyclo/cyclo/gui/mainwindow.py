@@ -1693,6 +1693,8 @@ class SettingsDialog(QDialog):
             if o.group not in pages:
                 pages[o.group] = page(o.group)
             f = pages[o.group]
+            if o.hidden:
+                continue
             v = prefs.get(o.key)
             if o.choices:
                 w = QComboBox()
@@ -1730,6 +1732,19 @@ class SettingsDialog(QDialog):
         addr = next((o for o in prefs.options() if o.key == "sim_service_address"), None)
         if addr is not None and addr.group in pages:
             self._add_sim_probe(pages[addr.group], widgets)
+        self.gamepad_page = None
+        grp = next((o.group for o in prefs.options() if o.key == "gamepad_map"), None)
+        if grp in pages:
+            from .gamepadws import GamepadPage
+
+            win = self.parent()
+            jog = getattr(win, "gamepad_jog", None)
+            self.gamepad_page = GamepadPage(getattr(win, "gamepad", None), prefs.get("gamepad_map") or {},
+                                            getattr(getattr(win, "ctrl", None), "axes", "XYZ"),
+                                            jog.step if jog is not None else None)
+            idx = self.tabs.indexOf(pages[grp].parentWidget())
+            self.tabs.insertTab(idx + 1, self.gamepad_page, _t("Gamepad-Belegung"))
+            self.finished.connect(lambda *_: self.gamepad_page.detach())
         return widgets
 
     def _add_check_presets(self, form, widgets):
@@ -1821,6 +1836,8 @@ class SettingsDialog(QDialog):
                 out[k] = w.text()
             else:
                 out[k] = w.value()
+        if getattr(self, "gamepad_page", None) is not None:
+            out["gamepad_map"] = self.gamepad_page.mapping()
         return out
 
 
@@ -1881,6 +1898,7 @@ class MainWindow(QMainWindow):
 
         QShortcut(QKeySequence("F1"), self, activated=self._help)
         self._setup_matrix()
+        self._setup_gamepad()
         self._setup_pages()
         self.appbar.appSelected.connect(self._app_selected)
         ctrl.modeChanged.connect(self._on_mode)
@@ -2462,7 +2480,16 @@ class MainWindow(QMainWindow):
             return
         if key == "settings":
             dlg = SettingsDialog(self, self.ctrl.palette is theme.DARK, self.font_pt)
-            if dlg.exec_():
+            jog = getattr(self, "gamepad_jog", None)
+            if jog is not None:          # beim Lernen der Belegung nichts verfahren
+                jog.suspended = True
+                jog.stop_all()
+            try:
+                ok = dlg.exec_()
+            finally:
+                if jog is not None:
+                    jog.suspended = False
+            if ok:
                 from .. import prefs
 
                 try:
@@ -2486,6 +2513,47 @@ class MainWindow(QMainWindow):
             self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())
         elif key == "status":
             self.ctrl.set_mode("manual")
+
+    # ------------------------------------------------------------ Gamepad
+    def _setup_gamepad(self):
+        from PyQt5.QtCore import QTimer
+
+        from .. import prefs
+        from . import gamepad
+
+        c = self.ctrl
+        dev = os.environ.get("CYCLO_GAMEPAD") or prefs.get("gamepad_device") or "auto"
+        self.gamepad = gamepad.Gamepad(dev, self)
+        self.gamepad_jog = gamepad.GamepadJogger(c, self.gamepad.state, on_manual=self._gamepad_manual)
+        self._apply_gamepad_prefs()
+        self.gamepad.changed.connect(lambda cid, _v: self.gamepad_jog.changed(cid))
+        self.gamepad.connected.connect(self._gamepad_connected)
+        self._gamepad_timer = QTimer(self)
+        self._gamepad_timer.timeout.connect(self.gamepad_jog.update)
+        self._gamepad_timer.start(100)
+        c.prefsChanged.connect(self._apply_gamepad_prefs)
+        if self.gamepad.fd is not None:
+            self._gamepad_connected(True, self.gamepad.name)
+
+    def _apply_gamepad_prefs(self):
+        from .. import prefs
+
+        self.gamepad_jog.configure(mapping=prefs.get("gamepad_map") or {},
+                                   enable_required=prefs.get("gamepad_enable"),
+                                   deadzone=float(prefs.get("gamepad_deadzone") or 0) / 100.0,
+                                   active=prefs.get("gamepad_on"))
+        if not os.environ.get("CYCLO_GAMEPAD"):
+            self.gamepad.reconfigure(prefs.get("gamepad_device") or "auto")
+
+    def _gamepad_connected(self, on, name):
+        if not on:
+            self.gamepad_jog.stop_all()
+        if self.gamepad_jog.active:
+            self._notify("info", _t("Gamepad verbunden: {0}").format(name) if on else _t("Gamepad getrennt"))
+
+    def _gamepad_manual(self):
+        self.ctrl.set_mode("manual")
+        self._select_app("manual", "jog")
 
     # ------------------------------------------------------------ Matrixtastatur
     def _setup_matrix(self):

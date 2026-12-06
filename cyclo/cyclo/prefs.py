@@ -27,6 +27,7 @@ class Option:
     minimum: float | None = None
     maximum: float | None = None
     requires: str = ""   # nur wirksam, wenn diese (Ja/Nein-)Option an ist – sonst ausgegraut
+    hidden: bool = False  # nicht als Feld zeigen (eigene Bedienung auf der Seite, z. B. Gamepad-Belegung)
 
 
 def _options() -> list[Option]:
@@ -54,6 +55,19 @@ def _options() -> list[Option]:
                   "sonst zuletzt. Leer: Wert aus INI [CYCLO] PARK_POSITION.")),
         Option("park_feed", _t("Bedienung"), _t("Vorschub zur Parkposition (mm/min, 0 = Eilgang)"), 0.0,
                _t("0: INI [CYCLO] PARK_FEED, ist dort nichts eingetragen, im Eilgang (G0)."), minimum=0.0),
+        Option("gamepad_on", _t("Gamepad"), _t("Gamepad (Xbox-Controller) zum Verfahren im Handbetrieb"), True,
+               _t("Ein Controller an /dev/input/js* verfährt die Maschine in der Betriebsart Manuell: "
+                  "Sticks stufenlos, Steuerkreuz und Tasten in Schritten. Controller und Belegung: Reiter „Gamepad-Belegung“.")),
+        Option("gamepad_enable", _t("Gamepad"), _t("Nur mit gehaltener Zustimmtaste verfahren"), True,
+               _t("Empfohlen: Bewegungen nur, solange die Zustimmtaste (Standard LB) gedrückt ist – "
+                  "loslassen hält sofort an. Aus: jeder Stickausschlag fährt."), requires="gamepad_on"),
+        Option("gamepad_deadzone", _t("Gamepad"), _t("Totzone der Sticks (%)"), 15.0,
+               _t("Kleine Ausschläge um die Mitte werden nicht gefahren (Sticks stehen selten genau auf 0)."),
+               minimum=0.0, maximum=50.0, requires="gamepad_on"),
+        Option("gamepad_device", _t("Gamepad"), _t("Gerät"), "auto",
+               _t("„auto“: erster Controller unter /dev/input/js*, sonst fester Pfad, z. B. /dev/input/js1."),
+               requires="gamepad_on"),
+        Option("gamepad_map", _t("Gamepad"), "", {}, hidden=True),
         Option("show_sysload", _t("Anzeige"), _t("Systemlast unten rechts anzeigen"), False,
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "

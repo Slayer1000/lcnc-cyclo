@@ -1938,3 +1938,52 @@ def test_273_rings_full_slot_warning_only_above_tenth_of_diameter(allowance, war
     isl = [(-10, -14.98), (10, -14.98), (10, 5), (-10, 5)]
     e, t = _ocm3(region_from_polys([_rect_at(80, 50)], [isl]), 273, pq={595: 0}, dq={369: allowance})
     assert any("Umschlingung über dem Sollwert" in w for w in e.warn) is warn
+
+
+@pytest.mark.parametrize("num,name,p", [
+    (256, "RECHTECKZAPFEN", {218: 40, 424: 70, 219: 30, 425: 60, 220: 5, 368: 0, 224: 0, 367: 0, 207: 800, 351: 1,
+                             201: -8, 202: 4, 206: 150, 200: 2, 203: 0, 204: 50, 370: 0.8, 437: 0, 215: 0, 369: 0,
+                             338: 0, 385: 500}),
+    (257, "KREISZAPFEN", {223: 40, 222: 70, 368: 0, 207: 800, 351: -1, 201: -8, 202: 4, 206: 150, 200: 2, 203: 0,
+                          204: 50, 370: 0.8, 437: 0, 215: 0, 369: 0, 338: 0, 385: 500, 377: 0})])
+def test_stud_side_infeed_with_s_curve(num, name, p):
+    """Seitliches Zustellen beim Zapfen wie im CAM: Bahnwechsel über S-Bogen (tangential), kein gerader
+    Querversatz auf Tiefe; Werkzeugmitte nie näher als R am Zapfen."""
+    r, t = run(cyc(num, name, p))
+    sub = r.gcode[r.gcode.find(f"o<cyc{num}"):r.gcode.find("endsub")]
+    sub = re.sub(r"\[#<c[xy]>([+-][\d.]+)\]", r"\1", sub).replace("#<cx>", "0").replace("#<cy>", "0")
+    lines = sub.splitlines()
+    # kein reiner X-Versatz bei Y0 auf Tiefe (alter gerader Querversatz von Bahn zu Bahn)
+    pos = None
+    for ln in lines:
+        m = re.match(r"^G[0-3] X(\S+) Y(\S+)", ln)
+        if not m:
+            continue
+        x, y = float(m.group(1)), float(m.group(2))
+        if ln.startswith("G1") and pos and abs(y) < 1e-6 and abs(pos[1]) < 1e-6 and abs(x) < abs(pos[0]) - 0.5:
+            pytest.fail(f"gerader Querversatz nach innen: {pos} -> {ln}")
+        pos = (x, y)
+    # Tangentenstetigkeit an den Übergängen Bogen -> Bogen auf Tiefe (aus I/J)
+    prev = None
+    cur = None
+    for ln in lines:
+        m = re.match(r"^(G[23]) X(\S+) Y(\S+) I(\S+) J(\S+)", ln)
+        if not m:
+            prev = None
+            mm = re.match(r"^G[01] X(\S+) Y(\S+)", ln)
+            cur = (float(mm.group(1)), float(mm.group(2))) if mm else cur
+            continue
+        g, x, y, i, j = m.group(1), *map(float, m.groups()[1:])
+        cx, cy = cur[0] + i, cur[1] + j
+        sgn = 1 if g == "G3" else -1
+        t0 = (-(cur[1] - cy) * sgn, (cur[0] - cx) * sgn)
+        if prev is not None:
+            c = (prev[0] * t0[0] + prev[1] * t0[1]) / math.hypot(*prev) / math.hypot(*t0)
+            assert c > 0.999, f"Knick vor {ln}"
+        prev = (-(y - cy) * sgn, (x - cx) * sgn)
+        cur = (x, y)
+    if num == 256:
+        dist = lambda x, y: math.hypot(max(abs(x) - 15, 0), max(abs(y) - 10, 0)) - 5
+    else:
+        dist = lambda x, y: math.hypot(x, y) - 20
+    assert min(dist(q[0], q[1]) for q in feed_pts(t, zmax=-0.5)) == pytest.approx(5, abs=1e-3)

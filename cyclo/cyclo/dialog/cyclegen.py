@@ -423,6 +423,114 @@ def circle_loop(rho, ccw=True):
     return (rho, 0.0), [("A", rho, 0.0, 0.0, 0.0, ccw)]
 
 
+# ---------------------------------------------------------------- Schleifen teilen, S-Bogen (Bahnwechsel)
+def _seg_geo(p0, s):
+    """Länge und Hilfswerte eines Segments ab Punkt p0: ('L', ...) oder ('A', ...) mit Startwinkel und Drehwinkel."""
+    if s[0] == "L":
+        return math.hypot(s[1] - p0[0], s[2] - p0[1]), None
+    cx, cy, ccw = s[3], s[4], s[5]
+    r = math.hypot(p0[0] - cx, p0[1] - cy)
+    a0 = math.atan2(p0[1] - cy, p0[0] - cx)
+    a1 = math.atan2(s[2] - cy, s[1] - cx)
+    sw = a1 - a0
+    if ccw:
+        while sw <= 1e-12:
+            sw += 2 * math.pi
+    else:
+        while sw >= -1e-12:
+            sw -= 2 * math.pi
+    return r * abs(sw), (cx, cy, r, a0, sw)
+
+
+def _loop_at(start, segs, s_at):
+    """Punkt und Fahrtrichtung (Einheitsvektor) auf der Schleife bei Bogenlänge s_at."""
+    p = start
+    for s in segs:
+        L, g = _seg_geo(p, s)
+        if s_at <= L + 1e-9 or s is segs[-1]:
+            u = min(max(s_at / L, 0.0), 1.0) if L > 0 else 0.0
+            if g is None:
+                d = (s[1] - p[0]) / L, (s[2] - p[1]) / L
+                return (p[0] + (s[1] - p[0]) * u, p[1] + (s[2] - p[1]) * u), d
+            cx, cy, r, a0, sw = g
+            a = a0 + sw * u
+            sg = 1 if sw > 0 else -1
+            return (cx + r * math.cos(a), cy + r * math.sin(a)), (-math.sin(a) * sg, math.cos(a) * sg)
+        s_at -= L
+        p = (s[1], s[2])
+    return p, (1.0, 0.0)
+
+
+def _loop_part(start, segs, s0, s1):
+    """Teilstück der Schleife von Bogenlänge s0 bis s1 (s1 darf über eine Runde hinausgehen) als Segmentliste;
+    Bögen über 180° werden geteilt (eindeutige G2/G3)."""
+    total = sum(_seg_geo(*ps)[0] for ps in _walk(start, segs))
+    out, pos, p = [], 0.0, start
+    lap = 0
+    while pos < s1 - 1e-9 and lap < 3:
+        for s in segs:
+            L, g = _seg_geo(p, s)
+            a, b = max(s0, pos), min(s1, pos + L)
+            if b > a + 1e-9:
+                if g is None:
+                    q = (p[0] + (s[1] - p[0]) * (b - pos) / L, p[1] + (s[2] - p[1]) * (b - pos) / L)
+                    out.append(("L", q[0], q[1]))
+                else:
+                    cx, cy, r, a0, sw = g
+                    ua, ub = (a - pos) / L, (b - pos) / L
+                    n = max(1, math.ceil(abs(sw) * (ub - ua) / math.pi - 1e-9))
+                    for i in range(1, n + 1):
+                        ang = a0 + sw * (ua + (ub - ua) * i / n)
+                        out.append(("A", cx + r * math.cos(ang), cy + r * math.sin(ang), cx, cy, sw > 0))
+            pos += L
+            p = (s[1], s[2])
+            if pos >= s1 - 1e-9:
+                break
+        lap += 1
+    return out, total
+
+
+def _walk(start, segs):
+    p = start
+    for s in segs:
+        yield p, s
+        p = (s[1], s[2])
+
+
+def _biarc(p0, t0, p1, t1):
+    """Zwei tangential anschließende Bögen von p0 (Richtung t0) nach p1 (Richtung t1) – S-Bogen beim Bahnwechsel."""
+    vx, vy = p1[0] - p0[0], p1[1] - p0[1]
+    tx, ty = t0[0] + t1[0], t0[1] + t1[1]
+    vt, vv = vx * tx + vy * ty, vx * vx + vy * vy
+    den = 2 * (1 - (t0[0] * t1[0] + t0[1] * t1[1]))
+    if abs(den) < 1e-9:
+        d = vv / (4 * (vx * t1[0] + vy * t1[1]))
+    else:
+        d = (-vt + math.sqrt(vt * vt + den * vv)) / den
+    pm = ((p0[0] + p1[0] + d * (t0[0] - t1[0])) / 2, (p0[1] + p1[1] + d * (t0[1] - t1[1])) / 2)
+
+    def arc(pa, ta, pb):
+        nx, ny = -ta[1], ta[0]                          # Linksnormale
+        wx, wy = pb[0] - pa[0], pb[1] - pa[1]
+        dn = wx * nx + wy * ny
+        if abs(dn) < 1e-9:
+            return ("L", pb[0], pb[1])
+        r = (wx * wx + wy * wy) / (2 * dn)              # > 0: links herum
+        return ("A", pb[0], pb[1], pa[0] + nx * r, pa[1] + ny * r, r > 0)
+    return [arc(p0, t0, pm), arc(pm, _tan_end(p0, t0, pm), p1)]
+
+
+def _tan_end(pa, ta, pb):
+    """Fahrtrichtung am Ende eines Bogens, der in pa mit Richtung ta beginnt und in pb endet (Spiegelung an der Sehne)."""
+    wx, wy = pb[0] - pa[0], pb[1] - pa[1]
+    w = math.hypot(wx, wy)
+    if w < 1e-12:
+        return ta
+    ux, uy = wx / w, wy / w
+    dot = ta[0] * ux + ta[1] * uy
+    return (2 * dot * ux - ta[0], 2 * dot * uy - ta[1])
+
+
 def _levels(top, bottom, step):
     if step <= 0 or step >= top - bottom:
         return [bottom]
@@ -830,24 +938,56 @@ def stud(p: P, t: Tool, e: Emit, num: int):
     n = max(1, math.ceil((d_out - d0) / k))
     ds = [d0 + (d_out - d0) * j / n for j in range(n, -1, -1)]
     bottom = surf + p.n(201) + p.n(369, 0)
+
+    def loop(d):
+        st, segs = circle_loop(A + d, ccw) if num == 257 else rrect_loop(A + d, B + d, Rc + d if Rc > 0 else d, ccw)
+        return st, segs
+
+    def shift(segs):
+        return [(s[0], s[1] + cx, s[2] + cy, s[3] + cx, s[4] + cy, s[5]) if s[0] == "A" else (s[0], s[1] + cx, s[2] + cy)
+                for s in segs]
+
+    # Bahnwechsel wie im CAM: die Runde wird L/2 vor dem Startpunkt verlassen, ein S-Bogen (zwei tangentiale Bögen)
+    # führt auf die nächste Bahn und erreicht sie L/2 hinter deren Startpunkt. L = 3 · seitliche Zustellung.
+    dk = (d_out - d0) / n
+    L = 3.0 * dk
+    st0, segs0 = loop(d0)
+    if L < 0.5 or L > 0.25 * _loop_part(st0, segs0, 0, 1e-6)[1]:
+        L = 0.0                                          # zu klein/zu enger Zapfen: gerader Versatz wie bisher
     e.rapid_z(safe)
     first = True
     for z in _levels(surf, bottom, p.n(202)):
-        for d in ds:
-            st, segs = (circle_loop(A + d, ccw) if num == 257 else rrect_loop(A + d, B + d, Rc + d if Rc > 0 else d, ccw))
-            sx, sy = st[0] + cx, st[1] + cy
-            if d == ds[0]:
+        prev = None                                      # (Punkt, Richtung) am Ende der vorigen Runde
+        for i, d in enumerate(ds):
+            st, segs = loop(d)
+            last = i == len(ds) - 1
+            s0 = 0.0 if (i == 0 or L == 0) else L / 2
+            total = _loop_part(st, segs, 0, 1e-6)[1]
+            s1 = s0 + total if (last or L == 0) else total - L / 2
+            ps, ts = _loop_at(st, segs, s0)
+            ps = (ps[0] + cx, ps[1] + cy)
+            if i == 0:
                 if first:
-                    e.rapid_xy(sx, sy)
+                    e.rapid_xy(*ps)
                     first = False
                 else:
-                    e.feed_xy(sx, sy, p.f(207))
+                    e.feed_xy(ps[0], ps[1], p.f(207))
                 e.feed_z(z, p.f(206))
+            elif prev is not None and L > 0:
+                e.path(_biarc(prev[0], prev[1], ps, ts), p.f(207))
             else:
-                e.feed_xy(sx, sy, p.f(207))
-            e.path([(s[0], s[1] + cx, s[2] + cy, s[3] + cx, s[4] + cy, s[5]) if s[0] == "A" else (s[0], s[1] + cx, s[2] + cy)
-                    for s in segs], p.f(207))
-        st, _ = (circle_loop(A + ds[0], ccw) if num == 257 else rrect_loop(A + ds[0], B + ds[0], Rc + ds[0], ccw))
+                e.feed_xy(ps[0], ps[1], p.f(207))
+            part, _ = _loop_part(st, segs, s0, s1)
+            e.path(shift(part), p.f(207))
+            pe, te = _loop_at(st, segs, s1 % total if s1 > total + 1e-9 else s1)
+            prev = ((pe[0] + cx, pe[1] + cy), te)
+        # weg vom Zapfen: Viertelbogen nach außen, dann zum Startpunkt der nächsten Ebene
+        (px, py), (tx, ty) = prev
+        rl = min(dk if dk > 0 else 1.0, 2.0)
+        nx, ny = (ty, -tx) if ccw else (-ty, tx)         # Außennormale
+        c = (px + nx * rl, py + ny * rl)
+        e.arc(c[0] + tx * rl, c[1] + ty * rl, c[0], c[1], not ccw, p.f(207))
+        st, _ = loop(ds[0])
         e.feed_xy(st[0] + cx, st[1] + cy, p.f(207))
     e.rapid_z(safe)
     retract(e, safe, second)

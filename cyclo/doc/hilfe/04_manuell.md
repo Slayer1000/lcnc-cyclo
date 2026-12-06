@@ -9,6 +9,23 @@ Die Betriebsart **Manuell** hat drei Anwendungen: **Handbetrieb**, **MDI** und *
 Nach dem Einschalten der Maschine: *Alle Achsen* oder *Achse X / Y / …* einzeln. Nicht referenzierte
 Achsen zeigen in den Positionen das Zeichen ⊘.
 
+### Parkposition
+
+Vor dem Ausschalten die Maschine in die **Parkposition** fahren: Softkey *Parkposition* unter
+*Referenz anfahren* oder im *Handbetrieb*. Cyclo zeigt das Ziel und fährt nach *Ja* in
+Maschinenkoordinaten (G53). Liegt die Parkposition nahe den Referenzschaltern, ist die
+Referenzfahrt beim nächsten Einschalten kurz.
+
+- Z fährt **zuerst**, wenn es nach oben geht (Freifahren), sonst **zuletzt**.
+- Nur bei eingeschalteter, referenzierter Maschine und wenn nichts läuft.
+- Einstellen unter *Einstellungen → Bedienung*: *Parkposition* (z. B. `X990 Y500 Z-10`) und
+  *Vorschub* (0 = Eilgang). Leer gelassen gilt die Maschinenkonfiguration:
+
+| INI `[CYCLO]` | Bedeutung |
+|---|---|
+| `PARK_POSITION` | z. B. `X990 Y500 Z-10` – nur genannte Achsen fahren |
+| `PARK_FEED` | Vorschub in mm/min; leer oder 0 = Eilgang (G0) |
+
 ## Handbetrieb
 
 ![Handbetrieb mit Bezugspunkt setzen](bilder/bezugspunkt_setzen.png)

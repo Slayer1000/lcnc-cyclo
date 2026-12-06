@@ -10,6 +10,23 @@ The **Manual** operating mode has three applications: **Manual operation**, **MD
 After switching on the machine: *All axes* or *Axis X / Y / …* individually. Axes that have not
 been referenced show the sign ⊘ in the positions.
 
+### Park position
+
+Before switching off, move the machine to the **park position**: soft key *Park position* under
+*Reference axes* or in *Manual operation*. Cyclo shows the target and, after *Yes*, moves in machine
+coordinates (G53). With the park position close to the reference switches, homing is short the next
+time the machine is switched on.
+
+- Z moves **first** if it goes up (retract), otherwise **last**.
+- Only with the machine on and homed, and when nothing is running.
+- Set it under *Settings → Operation*: *Park position* (e.g. `X990 Y500 Z-10`) and *Feed rate*
+  (0 = rapid). If left empty, the machine configuration applies:
+
+| INI `[CYCLO]` | Meaning |
+|---|---|
+| `PARK_POSITION` | e.g. `X990 Y500 Z-10` – only the axes named move |
+| `PARK_FEED` | feed rate in mm/min; empty or 0 = rapid (G0) |
+
 ## Manual operation
 
 ![Manual operation with Set datum](bilder/bezugspunkt_setzen.png)

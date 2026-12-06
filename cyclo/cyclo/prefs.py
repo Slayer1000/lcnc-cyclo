@@ -47,6 +47,13 @@ def _options() -> list[Option]:
                   "PROBE_READY_PIN). Ist der Taster aus, schaltet es ihn ein (PROBE_ON_PIN bzw. PROBE_ON_MDI) und "
                   "wartet bis PROBE_ON_TIMEOUT Sekunden; meldet er sich nicht, startet das Antasten nicht. "
                   "Aus: nur prüfen und warnen. Für kabelgebundene Taster ohne Bedeutung (nichts eingetragen).")),
+        Option("park_position", _t("Bedienung"), _t("Parkposition (Maschinenkoordinaten, G53)"), "",
+               _t("Position zum Ausschalten, z. B. „X990 Y500 Z-10“ – nahe den Referenzschaltern, damit die "
+                  "Referenzfahrt beim nächsten Einschalten kurz bleibt. Angefahren mit dem Softkey "
+                  "„Parkposition“ (Handbetrieb und Referenz anfahren). Z fährt zuerst, wenn es nach oben geht, "
+                  "sonst zuletzt. Leer: Wert aus INI [CYCLO] PARK_POSITION.")),
+        Option("park_feed", _t("Bedienung"), _t("Vorschub zur Parkposition (mm/min, 0 = Eilgang)"), 0.0,
+               _t("0: INI [CYCLO] PARK_FEED, ist dort nichts eingetragen, im Eilgang (G0)."), minimum=0.0),
         Option("show_sysload", _t("Anzeige"), _t("Systemlast unten rechts anzeigen"), False,
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "

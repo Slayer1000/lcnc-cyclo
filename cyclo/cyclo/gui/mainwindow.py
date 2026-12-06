@@ -1390,6 +1390,69 @@ class Controller(QObject):
             self._probe.fail(_t("Antasten abgebrochen"))
             self._probe_step(self.backend.poll())
 
+    # Parkposition -----------------------------------------------------------
+    def park_target(self):
+        """Parkposition ({Achse: Maschinenwert}, Vorschub; 0 = Eilgang) aus den Einstellungen bzw. der
+        INI [CYCLO] PARK_POSITION / PARK_FEED. ``({}, 0)``, wenn keine eingestellt ist."""
+        import re
+
+        from .. import prefs
+
+        text = str(prefs.get("park_position") or "").strip() or \
+            str(self.backend.ini_value("CYCLO", "PARK_POSITION", "") or "").strip()
+        target = {}
+        for a, v in re.findall(r"([XYZABCUVW])\s*=?\s*([-+]?\d*\.?\d+)", text.upper()):
+            if a in self.axes:
+                target[a] = float(v)
+        try:
+            feed = float(prefs.get("park_feed") or 0)
+        except (TypeError, ValueError):
+            feed = 0.0
+        if feed <= 0:
+            try:
+                feed = float(self.backend.ini_value("CYCLO", "PARK_FEED", 0) or 0)
+            except (TypeError, ValueError):
+                feed = 0.0
+        return target, max(0.0, feed)
+
+    def park_lines(self, target, feed, st=None) -> list[str]:
+        """MDI-Sätze zur Parkposition: Z zuerst, wenn es nach oben geht (Freifahren), sonst zuletzt."""
+        st = st or self.backend.poll()
+        mv = f"G53 G1 F{feed:g}" if feed > 0 else "G53 G0"
+
+        def words(axes):
+            return " ".join(f"{a}{target[a]:g}" for a in axes)
+
+        rest = [a for a in target if a != "Z"]
+        lines = []
+        z_up = "Z" in target and target["Z"] >= st.machine["XYZABCUVW".index("Z")] - 1e-6
+        if "Z" in target and z_up:
+            lines.append(f"{mv} Z{target['Z']:g}")
+        if rest:
+            lines.append(f"{mv} {words(rest)}")
+        if "Z" in target and not z_up:
+            lines.append(f"{mv} Z{target['Z']:g}")
+        return lines
+
+    def go_park(self) -> bool:
+        target, feed = self.park_target()
+        if not target:
+            self.notify("error", _t("Keine Parkposition eingestellt (Einstellungen → Bedienung)"))
+            return False
+        st = self.backend.poll()
+        if not st.machine_on:
+            self.notify("error", _t("Maschine nicht eingeschaltet"))
+            return False
+        if not all(st.homed["XYZABCUVW".index(a)] for a in self.axes):
+            self.notify("error", _t("Erst Referenz anfahren"))
+            return False
+        if st.interp != "idle" or self.probe_busy() or getattr(self, "_scan", None) or self.backend.mdi_busy():
+            self.notify("error", _t("Steuerung arbeitet – Parkposition jetzt nicht möglich"))
+            return False
+        self.backend.mdi(self.park_lines(target, feed, st))
+        self.notify("info", _t("Parkposition wird angefahren"))
+        return True
+
     def probe_busy(self) -> bool:
         return getattr(self, "_probe", None) is not None or getattr(self, "_probe_wait", None) is not None
 
@@ -1989,6 +2052,8 @@ class MainWindow(QMainWindow):
                 fbutton(_t("Alle Achsen"), lambda: c.backend.home(-1)),
                 None,
                 *[fbutton(_t('Achse {0}').format(a), lambda _=False, j=i: c.backend.home(j)) for i, a in enumerate(c.axes)],
+                None,
+                fbutton(_t("Park-\nposition"), self._park),
             ]),
             Application("calib", "AMC", [[self.calib_ws], [PositionsWS(c, compact=True), self.calib_sim]],
                         functions=[
@@ -2049,8 +2114,23 @@ class MainWindow(QMainWindow):
         widgets += [None, fbutton("T…", self._tool_prompt),
                     fbutton("S…", lambda: self._mdi_prompt(_t("Drehzahl"), "S{} M3")),
                     fbutton(_t("Bezugspunkt\nsetzen"), self._toggle_datum_set),
-                    fbutton(_t("Bezugspunkt-\nverwaltung"), self._goto_presets)]
+                    fbutton(_t("Bezugspunkt-\nverwaltung"), self._goto_presets),
+                    fbutton(_t("Park-\nposition"), self._park)]
         return widgets
+
+    def _park(self):
+        """Softkey Parkposition: Ziel zeigen, bestätigen lassen, anfahren."""
+        c = self.ctrl
+        target, feed = c.park_target()
+        if not target:
+            c.notify("error", _t("Keine Parkposition eingestellt (Einstellungen → Bedienung)"))
+            return
+        pos = " ".join(f"{a}{v:g}" for a, v in target.items())
+        how = _t("Vorschub F{0:g}").format(feed) if feed > 0 else _t("Eilgang")
+        text = _t("Parkposition G53 {0} anfahren ({1})?\n\nZ fährt zuerst, wenn es nach oben geht, sonst zuletzt."
+                  ).format(pos, how)
+        if QMessageBox.question(self, _t("Parkposition"), text) == QMessageBox.Yes:
+            c.go_park()
 
     # Programmlauf ---------------------------------------------------------
     def _toggle_skip(self, on):

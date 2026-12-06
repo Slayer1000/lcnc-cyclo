@@ -472,3 +472,27 @@ def test_apply_probe_repeatable_with_rotation():
     v = Controller._probe_values_now(res, s1)
     assert v["X"] == pytest.approx(mx - 120) and v["Y"] == pytest.approx(my - 40)
     assert v["Z"] == pytest.approx(-20 - 2 - (-10))
+
+
+def test_park_position(tmp_path, monkeypatch):
+    """Parkposition aus der INI: Z nach oben zuerst, sonst zuletzt; Einstellung überschreibt die INI."""
+    from cyclo import prefs
+
+    c, be, _done = _probe_ctrl(tmp_path, monkeypatch, {"PARK_POSITION": "X990 Y500 Z-10", "PARK_FEED": "1000"})
+    sent = []
+    monkeypatch.setattr(be, "mdi", lambda lines: sent.append(list(lines)))
+    assert c.park_target() == ({"X": 990.0, "Y": 500.0, "Z": -10.0}, 1000.0)
+    be.state.machine[:3] = [5.0, 50.0, -300.0]
+    assert c.go_park()
+    assert sent[-1] == ["G53 G1 F1000 Z-10", "G53 G1 F1000 X990 Y500"]
+    be.state.machine[:3] = [5.0, 50.0, 0.0]
+    assert c.park_lines(*c.park_target(), be.poll()) == ["G53 G1 F1000 X990 Y500", "G53 G1 F1000 Z-10"]
+    prefs.set_many({"park_position": "X10 Y20", "park_feed": 0.0}, prefs.PATH)
+    assert c.park_target() == ({"X": 10.0, "Y": 20.0}, 1000.0)
+    be.ini[("CYCLO", "PARK_FEED")] = ""
+    assert c.park_lines(*c.park_target(), be.poll()) == ["G53 G0 X10 Y20"]
+    be.state.homed[1] = False
+    assert not c.go_park()
+    prefs.set_many({"park_position": ""}, prefs.PATH)
+    be.ini.pop(("CYCLO", "PARK_POSITION"))
+    assert c.park_target()[0] == {} and not c.go_park()

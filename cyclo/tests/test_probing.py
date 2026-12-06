@@ -146,6 +146,17 @@ def test_controller_and_gui(tmp_path, monkeypatch):
     for _ in range(5):
         c._poll()
     assert be.state.actual[0] == pytest.approx(-15, abs=1e-3)
+    # nochmal drücken ändert nichts (früher wanderte der Wert jedes Mal weiter)
+    assert res.apply()
+    for _ in range(5):
+        c._poll()
+    assert be.state.actual[0] == pytest.approx(-15, abs=1e-3)
+    # anderer Sollwert: gilt für dieselbe gemessene Kante, nicht zusätzlich
+    res.rows["X"][2].setText("10")
+    assert res.apply()
+    for _ in range(5):
+        c._poll()
+    assert be.state.actual[0] == pytest.approx(-5, abs=1e-3)
     app.processEvents()
 
 
@@ -433,3 +444,31 @@ def test_probe_already_triggered(tmp_path, monkeypatch):
     assert c.start_probe("edge", {"dir": "X+"})
     _wait(c, done)
     assert done[0][1] is None
+
+
+def test_apply_probe_repeatable_with_rotation():
+    """Messwert über die Lage beim Messen: gleiches Ergebnis nach Verschieben, Drehen, mehrfach Setzen."""
+    from types import SimpleNamespace
+
+    from cyclo.gui.mainwindow import Controller
+    from cyclo.probing import Result
+
+    def st(machine, actual, rot):
+        return SimpleNamespace(machine=list(machine), actual=list(actual), rotation_xy=rot)
+
+    # beim Messen: Bezugspunkt um 30° gedreht, Taster bei Maschine (100, 50, -20)
+    r = math.radians(30)
+    s0 = st((100, 50, -20, 0), (10, 5, 3, 0), 30.0)
+    res = Result(values={"X": 12.0, "Y": 7.0, "Z": 1.0}, ref={"machine": s0.machine, "actual": s0.actual,
+                                                             "rotation": 30.0})
+    # gemessener Punkt in Maschinenkoordinaten
+    mx = 100 + 2 * math.cos(r) - 2 * math.sin(r)
+    my = 50 + 2 * math.sin(r) + 2 * math.cos(r)
+    # unverändert: dieselben Werte
+    v = Controller._probe_values_now(res, s0)
+    assert (v["X"], v["Y"], v["Z"]) == (pytest.approx(12), pytest.approx(7), pytest.approx(1))
+    # Bezugspunkt inzwischen neu gesetzt (verschoben, ohne Drehung), Taster woanders
+    s1 = st((120, 40, -10, 0), (0, 0, 0, 0), 0.0)
+    v = Controller._probe_values_now(res, s1)
+    assert v["X"] == pytest.approx(mx - 120) and v["Y"] == pytest.approx(my - 40)
+    assert v["Z"] == pytest.approx(-20 - 2 - (-10))

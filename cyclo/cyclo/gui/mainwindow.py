@@ -6,6 +6,7 @@ from ..i18n import _t
 
 import os
 import json
+import math
 import re
 import sys
 import time
@@ -1406,24 +1407,61 @@ class Controller(QObject):
                 self.backend.abort()
         else:
             self.notify("info", pr.result.text)
+            pr.result.ref = {"machine": list(st.machine), "actual": list(st.actual),
+                             "rotation": float(st.rotation_xy), "g5x": st.g5x_index}
         self._probe_last = time.monotonic()
         self.probeFinished.emit(pr.result, pr.error)
 
     def apply_probe(self, result, soll: dict, nr=None, rot_soll=None) -> bool:
         """Messergebnis übernehmen: Bezugspunkt so setzen, dass die gemessenen Stellen die Sollwerte haben
-        (G10 L20), bzw. Grunddrehung (G10 L2 R)."""
+        (G10 L20), bzw. Grunddrehung (G10 L2 R).
+
+        Gerechnet wird über die Lage beim Messen (``result.ref``): Der gemessene Punkt wird in
+        Maschinenkoordinaten festgehalten und in den jetzt aktiven Bezugspunkt umgerechnet. So ergibt
+        mehrmaliges Drücken dasselbe, statt den Wert jedes Mal erneut zu verschieben."""
         st = self.backend.poll()
+        ref = getattr(result, "ref", None) or {}
         if rot_soll is not None and "ROT" in result.values:
             target = st.g5x_index - 1 if nr is None else nr
-            return self.write_preset(target, {}, rot=st.rotation_xy + result.values["ROT"] - rot_soll)
+            base = ref.get("rotation", st.rotation_xy)
+            return self.write_preset(target, {}, rot=base + result.values["ROT"] - rot_soll)
+        now = self._probe_values_now(result, st)
         vals = {}
         for a, v in soll.items():
-            if a in result.values and a in self.axes:
-                vals[a] = st.actual["XYZABCUVW".index(a)] + v - result.values[a]
+            if a in now and a in self.axes:
+                vals[a] = st.actual["XYZABCUVW".index(a)] + v - now[a]
         if not vals:
             self.notify("info", _t("Keine Achse zum Übernehmen gewählt"))
             return False
         return self.set_datum(vals, nr)
+
+    @staticmethod
+    def _probe_values_now(result, st) -> dict:
+        """Messwerte (X, Y, Z im Bezugspunkt beim Messen) im jetzt aktiven Bezugspunkt.
+
+        Der Punkt wird über die Lage beim Messen in Maschinenkoordinaten umgerechnet (fehlende Achsen:
+        Position des Tasters beim Messen) und mit der aktuellen Lage zurück; ohne ``ref`` unverändert."""
+        ref = getattr(result, "ref", None) or {}
+        vals = dict(result.values)
+        if not ref:
+            return vals
+        m0, a0, r0 = ref["machine"], ref["actual"], math.radians(ref["rotation"])
+        r1 = math.radians(st.rotation_xy)
+        w = [vals.get(k, a0[i]) for i, k in enumerate("XYZ")]
+        dx, dy = w[0] - a0[0], w[1] - a0[1]
+        # Bezugspunkt beim Messen → Maschine (Grunddrehung beim Messen)
+        mx = m0[0] + dx * math.cos(r0) - dy * math.sin(r0)
+        my = m0[1] + dx * math.sin(r0) + dy * math.cos(r0)
+        mz = m0[2] + (w[2] - a0[2])
+        # Maschine → jetzt aktiver Bezugspunkt (wie probing.to_wcs)
+        ex, ey = mx - st.machine[0], my - st.machine[1]
+        nx = st.actual[0] + ex * math.cos(-r1) - ey * math.sin(-r1)
+        ny = st.actual[1] + ex * math.sin(-r1) + ey * math.cos(-r1)
+        nz = st.actual[2] + (mz - st.machine[2])
+        for k, v in zip("XYZ", (nx, ny, nz)):
+            if k in vals:
+                vals[k] = v
+        return vals
 
     def apply_probe_calibration(self, result) -> bool:
         t, d = self.probe_tool()

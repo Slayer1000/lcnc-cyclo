@@ -36,6 +36,8 @@ class Result:
     points: list = field(default_factory=list)   # Berührpunkte (Werkstück, Kugelradius korrigiert)
     text: str = ""
     method: str = ""                             # "fixture": Lage eines Spannmittels statt Bezugspunkt
+    ref: dict = field(default_factory=dict)      # Lage beim Messen (Maschine, Bezugspunkt, Drehung) –
+                                                 # damit „Bezugspunkt setzen“ mehrfach dasselbe ergibt
 
 
 class ProbeError(Exception):

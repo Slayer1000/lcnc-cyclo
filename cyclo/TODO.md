@@ -147,6 +147,11 @@ Pull Request an LinuxCNC mit Manpage, Sim-Konfiguration (vismach), Test und engl
 Kommentaren. Geht nur mit ausdrücklicher Freigabe raus.
 
 ## Erledigt
+- Funktaster (06.12.2026): vor jedem Antasten prüfen (Bereit-, Fehler-, Batterie-Eingang, Tasteingang schon
+  ausgelöst), bei Bedarf einschalten (Schalter-Pin einer Status-Seite, HAL-Signal oder MDI) und auf „bereit“
+  warten; nach PROBE_OFF_DELAY bzw. beim Auswechseln wieder aus. Option in Einstellungen → Bedienung
+  (Standard ein), Zustand auf der Seite Antasten. Mikron: PROBE_ON_PIN/PROBE_READY_PIN eingetragen –
+  an der Maschine prüfen, ob „Messung“ (din-2) wirklich „bereit“ meldet; Fehler/Batterie-Polarität offen.
 - Hilfe auf Englisch (20.11.2026): `doc/help/en` mit denselben Dateinamen und festen Ankern wie
   `doc/hilfe`; das Hilfe-Fenster wählt nach Sprache der Oberfläche (fehlende Seite → deutsch).
   `make_help.py --lang en` erzeugt Zyklenreferenz (`tools/zyklen_texte_en.py`), Hilfsbilder und

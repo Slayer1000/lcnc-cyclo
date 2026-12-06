@@ -41,6 +41,12 @@ def _options() -> list[Option]:
                   "nachgeführt. Übersetzung, Bahn und Simulation werden erst beim Wiedereinschalten des "
                   "Dialog-Editors oder mit „Neu berechnen“ aktualisiert – das spart bei großen Programmen "
                   "viel Rechenzeit. Vor NC-Start wird immer neu berechnet.")),
+        Option("probe_auto_on", _t("Bedienung"), _t("Funktaster vor dem Antasten prüfen und automatisch einschalten"),
+               True,
+               _t("Vor jedem Antasten fragt Cyclo den Bereit-Eingang des Funktasters ab (INI [CYCLO] "
+                  "PROBE_READY_PIN). Ist der Taster aus, schaltet es ihn ein (PROBE_ON_PIN bzw. PROBE_ON_MDI) und "
+                  "wartet bis PROBE_ON_TIMEOUT Sekunden; meldet er sich nicht, startet das Antasten nicht. "
+                  "Aus: nur prüfen und warnen. Für kabelgebundene Taster ohne Bedeutung (nichts eingetragen).")),
         Option("show_sysload", _t("Anzeige"), _t("Systemlast unten rechts anzeigen"), False,
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "

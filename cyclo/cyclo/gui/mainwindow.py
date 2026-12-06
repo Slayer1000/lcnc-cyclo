@@ -238,6 +238,7 @@ class Controller(QObject):
         if st.connected and self.presets.update_active(st.g5x_index, st.g5x_offset, st.rotation_xy):
             self.presetsChanged.emit()
         self._scan_step(st)
+        self._probe_wait_step(st)
         self._probe_step(st)
         self._auto_g43(st)
         self._home_track(st)
@@ -1161,7 +1162,7 @@ class Controller(QObject):
         if not all(st.homed["XYZABCUVW".index(a)] for a in "XYZ" if a in self.axes):
             self.notify("error", _t("Erst Referenz anfahren"))
             return False
-        if st.interp != "idle" or getattr(self, "_probe", None) or getattr(self, "_scan", None):
+        if st.interp != "idle" or self.probe_busy() or getattr(self, "_scan", None):
             self.notify("error", _t("Steuerung arbeitet – Antasten nicht möglich"))
             return False
         if self.probe_tool()[0] is None:
@@ -1176,9 +1177,153 @@ class Controller(QObject):
                                         "bzw. „aufgespannt“ anhaken"))
                 return False
             params = dict(params, jaw=self.fixture_jaw_dims(js))
-        self._probe = ProbeRunner(self.backend, method(key, params, s, st.actual), s)
-        self.notify("info", _t("Antasten gestartet"))
-        return True
+
+        def run():
+            if self._probe_pin(self.probe_hw()["input"]):
+                self._probe_abort(_t("Taster meldet schon eine Berührung (ausgelöst oder Funktaster aus) – "
+                                     "Antasten nicht gestartet"))
+                return False
+            st2 = self.backend.poll()
+            self._probe = ProbeRunner(self.backend, method(key, params, s, st2.actual), s)
+            self.notify("info", _t("Antasten gestartet"))
+            return True
+
+        return self._probe_power_on(run)
+
+    # ---------------------------------------------------------------- Funktaster
+    def probe_hw(self) -> dict:
+        """Anschluss des Tastsystems aus der INI ([CYCLO]): Bereit-, Batterie-, Fehler-Eingang,
+        Einschalten über ein HAL-Signal oder MDI-Befehle, Zeiten."""
+        def iv(k, d=""):
+            return str(self.backend.ini_value("CYCLO", k, d) or d).strip()
+
+        def num(k, d):
+            try:
+                return float(iv(k, str(d)))
+            except ValueError:
+                return float(d)
+
+        def cmds(v):
+            return [c.strip() for c in v.split(";") if c.strip()]
+        return {"ready": iv("PROBE_READY_PIN"), "battery": iv("PROBE_BATTERY_PIN"), "error": iv("PROBE_ERROR_PIN"),
+                "signal": iv("PROBE_ON_PIN") or iv("PROBE_ON_SIGNAL"), "on": cmds(iv("PROBE_ON_MDI")), "off": cmds(iv("PROBE_OFF_MDI")),
+                "timeout": num("PROBE_ON_TIMEOUT", 4), "wait": num("PROBE_ON_WAIT", 1),
+                "off_delay": num("PROBE_OFF_DELAY", 60), "input": iv("PROBE_INPUT_PIN", "motion.probe-input")}
+
+    def _probe_pin(self, name):
+        """Bit-Wert eines HAL-Pins/Signals, „!“ davor kehrt um; None = nicht lesbar."""
+        if not name:
+            return None
+        v = self.backend.hal_value(name.lstrip("!"))
+        if v is None:
+            return None
+        return (not bool(v)) if name.startswith("!") else bool(v)
+
+    def probe_ready(self):
+        """Funktaster bereit? True/False, None = kein Bereit-Eingang eingetragen bzw. nicht lesbar."""
+        return self._probe_pin(self.probe_hw()["ready"])
+
+    def _probe_switch(self, hw, on: bool):
+        """Funktaster ein-/ausschalten: Schalter-Pin einer Status-Seite bzw. HAL-Signal setzen und/oder
+        MDI-Befehle schicken."""
+        if hw["signal"] and not self._probe_set_pin(hw["signal"], on):
+            self.notify("error", _t("„{0}“ (INI [CYCLO] PROBE_ON_PIN) nicht setzbar – ein Ausgang einer Status-Seite "
+                                    "oder ein HAL-Signal ohne anderen Schreiber eintragen").format(hw["signal"]))
+        lines = hw["on"] if on else hw["off"]
+        if lines:
+            self.backend.mdi(lines)
+        if on:
+            self._probe_powered = True
+
+    def _probe_set_pin(self, name, on) -> bool:
+        """Eigenen Ausgang einer Status-Seite (z. B. cyclo.maschine.taster-ein – der Schalter dort folgt)
+        oder ein HAL-Signal ohne Schreiber setzen."""
+        pm = getattr(self, "pages", None)
+        if pm is not None and name.startswith(pm.hal_name + "."):
+            sub = name[len(pm.hal_name) + 1:]
+            if pm.store.types.get(sub, ("", ""))[1] == "out":
+                pm.store.set(sub, bool(on))
+                return True
+        return self.backend.hal_set_signal(name, on)
+
+    def _probe_power_on(self, then) -> bool:
+        """Vor dem Antasten: Funktaster prüfen, bei Bedarf einschalten und auf „bereit“ warten, dann ``then``."""
+        from .. import prefs
+
+        hw = self.probe_hw()
+        auto = bool(prefs.get("probe_auto_on"))
+        can_switch = bool(hw["signal"] or hw["on"])
+        if self._probe_pin(hw["error"]):
+            self.notify("error", _t("Funktaster meldet einen Fehler (INI [CYCLO] PROBE_ERROR_PIN) – Antasten nicht "
+                                    "gestartet"))
+            return False
+        if self._probe_pin(hw["battery"]):
+            self.notify("error", _t("Funktaster: Batterie schwach – bald wechseln"))
+        ready = self._probe_pin(hw["ready"])
+        if hw["ready"] and ready is None:
+            self.notify("error", _t("Bereit-Eingang des Tasters „{0}“ nicht lesbar (INI [CYCLO] PROBE_READY_PIN) – "
+                                    "Zustand des Funktasters unbekannt").format(hw["ready"]))
+        if ready is True:
+            return then() is not False
+        if ready is False and not (auto and can_switch):
+            self.notify("error", _t("Funktaster ist aus – bitte einschalten") if not auto else
+                        _t("Funktaster ist aus und nichts zum Einschalten eingetragen (INI [CYCLO] PROBE_ON_PIN "
+                           "bzw. PROBE_ON_MDI) – bitte von Hand einschalten"))
+            return False
+        if auto and can_switch:
+            # aus (oder Zustand unbekannt): einschalten; ohne Bereit-Eingang nur kurz warten
+            self._probe_switch(hw, True)
+            limit = hw["timeout"] if ready is False else hw["wait"]
+            self._probe_wait = {"until": time.monotonic() + max(limit, 0.0), "then": then,
+                                "need_ready": ready is False}
+            if ready is False:
+                self.notify("info", _t("Funktaster wird eingeschaltet …"))
+            return True
+        return then() is not False
+
+    def _probe_wait_step(self, st):
+        w = getattr(self, "_probe_wait", None)
+        if not w:
+            self._probe_off_step(st)
+            return
+        if st.estop or not st.machine_on:
+            self._probe_wait = None
+            self._probe_abort(_t("Antasten abgebrochen: Maschine aus"))
+            return
+        if self.backend.mdi_busy() or st.interp != "idle":
+            return
+        ready = self.probe_ready() if w["need_ready"] else None
+        if ready is True or (not w["need_ready"] and time.monotonic() >= w["until"]):
+            self._probe_wait = None
+            w["then"]()
+        elif time.monotonic() >= w["until"]:
+            self._probe_wait = None
+            self._probe_abort(_t("Funktaster meldet sich nicht bereit – Batterie, Sichtverbindung zum Empfänger "
+                                 "und Einschalten prüfen. Antasten nicht gestartet"))
+
+    def _probe_abort(self, text):
+        self.notify("error", text)
+        self._probe_last = time.monotonic()
+        self.probeFinished.emit(None, text)
+
+    def _probe_off_step(self, st):
+        """Selbst eingeschalteten Funktaster wieder ausschalten: PROBE_OFF_DELAY Sekunden nach dem letzten
+        Antasten (0 = sofort, negativ = nie) oder sobald das Tastsystem nicht mehr in der Spindel ist."""
+        if not getattr(self, "_probe_powered", False) or self.probe_busy():
+            return
+        hw = self.probe_hw()
+        gone = self.probe_tool()[0] is None
+        delay = hw["off_delay"]
+        due = delay >= 0 and time.monotonic() - getattr(self, "_probe_last", 0.0) >= delay
+        if not (gone or due):
+            return
+        if hw["off"] and (st.estop or not st.machine_on or st.interp != "idle" or self.backend.mdi_busy()):
+            if gone or st.estop or not st.machine_on:
+                hw = dict(hw, off=[])       # MDI geht gerade nicht – nur das Signal zurücknehmen
+            else:
+                return
+        self._probe_powered = False
+        self._probe_switch(hw, False)
 
     def probe_fixture(self):
         """Spannmittel, dessen Lage angetastet wird: das aufgespannte, sonst das einzige in der Tabelle.
@@ -1237,12 +1382,15 @@ class Controller(QObject):
         return True
 
     def cancel_probe(self):
+        if getattr(self, "_probe_wait", None):
+            self._probe_wait = None
+            self._probe_abort(_t("Antasten abgebrochen"))
         if getattr(self, "_probe", None):
             self._probe.fail(_t("Antasten abgebrochen"))
             self._probe_step(self.backend.poll())
 
     def probe_busy(self) -> bool:
-        return getattr(self, "_probe", None) is not None
+        return getattr(self, "_probe", None) is not None or getattr(self, "_probe_wait", None) is not None
 
     def _probe_step(self, st):
         pr = getattr(self, "_probe", None)
@@ -1258,6 +1406,7 @@ class Controller(QObject):
                 self.backend.abort()
         else:
             self.notify("info", pr.result.text)
+        self._probe_last = time.monotonic()
         self.probeFinished.emit(pr.result, pr.error)
 
     def apply_probe(self, result, soll: dict, nr=None, rot_soll=None) -> bool:

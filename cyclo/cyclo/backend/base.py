@@ -100,4 +100,12 @@ class Backend:
 
     def ini_values(self, section: str, key: str) -> list: return []
 
+    def hal_value(self, name: str):
+        """Wert eines HAL-Pins, -Signals oder -Parameters; None = unbekannt (kein HAL, Name fehlt)."""
+        return None
+
+    def hal_set_signal(self, name: str, value) -> bool:
+        """HAL-Signal ohne Schreiber setzen (wie ``halcmd sets``); False = nicht möglich."""
+        return False
+
     def run_postgui(self) -> list: return []

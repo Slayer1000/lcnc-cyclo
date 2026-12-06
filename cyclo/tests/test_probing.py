@@ -289,3 +289,147 @@ def test_fixture_probe_gui(tmp_path):
     assert FixtureDB.open(c.clampdb.path).setup["ORIGIN"] == s["ORIGIN"]
     assert fws.current == fx["ID"]
     app.processEvents()
+
+
+_APP = None
+
+
+def _probe_ctrl(tmp_path, monkeypatch, ini, auto=True):
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PyQt5.QtWidgets import QApplication
+
+    global _APP
+    _APP = QApplication.instance() or QApplication([])
+    from cyclo import prefs
+    from cyclo.gui.mainwindow import Controller
+    from cyclo.tooldb import new_tool
+
+    monkeypatch.setattr(prefs, "PATH", str(tmp_path / "einstellungen.json"))
+    prefs.set_many({"probe_auto_on": auto}, str(tmp_path / "einstellungen.json"))
+    be = MockBackend("XYZ")
+    be.ini.update({("CYCLO", k): v for k, v in ini.items()})
+    c = Controller(be)
+    c.tooldb.path = str(tmp_path / "werkzeuge.json")
+    be.machine_on()
+    be.home(-1)
+    c.tooldb.add(new_tool(99, NAME="TASTER", TYPE="probe", L=0.0, R=2.0))
+    c.tooldb.assign(99, 99)
+    c.apply_tooldb(save=False)
+    be.state.tool = 99
+    be.state.machine[:3] = [5.0, 50.0, -30.0]
+    done = []
+    c.probeFinished.connect(lambda r, e: done.append((r, e)))
+    return c, be, done
+
+
+def _wait(c, done, secs=30):
+    t0 = time.time()
+    while not done and time.time() - t0 < secs:
+        c._poll()
+        time.sleep(0.01)
+
+
+def test_wireless_probe_switched_on(tmp_path, monkeypatch):
+    """Funktaster aus: Einschaltbefehl, warten bis bereit, dann antasten; danach Ausschaltbefehl."""
+    c, be, done = _probe_ctrl(tmp_path, monkeypatch, {"PROBE_READY_PIN": "probe-ready", "PROBE_ON_MDI": "M64 P2",
+                                                      "PROBE_OFF_MDI": "M65 P2", "PROBE_ON_TIMEOUT": "3",
+                                                      "PROBE_OFF_DELAY": "0"})
+    sent = []
+    orig = be.mdi
+    monkeypatch.setattr(be, "mdi", lambda lines: (sent.append(list(lines)), orig(lines)))
+    be.hal["probe-ready"] = False
+    assert c.start_probe("edge", {"dir": "X+"})
+    assert sent[0] == ["M64 P2"] and c.probe_busy()
+    _wait(c, done)
+    r, e = done[0]
+    assert e is None and r.values["X"] == pytest.approx(20, abs=1e-3)
+    for _ in range(3):
+        c._poll()
+    assert sent[-1] == ["M65 P2"] and be.hal["probe-ready"] is False     # gleich wieder aus (Verzögerung 0)
+
+
+def test_wireless_probe_hal_signal(tmp_path, monkeypatch):
+    """Einschalten über ein HAL-Signal (wie an der Mikron: Ausgang am EtherCAT-Modul), Batterie und Fehler."""
+    c, be, done = _probe_ctrl(tmp_path, monkeypatch, {"PROBE_ON_PIN": "probe-on", "PROBE_READY_PIN": "probe-mess",
+                                                      "PROBE_BATTERY_PIN": "probe-bat", "PROBE_ERROR_PIN": "probe-err",
+                                                      "PROBE_OFF_DELAY": "60"})
+    from cyclo.gui.probews import ProbeWS
+
+    ws = ProbeWS(c)
+    ws.show()
+    be.hal.update({"probe-mess": False})
+    c._poll()
+    assert "aus" in ws.radio.text() and "eingeschaltet" in ws.radio.text()
+    msgs = []
+    monkeypatch.setattr(c, "notify", lambda k, t: msgs.append((k, t)))
+    be.hal.update({"probe-mess": False, "probe-err": True})
+    assert not c.start_probe("edge", {"dir": "X+"})                    # Fehler-Eingang sperrt
+    assert "Fehler" in msgs[-1][1]
+    be.hal.update({"probe-err": False, "probe-bat": True})
+    assert c.start_probe("edge", {"dir": "X+"})
+    assert be.hal["probe-on"] is True and any("Batterie" in t for _k, t in msgs)
+    _wait(c, done)
+    assert "bereit" in ws.radio.text()
+    assert done[0][1] is None
+    for _ in range(3):
+        c._poll()
+    assert be.hal["probe-on"] is True                                     # bleibt 60 s an
+    be.state.tool = 0                                                     # Tastsystem ausgewechselt
+    c._poll()
+    assert be.hal["probe-on"] is False
+
+
+def test_wireless_probe_page_switch(tmp_path, monkeypatch):
+    """Mikron: Einschalten über den Schalter „Taster ein“ der Status-Seite (cyclo.maschine.taster-ein)."""
+    from cyclo.gui.pages import PageManager
+
+    c, be, done = _probe_ctrl(tmp_path, monkeypatch, {"PROBE_ON_PIN": "cyclo.maschine.taster-ein",
+                                                      "PROBE_READY_PIN": "probe-mess", "PROBE_ON_WAIT": "0.2"})
+    page = tmp_path / "maschine.py"
+    page.write_text('TITLE = "Maschine"\n\ndef build(page):\n    page.group("Messtaster").row().toggle("taster-ein", '
+                    '"Taster ein")\n')
+    c.pages = PageManager(c, [str(page)], str(tmp_path), "cyclo", use_hal=False)
+    be.hal["probe-mess"] = False
+    orig = be.hal_value
+    # die Seite schaltet den Ausgang; der Empfänger meldet dann „bereit“
+    monkeypatch.setattr(be, "hal_value", lambda n: c.pages.store.values.get("maschine.taster-ein")
+                        if n == "probe-mess" else orig(n))
+    assert c.start_probe("edge", {"dir": "X+"})
+    assert c.pages.store.values["maschine.taster-ein"] is True
+    _wait(c, done)
+    assert done[0][1] is None
+
+
+def test_wireless_probe_not_answering(tmp_path, monkeypatch):
+    c, be, done = _probe_ctrl(tmp_path, monkeypatch, {"PROBE_READY_PIN": "probe-ready", "PROBE_ON_MDI": "M64 P2",
+                                                      "PROBE_ON_TIMEOUT": "0.3"})
+    be.hal["probe-ready"] = False
+    be.probe_dead = True                   # Batterie leer: schaltet nicht ein
+    assert c.start_probe("edge", {"dir": "X+"})
+    _wait(c, done)
+    r, e = done[0]
+    assert r is None and "meldet sich nicht" in e and not c.probe_busy()
+
+
+def test_wireless_probe_off_without_auto(tmp_path, monkeypatch):
+    c, be, done = _probe_ctrl(tmp_path, monkeypatch, {"PROBE_READY_PIN": "!probe-off", "PROBE_ON_MDI": "M64 P2"},
+                              auto=False)
+    be.hal["probe-off"] = True             # invertierter Bereit-Eingang: Taster aus
+    assert not c.start_probe("edge", {"dir": "X+"})
+    be.hal["probe-off"] = False
+    assert c.start_probe("edge", {"dir": "X+"})
+    _wait(c, done)
+    assert done[0][1] is None
+
+
+def test_probe_already_triggered(tmp_path, monkeypatch):
+    """Kabeltaster (nichts eingetragen): nur prüfen, ob der Eingang schon ausgelöst ist."""
+    c, be, done = _probe_ctrl(tmp_path, monkeypatch, {})
+    be.hal["motion.probe-input"] = True
+    assert not c.start_probe("edge", {"dir": "X+"})
+    assert done and done[0][0] is None and "schon eine Berührung" in done[0][1]
+    be.hal["motion.probe-input"] = False
+    done.clear()
+    assert c.start_probe("edge", {"dir": "X+"})
+    _wait(c, done)
+    assert done[0][1] is None

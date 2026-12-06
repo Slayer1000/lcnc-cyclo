@@ -92,6 +92,39 @@ Settings (INI, section `[CYCLO]`):
 | `PROBE_SEARCH` | 20 | maximum probing distance mm |
 | `PROBE_RETRACT` | 2 | retract mm |
 
+### Checking and switching on a wireless probe
+
+Before every probing run Cyclo checks the probe:
+
+- **Already triggered?** If the probe input (`motion.probe-input`) already reports contact, probing
+  does not start. This applies to wired probes too (e.g. plug pulled).
+- **Wireless probe on?** If a ready input is set and the probe is off, Cyclo switches it on and waits
+  until it reports ready (at most `PROBE_ON_TIMEOUT` seconds). Otherwise a message appears (check the
+  battery and the line of sight to the receiver) and probing does not start.
+- **Error / battery:** an error input blocks probing, the battery input only gives a notice.
+
+After the last probing the probe stays on for `PROBE_OFF_DELAY` seconds and is then switched off –
+at once when the probe leaves the spindle. Only what Cyclo switched on is switched off. The *Probing*
+page shows the state (● ready / ○ off).
+
+Automatic switching on can be turned off under *Settings → Operation* ("Check the wireless probe
+before probing and switch it on automatically", default **on**); Cyclo then only checks and reports
+a probe that is off. With a wired probe simply enter nothing.
+
+INI entries, section `[CYCLO]` (all optional; `!` before a name inverts the input):
+
+| Entry | Meaning |
+|---|---|
+| `PROBE_READY_PIN` | HAL pin or signal "probe on/ready" from the receiver |
+| `PROBE_ON_PIN` | to switch on: a toggle output of a status page (e.g. `cyclo.maschine.taster-ein`) or a HAL signal with no other writer; Cyclo sets it to 1 or 0 |
+| `PROBE_ON_MDI` / `PROBE_OFF_MDI` | instead or as well: MDI commands to switch on/off, e.g. `M64 P2` / `M65 P2` (several separated by `;`) |
+| `PROBE_BATTERY_PIN` | battery low (notice only) |
+| `PROBE_ERROR_PIN` | probe/receiver error (blocks probing) |
+| `PROBE_INPUT_PIN` | probe input for the "already triggered" check, default `motion.probe-input` |
+| `PROBE_ON_TIMEOUT` | seconds until "ready", default 4 |
+| `PROBE_ON_WAIT` | without a ready input: wait this long after switching on, default 1 |
+| `PROBE_OFF_DELAY` | seconds until switching off after the last probing, default 60; 0 = at once, −1 = never |
+
 ## AMC – Automated Machine Calibration (calibration set-up and kinematics)
 
 ![AMC](bilder/kalibrieren.png)

@@ -407,6 +407,12 @@ class ProbeWS(Workspace):
         self.ball = QLabel()
         self.ball.setStyleSheet("color: gray")
         self.form.addWidget(self.ball, r, 0, 1, 3)
+        # Funktaster: Zustand des Bereit-Eingangs (nur wenn PROBE_READY_PIN eingetragen ist)
+        self.radio = QLabel()
+        self.form.addWidget(self.radio, r + 1, 0, 1, 3)
+        self._radio_last = None
+        ctrl.stateChanged.connect(lambda _st: self._radio_state())
+        self._radio_state()
         self.list.currentRowChanged.connect(lambda _r: self._changed())
         self.list.setCurrentRow(0)
 
@@ -471,6 +477,29 @@ class ProbeWS(Workspace):
                 t, d.get("NAME", ""), self.ctrl.probe_settings().ball_r))
         else:
             self.ball.setText(_t("Kein Tastsystem eingewechselt (Werkzeug {0})").format(self.ctrl.probe_number()))
+
+    def _radio_state(self):
+        from .. import prefs
+
+        if not self.isVisible() and self._radio_last is not None:
+            return
+        hw = self.ctrl.probe_hw()
+        ready = self.ctrl.probe_ready() if hw["ready"] else "none"
+        if ready == self._radio_last:
+            return
+        self._radio_last = ready
+        self.radio.setVisible(ready != "none")
+        if ready is True:
+            self.radio.setText("● " + _t("Funktaster bereit"))
+            self.radio.setStyleSheet("color: #2e7d32")
+        elif ready is False:
+            self.radio.setText("○ " + (_t("Funktaster aus – wird beim Start eingeschaltet")
+                                        if (hw["on"] or hw["signal"]) and prefs.get("probe_auto_on") else
+                                        _t("Funktaster aus – bitte einschalten")))
+            self.radio.setStyleSheet("color: #c0392b")
+        else:
+            self.radio.setText("? " + _t("Funktaster: Zustand nicht lesbar ({0})").format(hw["ready"]))
+            self.radio.setStyleSheet("color: gray")
 
     def start(self):
         key = self.method_key

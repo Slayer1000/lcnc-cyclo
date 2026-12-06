@@ -83,6 +83,46 @@ Antasten sofort.
 Erst die **Drehung** messen und übernehmen, dann die Ecke oder Mitte – eine geänderte Grunddrehung
 dreht das Koordinatensystem um den Nullpunkt.
 
+### Funktaster prüfen und einschalten
+
+Vor jedem Antasten prüft Cyclo das Tastsystem:
+
+- **Bereits ausgelöst?** Meldet der Tasteingang (`motion.probe-input`) schon eine Berührung, startet
+  das Antasten nicht. Das gilt auch für kabelgebundene Taster (z. B. Stecker gezogen).
+- **Funktaster an?** Ist ein Bereit-Eingang eingetragen und der Taster aus, schaltet Cyclo ihn ein und
+  wartet, bis er sich bereit meldet (höchstens `PROBE_ON_TIMEOUT` Sekunden). Kommt nichts, erscheint
+  eine Meldung (Batterie, Sichtverbindung zum Empfänger prüfen) und das Antasten startet nicht.
+- **Fehler / Batterie:** Ein Fehler-Eingang sperrt das Antasten, der Batterie-Eingang gibt nur einen
+  Hinweis.
+
+Nach dem letzten Antasten bleibt der Taster `PROBE_OFF_DELAY` Sekunden an und wird dann wieder
+ausgeschaltet – sofort, sobald das Tastsystem aus der Spindel ist. Ausgeschaltet wird nur, was Cyclo
+selbst eingeschaltet hat. Auf der Seite *Antasten* zeigt eine Zeile den Zustand (● bereit / ○ aus).
+
+Das automatische Einschalten lässt sich unter *Einstellungen → Bedienung* abschalten („Funktaster vor
+dem Antasten prüfen und automatisch einschalten“, Standard **ein**); dann prüft Cyclo nur und
+meldet einen ausgeschalteten Taster. Wer einen kabelgebundenen Taster hat, trägt einfach nichts ein.
+
+Einträge in der INI, Abschnitt `[CYCLO]` (alle optional; `!` vor einem Namen kehrt den Eingang um):
+
+| Eintrag | Bedeutung |
+|---|---|
+| `PROBE_READY_PIN` | HAL-Pin oder -Signal „Taster an/bereit“ vom Empfänger |
+| `PROBE_ON_PIN` | zum Einschalten: ein Schalter-Ausgang einer Status-Seite (z. B. `cyclo.maschine.taster-ein`) oder ein HAL-Signal ohne anderen Schreiber; Cyclo setzt ihn auf 1 bzw. 0 |
+| `PROBE_ON_MDI` / `PROBE_OFF_MDI` | statt bzw. zusätzlich: MDI-Befehle zum Ein-/Ausschalten, z. B. `M64 P2` / `M65 P2` (mehrere mit `;`) |
+| `PROBE_BATTERY_PIN` | Batterie schwach (nur Hinweis) |
+| `PROBE_ERROR_PIN` | Fehler am Taster/Empfänger (sperrt das Antasten) |
+| `PROBE_INPUT_PIN` | Tasteingang für die Prüfung „schon ausgelöst“, Standard `motion.probe-input` |
+| `PROBE_ON_TIMEOUT` | Sekunden bis „bereit“, Standard 4 |
+| `PROBE_ON_WAIT` | ohne Bereit-Eingang: so lange nach dem Einschalten warten, Standard 1 |
+| `PROBE_OFF_DELAY` | Sekunden bis zum Ausschalten nach dem letzten Antasten, Standard 60; 0 = sofort, −1 = nie |
+
+Beispiel Mikron (Funktaster, Versorgung über EL2008 dout-2):
+
+    PROBE_ON_PIN = cyclo.maschine.taster-ein
+    PROBE_READY_PIN = probe-messstatus
+    PROBE_OFF_DELAY = 120
+
 ### Lage Spannmittel antasten
 
 Misst, wo der Schraubstock auf dem Tisch steht, und trägt das als Aufspannung unter

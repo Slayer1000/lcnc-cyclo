@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import subprocess
 
 import linuxcnc  # noqa: F401  (nur verfügbar, wenn LinuxCNC installiert ist)
 
@@ -131,6 +132,39 @@ class LinuxCncBackend(Backend):
         st.mcodes = " ".join(f"M{m}" for m in s.mcodes[1:] if m >= 0)
         st.tcp = self._tcp_active()
         return st
+
+    def hal_value(self, name: str):
+        if not name:
+            return None
+        if self._hal is None:
+            try:
+                import hal
+
+                self._hal = hal
+            except ImportError:
+                self._hal = False
+        if not self._hal:
+            return None
+        try:
+            return self._hal.get_value(name)
+        except Exception:
+            return None
+
+    def hal_set_signal(self, name: str, value) -> bool:
+        if not name:
+            return False
+        v = "1" if value is True else "0" if value is False else str(value)
+        if self.hal_value(name) is not None and self._hal and hasattr(self._hal, "set_s"):
+            try:
+                self._hal.set_s(name, v)
+                return True
+            except Exception:
+                pass
+        try:
+            r = subprocess.run(["halcmd", "sets", name, v], capture_output=True, text=True, timeout=5)
+            return r.returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            return False
 
     def _tcp_active(self) -> bool:
         """TCP-Kinematik aktiv? Bei switchkins über HAL-Pin kinstype.is-1 (M428)."""

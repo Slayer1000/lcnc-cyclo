@@ -52,6 +52,8 @@ class MockBackend(Backend):
 
     def __init__(self, axes="XYZAC", tool_table: str | None = None, subroutine_path=None):
         self.subpath = subroutine_path or []
+        self.ini: dict = {}      # ("CYCLO", "KEY") -> Wert, für Tests
+        self.hal: dict = {}      # HAL-Pin/Signal -> Wert, für Tests (z. B. Funktaster bereit)
         self.state = MachineState(axes=axes, connected=True, backend_name=self.name)
         self.state.estop = False
         self._jog = {}  # axis -> mm/s
@@ -164,6 +166,25 @@ class MockBackend(Backend):
     def jog_stop(self, axis):
         self._jog.pop(axis, None)
 
+    def ini_value(self, section, key, default=None):
+        return self.ini.get((section, key), default)
+
+    def hal_value(self, name):
+        return self.hal.get(name)
+
+    def hal_set_signal(self, name, value):
+        self.hal[name] = bool(value)
+        if name == str(self.ini.get(("CYCLO", "PROBE_ON_PIN"), "") or ""):
+            self._radio(bool(value))
+        return True
+
+    def _radio(self, on):
+        """Simulierter Funktaster: Bereit-Eingang folgt dem Einschalten (außer bei leerer Batterie)."""
+        ready = str(self.ini.get(("CYCLO", "PROBE_READY_PIN"), "") or "")
+        if ready:
+            on = on and not getattr(self, "probe_dead", False)
+            self.hal[ready.lstrip("!")] = on != ready.startswith("!")
+
     def mdi(self, lines):
         if not self.state.machine_on:
             self._msgs.append(Message("error", _t("Maschine nicht eingeschaltet")))
@@ -171,6 +192,10 @@ class MockBackend(Backend):
         lines = [ln for ln in lines if not self._coord_word(ln)]
         if not lines:
             return
+        for key, state in (("PROBE_ON_MDI", True), ("PROBE_OFF_MDI", False)):
+            cmd = str(self.ini.get(("CYCLO", key), "") or "").strip()
+            if cmd and [ln.strip() for ln in lines] == [x.strip() for x in cmd.split(";") if x.strip()]:
+                self._radio(state)
         self.state.task_mode = "mdi"
         if len(lines) == 1 and "G38" in lines[0].upper():
             self._probe_move(lines[0])

@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from PyQt5.QtCore import QObject, Qt, QTimer, pyqtSignal
 from PyQt5.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QHBoxLayout,
-    QInputDialog, QLabel, QMainWindow, QMessageBox, QSpinBox, QStackedWidget, QVBoxLayout, QWidget,
+    QInputDialog, QLabel, QMainWindow, QMessageBox, QPushButton, QSpinBox, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from .. import NGC_DIR, CYCLO_ROOT, prefs
@@ -1390,6 +1390,13 @@ class Controller(QObject):
             self._probe.fail(_t("Antasten abgebrochen"))
             self._probe_step(self.backend.poll())
 
+    # Tauschlaufwerk ---------------------------------------------------------
+    def share(self):
+        """Aktuelle Tauschlaufwerk-Einstellungen (netshare.Share)."""
+        from .. import netshare, prefs
+
+        return netshare.from_settings(prefs.get, self.backend.ini_value, self.program_dir)
+
     # Parkposition -----------------------------------------------------------
     def park_target(self):
         """Parkposition ({Achse: Maschinenwert}, Vorschub; 0 = Eilgang) aus den Einstellungen bzw. der
@@ -1745,7 +1752,43 @@ class SettingsDialog(QDialog):
             idx = self.tabs.indexOf(pages[grp].parentWidget())
             self.tabs.insertTab(idx + 1, self.gamepad_page, _t("Gamepad-Belegung"))
             self.finished.connect(lambda *_: self.gamepad_page.detach())
+        grp = next((o.group for o in prefs.options() if o.key == "share_host"), None)
+        if grp in pages:
+            self._add_share_test(pages[grp])
         return widgets
+
+    def _add_share_test(self, form):
+        """Knopf „Verbindung testen“ mit den (noch nicht gespeicherten) Werten des Reiters."""
+        from .. import netshare, prefs
+        from .sharews import _Job
+
+        win = self.parent()
+        ctrl = getattr(win, "ctrl", None)
+        btn = QPushButton(_t("Verbindung testen"))
+        out = QLabel()
+        out.setWordWrap(True)
+        form.addRow(btn, out)
+        self._share_job = None
+
+        def test():
+            vals = self.pref_values()
+            share = netshare.from_settings(lambda k: vals.get(k, prefs.get(k)),
+                                           ctrl.backend.ini_value if ctrl else (lambda *a: ""),
+                                           getattr(ctrl, "program_dir", os.path.expanduser("~")))
+            if not share.host or not share.path:
+                out.setText(_t("Server und Ordner eintragen"))
+                return
+            btn.setEnabled(False)
+            out.setText(_t("… verbinde mit {0}").format(share.target))
+            job = self._share_job = _Job()
+
+            def done(res, err):
+                btn.setEnabled(True)
+                out.setText(_t("Fehler: {0}").format(err) if err else
+                            _t("OK: {0} Einträge in {1}").format(len(res), share.path))
+            job.done.connect(done)
+            job.start(lambda: netshare.Client(share).listdir(""))
+        btn.clicked.connect(test)
 
     def _add_check_presets(self, form, widgets):
         """Einstellungen → Prüfungen: Schnellwahl des Umfangs, setzt die Häkchen darunter."""
@@ -1918,7 +1961,9 @@ class MainWindow(QMainWindow):
         # Dateien
         self.files_ws = FilesWS(c, c.program_dir, c.file_roots)
         self.files_ws.openRequested.connect(c.open_in_editor)
-        self._add_mode("files", [Application("files", _t("Dateiverwaltung"), [[self.files_ws]], functions=[
+        self.share_btns = [fbutton(_t("Vom Server\nholen"), self.files_ws.share_fetch),
+                           fbutton(_t("Auf Server\nschreiben"), self.files_ws.share_upload)]
+        self.files_app = Application("files", _t("Dateiverwaltung"), [[self.files_ws]], functions=[
             fbutton(_t("Hinzufügen"), c.new_doc),
             fbutton(_t("Öffnen (Programmieren)"), lambda: self._files_open(c.open_in_editor)),
             fbutton(_t("Wählen (Programmlauf)"), lambda: self._files_open(c.select_run_doc)),
@@ -1927,7 +1972,12 @@ class MainWindow(QMainWindow):
             fbutton(_t("Wieder-\nherstellen"), self.files_ws.restore_current),
             fbutton(_t("Papierkorb\nleeren"), self.files_ws.empty_trash),
             fbutton(_t("Ordner…"), self._choose_dir),
-        ])])
+            None,
+            *self.share_btns,
+        ])
+        self._add_mode("files", [self.files_app])
+        self._update_share_available()
+        c.prefsChanged.connect(self._update_share_available)
         # Tabellen
         self.tool_ws = ToolDbWS(c)
         self.pocket_ws = PocketWS(c)
@@ -2315,6 +2365,14 @@ class MainWindow(QMainWindow):
         self.appbar.fill_ws_menu(self.prog_app)
         self.fbar.set_functions(self.prog_app.functions)
         self.info.title.setText(_t("Programmieren"))
+
+    def _update_share_available(self):
+        """Softkeys Vom Server holen / Auf Server schreiben nur mit eingerichtetem Tauschlaufwerk."""
+        on = bool(self.ctrl.share().host)
+        for b in self.share_btns:
+            b.setProperty("unavailable", not on)
+        if getattr(self.ctrl, "mode", None) == "files" and hasattr(self, "fbar"):
+            self.fbar.set_functions(self.files_app.functions)
 
     def _update_cad_available(self):
         """Arbeitsbereich CAD-Modell nur mit eingerichtetem SolidCraft (Einstellungen → CAD)."""

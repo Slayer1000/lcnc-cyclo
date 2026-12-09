@@ -241,6 +241,54 @@ same component. Components with their own load parameters (Mesa, EtherCAT, lincu
 
 ![HAL plan: block with pin descriptions](bilder/halplan_block.png)
 
+## Exchange drive (server via SSH)
+
+Fetch NC programs from the server **without** mounting a network drive (SMB/NFS). A mounted drive
+stays in the system permanently; if the server is gone, file dialogs and LinuxCNC hang, and name
+lookup sends broadcasts on all network cards – including the machine network (Mesa/EtherCAT). The
+exchange drive only connects for the duration of a transfer via SSH/SFTP, with a timeout, low
+priority and limited bandwidth, and only while the machine is idle.
+
+Requirement: SSH access to the server (Linux server: package `openssh-server`) with GNU `find`.
+
+```bash
+cyclo-tauschlaufwerk steffen@192.168.21.105:/Datenpool/LinuxCNC/NC_Files
+```
+
+The script creates an SSH key if needed, transfers it once (asking once for the password of the
+server user), checks the folder and enters everything under *Settings → Exchange drive*. Further calls:
+
+| Call | Effect |
+|---|---|
+| `cyclo-tauschlaufwerk` | asks for server, user and folder |
+| `cyclo-tauschlaufwerk --pruefen` | test the connection with the saved settings |
+| `cyclo-tauschlaufwerk --netz` | check the control's network (changes nothing) |
+| `cyclo-tauschlaufwerk --aus` | switch the exchange drive off |
+
+Enter the server **by IP**, not by name – then there is no name lookup by broadcast. *Settings →
+Exchange drive* also has port, key, bandwidth (default 2000 KByte/s) and the local folder, plus the
+button **Test connection**. For all users of the machine it also works in the INI:
+
+```ini
+[CYCLO]
+SHARE_HOST = 192.168.21.105
+SHARE_USER = steffen
+SHARE_PATH = /Datenpool/LinuxCNC/NC_Files
+```
+
+### Network of the control
+
+So that network traffic never disturbs the machine connection (`cyclo-tauschlaufwerk --netz` shows
+the state):
+
+1. Do not let NetworkManager manage the Mesa and EtherCAT cards:
+   `sudo nmcli dev set <card> managed no`; the Mesa card with a fixed IP, no default route and no IPv6.
+2. Only one default route, via the house LAN (`ip route show default`).
+3. Switch off broadcasts: `sudo systemctl disable --now avahi-daemon avahi-daemon.socket`; in
+   `/etc/systemd/resolved.conf` `LLMNR=no` and `MulticastDNS=no`.
+4. Remove network drives (SMB/NFS) from `/etc/fstab`.
+5. Put the interrupts of the house-LAN card on a core that is not isolated for real time.
+
 ## SolidCraft (optional, CAD model)
 
 For the [CAD model](02_programmieren.md#cad-model-step) workspace Cyclo needs the command-line

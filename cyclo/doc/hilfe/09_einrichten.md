@@ -235,6 +235,55 @@ Komponente zusammen. Komponenten mit eigenen Ladeparametern (Mesa, EtherCAT, lin
 
 ![HAL-Plan: Block mit Pin-Beschreibungen](bilder/halplan_block.png)
 
+## Tauschlaufwerk (Server per SSH)
+
+NC-Programme vom Server holen, **ohne** ein Netzlaufwerk (SMB/NFS) einzubinden. Ein eingebundenes
+Laufwerk hängt dauerhaft im System; ist der Server weg, bleiben Dateidialoge und LinuxCNC hängen, und
+die Namenssuche schickt Rundrufe auf alle Netzwerkkarten – auch ins Maschinennetz (Mesa/EtherCAT).
+Das Tauschlaufwerk verbindet sich nur für die Dauer einer Übertragung per SSH/SFTP, mit Zeitlimit,
+niedriger Priorität und begrenzter Bandbreite, und nur im Stillstand.
+
+Voraussetzung: SSH-Zugang zum Server (Linux-Server: Paket `openssh-server`) und dort GNU `find`.
+
+```bash
+cyclo-tauschlaufwerk steffen@192.168.21.105:/Datenpool/LinuxCNC/NC_Files
+```
+
+Das Skript legt bei Bedarf einen SSH-Schlüssel an, überträgt ihn einmalig (dabei wird einmal das
+Passwort des Server-Benutzers abgefragt), prüft den Ordner und trägt alles unter
+*Einstellungen → Tauschlaufwerk* ein. Weitere Aufrufe:
+
+| Aufruf | Wirkung |
+|---|---|
+| `cyclo-tauschlaufwerk` | fragt Server, Benutzer und Ordner ab |
+| `cyclo-tauschlaufwerk --pruefen` | Verbindung mit den gespeicherten Einstellungen testen |
+| `cyclo-tauschlaufwerk --netz` | Netzwerk der Steuerung prüfen (ändert nichts) |
+| `cyclo-tauschlaufwerk --aus` | Tauschlaufwerk abschalten |
+
+Den Server **per IP** eintragen, nicht per Name – dann gibt es keine Namenssuche per Rundruf. Unter
+*Einstellungen → Tauschlaufwerk* stehen außerdem Port, Schlüssel, Bandbreite (Vorgabe 2000 KByte/s)
+und der lokale Ordner, dazu der Knopf **Verbindung testen**. Für alle Benutzer der Maschine geht es
+auch in der INI:
+
+```ini
+[CYCLO]
+SHARE_HOST = 192.168.21.105
+SHARE_USER = steffen
+SHARE_PATH = /Datenpool/LinuxCNC/NC_Files
+```
+
+### Netzwerk der Steuerung
+
+Damit Netzverkehr nie die Maschinenverbindung stört (`cyclo-tauschlaufwerk --netz` zeigt den Stand):
+
+1. Mesa- und EtherCAT-Karte nicht vom NetworkManager verwalten lassen:
+   `sudo nmcli dev set <karte> managed no`; die Mesa-Karte mit fester IP, ohne Standardroute und ohne IPv6.
+2. Nur eine Standardroute, und zwar über das Haus-LAN (`ip route show default`).
+3. Rundrufe abschalten: `sudo systemctl disable --now avahi-daemon avahi-daemon.socket`; in
+   `/etc/systemd/resolved.conf` `LLMNR=no` und `MulticastDNS=no`.
+4. Netzlaufwerke (SMB/NFS) aus `/etc/fstab` nehmen.
+5. Interrupts der Haus-LAN-Karte auf einen Kern legen, der nicht für die Echtzeit isoliert ist.
+
 ## SolidCraft (optional, CAD-Modell)
 
 Für den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step) braucht Cyclo das

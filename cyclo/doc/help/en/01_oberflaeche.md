@@ -144,3 +144,19 @@ In **Files** there are three lists to the left of the folder tree:
 Double-clicking in favorites and recent files opens the program. Everything is kept in the working
 folder of the user interface (`[CYCLO] WORK_DIR`, default `~/.lcnc-cyclo`: `dateien.json`,
 `papierkorb/`).
+
+## Exchange drive (server)
+
+**⇄ Exchange drive** on the left in **Files** shows a folder on the server (via SSH,
+without a mounted network drive). Setup: [Setup → Exchange drive](09_einrichten.md#exchange-drive-server-via-ssh).
+
+- Double-click a folder to enter it, **⬆** to go back up.
+- **Fetch from server** copies the selected files into the local folder (default `Tauschlaufwerk`
+  in the program folder, subfolders as on the server). Double-clicking a file fetches it and opens it
+  in Programming right away.
+- **Write to server** writes the file selected in the folder tree (otherwise a file dialog) into the
+  server folder currently shown – after a confirmation; existing files are only replaced after *Yes*.
+- Column **Local**: ✓ same, ↓ server is newer, ↑ local copy is newer (then *Fetch* asks first).
+
+Machining always runs from the local copy. Transfers only happen while the machine is idle; if a
+program or MDI block starts, the transfer is aborted. The soft keys only appear once a server is set.

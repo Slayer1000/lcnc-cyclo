@@ -69,6 +69,12 @@ cat > "$BIN/cyclo-solidcraft-add" <<EOF
 exec bash "$CYCLO_DIR/cyclo/install/solidcraft-add.sh" "\$@"
 EOF
 
+cat > "$BIN/cyclo-tauschlaufwerk" <<EOF
+#!/usr/bin/env bash
+# Tauschlaufwerk (NC-Programme per SSH/SFTP) einrichten/prüfen – Hilfe: cyclo-tauschlaufwerk --help
+exec bash "$CYCLO_DIR/cyclo/install/tauschlaufwerk.sh" "\$@"
+EOF
+
 cat > "$BIN/cyclo-update" <<EOF
 #!/usr/bin/env bash
 # Neuesten Stand holen, neu bauen und Startbefehle auffrischen

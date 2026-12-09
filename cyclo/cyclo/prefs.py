@@ -68,6 +68,22 @@ def _options() -> list[Option]:
                _t("„auto“: erster Controller unter /dev/input/js*, sonst fester Pfad, z. B. /dev/input/js1."),
                requires="gamepad_on"),
         Option("gamepad_map", _t("Gamepad"), "", {}, hidden=True),
+        Option("share_host", _t("Tauschlaufwerk"), _t("Server (IP-Adresse)"), "",
+               _t("Server mit den NC-Programmen, am besten als IP (z. B. 192.168.21.105) – dann sucht der "
+                  "Rechner nicht per Broadcast nach dem Namen. Leer: Tauschlaufwerk aus (bzw. INI [CYCLO] "
+                  "SHARE_HOST). Einrichten samt SSH-Schlüssel: Befehl cyclo-tauschlaufwerk.")),
+        Option("share_user", _t("Tauschlaufwerk"), _t("Benutzer auf dem Server"), "", _t("SSH-Benutzer; leer: INI SHARE_USER bzw. "
+               "derselbe Name wie hier.")),
+        Option("share_path", _t("Tauschlaufwerk"), _t("Ordner auf dem Server"), "", _t("z. B. /Datenpool/LinuxCNC/NC_Files; "
+               "leer: INI SHARE_PATH.")),
+        Option("share_port", _t("Tauschlaufwerk"), _t("SSH-Port"), 22, minimum=1, maximum=65535),
+        Option("share_key", _t("Tauschlaufwerk"), _t("SSH-Schlüssel"), "", _t("Leer: Standardschlüssel (~/.ssh/id_ed25519 …). "
+               "Anmeldung nur per Schlüssel, nie per Passwort.")),
+        Option("share_limit", _t("Tauschlaufwerk"), _t("Bandbreite begrenzen (KByte/s, 0 = frei)"), 2000,
+               _t("Schont Netzwerk und Rechner während der Übertragung. NC-Programme sind klein – 2000 KByte/s "
+                  "reichen völlig."), minimum=0, maximum=1000000),
+        Option("share_local", _t("Tauschlaufwerk"), _t("Lokaler Ordner für geholte Programme"), "",
+               _t("Leer: Ordner „Tauschlaufwerk“ im Programmordner. Gefräst wird immer von dieser lokalen Kopie.")),
         Option("show_sysload", _t("Anzeige"), _t("Systemlast unten rechts anzeigen"), False,
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "

@@ -144,3 +144,19 @@ In **Dateien** stehen links neben dem Ordnerbaum drei Listen:
 
 Doppelklick in Favoriten und Letzte Dateien öffnet das Programm. Alles liegt im Arbeitsordner der
 Oberfläche (`[CYCLO] WORK_DIR`, Vorgabe `~/.lcnc-cyclo`: `dateien.json`, `papierkorb/`).
+
+## Tauschlaufwerk (Server)
+
+**⇄ Tauschlaufwerk** links in **Dateien** zeigt einen Ordner auf dem Server (per SSH, ohne
+eingebundenes Netzlaufwerk). Einrichten: [Einrichten → Tauschlaufwerk](09_einrichten.md#tauschlaufwerk-server-per-ssh).
+
+- Doppelklick auf einen Ordner wechselt hinein, **⬆** wieder hinaus.
+- **Vom Server holen** kopiert die gewählten Dateien in den lokalen Ordner (Vorgabe
+  `Tauschlaufwerk` im Programmordner, Unterordner wie auf dem Server). Doppelklick auf eine Datei
+  holt sie und öffnet sie gleich in Programmieren.
+- **Auf Server schreiben** schreibt die im Ordnerbaum gewählte Datei (sonst Dateiauswahl) in den gerade
+  angezeigten Serverordner – mit Rückfrage, vorhandene Dateien werden erst nach *Ja* ersetzt.
+- Spalte **Lokal**: ✓ gleich, ↓ Server ist neuer, ↑ lokale Kopie ist neuer (dann fragt *Holen* nach).
+
+Gefräst wird immer von der lokalen Kopie. Übertragen wird nur im Stillstand; startet ein Programm
+oder MDI-Satz, bricht die Übertragung ab. Die Softkeys erscheinen erst, wenn ein Server eingetragen ist.

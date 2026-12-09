@@ -213,7 +213,7 @@ class FilesWS(Workspace):
         self.nav.setMaximumWidth(220)
         self.nav.setStyleSheet("QListWidget::item { padding: 8px 4px; }")
         for key, text in (("tree", _t("📁 Ordner")), ("fav", _t("★ Favoriten")), ("recent", _t("🕘 Letzte Dateien")),
-                          ("trash", _t("🗑 Papierkorb"))):
+                          ("trash", _t("🗑 Papierkorb")), ("share", _t("⇄ Tauschlaufwerk"))):
             it = QListWidgetItem(text)
             it.setData(Qt.UserRole, key)
             self.nav.addItem(it)
@@ -223,6 +223,12 @@ class FilesWS(Workspace):
         self.stack = QStackedWidget()
         self.stack.addWidget(self.tree)
         self.stack.addWidget(self.list)
+        from .. import netshare
+        from .sharews import ShareView
+
+        self.share_view = ShareView(ctrl, getattr(ctrl, "share", None) or (lambda: netshare.Share()))
+        self.share_view.openRequested.connect(self.openRequested.emit)
+        self.stack.addWidget(self.share_view)
         split = QSplitter()
         split.addWidget(self.nav)
         split.addWidget(self.stack)
@@ -240,6 +246,10 @@ class FilesWS(Workspace):
 
     def show_view(self, key):
         self.view = key
+        if key == "share":
+            self.stack.setCurrentWidget(self.share_view)
+            self.share_view.refresh()
+            return
         if key == "tree" or self.store is None:
             self.stack.setCurrentWidget(self.tree)
             return
@@ -323,6 +333,18 @@ class FilesWS(Workspace):
         n = self.store.empty_trash()
         self._notify("info", _t("Papierkorb geleert ({0})").format(n))
         self.show_view(self.view)
+
+    # Tauschlaufwerk ---------------------------------------------------------
+    def share_fetch(self):
+        if self.view != "share":
+            self.nav.setCurrentRow(4)
+            self._notify("info", _t("Datei(en) auf dem Server wählen, dann „Vom Server holen“"))
+            return
+        self.share_view.fetch()
+
+    def share_upload(self):
+        p = self._selected() if self.view in ("tree", "fav", "recent") else None
+        self.share_view.upload(p if p and os.path.isfile(p) else None)
 
     @staticmethod
     def _reachable(path, timeout=3):

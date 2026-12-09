@@ -20,6 +20,7 @@ working.
 |---|---|
 | L, C, CC, CR, CT, RND, CHF, APPR DEP, FK, TOOL DEF/CALL, CYCL DEF/CALL, LBL SET/CALL, STOP, PGM CALL, TOUCH PROBE, GOTO | like the function keys in the [dialog editor](02_programmieren.md#dialog-editor-input-with-dialog-prompts) – in Programming and in MDI |
 | ENT · NO ENT · END · DEL · arrows | via the USB keyboard: next dialog step, omit value, end block, delete block, cursor |
+| arrows · Page Up/Down · [ ] (Manual) | jog the axes as in Axis, with Shift/Ctrl at rapid – see [arrow keys](04_manuell.md#arrow-keys-as-in-axis) |
 | Manual operation (`HAND`) · El. handwheel (`Lenkrad`) | Manual → Manual operation |
 | Positioning with manual data input (`Load_Hand`) | Manual → MDI |
 | Program run, single block (`Load_Einzelsatz`) | Program run with single block |

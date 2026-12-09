@@ -19,6 +19,7 @@ blockiert nie: Liest am PC niemand mit, verwirft er die Meldungen, die USB-Tasta
 |---|---|
 | L, C, CC, CR, CT, RND, CHF, APPR DEP, FK, TOOL DEF/CALL, CYCL DEF/CALL, LBL SET/CALL, STOP, PGM CALL, TOUCH PROBE, GOTO | wie die Funktionstasten im [Dialog-Editor](02_programmieren.md#dialog-editor-eingabe-mit-dialogfragen) – in Programmieren und im MDI |
 | ENT · NO ENT · END · DEL · Pfeile | über die USB-Tastatur: Dialog weiter, Wert weglassen, Satz beenden, Satz löschen, Cursor |
+| Pfeile · Bild↑/↓ · [ ] (Manuell) | Achsen verfahren wie in Axis, mit Umschalt/Strg im Eilgang – siehe [Pfeiltasten](04_manuell.md#pfeiltasten-wie-axis) |
 | Manueller Betrieb (`HAND`) · El. Handrad (`Lenkrad`) | Manuell → Handbetrieb |
 | Positionieren mit Handeingabe (`Load_Hand`) | Manuell → MDI |
 | Programmlauf Einzelsatz (`Load_Einzelsatz`) | Programmlauf mit Einzelsatz |

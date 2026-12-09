@@ -46,7 +46,7 @@ Function bar:
 | T… | load a tool (`T n M6 G43`) |
 | S… | switch on the spindle with a speed |
 | Set datum | shows/hides the *Set datum* area |
-| Datum management | jumps to the [datum table](06_tabellen.md#bezugspunkte) |
+| Datum management | jumps to the [datum table](06_tabellen.md#datums) |
 | Park position | moves to the [park position](#park-position) |
 
 ### Arrow keys (as in Axis)
@@ -150,6 +150,7 @@ values, tick the axes, select the datum → *Set datum*.
 | Center of slot / web | in the slot or above the web | centre in X or Y and width |
 | Center of rectangular pocket / boss | in the pocket or above the boss | centre X/Y, width X and Y |
 | Rotation from edge | in front of the edge; second point at *Distance* along the edge | angle of the edge, can be applied as basic rotation (ROT) |
+| Fixture position (vise) | between the jaws in front of the clamping face of the fixed jaw | origin and rotation of the vise for the setup, see below |
 | Calibrate touch probe | in the ring gauge (ring Ø) or above a face of known height | effective ball radius or length error; *Save calibration* writes R or L into tool management |
 
 Measuring uses `G38.2`, positioning `G38.3`: if the probe makes unexpected contact while
@@ -203,6 +204,31 @@ INI entries, section `[CYCLO]` (all optional; `!` before a name inverts the inpu
 | `PROBE_ON_TIMEOUT` | seconds until "ready", default 4 |
 | `PROBE_ON_WAIT` | without a ready input: wait this long after switching on, default 1 |
 | `PROBE_OFF_DELAY` | seconds until switching off after the last probing, default 60; 0 = at once, −1 = never |
+
+### Locating a fixture by probing
+
+Measures where the vise sits on the table and enters it as the setup under
+[Tables → Fixtures](06_tabellen.md#fixtures). Simulation and collision checking then use the real
+position. The datum stays unchanged. The fixture measured is the one that is mounted there; if there
+is only one in the table, that one.
+
+1. Open the vise a little. Move the probe between the jaws: a few millimetres in front of the clamping
+   face of the fixed jaw, below its top edge and above the base body. Across, as close to the middle
+   of the jaw as possible.
+2. Select the method *Fixture position*, *Probing direction* towards the clamping face (X±, Y±).
+3. *Distance between points*: how far the probe moves along the clamping face for the second point
+   (sign = direction). The rotation comes from this. The distance must fit on the jaw.
+4. *Centre across*: **Start position** takes the start position as the centre. **Probe jaw sides**
+   moves up over the fixed jaw (height from the jaw set + *Set-up clearance*) and probes both end faces.
+   This is more accurate and also compares the jaw width with the jaw set.
+5. *Start probing*. Sequence: 1st point on the clamping face, 2nd point offset by the distance, top of
+   the base body (Z−) at the start position, optionally both sides. Afterwards the probe is back at the
+   start position.
+6. *Set fixture position* enters the origin (clamping face, centre, top of the base body = support)
+   and the rotation and saves `spannmittel.json`.
+
+The position is converted to machine coordinates via the active datum; a basic rotation is taken into
+account, a G92 offset is not.
 
 ## AMC – Automated Machine Calibration (calibration set-up and kinematics)
 

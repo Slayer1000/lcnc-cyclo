@@ -244,7 +244,8 @@ they are aligned at their clamping face and bottom.
 **Setup:** *This fixture is mounted* puts the selected fixture with the selected jaw set on the table
 (only one at a time). *Position* = origin of the fixture in machine coordinates like a datum (empty:
 centred on the table), *rotation about Z*, *support* = workpiece bottom above the support (parallels;
-empty = clamping step of the jaw set).
+empty = clamping step of the jaw set). You enter position and rotation by hand or probe them in manual
+operation: [Probing → Fixture position](04_manuell.md#locating-a-fixture-by-probing).
 
 With a setup the programming simulation places the stock (`BLK FORM`) against the fixed jaw, centred
 across the width and on the support; the movable jaw moves to the stock. Collision checking computes

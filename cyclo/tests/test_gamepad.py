@@ -74,8 +74,17 @@ def test_stick_needs_enable_button():
     assert not be.calls
     pad.feed(ev(gp.JS_EVENT_BUTTON, 4, 1))             # LB halten
     assert be.calls[-1] == ("cont", 0, 1, 1000.0)
-    pad.feed(ev(gp.JS_EVENT_AXIS, 5, 32767))           # RT voll: Eilgang
+    pad.feed(ev(gp.JS_EVENT_AXIS, 5, 32767))           # RT voll: Eilgang – frühestens nach MIN_UPDATE
+    assert be.calls[-1] == ("cont", 0, 1, 1000.0)
+    _jog.last_cmd.clear()
+    _jog.update()
     assert be.calls[-1] == ("cont", 0, 1, 10000.0)
+    n = len(be.calls)
+    pad.feed(ev(gp.JS_EVENT_AXIS, 5, 31000))           # Trigger rauscht am Anschlag: kein neuer Befehl
+    pad.feed(ev(gp.JS_EVENT_AXIS, 0, 31500))
+    _jog.last_cmd.clear()
+    _jog.update()
+    assert len(be.calls) == n
     pad.feed(ev(gp.JS_EVENT_BUTTON, 4, 0))             # LB los: sofort Stopp
     assert be.calls[-1] == ("stop", 0)
 
@@ -319,8 +328,23 @@ def test_keyjog():
     assert key(Qt.Key_Right) and be.calls[-1] == ("cont", 0, 1, 1000.0)
     assert key(Qt.Key_Right, rep=True) and len(be.calls) == 1               # Wiederholung ignoriert
     assert key(Qt.Key_Up, mods=Qt.ShiftModifier) and be.calls[-1] == ("cont", 1, 1, 10000.0)
+    import time as _time
+
+    def settle(ms=120):
+        end = _time.time() + ms / 1000
+        while _time.time() < end:
+            QApplication.processEvents()
+            _time.sleep(0.01)
+
+    n = len(be.calls)
+    key(Qt.Key_Right, press=False)                                          # System erkennt Wiederholung nicht:
+    key(Qt.Key_Right)                                                       # Loslassen+Drücken im Takt
+    settle()
+    assert be.calls[n:] == []                                               # kein Stopp/Start (Zittern)
     key(Qt.Key_Right, press=False)
-    assert be.calls[-1] == ("stop", 0)
+    assert be.calls[-1] != ("stop", 0)                                      # Stopp kommt verzögert …
+    settle()
+    assert be.calls[-1] == ("stop", 0)                                      # … nach RELEASE_MS
     key(Qt.Key_BracketLeft)
     assert be.calls[-1] == ("cont", 4, -1, 300.0)                           # B: Drehachse
     ctrl.mode = "program"

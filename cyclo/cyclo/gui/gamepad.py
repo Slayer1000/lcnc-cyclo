@@ -463,7 +463,8 @@ class GamepadJogger:
       einmal losgelassen wurden.
     """
 
-    CHANGE = 0.08     # neue Geschwindigkeit erst ab 8 % Änderung senden
+    CHANGE = 0.12     # neue Geschwindigkeit erst ab 12 % Änderung senden …
+    MIN_UPDATE = 0.15  # … und frühestens alle 0,15 s (Start, Richtungswechsel, Stopp sofort)
     WATCHDOG = 0.4    # Sekunden ohne Takt -> Stopp
     RESTOP = 3        # so viele Takte nach dem Anhalten Stopp wiederholen
 
@@ -485,6 +486,7 @@ class GamepadJogger:
         self.latched = False                    # nach Störung gesperrt bis alles losgelassen
         self.restop: dict[int, int] = {}        # Achse -> verbleibende Wiederholungen des Stopps
         self.last_tick = time.monotonic()
+        self.last_cmd: dict[int, float] = {}    # Achse -> Zeit des letzten Tippbefehls
 
     # ---------------------------------------------------------------- Einstellungen
     def configure(self, mapping=None, enable_required=None, deadzone=None, active=None):
@@ -554,7 +556,14 @@ class GamepadJogger:
         if letter not in "XYZUVW":
             base, top = base * 0.3, base
         fast = self._analog("fast")
-        return deflection * deflection * (base + fast * (top - base))
+        # Endanschlag von Stick/Trigger sicher als „voll“ werten – sonst schwankt die Geschwindigkeit im
+        # Eilgang mit dem Rauschen des Sticks (ständig neue Tippbefehle = Ruckeln)
+        if deflection >= 0.93:
+            deflection = 1.0
+        fast = 1.0 if fast >= 0.9 else 0.0 if fast <= 0.08 else fast
+        v = deflection * deflection * (base + fast * (top - base))
+        q = max(1.0, top * 0.02)                 # in Stufen von 2 % der Höchstgeschwindigkeit
+        return max(q, round(v / q) * q)
 
     # ---------------------------------------------------------------- Ablauf
     def tick(self):
@@ -606,10 +615,14 @@ class GamepadJogger:
                     self.sent.pop(idx, None)
                     self.restop[idx] = self.RESTOP
                 continue
-            if (not have or (want > 0) != (have > 0)
-                    or abs(want - have) > self.CHANGE * max(abs(have), 1e-9)):
+            now = time.monotonic()
+            change = (not have or (want > 0) != (have > 0)
+                      or (abs(want - have) > self.CHANGE * max(abs(have), 1e-9)
+                          and now - self.last_cmd.get(idx, 0.0) >= self.MIN_UPDATE))
+            if change:
                 be.jog_cont(idx, 1 if want > 0 else -1, abs(want))
                 self.sent[idx] = want
+                self.last_cmd[idx] = now
                 self.restop.pop(idx, None)
 
     def stop_all(self):

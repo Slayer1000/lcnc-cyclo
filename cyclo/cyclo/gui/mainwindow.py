@@ -578,7 +578,9 @@ class Controller(QObject):
     def _presetter_remote_step(self, st):
         from .. import prefs
 
-        self._remote_busy = st.interp != "idle" or self.probe_busy() or bool(getattr(self, "_scan", None))
+        # nicht, während sich etwas bewegt (auch Tippen): ssh/sftp starten belastet den kleinen Rechner
+        self._remote_busy = (st.interp != "idle" or self.probe_busy() or bool(getattr(self, "_scan", None))
+                             or abs(getattr(st, "feed_rate", 0.0) or 0.0) > 1.0)
         if time.monotonic() < getattr(self, "_remote_next", 0.0):
             return
         try:

@@ -38,11 +38,14 @@ def _text_focus(w) -> bool:
 class KeyJogger(QObject):
     """Anwendungsweiter Ereignisfilter für die Pfeiltasten."""
 
+    RELEASE_MS = 60     # so lange nach dem Loslassen auf einen Wiederholungs-Druck warten
+
     def __init__(self, ctrl, window, parent=None):
         super().__init__(parent or window)
         self.ctrl = ctrl
         self.window = window
         self.held: dict[int, tuple] = {}         # Qt-Taste -> (Achsindex XYZABCUVW, Richtung)
+        self._token: dict[int, int] = {}         # je Taste: Zähler, um verzögertes Loslassen zu verwerfen
         self.fast = False
         self.timer = QTimer(self)               # Überwachung: Betriebsart, Fokus, Steuerung
         self.timer.timeout.connect(self.check)
@@ -107,11 +110,17 @@ class KeyJogger(QObject):
         if not press:
             if key in self.held:
                 if not ev.isAutoRepeat():
-                    idx = self.held.pop(key)[0]
-                    if not any(v[0] == idx for v in self.held.values()):
-                        self.ctrl.backend.jog_stop(idx)
+                    # Nicht sofort anhalten: erkennt das System die Tastenwiederholung nicht, kommen
+                    # Loslassen+Drücken im Takt der Wiederholung – das gäbe Stopp/Start (Zittern).
+                    # Folgt innerhalb RELEASE_MS kein neuer Druck derselben Taste, wird angehalten.
+                    self._token[key] = self._token.get(key, 0) + 1
+                    tok = self._token[key]
+                    QTimer.singleShot(self.RELEASE_MS, lambda k=key, t=tok: self._release(k, t))
                 return True
             return False
+        if key in self.held:                      # Taste läuft schon (Wiederholung): nichts neu senden
+            self._token[key] = self._token.get(key, 0) + 1
+            return True
         if _text_focus(QApplication.focusWidget()) or not self.allowed():
             return False
         if ev.isAutoRepeat():
@@ -125,6 +134,13 @@ class KeyJogger(QObject):
         self.held[key] = (idx, d, letter)
         c.backend.jog_cont(idx, d, self.speed(letter))
         return True
+
+    def _release(self, key, token):
+        if self._token.get(key) != token or key not in self.held:
+            return
+        idx = self.held.pop(key)[0]
+        if not any(v[0] == idx for v in self.held.values()):
+            self.ctrl.backend.jog_stop(idx)
 
     def _restart(self):
         """Geschwindigkeit nach Umschalt/Strg anpassen."""

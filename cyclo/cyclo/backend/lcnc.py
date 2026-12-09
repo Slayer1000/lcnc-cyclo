@@ -236,7 +236,12 @@ class LinuxCncBackend(Backend):
         return True, self.axes.index(letter) if letter in self.axes else axis
 
     def jog_cont(self, axis, direction, speed):
+        last = (getattr(self, "_jog_last", None) or {}).get(axis)
+        if last == (direction, round(speed, 3)) and axis in (getattr(self, "_jogging", None) or {}):
+            return                                  # läuft schon genau so: nichts neu senden
         joint, n = self._jog_target(axis)
+        self._jog_last = getattr(self, "_jog_last", None) or {}
+        self._jog_last[axis] = (direction, round(speed, 3))
         # je Achse merken, wohin gestoppt werden muss (mehrere Achsen gleichzeitig: Gamepad, Tastatur)
         self._jogging = getattr(self, "_jogging", None) or {}
         self._jogging[axis] = (joint, n)
@@ -255,6 +260,7 @@ class LinuxCncBackend(Backend):
         return True, self.axes.index(letter) if letter in self.axes else axis
 
     def jog_stop(self, axis):
+        (getattr(self, "_jog_last", None) or {}).pop(axis, None)
         jg = getattr(self, "_jogging", None) or {}
         joint, n = jg.pop(axis, None) or self._stop_target(axis)
         self.cmd.jog(linuxcnc.JOG_STOP, joint, n)

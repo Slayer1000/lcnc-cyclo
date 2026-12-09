@@ -84,7 +84,9 @@ def parse_zoller(path) -> list[dict]:
         except ValueError as e:
             raise PresetterError(_t("Ungültige Werkzeugnummer TNo '{0}'").format(tno.text.strip())) from e
         desc = _child(tool, "Description")
-        rec = {"T": t, "desc": (desc.text or "").strip() if desc is not None else "", "L": None, "D": None}
+        tid = _child(tool, "ToolId")
+        rec = {"T": t, "desc": (desc.text or "").strip() if desc is not None else "", "L": None, "D": None,
+               "name": (tid.text or "").strip() if tid is not None else ""}
         for res in tool.iter():
             if _local(res.tag) != "MeasureResult":
                 continue
@@ -106,11 +108,41 @@ def parse_zoller(path) -> list[dict]:
     return out
 
 
-def apply(db, recs, exclude=(), reset_corr=True) -> list[str]:
-    """Messwerte in die Datenbank schreiben. -> Meldungen je Werkzeug."""
-    from .tooldb import guess_type, new_tool
+def default_name(db, r) -> str:
+    """Name für ein neues Werkzeug: Ident (ToolId) des Voreinstellgeräts, sonst die Beschreibung."""
+    name = re.sub(r"\s+", "_", (r.get("name") or r["desc"]).strip())[:40] or f"T{r['T']}"
+    if name in db.names():
+        name = f"{name}_{r['T']}"
+    return name
+
+
+def guess(r) -> str:
+    """Werkzeugtyp aus Ident und Beschreibung raten."""
+    from .tooldb import guess_type
+
+    return guess_type({"NAME": f"{r.get('name', '')} {r['desc']}"})
+
+
+def new_records(db, recs, exclude=()) -> list[dict]:
+    """Messungen zu Werkzeugen, die es in der Datenbank noch nicht gibt (je Nummer einmal)."""
+    out, seen = [], set()
+    for r in recs:
+        if r["T"] not in db.tools and r["T"] not in exclude and r["T"] not in seen:
+            seen.add(r["T"])
+            out.append(r)
+    return out
+
+
+def apply(db, recs, exclude=(), reset_corr=True, new_info=None) -> list[str]:
+    """Messwerte in die Datenbank schreiben. -> Meldungen je Werkzeug.
+
+    ``new_info``: {T: {"NAME", "TYPE", "P"} | None} für neue Werkzeuge (aus der Rückfrage);
+    None = Werkzeug nicht anlegen. Fehlt ein Eintrag, werden Name und Typ geraten.
+    """
+    from .tooldb import ToolDBError, new_tool
 
     msgs = []
+    new_info = new_info or {}
     for r in recs:
         t = r["T"]
         if t in exclude:
@@ -118,12 +150,23 @@ def apply(db, recs, exclude=(), reset_corr=True) -> list[str]:
             continue
         d = db.tools.get(t)
         if d is None:
-            name = re.sub(r"\s+", "_", r["desc"].strip())[:40] or f"T{t}"
-            if name in db.names():
-                name = f"{name}_{t}"
-            d = new_tool(t, NAME=name, DOC=r["desc"])
-            d["TYPE"] = guess_type(d)
+            if t in new_info and new_info[t] is None:
+                msgs.append(_t("T{0} nicht angelegt (verworfen)").format(t))
+                continue
+            info = new_info.get(t) or {}
+            name = (info.get("NAME") or "").strip() or default_name(db, r)
+            d = new_tool(t, NAME=name, DOC=r["desc"], TYPE=info.get("TYPE") or guess(r))
+            m = re.search(r"(\d+)\s*-?\s*schneid", f"{r.get('name', '')} {r['desc']}", re.I)
+            if m and 0 < int(m.group(1)) < 20:
+                d["CUT"] = int(m.group(1))
             db.add(d)
+            p = info.get("P")
+            if p:
+                try:
+                    if db.pockets.get(int(p)) is None:
+                        db.assign(int(p), t)
+                except (ToolDBError, ValueError):
+                    pass
             what = _t("neu angelegt")
         else:
             what = _t("aktualisiert")

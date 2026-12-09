@@ -475,7 +475,7 @@ class Controller(QObject):
 
     def presetter_check(self, st=None, force=False):
         """Ordner Werkzeugvermessung prüfen und neue Messwerte übernehmen (nur wenn die Steuerung steht)."""
-        from ..presetter import PresetterError, apply, parse_zoller
+        from ..presetter import PresetterError, apply, new_records, parse_zoller
 
         w = getattr(self, "presetter", None)
         if w is None:
@@ -500,15 +500,36 @@ class Controller(QObject):
             self._presetter_waiting = True
             return 0
         self._presetter_waiting = False
-        msgs, n = [], 0
+        parsed = []
         for f in files:
             try:
-                recs = parse_zoller(f)
+                parsed.append((f, parse_zoller(f)))
             except PresetterError as e:
                 self.notify("error", _t("Werkzeugvermessung {0}: {1}").format(os.path.basename(f), e))
                 w.done(f, False)
-                continue
-            msgs += apply(self.tooldb, recs, self.presetter_exclude, self.presetter_reset)
+        if not parsed:
+            return 0
+        info = None
+        new = new_records(self.tooldb, [r for _f, recs in parsed for r in recs], self.presetter_exclude)
+        ask = getattr(self, "presetter_ask", None)
+        if new and ask is not None:
+            keys = {self._presetter_key(f) for f, _r in parsed}
+            postponed = getattr(self, "_presetter_postponed", set())
+            if getattr(self, "_presetter_asking", False) or (not force and keys <= postponed):
+                return 0
+            self._presetter_asking = True
+            try:
+                info = ask(new)
+            finally:
+                self._presetter_asking = False
+            if info is None:                       # „Später“: erst nach M100 oder Änderung wieder fragen
+                self._presetter_postponed = postponed | keys
+                self.notify("info", _t("Neue Werkzeuge vom Voreinstellgerät noch nicht übernommen – "
+                                       "M100 oder „Messwerte einlesen“ fragt erneut"))
+                return 0
+        msgs, n = [], 0
+        for f, recs in parsed:
+            msgs += apply(self.tooldb, recs, self.presetter_exclude, self.presetter_reset, info)
             n += len(recs)
             w.done(f, True)
         if n:
@@ -523,6 +544,19 @@ class Controller(QObject):
             if cur is not None and any(r.startswith(f"T{cur} ") for r in msgs):
                 self.notify("info", _t("Das eingewechselte Werkzeug wurde neu vermessen – Korrektur mit G43 neu aktivieren"))
         return n
+
+    def presetter_read_now(self):
+        """Softkey „Messwerte einlesen“ (wie M100): Server abfragen, falls eingerichtet, sonst Ordner."""
+        if not self.presetter_remote_sync(force=True):
+            self.presetter_check(force=True)
+
+    @staticmethod
+    def _presetter_key(path):
+        try:
+            st = os.stat(path)
+            return (path, st.st_size, st.st_mtime)
+        except OSError:
+            return (path, 0, 0)
 
     # Werkzeugvermessung vom Server (Tauschlaufwerk) ------------------------------
     def presetter_remote(self):
@@ -2004,6 +2038,7 @@ class MainWindow(QMainWindow):
         QShortcut(QKeySequence("F1"), self, activated=self._help)
         self._setup_matrix()
         self._setup_gamepad()
+        self.ctrl.presetter_ask = self._ask_new_tools
         self._setup_pages()
         self.appbar.appSelected.connect(self._app_selected)
         ctrl.modeChanged.connect(self._on_mode)
@@ -2055,6 +2090,7 @@ class MainWindow(QMainWindow):
                                       fbutton(_t("Löschen"), self.tool_ws.delete_tool),
                                       fbutton(_t("Platz\nzuweisen…"), self.tool_ws.assign_pocket),
                                       fbutton(_t("Werkzeuge\nimportieren…"), self.tool_ws.import_din4000),
+                                      fbutton(_t("Messwerte\neinlesen"), c.presetter_read_now),
                                       fbutton(_t("Verwerfen"), self.tool_ws.reload),
                                       fbutton(_t("Speichern"), self.tool_ws.save),
                                   ]),
@@ -2633,6 +2669,12 @@ class MainWindow(QMainWindow):
             self.prog_app.set_visible(self.kbd_ws, self.kbd_ws.isHidden())
         elif key == "status":
             self.ctrl.set_mode("manual")
+
+    def _ask_new_tools(self, recs):
+        """Rückfrage für neue Werkzeuge vom Voreinstellgerät (Typ/Gruppe, Name, Platz)."""
+        from . import presetterdlg
+
+        return presetterdlg.ask(self, self.ctrl.tooldb, recs)
 
     # ------------------------------------------------------------ Gamepad
     def _setup_gamepad(self):

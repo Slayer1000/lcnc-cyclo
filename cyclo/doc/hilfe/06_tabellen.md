@@ -91,8 +91,12 @@ Zoller-XML:
 * `TNo` ist die Werkzeugnummer in der Werkzeugverwaltung (beliebig groß, z. B. 9952).
 * Länge (Z, `CalculatedActualRD`) → **L**, Durchmesser (X, `CalculatedActualDA`) → **R** = D/2.
 * Die Verschleißkorrekturen DL und DR werden dabei auf 0 gesetzt (`PRESETTER_RESET_CORR = 0` lässt sie stehen).
-* Unbekannte Nummern werden neu angelegt (Name aus der Beschreibung, Typ geraten – bitte prüfen und einem
-  Platz zuordnen).
+* **Neue Werkzeuge** (Nummer noch nicht in der Werkzeugverwaltung) fragt Cyclo nach: je Werkzeug
+  **Werkzeugtyp** (Gruppe: Schaftfräser, Bohrer, Torusfräser …), Name (Vorgabe: Ident `ToolId` vom
+  Voreinstellgerät, sonst die Beschreibung) und auf Wunsch ein freier **Platz** (vorgewählt, wenn der
+  Platz mit der Werkzeugnummer frei ist). Der Typ ist aus Ident und Beschreibung geraten; „3 Schneider“
+  in der Beschreibung ergibt CUT = 3. Haken aus = Werkzeug nicht anlegen. **Später** lässt die Dateien
+  liegen; gefragt wird erst wieder nach **M100**, **Messwerte einlesen** oder einer neuen Messung.
 * Das Tastsystem (`PROBE_TOOL`, 99) und die Nummern in `PRESETTER_EXCLUDE` werden nie überschrieben.
 
 Danach wird die Datenbank gespeichert, die LinuxCNC-Werkzeugtabelle neu erzeugt und die Datei nach
@@ -103,7 +107,8 @@ schreibgeschützt (Netzlaufwerk), bleiben die Dateien liegen; geänderte Dateien
 Änderungen hat – sonst erscheint eine Meldung und die Übernahme folgt danach. Wurde das eingewechselte
 Werkzeug neu vermessen, die Korrektur mit `G43` (oder erneutem `TOOL CALL`) neu aktivieren.
 
-**M100** (aus einem Programm, per MDI oder über den Taster auf der Statusseite) liest sofort ein und
+**M100** (aus einem Programm, per MDI oder über den Taster auf der Statusseite) bzw. der Softkey
+**Messwerte einlesen** in der Werkzeugverwaltung liest sofort ein und
 meldet, was übernommen wurde. Ein Beispiel liegt unter `examples/zoller_beispiel.xml`.
 
 ### Messdateien vom Server holen

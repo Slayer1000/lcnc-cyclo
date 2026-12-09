@@ -91,8 +91,12 @@ Zoller XML:
 * Length (Z, `CalculatedActualRD`) → **L**, diameter (X, `CalculatedActualDA`) → **R** = D/2.
 * The wear compensations DL and DR are set to 0 (`PRESETTER_RESET_CORR = 0` leaves them as they
   are).
-* Unknown numbers are created (name from the description, type guessed – please check and assign a
-  pocket).
+* **New tools** (number not yet in tool management) are asked for: per tool the **tool type** (group:
+  end mill, drill, torus cutter …), name (default: ident `ToolId` from the presetter, otherwise the
+  description) and, if wanted, a free **pocket** (preselected if the pocket with the tool number is
+  free). The type is guessed from ident and description; "3 Schneider" in the description gives
+  CUT = 3. Tick off = do not create the tool. **Later** leaves the files where they are; Cyclo only asks
+  again after **M100**, **Read measurements** or a new measurement.
 * The touch probe (`PROBE_TOOL`, 99) and the numbers in `PRESETTER_EXCLUDE` are never overwritten.
 
 After that the database is saved, the LinuxCNC tool table is regenerated and the file is moved to
@@ -103,7 +107,8 @@ Data is only taken over when no program is running and tool management has no un
 otherwise a message appears and the import follows afterwards. If the loaded tool has been measured
 again, reactivate the compensation with `G43` (or another `TOOL CALL`).
 
-**M100** (from a program, via MDI or with the button on the status page) reads in immediately and
+**M100** (from a program, via MDI or with the button on the status page) or the soft key
+**Read measurements** in tool management reads in immediately and
 reports what was taken over. An example is in `examples/zoller_beispiel.xml`.
 
 ### Fetching measurement files from the server

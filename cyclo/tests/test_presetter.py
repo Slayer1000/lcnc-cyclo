@@ -30,7 +30,7 @@ def old(path, s=5):
 
 def test_parse_and_apply(tmp_path):
     recs = presetter.parse_zoller(EXAMPLE)
-    assert recs == [{"T": 12, "desc": "Torusfraeser D12 R1", "L": 118.452, "D": 11.986}]
+    assert recs == [{"T": 12, "desc": "Torusfraeser D12 R1", "L": 118.452, "D": 11.986, "name": ""}]
     db = ToolDB(str(tmp_path / "w.json"), 99)
     db.add(new_tool(12, NAME="TORUS", TYPE="torus", L=100.0, R=6.0, R2=1.0, DL=0.02, DR=-0.01))
     db.assign(5, 12)
@@ -102,3 +102,47 @@ def test_controller(tmp_path, monkeypatch):
     import json
     assert [d["L"] for d in json.load(open(c.tooldb.path))["tools"] if d["T"] == 12] == [118.452]
     app.processEvents()
+
+
+def test_new_tools_with_info(tmp_path):
+    p = tmp_path / "d.xml"
+    p.write_text(zoller(800, "95.428", "3.9", desc="3 Schneider Alu CUT",
+                        extra="<ToolId>Festool 4mm Domino</ToolId>"))
+    recs = presetter.parse_zoller(str(p))
+    assert recs[0]["name"] == "Festool 4mm Domino"
+    db = ToolDB(str(tmp_path / "w.json"), 40)
+    db.add(new_tool(5, NAME="Alt"))
+    recs2 = recs + [{"T": 5, "desc": "x", "L": 1.0, "D": 2.0, "name": ""},
+                    {"T": 9, "desc": "Bohrer 5", "L": 50.0, "D": 5.0, "name": ""}]
+    assert [r["T"] for r in presetter.new_records(db, recs2 + recs)] == [800, 9]
+    msgs = presetter.apply(db, recs2, new_info={800: {"NAME": "Domino4", "TYPE": "ball", "P": 3}, 9: None})
+    d = db.tools[800]
+    assert (d["NAME"], d["TYPE"], d["CUT"], d["L"], d["R"]) == ("Domino4", "ball", 3, 95.428, 1.95)
+    assert db.pocket_of(800) == 3 and 9 not in db.tools and "verworfen" in msgs[-1]
+    # ohne Rückfrage: Name aus ToolId, Typ geraten
+    db2 = ToolDB(None, 40)
+    presetter.apply(db2, recs)
+    assert db2.tools[800]["NAME"] == "Festool_4mm_Domino" and db2.tools[800]["TYPE"] == "endmill"
+
+
+def test_controller_asks_for_new_tools(tmp_path, monkeypatch):
+    from PyQt5.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    monkeypatch.setenv("HOME", str(tmp_path))
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller
+
+    c = Controller(MockBackend("XYZ"))
+    asked = []
+    answer = [None]
+    c.presetter_ask = lambda recs: (asked.append([r["T"] for r in recs]), answer[0])[1]
+    f = os.path.join(c.presetter.folder, "d.xml")
+    with open(f, "w") as fh:
+        fh.write(zoller(800, "95.4", "3.9", desc="3 Schneider", extra="<ToolId>Domino</ToolId>"))
+    old(f)
+    assert c.presetter_check() == 0 and asked == [[800]] and os.path.exists(f)     # „Später“
+    assert c.presetter_check() == 0 and len(asked) == 1                            # nicht wieder fragen
+    answer[0] = {800: {"NAME": "Domino", "TYPE": "drill", "P": 0}}
+    assert c.presetter_check(force=True) == 1 and len(asked) == 2                 # M100 fragt erneut
+    assert c.tooldb.tools[800]["TYPE"] == "drill" and not os.path.exists(f)

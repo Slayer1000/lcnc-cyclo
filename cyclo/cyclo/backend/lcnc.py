@@ -237,16 +237,37 @@ class LinuxCncBackend(Backend):
 
     def jog_cont(self, axis, direction, speed):
         joint, n = self._jog_target(axis)
-        self._jogging = (joint, n)
+        # je Achse merken, wohin gestoppt werden muss (mehrere Achsen gleichzeitig: Gamepad, Tastatur)
+        self._jogging = getattr(self, "_jogging", None) or {}
+        self._jogging[axis] = (joint, n)
         self.cmd.jog(linuxcnc.JOG_CONTINUOUS, joint, n, direction * speed / 60.0)
 
     def jog_incr(self, axis, direction, speed, step):
         joint, n = self._jog_target(axis)
         self.cmd.jog(linuxcnc.JOG_INCREMENT, joint, n, direction * speed / 60.0, step)
 
+    def _stop_target(self, axis):
+        """Stopp-Ziel ohne Moduswechsel: im aktuellen Bewegungsmodus (Teleop: Achse, sonst Gelenk)."""
+        s = self.stat
+        if s.motion_mode == linuxcnc.TRAJ_MODE_TELEOP:
+            return False, axis
+        letter = "XYZABCUVW"[axis]
+        return True, self.axes.index(letter) if letter in self.axes else axis
+
     def jog_stop(self, axis):
-        joint, n = getattr(self, "_jogging", (False, axis))
+        jg = getattr(self, "_jogging", None) or {}
+        joint, n = jg.pop(axis, None) or self._stop_target(axis)
         self.cmd.jog(linuxcnc.JOG_STOP, joint, n)
+        cur = self._stop_target(axis)
+        if cur != (joint, n):                  # Modus inzwischen gewechselt: auch dort stoppen
+            self.cmd.jog(linuxcnc.JOG_STOP, *cur)
+
+    def jog_stop_all(self):
+        """Alle Achsen anhalten (Totmann/Notbremse für Gamepad und Tastatur)."""
+        for letter in self.axes:
+            self.jog_stop("XYZABCUVW".index(letter))
+        for axis in list(getattr(self, "_jogging", None) or {}):
+            self.jog_stop(axis)
 
     def mdi(self, lines):
         """MDI-Sätze nacheinander, ohne auf die Bewegung zu warten: der nächste Satz geht erst raus, wenn

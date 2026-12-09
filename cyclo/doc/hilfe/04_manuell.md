@@ -48,6 +48,22 @@ Funktionsleiste:
 | Bezugspunktverwaltung | springt zur [Bezugspunkttabelle](06_tabellen.md#bezugspunkte) |
 | Parkposition | fährt die [Parkposition](#parkposition) an |
 
+### Pfeiltasten (wie Axis)
+
+In der Betriebsart *Manuell* fahren die Tasten, solange sie gedrückt sind:
+
+| Taste | Achse |
+|---|---|
+| ← / → | X− / X+ |
+| ↑ / ↓ | Y+ / Y− |
+| Bild↑ / Bild↓ | Z+ / Z− |
+| [ / ] | 4. Achse − / + (z. B. B) |
+
+Mit **Umschalt** (wie in Axis) oder **Strg** im Eilgang. Ist im Handbetrieb eine Schrittweite
+gewählt, fährt jeder Tastendruck genau einen Schritt. Loslassen, Fokuswechsel auf ein anderes Fenster,
+ein Dialog oder ein Wechsel der Betriebsart hält an. Hat ein Eingabefeld den Fokus, gehören die Tasten
+dem Feld. Abschaltbar unter *Einstellungen → Bedienung*.
+
 ### Gamepad (Xbox-Controller)
 
 Ein Gamepad verfährt die Maschine in der Betriebsart *Manuell* – bequem, solange keine
@@ -56,7 +72,20 @@ Maschinentastatur mit Handrad da ist. Xbox-Controller gehen per USB, Funkempfän
 
 **Sicherheit:** Gefahren wird nur, solange die **Zustimmtaste (LB)** gehalten wird. Loslassen,
 Wechsel der Betriebsart, Abziehen des Controllers oder ein laufendes Programm/MDI halten sofort an.
-Im Einstellungsfenster fährt die Maschine nie.
+Im Einstellungsfenster fährt die Maschine nie. Außerdem:
+
+- Cyclo fragt den Controller alle 50 ms nach seinem **aktuellen Zustand** (evdev) – ein verlorenes
+  Ereignis kann keine Bewegung mehr „hängen“ lassen. Jeder Stopp wird in den nächsten Takten wiederholt.
+- **Überwachung:** Kommen länger als 0,4 s keine aktuellen Controllerdaten (Oberfläche beschäftigt,
+  Funkverbindung weg), hält Cyclo alle Achsen an und sperrt, bis Zustimmtaste und Sticks einmal
+  losgelassen wurden.
+- Steht in *Gamepad-Belegung* „Nur js-Schnittstelle“, fehlt das Leserecht auf `/dev/input/event*`:
+  `sudo usermod -aG input $USER`, dann neu anmelden.
+
+**Nullpunkt der Sticks:** Unter *Einstellungen → Gamepad-Belegung* zeigt die Zeile neben
+**Nullpunkt setzen** den Ausschlag von LX, LY, RX, RY in Prozent. Steht ein losgelassener Stick nicht
+bei etwa 0 %, Sticks loslassen, **Nullpunkt setzen** drücken und mit OK speichern (gilt je Controller).
+Bleibt ein Stick zittrig, die *Totzone* unter *Einstellungen → Gamepad* erhöhen (Vorgabe 20 %).
 
 | Bedienelement | Standardbelegung |
 |---|---|

@@ -61,13 +61,18 @@ def _options() -> list[Option]:
         Option("gamepad_enable", _t("Gamepad"), _t("Nur mit gehaltener Zustimmtaste verfahren"), True,
                _t("Empfohlen: Bewegungen nur, solange die Zustimmtaste (Standard LB) gedrückt ist – "
                   "loslassen hält sofort an. Aus: jeder Stickausschlag fährt."), requires="gamepad_on"),
-        Option("gamepad_deadzone", _t("Gamepad"), _t("Totzone der Sticks (%)"), 15.0,
+        Option("gamepad_deadzone", _t("Gamepad"), _t("Totzone der Sticks (%)"), 20.0,
                _t("Kleine Ausschläge um die Mitte werden nicht gefahren (Sticks stehen selten genau auf 0)."),
                minimum=0.0, maximum=50.0, requires="gamepad_on"),
         Option("gamepad_device", _t("Gamepad"), _t("Gerät"), "auto",
                _t("„auto“: erster Controller unter /dev/input/js*, sonst fester Pfad, z. B. /dev/input/js1."),
                requires="gamepad_on"),
         Option("gamepad_map", _t("Gamepad"), "", {}, hidden=True),
+        Option("gamepad_cal", _t("Gamepad"), "", {}, hidden=True),
+        Option("key_jog", _t("Bedienung"), _t("Verfahren mit den Pfeiltasten (wie Axis)"), True,
+               _t("Betriebsart Manuell: ←/→ X, ↑/↓ Y, Bild↑/Bild↓ Z, [ / ] 4. Achse – solange gedrückt; "
+                  "mit Umschalt oder Strg im Eilgang. Mit gewählter Schrittweite je Tastendruck ein Schritt. "
+                  "Nicht, während ein Eingabefeld den Fokus hat.")),
         Option("share_host", _t("Tauschlaufwerk"), _t("Server (IP-Adresse)"), "",
                _t("Server mit den NC-Programmen, am besten als IP (z. B. 192.168.21.105) – dann sucht der "
                   "Rechner nicht per Broadcast nach dem Namen. Leer: Tauschlaufwerk aus (bzw. INI [CYCLO] "

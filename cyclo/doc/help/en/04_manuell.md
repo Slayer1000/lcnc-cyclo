@@ -49,6 +49,22 @@ Function bar:
 | Datum management | jumps to the [datum table](06_tabellen.md#bezugspunkte) |
 | Park position | moves to the [park position](#park-position) |
 
+### Arrow keys (as in Axis)
+
+In the *Manual* operating mode the keys move the axes as long as they are held:
+
+| Key | Axis |
+|---|---|
+| ← / → | X− / X+ |
+| ↑ / ↓ | Y+ / Y− |
+| Page Up / Page Down | Z+ / Z− |
+| [ / ] | 4th axis − / + (e.g. B) |
+
+With **Shift** (as in Axis) or **Ctrl** at rapid. If a step size is selected in Manual operation, each
+key press moves exactly one step. Releasing the key, focus moving to another window, a dialog or a
+change of operating mode stops. If an input field has the focus, the keys belong to the field. Can be
+switched off under *Settings → Operation*.
+
 ### Gamepad (Xbox controller)
 
 A gamepad moves the machine in the *Manual* operating mode – convenient as long as there is no
@@ -57,7 +73,19 @@ machine keyboard with a handwheel. Xbox controllers work via USB, wireless adapt
 
 **Safety:** the machine only moves while the **enabling button (LB)** is held. Releasing it,
 changing the operating mode, unplugging the controller or a running program/MDI stops at once.
-The machine never moves while the settings window is open.
+The machine never moves while the settings window is open. In addition:
+
+- Cyclo queries the controller's **current state** every 50 ms (evdev) – a lost event can no longer
+  leave a movement "hanging". Every stop is repeated in the following cycles.
+- **Watchdog:** if there is no current controller data for more than 0.4 s (interface busy, radio link
+  lost), Cyclo stops all axes and locks until the enabling button and sticks have been released once.
+- If *Gamepad assignment* shows "js interface only", read access to `/dev/input/event*` is missing:
+  `sudo usermod -aG input $USER`, then log in again.
+
+**Stick zero point:** under *Settings → Gamepad assignment* the line next to **Set zero point** shows
+the deflection of LX, LY, RX, RY in percent. If a released stick does not show about 0 %, release the
+sticks, press **Set zero point** and save with OK (per controller). If a stick stays jittery, increase
+the *dead zone* under *Settings → Gamepad* (default 20 %).
 
 | Control | Default assignment |
 |---|---|

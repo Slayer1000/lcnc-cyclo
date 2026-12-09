@@ -154,6 +154,16 @@ class GamepadPage(QWidget):
         lay.addWidget(self.status)
         self.view = PadView(pad.state if pad is not None else None)
         lay.addWidget(self.view)
+        self.calibrations = None                 # nach „Nullpunkt setzen“: alle Kalibrierungen
+        crow = QHBoxLayout()
+        self.cal_btn = QPushButton(_t("Nullpunkt setzen"))
+        self.cal_btn.setToolTip(_t("Sticks loslassen, dann drücken: die Ruhelage wird zur Mitte."))
+        self.cal_btn.clicked.connect(self.calibrate)
+        self.live = QLabel()
+        self.live.setStyleSheet("font-family: monospace")
+        crow.addWidget(self.cal_btn)
+        crow.addWidget(self.live, 1)
+        lay.addLayout(crow)
         self.table = QTableWidget(len(gp.FUNCTIONS), 3)
         self.table.setHorizontalHeaderLabels([_t("Funktion"), _t("Belegung"), ""])
         self.table.verticalHeader().hide()
@@ -194,6 +204,7 @@ class GamepadPage(QWidget):
         lay.addWidget(hint)
         self._fill()
         self._update_status()
+        self._live()
         if pad is not None:
             pad.changed.connect(self._changed)
             pad.connected.connect(self._update_status)
@@ -232,7 +243,10 @@ class GamepadPage(QWidget):
                                    "bleibt es leer, Kernelmodul laden: sudo modprobe joydev"))
         else:
             self.status.setText(_t("Verbunden: {0} ({1}, {2} Achsen, {3} Tasten)").format(
-                pad.name, pad.path, pad.axes_count, pad.buttons_count))
+                pad.name, pad.path, pad.axes_count, pad.buttons_count) + (
+                "" if pad.mode == "evdev" else "\n" + _t(
+                    "Nur js-Schnittstelle (kein Leserecht auf /dev/input/event*): Zustand wird nicht "
+                    "zurückgelesen. Abhilfe: sudo usermod -aG input $USER, dann neu anmelden.")))
         self.view.update()
 
     # ---------------------------------------------------------------- Lernen
@@ -248,8 +262,27 @@ class GamepadPage(QWidget):
         self.learning = None
         self._fill()
 
+    def calibrate(self):
+        if self.pad is None or self.pad.fd is None:
+            return
+        self.calibrations = self.pad.calibrate()
+        self._live()
+        self.status.setText(self.status.text().split("\n")[0] + "\n" + _t("Nullpunkt gesetzt – mit OK speichern."))
+
+    def _live(self):
+        st = self.pad.state if self.pad is not None else None
+        if st is None or self.pad.fd is None:
+            self.live.setText("")
+            return
+        parts = []
+        for n, name in ((0, "LX"), (1, "LY"), (3, "RX"), (4, "RY")):
+            if n in st.raw:
+                parts.append(f"{name} {st.deflection(n) * 100:+4.0f}%")
+        self.live.setText("  ".join(parts))
+
     def _changed(self, cid: str, value: float):
         self.view.update()
+        self._live()
         if self.learning and value >= gp.PRESS:
             self.assign(self.learning, cid)
 

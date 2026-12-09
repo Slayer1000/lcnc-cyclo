@@ -107,50 +107,177 @@ def find_devices() -> list[str]:
     return sorted(glob.glob("/dev/input/js*"))
 
 
+# ---------------------------------------------------------------------------- evdev (Zustand abfragen)
+EV_KEY, EV_ABS = 0x01, 0x03
+BTN_MISC, BTN_JOYSTICK, KEY_MAX, ABS_MAX = 0x100, 0x120, 0x2FF, 0x3F
+_ABSINFO = struct.Struct("6i")
+
+
+def _ioc_e(nr: int, size: int) -> int:
+    return (2 << 30) | (size << 16) | (ord("E") << 8) | nr
+
+
+def EVIOCGNAME(n):
+    return _ioc_e(0x06, n)
+
+
+def EVIOCGKEY(n):
+    return _ioc_e(0x18, n)
+
+
+def EVIOCGBIT(ev, n):
+    return _ioc_e(0x20 + ev, n)
+
+
+def EVIOCGABS(code):
+    return _ioc_e(0x40 + code, _ABSINFO.size)
+
+
+def _bits(buf: bytes) -> list[int]:
+    return [i for i in range(len(buf) * 8) if buf[i // 8] >> (i % 8) & 1]
+
+
+def event_node(js_path: str) -> str | None:
+    """Zu /dev/input/jsN das passende /dev/input/eventM (über /sys)."""
+    name = os.path.basename(js_path)
+    for p in sorted(glob.glob(f"/sys/class/input/{name}/device/event*")):
+        dev = "/dev/input/" + os.path.basename(p)
+        if os.path.exists(dev):
+            return dev
+    return None
+
+
+class EvdevReader:
+    """Liest den *aktuellen* Zustand per ioctl (Tasten-Bitmap, Achswerte) – keine Ereignisse, die
+    verloren gehen können. Reihenfolge der Tasten/Achsen wie beim js-Treiber (joydev), damit die
+    Belegung (b4, a0+ …) gleich bleibt."""
+
+    def __init__(self, fd: int, ioctl=None):
+        import fcntl
+
+        self.fd = fd
+        self.ioctl = ioctl or fcntl.ioctl
+        kb = bytearray(KEY_MAX // 8 + 1)
+        self.ioctl(fd, EVIOCGBIT(EV_KEY, len(kb)), kb)
+        keys = [k for k in _bits(kb) if k >= BTN_MISC]
+        self.buttons = [k for k in keys if k >= BTN_JOYSTICK] + [k for k in keys if k < BTN_JOYSTICK]
+        ab = bytearray(ABS_MAX // 8 + 1)
+        self.ioctl(fd, EVIOCGBIT(EV_ABS, len(ab)), ab)
+        self.axes = _bits(ab)
+        self.ranges = {}
+        for i, code in enumerate(self.axes):
+            _v, lo, hi, *_ = self.absinfo(code)
+            self.ranges[i] = (lo, hi)
+
+    def absinfo(self, code):
+        buf = bytearray(_ABSINFO.size)
+        self.ioctl(self.fd, EVIOCGABS(code), buf)
+        return _ABSINFO.unpack(bytes(buf))
+
+    def read(self):
+        """-> ({Tastennr: 0/1}, {Achsnr: Rohwert})"""
+        kb = bytearray(KEY_MAX // 8 + 1)
+        self.ioctl(self.fd, EVIOCGKEY(len(kb)), kb)
+        pressed = set(_bits(kb))
+        buttons = {i: 1 if code in pressed else 0 for i, code in enumerate(self.buttons)}
+        axes = {i: self.absinfo(code)[0] for i, code in enumerate(self.axes)}
+        return buttons, axes
+
+
 class PadState:
-    """Zustand eines Controllers aus Joystick-Ereignissen (ohne Gerät testbar)."""
+    """Zustand eines Controllers (ohne Gerät testbar).
+
+    Achsen werden mit Bereich (lo…hi) und Mitte normiert. Die Mitte ist die Bereichsmitte oder der
+    kalibrierte Nullpunkt (``center``). Trigger (Ruhelage am unteren Anschlag) zählen 0…1.
+    """
 
     def __init__(self):
         self.values: dict[str, float] = {}
         self.rest: dict[int, int] = {}
         self.raw: dict[int, int] = {}
+        self.ranges: dict[int, tuple] = {}
+        self.center: dict[int, float] = {}       # Kalibrierung: Rohwert der Ruhelage je Achse
 
     def clear(self):
         self.values.clear()
         self.raw.clear()
+        self.rest.clear()
+
+    def is_trigger(self, n: int) -> bool:
+        lo, hi = self.ranges.get(n, (-32767, 32767))
+        rest = self.rest.get(n, (lo + hi) / 2)
+        if hi - lo <= 2:                           # Steuerkreuz (-1…1)
+            return False
+        return (lo >= 0 and hi > 1 and rest <= lo + 0.1 * (hi - lo)) or rest <= lo + 0.25 * (hi - lo) - 1
+
+    def set_button(self, n: int, value) -> list[str]:
+        cid = f"b{n}"
+        v = 1.0 if value else 0.0
+        if self.values.get(cid) == v:
+            return []
+        self.values[cid] = v
+        return [cid]
+
+    def set_axis(self, n: int, value: int, lo: int = -32767, hi: int = 32767, init: bool = False) -> list[str]:
+        self.ranges[n] = (lo, hi)
+        if init or n not in self.rest:
+            self.rest[n] = value
+        self.raw[n] = value
+        plus, minus = f"a{n}+", f"a{n}-"
+        if self.is_trigger(n):
+            p, m = max(0.0, min(1.0, (value - lo) / float(hi - lo))), 0.0
+        else:
+            c = self.center.get(n, (lo + hi) / 2.0)
+            c = min(max(c, lo + 1), hi - 1)
+            f = (value - c) / (hi - c) if value >= c else (value - c) / (c - lo)
+            f = max(-1.0, min(1.0, f))
+            p, m = max(f, 0.0), max(-f, 0.0)
+        out = []
+        for cid, v in ((plus, p), (minus, m)):
+            if abs(self.values.get(cid, -1) - v) > 1e-4:
+                self.values[cid] = v
+                out.append(cid)
+        return out
 
     def event(self, etype: int, number: int, value: int) -> list[str]:
-        """Ein Ereignis übernehmen; gibt die geänderten Bedienelemente zurück."""
+        """js-Ereignis übernehmen; gibt die geänderten Bedienelemente zurück."""
         init = bool(etype & JS_EVENT_INIT)
         etype &= ~JS_EVENT_INIT
         if etype == JS_EVENT_BUTTON:
-            cid = f"b{number}"
-            self.values[cid] = 1.0 if value else 0.0
-            return [cid]
-        if etype != JS_EVENT_AXIS:
-            return []
-        if init or number not in self.rest:
-            self.rest[number] = value
-        self.raw[number] = value
-        plus, minus = f"a{number}+", f"a{number}-"
-        if self.rest[number] < -16000:                   # Trigger: Ruhelage am unteren Anschlag
-            self.values[plus] = max(0.0, min(1.0, (value + 32767) / 65534))
-            self.values[minus] = 0.0
-        else:
-            f = max(-1.0, min(1.0, value / 32767))
-            self.values[plus] = max(f, 0.0)
-            self.values[minus] = max(-f, 0.0)
-        return [plus, minus]
+            return self.set_button(number, value)
+        if etype == JS_EVENT_AXIS:
+            return self.set_axis(number, value, init=init)
+        return []
+
+    def calibrate(self) -> dict[int, float]:
+        """Aktuelle Stellung aller Stick-Achsen als Nullpunkt übernehmen."""
+        for n, v in self.raw.items():
+            lo, hi = self.ranges.get(n, (-32767, 32767))
+            if not self.is_trigger(n) and hi - lo > 2:
+                self.center[n] = float(v)
+        for n, v in list(self.raw.items()):        # Werte neu berechnen
+            self.set_axis(n, v, *self.ranges.get(n, (-32767, 32767)))
+        return dict(self.center)
+
+    def deflection(self, n: int) -> float:
+        return self.value(f"a{n}+") - self.value(f"a{n}-")
 
     def value(self, cid: str) -> float:
         return self.values.get(cid, 0.0) if cid else 0.0
 
 
 class Gamepad(QObject):
-    """Liest ``/dev/input/js*`` ereignisgesteuert, erkennt An-/Abstecken."""
+    """Controller lesen und An-/Abstecken erkennen.
+
+    Bevorzugt evdev (``/dev/input/eventN``): der Zustand wird alle 50 ms *abgefragt* – ein verlorenes
+    Ereignis kann so nie eine Bewegung „hängen“ lassen. Ohne Leserecht auf eventN: js-Ereignisse.
+    """
 
     changed = pyqtSignal(str, float)        # Bedienelement, Wert 0…1
     connected = pyqtSignal(bool, str)       # an/ab, Name
+    polled = pyqtSignal()                   # nach jeder Abfrage (evdev) – Takt für die Überwachung
+
+    POLL_MS = 50
 
     def __init__(self, device: str = "auto", parent=None, autostart: bool = True):
         super().__init__(parent)
@@ -158,12 +285,18 @@ class Gamepad(QObject):
         self.fd = None
         self.path = ""
         self.name = ""
+        self.mode = ""                       # "evdev" | "js"
         self.axes_count = 0
         self.buttons_count = 0
         self.state = PadState()
+        self.reader = None
         self.notifier = None
+        self.last_ok = 0.0
+        self.calibrations: dict = {}         # Gerätename -> {Achse: Mitte}
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._tick)
+        self.poll_timer = QTimer(self)
+        self.poll_timer.timeout.connect(self.poll)
         if autostart:
             self.timer.start(1000)
             self._tick()
@@ -172,10 +305,35 @@ class Gamepad(QObject):
         if self.fd is None:
             self.open()
 
+    def fresh(self, max_age: float = 0.3) -> bool:
+        """Zustand aktuell? (js: ereignisgesteuert, gilt als aktuell, solange verbunden)"""
+        if self.fd is None:
+            return False
+        return self.mode == "js" or time.monotonic() - self.last_ok <= max_age
+
     def candidates(self) -> list[str]:
         if self.device and self.device.lower() != "auto":
             return [self.device] if os.path.exists(self.device) else []
         return find_devices()
+
+    def set_calibrations(self, cal: dict):
+        self.calibrations = dict(cal or {})
+        self._apply_calibration()
+
+    def _apply_calibration(self):
+        c = self.calibrations.get(self.name) or {}
+        self.state.center = {int(k): float(v) for k, v in c.items()}
+        for n, v in list(self.state.raw.items()):
+            for cid in self.state.set_axis(n, v, *self.state.ranges.get(n, (-32767, 32767))):
+                self.changed.emit(cid, self.state.value(cid))
+
+    def calibrate(self) -> dict:
+        """Nullpunkt der Sticks = aktuelle Stellung; gibt alle Kalibrierungen (für die Einstellungen) zurück."""
+        centers = self.state.calibrate()
+        self.calibrations[self.name] = {str(k): v for k, v in centers.items()}
+        for cid in list(self.state.values):
+            self.changed.emit(cid, self.state.value(cid))
+        return dict(self.calibrations)
 
     def open(self) -> bool:
         import fcntl
@@ -196,16 +354,52 @@ class Gamepad(QObject):
                 self.buttons_count = buf[0]
             except OSError:
                 self.name = os.path.basename(path)
-            self.fd, self.path = fd, path
+            self.state = self.state if self.state is not None else PadState()
             self.state.clear()
-            self.state.rest.clear()
-            self.notifier = QSocketNotifier(fd, QSocketNotifier.Read, self)
-            self.notifier.activated.connect(self._readable)
+            ev = event_node(path)
+            reader = None
+            if ev:
+                try:
+                    efd = os.open(ev, os.O_RDONLY | os.O_NONBLOCK)
+                    reader = EvdevReader(efd)
+                except OSError:
+                    reader = None
+            if reader is not None:
+                os.close(fd)
+                self.fd, self.path, self.reader, self.mode = reader.fd, ev, reader, "evdev"
+                self.axes_count, self.buttons_count = len(reader.axes), len(reader.buttons)
+                self._apply_calibration()
+                self.poll(init=True)
+                self.poll_timer.start(self.POLL_MS)
+            else:
+                self.fd, self.path, self.mode = fd, path, "js"
+                self._apply_calibration()
+                self.notifier = QSocketNotifier(fd, QSocketNotifier.Read, self)
+                self.notifier.activated.connect(self._readable)
             self.connected.emit(True, self.name)
             return True
         return False
 
+    def poll(self, init: bool = False):
+        if self.reader is None:
+            return
+        try:
+            buttons, axes = self.reader.read()
+        except OSError:
+            self.close()
+            return
+        self.last_ok = time.monotonic()
+        changed = []
+        for n, v in buttons.items():
+            changed += self.state.set_button(n, v)
+        for n, v in axes.items():
+            changed += self.state.set_axis(n, v, *self.reader.ranges[n], init=init)
+        for cid in changed:
+            self.changed.emit(cid, self.state.value(cid))
+        self.polled.emit()
+
     def close(self):
+        self.poll_timer.stop()
         if self.notifier is not None:
             self.notifier.setEnabled(False)
             self.notifier.deleteLater()
@@ -216,8 +410,10 @@ class Gamepad(QObject):
             except OSError:
                 pass
             self.fd = None
+            self.reader = None
             changed = [k for k, v in self.state.values.items() if v]
-            self.state.clear()
+            self.state.values.clear()
+            self.state.raw.clear()
             for cid in changed:
                 self.changed.emit(cid, 0.0)
             self.connected.emit(False, self.name)
@@ -243,27 +439,39 @@ class Gamepad(QObject):
         self.feed(data)
 
     def feed(self, data: bytes):
-        """Rohdaten verarbeiten (auch für Tests ohne Gerät)."""
+        """js-Rohdaten verarbeiten (auch für Tests ohne Gerät)."""
         n = len(data) - len(data) % _EVENT.size
         for off in range(0, n, _EVENT.size):
             _t_ms, value, etype, number = _EVENT.unpack_from(data, off)
             for cid in self.state.event(etype, number, value):
                 self.changed.emit(cid, self.state.value(cid))
+        self.last_ok = time.monotonic()
 
 
 class GamepadJogger:
     """Setzt den Controllerzustand in Tippbewegungen um.
 
-    ``ctrl`` braucht: ``backend`` (jog_cont/jog_incr/jog_stop/poll/abort), ``axes``, ``jog_speed``,
-    ``rapid_mm_min``, ``mode``, ``probe_busy()``, ``notify()``; ``on_manual`` öffnet den Handbetrieb.
+    ``ctrl`` braucht: ``backend`` (jog_cont/jog_incr/jog_stop/jog_stop_all/poll/abort), ``axes``,
+    ``jog_speed``, ``rapid_mm_min``, ``mode``, ``probe_busy()``, ``notify()``.
+
+    Sicherheit:
+    * Bewegung nur mit gehaltener Zustimmtaste (abschaltbar), nur Manuell, Maschine an, Steuerung frei.
+    * Loslassen / Stillstand: jede zuvor gefahrene Achse bekommt Stopp – und kurz danach noch einmal.
+    * Totmann-Überwachung: kommt der Takt (Abfrage des Controllers) länger als ``WATCHDOG`` s nicht,
+      oder ist der Controllerzustand veraltet, wird sofort alles angehalten und gesperrt.
+    * Nach einer Störung (Abziehen, Überwachung) geht es erst weiter, wenn Zustimmtaste und Sticks
+      einmal losgelassen wurden.
     """
 
-    CHANGE = 0.08   # neue Geschwindigkeit erst ab 8 % Änderung senden
+    CHANGE = 0.08     # neue Geschwindigkeit erst ab 8 % Änderung senden
+    WATCHDOG = 0.4    # Sekunden ohne Takt -> Stopp
+    RESTOP = 3        # so viele Takte nach dem Anhalten Stopp wiederholen
 
     def __init__(self, ctrl, state: PadState, mapping: dict | None = None, enable_required: bool = True,
-                 deadzone: float = 0.15, on_manual=None):
+                 deadzone: float = 0.2, on_manual=None, pad=None):
         self.ctrl = ctrl
         self.state = state
+        self.pad = pad
         self.map = dict(DEFAULT_MAP)
         self.map.update(mapping or {})
         self.enable_required = enable_required
@@ -274,6 +482,9 @@ class GamepadJogger:
         self.step_index = STEPS.index(0.1)
         self.sent: dict[int, float] = {}        # Achse -> gesendete Geschwindigkeit (mit Vorzeichen)
         self.pressed: set[str] = set()
+        self.latched = False                    # nach Störung gesperrt bis alles losgelassen
+        self.restop: dict[int, int] = {}        # Achse -> verbleibende Wiederholungen des Stopps
+        self.last_tick = time.monotonic()
 
     # ---------------------------------------------------------------- Einstellungen
     def configure(self, mapping=None, enable_required=None, deadzone=None, active=None):
@@ -286,6 +497,8 @@ class GamepadJogger:
             self.deadzone = max(0.0, min(0.9, float(deadzone)))
         if active is not None:
             self.active = bool(active)
+            if not self.active:
+                self.stop_all()
         self.update()
 
     @property
@@ -306,9 +519,16 @@ class GamepadJogger:
     def _held(self, fn: str) -> bool:
         return self._v(fn) >= PRESS
 
+    def _anything_held(self, slots) -> bool:
+        if self.enable_required:
+            return self._v("enable") >= RELEASE
+        return any(self._analog(s + d) for s, _i, _l in slots for d in "+-")
+
     def allowed(self) -> bool:
         c = self.ctrl
-        if not self.active or self.suspended or c.mode != "manual":
+        if not self.active or self.suspended or self.latched or c.mode != "manual":
+            return False
+        if self.pad is not None and not self.pad.fresh():
             return False
         if self.enable_required and not self._held("enable"):
             return False
@@ -337,13 +557,45 @@ class GamepadJogger:
         return deflection * deflection * (base + fast * (top - base))
 
     # ---------------------------------------------------------------- Ablauf
+    def tick(self):
+        """Zyklisch (Takt der Controllerabfrage bzw. Timer): Überwachung und Nachführen."""
+        now = time.monotonic()
+        late = now - self.last_tick > self.WATCHDOG
+        self.last_tick = now
+        if self.sent and (late or (self.pad is not None and not self.pad.fresh())):
+            self.fault(_t("Gamepad: Überwachung hat angehalten (keine aktuellen Controllerdaten)"))
+        be = self.ctrl.backend
+        for idx in list(self.restop):            # Stopp in den nächsten Takten wiederholen
+            if idx not in self.sent:
+                be.jog_stop(idx)
+                self.restop[idx] -= 1
+                if self.restop[idx] <= 0:
+                    del self.restop[idx]
+            else:
+                del self.restop[idx]
+        self.update()
+
+    def fault(self, text: str | None = None):
+        """Störung: alles anhalten, sperren bis alles losgelassen."""
+        had = bool(self.sent)
+        self.stop_all()
+        try:
+            self.ctrl.backend.jog_stop_all()
+        except AttributeError:
+            pass
+        self.latched = True
+        if text and had:
+            self.ctrl.notify("error", text)
+
     def update(self):
         """Stufenlose Bewegungen nachführen (bei jedem Ereignis und zyklisch aufrufen)."""
         slots = self._axis_slots()
+        be = self.ctrl.backend
+        if self.latched and not self._anything_held(slots):
+            self.latched = False
         if not self.sent and not any(self._analog(s + d) for s, _i, _l in slots for d in "+-"):
             return                                   # nichts ausgelenkt, nichts unterwegs
         ok = self.allowed()
-        be = self.ctrl.backend
         for slot, idx, letter in slots:
             d = self._analog(slot + "+") - self._analog(slot + "-") if ok else 0.0
             want = (1 if d > 0 else -1) * self._speed(letter, abs(d)) if d else 0.0
@@ -352,16 +604,19 @@ class GamepadJogger:
                 if have:
                     be.jog_stop(idx)
                     self.sent.pop(idx, None)
+                    self.restop[idx] = self.RESTOP
                 continue
             if (not have or (want > 0) != (have > 0)
                     or abs(want - have) > self.CHANGE * max(abs(have), 1e-9)):
                 be.jog_cont(idx, 1 if want > 0 else -1, abs(want))
                 self.sent[idx] = want
+                self.restop.pop(idx, None)
 
     def stop_all(self):
         be = self.ctrl.backend
         for idx in list(self.sent):
             be.jog_stop(idx)
+            self.restop[idx] = self.RESTOP
         self.sent.clear()
 
     def changed(self, cid: str):
@@ -383,7 +638,7 @@ class GamepadJogger:
         if self.suspended:
             return
         if fn == "stop":
-            self.stop_all()
+            self.fault()
             if c.mode == "manual" and c.backend.poll().interp != "idle":
                 c.backend.abort()
         elif fn == "manual":

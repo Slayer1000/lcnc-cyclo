@@ -40,6 +40,9 @@ class FakeBackend:
     def abort(self):
         self.calls.append(("abort",))
 
+    def jog_stop_all(self):
+        self.calls.append(("stop_all",))
+
 
 def make(axes="XYZB", **kw):
     be = FakeBackend()
@@ -160,3 +163,171 @@ def test_settings_page_learn():
     page.reset()
     assert page.mapping() == {}
     page.detach()
+
+
+# ---------------------------------------------------------------------------- evdev, Überwachung, Nullpunkt
+class FakeEvdev:
+    """Gerät für EvdevReader: Tasten BTN_A…BTN_THUMBR, Achsen X Y Z RX RY RZ HAT0X HAT0Y (wie xpad)."""
+
+    KEYS = [0x130, 0x131, 0x133, 0x134, 0x136, 0x137, 0x13A, 0x13B, 0x13C, 0x13D, 0x13E]
+    ABS = {0: (-32768, 32767), 1: (-32768, 32767), 2: (0, 1023), 3: (-32768, 32767), 4: (-32768, 32767),
+           5: (0, 1023), 16: (-1, 1), 17: (-1, 1)}
+
+    def __init__(self):
+        self.pressed = set()
+        self.val = {c: (0 if lo < 0 else lo) for c, (lo, _hi) in self.ABS.items()}
+
+    def ioctl(self, fd, req, buf):
+        nr, size = req & 0xFF, (req >> 16) & 0x3FFF
+        if 0x20 <= nr < 0x40:                       # EVIOCGBIT
+            codes = self.KEYS if nr - 0x20 == gp.EV_KEY else list(self.ABS)
+            buf[:] = bytes(size)
+            for c in codes:
+                buf[c // 8] |= 1 << (c % 8)
+        elif nr == 0x18:                            # EVIOCGKEY
+            buf[:] = bytes(size)
+            for c in self.pressed:
+                buf[c // 8] |= 1 << (c % 8)
+        elif nr >= 0x40:                            # EVIOCGABS
+            code = nr - 0x40
+            lo, hi = self.ABS[code]
+            buf[:] = gp._ABSINFO.pack(self.val[code], lo, hi, 16, 128, 0)
+        return 0
+
+
+def make_evdev(**kw):
+    be = FakeBackend()
+    ctrl = SimpleNamespace(backend=be, axes="XYZB", jog_speed=1000.0, rapid_mm_min=10000.0, mode="manual",
+                           probe_busy=lambda: False, notify=lambda k, t: None)
+    dev = FakeEvdev()
+    pad = gp.Gamepad("/nonexistent", autostart=False)
+    pad.reader = gp.EvdevReader(0, ioctl=dev.ioctl)
+    pad.fd, pad.mode, pad.name = 0, "evdev", "Fake"
+    jog = gp.GamepadJogger(ctrl, pad.state, deadzone=0.1, pad=pad, **kw)
+    pad.changed.connect(lambda cid, _v: jog.changed(cid))
+    pad.poll(init=True)
+    return pad, jog, be, dev
+
+
+def test_evdev_state_polling():
+    pad, jog, be, dev = make_evdev()
+    assert len(pad.reader.buttons) == 11 and pad.state.value("a5+") == 0      # RT in Ruhe
+    dev.pressed.add(0x136)                         # LB -> b4
+    dev.val[0] = 32767                             # X+
+    pad.poll()
+    jog.tick()
+    assert be.calls[-1] == ("cont", 0, 1, 1000.0)
+    # Loslassen: es zählt der abgefragte Zustand, nicht ein Ereignis, das verloren gehen könnte
+    dev.pressed.clear()
+    dev.val[0] = 0
+    pad.poll()
+    jog.tick()
+    assert ("stop", 0) in be.calls and not jog.sent
+    n = len(be.calls)
+    jog.tick()
+    jog.tick()
+    assert be.calls[n:] == [("stop", 0), ("stop", 0)]                        # Stopp wiederholt
+
+
+def test_watchdog_and_stale_state():
+    pad, jog, be, dev = make_evdev()
+    dev.pressed.add(0x136)
+    dev.val[1] = -32768                            # Y+
+    pad.poll()
+    jog.tick()
+    assert jog.sent
+    jog.last_tick -= 1.0                           # Takt bleibt aus (Oberfläche hing)
+    jog.tick()
+    assert not jog.sent and jog.latched and ("stop_all",) in be.calls
+    pad.poll()
+    jog.tick()
+    assert not jog.sent                            # gesperrt, solange LB gehalten
+    dev.pressed.clear()
+    pad.poll()
+    jog.tick()
+    dev.pressed.add(0x136)
+    pad.poll()
+    jog.tick()
+    assert jog.sent                                # nach Loslassen und neu Greifen wieder frei
+    pad.last_ok -= 1.0                             # Gerät liefert nichts mehr
+    jog.tick()
+    assert not jog.sent and jog.latched
+
+
+def test_stick_drift_and_calibration():
+    pad, jog, be, dev = make_evdev(enable_required=False)
+    jog.deadzone = 0.05
+    dev.val[3] = 4000                              # rechter Stick steht schief (12 %)
+    pad.poll()
+    jog.tick()
+    assert jog.sent                                # fährt ohne Nullpunkt
+    jog.stop_all()
+    cal = pad.calibrate()
+    assert cal["Fake"]["3"] == 4000.0
+    jog.latched = False
+    pad.poll()
+    jog.tick()
+    assert not jog.sent and abs(pad.state.deflection(3)) < 1e-6
+    dev.val[3] = 32767
+    pad.poll()
+    jog.tick()
+    assert jog.sent[4] > 0                         # B+ voll nach Kalibrierung
+
+
+def test_lcnc_jog_stop_per_axis(monkeypatch):
+    """Mehrere Achsen gleichzeitig: Stopp muss an die richtige Achse gehen (früher: an die zuletzt gestartete)."""
+    fake = SimpleNamespace(INTERP_IDLE=1, INTERP_READING=2, INTERP_PAUSED=3, INTERP_WAITING=4, MODE_MANUAL=1,
+                           MODE_AUTO=2, MODE_MDI=3, TRAJ_MODE_TELEOP=3, JOG_CONTINUOUS=1, JOG_INCREMENT=2,
+                           JOG_STOP=0)
+    monkeypatch.setitem(sys.modules, "linuxcnc", fake)
+    import importlib
+
+    import cyclo.backend.lcnc as lcnc
+    lcnc = importlib.reload(lcnc)
+    be = object.__new__(lcnc.LinuxCncBackend)
+    be.axes = "XYZB"
+    sent = []
+    be.stat = SimpleNamespace(poll=lambda: None, task_mode=1, joints=4, homed=[1, 1, 1, 1], motion_mode=3)
+    be.cmd = SimpleNamespace(jog=lambda *a: sent.append(a), mode=lambda m: None, wait_complete=lambda: None,
+                             teleop_enable=lambda x: None)
+    be.jog_cont(0, 1, 600)
+    be.jog_cont(1, -1, 600)
+    be.jog_stop(0)
+    assert sent[-1] == (0, False, 0)
+    be.jog_stop(1)
+    assert sent[-1] == (0, False, 1)
+    be.jog_stop_all()
+    assert {a[2] for a in sent if a[0] == 0} >= {0, 1, 2, 4}
+    sys.modules.pop("cyclo.backend.lcnc", None)
+
+
+def test_keyjog():
+    from PyQt5.QtCore import QEvent, Qt
+    from PyQt5.QtGui import QKeyEvent
+
+    from cyclo.gui.keyjog import KeyJogger
+
+    be = FakeBackend()
+    ctrl = SimpleNamespace(backend=be, axes="XYZB", jog_speed=1000.0, rapid_mm_min=10000.0, mode="manual",
+                           probe_busy=lambda: False, jog_step=0.0)
+    kj = KeyJogger(ctrl, None)
+    kj.enabled = lambda: True
+
+    def key(k, press=True, mods=Qt.NoModifier, rep=False):
+        return kj.eventFilter(None, QKeyEvent(QEvent.KeyPress if press else QEvent.KeyRelease, k, mods, "", rep))
+
+    assert key(Qt.Key_Right) and be.calls[-1] == ("cont", 0, 1, 1000.0)
+    assert key(Qt.Key_Right, rep=True) and len(be.calls) == 1               # Wiederholung ignoriert
+    assert key(Qt.Key_Up, mods=Qt.ShiftModifier) and be.calls[-1] == ("cont", 1, 1, 10000.0)
+    key(Qt.Key_Right, press=False)
+    assert be.calls[-1] == ("stop", 0)
+    key(Qt.Key_BracketLeft)
+    assert be.calls[-1] == ("cont", 4, -1, 300.0)                           # B: Drehachse
+    ctrl.mode = "program"
+    kj.check()
+    assert ("stop", 1) in be.calls and ("stop", 4) in be.calls and not kj.held
+    assert not key(Qt.Key_Left)                                             # nicht in Programmieren
+    ctrl.mode = "manual"
+    ctrl.jog_step = 0.1
+    key(Qt.Key_PageDown)
+    assert be.calls[-1] == ("incr", 2, -1, 0.1)

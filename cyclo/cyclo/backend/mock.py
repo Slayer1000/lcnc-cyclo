@@ -166,6 +166,9 @@ class MockBackend(Backend):
     def jog_stop(self, axis):
         self._jog.pop(axis, None)
 
+    def jog_stop_all(self):
+        self._jog.clear()
+
     def ini_value(self, section, key, default=None):
         return self.ini.get((section, key), default)
 

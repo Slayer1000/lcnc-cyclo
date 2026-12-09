@@ -1977,6 +1977,8 @@ class SettingsDialog(QDialog):
                 out[k] = w.value()
         if getattr(self, "gamepad_page", None) is not None:
             out["gamepad_map"] = self.gamepad_page.mapping()
+            if self.gamepad_page.calibrations is not None:
+                out["gamepad_cal"] = self.gamepad_page.calibrations
         return out
 
 
@@ -2645,6 +2647,11 @@ class MainWindow(QMainWindow):
             finally:
                 if jog is not None:
                     jog.suspended = False
+                    jog.latched = True          # erst nach Loslassen wieder fahren
+            if not ok and getattr(self, "gamepad", None) is not None:
+                from .. import prefs as _prefs
+
+                self.gamepad.set_calibrations(_prefs.get("gamepad_cal") or {})
             if ok:
                 from .. import prefs
 
@@ -2686,13 +2693,18 @@ class MainWindow(QMainWindow):
         c = self.ctrl
         dev = os.environ.get("CYCLO_GAMEPAD") or prefs.get("gamepad_device") or "auto"
         self.gamepad = gamepad.Gamepad(dev, self)
-        self.gamepad_jog = gamepad.GamepadJogger(c, self.gamepad.state, on_manual=self._gamepad_manual)
+        self.gamepad_jog = gamepad.GamepadJogger(c, self.gamepad.state, on_manual=self._gamepad_manual,
+                                                 pad=self.gamepad)
         self._apply_gamepad_prefs()
         self.gamepad.changed.connect(lambda cid, _v: self.gamepad_jog.changed(cid))
         self.gamepad.connected.connect(self._gamepad_connected)
         self._gamepad_timer = QTimer(self)
-        self._gamepad_timer.timeout.connect(self.gamepad_jog.update)
-        self._gamepad_timer.start(100)
+        self._gamepad_timer.timeout.connect(self.gamepad_jog.tick)
+        self._gamepad_timer.start(50)
+        from .keyjog import KeyJogger
+
+        self.key_jog = KeyJogger(c, self)
+        QApplication.instance().installEventFilter(self.key_jog)
         c.prefsChanged.connect(self._apply_gamepad_prefs)
         if self.gamepad.fd is not None:
             self._gamepad_connected(True, self.gamepad.name)
@@ -2700,6 +2712,7 @@ class MainWindow(QMainWindow):
     def _apply_gamepad_prefs(self):
         from .. import prefs
 
+        self.gamepad.set_calibrations(prefs.get("gamepad_cal") or {})
         self.gamepad_jog.configure(mapping=prefs.get("gamepad_map") or {},
                                    enable_required=prefs.get("gamepad_enable"),
                                    deadzone=float(prefs.get("gamepad_deadzone") or 0) / 100.0,
@@ -2709,7 +2722,7 @@ class MainWindow(QMainWindow):
 
     def _gamepad_connected(self, on, name):
         if not on:
-            self.gamepad_jog.stop_all()
+            self.gamepad_jog.fault(_t("Gamepad getrennt – Bewegung angehalten"))
         if self.gamepad_jog.active:
             self._notify("info", _t("Gamepad verbunden: {0}").format(name) if on else _t("Gamepad getrennt"))
 

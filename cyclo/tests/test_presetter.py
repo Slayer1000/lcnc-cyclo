@@ -146,3 +146,29 @@ def test_controller_asks_for_new_tools(tmp_path, monkeypatch):
     answer[0] = {800: {"NAME": "Domino", "TYPE": "drill", "P": 0}}
     assert c.presetter_check(force=True) == 1 and len(asked) == 2                 # M100 fragt erneut
     assert c.tooldb.tools[800]["TYPE"] == "drill" and not os.path.exists(f)
+
+
+def test_server_only_on_button(tmp_path, monkeypatch):
+    from PyQt5.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    monkeypatch.setenv("HOME", str(tmp_path))
+    from cyclo import prefs
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller
+
+    c = Controller(MockBackend("XYZ"))
+    calls = []
+    monkeypatch.setattr(c, "presetter_remote_sync", lambda force=False: calls.append(force) or True)
+    st = c.backend.poll()
+    c._presetter_remote_step(st)
+    assert calls == []                              # Vorgabe: nicht im Hintergrund
+    c.presetter_read_now()
+    assert calls == [True]                          # Softkey „Messwerte einlesen“
+    prefs.set_many({"share_presetter_auto": True}, prefs.PATH)
+    try:
+        c._remote_next = 0
+        c._presetter_remote_step(st)
+        assert calls == [True, False]
+    finally:
+        prefs.set_many({"share_presetter_auto": False}, prefs.PATH)

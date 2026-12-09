@@ -120,12 +120,14 @@ Legt das Voreinstellgerät seine Dateien auf einem Server ab, holt Cyclo sie üb
 cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Tooltable
 ```
 
-Cyclo sieht dann im Stillstand alle 30 Sekunden auf dem Server nach, holt neue XML-Dateien in den
-lokalen Ordner **Werkzeugvermessung** und übernimmt sie wie oben. Auf dem Server werden geholte
-Dateien nach `importiert/` verschoben; ohne Schreibrechte bleiben sie liegen und werden erst nach einer
-Änderung wieder geholt. **M100** fragt den Server sofort ab. Ist er nicht erreichbar, kommt einmal
-eine Meldung (und eine, wenn er wieder da ist). Einstellungen: *Einstellungen → Tauschlaufwerk*
-(Ordner, Abstand, Verschieben) bzw. INI `[CYCLO] SHARE_PRESETTER`.
+Abgefragt wird der Server **auf Knopfdruck**: Softkey **Messwerte einlesen** in der
+Werkzeugverwaltung oder **M100**. Cyclo holt dann neue XML-Dateien in den lokalen Ordner
+**Werkzeugvermessung** und übernimmt sie wie oben. Auf dem Server werden geholte Dateien nach
+`importiert/` verschoben; ohne Schreibrechte bleiben sie liegen und werden erst nach einer Änderung
+wieder geholt. Wer es lieber automatisch mag: *Einstellungen → Tauschlaufwerk → automatisch im
+Hintergrund nachsehen* – dann zusätzlich im Stillstand alle 30 Sekunden (einstellbar); ist der Server
+nicht erreichbar, kommt einmal eine Meldung. Weitere Einstellungen dort (Ordner, Verschieben) bzw.
+INI `[CYCLO] SHARE_PRESETTER`.
 
 | Eintrag (`[CYCLO]`) | Standard | Bedeutung |
 |---|---|---|

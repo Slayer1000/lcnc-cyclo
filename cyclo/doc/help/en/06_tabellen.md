@@ -120,12 +120,13 @@ If the presetter puts its files on a server, Cyclo fetches them via the
 cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Tooltable
 ```
 
-While the machine is idle, Cyclo then checks the server every 30 seconds, fetches new XML files into
-the local folder **Werkzeugvermessung** and takes them over as described above. On the server, fetched
-files are moved to `importiert/`; without write access they stay there and are only fetched again
-after a change. **M100** queries the server immediately. If it cannot be reached, a message appears
-once (and another one when it is back). Settings: *Settings → Exchange drive* (folder, interval,
-moving) or INI `[CYCLO] SHARE_PRESETTER`.
+The server is queried **at the push of a button**: soft key **Read measurements** in tool management
+or **M100**. Cyclo then fetches new XML files into the local folder **Werkzeugvermessung** and takes
+them over as described above. On the server, fetched files are moved to `importiert/`; without write
+access they stay there and are only fetched again after a change. If you prefer it automatic:
+*Settings → Exchange drive → check automatically in the background* – then additionally every
+30 seconds (adjustable) while idle; if the server cannot be reached, a message appears once. Further
+settings there (folder, moving) or INI `[CYCLO] SHARE_PRESETTER`.
 
 | Entry (`[CYCLO]`) | Default | Meaning |
 |---|---|---|

@@ -112,7 +112,7 @@ Legt das Voreinstellgerät seine Dateien auf einem Server ab, holt Cyclo sie üb
 [Tauschlaufwerk](09_einrichten.md#tauschlaufwerk-server-per-ssh) – ohne eingebundenes Netzlaufwerk:
 
 ```bash
-cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Zoller
+cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Tooltable
 ```
 
 Cyclo sieht dann im Stillstand alle 30 Sekunden auf dem Server nach, holt neue XML-Dateien in den

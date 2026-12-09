@@ -112,7 +112,7 @@ If the presetter puts its files on a server, Cyclo fetches them via the
 [exchange drive](09_einrichten.md#exchange-drive-server-via-ssh) – without a mounted network drive:
 
 ```bash
-cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Zoller
+cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Tooltable
 ```
 
 While the machine is idle, Cyclo then checks the server every 30 seconds, fetches new XML files into

@@ -84,7 +84,7 @@ def _options() -> list[Option]:
                   "reichen völlig."), minimum=0, maximum=1000000),
         Option("share_presetter", _t("Tauschlaufwerk"), _t("Werkzeugvermessung: Ordner auf dem Server"), "",
                _t("Ordner, in den das Voreinstellgerät (Zoller) seine XML-Dateien legt, z. B. "
-                  "/Datenpool/LinuxCNC/Zoller. Neue Messungen werden regelmäßig im Stillstand geholt, in den "
+                  "/Datenpool/LinuxCNC/Tooltable. Neue Messungen werden regelmäßig im Stillstand geholt, in den "
                   "lokalen Ordner Werkzeugvermessung gelegt und wie gewohnt in die Werkzeugtabelle übernommen; "
                   "M100 holt sofort. Leer: INI [CYCLO] SHARE_PRESETTER bzw. aus.")),
         Option("share_presetter_interval", _t("Tauschlaufwerk"), _t("Werkzeugvermessung: alle … Sekunden nachsehen"),

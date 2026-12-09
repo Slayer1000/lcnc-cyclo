@@ -7,7 +7,7 @@
 #   cyclo-tauschlaufwerk --pruefen  Verbindung mit den gespeicherten Einstellungen prüfen
 #   cyclo-tauschlaufwerk --netz     Netzwerk der Steuerung prüfen (nur lesen, ändert nichts)
 #   cyclo-tauschlaufwerk --aus      Tauschlaufwerk abschalten (Einstellung leeren)
-#   cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Zoller
+#   cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Tooltable
 #                                   Messdateien des Voreinstellgeräts von dort holen (Server wie eingerichtet)
 #
 # Legt bei Bedarf einen SSH-Schlüssel an (~/.ssh/id_ed25519), überträgt ihn einmalig auf den

@@ -78,8 +78,10 @@ tool from RT (also over several levels). The translation reports this as a note.
 
 The tool presetter (e.g. Zoller, Haimer etc.) places a file in the folder **Werkzeugvermessung**
 after every measurement (`[CYCLO] PRESETTER_DIR`, default: folder `Werkzeugvermessung` next to the
-INI; the folder is created at start-up). LCNC-Cyclo looks into it every 2 seconds and takes over new
-files **automatically**.
+INI; the folder is created at start-up). Measurements are taken over **at the push of a button**: soft
+key **Read measurements** in tool management or **M100**. With *Settings → Operation → Read tool
+measurements automatically* LCNC-Cyclo additionally looks into it every 2 seconds and takes over new
+files by itself.
 
 Currently the XML format of **Zoller** is supported (the details below refer to it). Other
 manufacturers can be added as long as their device outputs the measured values in a readable format
@@ -123,9 +125,9 @@ cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Tooltable
 The server is queried **at the push of a button**: soft key **Read measurements** in tool management
 or **M100**. Cyclo then fetches new XML files into the local folder **Werkzeugvermessung** and takes
 them over as described above. On the server, fetched files are moved to `importiert/`; without write
-access they stay there and are only fetched again after a change. If you prefer it automatic:
-*Settings → Exchange drive → check automatically in the background* – then additionally every
-30 seconds (adjustable) while idle; if the server cannot be reached, a message appears once. Further
+access they stay there and are only fetched again after a change. With *Read tool measurements
+automatically* (see above) Cyclo additionally queries the server every 30 seconds while idle
+(adjustable under *Settings → Exchange drive*); if the server cannot be reached, a message appears once. Further
 settings there (folder, moving) or INI `[CYCLO] SHARE_PRESETTER`.
 
 | Entry (`[CYCLO]`) | Default | Meaning |

@@ -245,7 +245,13 @@ class Controller(QObject):
         self._home_track(st)
         if getattr(self, "presetter", None) is not None and time.monotonic() >= self._presetter_next:
             self._presetter_next = time.monotonic() + 2.0
-            self.presetter_check(st)
+            from .. import prefs
+
+            # Ordner nur bei „automatisch“ durchsehen; sonst nur M100 (Auslösedatei) bzw. eine Übernahme,
+            # die nach „Messwerte einlesen“ noch auf den Stillstand wartet
+            if (prefs.get("presetter_auto") or self.presetter.trigger_pending()
+                    or getattr(self, "_presetter_waiting", False)):
+                self.presetter_check(st)
             self._presetter_remote_step(st)
         self.stateChanged.emit(st)
 
@@ -581,7 +587,7 @@ class Controller(QObject):
         # nicht, während sich etwas bewegt (auch Tippen): ssh/sftp starten belastet den kleinen Rechner
         self._remote_busy = (st.interp != "idle" or self.probe_busy() or bool(getattr(self, "_scan", None))
                              or abs(getattr(st, "feed_rate", 0.0) or 0.0) > 1.0)
-        if not prefs.get("share_presetter_auto"):
+        if not prefs.get("presetter_auto"):
             return                                   # nur auf Knopfdruck („Messwerte einlesen“, M100)
         if time.monotonic() < getattr(self, "_remote_next", 0.0):
             return

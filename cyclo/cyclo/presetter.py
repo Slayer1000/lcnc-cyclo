@@ -207,6 +207,10 @@ class PresetterWatch:
             pass
         return os.path.isdir(self.folder)
 
+    def trigger_pending(self) -> bool:
+        """M100 hat ausgelöst (ohne die Auslösung zu verbrauchen)."""
+        return os.path.exists(os.path.join(self.folder, TRIGGER))
+
     def triggered(self) -> bool:
         p = os.path.join(self.folder, TRIGGER)
         if os.path.exists(p):

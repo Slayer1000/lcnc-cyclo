@@ -165,10 +165,36 @@ def test_server_only_on_button(tmp_path, monkeypatch):
     assert calls == []                              # Vorgabe: nicht im Hintergrund
     c.presetter_read_now()
     assert calls == [True]                          # Softkey „Messwerte einlesen“
-    prefs.set_many({"share_presetter_auto": True}, prefs.PATH)
+    prefs.set_many({"presetter_auto": True}, prefs.PATH)
     try:
         c._remote_next = 0
         c._presetter_remote_step(st)
         assert calls == [True, False]
     finally:
-        prefs.set_many({"share_presetter_auto": False}, prefs.PATH)
+        prefs.set_many({"presetter_auto": False}, prefs.PATH)
+
+
+def test_folder_only_on_button_or_m100(tmp_path, monkeypatch):
+    from PyQt5.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    monkeypatch.setenv("HOME", str(tmp_path))
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller
+
+    c = Controller(MockBackend("XYZ"))
+    c.presetter_ask = None
+    f = os.path.join(c.presetter.folder, "a.xml")
+    shutil.copy(EXAMPLE, f)
+    old(f)
+    c._presetter_next = 0
+    c._poll()
+    assert os.path.exists(f) and 12 not in c.tooldb.tools      # nicht im Hintergrund
+    open(os.path.join(c.presetter.folder, presetter.TRIGGER), "w").close()   # M100
+    c._presetter_next = 0
+    c._poll()
+    assert not os.path.exists(f) and c.tooldb.tools[12]["L"] == 118.452
+    shutil.copy(EXAMPLE, os.path.join(c.presetter.folder, "b.xml"))
+    old(os.path.join(c.presetter.folder, "b.xml"))
+    c.presetter_read_now()                                     # Softkey „Messwerte einlesen“
+    assert not os.path.exists(os.path.join(c.presetter.folder, "b.xml"))

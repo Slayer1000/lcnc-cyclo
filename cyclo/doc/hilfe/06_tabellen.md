@@ -79,8 +79,10 @@ meldet das als Hinweis.
 Das Werkzeugvoreinstellgerät (z. B. Zoller, Haimer usw.) legt nach jeder Messung eine Datei in den
 Ordner
 **Werkzeugvermessung** (`[CYCLO] PRESETTER_DIR`, Standard: Ordner `Werkzeugvermessung` neben der INI;
-der Ordner wird beim Start angelegt). LCNC-Cyclo schaut alle 2 Sekunden hinein und übernimmt neue Dateien
-**automatisch**.
+der Ordner wird beim Start angelegt). Übernommen wird **auf Knopfdruck**: Softkey **Messwerte
+einlesen** in der Werkzeugverwaltung oder **M100**. Mit *Einstellungen → Bedienung → Werkzeugvermessung
+automatisch einlesen* schaut LCNC-Cyclo zusätzlich alle 2 Sekunden hinein und übernimmt neue Dateien
+selbst.
 
 Derzeit wird das XML-Format von **Zoller** unterstützt (Angaben unten beziehen sich darauf). Andere
 Hersteller lassen sich einbinden, sofern ihr Gerät die Messwerte in einem lesbaren Format ausgibt
@@ -124,9 +126,9 @@ Abgefragt wird der Server **auf Knopfdruck**: Softkey **Messwerte einlesen** in 
 Werkzeugverwaltung oder **M100**. Cyclo holt dann neue XML-Dateien in den lokalen Ordner
 **Werkzeugvermessung** und übernimmt sie wie oben. Auf dem Server werden geholte Dateien nach
 `importiert/` verschoben; ohne Schreibrechte bleiben sie liegen und werden erst nach einer Änderung
-wieder geholt. Wer es lieber automatisch mag: *Einstellungen → Tauschlaufwerk → automatisch im
-Hintergrund nachsehen* – dann zusätzlich im Stillstand alle 30 Sekunden (einstellbar); ist der Server
-nicht erreichbar, kommt einmal eine Meldung. Weitere Einstellungen dort (Ordner, Verschieben) bzw.
+wieder geholt. Mit *Werkzeugvermessung automatisch einlesen* (siehe oben) fragt Cyclo den Server
+zusätzlich im Stillstand alle 30 Sekunden (einstellbar unter *Einstellungen → Tauschlaufwerk*); ist der
+Server nicht erreichbar, kommt einmal eine Meldung. Weitere Einstellungen dort (Ordner, Verschieben) bzw.
 INI `[CYCLO] SHARE_PRESETTER`.
 
 | Eintrag (`[CYCLO]`) | Standard | Bedeutung |

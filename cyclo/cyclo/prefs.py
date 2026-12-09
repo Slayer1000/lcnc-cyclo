@@ -93,18 +93,19 @@ def _options() -> list[Option]:
                   "lokalen Ordner Werkzeugvermessung gelegt und wie gewohnt in die Werkzeugtabelle übernommen. "
                   "Abgefragt wird mit „Messwerte einlesen“ (Werkzeugverwaltung) oder M100. "
                   "Leer: INI [CYCLO] SHARE_PRESETTER bzw. aus.")),
-        Option("share_presetter_auto", _t("Tauschlaufwerk"),
-               _t("Werkzeugvermessung: automatisch im Hintergrund nachsehen"), False,
-               _t("Aus (Vorgabe): der Server wird nur abgefragt, wenn du in der Werkzeugverwaltung "
-                  "„Messwerte einlesen“ drückst oder M100 aufrufst. An: zusätzlich im Stillstand regelmäßig.")),
-        Option("share_presetter_interval", _t("Tauschlaufwerk"), _t("Werkzeugvermessung: alle … Sekunden nachsehen"),
-               30, minimum=5, maximum=3600, requires="share_presetter_auto"),
+        Option("share_presetter_interval", _t("Tauschlaufwerk"),
+               _t("Werkzeugvermessung automatisch: Server alle … Sekunden fragen"),
+               30, minimum=5, maximum=3600, requires="presetter_auto"),
         Option("share_presetter_move", _t("Tauschlaufwerk"),
                _t("Werkzeugvermessung: geholte Dateien auf dem Server nach importiert/ verschieben"), True,
                _t("Wie beim früheren Netzlaufwerk bleibt im Ordner nur, was noch neu ist. Aus: Dateien bleiben "
                   "liegen, Cyclo merkt sich Name, Größe und Zeit und holt sie erst nach einer Änderung wieder.")),
         Option("share_local", _t("Tauschlaufwerk"), _t("Lokaler Ordner für geholte Programme"), "",
                _t("Leer: Ordner „Tauschlaufwerk“ im Programmordner. Gefräst wird immer von dieser lokalen Kopie.")),
+        Option("presetter_auto", _t("Bedienung"), _t("Werkzeugvermessung automatisch einlesen"), False,
+               _t("Aus (Vorgabe): Messdaten vom Voreinstellgerät (Ordner Werkzeugvermessung bzw. Server) werden "
+                  "nur übernommen, wenn du in der Werkzeugverwaltung „Messwerte einlesen“ drückst oder M100 "
+                  "aufrufst. An: zusätzlich im Stillstand im Hintergrund.")),
         Option("show_sysload", _t("Anzeige"), _t("Systemlast unten rechts anzeigen"), False,
                _t("Zeigt unter NC-Stopp die Auslastung der isolierten Echtzeit-Kerne (RT), der Kerne für die "
                   "Oberfläche (GUI) und den belegten Arbeitsspeicher (RAM). Gelb ab 60 %, rot ab 85 %. "

@@ -106,6 +106,22 @@ Werkzeug neu vermessen, die Korrektur mit `G43` (oder erneutem `TOOL CALL`) neu 
 **M100** (aus einem Programm, per MDI oder über den Taster auf der Statusseite) liest sofort ein und
 meldet, was übernommen wurde. Ein Beispiel liegt unter `examples/zoller_beispiel.xml`.
 
+### Messdateien vom Server holen
+
+Legt das Voreinstellgerät seine Dateien auf einem Server ab, holt Cyclo sie über das
+[Tauschlaufwerk](09_einrichten.md#tauschlaufwerk-server-per-ssh) – ohne eingebundenes Netzlaufwerk:
+
+```bash
+cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Zoller
+```
+
+Cyclo sieht dann im Stillstand alle 30 Sekunden auf dem Server nach, holt neue XML-Dateien in den
+lokalen Ordner **Werkzeugvermessung** und übernimmt sie wie oben. Auf dem Server werden geholte
+Dateien nach `importiert/` verschoben; ohne Schreibrechte bleiben sie liegen und werden erst nach einer
+Änderung wieder geholt. **M100** fragt den Server sofort ab. Ist er nicht erreichbar, kommt einmal
+eine Meldung (und eine, wenn er wieder da ist). Einstellungen: *Einstellungen → Tauschlaufwerk*
+(Ordner, Abstand, Verschieben) bzw. INI `[CYCLO] SHARE_PRESETTER`.
+
 | Eintrag (`[CYCLO]`) | Standard | Bedeutung |
 |---|---|---|
 | `PRESETTER_DIR` | `Werkzeugvermessung` | Ordner (relativ zur INI oder absolut); `0` = aus |

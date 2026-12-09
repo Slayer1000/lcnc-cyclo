@@ -264,6 +264,7 @@ server user), checks the folder and enters everything under *Settings → Exchan
 | `cyclo-tauschlaufwerk --pruefen` | test the connection with the saved settings |
 | `cyclo-tauschlaufwerk --netz` | check the control's network (changes nothing) |
 | `cyclo-tauschlaufwerk --aus` | switch the exchange drive off |
+| `cyclo-tauschlaufwerk --zoller <folder>` | fetch the presetter's measurement files from there ([tool measurement](06_tabellen.md#fetching-measurement-files-from-the-server)) |
 
 Enter the server **by IP**, not by name – then there is no name lookup by broadcast. *Settings →
 Exchange drive* also has port, key, bandwidth (default 2000 KByte/s) and the local folder, plus the

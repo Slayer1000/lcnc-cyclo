@@ -7,6 +7,8 @@
 #   cyclo-tauschlaufwerk --pruefen  Verbindung mit den gespeicherten Einstellungen prüfen
 #   cyclo-tauschlaufwerk --netz     Netzwerk der Steuerung prüfen (nur lesen, ändert nichts)
 #   cyclo-tauschlaufwerk --aus      Tauschlaufwerk abschalten (Einstellung leeren)
+#   cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Zoller
+#                                   Messdateien des Voreinstellgeräts von dort holen (Server wie eingerichtet)
 #
 # Legt bei Bedarf einen SSH-Schlüssel an (~/.ssh/id_ed25519), überträgt ihn einmalig auf den
 # Server (dabei wird einmal das Passwort des Server-Benutzers abgefragt) und trägt alles unter
@@ -75,7 +77,8 @@ while [ $# -gt 0 ]; do
     --pruefen) MODE="check" ;;
     --netz) MODE="net" ;;
     --aus) MODE="off" ;;
-    -h|--help) sed -n '3,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --zoller) MODE="zoller"; ZDIR="${2:?Ordner fehlt}"; shift ;;
+    -h|--help) sed -n '3,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) TARGET="$1" ;;
   esac
   shift
@@ -88,7 +91,7 @@ esac
 
 command -v ssh >/dev/null && command -v sftp >/dev/null || die "OpenSSH-Client fehlt (Debian: sudo apt install openssh-client)"
 
-if [ "$MODE" = "check" ]; then
+if [ "$MODE" = "check" ] || [ "$MODE" = "zoller" ]; then
   HOST="$(pref share_host)"; USER_="$(pref share_user)"; DIR="$(pref share_path)"; PORT="$(pref share_port)"
   [ -n "$HOST" ] || die "Kein Tauschlaufwerk eingerichtet"
 else
@@ -121,15 +124,33 @@ if [ "$MODE" = "setup" ]; then
   fi
 fi
 
-info "Teste $T:$DIR"
+info "Teste $T${DIR:+:$DIR}"
 ssh "${SSHO[@]}" "$T" true || die "Anmeldung per Schlüssel geht nicht"
 ok "Anmeldung per Schlüssel"
-QDIR="$(printf '%q' "$DIR")"
-ssh "${SSHO[@]}" "$T" "test -d $QDIR" || die "Ordner $DIR gibt es auf dem Server nicht"
-N="$(ssh "${SSHO[@]}" "$T" "find $QDIR -mindepth 1 -maxdepth 1 | wc -l")"
-ok "Ordner erreichbar ($N Einträge)"
-ssh "${SSHO[@]}" "$T" "command -v find >/dev/null && find $QDIR -maxdepth 0 -printf ok" | grep -q ok \
-  || warn "GNU find fehlt auf dem Server – die Liste im Tauschlaufwerk braucht es"
+if [ -n "$DIR" ]; then
+  QDIR="$(printf '%q' "$DIR")"
+  ssh "${SSHO[@]}" "$T" "test -d $QDIR" || die "Ordner $DIR gibt es auf dem Server nicht"
+  N="$(ssh "${SSHO[@]}" "$T" "find $QDIR -mindepth 1 -maxdepth 1 | wc -l")"
+  ok "Ordner erreichbar ($N Einträge)"
+  ssh "${SSHO[@]}" "$T" "command -v find >/dev/null && find $QDIR -maxdepth 0 -printf ok" | grep -q ok \
+    || warn "GNU find fehlt auf dem Server – die Liste im Tauschlaufwerk braucht es"
+fi
+
+if [ "$MODE" = "zoller" ]; then
+  QZ="$(printf '%q' "$ZDIR")"
+  ssh "${SSHO[@]}" "$T" "test -d $QZ" || die "Ordner $ZDIR gibt es auf dem Server nicht"
+  NZ="$(ssh "${SSHO[@]}" "$T" "find $QZ -maxdepth 1 -iname '*.xml' | wc -l")"
+  ok "Zoller-Ordner erreichbar ($NZ XML-Dateien warten)"
+  ssh "${SSHO[@]}" "$T" "test -w $QZ" || warn "Keine Schreibrechte – Dateien können nicht nach importiert/ verschoben werden"
+  python3 - "$CYCLO_PY" "$ZDIR" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from cyclo import prefs
+prefs.set_many({"share_presetter": sys.argv[2]})
+PY
+  ok "Werkzeugvermessung holt jetzt neue Messungen von $T:$ZDIR"
+  echo "Sie landen im lokalen Ordner Werkzeugvermessung und werden wie gewohnt übernommen (M100 holt sofort)."
+fi
 
 if [ "$MODE" = "setup" ]; then
   set_prefs "$HOST" "$USER_" "$DIR" "$PORT" "$LOCAL"

@@ -259,6 +259,7 @@ Passwort des Server-Benutzers abgefragt), prüft den Ordner und trägt alles unt
 | `cyclo-tauschlaufwerk --pruefen` | Verbindung mit den gespeicherten Einstellungen testen |
 | `cyclo-tauschlaufwerk --netz` | Netzwerk der Steuerung prüfen (ändert nichts) |
 | `cyclo-tauschlaufwerk --aus` | Tauschlaufwerk abschalten |
+| `cyclo-tauschlaufwerk --zoller <ordner>` | Messdateien des Voreinstellgeräts von dort holen ([Werkzeugvermessung](06_tabellen.md#messdateien-vom-server-holen)) |
 
 Den Server **per IP** eintragen, nicht per Name – dann gibt es keine Namenssuche per Rundruf. Unter
 *Einstellungen → Tauschlaufwerk* stehen außerdem Port, Schlüssel, Bandbreite (Vorgabe 2000 KByte/s)

@@ -82,6 +82,17 @@ def _options() -> list[Option]:
         Option("share_limit", _t("Tauschlaufwerk"), _t("Bandbreite begrenzen (KByte/s, 0 = frei)"), 2000,
                _t("Schont Netzwerk und Rechner während der Übertragung. NC-Programme sind klein – 2000 KByte/s "
                   "reichen völlig."), minimum=0, maximum=1000000),
+        Option("share_presetter", _t("Tauschlaufwerk"), _t("Werkzeugvermessung: Ordner auf dem Server"), "",
+               _t("Ordner, in den das Voreinstellgerät (Zoller) seine XML-Dateien legt, z. B. "
+                  "/Datenpool/LinuxCNC/Zoller. Neue Messungen werden regelmäßig im Stillstand geholt, in den "
+                  "lokalen Ordner Werkzeugvermessung gelegt und wie gewohnt in die Werkzeugtabelle übernommen; "
+                  "M100 holt sofort. Leer: INI [CYCLO] SHARE_PRESETTER bzw. aus.")),
+        Option("share_presetter_interval", _t("Tauschlaufwerk"), _t("Werkzeugvermessung: alle … Sekunden nachsehen"),
+               30, minimum=5, maximum=3600),
+        Option("share_presetter_move", _t("Tauschlaufwerk"),
+               _t("Werkzeugvermessung: geholte Dateien auf dem Server nach importiert/ verschieben"), True,
+               _t("Wie beim früheren Netzlaufwerk bleibt im Ordner nur, was noch neu ist. Aus: Dateien bleiben "
+                  "liegen, Cyclo merkt sich Name, Größe und Zeit und holt sie erst nach einer Änderung wieder.")),
         Option("share_local", _t("Tauschlaufwerk"), _t("Lokaler Ordner für geholte Programme"), "",
                _t("Leer: Ordner „Tauschlaufwerk“ im Programmordner. Gefräst wird immer von dieser lokalen Kopie.")),
         Option("show_sysload", _t("Anzeige"), _t("Systemlast unten rechts anzeigen"), False,

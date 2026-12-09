@@ -24,6 +24,7 @@ class FakeServer:
     def __init__(self, root):
         self.root = root
         self.cmds = []
+        self.readonly = False
 
     def run(self, cmd, capture_output=True, text=True, timeout=None):
         self.cmds.append(cmd)
@@ -39,8 +40,21 @@ class FakeServer:
                 kind = "d" if os.path.isdir(os.path.join(path, n)) else "f"
                 lines.append(f"{kind}\t{st.st_size}\t{st.st_mtime}\t{n}")
             return SimpleNamespace(returncode=0, stdout="\n".join(lines) + "\n", stderr="")
-        if remote[0] == "mv":
-            os.replace(remote[2], remote[3])
+        if remote[0] in ("mv", "mkdir"):
+            if self.readonly:
+                return SimpleNamespace(returncode=1, stdout="", stderr="Permission denied\n")
+            parts, cur = [], []
+            for tok in remote + ["&&"]:
+                if tok == "&&":
+                    parts.append(cur)
+                    cur = []
+                else:
+                    cur.append(tok)
+            for a in parts:
+                if a[0] == "mkdir":
+                    os.makedirs(a[-1], exist_ok=True)
+                else:
+                    os.replace(a[-2], a[-1])
             return SimpleNamespace(returncode=0, stdout="", stderr="")
         raise AssertionError(remote)
 
@@ -193,6 +207,37 @@ def test_share_view(server, monkeypatch):
     v.go_up()
     wait()
     assert v.rel == ""
+
+
+ZOLLER = ("<Data><Tool><TNo>12</TNo><Description>Test</Description><MeasureResult><FieldBaseName>Z"
+          "</FieldBaseName><CalculatedActualRD>{0}</CalculatedActualRD></MeasureResult></Tool></Data>")
+
+
+def test_remote_inbox(tmp_path, server):
+    srv, share, c = server
+    zdir = tmp_path / "server" / "Zoller"
+    zdir.mkdir()
+    (zdir / "T12.xml").write_text(ZOLLER.format(132.788))
+    (zdir / "notiz.txt").write_text("x")
+    (zdir / "frisch.xml").write_text(ZOLLER.format(1))            # wird evtl. noch geschrieben
+    old = time.time() - 60
+    os.utime(zdir / "T12.xml", (old, old))
+    local = tmp_path / "Werkzeugvermessung"
+    inbox = ns.RemoteInbox(c, str(zdir), str(local), str(tmp_path / "state.json"))
+    got = inbox.sync()
+    assert got == [str(local / "T12.xml")] and "132.788" in (local / "T12.xml").read_text()
+    assert not (zdir / "T12.xml").exists() and len(os.listdir(zdir / "importiert")) == 1
+    assert inbox.sync() == []                                    # nichts Neues
+    # nur lesbar: Datei bleibt liegen, wird gemerkt und erst nach Änderung wieder geholt
+    srv.readonly = True
+    (zdir / "T5.xml").write_text(ZOLLER.format(50))
+    os.utime(zdir / "T5.xml", (old, old))
+    assert [os.path.basename(p) for p in inbox.sync()] == ["T5.xml"]
+    assert inbox.sync() == []
+    (zdir / "T5.xml").write_text(ZOLLER.format(51.5))
+    os.utime(zdir / "T5.xml", (old + 5, old + 5))
+    assert [os.path.basename(p) for p in inbox.sync()] == ["T5.xml"]
+    assert "51.5" in (local / "T5.xml").read_text()
 
 
 @pytest.mark.skipif(not os.environ.get("CYCLO_TEST_SSH"), reason="kein sshd (CYCLO_TEST_SSH=benutzer@host:port)")

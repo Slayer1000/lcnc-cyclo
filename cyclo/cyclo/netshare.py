@@ -148,8 +148,8 @@ class Client:
         return cmd + [s.target]
 
     # ------------------------------------------------------------------ Auflisten
-    def listdir(self, rel: str = "") -> list[Entry]:
-        path = remote_join(self.share.path, rel) or "."
+    def listdir(self, rel: str = "", absolute: str | None = None) -> list[Entry]:
+        path = absolute or remote_join(self.share.path, rel) or "."
         cmd = self.ssh_cmd(f"find {shlex.quote(path)} -mindepth 1 -maxdepth 1 -printf '%y\\t%s\\t%T@\\t%f\\n'")
         try:
             r = self.run(cmd, capture_output=True, text=True, timeout=TIMEOUT + 4)
@@ -161,7 +161,8 @@ class Client:
             raise ShareError((r.stderr or "").strip().splitlines()[-1] if (r.stderr or "").strip()
                              else f"ssh {r.returncode}")
         entries = parse_listing(r.stdout)
-        self.compare(entries, rel)
+        if absolute is None:
+            self.compare(entries, rel)
         return entries
 
     def compare(self, entries: list[Entry], rel: str = ""):
@@ -201,16 +202,29 @@ class Client:
     def get(self, rel: str, busy=None) -> str:
         """Datei ``rel`` (relativ zum Serverordner) holen; gibt den lokalen Pfad zurück."""
         s = self.share
-        dst = os.path.join(s.local, rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        return self.get_file(remote_join(s.path, rel), os.path.join(s.local, rel), busy)
+
+    def get_file(self, remote: str, dst: str, busy=None) -> str:
+        """Datei mit absolutem Serverpfad nach ``dst`` holen (erst temporär, dann umbenennen)."""
+        os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
         tmp = dst + ".cyclo-tmp"
         try:
-            self._transfer(f"get -p {_sftp_quote(remote_join(s.path, rel))} {_sftp_quote(tmp)}\n", busy)
+            self._transfer(f"get -p {_sftp_quote(remote)} {_sftp_quote(tmp)}\n", busy)
             os.replace(tmp, dst)
         finally:
             if os.path.exists(tmp):
                 os.unlink(tmp)
         return dst
+
+    def move_remote(self, remote: str, folder: str, new_name: str) -> bool:
+        """Datei auf dem Server in ``folder`` verschieben (Ordner wird angelegt). False, wenn das nicht geht."""
+        q = shlex.quote
+        cmd = f"mkdir -p {q(folder)} && mv -f {q(remote)} {q(remote_join(folder, new_name))}"
+        try:
+            r = self.run(self.ssh_cmd(cmd), capture_output=True, text=True, timeout=TIMEOUT + 4)
+        except (subprocess.TimeoutExpired, OSError):
+            return False
+        return r.returncode == 0
 
     def put(self, local_path: str, rel: str, busy=None):
         """Lokale Datei als ``rel`` auf den Server schreiben (erst temporär, dann umbenennen)."""
@@ -227,3 +241,67 @@ class Client:
         """Verbindung prüfen; Text für die Anzeige."""
         n = len(self.listdir(""))
         return f"{self.share.target}:{self.share.path} – {n}"
+
+
+class RemoteInbox:
+    """Eingangsordner auf dem Server (z. B. Zoller-Messdateien) in einen lokalen Ordner spiegeln.
+
+    Neue bzw. geänderte Dateien mit passender Endung werden geholt und danach auf dem Server nach
+    ``importiert/`` verschoben (wie früher beim eingebundenen Laufwerk). Geht das Verschieben nicht
+    (nur Leserechte) oder ist es abgeschaltet, merkt sich die Oberfläche Name, Größe und Zeit und holt
+    die Datei erst nach einer Änderung wieder.
+    """
+
+    MIN_AGE = 3.0     # Sekunden: jüngere Dateien schreibt das Gerät evtl. noch
+
+    def __init__(self, client: Client, remote_dir: str, local_dir: str, state_file: str, move: bool = True,
+                 ext: tuple = (".xml",)):
+        self.client = client
+        self.remote_dir = remote_dir.rstrip("/") or "/"
+        self.local_dir = local_dir
+        self.state_file = state_file
+        self.move = move
+        self.ext = ext
+
+    def _load(self) -> dict:
+        try:
+            import json
+            with open(self.state_file, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return {}
+
+    def _save(self, seen: dict):
+        import json
+        try:
+            with open(self.state_file, "w", encoding="utf-8") as f:
+                json.dump(seen, f)
+        except OSError:
+            pass
+
+    def sync(self, busy=None) -> list[str]:
+        """Neue Dateien holen; gibt die lokalen Pfade zurück."""
+        seen = self._load()
+        now = time.time()
+        got = []
+        names = set()
+        for e in self.client.listdir(absolute=self.remote_dir):
+            if e.is_dir or not e.name.lower().endswith(self.ext):
+                continue
+            names.add(e.name)
+            key = [e.size, e.mtime]
+            if seen.get(e.name) == key or now - e.mtime < self.MIN_AGE:
+                continue
+            remote = remote_join(self.remote_dir, e.name)
+            got.append(self.client.get_file(remote, os.path.join(self.local_dir, e.name), busy))
+            stamp = time.strftime("%Y%m%d-%H%M%S_")
+            if self.move and self.client.move_remote(remote, remote_join(self.remote_dir, "importiert"),
+                                                     stamp + e.name):
+                seen.pop(e.name, None)
+            else:
+                seen[e.name] = key
+            self._save(seen)
+        for n in [n for n in seen if n not in names]:     # auf dem Server verschwunden
+            seen.pop(n)
+        self._save(seen)
+        return got

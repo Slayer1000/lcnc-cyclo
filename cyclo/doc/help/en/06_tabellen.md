@@ -106,6 +106,22 @@ again, reactivate the compensation with `G43` (or another `TOOL CALL`).
 **M100** (from a program, via MDI or with the button on the status page) reads in immediately and
 reports what was taken over. An example is in `examples/zoller_beispiel.xml`.
 
+### Fetching measurement files from the server
+
+If the presetter puts its files on a server, Cyclo fetches them via the
+[exchange drive](09_einrichten.md#exchange-drive-server-via-ssh) – without a mounted network drive:
+
+```bash
+cyclo-tauschlaufwerk --zoller /Datenpool/LinuxCNC/Zoller
+```
+
+While the machine is idle, Cyclo then checks the server every 30 seconds, fetches new XML files into
+the local folder **Werkzeugvermessung** and takes them over as described above. On the server, fetched
+files are moved to `importiert/`; without write access they stay there and are only fetched again
+after a change. **M100** queries the server immediately. If it cannot be reached, a message appears
+once (and another one when it is back). Settings: *Settings → Exchange drive* (folder, interval,
+moving) or INI `[CYCLO] SHARE_PRESETTER`.
+
 | Entry (`[CYCLO]`) | Default | Meaning |
 |---|---|---|
 | `PRESETTER_DIR` | `Werkzeugvermessung` | folder (relative to the INI or absolute); `0` = off |

@@ -246,6 +246,7 @@ class Controller(QObject):
         if getattr(self, "presetter", None) is not None and time.monotonic() >= self._presetter_next:
             self._presetter_next = time.monotonic() + 2.0
             self.presetter_check(st)
+            self._presetter_remote_step(st)
         self.stateChanged.emit(st)
 
     def _auto_g43(self, st):
@@ -483,6 +484,8 @@ class Controller(QObject):
             return 0
         if w.triggered():
             force = True
+            if self.presetter_remote_sync(force=True):   # erst vom Server holen, danach einlesen
+                return 0
         files = w.pending()
         if not files:
             if force:
@@ -520,6 +523,65 @@ class Controller(QObject):
             if cur is not None and any(r.startswith(f"T{cur} ") for r in msgs):
                 self.notify("info", _t("Das eingewechselte Werkzeug wurde neu vermessen – Korrektur mit G43 neu aktivieren"))
         return n
+
+    # Werkzeugvermessung vom Server (Tauschlaufwerk) ------------------------------
+    def presetter_remote(self):
+        """``netshare.RemoteInbox`` für den Zoller-Ordner auf dem Server, oder None."""
+        from .. import netshare, prefs
+
+        w = getattr(self, "presetter", None)
+        if w is None:
+            return None
+        share = self.share()
+        folder = str(prefs.get("share_presetter") or "").strip() or \
+            str(self.backend.ini_value("CYCLO", "SHARE_PRESETTER", "") or "").strip()
+        if not share.host or not folder:
+            return None
+        return netshare.RemoteInbox(netshare.Client(share), folder, w.folder,
+                                    os.path.join(self.work_dir, "werkzeugvermessung_server.json"),
+                                    move=bool(prefs.get("share_presetter_move")))
+
+    def _presetter_remote_step(self, st):
+        from .. import prefs
+
+        self._remote_busy = st.interp != "idle" or self.probe_busy() or bool(getattr(self, "_scan", None))
+        if time.monotonic() < getattr(self, "_remote_next", 0.0):
+            return
+        try:
+            every = max(5, int(prefs.get("share_presetter_interval") or 30))
+        except (TypeError, ValueError):
+            every = 30
+        self._remote_next = time.monotonic() + every
+        if not self._remote_busy:
+            self.presetter_remote_sync()
+
+    def presetter_remote_sync(self, force=False) -> bool:
+        """Zoller-Ordner auf dem Server im Hintergrund abholen. True, wenn eine Abfrage gestartet wurde."""
+        from .sharews import _Job
+
+        inbox = self.presetter_remote()
+        if inbox is None or getattr(self, "_remote_job", None) is not None:
+            return False
+        if force and getattr(self, "_remote_busy", False):
+            self.notify("info", _t("Werkzeugvermessung: Server erst im Stillstand abfragen"))
+            return False
+        job = self._remote_job = _Job()
+
+        def done(paths, err):
+            self._remote_job = None
+            if err:
+                if force or not getattr(self, "_remote_err", None):
+                    self.notify("error", _t("Werkzeugvermessung vom Server: {0}").format(err))
+                self._remote_err = err
+            else:
+                if getattr(self, "_remote_err", None):
+                    self.notify("info", _t("Werkzeugvermessung: Server wieder erreichbar"))
+                self._remote_err = None
+            if paths or force:
+                self.presetter_check(force=force)
+        job.done.connect(done)
+        job.start(lambda: inbox.sync(busy=lambda: getattr(self, "_remote_busy", False)))
+        return True
 
     def save_fixture(self):
         try:

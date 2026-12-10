@@ -145,6 +145,11 @@ Die Platztabelle hat die Plätze 1 … `POCKETS` (Standard 99). Jedem Platz kann
 Datenbank zugeordnet werden (Doppelklick oder *Werkzeug zuweisen…*, *Platz leeren*). Ein Werkzeug
 steht höchstens auf einem Platz.
 
+**Werkzeug einwechseln** wechselt das Werkzeug des gewählten Platzes ein und schaltet die
+Längenkorrektur ein (`T7 M6 G43` für Platz 7) – ohne Umweg über MDI. Vorher kommt eine Rückfrage;
+ist das Werkzeug schon in der Spindel, wird nur `G43` gesetzt. Geht nur mit eingeschalteter Maschine,
+wenn nichts läuft und die Werkzeugdaten gespeichert sind.
+
 **Die Platznummer ist die Werkzeugnummer für LinuxCNC.** Beim Übersetzen wird aus
 `TOOL CALL 9952 Z` → `T7 M6` und `G43 H7`, wenn Werkzeug 9952 auf Platz 7 steht. Werkzeuge ohne
 Platz ergeben eine Fehlermeldung. Das gilt für Wechsler und für Handwechsel gleichermaßen – beim

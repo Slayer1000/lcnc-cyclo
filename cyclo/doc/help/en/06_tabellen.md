@@ -144,6 +144,11 @@ The pocket table has the pockets 1 … `POCKETS` (default 99). A tool from the d
 assigned to every pocket (double-click or *Assign tool…*, *Clear pocket*). A tool is in one pocket
 at most.
 
+**Load tool** loads the tool of the selected pocket and switches on length compensation
+(`T7 M6 G43` for pocket 7) – without going through MDI. A confirmation comes first; if the tool is
+already in the spindle, only `G43` is set. Only with the machine switched on, nothing running and the
+tool data saved.
+
 **The pocket number is the tool number for LinuxCNC.** During translation
 `TOOL CALL 9952 Z` becomes `T7 M6` and `G43 H7` if tool 9952 is in pocket 7. Tools without a pocket
 cause an error message. This applies to tool changers and manual changes alike – with a manual

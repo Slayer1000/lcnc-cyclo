@@ -198,3 +198,38 @@ def test_folder_only_on_button_or_m100(tmp_path, monkeypatch):
     old(os.path.join(c.presetter.folder, "b.xml"))
     c.presetter_read_now()                                     # Softkey „Messwerte einlesen“
     assert not os.path.exists(os.path.join(c.presetter.folder, "b.xml"))
+
+
+_APP = None
+
+
+def test_pocket_tool_change(tmp_path, monkeypatch):
+    global _APP
+    from PyQt5.QtWidgets import QApplication, QMessageBox
+
+    _APP = QApplication.instance() or QApplication([])
+    monkeypatch.setenv("HOME", str(tmp_path))
+    from cyclo.backend.mock import MockBackend
+    from cyclo.gui.mainwindow import Controller, MainWindow
+    from cyclo.tooldb import new_tool
+
+    c = Controller(MockBackend("XYZ"))
+    w = MainWindow(c)
+    c.tooldb.add(new_tool(9952, NAME="Fraeser"))
+    c.tooldb.assign(7, 9952)
+    c.tooldb_dirty = False
+    sent, notes = [], []
+    monkeypatch.setattr(c.backend, "mdi", lambda lines: sent.append(list(lines)))
+    monkeypatch.setattr(c, "notify", lambda k, t: notes.append((k, t)))
+    monkeypatch.setattr(QMessageBox, "question", staticmethod(lambda *a, **k: QMessageBox.Yes))
+    w.pocket_ws.fill()
+    w.pocket_ws.table.setCurrentCell(6, 0)
+    c.backend.state.machine_on = False
+    w._pocket_tool_change()
+    assert not sent and notes[-1][0] == "error"
+    c.backend.state.machine_on = True
+    w._pocket_tool_change()
+    assert sent[-1] == ["T7 M6 G43"]
+    w.pocket_ws.table.setCurrentCell(2, 0)                 # leerer Platz
+    w._pocket_tool_change()
+    assert len(sent) == 1 and notes[-1][0] == "error"

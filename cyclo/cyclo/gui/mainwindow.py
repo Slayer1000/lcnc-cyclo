@@ -2110,6 +2110,8 @@ class MainWindow(QMainWindow):
                                       fbutton(_t("Werkzeug\nzuweisen…"), lambda: self.pocket_ws.assign()),
                                       fbutton(_t("Platz leeren"), self.pocket_ws.clear),
                                       None,
+                                      fbutton(_t("Werkzeug\neinwechseln"), self._pocket_tool_change),
+                                      None,
                                       fbutton(_t("Verwerfen"), self.tool_ws.reload),
                                       fbutton(_t("Speichern"), self.tool_ws.save),
                                   ]),
@@ -2409,6 +2411,37 @@ class MainWindow(QMainWindow):
             c.notify("error", _t('Werkzeug {0} ist keinem Platz zugeordnet (Tabellen → Platztabelle)').format(t))
             return
         c.backend.mdi([f"T{p} M6 G43"])
+
+    def _pocket_tool_change(self):
+        """Platztabelle: Werkzeug des gewählten Platzes einwechseln, mit Längenkorrektur (T… M6 G43)."""
+        c = self.ctrl
+        p = self.pocket_ws.selected_pocket()
+        t = c.tooldb.pockets.get(p) if p else None
+        if t is None:
+            c.notify("error", _t("Platz wählen, auf dem ein Werkzeug steht"))
+            return
+        st = c.backend.poll()
+        if not st.machine_on:
+            c.notify("error", _t("Maschine nicht eingeschaltet"))
+            return
+        if st.interp != "idle" or c.probe_busy():
+            c.notify("error", _t("Steuerung arbeitet – Werkzeugwechsel jetzt nicht möglich"))
+            return
+        if getattr(c, "tooldb_dirty", False):
+            c.notify("error", _t("Werkzeugdaten erst speichern – sonst kennt LinuxCNC die Änderung nicht"))
+            return
+        name = (c.tooldb.tools.get(t) or {}).get("NAME", "")
+        if st.tool == p:
+            text = _t("T{0} „{1}“ (Platz {2}) ist schon eingewechselt.\n\nNur die Längenkorrektur (G43) "
+                      "einschalten?").format(t, name, p)
+            lines = ["G43"]
+        else:
+            text = _t("T{0} „{1}“ von Platz {2} einwechseln und Längenkorrektur einschalten?\n\n"
+                      "T{2} M6 G43 – die Maschine fährt dafür gegebenenfalls zum Werkzeugwechsel.").format(t, name, p)
+            lines = [f"T{p} M6 G43"]
+        if QMessageBox.question(self, _t("Werkzeug einwechseln"), text) != QMessageBox.Yes:
+            return
+        c.backend.mdi(lines)
 
     def _probe_tool_change(self):
         c = self.ctrl

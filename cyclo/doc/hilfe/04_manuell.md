@@ -34,7 +34,10 @@ Referenzfahrt beim nächsten Einschalten kurz.
   *REFIST* (Maschinenkoordinaten), *RESTW* (Restweg). Oben steht der aktive Bezugspunkt, z. B.
   `⌖ 0 (G54)`. Darunter Werkzeug, Länge, Drehzahl, Vorschub.
 * **Status** – Programm, Zustand, Betriebsart, Bezugspunkt, Overrides, TCPM; Reiter POS, TOOL, CYC/GM.
-* **Simulation** – folgt der Maschine.
+* **Simulation** – folgt der Maschine und zeigt die **Werkzeugwege des Programms aus Programmlauf**
+  (das Programm, das mit NC-Start laufen würde), am aktiven Bezugspunkt. So siehst du beim Verfahren,
+  ob die Bahn Spannschrauben, Pratzen oder den Schraubstock trifft. Ein- und ausblenden: *Ansicht ▾ →
+  Werkzeugwege*.
 
 Funktionsleiste:
 

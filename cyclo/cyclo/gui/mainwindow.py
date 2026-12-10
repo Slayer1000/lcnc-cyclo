@@ -2190,6 +2190,11 @@ class MainWindow(QMainWindow):
         pos_hand = PositionsWS(c)
         sim_hand = SimulationWS(c, follow_machine=True)
         sim_hand.title = _t("Simulation")
+        # zeigt die Werkzeugwege des Programms aus Programmlauf: beim Verfahren sehen, wo es langgeht
+        # (Spannschrauben, Pratzen …)
+        self.hand_sim = sim_hand
+        if getattr(c, "run_doc", None) is not None:
+            sim_hand.set_program(c.run_doc)
         self.mdi_ws = ProgramWS(c)
         self.mdi_ws.set_outline_enabled(False)
         self.mdi_ws.title = "MDI"
@@ -2542,6 +2547,8 @@ class MainWindow(QMainWindow):
     def _on_run_doc(self, doc):
         self.run_ws.set_document(doc)
         self.run_sim.set_program(doc)
+        if getattr(self, "hand_sim", None) is not None:
+            self.hand_sim.set_program(doc)
 
     def _on_compiled(self, doc):
         if doc is self.ctrl.current_doc:
@@ -2551,6 +2558,8 @@ class MainWindow(QMainWindow):
             self.mdi_ws.show_result(doc.result)
         if doc is self.ctrl.run_doc:
             self.run_sim.set_program(doc)
+            if getattr(self, "hand_sim", None) is not None:
+                self.hand_sim.set_program(doc)
 
     def _on_state(self, st):
         for w in self.state_listeners:

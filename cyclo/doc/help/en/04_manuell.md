@@ -35,7 +35,9 @@ time the machine is switched on.
   *NOML*, *RFACTL* (machine coordinates), *DIST* (distance to go). The active datum is shown at the
   top, e.g. `⌖ 0 (G54)`. Below it tool, length, spindle speed, feed rate.
 * **Status** – program, state, operating mode, datum, overrides, TCPM; tabs POS, TOOL, CYC/GM.
-* **Simulation** – follows the machine.
+* **Simulation** – follows the machine and shows the **toolpaths of the program from Program run**
+  (the program that NC start would run), at the active datum. So while jogging you can see whether the
+  path hits clamping screws, clamps or the vise. Show/hide: *View ▾ → Tool paths*.
 
 Function bar:
 

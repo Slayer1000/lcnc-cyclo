@@ -1314,7 +1314,8 @@ class Controller(QObject):
             return [c.strip() for c in v.split(";") if c.strip()]
         return {"ready": iv("PROBE_READY_PIN"), "battery": iv("PROBE_BATTERY_PIN"), "error": iv("PROBE_ERROR_PIN"),
                 "signal": iv("PROBE_ON_PIN") or iv("PROBE_ON_SIGNAL"), "on": cmds(iv("PROBE_ON_MDI")), "off": cmds(iv("PROBE_OFF_MDI")),
-                "timeout": num("PROBE_ON_TIMEOUT", 4), "wait": num("PROBE_ON_WAIT", 1),
+                "timeout": num("PROBE_ON_TIMEOUT", 8), "wait": num("PROBE_ON_WAIT", 1),
+                "settle": num("PROBE_ON_SETTLE", 1),
                 "off_delay": num("PROBE_OFF_DELAY", 60), "input": iv("PROBE_INPUT_PIN", "motion.probe-input")}
 
     def _probe_pin(self, name):
@@ -1378,35 +1379,79 @@ class Controller(QObject):
                            "bzw. PROBE_ON_MDI) – bitte von Hand einschalten"))
             return False
         if auto and can_switch:
-            # aus (oder Zustand unbekannt): einschalten; ohne Bereit-Eingang nur kurz warten
+            # aus (oder Zustand unbekannt): einschalten, auf „bereit“ warten, kurz beruhigen lassen und
+            # warten, bis der Tastereingang frei ist – dann startet das Antasten von selbst
             self._probe_switch(hw, True)
-            limit = hw["timeout"] if ready is False else hw["wait"]
-            self._probe_wait = {"until": time.monotonic() + max(limit, 0.0), "then": then,
-                                "need_ready": ready is False}
-            if ready is False:
-                self.notify("info", _t("Funktaster wird eingeschaltet …"))
+            self._probe_last = time.monotonic()
+            now = time.monotonic()
+            first = now + (hw["wait"] if ready is not False else 0.0)
+            self._probe_wait = {"start": first, "until": first + max(hw["timeout"], 1.0), "then": then,
+                                "need_ready": ready is False, "settle": None, "hw": hw}
+            self.notify("info", _t("Funktaster wird eingeschaltet – Antasten startet, sobald er bereit ist …"))
             return True
         return then() is not False
 
     def _probe_wait_step(self, st):
         w = getattr(self, "_probe_wait", None)
         if not w:
+            self._probe_auto_on_step(st)
             self._probe_off_step(st)
             return
         if st.estop or not st.machine_on:
             self._probe_wait = None
             self._probe_abort(_t("Antasten abgebrochen: Maschine aus"))
             return
-        if self.backend.mdi_busy() or st.interp != "idle":
+        now = time.monotonic()
+        hw = w["hw"]
+        busy = self.backend.mdi_busy() or st.interp != "idle"   # Einschalt-MDI läuft noch
+        ready = self.probe_ready() if w["need_ready"] else True
+        if not busy and now >= w["start"] and ready:
+            if w["settle"] is None:                    # bereit gemeldet: Taster kurz beruhigen lassen
+                w["settle"] = now + max(hw["settle"], 0.0)
+            if now >= w["settle"] and not self._probe_pin(hw["input"]):
+                self._probe_wait = None
+                w["then"]()
+                return
+        if now >= w["until"]:
+            self._probe_wait = None
+            if not ready:
+                self._probe_abort(_t("Funktaster meldet sich nicht bereit – Batterie, Sichtverbindung zum Empfänger "
+                                     "und Einschalten prüfen. Antasten nicht gestartet"))
+            elif busy:
+                self._probe_abort(_t("Funktaster: Einschaltbefehl (PROBE_ON_MDI) wurde nicht fertig – Antasten "
+                                     "nicht gestartet"))
+            else:
+                self._probe_abort(_t("Taster meldet nach dem Einschalten weiter eine Berührung – Taster frei? "
+                                     "Antasten nicht gestartet"))
+
+    def _probe_auto_on_step(self, st):
+        """Tastsystem eingewechselt: Funktaster gleich einschalten (Option „automatisch einschalten“)."""
+        from .. import prefs
+
+        tool = st.tool
+        if tool == getattr(self, "_probe_seen_tool", None) and not getattr(self, "_probe_on_pending", False):
             return
-        ready = self.probe_ready() if w["need_ready"] else None
-        if ready is True or (not w["need_ready"] and time.monotonic() >= w["until"]):
-            self._probe_wait = None
-            w["then"]()
-        elif time.monotonic() >= w["until"]:
-            self._probe_wait = None
-            self._probe_abort(_t("Funktaster meldet sich nicht bereit – Batterie, Sichtverbindung zum Empfänger "
-                                 "und Einschalten prüfen. Antasten nicht gestartet"))
+        changed = tool != getattr(self, "_probe_seen_tool", None)
+        self._probe_seen_tool = tool
+        if changed:
+            self._probe_on_pending = False
+            if self.probe_tool()[0] is None or not prefs.get("probe_auto_on"):
+                return
+            hw = self.probe_hw()
+            if not (hw["signal"] or hw["on"]) or self._probe_pin(hw["ready"]) is True:
+                return
+            self._probe_on_pending = True
+        if st.estop or not st.machine_on:
+            self._probe_on_pending = False
+            return
+        if st.interp != "idle" or self.backend.mdi_busy():
+            return                                     # Werkzeugwechsel läuft noch
+        self._probe_on_pending = False
+        if self.probe_tool()[0] is None:
+            return
+        self._probe_switch(self.probe_hw(), True)
+        self._probe_last = time.monotonic()
+        self.notify("info", _t("Tastsystem eingewechselt – Funktaster eingeschaltet"))
 
     def _probe_abort(self, text):
         self.notify("error", text)

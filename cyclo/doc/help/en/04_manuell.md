@@ -185,8 +185,12 @@ Before every probing run Cyclo checks the probe:
 - **Already triggered?** If the probe input (`motion.probe-input`) already reports contact, probing
   does not start. This applies to wired probes too (e.g. plug pulled).
 - **Wireless probe on?** If a ready input is set and the probe is off, Cyclo switches it on and waits
-  until it reports ready (at most `PROBE_ON_TIMEOUT` seconds). Otherwise a message appears (check the
-  battery and the line of sight to the receiver) and probing does not start.
+  until it reports ready (at most `PROBE_ON_TIMEOUT` seconds). It then gives it `PROBE_ON_SETTLE`
+  seconds to settle and waits until the probe input is clear – some receivers briefly report "contact"
+  right after switching on. Then **probing starts by itself**, no restart needed. Otherwise a message
+  appears (check the battery and the line of sight to the receiver) and probing does not start.
+- **Probe loaded:** as soon as the probe is in the spindle (after the tool change), Cyclo switches the
+  wireless probe on right away.
 - **Error / battery:** an error input blocks probing, the battery input only gives a notice.
 
 After the last probing the probe stays on for `PROBE_OFF_DELAY` seconds and is then switched off –
@@ -207,7 +211,8 @@ INI entries, section `[CYCLO]` (all optional; `!` before a name inverts the inpu
 | `PROBE_BATTERY_PIN` | battery low (notice only) |
 | `PROBE_ERROR_PIN` | probe/receiver error (blocks probing) |
 | `PROBE_INPUT_PIN` | probe input for the "already triggered" check, default `motion.probe-input` |
-| `PROBE_ON_TIMEOUT` | seconds until "ready", default 4 |
+| `PROBE_ON_TIMEOUT` | seconds until "ready" and a clear probe input, default 8 |
+| `PROBE_ON_SETTLE` | after "ready", wait this long before probing, default 1 |
 | `PROBE_ON_WAIT` | without a ready input: wait this long after switching on, default 1 |
 | `PROBE_OFF_DELAY` | seconds until switching off after the last probing, default 60; 0 = at once, −1 = never |
 

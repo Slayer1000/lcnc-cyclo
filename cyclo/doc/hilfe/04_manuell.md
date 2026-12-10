@@ -177,8 +177,13 @@ Vor jedem Antasten prüft Cyclo das Tastsystem:
 - **Bereits ausgelöst?** Meldet der Tasteingang (`motion.probe-input`) schon eine Berührung, startet
   das Antasten nicht. Das gilt auch für kabelgebundene Taster (z. B. Stecker gezogen).
 - **Funktaster an?** Ist ein Bereit-Eingang eingetragen und der Taster aus, schaltet Cyclo ihn ein und
-  wartet, bis er sich bereit meldet (höchstens `PROBE_ON_TIMEOUT` Sekunden). Kommt nichts, erscheint
-  eine Meldung (Batterie, Sichtverbindung zum Empfänger prüfen) und das Antasten startet nicht.
+  wartet, bis er sich bereit meldet (höchstens `PROBE_ON_TIMEOUT` Sekunden). Danach lässt er ihm
+  `PROBE_ON_SETTLE` Sekunden zum Beruhigen und wartet, bis der Tasteingang frei ist – manche Empfänger
+  melden direkt nach dem Einschalten kurz „Berührung“. Dann **läuft das Antasten von selbst los**, du
+  musst nicht neu starten. Kommt nichts, erscheint eine Meldung (Batterie, Sichtverbindung zum
+  Empfänger prüfen) und das Antasten startet nicht.
+- **Tastsystem eingewechselt:** Sobald das Tastsystem in der Spindel ist (nach dem Werkzeugwechsel),
+  schaltet Cyclo den Funktaster gleich ein.
 - **Fehler / Batterie:** Ein Fehler-Eingang sperrt das Antasten, der Batterie-Eingang gibt nur einen
   Hinweis.
 
@@ -200,7 +205,8 @@ Einträge in der INI, Abschnitt `[CYCLO]` (alle optional; `!` vor einem Namen ke
 | `PROBE_BATTERY_PIN` | Batterie schwach (nur Hinweis) |
 | `PROBE_ERROR_PIN` | Fehler am Taster/Empfänger (sperrt das Antasten) |
 | `PROBE_INPUT_PIN` | Tasteingang für die Prüfung „schon ausgelöst“, Standard `motion.probe-input` |
-| `PROBE_ON_TIMEOUT` | Sekunden bis „bereit“, Standard 4 |
+| `PROBE_ON_TIMEOUT` | Sekunden bis „bereit“ und freiem Tasteingang, Standard 8 |
+| `PROBE_ON_SETTLE` | nach „bereit“ so lange warten, bevor angetastet wird, Standard 1 |
 | `PROBE_ON_WAIT` | ohne Bereit-Eingang: so lange nach dem Einschalten warten, Standard 1 |
 | `PROBE_OFF_DELAY` | Sekunden bis zum Ausschalten nach dem letzten Antasten, Standard 60; 0 = sofort, −1 = nie |
 

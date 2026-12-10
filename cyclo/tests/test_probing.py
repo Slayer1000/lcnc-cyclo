@@ -369,6 +369,7 @@ def test_wireless_probe_hal_signal(tmp_path, monkeypatch):
     ws = ProbeWS(c)
     ws.show()
     be.hal.update({"probe-mess": False})
+    c._probe_seen_tool = be.state.tool          # Tastsystem schon länger drin, Funktaster inzwischen aus
     c._poll()
     assert "aus" in ws.radio.text() and "eingeschaltet" in ws.radio.text()
     msgs = []
@@ -431,6 +432,43 @@ def test_wireless_probe_off_without_auto(tmp_path, monkeypatch):
     assert c.start_probe("edge", {"dir": "X+"})
     _wait(c, done)
     assert done[0][1] is None
+
+
+def test_wireless_probe_on_when_loaded(tmp_path, monkeypatch):
+    """Tastsystem einwechseln schaltet den Funktaster gleich ein (erst nach dem Werkzeugwechsel)."""
+    c, be, done = _probe_ctrl(tmp_path, monkeypatch, {"PROBE_ON_PIN": "probe-on", "PROBE_READY_PIN": "probe-mess",
+                                                      "PROBE_OFF_DELAY": "60"})
+    be.hal.update({"probe-mess": False, "probe-on": False})
+    be.state.tool = 5
+    c._poll()
+    assert be.hal["probe-on"] is False
+    be.state.tool = 99                           # M6 zum Tastsystem, Wechsel (MDI) läuft noch
+    monkeypatch.setattr(be, "mdi_busy", lambda: True)
+    c._poll()
+    assert be.hal["probe-on"] is False
+    monkeypatch.setattr(be, "mdi_busy", lambda: False)
+    c._poll()
+    assert be.hal["probe-on"] is True
+
+
+def test_wireless_probe_starts_after_switch_on(tmp_path, monkeypatch):
+    """Nach dem Einschalten meldet der Empfänger kurz „Berührung“ – Antasten wartet und läuft dann selbst los."""
+    c, be, done = _probe_ctrl(tmp_path, monkeypatch, {"PROBE_ON_PIN": "probe-on", "PROBE_READY_PIN": "probe-mess",
+                                                      "PROBE_ON_SETTLE": "0.1", "PROBE_ON_TIMEOUT": "5"})
+    c._probe_seen_tool = be.state.tool
+    be.hal.update({"probe-mess": False, "probe-on": False, "motion.probe-input": False})
+    orig = be.hal_value
+    t_on = []
+
+    def hv(n):
+        if n == "motion.probe-input" and be.hal.get("probe-on"):
+            t_on.append(time.time()) if not t_on else None
+            return time.time() - t_on[0] < 0.4      # 0,4 s nach dem Einschalten „ausgelöst“
+        return orig(n)
+    monkeypatch.setattr(be, "hal_value", hv)
+    assert c.start_probe("edge", {"dir": "X+"})
+    _wait(c, done)
+    assert done and done[0][1] is None and done[0][0] is not None
 
 
 def test_probe_already_triggered(tmp_path, monkeypatch):

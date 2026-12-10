@@ -96,10 +96,30 @@ def test_stick_directions_and_rotary():
     assert be.calls[-1] == ("cont", 1, 1, 1000.0)
     pad.feed(ev(gp.JS_EVENT_AXIS, 4, 32767))           # rechter Stick runter = Z−
     assert be.calls[-1] == ("cont", 2, -1, 1000.0)
-    pad.feed(ev(gp.JS_EVENT_AXIS, 3, -32767))          # rechter Stick links = B− (Drehachse langsamer)
-    assert be.calls[-1] == ("cont", 4, -1, 300.0)
+    n = len(be.calls)
+    pad.feed(ev(gp.JS_EVENT_AXIS, 3, -32767))          # rechter Stick links: B nur mit RB
+    assert not [c for c in be.calls[n:] if c[1] == 4]
+    pad.feed(ev(gp.JS_EVENT_BUTTON, 5, 1))             # RB dazu: B− (Drehachse langsamer)
+    assert ("cont", 4, -1, 300.0) in be.calls
     pad.feed(ev(gp.JS_EVENT_AXIS, 1, 1000))            # in der Totzone
     assert ("stop", 1) in be.calls
+
+
+def test_rotary_own_enable_button():
+    """Nur RB: B fährt, Z am selben Stick nicht (schräg gezogen). Nur LB: Z fährt, B nicht."""
+    pad, jog, be, _c, _n = make()
+    pad.feed(ev(gp.JS_EVENT_BUTTON, 5, 1))             # nur RB
+    pad.feed(ev(gp.JS_EVENT_AXIS, 3, 32767))           # B+
+    pad.feed(ev(gp.JS_EVENT_AXIS, 4, 12000))           # schräg: etwas Z−
+    assert set(jog.sent) == {4}
+    pad.feed(ev(gp.JS_EVENT_BUTTON, 5, 0))             # RB los
+    assert ("stop", 4) in be.calls and not jog.sent
+    jog.latched = False
+    pad.feed(ev(gp.JS_EVENT_BUTTON, 4, 1))             # nur LB
+    pad.feed(ev(gp.JS_EVENT_AXIS, 4, 32767))           # Z−, B noch ausgelenkt
+    assert set(jog.sent) == {2}
+    jog.configure(rotary_enable=False)                 # Option aus: LB gibt alles frei
+    assert set(jog.sent) == {2, 4}
 
 
 def test_half_deflection_is_slower():
@@ -165,10 +185,10 @@ def test_settings_page_learn():
     assert page.map["enable"] == "b5" and page.learning is None
     page.learn("sZ+")
     pad.feed(ev(gp.JS_EVENT_BUTTON, 4, 1))             # LB: war frei geworden
-    assert page.mapping() == {"enable": "b5", "sZ+": "b4"}
+    assert page.mapping() == {"enable": "b5", "enable4": "", "sZ+": "b4"}
     page.learn("stop")
     pad.feed(ev(gp.JS_EVENT_BUTTON, 0, 1))             # A gehörte zu Z−: dort wird es frei
-    assert page.mapping() == {"enable": "b5", "sZ+": "b4", "stop": "b0", "sZ-": ""}
+    assert page.mapping() == {"enable": "b5", "enable4": "", "sZ+": "b4", "stop": "b0", "sZ-": ""}
     page.reset()
     assert page.mapping() == {}
     page.detach()
@@ -264,7 +284,7 @@ def test_watchdog_and_stale_state():
 
 
 def test_stick_drift_and_calibration():
-    pad, jog, be, dev = make_evdev(enable_required=False)
+    pad, jog, be, dev = make_evdev(enable_required=False, rotary_enable=False)
     jog.deadzone = 0.05
     dev.val[3] = 4000                              # rechter Stick steht schief (12 %)
     pad.poll()

@@ -73,7 +73,10 @@ Ein Gamepad verfährt die Maschine in der Betriebsart *Manuell* – bequem, sola
 Maschinentastatur mit Handrad da ist. Xbox-Controller gehen per USB, Funkempfänger und Bluetooth
 (Treiber `xpad` bzw. `xpadneo`); andere Controller auch, die Belegung lernt man dann.
 
-**Sicherheit:** Gefahren wird nur, solange die **Zustimmtaste (LB)** gehalten wird. Loslassen,
+**Sicherheit:** Gefahren wird nur, solange die **Zustimmtaste (LB)** gehalten wird. Die
+**Schwenkachse** hat eine eigene Zustimmtaste (**RB**): mit LB allein dreht B nicht mit, auch wenn man
+Z am rechten Stick nicht ganz gerade zieht, und mit RB allein fährt Z nicht. Beide gehalten: alle
+Achsen. Abschaltbar unter *Einstellungen → Gamepad* (dann gibt LB alle Achsen frei). Loslassen,
 Wechsel der Betriebsart, Abziehen des Controllers oder ein laufendes Programm/MDI halten sofort an.
 Im Einstellungsfenster fährt die Maschine nie. Außerdem:
 
@@ -92,9 +95,10 @@ Bleibt ein Stick zittrig, die *Totzone* unter *Einstellungen → Gamepad* erhöh
 
 | Bedienelement | Standardbelegung |
 |---|---|
-| **LB** (halten) | Zustimmtaste |
+| **LB** (halten) | Zustimmtaste für X, Y, Z |
+| **RB** (halten) | Zustimmtaste für die Schwenkachse (4. Achse, z. B. B) |
 | Linker Stick | X und Y stufenlos (Stick hoch = Y+) |
-| Rechter Stick | hoch/runter = Z+/Z−, links/rechts = 4. Achse (z. B. B) |
+| Rechter Stick | hoch/runter = Z+/Z− (mit LB), links/rechts = 4. Achse (mit RB) |
 | **RT** | schneller, voll gedrückt bis Eilgang |
 | Steuerkreuz | X / Y je ein Schritt |
 | Y / A | Z+ / Z− ein Schritt |

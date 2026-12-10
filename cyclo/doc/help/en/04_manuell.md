@@ -73,7 +73,10 @@ A gamepad moves the machine in the *Manual* operating mode – convenient as lon
 machine keyboard with a handwheel. Xbox controllers work via USB, wireless adapter and Bluetooth
 (drivers `xpad` or `xpadneo`); other controllers work too, you then teach the assignment.
 
-**Safety:** the machine only moves while the **enabling button (LB)** is held. Releasing it,
+**Safety:** the machine only moves while the **enabling button (LB)** is held. The **swivel
+axis** has its own enabling button (**RB**): with LB alone B does not turn even if you pull Z on the
+right stick slightly off-straight, and with RB alone Z does not move. Both held: all axes. Can be
+switched off under *Settings → Gamepad* (then LB enables all axes). Releasing it,
 changing the operating mode, unplugging the controller or a running program/MDI stops at once.
 The machine never moves while the settings window is open. In addition:
 
@@ -91,9 +94,10 @@ the *dead zone* under *Settings → Gamepad* (default 20 %).
 
 | Control | Default assignment |
 |---|---|
-| **LB** (hold) | enabling button |
+| **LB** (hold) | enabling button for X, Y, Z |
+| **RB** (hold) | enabling button for the rotary/swivel axis (4th axis, e.g. B) |
 | Left stick | X and Y, stepless (stick up = Y+) |
-| Right stick | up/down = Z+/Z−, left/right = 4th axis (e.g. B) |
+| Right stick | up/down = Z+/Z− (with LB), left/right = 4th axis (with RB) |
 | **RT** | faster, fully pressed up to rapid |
 | D-pad | X / Y one step each |
 | Y / A | Z+ / Z− one step |

@@ -61,6 +61,10 @@ def _options() -> list[Option]:
         Option("gamepad_enable", _t("Gamepad"), _t("Nur mit gehaltener Zustimmtaste verfahren"), True,
                _t("Empfohlen: Bewegungen nur, solange die Zustimmtaste (Standard LB) gedrückt ist – "
                   "loslassen hält sofort an. Aus: jeder Stickausschlag fährt."), requires="gamepad_on"),
+        Option("gamepad_rotary_enable", _t("Gamepad"), _t("Schwenkachse nur mit eigener Zustimmtaste (RB)"), True,
+               _t("Die 4. Achse (z. B. B) fährt nur, solange ihre Zustimmtaste (Standard RB) gehalten wird; "
+                  "X/Y/Z mit LB. So dreht B nicht mit, wenn man Z am rechten Stick nicht ganz gerade bewegt. "
+                  "Beide gehalten: alle Achsen. Aus: LB gibt alle Achsen frei."), requires="gamepad_on"),
         Option("gamepad_deadzone", _t("Gamepad"), _t("Totzone der Sticks (%)"), 20.0,
                _t("Kleine Ausschläge um die Mitte werden nicht gefahren (Sticks stehen selten genau auf 0)."),
                minimum=0.0, maximum=50.0, requires="gamepad_on"),

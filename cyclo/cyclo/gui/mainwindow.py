@@ -2767,6 +2767,7 @@ class MainWindow(QMainWindow):
         self.gamepad.set_calibrations(prefs.get("gamepad_cal") or {})
         self.gamepad_jog.configure(mapping=prefs.get("gamepad_map") or {},
                                    enable_required=prefs.get("gamepad_enable"),
+                                   rotary_enable=prefs.get("gamepad_rotary_enable"),
                                    deadzone=float(prefs.get("gamepad_deadzone") or 0) / 100.0,
                                    active=prefs.get("gamepad_on"))
         if not os.environ.get("CYCLO_GAMEPAD"):

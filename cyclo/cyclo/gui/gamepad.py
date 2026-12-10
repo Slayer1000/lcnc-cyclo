@@ -56,6 +56,7 @@ AXIS_NAMES = {
 # Funktion, Text, Art (analog: stufenlos, step: Schritt, key: Taste)
 FUNCTIONS = [
     ("enable", N_("Zustimmtaste (gedrückt halten)"), "key"),
+    ("enable4", N_("Zustimmtaste Schwenkachse (4. Achse)"), "key"),
     ("fast", N_("Schneller bis Eilgang (stufenlos)"), "analog"),
     ("X+", N_("X+ stufenlos"), "analog"), ("X-", N_("X− stufenlos"), "analog"),
     ("Y+", N_("Y+ stufenlos"), "analog"), ("Y-", N_("Y− stufenlos"), "analog"),
@@ -69,7 +70,7 @@ FUNCTIONS = [
 ]
 
 DEFAULT_MAP = {
-    "enable": "b4", "fast": "a5+",
+    "enable": "b4", "enable4": "b5", "fast": "a5+",
     "X+": "a0+", "X-": "a0-", "Y+": "a1-", "Y-": "a1+",
     "Z+": "a4-", "Z-": "a4+", "4+": "a3+", "4-": "a3-",
     "sX+": "a6+", "sX-": "a6-", "sY+": "a7-", "sY-": "a7+", "sZ+": "b3", "sZ-": "b0",
@@ -469,13 +470,14 @@ class GamepadJogger:
     RESTOP = 3        # so viele Takte nach dem Anhalten Stopp wiederholen
 
     def __init__(self, ctrl, state: PadState, mapping: dict | None = None, enable_required: bool = True,
-                 deadzone: float = 0.2, on_manual=None, pad=None):
+                 deadzone: float = 0.2, on_manual=None, pad=None, rotary_enable: bool = True):
         self.ctrl = ctrl
         self.state = state
         self.pad = pad
         self.map = dict(DEFAULT_MAP)
         self.map.update(mapping or {})
         self.enable_required = enable_required
+        self.rotary_enable = rotary_enable
         self.deadzone = deadzone
         self.on_manual = on_manual
         self.active = True
@@ -489,7 +491,9 @@ class GamepadJogger:
         self.last_cmd: dict[int, float] = {}    # Achse -> Zeit des letzten Tippbefehls
 
     # ---------------------------------------------------------------- Einstellungen
-    def configure(self, mapping=None, enable_required=None, deadzone=None, active=None):
+    def configure(self, mapping=None, enable_required=None, deadzone=None, active=None, rotary_enable=None):
+        if rotary_enable is not None:
+            self.rotary_enable = bool(rotary_enable)
         if mapping is not None:
             self.map = dict(DEFAULT_MAP)
             self.map.update(mapping)
@@ -522,17 +526,33 @@ class GamepadJogger:
         return self._v(fn) >= PRESS
 
     def _anything_held(self, slots) -> bool:
-        if self.enable_required:
-            return self._v("enable") >= RELEASE
+        if self.enable_required or self.rotary_enable:
+            if self._v("enable") >= RELEASE or (self.rotary_enable and self._v("enable4") >= RELEASE):
+                return True
+            if self.enable_required:
+                return False
         return any(self._analog(s + d) for s, _i, _l in slots for d in "+-")
 
-    def allowed(self) -> bool:
+    def slot_enabled(self, slot: str) -> bool:
+        """Darf diese Achse gerade fahren (Zustimmtasten)?
+
+        Mit eigener Zustimmtaste für die Schwenkachse (``rotary_enable``) fährt die 4. Achse nur mit
+        gehaltener Taste „enable4“ (Standard RB), X/Y/Z nur mit „enable“ (LB) – so dreht B nicht mit,
+        wenn man Z am selben Stick nicht ganz gerade zieht. Beide gehalten: alle Achsen.
+        """
+        if slot == "4" and self.rotary_enable:
+            return self._held("enable4")
+        return not self.enable_required or self._held("enable")
+
+    def allowed(self, slot: str | None = None) -> bool:
         c = self.ctrl
         if not self.active or self.suspended or self.latched or c.mode != "manual":
             return False
         if self.pad is not None and not self.pad.fresh():
             return False
-        if self.enable_required and not self._held("enable"):
+        if slot is not None and not self.slot_enabled(slot):
+            return False
+        if slot is None and not any(self.slot_enabled(s) for s, _i, _l in self._axis_slots()):
             return False
         st = c.backend.poll()
         if not st.machine_on or st.interp != "idle":
@@ -606,7 +626,7 @@ class GamepadJogger:
             return                                   # nichts ausgelenkt, nichts unterwegs
         ok = self.allowed()
         for slot, idx, letter in slots:
-            d = self._analog(slot + "+") - self._analog(slot + "-") if ok else 0.0
+            d = (self._analog(slot + "+") - self._analog(slot + "-")) if ok and self.slot_enabled(slot) else 0.0
             want = (1 if d > 0 else -1) * self._speed(letter, abs(d)) if d else 0.0
             have = self.sent.get(idx, 0.0)
             if not want:
@@ -662,7 +682,7 @@ class GamepadJogger:
                 return
             self.step_index = max(0, min(len(STEPS) - 1, self.step_index + (1 if fn == "step_up" else -1)))
             c.notify("info", _t("Gamepad: Schrittweite {0:g}").format(self.step))
-        elif fn.startswith("s") and fn[1:2] in "XYZ" and self.allowed():
+        elif fn.startswith("s") and fn[1:2] in "XYZ" and self.allowed(fn[1]):
             slot, sign = fn[1], 1 if fn.endswith("+") else -1
             for s, idx, letter in self._axis_slots():
                 if s == slot:

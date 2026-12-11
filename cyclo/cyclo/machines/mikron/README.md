@@ -1,8 +1,9 @@
 # Mikron VCE 1000 – Geometrie
 
 Aus `4achs.step` (Autodesk-Export der eigenen Maschine) je Baugruppe vernetzt (gmsh/OpenCASCADE)
-und vereinfacht (fast-simplification): `<teil>.stl` fein für vismach, `<teil>_grob.stl` für die
-Maschinenansicht und die Kollisionsprüfung von LCNC-Cyclo. Koordinaten wie im CAD
+und vereinfacht (fast-simplification): `<teil>.stl` fein für vismach und die Maschinenansicht von
+LCNC-Cyclo (OpenGL, weich schattiert mit Kanten), `<teil>_grob.stl` für die Kollisionsprüfung und als
+Rückfall ohne OpenGL. Koordinaten wie im CAD
 (Spindelnase bei 0,0,0, Tischmitte darunter); die Lage je Achse setzt `mikron()` in
 `../__init__.py`.
 
@@ -11,7 +12,10 @@ Maschinenansicht und die Kollisionsprüfung von LCNC-Cyclo. Koordinaten wie im C
 | maschinenkoerper | Maschinenkörper (Bett + Ständer) | fest |
 | y_achse | Y_Achse | Y |
 | x_achse | X_Achse (Tisch) | X |
-| haas_vf_3_z_axis_head_v2, grundplatte_z, zwischenstueck, achse_micron | Z-Kopf mit Drehachse | Z |
+| grundplatte_z, zwischenstueck, achse_micron | Z-Kopf mit Drehachse | Z |
+
+Das Bauteil `haas_vf_3_z_axis_head_v2` aus dem STEP gehört nicht zur Maschine (Rest im CAD) und wird
+nicht übernommen.
 | flanschplatte, spindelkopf | Schwenkkopf | B |
 
 Neu erzeugen: `cyclo/tools/step2stl.py 4achs.step cyclo/cyclo/machines/mikron`

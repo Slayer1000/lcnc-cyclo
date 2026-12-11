@@ -481,11 +481,112 @@ class SimView(QWidget):
             p.drawPolygon(QPolygonF([QPointF(float(x), float(y)) for x, y in scr]))
 
     # Maschinenansicht ---------------------------------------------------------
+    _GL = None
+
+    def _machine_gl(self):
+        """Gemeinsamer OpenGL-Zeichner (None = kein OpenGL, dann QPainter)."""
+        import os
+
+        if os.environ.get("CYCLO_NO_GL"):
+            return None
+        if SimView._GL is None:
+            from .machinegl import GLRenderer
+
+            SimView._GL = GLRenderer()
+        return SimView._GL if SimView._GL.available() else None
+
+    def _paint_machine_gl(self, p, gl) -> bool:
+        """Maschine mit Tiefenpuffer: feine CAD-Netze, weich schattiert, mit Kanten."""
+        from ..machines import Part
+        from ..sim.machinecheck import fixture_parts, link_transform, tool_part
+        from .machinegl import prepare
+
+        m = self.machine
+        center, fit = tuple(m.view_center), m.view_size
+        parts = list(m.parts) + fixture_parts(m, self.stock) + [
+            tool_part(max(self.tool_len, 60.0), max(self.tool_radius, 4.0))]
+        if self.show_holder and self.holder:
+            parts += [Part(_t("Halter"), "tool", "cyl_z", (z1, r1, z0, r0), (0.45, 0.62, 0.45), "tool")
+                      for z0, z1, r0, r1 in self.holder if max(r0, r1) > 0]
+        a, e = math.radians(self.az), math.radians(self.el)
+        view = np.array((-math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+        light = np.array((-0.3, -0.5, 0.8)) / np.linalg.norm((-0.3, -0.5, 0.8))
+        pos, col, lines = [], [], []
+
+        def add_poly(pts, c, shade):
+            pts = np.asarray(pts, dtype=float)
+            if len(pts) < 3:
+                return
+            tri = np.stack([np.repeat(pts[:1], len(pts) - 2, axis=0), pts[1:-1], pts[2:]], axis=1)
+            pos.append(tri.reshape(-1, 3))
+            col.append(np.tile(np.asarray(c, float) * shade, (len(tri) * 3, 1)))
+
+        for part in parts:
+            R, t = link_transform(m, part.link, self.joints)
+            if part.shape == "mesh":
+                tri, nrm, edg = prepare(part.mesh(coarse=False))
+                w = tri @ R.T + t
+                n = nrm @ R.T
+                sh = 0.28 + 0.42 * np.clip(n @ light, 0, None) + 0.38 * np.clip(n @ view, 0, None)
+                pos.append(w.reshape(-1, 3))
+                col.append((np.asarray(part.color)[None, None, :] * sh[..., None]).reshape(-1, 3))
+                if len(edg):
+                    lines.append((edg @ R.T + t).reshape(-1, 3))
+                continue
+            for poly in _part_faces(part):
+                pts = [tuple(R @ np.array(v) + t) for v in poly]
+                nv = np.cross(np.subtract(pts[1], pts[0]), np.subtract(pts[2], pts[0]))
+                nv = nv / (np.linalg.norm(nv) or 1.0)
+                shade = 0.55 + 0.45 * abs(float(nv @ light))
+                c = part.color if part.name != "Werkzeug" else (0.85, 0.2, 0.15)
+                add_poly(pts, c, shade)
+        if self.stock and "min" in self.stock:
+            from ..sim.machinecheck import default_datum
+            mn, mx = self.stock["min"], self.stock["max"]
+            datum = default_datum(m, self.stock)
+            shf = (datum[0] - self.joints["X"], datum[1] - self.joints["Y"], datum[2])
+            box = (mn[0] + shf[0], mn[1] + shf[1], mn[2] + shf[2], mx[0] + shf[0], mx[1] + shf[1], mx[2] + shf[2])
+            for poly in _part_faces(Part(_t("Rohteil"), "base", "box", box)):
+                add_poly(poly, (0.66, 0.71, 0.78), 0.9)
+            fh = getattr(m, "fixture_height", 0.0)
+            if fh > 0 and getattr(m, "fixture", None) is None:
+                vb = (box[0] + 5, box[1] - 10, box[2] - fh, box[3] - 5, box[4] + 10, box[2])
+                for poly in _part_faces(Part(_t("Spannmittel"), "base", "box", vb)):
+                    add_poly(poly, (0.35, 0.45, 0.62), 0.9)
+        for poly, c in fixture_faces(m, getattr(self, "fixture", None), self.joints):
+            add_poly(poly, c, 0.95)
+        if not pos:
+            return False
+        P = np.concatenate(pos)
+        L = np.concatenate(lines) if lines else np.zeros((0, 3))
+        W, H = max(self.width(), 1), max(self.height(), 1)
+        allp = np.concatenate([P, L]) if len(L) else P
+        d = self._depth_many(allp, center)
+        d0, d1 = float(d.min()), float(d.max())
+        scr = self._proj_many(allp, center, fit)
+        ndc = np.empty((len(allp), 3))
+        ndc[:, 0] = scr[:, 0] / W * 2.0 - 1.0
+        ndc[:, 1] = 1.0 - scr[:, 1] / H * 2.0
+        ndc[:, 2] = (d - d0) / max(d1 - d0, 1e-9) * 1.8 - 0.9
+        img = gl.render(W, H, ndc[:len(P)], np.clip(np.concatenate(col), 0, 1),
+                        ndc[len(P):] if len(L) else None, QColor(self.pal.editor_bg))
+        if img is None:
+            return False
+        p.drawImage(0, 0, img)
+        return True
+
     def _paint_machine(self, p):
         from ..machines import Part
         from ..sim.machinecheck import fixture_parts, link_transform, tool_part
 
         m = self.machine
+        gl = self._machine_gl()
+        if gl is not None and self._paint_machine_gl(p, gl):
+            p.setPen(QColor(self.pal.text_dim))
+            j = self.joints
+            p.drawText(8, self.height() - 8,
+                       f"{m.name}   X {j['X']:.1f}  Y {j['Y']:.1f}  Z {j['Z']:.1f}  B {j['B']:.1f}°")
+            return
         faces = []
         center, fit = tuple(m.view_center), m.view_size
         parts = list(m.parts) + fixture_parts(m, self.stock) + [

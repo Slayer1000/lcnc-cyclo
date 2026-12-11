@@ -186,7 +186,6 @@ def mikron() -> Machine:
         mp("Maschinenkörper", "base", "maschinenkoerper", (0.62, 0.64, 0.66), "machine", base),
         mp("Y-Achse", "y", "y_achse", (0.55, 0.58, 0.80), "work", ysl),
         mp("X-Tisch", "x", "x_achse", (0.40, 0.72, 0.58), "work", xsl),
-        mp("Z-Kopf", "z", "haas_vf_3_z_axis_head_v2", (0.90, 0.62, 0.45), "tool", (0, 0, 0)),
         mp("Grundplatte Z", "z", "grundplatte_z", (0.86, 0.70, 0.40), "tool", (0, 0, 0)),
         mp("Zwischenstück", "z", "zwischenstueck", (0.86, 0.70, 0.40), "tool", (0, 0, 0)),
         mp("Drehachse B", "z", "achse_micron", (0.30, 0.32, 0.36), "tool", (0, 0, 0)),

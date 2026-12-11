@@ -1295,7 +1295,9 @@ Konturtaschen-Figur Vieleck mit Q572 Ecken.
 ### 1281 KT BEGRENZUNG RECHTECK
 
 Begrenzung Rechteck Q651 × Q652 um eine Figur, z. B. für Inseln oder Planflächen. Die
-Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656.
+Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656. Wo das Rohteil (`BLK FORM`)
+über die Begrenzung hinausgeht, ist sie eine Wand – das Werkzeug bleibt innerhalb. Nur wo die
+Begrenzung auf oder außerhalb der Rohteilkante liegt, fährt es zum Planfräsen darüber hinaus.
 
 ![Zyklus 1281](bilder/zyklen/1281.svg)
 
@@ -1313,7 +1315,7 @@ Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656.
 
 ### 1282 KT BEGRENZUNG KREIS
 
-Begrenzung Kreis Q653.
+Begrenzung Kreis Q653. Wand und Überlauf wie bei 1281.
 
 ![Zyklus 1282](bilder/zyklen/1282.svg)
 

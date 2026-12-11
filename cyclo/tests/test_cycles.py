@@ -292,6 +292,23 @@ def test_ocm_island_with_boundary():
     assert any(math.hypot(p[0] - 50, p[1] - 50) > 35 for p in pts)
 
 
+def test_ocm_island_boundary_inside_stock_is_wall():
+    """Insel mit Begrenzung mitten im Rohteil (BLK FORM größer): 272 darf nicht über die Begrenzung
+    hinaus ins Teil fräsen – die Begrenzung wirkt dort als Wand."""
+    fig = _q(1272, "KT KREIS", Q650=1, Q223=36, Q201=-5)
+    bnd = _q(1281, "KT BEGRENZUNG RECHTECK", Q651=80, Q652=80)
+    prog = _ocm([fig, bnd, _q(272, "KT RAEUMEN", Q202=5)])
+    prog = prog.replace("0 BEGIN PGM T MM\n", "0 BEGIN PGM T MM\n0 BLK FORM 0.1 Z X-40 Y-40 Z-20\n"
+                        "0 BLK FORM 0.2 X+140 Y+140 Z+0\n")
+    r, t = run(prog)
+    pts = feed_pts(t)
+    assert pts
+    assert min(p[0] for p in pts) >= 15 - 0.02 and max(p[0] for p in pts) <= 85 + 0.02
+    assert min(p[1] for p in pts) >= 15 - 0.02 and max(p[1] for p in pts) <= 85 + 0.02
+    assert min(math.hypot(p[0] - 50, p[1] - 50) for p in pts) >= 23 - 0.02
+    assert any(p[0] < 16 and p[1] < 16 for p in pts)  # Ecke wird ausgeräumt
+
+
 def test_ocm_contour_and_chamfer():
     contour = ("90 LBL 1\n91 L X+10 Y+10 RL\n92 L X+40\n93 L Y+60\n94 L X+10\n95 L Y+10\n96 LBL 0\n")
     defs = ["CYCL DEF 14.0 KONTUR", "CYCL DEF 14.1 KONTURLABEL 1", _q(271, "KT DATEN", Q201=-6),

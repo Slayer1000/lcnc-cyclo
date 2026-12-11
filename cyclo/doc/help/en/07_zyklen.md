@@ -1290,7 +1290,9 @@ Contour pocket figure polygon with Q572 corners.
 ### 1281 KT BEGRENZUNG RECHTECK
 
 Rectangular boundary Q651 × Q652 around a figure, e.g. for islands or faces. The boundary acts as
-the edge of the machining area; position via Q654–Q656.
+the edge of the machining area; position via Q654–Q656. Where the blank (`BLK FORM`) extends beyond
+the boundary, it is a wall and the tool stays inside. Only where the boundary lies on or outside the
+blank edge does the tool run past it for face milling.
 
 ![Cycle 1281](bilder/zyklen/1281.svg)
 
@@ -1308,7 +1310,7 @@ the edge of the machining area; position via Q654–Q656.
 
 ### 1282 KT BEGRENZUNG KREIS
 
-Circular boundary Q653.
+Circular boundary Q653. Wall and overrun as for 1281.
 
 ![Cycle 1282](bilder/zyklen/1282.svg)
 

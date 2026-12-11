@@ -232,6 +232,14 @@ def _work_area(reg, R, allow, k, open_bnd, stock, over=None, islands=None):
         outer, holes = _open_parts(reg, islands)
         keep_out = offset(holes, -(R + allow)) if holes else []
         over = R + allow + 2 * k if over is None else over
+        if stock is not None:
+            # Rohteil bekannt: nur dort über die Begrenzung hinaus, wo daneben Luft ist. Wo das Rohteil
+            # weitergeht (Begrenzung kleiner als BLK FORM), ist die Begrenzung eine Wand – das Werkzeug
+            # bleibt R + Aufmaß davor, sonst fräst es ins stehenbleibende Material.
+            x0, y0, x1, y1 = stock
+            beyond = ad.difference([_int([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])], outer)
+            if beyond:
+                keep_out = ad.union(keep_out, ad.grow(beyond, R + allow - 1e-3))
         return ad.difference(offset(outer, -over), keep_out), outer
     solid = None
     if stock is not None:
@@ -621,7 +629,7 @@ def floor_273(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False, stock=Non
             e.warn.append(_bad_angle_text().format(fmt(angle_in)))
         elif not tool.angle:
             e.warn.append(_t("Eintauchwinkel ANGLE fehlt in der Werkzeugtabelle – Werkzeug taucht senkrecht ein"))
-        return _floor_rings(e, reg, tool, p, data, open_bnd, islands)
+        return _floor_rings(e, reg, tool, p, data, open_bnd, islands, stock)
     R = tool.r()
     allow = data.n(368, 0)
     surf, depth = data.n(203), data.n(201)
@@ -655,7 +663,7 @@ def floor_273(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False, stock=Non
     e.rapid_z(clear)
 
 
-def _floor_rings(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False, islands=None):
+def _floor_rings(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False, islands=None, stock=None):
     """273 mit gleichen Bahnabständen: konturparallele Ringe von innen nach außen, als Geraden und Bögen.
     Einfahren über eine Helix oder geprüfte Pendelrampe. Ohne ANGLE bzw. bei nachweislich fehlendem
     Platz senkrecht mit Warnung; erfolglose Einstiegssuche führt zum Abbruch. Ringwechsel über Bögen
@@ -678,6 +686,11 @@ def _floor_rings(e: Emit, reg, tool: Tool, p: P, data: P, open_bnd=False, island
         # Kante und Insel Boden stehen)
         outer, holes = _open_parts(reg, islands)   # Inseln auch an oder über der Begrenzung geschützt
         centers = offset(outer, -(R - 0.2))
+        if stock is not None:              # wo das Rohteil weitergeht, ist die Begrenzung eine Wand
+            x0, y0, x1, y1 = stock
+            beyond = ad.difference([_int([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])], outer)
+            if beyond:
+                centers = ad.difference(centers, ad.grow(beyond, R + allow - 1e-3))
         floor = outer
         if holes:
             keep = offset(holes, -(R + allow))

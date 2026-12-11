@@ -184,3 +184,22 @@ def test_example_vise_step():
     assert y0 == pytest.approx(-0.21, abs=0.01)
     lo, hi = loose.reshape(-1, 3).min(axis=0), loose.reshape(-1, 3).max(axis=0)
     assert np.allclose(lo, (-82.5, 0, 0)) and np.allclose(hi, (82.5, 100, 48))
+
+
+def test_default_rotation_from_fixture():
+    """ROT_DEFAULT: ohne eigene Drehung in der Aufspannung steht das Spannmittel so (mittig auf dem Tisch)."""
+    from types import SimpleNamespace
+
+    from cyclo.fixturedb import FixtureDB, placement
+
+    db = FixtureDB(None)
+    tri = [[0.0, -110.0, -115.0, 0.0, 490.0, -115.0, 50.0, 490.0, 0.0]]
+    db.fixtures["S1"] = {"ID": "S1", "NAME": "V", "KIND": "vise", "BASE": tri, "ROT_DEFAULT": 180.0, "JAWSETS": []}
+    db.setup = {"FIXTURE": "S1"}
+    m = SimpleNamespace(table_center=(500.0, 250.0), table_top=0.0)
+    p = placement(db, m)
+    assert p.rot == 180.0
+    # Mitte des Grundkörpers (25, 190) nach Drehung um 180° wieder auf der Tischmitte
+    assert p.origin[0] == pytest.approx(525.0) and p.origin[1] == pytest.approx(440.0)
+    db.setup = {"FIXTURE": "S1", "ROT": 0.0}
+    assert placement(db, m).rot == 0.0                  # eigene Drehung gilt

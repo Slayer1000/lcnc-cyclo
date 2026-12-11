@@ -197,14 +197,24 @@ class Placement:
         return out
 
 
-def default_origin(m, fx: dict, js: dict | None):
-    """Ohne eingemessene Lage: Spannmittel mittig auf dem Tisch, Grundkörper auf der Tischfläche."""
+def default_rot(fx: dict | None) -> float:
+    """Drehung um Z, mit der das Spannmittel standardmäßig steht (Eintrag ROT_DEFAULT, sonst 0)."""
+    try:
+        return float((fx or {}).get("ROT_DEFAULT") or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def default_origin(m, fx: dict, js: dict | None, rot: float = 0.0):
+    """Ohne eingemessene Lage: Spannmittel mittig auf dem Tisch (auch gedreht), Grundkörper auf der Tischfläche."""
     base = _tris_in(fx.get("BASE"))
     lo, hi = bbox(base) if len(base) else (np.zeros(3), np.zeros(3))
     tx, ty = getattr(m, "table_center", (0.0, 0.0))
     cy = (lo[1] + hi[1]) / 2 if len(base) else 0.0
     cx = (lo[0] + hi[0]) / 2 if len(base) else 0.0
-    return (tx - cx, ty - cy, m.table_top - (lo[2] if len(base) else 0.0))
+    a = math.radians(rot)
+    rx, ry = cx * math.cos(a) - cy * math.sin(a), cx * math.sin(a) + cy * math.cos(a)
+    return (tx - rx, ty - ry, m.table_top - (lo[2] if len(base) else 0.0))
 
 
 def placement(db: FixtureDB, m) -> Placement | None:
@@ -222,12 +232,13 @@ def placement(db: FixtureDB, m) -> Placement | None:
             bodies.append((js.get("NAME", "") + " fest", "fixed", _tris_in(js["FIXED"])))
         if js.get("LOOSE"):
             bodies.append((js.get("NAME", "") + " los", "loose", _tris_in(js["LOOSE"])))
+    rot = float(s["ROT"]) if s.get("ROT") is not None else default_rot(fx)
     org = s.get("ORIGIN")
     if not org or len(org) != 3:
-        org = default_origin(m, fx, js)
+        org = default_origin(m, fx, js, rot)
     support = s.get("SUPPORT")
     if support is None:
         support = float((js or {}).get("STEP") or 0.0)
-    return Placement(fx.get("NAME", ""), bodies, tuple(float(v) for v in org), float(s.get("ROT") or 0.0),
+    return Placement(fx.get("NAME", ""), bodies, tuple(float(v) for v in org), rot,
                      float(support), float(fx.get("MAX_OPEN") or 0.0),
                      fx.get("KIND", "vise") == "vise" and bool(js and js.get("LOOSE")))

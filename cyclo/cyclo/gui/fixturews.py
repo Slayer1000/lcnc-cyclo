@@ -478,7 +478,10 @@ class FixtureWS(Workspace):
         org = s.get("ORIGIN") if on else None
         for k, e in enumerate(self.s_pos):
             e.setText(_f(org[k]) if org else "")
-        self.s_rot.setValue(float(s.get("ROT") or 0.0) if on else 0.0)
+        from ..fixturedb import default_rot
+
+        fx = self.db.fixtures.get(fid)
+        self.s_rot.setValue(float(s.get("ROT") or 0.0) if on and s.get("ROT") is not None else default_rot(fx))
         self.s_sup.setText(_f(s.get("SUPPORT")) if on and s.get("SUPPORT") is not None else "")
         self.open_slider.setValue(int(min(1000, 1000 * 0.4)))
         self._loading = False

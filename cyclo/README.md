@@ -67,7 +67,7 @@ Referenz anfahren* → *Alle Achsen* → *Programmlauf* → *Programm wählen* �
 linuxcnc ../configs/sim/cyclo/cyclo_4achs_xyzb/cyclo_4achs.ini
 ```
 
-## Mit LinuxCNC (Simulationsmaschinen F3 … F5-KT-BC)
+## Mit LinuxCNC (Simulationsmaschinen F3 … F5-TT-B45C)
 
 ```sh
 cd src && ./autogen.sh && ./configure --with-realtime=uspace && make -j4

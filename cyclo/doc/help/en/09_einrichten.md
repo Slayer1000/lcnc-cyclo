@@ -26,6 +26,14 @@ configurations are in `configs/sim/cyclo/`:
 | `cyclo_F5-TT-BC/cyclo_F5-TT-BC.ini` | F5-TT-BC: XYZ + tilting cradle B + rotary table C (`xyzbc-trt-kins`), example part chamfer block |
 | `cyclo_F5-KK-CB-G/cyclo_F5-KK-CB-G.ini` | F5-KK-CB-G: XYZ + fork head C/B (`5axiskins`), example part chamfer block |
 | `cyclo_F5-KT-BC/cyclo_F5-KT-BC.ini` | F5-KT-BC: XYZ + swivel head B + rotary table C (`maxkins`, always TCP), example part chamfer block |
+| `cyclo_F4-K-A/cyclo_F4-K-A.ini` | F4-K-A: XYZ + swivel head A (`cyclokins`), example part chamfer block |
+| `cyclo_F5-KK-CA-G/cyclo_F5-KK-CA-G.ini` | F5-KK-CA-G: XYZ + fork head C/A (`cyclokins`), example part chamfer block |
+| `cyclo_F5-KK-CB-E/cyclo_F5-KK-CB-E.ini` | F5-KK-CB-E: XYZ + one-sided head C/B (`cyclokins`), example part chamfer block |
+| `cyclo_F5-KK-CA-E/cyclo_F5-KK-CA-E.ini` | F5-KK-CA-E: XYZ + one-sided head C/A (`cyclokins`), example part chamfer block |
+| `cyclo_F5-KT-AC/cyclo_F5-KT-AC.ini` | F5-KT-AC: XYZ + swivel head A + rotary table C (`cyclokins`), example part chamfer block |
+| `cyclo_F5-KT-BA/cyclo_F5-KT-BA.ini` | F5-KT-BA: XYZ + swivel head B + indexer A (`cyclokins`), example part chamfer block |
+| `cyclo_F5-KT-B45C/cyclo_F5-KT-B45C.ini` | F5-KT-B45C: XYZ + 45° nutating head + rotary table C (`cyclokins`), example part chamfer block |
+| `cyclo_F5-TT-B45C/cyclo_F5-TT-B45C.ini` | F5-TT-B45C: XYZ + 45° nutating table with rotary table C (`cyclokins`), example part chamfer block |
 
 The names F3, F4-T-C … follow the kinematics catalogue. Each simulation machine has a simple
 3D model (machine view, limit and collision check) and opens its example part on start

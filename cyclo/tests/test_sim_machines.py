@@ -29,6 +29,8 @@ SIMS = {
     "F4-T-A": ("f4_t_a", "F4-T-A_WELLE.h", "A"),
     "F5-TT-AC": ("f5_tt_ac", "F5-TT-AC_FASENBLOCK.h", "AC"),
     "F5-TT-BC": ("f5_tt_bc", "F5-TT-BC_FASENBLOCK.h", "BC"),
+    "F5-KK-CB-G": ("f5_kk_cb_g", "F5-KK-CB-G_FASENBLOCK.h", "BC"),
+    "F5-KT-BC": ("f5_kt_bc", "F5-KT-BC_FASENBLOCK.h", "BC"),
 }
 
 
@@ -64,7 +66,7 @@ def test_example_runs_clean(kind):
     assert not tr.errors and tr.moves
     assert check_program(m, tr.moves, tools, datum, res.stock) == []
     zm = ZMap.from_stock_dict(res.stock)
-    zm.kin = (m, datum)
+    zm.kin = (m, datum, {t: d["L"] for t, d in tools.items()})
     zm.run(tr.moves, {t: ToolShape.from_table(d) for t, d in tools.items()})
     assert zm.events == []
     assert zm.removed_volume() > 5000
@@ -80,7 +82,7 @@ def test_config_matches_model(kind):
     assert os.path.isfile(os.path.normpath(os.path.join(d, op))) and op.endswith(prog)
     m = MACHINES[model]()
     coords = re.search(r"^COORDINATES = (\w+)$", ini, re.M).group(1)
-    assert coords == m.axes
+    assert coords.rstrip("UVW") == m.axes      # U V W nur für die Kinematik (5axiskins: W)
     var = dict(ln.split("\t") for ln in open(os.path.join(d, f"cyclo_{kind}.var.vorlage")).read().splitlines())
     g54 = tuple(float(var[str(n)]) for n in (5221, 5222, 5223))
     assert g54 == pytest.approx(tuple(default_datum(m, None)))
@@ -150,6 +152,76 @@ def test_orient_table(model):
         assert R.T @ np.array([0, 0, 1.0]) == pytest.approx(n, abs=1e-9)
         for k, v in sol.items():
             assert m.limits[k][0] - 1e-9 <= v <= m.limits[k][1] + 1e-9
+
+
+def _fiveaxis_forward(J, P, L):
+    """5axiskins (W = 0): Gelenke -> Weltpunkt (Spitze + L in Z wegen G43), wie fiveaxis_forward in 5axiskins.c."""
+    x, y, z, b, c = J
+    r = P + L
+    ph, th = math.radians(180.0 - b), math.radians(c)
+    return np.array([x + r * math.sin(ph) * math.cos(th), y + r * math.sin(ph) * math.sin(th),
+                     z + P + L + r * math.cos(ph)])
+
+
+def _max_forward(J, P, L):
+    """maxkins (conventional-directions 0, U V W = 0): Gelenke -> Weltpunkt, wie max_forward in maxkins.c."""
+    x, y, z, b, c = J
+    con = -1.0
+    zb, xb = (P + L) * math.cos(math.radians(b)), (P + L) * math.sin(math.radians(b))
+    mx, my = x - con * xb, y
+    r, th = math.hypot(mx, my), math.atan2(my, mx) + math.radians(c)
+    return np.array([r * math.cos(th), r * math.sin(th), z - zb + P + L])
+
+
+@pytest.mark.parametrize("model,fwd", [("f5_kk_cb_g", _fiveaxis_forward), ("f5_kt_bc", _max_forward)])
+def test_head_kinematics_like_linuxcnc(model, fwd):
+    """Gelenke aus dem Maschinenmodell (TCP) ergeben mit der LinuxCNC-Vorwärtskinematik wieder den Programmpunkt."""
+    m = MACHINES[model]()
+    d = np.asarray(default_datum(m, None))
+    P, L = m.pivot_length, 85.0
+    rng = np.random.default_rng(2)
+    for _ in range(20):
+        q = (rng.uniform(-40, 40), rng.uniform(-40, 40), rng.uniform(0, 60), 0.0, rng.uniform(-90, 90),
+             rng.uniform(-180, 180))
+        j = m.joints_for(q, d, L, tcp=True)
+        world = fwd((j["X"], j["Y"], j["Z"], j["B"], j["C"]), P, L)
+        assert world == pytest.approx(np.asarray(q[:3]) + d + (0.0, 0.0, L), abs=1e-9)
+
+
+@pytest.mark.parametrize("model", ["f5_kk_cb_g", "f5_kt_bc"])
+def test_head_tool_tip_and_axis(model):
+    """Werkzeugspitze am Glied „tool“ = Programmpunkt im Werkstück (mit TCP), ohne TCP schwenkt sie aus."""
+    m = MACHINES[model]()
+    d = np.asarray(default_datum(m, None))
+    L = 70.0
+    q = (12.0, -7.0, 15.0, 0.0, 35.0, 120.0)
+    for tcp in (False, True):
+        j = m.joints_for(q, d, L, tcp)
+        R, t = link_transform(m, "tool", j)
+        tip = R @ np.array([0.0, 0.0, -L]) + t                  # Maschine (Tischglied bei X/Y 0)
+        Rw, tw = link_transform(m, "work", j)
+        p_work = Rw.T @ (tip - tw) - d                          # Werkstückpunkt unter der Spitze
+        p, u = m.work_frame(q, d, tcp, L)
+        assert p_work == pytest.approx(p, abs=1e-9)
+        assert Rw.T @ (R @ np.array([0.0, 0.0, 1.0])) == pytest.approx(u, abs=1e-9)
+        if tcp or m.always_tcp:
+            assert p == pytest.approx(q[:3], abs=1e-9)
+        else:
+            assert np.linalg.norm(np.asarray(p) - q[:3]) > 10.0
+
+
+@pytest.mark.parametrize("model", ["f5_kk_cb_g", "f5_kt_bc"])
+def test_orient_head(model):
+    m = MACHINES[model]()
+    for n in [(0, 0, 1), (0.5, 0.5, math.sqrt(0.5)), (-1, 0, 0.2), (0, 1, 0.3), (0, -0.5, math.sqrt(3) / 2)]:
+        n = np.asarray(n, float) / np.linalg.norm(n)
+        sol = m.orient(n)
+        j = {"A": 0.0, "B": 0.0, "C": 0.0, **sol}
+        R, _t = m.table_transform(j)
+        assert R.T @ m.tool_axis(j) == pytest.approx(n, abs=1e-9)
+        for k, v in sol.items():
+            assert m.limits[k][0] - 1e-9 <= v <= m.limits[k][1] + 1e-9
+    assert m.orient((0, 0, 1)) == {"B": 0.0, "C": 0.0}
 
 
 def test_display_moves_keep_count():

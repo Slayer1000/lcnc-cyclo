@@ -1241,14 +1241,15 @@ class SimulationWS(Workspace):
             self.view.partial, self.view.partial_kind = part, mv.kind
             self.view.tool_pos = q[:3]
             kin = self._kin()
-            if kin is not None:   # Tischdrehachsen: Anzeige im Werkstück
+            td = getattr(self.ctrl, "tools", {}).get(mv.tool, {})
+            if kin is not None:   # Tisch-/Kopfdrehachsen: Anzeige im Werkstück
                 from ..sim.workframe import to_work_points
 
                 tcp = bool(getattr(mv, "tcp", False))
-                self.view.partial = to_work_points(kin[0], kin[1], part, tcp)
-                p, u = kin[0].work_frame(q, kin[1], tcp)
+                tl = float(td.get("L", 0.0) or 0.0)
+                self.view.partial = to_work_points(kin[0], kin[1], part, tcp, tool_len=tl)
+                p, u = kin[0].work_frame(q, kin[1], tcp, tl)
                 self.view.tool_pos, self.view.tool_axis = tuple(float(v) for v in p), tuple(float(v) for v in u)
-            td = getattr(self.ctrl, "tools", {}).get(mv.tool, {})
             self.view.tool_radius = float(td.get("R", 3.0) or 3.0)
             self.view.tool_len = float(td.get("L", 0.0) or 0.0)
             self.view.holder = self._holder(td)
@@ -1275,9 +1276,10 @@ class SimulationWS(Workspace):
         self.view.joints = m.joints_for(q, d, self.view.tool_len, tcp)
 
     def _kin(self):
-        """(Maschine, Nullpunkt) bei Tischdrehachsen – dann rechnen Anzeige und Abtrag im Werkstück."""
+        """(Maschine, Nullpunkt, {T: L}) bei Tisch- oder Kopfdrehachsen – dann rechnen Anzeige und Abtrag im
+        Werkstück."""
         m = getattr(self.ctrl, "machine", None)
-        if m is None or not getattr(m, "table_axes", None):
+        if m is None or not getattr(m, "rotates", False):
             return None
         stock = self.doc.result.stock if (self.doc and self.doc.result) else None
         try:
@@ -1289,7 +1291,8 @@ class SimulationWS(Workspace):
             from ..sim.machinecheck import default_datum
 
             d = default_datum(m, stock)
-        return m, tuple(float(v) for v in d[:3])
+        lens = {t: float((td or {}).get("L", 0.0) or 0.0) for t, td in (getattr(self.ctrl, "tools", {}) or {}).items()}
+        return m, tuple(float(v) for v in d[:3]), lens
 
     def locate_finding(self, doc, line, text):
         """(Bewegungsindex, Anteil) für einen Befund: an der gemeldeten Stelle, sonst Anfang des Satzes."""
@@ -1395,7 +1398,7 @@ class SimulationWS(Workspace):
         if kin is not None:   # Tischdrehachsen: Bahn im Werkstück zeigen
             from ..sim import workframe
 
-            dm = workframe.display_moves(kin[0], kin[1], trace.moves)
+            dm = workframe.display_moves(kin[0], kin[1], trace.moves, kin[2])
             self.view.set_data(dm, stock, workframe.bounds(dm))
         else:
             self.view.set_data(trace.moves if trace else [], stock, trace.bounds if trace else None)
@@ -1663,8 +1666,8 @@ class SimulationWS(Workspace):
             self.view.tool_len = float(td.get("L", 0.0))
             self.view.tool_radius = float(td.get("R", 3.0))
             self.view.joints = m.joints_for(q, d, self.view.tool_len, bool(getattr(last, "tcp", False)))
-            if getattr(m, "table_axes", None):
-                p, u = m.work_frame(q, d, bool(getattr(last, "tcp", False)))
+            if getattr(m, "rotates", False):
+                p, u = m.work_frame(q, d, bool(getattr(last, "tcp", False)), self.view.tool_len)
                 self.view.tool_pos, self.view.tool_axis = tuple(float(v) for v in p), tuple(float(v) for v in u)
         self._update_envelope()
         self.view.update()
@@ -1679,7 +1682,7 @@ class SimulationWS(Workspace):
             j = {"X": st.machine[0], "Y": st.machine[1], "Z": st.machine[2], "A": st.machine[3],
                  "B": st.machine[4], "C": st.machine[5]}
             m = self.view.machine
-            if m is not None and getattr(m, "table_axes", None):   # Spitze im (ungedrehten) Werkstück
+            if m is not None and getattr(m, "rotates", False):   # Spitze im (ungedrehten) Werkstück
                 from ..sim.workframe import work_from_joints
 
                 p, u = work_from_joints(m, j, tuple(st.g5x_offset[:3]), st.tool_length)

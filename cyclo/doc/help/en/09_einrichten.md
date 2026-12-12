@@ -24,6 +24,8 @@ configurations are in `configs/sim/cyclo/`:
 | `cyclo_F4-T-A/cyclo_F4-T-A.ini` | F4-T-A: XYZ + horizontal indexer A, example part square shaft |
 | `cyclo_F5-TT-AC/cyclo_F5-TT-AC.ini` | F5-TT-AC: XYZ + tilting bridge A + rotary table C (`xyzac-trt-kins`), example part chamfer block |
 | `cyclo_F5-TT-BC/cyclo_F5-TT-BC.ini` | F5-TT-BC: XYZ + tilting cradle B + rotary table C (`xyzbc-trt-kins`), example part chamfer block |
+| `cyclo_F5-KK-CB-G/cyclo_F5-KK-CB-G.ini` | F5-KK-CB-G: XYZ + fork head C/B (`5axiskins`), example part chamfer block |
+| `cyclo_F5-KT-BC/cyclo_F5-KT-BC.ini` | F5-KT-BC: XYZ + swivel head B + rotary table C (`maxkins`, always TCP), example part chamfer block |
 
 The names F3, F4-T-C … follow the kinematics catalogue. Each simulation machine has a simple
 3D model (machine view, limit and collision check) and opens its example part on start

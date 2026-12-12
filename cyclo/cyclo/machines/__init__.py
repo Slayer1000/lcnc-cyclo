@@ -9,6 +9,8 @@ Koordinaten: Maschinenkoordinaten der Spindelnase bei Gelenkstellung 0.
 Jedes Bauteil hängt an einem Glied der Kette:
     "base"  fest,  "y"/"x"  Werkstückseite (Schlitten bewegen sich gegenläufig),
     "z"  Werkzeugseite,  "b"  Schwenkkopf (dreht um die Pivot-Achse),
+    "ha"/"hb"/"hc"  Drehachse im Kopf (dreht mit allen Kopfachsen vom Z-Schlitten bis einschließlich dieser),
+    "tool"  Werkzeug/Halter (am Schwenkkopf bzw. an der innersten Kopfachse),
     "ta"/"tb"/"tc"  Drehachse im Tisch (dreht mit allen Tischachsen bis einschließlich dieser),
     "work"  Werkstück (dreht mit allen Tischachsen; ohne Tischachsen wie "x").
 
@@ -16,6 +18,11 @@ Tisch-Drehachsen (``Machine.table_axes``, Reihenfolge vom Tisch zum Werkstück, 
 Drehung um ``vec`` (rechte Hand) um den Punkt ``center``. Das entspricht xyzac-/xyzbc-trt-kins mit
 ``conventional-directions = 0``: Gelenk = R(A)·R(C)·Werkstückpunkt (um den Drehpunkt).
 Der Werkstück-Nullpunkt (G54) der Simulationsmaschinen liegt im Drehpunkt (``work_origin``).
+
+Kopf-Drehachsen (``Machine.head_axes``, Reihenfolge vom Z-Schlitten zur Spindel, z. B. C dann B):
+Drehung um ``vec`` um ``point`` (relativ zur Spindelnase bei Gelenk 0, fährt mit Z). Die Werkzeugspitze
+liegt bei Gelenk 0 auf (0, 0, -L). Mit TCP rechnet die Kinematik die Linearachsen so, dass die Spitze
+auf dem Programmpunkt bleibt (5axiskins, maxkins), ohne TCP sind X Y Z die Gelenke (+L in Z).
 """
 
 from __future__ import annotations
@@ -90,6 +97,40 @@ class TableAxis:
     center: tuple
 
 
+@dataclass
+class HeadAxis:
+    """Drehachse im Kopf: Name, Achsrichtung bei Stellung 0, Punkt auf der Achse relativ zur Spindelnase (Gelenk 0)."""
+    name: str
+    vec: tuple
+    point: tuple
+
+
+def _chain(axes, j: dict, upto: str | None = None):
+    """(R, t) einer Kette von Drehachsen (außen -> innen) bis einschließlich ``upto``."""
+    chain = []
+    for ax in axes:
+        chain.append(ax)
+        if upto is not None and ax.name == upto.upper():
+            break
+    R, t = np.eye(3), np.zeros(3)
+    for ax in reversed(chain):       # innerste Achse zuerst
+        Ra = rot_matrix(ax.vec, float(j.get(ax.name, 0.0) or 0.0))
+        c = np.asarray(ax.center if isinstance(ax, TableAxis) else ax.point, dtype=float)
+        R, t = Ra @ R, Ra @ t + c - Ra @ c
+    return R, t
+
+
+def _rot_batch(vec, degs) -> np.ndarray:
+    """Wie rot_matrix für viele Winkel: (N, 3, 3)."""
+    x, y, z = np.asarray(vec, dtype=float) / (np.linalg.norm(vec) or 1.0)
+    a = np.radians(np.asarray(degs, dtype=float))
+    c, s = np.cos(a), np.sin(a)
+    C = 1.0 - c
+    return np.stack([np.stack([c + x * x * C, x * y * C - z * s, x * z * C + y * s], -1),
+                     np.stack([y * x * C + z * s, c + y * y * C, y * z * C - x * s], -1),
+                     np.stack([z * x * C - y * s, z * y * C + x * s, c + z * z * C], -1)], -2)
+
+
 def rot_matrix(vec, deg: float) -> np.ndarray:
     """Drehung um die Einheitsachse ``vec`` um ``deg`` Grad (rechte Hand)."""
     import math
@@ -124,6 +165,10 @@ class Machine:
     work_origin: tuple | None = None
     # Kurzname aus dem Kinematik-Katalog (z. B. "F5-TT-AC")
     kind: str = ""
+    # Drehachsen im Kopf (Z-Schlitten -> Spindel); leer = keine (Schwenkkopf B alter Art über pivot/rot_axis)
+    head_axes: list = field(default_factory=list)
+    # Kinematik rechnet immer mit TCP (z. B. maxkins, nicht umschaltbar)
+    always_tcp: bool = False
 
     @property
     def pivot_length(self) -> float:
@@ -132,29 +177,41 @@ class Machine:
     @property
     def head_b(self) -> bool:
         """Schwenkkopf B vorhanden (B ist keine Tischachse)."""
-        return "B" in self.axes and self.rot_axis == "Y" and not any(t.name == "B" for t in self.table_axes)
+        return ("B" in self.axes and self.rot_axis == "Y" and not self.head_axes
+                and not any(t.name == "B" for t in self.table_axes))
+
+    @property
+    def rotates(self) -> bool:
+        """Drehachsen, mit denen Bahn und Abtrag im Werkstück umgerechnet werden (Tisch- oder Kopfachsen)."""
+        return bool(self.table_axes or self.head_axes)
+
+    def _tcp(self, tcp: bool) -> bool:
+        return bool(tcp or self.always_tcp)
 
     # ---------------------------------------------------------------- Tischkinematik
     def table_transform(self, j: dict, upto: str | None = None):
         """(R, t) der Tischdrehachsen bis einschließlich ``upto`` (None = alle) bei Gelenkstellung j.
 
         Ein Punkt q des Glieds liegt bei Gelenk 0 an q, gedreht an R·q + t (vor der X/Y-Verschiebung)."""
-        chain = []
-        for ax in self.table_axes:
-            chain.append(ax)
-            if upto is not None and ax.name == upto.upper():
-                break
-        R, t = np.eye(3), np.zeros(3)
-        for ax in reversed(chain):       # innerste Achse zuerst
-            Ra = rot_matrix(ax.vec, float(j.get(ax.name, 0.0) or 0.0))
-            c = np.asarray(ax.center, dtype=float)
-            R, t = Ra @ R, Ra @ t + c - Ra @ c
-        return R, t
+        return _chain(self.table_axes, j, upto)
+
+    def head_transform(self, j: dict, upto: str | None = None):
+        """(R, t) der Kopfdrehachsen bis einschließlich ``upto`` (None = alle), relativ zum Z-Schlitten."""
+        return _chain(self.head_axes, j, upto)
+
+    def head_offset(self, j: dict, tool_len: float = 0.0) -> np.ndarray:
+        """Lage der Werkzeugspitze relativ zur Spindelnase bei Gelenk 0 (ohne Kopfachsen: (0, 0, -L))."""
+        if not self.head_axes:
+            return np.array([0.0, 0.0, -tool_len])
+        R, t = self.head_transform(j)
+        return R @ np.array([0.0, 0.0, -tool_len]) + t
 
     def tool_axis(self, j: dict) -> np.ndarray:
         """Werkzeugachse (Spitze -> Halter) im Maschinenraum."""
         import math
 
+        if self.head_axes:
+            return self.head_transform(j)[0] @ np.array([0.0, 0.0, 1.0])
         if self.head_b:
             b = math.radians(float(j.get("B", 0.0) or 0.0))
             s = -1.0 if self.b_direction < 0 else 1.0
@@ -169,33 +226,53 @@ class Machine:
             return np.asarray(self.table_axes[-1].center, dtype=float)
         return np.zeros(3)
 
+    @staticmethod
+    def _rot(q) -> dict:
+        return {"A": float(q[3]) if len(q) > 3 else 0.0, "B": float(q[4]) if len(q) > 4 else 0.0,
+                "C": float(q[5]) if len(q) > 5 else 0.0}
+
     def tip_joints(self, q, datum, tcp: bool = False) -> np.ndarray:
         """Programmpunkt q = (x, y, z, a, b, c) -> Lage der Werkzeugspitze in Maschinenkoordinaten.
 
         Tischachsen mit TCP (M428, trt-kins): Programm = Werkstückkoordinaten, die Kinematik dreht sie mit.
         Ohne TCP (Identität/trivkins): Programm + Nullpunkt = Gelenke."""
         p = np.asarray(q[:3], dtype=float) + np.asarray(datum, dtype=float)
-        if not (self.table_axes and tcp):
+        if not (self.table_axes and self._tcp(tcp)):
             return p
-        j = {"A": q[3] if len(q) > 3 else 0.0, "B": q[4] if len(q) > 4 else 0.0, "C": q[5] if len(q) > 5 else 0.0}
-        R, t = self.table_transform(j)
+        R, t = self.table_transform(self._rot(q))
         return R @ p + t
 
     def joints_for(self, q, datum, tool_len: float = 0.0, tcp: bool = False) -> dict:
-        """Gelenkstellung (X Y Z A B C, Z = Spindelnase) für Programmpunkt q."""
-        m = self.tip_joints(q, datum, tcp)
-        return {"X": float(m[0]), "Y": float(m[1]), "Z": float(m[2] + tool_len),
-                "A": float(q[3]) if len(q) > 3 else 0.0, "B": float(q[4]) if len(q) > 4 else 0.0,
-                "C": float(q[5]) if len(q) > 5 else 0.0}
+        """Gelenkstellung (X Y Z A B C, Z = Spindelnase) für Programmpunkt q.
 
-    def work_frame(self, q, datum, tcp: bool = False):
-        """(Spitze, Werkzeugachse) im Werkstück (ungedreht, relativ zum Nullpunkt) für Programmpunkt q."""
-        j = {"A": q[3] if len(q) > 3 else 0.0, "B": q[4] if len(q) > 4 else 0.0, "C": q[5] if len(q) > 5 else 0.0}
+        Kopfachsen mit TCP: die Linearachsen gleichen den Schwenk des Kopfes aus (Spitze bleibt am Punkt)."""
+        m = self.tip_joints(q, datum, tcp)
+        j = self._rot(q)
+        if self.head_axes and self._tcp(tcp):
+            h = self.head_offset(j, tool_len)
+            x, y, z = m - h
+        else:
+            x, y, z = m[0], m[1], m[2] + tool_len
+        return {"X": float(x), "Y": float(y), "Z": float(z), **j}
+
+    def tip_from_joints(self, j: dict, tool_len: float = 0.0) -> np.ndarray:
+        """Gelenkstellung -> Werkzeugspitze in Maschinenkoordinaten (vor der Tischdrehung)."""
+        return np.array([j.get("X", 0.0), j.get("Y", 0.0), j.get("Z", 0.0)], dtype=float) + \
+            self.head_offset(j, tool_len)
+
+    def work_frame(self, q, datum, tcp: bool = False, tool_len: float = 0.0):
+        """(Spitze, Werkzeugachse) im Werkstück (ungedreht, relativ zum Nullpunkt) für Programmpunkt q.
+
+        Kopfachsen ohne TCP: die Spitze schwenkt mit dem Kopf aus (dafür wird die Werkzeuglänge gebraucht)."""
+        j = self._rot(q)
         u = self.tool_axis(j)
-        if not self.table_axes:
+        if not self.rotates:
             return np.asarray(q[:3], dtype=float), u
         R, t = self.table_transform(j)
-        m = self.tip_joints(q, datum, tcp)
+        if self.head_axes and not self._tcp(tcp):
+            m = self.tip_from_joints(self.joints_for(q, datum, tool_len, tcp), tool_len)
+        else:
+            m = self.tip_joints(q, datum, tcp)
         p = R.T @ (m - t) - np.asarray(datum, dtype=float)
         return p, R.T @ u
 
@@ -207,6 +284,8 @@ class Machine:
         """
         import math
 
+        if self.head_axes:
+            return self._orient_numeric(normal)
         if self.table_axes:
             return self._orient_table(normal)
         if not self.head_b:
@@ -268,6 +347,100 @@ class Machine:
                    for k, v in sol.items()):
                 return {k: float(v) for k, v in sol.items()}
         raise ValueError("Ebene außerhalb des Verfahrbereichs der Drehachsen")
+
+
+    def _work_axes(self, vals: dict) -> np.ndarray:
+        """Werkzeugachse im Werkstück für viele Drehachsstellungen auf einmal: vals = {Achse: Feld} -> (N, 3)."""
+        n = len(next(iter(vals.values())))
+
+        def chain(axes):
+            R = np.broadcast_to(np.eye(3), (n, 3, 3)).copy()
+            for ax in axes:          # außen -> innen: R = R_außen · … · R_innen
+                R = R @ _rot_batch(ax.vec, np.asarray(vals.get(ax.name, np.zeros(n)), dtype=float))
+            return R
+
+        u = chain(self.head_axes)[:, :, 2]
+        if not self.head_axes and self.head_b:
+            u = np.stack([self.tool_axis({"B": b}) for b in vals.get("B", np.zeros(n))])
+        RT = chain(self.table_axes)
+        return np.einsum("nji,nj->ni", RT, u)
+
+    def rotary_names(self) -> list:
+        return [a.name for a in self.head_axes] + [a.name for a in self.table_axes]
+
+    def _orient_numeric(self, normal) -> dict:
+        """Drehachsen (Kopf und Tisch, 1 oder 2) so stellen, dass die Werkzeugachse im Werkstück = normal.
+
+        Raster über die Achsbereiche, dann Feinsuche; unter den Lösungen innerhalb der Endschalter die mit den
+        kleinsten Winkeln (wie die Wahl der Lösung an der Steuerung, ohne SEQ)."""
+        import itertools
+        import math
+
+        n = np.asarray(normal, dtype=float)
+        n = n / (np.linalg.norm(n) or 1.0)
+        names = self.rotary_names()
+        if not names or len(names) > 2:
+            raise ValueError("Ebene: Kinematik mit {0} Drehachsen nicht unterstützt".format(len(names)))
+
+        def err(vals) -> float:
+            j = dict(zip(names, vals))
+            R, _t = self.table_transform(j)
+            d = R.T @ self.tool_axis(j) - n
+            return float(d @ d)          # |u − n|² (genauer als 1 − u·n bei kleinen Winkeln)
+
+        rng = []
+        for a in names:
+            lo, hi = self.limits.get(a, (-360.0, 360.0))
+            rng.append((max(lo, -180.0), min(hi, 180.0)) if hi - lo >= 360.0 else (lo, hi))
+        step = 1.0 if len(names) == 1 else 2.0
+        grids = np.meshgrid(*[np.arange(lo, hi + 1e-9, step) for lo, hi in rng], indexing="ij")
+        G = np.stack([g.reshape(-1) for g in grids], axis=1)
+        E = np.sum((self._work_axes(dict(zip(names, G.T))) - n) ** 2, axis=1)   # Raster auf einmal (numpy)
+        tol = 2.0 * (1.0 - math.cos(math.radians(step * 1.6)))
+        seeds = []
+        for i in np.argsort(E)[:200]:           # beste Rasterpunkte, je Mulde nur einer
+            if E[i] >= tol or len(seeds) >= 8:
+                break
+            if all(np.max(np.abs(G[i] - np.asarray(v))) > 2.5 * step for _e, v in seeds):
+                seeds.append((float(E[i]), G[i].tolist()))
+        sols = []
+        for _e, v in seeds:
+            v = list(v)
+            e = err(v)
+            h = step
+            while h > 1e-10 and e > 1e-28:
+                better = False
+                for i in range(len(v)):
+                    for d in (h, -h):
+                        w = list(v)
+                        w[i] = min(max(w[i] + d, rng[i][0]), rng[i][1])
+                        ew = err(w)
+                        if ew < e:
+                            v, e, better = w, ew, True
+                if not better:
+                    h *= 0.5
+            if e < 1e-10:
+                r = [round(x, 4) + 0.0 for x in v]       # glatte Winkel, wenn sie genauso passen
+                sols.append(r if err(r) <= max(e, 1e-24) else [x + 0.0 for x in v])
+        if not sols:
+            raise ValueError("Ebene außerhalb des Verfahrbereichs der Drehachsen")
+        # Singularität (z. B. Werkzeug senkrecht bei Gabelkopf): Achse ohne Wirkung auf 0
+        cands = []
+        for v in sols:
+            for i in range(len(v)):
+                w = list(v)
+                w[i] = 0.0
+                if err(w) < 1e-10:
+                    v = w
+            for ks in itertools.product((0.0, -360.0, 360.0), repeat=len(v)):
+                w = [x + k for x, k in zip(v, ks)]
+                if all(self.limits.get(a, (-1e9, 1e9))[0] - 1e-9 <= x <= self.limits.get(a, (-1e9, 1e9))[1] + 1e-9
+                       for a, x in zip(names, w)):
+                    cands.append(w)
+        if not cands:
+            raise ValueError("Ebene außerhalb des Verfahrbereichs der Drehachsen")
+        best = min(cands, key=lambda w: (round(sum(abs(x) for x in w), 4), [abs(x) for x in w]))
+        return {a: float(x) for a, x in zip(names, best)}
 
 
 def xyzb_fahrstaender() -> Machine:
@@ -362,8 +535,10 @@ _SADDLE, _TABLE, _HEAD = (0.62, 0.58, 0.85), (0.42, 0.78, 0.62), (0.92, 0.60, 0.
 _ROT_A, _ROT_B, _ROT_C = (0.86, 0.36, 0.32), (0.40, 0.72, 0.38), (0.36, 0.52, 0.88)
 
 
-def _sim_base(name: str, kind: str, axes: str, limits: dict, **kw) -> Machine:
-    """Kreuztisch-Fräse ohne Drehachsen: Bett, Ständer, Y-Sattel, X-Tisch, Z-Schlitten mit Spindel."""
+def _sim_base(name: str, kind: str, axes: str, limits: dict, spindle: bool = True, **kw) -> Machine:
+    """Kreuztisch-Fräse ohne Drehachsen: Bett, Ständer, Y-Sattel, X-Tisch, Z-Schlitten mit Spindel.
+
+    spindle=False: ohne Spindelkopf (für Maschinen mit Kopfdrehachsen, der Kopf kommt dazu)."""
     tt = SIM_TABLE_TOP
     m = Machine(name=name, axes=axes, limits=limits, pivot=(0.0, 0.0, 0.0), rot_axis="", table_top=tt,
                 kind=kind, view_center=(0.0, 100.0, -320.0), view_size=1350.0, **kw)
@@ -373,10 +548,13 @@ def _sim_base(name: str, kind: str, axes: str, limits: dict, **kw) -> Machine:
         Part("Y-Sattel", "y", "box", (-420, -260, tt - 250, 420, 260, tt - 120), _SADDLE, "work"),
         Part("X-Tisch", "x", "box", (-560, -230, tt - 120, 560, 230, tt), _TABLE, "work"),
         Part("Z-Schlitten", "z", "box", (-240, 360, 120, 240, 520, 900), _HEAD, "tool"),
-        Part("Spindelkopf", "z", "box", (-150, -150, 120, 150, 360, 520), _HEAD, "tool"),
-        Part("Spindelgehäuse", "z", "cyl_z", (40, 75, 120, 75), (0.55, 0.55, 0.58), "tool"),
-        Part("Spindelnase", "z", "cyl_z", (0, 50, 40, 62), _DARK, "tool"),
     ]
+    if spindle:
+        m.parts += [
+            Part("Spindelkopf", "z", "box", (-150, -150, 120, 150, 360, 520), _HEAD, "tool"),
+            Part("Spindelgehäuse", "z", "cyl_z", (40, 75, 120, 75), (0.55, 0.55, 0.58), "tool"),
+            Part("Spindelnase", "z", "cyl_z", (0, 50, 40, 62), _DARK, "tool"),
+        ]
     return m
 
 
@@ -474,6 +652,65 @@ def sim_f5_tt_bc() -> Machine:
     return m
 
 
+SIM_PIVOT = 150.0   # Kopfmaschinen: Schwenkachse 150 mm über der Spindelnase
+
+
+def sim_f5_kk_cb_g() -> Machine:
+    """F5-KK-CB-G: Gabelkopf – C dreht den Kopf um Z, B schwenkt die Spindel in der Gabel (um −Y) – 5axiskins.
+
+    Werkzeugachse = (−sin B·cos C, −sin B·sin C, cos B), Drehpunkt 150 mm über der Spindelnase (5axiskins
+    ``pivot-length``). Die Linearachsen bewegen nur Tisch und Z-Schlitten; mit TCP (M428) gleicht die
+    Kinematik den Schwenk aus. Nullpunkt: Tischmitte auf der Tischoberfläche (Unterseite des Rohteils)."""
+    P = SIM_PIVOT
+    m = _sim_base("LCNC-Cyclo F5-KK-CB-G – Gabelkopf C/B", "F5-KK-CB-G", "XYZBC",
+                  {"X": (-300.0, 300.0), "Y": (-200.0, 200.0), "Z": (-500.0, 0.0), "B": (-110.0, 110.0),
+                   "C": (-360.0, 360.0)}, spindle=False, work_origin=(0.0, 0.0, SIM_TABLE_TOP))
+    m.pivot = (0.0, 0.0, P)
+    m.head_axes = [HeadAxis("C", (0.0, 0.0, 1.0), (0.0, 0.0, P)), HeadAxis("B", (0.0, -1.0, 0.0), (0.0, 0.0, P))]
+    m.parts += [
+        Part("Kopfträger", "z", "box", (-130, -130, P + 210, 130, 360, 420), _HEAD, "tool"),
+        Part("C-Gehäuse", "z", "cyl_z", (P + 170, 115, P + 210, 115), _DARK, "tool"),
+        Part("Drehachse C", "hc", "cyl_z", (P + 120, 105, P + 170, 105), _ROT_C, "tool"),
+        Part("Gabel links", "hc", "box", (-60, 98, P - 55, 60, 128, P + 120), _ROT_C, "tool"),
+        Part("Gabel rechts", "hc", "box", (-60, -128, P - 55, 60, -98, P + 120), _ROT_C, "tool"),
+        Part("Schwenkachse B", "hb", "cyl_y", (-98, 45, 98), _ROT_B, "tool", (0, 0, P)),
+        Part("Spindelgehäuse", "hb", "cyl_z", (40, 72, P + 60, 72), (0.55, 0.55, 0.58), "tool"),
+        Part("Spindelnase", "hb", "cyl_z", (0, 50, 40, 62), _DARK, "tool"),
+    ]
+    return m
+
+
+def sim_f5_kt_bc() -> Machine:
+    """F5-KT-BC: Schwenkkopf B (um −Y) und Rundtisch C – maxkins (immer TCP, nicht umschaltbar).
+
+    Wie die Beispielmaschine max5 von LinuxCNC: der Kopf neigt das Werkzeug mit B+ nach +X
+    (Werkzeugachse (−sin B, 0, cos B)), der Rundtisch dreht das Werkstück um Maschinen-X0 Y0
+    (Werkstück = Rz(+C)·Maschine). Drehpunkt 150 mm über der Spindelnase (``maxkins.pivot-length``).
+    Nullpunkt in der Rundtisch-Mitte oben."""
+    P = SIM_PIVOT
+    tt = SIM_TABLE_TOP
+    top = tt + 90.0
+    m = _sim_base("LCNC-Cyclo F5-KT-BC – Schwenkkopf B, Rundtisch C", "F5-KT-BC", "XYZBC",
+                  {"X": (-300.0, 300.0), "Y": (-200.0, 200.0), "Z": (-500.0, 0.0), "B": (-95.0, 95.0),
+                   "C": (-36000.0, 36000.0)}, spindle=False, always_tcp=True)
+    m.pivot = (0.0, 0.0, P)
+    m.head_axes = [HeadAxis("B", (0.0, -1.0, 0.0), (0.0, 0.0, P))]
+    m.table_axes = [TableAxis("C", (0.0, 0.0, -1.0), (0.0, 0.0, top))]
+    m.parts += [
+        Part("Kopfträger", "z", "box", (-110, 130, P - 60, 110, 360, 520), _HEAD, "tool"),
+        Part("B-Gehäuse", "z", "cyl_y", (95, 95, 130), _DARK, "tool", (0, 0, P)),
+        Part("Schwenkachse B", "hb", "cyl_y", (70, 80, 95), _ROT_B, "tool", (0, 0, P)),
+        Part("Schwenkplatte", "hb", "box", (-80, 55, 20, 80, 70, P + 70), _ROT_B, "tool"),
+        Part("Spindelgehäuse", "hb", "cyl_z", (40, 72, P + 60, 72), (0.55, 0.55, 0.58), "tool"),
+        Part("Spindelnase", "hb", "cyl_z", (0, 50, 40, 62), _DARK, "tool"),
+        Part("Rundtisch-Gehäuse", "x", "box", (-170, -170, tt, 170, 170, tt + 60), _DARK, "work"),
+        Part("Rundtisch C", "tc", "cyl_z", (60, 130, 90, 130), _ROT_C, "work", (0.0, 0.0, tt)),
+        Part("Spannnut", "tc", "box", (-125, -6, top - 2, 125, 6, top - 0.5), (0.25, 0.30, 0.45), "work"),
+    ]
+    return m
+
+
 MACHINES = {"xyzb": xyzb_fahrstaender, "mikron": mikron, "slayer1000": mikron,
             "f3": sim_f3, "f4_t_c": sim_f4_t_c, "f4_t_a": sim_f4_t_a,
-            "f5_tt_ac": sim_f5_tt_ac, "f5_tt_bc": sim_f5_tt_bc}
+            "f5_tt_ac": sim_f5_tt_ac, "f5_tt_bc": sim_f5_tt_bc,
+            "f5_kk_cb_g": sim_f5_kk_cb_g, "f5_kt_bc": sim_f5_kt_bc}

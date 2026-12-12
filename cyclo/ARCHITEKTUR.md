@@ -279,6 +279,8 @@ In der Sim mit PLANE-Beispiel ausgeführt (SPB+30 → B−30, C bleibt 0).
 | F4-T-A | + Teilapparat A ∥ X | trivkins (positionierend) |
 | F5-TT-AC | + Schwenkbrücke A, Rundtisch C | `xyzac-trt-kins`, M428/M429 |
 | F5-TT-BC | + Schwenkwiege B, Rundtisch C | `xyzbc-trt-kins`, M428/M429 |
+| F5-KK-CB-G | Gabelkopf C/B (Kopf dreht um Z, Spindel schwenkt in der Gabel) | `5axiskins` (XYZBCW), M428/M429 |
+| F5-KT-BC | Schwenkkopf B + Rundtisch C | `maxkins` (immer TCP) |
 
 Reine Software (`basic_sim.tcl`). Modelle in `machines/__init__.py` (`sim_f3` …): Tischdrehachsen
 als `TableAxis` (Glieder `ta`/`tb`/`tc`, Werkstück `work`), Drehpunkt = G54 = `x/y/z-rot-point`.
@@ -288,6 +290,13 @@ und Werkzeugachse ins ungedrehte Werkstück (ohne TCP: Gelenke um den Drehpunkt 
 mit TCP: Programm = Werkstück). Abtrag mit beliebiger Werkzeugachse; Bearbeitung von unten zeigt
 das Z-Höhenfeld nicht. Kollision bei gedrehten Bauteilen über Oberflächenpunkte statt Hüllquader.
 Beispielteile in `cyclo/examples/sim/`, beim Start über `[DISPLAY] OPEN_FILE` geöffnet.
+
+Kopfdrehachsen als `HeadAxis` (Reihenfolge Z-Schlitten → Spindel, Glieder `ha`/`hb`/`hc`, Werkzeug
+`tool`), Punkt relativ zur Spindelnase. `joints_for` gleicht mit TCP den Kopfschwenk über X/Y/Z aus
+(Spitze bleibt am Programmpunkt), ohne TCP schwenkt die Spitze aus – `work_frame` braucht dafür die
+Werkzeuglänge. `always_tcp` für nicht umschaltbare Kinematiken (maxkins, `[CYCLO] M128/M129` nur
+Kommentar). Getestet gegen die Vorwärtskinematik aus `5axiskins.c` und `maxkins.c`. `orient` (G53.x)
+sucht bei Kopfachsen numerisch (Raster + Feinsuche, kleinste Winkel innerhalb der Endschalter).
 
 ## 7. Verifikation
 

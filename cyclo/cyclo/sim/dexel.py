@@ -4,6 +4,8 @@ Das Rohteil (BLK FORM) wird als Höhenfeld über ein XY-Raster abgebildet. Jede 
 des Werkzeugs senkt die Höhen unter der Werkzeug-Hüllfläche ab:
   * Schaftfräser (flach), Kugelfräser, Bohrer/Zentrierer (Kegel mit T-ANGLE)
   * geschwenktes Werkzeug (B-Achse): Kugelkette entlang der Werkzeugachse (Näherung)
+  * Tischdrehachsen (A/B/C im Tisch, ``ZMap.kin``): Bahn und Werkzeugachse werden ins ungedrehte
+    Werkstück umgerechnet; Bearbeitung von unten (gewendetes Teil) zeigt das Höhenfeld nicht
 Prüfungen wie in der Steuerungssimulation:
   * Eilgang im Material
   * Schaft/Halter (oberhalb der Schneidenlänge LCUTS) berührt das Werkstück
@@ -184,11 +186,20 @@ class ZMap:
         return out
 
     # ------------------------------------------------------------ Abtrag
-    def cut(self, p0, p1, tool: ToolShape, rapid=False, line=-1, b_deg=0.0):
-        """Bewegung p0 -> p1 (Werkzeugspitze, x y z) abtragen; Ereignisse sammeln."""
+    def cut(self, p0, p1, tool: ToolShape, rapid=False, line=-1, b_deg=0.0, axis=None):
+        """Bewegung p0 -> p1 (Werkzeugspitze, x y z) abtragen; Ereignisse sammeln.
+
+        Werkzeugachse: Schwenkwinkel ``b_deg`` (Kopf um Y) oder Richtungsvektor ``axis`` (Spitze -> Halter,
+        im Werkstück, z. B. bei Tischdrehachsen)."""
         self._at = (p1[0], p1[1], p1[2], b_deg)   # Ort für Befunde (genauer, wo bekannt)
-        if abs(b_deg) > 0.01:
-            return self._cut_tilted(p0, p1, tool, rapid, line, b_deg)
+        if axis is None and abs(b_deg) > 0.01:
+            b = math.radians(b_deg)
+            axis = (-math.sin(b), 0.0, math.cos(b))
+        if axis is not None and axis[2] < -0.1:
+            # Werkzeug kommt von unten (Tischachse hat das Teil gewendet): im Z-Höhenfeld nicht darstellbar
+            return
+        if axis is not None and axis[2] < math.cos(math.radians(0.01)):
+            return self._cut_tilted(p0, p1, tool, rapid, line, b_deg, axis)
         r = tool.radius
         x0, y0, z0 = p0[:3]
         x1, y1, z1 = p1[:3]
@@ -276,18 +287,16 @@ class ZMap:
                     self._event(line, "holder", _t("Werkzeughalter berührt das Werkstück"), (xa, ya, z, 0.0))
                     return
 
-    def _body_check_tilted(self, p0, p1, tool, line, b_deg):
+    def _body_check_tilted(self, p0, p1, tool, line, b_deg, axis):
         """Schaft (über LCUTS) und Halter bei geschwenkter Achse gegen das Material vor der Bewegung.
 
         Der Körper wird in Scheiben quer zur Achse zerlegt (Abstand ds); je Scheibe und Zelle die Höhe,
         in der die senkrechte Zellsäule die Scheibe schneidet. Material darüber = Berührung."""
         prof = tool.body_profile()
-        b = math.radians(b_deg)
-        az = math.cos(b)
+        ax, ay, az = axis
         if not prof or az < 0.05:   # (fast) waagrechte Achse: Säulen schneiden Scheiben nicht in einem Punkt
             return
-        ax, ay = -math.sin(b), 0.0
-        sb = abs(math.sin(b))
+        sb = math.hypot(ax, ay)
         ds = max(self.res, 1.0)
         discs = []
         for s0, s1, r0, r1 in prof:
@@ -309,8 +318,9 @@ class ZMap:
                 continue
             # höchstes Material unter dem ganzen Körper (ein Fenster) – Scheiben darüber sofort weglassen
             xs = [c[0] + ax * sd for sd, _ in (discs[0], discs[-1])]
-            i0, i1, j0, j1 = self._window((min(xs) + max(xs)) / 2, c[1],
-                                          rmax + (max(xs) - min(xs)) / 2)
+            ys = [c[1] + ay * sd for sd, _ in (discs[0], discs[-1])]
+            i0, i1, j0, j1 = self._window((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2,
+                                          rmax + max(max(xs) - min(xs), max(ys) - min(ys)) / 2)
             if i0 >= i1 or j0 >= j1:
                 continue
             sub = self.h[j0:j1, i0:i1]
@@ -336,12 +346,11 @@ class ZMap:
                             _t("Werkzeugschaft/Halter berührt das Werkstück (LCUTS)"), (c[0], c[1], c[2], b_deg))
                 return
 
-    def _cut_tilted(self, p0, p1, tool, rapid, line, b_deg):
+    def _cut_tilted(self, p0, p1, tool, rapid, line, b_deg, axis):
         """Geschwenktes Werkzeug: Kugelkette entlang der Achse (Spitze -> Halter)."""
         if "holder" in self.checks and (tool.lcuts or tool.holder):
-            self._body_check_tilted(p0, p1, tool, line, b_deg)
-        b = math.radians(b_deg)
-        ax = (-math.sin(b), 0.0, math.cos(b))
+            self._body_check_tilted(p0, p1, tool, line, b_deg, axis)
+        ax = tuple(axis)
         r = tool.radius
         length = tool.lcuts or 4 * r
         nk = max(1, int(length / r))
@@ -390,10 +399,35 @@ class ZMap:
             pts = mv.points
             if not getattr(mv, "start_known", True):
                 pts = pts[-1:] * 2  # Startpunkt unbekannt (nach Werkzeugwechsel): nur Zielpunkt
+            kin = getattr(self, "kin", None)
+            if kin is not None and kin[0].table_axes:
+                self._run_table(pts, tool, mv, kin)
+                continue
             for a, b in zip(pts[:-1], pts[1:]):
                 bdeg = b[4] if len(b) > 4 else 0.0
                 self.cut(a, b, tool, mv.kind == "rapid", mv.line, bdeg)
         return self
+
+    def _run_table(self, pts, tool, mv, kin):
+        """Bewegung einer Maschine mit Tischdrehachsen: Punkte ins (ungedrehte) Werkstück umrechnen.
+
+        ``kin`` = (Maschine, Nullpunkt). Dreht der Tisch während der Bewegung, wird in Schritten von
+        höchstens 1° zerlegt (im Werkstück ist die Bahn dann ein Bogen)."""
+        m, datum = kin
+        tcp = bool(getattr(mv, "tcp", False))
+
+        def six(q):
+            return np.array(tuple(q[:6]) + (0.0,) * (6 - len(q[:6])), dtype=float)
+
+        for a, b in zip(pts[:-1], pts[1:]):
+            a, b = six(a), six(b)
+            n = max(1, int(math.ceil(float(np.max(np.abs(b[3:] - a[3:]))) / 1.0)))
+            prev = m.work_frame(a, datum, tcp)
+            for k in range(1, n + 1):
+                cur = m.work_frame(a + (b - a) * (k / n), datum, tcp)
+                self.cut(tuple(prev[0]), tuple(cur[0]), tool, mv.kind == "rapid", mv.line, 0.0,
+                         tuple(float(v) for v in cur[1]))
+                prev = cur
 
     # ------------------------------------------------------------ Volumen
     def removed_volume(self) -> float:

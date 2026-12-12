@@ -53,12 +53,22 @@ def profile(td: dict, holder=None, with_holder=True):
     return out
 
 
-def faces(prof, tip, b_deg=0.0, n=20):
-    """Flächen (Teil, Punkte, Normale nach außen) des Rotationskörpers an der Spitze ``tip`` (x, y, z)."""
-    b = math.radians(b_deg)
-    ax = np.array((-math.sin(b), 0.0, math.cos(b)))
-    ex = np.array((math.cos(b), 0.0, math.sin(b)))   # senkrecht zur Achse in der XZ-Ebene
-    ey = np.array((0.0, 1.0, 0.0))
+def faces(prof, tip, b_deg=0.0, n=20, axis=None):
+    """Flächen (Teil, Punkte, Normale nach außen) des Rotationskörpers an der Spitze ``tip`` (x, y, z).
+
+    Achse aus dem Schwenkwinkel ``b_deg`` oder als Richtungsvektor ``axis`` (Spitze -> Halter)."""
+    if axis is not None:
+        ax = np.asarray(axis, dtype=float)
+        ax = ax / (np.linalg.norm(ax) or 1.0)
+        ref = np.array((0.0, 1.0, 0.0)) if abs(ax[1]) < 0.9 else np.array((1.0, 0.0, 0.0))
+        ex = np.cross(ref, ax)
+        ex = ex / (np.linalg.norm(ex) or 1.0)
+        ey = np.cross(ax, ex)
+    else:
+        b = math.radians(b_deg)
+        ax = np.array((-math.sin(b), 0.0, math.cos(b)))
+        ex = np.array((math.cos(b), 0.0, math.sin(b)))   # senkrecht zur Achse in der XZ-Ebene
+        ey = np.array((0.0, 1.0, 0.0))
     t = np.asarray(tip[:3], dtype=float)
     ang = np.linspace(0, 2 * math.pi, n, endpoint=False)
     rad = np.cos(ang)[:, None] * ex + np.sin(ang)[:, None] * ey      # Einheitsrichtungen quer zur Achse

@@ -714,6 +714,32 @@ class Controller(QObject):
         st = db.stack(db.holders[hid])
         return [(s["z0"], s["z1"], s["r0"], s["r1"]) for s in st] or None
 
+    def startup_program(self) -> str | None:
+        """[DISPLAY] OPEN_FILE (wie bei Axis): Beispielteil der Simulationsmaschine beim Start öffnen.
+
+        Relativ zur INI. Die Datei wird einmalig in den Arbeitsordner (``beispiele/``) kopiert und dort
+        geöffnet, damit Änderungen nicht im Repo landen und ``git pull`` nichts überschreibt."""
+        import shutil
+
+        if not self.ini_path:
+            return None
+        rel = str(self.ini_value("DISPLAY", "OPEN_FILE", "") or "").strip()
+        if not rel:
+            return None
+        src = os.path.normpath(os.path.join(self.ini_dir, os.path.expanduser(rel)))
+        if not os.path.isfile(src):
+            self.notify("error", _t('Startprogramm nicht gefunden: {0}').format(src))
+            return None
+        dst_dir = os.path.join(self.work_dir, "beispiele")
+        dst = os.path.join(dst_dir, os.path.basename(src))
+        try:
+            if not os.path.exists(dst):
+                os.makedirs(dst_dir, exist_ok=True)
+                shutil.copyfile(src, dst)
+        except OSError:
+            return src
+        return dst
+
     def open_in_editor(self, path):
         doc = self.load_doc(path)
         self.set_current_doc(doc)
@@ -948,7 +974,8 @@ class Controller(QObject):
         doc.trace = Tracer(self.subpath, tool_lengths={t: d.get("L", 0.0) for t, d in self.tools.items()},
                            tool_radii={t: d.get("R", 0.0) for t, d in self.tools.items()},
                            orient=self.machine.orient if self.machine is not None else None,
-                           work_offset=datum, params=self._home_params()).trace_text(gcode, doc.gcode_path)
+                           work_offset=datum, params=self._home_params(),
+                           tcp_codes=self._tcp_codes()).trace_text(gcode, doc.gcode_path)
         doc.trace_errors = list(doc.trace.errors)
         doc.findings = []
         doc.finding_pos = {}   # (Satz, Text) -> (G-Code-Zeile, Spitze x y z b) – zum Hinspringen in der Simulation
@@ -1037,6 +1064,16 @@ class Controller(QObject):
         doc._compile_key = self._compile_key(doc)
         self.docCompiled.emit(doc)
         return True
+
+    def _tcp_codes(self):
+        """M-Nummern für TCP ein/aus aus [CYCLO] M128/M129 (Vorgabe M428/M429)."""
+        import re
+
+        out = []
+        for v, d in ((self.cfg.m128, 428), (self.cfg.m129, 429)):
+            mm = re.search(r"(\d+)", str(v or ""))
+            out.append(int(mm.group(1)) if mm else d)
+        return tuple(out)
 
     def current_datum(self, stock=None, live=False):
         """Nullpunkt in Maschinenkoordinaten: mit LinuxCNC (oder live=True, Manuell/Programmlauf) der

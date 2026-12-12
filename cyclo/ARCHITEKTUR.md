@@ -270,12 +270,24 @@ Steuerung nachgerechnet). Geometrie in `cyclo/cyclo/machines`.
 (`cyclo/bin/cyclo_vismach.py <modell>`), Maschinenansicht und Kollisionsprüfung (Netzpunkte).
 In der Sim mit PLANE-Beispiel ausgeführt (SPB+30 → B−30, C bleibt 0).
 
-**`configs/sim/cyclo/cyclo_5achs`**
+**Simulationsmaschinen nach Kinematik-Katalog** (`configs/sim/cyclo/cyclo_<Kurzname>`)
 
-XYZ + A (Schwenkbrücke) + C (Rundtisch), `xyzac-trt-kins` mit Umschaltung:
-`M129`→`M429` (Achsen direkt), `M128`→`M428` (TCP). 3D-Maschinenmodell über vismach,
-reine Software (`basic_sim.tcl`). Zum Vergleich dieselbe Maschine mit Axis
-(`cyclo_5achs_axis.ini`). Dialog ist in Axis über `[FILTER] h = dialog2ngc` ladbar.
+| Kurzname | Aufbau | Kinematik |
+|---|---|---|
+| F3 | XYZ Kreuztisch | trivkins |
+| F4-T-C | + Rundtisch C | trivkins (positionierend) |
+| F4-T-A | + Teilapparat A ∥ X | trivkins (positionierend) |
+| F5-TT-AC | + Schwenkbrücke A, Rundtisch C | `xyzac-trt-kins`, M428/M429 |
+| F5-TT-BC | + Schwenkwiege B, Rundtisch C | `xyzbc-trt-kins`, M428/M429 |
+
+Reine Software (`basic_sim.tcl`). Modelle in `machines/__init__.py` (`sim_f3` …): Tischdrehachsen
+als `TableAxis` (Glieder `ta`/`tb`/`tc`, Werkstück `work`), Drehpunkt = G54 = `x/y/z-rot-point`.
+Gleiche Drehrichtung wie trt-kins mit `conventional-directions = 0` (Test gegen die Formeln aus
+`trtfuncs.c`). Der Tracer merkt sich TCP (M428/M429) je Bewegung; `sim/workframe.py` rechnet Bahn
+und Werkzeugachse ins ungedrehte Werkstück (ohne TCP: Gelenke um den Drehpunkt zurückgedreht,
+mit TCP: Programm = Werkstück). Abtrag mit beliebiger Werkzeugachse; Bearbeitung von unten zeigt
+das Z-Höhenfeld nicht. Kollision bei gedrehten Bauteilen über Oberflächenpunkte statt Hüllquader.
+Beispielteile in `cyclo/examples/sim/`, beim Start über `[DISPLAY] OPEN_FILE` geöffnet.
 
 ## 7. Verifikation
 
@@ -285,7 +297,7 @@ reine Software (`basic_sim.tcl`). Zum Vergleich dieselbe Maschine mit Axis
 - `tests/test_gui_smoke.py` – Oberfläche offscreen: Maschine ein, Referenz, Programm wählen,
   NC-Start, Ausführungscursor läuft mit
 - Maschinentest (manuell/CI): `CYCLO_AUTORUN=<programm.h> CYCLO_SCREENSHOT=<bild.png>` beim Start
-  von `linuxcnc …/cyclo_5achs.ini` → schaltet ein, referenziert, startet, fotografiert
+  von `linuxcnc …/cyclo_F5-TT-AC.ini` → schaltet ein, referenziert, startet, fotografiert
 
 ## 8. Fahrplan
 

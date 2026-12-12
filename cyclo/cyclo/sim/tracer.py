@@ -44,6 +44,7 @@ class Move:
     feed: float = 0.0
     tool: int = 0
     start_known: bool = True  # False: Startpunkt angenommen (Programmanfang, nach Werkzeugwechsel)
+    tcp: bool = False  # TCP-Kinematik aktiv (M428): bei Tischachsen sind X Y Z Werkstückkoordinaten
 
 
 @dataclass
@@ -233,8 +234,10 @@ def _frame(xd, zd):
 class Tracer:
     def __init__(self, subroutine_path: list[str] | None = None, max_moves: int = 500000, arc_seg_deg: float = 6.0,
                  tool_lengths: dict | None = None, tool_radii: dict | None = None, orient=None,
-                 work_offset=None, params: dict | None = None):
+                 work_offset=None, params: dict | None = None, tcp_codes=(428, 429)):
         self.subpath = subroutine_path or []
+        # M-Nummern für TCP ein/aus (INI [CYCLO] M128/M129, z. B. M428/M429)
+        self.tcp_codes = tuple(int(c) for c in tcp_codes)
         # Startwerte nummerierter Parameter (z. B. G28/G30-Position #5161…, #5181… aus der .var-Datei)
         self.start_params = dict(params or {})
         # Lage des G5x-Nullpunkts in Maschinenkoordinaten (X, Y, Z): macht G53-Bewegungen berechenbar
@@ -323,6 +326,7 @@ class Tracer:
         self.plane = 17
         self.tool = 0
         self.tlo = 0.0
+        self.tcp = False
         self.known = False
         self.comp = None  # (seite +1 links / -1 rechts, radius)
         self.comp_buf = []
@@ -685,6 +689,8 @@ class Tracer:
                 self.tool = int(v)
             elif letter == "M" and int(v) in (2, 30):
                 return True
+            elif letter == "M" and int(v) in self.tcp_codes:
+                self.tcp = int(v) == self.tcp_codes[0]
         if motion == 331:  # Gewindebohren synchronisiert: hinein und zurück zum Startpunkt
             down = list(self.pos)
             down[2] = target[2]
@@ -840,7 +846,8 @@ class Tracer:
         prev = cur
         for pt, line, kind, feed in out:
             self.res.moves.append(self._xf(Move("rapid" if kind == "rapid" else "feed", line,
-                                                [tuple(prev[:6]), tuple(pt[:6])], feed, self.tool)))
+                                                [tuple(prev[:6]), tuple(pt[:6])], feed, self.tool,
+                                                tcp=self.tcp)))
             prev = pt
         if exit_mv:
             exit_mv.points[0] = tuple(prev[:6])
@@ -903,6 +910,7 @@ class Tracer:
         if len(self.res.moves) >= self.max_moves:
             raise ValueError(_t("Zu viele Bewegungen für die Vorschau"))
         mv.start_known = self.known
+        mv.tcp = self.tcp
         self.known = True
         if self.comp is not None:
             self.comp_buf.append(mv)

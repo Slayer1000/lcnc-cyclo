@@ -67,12 +67,12 @@ Referenz anfahren* → *Alle Achsen* → *Programmlauf* → *Programm wählen* �
 linuxcnc ../configs/sim/cyclo/cyclo_4achs_xyzb/cyclo_4achs.ini
 ```
 
-## Mit LinuxCNC (5-Achs-Simulationsmaschine)
+## Mit LinuxCNC (Simulationsmaschinen F3 … F5-TT-BC)
 
 ```sh
 cd src && ./autogen.sh && ./configure --with-realtime=uspace && make -j4
 . ../scripts/rip-environment
-linuxcnc ../configs/sim/cyclo/cyclo_5achs/cyclo_5achs.ini
+linuxcnc ../configs/sim/cyclo/cyclo_F5-TT-AC/cyclo_F5-TT-AC.ini
 ```
 
 Der Build kopiert `cyclo/bin/lcnc_cyclo.py` → `bin/lcnc-cyclo` (Display) und `dialog2ngc` (Filter).

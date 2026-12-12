@@ -151,6 +151,8 @@ def main(argv=None):
         win.show()
     if args.open:
         ctrl.open_in_editor(args.open)
+    elif not args.mock and (start_prog := ctrl.startup_program()):
+        ctrl.open_in_editor(start_prog)
     if args.mode != "start":
         ctrl.set_mode(args.mode)
     if os.environ.pop("CYCLO_TEST_GUI_RESTART", None):  # Testhilfe: Oberfläche einmal neu starten

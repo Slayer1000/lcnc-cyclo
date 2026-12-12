@@ -93,7 +93,8 @@ class SimView(QWidget):
         self.diff = None
         self.machine = None
         self.fixture = None
-        self.joints = {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": 0.0}
+        self.joints = {"X": 0.0, "Y": 0.0, "Z": 0.0, "A": 0.0, "B": 0.0, "C": 0.0}
+        self.tool_axis = None       # Werkzeugachse im Werkstück (Tischdrehachsen), sonst aus tool_b
         self.tool_len = 0.0
         self.holder = None          # Halterkontur des aktuellen Werkzeugs (Maschinenansicht)
         self.tool_display = "arrow"  # Werkzeug in Linien/Werkstück: arrow | tool | holder
@@ -458,7 +459,7 @@ class SimView(QWidget):
         if getattr(self, "_body_key", None) != key:
             self._body_prof = toolbody.profile(self.tool_data, self.holder, self.tool_display == "holder")
             self._body_key = key
-        fl = toolbody.faces(self._body_prof, pos, self.tool_b or 0.0)
+        fl = toolbody.faces(self._body_prof, pos, self.tool_b or 0.0, axis=self.tool_axis)
         if not fl:
             return
         a, e = math.radians(self.az), math.radians(self.el)
@@ -540,7 +541,13 @@ class SimView(QWidget):
                 shade = 0.55 + 0.45 * abs(float(nv @ light))
                 c = part.color if part.name != "Werkzeug" else (0.85, 0.2, 0.15)
                 add_poly(pts, c, shade)
-        if self.stock and "min" in self.stock:
+        if self.stock and "min" in self.stock and getattr(m, "table_axes", None):
+            from ..sim.machinecheck import default_datum, stock_part
+            sp = stock_part(m, self.stock, np.asarray(default_datum(m, self.stock), float))
+            R, t = link_transform(m, sp.link, self.joints)
+            for poly in _part_faces(sp):
+                add_poly([tuple(R @ np.array(v) + t) for v in poly], (0.66, 0.71, 0.78), 0.9)
+        elif self.stock and "min" in self.stock:
             from ..sim.machinecheck import default_datum
             mn, mx = self.stock["min"], self.stock["max"]
             datum = default_datum(m, self.stock)
@@ -585,7 +592,7 @@ class SimView(QWidget):
             p.setPen(QColor(self.pal.text_dim))
             j = self.joints
             p.drawText(8, self.height() - 8,
-                       f"{m.name}   X {j['X']:.1f}  Y {j['Y']:.1f}  Z {j['Z']:.1f}  B {j['B']:.1f}°")
+                       _joint_text(m, j))
             return
         faces = []
         center, fit = tuple(m.view_center), m.view_size
@@ -616,7 +623,14 @@ class SimView(QWidget):
                 shade = 0.55 + 0.45 * abs(np.dot(n / ln, (-0.3, -0.5, 0.8)))
                 col = part.color if part.name != "Werkzeug" else (0.85, 0.2, 0.15)
                 faces.append((self._depth(np.mean(pts, axis=0), center), pts, col, shade))
-        if self.stock and "min" in self.stock:  # Rohteil auf dem Tisch (fährt mit X/Y)
+        if self.stock and "min" in self.stock and getattr(m, "table_axes", None):  # dreht mit dem Tisch
+            from ..sim.machinecheck import default_datum, stock_part
+            sp = stock_part(m, self.stock, np.asarray(default_datum(m, self.stock), float))
+            R, t = link_transform(m, sp.link, self.joints)
+            for poly in _part_faces(sp):
+                pts = [tuple(R @ np.array(v) + t) for v in poly]
+                faces.append((self._depth(np.mean(pts, axis=0), center), pts, (0.66, 0.71, 0.78), 0.9))
+        elif self.stock and "min" in self.stock:  # Rohteil auf dem Tisch (fährt mit X/Y)
             from ..sim.machinecheck import default_datum
             mn, mx = self.stock["min"], self.stock["max"]
             datum = default_datum(m, self.stock)
@@ -641,7 +655,7 @@ class SimView(QWidget):
                 p.drawPolygon(QPolygonF([self._proj(v, center, fit) for v in pts]))
         p.setPen(QColor(self.pal.text_dim))
         j = self.joints
-        p.drawText(8, self.height() - 8, f"{m.name}   X {j['X']:.1f}  Y {j['Y']:.1f}  Z {j['Z']:.1f}  B {j['B']:.1f}°")
+        p.drawText(8, self.height() - 8, _joint_text(m, j))
 
     # Maus -------------------------------------------------------------------
     def mousePressEvent(self, e):
@@ -667,6 +681,12 @@ class SimView(QWidget):
         f = 1.15 if e.angleDelta().y() > 0 else 1 / 1.15
         self.zoom = max(0.1, min(50.0, self.zoom * f))
         self.update()
+
+
+def _joint_text(m, j) -> str:
+    """Achsstellungen der Maschine für die Zeile unten in der Maschinenansicht."""
+    parts = [f"{a} {j.get(a, 0.0):.1f}" + ("°" if a in "ABC" else "") for a in m.axes if a in "XYZABC"]
+    return f"{m.name}   " + "  ".join(parts)
 
 
 def fixture_faces(m, fx, joints):
@@ -1220,6 +1240,14 @@ class SimulationWS(Workspace):
             q, part = _point_at(mv, f)
             self.view.partial, self.view.partial_kind = part, mv.kind
             self.view.tool_pos = q[:3]
+            kin = self._kin()
+            if kin is not None:   # Tischdrehachsen: Anzeige im Werkstück
+                from ..sim.workframe import to_work_points
+
+                tcp = bool(getattr(mv, "tcp", False))
+                self.view.partial = to_work_points(kin[0], kin[1], part, tcp)
+                p, u = kin[0].work_frame(q, kin[1], tcp)
+                self.view.tool_pos, self.view.tool_axis = tuple(float(v) for v in p), tuple(float(v) for v in u)
             td = getattr(self.ctrl, "tools", {}).get(mv.tool, {})
             self.view.tool_radius = float(td.get("R", 3.0) or 3.0)
             self.view.tool_len = float(td.get("L", 0.0) or 0.0)
@@ -1227,7 +1255,7 @@ class SimulationWS(Workspace):
             self.view.tool_data = td or None
             self.view.tool_b = q[4] if len(q) > 4 else 0.0
             self.playLine.emit(mv.line)
-            self._machine_joints(q, mv.tool)
+            self._machine_joints(q, mv.tool, bool(getattr(mv, "tcp", False)))
         else:
             self.view.partial = None
             if moves:
@@ -1237,15 +1265,31 @@ class SimulationWS(Workspace):
         self._update_time_label()
         self.view.update()
 
-    def _machine_joints(self, q, tool):
+    def _machine_joints(self, q, tool, tcp=False):
         m = self.view.machine
         if m is None:
             return
         from ..sim.machinecheck import default_datum
 
         d = default_datum(m, self.doc.result.stock if self.doc.result else None)
-        self.view.joints = {"X": q[0] + d[0], "Y": q[1] + d[1], "Z": q[2] + d[2] + self.view.tool_len,
-                            "B": q[4] if len(q) > 4 else 0.0}
+        self.view.joints = m.joints_for(q, d, self.view.tool_len, tcp)
+
+    def _kin(self):
+        """(Maschine, Nullpunkt) bei Tischdrehachsen – dann rechnen Anzeige und Abtrag im Werkstück."""
+        m = getattr(self.ctrl, "machine", None)
+        if m is None or not getattr(m, "table_axes", None):
+            return None
+        stock = self.doc.result.stock if (self.doc and self.doc.result) else None
+        try:
+            d = self.ctrl.current_datum(stock, live=self.follow_machine) if hasattr(self.ctrl, "current_datum") \
+                else None
+        except Exception:
+            d = None
+        if d is None:
+            from ..sim.machinecheck import default_datum
+
+            d = default_datum(m, stock)
+        return m, tuple(float(v) for v in d[:3])
 
     def locate_finding(self, doc, line, text):
         """(Bewegungsindex, Anteil) für einen Befund: an der gemeldeten Stelle, sonst Anfang des Satzes."""
@@ -1347,7 +1391,14 @@ class SimulationWS(Workspace):
             return
         stock = doc.result.stock if doc.result else None
         trace = doc.trace
-        self.view.set_data(trace.moves if trace else [], stock, trace.bounds if trace else None)
+        kin = self._kin() if trace else None
+        if kin is not None:   # Tischdrehachsen: Bahn im Werkstück zeigen
+            from ..sim import workframe
+
+            dm = workframe.display_moves(kin[0], kin[1], trace.moves)
+            self.view.set_data(dm, stock, workframe.bounds(dm))
+        else:
+            self.view.set_data(trace.moves if trace else [], stock, trace.bounds if trace else None)
         self._update_envelope()
         if not self.follow_machine:
             self._prepare_timeline()
@@ -1379,9 +1430,11 @@ class SimulationWS(Workspace):
         st = doc.result.stock if (doc and doc.result) else None
         if not doc or not doc.trace or not st or "max" not in st:
             return
-        if upto_line is None and not local and self._start_remote(doc, st):
+        # Tischdrehachsen rechnet der Simulationsdienst (noch) nicht: dann lokal
+        if upto_line is None and not local and self._kin() is None and self._start_remote(doc, st):
             return
         zm = self._checked(ZMap.from_stock_dict(st))
+        zm.kin = self._kin()
         moves = doc.trace.moves
         if upto_line is not None and upto_line >= 0:
             moves = [m for m in moves if m.line <= upto_line]
@@ -1533,7 +1586,9 @@ class SimulationWS(Workspace):
 
     def _new_zmap(self, st):
         tl = self._active_timeline()
-        return self._checked(tl.new_zmap() if tl is not None else ZMap.from_stock_dict(st))
+        zm = self._checked(tl.new_zmap() if tl is not None else ZMap.from_stock_dict(st))
+        zm.kin = self._kin()
+        return zm
 
     def _zmap_run(self, zm, start: int, stop: int):
         """``zm`` (Stand nach ``start`` Bewegungen) auf den Stand nach ``stop`` Bewegungen bringen."""
@@ -1607,8 +1662,10 @@ class SimulationWS(Workspace):
             td = getattr(self.ctrl, "tools", {}).get(last.tool, {})
             self.view.tool_len = float(td.get("L", 0.0))
             self.view.tool_radius = float(td.get("R", 3.0))
-            self.view.joints = {"X": q[0] + d[0], "Y": q[1] + d[1], "Z": q[2] + d[2] + self.view.tool_len,
-                                "B": q[4] if len(q) > 4 else 0.0}
+            self.view.joints = m.joints_for(q, d, self.view.tool_len, bool(getattr(last, "tcp", False)))
+            if getattr(m, "table_axes", None):
+                p, u = m.work_frame(q, d, bool(getattr(last, "tcp", False)))
+                self.view.tool_pos, self.view.tool_axis = tuple(float(v) for v in p), tuple(float(v) for v in u)
         self._update_envelope()
         self.view.update()
 
@@ -1619,7 +1676,15 @@ class SimulationWS(Workspace):
             self._update_envelope(st)
         if self.follow_machine:
             pos = (st.actual[0], st.actual[1], st.actual[2])
-            j = {"X": st.machine[0], "Y": st.machine[1], "Z": st.machine[2], "B": st.machine[4]}
+            j = {"X": st.machine[0], "Y": st.machine[1], "Z": st.machine[2], "A": st.machine[3],
+                 "B": st.machine[4], "C": st.machine[5]}
+            m = self.view.machine
+            if m is not None and getattr(m, "table_axes", None):   # Spitze im (ungedrehten) Werkstück
+                from ..sim.workframe import work_from_joints
+
+                p, u = work_from_joints(m, j, tuple(st.g5x_offset[:3]), st.tool_length)
+                pos = tuple(float(v) for v in p)
+                self.view.tool_axis = tuple(float(v) for v in u)
             td = getattr(self.ctrl, "tools", {}).get(getattr(st, "tool", 0), {}) or None
             if pos != self.view.tool_pos or j != self.view.joints or td is not self.view.tool_data:
                 self.view.tool_pos = pos

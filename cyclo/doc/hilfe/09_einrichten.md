@@ -18,7 +18,16 @@ und mit `cyclo-start meine_maschine.ini` starten (oder wie gewohnt `linuxcnc mei
 |---|---|
 | `cyclo_MikronSIM/cyclo_MikronSIM.ini` | Mikron VCE 1000: X 1025, Y 524, Z 580, B-Schwenkkopf ±120°, xyzbh-kins, Pivot 103,757 mm, manueller Werkzeugwechsel |
 | `cyclo_4achs_xyzb/cyclo_4achs.ini` | Modell Fahrständer XYZ + B-Kopf (Kinematik `xyzbh-kins`) |
-| `cyclo_5achs/cyclo_5achs.ini` | XYZ + A-Schwenkbrücke + C-Rundtisch |
+| `cyclo_F3/cyclo_F3.ini` | F3: 3-Achs-Fräse (Kreuztisch), Beispielteil Deckel |
+| `cyclo_F4-T-C/cyclo_F4-T-C.ini` | F4-T-C: XYZ + Rundtisch C, Beispielteil Flansch |
+| `cyclo_F4-T-A/cyclo_F4-T-A.ini` | F4-T-A: XYZ + liegender Teilapparat A, Beispielteil Vierkantwelle |
+| `cyclo_F5-TT-AC/cyclo_F5-TT-AC.ini` | F5-TT-AC: XYZ + Schwenkbrücke A + Rundtisch C (`xyzac-trt-kins`), Beispielteil Fasenblock |
+| `cyclo_F5-TT-BC/cyclo_F5-TT-BC.ini` | F5-TT-BC: XYZ + Schwenkwiege B + Rundtisch C (`xyzbc-trt-kins`), Beispielteil Fasenblock |
+
+Die Namen F3, F4-T-C … folgen dem Kinematik-Katalog. Jede Simulationsmaschine hat ein einfaches
+3D-Modell (Maschinenansicht, Endschalter- und Kollisionsprüfung) und öffnet beim Start ihr Beispielteil
+(`[DISPLAY] OPEN_FILE`, Vorlage aus `cyclo/examples/sim/`, beim ersten Start nach
+`~/.lcnc-cyclo/beispiele/` kopiert). Startbefehl je Maschine: `cyclo-F3`, `cyclo-F4-T-C` usw.
 
 **Ohne LinuxCNC** (Programmieren, Simulation, Bedienung üben):
 

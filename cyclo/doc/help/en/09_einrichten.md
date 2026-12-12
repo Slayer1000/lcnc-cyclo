@@ -19,7 +19,16 @@ configurations are in `configs/sim/cyclo/`:
 |---|---|
 | `cyclo_MikronSIM/cyclo_MikronSIM.ini` | Mikron VCE 1000: X 1025, Y 524, Z 580, B swivel head ±120°, xyzbh-kins, pivot 103.757 mm, manual tool change |
 | `cyclo_4achs_xyzb/cyclo_4achs.ini` | model travelling column XYZ + B head (kinematics `xyzbh-kins`) |
-| `cyclo_5achs/cyclo_5achs.ini` | XYZ + A tilting bridge + C rotary table |
+| `cyclo_F3/cyclo_F3.ini` | F3: 3-axis mill (compound table), example part cover |
+| `cyclo_F4-T-C/cyclo_F4-T-C.ini` | F4-T-C: XYZ + rotary table C, example part flange |
+| `cyclo_F4-T-A/cyclo_F4-T-A.ini` | F4-T-A: XYZ + horizontal indexer A, example part square shaft |
+| `cyclo_F5-TT-AC/cyclo_F5-TT-AC.ini` | F5-TT-AC: XYZ + tilting bridge A + rotary table C (`xyzac-trt-kins`), example part chamfer block |
+| `cyclo_F5-TT-BC/cyclo_F5-TT-BC.ini` | F5-TT-BC: XYZ + tilting cradle B + rotary table C (`xyzbc-trt-kins`), example part chamfer block |
+
+The names F3, F4-T-C … follow the kinematics catalogue. Each simulation machine has a simple
+3D model (machine view, limit and collision check) and opens its example part on start
+(`[DISPLAY] OPEN_FILE`, template from `cyclo/examples/sim/`, copied to `~/.lcnc-cyclo/beispiele/`
+on first start). Start command per machine: `cyclo-F3`, `cyclo-F4-T-C` and so on.
 
 **Without LinuxCNC** (programming, simulation, practising the operation):
 

@@ -48,15 +48,25 @@ def _box_corners(p: Part):
     return np.array([[x, y, z] for x in xs for y in ys for z in zs], dtype=float)
 
 
+def _is_table_link(m: Machine, link: str) -> bool:
+    return link == "work" or (len(link) == 2 and link[0] == "t" and any(
+        a.name == link[1].upper() for a in getattr(m, "table_axes", ())))
+
+
 def link_transform(m: Machine, link: str, j: dict):
-    """(R, t) für ein Glied bei Gelenkstellung j = {"X","Y","Z","B"}."""
+    """(R, t) für ein Glied bei Gelenkstellung j = {"X","Y","Z","A","B","C"}."""
     R = np.eye(3)
     t = np.zeros(3)
+    if _is_table_link(m, link):
+        R, t = m.table_transform(j, None if link == "work" else link[1])
+        return R, t + np.array([-j.get("X", 0.0), -j.get("Y", 0.0), 0.0])
     if link == "y":
         t = np.array([0.0, -j.get("Y", 0.0), 0.0])
     elif link == "x":
         t = np.array([-j.get("X", 0.0), -j.get("Y", 0.0), 0.0])
     elif link == "z":
+        t = np.array([0.0, 0.0, j.get("Z", 0.0)])
+    elif link in ("b", "tool") and not getattr(m, "head_b", True):
         t = np.array([0.0, 0.0, j.get("Z", 0.0)])
     elif link in ("b", "tool"):
         b = math.radians(j.get("B", 0.0)) * m.b_direction
@@ -131,8 +141,20 @@ def fixture_parts(m: Machine, stock=None) -> list:
     return out
 
 
+def stock_part(m: Machine, stock, datum) -> Part | None:
+    """Rohteil als Bauteil des Werkstück-Glieds (dreht bei Tischachsen mit)."""
+    if not stock or "min" not in stock or "max" not in stock:
+        return None
+    mn, mx = np.asarray(stock["min"], float) + datum, np.asarray(stock["max"], float) + datum
+    return Part(_t("Rohteil"), "work", "box", (*mn, *mx), (0.66, 0.71, 0.78), "work")
+
+
 def default_datum(m: Machine, stock) -> tuple:
-    """Werkstück mittig auf dem Tisch bzw. auf dem Spannmittel (für die Prüfung im Programmieren)."""
+    """Werkstück mittig auf dem Tisch bzw. auf dem Spannmittel (für die Prüfung im Programmieren).
+
+    Maschinen mit Tischdrehachsen: Nullpunkt im Drehpunkt (``Machine.table_origin``)."""
+    if getattr(m, "table_axes", None) or getattr(m, "work_origin", None) is not None:
+        return tuple(float(v) for v in m.table_origin())
     if getattr(m, "fixture", None) is not None:
         return m.fixture.stock_datum(stock)
     tx, ty = getattr(m, "table_center", (0.0, 0.0))
@@ -144,11 +166,11 @@ def default_datum(m: Machine, stock) -> tuple:
 
 
 def _trans(link: str, J: np.ndarray) -> np.ndarray:
-    """Verschiebeanteil von link_transform für viele Stellungen J (N×4: X, Y, Z, B)."""
+    """Verschiebeanteil von link_transform für viele Stellungen J (N×6: X, Y, Z, A, B, C)."""
     T = np.zeros((len(J), 3))
     if link == "y":
         T[:, 1] = -J[:, 1]
-    elif link == "x":
+    elif link == "x" or link == "work" or (len(link) == 2 and link[0] == "t"):
         T[:, 0], T[:, 1] = -J[:, 0], -J[:, 1]
     elif link in ("z", "b", "tool"):
         T[:, 2] = J[:, 2]
@@ -156,12 +178,12 @@ def _trans(link: str, J: np.ndarray) -> np.ndarray:
 
 
 def _part_boxes(m: Machine, p: Part, J: np.ndarray, B_keys, B_vals):
-    """Hüllquader (lo, hi) eines Bauteils für alle Stellungen J – Drehanteil je B-Wert nur einmal."""
+    """Hüllquader (lo, hi) eines Bauteils für alle Stellungen J – Drehanteil je Drehachsstellung nur einmal."""
     corners = _box_corners(p)
     lo = np.empty((len(J), 3))
     hi = np.empty((len(J), 3))
-    for k, b in enumerate(B_vals):
-        R, t0 = link_transform(m, p.link, {"X": 0.0, "Y": 0.0, "Z": 0.0, "B": b})
+    for k, abc in enumerate(B_vals):
+        R, t0 = link_transform(m, p.link, {"X": 0.0, "Y": 0.0, "Z": 0.0, "A": abc[0], "B": abc[1], "C": abc[2]})
         c = corners @ R.T + t0
         sel = B_keys == k
         lo[sel], hi[sel] = c.min(axis=0), c.max(axis=0)
@@ -175,24 +197,24 @@ def _overlaps(alo, ahi, blo, bhi, gap=0.0) -> np.ndarray:
 
 def _samples(moves, every_mm):
     """Prüfpunkte wie bisher: Zwischenpunkte alle every_mm, Startpunkt nur ohne bekannten Anfang."""
+    def six(q):
+        return tuple(q[:6]) + (0.0,) * (6 - len(q[:6]))
+
     rows, meta = [], []
     for mi, mv in enumerate(moves):
         pts = mv.points if mv.start_known else mv.points[-1:]
         if not mv.start_known:
-            q = pts[0]
-            rows.append((q[0], q[1], q[2], q[4] if len(q) > 4 else 0.0))
+            rows.append(six(pts[0]))
             meta.append(mi)
         for a, b in zip(pts[:-1], pts[1:]):
+            a, b = np.array(six(a)), np.array(six(b))
             ln = math.dist(a[:3], b[:3])
-            n = max(1, int(ln / every_mm))
-            ba = b[4] if len(b) > 4 else 0.0
-            aa = a[4] if len(a) > 4 else 0.0
+            # Drehachsen: etwa alle 2° ein Prüfpunkt (Tisch schwenkt das Werkstück unter dem Werkzeug)
+            n = max(1, int(ln / every_mm), int(np.max(np.abs(b[3:] - a[3:])) / 2.0))
             for k in range(1, n + 1):
-                f = k / n
-                rows.append((a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f,
-                             aa + (ba - aa) * f if len(a) > 4 and len(b) > 4 else 0.0))
+                rows.append(tuple(a + (b - a) * (k / n)))
                 meta.append(mi)
-    return np.array(rows, dtype=float).reshape(-1, 4), np.array(meta, dtype=int)
+    return np.array(rows, dtype=float).reshape(-1, 6), np.array(meta, dtype=int)
 
 
 def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=None, limits=None,
@@ -213,7 +235,13 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
     work_parts = [p for p in m.parts if p.side == "work"] + fixture_parts(m, stock)
     head_parts = [p for p in m.parts if p.side == "tool"]
     stock_box = None
-    if stock and "min" in stock and "max" in stock:
+    table = bool(getattr(m, "table_axes", None))
+    if table:   # Rohteil dreht mit dem Tisch: als Bauteil des Werkstück-Glieds prüfen
+        sp = stock_part(m, stock, np.asarray(datum, float))
+        if sp is not None and head_parts:
+            sp.side = "stock"   # nur gegen Kopfbauteile (Werkzeug/Halter dürfen ins Rohteil)
+            work_parts.append(sp)
+    elif stock and "min" in stock and "max" in stock:
         stock_box = (np.array(stock["min"]) + datum, np.array(stock["max"]) + datum)
 
     def add(line, kind, text, pos=None):
@@ -240,8 +268,14 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
                 hparts.append(hp)
             TH[mi] = hparts.index(hp)
     tl, tr, th = TL[owner], TR[owner], TH[owner]
-    J = np.column_stack([Q[:, 0] + datum[0], Q[:, 1] + datum[1], Q[:, 2] + datum[2] + tl, Q[:, 3]])
-    axes = {"X": 0, "Y": 1, "Z": 2, "B": 3}
+    if table:
+        TCP = np.array([bool(getattr(mv, "tcp", False)) for mv in moves])[owner]
+        M = np.array([m.tip_joints(q, datum, bool(c)) for q, c in zip(Q, TCP)])
+        J = np.column_stack([M[:, 0], M[:, 1], M[:, 2] + tl, Q[:, 3], Q[:, 4], Q[:, 5]])
+    else:
+        J = np.column_stack([Q[:, 0] + datum[0], Q[:, 1] + datum[1], Q[:, 2] + datum[2] + tl,
+                             Q[:, 3], Q[:, 4], Q[:, 5]])
+    axes = {"X": 0, "Y": 1, "Z": 2, "A": 3, "B": 4, "C": 5}
 
     events = []  # (Prüfpunkt, Rang im Punkt, Satz, Art, Text)
     for rank, (ax, (lo, hi)) in enumerate(limits.items() if check_limits else ()):
@@ -257,14 +291,17 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
     rapid = np.array([mv.kind == "rapid" for mv in moves])[owner]
     active = rapid | bool(head_parts)
     if check_collision and np.any(active):
-        Bk = np.round(J[:, 3], 6)
-        B_vals, B_keys = np.unique(Bk, return_inverse=True)
+        Bk = np.round(J[:, 3:6], 6)
+        B_vals, B_keys = np.unique(Bk, axis=0, return_inverse=True)
+        B_keys = B_keys.reshape(-1)
         heads = [_part_boxes(m, hp, J, B_keys, B_vals) for hp in head_parts]
         cand = np.zeros(len(J), dtype=bool)
         for p in work_parts:
             wlo, whi = _part_boxes(m, p, J, B_keys, B_vals)
             for hlo, hhi in heads:
                 cand |= _overlaps(hlo, hhi, wlo, whi, 0.5)
+            if p.side == "stock":
+                continue
             # Werkzeug: Hüllquader je (L, R) und B
             for (L, R) in set(zip(tl.tolist(), tr.tolist())):
                 if L <= 0:
@@ -296,17 +333,113 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
                 break
 
     for i, _, line, kind, text in sorted(events, key=lambda e: (e[0], e[1])):
-        add(line, kind, text, tuple(float(v) for v in Q[i]))
+        add(line, kind, text, tuple(float(Q[i][k]) for k in (0, 1, 2, 4)))
     return out
 
 
+def _local_samples(p: Part, n: int = 6) -> np.ndarray:
+    """Prüfpunkte eines Bauteils im Glied-System: Gitter auf der Oberfläche (Netz: Ecken/Mitten)."""
+    if p.shape == "mesh":
+        return _mesh_points(p)
+    key = ("s", p.shape, tuple(p.dims), tuple(p.origin), n)
+    if key in _PTS_CACHE:
+        return _PTS_CACHE[key]
+    d = p.dims
+    g = np.linspace(0.0, 1.0, n)
+    if p.shape == "box":
+        lo, hi = np.array(d[:3], float), np.array(d[3:], float)
+        pts = []
+        for ax in range(3):
+            for side in (0.0, 1.0):
+                u, v = [k for k in range(3) if k != ax]
+                for a in g:
+                    for b in g:
+                        q = np.empty(3)
+                        q[ax] = lo[ax] + (hi[ax] - lo[ax]) * side
+                        q[u] = lo[u] + (hi[u] - lo[u]) * a
+                        q[v] = lo[v] + (hi[v] - lo[v]) * b
+                        pts.append(q)
+        out = np.array(pts)
+    else:
+        ang = np.linspace(0, 2 * np.pi, 12, endpoint=False)
+        if p.shape == "cyl_z":
+            a1, r1, a2, r2 = d
+        else:
+            a1, r1, a2 = d
+            r2 = r1
+        pts = [(0.0, 0.0, a1), (0.0, 0.0, a2)]
+        for t in g:
+            r = r1 + (r2 - r1) * t
+            for a in ang:
+                pts.append((r * np.cos(a), r * np.sin(a), a1 + (a2 - a1) * t))
+        out = np.array(pts)
+        if p.shape == "cyl_y":
+            out = out[:, [0, 2, 1]]
+        elif p.shape == "cyl_x":
+            out = out[:, [2, 0, 1]]
+        out = out + np.asarray(p.origin, float)
+    _PTS_CACHE[key] = out
+    return out
+
+
+def _inside_local(p: Part, q: np.ndarray, gap: float = 0.5) -> np.ndarray:
+    """Liegen Punkte q (Glied-System des Bauteils) im Bauteil? (Netz: Hüllquader)"""
+    d = p.dims
+    if p.shape in ("box", "mesh"):
+        if p.shape == "mesh":
+            v = p.mesh(coarse=True).reshape(-1, 3)
+            lo, hi = v.min(axis=0), v.max(axis=0)
+        else:
+            lo, hi = np.array(d[:3], float), np.array(d[3:], float)
+        return np.all((q > lo + gap) & (q < hi - gap), axis=1)
+    o = np.asarray(p.origin, float)
+    r = q - o
+    if p.shape == "cyl_z":
+        a1, r1, a2, r2 = d
+        t = np.clip((r[:, 2] - a1) / ((a2 - a1) or 1.0), 0, 1)
+        rad = r1 + (r2 - r1) * t
+        return (np.hypot(r[:, 0], r[:, 1]) < rad - gap) & (r[:, 2] > min(a1, a2) + gap) & (r[:, 2] < max(a1, a2) - gap)
+    a1, rr, a2 = d
+    ax, u, v = (1, 0, 2) if p.shape == "cyl_y" else (0, 1, 2)
+    return (np.hypot(r[:, u], r[:, v]) < rr - gap) & (r[:, ax] > min(a1, a2) + gap) & (r[:, ax] < max(a1, a2) - gap)
+
+
+def _parts_touch(m, a: Part, b: Part, j: dict) -> bool:
+    """Genauer Test zweier Bauteile über Oberflächenpunkte (beide Richtungen)."""
+    Ra, ta = link_transform(m, a.link, j)
+    Rb, tb = link_transform(m, b.link, j)
+    pa = _local_samples(a) @ Ra.T + ta
+    if np.any(_inside_local(b, (pa - tb) @ Rb)):
+        return True
+    pb = _local_samples(b) @ Rb.T + tb
+    return bool(np.any(_inside_local(a, (pb - ta) @ Ra)))
+
+
 def _exact_collision(m, Jrow, tl, tr, work_parts, head_parts, stock_box, holder=None):
-    j = {"X": Jrow[0], "Y": Jrow[1], "Z": Jrow[2], "B": Jrow[3]}
+    j = {"X": Jrow[0], "Y": Jrow[1], "Z": Jrow[2], "A": Jrow[3], "B": Jrow[4], "C": Jrow[5]}
+    if getattr(m, "table_axes", None):   # gedrehte Bauteile: Hüllquader zu grob, Punkte prüfen
+        tool = tool_part(tl, tr) if tl > 0 else None
+        for p in work_parts:
+            for hp in head_parts:
+                if _parts_touch(m, hp, p, j):
+                    return _t('Kollision: {0} mit {1}').format(hp.name, _t("Rohteil") if p.side == "stock" else p.name)
+            if p.side == "stock":
+                continue
+            if holder is not None and _parts_touch(m, holder, p, j):
+                return _t('Kollision: Halter mit {0}').format(p.name)
+            if tool is not None and _parts_touch(m, tool, p, j):
+                return _t('Kollision: Werkzeug mit {0}').format(p.name)
+        return None
     heads = [aabb(part_corners(m, p, j)) for p in head_parts]
     tool_box = aabb(part_corners(m, tool_part(tl, tr), j)) if tl > 0 else None
     holder_box = aabb(part_corners(m, holder, j)) if holder is not None else None
     for p in work_parts:
         wb = aabb(part_corners(m, p, j))
+        if p.side == "stock":
+            if any(_overlap(hb, wb, gap=0.5) and _hits(m, hp, j, wb) for hp, hb in zip(head_parts, heads)):
+                return _t('Kollision: {0} mit Rohteil').format(
+                    next(hp.name for hp, hb in zip(head_parts, heads) if _overlap(hb, wb, gap=0.5)))
+            continue
         if holder_box is not None and _overlap(holder_box, wb, gap=0.5):
             return _t('Kollision: Halter mit {0}').format(p.name)
         for hp, hb in zip(head_parts, heads):

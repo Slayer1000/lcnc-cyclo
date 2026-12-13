@@ -25,6 +25,14 @@ und mit `cyclo-start meine_maschine.ini` starten (oder wie gewohnt `linuxcnc mei
 | `cyclo_F5-TT-BC/cyclo_F5-TT-BC.ini` | F5-TT-BC: XYZ + Schwenkwiege B + Rundtisch C (`xyzbc-trt-kins`), Beispielteil Fasenblock |
 | `cyclo_F5-KK-CB-G/cyclo_F5-KK-CB-G.ini` | F5-KK-CB-G: XYZ + Gabelkopf C/B (`5axiskins`), Beispielteil Fasenblock |
 | `cyclo_F5-KT-BC/cyclo_F5-KT-BC.ini` | F5-KT-BC: XYZ + Schwenkkopf B + Rundtisch C (`maxkins`, immer TCP), Beispielteil Fasenblock |
+| `cyclo_F4-K-A/cyclo_F4-K-A.ini` | F4-K-A: XYZ + Schwenkkopf A (`cyclokins`), Beispielteil Fasenblock |
+| `cyclo_F5-KK-CA-G/cyclo_F5-KK-CA-G.ini` | F5-KK-CA-G: XYZ + Gabelkopf C/A (`cyclokins`), Beispielteil Fasenblock |
+| `cyclo_F5-KK-CB-E/cyclo_F5-KK-CB-E.ini` | F5-KK-CB-E: XYZ + einseitiger Kopf C/B (`cyclokins`), Beispielteil Fasenblock |
+| `cyclo_F5-KK-CA-E/cyclo_F5-KK-CA-E.ini` | F5-KK-CA-E: XYZ + einseitiger Kopf C/A (`cyclokins`), Beispielteil Fasenblock |
+| `cyclo_F5-KT-AC/cyclo_F5-KT-AC.ini` | F5-KT-AC: XYZ + Schwenkkopf A + Rundtisch C (`cyclokins`), Beispielteil Fasenblock |
+| `cyclo_F5-KT-BA/cyclo_F5-KT-BA.ini` | F5-KT-BA: XYZ + Schwenkkopf B + Teilapparat A (`cyclokins`), Beispielteil Fasenblock |
+| `cyclo_F5-KT-B45C/cyclo_F5-KT-B45C.ini` | F5-KT-B45C: XYZ + Nutationskopf 45° + Rundtisch C (`cyclokins`), Beispielteil Fasenblock |
+| `cyclo_F5-TT-B45C/cyclo_F5-TT-B45C.ini` | F5-TT-B45C: XYZ + Nutationstisch 45° mit Rundtisch C (`cyclokins`), Beispielteil Fasenblock |
 
 Die Namen F3, F4-T-C … folgen dem Kinematik-Katalog. Jede Simulationsmaschine hat ein einfaches
 3D-Modell (Maschinenansicht, Endschalter- und Kollisionsprüfung) und öffnet beim Start ihr Beispielteil

@@ -31,7 +31,18 @@ SIMS = {
     "F5-TT-BC": ("f5_tt_bc", "F5-TT-BC_FASENBLOCK.h", "BC"),
     "F5-KK-CB-G": ("f5_kk_cb_g", "F5-KK-CB-G_FASENBLOCK.h", "BC"),
     "F5-KT-BC": ("f5_kt_bc", "F5-KT-BC_FASENBLOCK.h", "BC"),
+    # cyclokins (eigene Kinematik, Kopf- und Tischachsen über HAL-Parameter)
+    "F4-K-A": ("f4_k_a", "F4-K-A_FASENBLOCK.h", "A"),
+    "F5-KK-CA-G": ("f5_kk_ca_g", "F5-KK-CA-G_FASENBLOCK.h", "AC"),
+    "F5-KK-CB-E": ("f5_kk_cb_e", "F5-KK-CB-E_FASENBLOCK.h", "BC"),
+    "F5-KK-CA-E": ("f5_kk_ca_e", "F5-KK-CA-E_FASENBLOCK.h", "AC"),
+    "F5-KT-AC": ("f5_kt_ac", "F5-KT-AC_FASENBLOCK.h", "AC"),
+    "F5-KT-BA": ("f5_kt_ba", "F5-KT-BA_FASENBLOCK.h", "AB"),
+    "F5-KT-B45C": ("f5_kt_b45c", "F5-KT-B45C_FASENBLOCK.h", "BC"),
+    "F5-TT-B45C": ("f5_tt_b45c", "F5-TT-B45C_FASENBLOCK.h", "BC"),
 }
+CYCLOKINS = [v[0] for k, v in SIMS.items() if k in ("F4-K-A", "F5-KK-CA-G", "F5-KK-CB-E", "F5-KK-CA-E", "F5-KT-AC",
+                                                   "F5-KT-BA", "F5-KT-B45C", "F5-TT-B45C")]
 
 
 def _tools():
@@ -188,13 +199,13 @@ def test_head_kinematics_like_linuxcnc(model, fwd):
         assert world == pytest.approx(np.asarray(q[:3]) + d + (0.0, 0.0, L), abs=1e-9)
 
 
-@pytest.mark.parametrize("model", ["f5_kk_cb_g", "f5_kt_bc"])
+@pytest.mark.parametrize("model", ["f5_kk_cb_g", "f5_kt_bc"] + CYCLOKINS)
 def test_head_tool_tip_and_axis(model):
     """Werkzeugspitze am Glied „tool“ = Programmpunkt im Werkstück (mit TCP), ohne TCP schwenkt sie aus."""
     m = MACHINES[model]()
     d = np.asarray(default_datum(m, None))
     L = 70.0
-    q = (12.0, -7.0, 15.0, 0.0, 35.0, 120.0)
+    q = (12.0, -7.0, 15.0, 25.0, 35.0, 120.0)
     for tcp in (False, True):
         j = m.joints_for(q, d, L, tcp)
         R, t = link_transform(m, "tool", j)
@@ -210,18 +221,83 @@ def test_head_tool_tip_and_axis(model):
             assert np.linalg.norm(np.asarray(p) - q[:3]) > 10.0
 
 
-@pytest.mark.parametrize("model", ["f5_kk_cb_g", "f5_kt_bc"])
+@pytest.mark.parametrize("model", ["f5_kk_cb_g", "f5_kt_bc"] + [k for k in CYCLOKINS if k != "f4_k_a"])
 def test_orient_head(model):
     m = MACHINES[model]()
     for n in [(0, 0, 1), (0.5, 0.5, math.sqrt(0.5)), (-1, 0, 0.2), (0, 1, 0.3), (0, -0.5, math.sqrt(3) / 2)]:
         n = np.asarray(n, float) / np.linalg.norm(n)
+        if model == "f5_kt_ba" and n[2] < 0.25:
+            continue          # Kopf B ±95° mit Teilapparat A: flach liegende Achse nur teilweise erreichbar
         sol = m.orient(n)
         j = {"A": 0.0, "B": 0.0, "C": 0.0, **sol}
         R, _t = m.table_transform(j)
         assert R.T @ m.tool_axis(j) == pytest.approx(n, abs=1e-9)
         for k, v in sol.items():
             assert m.limits[k][0] - 1e-9 <= v <= m.limits[k][1] + 1e-9
-    assert m.orient((0, 0, 1)) == {"B": 0.0, "C": 0.0}
+    assert all(v == 0.0 for v in m.orient((0, 0, 1)).values())
+
+
+# ------------------------------------------------------------------ cyclokins (C) gegen das Modell
+SRC = os.path.join(ROOT, "src")
+_ORDER = ["tool-length"] + [f"{c}{n}-{k}" for c in ("head", "table") for n in (1, 2)
+                            for k in ("axis", "vx", "vy", "vz", "px", "py", "pz")]
+
+
+@pytest.fixture(scope="module")
+def cyclokins_bin(tmp_path_factory):
+    import shutil
+    import subprocess
+
+    cc = shutil.which("gcc") or shutil.which("cc")
+    if not cc or not os.path.isfile(os.path.join(ROOT, "include", "kins_module.h")):
+        pytest.skip("kein C-Compiler oder keine LinuxCNC-Header")
+    out = str(tmp_path_factory.mktemp("ck") / "ck")
+    inc = [os.path.join(ROOT, "include"), SRC] + [os.path.join(SRC, d) for d in (
+        "emc/kinematics", "libnml/posemath", "emc/nml_intf", "emc/motion", "hal", "rtapi")]
+    subprocess.run([cc, "-O1", "-DRTAPI", *[f"-I{i}" for i in inc], "-o", out,
+                    os.path.join(HERE, "cyclokins", "cyclokins_math.c"), "-lm"], check=True)
+    return out
+
+
+def _ck(binary, m, L, lines):
+    import subprocess
+
+    d = dict(m.cyclokins_params())
+    d["tool-length"] = L
+    par = [d.get(k, 1.0 if k.endswith("vz") else 0.0) for k in _ORDER]
+    inp = " ".join(map(str, par)) + "\n" + "\n".join(lines) + "\n"
+    res = subprocess.run([binary], input=inp, capture_output=True, text=True, check=True).stdout
+    return [np.array(list(map(float, ln.split()))) for ln in res.splitlines()]
+
+
+@pytest.mark.parametrize("model", ["f5_kk_cb_g", "f5_kt_bc", "f5_tt_ac", "f5_tt_bc", "f4_t_a"] + CYCLOKINS)
+def test_cyclokins_like_model(cyclokins_bin, model):
+    """Die LinuxCNC-Kinematik cyclokins rechnet wie das Maschinenmodell (vorwärts, rückwärts, Frames)."""
+    m = MACHINES[model]()
+    rng = np.random.default_rng(3)
+    L = 63.0
+    lines, expect = [], []
+    for _ in range(15):
+        q = np.array([*rng.uniform(-50, 50, 3), *rng.uniform(-100, 100, 3)])
+        j = m.joints_for(q, (0.0, 0.0, 0.0), L, tcp=True)
+        J = np.array([j[k] for k in "XYZABC"])
+        pose = q + (0.0, 0.0, L, 0.0, 0.0, 0.0)
+        R, _t = m.table_transform(j)
+        lines += ["i " + " ".join(map(str, pose)), "f " + " ".join(map(str, J)), "r " + " ".join(map(str, J))]
+        expect += [J, pose, np.concatenate([R[:, 2], m.tool_axis(j)])]
+    for got, want in zip(_ck(cyclokins_bin, m, L, lines), expect):
+        assert got == pytest.approx(want, abs=1e-9)
+
+
+@pytest.mark.parametrize("model", CYCLOKINS)
+def test_cyclokins_config_has_model_geometry(model):
+    kind = next(k for k, v in SIMS.items() if v[0] == model)
+    ini = open(os.path.join(CFG, f"cyclo_{kind}", f"cyclo_{kind}.ini"), encoding="utf-8").read()
+    assert re.search(r"^KINEMATICS = cyclokins coordinates=(\w+) sparm=identityfirst$", ini, re.M).group(1) == \
+        MACHINES[model]().axes.lower()
+    setp = dict(re.findall(r"^HALCMD = setp cyclokins\.(\S+) (\S+)$", ini, re.M))
+    for name, val in MACHINES[model]().cyclokins_params():
+        assert float(setp[name]) == pytest.approx(val, abs=1e-11)
 
 
 def test_display_moves_keep_count():

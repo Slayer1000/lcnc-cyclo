@@ -287,7 +287,17 @@ class Machine:
         if self.head_axes:
             return self._orient_numeric(normal)
         if self.table_axes:
-            return self._orient_table(normal)
+            try:
+                sol = self._orient_table(normal)
+            except ValueError:
+                sol = None
+            n = np.asarray(normal, dtype=float)
+            if sol is not None:
+                R, _t = self.table_transform(sol)
+                if np.allclose(R.T @ np.array([0.0, 0.0, 1.0]), n / (np.linalg.norm(n) or 1.0), atol=1e-9):
+                    return sol
+            # Tischachsen in schräger Lage (z. B. 45°-Nutation): allgemein lösen
+            return self._orient_numeric(normal)
         if not self.head_b:
             n = np.asarray(normal, dtype=float)
             if abs(n[0]) > 1e-6 or abs(n[1]) > 1e-6:
@@ -364,6 +374,28 @@ class Machine:
             u = np.stack([self.tool_axis({"B": b}) for b in vals.get("B", np.zeros(n))])
         RT = chain(self.table_axes)
         return np.einsum("nji,nj->ni", RT, u)
+
+    def cyclokins_params(self) -> list:
+        """HAL-Parameter für die LinuxCNC-Kinematik ``cyclokins`` (gleiche Geometrie wie dieses Modell).
+
+        [(Name, Wert)] ohne Präfix, z. B. ("head1-axis", 3); Achsbuchstabe 1 = A, 2 = B, 3 = C."""
+        if len(self.head_axes) > 2 or len(self.table_axes) > 2:
+            raise ValueError("cyclokins: höchstens zwei Kopf- und zwei Tischachsen")
+        out = []
+        for chain, axes, attr in (("head", self.head_axes, "point"), ("table", self.table_axes, "center")):
+            for i in range(2):
+                pre = f"{chain}{i + 1}"
+                if i >= len(axes):
+                    out.append((pre + "-axis", 0))
+                    continue
+                ax = axes[i]
+                v = np.asarray(ax.vec, dtype=float)
+                v = v / np.linalg.norm(v)
+                pt = getattr(ax, attr)
+                out.append((pre + "-axis", "ABC".index(ax.name) + 1))
+                out += [(f"{pre}-v{c}", round(float(x), 12) + 0.0) for c, x in zip("xyz", v)]
+                out += [(f"{pre}-p{c}", float(x)) for c, x in zip("xyz", pt)]
+        return out
 
     def rotary_names(self) -> list:
         return [a.name for a in self.head_axes] + [a.name for a in self.table_axes]
@@ -714,3 +746,8 @@ MACHINES = {"xyzb": xyzb_fahrstaender, "mikron": mikron, "slayer1000": mikron,
             "f3": sim_f3, "f4_t_c": sim_f4_t_c, "f4_t_a": sim_f4_t_a,
             "f5_tt_ac": sim_f5_tt_ac, "f5_tt_bc": sim_f5_tt_bc,
             "f5_kk_cb_g": sim_f5_kk_cb_g, "f5_kt_bc": sim_f5_kt_bc}
+
+# Maschinen mit der Kinematik cyclokins (Kopf- und Tischachsen beliebiger Lage)
+from .sim5 import SIM5_MACHINES  # noqa: E402
+
+MACHINES.update(SIM5_MACHINES)

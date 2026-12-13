@@ -281,6 +281,13 @@ In der Sim mit PLANE-Beispiel ausgeführt (SPB+30 → B−30, C bleibt 0).
 | F5-TT-BC | + Schwenkwiege B, Rundtisch C | `xyzbc-trt-kins`, M428/M429 |
 | F5-KK-CB-G | Gabelkopf C/B (Kopf dreht um Z, Spindel schwenkt in der Gabel) | `5axiskins` (XYZBCW), M428/M429 |
 | F5-KT-BC | Schwenkkopf B + Rundtisch C | `maxkins` (immer TCP) |
+| F4-K-A | Schwenkkopf A | `cyclokins`, M428/M429 |
+| F5-KK-CA-G | Gabelkopf C/A | `cyclokins` |
+| F5-KK-CB-E / F5-KK-CA-E | einseitiger Kopf C/B bzw. C/A (Schwenkachse 60 mm versetzt) | `cyclokins` |
+| F5-KT-AC | Schwenkkopf A + Rundtisch C | `cyclokins` |
+| F5-KT-BA | Schwenkkopf B + Teilapparat A | `cyclokins` |
+| F5-KT-B45C | Nutationskopf 45° + Rundtisch C | `cyclokins` |
+| F5-TT-B45C | Nutationstisch 45° mit Rundtisch C | `cyclokins` |
 
 Reine Software (`basic_sim.tcl`). Modelle in `machines/__init__.py` (`sim_f3` …): Tischdrehachsen
 als `TableAxis` (Glieder `ta`/`tb`/`tc`, Werkstück `work`), Drehpunkt = G54 = `x/y/z-rot-point`.
@@ -297,6 +304,15 @@ Kopfdrehachsen als `HeadAxis` (Reihenfolge Z-Schlitten → Spindel, Glieder `ha`
 Werkzeuglänge. `always_tcp` für nicht umschaltbare Kinematiken (maxkins, `[CYCLO] M128/M129` nur
 Kommentar). Getestet gegen die Vorwärtskinematik aus `5axiskins.c` und `maxkins.c`. `orient` (G53.x)
 sucht bei Kopfachsen numerisch (Raster + Feinsuche, kleinste Winkel innerhalb der Endschalter).
+
+**`cyclokins`** (`src/emc/kinematics/cyclokins.c`): eine umschaltbare Kinematik (switchkins, wie
+`xyzbh-kins`) für bis zu zwei Kopf- und zwei Tischdrehachsen beliebiger Lage. Jede Achse ist eine
+Gerade (Richtung + Punkt) und dreht A, B oder C – HAL-Parameter `cyclokins.head1-*`, `head2-*`,
+`table1-*`, `table2-*`, Werkzeuglänge `cyclokins.tool-length`. Die Konfigurationen holen die Werte
+aus dem Maschinenmodell (`Machine.cyclokins_params`), `tests/test_sim_machines.py` übersetzt den
+C-Code mit `tests/cyclokins/cyclokins_math.c` und vergleicht vorwärts, rückwärts und die Frames mit
+dem Modell (auch für die 5axiskins-/maxkins-/trt-Maschinen). Werkstück-/Werkzeug-Frame für G68.2 und
+G53.x liefert das Modul selbst. Eine Kopie im LinuxCNC-Fork ist für den Upstream-Weg gedacht.
 
 ## 7. Verifikation
 

@@ -400,7 +400,7 @@ class ZMap:
             if not getattr(mv, "start_known", True):
                 pts = pts[-1:] * 2  # Startpunkt unbekannt (nach Werkzeugwechsel): nur Zielpunkt
             kin = getattr(self, "kin", None)
-            if kin is not None and kin[0].table_axes:
+            if kin is not None and getattr(kin[0], "rotates", False):
                 self._run_table(pts, tool, mv, kin)
                 continue
             for a, b in zip(pts[:-1], pts[1:]):
@@ -411,9 +411,11 @@ class ZMap:
     def _run_table(self, pts, tool, mv, kin):
         """Bewegung einer Maschine mit Tischdrehachsen: Punkte ins (ungedrehte) Werkstück umrechnen.
 
-        ``kin`` = (Maschine, Nullpunkt). Dreht der Tisch während der Bewegung, wird in Schritten von
-        höchstens 1° zerlegt (im Werkstück ist die Bahn dann ein Bogen)."""
-        m, datum = kin
+        ``kin`` = (Maschine, Nullpunkt[, {T: Werkzeuglänge}]). Dreht der Tisch während der Bewegung, wird in
+        Schritten von höchstens 1° zerlegt (im Werkstück ist die Bahn dann ein Bogen). Kopfachsen ohne TCP: die
+        Spitze schwenkt mit dem Kopf aus, dafür wird die Werkzeuglänge gebraucht."""
+        m, datum = kin[0], kin[1]
+        tl = float((kin[2] if len(kin) > 2 and kin[2] else {}).get(mv.tool, 0.0) or 0.0)
         tcp = bool(getattr(mv, "tcp", False))
 
         def six(q):
@@ -422,9 +424,9 @@ class ZMap:
         for a, b in zip(pts[:-1], pts[1:]):
             a, b = six(a), six(b)
             n = max(1, int(math.ceil(float(np.max(np.abs(b[3:] - a[3:]))) / 1.0)))
-            prev = m.work_frame(a, datum, tcp)
+            prev = m.work_frame(a, datum, tcp, tl)
             for k in range(1, n + 1):
-                cur = m.work_frame(a + (b - a) * (k / n), datum, tcp)
+                cur = m.work_frame(a + (b - a) * (k / n), datum, tcp, tl)
                 self.cut(tuple(prev[0]), tuple(cur[0]), tool, mv.kind == "rapid", mv.line, 0.0,
                          tuple(float(v) for v in cur[1]))
                 prev = cur

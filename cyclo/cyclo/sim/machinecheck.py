@@ -53,10 +53,18 @@ def _is_table_link(m: Machine, link: str) -> bool:
         a.name == link[1].upper() for a in getattr(m, "table_axes", ())))
 
 
+def _is_head_link(m: Machine, link: str) -> bool:
+    return bool(getattr(m, "head_axes", None)) and (link == "tool" or (
+        len(link) == 2 and link[0] == "h" and any(a.name == link[1].upper() for a in m.head_axes)))
+
+
 def link_transform(m: Machine, link: str, j: dict):
     """(R, t) für ein Glied bei Gelenkstellung j = {"X","Y","Z","A","B","C"}."""
     R = np.eye(3)
     t = np.zeros(3)
+    if _is_head_link(m, link):
+        R, t = m.head_transform(j, None if link == "tool" else link[1])
+        return R, t + np.array([0.0, 0.0, j.get("Z", 0.0)])
     if _is_table_link(m, link):
         R, t = m.table_transform(j, None if link == "work" else link[1])
         return R, t + np.array([-j.get("X", 0.0), -j.get("Y", 0.0), 0.0])
@@ -172,7 +180,7 @@ def _trans(link: str, J: np.ndarray) -> np.ndarray:
         T[:, 1] = -J[:, 1]
     elif link == "x" or link == "work" or (len(link) == 2 and link[0] == "t"):
         T[:, 0], T[:, 1] = -J[:, 0], -J[:, 1]
-    elif link in ("z", "b", "tool"):
+    elif link in ("z", "b", "tool") or (len(link) == 2 and link[0] == "h"):
         T[:, 2] = J[:, 2]
     return T
 
@@ -235,8 +243,8 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
     work_parts = [p for p in m.parts if p.side == "work"] + fixture_parts(m, stock)
     head_parts = [p for p in m.parts if p.side == "tool"]
     stock_box = None
-    table = bool(getattr(m, "table_axes", None))
-    if table:   # Rohteil dreht mit dem Tisch: als Bauteil des Werkstück-Glieds prüfen
+    rotates = bool(getattr(m, "rotates", False))
+    if rotates:   # Rohteil (dreht mit dem Tisch) als Bauteil des Werkstück-Glieds genau gegen den Kopf prüfen
         sp = stock_part(m, stock, np.asarray(datum, float))
         if sp is not None and head_parts:
             sp.side = "stock"   # nur gegen Kopfbauteile (Werkzeug/Halter dürfen ins Rohteil)
@@ -268,10 +276,10 @@ def check_program(m: Machine, moves, tools: dict, datum=(0.0, 0.0, 0.0), stock=N
                 hparts.append(hp)
             TH[mi] = hparts.index(hp)
     tl, tr, th = TL[owner], TR[owner], TH[owner]
-    if table:
+    if rotates:   # Kinematik: Tisch dreht das Werkstück, Kopf mit TCP verschiebt die Linearachsen
         TCP = np.array([bool(getattr(mv, "tcp", False)) for mv in moves])[owner]
-        M = np.array([m.tip_joints(q, datum, bool(c)) for q, c in zip(Q, TCP)])
-        J = np.column_stack([M[:, 0], M[:, 1], M[:, 2] + tl, Q[:, 3], Q[:, 4], Q[:, 5]])
+        J = np.array([[jd["X"], jd["Y"], jd["Z"], q[3], q[4], q[5]]
+                      for q, c, L in zip(Q, TCP, tl) for jd in (m.joints_for(q, datum, float(L), bool(c)),)])
     else:
         J = np.column_stack([Q[:, 0] + datum[0], Q[:, 1] + datum[1], Q[:, 2] + datum[2] + tl,
                              Q[:, 3], Q[:, 4], Q[:, 5]])
@@ -417,7 +425,7 @@ def _parts_touch(m, a: Part, b: Part, j: dict) -> bool:
 
 def _exact_collision(m, Jrow, tl, tr, work_parts, head_parts, stock_box, holder=None):
     j = {"X": Jrow[0], "Y": Jrow[1], "Z": Jrow[2], "A": Jrow[3], "B": Jrow[4], "C": Jrow[5]}
-    if getattr(m, "table_axes", None):   # gedrehte Bauteile: Hüllquader zu grob, Punkte prüfen
+    if getattr(m, "rotates", False):   # gedrehte Bauteile: Hüllquader zu grob, Punkte prüfen
         tool = tool_part(tl, tr) if tl > 0 else None
         for p in work_parts:
             for hp in head_parts:

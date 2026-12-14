@@ -1,0 +1,172 @@
+{
+ "cyclo_MikronSIM": {
+  "title": "Mikron VCE 1000 XYZ+B",
+  "desc": "Simulation of the author's own Mikron VCE 1000: travelling-column mill with a B swivel head (axis ∥ Y), X 0…1025, Y 0…524, Z −580…0, B ±120°, pivot length 103.757 mm. 3D model from the CAD file (4achs.step), table position measured on the machine.",
+  "part": ""
+ },
+ "cyclo_4achs_xyzb": {
+  "title": "LCNC-Cyclo 4-axis XYZ+B",
+  "desc": "First model of the author's own mill: travelling column, table X 1000, saddle Y 500, Z 700, swivel head B ±180° (axis ∥ Y), pivot length 150 mm. An Axis configuration is included for comparison.",
+  "part": "4ACHS_SCHWENKEN.h: tilting example for the B head."
+ },
+ "cyclo_F3": {
+  "title": "3-axis mill (cross table)",
+  "desc": "Cross-table mill, column at the back. Table X 600, saddle Y 400, spindle Z 500.",
+  "part": "Cover 100 × 80 × 30: face milling, rectangular pocket, circular pocket, 4 holes."
+ },
+ "cyclo_F4-T-C": {
+  "title": "Rotary table C",
+  "desc": "Like F3, plus a rotary table C (Ø 260) in the middle of the table. The C axis positions only (no TCP kinematics).",
+  "part": "Flange from 80 × 80 × 30: round spigot, centre hole, 4 radial slots and 4 corner holes – the rotary table indexes the part between them."
+ },
+ "cyclo_F4-T-A": {
+  "title": "Indexing head A (horizontal)",
+  "desc": "Like F3, plus a horizontal indexing head A (axis ∥ X) with chuck and tailstock. The A axis positions only (no TCP kinematics).",
+  "part": "Square bar 50 × 50 × 120: spigot 40 × 40 faced from four sides (A 0/90/180/270), keyway, cross hole."
+ },
+ "cyclo_F4-K-A": {
+  "title": "Swivel head A",
+  "desc": "Like F3, but the spindle head swivels with A about an axis parallel to X (±100°), pivot 150 mm above the spindle nose.",
+  "part": "Block 60 × 60 × 40: circular pocket, two 6 × 45° chamfers on the Y edges (the A head cannot reach more) and a hole tilted by 30°."
+ },
+ "cyclo_F5-KK-CA-E": {
+  "title": "Offset head C/A",
+  "desc": "Like F5-KK-CA-G, but supported on one side: the A axis lies 60 mm beside the spindle axis (offset in Y).",
+  "part": "Block 60 × 60 × 40 as on F5-KK-CA-G."
+ },
+ "cyclo_F5-KK-CA-G": {
+  "title": "Fork head C/A",
+  "desc": "Like F3, without rotary axes in the table: a fork head turns with C about Z and swivels the spindle with A (about X, ±110°) in the fork. Pivot 150 mm above the spindle nose.",
+  "part": "Block 60 × 60 × 40: circular pocket, four 6 × 45° chamfers (head swivels, TCPM) and a hole tilted by 30°."
+ },
+ "cyclo_F5-KK-CB-E": {
+  "title": "Offset head C/B",
+  "desc": "Like F5-KK-CB-G, but supported on one side: the B axis lies 60 mm beside the spindle axis (offset in X). When swivelling, the spindle moves sideways; the kinematics compensates for it.",
+  "part": "Block 60 × 60 × 40 as on F5-KK-CB-G."
+ },
+ "cyclo_F5-KK-CB-G": {
+  "title": "Fork head C/B",
+  "desc": "Like F3, but without rotary axes in the table: a fork head turns with C about Z and swivels the spindle with B (±110°) in the fork. Pivot 150 mm above the spindle nose. W is only a kinematics axis (tool extension) and stays at 0.",
+  "part": "Block 60 × 60 × 40 as on F5-TT-AC: circular pocket, four 6 × 45° chamfers simultaneous with TCPM (head swivels) and a hole tilted by 30°."
+ },
+ "cyclo_F5-KT-AC": {
+  "title": "Swivel head A, rotary table C",
+  "desc": "Like F4-T-C (rotary table C in the middle of the table), plus a swivel head A (about X, ±95°).",
+  "part": "Block 60 × 60 × 40: circular pocket, four 6 × 45° chamfers (head swivels, rotary table turns) and a hole tilted by 30°."
+ },
+ "cyclo_F5-KT-B45C": {
+  "title": "Nutating head, rotary table C",
+  "desc": "Nutating head: the B axis is tilted by 45° (between Y and Z), B 180° puts the spindle horizontal. Plus a rotary table C in the middle of the table.",
+  "part": "Block 60 × 60 × 40: circular pocket, four 6 × 45° chamfers (nutating head and rotary table together) and a hole tilted by 30°."
+ },
+ "cyclo_F5-KT-BA": {
+  "title": "Swivel head B, indexing head A",
+  "desc": "Like F4-T-A (horizontal indexing head A with tailstock), plus a swivel head B (±95°).",
+  "part": "Block 60 × 60 × 40 in the indexing head: circular pocket, three chamfers (the fourth edge is in the chuck) and a hole tilted by 30°."
+ },
+ "cyclo_F5-KT-BC": {
+  "title": "Swivel head B, rotary table C",
+  "desc": "Like F4-T-C, plus a swivel head B (about Y, ±95°) – kinematics maxkins like the LinuxCNC example machine max5. The rotary table C turns about machine X0 Y0. The kinematics always works with TCP. Joint 3 (A) is only a placeholder because maxkins assigns the joints as X Y Z A B C.",
+  "part": "Block 60 × 60 × 40 as on F5-TT-AC: circular pocket, four 6 × 45° chamfers (head swivels, rotary table turns) and a hole tilted by 30°."
+ },
+ "cyclo_F5-TT-AB-H": {
+  "title": "Horizontal, trunnion A, rotary table B",
+  "desc": "Horizontal machining centre: horizontal spindle (machine Z horizontal, Y vertical), the travelling column moves X/Y/Z. On the bed a trunnion A (about X, −30…+100°) with rotary table B (about Y); both axes intersect in the centre of the rotary table top. An 80 mm high fixture tower lifts the workpiece.",
+  "part": "Cube 60 × 60 × 40 on the fixture tower: circular pocket in the front face, three 6 × 45° chamfers (table tilts, TCPM) and a hole tilted by 30°."
+ },
+ "cyclo_F5-TT-AC": {
+  "title": "Trunnion A/C",
+  "desc": "Like F3, plus a trunnion A (about X, −110…+30°) with rotary table C. The A and C axes intersect in the centre of the rotary table top.",
+  "part": "Block 60 × 60 × 40: circular pocket, four 6 × 45° chamfers simultaneous with TCPM (table tilted) and a hole tilted by 30°."
+ },
+ "cyclo_F5-TT-B45C": {
+  "title": "Nutating table B45/C",
+  "desc": "Nutating table: the B axis is tilted by 45° (between −Y and Z) and carries the rotary table C. B 180° puts the table face vertical. The B and C axes intersect in the centre of the rotary table top.",
+  "part": "Block 60 × 60 × 40: circular pocket, four 6 × 45° chamfers (the table nutates) and a hole tilted by 30°."
+ },
+ "cyclo_F5-TT-BC": {
+  "title": "Cradle B/C",
+  "desc": "Like F3, plus a cradle B supported on one side (about Y, −30…+110°) with rotary table C. The B and C axes intersect in the centre of the rotary table top.",
+  "part": "Block 60 × 60 × 40 as on F5-TT-AC, here with B/C positions."
+ },
+ "cyclo_FD5-KT-AC": {
+  "title": "Swivel head A, turning table C",
+  "desc": "Like F5-KT-AC (swivel head A about X, rotary table C in the middle of the table). Turning: the rotary table C can run as a turning spindle; turning is done with turning tools (tool type “turning tool outside/inside”) in the stationary milling spindle.",
+  "part": "Turned part from Ø 80 × 40 on the turning table: facing, outside diameter Ø 76, shoulder Ø 60 with chamfer, centre hole Ø 12 and boring to Ø 19 (table running), then two flats and four holes (table stationary)."
+ },
+ "cyclo_FD5-KT-B45C": {
+  "title": "Nutating head, turning table C",
+  "desc": "Like F5-KT-B45C (45° nutating head, rotary table C). Turning: the rotary table C can run as a turning spindle; turning is done with turning tools (tool type “turning tool outside/inside”) in the stationary milling spindle.",
+  "part": "Turned part from Ø 80 × 40 on the turning table: facing, outside diameter Ø 76, shoulder Ø 60 with chamfer, centre hole Ø 12 and boring to Ø 19 (table running), then two flats and four holes (table stationary)."
+ },
+ "cyclo_FD5-KT-BC": {
+  "title": "Swivel head B, turning table C",
+  "desc": "Like F5-KT-BC (swivel head B, rotary table C, kinematics maxkins, always TCP). Turning: the rotary table C can run as a turning spindle; turning is done with turning tools (tool type “turning tool outside/inside”) in the stationary milling spindle.",
+  "part": "Turned part from Ø 80 × 40 on the turning table: facing, outside diameter Ø 76, shoulder Ø 60 with chamfer, centre hole Ø 12 and boring to Ø 19 (table running), then two flats and four holes (table stationary)."
+ },
+ "cyclo_FD5-KT-BC-L": {
+  "title": "Milling head B, horizontal turning spindle C",
+  "desc": "Mill-turn centre: horizontal turning spindle C (∥ Z), above it a milling head that swivels with B about Y (B 0° = tool radial towards −X, B −90° = tool axial onto the face). Turning is done with turning tools in the clamped milling head.",
+  "part": "Shaft from Ø 50 × 91: turning as on D4-R-XYZC, two flats, a Ø 6 hole tilted by 30° with TCPM."
+ },
+ "cyclo_FD5-TT-AB-H": {
+  "title": "Horizontal, trunnion A, turning table B",
+  "desc": "Like F5-TT-AB-H; the turning axis B is vertical. The turning tool sits horizontally in the spindle, the radius is programmed in Z. Turning: the rotary table B can run as a turning spindle; turning is done with turning tools (tool type “turning tool outside/inside”) in the stationary milling spindle.",
+  "part": "Turned part Ø 80 × 60 on the fixture tower: facing, Ø 76, shoulder Ø 60 with chamfer, flats front and back (B 180°) and a radial hole."
+ },
+ "cyclo_FD5-TT-AC": {
+  "title": "Trunnion A, turning table C",
+  "desc": "Like F5-TT-AC (trunnion A with rotary table C, pivot in the centre of the rotary table top). Turning: the rotary table C can run as a turning spindle; turning is done with turning tools (tool type “turning tool outside/inside”) in the stationary milling spindle.",
+  "part": "Turned part from Ø 80 × 40 on the turning table: facing, outside diameter Ø 76, shoulder Ø 60 with chamfer, centre hole Ø 12 and boring to Ø 19 (table running), then two flats and four holes (table stationary)."
+ },
+ "cyclo_FD5-TT-B45C": {
+  "title": "Nutating table B45, turning table C",
+  "desc": "Like F5-TT-B45C (45° nutating table with rotary table C). Turning: the rotary table C can run as a turning spindle; turning is done with turning tools (tool type “turning tool outside/inside”) in the stationary milling spindle.",
+  "part": "Turned part from Ø 80 × 40 on the turning table: facing, outside diameter Ø 76, shoulder Ø 60 with chamfer, centre hole Ø 12 and boring to Ø 19 (table running), then two flats and four holes (table stationary)."
+ },
+ "cyclo_FD5-TT-BC": {
+  "title": "Cradle B, turning table C",
+  "desc": "Like F5-TT-BC (cradle B with rotary table C, pivot in the centre of the rotary table top). Turning: the rotary table C can run as a turning spindle; turning is done with turning tools (tool type “turning tool outside/inside”) in the stationary milling spindle.",
+  "part": "Turned part from Ø 80 × 40 on the turning table: facing, outside diameter Ø 76, shoulder Ø 60 with chamfer, centre hole Ø 12 and boring to Ø 19 (table running), then two flats and four holes (table stationary)."
+ },
+ "cyclo_D4-R-XYZC": {
+  "title": "Lathe with turret, Y and C",
+  "desc": "Lathe: spindle axis = Z (horizontal), X = radius (tool comes from above), disc turret with driven tools, Y axis, spindle positionable as C axis. Programmed in radius (G8). Tool lengths are 0 (tip = reference point in the turret).",
+  "part": "Shaft from Ø 50 × 91 in a four-jaw chuck: facing, Ø 44 and spigot Ø 30 with chamfer, two flats with the driven mill (C 0° and 180°), radial cross hole Ø 6."
+ },
+ "cyclo_D4-R-XZC": {
+  "title": "Lathe with turret and C",
+  "desc": "Like D4-R-XYZC, but without a Y axis: the turret moves X and Z, the spindle is positionable as C axis. Programmed in radius (G8). Tool lengths are 0.",
+  "part": "Shaft from Ø 50 × 91: facing, Ø 44 and spigot Ø 30 with chamfer, two radial cross holes Ø 6."
+ },
+ "cyclo_F6-KKT-BC45-C": {
+  "title": "Plate head B + C45, rotary table C",
+  "desc": "6-axis mill: plate swivel head B (about −Y, ±100°) on the Z slide, inside it a nutating axis C45 (LinuxCNC A, 45° between +Y and Z; A 180° = spindle horizontal towards the front), rotary table C in the middle of the table.",
+  "part": "Block 60 × 60 × 40 on the rotary table: circular pocket Ø 30, four 6 × 45° chamfers with TCPM (two with the head only, two with the rotary table turned to C ±90°) and a Ø 6 hole tilted by 30°."
+ },
+ "cyclo_F6-KKT-B45C45-C": {
+  "title": "Double nutating head B45/C45, rotary table C",
+  "desc": "6-axis mill: double nutating head – outer axis B45 (45° between +Y and Z) on the Z slide, inside it C45 (LinuxCNC A, at B 0° 45° between −Y and Z), rotary table C in the middle of the table.",
+  "part": "Block 60 × 60 × 40 on the rotary table: circular pocket Ø 30, four 6 × 45° chamfers with TCPM (two with the head only, two with the rotary table turned to C ±90°) and a Ø 6 hole tilted by 30°."
+ },
+ "cyclo_F6-KKT-B45C45-C-ZH": {
+  "title": "Double nutating head, horizontal Z, faceplate C",
+  "desc": "Horizontal machining centre (machine Z and spindle horizontal, Y vertical, travelling column moves X/Y/Z) with the double nutating head B45/C45 (LinuxCNC B/A) of F6-KKT-B45C45-C. The workpiece sits on a faceplate C (axis ∥ Z); the spindle points forward onto the clamping face.",
+  "part": "Block 60 × 60 × 40 on the faceplate: circular pocket Ø 30, four 6 × 45° chamfers with TCPM (two with the head only, two with the faceplate turned to C ±90°) and a Ø 6 hole tilted by 30°."
+ },
+ "cyclo_F6-KKT-BC-C-ZH": {
+  "title": "Head B/C90, horizontal Z, faceplate C",
+  "desc": "Horizontal machining centre (machine Z horizontal, Y vertical) with head B (about −Y) and right-angle head C90 (LinuxCNC A, axis ∥ Z); at B 0°/A 0° the spindle lies horizontally across (tool towards −X). Workpiece on a faceplate C.",
+  "part": "Block 60 × 60 × 40 on the faceplate: circular pocket Ø 30, four 6 × 45° chamfers with TCPM (two with the head only, two with the faceplate turned to C ±90°) and a Ø 6 hole tilted by 30°."
+ },
+ "cyclo_F6-KKT-BC-C-H": {
+  "title": "Plate head B + C90, horizontal spindle, rotary table C",
+  "desc": "6-axis mill: plate swivel head B (about −Y) on the Z slide, below it a right-angle head C90 (LinuxCNC A, vertical axis) with a horizontal spindle (tool at B 0°/A 0° towards −X, B 90° = vertical), rotary table C.",
+  "part": "Block 60 × 60 × 40 on the rotary table: circular pocket Ø 30, four 6 × 45° chamfers with TCPM (two with the head only, two with the rotary table turned to C ±90°) and a Ø 6 hole tilted by 30°."
+ },
+ "cyclo_F6-KKT-CA-C": {
+  "title": "Fork head C/A, rotary table C",
+  "desc": "6-axis mill: fork head like F5-KK-CA-G – the head C axis (about Z) is called B in LinuxCNC, A swivels the spindle in the fork (about X, ±110°) – plus a rotary table C in the middle of the table.",
+  "part": "Block 60 × 60 × 40 on the rotary table: circular pocket Ø 30, four 6 × 45° chamfers with TCPM (two with the head only, two with the rotary table turned to C ±90°) and a Ø 6 hole tilted by 30°."
+ }
+}

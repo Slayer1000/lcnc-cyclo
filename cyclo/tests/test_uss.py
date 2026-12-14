@@ -86,3 +86,66 @@ def test_tool_dump_and_load(tmp_path):
 def test_tool_run_needs_flag():
     r = run_tool("run", "100")
     assert r.returncode != 0 and "--allow-run" in r.stderr
+
+
+# ----------------------------------------------------------------- HAL-Komponente cyclo-uss
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bin"))
+import cyclo_uss  # noqa: E402
+
+
+class _Clock:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+
+def test_poller_reads_values_and_params():
+    sim = cyclo_uss.SimDrive()
+    sim.freq, sim.zsw = 40000, 0x0337 | (1 << 8)
+    sim.params.update({132: 155, 133: 50, 134: 575})
+    comp = cyclo_uss.make_component("t", use_hal=False)
+    clock = _Clock()
+    p = cyclo_uss.Poller(comp, lambda: sim, clock=clock)
+    for _ in range(6):
+        p.step()
+    v = comp.v
+    assert v["comm-ok"] and v["running"] and v["at-speed"] and not v["fault"]
+    assert v["freq-hz"] == 400.0 and v["speed-rpm"] == 12000.0
+    assert v["current-a"] == 15.5 and v["torque-pct"] == 50 and v["dcbus-v"] == 575
+    assert v["p-ramp-up-s"] == 8.0 and v["p-fmax-hz"] == 400.0 and v["p-rated-current-a"] == 31.0
+    assert v["p-inverter-kw"] == 18.5 and v["fault-code"] == 2
+    assert v["load-pct"] == pytest.approx(50.0)
+    # 50 % Moment bei 400 Hz (> Nennfrequenz 370 Hz): 0,5 * 11 kW * 400/370
+    assert v["power-kw"] == pytest.approx(0.5 * 11 * 400 / 370)
+    # Lesen lässt den Umrichter in Ruhe: Steuerwort-Bit 10 nie gesetzt
+    assert all(not int.from_bytes(f[9:11], "big") & uss.STW_CONTROL_VALID for f in sim.frames)
+
+
+def test_poller_fault_reset_and_lost_connection():
+    sim = cyclo_uss.SimDrive()
+    sim.zsw |= 1 << 3
+    comp = cyclo_uss.make_component("t", use_hal=False)
+    clock = _Clock()
+    p = cyclo_uss.Poller(comp, lambda: sim, clock=clock)
+    p.step()
+    assert comp.v["fault"]
+    comp.v["fault-reset"] = True
+    p.step()
+    assert not comp.v["fault"]
+    # nach dem Quittieren wird das Steuerwort wieder ignoriert
+    assert not int.from_bytes(sim.frames[-1][9:11], "big") & uss.STW_CONTROL_VALID
+
+    def broken():
+        raise OSError("kein Adapter")
+
+    comp2 = cyclo_uss.make_component("t2", use_hal=False)
+    p2 = cyclo_uss.Poller(comp2, broken, clock=clock)
+    p2.step()
+    assert not comp2.v["comm-ok"] and comp2.v["comm-errors"] == 1
+    p2.step()  # Wiederholung erst nach RETRY_EVERY
+    assert comp2.v["comm-errors"] == 1
+    clock.t += cyclo_uss.RETRY_EVERY
+    p2.step()
+    assert comp2.v["comm-errors"] == 2

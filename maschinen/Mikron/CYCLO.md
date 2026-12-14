@@ -10,6 +10,8 @@ bekommt den Schritt nicht.
 | `cyclo_ohne_panel.hal` | (HALFILE) Betriebsart der Antriebe, Tastsignal → `motion.probe-input`, Spindelsperre |
 | `seiten/maschine.py` | Seite *Maschine* unter Status – Ersatz für das PyVCP-Panel ohne Easy Probe |
 | `cyclo_postgui.hal` | (POSTGUI_HALFILE) verbindet die Pins `cyclo.maschine.*` der Seite |
+| `seiten/spindel.py` | Seite *Spindel*: Umrichter per USS (Drehzahl, Strom, Leistung, Störungen, Parameter), siehe `USS.md` |
+| `cyclo_spindel.hal` | (POSTGUI_HALFILE) lädt `cyclo-uss` und verbindet die Pins `cyclo.spindel.*` |
 
 Nullpunkte (`linuxcnc.var`, `5axis.var`) und Werkzeugtabelle (`5axis.tbl`) schreibt LinuxCNC im Betrieb.
 Sie sind nicht in Git (`.gitignore`); im Repo liegen nur `*.vorlage`, aus denen `cyclo-start` fehlende

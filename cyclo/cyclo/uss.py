@@ -237,12 +237,17 @@ class UssMaster:
 
     def acknowledge(self):
         """Störung quittieren: Flanke auf STW Bit 7 (nur bei P910 = 1, 3 oder 4 wirksam)."""
+        before = self.stw
         base = self.stw if self.stw & STW_CONTROL_VALID else STW_STOP
-        self.stw = base & ~STW_FAULT_ACK
-        self.poll()
-        self.stw = base | STW_FAULT_ACK
-        self.poll()
-        self.stw = base & ~STW_FAULT_ACK
+        try:
+            self.stw = base & ~STW_FAULT_ACK
+            self.poll()
+            self.stw = base | STW_FAULT_ACK
+            self.poll()
+            self.stw = base & ~STW_FAULT_ACK
+            self.poll()
+        finally:
+            self.stw = before  # danach wieder wie vorher (bei reinem Lesen: Steuerwort ignoriert)
         return self.poll()
 
     def set_command(self, stw, hsw):
@@ -263,6 +268,7 @@ class SimulatedInverter:
         self.freq = 0
         self._out = b""
         self.frames = []
+        self.controlled = False  # erst ein EIN-Befehl per USS übernimmt Frequenz und Laufzustand
 
     # pyserial-ähnliche Schnittstelle
     def reset_input_buffer(self):
@@ -294,14 +300,13 @@ class SimulatedInverter:
                     self.eeprom[pnu] = pwe
                 rk, val = RK_WORD, pwe
         stw = req.zsw  # im Anfragetelegramm stehen an dieser Stelle STW und HSW
-        if stw & STW_CONTROL_VALID:
+        if stw & STW_CONTROL_VALID:  # sonst ignoriert der Umrichter das Steuerwort
             if stw & STW_FAULT_ACK:
                 self.zsw &= ~(1 << 3)
-            self.freq = req.hiw if stw & STW_ON else 0
-        if stw & STW_ON and stw & STW_CONTROL_VALID:
-            self.zsw |= 1 << 2
-        else:
-            self.zsw &= ~(1 << 2)
+            if self.controlled or stw & STW_ON:
+                self.controlled = True
+                self.freq = req.hiw if stw & STW_ON else 0
+                self.zsw = (self.zsw | (1 << 2)) if stw & STW_ON else (self.zsw & ~(1 << 2))
         body = struct.pack(">BBB5H", STX, LGE, self.addr, (rk << 12) | pnu, req.ind, val,
                            self.zsw, self.freq)
         self._out = body + bytes([bcc(body)])

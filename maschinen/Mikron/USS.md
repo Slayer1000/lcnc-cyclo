@@ -46,3 +46,23 @@ python3 tools/uss_test.py --port /dev/ttyUSB0 status --loop
 5. `run` dreht die Spindel nur mit `--allow-run` und nur bei P910 = 1. Erst nach den Lesetests.
 
 Ohne Hardware: `--sim` statt `--port`.
+
+## Seite *Spindel* in Cyclo
+
+Unter *Status → Spindel* (`seiten/spindel.py`) stehen Drehzahl, Frequenz, Motorstrom, Moment,
+geschätzte Leistung, Zwischenkreisspannung, Balken für Leistung, Strom und Drehzahl, ein Verlauf der
+letzten 60 s, Zustand und Störungen (mit Klartext und *Störung quittieren*) sowie die wichtigsten
+Umrichterparameter.
+
+Die Werte liefert die HAL-Komponente `cyclo-uss` (`cyclo/bin/cyclo_uss.py`), geladen und verbunden in
+`cyclo_spindel.hal` (zweite `POSTGUI_HALFILE` in `Mikron.ini`). Sie liest nur; das Steuerwort wird
+ignoriert. Fehlt der Adapter, startet LinuxCNC trotzdem, die Leuchte *Verbindung* bleibt rot.
+
+- **Drehzahl** = Ausgangsfrequenz × 60 / Polpaare (Spindel 4-polig → 2 Polpaare). P135 des Umrichters
+  rechnet mit P082/P081 und passt deshalb nicht zur echten Drehzahl; er steht nur zum Vergleich da.
+- **Leistung** = Moment (P133, % vom Nennmoment) × P085 × Frequenz / P081. Im U/f-Betrieb schätzt der
+  Umrichter das Moment nur grob, die Leistung ist ein Richtwert.
+- Ein Lesezyklus dauert bei 9600 Baud etwa 30 ms; Frequenz und Zustand kommen mit jedem Telegramm,
+  Strom/Moment/Zwischenkreis reihum. Mit P092 = 7 und `--baud 19200` doppelt so schnell.
+- Statt `/dev/ttyUSB0` besser den festen Namen nehmen: `ls /dev/serial/by-id/`.
+- Ohne Maschine ausprobieren: `python3 cyclo/bin/cyclo_uss.py --sim --no-hal` zeigt die Werte in der Konsole.

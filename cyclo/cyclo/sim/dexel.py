@@ -550,7 +550,7 @@ def zmap_for(st: dict, kin=None, max_cells=220_000) -> ZMap:
     """Höhenfeld für das Rohteil ``st`` passend zur Maschine aus ``kin`` = (Maschine, Nullpunkt[, Längen]):
     gedrehtes Raster (``Machine.view_rot``) und Drehachse für den Drehbetrieb (``Machine.turn_axis``)."""
     m = kin[0] if kin else None
-    F = m.view_matrix() if m is not None and hasattr(m, "view_matrix") else None
+    F = m.raster_matrix() if m is not None and hasattr(m, "raster_matrix") else None
     zm = ZMap.from_stock_dict(stock_in_frame(st, F) if F is not None else st, max_cells)
     zm.frame = F
     zm.kin = kin
@@ -635,13 +635,14 @@ TOOL_COLORS = np.array([(70, 140, 220), (230, 150, 40), (90, 180, 90), (200, 80,
 
 def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center, pan=(0.0, 0.0),
            diff: np.ndarray | None = None, tol: float = 0.05, tool_colors: bool = False,
-           section: tuple | None = None) -> np.ndarray:
+           section: tuple | None = None, frame=None) -> np.ndarray:
     """Software-Renderer: Höhenfeld als schattierte Punktwolke (Painter-Verfahren).
 
     Liefert ein RGB-Array (h, w, 3) uint8; Hintergrund = 255 (wird transparent überlagert).
     ``diff`` (simuliert - Soll) färbt Restmaterial gelb/rot und Verletzungen blau.
     ``tool_colors``: bearbeitete Flächen in der Farbe des Werkzeugs (je T-Nummer), Rohteil grau.
     ``section``: ("X" | "Y", Wert) – Schnittansicht, der Teil vor dem Schnitt wird weggelassen.
+    ``frame``: Drehung Raster -> Ansicht (3×3); ``center`` liegt dann in der Ansicht.
     """
     empty = np.isnan(zm.h)   # kein Material (runde Rohteile)
     # Wände bis zur Unterkante; liegendes Drehteil: nur bis zur Drehachse (obere Hälfte wie ein Halbschnitt)
@@ -707,9 +708,14 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
             zz = wz0[rep] - (off + 1) * (wd[rep] / steps[rep])
             pts.append((wx[rep], wy[rep], zz, wc[rep] * (0.85 + 0.15 * (zz - zm.zbot)[:, None] /
                                                           max(zm.ztop - zm.zbot, 1e-6))))
-    PX = np.concatenate([p[0] for p in pts]) - center[0]
-    PY = np.concatenate([p[1] for p in pts]) - center[1]
-    PZ = np.concatenate([p[2] for p in pts]) - center[2]
+    PX = np.concatenate([p[0] for p in pts])
+    PY = np.concatenate([p[1] for p in pts])
+    PZ = np.concatenate([p[2] for p in pts])
+    if frame is not None:
+        Fm = np.asarray(frame, dtype=float)
+        PX, PY, PZ = (Fm[0, 0] * PX + Fm[0, 1] * PY + Fm[0, 2] * PZ, Fm[1, 0] * PX + Fm[1, 1] * PY + Fm[1, 2] * PZ,
+                      Fm[2, 0] * PX + Fm[2, 1] * PY + Fm[2, 2] * PZ)
+    PX, PY, PZ = PX - center[0], PY - center[1], PZ - center[2]
     PC = np.concatenate([p[3] for p in pts])
     a, e = math.radians(az), math.radians(el)
     ca, sa, ce, se = math.cos(a), math.sin(a), math.cos(e), math.sin(e)

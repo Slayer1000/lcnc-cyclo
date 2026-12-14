@@ -43,6 +43,8 @@ configurations are in `configs/sim/cyclo/`:
 | `cyclo_D4-R-XYZC/cyclo_D4-R-XYZC.ini` | D4-R-XYZC: lathe with turret X/Y/Z and spindle C (trivkins), example part shaft |
 | `cyclo_D4-R-XZC/cyclo_D4-R-XZC.ini` | D4-R-XZC: lathe with turret X/Z and spindle C (trivkins), example part shaft |
 | `cyclo_FD5-KT-BC-L/cyclo_FD5-KT-BC-L.ini` | FD5-KT-BC-L: mill-turn centre, milling head B above a horizontal turning spindle C (`cyclokins`), example part shaft |
+| `cyclo_F5-TT-AB-H/cyclo_F5-TT-AB-H.ini` | F5-TT-AB-H: horizontal machining centre (horizontal spindle), tilting trunnion A + rotary table B (`cyclokins`), example part chamfer cube |
+| `cyclo_FD5-TT-AB-H/cyclo_FD5-TT-AB-H.ini` | FD5-TT-AB-H: like F5-TT-AB-H, rotary table B can also turn, example part turned part |
 
 The names F3, F4-T-C … follow the kinematics catalogue. Each simulation machine has a simple
 3D model (machine view, limit and collision check) and opens its example part on start

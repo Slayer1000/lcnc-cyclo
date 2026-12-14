@@ -42,6 +42,8 @@ und mit `cyclo-start meine_maschine.ini` starten (oder wie gewohnt `linuxcnc mei
 | `cyclo_D4-R-XYZC/cyclo_D4-R-XYZC.ini` | D4-R-XYZC: Drehmaschine mit Revolver X/Y/Z und Spindel C (trivkins), Beispielteil Welle |
 | `cyclo_D4-R-XZC/cyclo_D4-R-XZC.ini` | D4-R-XZC: Drehmaschine mit Revolver X/Z und Spindel C (trivkins), Beispielteil Welle |
 | `cyclo_FD5-KT-BC-L/cyclo_FD5-KT-BC-L.ini` | FD5-KT-BC-L: Dreh-Fräs-Zentrum, Fräskopf B über liegender Drehspindel C (`cyclokins`), Beispielteil Welle |
+| `cyclo_F5-TT-AB-H/cyclo_F5-TT-AB-H.ini` | F5-TT-AB-H: Horizontal-BAZ (liegende Spindel), Schwenkbrücke A + Rundtisch B (`cyclokins`), Beispielteil Fasenwürfel |
+| `cyclo_FD5-TT-AB-H/cyclo_FD5-TT-AB-H.ini` | FD5-TT-AB-H: wie F5-TT-AB-H, Rundtisch B auch als Drehspindel, Beispielteil Drehteil |
 
 Die Namen F3, F4-T-C … folgen dem Kinematik-Katalog. Jede Simulationsmaschine hat ein einfaches
 3D-Modell (Maschinenansicht, Endschalter- und Kollisionsprüfung) und öffnet beim Start ihr Beispielteil

@@ -176,8 +176,10 @@ class Machine:
     tool_slide: bool = False
     # Drehbetrieb: Name der Tischachse, die als Drehspindel laufen kann (Werkstück dreht), sonst ""
     turn_axis: str = ""
-    # Darstellung/Abtragsraster: Drehung Maschine -> Ansicht (3×3), z. B. Drehmaschine mit Z waagerecht
+    # Darstellung: Drehung Maschine -> Ansicht (3×3), z. B. Drehmaschine mit Z waagerecht, None = keine
     view_rot: tuple | None = None
+    # Abtragsraster: Drehung Werkstück -> Raster (Höhen entlang Raster-Z = Werkzeugseite), None = keine
+    raster_rot: tuple | None = None
 
     @property
     def pivot_length(self) -> float:
@@ -435,6 +437,9 @@ class Machine:
     # ---------------------------------------------------------------- Drehbetrieb / Ansicht
     def view_matrix(self) -> np.ndarray | None:
         return None if self.view_rot is None else np.asarray(self.view_rot, dtype=float)
+
+    def raster_matrix(self) -> np.ndarray | None:
+        return None if self.raster_rot is None else np.asarray(self.raster_rot, dtype=float)
 
     def turn_setup(self, datum) -> dict | None:
         """Drehachse (Spindel ``turn_axis``) im Werkstück: {"point": p, "dir": d} relativ zum Nullpunkt, None = keine.

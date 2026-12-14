@@ -292,6 +292,7 @@ In der Sim mit PLANE-Beispiel ausgeführt (SPB+30 → B−30, C bleibt 0).
 | FD5-TT-AC / -BC / -B45C | wie F5-TT-…, Rundtisch C auch als Drehspindel | trt-kins / `cyclokins` |
 | D4-R-XYZC / D4-R-XZC | Drehmaschine, Revolver (X Y Z bzw. X Z), Spindel als C | trivkins |
 | FD5-KT-BC-L | Dreh-Fräs-Zentrum: Fräskopf B über liegender Drehspindel C | `cyclokins` (`tool-d` = +X) |
+| F5-TT-AB-H / FD5-TT-AB-H | Horizontal-BAZ (Spindel ∥ Z waagerecht, Y oben): Schwenkbrücke A + Rundtisch B (FD5: B dreht) | `cyclokins` |
 
 Reine Software (`basic_sim.tcl`). Modelle in `machines/__init__.py` (`sim_f3` …): Tischdrehachsen
 als `TableAxis` (Glieder `ta`/`tb`/`tc`, Werkstück `work`), Drehpunkt = G54 = `x/y/z-rot-point`.
@@ -330,6 +331,9 @@ steht), `tool_dir` (Werkzeug zeigt nach −X), `view_rot` dreht Ansicht und Abtr
 waagerecht, X nach oben); `zmap_for` legt das Raster passend zur Maschine an. Im liegenden Raster ist
 nur die obere Hälfte des Teils zu sehen (Bearbeitung von unten wird nicht gezeigt), Ausdrehen dort nicht.
 Werkzeuglängen der Drehmaschinen sind 0 (G43 wirkt in LinuxCNC nur in Z).
+`view_rot` (Ansicht) und `raster_rot` (Abtragsraster, Höhen entlang Raster-Z) sind getrennt: beim
+Horizontal-BAZ bleibt das Raster im Werkstück (Spindel = Z), nur die Ansicht stellt Y nach oben; beim
+Drehtisch B (FD5-TT-AB-H) legt `raster_rot` die Drehachse Y auf Raster-X.
 
 ## 7. Verifikation
 

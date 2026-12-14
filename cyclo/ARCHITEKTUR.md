@@ -293,6 +293,7 @@ In der Sim mit PLANE-Beispiel ausgeführt (SPB+30 → B−30, C bleibt 0).
 | D4-R-XYZC / D4-R-XZC | Drehmaschine, Revolver (X Y Z bzw. X Z), Spindel als C | trivkins |
 | FD5-KT-BC-L | Dreh-Fräs-Zentrum: Fräskopf B über liegender Drehspindel C | `cyclokins` (`tool-d` = +X) |
 | F5-TT-AB-H / FD5-TT-AB-H | Horizontal-BAZ (Spindel ∥ Z waagerecht, Y oben): Schwenkbrücke A + Rundtisch B (FD5: B dreht) | `cyclokins` |
+| F6-KKT-BC45-C / -B45C45-C / -B45C45-C-ZH / -BC-C-ZH / -BC-C-H / -CA-C | 6-Achs: zwei Kopfachsen (LinuxCNC B außen, A innen) + Rundtisch bzw. Planscheibe C | `cyclokins` |
 
 Reine Software (`basic_sim.tcl`). Modelle in `machines/__init__.py` (`sim_f3` …): Tischdrehachsen
 als `TableAxis` (Glieder `ta`/`tb`/`tc`, Werkstück `work`), Drehpunkt = G54 = `x/y/z-rot-point`.
@@ -334,6 +335,14 @@ Werkzeuglängen der Drehmaschinen sind 0 (G43 wirkt in LinuxCNC nur in Z).
 `view_rot` (Ansicht) und `raster_rot` (Abtragsraster, Höhen entlang Raster-Z) sind getrennt: beim
 Horizontal-BAZ bleibt das Raster im Werkstück (Spindel = Z), nur die Ansicht stellt Y nach oben; beim
 Drehtisch B (FD5-TT-AB-H) legt `raster_rot` die Drehachse Y auf Raster-X.
+6-Achs (`machines/sim6.py`): Kopf und Tisch heißen im Katalog beide C, LinuxCNC kennt jeden Buchstaben
+nur einmal – der Rundtisch bleibt C, die Kopfachsen heißen B (außen) und A (innen). Die Redundanz löst
+`Machine.orient` (`_orient_redundant`): Rundtisch auf 0, der Kopf stellt an; erreicht der Kopf die Lage
+nicht, dreht der Rundtisch in 15°-Schritten so wenig wie möglich. `orient(n, lock={"C": 90})` gibt Achsen
+fest vor. `cyclokins` selbst ist nicht redundant (rechnet mit den programmierten Winkeln). Die Feinsuche in
+`_orient_numeric` läuft mit Levenberg-Marquardt (schräge Täler bei Nutationsköpfen) und rastet an
+Faltstellen auf glatte Winkel ein. `-ZH` = Z waagerecht (Horizontal-BAZ mit Planscheibe C, nur Aufbau und
+Ansicht anders), `-H` = Winkelkopf mit waagerechter Spindel (`tool_dir` +X, Werkzeuglängen 0).
 
 ## 7. Verifikation
 

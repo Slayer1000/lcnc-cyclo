@@ -45,6 +45,12 @@ configurations are in `configs/sim/cyclo/`:
 | `cyclo_FD5-KT-BC-L/cyclo_FD5-KT-BC-L.ini` | FD5-KT-BC-L: mill-turn centre, milling head B above a horizontal turning spindle C (`cyclokins`), example part shaft |
 | `cyclo_F5-TT-AB-H/cyclo_F5-TT-AB-H.ini` | F5-TT-AB-H: horizontal machining centre (horizontal spindle), tilting trunnion A + rotary table B (`cyclokins`), example part chamfer cube |
 | `cyclo_FD5-TT-AB-H/cyclo_FD5-TT-AB-H.ini` | FD5-TT-AB-H: like F5-TT-AB-H, rotary table B can also turn, example part turned part |
+| `cyclo_F6-KKT-BC45-C/cyclo_F6-KKT-BC45-C.ini` | F6-KKT-BC45-C: 6-axis, plate head B + nutating axis C45 (A) + rotary table C (`cyclokins`), example part chamfer block |
+| `cyclo_F6-KKT-B45C45-C/cyclo_F6-KKT-B45C45-C.ini` | F6-KKT-B45C45-C: 6-axis, double nutating head B45/C45 (B/A) + rotary table C, example part chamfer block |
+| `cyclo_F6-KKT-B45C45-C-ZH/cyclo_F6-KKT-B45C45-C-ZH.ini` | F6-KKT-B45C45-C-ZH: like F6-KKT-B45C45-C, horizontal Z, faceplate C, example part chamfer block |
+| `cyclo_F6-KKT-BC-C-ZH/cyclo_F6-KKT-BC-C-ZH.ini` | F6-KKT-BC-C-ZH: 6-axis, head B + right-angle head C90 (A), horizontal Z, faceplate C, example part chamfer block |
+| `cyclo_F6-KKT-BC-C-H/cyclo_F6-KKT-BC-C-H.ini` | F6-KKT-BC-C-H: 6-axis, plate head B + right-angle head C90 (A), horizontal spindle, rotary table C, example part chamfer block |
+| `cyclo_F6-KKT-CA-C/cyclo_F6-KKT-CA-C.ini` | F6-KKT-CA-C: 6-axis, fork head C/A (head C is called B) + rotary table C, example part chamfer block |
 
 The names F3, F4-T-C … follow the kinematics catalogue. Each simulation machine has a simple
 3D model (machine view, limit and collision check) and opens its example part on start
@@ -57,6 +63,13 @@ table or spindle C runs); with every other tool it stands still. On the lathes t
 horizontal, X is the radius and points up in the view; the tool comes from above. With a horizontal spindle
 the removal view shows only the upper half of the part. Tool lengths are 0 on the lathes (tip = reference
 point).
+
+**6-axis** (F6-…): in the catalogue head and table are both called C. LinuxCNC knows each letter only once,
+so the rotary table stays C and the head axes are called B (outer) and A (inner). Six axes for five degrees
+of freedom: when tilting (PLANE, TCPM) the rotary table stays put and the head does the tilting; only if
+the head cannot reach the orientation on its own does the table turn, as little as possible. To turn the
+table on purpose, program C directly (example part: two chamfers with C ±90°). On the machines with a
+horizontal spindle (-H, -BC-C-ZH) tool lengths are 0 and TCPM is switched on before the first cut.
 
 **Without LinuxCNC** (programming, simulation, practising the operation):
 

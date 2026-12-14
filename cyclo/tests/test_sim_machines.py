@@ -53,14 +53,22 @@ SIMS = {
     # liegende Spindel (Horizontal-BAZ)
     "F5-TT-AB-H": ("f5_tt_ab_h", "F5-TT-AB-H_FASENWUERFEL.h", "AB"),
     "FD5-TT-AB-H": ("fd5_tt_ab_h", "FD5-TT-AB-H_DREHTEIL.h", "AB"),
+    # 6-Achs: zwei Kopfachsen (B außen, A innen) + Rundtisch C, redundant
+    "F6-KKT-BC45-C": ("f6_kkt_bc45_c", "F6-KKT-BC45-C_FASENBLOCK.h", "ABC"),
+    "F6-KKT-B45C45-C": ("f6_kkt_b45c45_c", "F6-KKT-B45C45-C_FASENBLOCK.h", "ABC"),
+    "F6-KKT-B45C45-C-ZH": ("f6_kkt_b45c45_c_zh", "F6-KKT-B45C45-C-ZH_FASENBLOCK.h", "ABC"),
+    "F6-KKT-BC-C-ZH": ("f6_kkt_bc_c_zh", "F6-KKT-BC-C-ZH_FASENBLOCK.h", "ABC"),
+    "F6-KKT-BC-C-H": ("f6_kkt_bc_c_h", "F6-KKT-BC-C-H_FASENBLOCK.h", "ABC"),
+    "F6-KKT-CA-C": ("f6_kkt_ca_c", "F6-KKT-CA-C_FASENBLOCK.h", "ABC"),
 }
 # Werkzeugtabelle je Beispielteil (Standard: werkzeuge.tbl)
 TBL = {k: ("werkzeuge_drehmaschine.tbl" if k.startswith("D4") or k.endswith("-L") else "werkzeuge_drehen.tbl")
        for k in SIMS if k.startswith(("D4", "FD5"))}
+TBL.update({k: "werkzeuge_laenge0.tbl" for k in ("F6-KKT-BC-C-ZH", "F6-KKT-BC-C-H")})
 CYCLOKINS = [v[0] for k, v in SIMS.items() if k in ("F4-K-A", "F5-KK-CA-G", "F5-KK-CB-E", "F5-KK-CA-E", "F5-KT-AC",
                                                    "F5-KT-BA", "F5-KT-B45C", "F5-TT-B45C", "FD5-KT-AC",
                                                    "FD5-KT-B45C", "FD5-TT-B45C", "FD5-KT-BC-L", "F5-TT-AB-H",
-                                                   "FD5-TT-AB-H")]
+                                                   "FD5-TT-AB-H") or k.startswith("F6")]
 
 
 def _tools(tbl="werkzeuge.tbl"):
@@ -411,3 +419,56 @@ def test_horizontal_turning_axis_along_y():
     assert zm.turn == {"mode": "h", "c": pytest.approx((0.0, 0.0)), "sign": 1.0}
     assert zm.ztop == pytest.approx(40.0)
     assert MACHINES["f5_tt_ab_h"]().raster_matrix() is None and m.view_matrix() is not None
+
+
+# ------------------------------------------------------------------ 6-Achs (Redundanz)
+F6 = [v[0] for k, v in SIMS.items() if k.startswith("F6")]
+_S = 1 / math.sqrt(2)
+
+
+def _work_axis(m, o):
+    R, _t = m.table_transform(o)
+    return R.T @ m.tool_axis(o)
+
+
+@pytest.mark.parametrize("model", F6)
+def test_six_axis_letters_and_table_c(model):
+    m = MACHINES[model]()
+    assert m.axes == "XYZABC"
+    assert [a.name for a in m.head_axes] == ["B", "A"] and [a.name for a in m.table_axes] == ["C"]
+
+
+@pytest.mark.parametrize("model", F6)
+@pytest.mark.parametrize("n", [(0, 0, 1), (_S, 0, _S), (-_S, 0, _S), (0.5, 0, math.sqrt(3) / 2), (1, 0, 0)])
+def test_six_axis_orient_keeps_table(model, n):
+    """Redundanz: erreicht der Kopf die Lage, bleibt der Rundtisch auf 0."""
+    m = MACHINES[model]()
+    o = m.orient(n)
+    assert set(o) == {"A", "B", "C"}
+    assert o["C"] == 0.0
+    assert _work_axis(m, o) == pytest.approx(np.array(n) / np.linalg.norm(n), abs=1e-9)
+
+
+@pytest.mark.parametrize("model", F6)
+def test_six_axis_orient_lock_table(model):
+    m = MACHINES[model]()
+    n = (0, -_S, _S)
+    o = m.orient(n, lock={"C": 90.0})
+    assert o["C"] == 90.0
+    assert _work_axis(m, o) == pytest.approx(np.array(n) / np.linalg.norm(n), abs=1e-9)
+
+
+def test_six_axis_table_turns_only_when_needed():
+    """Doppel-Nutationskopf: die Werkzeugachse entlang der B45-Achse erreicht der Kopf nicht -> Rundtisch dreht."""
+    m = MACHINES["f6_kkt_b45c45_c"]()
+    n = (0, _S, _S)
+    o = m.orient(n)
+    assert o["C"] != 0.0 and abs(o["C"]) <= 90.0
+    assert _work_axis(m, o) == pytest.approx(np.array(n), abs=1e-9)
+
+
+def test_orient_snaps_fold_to_exact_angle():
+    """An Faltstellen (Nutationskopf bei 180°) liefert die Suche den exakten Winkel."""
+    m = MACHINES["f6_kkt_b45c45_c"]()
+    o = m.orient((0, -1, 0))
+    assert o == {"A": 180.0, "B": 0.0, "C": 0.0} or o == {"A": -180.0, "B": 0.0, "C": 0.0}

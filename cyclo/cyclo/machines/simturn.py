@@ -62,7 +62,8 @@ def _lathe(name: str, kind: str, axes: str, limits: dict) -> Machine:
     """Bett, Spindelstock mit Spindel C und Vierbackenfutter, Bettschlitten (Z)."""
     m = Machine(name=name, axes=axes, limits=limits, pivot=(0.0, 0.0, 0.0), rot_axis="", table_top=-250.0,
                 kind=kind, view_center=(60.0, 0.0, -30.0), view_size=800.0, work_origin=(0.0, 0.0, 0.0),
-                tool_dir=(1.0, 0.0, 0.0), tool_slide=True, turn_axis="C", view_rot=LATHE_VIEW)
+                tool_dir=(1.0, 0.0, 0.0), tool_slide=True, turn_axis="C", view_rot=LATHE_VIEW,
+                raster_rot=LATHE_VIEW)
     m.table_axes = [TableAxis("C", (0.0, 0.0, 1.0), (0.0, 0.0, 0.0))]
     c = CHUCK
     m.parts += [
@@ -133,7 +134,67 @@ def sim_fd5_kt_bc_l() -> Machine:
     return m
 
 
+# ------------------------------------------------------------------ Horizontal (Spindel ∥ Z waagerecht, Y nach oben)
+# Ansicht wie durch die Bedientür: Y nach oben, Ständer und Spindel hinten (+Z), der Tisch vorn
+HMC_VIEW = ((-1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, 1.0, 0.0))
+HMC_CENTER = (0.0, -300.0, -500.0)   # Schnittpunkt A/B = Rundtisch-Mitte oben = Nullpunkt
+RISER = 80.0                          # Höhe des Spannturms: Werkstück steht auf Y +80
+
+
+def _hmc(name: str, kind: str) -> Machine:
+    """Horizontal-Bearbeitungszentrum: Schwenkbrücke A (um X) mit Rundtisch B (um Y), Fahrständer.
+
+    Maschinen-Z = Spindelachse (waagerecht, Werkzeug zeigt nach −Z), Y senkrecht. Ständer, Spindelkopf und
+    Spindel fahren X, Y und Z (``tool_slide``), der Tisch steht. Spindelnase bei Gelenk 0 im Ursprung."""
+    cx, cy, cz = HMC_CENTER
+    m = Machine(name=name, axes="XYZAB",
+                limits={"X": (-300.0, 300.0), "Y": (-450.0, 0.0), "Z": (-750.0, 0.0), "A": (-30.0, 100.0),
+                        "B": (-36000.0, 36000.0)},
+                pivot=(0.0, 0.0, 0.0), rot_axis="", table_top=cy, kind=kind, view_center=(0.0, -150.0, -400.0),
+                view_size=1500.0, tool_slide=True, view_rot=HMC_VIEW)
+    c = HMC_CENTER
+    m.table_axes = [TableAxis("A", (1.0, 0.0, 0.0), c), TableAxis("B", (0.0, 1.0, 0.0), c)]
+    yb = cy - 330.0
+    m.parts += [
+        Part("Bett", "base", "box", (-650, yb - 200, -1000, 650, yb, 700), _GREY),
+        Part("Lagerbock links", "base", "box", (-420, yb, cz - 110, -320, cy + 60, cz + 110), _DARK, "work"),
+        Part("Lagerbock rechts", "base", "box", (320, yb, cz - 110, 420, cy + 60, cz + 110), _DARK, "work"),
+        Part("Schwenkachse A links", "ta", "cyl_x", (-350, 55, -300), _ROT_B, "work", c),
+        Part("Schwenkachse A rechts", "ta", "cyl_x", (300, 55, 350), _ROT_B, "work", c),
+        Part("Brücke", "ta", "box", (-300, cy - 170, cz - 140, 300, cy - 110, cz + 140), _ROT_B, "work"),
+        Part("Wange links", "ta", "box", (-300, cy - 170, cz - 90, -250, cy + 40, cz + 90), _ROT_B, "work"),
+        Part("Wange rechts", "ta", "box", (250, cy - 170, cz - 90, 300, cy + 40, cz + 90), _ROT_B, "work"),
+        Part("Rundtisch-Gehäuse", "ta", "cyl_y", (-110, 120, -30), _DARK, "work", c),
+        Part("Rundtisch B", "tb", "cyl_y", (-30, 110, 0), _ROT_C, "work", c),
+        # Spannturm: hebt das Werkstück 80 mm über den Rundtisch (Platz für die Spindelnase)
+        Part("Spannturm", "tb", "box", (cx - 40, cy, cz - 40, cx + 40, cy + RISER, cz + 40), _DARK, "work"),
+        Part("Ständer", "base", "box", (-500, yb, 750, 500, 650, 1000), _LIGHT),
+        Part("Fahrständer", "z", "box", (-260, -300, 520, 260, 600, 750), _SADDLE, "tool"),
+        Part("Spindelkopf", "x", "box", (-150, -150, 120, 150, 200, 520), _HEAD, "tool"),
+        Part("Spindelgehäuse", "x", "cyl_z", (40, 75, 120, 75), (0.55, 0.55, 0.58), "tool"),
+        Part("Spindelnase", "x", "cyl_z", (0, 50, 40, 62), _DARK, "tool"),
+    ]
+    return m
+
+
+def sim_f5_tt_ab_h() -> Machine:
+    """F5-TT-AB-H: Horizontal-BAZ mit Schwenkbrücke A und Rundtisch B (liegende Spindel)."""
+    return _hmc("LCNC-Cyclo F5-TT-AB-H – Horizontal, Schwenkbrücke A, Rundtisch B", "F5-TT-AB-H")
+
+
+def sim_fd5_tt_ab_h() -> Machine:
+    """FD5-TT-AB-H: wie F5-TT-AB-H, der Rundtisch B kann als Drehspindel laufen (Achse senkrecht).
+
+    Abtragsraster: Drehachse (Werkstück-Y) als Raster-X, Höhen weiter entlang der Spindel (Z)."""
+    m = _hmc("LCNC-Cyclo FD5-TT-AB-H – Horizontal, Schwenkbrücke A, Drehtisch B", "FD5-TT-AB-H")
+    m.turn_axis = "B"
+    m.raster_rot = ((0.0, 1.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0))
+    return m
+
+
 SIMTURN_MACHINES = {
+    "f5_tt_ab_h": sim_f5_tt_ab_h,
+    "fd5_tt_ab_h": sim_fd5_tt_ab_h,
     "d4_r_xyzc": sim_d4_r_xyzc,
     "d4_r_xzc": sim_d4_r_xzc,
     "fd5_kt_ac": sim_fd5_kt_ac,

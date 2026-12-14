@@ -50,13 +50,17 @@ SIMS = {
     "D4-R-XYZC": ("d4_r_xyzc", "D4-R-XYZC_WELLE.h", "C"),
     "D4-R-XZC": ("d4_r_xzc", "D4-R-XZC_WELLE.h", "C"),
     "FD5-KT-BC-L": ("fd5_kt_bc_l", "FD5-KT-BC-L_WELLE.h", "BC"),
+    # liegende Spindel (Horizontal-BAZ)
+    "F5-TT-AB-H": ("f5_tt_ab_h", "F5-TT-AB-H_FASENWUERFEL.h", "AB"),
+    "FD5-TT-AB-H": ("fd5_tt_ab_h", "FD5-TT-AB-H_DREHTEIL.h", "AB"),
 }
 # Werkzeugtabelle je Beispielteil (Standard: werkzeuge.tbl)
 TBL = {k: ("werkzeuge_drehmaschine.tbl" if k.startswith("D4") or k.endswith("-L") else "werkzeuge_drehen.tbl")
        for k in SIMS if k.startswith(("D4", "FD5"))}
 CYCLOKINS = [v[0] for k, v in SIMS.items() if k in ("F4-K-A", "F5-KK-CA-G", "F5-KK-CB-E", "F5-KK-CA-E", "F5-KT-AC",
                                                    "F5-KT-BA", "F5-KT-B45C", "F5-TT-B45C", "FD5-KT-AC",
-                                                   "FD5-KT-B45C", "FD5-TT-B45C", "FD5-KT-BC-L")]
+                                                   "FD5-KT-B45C", "FD5-TT-B45C", "FD5-KT-BC-L", "F5-TT-AB-H",
+                                                   "FD5-TT-AB-H")]
 
 
 def _tools(tbl="werkzeuge.tbl"):
@@ -396,3 +400,14 @@ def test_turning_tool_types():
     assert guess_type({"NAME": "BOHRSTANGE_D12"}) == "turn_in"
     assert TYPES["turn"][1] == "turn" and TYPES["turn_in"][1] == "turn_in"
     assert ToolShape.from_table({"TYPE": "turn_in"}).kind == "turn_in"
+
+
+def test_horizontal_turning_axis_along_y():
+    """FD5-TT-AB-H: Drehachse B (Werkstück-Y) liegt im Raster als X, Höhen bleiben entlang der Spindel (Z)."""
+    m = MACHINES["fd5_tt_ab_h"]()
+    st = {"min": (-40, 80, -40), "max": (40, 140, 40), "shape": "cylinder", "rot": "Y", "r": 40.0,
+          "center": (0.0, 110.0, 0.0)}
+    zm = zmap_for(st, (m, default_datum(m, None), {1: 50.0}))
+    assert zm.turn == {"mode": "h", "c": pytest.approx((0.0, 0.0)), "sign": 1.0}
+    assert zm.ztop == pytest.approx(40.0)
+    assert MACHINES["f5_tt_ab_h"]().raster_matrix() is None and m.view_matrix() is not None

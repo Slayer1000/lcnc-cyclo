@@ -354,11 +354,15 @@ class SimView(QWidget):
             else:
                 t0 = time.perf_counter()
                 zm, diff = display_zmap(self.zmap, self.diff, self.RENDER_MAX_CELLS)
-                # Raster liegt schon in Ansichtslage (ZMap.frame): Mittelpunkt mitdrehen
-                cen = self._f(self._center) if getattr(self.zmap, "frame", None) is not None else self._center
+                # Raster (ZMap.frame) -> Ansicht (Maschine.view_rot); Mittelpunkt in der Ansicht
+                cen, rf = self._f(self._center), None
+                V, Fr = self.frame, getattr(self.zmap, "frame", None)
+                if V is not None or Fr is not None:
+                    M = (V if V is not None else np.eye(3)) @ (Fr.T if Fr is not None else np.eye(3))
+                    rf = None if np.allclose(M, np.eye(3)) else M
                 img = render(zm, w // q, h // q, self.az, self.el, self._scale() / q, cen,
                              (self.pan.x() / q, self.pan.y() / q), diff, tool_colors=self.color_by_tool,
-                             section=self.section)
+                             section=self.section, frame=rf)
                 self._img_arr = np.ascontiguousarray(img)
                 self._img = QImage(self._img_arr.data, w // q, h // q, 4 * (w // q), QImage.Format_RGBA8888)
                 self._img_key = key

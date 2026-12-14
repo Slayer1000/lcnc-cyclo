@@ -56,6 +56,7 @@ Die Namen F3, F4-T-C … folgen dem Kinematik-Katalog. Jede Simulationsmaschine 
 (`[DISPLAY] OPEN_FILE`, Vorlage aus `cyclo/examples/sim/`, beim ersten Start nach
 `~/.lcnc-cyclo/beispiele/` kopiert). Startbefehl je Maschine: `cyclo-F3`, `cyclo-F4-T-C` usw.
 Übersicht aller Simulationsmaschinen mit Bildern, Kurzbeschreibung und Einschränkungen: `configs/sim/cyclo/Simulationsmaschinen_DE.pdf` (neu erzeugen mit `python3 tools/sim_uebersicht.py`).
+Kinematik-Katalog (Namensschema, schematisches Bild je Kinematik, LinuxCNC-Kinematik der Simulationsmaschine): `configs/sim/cyclo/Kinematiken_DE.pdf` (neu erzeugen mit `python3 tools/kinematik_katalog.py`).
 
 **Drehen** (FD5-…, D4-…): In der Werkzeugtabelle gibt es die Typen *Drehmeißel außen* und *Drehmeißel innen
 (Bohrstange)*. Mit einem Drehmeißel rechnet die Abtragssimulation das Werkstück als drehend (Rundtisch bzw.

@@ -169,6 +169,15 @@ class Machine:
     head_axes: list = field(default_factory=list)
     # Kinematik rechnet immer mit TCP (z. B. maxkins, nicht umschaltbar)
     always_tcp: bool = False
+    # Werkzeugrichtung (Spitze -> Halter) bei Kopfachsen 0, z. B. (1, 0, 0) für den Revolver einer Drehmaschine
+    # oder (0, 1, 0) für eine liegende Spindel. Die Werkzeuglänge zählt entlang dieser Richtung.
+    tool_dir: tuple = (0.0, 0.0, 1.0)
+    # Bauart Drehmaschine: alle Linearachsen bewegen die Werkzeugseite (Revolver/Kopf), das Werkstück steht
+    tool_slide: bool = False
+    # Drehbetrieb: Name der Tischachse, die als Drehspindel laufen kann (Werkstück dreht), sonst ""
+    turn_axis: str = ""
+    # Darstellung/Abtragsraster: Drehung Maschine -> Ansicht (3×3), z. B. Drehmaschine mit Z waagerecht
+    view_rot: tuple | None = None
 
     @property
     def pivot_length(self) -> float:
@@ -199,19 +208,43 @@ class Machine:
         """(R, t) der Kopfdrehachsen bis einschließlich ``upto`` (None = alle), relativ zum Z-Schlitten."""
         return _chain(self.head_axes, j, upto)
 
+    @property
+    def tool_d(self) -> np.ndarray:
+        d = np.asarray(self.tool_dir, dtype=float)
+        return d / (np.linalg.norm(d) or 1.0)
+
+    @property
+    def tool_bent(self) -> bool:
+        """Werkzeug zeigt bei Kopfachsen 0 nicht entlang Z (Revolver, liegende Spindel)."""
+        return bool(np.linalg.norm(self.tool_d - (0.0, 0.0, 1.0)) > 1e-9)
+
+    def tool_base(self) -> np.ndarray:
+        """Drehung, die Z auf die Werkzeugrichtung ``tool_dir`` bringt (für das Werkzeug als Bauteil)."""
+        d = self.tool_d
+        z = np.array([0.0, 0.0, 1.0])
+        ax = np.cross(z, d)
+        s = float(np.linalg.norm(ax))
+        if s < 1e-12:
+            return np.eye(3) if d[2] > 0 else np.diag([1.0, -1.0, -1.0])
+        import math
+
+        return rot_matrix(ax / s, math.degrees(math.atan2(s, float(d @ z))))
+
     def head_offset(self, j: dict, tool_len: float = 0.0) -> np.ndarray:
-        """Lage der Werkzeugspitze relativ zur Spindelnase bei Gelenk 0 (ohne Kopfachsen: (0, 0, -L))."""
+        """Lage der Werkzeugspitze relativ zur Spindelnase bei Gelenk 0 (ohne Kopfachsen: −L · tool_dir)."""
         if not self.head_axes:
-            return np.array([0.0, 0.0, -tool_len])
+            return -tool_len * self.tool_d
         R, t = self.head_transform(j)
-        return R @ np.array([0.0, 0.0, -tool_len]) + t
+        return R @ (-tool_len * self.tool_d) + t
 
     def tool_axis(self, j: dict) -> np.ndarray:
         """Werkzeugachse (Spitze -> Halter) im Maschinenraum."""
         import math
 
         if self.head_axes:
-            return self.head_transform(j)[0] @ np.array([0.0, 0.0, 1.0])
+            return self.head_transform(j)[0] @ self.tool_d
+        if self.tool_bent:
+            return self.tool_d.copy()
         if self.head_b:
             b = math.radians(float(j.get("B", 0.0) or 0.0))
             s = -1.0 if self.b_direction < 0 else 1.0
@@ -248,7 +281,7 @@ class Machine:
         Kopfachsen mit TCP: die Linearachsen gleichen den Schwenk des Kopfes aus (Spitze bleibt am Punkt)."""
         m = self.tip_joints(q, datum, tcp)
         j = self._rot(q)
-        if self.head_axes and self._tcp(tcp):
+        if (self.head_axes and self._tcp(tcp)) or (self.tool_bent and not self.head_axes):
             h = self.head_offset(j, tool_len)
             x, y, z = m - h
         else:
@@ -369,7 +402,7 @@ class Machine:
                 R = R @ _rot_batch(ax.vec, np.asarray(vals.get(ax.name, np.zeros(n)), dtype=float))
             return R
 
-        u = chain(self.head_axes)[:, :, 2]
+        u = chain(self.head_axes) @ self.tool_d
         if not self.head_axes and self.head_b:
             u = np.stack([self.tool_axis({"B": b}) for b in vals.get("B", np.zeros(n))])
         RT = chain(self.table_axes)
@@ -395,7 +428,27 @@ class Machine:
                 out.append((pre + "-axis", "ABC".index(ax.name) + 1))
                 out += [(f"{pre}-v{c}", round(float(x), 12) + 0.0) for c, x in zip("xyz", v)]
                 out += [(f"{pre}-p{c}", float(x)) for c, x in zip("xyz", pt)]
+        if self.tool_bent:   # Werkzeugrichtung bei Kopfachsen 0 (Standard 0, 0, 1 wird nicht gesetzt)
+            out += [(f"tool-d{c}", round(float(x), 12) + 0.0) for c, x in zip("xyz", self.tool_d)]
         return out
+
+    # ---------------------------------------------------------------- Drehbetrieb / Ansicht
+    def view_matrix(self) -> np.ndarray | None:
+        return None if self.view_rot is None else np.asarray(self.view_rot, dtype=float)
+
+    def turn_setup(self, datum) -> dict | None:
+        """Drehachse (Spindel ``turn_axis``) im Werkstück: {"point": p, "dir": d} relativ zum Nullpunkt, None = keine.
+
+        Das Werkstück (ungedreht) dreht um diese Gerade; Punkt und Richtung in Werkstückkoordinaten."""
+        ax = next((a for a in self.table_axes if a.name == self.turn_axis), None) if self.turn_axis else None
+        if ax is None:
+            return None
+        # Glieder außerhalb der Spindel stehen bei 0: Achse im Werkstück = Achse bei Gelenk 0
+        R, t = self.table_transform({}, None)
+        c = R.T @ (np.asarray(ax.center, dtype=float) - t) - np.asarray(datum, dtype=float)
+        d = np.asarray(ax.vec, dtype=float)
+        d = R.T @ (d / np.linalg.norm(d))
+        return {"point": tuple(float(v) for v in c), "dir": tuple(float(v) for v in d)}
 
     def rotary_names(self) -> list:
         return [a.name for a in self.head_axes] + [a.name for a in self.table_axes]
@@ -751,3 +804,8 @@ MACHINES = {"xyzb": xyzb_fahrstaender, "mikron": mikron, "slayer1000": mikron,
 from .sim5 import SIM5_MACHINES  # noqa: E402
 
 MACHINES.update(SIM5_MACHINES)
+
+# Drehbetrieb: Fräs-Dreh-Maschinen und Drehmaschinen
+from .simturn import SIMTURN_MACHINES  # noqa: E402
+
+MACHINES.update(SIMTURN_MACHINES)

@@ -38,6 +38,8 @@ TYPES = {
     "boring": (N_("Ausdrehwerkzeug"), "flat"),
     "engrave": (N_("Gravierstichel"), "drill"),
     "probe": (N_("Tastsystem"), "ball"),
+    "turn": (N_("Drehmeißel außen"), "turn"),
+    "turn_in": (N_("Drehmeißel innen (Bohrstange)"), "turn_in"),
     "other": (N_("Sonstiges"), "flat"),
 }
 
@@ -268,7 +270,8 @@ class ToolDB:
 
 def guess_type(d: dict) -> str:
     n = str(d.get("NAME", "")).upper()
-    for key, words in (("probe", ("TAST", "PROBE")), ("tap", ("GEW", "TAP", "M3", "M4", "M5", "M6", "M8")),
+    for key, words in (("turn_in", ("BOHRSTANGE", "BORING_BAR", "DREH_INNEN", "TURN_IN")),
+                       ("turn", ("DREHMEISSEL", "DREHSTAHL", "TURN")), ("probe", ("TAST", "PROBE")), ("tap", ("GEW", "TAP", "M3", "M4", "M5", "M6", "M8")),
                        ("center", ("ZENTR", "SPOT", "NC_SPOT")), ("drill", ("BOHR", "DRILL")),
                        ("ball", ("KUGEL", "BALL")), ("torus", ("TORUS",)), ("face", ("PLAN", "FACE")),
                        ("chamfer", ("FAS", "SENK", "CHAMF")), ("reamer", ("REIB", "REAM")),

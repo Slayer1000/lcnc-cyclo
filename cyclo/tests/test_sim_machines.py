@@ -14,7 +14,7 @@ from cyclo import NGC_DIR  # noqa: E402
 from cyclo.dialog.translator import Translator, TranslatorConfig  # noqa: E402
 from cyclo.machines import MACHINES  # noqa: E402
 from cyclo.sim import workframe  # noqa: E402
-from cyclo.sim.dexel import ToolShape, ZMap  # noqa: E402
+from cyclo.sim.dexel import ToolShape, ZMap, zmap_for  # noqa: E402
 from cyclo.sim.machinecheck import check_program, default_datum, link_transform  # noqa: E402
 from cyclo.sim.tracer import Tracer  # noqa: E402
 
@@ -40,19 +40,33 @@ SIMS = {
     "F5-KT-BA": ("f5_kt_ba", "F5-KT-BA_FASENBLOCK.h", "AB"),
     "F5-KT-B45C": ("f5_kt_b45c", "F5-KT-B45C_FASENBLOCK.h", "BC"),
     "F5-TT-B45C": ("f5_tt_b45c", "F5-TT-B45C_FASENBLOCK.h", "BC"),
+    # Drehbetrieb: Fräs-Dreh-Maschinen (Drehtisch C) und Drehmaschinen (Spindel ∥ Z)
+    "FD5-KT-AC": ("fd5_kt_ac", "FD5-KT-AC_DREHTEIL.h", "AC"),
+    "FD5-KT-BC": ("fd5_kt_bc", "FD5-KT-BC_DREHTEIL.h", "BC"),
+    "FD5-KT-B45C": ("fd5_kt_b45c", "FD5-KT-B45C_DREHTEIL.h", "BC"),
+    "FD5-TT-AC": ("fd5_tt_ac", "FD5-TT-AC_DREHTEIL.h", "AC"),
+    "FD5-TT-BC": ("fd5_tt_bc", "FD5-TT-BC_DREHTEIL.h", "BC"),
+    "FD5-TT-B45C": ("fd5_tt_b45c", "FD5-TT-B45C_DREHTEIL.h", "BC"),
+    "D4-R-XYZC": ("d4_r_xyzc", "D4-R-XYZC_WELLE.h", "C"),
+    "D4-R-XZC": ("d4_r_xzc", "D4-R-XZC_WELLE.h", "C"),
+    "FD5-KT-BC-L": ("fd5_kt_bc_l", "FD5-KT-BC-L_WELLE.h", "BC"),
 }
+# Werkzeugtabelle je Beispielteil (Standard: werkzeuge.tbl)
+TBL = {k: ("werkzeuge_drehmaschine.tbl" if k.startswith("D4") or k.endswith("-L") else "werkzeuge_drehen.tbl")
+       for k in SIMS if k.startswith(("D4", "FD5"))}
 CYCLOKINS = [v[0] for k, v in SIMS.items() if k in ("F4-K-A", "F5-KK-CA-G", "F5-KK-CB-E", "F5-KK-CA-E", "F5-KT-AC",
-                                                   "F5-KT-BA", "F5-KT-B45C", "F5-TT-B45C")]
+                                                   "F5-KT-BA", "F5-KT-B45C", "F5-TT-B45C", "FD5-KT-AC",
+                                                   "FD5-KT-B45C", "FD5-TT-B45C", "FD5-KT-BC-L")]
 
 
-def _tools():
+def _tools(tbl="werkzeuge.tbl"):
     out = {}
-    for ln in open(os.path.join(EX, "werkzeuge.tbl"), encoding="utf-8"):
+    for ln in open(os.path.join(EX, tbl), encoding="utf-8"):
         m = re.match(r"T(\d+)\s+P\d+\s+D([-+\d.]+)\s+Z([-+\d.]+)\s*;(\S+)(.*)", ln)
         if m:
             d = {"R": float(m.group(2)) / 2, "L": float(m.group(3)), "NAME": m.group(4)}
-            for k, v in re.findall(r"(\w+)=([-\d.]+)", m.group(5)):
-                d[{"TANGLE": "T_ANGLE"}.get(k, k)] = float(v)
+            for k, v in re.findall(r"(\w+)=(\S+)", m.group(5)):
+                d[{"TANGLE": "T_ANGLE"}.get(k, k)] = v if k == "TYPE" else float(v)
             out[int(m.group(1))] = d
     return out
 
@@ -60,7 +74,7 @@ def _tools():
 def _run(kind):
     model, prog, rot = SIMS[kind]
     m = MACHINES[model]()
-    tools = _tools()
+    tools = _tools(TBL.get(kind, "werkzeuge.tbl"))
     res = Translator(TranslatorConfig(rotary_axes=rot or "B", tools=tools)).translate_text(
         open(os.path.join(EX, prog), encoding="utf-8").read(), prog)
     datum = default_datum(m, res.stock)
@@ -76,8 +90,8 @@ def test_example_runs_clean(kind):
     assert not [x for x in res.messages if x.severity == "error"]
     assert not tr.errors and tr.moves
     assert check_program(m, tr.moves, tools, datum, res.stock) == []
-    zm = ZMap.from_stock_dict(res.stock)
-    zm.kin = (m, datum, {t: d["L"] for t, d in tools.items()})
+    assert not [x for x in res.messages if x.severity == "warning"]
+    zm = zmap_for(res.stock, (m, datum, {t: d["L"] for t, d in tools.items()}))
     zm.run(tr.moves, {t: ToolShape.from_table(d) for t, d in tools.items()})
     assert zm.events == []
     assert zm.removed_volume() > 5000
@@ -234,13 +248,14 @@ def test_orient_head(model):
         assert R.T @ m.tool_axis(j) == pytest.approx(n, abs=1e-9)
         for k, v in sol.items():
             assert m.limits[k][0] - 1e-9 <= v <= m.limits[k][1] + 1e-9
-    assert all(v == 0.0 for v in m.orient((0, 0, 1)).values())
+    if not m.tool_bent:   # Werkzeug bei 0 entlang Z: senkrecht = alle Drehachsen 0
+        assert all(v == 0.0 for v in m.orient((0, 0, 1)).values())
 
 
 # ------------------------------------------------------------------ cyclokins (C) gegen das Modell
 SRC = os.path.join(ROOT, "src")
 _ORDER = ["tool-length"] + [f"{c}{n}-{k}" for c in ("head", "table") for n in (1, 2)
-                            for k in ("axis", "vx", "vy", "vz", "px", "py", "pz")]
+                            for k in ("axis", "vx", "vy", "vz", "px", "py", "pz")] + ["tool-dx", "tool-dy", "tool-dz"]
 
 
 @pytest.fixture(scope="module")
@@ -264,7 +279,7 @@ def _ck(binary, m, L, lines):
 
     d = dict(m.cyclokins_params())
     d["tool-length"] = L
-    par = [d.get(k, 1.0 if k.endswith("vz") else 0.0) for k in _ORDER]
+    par = [d.get(k, 1.0 if k.endswith("vz") or k == "tool-dz" else 0.0) for k in _ORDER]
     inp = " ".join(map(str, par)) + "\n" + "\n".join(lines) + "\n"
     res = subprocess.run([binary], input=inp, capture_output=True, text=True, check=True).stdout
     return [np.array(list(map(float, ln.split()))) for ln in res.splitlines()]
@@ -310,3 +325,74 @@ def test_display_moves_keep_count():
 def test_tracer_tracks_tcp():
     t = Tracer(tcp_codes=(428, 429)).trace_text("G0 X1\nM428\nG1 X2 F100\nM429\nG1 X3\nM2\n")
     assert [mv.tcp for mv in t.moves] == [False, True, False]
+
+
+# ------------------------------------------------------------------ Drehbetrieb
+def _turn_tool(kind="turn"):
+    return ToolShape.from_table({"TYPE": kind, "R": 0.4})
+
+
+def test_turning_vertical_axis_outside_and_inside():
+    zm = ZMap.from_stock_dict({"min": (-40, -40, 0), "max": (40, 40, 40), "shape": "cylinder", "rot": "Z",
+                               "r": 40.0, "center": (0, 0, 20)})
+    zm.turn = {"mode": "v", "c": (0.0, 0.0)}
+    t = _turn_tool()
+    zm.cut((30, 0, 45), (30, 0, 20), t)           # außen: Ø 60 bis Z 20, rundum
+    X, Y = zm._cell_xy(0, zm.nx, 0, zm.ny)
+    rho = np.hypot(X, Y)
+    out = (rho > 30.5) & (rho < 39.5)
+    assert np.all(zm.h[out] <= 20.0 + 1e-6)
+    assert np.all(zm.h[rho < 29.5] == 40.0)
+    zm.cut((0, 12, 45), (0, 12, 30), _turn_tool("turn_in"))     # innen: Ø 24 bis Z 30
+    assert np.all(zm.h[rho < 11.5] <= 30.0 + 1e-6)
+    assert np.all(zm.h[(rho > 12.5) & (rho < 29.5)] == 40.0)
+    v = zm.removed_volume()
+    want = math.pi * (39.5 ** 2 - 30 ** 2) * 20 + math.pi * 12 ** 2 * 10
+    assert v == pytest.approx(want, rel=0.06)
+
+
+def test_turning_tool_without_turn_axis_removes_nothing():
+    zm = ZMap.from_stock((-20, -20, 0), (20, 20, 20))
+    zm.cut((10, 0, 25), (10, 0, 5), _turn_tool())
+    assert zm.removed_volume() == 0.0
+
+
+def test_lathe_zmap_turns_about_z_and_shows_upper_half():
+    m = MACHINES["d4_r_xyzc"]()
+    st = {"min": (-25, -25, -90), "max": (25, 25, 1), "shape": "cylinder", "rot": "Z", "r": 25.0,
+          "center": (0.0, 0.0, -44.5)}
+    zm = zmap_for(st, (m, (0.0, 0.0, 0.0), {}))
+    assert zm.turn["mode"] == "h" and zm.frame is not None
+    assert zm.x0 == pytest.approx(-90.0) and zm.zbot == pytest.approx(-25.0)
+    # Drehmeißel bei Radius 15 von Z+2 bis Z−30 (Joints X Y Z C)
+    zm._run_table([(15.0, 0.0, 2.0, 0.0, 0.0, 0.0), (15.0, 0.0, -30.0, 0.0, 0.0, 0.0)], _turn_tool(),
+                  type("Mv", (), {"tool": 1, "kind": "feed", "line": 0, "tcp": False})(), zm.kin)
+    xs = zm.x0 + (np.arange(zm.nx) + 0.5) * zm.res
+    top = np.nanmax(zm.h, axis=0)
+    assert np.all(top[(xs > -29.0) & (xs < 0.5)] <= 15.0 + 1e-3)
+    assert np.all(top[xs < -31.0] == pytest.approx(25.0, abs=0.2))
+
+
+def test_lathe_links_turret_moves_chuck_stands():
+    from cyclo.sim.machinecheck import _trans
+
+    m = MACHINES["d4_r_xyzc"]()
+    j = {"X": 30.0, "Y": 5.0, "Z": -40.0, "A": 0.0, "B": 0.0, "C": 90.0}
+    R, t = link_transform(m, "x", j)
+    assert t == pytest.approx((30.0, 5.0, -40.0))
+    R, t = link_transform(m, "tc", j)
+    assert t == pytest.approx((0.0, 0.0, 0.0)) and R @ np.array([1.0, 0, 0]) == pytest.approx((0, 1, 0))
+    R, t = link_transform(m, "tool", j)
+    assert R @ np.array([0.0, 0.0, 1.0]) == pytest.approx((1.0, 0.0, 0.0))   # Werkzeug zeigt nach −X
+    J = np.array([[30.0, 5.0, -40.0, 0, 0, 90.0]])
+    assert _trans("x", J, True)[0] == pytest.approx((30.0, 5.0, -40.0))
+    assert _trans("tc", J, True)[0] == pytest.approx((0.0, 0.0, 0.0))
+
+
+def test_turning_tool_types():
+    from cyclo.tooldb import TYPES, guess_type
+
+    assert guess_type({"NAME": "DREHMEISSEL_AUSSEN"}) == "turn"
+    assert guess_type({"NAME": "BOHRSTANGE_D12"}) == "turn_in"
+    assert TYPES["turn"][1] == "turn" and TYPES["turn_in"][1] == "turn_in"
+    assert ToolShape.from_table({"TYPE": "turn_in"}).kind == "turn_in"

@@ -249,37 +249,27 @@ net b-pos-cmd       =>  pid.b.command
 net b-pos-fb        =>  pid.b.feedback
 net b-output        <=  pid.b.output
 
-# ---PWM Generator signals/setup---
+# ---Sollwert +-10V: EtherCAT EL4132_B Kanal 1 (vorher Mesa 7i77 analogout0)---
+# aout-0-scale wirkt wie bei der Mesa scalemax: Spannung = Wert / scale * 10 V
+# OUTPUT_MIN/MAX_LIMIT braucht die EL4132 nicht, die PID begrenzt mit MAX_OUTPUT.
+setp   lcec.0.EL4132_B.aout-0-scale   [JOINT_3]OUTPUT_SCALE
+# Offset gegen Drift des Verstaerkers (in Bruchteilen von 10 V, 0.001 = 10 mV)
+setp   lcec.0.EL4132_B.aout-0-offset  0
 
-setp   hm2_7i76e.0.7i77.0.3.analogout0-scalemax  [JOINT_3]OUTPUT_SCALE
-setp   hm2_7i76e.0.7i77.0.3.analogout0-minlim    [JOINT_3]OUTPUT_MIN_LIMIT
-setp   hm2_7i76e.0.7i77.0.3.analogout0-maxlim    [JOINT_3]OUTPUT_MAX_LIMIT
-
-net b-output     => hm2_7i76e.0.7i77.0.3.analogout0
+net b-output     => lcec.0.EL4132_B.aout-0-value
 net b-pos-cmd    <= joint.3.motor-pos-cmd
 net b-enable     <= joint.3.amp-enable-out
+# ohne Freigabe gibt die EL4132 genau 0 V aus
+net b-enable     => lcec.0.EL4132_B.aout-0-enable
 
-# ---Encoder feedback signals/setup---
+# ---Encoder: EtherCAT EL5101_B (vorher Mesa encoder.00)---
+# Die EL5101 zaehlt wie die Mesa vierfach, ENCODER_SCALE bleibt gleich.
+setp    lcec.0.EL5101_B.enc-pos-scale  [JOINT_3]ENCODER_SCALE
 
-setp    hm2_7i76e.0.encoder.00.counter-mode 0
-setp    hm2_7i76e.0.encoder.00.filter 1
-setp    hm2_7i76e.0.encoder.00.index-invert 0
-setp    hm2_7i76e.0.encoder.00.index-mask 0
-setp    hm2_7i76e.0.encoder.00.index-mask-invert 0
-setp    hm2_7i76e.0.encoder.00.scale  [JOINT_3]ENCODER_SCALE
-
-net b-pos-fb               <=  hm2_7i76e.0.encoder.00.position
-net b-vel-fb               <=  hm2_7i76e.0.encoder.00.velocity
+net b-pos-fb               <=  lcec.0.EL5101_B.enc-pos
 net b-pos-fb               =>  joint.3.motor-pos-fb
-net b-index-enable    joint.3.index-enable  <=>  hm2_7i76e.0.encoder.00.index-enable
-net b-pos-rawcounts        <=  hm2_7i76e.0.encoder.00.rawcounts
-
-#original
-net A_Spur_A_Achse hm2_7i76e.0.encoder.00.input-a
-net B_Spur_A_Achse  hm2_7i76e.0.encoder.00.input-b
-net Z_Spur_A_Achse hm2_7i76e.0.encoder.00.input-index
-
-
+net b-index-enable    joint.3.index-enable  <=>  lcec.0.EL5101_B.enc-index-c-enable
+net b-pos-rawcounts        <=  lcec.0.EL5101_B.enc-count
 
 # ---setup home / limit switch signals---
 
@@ -599,7 +589,8 @@ net machine-is-enabled  =>     lcec.0.EL2008_S1.dout-1
 net delay0_sig timedelay.0.out => lcec.0.EL2008_S2.dout-0 => and_home_z.in0 => and_home_y.in0 => and_home_x.in0
 
 #Relais für Bremse der C-Achse 24V
-net delay1_sig timedelay.1.out => lcec.0.EL2008_S1.dout-0 => hm2_7i76e.0.7i77.0.3.analogena
+# Reglerfreigabe B-Achse ueber KA3 (7i77 analogena entfaellt mit der Umstellung auf EtherCAT)
+net delay1_sig timedelay.1.out => lcec.0.EL2008_S1.dout-0
 
 #Relais für Alarm Reset // Brückung Alarm X91 X92 //
 net Alarmreset_C => lcec.0.EL2008_S2.dout-1 lcec.0.EL1008_S3.din-4

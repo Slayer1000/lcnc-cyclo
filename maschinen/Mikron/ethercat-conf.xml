@@ -188,13 +188,17 @@
   </pdo>
 </syncManager> 
 </slave>
-<slave idx="8" type="EK1100" name="EK1100_Maschine"/>
-<slave idx="9" type="EL2008" name="EL2008_M1"/>
-<slave idx="10" type="EL2008" name="EL2008_M2"/>
-<slave idx="11" type="EL1008" name="EL1008_M1"/>
-<slave idx="12" type="EL1008" name="EL1008_M2"/>
-<slave idx="13" type="EL5151" name="EL5151_Spindel"/>
-<slave idx="14" type="generic" vid="00000002" pid="090e4052" configPdos="true" name="EP2318bZA">
+<!-- B-Achse (Schwenkkopf, HA-220): Encoder RS422 und Sollwert +-10V, steckt direkt hinter der EL6751 -->
+<!-- Hinter der EL6751 eingesteckt, damit die EL6751 Index 7 behaelt (HAL-Pins lcec.0.7.*) -->
+<slave idx="8" type="EL5101" name="EL5101_B"/>
+<slave idx="9" type="EL4132" name="EL4132_B"/>
+<slave idx="10" type="EK1100" name="EK1100_Maschine"/>
+<slave idx="11" type="EL2008" name="EL2008_M1"/>
+<slave idx="12" type="EL2008" name="EL2008_M2"/>
+<slave idx="13" type="EL1008" name="EL1008_M1"/>
+<slave idx="14" type="EL1008" name="EL1008_M2"/>
+<slave idx="15" type="EL5151" name="EL5151_Spindel"/>
+<slave idx="16" type="generic" vid="00000002" pid="090e4052" configPdos="true" name="EP2318bZA">
 <syncManager idx="0" dir="out">
 <pdo idx="1604">
 <pdoEntry idx="0000" subIdx="00" bitLen="4" halType="bit"/>

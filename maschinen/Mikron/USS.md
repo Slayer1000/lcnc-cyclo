@@ -54,7 +54,7 @@ geschätzte Leistung, Zwischenkreisspannung, Balken für Leistung, Strom und Dre
 letzten 60 s, Zustand und Störungen (mit Klartext und *Störung quittieren*) sowie die wichtigsten
 Umrichterparameter.
 
-Die Werte liefert die HAL-Komponente `cyclo-uss` (`cyclo/bin/cyclo_uss.py`), geladen und verbunden in
+Die Werte liefert die HAL-Komponente `cyclo-uss` (`cyclo/bin/cyclo_uss.py`), geladen in `cyclo_uss.hal` (HALFILE), verbunden in
 `cyclo_spindel.hal` (zweite `POSTGUI_HALFILE` in `Mikron.ini`). Sie liest nur; das Steuerwort wird
 ignoriert. Fehlt der Adapter, startet LinuxCNC trotzdem, die Leuchte *Verbindung* bleibt rot.
 

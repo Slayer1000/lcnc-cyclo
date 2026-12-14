@@ -52,7 +52,7 @@ PARAMS = {
     75: ("Bremswiderstand Ohm", 0), 76: ("Pulsfrequenz", 0), 77: ("Regelungsprinzip", 0),
     78: ("Stromanhebung (Boost) %", 0), 79: ("Losbrechmoment %", 0),
     81: ("Motornennfrequenz Hz", 2), 82: ("Motornenndrehzahl 1/min", 0),
-    83: ("Motornennstrom A", 1), 84: ("Motornennspannung V", 0), 85: ("Motornennleistung kW", 1),
+    83: ("Motornennstrom A", 1), 84: ("Motornennspannung V", 0), 85: ("Motornennleistung kW", 2),
     86: ("Motor-Strombegrenzung %", 0), 87: ("Motor-PTC", 0), 88: ("Autokalibrierung", 0),
     89: ("Statorwiderstand Ohm", 2), 91: ("Slave-Adresse", 0), 92: ("Baudrate", 0),
     93: ("Zeitüberwachung s", 0), 94: ("Nenn-Frequenz seriell Hz", 2), 95: ("USS-Kompatibilität", 0),

@@ -33,11 +33,27 @@ und mit `cyclo-start meine_maschine.ini` starten (oder wie gewohnt `linuxcnc mei
 | `cyclo_F5-KT-BA/cyclo_F5-KT-BA.ini` | F5-KT-BA: XYZ + Schwenkkopf B + Teilapparat A (`cyclokins`), Beispielteil Fasenblock |
 | `cyclo_F5-KT-B45C/cyclo_F5-KT-B45C.ini` | F5-KT-B45C: XYZ + Nutationskopf 45° + Rundtisch C (`cyclokins`), Beispielteil Fasenblock |
 | `cyclo_F5-TT-B45C/cyclo_F5-TT-B45C.ini` | F5-TT-B45C: XYZ + Nutationstisch 45° mit Rundtisch C (`cyclokins`), Beispielteil Fasenblock |
+| `cyclo_FD5-KT-AC/cyclo_FD5-KT-AC.ini` | FD5-KT-AC: wie F5-KT-AC, Rundtisch C auch als Drehspindel, Beispielteil Drehteil |
+| `cyclo_FD5-KT-BC/cyclo_FD5-KT-BC.ini` | FD5-KT-BC: wie F5-KT-BC (`maxkins`), Rundtisch C auch als Drehspindel, Beispielteil Drehteil |
+| `cyclo_FD5-KT-B45C/cyclo_FD5-KT-B45C.ini` | FD5-KT-B45C: wie F5-KT-B45C, Rundtisch C auch als Drehspindel, Beispielteil Drehteil |
+| `cyclo_FD5-TT-AC/cyclo_FD5-TT-AC.ini` | FD5-TT-AC: wie F5-TT-AC, Rundtisch C auch als Drehspindel, Beispielteil Drehteil |
+| `cyclo_FD5-TT-BC/cyclo_FD5-TT-BC.ini` | FD5-TT-BC: wie F5-TT-BC, Rundtisch C auch als Drehspindel, Beispielteil Drehteil |
+| `cyclo_FD5-TT-B45C/cyclo_FD5-TT-B45C.ini` | FD5-TT-B45C: wie F5-TT-B45C, Rundtisch C auch als Drehspindel, Beispielteil Drehteil |
+| `cyclo_D4-R-XYZC/cyclo_D4-R-XYZC.ini` | D4-R-XYZC: Drehmaschine mit Revolver X/Y/Z und Spindel C (trivkins), Beispielteil Welle |
+| `cyclo_D4-R-XZC/cyclo_D4-R-XZC.ini` | D4-R-XZC: Drehmaschine mit Revolver X/Z und Spindel C (trivkins), Beispielteil Welle |
+| `cyclo_FD5-KT-BC-L/cyclo_FD5-KT-BC-L.ini` | FD5-KT-BC-L: Dreh-Fräs-Zentrum, Fräskopf B über liegender Drehspindel C (`cyclokins`), Beispielteil Welle |
 
 Die Namen F3, F4-T-C … folgen dem Kinematik-Katalog. Jede Simulationsmaschine hat ein einfaches
 3D-Modell (Maschinenansicht, Endschalter- und Kollisionsprüfung) und öffnet beim Start ihr Beispielteil
 (`[DISPLAY] OPEN_FILE`, Vorlage aus `cyclo/examples/sim/`, beim ersten Start nach
 `~/.lcnc-cyclo/beispiele/` kopiert). Startbefehl je Maschine: `cyclo-F3`, `cyclo-F4-T-C` usw.
+
+**Drehen** (FD5-…, D4-…): In der Werkzeugtabelle gibt es die Typen *Drehmeißel außen* und *Drehmeißel innen
+(Bohrstange)*. Mit einem Drehmeißel rechnet die Abtragssimulation das Werkstück als drehend (Rundtisch bzw.
+Spindel C läuft), mit allen anderen Werkzeugen steht es. Bei den Drehmaschinen liegt die Spindelachse Z
+waagerecht, X ist der Radius und zeigt in der Ansicht nach oben; das Werkzeug kommt von oben. Im
+Abtragsbild ist bei liegender Spindel nur die obere Hälfte des Teils zu sehen. Werkzeuglängen sind bei den
+Drehmaschinen 0 (Spitze = Bezugspunkt).
 
 **Ohne LinuxCNC** (Programmieren, Simulation, Bedienung üben):
 

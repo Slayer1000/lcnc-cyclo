@@ -16,12 +16,12 @@ int kinsPoseToMappedJoints(const kins_params *p, const EmcPose *pos, double *j)
     return 0;
 }
 #include "cyclokins.c"   /* src/emc/kinematics (Include-Pfad) */
-/* stdin: 29 Parameter, dann Zeilen "f j0..j5" oder "i x y z a b c" */
+/* stdin: 32 Parameter, dann Zeilen "f j0..j5" oder "i x y z a b c" */
 int main(void)
 {
     kins_params p; memset(&p, 0, sizeof(p));
     for (int i = 0; i < 9; i++) p.joint_of_axis[i] = i < 6 ? i : -1;
-    for (int i = 0; i < 29; i++) if (scanf("%lf", &p.geometry[i]) != 1) return 1;
+    for (int i = 0; i < 32; i++) if (scanf("%lf", &p.geometry[i]) != 1) return 1;
     p.tool.tran.z = p.geometry[0];
     char c;
     double v[6];

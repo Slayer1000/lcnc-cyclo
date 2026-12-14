@@ -54,20 +54,40 @@ def _is_table_link(m: Machine, link: str) -> bool:
 
 
 def _is_head_link(m: Machine, link: str) -> bool:
+    if link == "tool" and getattr(m, "tool_bent", False):
+        return True
     return bool(getattr(m, "head_axes", None)) and (link == "tool" or (
         len(link) == 2 and link[0] == "h" and any(a.name == link[1].upper() for a in m.head_axes)))
 
 
+def _slide(m: Machine) -> bool:
+    return bool(getattr(m, "tool_slide", False))
+
+
 def link_transform(m: Machine, link: str, j: dict):
-    """(R, t) für ein Glied bei Gelenkstellung j = {"X","Y","Z","A","B","C"}."""
+    """(R, t) für ein Glied bei Gelenkstellung j = {"X","Y","Z","A","B","C"}.
+
+    Drehmaschinen (``tool_slide``): Glied „z“ = Bettschlitten (fährt Z), „x“ = Querschlitten mit Revolver bzw.
+    Kopf (fährt X, Y, Z); das Werkstück (Spindel, Tischglieder) steht."""
     R = np.eye(3)
     t = np.zeros(3)
+    move = np.array([0.0, 0.0, j.get("Z", 0.0)])
+    if _slide(m):
+        move = np.array([j.get("X", 0.0), j.get("Y", 0.0), j.get("Z", 0.0)])
     if _is_head_link(m, link):
         R, t = m.head_transform(j, None if link == "tool" else link[1])
-        return R, t + np.array([0.0, 0.0, j.get("Z", 0.0)])
+        if link == "tool" and m.tool_bent:
+            R = R @ m.tool_base()
+        return R, t + move
     if _is_table_link(m, link):
         R, t = m.table_transform(j, None if link == "work" else link[1])
-        return R, t + np.array([-j.get("X", 0.0), -j.get("Y", 0.0), 0.0])
+        return R, t + (np.zeros(3) if _slide(m) else np.array([-j.get("X", 0.0), -j.get("Y", 0.0), 0.0]))
+    if _slide(m):
+        if link == "z":
+            t = np.array([0.0, 0.0, j.get("Z", 0.0)])
+        elif link in ("x", "tool"):
+            t = move
+        return R, t
     if link == "y":
         t = np.array([0.0, -j.get("Y", 0.0), 0.0])
     elif link == "x":
@@ -173,9 +193,15 @@ def default_datum(m: Machine, stock) -> tuple:
     return (tx - (mn[0] + mx[0]) / 2, ty - (mn[1] + mx[1]) / 2, top - mn[2])
 
 
-def _trans(link: str, J: np.ndarray) -> np.ndarray:
+def _trans(link: str, J: np.ndarray, slide: bool = False) -> np.ndarray:
     """Verschiebeanteil von link_transform für viele Stellungen J (N×6: X, Y, Z, A, B, C)."""
     T = np.zeros((len(J), 3))
+    if slide:   # Drehmaschine: Werkzeugseite fährt, Werkstück steht
+        if link == "z":
+            T[:, 2] = J[:, 2]
+        elif link in ("x", "tool") or (len(link) == 2 and link[0] == "h"):
+            T[:] = J[:, :3]
+        return T
     if link == "y":
         T[:, 1] = -J[:, 1]
     elif link == "x" or link == "work" or (len(link) == 2 and link[0] == "t"):
@@ -195,7 +221,7 @@ def _part_boxes(m: Machine, p: Part, J: np.ndarray, B_keys, B_vals):
         c = corners @ R.T + t0
         sel = B_keys == k
         lo[sel], hi[sel] = c.min(axis=0), c.max(axis=0)
-    T = _trans(p.link, J)
+    T = _trans(p.link, J, _slide(m))
     return lo + T, hi + T
 
 

@@ -1,0 +1,89 @@
+0 BEGIN PGM FD5-KT-AC_DREHTEIL MM
+1 * - Beispielteil für die Fräs-Dreh-Simulation FD5-KT-AC: Drehteil auf dem Drehtisch C
+2 * - Nullpunkt: Mitte Rundtisch oben, Rohteil Ø 80 x 40 steht auf dem Tisch
+3 BLK FORM CYLINDER Z R40 L40 DIST+40
+4 * - Drehen: der Rundtisch C läuft als Drehspindel, der Drehmeißel steckt in der Frässpindel
+5 * - Plandrehen 1 mm
+6 TOOL CALL 1 Z S300
+7 L Z+100 R0 FMAX
+8 L X+45 Y+0 FMAX
+9 L Z+39 FMAX
+10 L X-0.5 F150
+11 L Z+42 FMAX
+12 * - Außendurchmesser Ø 76 bis Z+10
+13 L X+39 Z+42 FMAX
+14 L Z+10 F200
+15 L X+45 F200
+16 L Z+42 FMAX
+17 L X+38 Z+42 FMAX
+18 L Z+10 F200
+19 L X+45 F200
+20 L Z+42 FMAX
+21 * - Absatz Ø 60 bis Z+28 mit Fase 2 x 45°
+22 L X+36 Z+42 FMAX
+23 L Z+28 F200
+24 L X+45 F200
+25 L Z+42 FMAX
+26 L X+34 Z+42 FMAX
+27 L Z+28 F200
+28 L X+45 F200
+29 L Z+42 FMAX
+30 L X+32 Z+42 FMAX
+31 L Z+28 F200
+32 L X+45 F200
+33 L Z+42 FMAX
+34 L X+26 Z+41 FMAX
+35 L X+30 Z+37 F100
+36 L Z+28 F150
+37 L X+45 F200
+38 L Z+100 FMAX
+39 * - Bohren Ø 12 in der Mitte, 27 tief
+40 TOOL CALL 3 Z S1500 F120
+41 L X+0 Y+0 FMAX M3
+42 L Z+42 FMAX
+43 L Z+12 F120
+44 L Z+100 FMAX
+45 * - Ausdrehen Ø 19 bis Z+22 (Bohrstange, Drehtisch läuft)
+46 TOOL CALL 2 Z S300
+47 L X+0 Y+0 FMAX M5
+48 L Z+42 FMAX
+49 L X+8 Z+42 FMAX
+50 L Z+22 F100
+51 L X+5 F100
+52 L Z+42 FMAX
+53 L X+9.5 Z+42 FMAX
+54 L Z+22 F100
+55 L X+5 F100
+56 L Z+42 FMAX
+57 L X+0 Z+100 FMAX
+58 * - Zwei Schlüsselflächen SW 50 am Absatz (Rundtisch steht)
+59 TOOL CALL 4 Z S4000 F600
+60 L X+30 Y-40 FMAX M3
+61 L Z+29 FMAX
+62 L Y+40 F600
+63 L Z+100 FMAX
+64 L X-30 Y+40 FMAX
+65 L Z+29 FMAX
+66 L Y-40 F600
+67 L Z+100 FMAX
+68 * - Vier Bohrungen Ø 6 auf dem Lochkreis Ø 68, 13 tief
+69 TOOL CALL 5 Z S2500 F250
+70 L X+34 Y+0 FMAX M3
+71 L X+34 Y+0 FMAX
+72 L Z+31 FMAX
+73 L Z+15 F250
+74 L Z+42 FMAX
+75 L X+0 Y+34 FMAX
+76 L Z+31 FMAX
+77 L Z+15 F250
+78 L Z+42 FMAX
+79 L X-34 Y+0 FMAX
+80 L Z+31 FMAX
+81 L Z+15 F250
+82 L Z+42 FMAX
+83 L X+0 Y-34 FMAX
+84 L Z+31 FMAX
+85 L Z+15 F250
+86 L Z+42 FMAX
+87 L Z+100 FMAX M30
+88 END PGM FD5-KT-AC_DREHTEIL MM

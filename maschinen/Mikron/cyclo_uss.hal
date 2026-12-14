@@ -1,0 +1,9 @@
+# cyclo_uss.hal – Spindelumrichter (MIDI MASTER) per USS lesen: HAL-Komponente cyclo-uss laden
+#
+# [HAL] HALFILE in Mikron.ini (vor der Oberfläche). Verbunden wird in cyclo_spindel.hal (POSTGUI).
+# cyclo-uss liest nur; das Steuerwort wird ignoriert (Umrichter P910 = 4). Ohne Adapter oder Umrichter
+# läuft alles weiter, cyclo-uss.comm-ok bleibt 0.
+# Schnittstelle: USB-Adapter /dev/ttyUSB0 (besser fester Name aus /dev/serial/by-id/) oder COM des
+# Beckhoff /dev/ttyS0. Nur ein Programm darf die Schnittstelle benutzen (uss_test.py vorher beenden).
+
+loadusr -Wn cyclo-uss python3 ../../cyclo/bin/cyclo_uss.py --port /dev/ttyUSB0 --baud 9600 --addr 1 --pole-pairs 2

@@ -1,10 +1,8 @@
 # cyclo_spindel.hal – Spindelumrichter (MIDI MASTER) per USS auf die Seite "Spindel" (seiten/spindel.py)
 #
-# Läuft nach dem Start der Oberfläche ([HAL] POSTGUI_HALFILE). cyclo-uss liest nur; das Steuerwort
-# wird ignoriert (Umrichter P910 = 4). Ohne Adapter/Umrichter läuft alles weiter, comm-ok bleibt 0.
-# Schnittstelle: besser den festen Namen unter /dev/serial/by-id/ nehmen als /dev/ttyUSB0.
-
-loadusr -Wn cyclo-uss python3 ../../cyclo/bin/cyclo_uss.py --port /dev/ttyUSB0 --baud 9600 --addr 1 --pole-pairs 2
+# Läuft nach dem Start der Oberfläche ([HAL] POSTGUI_HALFILE) und verbindet nur. Geladen wird die
+# Komponente cyclo-uss vorher in cyclo_uss.hal ([HAL] HALFILE) – ein loadusr hier würde die
+# Oberfläche beim Start blockieren.
 
 # ---------- Istwerte ----------
 net uss-freq        cyclo-uss.freq-hz        => cyclo.spindel.freq-hz

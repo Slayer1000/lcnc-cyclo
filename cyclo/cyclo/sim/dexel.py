@@ -12,6 +12,12 @@ Prüfungen wie in der Steuerungssimulation:
   * Werkzeug unter der Rohteilunterkante (Tisch)
 Soll-Ist: Fertigteil als STL rastern und mit dem simulierten Werkstück vergleichen.
 
+Drehbetrieb (Drehmeißel, Werkzeugtyp ``turn``/``turn_in``): das Werkstück dreht um die Spindelachse der
+Maschine (``Machine.turn_axis``, ``ZMap.turn``). Der Meißel nimmt alles ab, was beim Umlauf in seinen Bereich
+kommt – Näherung: der Meißel belegt außen (bzw. innen) von der Spitze und zur freien Seite hin alles
+(Viertelebene im Längsschnitt). Stehende Achse (Drehtisch): Höhenfeld über dem Radius; liegende Achse
+(Drehmaschine, Ansicht mit ``ZMap.frame`` gedreht): Radius über der Länge, gezeigt wird die obere Hälfte.
+
 Grenze des Höhenfelds: Hinterschnitte (z. B. mit B = 90°) sind nicht darstellbar. Dafür
 ist ein Tri-Dexel-Modell vorgesehen (Fahrplan), dessen Rechenkern später in Rust
 (optional über SolidCraft, siehe ARCHITEKTUR.md) entstehen kann.
@@ -88,7 +94,9 @@ class ToolShape:
         r = float(d.get("R", 0) or 0) or 1.0
         name = str(d.get("NAME", "")).upper()
         typ = d.get("TYPE")
-        if typ in ("ball", "probe"):
+        if typ in ("turn", "turn_in"):
+            kind = typ
+        elif typ in ("ball", "probe"):
             kind = "ball"
         elif typ in ("drill", "center", "chamfer", "engrave") or (not typ and d.get("T_ANGLE")):
             kind = "drill"
@@ -127,6 +135,13 @@ class ZMap:
     cur_tool: int = 0
     # gemeldete Prüfungen (Einstellungen → Prüfungen): rapid, below, holder
     checks: frozenset = frozenset({"rapid", "below", "holder"})
+    # Drehbetrieb: {"mode": "v", "c": (x, y)} stehende Drehachse durch (x, y) bzw. {"mode": "h", "c": (y, z),
+    # "sign": ±1} liegende Achse ∥ X (freie Seite des Teils zu sign·X); None = kein Drehen
+    turn: dict | None = None
+    # Drehung Werkstück -> Raster (und Ansicht), z. B. Drehmaschine: Spindelachse Z liegt im Raster als X
+    frame: np.ndarray | None = None
+    # Anzeige: Wände nur bis hierher (liegendes Drehteil: Drehachse), None = Unterkante
+    floor: float | None = None
 
     @classmethod
     def from_stock(cls, mn, mx, max_cells=220_000):
@@ -192,6 +207,10 @@ class ZMap:
         Werkzeugachse: Schwenkwinkel ``b_deg`` (Kopf um Y) oder Richtungsvektor ``axis`` (Spitze -> Halter,
         im Werkstück, z. B. bei Tischdrehachsen)."""
         self._at = (p1[0], p1[1], p1[2], b_deg)   # Ort für Befunde (genauer, wo bekannt)
+        if tool.kind in ("turn", "turn_in"):
+            if self.turn is not None:
+                self._turn(p0, p1, tool, rapid, line)
+            return
         if axis is None and abs(b_deg) > 0.01:
             b = math.radians(b_deg)
             axis = (-math.sin(b), 0.0, math.cos(b))
@@ -381,6 +400,65 @@ class ZMap:
                     if self.tid is not None:
                         self.tid[j0:j1, i0:i1][mm] = self.cur_tool
 
+    # ------------------------------------------------------------ Drehen
+    def _turn(self, p0, p1, tool, rapid, line):
+        """Drehmeißel von p0 nach p1 bei drehendem Werkstück (Viertelebenen-Näherung, siehe Modulkopf)."""
+        p0, p1 = np.asarray(p0[:3], float), np.asarray(p1[:3], float)
+        n = max(2, int(math.ceil(float(np.linalg.norm(p1 - p0)) / max(self.res * 0.5, 1e-3))) + 1)
+        P = p0[None, :] + (p1 - p0)[None, :] * np.linspace(0.0, 1.0, n)[:, None]
+        inner = tool.kind == "turn_in"
+        t = self.turn
+        if t.get("mode") == "h":
+            cy, cz = t["c"]
+            sg = float(t.get("sign", 1.0))
+            s_t, r_t = P[:, 0] * sg, np.hypot(P[:, 1] - cy, P[:, 2] - cz)
+            if inner:
+                return   # Ausdrehen in der liegenden Ansicht (nur Oberseite) nicht darstellbar
+            xs = (self.x0 + (np.arange(self.nx) + 0.5) * self.res) * sg
+            g = self._prefix_min(s_t, r_t, xs)                     # je Spalte: Restradius
+            cols = np.isfinite(g)
+            if not cols.any():
+                return
+            ys = self.y0 + (np.arange(self.ny) + 0.5) * self.res
+            dy = ys[:, None] - cy
+            gg = np.where(cols, g, np.inf)[None, :]
+            top = np.where(np.abs(dy) < gg, cz + np.sqrt(np.maximum(gg * gg - dy * dy, 0.0)), -np.inf)
+            new = np.where(np.isfinite(gg), np.minimum(self.h, top), self.h)
+        else:
+            cx, cy = t["c"]
+            rho_t = np.hypot(P[:, 0] - cx, P[:, 1] - cy)
+            if float(P[:, 2].min()) < self.zbot - 1e-6:
+                self._event(line, "below", _t("Werkzeug unter Rohteilunterkante (Tisch!)"))
+            rho = getattr(self, "_rho", None)
+            if rho is None or getattr(self, "_rho_c", None) != (cx, cy):
+                X, Y = self._cell_xy(0, self.nx, 0, self.ny)
+                self._rho, self._rho_c = np.hypot(X - cx, Y - cy), (cx, cy)
+                rho = self._rho
+            if inner:   # innen: belegt alles bis zum Radius der Spitze
+                f = self._prefix_min(-rho_t, P[:, 2], -rho.ravel()).reshape(rho.shape)
+            else:
+                f = self._prefix_min(rho_t, P[:, 2], rho.ravel()).reshape(rho.shape)
+            new = np.minimum(self.h, f)
+        old = self.h
+        chg = (new < old - 1e-6)
+        if not chg.any():
+            return
+        if rapid and np.any((old - new)[chg] > 0.02):
+            self._event(line, "rapid", _t("Eilgang im Material"), tuple(p1))
+        gone = chg & (new <= self.zbot + 1e-6)
+        self.h = np.where(chg, new, old).astype(np.float32)
+        self.h[gone] = np.nan
+        if self.tid is not None:
+            self.tid[chg] = self.cur_tool
+
+    @staticmethod
+    def _prefix_min(key, val, at):
+        """Für jeden Wert in ``at``: kleinstes ``val`` aller Proben mit ``key`` ≤ at (keine Probe: +inf)."""
+        o = np.argsort(key)
+        pm = np.minimum.accumulate(val[o])
+        idx = np.searchsorted(key[o], at + 1e-9, side="right") - 1
+        return np.where(idx >= 0, pm[np.clip(idx, 0, None)], np.inf)
+
     def _event(self, line, kind, text, pos=None):
         if kind not in self.checks:
             return
@@ -403,8 +481,11 @@ class ZMap:
             if kin is not None and getattr(kin[0], "rotates", False):
                 self._run_table(pts, tool, mv, kin)
                 continue
+            F = self.frame
             for a, b in zip(pts[:-1], pts[1:]):
                 bdeg = b[4] if len(b) > 4 else 0.0
+                if F is not None:
+                    a, b, bdeg = tuple(F @ np.asarray(a[:3], float)), tuple(F @ np.asarray(b[:3], float)), 0.0
                 self.cut(a, b, tool, mv.kind == "rapid", mv.line, bdeg)
         return self
 
@@ -421,12 +502,22 @@ class ZMap:
         def six(q):
             return np.array(tuple(q[:6]) + (0.0,) * (6 - len(q[:6])), dtype=float)
 
+        F = self.frame
+
+        def frame(q):
+            p, u = m.work_frame(q, datum, tcp, tl)
+            return (F @ p, F @ u) if F is not None else (p, u)
+
         for a, b in zip(pts[:-1], pts[1:]):
             a, b = six(a), six(b)
-            n = max(1, int(math.ceil(float(np.max(np.abs(b[3:] - a[3:]))) / 1.0)))
-            prev = m.work_frame(a, datum, tcp, tl)
+            # Drehbetrieb: die Spindel (Drehachse) dreht das Teil ohnehin rundum – ihr Winkel zerlegt nicht
+            dr = np.abs(b[3:] - a[3:])
+            if tool.kind in ("turn", "turn_in") and getattr(m, "turn_axis", ""):
+                dr["ABC".index(m.turn_axis)] = 0.0
+            n = max(1, int(math.ceil(float(np.max(dr)) / 1.0)))
+            prev = frame(a)
             for k in range(1, n + 1):
-                cur = m.work_frame(a + (b - a) * (k / n), datum, tcp, tl)
+                cur = frame(a + (b - a) * (k / n))
                 self.cut(tuple(prev[0]), tuple(cur[0]), tool, mv.kind == "rapid", mv.line, 0.0,
                          tuple(float(v) for v in cur[1]))
                 prev = cur
@@ -435,7 +526,45 @@ class ZMap:
     def removed_volume(self) -> float:
         h0 = getattr(self, "h0", None)
         base = h0 if h0 is not None else self.ztop
-        return float(np.nansum(base - self.h)) * self.res * self.res
+        h = self.h
+        if h0 is not None:   # ganz abgetragene Zellen (Drehen, Abstechen): bis zur Unterkante
+            h = np.where(np.isnan(h) & ~np.isnan(h0), self.zbot, h)
+        return float(np.nansum(base - h)) * self.res * self.res
+
+
+def stock_in_frame(st: dict, F) -> dict:
+    """Rohteil-Beschreibung (Werkstückkoordinaten) in das gedrehte Raster ``F`` (3×3) umrechnen."""
+    F = np.asarray(F, dtype=float)
+    mn, mx = np.asarray(st["min"], float), np.asarray(st["max"], float)
+    corners = np.array([(x, y, z) for x in (mn[0], mx[0]) for y in (mn[1], mx[1]) for z in (mn[2], mx[2])])
+    c = corners @ F.T
+    out = dict(st, min=tuple(float(v) for v in c.min(axis=0)), max=tuple(float(v) for v in c.max(axis=0)))
+    if st.get("shape") == "cylinder":
+        out["center"] = tuple(float(v) for v in F @ np.asarray(st["center"], float))
+        d = F @ np.eye(3)["XYZ".index(st.get("rot", "Z"))]
+        out["rot"] = "XYZ"[int(np.argmax(np.abs(d)))]
+    return out
+
+
+def zmap_for(st: dict, kin=None, max_cells=220_000) -> ZMap:
+    """Höhenfeld für das Rohteil ``st`` passend zur Maschine aus ``kin`` = (Maschine, Nullpunkt[, Längen]):
+    gedrehtes Raster (``Machine.view_rot``) und Drehachse für den Drehbetrieb (``Machine.turn_axis``)."""
+    m = kin[0] if kin else None
+    F = m.raster_matrix() if m is not None and hasattr(m, "raster_matrix") else None
+    zm = ZMap.from_stock_dict(stock_in_frame(st, F) if F is not None else st, max_cells)
+    zm.frame = F
+    zm.kin = kin
+    ts = m.turn_setup(kin[1]) if m is not None and hasattr(m, "turn_setup") else None
+    if ts is not None:
+        p, d = np.asarray(ts["point"], float), np.asarray(ts["dir"], float)
+        if F is not None:
+            p, d = F @ p, F @ d
+        if abs(d[2]) > 0.999:
+            zm.turn = {"mode": "v", "c": (float(p[0]), float(p[1]))}
+        elif abs(d[0]) > 0.999:
+            zm.turn = {"mode": "h", "c": (float(p[1]), float(p[2])), "sign": 1.0 if d[0] > 0 else -1.0}
+            zm.floor = float(p[2])
+    return zm
 
 
 # =========================================================================== STL / Soll-Ist
@@ -506,16 +635,22 @@ TOOL_COLORS = np.array([(70, 140, 220), (230, 150, 40), (90, 180, 90), (200, 80,
 
 def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center, pan=(0.0, 0.0),
            diff: np.ndarray | None = None, tol: float = 0.05, tool_colors: bool = False,
-           section: tuple | None = None) -> np.ndarray:
+           section: tuple | None = None, frame=None) -> np.ndarray:
     """Software-Renderer: Höhenfeld als schattierte Punktwolke (Painter-Verfahren).
 
     Liefert ein RGB-Array (h, w, 3) uint8; Hintergrund = 255 (wird transparent überlagert).
     ``diff`` (simuliert - Soll) färbt Restmaterial gelb/rot und Verletzungen blau.
     ``tool_colors``: bearbeitete Flächen in der Farbe des Werkzeugs (je T-Nummer), Rohteil grau.
     ``section``: ("X" | "Y", Wert) – Schnittansicht, der Teil vor dem Schnitt wird weggelassen.
+    ``frame``: Drehung Raster -> Ansicht (3×3); ``center`` liegt dann in der Ansicht.
     """
     empty = np.isnan(zm.h)   # kein Material (runde Rohteile)
-    H = np.where(empty, zm.zbot, zm.h) if empty.any() else zm.h
+    # Wände bis zur Unterkante; liegendes Drehteil: nur bis zur Drehachse (obere Hälfte wie ein Halbschnitt)
+    zb = getattr(zm, "floor", None)
+    zb = zm.zbot if zb is None else zb
+    H = np.where(empty, zb, zm.h) if empty.any() else zm.h
+    if getattr(zm, "floor", None) is not None:
+        H = np.maximum(H, zb)
     ny, nx = H.shape
     res = zm.res
     gx = np.zeros_like(H)
@@ -559,7 +694,7 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
     if section is not None:   # Schnittkante: dort bis zur Unterkante zeichnen (Schnittfläche)
         kp = np.pad(keep, 1, constant_values=True)
         edge |= keep & ~(kp[1:-1, :-2] & kp[1:-1, 2:] & kp[:-2, 1:-1] & kp[2:, 1:-1])
-    low = np.where(edge, zm.zbot, nb)
+    low = np.where(edge, zb, nb)
     drop = H - low
     wall = (drop > res * 1.5) & keep
     if wall.any():
@@ -573,9 +708,14 @@ def render(zm: ZMap, w: int, h: int, az: float, el: float, scale: float, center,
             zz = wz0[rep] - (off + 1) * (wd[rep] / steps[rep])
             pts.append((wx[rep], wy[rep], zz, wc[rep] * (0.85 + 0.15 * (zz - zm.zbot)[:, None] /
                                                           max(zm.ztop - zm.zbot, 1e-6))))
-    PX = np.concatenate([p[0] for p in pts]) - center[0]
-    PY = np.concatenate([p[1] for p in pts]) - center[1]
-    PZ = np.concatenate([p[2] for p in pts]) - center[2]
+    PX = np.concatenate([p[0] for p in pts])
+    PY = np.concatenate([p[1] for p in pts])
+    PZ = np.concatenate([p[2] for p in pts])
+    if frame is not None:
+        Fm = np.asarray(frame, dtype=float)
+        PX, PY, PZ = (Fm[0, 0] * PX + Fm[0, 1] * PY + Fm[0, 2] * PZ, Fm[1, 0] * PX + Fm[1, 1] * PY + Fm[1, 2] * PZ,
+                      Fm[2, 0] * PX + Fm[2, 1] * PY + Fm[2, 2] * PZ)
+    PX, PY, PZ = PX - center[0], PY - center[1], PZ - center[2]
     PC = np.concatenate([p[3] for p in pts])
     a, e = math.radians(az), math.radians(el)
     ca, sa, ce, se = math.cos(a), math.sin(a), math.cos(e), math.sin(e)

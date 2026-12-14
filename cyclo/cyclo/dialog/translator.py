@@ -365,6 +365,8 @@ class Translator:
                     self._warn(b, _t(n).format(t0, t))
             td = self.cfg.tools.get(t, {})
             self.tool = Tool(t, td.get("R"), td.get("L", 0.0), td.get("ANGLE", 0.0), td.get("T_ANGLE", 0.0))
+            # Drehmeißel: das Werkstück dreht (Drehspindel/Drehtisch), die Werkzeugspindel steht
+            self.turning = td.get("TYPE") in ("turn", "turn_in")
             if t not in self.cfg.tools and self.cfg.tools:
                 self._warn(b, _t('T{0} steht nicht in der Werkzeugtabelle').format(t))
             elif td.get("L_EST"):
@@ -717,7 +719,7 @@ class Translator:
         return self.tool
 
     def _check_spindle(self, b):
-        if self.spindle is False:
+        if self.spindle is False and not getattr(self, "turning", False):
             self._warn(b, _t("Spindel steht: nach TOOL CALL bzw. M5 fehlt M3/M4"))
             self.spindle = None  # je Abschnitt nur einmal warnen
 

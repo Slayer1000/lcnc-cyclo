@@ -169,6 +169,17 @@ class Machine:
     head_axes: list = field(default_factory=list)
     # Kinematik rechnet immer mit TCP (z. B. maxkins, nicht umschaltbar)
     always_tcp: bool = False
+    # Werkzeugrichtung (Spitze -> Halter) bei Kopfachsen 0, z. B. (1, 0, 0) für den Revolver einer Drehmaschine
+    # oder (0, 1, 0) für eine liegende Spindel. Die Werkzeuglänge zählt entlang dieser Richtung.
+    tool_dir: tuple = (0.0, 0.0, 1.0)
+    # Bauart Drehmaschine: alle Linearachsen bewegen die Werkzeugseite (Revolver/Kopf), das Werkstück steht
+    tool_slide: bool = False
+    # Drehbetrieb: Name der Tischachse, die als Drehspindel laufen kann (Werkstück dreht), sonst ""
+    turn_axis: str = ""
+    # Darstellung: Drehung Maschine -> Ansicht (3×3), z. B. Drehmaschine mit Z waagerecht, None = keine
+    view_rot: tuple | None = None
+    # Abtragsraster: Drehung Werkstück -> Raster (Höhen entlang Raster-Z = Werkzeugseite), None = keine
+    raster_rot: tuple | None = None
 
     @property
     def pivot_length(self) -> float:
@@ -199,19 +210,43 @@ class Machine:
         """(R, t) der Kopfdrehachsen bis einschließlich ``upto`` (None = alle), relativ zum Z-Schlitten."""
         return _chain(self.head_axes, j, upto)
 
+    @property
+    def tool_d(self) -> np.ndarray:
+        d = np.asarray(self.tool_dir, dtype=float)
+        return d / (np.linalg.norm(d) or 1.0)
+
+    @property
+    def tool_bent(self) -> bool:
+        """Werkzeug zeigt bei Kopfachsen 0 nicht entlang Z (Revolver, liegende Spindel)."""
+        return bool(np.linalg.norm(self.tool_d - (0.0, 0.0, 1.0)) > 1e-9)
+
+    def tool_base(self) -> np.ndarray:
+        """Drehung, die Z auf die Werkzeugrichtung ``tool_dir`` bringt (für das Werkzeug als Bauteil)."""
+        d = self.tool_d
+        z = np.array([0.0, 0.0, 1.0])
+        ax = np.cross(z, d)
+        s = float(np.linalg.norm(ax))
+        if s < 1e-12:
+            return np.eye(3) if d[2] > 0 else np.diag([1.0, -1.0, -1.0])
+        import math
+
+        return rot_matrix(ax / s, math.degrees(math.atan2(s, float(d @ z))))
+
     def head_offset(self, j: dict, tool_len: float = 0.0) -> np.ndarray:
-        """Lage der Werkzeugspitze relativ zur Spindelnase bei Gelenk 0 (ohne Kopfachsen: (0, 0, -L))."""
+        """Lage der Werkzeugspitze relativ zur Spindelnase bei Gelenk 0 (ohne Kopfachsen: −L · tool_dir)."""
         if not self.head_axes:
-            return np.array([0.0, 0.0, -tool_len])
+            return -tool_len * self.tool_d
         R, t = self.head_transform(j)
-        return R @ np.array([0.0, 0.0, -tool_len]) + t
+        return R @ (-tool_len * self.tool_d) + t
 
     def tool_axis(self, j: dict) -> np.ndarray:
         """Werkzeugachse (Spitze -> Halter) im Maschinenraum."""
         import math
 
         if self.head_axes:
-            return self.head_transform(j)[0] @ np.array([0.0, 0.0, 1.0])
+            return self.head_transform(j)[0] @ self.tool_d
+        if self.tool_bent:
+            return self.tool_d.copy()
         if self.head_b:
             b = math.radians(float(j.get("B", 0.0) or 0.0))
             s = -1.0 if self.b_direction < 0 else 1.0
@@ -248,7 +283,7 @@ class Machine:
         Kopfachsen mit TCP: die Linearachsen gleichen den Schwenk des Kopfes aus (Spitze bleibt am Punkt)."""
         m = self.tip_joints(q, datum, tcp)
         j = self._rot(q)
-        if self.head_axes and self._tcp(tcp):
+        if (self.head_axes and self._tcp(tcp)) or (self.tool_bent and not self.head_axes):
             h = self.head_offset(j, tool_len)
             x, y, z = m - h
         else:
@@ -276,14 +311,18 @@ class Machine:
         p = R.T @ (m - t) - np.asarray(datum, dtype=float)
         return p, R.T @ u
 
-    def orient(self, normal) -> dict:
+    def orient(self, normal, lock: dict | None = None) -> dict:
         """Drehachsstellung, mit der die Werkzeugachse auf ``normal`` steht (wie G53.1 der Kinematik).
 
         Schwenkkopf um Y: Werkzeugachse (Spitze -> Halter) = (-s sin B, 0, cos B).
         Tischachsen: Werkzeugachse im Werkstück = R(Tisch)ᵀ·Z.
+        Mehr als zwei Drehachsen (6-Achs, redundant): siehe ``_orient_redundant``; ``lock`` = feste
+        Stellung einzelner Achsen, z. B. {"C": 90.0} (der Rest stellt sich danach ein).
         """
         import math
 
+        if lock or len(self.rotary_names()) > 2:
+            return self._orient_redundant(normal, lock)
         if self.head_axes:
             return self._orient_numeric(normal)
         if self.table_axes:
@@ -369,7 +408,7 @@ class Machine:
                 R = R @ _rot_batch(ax.vec, np.asarray(vals.get(ax.name, np.zeros(n)), dtype=float))
             return R
 
-        u = chain(self.head_axes)[:, :, 2]
+        u = chain(self.head_axes) @ self.tool_d
         if not self.head_axes and self.head_b:
             u = np.stack([self.tool_axis({"B": b}) for b in vals.get("B", np.zeros(n))])
         RT = chain(self.table_axes)
@@ -395,30 +434,112 @@ class Machine:
                 out.append((pre + "-axis", "ABC".index(ax.name) + 1))
                 out += [(f"{pre}-v{c}", round(float(x), 12) + 0.0) for c, x in zip("xyz", v)]
                 out += [(f"{pre}-p{c}", float(x)) for c, x in zip("xyz", pt)]
+        if self.tool_bent:   # Werkzeugrichtung bei Kopfachsen 0 (Standard 0, 0, 1 wird nicht gesetzt)
+            out += [(f"tool-d{c}", round(float(x), 12) + 0.0) for c, x in zip("xyz", self.tool_d)]
         return out
+
+    # ---------------------------------------------------------------- Drehbetrieb / Ansicht
+    def view_matrix(self) -> np.ndarray | None:
+        return None if self.view_rot is None else np.asarray(self.view_rot, dtype=float)
+
+    def raster_matrix(self) -> np.ndarray | None:
+        return None if self.raster_rot is None else np.asarray(self.raster_rot, dtype=float)
+
+    def turn_setup(self, datum) -> dict | None:
+        """Drehachse (Spindel ``turn_axis``) im Werkstück: {"point": p, "dir": d} relativ zum Nullpunkt, None = keine.
+
+        Das Werkstück (ungedreht) dreht um diese Gerade; Punkt und Richtung in Werkstückkoordinaten."""
+        ax = next((a for a in self.table_axes if a.name == self.turn_axis), None) if self.turn_axis else None
+        if ax is None:
+            return None
+        # Glieder außerhalb der Spindel stehen bei 0: Achse im Werkstück = Achse bei Gelenk 0
+        R, t = self.table_transform({}, None)
+        c = R.T @ (np.asarray(ax.center, dtype=float) - t) - np.asarray(datum, dtype=float)
+        d = np.asarray(ax.vec, dtype=float)
+        d = R.T @ (d / np.linalg.norm(d))
+        return {"point": tuple(float(v) for v in c), "dir": tuple(float(v) for v in d)}
 
     def rotary_names(self) -> list:
         return [a.name for a in self.head_axes] + [a.name for a in self.table_axes]
 
-    def _orient_numeric(self, normal) -> dict:
+    def _orient_redundant(self, normal, lock: dict | None = None) -> dict:
+        """Mehr als zwei Drehachsen (z. B. Kopf B/A + Rundtisch C): Redundanz auflösen.
+
+        Regel: der Rundtisch (innerste Tischachse) bleibt stehen (0°), der Kopf stellt die Werkzeugachse ein.
+        Erreicht der Kopf die Lage allein nicht (z. B. Nutationskopf, der nur nach vorn schwenkt), dreht der
+        Rundtisch in 15°-Schritten so wenig wie möglich weiter, bis der Kopf sie erreicht. Mit ``lock`` werden
+        Achsen fest vorgegeben (die übrigen lösen höchstens zwei Achsen)."""
+        names = self.rotary_names()
+        lock = {k.upper(): float(v) for k, v in (lock or {}).items() if k.upper() in names}
+        free = [a for a in names if a not in lock]
+        if len(free) <= 2:
+            return self._orient_numeric(normal, lock)
+        tables = [a.name for a in self.table_axes if a.name not in lock]
+        if not tables or len(free) - len(tables) > 2:
+            raise ValueError("Ebene: Kinematik mit {0} Drehachsen nicht unterstützt".format(len(names)))
+        spin = tables[-1]                     # Rundtisch: innerste Tischachse
+        fixed0 = dict(lock, **{t: 0.0 for t in tables})
+        lo, hi = self.limits.get(spin, (-1e9, 1e9))
+        steps = [0.0] + [s * k for k in range(15, 181, 15) for s in (1.0, -1.0)]
+        last = None
+        for th in steps:
+            if not lo - 1e-9 <= th <= hi + 1e-9:
+                continue
+            try:
+                return self._orient_numeric(normal, dict(fixed0, **{spin: th}))
+            except ValueError as e:
+                last = e
+        raise last or ValueError("Ebene außerhalb des Verfahrbereichs der Drehachsen")
+
+    def _orient_numeric(self, normal, fixed: dict | None = None) -> dict:
         """Drehachsen (Kopf und Tisch, 1 oder 2) so stellen, dass die Werkzeugachse im Werkstück = normal.
 
         Raster über die Achsbereiche, dann Feinsuche; unter den Lösungen innerhalb der Endschalter die mit den
-        kleinsten Winkeln (wie die Wahl der Lösung an der Steuerung, ohne SEQ)."""
+        kleinsten Winkeln (wie die Wahl der Lösung an der Steuerung, ohne SEQ). ``fixed`` = Achsen mit fester
+        Stellung (nicht gesucht, im Ergebnis enthalten)."""
         import itertools
         import math
 
         n = np.asarray(normal, dtype=float)
         n = n / (np.linalg.norm(n) or 1.0)
-        names = self.rotary_names()
+        fixed = dict(fixed or {})
+        names = [a for a in self.rotary_names() if a not in fixed]
         if not names or len(names) > 2:
             raise ValueError("Ebene: Kinematik mit {0} Drehachsen nicht unterstützt".format(len(names)))
 
-        def err(vals) -> float:
-            j = dict(zip(names, vals))
+        def res(vals) -> np.ndarray:
+            j = dict(fixed, **dict(zip(names, vals)))
             R, _t = self.table_transform(j)
-            d = R.T @ self.tool_axis(j) - n
+            return R.T @ self.tool_axis(j) - n
+
+        def err(vals) -> float:
+            d = res(vals)
             return float(d @ d)          # |u − n|² (genauer als 1 − u·n bei kleinen Winkeln)
+
+        def newton(v, e):
+            """Levenberg-Marquardt (schräge Täler, z. B. Nutationsköpfe, sind für die Koordinatensuche zäh)."""
+            v = np.asarray(v, dtype=float)
+            lam = 1e-3
+            for _ in range(100):
+                r = res(v)
+                J = np.stack([(res(v + dv) - res(v - dv)) / 2e-6 for dv in np.eye(len(v)) * 1e-6], axis=1)
+                A = J.T @ J
+                try:
+                    w = v - np.linalg.solve(A + lam * np.diag(np.diag(A)) + 1e-12 * np.eye(len(v)), J.T @ r)
+                except np.linalg.LinAlgError:
+                    break
+                w = np.array([min(max(x, lo), hi) for x, (lo, hi) in zip(w, rng)])
+                ew = err(w)
+                if ew < e:
+                    stepn, v, e = float(np.max(np.abs(w - v))), w, ew
+                    lam = max(lam * 0.1, 1e-15)
+                    if e < 1e-28 or stepn < 1e-13:
+                        break
+                else:
+                    lam *= 10.0
+                    if lam > 1e10:
+                        break
+            return v.tolist(), e
 
         rng = []
         for a in names:
@@ -427,7 +548,9 @@ class Machine:
         step = 1.0 if len(names) == 1 else 2.0
         grids = np.meshgrid(*[np.arange(lo, hi + 1e-9, step) for lo, hi in rng], indexing="ij")
         G = np.stack([g.reshape(-1) for g in grids], axis=1)
-        E = np.sum((self._work_axes(dict(zip(names, G.T))) - n) ** 2, axis=1)   # Raster auf einmal (numpy)
+        vals = {k: np.full(len(G), v) for k, v in fixed.items()}
+        vals.update(zip(names, G.T))
+        E = np.sum((self._work_axes(vals) - n) ** 2, axis=1)   # Raster auf einmal (numpy)
         tol = 2.0 * (1.0 - math.cos(math.radians(step * 1.6)))
         seeds = []
         for i in np.argsort(E)[:200]:           # beste Rasterpunkte, je Mulde nur einer
@@ -437,10 +560,11 @@ class Machine:
                 seeds.append((float(E[i]), G[i].tolist()))
         sols = []
         for _e, v in seeds:
-            v = list(v)
-            e = err(v)
-            h = step
-            while h > 1e-10 and e > 1e-28:
+            v, e = newton(v, err(v))
+            h = step if e > 1e-20 else 1e-6
+            for _it in range(400):
+                if h <= 1e-10 or e <= 1e-28:
+                    break
                 better = False
                 for i in range(len(v)):
                     for d in (h, -h):
@@ -452,8 +576,14 @@ class Machine:
                 if not better:
                     h *= 0.5
             if e < 1e-10:
-                r = [round(x, 4) + 0.0 for x in v]       # glatte Winkel, wenn sie genauso passen
-                sols.append(r if err(r) <= max(e, 1e-24) else [x + 0.0 for x in v])
+                # glatte Winkel, wenn sie genauso gut passen (an Faltstellen, z. B. Nutationskopf bei 180°,
+                # konvergiert die Suche nur auf etwa 1e-3°: dort trifft der gerundete Winkel genau)
+                for k in (0, 1, 2, 3, 4):
+                    r = [round(x, k) + 0.0 for x in v]
+                    if err(r) <= max(e, 1e-24):
+                        v = r
+                        break
+                sols.append([x + 0.0 for x in v])
         if not sols:
             raise ValueError("Ebene außerhalb des Verfahrbereichs der Drehachsen")
         # Singularität (z. B. Werkzeug senkrecht bei Gabelkopf): Achse ohne Wirkung auf 0
@@ -472,7 +602,7 @@ class Machine:
         if not cands:
             raise ValueError("Ebene außerhalb des Verfahrbereichs der Drehachsen")
         best = min(cands, key=lambda w: (round(sum(abs(x) for x in w), 4), [abs(x) for x in w]))
-        return {a: float(x) for a, x in zip(names, best)}
+        return dict({a: float(v) for a, v in fixed.items()}, **{a: float(x) for a, x in zip(names, best)})
 
 
 def xyzb_fahrstaender() -> Machine:
@@ -751,3 +881,13 @@ MACHINES = {"xyzb": xyzb_fahrstaender, "mikron": mikron, "slayer1000": mikron,
 from .sim5 import SIM5_MACHINES  # noqa: E402
 
 MACHINES.update(SIM5_MACHINES)
+
+# Drehbetrieb: Fräs-Dreh-Maschinen und Drehmaschinen
+from .simturn import SIMTURN_MACHINES  # noqa: E402
+
+MACHINES.update(SIMTURN_MACHINES)
+
+# 6-Achs: zwei Kopfachsen + Rundtisch C (redundant, cyclokins)
+from .sim6 import SIM6_MACHINES  # noqa: E402
+
+MACHINES.update(SIM6_MACHINES)

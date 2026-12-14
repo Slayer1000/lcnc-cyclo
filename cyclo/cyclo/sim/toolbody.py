@@ -20,6 +20,8 @@ def _tip(td: dict, R: float):
     typ = str(td.get("TYPE") or "")
     name = str(td.get("NAME") or "").upper()
     r2 = float(td.get("R2") or 0.0)
+    if typ in ("turn", "turn_in"):   # Drehmeißel: Spitze, dann Plattensitz bis zum Schaft
+        return [(0.0, 0.0), (0.0, min(R, 0.8)), (R * 0.8, R)]
     if typ in ("ball", "probe") or (not typ and ("KUGEL" in name or "BALL" in name)):
         return [(R - R * math.cos(a), R * math.sin(a)) for a in np.linspace(0, math.pi / 2, 9)]
     if typ in ("drill", "center", "chamfer", "engrave") or (not typ and td.get("T_ANGLE")):
@@ -35,6 +37,8 @@ def _tip(td: dict, R: float):
 def profile(td: dict, holder=None, with_holder=True):
     """[(Teil, [(h, r), …])] ab der Spitze. holder: Halterkontur (z0, z1, r0, r1) ab Bezugslinie."""
     R = max(float(td.get("R") or 0.0), 0.5)
+    if str(td.get("TYPE") or "") in ("turn", "turn_in"):
+        R = 6.0 if td.get("TYPE") == "turn" else 4.0   # Anzeige: Schaft statt Schneidenradius
     L = float(td.get("L") or 0.0)
     lc = float(td.get("LCUTS") or 0.0)
     segs = [s for s in (holder or ()) if max(s[2], s[3]) > 0] if with_holder else []

@@ -30,7 +30,7 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from ..sim.dexel import ToolShape, ZMap, load_stl, render, target_heights
+from ..sim.dexel import ToolShape, ZMap, load_stl, render, target_heights, zmap_for
 from ..sim.timing import Timeline, build_timeline, fmt_time
 from .frame import Workspace
 
@@ -65,6 +65,8 @@ def display_zmap(zm: ZMap, diff=None, max_cells: int = 400_000):
             h = np.nanmin(blocks(zm.h, np.nan), axis=(1, 3)).astype(np.float32)
     small = ZMap(zm.x0, zm.y0, zm.res * k, h.shape[1], h.shape[0], zm.ztop, zm.zbot)
     small.h = h
+    small.frame = getattr(zm, "frame", None)
+    small.floor = getattr(zm, "floor", None)
     tid = getattr(zm, "tid", None)
     small.tid = tid[::k, ::k][:h.shape[0], :h.shape[1]].copy() if tid is not None else None
     d = diff[::k, ::k][:h.shape[0], :h.shape[1]] if diff is not None else None
@@ -171,8 +173,19 @@ class SimView(QWidget):
     def _scale(self, fit=None):
         return min(self.width(), self.height()) * 0.55 / (fit or self._fit) * self.zoom
 
+    @property
+    def frame(self):
+        """Drehung Maschine/Werkstück -> Ansicht (z. B. Drehmaschine: Spindelachse waagerecht), None = keine."""
+        m = getattr(self, "machine", None)
+        return m.view_matrix() if m is not None and hasattr(m, "view_matrix") else None
+
+    def _f(self, p):
+        F = self.frame
+        return p if F is None else tuple(F @ np.asarray(p[:3], dtype=float))
+
     def _proj(self, p, center=None, fit=None):
-        c = center or self._center
+        c = self._f(center or self._center)
+        p = self._f(p)
         x, y, z = p[0] - c[0], p[1] - c[1], p[2] - c[2]
         a, e = math.radians(self.az), math.radians(self.el)
         x1 = x * math.cos(a) - y * math.sin(a)
@@ -182,6 +195,7 @@ class SimView(QWidget):
                        self.height() / 2 - (z * math.cos(e) + y1 * math.sin(e)) * s + self.pan.y())
 
     def _depth(self, p, center):
+        p, center = self._f(p), self._f(center)
         x, y, z = p[0] - center[0], p[1] - center[1], p[2] - center[2]
         a, e = math.radians(self.az), math.radians(self.el)
         y1 = x * math.sin(a) + y * math.cos(a)
@@ -190,6 +204,8 @@ class SimView(QWidget):
     def _depth_many(self, P, center):
         a, e = math.radians(self.az), math.radians(self.el)
         Q = P - np.asarray(center)
+        if self.frame is not None:
+            Q = Q @ self.frame.T
         y1 = Q[..., 0] * math.sin(a) + Q[..., 1] * math.cos(a)
         return y1 * math.cos(e) - Q[..., 2] * math.sin(e)
 
@@ -197,6 +213,8 @@ class SimView(QWidget):
         """Bildschirmpunkte (…, 2) für viele 3D-Punkte (vektorisiert wie _proj)."""
         a, e = math.radians(self.az), math.radians(self.el)
         Q = P - np.asarray(center)
+        if self.frame is not None:
+            Q = Q @ self.frame.T
         x1 = Q[..., 0] * math.cos(a) - Q[..., 1] * math.sin(a)
         y1 = Q[..., 0] * math.sin(a) + Q[..., 1] * math.cos(a)
         sc = self._scale(fit)
@@ -336,9 +354,15 @@ class SimView(QWidget):
             else:
                 t0 = time.perf_counter()
                 zm, diff = display_zmap(self.zmap, self.diff, self.RENDER_MAX_CELLS)
-                img = render(zm, w // q, h // q, self.az, self.el, self._scale() / q, self._center,
+                # Raster (ZMap.frame) -> Ansicht (Maschine.view_rot); Mittelpunkt in der Ansicht
+                cen, rf = self._f(self._center), None
+                V, Fr = self.frame, getattr(self.zmap, "frame", None)
+                if V is not None or Fr is not None:
+                    M = (V if V is not None else np.eye(3)) @ (Fr.T if Fr is not None else np.eye(3))
+                    rf = None if np.allclose(M, np.eye(3)) else M
+                img = render(zm, w // q, h // q, self.az, self.el, self._scale() / q, cen,
                              (self.pan.x() / q, self.pan.y() / q), diff, tool_colors=self.color_by_tool,
-                             section=self.section)
+                             section=self.section, frame=rf)
                 self._img_arr = np.ascontiguousarray(img)
                 self._img = QImage(self._img_arr.data, w // q, h // q, 4 * (w // q), QImage.Format_RGBA8888)
                 self._img_key = key
@@ -512,6 +536,8 @@ class SimView(QWidget):
         a, e = math.radians(self.az), math.radians(self.el)
         view = np.array((-math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
         light = np.array((-0.3, -0.5, 0.8)) / np.linalg.norm((-0.3, -0.5, 0.8))
+        if self.frame is not None:   # Normalen bleiben im Maschinenraum: Blick und Licht dorthin drehen
+            view, light = self.frame.T @ view, self.frame.T @ light
         pos, col, lines = [], [], []
 
         def add_poly(pts, c, shade):
@@ -1436,8 +1462,7 @@ class SimulationWS(Workspace):
         # Tischdrehachsen rechnet der Simulationsdienst (noch) nicht: dann lokal
         if upto_line is None and not local and self._kin() is None and self._start_remote(doc, st):
             return
-        zm = self._checked(ZMap.from_stock_dict(st))
-        zm.kin = self._kin()
+        zm = self._checked(zmap_for(st, self._kin()))
         moves = doc.trace.moves
         if upto_line is not None and upto_line >= 0:
             moves = [m for m in moves if m.line <= upto_line]
@@ -1589,9 +1614,11 @@ class SimulationWS(Workspace):
 
     def _new_zmap(self, st):
         tl = self._active_timeline()
-        zm = self._checked(tl.new_zmap() if tl is not None else ZMap.from_stock_dict(st))
-        zm.kin = self._kin()
-        return zm
+        if tl is not None:
+            zm = self._checked(tl.new_zmap())
+            zm.kin = self._kin()
+            return zm
+        return self._checked(zmap_for(st, self._kin()))
 
     def _zmap_run(self, zm, start: int, stop: int):
         """``zm`` (Stand nach ``start`` Bewegungen) auf den Stand nach ``stop`` Bewegungen bringen."""

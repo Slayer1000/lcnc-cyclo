@@ -34,11 +34,43 @@ configurations are in `configs/sim/cyclo/`:
 | `cyclo_F5-KT-BA/cyclo_F5-KT-BA.ini` | F5-KT-BA: XYZ + swivel head B + indexer A (`cyclokins`), example part chamfer block |
 | `cyclo_F5-KT-B45C/cyclo_F5-KT-B45C.ini` | F5-KT-B45C: XYZ + 45° nutating head + rotary table C (`cyclokins`), example part chamfer block |
 | `cyclo_F5-TT-B45C/cyclo_F5-TT-B45C.ini` | F5-TT-B45C: XYZ + 45° nutating table with rotary table C (`cyclokins`), example part chamfer block |
+| `cyclo_FD5-KT-AC/cyclo_FD5-KT-AC.ini` | FD5-KT-AC: like F5-KT-AC, rotary table C can also turn, example part turned part |
+| `cyclo_FD5-KT-BC/cyclo_FD5-KT-BC.ini` | FD5-KT-BC: like F5-KT-BC (`maxkins`), rotary table C can also turn, example part turned part |
+| `cyclo_FD5-KT-B45C/cyclo_FD5-KT-B45C.ini` | FD5-KT-B45C: like F5-KT-B45C, rotary table C can also turn, example part turned part |
+| `cyclo_FD5-TT-AC/cyclo_FD5-TT-AC.ini` | FD5-TT-AC: like F5-TT-AC, rotary table C can also turn, example part turned part |
+| `cyclo_FD5-TT-BC/cyclo_FD5-TT-BC.ini` | FD5-TT-BC: like F5-TT-BC, rotary table C can also turn, example part turned part |
+| `cyclo_FD5-TT-B45C/cyclo_FD5-TT-B45C.ini` | FD5-TT-B45C: like F5-TT-B45C, rotary table C can also turn, example part turned part |
+| `cyclo_D4-R-XYZC/cyclo_D4-R-XYZC.ini` | D4-R-XYZC: lathe with turret X/Y/Z and spindle C (trivkins), example part shaft |
+| `cyclo_D4-R-XZC/cyclo_D4-R-XZC.ini` | D4-R-XZC: lathe with turret X/Z and spindle C (trivkins), example part shaft |
+| `cyclo_FD5-KT-BC-L/cyclo_FD5-KT-BC-L.ini` | FD5-KT-BC-L: mill-turn centre, milling head B above a horizontal turning spindle C (`cyclokins`), example part shaft |
+| `cyclo_F5-TT-AB-H/cyclo_F5-TT-AB-H.ini` | F5-TT-AB-H: horizontal machining centre (horizontal spindle), tilting trunnion A + rotary table B (`cyclokins`), example part chamfer cube |
+| `cyclo_FD5-TT-AB-H/cyclo_FD5-TT-AB-H.ini` | FD5-TT-AB-H: like F5-TT-AB-H, rotary table B can also turn, example part turned part |
+| `cyclo_F6-KKT-BC45-C/cyclo_F6-KKT-BC45-C.ini` | F6-KKT-BC45-C: 6-axis, plate head B + nutating axis C45 (A) + rotary table C (`cyclokins`), example part chamfer block |
+| `cyclo_F6-KKT-B45C45-C/cyclo_F6-KKT-B45C45-C.ini` | F6-KKT-B45C45-C: 6-axis, double nutating head B45/C45 (B/A) + rotary table C, example part chamfer block |
+| `cyclo_F6-KKT-B45C45-C-ZH/cyclo_F6-KKT-B45C45-C-ZH.ini` | F6-KKT-B45C45-C-ZH: like F6-KKT-B45C45-C, horizontal Z, faceplate C, example part chamfer block |
+| `cyclo_F6-KKT-BC-C-ZH/cyclo_F6-KKT-BC-C-ZH.ini` | F6-KKT-BC-C-ZH: 6-axis, head B + right-angle head C90 (A), horizontal Z, faceplate C, example part chamfer block |
+| `cyclo_F6-KKT-BC-C-H/cyclo_F6-KKT-BC-C-H.ini` | F6-KKT-BC-C-H: 6-axis, plate head B + right-angle head C90 (A), horizontal spindle, rotary table C, example part chamfer block |
+| `cyclo_F6-KKT-CA-C/cyclo_F6-KKT-CA-C.ini` | F6-KKT-CA-C: 6-axis, fork head C/A (head C is called B) + rotary table C, example part chamfer block |
 
 The names F3, F4-T-C … follow the kinematics catalogue. Each simulation machine has a simple
 3D model (machine view, limit and collision check) and opens its example part on start
 (`[DISPLAY] OPEN_FILE`, template from `cyclo/examples/sim/`, copied to `~/.lcnc-cyclo/beispiele/`
 on first start). Start command per machine: `cyclo-F3`, `cyclo-F4-T-C` and so on.
+Overview of all simulation machines with pictures, short description and limitations: `configs/sim/cyclo/Simulationsmaschinen_ENG.pdf` (rebuild with `python3 tools/sim_uebersicht.py`).
+
+**Turning** (FD5-…, D4-…): the tool table has the types *Turning tool (outside)* and *Turning tool (inside,
+boring bar)*. With a turning tool the material removal simulation treats the workpiece as rotating (rotary
+table or spindle C runs); with every other tool it stands still. On the lathes the spindle axis Z is
+horizontal, X is the radius and points up in the view; the tool comes from above. With a horizontal spindle
+the removal view shows only the upper half of the part. Tool lengths are 0 on the lathes (tip = reference
+point).
+
+**6-axis** (F6-…): in the catalogue head and table are both called C. LinuxCNC knows each letter only once,
+so the rotary table stays C and the head axes are called B (outer) and A (inner). Six axes for five degrees
+of freedom: when tilting (PLANE, TCPM) the rotary table stays put and the head does the tilting; only if
+the head cannot reach the orientation on its own does the table turn, as little as possible. To turn the
+table on purpose, program C directly (example part: two chamfers with C ±90°). On the machines with a
+horizontal spindle (-H, -BC-C-ZH) tool lengths are 0 and TCPM is switched on before the first cut.
 
 **Without LinuxCNC** (programming, simulation, practising the operation):
 

@@ -39,6 +39,13 @@ def draw(p: QPainter, kind: str, s: float):
         p.setBrush(QColor("#d9473b"))
         p.drawEllipse(QPointF(cx, s * 0.82), s * 0.1, s * 0.1)
         return
+    if kind in ("turn", "turn_in"):
+        # Drehmeißel: Schaft, Wendeplatte an der Spitze (innen: schlanke Bohrstange)
+        bw = sw if kind == "turn" else sw * 0.6
+        _poly(p, [(cx - bw, top), (cx + bw, top), (cx + bw, s * 0.7), (cx - bw, s * 0.7)], SHANK)
+        _poly(p, [(cx - bw, s * 0.7), (cx + bw, s * 0.7), (cx + bw - s * 0.04, bot - s * 0.08), (cx - bw - s * 0.14, bot)],
+              CUT)
+        return
     if kind == "boring":
         _poly(p, [(cx - sw, top), (cx + sw, top), (cx + sw, bot), (cx - sw, bot)], SHANK)
         _poly(p, [(cx + sw, bot - s * 0.2), (cx + sw + s * 0.22, bot - s * 0.12), (cx + sw, bot - s * 0.04)], CUT)

@@ -219,6 +219,7 @@ def build(page):
     # --- Zustand
     st = mid.group("Zustand")
     st.led("comm-ok", "Verbindung zum Umrichter (USS)", off_color=RED)
+    st.led("control", "Spindel wird per USS gesteuert", on_color=BLUE)
     st.led("ready", "Betriebsbereit")
     st.led("running", "Läuft", on_color=BLUE)
     st.led("at-speed", "Auf Drehzahl")
@@ -232,6 +233,7 @@ def build(page):
 
     # --- Antrieb
     an = mid.group("Antrieb")
+    an.number("freq-cmd-hz", "Sollfrequenz (an den Umrichter)", fmt="{:.2f}", unit="Hz")
     an.number("freq-hz", "Ausgangsfrequenz", fmt="{:.2f}", unit="Hz")
     an.number("speed-inv-rpm", "Drehzahl laut Umrichter (P135)", fmt="{:.0f}", unit="1/min")
     an.number("torque-pct", "Moment", fmt="{:.0f}", unit="%")

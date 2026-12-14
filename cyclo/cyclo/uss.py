@@ -238,7 +238,7 @@ class UssMaster:
     def acknowledge(self):
         """Störung quittieren: Flanke auf STW Bit 7 (nur bei P910 = 1, 3 oder 4 wirksam)."""
         before = self.stw
-        base = self.stw if self.stw & STW_CONTROL_VALID else STW_STOP
+        base = STW_STOP  # nie mit EIN quittieren: Antrieb läuft danach nicht von selbst an
         try:
             self.stw = base & ~STW_FAULT_ACK
             self.poll()

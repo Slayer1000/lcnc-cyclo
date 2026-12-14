@@ -149,3 +149,49 @@ def test_poller_fault_reset_and_lost_connection():
     clock.t += cyclo_uss.RETRY_EVERY
     p2.step()
     assert comp2.v["comm-errors"] == 2
+
+
+def test_poller_controls_spindle():
+    sim = cyclo_uss.SimDrive()
+    comp = cyclo_uss.make_component("t", use_hal=False)
+    p = cyclo_uss.Poller(comp, lambda: sim, clock=_Clock(), control=True)
+    p.step()
+    assert comp.v["control"] and comp.v["freq-hz"] == 0
+    # M3 S9000 -> 300 Hz rechts
+    comp.v["enable"], comp.v["speed-cmd-rpm"] = True, 9000.0
+    p.step()
+    stw = int.from_bytes(sim.frames[-1][9:11], "big")
+    assert stw == uss.STW_RUN_RIGHT and sim.freq == 30000 and comp.v["freq-hz"] == 300.0
+    # M4 S15000 -> begrenzt auf P013 = 400 Hz, links
+    comp.v["speed-cmd-rpm"] = -15000.0
+    p.step()
+    assert int.from_bytes(sim.frames[-1][9:11], "big") == uss.STW_RUN_LEFT and sim.freq == 40000
+    # M5 -> AUS1 (Rampe), Sollwert 0
+    comp.v["enable"] = False
+    p.step()
+    assert int.from_bytes(sim.frames[-1][9:11], "big") == uss.STW_STOP and sim.freq == 0
+
+
+def test_poller_no_restart_after_fault_until_spindle_off():
+    sim = cyclo_uss.SimDrive()
+    comp = cyclo_uss.make_component("t", use_hal=False)
+    p = cyclo_uss.Poller(comp, lambda: sim, clock=_Clock(), control=True)
+    p.step()
+    comp.v["enable"], comp.v["speed-cmd-rpm"] = True, 6000.0
+    p.step()
+    assert sim.freq == 20000
+    sim.zsw |= 1 << 3  # Störung
+    p.step()
+    p.step()
+    comp.v["fault-reset"] = True
+    p.step()
+    comp.v["fault-reset"] = False
+    p.step()
+    # Quittiert, aber M3 steht noch an: Spindel bleibt aus
+    assert not comp.v["fault"]
+    assert int.from_bytes(sim.frames[-1][9:11], "big") == uss.STW_STOP
+    comp.v["enable"] = False
+    p.step()
+    comp.v["enable"] = True
+    p.step()
+    assert int.from_bytes(sim.frames[-1][9:11], "big") == uss.STW_RUN_RIGHT

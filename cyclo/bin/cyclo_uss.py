@@ -2,9 +2,16 @@
 """HAL-Komponente ``cyclo-uss``: Spindelumrichter (Siemens MICRO/MIDI MASTER) per USS lesen.
 
 Liest zyklisch Zustand, Frequenz, Strom, Moment, Zwischenkreisspannung, Fehler und die wichtigsten
-Parameter und legt sie auf HAL-Pins (für die Seite *Spindel*, ``seiten/spindel.py``). Gesteuert wird
-nichts: Das Steuerwort wird mit Bit 10 = 0 gesendet, der Umrichter ignoriert es. Einzige Ausnahme ist
-``fault-reset`` (steigende Flanke quittiert eine Störung; wirkt bei P910 = 1, 3 oder 4).
+Parameter und legt sie auf HAL-Pins (für die Seite *Spindel*, ``seiten/spindel.py``).
+
+Ohne ``--control`` wird nichts gesteuert: Das Steuerwort geht mit Bit 10 = 0 raus, der Umrichter
+ignoriert es (Umrichter P910 = 4). Einzige Ausnahme ist ``fault-reset`` (steigende Flanke quittiert).
+
+Mit ``--control`` (Umrichter P910 = 1, P006 = 0) steuert die Komponente die Spindel: ``enable`` (von
+spindle.0.on) und ``speed-cmd-rpm`` (von spindle.0.speed-out, Vorzeichen = Richtung) werden mit jedem
+Telegramm als Steuerwort (EIN rechts/links bzw. AUS1 = Rampe runter) und Frequenzsollwert
+(P095 = 2: absolut in 0,01 Hz) gesendet. Bricht die Verbindung ab, schaltet der Umrichter nach P093
+Sekunden mit F008 ab (Spindel trudelt aus).
 
     loadusr -Wn cyclo-uss python3 ../../cyclo/bin/cyclo_uss.py --port /dev/ttyUSB0
 
@@ -83,6 +90,10 @@ def make_component(name, use_hal=True):
         c.newpin(p, S, OUT)
     c.newpin("fault-reset", B, IN)
     c.newpin("pole-pairs", S, IN)
+    c.newpin("enable", B, IN)
+    c.newpin("speed-cmd-rpm", F, IN)
+    c.newpin("freq-cmd-hz", F, OUT)
+    c.newpin("control", B, OUT)
     c.ready()
     return c
 
@@ -90,9 +101,11 @@ def make_component(name, use_hal=True):
 class Poller:
     """Ein Zyklus pro Aufruf von ``step()``; trennt Protokoll und HAL, damit es testbar bleibt."""
 
-    def __init__(self, comp, open_port, addr=1, pole_pairs=2, clock=time.monotonic):
+    def __init__(self, comp, open_port, addr=1, pole_pairs=2, clock=time.monotonic, control=False):
         self.c, self.open_port, self.addr, self.clock = comp, open_port, addr, clock
+        self.control = control
         self.c["pole-pairs"] = pole_pairs
+        self.c["control"] = control
         self.m = None
         self.next_retry = 0.0
         self.next_params = 0.0
@@ -101,6 +114,7 @@ class Poller:
         self.errors = 0
         self.last_reset = False
         self.params = {}
+        self.blocked = False  # nach einer Störung erst wieder starten, wenn enable einmal 0 war
 
     # -- Verbindung
     def _connect(self):
@@ -110,6 +124,7 @@ class Poller:
         self.next_retry = now + RETRY_EVERY
         try:
             self.m = uss.UssMaster(self.open_port(), addr=self.addr, retries=2)
+            self._command()
             self.m.poll()
         except Exception:
             self._lost()
@@ -152,7 +167,27 @@ class Poller:
         self.c["power-kw"] = p
         self.c["power-pct"] = 100.0 * p / rated_p if rated_p else 0.0
 
+    def _command(self):
+        """Steuerwort und Frequenzsollwert aus enable/speed-cmd-rpm (nur mit --control)."""
+        if not self.control:
+            return
+        pp = max(1, int(self.c["pole-pairs"] or 2))
+        rpm = float(self.c["speed-cmd-rpm"] or 0.0)
+        fmax = self.params.get(13) or 400.0
+        if self.c["fault"] or not self.c["comm-ok"]:
+            self.blocked = True
+        if not self.c["enable"]:
+            self.blocked = False
+        hz = min(abs(rpm) * pp / 60.0, fmax) if math.isfinite(rpm) else 0.0
+        if self.c["enable"] and hz > 0 and not self.blocked:
+            stw = uss.STW_RUN_LEFT if rpm < 0 else uss.STW_RUN_RIGHT
+        else:
+            stw, hz = uss.STW_STOP, 0.0
+        self.c["freq-cmd-hz"] = hz if rpm >= 0 else -hz
+        self.m.stw, self.m.hsw = stw, int(round(hz * 100))
+
     def _read(self, pnu, div):
+        self._command()
         r = self.m.transact(uss.AK_READ, pnu)
         self._status(r)
         if r.rk == uss.RK_WORD and r.pnu == pnu:
@@ -165,6 +200,7 @@ class Poller:
             return
         try:
             now = self.clock()
+            self._command()
             # Quittieren auf steigende Flanke
             rst = bool(self.c["fault-reset"])
             if rst and not self.last_reset:
@@ -203,6 +239,8 @@ def main(argv=None):
     ap.add_argument("--name", default="cyclo-uss", help="Name der HAL-Komponente")
     ap.add_argument("--sim", action="store_true", help="simulierter Umrichter")
     ap.add_argument("--no-hal", action="store_true", help="ohne HAL, Werte auf der Konsole ausgeben")
+    ap.add_argument("--control", action="store_true",
+                    help="Spindel per USS steuern (Umrichter P910 = 1, P006 = 0); sonst nur lesen")
     args = ap.parse_args(argv)
 
     if args.sim:
@@ -215,7 +253,7 @@ def main(argv=None):
             return uss.open_serial(args.port, args.baud, timeout=0.1)
 
     comp = make_component(args.name, use_hal=not args.no_hal)
-    poller = Poller(comp, open_port, args.addr, args.pole_pairs)
+    poller = Poller(comp, open_port, args.addr, args.pole_pairs, control=args.control)
     last_print = 0.0
     try:
         while True:

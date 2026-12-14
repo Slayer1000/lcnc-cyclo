@@ -66,3 +66,20 @@ ignoriert. Fehlt der Adapter, startet LinuxCNC trotzdem, die Leuchte *Verbindung
   Strom/Moment/Zwischenkreis reihum. Mit P092 = 7 und `--baud 19200` doppelt so schnell.
 - Statt `/dev/ttyUSB0` besser den festen Namen nehmen: `ls /dev/serial/by-id/`.
 - Ohne Maschine ausprobieren: `python3 cyclo/bin/cyclo_uss.py --sim --no-hal` zeigt die Werte in der Konsole.
+
+## Spindel per USS steuern (seit 14.12.2026)
+
+`cyclo-uss --control` sendet mit jedem Telegramm Steuerwort und Frequenzsollwert:
+`spindle.0.on` → EIN/AUS1, Vorzeichen von `spindle.0.speed-out` → rechts (M3) / links (M4),
+Betrag → Frequenz (1/min × Polpaare / 60, begrenzt auf P013). Die Mesa-Pins spinout, spinena und
+spindir sind in `Mikron.hal` auskommentiert (`#MESA`).
+
+Umrichter: **P006 = 0**, **P910 = 1**, **P093 = 1** (s). Damit hört der Umrichter nicht mehr auf
+die Klemmen (außer AUS2/AUS3, falls über P051–P055 belegt) und schaltet mit F008 ab, wenn eine
+Sekunde lang kein Telegramm kommt (Kabel ab, LinuxCNC beendet) – die Spindel trudelt dann aus.
+
+Nach einer Störung startet die Spindel nach dem Quittieren erst wieder, wenn sie einmal aus war
+(M5 bzw. Spindel aus), damit sie nicht unerwartet anläuft.
+
+Zurück auf analog: `#MESA`-Zeilen in `Mikron.hal` aktivieren, in `cyclo_uss.hal` `--control` und
+die beiden Steuer-Netze entfernen, am Umrichter P910 = 4 und P006 = 1.

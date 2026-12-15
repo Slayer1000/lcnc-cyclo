@@ -59,8 +59,22 @@ Text zurück, sendet und empfängt die Schnittstelle. `ping --loop` sendet weite
 Antwort kommt, und zählt OK/Fehler mit – so kann man in Ruhe die LEDs am Wandler (z. B. Phoenix
 PSM-EG-RS232/RS485) und die USS-Anzeige am Umrichter (P001 = 6) ansehen.
 
-Beckhoff C6920 COM X109 statt USB-Adapter: Port `/dev/ttyS0` (mit `dmesg | grep ttyS` prüfen),
-dann in `cyclo_uss.hal` `--port /dev/ttyS0` eintragen.
+**Ist-Stand Mikron (15.12.2026):** Beckhoff C6920 COM X109 (`/dev/ttyS0`) → 1:1-Kabel Sub-D 9
+(alle Adern, RTS wird gebraucht!) → Phoenix PSM-EG-RS232/RS485-P/2D → PROFIBUS-Kabel → Siemens-Stecker
+(Abschluss ON) am Umrichter.
+
+| Phoenix | Stellung |
+|---|---|
+| S1 (RS232) | DTE |
+| X6 | 3–4 (RTS = 1 heißt Senden) |
+| 180R BUS-END | OFF (Abschluss im Siemens-Stecker) |
+| Versorgung | 24 V / 0 V |
+
+Der Phoenix schaltet die Senderichtung über RTS. Deshalb `--rts high`: Das Programm setzt RTS nur
+während des Sendens und schaltet nach der berechneten Sendezeit (14 Zeichen × 11 Bit) sofort auf
+Empfang, weil der Umrichter sehr schnell antwortet. `tcdrain` war dafür zu langsam (Antwortanfang fehlte).
+Ein gekreuztes 3-Draht-Nullmodemkabel geht nicht (kein RTS).
+Grün/Rot am Siemens-Stecker sind beim Phoenix gegenüber dem USB-Adapter getauscht.
 
 ## Seite *Spindel* in Cyclo
 

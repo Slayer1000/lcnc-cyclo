@@ -8,7 +8,7 @@
 # Schnittstelle: USB-Adapter /dev/ttyUSB0 (besser fester Name aus /dev/serial/by-id/) oder COM des
 # Beckhoff /dev/ttyS0. Nur ein Programm darf die Schnittstelle benutzen (uss_test.py vorher beenden).
 
-loadusr -Wn cyclo-uss python3 ../../cyclo/bin/cyclo_uss.py --port /dev/ttyUSB0 --baud 9600 --addr 1 --pole-pairs 2 --control
+loadusr -Wn cyclo-uss python3 ../../cyclo/bin/cyclo_uss.py --port /dev/ttyS0 --rts high --baud 9600 --addr 1 --pole-pairs 2 --control
 
 # ---------- Spindel steuern ----------
 # speed-out: Drehzahl in 1/min mit Vorzeichen (M3 +, M4 -), inkl. Override; enable = spindle.0.on

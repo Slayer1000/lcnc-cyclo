@@ -100,7 +100,7 @@ def make_master(args):
         if not args.port:
             sys.exit("--port fehlt (z. B. /dev/ttyUSB0) oder --sim verwenden")
         port = uss.open_serial(args.port, args.baud, args.timeout)
-    return uss.UssMaster(port, addr=args.addr, retries=args.retries, trace=trace)
+    return uss.UssMaster(port, addr=args.addr, retries=args.retries, trace=trace, rts=args.rts)
 
 
 def confirm(text, yes):
@@ -283,6 +283,9 @@ def main(argv=None):
     p.add_argument("--timeout", type=float, default=0.2, help="Antwortzeit in s")
     p.add_argument("--retries", type=int, default=3)
     p.add_argument("--raw", action="store_true", help="Telegramme hexadezimal ausgeben")
+    p.add_argument("--rts", choices=("high", "low"),
+                   help="Senderichtung per RTS schalten (RS232/RS485-Wandler ohne Automatik): "
+                        "RTS beim Senden high bzw. low")
     p.add_argument("--sim", action="store_true", help="simulierter Umrichter statt Hardware")
     p.add_argument("--yes", action="store_true", help="ohne Rückfrage")
     sub = p.add_subparsers(dest="cmd", required=True)

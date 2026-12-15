@@ -164,13 +164,29 @@ def open_serial(port, baud=9600, timeout=0.2):
 class UssMaster:
     """Einfacher USS-Master für einen Umrichter."""
 
-    def __init__(self, port, addr=1, retries=3, trace=None):
+    def __init__(self, port, addr=1, retries=3, trace=None, rts=None):
         self.port = port
         self.addr = addr
         self.retries = retries
         self.trace = trace  # Funktion(richtung, bytes) für Rohdaten-Ausgabe
+        # Richtungsumschaltung per RTS für RS232/RS485-Wandler ohne Automatik:
+        # None = nicht anfassen, "high" = RTS beim Senden 1, "low" = RTS beim Senden 0
+        self.rts = rts
+        if rts:
+            self.port.rts = rts != "high"  # Ruhezustand = Empfangen
         self.stw = STW_IGNORED
         self.hsw = 0
+
+    def _send(self, frame):
+        if not self.rts:
+            self.port.write(frame)
+            return
+        self.port.rts = self.rts == "high"
+        self.port.write(frame)
+        self.port.flush()  # wartet, bis alles aus dem Puffer ist
+        # letztes Zeichen kann noch im Schieberegister stecken: 11 Bit Zeit abwarten
+        time.sleep(11.0 / getattr(self.port, "baudrate", 9600) + 0.0005)
+        self.port.rts = self.rts != "high"
 
     def _read_exact(self, n):
         buf = b""
@@ -189,7 +205,7 @@ class UssMaster:
             self.port.reset_input_buffer()
             if self.trace:
                 self.trace(">", frame)
-            self.port.write(frame)
+            self._send(frame)
             raw = self._read_exact(FRAME_LEN)
             if self.trace:
                 self.trace("<", raw)

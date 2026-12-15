@@ -164,7 +164,7 @@ def open_serial(port, baud=9600, timeout=0.2):
 class UssMaster:
     """Einfacher USS-Master für einen Umrichter."""
 
-    def __init__(self, port, addr=1, retries=3, trace=None, rts=None):
+    def __init__(self, port, addr=1, retries=3, trace=None, rts=None, rts_guard=0.0002, rts_kernel=True):
         self.port = port
         self.addr = addr
         self.retries = retries
@@ -172,21 +172,63 @@ class UssMaster:
         # Richtungsumschaltung per RTS für RS232/RS485-Wandler ohne Automatik:
         # None = nicht anfassen, "high" = RTS beim Senden 1, "low" = RTS beim Senden 0
         self.rts = rts
+        self.rts_guard = rts_guard  # Sicherheitszeit nach dem letzten Stoppbit (s)
+        self.rts_kernel = False
         if rts:
             self.port.rts = rts != "high"  # Ruhezustand = Empfangen
+            self.rts_kernel = rts_kernel and self._try_kernel_rs485()
         self.stw = STW_IGNORED
         self.hsw = 0
 
+    def _try_kernel_rs485(self):
+        """RTS-Umschaltung vom Linux-Treiber machen lassen (TIOCSRS485), falls er das kann.
+        Das ist am genauesten. Geht es nicht, schaltet _send RTS selbst nach Zeit um."""
+        try:
+            import serial.rs485
+            high = self.rts == "high"
+            self.port.rs485_mode = serial.rs485.RS485Settings(
+                rts_level_for_tx=high, rts_level_for_rx=not high,
+                delay_before_tx=0.0, delay_before_rx=0.0)
+            return True
+        except Exception:
+            try:
+                self.port.rs485_mode = None
+            except Exception:
+                pass
+            return False
+
     def _send(self, frame):
-        if not self.rts:
+        if not self.rts or self.rts_kernel:
             self.port.write(frame)
             return
+        # Nicht auf tcdrain/flush warten: das kommt unter Linux oft erst Millisekunden später zurück,
+        # und der Umrichter antwortet sofort. Stattdessen die Sendezeit ausrechnen
+        # (11 Bit je Zeichen: Start, 8 Daten, Parität, Stopp) und genau dann umschalten.
+        baud = getattr(self.port, "baudrate", 9600) or 9600
+        t_end = len(frame) * 11.0 / baud + self.rts_guard
         self.port.rts = self.rts == "high"
+        t0 = time.perf_counter()
         self.port.write(frame)
-        self.port.flush()  # wartet, bis alles aus dem Puffer ist
-        # letztes Zeichen kann noch im Schieberegister stecken: 11 Bit Zeit abwarten
-        time.sleep(11.0 / getattr(self.port, "baudrate", 9600) + 0.0005)
+        rest = t_end - (time.perf_counter() - t0)
+        if rest > 0.002:
+            time.sleep(rest - 0.0015)
+        while time.perf_counter() - t0 < t_end:
+            pass
         self.port.rts = self.rts != "high"
+
+    def _read_frame(self):
+        """Antwort lesen; Störbytes vor dem Startzeichen (z. B. beim Umschalten des Wandlers) überspringen."""
+        junk = b""
+        while True:
+            b = self.port.read(1)
+            if not b:
+                return junk  # leer oder nur Störbytes -> Fehler beim Auswerten
+            if b[0] == STX:
+                break
+            junk += b
+            if len(junk) > 3 * FRAME_LEN:
+                return junk
+        return b + self._read_exact(FRAME_LEN - 1)
 
     def _read_exact(self, n):
         buf = b""
@@ -206,7 +248,7 @@ class UssMaster:
             if self.trace:
                 self.trace(">", frame)
             self._send(frame)
-            raw = self._read_exact(FRAME_LEN)
+            raw = self._read_frame()
             if self.trace:
                 self.trace("<", raw)
             if not raw:

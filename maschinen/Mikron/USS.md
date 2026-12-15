@@ -47,6 +47,21 @@ python3 tools/uss_test.py --port /dev/ttyUSB0 status --loop
 
 Ohne Hardware: `--sim` statt `--port`.
 
+**Fehlersuche an der Schnittstelle**
+
+```sh
+python3 tools/uss_test.py --port /dev/ttyS0 loopback            # TxD/RxD gebrückt (RS232: Pin 2-3)
+python3 tools/uss_test.py --port /dev/ttyS0 ping --loop         # Dauerping, Strg+C beendet
+```
+
+`loopback` prüft nur den Port am Rechner (ohne Wandler/Umrichter): Brücke stecken, kommt der
+Text zurück, sendet und empfängt die Schnittstelle. `ping --loop` sendet weiter, auch wenn keine
+Antwort kommt, und zählt OK/Fehler mit – so kann man in Ruhe die LEDs am Wandler (z. B. Phoenix
+PSM-EG-RS232/RS485) und die USS-Anzeige am Umrichter (P001 = 6) ansehen.
+
+Beckhoff C6920 COM X109 statt USB-Adapter: Port `/dev/ttyS0` (mit `dmesg | grep ttyS` prüfen),
+dann in `cyclo_uss.hal` `--port /dev/ttyS0` eintragen.
+
 ## Seite *Spindel* in Cyclo
 
 Unter *Status → Spindel* (`seiten/spindel.py`) stehen Drehzahl, Frequenz, Motorstrom, Moment,

@@ -59,6 +59,15 @@ Text zurück, sendet und empfängt die Schnittstelle. `ping --loop` sendet weite
 Antwort kommt, und zählt OK/Fehler mit – so kann man in Ruhe die LEDs am Wandler (z. B. Phoenix
 PSM-EG-RS232/RS485) und die USS-Anzeige am Umrichter (P001 = 6) ansehen.
 
+**Umstellen per Skript** (LinuxCNC vorher beenden; macht immer erst eine Sicherung nach
+`~/umrichter_sicherung/`):
+
+```sh
+maschinen/Mikron/uss_umstellen.sh bus      # P006=0, P093=1, P001=0, P910=1 (RAM + EEPROM)
+maschinen/Mikron/uss_umstellen.sh analog   # zurück: P910=4, P006=1, P093=0, P001=6
+maschinen/Mikron/uss_umstellen.sh backup   # nur sichern
+```
+
 **Ist-Stand Mikron (15.12.2026):** Beckhoff C6920 COM X109 (`/dev/ttyS0`) → 1:1-Kabel Sub-D 9
 (alle Adern, RTS wird gebraucht!) → Phoenix PSM-EG-RS232/RS485-P/2D → PROFIBUS-Kabel → Siemens-Stecker
 (Abschluss ON) am Umrichter.

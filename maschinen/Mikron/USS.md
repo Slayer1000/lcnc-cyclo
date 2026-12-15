@@ -121,3 +121,21 @@ Nach einer Störung startet die Spindel nach dem Quittieren erst wieder, wenn si
 
 Zurück auf analog: `#MESA`-Zeilen in `Mikron.hal` aktivieren, in `cyclo_uss.hal` `--control` und
 die beiden Steuer-Netze entfernen, am Umrichter P910 = 4 und P006 = 1.
+
+## Klemmleiste X1 im Busbetrieb
+
+| Klemmen | Funktion | Busbetrieb |
+|---|---|---|
+| 1–4 | Analogsollwert (Mesa spinout) | kann ab |
+| 5 / 6 | Motor-PTC (P087 = 1) | **bleibt**, sonst F004 |
+| 7, 8, 9 | DIN-Versorgung, EIN rechts, Umkehr (Mesa spinena/spindir) | kann ab |
+| 10–12 | DIN3–5 (Festfrequenzen, unbenutzt) | frei – siehe Not-Aus |
+| 13 / 14 | RS485 intern | **frei lassen** (Bus läuft über Sub-D) |
+| 18–20 | Relais RL1 läuft (P061 = 1), RL2 Frequenz erreicht (P062 = 7) → at-speed EL1008_S1.din-1 | **bleibt** |
+
+Abgeklemmte Adern isolieren und beschriftet lassen (Rückweg: `uss_umstellen.sh analog`).
+
+**Offen (Not-Aus):** Im Fernbetrieb wirken AUS2/AUS3 über die Klemmen weiter (P051–P055).
+Kontakt aus der Not-Aus-Kette auf Klemme 10 (DIN3) und P053 = 4 (AUS2) → Umrichter schaltet bei
+Not-Aus hart ab, unabhängig vom Bus. Nicht nötig, wenn der Not-Aus den Umrichter schon per
+Netzschütz abschaltet.

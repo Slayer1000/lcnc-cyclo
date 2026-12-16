@@ -26,7 +26,7 @@ Warum genau dort: die EL6751 muss Busplatz 7 behalten, sonst stimmen die
 HAL-Namen `lcec.0.7.X-…` nicht mehr. Alle Teilnehmer dahinter rutschen um zwei
 Plätze nach hinten, das ist in `ethercat-conf.xml` schon eingetragen.
 
-Ob die EL6751 die 24-V-Powerkontakte durchreicht, ist nicht sicher. Darum an der
+Die EL6751 hat keine Powerkontakte (am Gerät geprüft). Darum an der
 EL5101 unten **2' = +24 V** und **3' = 0 V** direkt anklemmen (gleiche 24 V wie
 der Schaltschrank-Strang). Die EL4132 braucht keine 24 V.
 

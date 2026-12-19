@@ -187,3 +187,76 @@ def test_tariff_history():
 def test_unknown_project_field_rejected():
     with pytest.raises(ValueError):
         Store(":memory:").save_project(foo="x")
+
+
+def test_old_database_gets_new_columns(tmp_path):
+    import sqlite3
+
+    p = str(tmp_path / "alt.sqlite")
+    db = sqlite3.connect(p)
+    db.executescript("CREATE TABLE project (uuid TEXT PRIMARY KEY, number TEXT, created REAL, status TEXT, "
+                     "synced INTEGER DEFAULT 0);"
+                     "CREATE TABLE booking (uuid TEXT PRIMARY KEY, run_uuid TEXT, project_uuid TEXT, share REAL, "
+                     "comment TEXT, t REAL, synced INTEGER DEFAULT 0);")
+    db.close()
+    st = Store(p)
+    u = st.save_project(number="P1", customer_no="K-100", supplier="Stahl AG")
+    assert st.project(u)["customer_no"] == "K-100"
+
+
+def test_work_step_on_booking():
+    st = Store(":memory:")
+    st.save_run({"uuid": "r1", "kind": "program", "start": 0, "end": 3600, "kwh_start": 1, "kwh_end": 3,
+                 "program": "a.ngc"})
+    p = st.save_project(number="P1", order_no="B-7", customer_no="K-1", supplier="Lieferant X", note="eilig")
+    st.book(["r1"], p, work_step="Schruppen", comment="1. Aufspannung")
+    row = st.project_report(p)["runs"][0]
+    assert row["work_step"] == "Schruppen" and row["comment"] == "1. Aufspannung"
+
+
+def test_mde_page(tmp_path):
+    pytest.importorskip("PyQt5")
+    import os
+
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PyQt5.QtWidgets import QApplication
+
+    from cyclo.gui import mdews
+
+    app = QApplication.instance() or QApplication([])  # noqa: F841
+    db = str(tmp_path / "mde.sqlite")
+    st = Store(db)
+    st.set_tariff(0, 0.28)
+    import time as _t
+
+    now = _t.time()
+    st.save_run({"uuid": "r1", "kind": "program", "start": now - 600, "end": now, "kwh_start": 10, "kwh_end": 11,
+                 "program": "teil.ngc", "program_path": "/x/teil.ngc", "result": "done"})
+    st.close()
+
+    class Ctrl:
+        msgs = []
+
+        def notify(self, kind, text):
+            self.msgs.append((kind, text))
+
+    ws = mdews.MdeWS(Ctrl(), db_path=db)
+    assert ws.runs.rowCount() == 1
+    dlg = mdews.ProjectDialog()
+    dlg.edits["number"].setText("P-1")
+    dlg.edits["customer_no"].setText("K-9")
+    u = ws.new_project(dialog=dlg)
+    assert ws.projects.rowCount() == 1
+    ws.runs.selectRow(0)
+    book = mdews.BookDialog(ws.store.projects(), None, 1)
+    book.step.setText("Schlichten")
+    ws.book_selected(dialog=book)
+    assert ws.runs.rowCount() == 0  # nur ungebuchte
+    assert ws.store.project_report(u)["eur"] == pytest.approx(0.28)
+    ws.projects.selectRow(0)
+    out = ws.export_project(path=str(tmp_path / "p.csv"))
+    assert "Schlichten" in open(out, encoding="utf-8").read()
+    tar = mdews.TariffDialog({"eur_per_kwh": 0.28})
+    tar.kwh.setValue(0.31)
+    ws.change_tariff(dialog=tar)
+    assert ws.tariffs.rowCount() == 2

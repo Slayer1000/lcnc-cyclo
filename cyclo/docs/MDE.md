@@ -10,6 +10,7 @@ Modbus RTU über RS485) und was die Maschine tut. Laufzeiten lassen sich später
 | `pac-tool` | PAC3100 testen: `pac-tool --port /dev/ttyUSB1 show`, `watch`, `scan 780 40` |
 | `cyclo-mde` | Dienst, `loadusr -W cyclo-mde` in der HAL; schreibt in `mde.sqlite` neben der INI |
 | `cyclo/mde/store.py` | Datenbank: Zählerstände, Sitzungen, Laufzeiten, Projekte, Buchungen, Tarife |
+| Cyclo: Tabellen → MDE / Projekte | Laufzeiten ansehen und (auch anteilig, mit Arbeitsschritt und Bemerkung) auf Projekte buchen, Projekte anlegen (Projektnr., Bezeichnung, Auftraggeber, Kundennummer, Lieferant, Bestellnummer, Ansprechpartner, Teil-Nr., Stückzahl, Liefertermin, Bemerkung), Projekt als CSV exportieren, Strompreis mit Gültig-ab-Datum ändern |
 
 ## Einrichten
 
@@ -37,5 +38,5 @@ das Dateiende kam, gilt als fertig. Not-Aus während des Programms zählt immer 
 ## Noch offen
 
 * Registeroffsets der Energiezähler am echten PAC3100 bestätigen
-* Cyclo-Seite „MDE / Projekte“ (Projekte anlegen, buchen, Auswertung, PDF)
+* Auswertung je Zeitraum und PDF-Bericht je Projekt
 * Server-Synchronisation (UUIDs und `synced` sind schon vorbereitet)

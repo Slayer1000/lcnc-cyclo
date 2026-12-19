@@ -37,12 +37,13 @@ CREATE TABLE IF NOT EXISTS run (
     p_max_w REAL DEFAULT 0, note TEXT, synced INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS run_start ON run(start);
 CREATE TABLE IF NOT EXISTS project (
-    uuid TEXT PRIMARY KEY, number TEXT, order_no TEXT, customer TEXT, title TEXT, contact TEXT,
+    uuid TEXT PRIMARY KEY, number TEXT, order_no TEXT, customer TEXT, customer_no TEXT, supplier TEXT,
+    title TEXT, contact TEXT,
     part_no TEXT, quantity INTEGER, due TEXT, status TEXT DEFAULT 'open', note TEXT,
     created REAL, synced INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS booking (
     uuid TEXT PRIMARY KEY, run_uuid TEXT NOT NULL, project_uuid TEXT NOT NULL,
-    share REAL DEFAULT 1.0, comment TEXT, t REAL, synced INTEGER DEFAULT 0);
+    share REAL DEFAULT 1.0, work_step TEXT, comment TEXT, t REAL, synced INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS booking_run ON booking(run_uuid);
 CREATE TABLE IF NOT EXISTS tariff (
     id INTEGER PRIMARY KEY, valid_from REAL NOT NULL, eur_per_kwh REAL NOT NULL,
@@ -52,8 +53,10 @@ CREATE TABLE IF NOT EXISTS program_project (
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
 """
 
-PROJECT_FIELDS = ("number", "order_no", "customer", "title", "contact", "part_no", "quantity", "due",
-                  "status", "note")
+PROJECT_FIELDS = ("number", "order_no", "customer", "customer_no", "supplier", "title", "contact", "part_no",
+                  "quantity", "due", "status", "note")
+# Spalten, die nach der ersten Version dazukamen: Tabelle -> {Spalte: Typ}
+_ADDED = {"project": {"customer_no": "TEXT", "supplier": "TEXT"}, "booking": {"work_step": "TEXT"}}
 # Arten, für die ein Maschinenstundensatz berechnet wird
 MACHINE_TIME_KINDS = ("program", "manual")
 
@@ -71,6 +74,11 @@ class Store:
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")  # GUI liest, während der Dienst schreibt
         self.db.executescript(SCHEMA)
+        for table, cols in _ADDED.items():
+            have = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
+            for c, typ in cols.items():
+                if c not in have:
+                    self.db.execute(f"ALTER TABLE {table} ADD COLUMN {c} {typ}")
         self.db.execute("INSERT OR IGNORE INTO meta VALUES ('schema', '1')")
         self.db.commit()
 
@@ -183,7 +191,7 @@ class Store:
         return dict(r) if r else None
 
     # -- Buchungen
-    def book(self, run_uuids, project_uuid, share=1.0, comment="") -> None:
+    def book(self, run_uuids, project_uuid, share=1.0, comment="", work_step="") -> None:
         """Laufzeiten (ganz oder anteilig) auf ein Projekt buchen. Eine vorhandene Buchung derselben
         Laufzeit auf dasselbe Projekt wird ersetzt. Mehr als 100 % insgesamt wird abgelehnt."""
         if not 0 < share <= 1:
@@ -197,8 +205,8 @@ class Store:
             if other + share > 1.0001:
                 raise ValueError(f"Laufzeit {ru} wäre zu mehr als 100 % gebucht")
             self.db.execute("DELETE FROM booking WHERE run_uuid=? AND project_uuid=?", (ru, project_uuid))
-            self.db.execute("INSERT INTO booking (uuid, run_uuid, project_uuid, share, comment, t) VALUES (?,?,?,?,?,?)",
-                            (new_uuid(), ru, project_uuid, share, comment, now))
+            self.db.execute("INSERT INTO booking (uuid, run_uuid, project_uuid, share, work_step, comment, t) "
+                            "VALUES (?,?,?,?,?,?,?)", (new_uuid(), ru, project_uuid, share, work_step, comment, now))
             r = self.db.execute("SELECT program_path FROM run WHERE uuid=?", (ru,)).fetchone()
             if r and r[0]:
                 self.db.execute("INSERT OR REPLACE INTO program_project VALUES (?,?,?)", (r[0], project_uuid, now))
@@ -217,7 +225,8 @@ class Store:
         return r[0] if r else None
 
     def bookings(self, project_uuid):
-        rows = self.db.execute("SELECT run_uuid, share, comment FROM booking WHERE project_uuid=?", (project_uuid,))
+        rows = self.db.execute("SELECT run_uuid, share, work_step, comment FROM booking WHERE project_uuid=?",
+                               (project_uuid,))
         out = []
         for b in rows:
             r = self.db.execute("SELECT * FROM run WHERE uuid=?", (b["run_uuid"],)).fetchone()
@@ -225,7 +234,7 @@ class Store:
                 continue
             d = self._run_row(r)
             s = b["share"]
-            d.update(share=s, comment=b["comment"], kwh_booked=d["kwh"] * s, eur_booked=d["eur"] * s,
+            d.update(share=s, comment=b["comment"], work_step=b["work_step"] or "", kwh_booked=d["kwh"] * s, eur_booked=d["eur"] * s,
                      hours_booked=d["duration_s"] * s / 3600.0)
             out.append(d)
         return sorted(out, key=lambda d: d["start"])
@@ -246,7 +255,7 @@ class Store:
     def export_csv(self, path, project_uuid=None, since=None, until=None) -> int:
         rows = self.bookings(project_uuid) if project_uuid else self.runs(since, until)
         cols = ["start", "end", "kind", "program", "program_path", "result", "duration_s", "pause_s", "kwh",
-                "eur_energy", "eur_machine", "eur", "tools", "share", "uuid"]
+                "eur_energy", "eur_machine", "eur", "tools", "share", "work_step", "comment", "uuid"]
         with open(path, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, delimiter=";")
             w.writerow(cols)

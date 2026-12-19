@@ -1,0 +1,271 @@
+"""Hintergrunddienst ``cyclo-mde`` und Konsolenwerkzeug ``pac-tool``.
+
+Einbinden in die Maschinen-HAL (startet und endet mit LinuxCNC)::
+
+    loadusr -W cyclo-mde      # die INI kommt aus INI_FILE_NAME, das LinuxCNC setzt
+
+Einstellungen in der INI::
+
+    [MDE]
+    PORT = /dev/ttyUSB1          # eigener USB-RS485-Adapter nur für den PAC
+    ADDRESS = 126                # PAC3100-Werkseinstellung
+    BAUD = 19200
+    PARITY = N
+    STOPBITS = 2
+    DB = mde.sqlite              # relativ zur INI; Vorgabe mde.sqlite
+    SIM = 0                      # 1 = simulierter Zähler (Sim-Maschinen, Tests)
+    PRICE_KWH = 0.30             # Anfangstarif, falls noch keiner in der Datenbank steht
+    RATE_HOUR = 0                # Maschinenstundensatz (EUR/h), optional
+    # REG_ENERGY_IMPORT = 801    # Registeroffsets überschreiben, falls nötig
+    # REG_POWER = 49
+
+HAL-Pins (Komponente ``cyclo-mde``): ``power-kw``, ``session-kwh``, ``session-eur``, ``meter-kwh``,
+``comm-ok``, ``comm-errors``, ``run-kind`` (0 aus, 1 Leerlauf, 2 Hand/MDI, 3 Programm).
+
+Der Dienst läuft im Userspace mit niedriger Priorität und greift nicht aufs Netz zu; fehlt der Zähler,
+protokolliert er die Laufzeiten trotzdem (ohne kWh) und versucht es alle paar Sekunden neu.
+"""
+
+from __future__ import annotations
+
+import argparse
+import configparser
+import os
+import signal
+import sys
+import time
+
+from . import pac as pacmod
+from .logger import Recorder
+from .modbus import ModbusRtu, open_serial
+from .store import Store
+
+KIND_NUM = {"off": 0, "gap": 0, "idle": 1, "manual": 2, "program": 3}
+POLL = 1.0
+RETRY_EVERY = 5.0
+
+
+def read_ini(path):
+    cfg = {}
+    if path and os.path.exists(path):
+        cp = configparser.ConfigParser(strict=False, interpolation=None, inline_comment_prefixes=("#", ";"))
+        cp.optionxform = str
+        try:
+            cp.read(path, encoding="utf-8")
+        except configparser.Error:
+            pass
+        if cp.has_section("MDE"):
+            cfg = {k.upper(): v.strip() for k, v in cp.items("MDE")}
+    return cfg
+
+
+def db_path(cfg, ini):
+    p = cfg.get("DB", "mde.sqlite")
+    if not os.path.isabs(p):
+        p = os.path.join(os.path.dirname(os.path.abspath(ini)) if ini else os.getcwd(), p)
+    return p
+
+
+def make_meter(cfg, port=None, sim=None):
+    """PAC3100-Objekt aus den INI-Werten (oder simuliert)."""
+    sim = cfg.get("SIM", "0") == "1" if sim is None else sim
+    addr = int(cfg.get("ADDRESS", 126))
+    if sim:
+        p = pacmod.SimPort(addr=addr)
+    else:
+        p = open_serial(port or cfg.get("PORT", "/dev/ttyUSB1"), int(cfg.get("BAUD", 19200)),
+                        cfg.get("PARITY", "N"), int(cfg.get("STOPBITS", 2)))
+    instant = dict(pacmod.INSTANT)
+    energy = dict(pacmod.ENERGY)
+    if "REG_POWER" in cfg:
+        instant["p_total"] = (int(cfg["REG_POWER"]), "W")
+    for key, name in (("REG_ENERGY_IMPORT", "kwh_import"), ("REG_ENERGY_EXPORT", "kwh_export"),
+                      ("REG_REACTIVE_IMPORT", "kvarh_import"), ("REG_REACTIVE_EXPORT", "kvarh_export")):
+        if key in cfg:
+            energy[name] = (int(cfg[key]), "")
+    div = float(cfg.get("ENERGY_DIV", pacmod.ENERGY_DIV))
+    return pacmod.Pac3100(ModbusRtu(p, addr=addr), instant, energy, div)
+
+
+class LcncState:
+    """Maschinenzustand aus ``linuxcnc.stat`` für den Recorder."""
+
+    def __init__(self):
+        import linuxcnc
+
+        self.lc = linuxcnc
+        self.stat = linuxcnc.stat()
+        self.modes = {linuxcnc.MODE_MANUAL: "manual", linuxcnc.MODE_AUTO: "auto", linuxcnc.MODE_MDI: "mdi"}
+        self.interps = {linuxcnc.INTERP_IDLE: "idle", linuxcnc.INTERP_READING: "reading",
+                        linuxcnc.INTERP_PAUSED: "paused", linuxcnc.INTERP_WAITING: "waiting"}
+
+    def get(self):
+        s = self.stat
+        s.poll()
+        error = False
+        try:
+            # Den Fehlerkanal liest Cyclo selbst (Meldungen würden sonst dort fehlen),
+            # deshalb nur den Task-Zustand auswerten.
+            error = s.state == self.lc.RCS_ERROR
+        except Exception:
+            pass
+        spindle_on = False
+        try:
+            spindle_on = bool(s.spindle[0]["enabled"])
+        except Exception:
+            pass
+        return {
+            "estop": bool(s.task_state == self.lc.STATE_ESTOP),
+            "machine_on": bool(s.task_state == self.lc.STATE_ON),
+            "mode": self.modes.get(s.task_mode, "manual"),
+            "interp": self.interps.get(s.interp_state, "idle"),
+            "paused": bool(s.paused),
+            "file": s.file or "",
+            "line": max(s.motion_line, s.current_line),
+            "tool": s.tool_in_spindle,
+            "spindle_on": spindle_on,
+            "error": error,
+        }
+
+
+def make_hal(name="cyclo-mde"):
+    import hal
+
+    c = hal.component(name)
+    for p in ("power-kw", "session-kwh", "session-eur", "meter-kwh"):
+        c.newpin(p, hal.HAL_FLOAT, hal.HAL_OUT)
+    c.newpin("comm-ok", hal.HAL_BIT, hal.HAL_OUT)
+    c.newpin("comm-errors", hal.HAL_S32, hal.HAL_OUT)
+    c.newpin("run-kind", hal.HAL_S32, hal.HAL_OUT)
+    c.ready()
+    return c
+
+
+def _lower_priority():
+    try:
+        os.nice(10)
+    except OSError:
+        pass
+
+
+def main_service(argv=None):
+    ap = argparse.ArgumentParser(prog="cyclo-mde", description="MDE-Dienst: Energiezähler + Laufzeiten protokollieren")
+    ap.add_argument("-i", "--ini", default=os.environ.get("INI_FILE_NAME", ""))
+    ap.add_argument("--sim", action="store_true", help="simulierter Zähler")
+    ap.add_argument("--no-hal", action="store_true")
+    a = ap.parse_args(argv)
+    cfg = read_ini(a.ini)
+    _lower_priority()
+    comp = None if a.no_hal else make_hal()  # zuerst, damit loadusr -W nicht wartet
+    store = Store(db_path(cfg, a.ini))
+    if not store.tariffs() and cfg.get("PRICE_KWH"):
+        store.set_tariff(0, float(cfg["PRICE_KWH"].replace(",", ".")),
+                         float(cfg.get("RATE_HOUR", "0").replace(",", ".")))
+    version = ""
+    try:
+        from .. import __version__ as version  # type: ignore
+    except Exception:
+        pass
+    rec = Recorder(store, ini=a.ini, version=str(version))
+    try:
+        state = LcncState()
+    except Exception as e:  # ohne LinuxCNC (Test): alles als "aus" protokollieren
+        print(f"cyclo-mde: kein LinuxCNC-Status: {e}", file=sys.stderr)
+        state = None
+
+    meter, errors, next_retry = None, 0, 0.0
+    running = True
+
+    def _stop(*_):
+        nonlocal running
+        running = False
+
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGINT, _stop)
+
+    reading = None
+    while running:
+        now = time.time()
+        if meter is None and now >= next_retry:
+            next_retry = now + RETRY_EVERY
+            try:
+                meter = make_meter(cfg, sim=a.sim or None)
+            except Exception as e:
+                print(f"cyclo-mde: Zähler nicht erreichbar: {e}", file=sys.stderr)
+                errors += 1
+        reading = None
+        if meter is not None:
+            try:
+                reading = meter.read()
+            except Exception:
+                errors += 1
+                try:
+                    meter.bus.port.close()
+                except Exception:
+                    pass
+                meter = None
+        try:
+            st = state.get() if state else {"estop": True}
+        except Exception:
+            st = {"estop": True}
+        rec.step(now, st, reading)
+        if comp is not None:
+            comp["comm-ok"] = reading is not None
+            comp["comm-errors"] = errors
+            if reading is not None:
+                comp["power-kw"] = reading.p_w / 1000.0
+                comp["meter-kwh"] = reading.kwh_import
+            kwh = rec.session_kwh()
+            comp["session-kwh"] = kwh
+            comp["session-eur"] = kwh * store.tariff_at(now)["eur_per_kwh"]
+            comp["run-kind"] = KIND_NUM.get(rec.run["kind"] if rec.run else "off", 0)
+        time.sleep(max(0.05, POLL - (time.time() - now)))
+    rec.stop(time.time(), reading)
+    store.close()
+
+
+def main_tool(argv=None):
+    ap = argparse.ArgumentParser(prog="pac-tool", description="SENTRON PAC3100 über Modbus RTU testen")
+    ap.add_argument("--ini", default="")
+    ap.add_argument("--port")
+    ap.add_argument("--address", type=int)
+    ap.add_argument("--baud", type=int)
+    ap.add_argument("--sim", action="store_true", help="simulierter Zähler")
+    sub = ap.add_subparsers(dest="cmd")
+    sub.add_parser("show", help="alle Messwerte und Zählerstände anzeigen (Vorgabe)")
+    w = sub.add_parser("watch", help="Leistung und Zählerstand fortlaufend anzeigen")
+    w.add_argument("-n", type=float, default=1.0)
+    sc = sub.add_parser("scan", help="Register als Float anzeigen (zum Vergleichen mit der Anzeige am PAC)")
+    sc.add_argument("start", type=int)
+    sc.add_argument("count", type=int, nargs="?", default=20)
+    a = ap.parse_args(argv)
+    cfg = read_ini(a.ini)
+    if a.address:
+        cfg["ADDRESS"] = str(a.address)
+    if a.baud:
+        cfg["BAUD"] = str(a.baud)
+    m = make_meter(cfg, port=a.port, sim=a.sim or None)
+    cmd = a.cmd or "show"
+    if cmd == "show":
+        r = m.read(full=True)
+        for k, v in r.extra.items():
+            print(f"{k:14s} {v:12.3f} {pacmod.INSTANT[k][1]}")
+        print(f"{'Leistung':14s} {r.p_w:12.1f} W")
+        print(f"{'Bezug':14s} {r.kwh_import:12.3f} kWh")
+        print(f"{'Abgabe':14s} {r.kwh_export:12.3f} kWh")
+        print(f"{'Blind Bezug':14s} {r.kvarh_import:12.3f} kvarh")
+    elif cmd == "watch":
+        try:
+            while True:
+                r = m.read()
+                print(f"{time.strftime('%H:%M:%S')}  {r.p_w:9.1f} W  {r.kwh_import:12.3f} kWh", flush=True)
+                time.sleep(a.n)
+        except KeyboardInterrupt:
+            pass
+    elif cmd == "scan":
+        for off in range(a.start, a.start + 2 * a.count, 2):
+            try:
+                print(f"{off:5d}  {m.bus.read_float(off):16.4f}")
+            except Exception as e:
+                print(f"{off:5d}  -- {e}")
+    return 0

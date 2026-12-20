@@ -295,3 +295,34 @@ def test_pac_dump_and_set(tmp_path, capsys):
                                backup_dir=str(tmp_path)) == 1
     assert bus.read_ulong(50053) == 0
     assert list(tmp_path.glob("pac_*.json"))
+
+
+def test_live_values_and_power_tab(tmp_path):
+    pytest.importorskip("PyQt5")
+    import os
+    import time as _t
+
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PyQt5.QtWidgets import QApplication
+
+    from cyclo.gui import mdews
+    from cyclo.mde import service
+
+    app = QApplication.instance() or QApplication([])  # noqa: F841
+    db = str(tmp_path / "mde.sqlite")
+    Store(db).close()
+    pac = Pac3100(modbus.ModbusRtu(SimPort(power_w=851.0)))
+    vals = pac.read_all()
+    assert vals[49] == pytest.approx(851.0) and 801 in vals and 103 in vals
+    service.write_live(service.live_path(db), {**vals, 501: float("nan")})
+    t, back = service.read_live(service.live_path(db))
+    assert back[49] == pytest.approx(851.0) and 501 not in back
+    ws = mdews.MdeWS(None, db_path=db)
+    ws.tabs.setCurrentIndex(ws.power_tab)
+    texts = [ws.power.item(r, 4).text() for r in range(ws.power.rowCount())]
+    assert "851" in texts
+    assert "Wirkenergie" in ws.live_info.text()
+    ws.fill_power(now=_t.time() + 60)
+    assert "veraltet" in ws.live_info.text()
+    ws.tabs.setCurrentIndex(0)
+    assert not ws.live_timer.isActive()

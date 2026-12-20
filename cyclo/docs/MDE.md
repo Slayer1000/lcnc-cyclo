@@ -10,7 +10,7 @@ Modbus RTU über RS485) und was die Maschine tut. Laufzeiten lassen sich später
 | `pac-tool` | PAC3100 testen: `show`, `watch`, `scan 801 2 --double`; `dump [--json datei]` zeigt alle Messwerte, Zähler, Einstellungen und Geräteinfo; `set <schlüssel> <wert>` ändert eine Einstellung (vorher Sicherung nach `~/pac_sicherung/`, danach zurücklesen), z. B. `set energiezaehlung Bezug` oder `set i_invert 2` |
 | `cyclo-mde` | Dienst, `loadusr -W cyclo-mde` in der HAL; schreibt in `mde.sqlite` neben der INI |
 | `cyclo/mde/store.py` | Datenbank: Zählerstände, Sitzungen, Laufzeiten, Projekte, Buchungen, Tarife |
-| Cyclo: Tabellen → MDE / Projekte | Laufzeiten ansehen und (auch anteilig, mit Arbeitsschritt und Bemerkung) auf Projekte buchen, Projekte anlegen (Projektnr., Bezeichnung, Auftraggeber, Kundennummer, Lieferant, Bestellnummer, Ansprechpartner, Teil-Nr., Stückzahl, Liefertermin, Bemerkung), Projekt als CSV exportieren, Strompreis mit Gültig-ab-Datum ändern |
+| Cyclo: Tabellen → MDE / Projekte | Laufzeiten ansehen und (auch anteilig, mit Arbeitsschritt und Bemerkung) auf Projekte buchen, Projekte anlegen (Projektnr., Bezeichnung, Auftraggeber, Kundennummer, Lieferant, Bestellnummer, Ansprechpartner, Teil-Nr., Stückzahl, Liefertermin, Bemerkung), Projekt als CSV exportieren, Strompreis mit Gültig-ab-Datum ändern; Reiter *Stromversorgung* zeigt alle PAC-Werte (Spannungen, Ströme, Leistungen je Phase, Leistungsfaktor, Frequenz, Max/Min, Messperiode, Zählerstände), die der Dienst alle 5 s nach `mde_live.json` neben der Datenbank schreibt |
 
 ## Einrichten
 

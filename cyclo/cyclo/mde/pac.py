@@ -59,6 +59,30 @@ class Pac3100:
         self.clock = clock
         self._missing = set()
 
+    def read_all(self) -> dict:
+        """Alle Messwerte (Offset -> Wert) und Energiezähler, blockweise; fällt bei Fehlern auf
+        Einzelwerte zurück. Für die Übersicht in Cyclo."""
+        from .pacregs import BLOCKS, ENERGY, MEASURE
+
+        vals = {}
+        for start, n in BLOCKS:
+            try:
+                for i, v in enumerate(self.bus.read_floats(start, n)):
+                    vals[start + 2 * i] = v
+            except ModbusError:
+                for off in range(start, start + 2 * n, 2):
+                    if off in MEASURE:
+                        try:
+                            vals[off] = self.bus.read_float(off)
+                        except ModbusError:
+                            pass
+        for off in ENERGY:
+            try:
+                vals[off] = self.bus.read_double(off)
+            except ModbusError:
+                pass
+        return {k: v for k, v in vals.items() if k in MEASURE or k in ENERGY}
+
     def energy_mode(self):
         """(Zählart Wirkenergie, Zählart Blindenergie) als Text, z. B. ("Saldo", "Saldo")."""
         hi, lo = self.bus.read_registers(REG_ENERGY_MODE, 2)

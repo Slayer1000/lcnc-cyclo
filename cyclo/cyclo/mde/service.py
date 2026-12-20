@@ -41,6 +41,7 @@ from .logger import Recorder
 from .modbus import ModbusRtu, open_serial
 from .store import Store
 
+LIVE_EVERY = 5.0   # alle PAC-Werte so oft für die Übersicht in Cyclo schreiben (Sekunden)
 KIND_NUM = {"off": 0, "gap": 0, "idle": 1, "manual": 2, "program": 3}
 POLL = 1.0
 RETRY_EVERY = 5.0
@@ -58,6 +59,30 @@ def read_ini(path):
         if cp.has_section("MDE"):
             cfg = {k.upper(): v.strip() for k, v in cp.items("MDE")}
     return cfg
+
+
+def live_path(db):
+    """Datei mit den aktuellen PAC-Werten neben der Datenbank (mde.sqlite -> mde_live.json)."""
+    return os.path.splitext(db)[0] + "_live.json"
+
+
+def write_live(path, values: dict, t=None):
+    """Atomar schreiben, damit Cyclo nie eine halbe Datei liest."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"t": t or time.time(), "values": {str(k): v for k, v in values.items()
+                                                       if v == v}}, f)   # v == v: NaN weglassen
+    os.replace(tmp, path)
+
+
+def read_live(path):
+    """(Zeit, {Offset: Wert}) oder (None, {}), wenn der Dienst noch nichts geschrieben hat."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        return d.get("t"), {int(k): v for k, v in d.get("values", {}).items()}
+    except (OSError, ValueError):
+        return None, {}
 
 
 def db_path(cfg, ini):
@@ -157,7 +182,10 @@ def main_service(argv=None):
     cfg = read_ini(a.ini)
     _lower_priority()
     comp = None if a.no_hal else make_hal()  # zuerst, damit loadusr -W nicht wartet
-    store = Store(db_path(cfg, a.ini))
+    dbfile = db_path(cfg, a.ini)
+    store = Store(dbfile)
+    livefile = live_path(dbfile)
+    next_live = 0.0
     if not store.tariffs() and cfg.get("PRICE_KWH"):
         store.set_tariff(0, float(cfg["PRICE_KWH"].replace(",", ".")),
                          float(cfg.get("RATE_HOUR", "0").replace(",", ".")))
@@ -204,6 +232,12 @@ def main_service(argv=None):
                 except Exception:
                     pass
                 meter = None
+        if meter is not None and reading is not None and now >= next_live:
+            next_live = now + LIVE_EVERY
+            try:
+                write_live(livefile, meter.read_all(), now)
+            except Exception:
+                pass
         try:
             st = state.get() if state else {"estop": True}
         except Exception:

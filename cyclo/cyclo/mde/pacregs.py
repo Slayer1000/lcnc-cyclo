@@ -11,23 +11,33 @@ from __future__ import annotations
 
 _PH = ("L1", "L2", "L3")
 
-# Offset -> (Name, Einheit)
-MEASURE = {}
+# Momentanwerte: Offset -> (Name, Einheit). Max.-Werte liegen bei Offset + 54, Min.-Werte bei + 108.
+BASE = {}
 for i, p in enumerate(_PH):
-    MEASURE[1 + 2 * i] = (f"Spannung {p}-N", "V")
-    MEASURE[13 + 2 * i] = (f"Strom {p}", "A")
-    MEASURE[19 + 2 * i] = (f"Scheinleistung {p}", "VA")
-    MEASURE[25 + 2 * i] = (f"Wirkleistung {p}", "W")
-    MEASURE[31 + 2 * i] = (f"Blindleistung {p} (Q1)", "var")
+    BASE[1 + 2 * i] = (f"Spannung {p}-N", "V")
+    BASE[13 + 2 * i] = (f"Strom {p}", "A")
+    BASE[19 + 2 * i] = (f"Scheinleistung {p}", "VA")
+    BASE[25 + 2 * i] = (f"Wirkleistung {p}", "W")
+    BASE[31 + 2 * i] = (f"Blindleistung {p} (Q1)", "var")
 for off, name in ((7, "Spannung L1-L2"), (9, "Spannung L2-L3"), (11, "Spannung L3-L1")):
-    MEASURE[off] = (name, "V")
-MEASURE.update({
-    37: ("Neutralleiterstrom", "A"), 39: ("Frequenz", "Hz"), 47: ("Gesamtscheinleistung", "VA"),
-    49: ("Gesamtwirkleistung", "W"), 51: ("Gesamtblindleistung (Q1)", "var"), 53: ("Gesamtleistungsfaktor", ""),
-    103: ("Max. Gesamtwirkleistung", "W"), 157: ("Min. Gesamtwirkleistung", "W"),
-    501: ("Kum. Wirkleistung Bezug (Periode)", "W"), 509: ("Max. Wirkleistung (Periode)", "W"),
-})
+    BASE[off] = (name, "V")
+BASE.update({37: ("Neutralleiterstrom", "A"), 39: ("Frequenz", "Hz"), 47: ("Gesamtscheinleistung", "VA"),
+             49: ("Gesamtwirkleistung", "W"), 51: ("Gesamtblindleistung (Q1)", "var"),
+             53: ("Gesamtleistungsfaktor", "")})
+BASE = dict(sorted(BASE.items()))
+MAX_OFS, MIN_OFS = 54, 108
+PERIOD = {501: ("Kum. Wirkleistung Bezug", "W"), 503: ("Kum. Blindleistung Bezug", "var"),
+          505: ("Kum. Wirkleistung Lieferung", "W"), 507: ("Kum. Blindleistung Lieferung", "var"),
+          509: ("Max. Wirkleistung", "W"), 511: ("Min. Wirkleistung", "W"),
+          513: ("Max. Blindleistung", "var"), 515: ("Min. Blindleistung", "var")}
+MEASURE = dict(BASE)
+MEASURE.update({o + MAX_OFS: ("Max. " + n, u) for o, (n, u) in BASE.items()})
+MEASURE.update({o + MIN_OFS: ("Min. " + n, u) for o, (n, u) in BASE.items()})
+MEASURE.update({o: (n + " (Periode)", u) for o, (n, u) in PERIOD.items()})
 MEASURE = dict(sorted(MEASURE.items()))
+# Blöcke für schnelles Lesen (Start, Anzahl Floats) – Anfang und Ende jeweils auf Wertgrenzen
+BLOCKS = [(1, 20), (47, 4), (55, 20), (101, 4), (109, 20), (155, 4), (501, 8)]
+
 # Energiezähler (Double, 4 Register)
 ENERGY = {801: ("Wirkenergie", "Wh"), 805: ("Blindenergie", "varh")}
 

@@ -1,38 +1,39 @@
-# Tester freischalten
+# LCNC-Cyclo ausprobieren (Tester und Anwender)
 
 **Deutsch** · [English](TESTER.en.md)
 
-Das Repo ist privat. Tester bekommen Lesezugriff über einen **Deploy Key**: einen SSH-Schlüssel,
-der nur für dieses eine Repo gilt und nur lesen darf. Tester brauchen kein GitHub-Konto, und
-jeder Zugang lässt sich einzeln wieder entziehen.
+Das Repo ist öffentlich. Zum Ausprobieren braucht man weder ein GitHub-Konto noch einen Schlüssel.
 
-## Ablauf
+## Installation
 
-1. Der Tester holt das Skript aus dem öffentlichen Repo `Slayer1000/lcnc-cyclo-tester`
-   (Anleitung dort in der README). Das Skript dort ist eine Kopie von
-   `cyclo/install/lcnc-cyclo-tester.sh`: bei Änderungen hier bitte dort mit aktualisieren.
-2. Der Tester startet sie in Debian 13 (unter WSL2 oder nativ):
+In Debian 13 (unter WSL2 oder nativ), als normaler Benutzer, eine Zeile im Terminal:
 
-       bash lcnc-cyclo-tester.sh
+    curl -fsSL https://raw.githubusercontent.com/Slayer1000/lcnc-cyclo/master/cyclo/install/lcnc-cyclo-tester.sh | bash
 
-   Beim ersten Mal erzeugt das Skript einen eigenen Schlüssel und zeigt eine Zeile
-   `ssh-ed25519 AAAA… lcnc-cyclo-tester name@rechner` an (unter WSL liegt sie schon in der
-   Zwischenablage). Diese Zeile schickt er dir.
-3. Bei GitHub im Repo: *Settings → Deploy keys → Add deploy key*
-   - Title: Name des Testers
-   - Key: die geschickte Zeile
-   - *Allow write access* **nicht** anhaken
-4. Der Tester drückt im wartenden Skript Enter (oder startet es neu). Ist das Repo erreichbar,
-   holt das Skript den aktuellen Stand (`--depth 1`), installiert alles und baut LinuxCNC mit
-   LCNC-Cyclo. Danach gibt es die Befehle `cyclo-mock`, `cyclo-MikronSIM` usw. und
-   `cyclo-update` zum Aktualisieren. Optional für STEP-Dateien (CAD-Modell): `cyclo-solidcraft-add`.
+Das Skript (`cyclo/install/lcnc-cyclo-tester.sh`)
 
-Zugang entziehen: denselben Deploy Key bei GitHub löschen.
+1. prüft, ob GitHub erreichbar ist,
+2. holt den aktuellen Stand über HTTPS nach `~/lcnc-cyclo` (`--depth 1`, nur lesen),
+3. ruft `install-debian13.sh` auf: installiert alle Pakete, baut LinuxCNC mit LCNC-Cyclo und legt die
+   Befehle `cyclo-mock`, `cyclo-MikronSIM`, je Simulationsmaschine `cyclo-<name>` usw. an.
+
+Aktualisieren: `cyclo-update`. Optional für STEP-Dateien (CAD-Modell): `cyclo-solidcraft-add`.
+
+## Optionen
+
+- Nur prüfen, ob GitHub erreichbar ist: `… | bash -s -- --check`
+- Tests nach dem Bauen laufen lassen: `… | bash -s -- --tests`
+- Anderer Zielordner: `… | CYCLO_DIR=~/cnc/lcnc-cyclo bash`
+- Skript erst ansehen, dann starten: herunterladen und `bash lcnc-cyclo-tester.sh` (gleiche Optionen)
+
+## Rückmeldungen
+
+Fehler und Ideen bitte als Issue im Repo melden: https://github.com/Slayer1000/lcnc-cyclo/issues
 
 ## Hinweise
 
-- Ist Port 22 im Netz des Testers gesperrt, weicht das Skript selbst auf `ssh.github.com:443` aus.
-- Nur prüfen, ob der Zugang klappt: `bash lcnc-cyclo-tester.sh --check`
-- Warum kein normaler Mitarbeiter-Zugang (Collaborator)? Bei einem privaten Repo eines
-  persönlichen Kontos bekommen Collaborators immer Schreibrechte und könnten auf `master` pushen.
-  Ein Deploy Key ohne Schreibzugriff kann das nicht.
+- Frühere Tester-Installationen liefen über SSH mit einem Deploy Key. Ein erneuter Lauf des Skripts
+  stellt einen vorhandenen Checkout auf HTTPS um; die Deploy Keys bei GitHub (*Settings → Deploy keys*)
+  werden nicht mehr gebraucht und können gelöscht werden.
+- Zum Mitentwickeln (Push) stattdessen `cyclo/install/install-debian13.sh` bzw. `install-nobara.sh`
+  benutzen, siehe [README](../README.md#installation-abhängigkeiten-build-startbefehle).

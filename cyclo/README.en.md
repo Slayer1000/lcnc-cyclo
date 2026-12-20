@@ -18,6 +18,15 @@ Matching the cycles against CAM output (procedure and status): [doc/zyklenabglei
 
 ## Installation (dependencies, build, start commands)
 
+**Just try it out** (Debian 13, also WSL2; no GitHub account needed), one line in the terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Slayer1000/lcnc-cyclo/master/cyclo/install/lcnc-cyclo-tester.sh | bash
+```
+
+This fetches the current state into `~/lcnc-cyclo`, builds everything and creates the start commands
+(details: [install/TESTER.en.md](install/TESTER.en.md)). **For development** (with push via SSH):
+
 | System | Script |
 |---|---|
 | Debian 13 (also WSL2) | `bash cyclo/install/install-debian13.sh` |

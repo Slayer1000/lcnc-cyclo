@@ -18,6 +18,15 @@ Zyklen gegen CAM-Ausgabe abgleichen (Ablauf und Stand): [doc/zyklenabgleich.md](
 
 ## Installation (Abhängigkeiten, Build, Startbefehle)
 
+**Nur ausprobieren** (Debian 13, auch WSL2; kein GitHub-Konto nötig), eine Zeile im Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Slayer1000/lcnc-cyclo/master/cyclo/install/lcnc-cyclo-tester.sh | bash
+```
+
+Das holt den aktuellen Stand nach `~/lcnc-cyclo`, baut alles und legt die Startbefehle an
+(Details: [install/TESTER.md](install/TESTER.md)). **Zum Mitentwickeln** (mit Push über SSH):
+
 | System | Skript |
 |---|---|
 | Debian 13 (auch WSL2) | `bash cyclo/install/install-debian13.sh` |

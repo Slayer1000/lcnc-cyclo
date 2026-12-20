@@ -22,9 +22,9 @@
 #
 # Zielordner änderbar:  CYCLO_DIR=~/cnc/lcnc-cyclo bash install-lcnc-cyclo.sh
 #
-# Tester (nur Lesezugriff): nicht direkt aufrufen, sondern lcnc-cyclo-tester.sh –
-# das richtet den Zugang ein, prüft ihn, klont und ruft dieses Skript mit
-# CYCLO_REPO_URL auf (dann keine Git-Identität, keine SSH-Einrichtung hier).
+# Tester/Anwender (nur lesen): einfacher über lcnc-cyclo-tester.sh – das klont
+# über HTTPS und ruft dieses Skript mit CYCLO_REPO_URL auf (dann keine
+# Git-Identität, keine SSH-Einrichtung hier).
 # ---------------------------------------------------------------------------
 set -euo pipefail
 

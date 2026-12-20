@@ -57,6 +57,7 @@ The names F3, F4-T-C … follow the kinematics catalogue. Each simulation machin
 (`[DISPLAY] OPEN_FILE`, template from `cyclo/examples/sim/`, copied to `~/.lcnc-cyclo/beispiele/`
 on first start). Start command per machine: `cyclo-F3`, `cyclo-F4-T-C` and so on.
 Overview of all simulation machines with pictures, short description and limitations: `configs/sim/cyclo/Simulationsmaschinen_ENG.pdf` (rebuild with `python3 tools/sim_uebersicht.py`).
+Kinematics catalogue (naming scheme, schematic picture per kinematics, LinuxCNC kinematics of the simulation machine): `configs/sim/cyclo/Kinematiken_ENG.pdf` (rebuild with `python3 tools/kinematik_katalog.py`).
 
 **Turning** (FD5-…, D4-…): the tool table has the types *Turning tool (outside)* and *Turning tool (inside,
 boring bar)*. With a turning tool the material removal simulation treats the workpiece as rotating (rotary

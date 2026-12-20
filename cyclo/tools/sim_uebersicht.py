@@ -77,7 +77,7 @@ def readme_parts(rd: str):
     lines = rd.splitlines()
     desc, part, i = [], "", 1
     while i < len(lines) and not lines[i].startswith(("Kinematik", "| Datei", "**Kinematik", "#", "    ")):
-        if lines[i].strip():
+        if lines[i].strip() and not lines[i].startswith("**Deutsch** · [English]"):  # Sprachumschalter
             desc.append(lines[i].strip())
         i += 1
     m = re.search(r"\*\*Beispielteil\*\*[^\n]*\n(.+?)\n\n", rd, re.S)

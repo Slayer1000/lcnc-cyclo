@@ -1,5 +1,7 @@
 # Simulationsmaschine F4-K-A – Schwenkkopf A
 
+**Deutsch** · [English](README.en.md)
+
 Wie F3, aber der Spindelkopf schwenkt mit A um eine Achse parallel zu X (±100°), Drehpunkt 150 mm über der Spindelnase.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

@@ -1,5 +1,7 @@
 # LCNC-Cyclo – Dialogbedienung für LinuxCNC
 
+**Deutsch** · [English](README.en.md)
+
 Werkstattorientierte Oberfläche mit Dialogprogrammierung und
 Bearbeitungszyklen. Im Hintergrund läuft unverändert LinuxCNC mit echtem G-Code.
 Konzept und Fahrplan: [ARCHITEKTUR.md](ARCHITEKTUR.md).

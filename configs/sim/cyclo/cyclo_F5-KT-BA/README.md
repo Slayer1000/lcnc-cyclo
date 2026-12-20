@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-KT-BA – Schwenkkopf B, Teilapparat A
 
+**Deutsch** · [English](README.en.md)
+
 Wie F4-T-A (liegender Teilapparat A mit Reitstock), dazu ein Schwenkkopf B (±95°).
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

@@ -1,5 +1,7 @@
 # Logo LCNC-Cyclo
 
+**Deutsch** · [English](README.en.md)
+
 Vektorquellen des Logos. PNG in beliebiger Größe:
 
     rsvg-convert -w 1920 lcnc-cyclo_banner.svg -o banner.png            # mit dunklem Hintergrund

@@ -1,5 +1,7 @@
 # 4-Achs-Simulationsmaschine XYZ + B-Schwenkkopf
 
+**Deutsch** · [English](README.en.md)
+
 Modell der eigenen Fräse: Fahrständer-Bauweise, **Tisch X 1000 mm**, **Sattel Y 500 mm**,
 **Spindel Z 700 mm**, **Schwenkkopf B ±180°** (Drehachse parallel zu Y).
 

@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-KK-CA-G – Gabelkopf C/A
 
+**Deutsch** · [English](README.en.md)
+
 Wie F3, ohne Drehachsen im Tisch: ein Gabelkopf dreht mit C um Z und schwenkt die Spindel mit A (um X, ±110°) in der Gabel. Drehpunkt 150 mm über der Spindelnase.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

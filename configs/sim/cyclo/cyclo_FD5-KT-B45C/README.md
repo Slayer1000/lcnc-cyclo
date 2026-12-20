@@ -1,5 +1,7 @@
 # Simulationsmaschine FD5-KT-B45C – Nutationskopf, Drehtisch C
 
+**Deutsch** · [English](README.en.md)
+
 Wie F5-KT-B45C (Nutationskopf 45°, Rundtisch C). Drehbetrieb: der Rundtisch C kann als Drehspindel laufen; gedreht wird mit Drehmeißeln (Werkzeugtyp „Drehmeißel außen/innen“) in der stehenden Frässpindel. In der LinuxCNC-Simulation dreht sich C dabei nicht mit – die Abtragssimulation von LCNC-Cyclo rechnet das Werkstück für Drehmeißel als drehend.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

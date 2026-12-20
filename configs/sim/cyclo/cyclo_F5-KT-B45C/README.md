@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-KT-B45C – Nutationskopf, Rundtisch C
 
+**Deutsch** · [English](README.en.md)
+
 Nutationskopf: die B-Achse liegt 45° geneigt (zwischen Y und Z), B 180° stellt die Spindel waagerecht. Dazu ein Rundtisch C in der Tischmitte.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

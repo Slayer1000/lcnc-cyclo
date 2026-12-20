@@ -1,5 +1,7 @@
 # Firmware
 
+**Deutsch** · [English](README.en.md)
+
 | Ordner | Inhalt |
 |---|---|
 | `te420_giga/` | TE 420 Matrixtastatur an Arduino Giga R1: USB-Tastatur + Ereigniskanal für LCNC-Cyclo, Override-Potis |

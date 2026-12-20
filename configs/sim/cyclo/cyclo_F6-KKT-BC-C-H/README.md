@@ -1,5 +1,7 @@
 # Simulationsmaschine F6-KKT-BC-C-H – Plattenkopf B + C90, Spindel waagerecht, Rundtisch C
 
+**Deutsch** · [English](README.en.md)
+
 6-Achs-Fräse: Platten-Schwenkkopf B (um −Y) am Z-Schlitten, darunter ein Winkelkopf C90 (LinuxCNC A, Achse senkrecht) mit waagerechter Spindel (Werkzeug bei B 0°/A 0° nach −X, B 90° = senkrecht), Rundtisch C. Werkzeuglängen sind 0: der Bezugspunkt liegt 60 mm vor der Spindelnase (die Werkzeugkorrektur G43 von LinuxCNC wirkt ohne TCP nur in Z, die Spindel liegt aber waagerecht). Die Beispielprogramme schalten TCPM deshalb vor der ersten Bearbeitung ein. Sechs Achsen für fünf Freiheitsgrade: beim Anstellen (PLANE, TCPM) bleibt der Rundtisch C stehen und der Kopf stellt das Werkzeug an; nur wenn der Kopf die Lage allein nicht erreicht, dreht der Rundtisch so wenig wie möglich mit. Kopf und Tisch heißen im Katalog beide C – LinuxCNC kennt jeden Buchstaben nur einmal, daher heißen die Kopfachsen hier B (außen) und A (innen), der Rundtisch bleibt C.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

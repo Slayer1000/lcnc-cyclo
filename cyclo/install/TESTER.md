@@ -1,5 +1,7 @@
 # Tester freischalten
 
+**Deutsch** · [English](TESTER.en.md)
+
 Das Repo ist privat. Tester bekommen Lesezugriff über einen **Deploy Key**: einen SSH-Schlüssel,
 der nur für dieses eine Repo gilt und nur lesen darf. Tester brauchen kein GitHub-Konto, und
 jeder Zugang lässt sich einzeln wieder entziehen.

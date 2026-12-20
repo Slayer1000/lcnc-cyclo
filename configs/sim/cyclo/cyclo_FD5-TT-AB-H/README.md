@@ -1,5 +1,7 @@
 # Simulationsmaschine FD5-TT-AB-H – Horizontal, Schwenkbrücke A, Drehtisch B
 
+**Deutsch** · [English](README.en.md)
+
 Wie F5-TT-AB-H, die Drehachse B steht senkrecht. Der Drehmeißel steht waagerecht in der Spindel, der Radius wird in Z programmiert. Drehbetrieb: der Rundtisch B kann als Drehspindel laufen; gedreht wird mit Drehmeißeln (Werkzeugtyp „Drehmeißel außen/innen“) in der stehenden Frässpindel. In der LinuxCNC-Simulation dreht sich B dabei nicht mit – die Abtragssimulation von LCNC-Cyclo rechnet das Werkstück für Drehmeißel als drehend.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

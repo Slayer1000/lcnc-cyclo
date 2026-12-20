@@ -1,5 +1,7 @@
 # Simulationsmaschine D4-R-XZC – Drehmaschine mit Revolver und C
 
+**Deutsch** · [English](README.en.md)
+
 Wie D4-R-XYZC, aber ohne Y-Achse: Revolver fährt X und Z, die Spindel ist als C-Achse positionierbar. Programmiert wird im Radius (G8). Werkzeuglängen sind 0.
 
 Kinematik: `trivkins`.

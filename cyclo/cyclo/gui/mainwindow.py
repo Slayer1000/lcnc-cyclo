@@ -244,6 +244,7 @@ class Controller(QObject):
         self._probe_step(st)
         self._auto_g43(st)
         self._home_track(st)
+        self._spindle_inhibit_step(st)
         if getattr(self, "presetter", None) is not None and time.monotonic() >= self._presetter_next:
             self._presetter_next = time.monotonic() + 2.0
             from .. import prefs
@@ -255,6 +256,24 @@ class Controller(QObject):
                 self.presetter_check(st)
             self._presetter_remote_step(st)
         self.stateChanged.emit(st)
+
+    def _spindle_inhibit_step(self, st):
+        """Meldung, wenn die Spindel EIN soll, LinuxCNC sie aber sperrt (spindle.0.inhibit), z. B. weil
+        der Taster eingewechselt ist (Tastersperre in der HAL). Sonst steht die Spindel ohne Hinweis."""
+        now = time.monotonic()
+        if now < getattr(self, "_inhibit_next", 0.0):
+            return
+        self._inhibit_next = now + 0.5
+        on = bool(self.backend.hal_value("spindle.0.on"))
+        blocked = on and bool(self.backend.hal_value("spindle.0.inhibit"))
+        if blocked and not getattr(self, "_inhibit_shown", False):
+            if st.tool and st.tool == self.probe_number():
+                self.notify("error", _t("Spindel gesperrt: Taster T{0} ist eingewechselt. Erst ein anderes Werkzeug "
+                                        "einwechseln (oder M61 Q0), dann M3.").format(st.tool))
+            else:
+                self.notify("error", _t("Spindel gesperrt (spindle.0.inhibit) – sie dreht nicht, obwohl sie "
+                                        "eingeschaltet ist."))
+        self._inhibit_shown = blocked
 
     def _auto_g43(self, st):
         """Einstellung "auto_g43": im Handbetrieb Längenkorrektur des eingewechselten Werkzeugs einschalten.

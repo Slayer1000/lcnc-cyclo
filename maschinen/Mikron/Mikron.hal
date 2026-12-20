@@ -144,7 +144,8 @@ net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-12
 #net spindle-Leistung-1	 => spindel.leistung1
 #net spindle-Leistung-2   => spindel.leistung2
 
-net spindle-Leistung-2	 => hm2_7i76e.0.7i77.0.2.analogin0
+# Spindelleistung kommt jetzt per USS (Seite Spindel); Analogeingang nicht mehr benutzt
+#MESA net spindle-Leistung-2	 => hm2_7i76e.0.7i77.0.2.analogin0
 setp hm2_7i76e.0.7i77.0.2.analogin0-scalemax 363
 
 #net spindle-Leistung-2	 => talla.out_3
@@ -352,8 +353,12 @@ net spindle-index-enable 	initiator.index-enable <=> spindle.0.index-enable
 
 
 # Spindel Signale (Signalnamen) mit Hardware E/A's verbinden
-net spindle-ccw    				<= hm2_7i76e.0.7i76.0.0.spindir <= spindle.0.reverse
-net spindle-enable              <= hm2_7i76e.0.7i76.0.0.spinena
+# 14.12.2026: Spindel läuft per USS (cyclo_uss.hal, cyclo-uss --control) – Mesa spindir/spinena/spinout
+# nicht mehr verbunden. Zurück auf analog: die drei #MESA-Zeilen wieder aktivieren, in cyclo_uss.hal
+# --control und die Steuer-Netze entfernen, am Umrichter P910 = 4 und P006 = 1.
+net spindle-ccw    				<= spindle.0.reverse
+#MESA net spindle-ccw    				<= hm2_7i76e.0.7i76.0.0.spindir <= spindle.0.reverse
+#MESA net spindle-enable              <= hm2_7i76e.0.7i76.0.0.spinena
 
 loadrt lincurve personality=6
 addf lincurve.0 servo-thread
@@ -374,7 +379,7 @@ setp lincurve.0.y-val-05 7050
 #net spindle-corrected lincurve.0.out => hm2_7i76e.0.7i76.0.0.spinout
 
 # Stattdessen direkt verbinden:
-net spindle-raw spindle.0.speed-out-abs => hm2_7i76e.0.7i76.0.0.spinout
+#MESA net spindle-raw spindle.0.speed-out-abs => hm2_7i76e.0.7i76.0.0.spinout
 
 #spinout
 #net Spindel-Sollwert            spindle.0.speed-out-abs	   => hm2_7i76e.0.7i76.0.0.spinout

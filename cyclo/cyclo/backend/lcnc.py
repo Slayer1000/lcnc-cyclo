@@ -50,13 +50,13 @@ class LinuxCncBackend(Backend):
             keep = ["-k"] if os.path.basename(f).startswith("cyclo_halplan") else []  # HAL-Plan: Fehler einzeln
             cmd = (["haltcl", "-i", self.ini_path, f] if f.lower().endswith(".tcl")
                    else ["halcmd"] + keep + ["-i", self.ini_path, "-f", f])
-            r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
-            if r.returncode:
-                errors.append(f"{f}: {(r.stderr or r.stdout).strip()[-400:]}")
+            code, out = _run_logged(cmd, cwd)
+            if code:
+                errors.append(f"{f}: {out[-400:]}")
         for c in self.ini.findall("HAL", "POSTGUI_HALCMD") or []:
-            r = subprocess.run(["halcmd"] + c.split(), cwd=cwd, capture_output=True, text=True)
-            if r.returncode:
-                errors.append(f"POSTGUI_HALCMD {c}: {(r.stderr or r.stdout).strip()[-300:]}")
+            code, out = _run_logged(["halcmd"] + c.split(), cwd)
+            if code:
+                errors.append(f"POSTGUI_HALCMD {c}: {out[-300:]}")
         return errors
 
     def ini_value(self, section, key, default=None):
@@ -364,3 +364,22 @@ class LinuxCncBackend(Backend):
 
     def reload_tool_table(self):
         self.cmd.load_tool_table()
+
+
+def _run_logged(cmd, cwd, timeout=60):
+    """Befehl ausführen, Ausgabe über eine Datei statt einer Pipe lesen.
+
+    Startet die HAL-Datei ein ``loadusr``-Programm, erbt es die Ausgabe. Mit einer Pipe würde
+    ``subprocess.run`` warten, bis dieses Programm endet – also nie – und die Oberfläche bliebe schwarz.
+    """
+    import subprocess
+    import tempfile
+
+    with tempfile.TemporaryFile(mode="w+") as log:
+        try:
+            r = subprocess.run(cmd, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, text=True, timeout=timeout)
+            code = r.returncode
+        except subprocess.TimeoutExpired:
+            code = -1
+        log.seek(0)
+        return code, log.read().strip() or (f"Zeitüberschreitung nach {timeout} s" if code == -1 else "")

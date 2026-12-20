@@ -181,6 +181,16 @@ class SimPort:
         if addr != self.addr:
             self._out = b""
             return len(data)
+        if func == 0x06:
+            value = struct.unpack(">H", data[4:6])[0]
+            if start == 60004 and value == 0:
+                self.wh = 0.0
+            if start in (60002, 60003, 60004):
+                pdu = data[:6]
+            else:
+                pdu = bytes([addr, 0x86, 2])
+            self._out = pdu + struct.pack("<H", crc16(pdu))
+            return len(data)
         regs = self.registers()
         if func == 0x10:
             n = count

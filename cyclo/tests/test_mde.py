@@ -326,3 +326,28 @@ def test_live_values_and_power_tab(tmp_path):
     assert "veraltet" in ws.live_info.text()
     ws.tabs.setCurrentIndex(0)
     assert not ws.live_timer.isActive()
+
+
+def test_reset_pac_and_data(tmp_path):
+    from cyclo.mde import service
+
+    port = SimPort()
+    bus = modbus.ModbusRtu(port)
+    assert service.reset_pac(bus, "energie", ask=lambda _q: "n") == 1
+    assert bus.read_double(801) > 0
+    assert service.reset_pac(bus, "alles", confirm=False) == 0
+    assert bus.read_double(801) < 5   # Wh; der Sim-Zähler läuft mit 850 W weiter
+
+    db = str(tmp_path / "mde.sqlite")
+    st = Store(db)
+    st.set_tariff(0, 0.28)
+    p = st.save_project(number="P1")
+    st.save_run({"uuid": "r1", "kind": "program", "start": 0, "end": 10, "kwh_start": 1, "kwh_end": 2})
+    st.book(["r1"], p)
+    st.add_reading(Reading(t=0, kwh_import=1))
+    st.close()
+    assert service.reset_data(db, ask=lambda _q: "j") == 0
+    st = Store(db)
+    assert not st.runs() and st.last_reading() is None and not st.bookings(p)
+    assert st.projects() and st.tariffs()
+    assert list(tmp_path.glob("mde.sqlite.*.bak"))

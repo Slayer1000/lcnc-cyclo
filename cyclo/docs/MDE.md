@@ -40,3 +40,11 @@ das Dateiende kam, gilt als fertig. Not-Aus während des Programms zählt immer 
 
 * Auswertung je Zeitraum und PDF-Bericht je Projekt
 * Server-Synchronisation (UUIDs und `synced` sind schon vorbereitet)
+
+## Neu anfangen (Zähler und Messdaten auf 0)
+
+1. LinuxCNC beenden (der Dienst `cyclo-mde` muss aus sein).
+2. `pac-tool --port … reset alles` – setzt am PAC die Energiezähler und Min/Max auf 0.
+3. `cyclo-mde --ini Mikron.ini --reset-data` – löscht Zählerstände, Sitzungen, Laufzeiten und
+   Buchungen; Projekte und Strompreise bleiben. Vorher wird `mde.sqlite.<Datum>.bak` angelegt.
+4. LinuxCNC starten.

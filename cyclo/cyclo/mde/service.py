@@ -173,13 +173,43 @@ def _lower_priority():
         pass
 
 
+def reset_data(path, ask=input) -> int:
+    if not os.path.exists(path):
+        print(f"keine Datenbank: {path}")
+        return 1
+    t, _v = read_live(live_path(path))
+    if t is not None and time.time() - t < 30:
+        print("Der Dienst cyclo-mde läuft noch (LinuxCNC beenden und erneut versuchen).", file=sys.stderr)
+        return 1
+    st = Store(path)
+    n = st.db.execute("SELECT COUNT(*) FROM run").fetchone()[0]
+    print(f"{path}: {n} Laufzeiten, {len(st.projects())} Projekte, {len(st.tariffs())} Strompreise")
+    if ask("Laufzeiten, Zählerstände und Buchungen löschen? Projekte und Strompreise bleiben. [j/N] ") \
+            .strip().lower() not in ("j", "ja", "y", "yes"):
+        print("abgebrochen")
+        return 1
+    print(f"Sicherung: {st.clear_measurements()}")
+    st.close()
+    try:
+        os.remove(live_path(path))
+    except OSError:
+        pass
+    print("Messdaten gelöscht.")
+    return 0
+
+
 def main_service(argv=None):
     ap = argparse.ArgumentParser(prog="cyclo-mde", description="MDE-Dienst: Energiezähler + Laufzeiten protokollieren")
     ap.add_argument("-i", "--ini", default=os.environ.get("INI_FILE_NAME", ""))
     ap.add_argument("--sim", action="store_true", help="simulierter Zähler")
     ap.add_argument("--no-hal", action="store_true")
+    ap.add_argument("--reset-data", action="store_true",
+                    help="Messdaten löschen (Zählerstände, Sitzungen, Laufzeiten, Buchungen); Projekte und "
+                         "Strompreise bleiben, vorher Sicherungskopie. Nur bei beendetem LinuxCNC.")
     a = ap.parse_args(argv)
     cfg = read_ini(a.ini)
+    if a.reset_data:
+        return reset_data(db_path(cfg, a.ini))
     _lower_priority()
     comp = None if a.no_hal else make_hal()  # zuerst, damit loadusr -W nicht wartet
     dbfile = db_path(cfg, a.ini)
@@ -315,6 +345,32 @@ def _print_dump(d):
         print(f"  {v['offset']:5d}  {key:18s} {v['name']:42s} {val}{ro}")
 
 
+def reset_pac(bus, what, confirm=True, ask=input) -> int:
+    from . import pacregs as R
+
+    text = {"energie": "alle Energiezähler", "minmax": "Maximal- und Minimalwerte",
+            "alles": "alle Energiezähler sowie Maximal- und Minimalwerte"}[what]
+    try:
+        before = bus.read_double(801) / 1000
+        print(f"Wirkenergie jetzt: {before:.3f} kWh")
+    except Exception:
+        pass
+    if confirm and ask(f"{text} am PAC auf 0 setzen? Das lässt sich nicht rückgängig machen. [j/N] ") \
+            .strip().lower() not in ("j", "ja", "y", "yes"):
+        print("abgebrochen")
+        return 1
+    for off, val in R.RESETS[what]:
+        bus.write_register(off, val)
+    if what in ("energie", "alles"):
+        time.sleep(0.5)
+        try:
+            print(f"Wirkenergie danach: {bus.read_double(801) / 1000:.3f} kWh")
+        except Exception as e:
+            print(f"Zurücklesen fehlgeschlagen: {e}")
+    print("erledigt")
+    return 0
+
+
 def set_setting(bus, key, value, confirm=True, backup_dir=None, ask=input) -> int:
     """Eine Einstellung schreiben: vorher alle Einstellungen sichern, danach zurücklesen."""
     from . import pacregs as R
@@ -374,6 +430,9 @@ def main_tool(argv=None):
     sc.add_argument("--double", action="store_true", help="als 64-Bit-Double (4 Register) lesen, z. B. Energiezähler")
     d = sub.add_parser("dump", help="alle Messwerte, Zähler, Einstellungen und Geräteinfo anzeigen")
     d.add_argument("--json", help="zusätzlich als JSON-Datei sichern")
+    rs = sub.add_parser("reset", help="Zähler am PAC zurücksetzen: energie, minmax oder alles")
+    rs.add_argument("what", choices=["energie", "minmax", "alles"])
+    rs.add_argument("--yes", action="store_true", help="ohne Rückfrage")
     st = sub.add_parser("set", help="Einstellung ändern, z. B. set energiezaehlung Bezug (Schlüssel siehe dump)")
     st.add_argument("key")
     st.add_argument("value")
@@ -414,6 +473,8 @@ def main_tool(argv=None):
             with open(a.json, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=1, ensure_ascii=False)
             print(f"gesichert: {a.json}")
+    elif cmd == "reset":
+        return reset_pac(m.bus, a.what, confirm=not a.yes)
     elif cmd == "set":
         return set_setting(m.bus, a.key, a.value, confirm=not a.yes)
     elif cmd == "scan":

@@ -4,7 +4,8 @@
 * ``SETTINGS`` – Einstellungen (unsigned long, 2 Register), lesen 0x03 / schreiben 0x10
 * ``IDENT``    – Geräteinformation I&M 0 (Block ab 64001, 27 Register)
 
-Kommandos (Reset Energiezähler, Werkseinstellung …, Offset 60000 ff.) sind bewusst nicht eingebaut.
+Kommandos (Funktion 0x06): nur Reset Energiezähler und Min/Max (``RESETS``); Werkseinstellung und
+Geräte-Reset sind bewusst nicht eingebaut.
 """
 
 from __future__ import annotations
@@ -129,3 +130,10 @@ def encode(off, text):
     if isinstance(choice, tuple) and not choice[0] <= v <= choice[1]:
         raise ValueError(f"{name}: erlaubt {choice[0]} … {choice[1]}")
     return v
+
+# Kommandos (Funktion 0x06): Name -> [(Offset, Wert), …]
+RESETS = {
+    "energie": [(60004, 0)],                       # alle Energiezähler
+    "minmax": [(60002, 0), (60003, 0)],            # Maximal- und Minimalwerte
+}
+RESETS["alles"] = RESETS["energie"] + RESETS["minmax"]

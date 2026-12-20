@@ -94,6 +94,21 @@ class ModbusRtu:
         if crc16(data[:-2]) != struct.unpack("<H", data[-2:])[0]:
             raise ModbusError("CRC-Fehler")
 
+    def write_register(self, start: int, value: int) -> None:
+        """Funktion 0x06 (Write Single Register), z. B. PAC-Kommandos ab Offset 60000."""
+        pdu = struct.pack(">BBHH", self.addr, 0x06, start, value & 0xFFFF)
+        self.port.reset_input_buffer()
+        self.port.write(pdu + struct.pack("<H", crc16(pdu)))
+        head = self._read_exact(2)
+        if len(head) < 2:
+            raise ModbusError("keine Antwort")
+        if head[1] & 0x80:
+            rest = self._read_exact(3)
+            raise ModbusError(f"Ausnahme {rest[0] if rest else '?'}")
+        data = head + self._read_exact(6)
+        if crc16(data[:-2]) != struct.unpack("<H", data[-2:])[0]:
+            raise ModbusError("CRC-Fehler")
+
     def read_ulong(self, start: int) -> int:
         hi, lo = self.read_registers(start, 2)
         return (hi << 16) | lo

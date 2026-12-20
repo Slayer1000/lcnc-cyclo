@@ -1,10 +1,28 @@
 # LCNC-Cyclo
 
+**English** · [Deutsch](#deutsch)
+
+Fork of [LinuxCNC](https://github.com/LinuxCNC/linuxcnc) with a shop-floor oriented user
+interface, dialog (conversational) programming and machining cycles – underneath, unmodified
+LinuxCNC remains the control. Getting started: [cyclo/README.en.md](cyclo/README.en.md),
+concept: [cyclo/ARCHITEKTUR.en.md](cyclo/ARCHITEKTUR.en.md), open items:
+[cyclo/TODO.en.md](cyclo/TODO.en.md), user help: [cyclo/doc/help/en](cyclo/doc/help/en/README.md),
+simulation machines (3 to 6 axes, turning, each with an example part):
+[configs/sim/cyclo](configs/sim/cyclo/).
+
+LCNC-Cyclo is an independent project. HEIDENHAIN and TNC are trademarks of DR. JOHANNES HEIDENHAIN
+GmbH; there is no connection to it. Origin and scope:
+[cyclo/doc/help/en/11_hinweise.md](cyclo/doc/help/en/11_hinweise.md).
+
+<a id="deutsch"></a>
+### Deutsch
+
 Fork von [LinuxCNC](https://github.com/LinuxCNC/linuxcnc) mit einer werkstattorientierten
 Oberfläche, Dialogprogrammierung und Zyklen – LinuxCNC bleibt darunter
 unverändert die Steuerung. Einstieg: [cyclo/README.md](cyclo/README.md),
-Konzept: [cyclo/ARCHITEKTUR.md](cyclo/ARCHITEKTUR.md), Simulationsmaschinen (3 bis 6 Achsen, Drehen, je mit
-Beispielteil): [configs/sim/cyclo](configs/sim/cyclo/).
+Konzept: [cyclo/ARCHITEKTUR.md](cyclo/ARCHITEKTUR.md), offene Punkte: [cyclo/TODO.md](cyclo/TODO.md),
+Bedienungshilfe: [cyclo/doc/hilfe](cyclo/doc/hilfe/README.md), Simulationsmaschinen (3 bis 6 Achsen,
+Drehen, je mit Beispielteil): [configs/sim/cyclo](configs/sim/cyclo/).
 
 LCNC-Cyclo ist ein unabhängiges Projekt. HEIDENHAIN und TNC sind Marken der DR. JOHANNES HEIDENHAIN
 GmbH; es besteht keine Verbindung zu ihr. Herkunft und Abgrenzung:

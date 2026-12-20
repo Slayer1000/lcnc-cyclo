@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-TT-B45C – Nutationstisch B45/C
 
+**Deutsch** · [English](README.en.md)
+
 Nutationstisch: die B-Achse liegt 45° geneigt (zwischen −Y und Z) und trägt den Rundtisch C. B 180° stellt die Planfläche senkrecht. B- und C-Achse schneiden sich in der Rundtisch-Mitte oben.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

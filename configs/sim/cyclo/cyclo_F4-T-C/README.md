@@ -1,5 +1,7 @@
 # Simulationsmaschine F4-T-C – Rundtisch C
 
+**Deutsch** · [English](README.en.md)
+
 Wie F3, dazu ein Rundtisch C (Ø 260) in der Tischmitte. Die C-Achse positioniert (keine TCP-Kinematik).
 
 Kinematik: `trivkins`.

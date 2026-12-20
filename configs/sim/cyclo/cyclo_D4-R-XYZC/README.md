@@ -1,5 +1,7 @@
 # Simulationsmaschine D4-R-XYZC – Drehmaschine mit Revolver, Y und C
 
+**Deutsch** · [English](README.en.md)
+
 Drehmaschine: Spindelachse = Z (waagerecht), X = Radius (Werkzeug kommt von oben), Scheibenrevolver mit angetriebenen Werkzeugen, Y-Achse, Spindel als C-Achse positionierbar. Programmiert wird im Radius (G8). Werkzeuglängen sind 0 (Spitze = Bezugspunkt im Revolver).
 
 Kinematik: `trivkins`.

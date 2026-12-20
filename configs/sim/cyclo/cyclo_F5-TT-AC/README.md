@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-TT-AC – Schwenkbrücke A/C
 
+**Deutsch** · [English](README.en.md)
+
 Wie F3, dazu eine Schwenkbrücke A (um X, −110…+30°) mit Rundtisch C. A- und C-Achse schneiden sich in der Rundtisch-Mitte oben.
 
 Kinematik: `xyzac-trt-kins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

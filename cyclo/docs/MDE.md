@@ -1,5 +1,7 @@
 # Maschinendatenerfassung (MDE)
 
+**Deutsch** · [English](MDE.en.md)
+
 Protokolliert, solange LinuxCNC läuft, Zählerstände eines Energiezählers (Siemens SENTRON PAC3100,
 Modbus RTU über RS485) und was die Maschine tut. Laufzeiten lassen sich später auf Projekte buchen.
 

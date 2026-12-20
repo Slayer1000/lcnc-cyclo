@@ -1,5 +1,7 @@
 # Simulationsmaschine F6-KKT-B45C45-C-ZH – Doppel-Nutationskopf, Z waagerecht, Planscheibe C
 
+**Deutsch** · [English](README.en.md)
+
 Horizontal-BAZ (Maschinen-Z und Spindel waagerecht, Y senkrecht, Fahrständer fährt X/Y/Z) mit dem Doppel-Nutationskopf B45/C45 (LinuxCNC B/A) von F6-KKT-B45C45-C. Das Werkstück sitzt auf einer Planscheibe C (Achse ∥ Z), die Spindel zeigt nach vorn auf die Spannfläche. Sechs Achsen für fünf Freiheitsgrade: beim Anstellen (PLANE, TCPM) bleibt der Rundtisch C stehen und der Kopf stellt das Werkzeug an; nur wenn der Kopf die Lage allein nicht erreicht, dreht der Rundtisch so wenig wie möglich mit. Kopf und Tisch heißen im Katalog beide C – LinuxCNC kennt jeden Buchstaben nur einmal, daher heißen die Kopfachsen hier B (außen) und A (innen), der Rundtisch bleibt C.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

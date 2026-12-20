@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-KK-CB-E – einseitiger Kopf C/B
 
+**Deutsch** · [English](README.en.md)
+
 Wie F5-KK-CB-G, aber einseitig gelagert: die B-Achse liegt 60 mm neben der Spindelachse (Versatz in X). Beim Schwenken wandert die Spindel seitlich mit, die Kinematik gleicht das aus.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

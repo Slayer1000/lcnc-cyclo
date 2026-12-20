@@ -1,5 +1,7 @@
 # LCNC-Cyclo – Architektur und Fahrplan
 
+**Deutsch** · [English](ARCHITEKTUR.en.md)
+
 Ziel: Wer eine Dialogsteuerung gewohnt ist, soll an seiner LinuxCNC-Fräse daheim genauso
 weiterarbeiten können – gleiche Bereiche, gleiche Abläufe, Dialog mit Zyklen.
 Unter der Oberfläche bleibt **LinuxCNC unverändert die Steuerung**: Bahnplanung,

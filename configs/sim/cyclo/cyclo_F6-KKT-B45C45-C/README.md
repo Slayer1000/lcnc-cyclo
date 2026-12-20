@@ -1,5 +1,7 @@
 # Simulationsmaschine F6-KKT-B45C45-C – Doppel-Nutationskopf B45/C45, Rundtisch C
 
+**Deutsch** · [English](README.en.md)
+
 6-Achs-Fräse: Doppel-Nutationskopf – äußere Achse B45 (45° zwischen +Y und Z) am Z-Schlitten, darin C45 (LinuxCNC A, bei B 0° 45° zwischen −Y und Z), Rundtisch C in der Tischmitte. Sechs Achsen für fünf Freiheitsgrade: beim Anstellen (PLANE, TCPM) bleibt der Rundtisch C stehen und der Kopf stellt das Werkzeug an; nur wenn der Kopf die Lage allein nicht erreicht, dreht der Rundtisch so wenig wie möglich mit. Kopf und Tisch heißen im Katalog beide C – LinuxCNC kennt jeden Buchstaben nur einmal, daher heißen die Kopfachsen hier B (außen) und A (innen), der Rundtisch bleibt C.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

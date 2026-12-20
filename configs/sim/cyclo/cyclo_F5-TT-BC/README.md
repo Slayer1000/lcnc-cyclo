@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-TT-BC – Schwenkwiege B/C
 
+**Deutsch** · [English](README.en.md)
+
 Wie F3, dazu eine einseitig gelagerte Schwenkwiege B (um Y, −30…+110°) mit Rundtisch C. B- und C-Achse schneiden sich in der Rundtisch-Mitte oben.
 
 Kinematik: `xyzbc-trt-kins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

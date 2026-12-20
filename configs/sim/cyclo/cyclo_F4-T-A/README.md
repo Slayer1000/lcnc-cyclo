@@ -1,5 +1,7 @@
 # Simulationsmaschine F4-T-A – Teilapparat A (liegend)
 
+**Deutsch** · [English](README.en.md)
+
 Wie F3, dazu ein liegender Teilapparat A (Achse ∥ X) mit Futter und Reitstock. Die A-Achse positioniert (keine TCP-Kinematik).
 
 Kinematik: `trivkins`.

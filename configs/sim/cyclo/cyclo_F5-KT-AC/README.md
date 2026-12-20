@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-KT-AC – Schwenkkopf A, Rundtisch C
 
+**Deutsch** · [English](README.en.md)
+
 Wie F4-T-C (Rundtisch C in der Tischmitte), dazu ein Schwenkkopf A (um X, ±95°).
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

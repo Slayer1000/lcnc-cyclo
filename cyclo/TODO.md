@@ -1,5 +1,7 @@
 # LCNC-Cyclo – offene Punkte
 
+**Deutsch** · [English](TODO.en.md)
+
 Stand: 22.11.2026. Erledigtes wird gestrichen bzw. ins Changelog übernommen.
 
 ## An der Maschine (Mikron VCE 1000)
@@ -144,7 +146,9 @@ alten Namen „Slayer 1000“ – deutsches Bild ebenfalls neu aufnehmen.
 
 ### 8. xyzbh-kins an LinuxCNC weitergeben
 Pull Request an LinuxCNC mit Manpage, Sim-Konfiguration (vismach), Test und englischen
-Kommentaren. Geht nur mit ausdrücklicher Freigabe raus.
+Kommentaren. Eingereicht als [LinuxCNC PR #4995](https://github.com/LinuxCNC/linuxcnc/pull/4995)
+aus dem Fork `Slayer1000/linuxcnc` (Branch `xyzbh-kins`); dort heißt der Drehrichtungs-Pin jetzt
+`conventional-directions` wie in maxkins.
 
 ## Erledigt
 - Funktaster (06.12.2026): vor jedem Antasten prüfen (Bereit-, Fehler-, Batterie-Eingang, Tasteingang schon

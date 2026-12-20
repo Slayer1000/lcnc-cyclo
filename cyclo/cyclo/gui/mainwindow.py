@@ -31,6 +31,7 @@ from .simulation import SimulationWS
 from .presetws import DatumSetWS, GcodeMdiWS, PresetTableWS
 from .calibws import CalibWS
 from .cutdataws import CutDataWS
+from .mdews import MdeWS
 from .probews import ProbeResultWS, ProbeWS
 from .tooltables import PocketWS, ToolDbWS
 from .holderws import HolderWS
@@ -2178,6 +2179,7 @@ class MainWindow(QMainWindow):
         self.preset_ws = PresetTableWS(c)
         self.holder_ws = HolderWS(c)
         self.fixture_ws = FixtureWS(c)
+        self.mde_ws = MdeWS(c)
         self._add_mode("tables", [Application("tooltable", _t("Werkzeugverwaltung"), [[self.tool_ws]], functions=[
                                       fbutton(_t("Neues\nWerkzeug"), self.tool_ws.new_tool),
                                       fbutton(_t("Kopieren"), self.tool_ws.copy_tool),
@@ -2222,6 +2224,17 @@ class MainWindow(QMainWindow):
                                       None,
                                       fbutton(_t("Verwerfen"), self.cut_ws.reload),
                                       fbutton(_t("Speichern"), self.cut_ws.save),
+                                  ]),
+                                  Application("mde", _t("MDE / Projekte"), [[self.mde_ws]], functions=[
+                                      fbutton(_t("Auf Projekt\nbuchen…"), lambda: self.mde_ws.book_selected()),
+                                      fbutton(_t("Buchung\nentfernen"), self.mde_ws.unbook_selected),
+                                      None,
+                                      fbutton(_t("Neues\nProjekt…"), lambda: self.mde_ws.new_project()),
+                                      fbutton(_t("Projekt\nbearbeiten…"), lambda: self.mde_ws.edit_project()),
+                                      fbutton(_t("Projekt\nexportieren…"), lambda: self.mde_ws.export_project()),
+                                      None,
+                                      fbutton(_t("Strompreis\nändern…"), lambda: self.mde_ws.change_tariff()),
+                                      fbutton(_t("Aktualisieren"), self.mde_ws.refresh),
                                   ]),
                                   Application("presets", _t("Bezugspunkte"), [[self.preset_ws]], functions=[
                                       fbutton(_t("Bezugspunkt\naktivieren"), self.preset_ws.activate_selected),

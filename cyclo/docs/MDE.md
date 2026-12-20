@@ -1,0 +1,42 @@
+# Maschinendatenerfassung (MDE)
+
+Protokolliert, solange LinuxCNC läuft, Zählerstände eines Energiezählers (Siemens SENTRON PAC3100,
+Modbus RTU über RS485) und was die Maschine tut. Laufzeiten lassen sich später auf Projekte buchen.
+
+## Teile
+
+| Teil | Aufgabe |
+|---|---|
+| `pac-tool` | PAC3100 testen: `pac-tool --port /dev/ttyUSB1 show`, `watch`, `scan 780 40` |
+| `cyclo-mde` | Dienst, `loadusr -W cyclo-mde` in der HAL; schreibt in `mde.sqlite` neben der INI |
+| `cyclo/mde/store.py` | Datenbank: Zählerstände, Sitzungen, Laufzeiten, Projekte, Buchungen, Tarife |
+| Cyclo: Tabellen → MDE / Projekte | Laufzeiten ansehen und (auch anteilig, mit Arbeitsschritt und Bemerkung) auf Projekte buchen, Projekte anlegen (Projektnr., Bezeichnung, Auftraggeber, Kundennummer, Lieferant, Bestellnummer, Ansprechpartner, Teil-Nr., Stückzahl, Liefertermin, Bemerkung), Projekt als CSV exportieren, Strompreis mit Gültig-ab-Datum ändern |
+
+## Einrichten
+
+1. PAC3100 an einen eigenen USB-RS485-Adapter (nicht am USS-Bus des Umrichters):
+   Klemme 21 +/B → B (D+), 22 -/A → A (D−), 20 Com → GND des Adapters. Am Busende 120 Ω.
+2. Am PAC: Einstellungen → Kommunikation → Modbus RTU, Adresse 126, 19200 Baud, 8N2 (Werkseinstellung).
+3. `pac-tool --port /dev/ttyUSB1 show` – Spannungen und Zählerstand müssen zur Anzeige am PAC passen.
+   Passt der Zählerstand nicht, mit `pac-tool --port /dev/ttyUSB1 scan 780 40` das richtige Register
+   suchen und in der INI `[MDE] REG_ENERGY_IMPORT = …` setzen.
+4. In der INI den Abschnitt `[MDE]` ausfüllen und `HALCMD = loadusr -W cyclo-mde` einschalten
+   (Vorlage in `maschinen/Mikron/Mikron.ini`).
+
+## Was gespeichert wird
+
+* alle 60 s und bei jedem Wechsel: Zählerstand Bezug/Abgabe/Blind, Leistung
+* Laufzeit-Abschnitte: `program` (mit Datei, SHA-1, Ergebnis fertig/abgebrochen/Fehler, Pausenzeit,
+  Werkzeuge, Werkzeugwechsel, Spitzenleistung), `manual` (MDI/Hand, Spindel an), `idle`, `off`
+  (Not-Aus/Maschine aus) und `gap` (Energie, während LinuxCNC nicht lief)
+* Kosten: kWh × Strompreis (Tarif mit Gültig-ab-Datum) + optional Maschinenstundensatz für
+  `program`/`manual` (ohne Pausen)
+
+„Fertig“ oder „abgebrochen“ wird aus der höchsten erreichten Programmzeile geschätzt: Wer bis kurz vor
+das Dateiende kam, gilt als fertig. Not-Aus während des Programms zählt immer als abgebrochen.
+
+## Noch offen
+
+* Registeroffsets der Energiezähler am echten PAC3100 bestätigen
+* Auswertung je Zeitraum und PDF-Bericht je Projekt
+* Server-Synchronisation (UUIDs und `synced` sind schon vorbereitet)

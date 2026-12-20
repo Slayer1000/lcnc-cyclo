@@ -3,11 +3,14 @@
 Werkseinstellung: Adresse 126, 19200 Baud, 8N2. Messwerte sind 32-Bit-Float (2 Register, höheres Wort
 zuerst), gelesen mit Funktion 03; die Offsets aus dem Handbuch werden direkt als Registeradresse benutzt.
 
-.. warning::
-   Die Offsets der Energiezähler (``ENERGY``) stammen aus der Registerliste des Handbuchs (Anhang A)
-   und sind **am Gerät noch nicht bestätigt**. ``pac-tool scan 780 40`` zeigt die Register an, so dass
-   man sie mit der Anzeige am PAC vergleichen kann. Abweichende Offsets lassen sich in der INI
-   überschreiben (``[MDE] REG_ENERGY_IMPORT = 801`` usw.).
+Energiezähler laut Gerätehandbuch (A5E02385159A-03, Anhang A.2): der PAC3100 hat **einen**
+Wirkenergiezähler (Offset 801) und einen Blindenergiezähler (805), je 64-Bit-Double (4 Register) in Wh
+bzw. varh. Was 801 zählt, stellt man am Gerät ein (EINSTELLUNGEN > ENERGIEZÄHLER > WIRKENERGIE:
+BEZUG, ABGABE oder SALDO; Werkseinstellung SALDO), lesbar über Offset 50025 (LOWORD kWh, HIWORD kvarh;
+0 Bezug, 1 Abgabe, 2 Saldo). Für die Stromkosten sollte BEZUG eingestellt sein.
+
+Der PAC antwortet mit Ausnahme 2, wenn man nur einen Teil eines Werts liest (z. B. 2 Register ab
+801) – deshalb immer ganze Werte lesen.
 """
 
 from __future__ import annotations
@@ -25,13 +28,13 @@ INSTANT = {
     "freq": (39, "Hz"),
     "p_total": (49, "W"),
 }
-# Energiezähler: Name -> (Offset, Einheit) – siehe Warnung oben
+# Energiezähler (Double, 4 Register): Name -> (Offset, Einheit)
 ENERGY = {
     "kwh_import": (801, "Wh"),
-    "kwh_export": (803, "Wh"),
     "kvarh_import": (805, "varh"),
-    "kvarh_export": (807, "varh"),
 }
+REG_ENERGY_MODE = 50025
+ENERGY_MODES = {0: "Bezug", 1: "Abgabe", 2: "Saldo"}
 # Teiler, um die Rohwerte in kWh zu bringen (PAC liefert Wh bzw. varh)
 ENERGY_DIV = 1000.0
 
@@ -54,17 +57,35 @@ class Pac3100:
         self.energy = dict(energy or ENERGY)
         self.energy_div = energy_div
         self.clock = clock
+        self._missing = set()
+
+    def energy_mode(self):
+        """(Zählart Wirkenergie, Zählart Blindenergie) als Text, z. B. ("Saldo", "Saldo")."""
+        hi, lo = self.bus.read_registers(REG_ENERGY_MODE, 2)
+        return ENERGY_MODES.get(lo, str(lo)), ENERGY_MODES.get(hi, str(hi))
 
     def power(self) -> float:
         return self.bus.read_float(self.instant["p_total"][0])
 
     def read(self, full: bool = False) -> Reading:
-        e = {k: self.bus.read_float(off) / self.energy_div for k, (off, _) in self.energy.items()}
+        e = {}
+        for k, (off, _) in self.energy.items():
+            if k in self._missing:
+                continue
+            try:
+                e[k] = self.bus.read_double(off) / self.energy_div
+            except ModbusError as err:
+                if k == "kwh_import" or "Ausnahme" not in str(err):
+                    raise
+                self._missing.add(k)   # Gerät kennt diesen Zähler nicht: nicht wieder fragen
         r = Reading(t=self.clock(), p_w=self.power(), **e)
         if full:
             for k, (off, _) in self.instant.items():
                 if k != "p_total":
-                    r.extra[k] = self.bus.read_float(off)
+                    try:
+                        r.extra[k] = self.bus.read_float(off)
+                    except ModbusError as err:
+                        r.extra[k] = str(err)
         return r
 
 
@@ -95,12 +116,29 @@ class SimPort:
         self._update()
         p = self._p()
         vals = {1: 230.1, 3: 229.8, 5: 231.0, 13: p / 690 + 0.1, 15: p / 690, 17: p / 690 - 0.05,
-                39: 50.0, 49: p, 801: self.wh, 803: self.wh_export, 805: self.wh * 0.3, 807: 0.0}
-        regs = {}
+                39: 50.0, 49: p}
+        dbl = {801: self.wh, 805: self.wh * 0.3}
+        regs, starts = {}, {}
         for off, v in vals.items():
-            hi, lo = struct.unpack(">HH", struct.pack(">f", v))
-            regs[off], regs[off + 1] = hi, lo
+            for i, w in enumerate(struct.unpack(">HH", struct.pack(">f", v))):
+                regs[off + i] = w
+                starts[off + i] = (off, 2)
+        for off, v in dbl.items():
+            for i, w in enumerate(struct.unpack(">4H", struct.pack(">d", v))):
+                regs[off + i] = w
+                starts[off + i] = (off, 4)
+        regs[REG_ENERGY_MODE], regs[REG_ENERGY_MODE + 1] = 2, 0   # kvarh Saldo, kWh Bezug
+        starts[REG_ENERGY_MODE] = starts[REG_ENERGY_MODE + 1] = (REG_ENERGY_MODE, 2)
+        self._starts = starts
         return regs
+
+    def _whole(self, start, count):
+        """Wie der echte PAC: nur ganze Werte lesbar (Anfang und Ende auf Wertgrenzen)."""
+        end = start + count
+        if self._starts.get(start, (None,))[0] != start:
+            return False
+        last_start, n = self._starts.get(end - 1, (None, 0))
+        return last_start is not None and last_start + n == end
 
     def reset_input_buffer(self):
         self._out = b""
@@ -111,7 +149,8 @@ class SimPort:
             self._out = b""
             return len(data)
         regs = self.registers()
-        if func not in (3, 4) or any(a not in regs for a in range(start, start + count)):
+        if (func not in (3, 4) or any(a not in regs for a in range(start, start + count))
+                or not self._whole(start, count)):
             pdu = bytes([addr, func | 0x80, 2])
         else:
             pdu = bytes([addr, func, 2 * count]) + struct.pack(f">{count}H", *[regs[a] for a in range(start, start + count)])

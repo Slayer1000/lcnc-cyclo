@@ -16,7 +16,7 @@ Einstellungen in der INI::
     SIM = 0                      # 1 = simulierter Zähler (Sim-Maschinen, Tests)
     PRICE_KWH = 0.30             # Anfangstarif, falls noch keiner in der Datenbank steht
     RATE_HOUR = 0                # Maschinenstundensatz (EUR/h), optional
-    # REG_ENERGY_IMPORT = 801    # Registeroffsets überschreiben, falls nötig
+    # REG_ENERGY_IMPORT = 801    # Registeroffsets überschreiben, falls nötig (Double, 4 Register)
     # REG_POWER = 49
 
 HAL-Pins (Komponente ``cyclo-mde``): ``power-kw``, ``session-kwh``, ``session-eur``, ``meter-kwh``,
@@ -79,8 +79,7 @@ def make_meter(cfg, port=None, sim=None):
     energy = dict(pacmod.ENERGY)
     if "REG_POWER" in cfg:
         instant["p_total"] = (int(cfg["REG_POWER"]), "W")
-    for key, name in (("REG_ENERGY_IMPORT", "kwh_import"), ("REG_ENERGY_EXPORT", "kwh_export"),
-                      ("REG_REACTIVE_IMPORT", "kvarh_import"), ("REG_REACTIVE_EXPORT", "kvarh_export")):
+    for key, name in (("REG_ENERGY_IMPORT", "kwh_import"), ("REG_REACTIVE_IMPORT", "kvarh_import")):
         if key in cfg:
             energy[name] = (int(cfg[key]), "")
     div = float(cfg.get("ENERGY_DIV", pacmod.ENERGY_DIV))
@@ -238,6 +237,7 @@ def main_tool(argv=None):
     sc = sub.add_parser("scan", help="Register als Float anzeigen (zum Vergleichen mit der Anzeige am PAC)")
     sc.add_argument("start", type=int)
     sc.add_argument("count", type=int, nargs="?", default=20)
+    sc.add_argument("--double", action="store_true", help="als 64-Bit-Double (4 Register) lesen, z. B. Energiezähler")
     a = ap.parse_args(argv)
     cfg = read_ini(a.ini)
     if a.address:
@@ -249,11 +249,16 @@ def main_tool(argv=None):
     if cmd == "show":
         r = m.read(full=True)
         for k, v in r.extra.items():
-            print(f"{k:14s} {v:12.3f} {pacmod.INSTANT[k][1]}")
+            print(f"{k:14s} {v:12.3f} {pacmod.INSTANT[k][1]}" if isinstance(v, float) else f"{k:14s} -- {v}")
         print(f"{'Leistung':14s} {r.p_w:12.1f} W")
-        print(f"{'Bezug':14s} {r.kwh_import:12.3f} kWh")
-        print(f"{'Abgabe':14s} {r.kwh_export:12.3f} kWh")
-        print(f"{'Blind Bezug':14s} {r.kvarh_import:12.3f} kvarh")
+        try:
+            wmode, bmode = m.energy_mode()
+        except Exception:
+            wmode = bmode = "?"
+        print(f"{'Wirkenergie':14s} {r.kwh_import:12.3f} kWh   ({wmode})")
+        print(f"{'Blindenergie':14s} {r.kvarh_import:12.3f} kvarh ({bmode})")
+        if wmode != "Bezug":
+            print("Hinweis: Für die Stromkosten am PAC EINSTELLUNGEN > ENERGIEZÄHLER > WIRKENERGIE = BEZUG wählen.")
     elif cmd == "watch":
         try:
             while True:
@@ -263,9 +268,11 @@ def main_tool(argv=None):
         except KeyboardInterrupt:
             pass
     elif cmd == "scan":
-        for off in range(a.start, a.start + 2 * a.count, 2):
+        step = 4 if a.double else 2
+        read = m.bus.read_double if a.double else m.bus.read_float
+        for off in range(a.start, a.start + step * a.count, step):
             try:
-                print(f"{off:5d}  {m.bus.read_float(off):16.4f}")
+                print(f"{off:5d}  {read(off):16.4f}")
             except Exception as e:
                 print(f"{off:5d}  -- {e}")
     return 0

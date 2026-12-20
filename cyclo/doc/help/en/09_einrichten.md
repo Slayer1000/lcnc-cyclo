@@ -604,6 +604,8 @@ as LinuxCNC has shut down (only then are the datums written to the `.var` and th
 with a small progress window; afterwards the chosen action continues. The question also shows the last
 backup.
 
+![Question when switching off](bilder/sicherung_frage.png) ![Backup finished](bilder/sicherung_fertig.png)
+
 Everything that would be missing after a disk replacement goes into one ZIP file
 (`Mikron_cyclo_2026-12-20_173000.zip`):
 
@@ -625,6 +627,8 @@ The ZIP stays locally in `~/cyclo-sicherung` (the last 3) and is sent to the ser
 user and key as for the [exchange drive](#exchange-drive-server-via-ssh), folder under
 *Settings → Backup*. The last 30 backups of this machine are kept there, older ones are deleted. If no
 server is set or it cannot be reached, the window says so; the local copy is there anyway.
+
+![Settings → Backup](bilder/einstellungen_sicherung.png)
 
 ```ini
 [CYCLO_BACKUP]

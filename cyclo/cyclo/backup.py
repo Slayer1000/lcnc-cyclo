@@ -61,6 +61,8 @@ import time
 import zipfile
 from dataclasses import dataclass, field
 
+from .i18n import _t
+
 FORMAT = 1
 STATE_FILE = os.path.join(os.environ.get("XDG_STATE_HOME", os.path.expanduser("~/.local/state")),
                           "lcnc-cyclo", "sicherung.json")
@@ -787,34 +789,66 @@ def _prefs_get():
         return lambda k: None
 
 
+class ProgressWindow:
+    """Kleines Fenster: läuft … / fertig / mit Fehler (nach dem Beenden von LinuxCNC)."""
+
+    def __init__(self):
+        from PyQt5.QtCore import Qt
+        from PyQt5.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
+
+        self.w = w = QWidget()
+        w.setWindowTitle(_t("Sicherung"))
+        w.setWindowFlags(w.windowFlags() | Qt.WindowStaysOnTopHint)
+        lay = QVBoxLayout(w)
+        self.head = QLabel(_t("Sicherung der Maschinendaten läuft …"))
+        f = self.head.font()
+        f.setPointSize(f.pointSize() + 4)
+        f.setBold(True)
+        self.head.setFont(f)
+        self.msg = QLabel("")
+        self.msg.setWordWrap(True)
+        self.msg.setMinimumWidth(560)
+        self.ok = QPushButton(_t("Weiter"))
+        self.ok.setMinimumHeight(44)
+        self.ok.hide()
+        for x in (self.head, self.msg, self.ok):
+            lay.addWidget(x)
+        w.resize(640, 220)
+
+    def finish(self, st: dict) -> int:
+        """Ergebnis anzeigen; gibt die Wartezeit in Sekunden zurück."""
+        if st.get("fehler"):
+            self.head.setText(_t("Sicherung mit Fehler"))
+            self.head.setStyleSheet("color: #d23b2f")
+            self.msg.setText(st["fehler"] + "\n\n" + _t("Lokal: {0}").format(st.get("zip") or "–"))
+            wait = 15 if st.get("kein_server") else 120   # Störung: stehen lassen, dann trotzdem weiter
+        else:
+            self.head.setText(_t("Sicherung fertig"))
+            self.head.setStyleSheet("color: #2e8b3d")
+            self.msg.setText(f"{st.get('server') or st.get('zip')}\n" + _t("{0} Dateien, {1} MB").format(
+                st.get("dateien", 0), f"{st.get('groesse', 0) / 1e6:.1f}"))
+            wait = 3
+        self.ok.show()
+        return wait
+
+
 def gui_run(ini_path: str, prefs_get) -> int:
-    """Kleines Fenster mit Fortschritt (nach dem Beenden von LinuxCNC, vor dem Herunterfahren)."""
+    """Sicherung mit Fortschrittsfenster (vor dem Herunterfahren); blockiert das Ausschalten höchstens kurz."""
     import threading
 
-    from PyQt5.QtCore import QTimer, Qt
-    from PyQt5.QtWidgets import QApplication, QLabel, QPushButton, QVBoxLayout, QWidget
+    from PyQt5.QtCore import QTimer
+    from PyQt5.QtWidgets import QApplication
 
+    try:
+        from . import i18n
+
+        i18n.init(ini_path)
+    except Exception:  # noqa: BLE001 – Sprache ist Nebensache
+        pass
     app = QApplication.instance() or QApplication(sys.argv[:1])
-    w = QWidget()
-    w.setWindowTitle("Sicherung")
-    w.setWindowFlags(w.windowFlags() | Qt.WindowStaysOnTopHint)
-    lay = QVBoxLayout(w)
-    head = QLabel("Sicherung der Maschinendaten läuft …")
-    f = head.font()
-    f.setPointSize(f.pointSize() + 4)
-    f.setBold(True)
-    head.setFont(f)
-    msg = QLabel("")
-    msg.setWordWrap(True)
-    msg.setMinimumWidth(560)
-    ok = QPushButton("Weiter")
-    ok.setMinimumHeight(44)
-    ok.hide()
-    ok.clicked.connect(app.quit)
-    for x in (head, msg, ok):
-        lay.addWidget(x)
-    w.resize(640, 220)
-    w.show()
+    win = ProgressWindow()
+    win.ok.clicked.connect(app.quit)
+    win.w.show()
     box = {"text": "", "state": None}
 
     def work():
@@ -823,31 +857,18 @@ def gui_run(ini_path: str, prefs_get) -> int:
         except Exception as e:  # noqa: BLE001
             box["state"] = {"fehler": f"Sicherung fehlgeschlagen: {e}", "zip": ""}
 
-    th = threading.Thread(target=work, daemon=True)
-    th.start()
-    left = {"n": 0}
+    threading.Thread(target=work, daemon=True).start()
+    left = {"n": None}
 
     def tick():
         st = box["state"]
         if st is None:
-            msg.setText(box["text"])
+            win.msg.setText(box["text"])
             return
-        if left["n"] == 0:
-            if st.get("fehler"):
-                head.setText("Sicherung mit Fehler")
-                head.setStyleSheet("color: #d23b2f")
-                msg.setText(f"{st['fehler']}\n\nLokal: {st.get('zip') or '–'}")
-                # Störung: 2 min stehen lassen, dann trotzdem weiter (Ausschalten nicht blockieren)
-                left["n"] = (15 if st.get("kein_server") else 120) * 5
-            else:
-                head.setText("Sicherung fertig")
-                head.setStyleSheet("color: #2e8b3d")
-                msg.setText(f"{st.get('server') or st.get('zip')}\n"
-                            f"{st.get('dateien', 0)} Dateien, {st.get('groesse', 0) / 1e6:.1f} MB")
-                left["n"] = 3 * 5
-            ok.show()
+        if left["n"] is None:
+            left["n"] = win.finish(st) * 5
         left["n"] -= 1
-        ok.setText(f"Weiter ({left['n'] // 5 + 1} s)")
+        win.ok.setText(_t("Weiter ({0} s)").format(left["n"] // 5 + 1))
         if left["n"] <= 0:
             app.quit()
 

@@ -117,7 +117,34 @@ def mde_screenshots(w, shot, spin):
     shutil.rmtree(d, ignore_errors=True)
 
 
-def screenshots(only_mde=False):
+def sicherung_screenshots(w, shot, spin):
+    """Datensicherung: Frage beim Ausschalten, Fortschrittsfenster, Einstellungen."""
+    from cyclo.backup import ProgressWindow
+    from cyclo.gui.mainwindow import SettingsDialog
+    from cyclo.gui.system import question_box
+
+    box, _, _ = question_box(w, "/Datenpool/LinuxCNC/Sicherung", {"t": time.time() - 2 * 86400 - 600})
+    box.show()
+    shot("sicherung_frage", box)
+    box.close()
+    pw = ProgressWindow()
+    pw.finish({"server": "steffen@192.168.21.105:/Datenpool/LinuxCNC/Sicherung/Mikron_cyclo_2026-12-20_113609.zip",
+               "dateien": 183, "groesse": 610_000})
+    pw.ok.setText(L("Weiter (3 s)", "Continue (3 s)"))
+    pw.w.show()
+    shot("sicherung_fertig", pw.w)
+    pw.w.close()
+    d = SettingsDialog(w, False, 11)
+    d.resize(900, 560)
+    for i in range(d.tabs.count()):
+        if d.tabs.tabText(i).replace("&", "") in ("Sicherung", "Backup"):
+            d.tabs.setCurrentIndex(i)
+    d.show()
+    shot("einstellungen_sicherung", d)
+    d.close()
+
+
+def screenshots(only_mde=False, only_backup=False):
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     os.environ["CYCLO_MACHINE"] = "mikron"
     home = tempfile.mkdtemp(prefix="cyclohelp")
@@ -160,6 +187,11 @@ def screenshots(only_mde=False):
         edit.setTextCursor(QTextCursor(edit.document().findBlockByNumber(n)))
         edit.centerCursor()
 
+    if only_backup:
+        sicherung_screenshots(w, shot, spin)
+        w.close()
+        shutil.rmtree(home, ignore_errors=True)
+        return
     if only_mde:
         mde_screenshots(w, shot, spin)
         w.close()
@@ -338,6 +370,7 @@ def screenshots(only_mde=False):
     dlg.show()
     shot("ausschalten", dlg)
     dlg.close()
+    sicherung_screenshots(w, shot, spin)
     # HAL-Plan (Beispieldaten), Signal verfolgt
     from cyclo.gui.halplan import HalPlanWindow
 
@@ -451,12 +484,16 @@ if __name__ == "__main__":
     ap.add_argument("--zyklen", action="store_true", help="nur Zyklenreferenz")
     ap.add_argument("--bilder", action="store_true", help="nur Bildschirmfotos")
     ap.add_argument("--mde", action="store_true", help="nur Bildschirmfotos MDE / Projekte")
+    ap.add_argument("--sicherung", action="store_true", help="nur Bildschirmfotos Datensicherung")
     ap.add_argument("--lang", default="de", help="Sprache: de (doc/hilfe) oder en (doc/help/en)")
     a = ap.parse_args()
     sys.path.insert(0, HERE)
     set_lang(a.lang)
     if a.mde:
         screenshots(only_mde=True)
+        sys.exit(0)
+    if a.sicherung:
+        screenshots(only_backup=True)
         sys.exit(0)
     if not a.bilder:
         cycles()

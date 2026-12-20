@@ -108,11 +108,36 @@ def backup_cmd(ini: str) -> list[str]:
     return [sys.executable, os.path.join(CYCLO_ROOT, "bin", "cyclo_backup.py"), "--ini", ini, "create", "--gui"]
 
 
+def question_box(win, server_path: str, last: dict):
+    """Frage „Maschinendaten jetzt sichern?“ (Box, Knopf Ja, Knopf Abbrechen)."""
+    import time
+
+    if last.get("t"):
+        days = (time.time() - last["t"]) / 86400
+        when = time.strftime("%d.%m.%Y %H:%M", time.localtime(last["t"]))
+        info = _t("Letzte Sicherung: {0} (vor {1} Tagen)").format(when, int(days)) if days >= 1 else \
+            _t("Letzte Sicherung: {0}").format(when)
+        if last.get("fehler"):
+            info += "\n" + _t("Achtung, mit Fehler: {0}").format(last["fehler"])
+    else:
+        info = _t("Bisher noch keine Sicherung.")
+    target = server_path or _t("nur lokal (kein Server eingetragen)")
+    box = QMessageBox(win)
+    box.setIcon(QMessageBox.Question)
+    box.setWindowTitle(_t("Sicherung"))
+    box.setText(_t("Maschinendaten jetzt sichern?"))
+    box.setInformativeText(_t("Nullpunkte, Werkzeuge, Tabellen, MDE, Programme und Einstellungen – nach dem Beenden "
+                              "von LinuxCNC, Ziel: {0}").format(target) + "\n\n" + info)
+    yes = box.addButton(_t("Ja, sichern"), QMessageBox.YesRole)
+    box.addButton(_t("Nein"), QMessageBox.NoRole)
+    cancel = box.addButton(_t("Abbrechen"), QMessageBox.RejectRole)
+    box.setDefaultButton(yes)
+    return box, yes, cancel
+
+
 def ask_backup(win, key) -> bool | None:
     """Fragen, ob gesichert werden soll. True/False, None = Ausschalten abbrechen.
     Ohne INI oder wenn für diese Aktion nicht gefragt wird: False."""
-    import time
-
     from .. import backup, prefs
 
     ini = win.ctrl.ini_path
@@ -124,27 +149,7 @@ def ask_backup(win, key) -> bool | None:
         return False
     if key not in cfg.ask:
         return False
-    last = backup.last_backup()
-    if last.get("t"):
-        days = (time.time() - last["t"]) / 86400
-        when = time.strftime("%d.%m.%Y %H:%M", time.localtime(last["t"]))
-        info = _t("Letzte Sicherung: {0} (vor {1} Tagen)").format(when, int(days)) if days >= 1 else \
-            _t("Letzte Sicherung: {0}").format(when)
-        if last.get("fehler"):
-            info += "\n" + _t("Achtung, mit Fehler: {0}").format(last["fehler"])
-    else:
-        info = _t("Bisher noch keine Sicherung.")
-    target = cfg.server_path or _t("nur lokal (kein Server eingetragen)")
-    box = QMessageBox(win)
-    box.setIcon(QMessageBox.Question)
-    box.setWindowTitle(_t("Sicherung"))
-    box.setText(_t("Maschinendaten jetzt sichern?"))
-    box.setInformativeText(_t("Nullpunkte, Werkzeuge, Tabellen, MDE, Programme und Einstellungen – nach dem Beenden "
-                              "von LinuxCNC, Ziel: {0}").format(target) + "\n\n" + info)
-    yes = box.addButton(_t("Ja, sichern"), QMessageBox.YesRole)
-    box.addButton(_t("Nein"), QMessageBox.NoRole)
-    cancel = box.addButton(_t("Abbrechen"), QMessageBox.RejectRole)
-    box.setDefaultButton(yes)
+    box, yes, cancel = question_box(win, cfg.server_path, backup.last_backup())
     box.exec_()
     if box.clickedButton() is cancel:
         return None

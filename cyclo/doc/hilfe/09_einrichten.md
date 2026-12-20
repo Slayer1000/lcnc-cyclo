@@ -599,6 +599,8 @@ sobald LinuxCNC beendet ist (erst dann stehen die Nullpunkte in der `.var` und d
 mit einem kleinen Fortschrittsfenster; danach wird wie gewählt heruntergefahren. Das Fenster nennt auch
 die letzte Sicherung.
 
+![Frage beim Ausschalten](bilder/sicherung_frage.png) ![Sicherung fertig](bilder/sicherung_fertig.png)
+
 Gesichert wird alles, was nach einem Plattentausch fehlen würde, als eine ZIP-Datei
 (`Mikron_cyclo_2026-12-20_173000.zip`):
 
@@ -621,6 +623,8 @@ Server, Benutzer und Schlüssel wie beim [Tauschlaufwerk](#tauschlaufwerk-server
 *Einstellungen → Sicherung*. Dort bleiben die letzten 30 Sicherungen dieser Maschine, ältere werden
 gelöscht. Ist kein Server eingetragen oder nicht erreichbar, meldet das Fenster das; die lokale Kopie ist
 trotzdem da.
+
+![Einstellungen → Sicherung](bilder/einstellungen_sicherung.png)
 
 ```ini
 [CYCLO_BACKUP]

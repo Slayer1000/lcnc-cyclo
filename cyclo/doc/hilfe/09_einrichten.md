@@ -591,6 +591,81 @@ sudo install -m 755 ~/lcnc-cyclo/cyclo/install/cyclo-session /usr/local/bin/cycl
 
 ![Ausschalten](bilder/ausschalten.png)
 
+## Datensicherung
+
+Wie am Voreinstellgerät fragt der Knopf **Aus** vor *Rechner herunterfahren*, *Rechner neu starten* und
+*LinuxCNC beenden*, ob die Maschinendaten gesichert werden sollen. Mit *Ja, sichern* läuft die Sicherung,
+sobald LinuxCNC beendet ist (erst dann stehen die Nullpunkte in der `.var` und die MDE-Datenbank ist frei),
+mit einem kleinen Fortschrittsfenster; danach wird wie gewählt heruntergefahren. Das Fenster nennt auch
+die letzte Sicherung.
+
+Gesichert wird alles, was nach einem Plattentausch fehlen würde, als eine ZIP-Datei
+(`Mikron_cyclo_2026-12-20_173000.zip`):
+
+| Teil im ZIP | Inhalt |
+|---|---|
+| `maschine/` | ganzer INI-Ordner: INI, HAL, Seiten, Makros, Nullpunkte (`*.var`), Werkzeugtabelle, Werkzeuge, Halter, Spannmittel, Schnittdaten, Werkzeugvermessung, Rückzugspunkte, MDE-Datenbank (`mde.sqlite`, konsistent kopiert), `mde_live.json` |
+| `extern/`, `home/…` | Dateien aus der INI außerhalb des INI-Ordners (z. B. `TOOL_DB` mit absolutem Pfad) |
+| `programme/` | `[DISPLAY] PROGRAM_PREFIX` und lokale `[CYCLO_FILES] ROOT` – Netzlaufwerke nicht, die liegen schon auf dem Server |
+| `arbeitsordner/` | `[CYCLO] WORK_DIR` (Bezugspunkt-Doku, MDI, Dateiablage, Papierkorb) |
+| `einstellungen/` | `~/.config/lcnc-cyclo` (Einstellungen, Sprache, Tauschlaufwerk) |
+| `home/` | `~/.xinitrc`, `~/.bash_profile`, `~/pac_sicherung`, eigene `INCLUDE`; `~/.ssh` nur mit `SSH = 1` |
+| `repo/` | nicht versionierte Dateien im Repo außerhalb des INI-Ordners, z. B. eigene Programme unter `nc_files/` |
+| `system/` | lesbare Systemdateien der Maschineninstallation: EtherCAT, Netz, Firewall, udev, Kiosk, fstab, apt-Quellen |
+| `info/` | Git-Stand samt lokaler Änderungen (`git_lokale_aenderungen.patch`), Paketliste, Kernel, Netz, EtherCAT-Teilnehmer, serielle Adapter, Einstellungen des PAC3100 |
+
+Dazu `manifest.json` (Herkunft, Größe und SHA-256 jeder Datei) und `WIEDERHERSTELLEN.txt`.
+
+Die ZIP-Datei bleibt lokal in `~/cyclo-sicherung` (die letzten 3) und geht per SSH/SFTP auf den Server –
+Server, Benutzer und Schlüssel wie beim [Tauschlaufwerk](#tauschlaufwerk-server-per-ssh), Ordner unter
+*Einstellungen → Sicherung*. Dort bleiben die letzten 30 Sicherungen dieser Maschine, ältere werden
+gelöscht. Ist kein Server eingetragen oder nicht erreichbar, meldet das Fenster das; die lokale Kopie ist
+trotzdem da.
+
+```ini
+[CYCLO_BACKUP]
+ASK = poweroff reboot lcnc_quit      # bei welchen Aktionen gefragt wird (auch lcnc_restart); nie = aus
+SERVER_PATH = /Datenpool/LinuxCNC/Sicherung   # oder Einstellungen → Sicherung
+KEEP = 30                            # Sicherungen auf dem Server
+LOCAL_DIR = ~/cyclo-sicherung
+LOCAL_KEEP = 3
+INCLUDE = ~/linuxcnc/configs/alt     # weitere Ordner/Dateien (mehrfach)
+EXCLUDE = *.stl                      # nicht mitsichern (mehrfach)
+SYSTEM = 1                           # Systemdateien
+SSH = 0                              # ~/.ssh (Vorgabe aus: private Schlüssel gehören nicht auf den Server)
+PAC = 1                              # Einstellungen des Energiezählers auslesen
+```
+
+Auf dem Kiosk-Rechner übernimmt `cyclo-session` die Sicherung; nach dem Update einmal neu installieren:
+`sudo install -m 755 ~/lcnc-cyclo/cyclo/install/cyclo-session /usr/local/bin/cyclo-session`.
+
+### Von Hand
+
+| Aufruf | Wirkung |
+|---|---|
+| `cyclo-backup create` | Sicherung jetzt (lokal + Server); `--nur-lokal`, `--ziel /media/usb` für einen USB-Stick |
+| `cyclo-backup files` | nur anzeigen, was gesichert würde |
+| `cyclo-backup list` | Sicherungen auf dem Server und lokal |
+| `cyclo-backup verify <zip>` | Prüfsummen kontrollieren |
+| `cyclo-backup restore <zip oder Name>` | zurückspielen; `--probe` zeigt nur an, `--nur maschine,programme` nur Teile |
+
+Die INI findet `cyclo-backup` über `/etc/default/lcnc-cyclo` (`CYCLO_INI`), sonst `--ini`. Läuft
+LinuxCNC, sind die Nullpunkte in der `.var` auf dem Stand des letzten Beendens.
+
+### Nach einem Plattentausch
+
+1. Debian 13 installieren (am einfachsten mit demselben Benutzernamen), Repo klonen und
+   `cyclo/install/install-maschine-debian13.sh` laufen lassen – das richtet EtherCAT, Netz, Firewall,
+   udev und Kiosk wieder ein. Den Git-Stand von damals nennt `WIEDERHERSTELLEN.txt`.
+2. Tauschlaufwerk einrichten (`cyclo-tauschlaufwerk …`, legt einen neuen SSH-Schlüssel an) oder die ZIP-Datei per USB-Stick kopieren.
+3. `cyclo-backup list` und `cyclo-backup restore <Name>` – holt die Datei vom Server, prüft die
+   Prüfsummen und schreibt alles an seinen Platz (anderer Benutzername: Pfade werden umgebogen; anderer
+   Maschinenordner: `--maschinenordner`). Vorhandene Dateien werden vorher in
+   `~/cyclo-sicherung/vor_wiederherstellung` gesichert.
+4. `cyclo-backup restore <Name> --system` schreibt zusätzlich die Systemdateien zurück (fragt nach sudo).
+   Meist ist das nach Schritt 1 nicht nötig; zum Vergleichen liegen sie in der ZIP unter `system/`.
+5. Steuerung starten und Nullpunkte, Werkzeuge und MDE kontrollieren.
+
 ## Eigene Seiten unter Status
 
 Anzeigen und Knöpfe der Maschine (früher pyvcp-Panels in Axis) kommen als **eigene Seiten** in den

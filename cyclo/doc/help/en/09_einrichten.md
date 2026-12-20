@@ -596,6 +596,80 @@ sudo install -m 755 ~/lcnc-cyclo/cyclo/install/cyclo-session /usr/local/bin/cycl
 
 ![Switching off](bilder/ausschalten.png)
 
+## Data backup
+
+Like on the tool presetter, the **Off** button asks before *Shut down computer*, *Restart computer* and
+*Quit LinuxCNC* whether the machine data should be backed up. With *Yes, back up* the backup runs as soon
+as LinuxCNC has shut down (only then are the datums written to the `.var` and the MDC database released),
+with a small progress window; afterwards the chosen action continues. The question also shows the last
+backup.
+
+Everything that would be missing after a disk replacement goes into one ZIP file
+(`Mikron_cyclo_2026-12-20_173000.zip`):
+
+| Part in the ZIP | Contents |
+|---|---|
+| `maschine/` | whole INI folder: INI, HAL, pages, macros, datums (`*.var`), tool table, tools, holders, fixtures, cutting data, tool measurement, retract points, MDC database (`mde.sqlite`, consistent copy), `mde_live.json` |
+| `extern/`, `home/…` | files named in the INI outside the INI folder (e.g. `TOOL_DB` with an absolute path) |
+| `programme/` | `[DISPLAY] PROGRAM_PREFIX` and local `[CYCLO_FILES] ROOT` – not network drives, they are on the server already |
+| `arbeitsordner/` | `[CYCLO] WORK_DIR` (datum notes, MDI, file store, trash) |
+| `einstellungen/` | `~/.config/lcnc-cyclo` (settings, language, exchange drive) |
+| `home/` | `~/.xinitrc`, `~/.bash_profile`, `~/pac_sicherung`, own `INCLUDE`; `~/.ssh` only with `SSH = 1` |
+| `repo/` | untracked files in the repo outside the INI folder, e.g. own programs under `nc_files/` |
+| `system/` | readable system files of the machine installation: EtherCAT, network, firewall, udev, kiosk, fstab, apt sources |
+| `info/` | Git state including local changes (`git_lokale_aenderungen.patch`), package list, kernel, network, EtherCAT slaves, serial adapters, PAC3100 settings |
+
+Plus `manifest.json` (origin, size and SHA-256 of every file) and `WIEDERHERSTELLEN.txt`.
+
+The ZIP stays locally in `~/cyclo-sicherung` (the last 3) and is sent to the server via SSH/SFTP – server,
+user and key as for the [exchange drive](#exchange-drive-server-via-ssh), folder under
+*Settings → Backup*. The last 30 backups of this machine are kept there, older ones are deleted. If no
+server is set or it cannot be reached, the window says so; the local copy is there anyway.
+
+```ini
+[CYCLO_BACKUP]
+ASK = poweroff reboot lcnc_quit      # actions that ask (lcnc_restart too); nie = off
+SERVER_PATH = /Datenpool/LinuxCNC/Sicherung   # or Settings → Backup
+KEEP = 30                            # backups on the server
+LOCAL_DIR = ~/cyclo-sicherung
+LOCAL_KEEP = 3
+INCLUDE = ~/linuxcnc/configs/old     # more folders/files (repeatable)
+EXCLUDE = *.stl                      # leave out (repeatable)
+SYSTEM = 1                           # system files
+SSH = 0                              # ~/.ssh (off by default: private keys don't belong on the server)
+PAC = 1                              # read the energy meter settings
+```
+
+On the kiosk computer `cyclo-session` runs the backup; reinstall it once after the update:
+`sudo install -m 755 ~/lcnc-cyclo/cyclo/install/cyclo-session /usr/local/bin/cyclo-session`.
+
+### By hand
+
+| Command | Effect |
+|---|---|
+| `cyclo-backup create` | back up now (local + server); `--nur-lokal`, `--ziel /media/usb` for a USB stick |
+| `cyclo-backup files` | only show what would be backed up |
+| `cyclo-backup list` | backups on the server and locally |
+| `cyclo-backup verify <zip>` | check the checksums |
+| `cyclo-backup restore <zip or name>` | restore; `--probe` only shows, `--nur maschine,programme` only parts |
+
+`cyclo-backup` finds the INI through `/etc/default/lcnc-cyclo` (`CYCLO_INI`), otherwise use `--ini`. While
+LinuxCNC runs, the datums in the `.var` are as of the last shutdown.
+
+### After a disk replacement
+
+1. Install Debian 13 (easiest with the same user name), clone the repo and run
+   `cyclo/install/install-maschine-debian13.sh` – it sets up EtherCAT, network, firewall, udev and kiosk
+   again. `WIEDERHERSTELLEN.txt` names the Git state of the backup.
+2. Set up the exchange drive (`cyclo-tauschlaufwerk …`, creates a new SSH key) or copy the ZIP from a USB stick.
+3. `cyclo-backup list` and `cyclo-backup restore <name>` – fetches the file from the server, checks the
+   checksums and puts everything back in place (different user name: paths are remapped; different
+   machine folder: `--maschinenordner`). Existing files are saved to
+   `~/cyclo-sicherung/vor_wiederherstellung` first.
+4. `cyclo-backup restore <name> --system` also writes back the system files (asks for sudo). Usually not
+   needed after step 1; for comparison they are in the ZIP under `system/`.
+5. Start the control and check datums, tools and MDC.
+
 ## Custom pages under Status
 
 Displays and buttons of the machine (formerly pyvcp panels in Axis) go into the *Status* workspace

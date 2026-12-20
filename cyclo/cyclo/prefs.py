@@ -106,6 +106,19 @@ def _options() -> list[Option]:
                   "liegen, Cyclo merkt sich Name, Größe und Zeit und holt sie erst nach einer Änderung wieder.")),
         Option("share_local", _t("Tauschlaufwerk"), _t("Lokaler Ordner für geholte Programme"), "",
                _t("Leer: Ordner „Tauschlaufwerk“ im Programmordner. Gefräst wird immer von dieser lokalen Kopie.")),
+        Option("backup_ask", _t("Sicherung"), _t("Beim Ausschalten fragen, ob gesichert werden soll"), True,
+               _t("Knopf „Aus“: Vor Herunterfahren, Neustart des Rechners und Beenden von LinuxCNC fragt Cyclo, "
+                  "ob die Maschinendaten gesichert werden sollen (Nullpunkte, Werkzeuge, Tabellen, MDE, "
+                  "Programme, Einstellungen). Die Sicherung läuft, nachdem LinuxCNC beendet ist, und landet als "
+                  "ZIP lokal in ~/cyclo-sicherung und auf dem Server. Bei welchen Aktionen gefragt wird: INI "
+                  "[CYCLO_BACKUP] ASK.")),
+        Option("backup_path", _t("Sicherung"), _t("Ordner auf dem Server"), "",
+               _t("z. B. /Datenpool/LinuxCNC/Sicherung – Server, Benutzer und Schlüssel wie beim Tauschlaufwerk. "
+                  "Leer: INI [CYCLO_BACKUP] SERVER_PATH; ist auch dort nichts eingetragen, wird nur lokal "
+                  "gesichert.")),
+        Option("backup_keep", _t("Sicherung"), _t("Sicherungen auf dem Server behalten"), 30,
+               _t("Ältere Sicherungen dieser Maschine werden auf dem Server gelöscht. 0 = alle behalten."),
+               minimum=0, maximum=1000),
         Option("presetter_auto", _t("Bedienung"), _t("Werkzeugvermessung automatisch einlesen"), False,
                _t("Aus (Vorgabe): Messdaten vom Voreinstellgerät (Ordner Werkzeugvermessung bzw. Server) werden "
                   "nur übernommen, wenn du in der Werkzeugverwaltung „Messwerte einlesen“ drückst oder M100 "

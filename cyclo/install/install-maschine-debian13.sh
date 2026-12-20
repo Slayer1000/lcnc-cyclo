@@ -1294,5 +1294,7 @@ Vor dem ersten Start an der Maschine:
 $( [ "$MESA" = 1 ] && echo "  4. Mesa in der HAL:  loadrt hm2_eth board_ip=\"$MESA_IP\"" )
 
 Danach: sudo reboot  -> Startbild -> Cyclo-Oberfläche.
+Nach einem Plattentausch: Daten zurück mit  cyclo-backup list  und  cyclo-backup restore <Name>
+  (vorher Tauschlaufwerk einrichten oder ZIP vom USB-Stick; Hilfe: Einrichten -> Datensicherung).
 Notausstieg: Strg+Alt+F2 oder SSH;  touch ~/.cyclo-kiosk-aus  schaltet den Autostart ab.
 EOF

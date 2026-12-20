@@ -342,6 +342,55 @@ the state):
 4. Remove network drives (SMB/NFS) from `/etc/fstab`.
 5. Put the interrupts of the house-LAN card on a core that is not isolated for real time.
 
+## Machine data collection (MDC)
+
+The `cyclo-mde` service reads a **Siemens SENTRON PAC3100** energy meter via Modbus RTU (RS485) and
+records the runs in `mde.sqlite` (view and booking: [MDC / Projects](06_tabellen.md)).
+It runs in user space at low priority, makes no network access and keeps recording without the
+meter (then without kWh).
+
+**Connection:** PAC connector X3 (Com, +/B, −/A) to a dedicated USB-RS485 adapter, preferably
+isolated; not on the drive's USS bus. On the PAC: Modbus RTU, address 126, 19200 baud, 8N2 (factory
+setting) and under SETTINGS > ENERGY COUNTER > ACTIVE ENERGY **IMPORT** (factory setting NET).
+
+```ini
+[HAL]
+HALCMD = loadusr -W cyclo-mde
+
+[MDE]
+PORT = /dev/serial/by-id/usb-FTDI_…-if00-port0   # stable adapter name
+ADDRESS = 126
+BAUD = 19200
+PARITY = N
+STOPBITS = 2
+DB = mde.sqlite        # relative to the INI
+PRICE_KWH = 0.28       # initial price, later under MDC / Projects → Energy price
+RATE_HOUR = 0          # machine hourly rate €/h (optional)
+SIM = 0                # 1 = simulated meter (sim machines)
+```
+
+HAL pins of the `cyclo-mde` component: `power-kw`, `meter-kwh`, `session-kwh`, `session-eur`,
+`comm-ok`, `comm-errors`, `run-kind` (0 off, 1 idle, 2 manual/MDI, 3 program).
+
+**Console tool `pac-tool`** (`--port …`; LinuxCNC may be running, except for `reset`):
+
+| Command | Effect |
+|---|---|
+| `show` | voltages, currents, power, meter readings and counting mode |
+| `watch` | power and meter reading continuously |
+| `dump [--json file]` | all measured values, counters, settings and device info in plain text |
+| `set <key> <value>` | change a setting (e.g. `set energiezaehlung Bezug`, `set i_invert 7`); backup to `~/pac_sicherung/` first, read back afterwards |
+| `reset energie\|minmax\|alles` | reset counters or min/max on the PAC to 0 |
+
+**Checking the wiring:** under load (e.g. spindle on) all three active powers in `dump` must be
+positive. If one phase is negative, its current transformer is reversed (`set i_invert …`, bit 0 = L1,
+1 = L2, 2 = L3). If two phases look wrong and their angle from active and reactive power is about
+120° off, two transformers are swapped – that can only be fixed by rewiring.
+
+**Starting over:** quit LinuxCNC, `pac-tool --port … reset alles`, then
+`cyclo-mde --ini machine.ini --reset-data` (deletes meter readings, runs and bookings after a backup
+copy; projects and energy prices are kept).
+
 ## SolidCraft (optional, CAD model)
 
 For the [CAD model](02_programmieren.md#cad-model-step) workspace Cyclo needs the command-line

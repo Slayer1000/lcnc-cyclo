@@ -3,7 +3,7 @@
 [← Contents](README.md)
 
 The **Tables** operating mode has the applications **Tool management**, **Pocket table**,
-**Cutting data** and **Datums**.
+**Holders**, **Fixtures**, **Cutting data**, **MDC / Projects** and **Datums**.
 
 ## Tool management
 
@@ -301,6 +301,63 @@ same tool again (same Fusion ID) updates the data; name, length, compensations a
 Storage: `schnittdaten.json` next to the tool database (`[CYCLO] CUT_DATA`).
 
 <a id="bezugspunkte"></a>
+
+## MDC / Projects
+
+Machine data collection (MDC) records, while LinuxCNC is running, what the machine is doing and how
+much electricity it draws. Runs can be booked to projects right away or later. The data is written by
+the `cyclo-mde` service (see [Setup](09_einrichten.md#machine-data-collection-mdc)); this page shows
+it and books it.
+
+### Runs
+
+![Runs](bilder/mde_laufzeiten.png)
+
+Each row is a section with start, kind, program, result, duration, kWh, cost and booked share:
+
+| Kind | Meaning |
+|---|---|
+| Program | program running (pauses are counted and shown separately) |
+| Manual/MDI | machine on, MDI or spindle by hand |
+| Idle | machine on, nothing happening (setting up, measuring) |
+| Off/E-stop | LinuxCNC running, machine off |
+| LinuxCNC off | energy between two starts, from the meter readings |
+
+For programs the file path, checksum (SHA-1), tools, tool changes and peak power are stored too.
+*finished* or *aborted* is estimated from the highest program line reached; an E-stop during a
+program always counts as aborted.
+
+* **Book to project:** select rows (Ctrl/Shift for several), choose a project, share in %
+  (e.g. 50 % to two projects), **work step** and remark. If the same file ran before, the project it
+  was last booked to is suggested.
+* **Remove booking:** delete the bookings of the selected rows.
+* Filters: *unbooked only*, *programs and manual/MDI only*, period in days.
+
+### Projects
+
+![Projects](bilder/mde_projekte.png)
+
+Fields: project number, description, client, customer number, supplier, order number, contact,
+part/drawing number, quantity, delivery date, status (open/closed) and remark. The table shows the
+booked hours, kWh and cost per project. **Export project** writes all booked runs as CSV
+(semicolon, decimal comma) for a spreadsheet.
+
+### Energy price
+
+Energy price in €/kWh and optionally a machine hourly rate in €/h, each with a **valid-from date**.
+Older runs keep the price that applied at the time. The hourly rate is only charged for program and
+manual/MDI (without pauses).
+
+### Power supply
+
+![Power supply](bilder/mde_stromversorgung.png)
+
+Read-only view of all energy meter values: voltages, currents, apparent, active and reactive power per
+phase and in total, power factor, frequency, maximum and minimum values, the current demand period
+and the meter readings. The service reads the values every 5 s, the view refreshes every 2 s. If the
+values are older than 20 s, *stale* is shown in red at the top.
+
+Storage: `mde.sqlite` next to the INI (`[MDE] DB`), current meter values in `mde_live.json` beside it.
 
 ## Datums
 

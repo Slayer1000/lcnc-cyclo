@@ -338,6 +338,56 @@ Damit Netzverkehr nie die Maschinenverbindung stört (`cyclo-tauschlaufwerk --ne
 4. Netzlaufwerke (SMB/NFS) aus `/etc/fstab` nehmen.
 5. Interrupts der Haus-LAN-Karte auf einen Kern legen, der nicht für die Echtzeit isoliert ist.
 
+## Maschinendatenerfassung (MDE)
+
+Der Dienst `cyclo-mde` liest einen Energiezähler **Siemens SENTRON PAC3100** über Modbus RTU (RS485)
+und protokolliert die Laufzeiten in `mde.sqlite` (Anzeige und Buchen: [MDE / Projekte](06_tabellen.md)).
+Er läuft im Userspace mit niedriger Priorität, greift nicht aufs Netz zu und protokolliert auch ohne
+Zähler weiter (dann ohne kWh).
+
+**Anschluss:** PAC-Stecker X3 (Com, +/B, −/A) an einen eigenen USB-RS485-Adapter, am besten galvanisch
+getrennt; nicht an den USS-Bus des Umrichters. Am PAC: Modbus RTU, Adresse 126, 19200 Baud, 8N2
+(Werkseinstellung) und unter EINSTELLUNGEN > ENERGIEZÄHLER > WIRKENERGIE **BEZUG** (Werkseinstellung
+SALDO).
+
+```ini
+[HAL]
+HALCMD = loadusr -W cyclo-mde
+
+[MDE]
+PORT = /dev/serial/by-id/usb-FTDI_…-if00-port0   # fester Name des Adapters
+ADDRESS = 126
+BAUD = 19200
+PARITY = N
+STOPBITS = 2
+DB = mde.sqlite        # relativ zur INI
+PRICE_KWH = 0.28       # Anfangspreis, später unter MDE / Projekte → Strompreis
+RATE_HOUR = 0          # Maschinenstundensatz €/h (optional)
+SIM = 0                # 1 = simulierter Zähler (Sim-Maschinen)
+```
+
+HAL-Pins der Komponente `cyclo-mde`: `power-kw`, `meter-kwh`, `session-kwh`, `session-eur`,
+`comm-ok`, `comm-errors`, `run-kind` (0 aus, 1 Leerlauf, 2 Hand/MDI, 3 Programm).
+
+**Konsolenwerkzeug `pac-tool`** (`--port …`, LinuxCNC darf laufen, außer bei `reset`):
+
+| Befehl | Wirkung |
+|---|---|
+| `show` | Spannungen, Ströme, Leistung, Zählerstände und Zählart |
+| `watch` | Leistung und Zählerstand fortlaufend |
+| `dump [--json datei]` | alle Messwerte, Zähler, Einstellungen und Geräteinfo im Klartext |
+| `set <schlüssel> <wert>` | Einstellung ändern (z. B. `set energiezaehlung Bezug`, `set i_invert 7`); vorher Sicherung nach `~/pac_sicherung/`, danach zurücklesen |
+| `reset energie\|minmax\|alles` | Zähler bzw. Min/Max am PAC auf 0 |
+
+**Prüfen der Verdrahtung:** Unter Last (z. B. Spindel an) müssen bei `dump` alle drei Wirkleistungen
+positiv sein. Ist eine Phase negativ, ist ihr Stromwandler verpolt (`set i_invert …`, Bit 0 = L1,
+1 = L2, 2 = L3). Sind zwei Phasen auffällig und ihr Winkel aus Wirk- und Blindleistung liegt etwa
+120° daneben, sind zwei Wandler vertauscht – das lässt sich nur durch Umklemmen beheben.
+
+**Neu anfangen:** LinuxCNC beenden, `pac-tool --port … reset alles`, dann
+`cyclo-mde --ini maschine.ini --reset-data` (löscht Zählerstände, Laufzeiten und Buchungen nach einer
+Sicherungskopie; Projekte und Strompreise bleiben).
+
 ## SolidCraft (optional, CAD-Modell)
 
 Für den Arbeitsbereich [CAD-Modell](02_programmieren.md#cad-modell-step) braucht Cyclo das

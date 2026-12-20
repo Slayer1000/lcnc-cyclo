@@ -11,6 +11,12 @@ concept: [cyclo/ARCHITEKTUR.en.md](cyclo/ARCHITEKTUR.en.md), open items:
 simulation machines (3 to 6 axes, turning, each with an example part):
 [configs/sim/cyclo](configs/sim/cyclo/).
 
+Try it out on Debian 13 (also WSL2), no GitHub account needed:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Slayer1000/lcnc-cyclo/master/cyclo/install/lcnc-cyclo-tester.sh | bash
+```
+
 LCNC-Cyclo is an independent project. HEIDENHAIN and TNC are trademarks of DR. JOHANNES HEIDENHAIN
 GmbH; there is no connection to it. Origin and scope:
 [cyclo/doc/help/en/11_hinweise.md](cyclo/doc/help/en/11_hinweise.md).
@@ -25,6 +31,12 @@ Konzept: [cyclo/ARCHITEKTUR.md](cyclo/ARCHITEKTUR.md), offene Punkte: [cyclo/TOD
 Bedienungshilfe: [cyclo/doc/hilfe](cyclo/doc/hilfe/README.md)
 ([PDF](cyclo/doc/LCNC-Cyclo_Hilfe_DE.pdf)), Simulationsmaschinen (3 bis 6 Achsen,
 Drehen, je mit Beispielteil): [configs/sim/cyclo](configs/sim/cyclo/).
+
+Ausprobieren unter Debian 13 (auch WSL2), ohne GitHub-Konto:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Slayer1000/lcnc-cyclo/master/cyclo/install/lcnc-cyclo-tester.sh | bash
+```
 
 LCNC-Cyclo ist ein unabhängiges Projekt. HEIDENHAIN und TNC sind Marken der DR. JOHANNES HEIDENHAIN
 GmbH; es besteht keine Verbindung zu ihr. Herkunft und Abgrenzung:

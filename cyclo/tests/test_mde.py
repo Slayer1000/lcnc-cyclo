@@ -45,6 +45,19 @@ def test_pac_reads_sim_and_integrates_energy():
     assert pac.read().kwh_import == pytest.approx(13.6, rel=1e-4)
 
 
+def test_partial_value_rejected_like_real_pac():
+    # Der echte PAC3100 antwortet mit Ausnahme 2, wenn man nur 2 der 4 Register eines Doubles liest
+    bus = modbus.ModbusRtu(SimPort(), retries=0)
+    with pytest.raises(modbus.ModbusError, match="Ausnahme 2"):
+        bus.read_float(801)
+    assert bus.read_double(801) > 0
+
+
+def test_energy_mode():
+    pac = Pac3100(modbus.ModbusRtu(SimPort()))
+    assert pac.energy_mode() == ("Bezug", "Saldo")
+
+
 def test_wrong_address_times_out():
     port = SimPort(addr=5)
     port.read = lambda n, _r=port.read: _r(n)

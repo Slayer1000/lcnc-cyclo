@@ -609,7 +609,8 @@ Gesichert wird alles, was nach einem Plattentausch fehlen würde, als eine ZIP-D
 | `programme/` | `[DISPLAY] PROGRAM_PREFIX` und lokale `[CYCLO_FILES] ROOT` – Netzlaufwerke nicht, die liegen schon auf dem Server |
 | `arbeitsordner/` | `[CYCLO] WORK_DIR` (Bezugspunkt-Doku, MDI, Dateiablage, Papierkorb) |
 | `einstellungen/` | `~/.config/lcnc-cyclo` (Einstellungen, Sprache, Tauschlaufwerk) |
-| `home/` | `~/.ssh` (Schlüssel fürs Tauschlaufwerk), `~/.xinitrc`, `~/.bash_profile`, `~/pac_sicherung`, eigene `INCLUDE` |
+| `home/` | `~/.xinitrc`, `~/.bash_profile`, `~/pac_sicherung`, eigene `INCLUDE`; `~/.ssh` nur mit `SSH = 1` |
+| `repo/` | nicht versionierte Dateien im Repo außerhalb des INI-Ordners, z. B. eigene Programme unter `nc_files/` |
 | `system/` | lesbare Systemdateien der Maschineninstallation: EtherCAT, Netz, Firewall, udev, Kiosk, fstab, apt-Quellen |
 | `info/` | Git-Stand samt lokaler Änderungen (`git_lokale_aenderungen.patch`), Paketliste, Kernel, Netz, EtherCAT-Teilnehmer, serielle Adapter, Einstellungen des PAC3100 |
 
@@ -631,7 +632,7 @@ LOCAL_KEEP = 3
 INCLUDE = ~/linuxcnc/configs/alt     # weitere Ordner/Dateien (mehrfach)
 EXCLUDE = *.stl                      # nicht mitsichern (mehrfach)
 SYSTEM = 1                           # Systemdateien
-SSH = 1                              # ~/.ssh
+SSH = 0                              # ~/.ssh (Vorgabe aus: private Schlüssel gehören nicht auf den Server)
 PAC = 1                              # Einstellungen des Energiezählers auslesen
 ```
 
@@ -656,7 +657,7 @@ LinuxCNC, sind die Nullpunkte in der `.var` auf dem Stand des letzten Beendens.
 1. Debian 13 installieren (am einfachsten mit demselben Benutzernamen), Repo klonen und
    `cyclo/install/install-maschine-debian13.sh` laufen lassen – das richtet EtherCAT, Netz, Firewall,
    udev und Kiosk wieder ein. Den Git-Stand von damals nennt `WIEDERHERSTELLEN.txt`.
-2. Tauschlaufwerk einrichten (`cyclo-tauschlaufwerk …`) oder die ZIP-Datei per USB-Stick kopieren.
+2. Tauschlaufwerk einrichten (`cyclo-tauschlaufwerk …`, legt einen neuen SSH-Schlüssel an) oder die ZIP-Datei per USB-Stick kopieren.
 3. `cyclo-backup list` und `cyclo-backup restore <Name>` – holt die Datei vom Server, prüft die
    Prüfsummen und schreibt alles an seinen Platz (anderer Benutzername: Pfade werden umgebogen; anderer
    Maschinenordner: `--maschinenordner`). Vorhandene Dateien werden vorher in

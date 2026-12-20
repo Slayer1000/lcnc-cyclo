@@ -12,8 +12,10 @@ Gesichert wird (Pfade aus der Maschinen-INI, ``~`` = Benutzer der Steuerung):
                     (Netzlaufwerke nicht – die liegen schon auf dem Server)
 ``arbeitsordner/``  ``[CYCLO] WORK_DIR`` (Bezugspunkt-Doku, MDI, Dateiablage, Papierkorb)
 ``einstellungen/``  ``~/.config/lcnc-cyclo`` (persönliche Einstellungen, Sprache, Tauschlaufwerk)
-``home/``           ``~/.ssh`` (Schlüssel fürs Tauschlaufwerk), ``~/.xinitrc``, ``~/pac_sicherung``,
-                    zusätzliche ``[CYCLO_BACKUP] INCLUDE``
+``home/``           ``~/.xinitrc``, ``~/pac_sicherung``, zusätzliche ``[CYCLO_BACKUP] INCLUDE``;
+                    ``~/.ssh`` nur mit ``SSH = 1`` (private Schlüssel, Vorgabe aus)
+``repo/``           nicht versionierte Dateien im Repo außerhalb des INI-Ordners (z. B. eigene
+                    Programme unter ``nc_files/``)
 ``system/``         lesbare Systemdateien der Maschineninstallation (EtherCAT, Netz, Firewall,
                     udev, Kiosk) – zur Kontrolle und zum Zurückschreiben mit ``--system``
 ``info/``           Git-Stand des Repos samt lokaler Änderungen (Patch), Paketliste, Kernel,
@@ -37,7 +39,7 @@ SSH/SFTP auf dem Server (Zugang wie beim Tauschlaufwerk, Ordner ``backup_path`` 
     INCLUDE = ~/linuxcnc/configs/alt   # weitere Ordner/Dateien (mehrfach)
     EXCLUDE = *.stl                    # Muster, die nicht mitkommen (mehrfach)
     SYSTEM = 1                         # Systemdateien mitsichern
-    SSH = 1                            # ~/.ssh mitsichern
+    SSH = 0                            # ~/.ssh mitsichern (Vorgabe aus: private Schlüssel)
     PAC = 1                            # Einstellungen des Energiezählers auslesen
 """
 
@@ -133,7 +135,7 @@ class Config:
     include: list = field(default_factory=list)
     exclude: list = field(default_factory=list)
     system: bool = True
-    ssh: bool = True
+    ssh: bool = False
     pac: bool = True
 
 
@@ -170,7 +172,7 @@ def config(ini: Ini, get=None) -> Config:
         include=ini.all(s, "INCLUDE"),
         exclude=ini.all(s, "EXCLUDE"),
         system=_bool(ini.get(s, "SYSTEM")),
-        ssh=_bool(ini.get(s, "SSH")),
+        ssh=_bool(ini.get(s, "SSH"), default=False),
         pac=_bool(ini.get(s, "PAC")),
     )
 
@@ -362,7 +364,17 @@ class Collector:
                 self.skipped.append(f"fehlt (INCLUDE): {full}")
             elif not self.covered(full):
                 self.add_tree(full, self._home_arc(full), "home")
-        # 6. Systemdateien
+        # 6. Nicht versionierte Dateien im Repo (eigene Programme, CAD-Dateien …), die sonst nirgends dabei sind
+        root = repo_root(ini.dir)
+        if root:
+            out = _cmd(["git", "-C", root, "ls-files", "--others", "--exclude-standard", "-z"], timeout=30)
+            for rel in sorted(filter(None, out.split("\0"))):
+                full = os.path.join(root, rel)
+                name = os.path.basename(rel)
+                if self.covered(full) or self._excluded(name, rel) or "/__pycache__/" in "/" + rel:
+                    continue
+                self.add_file(full, "repo/" + rel, "repo")
+        # 7. Systemdateien
         if self.cfg.system:
             import glob
 
@@ -853,7 +865,7 @@ def main(argv=None) -> int:
     r.add_argument("zip")
     r.add_argument("--system", action="store_true", help="auch Systemdateien unter /etc (sudo)")
     r.add_argument("--nur", help="nur diese Teile, z. B. maschine,programme (Teile: maschine extern programme "
-                                 "arbeitsordner einstellungen home)")
+                                 "arbeitsordner einstellungen home repo)")
     r.add_argument("--maschinenordner", help="INI-Ordner liegt jetzt woanders")
     r.add_argument("--probe", action="store_true", help="nur anzeigen, nichts schreiben")
     r.add_argument("--yes", action="store_true", help="ohne Rückfrage")

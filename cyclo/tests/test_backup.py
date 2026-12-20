@@ -8,6 +8,7 @@ import sys
 import zipfile
 from types import SimpleNamespace
 
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
@@ -90,12 +91,44 @@ def test_collect_everything_needed(mach):
     for a in ("maschine/5axis.var", "maschine/5axis.tbl", "maschine/Mikron.ini", "maschine/macros/428remap.ngc",
               "maschine/Werkzeugvermessung/T1.xml", "maschine/mde.sqlite", "maschine/mde_live.json",
               "home/daten/werkzeuge.json", "home/daten/halter.json", "programme/TEIL.h",
-              "arbeitsordner/preset_doc.json", "einstellungen/einstellungen.json", "home/.ssh/id_ed25519"):
+              "arbeitsordner/preset_doc.json", "einstellungen/einstellungen.json"):
         assert a in arcs, a
+    assert not any(a.startswith("home/.ssh") for a in arcs)     # private Schlüssel nur mit SSH = 1
     assert arcs["maschine/mde.sqlite"].sqlite
     assert not any("__pycache__" in a or a.endswith(".stl") or "-wal" in a for a in arcs)
     assert not any("gross.ngc" in a for a in arcs)          # Netzlaufwerk bleibt auf dem Server
     assert any("Netzlaufwerk" in s for s in col.skipped)
+
+
+def test_ssh_only_when_enabled(mach, tmp_path):
+    cfg = bk.Config(system=False, pac=False, ssh=True)
+    p, _ = bk.create(mach.ini, out_dir=str(tmp_path), cfg=cfg, home=str(mach.home), with_info=False)
+    home2 = tmp_path / "neu"
+    _, plan = bk.plan_restore(p, home=str(home2))
+    bk.restore(p, plan)
+    assert oct(os.stat(home2 / ".ssh" / "id_ed25519").st_mode & 0o777) == "0o600"
+    assert bk.config(bk.Ini(mach.ini)).ssh is False
+
+
+def test_untracked_repo_files(mach, tmp_path):
+    import subprocess
+
+    repo = mach.home / "lcnc-cyclo"
+    g = ["git", "-C", str(repo), "-c", "user.email=a@b", "-c", "user.name=t"]
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    (repo / ".gitignore").write_text("*.o\n")
+    (repo / "README").write_text("x")
+    subprocess.run(g + ["add", ".gitignore", "README"], check=True)
+    subprocess.run(g + ["commit", "-qm", "x"], check=True)
+    (repo / "nc_files" / "CAD_CAM").mkdir(parents=True)
+    (repo / "nc_files" / "CAD_CAM" / "teil.step").write_text("ISO")
+    (repo / "x.o").write_text("bin")
+    ini = bk.Ini(mach.ini)
+    col = bk.Collector(ini, NO_SYS, home=str(mach.home), mounts=mach.mounts)
+    arcs = {i.arc for i in col.collect()}
+    assert "repo/nc_files/CAD_CAM/teil.step" in arcs
+    assert "repo/x.o" not in arcs and "repo/README" not in arcs
+    assert not any(a.startswith("repo/maschinen/") for a in arcs)   # schon unter maschine/
 
 
 def test_config_prefs_before_ini(mach):
@@ -132,7 +165,7 @@ def test_create_verify_restore_roundtrip(mach, tmp_path):
     assert (home2 / "daten" / "werkzeuge.json").exists()
     assert (home2 / "linuxcnc" / "nc_files" / "TEIL.h").exists()
     assert (home2 / ".config" / "lcnc-cyclo" / "einstellungen.json").exists()
-    assert oct(os.stat(home2 / ".ssh" / "id_ed25519").st_mode & 0o777) == "0o600"
+    assert not (home2 / ".ssh").exists()
 
     # nur ein Teil, Maschinenordner an anderer Stelle
     other = tmp_path / "anders"

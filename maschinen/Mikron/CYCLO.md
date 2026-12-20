@@ -28,8 +28,8 @@ Schraubstock.
 
 **Datensicherung:** Knopf *Aus* fragt vor Herunterfahren, Neustart und Beenden, ob gesichert werden
 soll (`[CYCLO_BACKUP]`, Hilfe *Einrichten → Datensicherung*). Die ZIP enthält den ganzen Ordner hier samt
-Nullpunkten, Werkzeugen, Tabellen und `mde.sqlite`, dazu Programme, Einstellungen, `~/.ssh` und die
-Systemdateien. Nach einem Plattentausch: Installationsskript, dann `cyclo-backup restore <Name>`.
+Nullpunkten, Werkzeugen, Tabellen und `mde.sqlite`, dazu Programme, Einstellungen, nicht versionierte Dateien im Repo und die
+Systemdateien (`~/.ssh` nur mit `SSH = 1`). Nach einem Plattentausch: Installationsskript, dann `cyclo-backup restore <Name>`.
 
 Ablagen unter *Dateien*: Programme (`~/linuxcnc/nc_files`), Server (`/mnt/datenpool/NC_Files`, siehe
 `[CYCLO_FILES]`) und die mitgelieferten Beispiele.

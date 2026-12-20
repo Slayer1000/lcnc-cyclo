@@ -614,7 +614,8 @@ Everything that would be missing after a disk replacement goes into one ZIP file
 | `programme/` | `[DISPLAY] PROGRAM_PREFIX` and local `[CYCLO_FILES] ROOT` – not network drives, they are on the server already |
 | `arbeitsordner/` | `[CYCLO] WORK_DIR` (datum notes, MDI, file store, trash) |
 | `einstellungen/` | `~/.config/lcnc-cyclo` (settings, language, exchange drive) |
-| `home/` | `~/.ssh` (key for the exchange drive), `~/.xinitrc`, `~/.bash_profile`, `~/pac_sicherung`, own `INCLUDE` |
+| `home/` | `~/.xinitrc`, `~/.bash_profile`, `~/pac_sicherung`, own `INCLUDE`; `~/.ssh` only with `SSH = 1` |
+| `repo/` | untracked files in the repo outside the INI folder, e.g. own programs under `nc_files/` |
 | `system/` | readable system files of the machine installation: EtherCAT, network, firewall, udev, kiosk, fstab, apt sources |
 | `info/` | Git state including local changes (`git_lokale_aenderungen.patch`), package list, kernel, network, EtherCAT slaves, serial adapters, PAC3100 settings |
 
@@ -635,7 +636,7 @@ LOCAL_KEEP = 3
 INCLUDE = ~/linuxcnc/configs/old     # more folders/files (repeatable)
 EXCLUDE = *.stl                      # leave out (repeatable)
 SYSTEM = 1                           # system files
-SSH = 1                              # ~/.ssh
+SSH = 0                              # ~/.ssh (off by default: private keys don't belong on the server)
 PAC = 1                              # read the energy meter settings
 ```
 
@@ -660,7 +661,7 @@ LinuxCNC runs, the datums in the `.var` are as of the last shutdown.
 1. Install Debian 13 (easiest with the same user name), clone the repo and run
    `cyclo/install/install-maschine-debian13.sh` – it sets up EtherCAT, network, firewall, udev and kiosk
    again. `WIEDERHERSTELLEN.txt` names the Git state of the backup.
-2. Set up the exchange drive (`cyclo-tauschlaufwerk …`) or copy the ZIP from a USB stick.
+2. Set up the exchange drive (`cyclo-tauschlaufwerk …`, creates a new SSH key) or copy the ZIP from a USB stick.
 3. `cyclo-backup list` and `cyclo-backup restore <name>` – fetches the file from the server, checks the
    checksums and puts everything back in place (different user name: paths are remapped; different
    machine folder: `--maschinenordner`). Existing files are saved to

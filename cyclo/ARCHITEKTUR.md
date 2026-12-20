@@ -99,6 +99,12 @@ ihren Signalen verbunden) oder beendet LinuxCNC; ein Hilfsprozess wartet auf das
 LinuxCNC/den Rechner neu bzw. fährt ihn herunter. `lcnc-cyclo-start` zeigt vor `linuxcnc` optional den
 Schritt aus `[CYCLO_START]` (Hinweis, Prüfbefehl).
 
+**Datensicherung** (`backup.py`, `bin/cyclo_backup.py` → `cyclo-backup`): *Aus* fragt vor Herunterfahren,
+Neustart und Beenden; gesichert wird erst nach dem Ende von LinuxCNC (Hilfsprozess bzw. Zeile `backup` in
+der Auftragsdatei von `cyclo-session`), weil LinuxCNC die `.var` beim Beenden schreibt. Eine ZIP mit
+Manifest (Quelle, SHA-256), lokal und per `netshare` (SFTP) auf den Server; `restore` biegt Home und
+Maschinenordner um, Systemdateien nur mit `--system` über sudo.
+
 Warum eigenständiges PyQt5 statt qtvcp-Screen: Der Steuerungsaufbau (Betriebsart → Anwendungen →
 frei kombinierbare Arbeitsbereiche) passt schlecht in eine feste `.ui`-Datei. Die Oberfläche
 spricht nur mit `backend.Backend`; dadurch läuft sie auch ohne LinuxCNC (`--mock`) und ist

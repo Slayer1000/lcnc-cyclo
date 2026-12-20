@@ -26,6 +26,11 @@ Bereich *Aufspannung* „Dieses Spannmittel ist aufgespannt“ anhaken und die *
 Mitte, Auflage) samt Drehung von Hand eintragen. Danach rechnet die Kollisionsprüfung mit dem
 Schraubstock.
 
+**Datensicherung:** Knopf *Aus* fragt vor Herunterfahren, Neustart und Beenden, ob gesichert werden
+soll (`[CYCLO_BACKUP]`, Hilfe *Einrichten → Datensicherung*). Die ZIP enthält den ganzen Ordner hier samt
+Nullpunkten, Werkzeugen, Tabellen und `mde.sqlite`, dazu Programme, Einstellungen, `~/.ssh` und die
+Systemdateien. Nach einem Plattentausch: Installationsskript, dann `cyclo-backup restore <Name>`.
+
 Ablagen unter *Dateien*: Programme (`~/linuxcnc/nc_files`), Server (`/mnt/datenpool/NC_Files`, siehe
 `[CYCLO_FILES]`) und die mitgelieferten Beispiele.
 

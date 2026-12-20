@@ -15,10 +15,10 @@ G-code.
 3. [Simulation](03_simulation.md) – lines, material removal, machine, checks, target/actual comparison
 4. [Manual operation](04_manuell.md) – jogging, referencing, setting datums, probing, MDI in dialog and G-code, AMC (Automated Machine Calibration: kinematics on the calibration sphere)
 5. [Program run](05_programmlauf.md) – select program, NC start, single block, stop
-6. [Tables](06_tabellen.md) – tool management (with cutting values per tool, import DIN 4000/Fusion, tool presetting), pocket table, cutting data, datum table
+6. [Tables](06_tabellen.md) – tool management (with cutting values per tool, import DIN 4000/Fusion, tool presetting), pocket table, cutting data, MDC / projects (runs, energy cost, project booking), datum table
 7. [Cycles](07_zyklen.md) – all implemented cycles with picture and parameters
 8. [Dialog commands and G-code](08_dialog.md) – what is translated into LinuxCNC and how
-9. [Setup](09_einrichten.md) – start, step before start, switching off, custom pages under Status, INI entries, simulation service on an additional computer
+9. [Setup](09_einrichten.md) – start, step before start, switching off, custom pages under Status, INI entries, machine data collection (energy meter), simulation service on an additional computer
 10. [Machine keyboard TE 420](10_tastatur.md) – matrix keyboard via Arduino Giga: USB keyboard + control function keys, potentiometers, keyboard test
 11. [About LCNC-Cyclo](11_hinweise.md) – origin, what is translated, trademarks
 

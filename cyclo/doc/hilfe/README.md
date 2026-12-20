@@ -15,10 +15,10 @@ unverändert LinuxCNC mit echtem G-Code.
 3. [Simulation](03_simulation.md) – Linien, Abtrag, Maschine, Prüfungen, Soll-Ist-Vergleich
 4. [Manueller Betrieb](04_manuell.md) – Tippen, Referenzieren, Bezugspunkt setzen, Antasten, MDI in Dialog und G-Code, AMC (Automated Machine Calibration: Kinematik an der Messkugel)
 5. [Programmlauf](05_programmlauf.md) – Programm wählen, NC-Start, Einzelsatz, Stopp
-6. [Tabellen](06_tabellen.md) – Werkzeugverwaltung (mit Schnittwerten je Werkzeug, Import DIN 4000/Fusion, Werkzeugvermessung), Platztabelle, Schnittdaten, Bezugspunkttabelle
+6. [Tabellen](06_tabellen.md) – Werkzeugverwaltung (mit Schnittwerten je Werkzeug, Import DIN 4000/Fusion, Werkzeugvermessung), Platztabelle, Schnittdaten, MDE / Projekte (Laufzeiten, Stromkosten, Projektbuchung), Bezugspunkttabelle
 7. [Zyklen](07_zyklen.md) – alle umgesetzten Zyklen mit Bild und Parametern
 8. [Dialog-Befehle und G-Code](08_dialog.md) – was wie in LinuxCNC übersetzt wird
-9. [Einrichten](09_einrichten.md) – Start, Schritt vor dem Start, Ausschalten, eigene Seiten unter Status, INI-Einträge, Simulationsdienst auf einem Zusatzrechner
+9. [Einrichten](09_einrichten.md) – Start, Schritt vor dem Start, Ausschalten, eigene Seiten unter Status, INI-Einträge, Maschinendatenerfassung (Energiezähler), Simulationsdienst auf einem Zusatzrechner
 10. [Maschinentastatur TE 420](10_tastatur.md) – Matrixtastatur über Arduino Giga: USB-Tastatur + Steuerungs-Funktionstasten, Potis, Tastaturtest
 11. [Über LCNC-Cyclo](11_hinweise.md) – Herkunft, was übersetzt wird, Marken
 

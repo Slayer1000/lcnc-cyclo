@@ -299,7 +299,7 @@ niedriger Priorität und begrenzter Bandbreite, und nur im Stillstand.
 Voraussetzung: SSH-Zugang zum Server (Linux-Server: Paket `openssh-server`) und dort GNU `find`.
 
 ```bash
-cyclo-tauschlaufwerk steffen@192.168.21.105:/Datenpool/LinuxCNC/NC_Files
+cyclo-tauschlaufwerk cnc@192.168.1.10:/Datenpool/LinuxCNC/NC_Files
 ```
 
 Das Skript legt bei Bedarf einen SSH-Schlüssel an, überträgt ihn einmalig (dabei wird einmal das
@@ -321,8 +321,8 @@ auch in der INI:
 
 ```ini
 [CYCLO]
-SHARE_HOST = 192.168.21.105
-SHARE_USER = steffen
+SHARE_HOST = 192.168.1.10
+SHARE_USER = cnc
 SHARE_PATH = /Datenpool/LinuxCNC/NC_Files
 ```
 
@@ -477,7 +477,7 @@ Das Skript lässt sich jederzeit erneut starten; vorhandene Konfiguration und Sc
 An der Steuerung unter *Einstellungen → Simulation*:
 
 * *Abtragssimulation rechnen*: **Im Simulationsdienst cyclo-simd**
-* *Adresse des Simulationsdienstes*: die vom Skript angezeigte Adresse, z. B. `ws://192.168.21.50:8765`
+* *Adresse des Simulationsdienstes*: die vom Skript angezeigte Adresse, z. B. `ws://192.168.1.20:8765`
 * *Zugangsschlüssel des Simulationsdienstes*: der angezeigte Schlüssel
   (auf dem Zusatzrechner jederzeit: `sudo cat /etc/cyclo-simd/schluessel`)
 * *Qualität im Dienst*: **Automatisch** übernimmt die Empfehlung aus dem Leistungstest; *Normal*,
@@ -501,7 +501,7 @@ Rechenleistung neu messen (z. B. nach Einbau einer Grafikkarte), danach den Dien
 Vom Steuerungsrechner aus, wenn dort cyclo-simd geklont ist:
 
     python3 -m cyclo_simd senden examples/auftrag_taschen.json \
-        --adresse ws://192.168.21.50:8765 --schluessel …
+        --adresse ws://192.168.1.20:8765 --schluessel …
 
 ### Aktualisieren
 

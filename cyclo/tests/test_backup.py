@@ -238,7 +238,7 @@ class Server:
 
 def test_upload_and_server_prune(mach, tmp_path):
     srv = Server()
-    share = ns.Share(host="192.168.21.105", user="steffen", path=str(tmp_path / "srv" / "Sicherung"))
+    share = ns.Share(host="192.168.1.10", user="cnc", path=str(tmp_path / "srv" / "Sicherung"))
     sent = []
     for i in range(3):
         p, _ = bk.create(mach.ini, out_dir=str(tmp_path / "lokal"), cfg=NO_SYS, home=str(mach.home),

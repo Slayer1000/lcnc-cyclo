@@ -81,9 +81,9 @@ def test_parse_address(monkeypatch):
     monkeypatch.setenv("XDG_RUNTIME_DIR", "/run/user/1000")
     assert remote.parse_address("") == ("unix", "/run/user/1000/cyclo-simd.sock")
     assert remote.parse_address("unix:/run/cyclo-simd/s.sock") == ("unix", "/run/cyclo-simd/s.sock")
-    assert remote.parse_address(" ws://192.168.21.50:8765 ") == ("ws", "ws://192.168.21.50:8765")
+    assert remote.parse_address(" ws://192.168.1.20:8765 ") == ("ws", "ws://192.168.1.20:8765")
     with pytest.raises(ValueError):
-        remote.parse_address("http://192.168.21.50:8765")
+        remote.parse_address("http://192.168.1.20:8765")
 
 
 def delta_frames(job, zmap, stock):

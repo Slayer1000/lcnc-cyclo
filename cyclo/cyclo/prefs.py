@@ -78,7 +78,7 @@ def _options() -> list[Option]:
                   "mit Umschalt oder Strg im Eilgang. Mit gewählter Schrittweite je Tastendruck ein Schritt. "
                   "Nicht, während ein Eingabefeld den Fokus hat.")),
         Option("share_host", _t("Tauschlaufwerk"), _t("Server (IP-Adresse)"), "",
-               _t("Server mit den NC-Programmen, am besten als IP (z. B. 192.168.21.105) – dann sucht der "
+               _t("Server mit den NC-Programmen, am besten als IP (z. B. 192.168.1.10) – dann sucht der "
                   "Rechner nicht per Broadcast nach dem Namen. Leer: Tauschlaufwerk aus (bzw. INI [CYCLO] "
                   "SHARE_HOST). Einrichten samt SSH-Schlüssel: Befehl cyclo-tauschlaufwerk.")),
         Option("share_user", _t("Tauschlaufwerk"), _t("Benutzer auf dem Server"), "", _t("SSH-Benutzer; leer: INI SHARE_USER bzw. "
@@ -154,7 +154,7 @@ def _options() -> list[Option]:
         Option("sim_service_address", _t("Simulation"), _t("Adresse des Simulationsdienstes"), "",
                _t("Dienst auf diesem Rechner: Pfad zu seinem Socket, z. B. /run/cyclo-simd/cyclo-simd.sock; leer = "
                   "Standard ($XDG_RUNTIME_DIR/cyclo-simd.sock). Dienst auf einem anderen Rechner im Haus-LAN: "
-                  "ws://rechner:port, z. B. ws://192.168.21.50:8765.")),
+                  "ws://rechner:port, z. B. ws://192.168.1.20:8765.")),
         Option("sim_service_token", _t("Simulation"), _t("Zugangsschlüssel des Simulationsdienstes"), "",
                _t("Nur für einen Dienst im Netz (ws://…): derselbe Schlüssel wie beim Dienst "
                   "(python3 -m cyclo_simd schluessel). Leer, wenn der Dienst keinen verlangt.")),

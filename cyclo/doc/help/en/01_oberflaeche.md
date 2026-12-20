@@ -80,7 +80,7 @@ status line at the bottom and stay in the list behind the **bell** in the inform
     reduces very fine grids so it stays responsive; the status line shows the computed grid.
   - *Simulation service address*: service on this computer – path to its socket, empty = default
     (`$XDG_RUNTIME_DIR/cyclo-simd.sock`). Service on an additional computer or server in the local
-    network – `ws://host:port`, e.g. `ws://192.168.21.50:8765`.
+    network – `ws://host:port`, e.g. `ws://192.168.1.20:8765`.
   - *Simulation service access key*: only for a service on the network; the same key as configured
     for the service. Setting up the additional computer: [simulation service](09_einrichten.md#simulation-service-optional-additional-computer).
   - **Test connection**: connects with the values entered (even if not saved yet) and shows the

@@ -304,7 +304,7 @@ priority and limited bandwidth, and only while the machine is idle.
 Requirement: SSH access to the server (Linux server: package `openssh-server`) with GNU `find`.
 
 ```bash
-cyclo-tauschlaufwerk steffen@192.168.21.105:/Datenpool/LinuxCNC/NC_Files
+cyclo-tauschlaufwerk cnc@192.168.1.10:/Datenpool/LinuxCNC/NC_Files
 ```
 
 The script creates an SSH key if needed, transfers it once (asking once for the password of the
@@ -324,8 +324,8 @@ button **Test connection**. For all users of the machine it also works in the IN
 
 ```ini
 [CYCLO]
-SHARE_HOST = 192.168.21.105
-SHARE_USER = steffen
+SHARE_HOST = 192.168.1.10
+SHARE_USER = cnc
 SHARE_PATH = /Datenpool/LinuxCNC/NC_Files
 ```
 
@@ -481,7 +481,7 @@ The script can be run again at any time; the existing configuration and key are 
 On the control under *Settings → Simulation*:
 
 * *Compute material removal*: **In the cyclo-simd simulation service**
-* *Simulation service address*: the address shown by the script, e.g. `ws://192.168.21.50:8765`
+* *Simulation service address*: the address shown by the script, e.g. `ws://192.168.1.20:8765`
 * *Simulation service access key*: the key shown
   (on the additional computer at any time: `sudo cat /etc/cyclo-simd/schluessel`)
 * *Quality in the service*: **Automatic** uses the recommendation from the performance test;
@@ -506,7 +506,7 @@ Measure the computing power again (e.g. after fitting a graphics card), then res
 From the control computer, if cyclo-simd is cloned there:
 
     python3 -m cyclo_simd senden examples/auftrag_taschen.json \
-        --adresse ws://192.168.21.50:8765 --schluessel …
+        --adresse ws://192.168.1.20:8765 --schluessel …
 
 ### Updating
 

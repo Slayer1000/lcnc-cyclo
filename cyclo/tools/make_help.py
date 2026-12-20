@@ -128,7 +128,7 @@ def sicherung_screenshots(w, shot, spin):
     shot("sicherung_frage", box)
     box.close()
     pw = ProgressWindow()
-    pw.finish({"server": "steffen@192.168.21.105:/Datenpool/LinuxCNC/Sicherung/Mikron_cyclo_2026-12-20_113609.zip",
+    pw.finish({"server": "cnc@192.168.1.10:/Datenpool/LinuxCNC/Sicherung/Mikron_cyclo_2026-12-20_113609.zip",
                "dateien": 183, "groesse": 610_000})
     pw.ok.setText(L("Weiter (3 s)", "Continue (3 s)"))
     pw.w.show()

@@ -4,6 +4,8 @@ Werkstattorientierte Bedienung für LinuxCNC: Dialogprogrammierung mit
 Zyklen, Simulation mit Abtrag und Maschinenmodell, Bezugspunkte, MDI. Im Hintergrund läuft
 unverändert LinuxCNC mit echtem G-Code.
 
+> Diese Hilfe als PDF zum Herunterladen: [LCNC-Cyclo_Hilfe_DE.pdf](../LCNC-Cyclo_Hilfe_DE.pdf)
+
 > Texte und Bilder dieser Hilfe sind eigene. Hinweise zu Herkunft und Marken: [Über LCNC-Cyclo](11_hinweise.md)
 
 ![Startmenü](bilder/start.png)

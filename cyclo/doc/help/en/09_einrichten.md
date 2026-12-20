@@ -739,7 +739,9 @@ assumes a 100 mm clamping device; to match, the simulation configuration has G54
 python3 tools/make_help.py                 # German: screenshots and cycle reference
 python3 tools/make_help.py --zyklen        # German: cycle reference only
 python3 tools/make_help.py --lang en       # English (doc/help/en)
+python3 tools/hilfe_pdf.py                 # help as PDF (doc/LCNC-Cyclo_Hilfe_DE.pdf, …_Help_ENG.pdf)
 ```
 
 The cycle texts are in `tools/zyklen_texte.py` and `tools/zyklen_texte_en.py`, the help graphics come
-from `cyclo/gui/helpimages.py`. The other pages are written by hand.
+from `cyclo/gui/helpimages.py`. The other pages are written by hand. The PDF version needs `pandoc` and
+Chromium; regenerate it after changes to the help and commit it as well.

@@ -68,7 +68,7 @@ DEFAULT_ASK = ("poweroff", "reboot", "lcnc_quit")
 
 # Immer ausgelassen (Zwischendateien, Caches, Sperren)
 SKIP_PATTERNS = ("*.cyclo-tmp", "__pycache__", "*.pyc", "*-wal", "*-shm", "*.sqlite-journal", ".git",
-                 "*.lock", "*.swp", "*~")
+                 "*.lock", "*.swp", "*~", ".Trash-*")
 
 # Systemdateien der Maschineninstallation (install-maschine-debian13.sh, Kiosk, Netz)
 SYSTEM_FILES = (
@@ -367,8 +367,8 @@ class Collector:
         # 6. Nicht versionierte Dateien im Repo (eigene Programme, CAD-Dateien …), die sonst nirgends dabei sind
         root = repo_root(ini.dir)
         if root:
-            out = _cmd(["git", "-C", root, "ls-files", "--others", "--exclude-standard", "-z"], timeout=30)
-            for rel in sorted(filter(None, out.split("\0"))):
+            out = _cmd_bytes(["git", "-C", root, "ls-files", "--others", "--exclude-standard", "-z"], timeout=30)
+            for rel in sorted(os.fsdecode(x) for x in out.split(b"\0") if x):
                 full = os.path.join(root, rel)
                 name = os.path.basename(rel)
                 if self.covered(full) or self._excluded(name, rel) or "/__pycache__/" in "/" + rel:
@@ -398,14 +398,26 @@ def _is_sqlite(path: str) -> bool:
 
 
 # ---------------------------------------------------------------------------- Info
-def _cmd(args, timeout=10, cwd=None) -> str:
+def _cmd_bytes(args, timeout=10, cwd=None) -> bytes:
+    """Befehl ausführen, Ausgabe als Bytes (manche Werkzeuge geben Latin-1 aus, z. B. ethercat)."""
     if not shutil.which(args[0]):
-        return ""
+        return b""
     try:
-        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, cwd=cwd)
-        return r.stdout if r.returncode == 0 or r.stdout else (r.stderr or "")
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return f"({args[0]}: {e})\n"
+        r = subprocess.run(args, capture_output=True, timeout=timeout, cwd=cwd)
+        return r.stdout if r.returncode == 0 or r.stdout else (r.stderr or b"")
+    except (OSError, subprocess.SubprocessError) as e:
+        return f"({args[0]}: {e})\n".encode()
+
+
+def _decode(b: bytes) -> str:
+    try:
+        return b.decode("utf-8")
+    except UnicodeDecodeError:
+        return b.decode("latin-1")
+
+
+def _cmd(args, timeout=10, cwd=None) -> str:
+    return _decode(_cmd_bytes(args, timeout, cwd))
 
 
 def repo_root(path: str) -> str:
@@ -423,7 +435,7 @@ def git_info(path: str) -> tuple[dict, dict[str, str]]:
             "remote": g("remote", "get-url", "origin"), "describe": g("describe", "--always", "--dirty")}
     files = {
         "git_status.txt": g("status", "--porcelain=v1", "--branch") + "\n",
-        "git_lokale_aenderungen.patch": _cmd(["git", "-C", root, "diff", "HEAD", "--binary"], timeout=30),
+        "git_lokale_aenderungen.patch": _cmd_bytes(["git", "-C", root, "diff", "HEAD", "--binary"], timeout=30),
         "git_nicht_versioniert.txt": g("ls-files", "--others", "--exclude-standard") + "\n",
         "git_log.txt": g("log", "--oneline", "-n", "30") + "\n",
     }
@@ -541,11 +553,13 @@ def create(ini_path: str, out_dir: str | None = None, cfg: Config | None = None,
                     manifest["skipped"].append(f"SQLite-Kopie fehlgeschlagen ({e}), Datei direkt: {it.src}")
                     src = it.src
             try:
+                it.arc.encode("utf-8")      # Dateiname mit kaputter Kodierung: ZIP/Manifest gehen nicht
                 st = os.stat(it.src)
                 h = _sha256(src)
                 z.write(src, it.arc)
-            except OSError as e:
-                manifest["skipped"].append(f"nicht lesbar ({e.strerror}): {it.src}")
+            except (OSError, UnicodeError) as e:
+                shown = it.src.encode("utf-8", "replace").decode("utf-8")
+                manifest["skipped"].append(f"nicht gesichert ({getattr(e, 'strerror', None) or e}): {shown}")
                 continue
             manifest["files"].append({"arc": it.arc, "src": it.src, "kind": it.kind, "size": os.path.getsize(src),
                                       "sha256": h, "mode": st.st_mode & 0o7777, "mtime": st.st_mtime})

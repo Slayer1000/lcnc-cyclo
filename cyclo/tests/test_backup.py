@@ -208,7 +208,14 @@ def test_git_info_patch(tmp_path):
     (r / "a.txt").write_text("2\n")
     info, files = bk.git_info(str(r / "maschinen"))
     assert len(info["commit"]) == 40 and info["describe"].endswith("-dirty")
-    assert "+2" in files["git_lokale_aenderungen.patch"]
+    assert b"+2" in files["git_lokale_aenderungen.patch"]
+
+
+def test_cmd_output_latin1(tmp_path):
+    script = tmp_path / "latin"
+    script.write_bytes(b"#!/bin/sh\nprintf 'Gro\\337e\\n'\n")
+    script.chmod(0o755)
+    assert bk._cmd([str(script)]) == "Große\n"
 
 
 class Server:

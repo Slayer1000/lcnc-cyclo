@@ -85,6 +85,21 @@ class Store:
     def close(self):
         self.db.close()
 
+    def clear_measurements(self) -> str:
+        """Zählerstände, Sitzungen, Laufzeiten und Buchungen löschen (Projekte und Tarife bleiben).
+        Vorher wird die Datenbank als ``<name>.<Datum>.bak`` kopiert; gibt den Pfad der Kopie zurück."""
+        backup = ""
+        if self.path != ":memory:":
+            backup = f"{self.path}.{time.strftime('%Y-%m-%d_%H%M%S')}.bak"
+            dst = sqlite3.connect(backup)
+            self.db.backup(dst)
+            dst.close()
+        for t in ("booking", "run", "session", "meter_reading", "program_project"):
+            self.db.execute(f"DELETE FROM {t}")
+        self.db.commit()
+        self.db.execute("VACUUM")
+        return backup
+
     # -- Zählerstände
     def add_reading(self, r) -> None:
         self.db.execute("INSERT INTO meter_reading (t, kwh_import, kwh_export, kvarh_import, p_w) VALUES (?,?,?,?,?)",

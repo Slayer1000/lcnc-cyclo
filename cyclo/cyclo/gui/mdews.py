@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 import time
 
-from PyQt5.QtCore import QDate, Qt
+from PyQt5.QtCore import QDate, Qt, QTimer
 from PyQt5.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QDateEdit, QDialog, QDialogButtonBox, QDoubleSpinBox, QFileDialog,
     QFormLayout, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QSpinBox, QTableWidget,
@@ -32,6 +32,20 @@ PROJECT_FORM = [("number", _t("Projektnummer")), ("title", _t("Bezeichnung")), (
 PROJECT_COLS = [("number", _t("Projekt")), ("title", _t("Bezeichnung")), ("customer", _t("Auftraggeber")),
                 ("customer_no", _t("Kundennr.")), ("supplier", _t("Lieferant")), ("order_no", _t("Bestellnr.")),
                 ("status", _t("Status"))]
+
+
+# Übersicht Stromversorgung: (Name, [Offset L1, L2, L3], Offset Summe/N, Einheit, Nachkommastellen)
+POWER_ROWS = [
+    (_t("Spannung L-N"), [1, 3, 5], None, "V", 1),
+    (_t("Spannung L-L"), [7, 9, 11], None, "V", 1),
+    (_t("Strom"), [13, 15, 17], 37, "A", 2),
+    (_t("Scheinleistung"), [19, 21, 23], 47, "VA", 0),
+    (_t("Wirkleistung"), [25, 27, 29], 49, "W", 0),
+    (_t("Blindleistung"), [31, 33, 35], 51, "var", 0),
+    (_t("Leistungsfaktor"), [None, None, None], 53, "", 3),
+    (_t("Frequenz"), [None, None, None], 39, "Hz", 2),
+]
+LIVE_STALE_S = 20
 
 
 def mde_db_path(ini_path, work_dir):
@@ -210,6 +224,26 @@ class MdeWS(Workspace):
         # Strompreis
         self.tariffs = _table([_t("Gültig ab"), "€/kWh", "€/h"])
         self.tabs.addTab(self.tariffs, _t("Strompreis"))
+        # Stromversorgung (reine Anzeige der PAC-Werte, die der Dienst in mde_live.json schreibt)
+        from ..mde.service import live_path
+
+        self.live_file = live_path(self.db_path)
+        pw = QWidget()
+        pl = QVBoxLayout(pw)
+        pl.setContentsMargins(0, 0, 0, 0)
+        self.live_info = QLabel()
+        pl.addWidget(self.live_info)
+        self.power = _table([_t("Größe"), "L1", "L2", "L3", _t("Summe / N"), _t("Einheit")])
+        hh = self.power.horizontalHeader()
+        hh.setStretchLastSection(False)
+        for c in range(1, 5):
+            hh.setSectionResizeMode(c, QHeaderView.Stretch)
+        pl.addWidget(self.power, 1)
+        self.power_tab = self.tabs.addTab(pw, _t("Stromversorgung"))
+        self.live_timer = QTimer(self)
+        self.live_timer.setInterval(2000)
+        self.live_timer.timeout.connect(self.fill_power)
+        self.tabs.currentChanged.connect(self._tab_changed)
         self.refresh()
 
     # -- Datenbank
@@ -266,6 +300,62 @@ class MdeWS(Workspace):
             for c, (v, right) in enumerate([(since, False), (_num(t["eur_per_kwh"], "{:.4f}"), True),
                                             (_num(t["eur_per_hour"], "{:.2f}"), True)]):
                 self.tariffs.setItem(r, c, _item(v, right))
+
+    def _tab_changed(self, idx):
+        if idx == self.power_tab:
+            self.fill_power()
+            self.live_timer.start()
+        else:
+            self.live_timer.stop()
+
+    def fill_power(self, now=None):
+        from ..mde.service import read_live
+
+        t, v = read_live(self.live_file)
+        now = time.time() if now is None else now
+        if t is None:
+            self.live_info.setText(_t("Noch keine Werte vom Energiezähler – läuft der Dienst cyclo-mde?"))
+        else:
+            age = now - t
+            txt = _t("Stand {0}").format(time.strftime("%H:%M:%S", time.localtime(t)))
+            if age > LIVE_STALE_S:
+                txt += " – " + _t("veraltet, Dienst oder Zähler antwortet nicht")
+                self.live_info.setStyleSheet("color: #c0392b")
+            else:
+                self.live_info.setStyleSheet("")
+            if 801 in v:
+                txt += " · " + _t("Wirkenergie {0} kWh · Blindenergie {1} kvarh").format(
+                    _num(v[801] / 1000), _num(v.get(805, 0) / 1000))
+            self.live_info.setText(txt)
+
+        def cell(off, dec, ofs=0):
+            if off is None or off + ofs not in v:
+                return ""
+            return _num(v[off + ofs], "{:.%df}" % dec)
+
+        sections = [("", 0), (_t("Maximalwerte"), 54), (_t("Minimalwerte"), 108)]
+        rows = []
+        for head, ofs in sections:
+            if head:
+                rows.append((head, None))
+            for name, phases, total, unit, dec in POWER_ROWS:
+                rows.append(((("Max. " if ofs == 54 else "Min. " if ofs == 108 else "") + name),
+                             [cell(o, dec, ofs) for o in phases] + [cell(total, dec, ofs), unit]))
+        rows.append((_t("Aktuelle Messperiode"), None))
+        for off, label in ((501, _t("Kum. Wirkleistung Bezug")), (509, _t("Max. Wirkleistung")),
+                           (511, _t("Min. Wirkleistung"))):
+            rows.append((label, ["", "", "", cell(off, 0), "W"]))
+        self.power.setRowCount(len(rows))
+        for r, (name, vals) in enumerate(rows):
+            it = _item(name)
+            if vals is None:
+                f = it.font()
+                f.setBold(True)
+                it.setFont(f)
+                vals = [""] * 5
+            self.power.setItem(r, 0, it)
+            for c, val in enumerate(vals, start=1):
+                self.power.setItem(r, c, _item(val, right=c < 5))
 
     # -- Auswahl
     def selected_runs(self):

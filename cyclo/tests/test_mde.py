@@ -273,3 +273,81 @@ def test_mde_page(tmp_path):
     tar.kwh.setValue(0.31)
     ws.change_tariff(dialog=tar)
     assert ws.tariffs.rowCount() == 2
+
+
+def test_pac_dump_and_set(tmp_path, capsys):
+    from cyclo.mde import service
+
+    bus = modbus.ModbusRtu(SimPort())
+    d = service.dump_all(bus)
+    assert d["einstellungen"]["energiezaehlung"]["wert"] == "kWh Bezug, kvarh Saldo"
+    assert d["einstellungen"]["baudrate"]["wert"].startswith("19200")
+    assert d["messwerte"]["Frequenz"]["wert"] == pytest.approx(50.0)
+    assert "fehler" not in d["energie"]["Wirkenergie"]
+    # kvarh auf Bezug, kWh bleibt
+    assert service.set_setting(bus, "energiezaehlung", "bezug,bezug", confirm=False, backup_dir=str(tmp_path)) == 0
+    assert bus.read_ulong(50025) == 0
+    assert service.set_setting(bus, "kontrast", "8", confirm=False, backup_dir=str(tmp_path)) == 0
+    assert bus.read_ulong(50059) == 8
+    assert service.set_setting(bus, "kontrast", "11", confirm=False, backup_dir=str(tmp_path)) == 2
+    assert service.set_setting(bus, "passwortschutz", "1", confirm=False, backup_dir=str(tmp_path)) == 2
+    assert service.set_setting(bus, "sprache", "Englisch", confirm=True, ask=lambda _q: "n",
+                               backup_dir=str(tmp_path)) == 1
+    assert bus.read_ulong(50053) == 0
+    assert list(tmp_path.glob("pac_*.json"))
+
+
+def test_live_values_and_power_tab(tmp_path):
+    pytest.importorskip("PyQt5")
+    import os
+    import time as _t
+
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PyQt5.QtWidgets import QApplication
+
+    from cyclo.gui import mdews
+    from cyclo.mde import service
+
+    app = QApplication.instance() or QApplication([])  # noqa: F841
+    db = str(tmp_path / "mde.sqlite")
+    Store(db).close()
+    pac = Pac3100(modbus.ModbusRtu(SimPort(power_w=851.0)))
+    vals = pac.read_all()
+    assert vals[49] == pytest.approx(851.0) and 801 in vals and 103 in vals
+    service.write_live(service.live_path(db), {**vals, 501: float("nan")})
+    t, back = service.read_live(service.live_path(db))
+    assert back[49] == pytest.approx(851.0) and 501 not in back
+    ws = mdews.MdeWS(None, db_path=db)
+    ws.tabs.setCurrentIndex(ws.power_tab)
+    texts = [ws.power.item(r, 4).text() for r in range(ws.power.rowCount())]
+    assert "851" in texts
+    assert "Wirkenergie" in ws.live_info.text()
+    ws.fill_power(now=_t.time() + 60)
+    assert "veraltet" in ws.live_info.text()
+    ws.tabs.setCurrentIndex(0)
+    assert not ws.live_timer.isActive()
+
+
+def test_reset_pac_and_data(tmp_path):
+    from cyclo.mde import service
+
+    port = SimPort()
+    bus = modbus.ModbusRtu(port)
+    assert service.reset_pac(bus, "energie", ask=lambda _q: "n") == 1
+    assert bus.read_double(801) > 0
+    assert service.reset_pac(bus, "alles", confirm=False) == 0
+    assert bus.read_double(801) < 5   # Wh; der Sim-Zähler läuft mit 850 W weiter
+
+    db = str(tmp_path / "mde.sqlite")
+    st = Store(db)
+    st.set_tariff(0, 0.28)
+    p = st.save_project(number="P1")
+    st.save_run({"uuid": "r1", "kind": "program", "start": 0, "end": 10, "kwh_start": 1, "kwh_end": 2})
+    st.book(["r1"], p)
+    st.add_reading(Reading(t=0, kwh_import=1))
+    st.close()
+    assert service.reset_data(db, ask=lambda _q: "j") == 0
+    st = Store(db)
+    assert not st.runs() and st.last_reading() is None and not st.bookings(p)
+    assert st.projects() and st.tariffs()
+    assert list(tmp_path.glob("mde.sqlite.*.bak"))

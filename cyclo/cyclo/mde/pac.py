@@ -103,6 +103,11 @@ class SimPort:
         self.wh_export = 0.0
         self._t = clock()
         self._out = b""
+        from .pacregs import SETTINGS
+        self.settings = {off: 0 for off in SETTINGS}
+        self.settings.update({50005: 400, 50007: 400, 50011: 50, 50013: 5, 50021: 15, 50025: 2 << 16,
+                              50039: 1, 50041: 100, 50049: 1, 50051: 100, 50057: 330, 50059: 5, 50061: 1,
+                              50065: 3, 63007: 0x56010000, 63019: addr, 63021: 2, 63023: 0})
 
     def _p(self):
         return self.power_w() if callable(self.power_w) else float(self.power_w)
@@ -117,6 +122,9 @@ class SimPort:
         p = self._p()
         vals = {1: 230.1, 3: 229.8, 5: 231.0, 13: p / 690 + 0.1, 15: p / 690, 17: p / 690 - 0.05,
                 39: 50.0, 49: p}
+        from .pacregs import MEASURE
+        for off in MEASURE:
+            vals.setdefault(off, 0.0)
         dbl = {801: self.wh, 805: self.wh * 0.3}
         regs, starts = {}, {}
         for off, v in vals.items():
@@ -127,8 +135,9 @@ class SimPort:
             for i, w in enumerate(struct.unpack(">4H", struct.pack(">d", v))):
                 regs[off + i] = w
                 starts[off + i] = (off, 4)
-        regs[REG_ENERGY_MODE], regs[REG_ENERGY_MODE + 1] = 2, 0   # kvarh Saldo, kWh Bezug
-        starts[REG_ENERGY_MODE] = starts[REG_ENERGY_MODE + 1] = (REG_ENERGY_MODE, 2)
+        for off, v in self.settings.items():
+            regs[off], regs[off + 1] = (v >> 16) & 0xFFFF, v & 0xFFFF
+            starts[off] = starts[off + 1] = (off, 2)
         self._starts = starts
         return regs
 
@@ -149,6 +158,16 @@ class SimPort:
             self._out = b""
             return len(data)
         regs = self.registers()
+        if func == 0x10:
+            n = count
+            vals = struct.unpack(f">{n}H", data[7:7 + 2 * n])
+            if n != 2 or start not in self.settings:
+                pdu = bytes([addr, 0x90, 2])
+            else:
+                self.settings[start] = (vals[0] << 16) | vals[1]
+                pdu = struct.pack(">BBHH", addr, 0x10, start, n)
+            self._out = pdu + struct.pack("<H", crc16(pdu))
+            return len(data)
         if (func not in (3, 4) or any(a not in regs for a in range(start, start + count))
                 or not self._whole(start, count)):
             pdu = bytes([addr, func | 0x80, 2])

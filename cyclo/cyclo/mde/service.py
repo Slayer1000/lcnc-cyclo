@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import configparser
+import json
 import os
 import signal
 import sys
@@ -223,6 +224,105 @@ def main_service(argv=None):
     store.close()
 
 
+def dump_all(bus) -> dict:
+    """Alle bekannten Register lesen; Fehler je Wert statt Abbruch."""
+    from . import pacregs as R
+
+    out = {"zeit": time.strftime("%Y-%m-%d %H:%M:%S"), "messwerte": {}, "energie": {}, "einstellungen": {},
+           "geraet": {}}
+    for off, (name, unit) in R.MEASURE.items():
+        try:
+            out["messwerte"][name] = {"offset": off, "wert": round(bus.read_float(off), 4), "einheit": unit}
+        except Exception as e:
+            out["messwerte"][name] = {"offset": off, "fehler": str(e)}
+    for off, (name, unit) in R.ENERGY.items():
+        try:
+            out["energie"][name] = {"offset": off, "wert": round(bus.read_double(off), 1), "einheit": unit}
+        except Exception as e:
+            out["energie"][name] = {"offset": off, "fehler": str(e)}
+    for off, (key, name, _u, _c, writable) in R.SETTINGS.items():
+        try:
+            raw = bus.read_ulong(off)
+            out["einstellungen"][key] = {"offset": off, "name": name, "roh": raw, "wert": R.decode(off, raw),
+                                         "schreibbar": writable}
+        except Exception as e:
+            out["einstellungen"][key] = {"offset": off, "name": name, "fehler": str(e)}
+    try:
+        regs = bus.read_registers(64001, 27)
+        raw = b"".join(r.to_bytes(2, "big") for r in regs)
+        out["geraet"] = {
+            "hersteller_id": regs[0],
+            "bestellnummer": raw[2:22].decode("ascii", "replace").strip(" \x00"),
+            "seriennummer": raw[22:38].decode("ascii", "replace").strip(" \x00"),
+            "hardware": regs[19],
+            "firmware": f"{chr(raw[40]) if 32 <= raw[40] < 127 else raw[40]}{raw[41]}.{raw[42]}.{raw[43]}",
+        }
+    except Exception as e:
+        out["geraet"] = {"fehler": str(e)}
+    return out
+
+
+def _print_dump(d):
+    print("== Gerät")
+    for k, v in d["geraet"].items():
+        print(f"  {k:16s} {v}")
+    print("== Messwerte")
+    for name, v in d["messwerte"].items():
+        val = f"{v['wert']:12.3f} {v['einheit']}" if "wert" in v else f"-- {v['fehler']}"
+        print(f"  {v['offset']:5d}  {name:36s} {val}")
+    print("== Energiezähler")
+    for name, v in d["energie"].items():
+        val = f"{v['wert'] / 1000:12.3f} k{v['einheit']}" if "wert" in v else f"-- {v['fehler']}"
+        print(f"  {v['offset']:5d}  {name:36s} {val}")
+    print("== Einstellungen (Schlüssel für 'pac-tool set')")
+    for key, v in d["einstellungen"].items():
+        val = v.get("wert", "-- " + v.get("fehler", ""))
+        ro = "" if v.get("schreibbar") else "  (nur lesen)"
+        print(f"  {v['offset']:5d}  {key:18s} {v['name']:42s} {val}{ro}")
+
+
+def set_setting(bus, key, value, confirm=True, backup_dir=None, ask=input) -> int:
+    """Eine Einstellung schreiben: vorher alle Einstellungen sichern, danach zurücklesen."""
+    from . import pacregs as R
+
+    if key not in R.BY_KEY:
+        print(f"Unbekannter Schlüssel {key!r}. Mögliche: {', '.join(R.BY_KEY)}", file=sys.stderr)
+        return 2
+    off = R.BY_KEY[key]
+    try:
+        new = R.encode(off, value)
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
+    old = bus.read_ulong(off)
+    if off == 50025:
+        kwh, kvarh = new
+        new = ((old >> 16) if kvarh is None else kvarh) << 16 | kwh
+    print(f"{R.SETTINGS[off][1]}: {R.decode(off, old)}  ->  {R.decode(off, new)}")
+    if new == old:
+        print("unverändert")
+        return 0
+    if key in R.COMM_KEYS:
+        print("Achtung: Danach antwortet der PAC nur noch mit den neuen Verbindungswerten "
+              "(INI [MDE] und --address/--baud anpassen).")
+    if confirm and ask("Schreiben? [j/N] ").strip().lower() not in ("j", "ja", "y", "yes"):
+        print("abgebrochen")
+        return 1
+    bdir = backup_dir or os.path.expanduser("~/pac_sicherung")
+    os.makedirs(bdir, exist_ok=True)
+    path = os.path.join(bdir, time.strftime("pac_%Y-%m-%d_%H%M%S.json"))
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({k: v for k, v in dump_all(bus)["einstellungen"].items()}, f, indent=1, ensure_ascii=False)
+    print(f"Sicherung: {path}")
+    bus.write_ulong(off, new)
+    if key in R.COMM_KEYS:
+        print("geschrieben")
+        return 0
+    back = bus.read_ulong(off)
+    print(f"zurückgelesen: {R.decode(off, back)}")
+    return 0 if back == new else 1
+
+
 def main_tool(argv=None):
     ap = argparse.ArgumentParser(prog="pac-tool", description="SENTRON PAC3100 über Modbus RTU testen")
     ap.add_argument("--ini", default="")
@@ -238,6 +338,12 @@ def main_tool(argv=None):
     sc.add_argument("start", type=int)
     sc.add_argument("count", type=int, nargs="?", default=20)
     sc.add_argument("--double", action="store_true", help="als 64-Bit-Double (4 Register) lesen, z. B. Energiezähler")
+    d = sub.add_parser("dump", help="alle Messwerte, Zähler, Einstellungen und Geräteinfo anzeigen")
+    d.add_argument("--json", help="zusätzlich als JSON-Datei sichern")
+    st = sub.add_parser("set", help="Einstellung ändern, z. B. set energiezaehlung Bezug (Schlüssel siehe dump)")
+    st.add_argument("key")
+    st.add_argument("value")
+    st.add_argument("--yes", action="store_true", help="ohne Rückfrage")
     a = ap.parse_args(argv)
     cfg = read_ini(a.ini)
     if a.address:
@@ -267,6 +373,15 @@ def main_tool(argv=None):
                 time.sleep(a.n)
         except KeyboardInterrupt:
             pass
+    elif cmd == "dump":
+        data = dump_all(m.bus)
+        _print_dump(data)
+        if a.json:
+            with open(a.json, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=1, ensure_ascii=False)
+            print(f"gesichert: {a.json}")
+    elif cmd == "set":
+        return set_setting(m.bus, a.key, a.value, confirm=not a.yes)
     elif cmd == "scan":
         step = 4 if a.double else 2
         read = m.bus.read_double if a.double else m.bus.read_float

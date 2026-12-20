@@ -273,3 +273,25 @@ def test_mde_page(tmp_path):
     tar.kwh.setValue(0.31)
     ws.change_tariff(dialog=tar)
     assert ws.tariffs.rowCount() == 2
+
+
+def test_pac_dump_and_set(tmp_path, capsys):
+    from cyclo.mde import service
+
+    bus = modbus.ModbusRtu(SimPort())
+    d = service.dump_all(bus)
+    assert d["einstellungen"]["energiezaehlung"]["wert"] == "kWh Bezug, kvarh Saldo"
+    assert d["einstellungen"]["baudrate"]["wert"].startswith("19200")
+    assert d["messwerte"]["Frequenz"]["wert"] == pytest.approx(50.0)
+    assert "fehler" not in d["energie"]["Wirkenergie"]
+    # kvarh auf Bezug, kWh bleibt
+    assert service.set_setting(bus, "energiezaehlung", "bezug,bezug", confirm=False, backup_dir=str(tmp_path)) == 0
+    assert bus.read_ulong(50025) == 0
+    assert service.set_setting(bus, "kontrast", "8", confirm=False, backup_dir=str(tmp_path)) == 0
+    assert bus.read_ulong(50059) == 8
+    assert service.set_setting(bus, "kontrast", "11", confirm=False, backup_dir=str(tmp_path)) == 2
+    assert service.set_setting(bus, "passwortschutz", "1", confirm=False, backup_dir=str(tmp_path)) == 2
+    assert service.set_setting(bus, "sprache", "Englisch", confirm=True, ask=lambda _q: "n",
+                               backup_dir=str(tmp_path)) == 1
+    assert bus.read_ulong(50053) == 0
+    assert list(tmp_path.glob("pac_*.json"))

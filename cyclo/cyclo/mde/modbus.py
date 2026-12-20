@@ -77,6 +77,30 @@ class ModbusRtu:
                 time.sleep(0.05)
         raise err
 
+    def write_registers(self, start: int, values: list[int]) -> None:
+        """Funktion 0x10 (Write Multiple Registers)."""
+        n = len(values)
+        pdu = struct.pack(f">BBHHB{n}H", self.addr, 0x10, start, n, 2 * n, *values)
+        self.port.reset_input_buffer()
+        self.port.write(pdu + struct.pack("<H", crc16(pdu)))
+        head = self._read_exact(2)
+        if len(head) < 2:
+            raise ModbusError("keine Antwort")
+        if head[1] & 0x80:
+            rest = self._read_exact(3)
+            raise ModbusError(f"Ausnahme {rest[0] if rest else '?'} (Wert nicht erlaubt oder schreibgeschützt?)")
+        rest = self._read_exact(6)
+        data = head + rest
+        if crc16(data[:-2]) != struct.unpack("<H", data[-2:])[0]:
+            raise ModbusError("CRC-Fehler")
+
+    def read_ulong(self, start: int) -> int:
+        hi, lo = self.read_registers(start, 2)
+        return (hi << 16) | lo
+
+    def write_ulong(self, start: int, value: int) -> None:
+        self.write_registers(start, [(value >> 16) & 0xFFFF, value & 0xFFFF])
+
     def read_float(self, start: int) -> float:
         hi, lo = self.read_registers(start, 2)
         return struct.unpack(">f", struct.pack(">HH", hi, lo))[0]

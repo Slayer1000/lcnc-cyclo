@@ -5,7 +5,7 @@
 Shop-floor oriented user interface with dialog (conversational) programming and machining
 cycles. Underneath, unmodified LinuxCNC runs with real G-code.
 Concept and roadmap: [ARCHITEKTUR.en.md](ARCHITEKTUR.en.md).
-**User help with pictures and cycle descriptions: [doc/help/en](doc/help/en/README.md)** (in the user interface: **?** or F1).
+**User help with pictures and cycle descriptions: [doc/help/en](doc/help/en/README.md)** (also as a [PDF](doc/LCNC-Cyclo_Help_ENG.pdf)) (in the user interface: **?** or F1).
 
 > Only LinuxCNC G-code runs on the machine: dialog programs are converted beforehand by a
 > translator of our own. No software and no data from HEIDENHAIN are included. HEIDENHAIN and TNC

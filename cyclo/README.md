@@ -5,7 +5,7 @@
 Werkstattorientierte Oberfläche mit Dialogprogrammierung und
 Bearbeitungszyklen. Im Hintergrund läuft unverändert LinuxCNC mit echtem G-Code.
 Konzept und Fahrplan: [ARCHITEKTUR.md](ARCHITEKTUR.md).
-**Bedienungshilfe mit Bildern und Zyklenbeschreibung: [doc/hilfe](doc/hilfe/README.md)** (in der Oberfläche: **?** oder F1).
+**Bedienungshilfe mit Bildern und Zyklenbeschreibung: [doc/hilfe](doc/hilfe/README.md)** (auch als [PDF](doc/LCNC-Cyclo_Hilfe_DE.pdf)) (in der Oberfläche: **?** oder F1).
 
 > Auf der Maschine läuft ausschließlich LinuxCNC-G-Code: Dialogprogramme werden vorher mit einem
 > eigenen Übersetzer umgesetzt. Es ist keine Software und es sind keine Daten von HEIDENHAIN

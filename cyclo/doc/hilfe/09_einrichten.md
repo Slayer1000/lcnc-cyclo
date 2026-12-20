@@ -149,6 +149,8 @@ Simulation ansehen, bevor es an die Maschine geht.
 **Zurück zur alten Oberfläche:** einfach die Original-INI starten (`linuxcnc meine_fraese.ini`).
 **Kopie entfernen:** Ordner `~/linuxcnc/configs/cyclo_<name>` löschen und `cyclo-update` ausführen.
 
+<a id="ini-eintrage"></a>
+
 ## INI-Einträge
 
 ```ini
@@ -736,7 +738,9 @@ am festen Backen).
 python3 tools/make_help.py                 # Bildschirmfotos und Zyklenreferenz
 python3 tools/make_help.py --zyklen        # nur Zyklenreferenz
 python3 tools/make_help.py --lang en       # englische Hilfe (doc/help/en)
+python3 tools/hilfe_pdf.py                 # Hilfe als PDF (doc/LCNC-Cyclo_Hilfe_DE.pdf, …_Help_ENG.pdf)
 ```
 
 Die Zyklentexte stehen in `tools/zyklen_texte.py` bzw. `tools/zyklen_texte_en.py`, die Hilfsbilder
-kommen aus `cyclo/gui/helpimages.py`. Die übrigen Seiten sind von Hand geschrieben.
+kommen aus `cyclo/gui/helpimages.py`. Die übrigen Seiten sind von Hand geschrieben. Die PDF-Fassung braucht
+`pandoc` und Chromium; nach Änderungen an der Hilfe neu erzeugen und mit committen.

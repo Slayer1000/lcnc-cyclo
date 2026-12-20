@@ -4,6 +4,8 @@ Shop-floor oriented operation for LinuxCNC: dialog programming with cycles, simu
 material removal and machine model, datums, MDI. Underneath, unmodified LinuxCNC runs with real
 G-code.
 
+> This help as a PDF to download: [LCNC-Cyclo_Help_ENG.pdf](../../LCNC-Cyclo_Help_ENG.pdf)
+
 > The texts and pictures of this help are our own. Notes on origin and trademarks: [About LCNC-Cyclo](11_hinweise.md)
 
 ![Start menu](bilder/start.png)

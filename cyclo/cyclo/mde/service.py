@@ -277,7 +277,7 @@ def _print_dump(d):
     print("== Einstellungen (Schlüssel für 'pac-tool set')")
     for key, v in d["einstellungen"].items():
         val = v.get("wert", "-- " + v.get("fehler", ""))
-        ro = "" if v.get("schreibbar") else "  (nur lesen)"
+        ro = "  (nur lesen)" if v.get("schreibbar") is False else ""
         print(f"  {v['offset']:5d}  {key:18s} {v['name']:42s} {val}{ro}")
 
 

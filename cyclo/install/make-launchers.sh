@@ -75,6 +75,14 @@ cat > "$BIN/cyclo-tauschlaufwerk" <<EOF
 exec bash "$CYCLO_DIR/cyclo/install/tauschlaufwerk.sh" "\$@"
 EOF
 
+cat > "$BIN/cyclo-pid-einrichten" <<EOF
+#!/usr/bin/env bash
+# PID einer Servoachse automatisch einstellen (LinuxCNC muss laufen) – Hilfe: cyclo-pid-einrichten --help
+# Ohne Maschine ausprobieren: cyclo-pid-einrichten --sim
+. "$CYCLO_DIR/scripts/rip-environment"
+exec python3 "$CYCLO_DIR/cyclo/tools/pid_einrichten.py" "\$@"
+EOF
+
 cat > "$BIN/cyclo-update" <<EOF
 #!/usr/bin/env bash
 # Neuesten Stand holen, neu bauen und Startbefehle auffrischen

@@ -596,6 +596,8 @@ net delay0_sig timedelay.0.out => lcec.0.EL2008_S2.dout-0 => and_home_z.in0 => a
 #Relais für Bremse der C-Achse 24V
 # Reglerfreigabe B-Achse ueber KA3 (7i77 analogena entfaellt mit der Umstellung auf EtherCAT)
 net delay1_sig timedelay.1.out => lcec.0.EL2008_S1.dout-0
+# Ersatz fuer 7i77 ENA0 (TB5 Pin 1/2, vorher analogena): gleiches Signal auf EL2008_B1 Ausgang 1
+net delay1_sig => lcec.0.EL2008_B1.dout-0
 
 #Relais für Alarm Reset // Brückung Alarm X91 X92 //
 net Alarmreset_C => lcec.0.EL2008_S2.dout-1 lcec.0.EL1008_S3.din-4

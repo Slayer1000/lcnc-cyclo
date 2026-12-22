@@ -62,6 +62,33 @@ gleiche Bauform wie die Buchse jetzt am Mesa-Gehäuse.
 Die Pins sind aus dem Schaltplan MAKA 320160 Blatt 9 gelesen. Vor dem Anklemmen
 mit dem Durchgangsprüfer bestätigen.
 
+## Umklemmen direkt von der Mesa 7i77
+
+Wer die Drähte vom vorhandenen Sub-D-Adapter einfach von der 7i77 auf die Klemmen
+umsetzt (Pinbelegung aus dem 7I77-Handbuch):
+
+| 7i77 | Signal | → | Klemme |
+|---|---|---|---|
+| TB3-1 | QA0 (A) | → | EL5101 1 |
+| TB3-2 | /QA0 | → | EL5101 5 |
+| TB3-4 | QB0 (B) | → | EL5101 2 |
+| TB3-5 | /QB0 | → | EL5101 6 |
+| TB3-7 | IDX0 (Z) | → | EL5101 3 |
+| TB3-8 | /IDX0 | → | EL5101 7 |
+| TB3-3 | GND | → | EL5101 5' |
+| TB3-6 | +5V | → | **nicht anklemmen**, isolieren |
+| Schirm grünes Kabel | | → | EL5101 8' |
+| TB5-4 | AOUT0 (±10 V) | → | EL4132 1 |
+| TB5-3 | GND | → | EL4132 3 |
+| Schirm violettes Kabel | | → | EL4132 4 |
+| TB5-2 / TB5-1 | ENA0+ / ENA0- | → | siehe unten |
+
+ENA0 war in der HAL `analogena` und schaltete zusammen mit KA3 (`delay1_sig`).
+Es ist ein potentialfreier Halbleiterkontakt. Das gleiche Signal liegt jetzt
+zusätzlich auf `EL2008_B1` Ausgang 1 (24 V schaltend). Der Draht von ENA0+
+(Seite zur +24 V) entfällt, der Draht der zum Verbraucher/Eingang führt kommt
+auf EL2008_B1 Klemme 1. Vorher prüfen, wohin der Draht geht.
+
 ## HAL / ethercat-conf.xml
 
 - `ethercat-conf.xml`: neuer Block vorne (idx 0–7), alle anderen Teilnehmer +8,

@@ -68,8 +68,8 @@ Wer die Drähte vom vorhandenen Sub-D-Adapter einfach von der 7i77 auf die Klemm
 umsetzt (Pinbelegung aus dem 7I77-Handbuch):
 
 Farben: grünes Kabel laut MAKA-Plan (Paare ws/br, gr/rs, gn/ge, bl/rt) und am Foto
-der 7i77 gegengeprüft. Beim violetten Kabel ist die Zuordnung rot/grün am Foto nicht
-sicher, dort mit dem Durchgangsprüfer gegen ZA2 Pin 16 messen.
+der 7i77 gegengeprüft. Violettes Kabel steckt an DRV 0 (TB5 Pin 1–4, Pin 1 an der Platinenkante):
+rot auf Pin 4 (AOUT0), grün auf Pin 3 (GND), Pin 1/2 (ENA0) sind frei.
 
 | 7i77 | Signal | Farbe | → | Klemme |
 |---|---|---|---|---|
@@ -82,16 +82,12 @@ sicher, dort mit dem Durchgangsprüfer gegen ZA2 Pin 16 messen.
 | TB3-3 | GND | blau (+ rot, falls vorhanden) | → | EL5101 5' |
 | TB3-6 | +5V | – | → | **nicht anklemmen**, isolieren |
 | Schirm grünes Kabel | | | → | EL5101 8' |
-| TB5-4 | AOUT0 (±10 V) | rot oder grün, Ader zu ZA2-16 | → | EL4132 1 |
-| TB5-3 | GND | die andere Ader, zu ZA2-15 | → | EL4132 3 |
+| TB5-4 | AOUT0 (±10 V) | rot | → | EL4132 1 |
+| TB5-3 | GND | grün | → | EL4132 3 |
 | Schirm violettes Kabel | | | → | EL4132 4 |
-| TB5-2 / TB5-1 | ENA0+ / ENA0- | blau einzeln? | → | siehe unten |
 
-ENA0 war in der HAL `analogena` und schaltete zusammen mit KA3 (`delay1_sig`).
-Es ist ein potentialfreier Halbleiterkontakt. Das gleiche Signal liegt jetzt
-zusätzlich auf `EL2008_B1` Ausgang 1 (24 V schaltend). Der Draht von ENA0+
-(Seite zur +24 V) entfällt, der Draht der zum Verbraucher/Eingang führt kommt
-auf EL2008_B1 Klemme 1. Vorher prüfen, wohin der Draht geht.
+ENA0 (`analogena`) war in der HAL gesetzt, an TB5 Pin 1/2 ist aber nichts
+angeschlossen. Die Reglerfreigabe läuft nur über KA3 (`EL2008_S1.dout-0`).
 
 ## HAL / ethercat-conf.xml
 

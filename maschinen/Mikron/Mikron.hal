@@ -91,40 +91,40 @@ net machine-is-enabled  => timedelay.0.in => timedelay.1.in
 
 # STATEMACHINE X-Achse
 
-net EnableAmpX joint.0.amp-enable-out 	=>	lcec.0.7.X-cmd-/QuickStop
-net EnableAmpX					lcec.0.7.X-cmd-EnableVoltage
-net X-StatusReadytoSwitchOn 	<=	lcec.0.7.X-stat-ReadyToSwitchOn 
-net X-StatusReadytoSwitchOn   	lcec.0.7.X-cmd-SwitchOn
-net X-StatusSwitchOn 			<=	lcec.0.7.X-stat-SwitchOn 
-net X-StatusSwitchOn				lcec.0.7.X-cmd-EnableOperation
-net X-StatusOperationEnable		<= 	lcec.0.7.X-stat-OperationEnable
-net X-StatusOperationEnable		=>	lcec.0.7.X-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
-net X-Antriebsfehler	   lcec.0.7.X-stat-Fault => joint.0.amp-fault-in	#Fehlermeldung anzeigen
-net X-Antriebsfehler			=>	lcec.0.7.X-cmd-FaultReset	#bei Neustart Fehler quittieren
-net EnableAmpX joint.0.amp-enable-out 	=>	lcec.0.7.X-cmd-/QuickStop
-net EnableAmpX					lcec.0.7.X-cmd-EnableVoltage
+net EnableAmpX joint.0.amp-enable-out 	=>	lcec.0.EL6751_XYZ.X-cmd-/QuickStop
+net EnableAmpX					lcec.0.EL6751_XYZ.X-cmd-EnableVoltage
+net X-StatusReadytoSwitchOn 	<=	lcec.0.EL6751_XYZ.X-stat-ReadyToSwitchOn 
+net X-StatusReadytoSwitchOn   	lcec.0.EL6751_XYZ.X-cmd-SwitchOn
+net X-StatusSwitchOn 			<=	lcec.0.EL6751_XYZ.X-stat-SwitchOn 
+net X-StatusSwitchOn				lcec.0.EL6751_XYZ.X-cmd-EnableOperation
+net X-StatusOperationEnable		<= 	lcec.0.EL6751_XYZ.X-stat-OperationEnable
+net X-StatusOperationEnable		=>	lcec.0.EL6751_XYZ.X-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
+net X-Antriebsfehler	   lcec.0.EL6751_XYZ.X-stat-Fault => joint.0.amp-fault-in	#Fehlermeldung anzeigen
+net X-Antriebsfehler			=>	lcec.0.EL6751_XYZ.X-cmd-FaultReset	#bei Neustart Fehler quittieren
+net EnableAmpX joint.0.amp-enable-out 	=>	lcec.0.EL6751_XYZ.X-cmd-/QuickStop
+net EnableAmpX					lcec.0.EL6751_XYZ.X-cmd-EnableVoltage
 
-net Y-StatusReadytoSwitchOn 	<=	lcec.0.7.Y-stat-ReadyToSwitchOn 
-net Y-StatusReadytoSwitchOn   	lcec.0.7.Y-cmd-SwitchOn
-net Y-StatusSwitchOn 			<=	lcec.0.7.Y-stat-SwitchOn 
-net Y-StatusSwitchOn				lcec.0.7.Y-cmd-EnableOperation
-net Y-StatusOperationEnable		<= 	lcec.0.7.Y-stat-OperationEnable
-net Y-StatusOperationEnable		=>	lcec.0.7.Y-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
-net Y-Antriebsfehler	   lcec.0.7.Y-stat-Fault => joint.1.amp-fault-in	#Fehlermeldung anzeigen
-net Y-Antriebsfehler			=>	lcec.0.7.Y-cmd-FaultReset	#bei Neustart Fehler quittieren
-net EnableAmpY joint.1.amp-enable-out 	=>	lcec.0.7.Y-cmd-/QuickStop
-net EnableAmpY					lcec.0.7.Y-cmd-EnableVoltage
+net Y-StatusReadytoSwitchOn 	<=	lcec.0.EL6751_XYZ.Y-stat-ReadyToSwitchOn 
+net Y-StatusReadytoSwitchOn   	lcec.0.EL6751_XYZ.Y-cmd-SwitchOn
+net Y-StatusSwitchOn 			<=	lcec.0.EL6751_XYZ.Y-stat-SwitchOn 
+net Y-StatusSwitchOn				lcec.0.EL6751_XYZ.Y-cmd-EnableOperation
+net Y-StatusOperationEnable		<= 	lcec.0.EL6751_XYZ.Y-stat-OperationEnable
+net Y-StatusOperationEnable		=>	lcec.0.EL6751_XYZ.Y-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
+net Y-Antriebsfehler	   lcec.0.EL6751_XYZ.Y-stat-Fault => joint.1.amp-fault-in	#Fehlermeldung anzeigen
+net Y-Antriebsfehler			=>	lcec.0.EL6751_XYZ.Y-cmd-FaultReset	#bei Neustart Fehler quittieren
+net EnableAmpY joint.1.amp-enable-out 	=>	lcec.0.EL6751_XYZ.Y-cmd-/QuickStop
+net EnableAmpY					lcec.0.EL6751_XYZ.Y-cmd-EnableVoltage
 
-net Z-StatusReadytoSwitchOn 	<=	lcec.0.7.Z-stat-ReadyToSwitchOn 
-net Z-StatusReadytoSwitchOn   	lcec.0.7.Z-cmd-SwitchOn
-net Z-StatusSwitchOn 			<=	lcec.0.7.Z-stat-SwitchOn 
-net Z-StatusSwitchOn				lcec.0.7.Z-cmd-EnableOperation
-net Z-StatusOperationEnable		<= 	lcec.0.7.Z-stat-OperationEnable
-net Z-StatusOperationEnable		=>	lcec.0.7.Z-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
-net Z-Antriebsfehler	   lcec.0.7.Z-stat-Fault => joint.2.amp-fault-in	#Fehlermeldung anzeigen
-net Z-Antriebsfehler			=>	lcec.0.7.Z-cmd-FaultReset	#bei Neustart Fehler quittieren
-net EnableAmpZ joint.2.amp-enable-out 	=>	lcec.0.7.Z-cmd-/QuickStop
-net EnableAmpZ					lcec.0.7.Z-cmd-EnableVoltage
+net Z-StatusReadytoSwitchOn 	<=	lcec.0.EL6751_XYZ.Z-stat-ReadyToSwitchOn 
+net Z-StatusReadytoSwitchOn   	lcec.0.EL6751_XYZ.Z-cmd-SwitchOn
+net Z-StatusSwitchOn 			<=	lcec.0.EL6751_XYZ.Z-stat-SwitchOn 
+net Z-StatusSwitchOn				lcec.0.EL6751_XYZ.Z-cmd-EnableOperation
+net Z-StatusOperationEnable		<= 	lcec.0.EL6751_XYZ.Z-stat-OperationEnable
+net Z-StatusOperationEnable		=>	lcec.0.EL6751_XYZ.Z-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
+net Z-Antriebsfehler	   lcec.0.EL6751_XYZ.Z-stat-Fault => joint.2.amp-fault-in	#Fehlermeldung anzeigen
+net Z-Antriebsfehler			=>	lcec.0.EL6751_XYZ.Z-cmd-FaultReset	#bei Neustart Fehler quittieren
+net EnableAmpZ joint.2.amp-enable-out 	=>	lcec.0.EL6751_XYZ.Z-cmd-/QuickStop
+net EnableAmpZ					lcec.0.EL6751_XYZ.Z-cmd-EnableVoltage
 
 #Relais alte Bremse Z-Achse nicht in Betrieb
 net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-00
@@ -178,7 +178,7 @@ setp scale.6.gain 5.46133
 
 net x-neg-limit     =>  joint.0.neg-lim-sw-in
 net x-pos-limit     =>  joint.0.pos-lim-sw-in
-#net x-homed => halui.joint.0.home <= lcec.0.7.X-Statuswort-Referenz_gefunden 
+#net x-homed => halui.joint.0.home <= lcec.0.EL6751_XYZ.X-Statuswort-Referenz_gefunden 
 
 
 
@@ -188,7 +188,7 @@ net x-pos-limit     =>  joint.0.pos-lim-sw-in
 
 net y-neg-limit     =>  joint.1.neg-lim-sw-in
 net y-pos-limit     =>  joint.1.pos-lim-sw-in
-#net y-homed => halui.joint.1.home <= lcec.0.7.Y-Statuswort-Referenz_gefunden
+#net y-homed => halui.joint.1.home <= lcec.0.EL6751_XYZ.Y-Statuswort-Referenz_gefunden
 
 #*******************
 #  AXIS Z JOINT 2
@@ -196,32 +196,32 @@ net y-pos-limit     =>  joint.1.pos-lim-sw-in
 
 net z-neg-limit     =>  joint.2.neg-lim-sw-in
 net z-pos-limit     =>  joint.2.pos-lim-sw-in
-#net z-homed => halui.joint.2.home <= lcec.0.7.Z-Statuswort-Referenz_gefunden
+#net z-homed => halui.joint.2.home <= lcec.0.EL6751_XYZ.Z-Statuswort-Referenz_gefunden
 
 
 #-----------------------------------------------------------
 # Istposition vom Motor an axis Übergeben
-net Xachse_fb 	        lcec.0.7.X-Pos 		=> 	            scale.1.in
+net Xachse_fb 	        lcec.0.EL6751_XYZ.X-Pos 		=> 	            scale.1.in
 net Xachse_fb_scale 	scale.1.out         =>              joint.0.motor-pos-fb
 
-net Yachse_fb 	        lcec.0.7.Y-Pos 		=> 	            scale.2.in
+net Yachse_fb 	        lcec.0.EL6751_XYZ.Y-Pos 		=> 	            scale.2.in
 net Yachse_fb_scale 	scale.2.out         =>              joint.1.motor-pos-fb
 
-net Zachse_fb 	        lcec.0.7.Z-Pos 		=> 	            scale.3.in
+net Zachse_fb 	        lcec.0.EL6751_XYZ.Z-Pos 		=> 	            scale.3.in
 net Zachse_fb_scale 	scale.3.out         =>              joint.2.motor-pos-fb
 #-----------------------------------------------------------
 
 # Sollposition von axis an den Motor Übergeben
 net Xachse_cmd 	        joint.0.motor-pos-cmd       =>       scale.4.in
-net Xachse_cmd_scale 	scale.4.out                 =>       lcec.0.7.X-TargetPos
+net Xachse_cmd_scale 	scale.4.out                 =>       lcec.0.EL6751_XYZ.X-TargetPos
 
 # Sollposition von axis an den Motor Übergeben
 net Yachse_cmd 	        joint.1.motor-pos-cmd       =>       scale.5.in
-net Yachse_cmd_scale 	scale.5.out                 =>       lcec.0.7.Y-TargetPos
+net Yachse_cmd_scale 	scale.5.out                 =>       lcec.0.EL6751_XYZ.Y-TargetPos
 
 # Sollposition von axis an den Motor Übergeben
 net Zachse_cmd 	        joint.2.motor-pos-cmd       =>       scale.6.in
-net Zachse_cmd_scale 	scale.6.out                 =>       lcec.0.7.Z-TargetPos
+net Zachse_cmd_scale 	scale.6.out                 =>       lcec.0.EL6751_XYZ.Z-TargetPos
   
 #-----------------------------------------------------------
 
@@ -459,13 +459,13 @@ net external-mashine-off => halui.machine.off
 net program-run-ok and_prog_run.in1 <= halui.mode.is-auto
 net remote-program-run halui.program.run <= and_prog_run.out
 
-net :xhomes-JAT   lcec.0.7.X-Statuswort-Referenz_gefunden   => and_home_x.in1
+net :xhomes-JAT   lcec.0.EL6751_XYZ.X-Statuswort-Referenz_gefunden   => and_home_x.in1
 net homesetzenx =>   and_home_x.out  halui.joint.0.home
 
-net :yhomes-JAT   lcec.0.7.Y-Statuswort-Referenz_gefunden       => and_home_y.in1
+net :yhomes-JAT   lcec.0.EL6751_XYZ.Y-Statuswort-Referenz_gefunden       => and_home_y.in1
 net homesetzeny =>   and_home_y.out  halui.joint.1.home
 
-net :zhomes-JAT   lcec.0.7.Z-Statuswort-Referenz_gefunden       => and_home_z.in1
+net :zhomes-JAT   lcec.0.EL6751_XYZ.Z-Statuswort-Referenz_gefunden       => and_home_z.in1
 net homesetzenz =>   and_home_z.out  halui.joint.2.home 
 
 

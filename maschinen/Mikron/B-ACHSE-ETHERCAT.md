@@ -15,20 +15,23 @@ Die Reglerfreigabe bleibt wie bisher über KA3 an `EL2008_S1.dout-0`.
 
 ## Wo die Klemmen hinkommen
 
-Im Schaltschrank-Strang (EK1100_Schaltschrank) **rechts hinter die EL6751**
-(CANopen-Master für X/Y/Z), also als letzte Klemmen vor der Endklemme:
+Eigener neuer Block **ganz vorne am Strang** (Dez. 2026), so wie `ethercat slaves` ihn zeigt:
 
 ```
-EK1100 | EL2008 | EL2008 | EL1008 | EL1008 | EL1008 | EL2622 | EL6751 | EL5101 | EL4132 | EL9011
+ 0 EK1100_B | 1 EL1018_B1 | 2 EL1018_B2 | 3 EL2008_B1 | 4 EL2008_B2 | 5 EL4132_B | 6 EL5101_B | 7 EL6751 (neu)
+ 8 EK1100_Schaltschrank ... 15 EL6751_XYZ (alt, X/Y/Z)
+16 EK1100_Maschine ... 22 EP2318bZA
 ```
 
-Warum genau dort: die EL6751 muss Busplatz 7 behalten, sonst stimmen die
-HAL-Namen `lcec.0.7.X-…` nicht mehr. Alle Teilnehmer dahinter rutschen um zwei
-Plätze nach hinten, das ist in `ethercat-conf.xml` schon eingetragen.
+Die neue EL6751 (Platz 7) ist für die B-Achse am ecoVARIO gedacht und noch nicht
+konfiguriert, sie bleibt in PREOP.
 
-Die EL6751 hat keine Powerkontakte (am Gerät geprüft). Darum an der
-EL5101 unten **2' = +24 V** und **3' = 0 V** direkt anklemmen (gleiche 24 V wie
-der Schaltschrank-Strang). Die EL4132 braucht keine 24 V.
+Die alte EL6751 für X/Y/Z hat jetzt einen festen Namen: `lcec.0.EL6751_XYZ.…`
+statt `lcec.0.7.…`. Damit ist es egal, auf welchem Busplatz sie steckt.
+Wer eigene Halshow- oder HAL-Dateien hat, muss `lcec.0.7.` dort genauso ersetzen.
+
+Steckt die EL5101 nicht direkt hinter einer Klemme mit Powerkontakten, an der
+EL5101 unten **2' = +24 V** und **3' = 0 V** direkt anklemmen.
 
 ## Klemmenplan ZA2 → EtherCAT
 
@@ -61,8 +64,8 @@ mit dem Durchgangsprüfer bestätigen.
 
 ## HAL / ethercat-conf.xml
 
-- `ethercat-conf.xml`: `EL5101_B` (idx 8) und `EL4132_B` (idx 9) hinter der EL6751,
-  alle Teilnehmer dahinter +2.
+- `ethercat-conf.xml`: neuer Block vorne (idx 0–7), alle anderen Teilnehmer +8,
+  alte EL6751 heißt `EL6751_XYZ`.
 - `Mikron.hal` Abschnitt `AXIS B JOINT 3`: Sollwert auf
   `lcec.0.EL4132_B.aout-0-value`, Encoder auf `lcec.0.EL5101_B.enc-pos`,
   Index auf `enc-index-c-enable`. `aout-0-scale` = `OUTPUT_SCALE`,

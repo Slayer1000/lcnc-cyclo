@@ -1,13 +1,24 @@
 <masters>
 <master idx="0" appTimePeriod="1000000" refClockSyncCycles="1">
-<slave idx="0" type="EK1100" name="EK1100_Schaltschrank"/>
-<slave idx="1" type="EL2008" name="EL2008_S1"/>
-<slave idx="2" type="EL2008" name="EL2008_S2"/>
-<slave idx="3" type="EL1008" name="EL1008_S1"/>
-<slave idx="4" type="EL1008" name="EL1008_S2"/>
-<slave idx="5" type="EL1008" name="EL1008_S3"/>
-<slave idx="6" type="EL2622" name="EL2622_S1"/>
-<slave idx="7" type="generic" vid="00000002" pid="1a5f3052" configPdos="true">
+<!-- Neuer Block ganz vorne am Strang (Dez. 2026): B-Achse Encoder/Sollwert und spaeter CANopen fuer ecoVARIO -->
+<slave idx="0" type="EK1100" name="EK1100_B"/>
+<slave idx="1" type="EL1018" name="EL1018_B1"/>
+<slave idx="2" type="EL1018" name="EL1018_B2"/>
+<slave idx="3" type="EL2008" name="EL2008_B1"/>
+<slave idx="4" type="EL2008" name="EL2008_B2"/>
+<slave idx="5" type="EL4132" name="EL4132_B"/>
+<slave idx="6" type="EL5101" name="EL5101_B"/>
+<!-- idx 7: EL6751 (neu, fuer B-Achse ecoVARIO) noch nicht konfiguriert, bleibt in PREOP -->
+<!-- Schaltschrank-Block -->
+<slave idx="8" type="EK1100" name="EK1100_Schaltschrank"/>
+<slave idx="9" type="EL2008" name="EL2008_S1"/>
+<slave idx="10" type="EL2008" name="EL2008_S2"/>
+<slave idx="11" type="EL1008" name="EL1008_S1"/>
+<slave idx="12" type="EL1008" name="EL1008_S2"/>
+<slave idx="13" type="EL1008" name="EL1008_S3"/>
+<slave idx="14" type="EL2622" name="EL2622_S1"/>
+<!-- EL6751 alt: CANopen X/Y/Z. Fester Name, damit die HAL-Pins nicht mehr vom Busplatz abhaengen -->
+<slave idx="15" type="generic" vid="00000002" pid="1a5f3052" configPdos="true" name="EL6751_XYZ">
 <syncManager idx="0" dir="out"> </syncManager>
 <syncManager idx="1" dir="in"> </syncManager>
 <syncManager idx="2" dir="out">
@@ -188,17 +199,13 @@
   </pdo>
 </syncManager> 
 </slave>
-<!-- B-Achse (Schwenkkopf, HA-220): Encoder RS422 und Sollwert +-10V, steckt direkt hinter der EL6751 -->
-<!-- Hinter der EL6751 eingesteckt, damit die EL6751 Index 7 behaelt (HAL-Pins lcec.0.7.*) -->
-<slave idx="8" type="EL5101" name="EL5101_B"/>
-<slave idx="9" type="EL4132" name="EL4132_B"/>
-<slave idx="10" type="EK1100" name="EK1100_Maschine"/>
-<slave idx="11" type="EL2008" name="EL2008_M1"/>
-<slave idx="12" type="EL2008" name="EL2008_M2"/>
-<slave idx="13" type="EL1008" name="EL1008_M1"/>
-<slave idx="14" type="EL1008" name="EL1008_M2"/>
-<slave idx="15" type="EL5151" name="EL5151_Spindel"/>
-<slave idx="16" type="generic" vid="00000002" pid="090e4052" configPdos="true" name="EP2318bZA">
+<slave idx="16" type="EK1100" name="EK1100_Maschine"/>
+<slave idx="17" type="EL2008" name="EL2008_M1"/>
+<slave idx="18" type="EL2008" name="EL2008_M2"/>
+<slave idx="19" type="EL1008" name="EL1008_M1"/>
+<slave idx="20" type="EL1008" name="EL1008_M2"/>
+<slave idx="21" type="EL5151" name="EL5151_Spindel"/>
+<slave idx="22" type="generic" vid="00000002" pid="090e4052" configPdos="true" name="EP2318bZA">
 <syncManager idx="0" dir="out">
 <pdo idx="1604">
 <pdoEntry idx="0000" subIdx="00" bitLen="4" halType="bit"/>

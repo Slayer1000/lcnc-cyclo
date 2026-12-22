@@ -744,6 +744,7 @@ FAMILY[258] = polygon_stud
 FAMILY[1278] = polygon_stud
 FAMILY[1281] = ocm_boundary
 FAMILY[225] = engrave
+FAMILY[2225] = engrave
 FAMILY[1282] = ocm_boundary
 for n in (232, 233):
     FAMILY[n] = face

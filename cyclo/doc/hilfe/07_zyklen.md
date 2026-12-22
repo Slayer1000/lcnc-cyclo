@@ -14,7 +14,7 @@ Umsetzung: **G-Code-Unterprogramm** = LinuxCNC rechnet zur Laufzeit; **berechnet
 - **SL-Konturen:** [14 KONTUR](#zyklus-14), [20 KONTURDATEN](#zyklus-20), [21 VORBOHREN](#zyklus-21), [22 RAEUMEN](#zyklus-22), [23 BODEN SCHLICHTEN](#zyklus-23), [24 SEITE SCHLICHTEN](#zyklus-24), [25 KONTURZUG](#zyklus-25), [270 KONTURZUG AN/AB](#zyklus-270), [275 KONTURNUT TROCHOIDAL](#zyklus-275)
 - **Konturtaschen:** [271 KT DATEN](#zyklus-271), [272 KT RAEUMEN](#zyklus-272), [273 KT BODEN SCHLICHTEN](#zyklus-273), [274 KT SEITE SCHLICHTEN](#zyklus-274), [277 KT FASE](#zyklus-277), [1271 KT RECHTECK](#zyklus-1271), [1272 KT KREIS](#zyklus-1272), [1273 KT NUT/STEG](#zyklus-1273), [1278 KT VIELECK](#zyklus-1278), [1281 KT BEGRENZUNG RECHTECK](#zyklus-1281), [1282 KT BEGRENZUNG KREIS](#zyklus-1282)
 - **Koordinatenumrechnung:** [8 SPIEGELN](#zyklus-8), [10 DREHUNG](#zyklus-10), [11 MASSFAKTOR](#zyklus-11), [26 MASSFAKTOR ACHSWEISE](#zyklus-26), [247 BEZUGSPUNKT](#zyklus-247)
-- **Sonderzyklen:** [9 VERWEILZEIT](#zyklus-9), [12 PGM CALL](#zyklus-12), [13 ORIENTIERUNG](#zyklus-13), [32 TOLERANZ](#zyklus-32), [225 GRAVIEREN](#zyklus-225), [2028 GRUNDSTELLUNG](#zyklus-2028)
+- **Sonderzyklen:** [9 VERWEILZEIT](#zyklus-9), [12 PGM CALL](#zyklus-12), [13 ORIENTIERUNG](#zyklus-13), [32 TOLERANZ](#zyklus-32), [225 GRAVIEREN](#zyklus-225), [2028 GRUNDSTELLUNG](#zyklus-2028), [2225 BESCHRIFTEN](#zyklus-2225)
 
 ## Bohren
 
@@ -1504,4 +1504,62 @@ Beispiel:
 CYCL DEF 2028 GRUNDSTELLUNG ~
   Q596=+0 ;Position ~
   Q597=+1 ;Achsen
+```
+
+<a id="zyklus-2225"></a>
+
+### 2225 BESCHRIFTEN
+
+LCNC-Cyclo-eigener Zyklus (keine Heidenhain-Nummer, baut auf 225 auf): graviert wie 225 und hilft
+beim Beschriften von Teilen. Platzhalter im Text: `{N}` bzw. `{N:4}` (vierstellig mit Nullen) ist ein
+Zähler für Seriennummern, `{JJJJ}` `{JJ}` `{MM}` `{TT}` `{KW}` `{hh}` `{mm}` Datum, Kalenderwoche und
+Uhrzeit, auch zusammengesetzt wie `{JJMMTT}` oder `{TT.MM.JJ}`. Der Zähler beginnt bei Q600 und zählt
+um Q601 weiter, **erst wenn die Beschriftung auf der Maschine fertig gelaufen ist** – nicht bei
+Abbruch, Programmtest oder Simulation. Der Stand gilt je Programm und bleibt über einen Neustart
+erhalten; ein neuer Startwert in Q600 startet den Zähler neu. Wird der Zyklus mehrmals aufgerufen
+(mehrere Teile), bekommt jede Beschriftung die nächste Nummer. Passt der Text nicht in Q574, bricht
+der Zyklus mit Fehler ab (Q602 = 0) oder verkleinert die Schrift mit Warnung (Q602 = 1). Q603 = 1
+graviert einmal den Probetext „8888“ zum Prüfen von Höhe, Abstand und Lesbarkeit. Das Formular zeigt
+den fertigen Text mit Breite und Höhe, bevor der Zyklus läuft.
+
+![Zyklus 2225](bilder/zyklen/2225.svg)
+
+*Umsetzung:* berechnet – Zähler über `(MSG,CYCLO-ZAEHLER …)` nach dem Aufruf
+
+| Parameter | Bedeutung | Eingabe |
+|---|---|---|
+| QS500 | Text | bis 255 Zeichen |
+| Q200 | Sicherheitsabstand | 0...100000 alternativ PREDEF |
+| Q201 | Tiefe | -100000...100000 |
+| Q202 | Max. Zustellung | 0...100000 |
+| Q203 | Oberfläche | -100000...100000 |
+| Q204 | 2. Sicherheitsabstand | 0...100000 alternativ PREDEF |
+| Q206 | Vorschub Tiefe | 0...100000 alternativ FAUTO, FU |
+| Q207 | Vorschub Fräsen | 0...100000 alternativ FAUTO, FU, FZ |
+| Q367 | Textlage | 0...9 – 0: Links unten (wie 1), 1: Links unten, 2: Mitte unten, 3: Rechts unten, 4: Rechts oben, 5: Mitte oben, 6: Links oben, 7: Links Mitte, 8: Textmitte, 9: Rechts Mitte |
+| Q374 | Drehung | -360...360 |
+| Q513 | Zeichenhöhe | 0...100000 |
+| Q514 | Zeichenabstand | 0...10 |
+| Q515 | Schrift | 0...0 |
+| Q516 | Textanordnung | 0...2 – 0: Auf einer Geraden, 1: Auf einem Kreisbogen (außen), 2: Auf einem Kreisbogen (innen) |
+| Q517 | Textradius | 0...100000 |
+| Q574 | Max. Textlänge | 0...100000 |
+| Q602 | Zu langer Text | 0...1 – 0: Fehler, nicht gravieren, 1: Schrift verkleinern, Warnung |
+| Q600 | Zähler Startwert | 0...999999 |
+| Q601 | Zähler Schritt | 1...9999 |
+| Q603 | Probetext | 0...1 – 0: Nein, Text gravieren, 1: Ja, Probetext 8888 |
+
+Beispiel:
+
+```
+CYCL DEF 2225 BESCHRIFTEN ~
+  QS500="SN {N:4} {JJMMTT}" ;Text ~
+  Q513=+5 ;Zeichenhöhe ~
+  Q574=+60 ;Max. Textlänge ~
+  Q602=+0 ;Zu langer Text ~
+  Q600=+1 ;Zähler Startwert ~
+  Q601=+1 ;Zähler Schritt ~
+  Q603=+0 ;Probetext ~
+  ...
+L X+50 Y+20 R0 FMAX M99
 ```

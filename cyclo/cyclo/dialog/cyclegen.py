@@ -1484,3 +1484,12 @@ def _engrave(p: P, t: Tool, e: Emit, num: int):
 
 
 GENERATORS[225] = _engrave
+
+
+def _label(p: P, t: Tool, e: Emit, num: int):
+    from .engrave import engrave_2225
+
+    engrave_2225(p, str(p.get(500, "")), t, e)
+
+
+GENERATORS[2225] = _label

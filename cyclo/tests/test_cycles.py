@@ -406,6 +406,90 @@ def test_225_engrave_on_arc_and_maxlen():
     assert max(xs) - min(xs) == pytest.approx(40, abs=1e-3)
 
 
+def _label_prog(text, calls=1, **q):
+    from cyclo.dialog.cycles import template_for
+
+    t = template_for(2225).replace('QS500=""', f'QS500="{text}"')
+    for k, v in q.items():
+        t = re.sub(rf"(Q{k[1:]}=)[+-][\d.]+", lambda m: m.group(1) + f"{v:+g}", t)
+    pts = "".join(f"{4 + i} L X+{20 + 40 * i} Y+10 FMAX M99\n" for i in range(calls))
+    return f"0 BEGIN PGM T MM\n1 TOOL CALL 4 Z S3000 F500\n2 L Z+100 R0 FMAX M3\n3 {t}\n{pts}{4 + calls} END PGM T MM\n"
+
+
+def test_2225_placeholders():
+    import time
+
+    from cyclo.dialog.cyclegen import CycleError
+    from cyclo.dialog.engrave import expand_text, uses_counter
+
+    t = time.mktime((2026, 12, 22, 22, 5, 0, 0, 0, -1))
+    assert expand_text("SN {N:4}", 42, t) == "SN 0042"
+    assert expand_text("{N}", 7, t) == "7"
+    assert expand_text("{JJMMTT}-{KW}", None, t) == "261222-52"
+    assert expand_text("{TT.MM.JJJJ} {hh}:{mm}", None, t) == "22.12.2026 22:05"
+    assert expand_text("{YYYY}/{WW}", None, t) == "2026/52"
+    assert uses_counter("A{N:3}") and not uses_counter("{JJ}")
+    with pytest.raises(CycleError):
+        expand_text("{XYZ}", 1, t)
+
+
+def test_2225_counter_per_call_and_marker():
+    """Jede Beschriftung mit {N} bekommt die nächste Nummer; danach eine Meldung für die Oberfläche."""
+    src = _label_prog("{N:3}", calls=3, Q513=6, Q600=5, Q601=2, Q201=-0.2, Q202=0.2)
+    r = translate(src, "t.h", TranslatorConfig(tools=TOOLS))
+    assert not r.errors, [str(e) for e in r.errors]
+    msgs = [l for l in r.gcode_lines if l.startswith("(MSG,")]
+    assert msgs == ["(MSG,CYCLO-ZAEHLER 5 5 2)", "(MSG,CYCLO-ZAEHLER 5 7 2)", "(MSG,CYCLO-ZAEHLER 5 9 2)"]
+    # gespeicherter Stand: weiter ab 11; anderer Startwert = Zähler neu
+    r2 = translate(src, "t.h", TranslatorConfig(tools=TOOLS, counter={"start": 5, "next": 11}))
+    assert "(MSG,CYCLO-ZAEHLER 5 11 2)" in r2.gcode_lines
+    r3 = translate(src, "t.h", TranslatorConfig(tools=TOOLS, counter={"start": 1, "next": 99}))
+    assert "(MSG,CYCLO-ZAEHLER 5 5 2)" in r3.gcode_lines
+    # Meldung steht nach dem Aufruf (erst wenn die Beschriftung fertig ist)
+    i = r.gcode_lines.index(msgs[0])
+    assert r.gcode_lines[i - 1].startswith("o<cyc2225_") and r.gcode_lines[i - 1].endswith("call")
+    # Bahn: drei verschiedene Texte, gleich breit wie 225 mit dem fertigen Text
+    _, t = run(src)
+    _, t225 = run(_engrave_prog("005", Q513=6, Q201=-0.2, Q202=0.2))
+    xs = [p[0] for p in feed_pts(t225)]
+    assert max(xs) - min(xs) > 0
+    assert len(feed_pts(t)) > 2 * len(feed_pts(t225))
+
+
+def test_2225_same_path_as_225_without_placeholders():
+    _, a = run(_label_prog("TEIL 4711", Q513=6, Q367=8, Q201=-0.2, Q202=0.2))
+    _, b = run(_engrave_prog("TEIL 4711", Q513=6, Q367=8, Q201=-0.2, Q202=0.2))
+    assert feed_pts(a) == feed_pts(b)
+    r = translate(_label_prog("TEIL 4711"), "t.h", TranslatorConfig(tools=TOOLS))
+    assert not any(l.startswith("(MSG,") for l in r.gcode_lines)
+
+
+def test_2225_too_long_error_or_warning():
+    long_ = _label_prog("ABCDEFGH", Q513=10, Q574=20)
+    r = translate(long_, "t.h", TranslatorConfig(tools=TOOLS))
+    assert r.errors and "Q574" in str(r.errors[0])
+    r = translate(_label_prog("ABCDEFGH", Q513=10, Q574=20, Q602=1), "t.h", TranslatorConfig(tools=TOOLS))
+    assert not r.errors
+    assert any("Q574" in m.text and m.severity == "warning" for m in r.messages)
+
+
+def test_2225_probe_text():
+    src = _label_prog("SN {N:4}", Q513=6, Q603=1, Q201=-0.2, Q202=0.2)
+    r, t = run(src)
+    assert not any(l.startswith("(MSG,") for l in r.gcode_lines)
+    _, ref = run(_engrave_prog("8888", Q513=6, Q201=-0.2, Q202=0.2))
+    assert feed_pts(t) == feed_pts(ref)
+
+
+def test_2225_text_size():
+    from cyclo.dialog.cyclegen import P
+    from cyclo.dialog.engrave import text_size
+
+    # wie test_225_engrave_line_size_and_depth: "HI 7" bei 12 mm = 32 mm lang
+    assert text_size(P({513: 12, 514: 0.5}), "HI 7") == pytest.approx((32, 12, 32))
+    assert text_size(P({513: 12, 514: 0.5, 574: 16}), "HI 7") == pytest.approx((16, 6, 32))
+
+
 def test_225_text_param_roundtrip():
     from cyclo.dialog.cycles import REGISTRY
     from cyclo.dialog.format import cycle_values, format_cycle_block

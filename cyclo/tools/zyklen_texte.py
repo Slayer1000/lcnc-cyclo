@@ -257,4 +257,27 @@ Zustellungen Q202.""", beispiel="""CYCL DEF 225 GRAVIEREN ~
   Q201=-0.3 ;TIEFE ~
   ...
 L X+50 Y+20 R0 FMAX M99"""),
+    2225: dict(kapitel=X, text="""
+LCNC-Cyclo-eigener Zyklus (keine Heidenhain-Nummer, baut auf 225 auf): graviert wie 225 und hilft
+beim Beschriften von Teilen. Platzhalter im Text: `{N}` bzw. `{N:4}` (vierstellig mit Nullen) ist ein
+Zähler für Seriennummern, `{JJJJ}` `{JJ}` `{MM}` `{TT}` `{KW}` `{hh}` `{mm}` Datum, Kalenderwoche und
+Uhrzeit, auch zusammengesetzt wie `{JJMMTT}` oder `{TT.MM.JJ}`. Der Zähler beginnt bei Q600 und zählt
+um Q601 weiter, **erst wenn die Beschriftung auf der Maschine fertig gelaufen ist** – nicht bei
+Abbruch, Programmtest oder Simulation. Der Stand gilt je Programm und bleibt über einen Neustart
+erhalten; ein neuer Startwert in Q600 startet den Zähler neu. Wird der Zyklus mehrmals aufgerufen
+(mehrere Teile), bekommt jede Beschriftung die nächste Nummer. Passt der Text nicht in Q574, bricht
+der Zyklus mit Fehler ab (Q602 = 0) oder verkleinert die Schrift mit Warnung (Q602 = 1). Q603 = 1
+graviert einmal den Probetext „8888“ zum Prüfen von Höhe, Abstand und Lesbarkeit. Das Formular zeigt
+den fertigen Text mit Breite und Höhe, bevor der Zyklus läuft.""",
+               hinweis="Zähler über `(MSG,CYCLO-ZAEHLER …)` nach dem Aufruf",
+               beispiel="""CYCL DEF 2225 BESCHRIFTEN ~
+  QS500="SN {N:4} {JJMMTT}" ;Text ~
+  Q513=+5 ;Zeichenhöhe ~
+  Q574=+60 ;Max. Textlänge ~
+  Q602=+0 ;Zu langer Text ~
+  Q600=+1 ;Zähler Startwert ~
+  Q601=+1 ;Zähler Schritt ~
+  Q603=+0 ;Probetext ~
+  ...
+L X+50 Y+20 R0 FMAX M99"""),
 }

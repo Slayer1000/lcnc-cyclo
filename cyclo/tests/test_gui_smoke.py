@@ -144,6 +144,40 @@ def test_form_edits_engrave_text(tmp_path):
     assert f.items[500].text(0) == ""  # keine Fehlermarke für Text
 
 
+def test_label_cycle_preview_and_counter(tmp_path):
+    """2225 BESCHRIFTEN: Formular zeigt den fertigen Text mit Größe; Meldung nach der Beschriftung
+    zählt weiter und erscheint nicht als Rohtext."""
+    import shutil
+
+    from PyQt5.QtGui import QTextCursor
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    ctrl = Controller(MockBackend(subroutine_path=[NGC_DIR]))
+    win = MainWindow(ctrl)
+    win.show()
+    prog = str(tmp_path / "BESCHRIFTEN.h")
+    shutil.copy(os.path.join(os.path.dirname(__file__), "..", "examples", "BESCHRIFTEN.h"), prog)
+    ctrl.open_in_editor(prog)
+    _spin(app, 0.2)
+    e, f = win.prog_ws.edit, win.form_ws
+    start = next(i for i, ln in enumerate(e.toPlainText().split("\n")) if "CYCL DEF 2225" in ln)
+    e.setTextCursor(QTextCursor(e.document().findBlockByNumber(start)))
+    _spin(app, 0.2)
+    assert 'Vorschau: "SN 0001 ' in f.info.text() and "× 5.0 mm" in f.info.text()
+    doc = next(d for d in ctrl.docs if d.path == prog)
+    ctrl.run_doc = doc
+    ctrl.label_store = str(tmp_path / "beschriften_zaehler.json")
+    shown = []
+    ctrl.notify = lambda kind, text: shown.append(text)
+    assert ctrl._label_done("CYCLO-ZAEHLER 1 3 1")
+    assert not ctrl._label_done("irgendeine Meldung")
+    assert ctrl._labels[prog] == {"start": 1, "next": 4}
+    assert shown and "CYCLO-ZAEHLER" not in shown[0]
+    ctrl.compile(doc)
+    assert "(MSG,CYCLO-ZAEHLER 1 4 1)" in doc.result.gcode_lines
+
+
 def test_help_opens_context_page(tmp_path):
     """? / F1: Hilfe zur Betriebsart, im Formular direkt zum Zyklus."""
     from PyQt5.QtGui import QTextCursor

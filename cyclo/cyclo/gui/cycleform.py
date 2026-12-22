@@ -519,8 +519,49 @@ class CycleFormWS(Workspace):
             parts.append(_t('wirkt {0}').format(_t(p.mode)))  # inkremental/absolut
         if p.options:
             parts.append(" · ".join(f"{a} = {b}" for a, b in p.options))
+        if self.cycle.number == 2225:
+            prev = self._label_preview()
+            if prev:
+                parts.append(prev)
         self.info.setText("\n".join(parts))
         self._show_image(self.cycle.number, q)
+
+    def _label_preview(self) -> str:
+        """2225 BESCHRIFTEN: Text, wie er graviert würde, mit Breite und Höhe (vor dem Lauf)."""
+        from ..dialog.cyclegen import CycleError, P
+        from ..dialog.engrave import PROBE_TEXT, expand_text, text_size, uses_counter
+
+        vals = P()
+        for qq, it in self.items.items():
+            txt = it.text(2).strip()
+            if qq == 500:
+                vals[qq] = txt[1:-1] if len(txt) >= 2 and txt[0] == txt[-1] == '"' else txt
+                continue
+            try:
+                vals[qq] = float(txt.replace(",", "."))
+            except ValueError:
+                pass
+        try:
+            tpl = str(vals.get(500, ""))
+            if int(vals.n(603, 0)) == 1:
+                text = PROBE_TEXT
+            else:
+                n = None
+                if uses_counter(tpl):
+                    start = int(vals.n(600, 1))
+                    doc = getattr(self.pws, "doc", None)
+                    st = (getattr(self.ctrl, "_labels", {}) or {}).get(getattr(doc, "path", None)) or {}
+                    n = int(st.get("next", start)) if st.get("start") == start else start
+                text = expand_text(tpl, n)
+            if not text:
+                return ""
+            length, h, full = text_size(vals, text)
+        except (CycleError, ValueError, TypeError) as e:
+            return _t("Vorschau: {0}").format(e)
+        out = _t('Vorschau: "{0}" – {1:.1f} × {2:.1f} mm').format(text, length, h)
+        if full > length + 1e-9:
+            out += _t(" (passt nicht in Q574: {0:.1f} mm lang)").format(full)
+        return out
 
     def _check(self, q) -> str:
         """'' wenn gültig, sonst Fehlertext; setzt Hinweissymbol vor dem Parameter."""

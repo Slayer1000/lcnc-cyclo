@@ -99,15 +99,15 @@ Skizze öffnen.
 Ansicht und jedem Dialogschritt direkt auf den passenden Abschnitt springen (zum Teil vorhanden:
 Hilfe-Knopf öffnet die Seite zur aktuellen Anwendung).
 
-**Zyklus 2225 BESCHRIFTEN (LCNC-Cyclo-eigen).** Zyklus 225 bleibt wie im Dialogformat; ein eigener
+**Zyklus 2225 BESCHRIFTEN (LCNC-Cyclo-eigen).** Umgesetzt 22.12.2026. Zyklus 225 bleibt wie im Dialogformat; ein eigener
 Zyklus übernimmt dessen Parameter und ergänzt, was beim Beschriften von Teilen Fehler spart (Anregung
 aus dem LinuxCNC-Forum, 22.12.2026):
-- [ ] Textbreite und -höhe im Formular anzeigen, bevor der Zyklus läuft (wird intern schon berechnet)
-- [ ] Zähler für Seriennummern: Platzhalter im Text (z. B. `{N:4}`), Startwert und Schrittweite; zählt erst
+- [x] Textbreite und -höhe im Formular anzeigen, bevor der Zyklus läuft (Vorschau unter der Frage)
+- [x] Zähler für Seriennummern: Platzhalter im Text (z. B. `{N:4}`), Startwert und Schrittweite; zählt erst
       nach fertig gelaufenem Zyklus weiter, nicht bei Abbruch oder Programmtest; Stand bleibt über Neustart erhalten
-- [ ] Datum/Uhrzeit als Platzhalter (z. B. `{JJMMTT}`, Kalenderwoche)
-- [ ] Warnung statt stiller Verkleinerung, wenn der Text nicht in die verfügbare Länge (Q574) passt
-- [ ] Probetext (z. B. „8888“) in der gewählten Zeichenhöhe mit einem Knopf, für Abstand und Lesbarkeit
+- [x] Datum/Uhrzeit als Platzhalter (z. B. `{JJMMTT}`, Kalenderwoche)
+- [x] Fehler statt stiller Verkleinerung, wenn der Text nicht in die verfügbare Länge (Q574) passt (Q602 = 1: verkleinern mit Warnung)
+- [x] Probetext „8888“ in der gewählten Zeichenhöhe (Q603 = 1), für Abstand und Lesbarkeit
 
 **Ersatz für `hal_manualtoolchange`.** Handwerkzeugwechsel in der Cyclo-Oberfläche statt im
 separaten LinuxCNC-Fenster: Meldung mit Werkzeugnummer, Name, Platz, Symbol und Länge/Radius,

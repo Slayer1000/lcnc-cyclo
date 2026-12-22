@@ -266,6 +266,29 @@ spacing, Q574 maximum text length (the font is scaled down), depth Q201 in infee
   Q201=-0.3 ;Depth ~
   ...
 L X+50 Y+20 R0 FMAX M99"""),
+    2225: dict(text="""
+LCNC-Cyclo's own cycle (not a Heidenhain number, based on 225): engraves like 225 and helps with
+labelling parts. Placeholders in the text: `{N}` or `{N:4}` (four digits with leading zeros) is a
+counter for serial numbers, `{JJJJ}` `{JJ}` `{MM}` `{TT}` `{KW}` `{hh}` `{mm}` date, calendar week and
+time, also combined like `{JJMMTT}` or `{TT.MM.JJ}` (English spellings `YYYY`, `YY`, `DD`, `WW` work
+too). The counter starts at Q600 and advances by Q601 **only after the label has completely run on
+the machine** – not on abort, program test or simulation. The value is kept per program and survives
+a restart; a new start value in Q600 restarts the counter. If the cycle is called several times
+(several parts), each label gets the next number. If the text does not fit into Q574, the cycle
+stops with an error (Q602 = 0) or scales the font down with a warning (Q602 = 1). Q603 = 1 engraves
+the test text "8888" once to check height, spacing and legibility. The form shows the finished text
+with width and height before the cycle runs.""",
+               hinweis="counter via `(MSG,CYCLO-ZAEHLER …)` after the call",
+               beispiel="""CYCL DEF 2225 BESCHRIFTEN ~
+  QS500="SN {N:4} {YYMMDD}" ;Text ~
+  Q513=+5 ;Character height ~
+  Q574=+60 ;Max. text length ~
+  Q602=+0 ;Text too long ~
+  Q600=+1 ;Counter start value ~
+  Q601=+1 ;Counter step ~
+  Q603=+0 ;Test text ~
+  ...
+L X+50 Y+20 R0 FMAX M99"""),
 }
 
 # Kapitel aus der deutschen Liste; fehlt ein englischer Text, bleibt das Feld leer

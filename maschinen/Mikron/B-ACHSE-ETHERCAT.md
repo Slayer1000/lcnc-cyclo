@@ -102,7 +102,15 @@ verwendet, abklemmen und isolieren.
   `enc-pos-scale` = `ENCODER_SCALE` (beide unverändert aus der INI).
 - `analogena` der 7i77 fällt weg.
 
-Die Mesa bleibt vorerst geladen (Not-Aus input-22, Relais, analogin0, Spindel).
+Seit 22.12.2026 ist die Mesa ganz ausgebaut (`#MESA` in Mikron.hal):
+
+| vorher Mesa | jetzt |
+|---|---|
+| 7i77 input-22 (Not-Aus, `-not`) | `EL1018_B1` Eingang 1 (Klemme 1), `din-0-not` |
+| 7i76E output-11 Relais Zentralschmierung | `EL2008_B1` Ausgang 1 (Klemme 1) |
+| 7i76E output-12 Relais Schütz Spindelumrichter | `EL2008_B1` Ausgang 2 (Klemme 5) |
+| 7i76E output-00 alte Z-Bremse | entfällt (war nicht in Betrieb) |
+| Spindel analog / analogin0 | entfällt (USS) |
 
 ## Erste Inbetriebnahme
 

@@ -5,8 +5,9 @@
 
 loadrt [KINS]KINEMATICS
 loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS
-loadrt hostmot2
-loadrt hm2_eth board_ip="192.168.1.121" config=" num_encoders=7 num_pwmgens=0 num_stepgens=5 sserial_port_0=0030000" 
+# Mesa 7i76E/7i77 ausgebaut (22.12.2026), alles laeuft ueber EtherCAT
+#MESA loadrt hostmot2
+#MESA loadrt hm2_eth board_ip="192.168.1.121" config=" num_encoders=7 num_pwmgens=0 num_stepgens=5 sserial_port_0=0030000" 
 loadrt classicladder_rt
 #loadusr classicladder SPS.clp --nogui
 addf classicladder.0.refresh servo-thread
@@ -19,17 +20,17 @@ loadrt lcec
 initf lcec.activate servo-thread
 addf lcec.read-all servo-thread
 
-setp    hm2_7i76e.0.watchdog.timeout_ns 5000000
+#MESA setp    hm2_7i76e.0.watchdog.timeout_ns 5000000
 loadrt pid names=pid.b,pid.s
 
-addf hm2_7i76e.0.read          servo-thread
+#MESA addf hm2_7i76e.0.read          servo-thread
 addf motion-command-handler   servo-thread
 addf motion-controller        servo-thread
 addf pid.b.do-pid-calcs       servo-thread
 addf pid.s.do-pid-calcs       servo-thread
-addf hm2_7i76e.0.write         servo-thread
-setp hm2_7i76e.0.dpll.01.timer-us -50
-setp hm2_7i76e.0.stepgen.timer-number 1
+#MESA addf hm2_7i76e.0.write         servo-thread
+#MESA setp hm2_7i76e.0.dpll.01.timer-us -50
+#MESA setp hm2_7i76e.0.stepgen.timer-number 1
 
 # Alle and2 Komponenten mit Namen laden (für Mikron und Easy Probe)
 loadrt and2 names=and_prog_run,and_home_z,and_home_y,and_home_x,and_probe1,and_probe2,and_probe3
@@ -127,16 +128,16 @@ net EnableAmpZ joint.2.amp-enable-out 	=>	lcec.0.EL6751_XYZ.Z-cmd-/QuickStop
 net EnableAmpZ					lcec.0.EL6751_XYZ.Z-cmd-EnableVoltage
 
 #Relais alte Bremse Z-Achse nicht in Betrieb
-net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-00
+#MESA net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-00
 
 #Relais ethercat test
 #net machine-is-enabled  =>     lcec.0.1.dout-0
 
-#Relais für Zentralschmierung 230V
-net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-11
+#Relais für Zentralschmierung 230V (vorher Mesa 7i76E output-11)
+net machine-is-enabled  =>     lcec.0.EL2008_B1.dout-0
 
-#Relais für Schütz des Spindelumrichters 230V
-net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-12
+#Relais für Schütz des Spindelumrichters 230V (vorher Mesa 7i76E output-12)
+net machine-is-enabled  =>     lcec.0.EL2008_B1.dout-1
 
 # external input signals
 #net analog0 hm2_7i76e.0.7i77.0.2.analogin0
@@ -146,7 +147,7 @@ net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-12
 
 # Spindelleistung kommt jetzt per USS (Seite Spindel); Analogeingang nicht mehr benutzt
 #MESA net spindle-Leistung-2	 => hm2_7i76e.0.7i77.0.2.analogin0
-setp hm2_7i76e.0.7i77.0.2.analogin0-scalemax 363
+#MESA setp hm2_7i76e.0.7i77.0.2.analogin0-scalemax 363
 
 #net spindle-Leistung-2	 => talla.out_3
 
@@ -375,14 +376,14 @@ setp lincurve.0.y-val-05 7050
 #net Spindel-Sollwert            spindle.0.speed-out-abs	   => hm2_7i76e.0.7i76.0.0.spinout
 
 #Änderung auf 12000
-setp hm2_7i76e.0.7i76.0.0.spinout-scalemax 12000
-setp hm2_7i76e.0.7i76.0.0.spinout-minlim  -12000  
-setp hm2_7i76e.0.7i76.0.0.spinout-maxlim 12000
+#MESA setp hm2_7i76e.0.7i76.0.0.spinout-scalemax 12000
+#MESA setp hm2_7i76e.0.7i76.0.0.spinout-minlim  -12000  
+#MESA setp hm2_7i76e.0.7i76.0.0.spinout-maxlim 12000
 
 #setp hm2_7i76e.0.7i76.0.0.spinout-scalemax 7000
 #setp hm2_7i76e.0.7i76.0.0.spinout-minlim  -7000  
 #setp hm2_7i76e.0.7i76.0.0.spinout-maxlim 7000
-setp hm2_7i76e.0.7i76.0.0.spindir-invert   false
+#MESA setp hm2_7i76e.0.7i76.0.0.spindir-invert   false
 
 
 
@@ -546,7 +547,9 @@ net Werkzeugwechseln-in classicladder.0.in-00 <= lcec.0.EL1008_M2.din-4
 
 #  ---estop signals--- offen auf ethercat kabel an 7i77 nicht mehr angeschlossen
 #net estop-out     <=  iocontrol.0.user-enable-out
-net estop-out     <=  hm2_7i76e.0.7i77.0.2.input-22-not
+#MESA net estop-out     <=  hm2_7i76e.0.7i77.0.2.input-22-not
+# Not-Aus jetzt auf EL1018_B1 Eingang 1 (Klemme 1), gleiche Logik wie vorher an der 7i77 (input-22-not)
+net estop-out     <=  lcec.0.EL1018_B1.din-0-not
 #Zweiten Notauskreis noch verbinden
 net estop-out     =>  iocontrol.0.emc-enable-in
 

@@ -5,8 +5,9 @@
 
 loadrt [KINS]KINEMATICS
 loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS
-loadrt hostmot2
-loadrt hm2_eth board_ip="192.168.1.121" config=" num_encoders=7 num_pwmgens=0 num_stepgens=5 sserial_port_0=0030000" 
+# Mesa 7i76E/7i77 ausgebaut (22.12.2026), alles laeuft ueber EtherCAT
+#MESA loadrt hostmot2
+#MESA loadrt hm2_eth board_ip="192.168.1.121" config=" num_encoders=7 num_pwmgens=0 num_stepgens=5 sserial_port_0=0030000" 
 loadrt classicladder_rt
 #loadusr classicladder SPS.clp --nogui
 addf classicladder.0.refresh servo-thread
@@ -19,17 +20,17 @@ loadrt lcec
 initf lcec.activate servo-thread
 addf lcec.read-all servo-thread
 
-setp    hm2_7i76e.0.watchdog.timeout_ns 5000000
+#MESA setp    hm2_7i76e.0.watchdog.timeout_ns 5000000
 loadrt pid names=pid.b,pid.s
 
-addf hm2_7i76e.0.read          servo-thread
+#MESA addf hm2_7i76e.0.read          servo-thread
 addf motion-command-handler   servo-thread
 addf motion-controller        servo-thread
 addf pid.b.do-pid-calcs       servo-thread
 addf pid.s.do-pid-calcs       servo-thread
-addf hm2_7i76e.0.write         servo-thread
-setp hm2_7i76e.0.dpll.01.timer-us -50
-setp hm2_7i76e.0.stepgen.timer-number 1
+#MESA addf hm2_7i76e.0.write         servo-thread
+#MESA setp hm2_7i76e.0.dpll.01.timer-us -50
+#MESA setp hm2_7i76e.0.stepgen.timer-number 1
 
 # Alle and2 Komponenten mit Namen laden (für Mikron und Easy Probe)
 loadrt and2 names=and_prog_run,and_home_z,and_home_y,and_home_x,and_probe1,and_probe2,and_probe3
@@ -91,52 +92,52 @@ net machine-is-enabled  => timedelay.0.in => timedelay.1.in
 
 # STATEMACHINE X-Achse
 
-net EnableAmpX joint.0.amp-enable-out 	=>	lcec.0.7.X-cmd-/QuickStop
-net EnableAmpX					lcec.0.7.X-cmd-EnableVoltage
-net X-StatusReadytoSwitchOn 	<=	lcec.0.7.X-stat-ReadyToSwitchOn 
-net X-StatusReadytoSwitchOn   	lcec.0.7.X-cmd-SwitchOn
-net X-StatusSwitchOn 			<=	lcec.0.7.X-stat-SwitchOn 
-net X-StatusSwitchOn				lcec.0.7.X-cmd-EnableOperation
-net X-StatusOperationEnable		<= 	lcec.0.7.X-stat-OperationEnable
-net X-StatusOperationEnable		=>	lcec.0.7.X-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
-net X-Antriebsfehler	   lcec.0.7.X-stat-Fault => joint.0.amp-fault-in	#Fehlermeldung anzeigen
-net X-Antriebsfehler			=>	lcec.0.7.X-cmd-FaultReset	#bei Neustart Fehler quittieren
-net EnableAmpX joint.0.amp-enable-out 	=>	lcec.0.7.X-cmd-/QuickStop
-net EnableAmpX					lcec.0.7.X-cmd-EnableVoltage
+net EnableAmpX joint.0.amp-enable-out 	=>	lcec.0.EL6751_XYZ.X-cmd-/QuickStop
+net EnableAmpX					lcec.0.EL6751_XYZ.X-cmd-EnableVoltage
+net X-StatusReadytoSwitchOn 	<=	lcec.0.EL6751_XYZ.X-stat-ReadyToSwitchOn 
+net X-StatusReadytoSwitchOn   	lcec.0.EL6751_XYZ.X-cmd-SwitchOn
+net X-StatusSwitchOn 			<=	lcec.0.EL6751_XYZ.X-stat-SwitchOn 
+net X-StatusSwitchOn				lcec.0.EL6751_XYZ.X-cmd-EnableOperation
+net X-StatusOperationEnable		<= 	lcec.0.EL6751_XYZ.X-stat-OperationEnable
+net X-StatusOperationEnable		=>	lcec.0.EL6751_XYZ.X-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
+net X-Antriebsfehler	   lcec.0.EL6751_XYZ.X-stat-Fault => joint.0.amp-fault-in	#Fehlermeldung anzeigen
+net X-Antriebsfehler			=>	lcec.0.EL6751_XYZ.X-cmd-FaultReset	#bei Neustart Fehler quittieren
+net EnableAmpX joint.0.amp-enable-out 	=>	lcec.0.EL6751_XYZ.X-cmd-/QuickStop
+net EnableAmpX					lcec.0.EL6751_XYZ.X-cmd-EnableVoltage
 
-net Y-StatusReadytoSwitchOn 	<=	lcec.0.7.Y-stat-ReadyToSwitchOn 
-net Y-StatusReadytoSwitchOn   	lcec.0.7.Y-cmd-SwitchOn
-net Y-StatusSwitchOn 			<=	lcec.0.7.Y-stat-SwitchOn 
-net Y-StatusSwitchOn				lcec.0.7.Y-cmd-EnableOperation
-net Y-StatusOperationEnable		<= 	lcec.0.7.Y-stat-OperationEnable
-net Y-StatusOperationEnable		=>	lcec.0.7.Y-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
-net Y-Antriebsfehler	   lcec.0.7.Y-stat-Fault => joint.1.amp-fault-in	#Fehlermeldung anzeigen
-net Y-Antriebsfehler			=>	lcec.0.7.Y-cmd-FaultReset	#bei Neustart Fehler quittieren
-net EnableAmpY joint.1.amp-enable-out 	=>	lcec.0.7.Y-cmd-/QuickStop
-net EnableAmpY					lcec.0.7.Y-cmd-EnableVoltage
+net Y-StatusReadytoSwitchOn 	<=	lcec.0.EL6751_XYZ.Y-stat-ReadyToSwitchOn 
+net Y-StatusReadytoSwitchOn   	lcec.0.EL6751_XYZ.Y-cmd-SwitchOn
+net Y-StatusSwitchOn 			<=	lcec.0.EL6751_XYZ.Y-stat-SwitchOn 
+net Y-StatusSwitchOn				lcec.0.EL6751_XYZ.Y-cmd-EnableOperation
+net Y-StatusOperationEnable		<= 	lcec.0.EL6751_XYZ.Y-stat-OperationEnable
+net Y-StatusOperationEnable		=>	lcec.0.EL6751_XYZ.Y-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
+net Y-Antriebsfehler	   lcec.0.EL6751_XYZ.Y-stat-Fault => joint.1.amp-fault-in	#Fehlermeldung anzeigen
+net Y-Antriebsfehler			=>	lcec.0.EL6751_XYZ.Y-cmd-FaultReset	#bei Neustart Fehler quittieren
+net EnableAmpY joint.1.amp-enable-out 	=>	lcec.0.EL6751_XYZ.Y-cmd-/QuickStop
+net EnableAmpY					lcec.0.EL6751_XYZ.Y-cmd-EnableVoltage
 
-net Z-StatusReadytoSwitchOn 	<=	lcec.0.7.Z-stat-ReadyToSwitchOn 
-net Z-StatusReadytoSwitchOn   	lcec.0.7.Z-cmd-SwitchOn
-net Z-StatusSwitchOn 			<=	lcec.0.7.Z-stat-SwitchOn 
-net Z-StatusSwitchOn				lcec.0.7.Z-cmd-EnableOperation
-net Z-StatusOperationEnable		<= 	lcec.0.7.Z-stat-OperationEnable
-net Z-StatusOperationEnable		=>	lcec.0.7.Z-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
-net Z-Antriebsfehler	   lcec.0.7.Z-stat-Fault => joint.2.amp-fault-in	#Fehlermeldung anzeigen
-net Z-Antriebsfehler			=>	lcec.0.7.Z-cmd-FaultReset	#bei Neustart Fehler quittieren
-net EnableAmpZ joint.2.amp-enable-out 	=>	lcec.0.7.Z-cmd-/QuickStop
-net EnableAmpZ					lcec.0.7.Z-cmd-EnableVoltage
+net Z-StatusReadytoSwitchOn 	<=	lcec.0.EL6751_XYZ.Z-stat-ReadyToSwitchOn 
+net Z-StatusReadytoSwitchOn   	lcec.0.EL6751_XYZ.Z-cmd-SwitchOn
+net Z-StatusSwitchOn 			<=	lcec.0.EL6751_XYZ.Z-stat-SwitchOn 
+net Z-StatusSwitchOn				lcec.0.EL6751_XYZ.Z-cmd-EnableOperation
+net Z-StatusOperationEnable		<= 	lcec.0.EL6751_XYZ.Z-stat-OperationEnable
+net Z-StatusOperationEnable		=>	lcec.0.EL6751_XYZ.Z-cmd-EnableIPMode	# mÃ¼sste besser Enable IP Mode heiÃŸen
+net Z-Antriebsfehler	   lcec.0.EL6751_XYZ.Z-stat-Fault => joint.2.amp-fault-in	#Fehlermeldung anzeigen
+net Z-Antriebsfehler			=>	lcec.0.EL6751_XYZ.Z-cmd-FaultReset	#bei Neustart Fehler quittieren
+net EnableAmpZ joint.2.amp-enable-out 	=>	lcec.0.EL6751_XYZ.Z-cmd-/QuickStop
+net EnableAmpZ					lcec.0.EL6751_XYZ.Z-cmd-EnableVoltage
 
 #Relais alte Bremse Z-Achse nicht in Betrieb
-net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-00
+#MESA net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-00
 
 #Relais ethercat test
 #net machine-is-enabled  =>     lcec.0.1.dout-0
 
-#Relais für Zentralschmierung 230V
-net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-11
+#Relais für Zentralschmierung 230V (vorher Mesa 7i76E output-11)
+net machine-is-enabled  =>     lcec.0.EL2008_B1.dout-0
 
-#Relais für Schütz des Spindelumrichters 230V
-net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-12
+#Relais für Schütz des Spindelumrichters 230V (vorher Mesa 7i76E output-12)
+net machine-is-enabled  =>     lcec.0.EL2008_B1.dout-1
 
 # external input signals
 #net analog0 hm2_7i76e.0.7i77.0.2.analogin0
@@ -146,7 +147,7 @@ net machine-is-enabled  =>     hm2_7i76e.0.7i76.0.0.output-12
 
 # Spindelleistung kommt jetzt per USS (Seite Spindel); Analogeingang nicht mehr benutzt
 #MESA net spindle-Leistung-2	 => hm2_7i76e.0.7i77.0.2.analogin0
-setp hm2_7i76e.0.7i77.0.2.analogin0-scalemax 363
+#MESA setp hm2_7i76e.0.7i77.0.2.analogin0-scalemax 363
 
 #net spindle-Leistung-2	 => talla.out_3
 
@@ -178,7 +179,7 @@ setp scale.6.gain 5.46133
 
 net x-neg-limit     =>  joint.0.neg-lim-sw-in
 net x-pos-limit     =>  joint.0.pos-lim-sw-in
-#net x-homed => halui.joint.0.home <= lcec.0.7.X-Statuswort-Referenz_gefunden 
+#net x-homed => halui.joint.0.home <= lcec.0.EL6751_XYZ.X-Statuswort-Referenz_gefunden 
 
 
 
@@ -188,7 +189,7 @@ net x-pos-limit     =>  joint.0.pos-lim-sw-in
 
 net y-neg-limit     =>  joint.1.neg-lim-sw-in
 net y-pos-limit     =>  joint.1.pos-lim-sw-in
-#net y-homed => halui.joint.1.home <= lcec.0.7.Y-Statuswort-Referenz_gefunden
+#net y-homed => halui.joint.1.home <= lcec.0.EL6751_XYZ.Y-Statuswort-Referenz_gefunden
 
 #*******************
 #  AXIS Z JOINT 2
@@ -196,32 +197,32 @@ net y-pos-limit     =>  joint.1.pos-lim-sw-in
 
 net z-neg-limit     =>  joint.2.neg-lim-sw-in
 net z-pos-limit     =>  joint.2.pos-lim-sw-in
-#net z-homed => halui.joint.2.home <= lcec.0.7.Z-Statuswort-Referenz_gefunden
+#net z-homed => halui.joint.2.home <= lcec.0.EL6751_XYZ.Z-Statuswort-Referenz_gefunden
 
 
 #-----------------------------------------------------------
 # Istposition vom Motor an axis Übergeben
-net Xachse_fb 	        lcec.0.7.X-Pos 		=> 	            scale.1.in
+net Xachse_fb 	        lcec.0.EL6751_XYZ.X-Pos 		=> 	            scale.1.in
 net Xachse_fb_scale 	scale.1.out         =>              joint.0.motor-pos-fb
 
-net Yachse_fb 	        lcec.0.7.Y-Pos 		=> 	            scale.2.in
+net Yachse_fb 	        lcec.0.EL6751_XYZ.Y-Pos 		=> 	            scale.2.in
 net Yachse_fb_scale 	scale.2.out         =>              joint.1.motor-pos-fb
 
-net Zachse_fb 	        lcec.0.7.Z-Pos 		=> 	            scale.3.in
+net Zachse_fb 	        lcec.0.EL6751_XYZ.Z-Pos 		=> 	            scale.3.in
 net Zachse_fb_scale 	scale.3.out         =>              joint.2.motor-pos-fb
 #-----------------------------------------------------------
 
 # Sollposition von axis an den Motor Übergeben
 net Xachse_cmd 	        joint.0.motor-pos-cmd       =>       scale.4.in
-net Xachse_cmd_scale 	scale.4.out                 =>       lcec.0.7.X-TargetPos
+net Xachse_cmd_scale 	scale.4.out                 =>       lcec.0.EL6751_XYZ.X-TargetPos
 
 # Sollposition von axis an den Motor Übergeben
 net Yachse_cmd 	        joint.1.motor-pos-cmd       =>       scale.5.in
-net Yachse_cmd_scale 	scale.5.out                 =>       lcec.0.7.Y-TargetPos
+net Yachse_cmd_scale 	scale.5.out                 =>       lcec.0.EL6751_XYZ.Y-TargetPos
 
 # Sollposition von axis an den Motor Übergeben
 net Zachse_cmd 	        joint.2.motor-pos-cmd       =>       scale.6.in
-net Zachse_cmd_scale 	scale.6.out                 =>       lcec.0.7.Z-TargetPos
+net Zachse_cmd_scale 	scale.6.out                 =>       lcec.0.EL6751_XYZ.Z-TargetPos
   
 #-----------------------------------------------------------
 
@@ -250,37 +251,27 @@ net b-pos-cmd       =>  pid.b.command
 net b-pos-fb        =>  pid.b.feedback
 net b-output        <=  pid.b.output
 
-# ---PWM Generator signals/setup---
+# ---Sollwert +-10V: EtherCAT EL4132_B Kanal 1 (vorher Mesa 7i77 analogout0)---
+# aout-0-scale wirkt wie bei der Mesa scalemax: Spannung = Wert / scale * 10 V
+# OUTPUT_MIN/MAX_LIMIT braucht die EL4132 nicht, die PID begrenzt mit MAX_OUTPUT.
+setp   lcec.0.EL4132_B.aout-0-scale   [JOINT_3]OUTPUT_SCALE
+# Offset gegen Drift des Verstaerkers (in Bruchteilen von 10 V, 0.001 = 10 mV)
+setp   lcec.0.EL4132_B.aout-0-offset  0
 
-setp   hm2_7i76e.0.7i77.0.3.analogout0-scalemax  [JOINT_3]OUTPUT_SCALE
-setp   hm2_7i76e.0.7i77.0.3.analogout0-minlim    [JOINT_3]OUTPUT_MIN_LIMIT
-setp   hm2_7i76e.0.7i77.0.3.analogout0-maxlim    [JOINT_3]OUTPUT_MAX_LIMIT
-
-net b-output     => hm2_7i76e.0.7i77.0.3.analogout0
+net b-output     => lcec.0.EL4132_B.aout-0-value
 net b-pos-cmd    <= joint.3.motor-pos-cmd
 net b-enable     <= joint.3.amp-enable-out
+# ohne Freigabe gibt die EL4132 genau 0 V aus
+net b-enable     => lcec.0.EL4132_B.aout-0-enable
 
-# ---Encoder feedback signals/setup---
+# ---Encoder: EtherCAT EL5101_B (vorher Mesa encoder.00)---
+# Die EL5101 zaehlt wie die Mesa vierfach, ENCODER_SCALE bleibt gleich.
+setp    lcec.0.EL5101_B.enc-pos-scale  [JOINT_3]ENCODER_SCALE
 
-setp    hm2_7i76e.0.encoder.00.counter-mode 0
-setp    hm2_7i76e.0.encoder.00.filter 1
-setp    hm2_7i76e.0.encoder.00.index-invert 0
-setp    hm2_7i76e.0.encoder.00.index-mask 0
-setp    hm2_7i76e.0.encoder.00.index-mask-invert 0
-setp    hm2_7i76e.0.encoder.00.scale  [JOINT_3]ENCODER_SCALE
-
-net b-pos-fb               <=  hm2_7i76e.0.encoder.00.position
-net b-vel-fb               <=  hm2_7i76e.0.encoder.00.velocity
+net b-pos-fb               <=  lcec.0.EL5101_B.enc-pos
 net b-pos-fb               =>  joint.3.motor-pos-fb
-net b-index-enable    joint.3.index-enable  <=>  hm2_7i76e.0.encoder.00.index-enable
-net b-pos-rawcounts        <=  hm2_7i76e.0.encoder.00.rawcounts
-
-#original
-net A_Spur_A_Achse hm2_7i76e.0.encoder.00.input-a
-net B_Spur_A_Achse  hm2_7i76e.0.encoder.00.input-b
-net Z_Spur_A_Achse hm2_7i76e.0.encoder.00.input-index
-
-
+net b-index-enable    joint.3.index-enable  <=>  lcec.0.EL5101_B.enc-index-c-enable
+net b-pos-rawcounts        <=  lcec.0.EL5101_B.enc-count
 
 # ---setup home / limit switch signals---
 
@@ -385,14 +376,14 @@ setp lincurve.0.y-val-05 7050
 #net Spindel-Sollwert            spindle.0.speed-out-abs	   => hm2_7i76e.0.7i76.0.0.spinout
 
 #Änderung auf 12000
-setp hm2_7i76e.0.7i76.0.0.spinout-scalemax 12000
-setp hm2_7i76e.0.7i76.0.0.spinout-minlim  -12000  
-setp hm2_7i76e.0.7i76.0.0.spinout-maxlim 12000
+#MESA setp hm2_7i76e.0.7i76.0.0.spinout-scalemax 12000
+#MESA setp hm2_7i76e.0.7i76.0.0.spinout-minlim  -12000  
+#MESA setp hm2_7i76e.0.7i76.0.0.spinout-maxlim 12000
 
 #setp hm2_7i76e.0.7i76.0.0.spinout-scalemax 7000
 #setp hm2_7i76e.0.7i76.0.0.spinout-minlim  -7000  
 #setp hm2_7i76e.0.7i76.0.0.spinout-maxlim 7000
-setp hm2_7i76e.0.7i76.0.0.spindir-invert   false
+#MESA setp hm2_7i76e.0.7i76.0.0.spindir-invert   false
 
 
 
@@ -469,13 +460,13 @@ net external-mashine-off => halui.machine.off
 net program-run-ok and_prog_run.in1 <= halui.mode.is-auto
 net remote-program-run halui.program.run <= and_prog_run.out
 
-net :xhomes-JAT   lcec.0.7.X-Statuswort-Referenz_gefunden   => and_home_x.in1
+net :xhomes-JAT   lcec.0.EL6751_XYZ.X-Statuswort-Referenz_gefunden   => and_home_x.in1
 net homesetzenx =>   and_home_x.out  halui.joint.0.home
 
-net :yhomes-JAT   lcec.0.7.Y-Statuswort-Referenz_gefunden       => and_home_y.in1
+net :yhomes-JAT   lcec.0.EL6751_XYZ.Y-Statuswort-Referenz_gefunden       => and_home_y.in1
 net homesetzeny =>   and_home_y.out  halui.joint.1.home
 
-net :zhomes-JAT   lcec.0.7.Z-Statuswort-Referenz_gefunden       => and_home_z.in1
+net :zhomes-JAT   lcec.0.EL6751_XYZ.Z-Statuswort-Referenz_gefunden       => and_home_z.in1
 net homesetzenz =>   and_home_z.out  halui.joint.2.home 
 
 
@@ -555,8 +546,10 @@ net Werkzeugwechseln-in classicladder.0.in-00 <= lcec.0.EL1008_M2.din-4
 
 
 #  ---estop signals--- offen auf ethercat kabel an 7i77 nicht mehr angeschlossen
-#net estop-out     <=  iocontrol.0.user-enable-out
-net estop-out     <=  hm2_7i76e.0.7i77.0.2.input-22-not
+#MESA net estop-out     <=  hm2_7i76e.0.7i77.0.2.input-22-not
+# Not-Halt-Eingang noch nicht verdrahtet (22.12.2026): Software-Schleife wie in der Simulation.
+# Spaeter auf EL1018_B1 Eingang 1 legen:  net estop-out <= lcec.0.EL1018_B1.din-0-not
+net estop-out     <=  iocontrol.0.user-enable-out
 #Zweiten Notauskreis noch verbinden
 net estop-out     =>  iocontrol.0.emc-enable-in
 
@@ -604,7 +597,8 @@ net machine-is-enabled  =>     lcec.0.EL2008_S1.dout-1
 net delay0_sig timedelay.0.out => lcec.0.EL2008_S2.dout-0 => and_home_z.in0 => and_home_y.in0 => and_home_x.in0
 
 #Relais für Bremse der C-Achse 24V
-net delay1_sig timedelay.1.out => lcec.0.EL2008_S1.dout-0 => hm2_7i76e.0.7i77.0.3.analogena
+# Reglerfreigabe B-Achse ueber KA3 (7i77 analogena entfaellt mit der Umstellung auf EtherCAT)
+net delay1_sig timedelay.1.out => lcec.0.EL2008_S1.dout-0
 
 #Relais für Alarm Reset // Brückung Alarm X91 X92 //
 net Alarmreset_C => lcec.0.EL2008_S2.dout-1 lcec.0.EL1008_S3.din-4

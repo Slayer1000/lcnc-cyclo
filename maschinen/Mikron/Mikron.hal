@@ -546,10 +546,10 @@ net Werkzeugwechseln-in classicladder.0.in-00 <= lcec.0.EL1008_M2.din-4
 
 
 #  ---estop signals--- offen auf ethercat kabel an 7i77 nicht mehr angeschlossen
-#net estop-out     <=  iocontrol.0.user-enable-out
 #MESA net estop-out     <=  hm2_7i76e.0.7i77.0.2.input-22-not
-# Not-Aus jetzt auf EL1018_B1 Eingang 1 (Klemme 1), gleiche Logik wie vorher an der 7i77 (input-22-not)
-net estop-out     <=  lcec.0.EL1018_B1.din-0-not
+# Not-Halt-Eingang noch nicht verdrahtet (22.12.2026): Software-Schleife wie in der Simulation.
+# Spaeter auf EL1018_B1 Eingang 1 legen:  net estop-out <= lcec.0.EL1018_B1.din-0-not
+net estop-out     <=  iocontrol.0.user-enable-out
 #Zweiten Notauskreis noch verbinden
 net estop-out     =>  iocontrol.0.emc-enable-in
 

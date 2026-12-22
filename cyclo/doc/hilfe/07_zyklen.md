@@ -1456,7 +1456,7 @@ Zustellungen Q202.
 | Q204 | 2. Sicherheitsabstand | 0...100000 alternativ PREDEF |
 | Q206 | Vorschub Tiefe | 0...100000 alternativ FAUTO, FU |
 | Q207 | Vorschub Fräsen | 0...100000 alternativ FAUTO, FU, FZ |
-| Q367 | Textlage | 0...8 – 0: Links unten, 1: Mitte unten, 2: Rechts unten, 3: Rechts oben, 4: Mitte oben, 5: Links oben, 6: Links Mitte, 7: Textmitte, 8: Rechts Mitte |
+| Q367 | Textlage | 0...9 – 0: Links unten, 1: Links unten, 2: Mitte unten, 3: Rechts unten, 4: Rechts oben, 5: Mitte oben, 6: Links oben, 7: Links Mitte, 8: Textmitte, 9: Rechts Mitte |
 | Q374 | Drehung | -360...360 |
 | Q513 | Zeichenhöhe | 0...100000 |
 | Q514 | Zeichenabstand | 0...10 |

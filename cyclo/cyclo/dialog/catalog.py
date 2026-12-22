@@ -313,9 +313,10 @@ OVERRIDE: dict[tuple[int, int], dict] = {
     (225, 201): dict(prompt=_t("Wie tief wird graviert?"), default=-0.5),
     (225, 202): dict(label=_t("Max. Zustellung"), default=0.5),
     (225, 367): dict(label=_t("Textlage"), prompt=_t("Auf welchen Punkt des Textes bezieht sich die Position?"),
-                     options=(("0", _t("Links unten")), ("1", _t("Mitte unten")), ("2", _t("Rechts unten")), ("3", _t("Rechts oben")),
-                              ("4", _t("Mitte oben")), ("5", _t("Links oben")), ("6", _t("Links Mitte")), ("7", _t("Textmitte")),
-                              ("8", _t("Rechts Mitte"))), lo=0.0, hi=8.0),
+                     # Nummern wie in engrave._ANCHOR (0 und 1 sind bei der Geraden gleich)
+                     options=(("0", _t("Links unten")), ("1", _t("Links unten")), ("2", _t("Mitte unten")), ("3", _t("Rechts unten")),
+                              ("4", _t("Rechts oben")), ("5", _t("Mitte oben")), ("6", _t("Links oben")), ("7", _t("Links Mitte")),
+                              ("8", _t("Textmitte")), ("9", _t("Rechts Mitte"))), lo=0.0, hi=9.0),
     (232, 218): dict(prompt=_t("Länge der Fläche in der 1. Achse?"), default=100, mode=INC),
     (232, 219): dict(prompt=_t("Breite der Fläche in der 2. Achse?"), default=60, mode=INC),
     (232, 389): dict(options=Q[389].options[:3], hi=2.0),

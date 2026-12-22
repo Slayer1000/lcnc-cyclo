@@ -406,6 +406,23 @@ def test_225_engrave_on_arc_and_maxlen():
     assert max(xs) - min(xs) == pytest.approx(40, abs=1e-3)
 
 
+def test_225_text_position_options_match_geometry():
+    """Q367: Auswahl im Formular und gerechneter Bezugspunkt müssen zusammenpassen."""
+    from cyclo.dialog.cycles import REGISTRY
+
+    want = {"Links unten": (0, 0), "Mitte unten": (0.5, 0), "Rechts unten": (1, 0), "Rechts oben": (1, 1),
+            "Mitte oben": (0.5, 1), "Links oben": (0, 1), "Links Mitte": (0, 0.5), "Textmitte": (0.5, 0.5),
+            "Rechts Mitte": (1, 0.5)}
+    cp = next(c for c in REGISTRY[225].params if c.q == 367)
+    assert [int(k) for k, _ in cp.options] == list(range(10))
+    for key, label in cp.options:
+        r, t = run(_engrave_prog("8888", Q513=6, Q367=key, Q201=-0.2, Q202=0.2))
+        pts = feed_pts(t)
+        fx, fy = want[label]
+        assert min(p[0] for p in pts) == pytest.approx(20 - fx * 19, abs=1e-3), (key, label)
+        assert min(p[1] for p in pts) == pytest.approx(10 - fy * 6, abs=1e-3), (key, label)
+
+
 def test_225_text_param_roundtrip():
     from cyclo.dialog.cycles import REGISTRY
     from cyclo.dialog.format import cycle_values, format_cycle_block

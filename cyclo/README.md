@@ -1,9 +1,11 @@
 # LCNC-Cyclo – Dialogbedienung für LinuxCNC
 
+**Deutsch** · [English](README.en.md)
+
 Werkstattorientierte Oberfläche mit Dialogprogrammierung und
 Bearbeitungszyklen. Im Hintergrund läuft unverändert LinuxCNC mit echtem G-Code.
 Konzept und Fahrplan: [ARCHITEKTUR.md](ARCHITEKTUR.md).
-**Bedienungshilfe mit Bildern und Zyklenbeschreibung: [doc/hilfe](doc/hilfe/README.md)** (in der Oberfläche: **?** oder F1).
+**Bedienungshilfe mit Bildern und Zyklenbeschreibung: [doc/hilfe](doc/hilfe/README.md)** (auch als [PDF](doc/LCNC-Cyclo_Hilfe_DE.pdf)) (in der Oberfläche: **?** oder F1).
 
 > Auf der Maschine läuft ausschließlich LinuxCNC-G-Code: Dialogprogramme werden vorher mit einem
 > eigenen Übersetzer umgesetzt. Es ist keine Software und es sind keine Daten von HEIDENHAIN
@@ -15,6 +17,15 @@ Offene Punkte und Pläne: [TODO.md](TODO.md).
 Zyklen gegen CAM-Ausgabe abgleichen (Ablauf und Stand): [doc/zyklenabgleich.md](doc/zyklenabgleich.md).
 
 ## Installation (Abhängigkeiten, Build, Startbefehle)
+
+**Nur ausprobieren** (Debian 13, auch WSL2; kein GitHub-Konto nötig), eine Zeile im Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Slayer1000/lcnc-cyclo/master/cyclo/install/lcnc-cyclo-tester.sh | bash
+```
+
+Das holt den aktuellen Stand nach `~/lcnc-cyclo`, baut alles und legt die Startbefehle an
+(Details: [install/TESTER.md](install/TESTER.md)). **Zum Mitentwickeln** (mit Push über SSH):
 
 | System | Skript |
 |---|---|

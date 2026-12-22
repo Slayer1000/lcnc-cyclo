@@ -1,0 +1,17 @@
+# cyclo_uss.hal – Spindelumrichter (MIDI MASTER) per USS lesen und steuern: HAL-Komponente cyclo-uss
+#
+# [HAL] HALFILE in Mikron.ini (vor der Oberfläche). Verbunden wird in cyclo_spindel.hal (POSTGUI).
+# Seit 14.12.2026 steuert cyclo-uss die Spindel (--control): EIN/AUS, Richtung und Drehzahl per USS.
+# Umrichter dafür: P910 = 1 (Fernsteuerung), P006 = 0, P093 = 1 (Abschaltung F008 nach 1 s ohne
+# Telegramm). Ohne Adapter oder Umrichter startet LinuxCNC trotzdem, cyclo-uss.comm-ok bleibt 0 –
+# die Spindel dreht dann aber nicht. Nur lesen: --control weglassen und P910 = 4.
+# Schnittstelle: USB-Adapter /dev/ttyUSB0 (besser fester Name aus /dev/serial/by-id/) oder COM des
+# Beckhoff /dev/ttyS0. Nur ein Programm darf die Schnittstelle benutzen (uss_test.py vorher beenden).
+
+loadusr -Wn cyclo-uss python3 ../../cyclo/bin/cyclo_uss.py --port /dev/ttyS0 --rts high --baud 9600 --addr 1 --pole-pairs 2 --control
+
+# ---------- Spindel steuern ----------
+# speed-out: Drehzahl in 1/min mit Vorzeichen (M3 +, M4 -), inkl. Override; enable = spindle.0.on
+net spindle-speed-cmd  spindle.0.speed-out  => cyclo-uss.speed-cmd-rpm
+net spindle-enable                          => cyclo-uss.enable
+# "Auf Drehzahl" kommt weiter vom Relais des Umrichters (EL1008_S1.din-1, siehe Mikron.hal).

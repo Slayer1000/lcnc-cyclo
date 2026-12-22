@@ -1,5 +1,5 @@
 # LCNC-Cyclo: LCNC-Cyclo-Oberfläche (Python-Paket liegt in <repo>/cyclo)
-PYTARGETS += ../bin/lcnc-cyclo ../bin/dialog2ngc ../bin/lcnc-cyclo-start
+PYTARGETS += ../bin/lcnc-cyclo ../bin/dialog2ngc ../bin/lcnc-cyclo-start ../bin/cyclo-mde ../bin/pac-tool ../bin/cyclo-backup
 ../bin/lcnc-cyclo: ../cyclo/bin/lcnc_cyclo.py
 	@$(ECHO) Copying python script $(notdir $@)
 	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@
@@ -7,5 +7,13 @@ PYTARGETS += ../bin/lcnc-cyclo ../bin/dialog2ngc ../bin/lcnc-cyclo-start
 	@$(ECHO) Copying python script $(notdir $@)
 	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@
 ../bin/lcnc-cyclo-start: ../cyclo/bin/lcnc_cyclo_start.py
+	@$(ECHO) Copying python script $(notdir $@)
+	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@
+# Maschinendatenerfassung: ein Skript, zwei Namen (Dienst cyclo-mde, Testwerkzeug pac-tool)
+../bin/cyclo-mde ../bin/pac-tool: ../cyclo/bin/cyclo_mde.py
+	@$(ECHO) Copying python script $(notdir $@)
+	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@
+# Datensicherung (Knopf "Aus" fragt nach, Wiederherstellung nach Plattentausch)
+../bin/cyclo-backup: ../cyclo/bin/cyclo_backup.py
 	@$(ECHO) Copying python script $(notdir $@)
 	$(Q)(echo '#!$(PYTHON)'; sed '1 { /^#!/d; }' $<) > $@.tmp && chmod +x $@.tmp && mv -f $@.tmp $@

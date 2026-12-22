@@ -57,6 +57,7 @@ The names F3, F4-T-C … follow the kinematics catalogue. Each simulation machin
 (`[DISPLAY] OPEN_FILE`, template from `cyclo/examples/sim/`, copied to `~/.lcnc-cyclo/beispiele/`
 on first start). Start command per machine: `cyclo-F3`, `cyclo-F4-T-C` and so on.
 Overview of all simulation machines with pictures, short description and limitations: `configs/sim/cyclo/Simulationsmaschinen_ENG.pdf` (rebuild with `python3 tools/sim_uebersicht.py`).
+Kinematics catalogue (naming scheme, schematic picture per kinematics, LinuxCNC kinematics of the simulation machine): `configs/sim/cyclo/Kinematiken_ENG.pdf` (rebuild with `python3 tools/kinematik_katalog.py`).
 
 **Turning** (FD5-…, D4-…): the tool table has the types *Turning tool (outside)* and *Turning tool (inside,
 boring bar)*. With a turning tool the material removal simulation treats the workpiece as rotating (rotary
@@ -303,7 +304,7 @@ priority and limited bandwidth, and only while the machine is idle.
 Requirement: SSH access to the server (Linux server: package `openssh-server`) with GNU `find`.
 
 ```bash
-cyclo-tauschlaufwerk steffen@192.168.21.105:/Datenpool/LinuxCNC/NC_Files
+cyclo-tauschlaufwerk cnc@192.168.1.10:/Datenpool/LinuxCNC/NC_Files
 ```
 
 The script creates an SSH key if needed, transfers it once (asking once for the password of the
@@ -323,8 +324,8 @@ button **Test connection**. For all users of the machine it also works in the IN
 
 ```ini
 [CYCLO]
-SHARE_HOST = 192.168.21.105
-SHARE_USER = steffen
+SHARE_HOST = 192.168.1.10
+SHARE_USER = cnc
 SHARE_PATH = /Datenpool/LinuxCNC/NC_Files
 ```
 
@@ -340,6 +341,55 @@ the state):
    `/etc/systemd/resolved.conf` `LLMNR=no` and `MulticastDNS=no`.
 4. Remove network drives (SMB/NFS) from `/etc/fstab`.
 5. Put the interrupts of the house-LAN card on a core that is not isolated for real time.
+
+## Machine data collection (MDC)
+
+The `cyclo-mde` service reads a **Siemens SENTRON PAC3100** energy meter via Modbus RTU (RS485) and
+records the runs in `mde.sqlite` (view and booking: [MDC / Projects](06_tabellen.md)).
+It runs in user space at low priority, makes no network access and keeps recording without the
+meter (then without kWh).
+
+**Connection:** PAC connector X3 (Com, +/B, −/A) to a dedicated USB-RS485 adapter, preferably
+isolated; not on the drive's USS bus. On the PAC: Modbus RTU, address 126, 19200 baud, 8N2 (factory
+setting) and under SETTINGS > ENERGY COUNTER > ACTIVE ENERGY **IMPORT** (factory setting NET).
+
+```ini
+[HAL]
+HALCMD = loadusr -W cyclo-mde
+
+[MDE]
+PORT = /dev/serial/by-id/usb-FTDI_…-if00-port0   # stable adapter name
+ADDRESS = 126
+BAUD = 19200
+PARITY = N
+STOPBITS = 2
+DB = mde.sqlite        # relative to the INI
+PRICE_KWH = 0.28       # initial price, later under MDC / Projects → Energy price
+RATE_HOUR = 0          # machine hourly rate €/h (optional)
+SIM = 0                # 1 = simulated meter (sim machines)
+```
+
+HAL pins of the `cyclo-mde` component: `power-kw`, `meter-kwh`, `session-kwh`, `session-eur`,
+`comm-ok`, `comm-errors`, `run-kind` (0 off, 1 idle, 2 manual/MDI, 3 program).
+
+**Console tool `pac-tool`** (`--port …`; LinuxCNC may be running, except for `reset`):
+
+| Command | Effect |
+|---|---|
+| `show` | voltages, currents, power, meter readings and counting mode |
+| `watch` | power and meter reading continuously |
+| `dump [--json file]` | all measured values, counters, settings and device info in plain text |
+| `set <key> <value>` | change a setting (e.g. `set energiezaehlung Bezug`, `set i_invert 7`); backup to `~/pac_sicherung/` first, read back afterwards |
+| `reset energie\|minmax\|alles` | reset counters or min/max on the PAC to 0 |
+
+**Checking the wiring:** under load (e.g. spindle on) all three active powers in `dump` must be
+positive. If one phase is negative, its current transformer is reversed (`set i_invert …`, bit 0 = L1,
+1 = L2, 2 = L3). If two phases look wrong and their angle from active and reactive power is about
+120° off, two transformers are swapped – that can only be fixed by rewiring.
+
+**Starting over:** quit LinuxCNC, `pac-tool --port … reset alles`, then
+`cyclo-mde --ini machine.ini --reset-data` (deletes meter readings, runs and bookings after a backup
+copy; projects and energy prices are kept).
 
 ## SolidCraft (optional, CAD model)
 
@@ -431,7 +481,7 @@ The script can be run again at any time; the existing configuration and key are 
 On the control under *Settings → Simulation*:
 
 * *Compute material removal*: **In the cyclo-simd simulation service**
-* *Simulation service address*: the address shown by the script, e.g. `ws://192.168.21.50:8765`
+* *Simulation service address*: the address shown by the script, e.g. `ws://192.168.1.20:8765`
 * *Simulation service access key*: the key shown
   (on the additional computer at any time: `sudo cat /etc/cyclo-simd/schluessel`)
 * *Quality in the service*: **Automatic** uses the recommendation from the performance test;
@@ -456,7 +506,7 @@ Measure the computing power again (e.g. after fitting a graphics card), then res
 From the control computer, if cyclo-simd is cloned there:
 
     python3 -m cyclo_simd senden examples/auftrag_taschen.json \
-        --adresse ws://192.168.21.50:8765 --schluessel …
+        --adresse ws://192.168.1.20:8765 --schluessel …
 
 ### Updating
 
@@ -546,6 +596,84 @@ sudo install -m 755 ~/lcnc-cyclo/cyclo/install/cyclo-session /usr/local/bin/cycl
 
 ![Switching off](bilder/ausschalten.png)
 
+## Data backup
+
+Like on the tool presetter, the **Off** button asks before *Shut down computer*, *Restart computer* and
+*Quit LinuxCNC* whether the machine data should be backed up. With *Yes, back up* the backup runs as soon
+as LinuxCNC has shut down (only then are the datums written to the `.var` and the MDC database released),
+with a small progress window; afterwards the chosen action continues. The question also shows the last
+backup.
+
+![Question when switching off](bilder/sicherung_frage.png) ![Backup finished](bilder/sicherung_fertig.png)
+
+Everything that would be missing after a disk replacement goes into one ZIP file
+(`Mikron_cyclo_2026-12-20_173000.zip`):
+
+| Part in the ZIP | Contents |
+|---|---|
+| `maschine/` | whole INI folder: INI, HAL, pages, macros, datums (`*.var`), tool table, tools, holders, fixtures, cutting data, tool measurement, retract points, MDC database (`mde.sqlite`, consistent copy), `mde_live.json` |
+| `extern/`, `home/…` | files named in the INI outside the INI folder (e.g. `TOOL_DB` with an absolute path) |
+| `programme/` | `[DISPLAY] PROGRAM_PREFIX` and local `[CYCLO_FILES] ROOT` – not network drives, they are on the server already |
+| `arbeitsordner/` | `[CYCLO] WORK_DIR` (datum notes, MDI, file store, trash) |
+| `einstellungen/` | `~/.config/lcnc-cyclo` (settings, language, exchange drive) |
+| `home/` | `~/.xinitrc`, `~/.bash_profile`, `~/pac_sicherung`, own `INCLUDE`; `~/.ssh` only with `SSH = 1` |
+| `repo/` | untracked files in the repo outside the INI folder, e.g. own programs under `nc_files/` |
+| `system/` | readable system files of the machine installation: EtherCAT, network, firewall, udev, kiosk, fstab, apt sources |
+| `info/` | Git state including local changes (`git_lokale_aenderungen.patch`), package list, kernel, network, EtherCAT slaves, serial adapters, PAC3100 settings |
+
+Plus `manifest.json` (origin, size and SHA-256 of every file) and `WIEDERHERSTELLEN.txt`.
+
+The ZIP stays locally in `~/cyclo-sicherung` (the last 3) and is sent to the server via SSH/SFTP – server,
+user and key as for the [exchange drive](#exchange-drive-server-via-ssh), folder under
+*Settings → Backup*. The last 30 backups of this machine are kept there, older ones are deleted. If no
+server is set or it cannot be reached, the window says so; the local copy is there anyway.
+
+![Settings → Backup](bilder/einstellungen_sicherung.png)
+
+```ini
+[CYCLO_BACKUP]
+ASK = poweroff reboot lcnc_quit      # actions that ask (lcnc_restart too); nie = off
+SERVER_PATH = /Datenpool/LinuxCNC/Sicherung   # or Settings → Backup
+KEEP = 30                            # backups on the server
+LOCAL_DIR = ~/cyclo-sicherung
+LOCAL_KEEP = 3
+INCLUDE = ~/linuxcnc/configs/old     # more folders/files (repeatable)
+EXCLUDE = *.stl                      # leave out (repeatable)
+SYSTEM = 1                           # system files
+SSH = 0                              # ~/.ssh (off by default: private keys don't belong on the server)
+PAC = 1                              # read the energy meter settings
+```
+
+On the kiosk computer `cyclo-session` runs the backup; reinstall it once after the update:
+`sudo install -m 755 ~/lcnc-cyclo/cyclo/install/cyclo-session /usr/local/bin/cyclo-session`.
+
+### By hand
+
+| Command | Effect |
+|---|---|
+| `cyclo-backup create` | back up now (local + server); `--nur-lokal`, `--ziel /media/usb` for a USB stick |
+| `cyclo-backup files` | only show what would be backed up |
+| `cyclo-backup list` | backups on the server and locally |
+| `cyclo-backup verify <zip>` | check the checksums |
+| `cyclo-backup restore <zip or name>` | restore; `--probe` only shows, `--nur maschine,programme` only parts |
+
+`cyclo-backup` finds the INI through `/etc/default/lcnc-cyclo` (`CYCLO_INI`), otherwise use `--ini`. While
+LinuxCNC runs, the datums in the `.var` are as of the last shutdown.
+
+### After a disk replacement
+
+1. Install Debian 13 (easiest with the same user name), clone the repo and run
+   `cyclo/install/install-maschine-debian13.sh` – it sets up EtherCAT, network, firewall, udev and kiosk
+   again. `WIEDERHERSTELLEN.txt` names the Git state of the backup.
+2. Set up the exchange drive (`cyclo-tauschlaufwerk …`, creates a new SSH key) or copy the ZIP from a USB stick.
+3. `cyclo-backup list` and `cyclo-backup restore <name>` – fetches the file from the server, checks the
+   checksums and puts everything back in place (different user name: paths are remapped; different
+   machine folder: `--maschinenordner`). Existing files are saved to
+   `~/cyclo-sicherung/vor_wiederherstellung` first.
+4. `cyclo-backup restore <name> --system` also writes back the system files (asks for sudo). Usually not
+   needed after step 1; for comparison they are in the ZIP under `system/`.
+5. Start the control and check datums, tools and MDC.
+
 ## Custom pages under Status
 
 Displays and buttons of the machine (formerly pyvcp panels in Axis) go into the *Status* workspace
@@ -611,7 +739,9 @@ assumes a 100 mm clamping device; to match, the simulation configuration has G54
 python3 tools/make_help.py                 # German: screenshots and cycle reference
 python3 tools/make_help.py --zyklen        # German: cycle reference only
 python3 tools/make_help.py --lang en       # English (doc/help/en)
+python3 tools/hilfe_pdf.py                 # help as PDF (doc/LCNC-Cyclo_Hilfe_DE.pdf, …_Help_ENG.pdf)
 ```
 
 The cycle texts are in `tools/zyklen_texte.py` and `tools/zyklen_texte_en.py`, the help graphics come
-from `cyclo/gui/helpimages.py`. The other pages are written by hand.
+from `cyclo/gui/helpimages.py`. The other pages are written by hand. The PDF version needs `pandoc` and
+Chromium; regenerate it after changes to the help and commit it as well.

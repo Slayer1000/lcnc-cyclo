@@ -1,5 +1,7 @@
 # Simulationsmaschine FD5-TT-B45C – Nutationstisch B45, Drehtisch C
 
+**Deutsch** · [English](README.en.md)
+
 Wie F5-TT-B45C (Nutationstisch 45° mit Rundtisch C). Drehbetrieb: der Rundtisch C kann als Drehspindel laufen; gedreht wird mit Drehmeißeln (Werkzeugtyp „Drehmeißel außen/innen“) in der stehenden Frässpindel. In der LinuxCNC-Simulation dreht sich C dabei nicht mit – die Abtragssimulation von LCNC-Cyclo rechnet das Werkstück für Drehmeißel als drehend.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

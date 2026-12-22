@@ -81,7 +81,7 @@ Statuszeile unten und bleiben in der Liste hinter der **Glocke** in der Informat
     flüssig bleibt; die Statuszeile zeigt das gerechnete Raster.
   - *Adresse des Simulationsdienstes*: Dienst auf diesem Rechner – Pfad zu seinem Socket, leer =
     Standard (`$XDG_RUNTIME_DIR/cyclo-simd.sock`). Dienst auf einem Zusatzrechner oder Server im
-    Haus-LAN – `ws://rechner:port`, z. B. `ws://192.168.21.50:8765`.
+    Haus-LAN – `ws://rechner:port`, z. B. `ws://192.168.1.20:8765`.
   - *Zugangsschlüssel des Simulationsdienstes*: nur für einen Dienst im Netz; derselbe Schlüssel wie
     beim Dienst. Einrichten des Zusatzrechners: [Simulationsdienst](09_einrichten.md#simulationsdienst-optional-zusatzrechner).
   - **Verbindung prüfen**: verbindet sich mit den eingetragenen Werten (auch noch nicht gespeichert)

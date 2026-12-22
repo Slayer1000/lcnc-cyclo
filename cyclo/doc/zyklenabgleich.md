@@ -1,5 +1,7 @@
 # Zyklen-Abgleich mit CAM-Ausgabe
 
+**Deutsch** · [English](zyklenabgleich.en.md)
+
 Ziel: Jeden Bearbeitungszyklus einmal gegen die Ausgabe eines CAM-Systems (Fusion-Postprozessor
 für LinuxCNC) legen und die Bahnführung angleichen, wo die CAM-Bahn schonender oder sauberer ist.
 Die Parameterbedeutung (Q-Parameter) bleibt dabei unverändert.
@@ -32,8 +34,8 @@ Bitte:
 3. Bewerten, was wir übernehmen (Q-Parameter-Bedeutung bleibt) und was bewusst anders bleibt.
 4. Umsetzen in cyclo/dialog/cyclegen.py (gemeinsame Bahnhelfer in pathgeom.py nutzen), Tests in
    tests/test_cycles.py ergänzen (Maße, Richtungswechsel, Steigung, keine Wandverletzung),
-   Hilfe 07_zyklen.md anpassen, alle Tests laufen lassen, committen und pushen.
-5. Status-Tabelle in cyclo/doc/zyklenabgleich.md aktualisieren.
+   Hilfe 07_zyklen.md (deutsch und englisch) anpassen, alle Tests laufen lassen, committen und pushen.
+5. Status-Tabelle in cyclo/doc/zyklenabgleich.md und zyklenabgleich.en.md aktualisieren.
 ```
 
 ## Status

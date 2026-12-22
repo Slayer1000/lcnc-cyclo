@@ -2,7 +2,7 @@
 
 [← Inhalt](README.md)
 
-Die Betriebsart **Tabellen** hat die Anwendungen **Werkzeugverwaltung**, **Platztabelle**, **Schnittdaten** und **Bezugspunkte**.
+Die Betriebsart **Tabellen** hat die Anwendungen **Werkzeugverwaltung**, **Platztabelle**, **Halter**, **Spannmittel**, **Schnittdaten**, **MDE / Projekte** und **Bezugspunkte**.
 
 ## Werkzeugverwaltung
 
@@ -299,6 +299,64 @@ und allen Presets. Ein erneuter Import desselben Werkzeugs (gleiche Fusion-ID) a
 Name, Länge, Korrekturen und Standzeit bleiben.
 
 Ablage: `schnittdaten.json` neben der Werkzeugdatenbank (`[CYCLO] CUT_DATA`).
+
+## MDE / Projekte
+
+Die Maschinendatenerfassung (MDE) protokolliert, solange LinuxCNC läuft, was die Maschine tut und
+wie viel Strom sie dabei bezieht. Die Laufzeiten lassen sich sofort oder später auf Projekte buchen.
+Die Daten schreibt der Dienst `cyclo-mde` (siehe [Einrichten](09_einrichten.md#maschinendatenerfassung-mde));
+diese Seite zeigt sie an und bucht.
+
+### Laufzeiten
+
+![Laufzeiten](bilder/mde_laufzeiten.png)
+
+Jede Zeile ist ein Abschnitt mit Beginn, Art, Programm, Ergebnis, Dauer, kWh, Kosten und gebuchtem Anteil:
+
+| Art | Bedeutung |
+|---|---|
+| Programm | Programm läuft (Pausen werden mitgezählt und getrennt ausgewiesen) |
+| Hand/MDI | Maschine an, MDI oder Spindel von Hand |
+| Leerlauf | Maschine an, nichts los (Rüsten, Messen) |
+| Aus/Not-Aus | LinuxCNC läuft, Maschine aus |
+| LinuxCNC aus | Energie zwischen zwei Starts, aus den Zählerständen |
+
+Zu Programmen werden außerdem Dateipfad, Prüfsumme (SHA-1), Werkzeuge, Werkzeugwechsel und die
+Spitzenleistung gespeichert. *fertig* oder *abgebrochen* wird aus der höchsten erreichten Programmzeile
+geschätzt; Not-Aus während des Programms zählt immer als abgebrochen.
+
+* **Auf Projekt buchen:** Zeilen markieren (Strg/Umschalt für mehrere), Projekt wählen, Anteil in %
+  (z. B. 50 % auf zwei Projekte), **Arbeitsschritt** und Bemerkung. Lief dieselbe Datei schon einmal,
+  wird das zuletzt gebuchte Projekt vorgeschlagen.
+* **Buchung entfernen:** Buchungen der markierten Zeilen löschen.
+* Filter: *nur ungebuchte*, *nur Programme und Hand/MDI*, Zeitraum in Tagen.
+
+### Projekte
+
+![Projekte](bilder/mde_projekte.png)
+
+Felder: Projektnummer, Bezeichnung, Auftraggeber, Kundennummer, Lieferant, Bestellnummer,
+Ansprechpartner, Teil-/Zeichnungsnummer, Stückzahl, Liefertermin, Status (offen/abgeschlossen) und
+Bemerkung. Die Tabelle zeigt je Projekt die gebuchten Stunden, kWh und Kosten.
+**Projekt exportieren** schreibt alle gebuchten Laufzeiten als CSV (Semikolon, Dezimalkomma) für die
+Tabellenkalkulation.
+
+### Strompreis
+
+Strompreis in €/kWh und optional ein Maschinenstundensatz in €/h, jeweils mit **Gültig-ab-Datum**.
+Ältere Laufzeiten behalten den Preis, der damals galt. Der Stundensatz wird nur für Programm und
+Hand/MDI gerechnet (ohne Pausen).
+
+### Stromversorgung
+
+![Stromversorgung](bilder/mde_stromversorgung.png)
+
+Reine Anzeige aller Werte des Energiezählers: Spannungen, Ströme, Schein-, Wirk- und Blindleistung je
+Phase und gesamt, Leistungsfaktor, Frequenz, Maximal- und Minimalwerte, die aktuelle Messperiode und
+die Zählerstände. Der Dienst liest die Werte alle 5 s, die Anzeige aktualisiert alle 2 s. Sind die
+Werte älter als 20 s, steht oben in Rot *veraltet*.
+
+Ablage: `mde.sqlite` neben der INI (`[MDE] DB`), aktuelle Zählerwerte in `mde_live.json` daneben.
 
 ## Bezugspunkte
 

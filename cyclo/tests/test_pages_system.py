@@ -176,3 +176,33 @@ def test_config_fixture_templates_load():
         fx = db.fixtures["S1"]
         assert fx["KIND"] == "vise" and fx["JAWSETS"] and fx["MAX_OPEN"] > 300
         assert bool(db.setup.get("FIXTURE")) == mounted
+
+
+def test_spindle_inhibit_message(tmp_path):
+    """M3 mit eingewechseltem Taster: Spindel gesperrt -> eine Meldung, nicht bei jedem Takt."""
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    os.environ["HOME"] = str(tmp_path)
+    be = MockBackend(subroutine_path=[NGC_DIR])
+    ctrl = Controller(be)
+    msgs = []
+    ctrl.notifier = lambda kind, text: msgs.append((kind, text))
+    st = be.poll()
+    st.tool = ctrl.probe_number()
+    be.hal.update({"spindle.0.on": True, "spindle.0.inhibit": True})
+    for _ in range(3):
+        ctrl._inhibit_next = 0.0
+        ctrl._spindle_inhibit_step(st)
+    assert len(msgs) == 1 and "T99" in msgs[0][1]
+    be.hal["spindle.0.on"] = False      # M5 -> nächstes M3 meldet wieder
+    ctrl._inhibit_next = 0.0
+    ctrl._spindle_inhibit_step(st)
+    be.hal["spindle.0.on"] = True
+    st.tool = 5
+    ctrl._inhibit_next = 0.0
+    ctrl._spindle_inhibit_step(st)
+    assert len(msgs) == 2 and "inhibit" in msgs[1][1]
+    be.hal["spindle.0.inhibit"] = False
+    ctrl._inhibit_next = 0.0
+    ctrl._spindle_inhibit_step(st)
+    assert len(msgs) == 2
+    app.processEvents()

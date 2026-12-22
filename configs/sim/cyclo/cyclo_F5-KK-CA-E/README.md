@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-KK-CA-E – einseitiger Kopf C/A
 
+**Deutsch** · [English](README.en.md)
+
 Wie F5-KK-CA-G, aber einseitig gelagert: die A-Achse liegt 60 mm neben der Spindelachse (Versatz in Y).
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

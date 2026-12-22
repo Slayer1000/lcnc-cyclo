@@ -1,5 +1,7 @@
 # Mikron VCE 1000 – Simulation der eigenen Maschine
 
+**Deutsch** · [English](README.en.md)
+
 Achsen, Verfahrwege und Pivotlänge wie in der alten Mikron-Konfiguration (Axis). Kinematik:
 `xyzbh-kins sparm=identityfirst` (4 Achsen XYZB, Start ohne TCP, M428 = TCP ein, M429 = Achsen
 direkt; Pivotlänge `xyzbh-kins.pivot-length` 103,757 mm). Die Geometrie ist dieselbe wie

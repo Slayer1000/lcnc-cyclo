@@ -8,6 +8,7 @@
 #   restart          -> LinuxCNC sofort wieder starten (mit Vorbereitungsfenster)
 #   reboot/poweroff  -> Zeile 2 enthält den Befehl ([CYCLO_SYSTEM] REBOOT/POWEROFF), wird ausgeführt
 #   sonst (beenden, Abbruch im Vorbereitungsfenster, Absturz) -> Service-Terminal; Schließen startet neu
+#   Zeile "backup" (zusätzlich)  -> vorher Datensicherung (cyclo-backup, Fortschrittsfenster)
 . /etc/default/lcnc-cyclo
 . "$CYCLO_DIR/scripts/rip-environment"
 mkdir -p "$HOME/.cache"
@@ -19,6 +20,13 @@ while true; do
   rm -f "$REQ"
   lcnc-cyclo-start "$CYCLO_INI" >"$LOG" 2>&1
   action="$(sed -n 1p "$REQ" 2>/dev/null)"
+  if grep -qx backup "$REQ" 2>/dev/null; then
+    if command -v cyclo-backup >/dev/null; then
+      cyclo-backup --ini "$CYCLO_INI" create --gui >>"$LOG" 2>&1
+    else
+      python3 "$CYCLO_DIR/cyclo/bin/cyclo_backup.py" --ini "$CYCLO_INI" create --gui >>"$LOG" 2>&1
+    fi
+  fi
   case "$action" in
     restart)
       sleep 1

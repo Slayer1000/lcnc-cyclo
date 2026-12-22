@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-KT-BC – Schwenkkopf B, Rundtisch C
 
+**Deutsch** · [English](README.en.md)
+
 Wie F4-T-C, dazu ein Schwenkkopf B (um Y, ±95°) – Kinematik maxkins wie die LinuxCNC-Beispielmaschine max5. Der Rundtisch C dreht um Maschinen-X0 Y0. Die Kinematik rechnet immer mit TCP. Gelenk 3 (A) ist nur Platzhalter, weil maxkins die Gelenke fest X Y Z A B C … zuordnet.
 
 Kinematik: `maxkins` (immer TCP, `FUNCTION TCPM` und `M128`/`M129` ändern nichts).

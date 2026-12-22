@@ -1,5 +1,7 @@
 # Simulationsmaschine FD5-KT-BC-L – Fräskopf B, liegende Drehspindel C
 
+**Deutsch** · [English](README.en.md)
+
 Dreh-Fräs-Zentrum: liegende Drehspindel C (∥ Z), darüber ein Fräskopf, der mit B um Y schwenkt (B 0° = Werkzeug radial nach −X, B −90° = Werkzeug axial auf die Planseite). Gedreht wird mit Drehmeißeln im geklemmten Fräskopf. Werkzeuglängen sind 0: der Bezugspunkt liegt 60 mm vor der Spindelnase (die Werkzeugkorrektur G43 von LinuxCNC wirkt nur in Z).
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

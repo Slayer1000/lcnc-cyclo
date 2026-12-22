@@ -1,5 +1,7 @@
 # Simulationsmaschine FD5-KT-BC – Schwenkkopf B, Drehtisch C
 
+**Deutsch** · [English](README.en.md)
+
 Wie F5-KT-BC (Schwenkkopf B, Rundtisch C, Kinematik maxkins, immer TCP). Drehbetrieb: der Rundtisch C kann als Drehspindel laufen; gedreht wird mit Drehmeißeln (Werkzeugtyp „Drehmeißel außen/innen“) in der stehenden Frässpindel. In der LinuxCNC-Simulation dreht sich C dabei nicht mit – die Abtragssimulation von LCNC-Cyclo rechnet das Werkstück für Drehmeißel als drehend.
 
 Kinematik: `maxkins` (immer TCP, `FUNCTION TCPM` und `M128`/`M129` ändern nichts).

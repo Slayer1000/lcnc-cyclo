@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-TT-AB-H – Horizontal, Schwenkbrücke A, Rundtisch B
 
+**Deutsch** · [English](README.en.md)
+
 Horizontal-Bearbeitungszentrum: liegende Spindel (Maschinen-Z waagerecht, Y senkrecht), Fahrständer fährt X/Y/Z. Auf dem Bett eine Schwenkbrücke A (um X, −30…+100°) mit Rundtisch B (um Y), beide Achsen schneiden sich in der Rundtisch-Mitte oben. Ein 80 mm hoher Spannturm hebt das Werkstück an.
 
 Kinematik: `cyclokins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

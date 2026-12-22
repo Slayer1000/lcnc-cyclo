@@ -1,5 +1,7 @@
 # Simulationsmaschine F3 – 3-Achs-Fräse (Kreuztisch)
 
+**Deutsch** · [English](README.en.md)
+
 Kreuztisch-Fräse, Ständer hinten. Tisch X 600, Sattel Y 400, Spindel Z 500.
 
 Kinematik: `trivkins`.

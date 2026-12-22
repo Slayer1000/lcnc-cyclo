@@ -1,0 +1,45 @@
+# cyclo_spindel.hal – Spindelumrichter (MIDI MASTER) per USS auf die Seite "Spindel" (seiten/spindel.py)
+#
+# Läuft nach dem Start der Oberfläche ([HAL] POSTGUI_HALFILE) und verbindet nur. Geladen wird die
+# Komponente cyclo-uss vorher in cyclo_uss.hal ([HAL] HALFILE) – ein loadusr hier würde die
+# Oberfläche beim Start blockieren.
+
+# ---------- Istwerte ----------
+net uss-freq        cyclo-uss.freq-hz        => cyclo.spindel.freq-hz
+net uss-speed       cyclo-uss.speed-rpm      => cyclo.spindel.speed-rpm
+net uss-speed-inv   cyclo-uss.speed-inv-rpm  => cyclo.spindel.speed-inv-rpm
+net uss-current     cyclo-uss.current-a      => cyclo.spindel.current-a
+net uss-torque      cyclo-uss.torque-pct     => cyclo.spindel.torque-pct
+net uss-dcbus       cyclo-uss.dcbus-v        => cyclo.spindel.dcbus-v
+net uss-power       cyclo-uss.power-kw       => cyclo.spindel.power-kw
+net uss-load        cyclo-uss.load-pct       => cyclo.spindel.load-pct
+net uss-freq-cmd    cyclo-uss.freq-cmd-hz    => cyclo.spindel.freq-cmd-hz
+net uss-control     cyclo-uss.control        => cyclo.spindel.control
+
+# ---------- Zustand ----------
+net uss-comm-ok     cyclo-uss.comm-ok        => cyclo.spindel.comm-ok
+net uss-comm-err    cyclo-uss.comm-errors    => cyclo.spindel.comm-errors
+net uss-ready       cyclo-uss.ready          => cyclo.spindel.ready
+net uss-running     cyclo-uss.running        => cyclo.spindel.running
+net uss-at-speed    cyclo-uss.at-speed       => cyclo.spindel.at-speed
+net uss-warning     cyclo-uss.warning        => cyclo.spindel.warning
+net uss-fault       cyclo-uss.fault          => cyclo.spindel.fault
+net uss-fault-code  cyclo-uss.fault-code     => cyclo.spindel.fault-code
+net uss-warn-code   cyclo-uss.warning-code   => cyclo.spindel.warning-code
+net uss-fault-reset cyclo.spindel.fault-reset => cyclo-uss.fault-reset
+
+# ---------- Parameter ----------
+net uss-p002 cyclo-uss.p-ramp-up-s          => cyclo.spindel.p-ramp-up-s
+net uss-p003 cyclo-uss.p-ramp-down-s        => cyclo.spindel.p-ramp-down-s
+net uss-p013 cyclo-uss.p-fmax-hz            => cyclo.spindel.p-fmax-hz
+net uss-p076 cyclo-uss.p-pulse-mode         => cyclo.spindel.p-pulse-mode
+net uss-p077 cyclo-uss.p-control-mode       => cyclo.spindel.p-control-mode
+net uss-p078 cyclo-uss.p-boost-pct          => cyclo.spindel.p-boost-pct
+net uss-p079 cyclo-uss.p-boost-start-pct    => cyclo.spindel.p-boost-start-pct
+net uss-p081 cyclo-uss.p-rated-freq-hz      => cyclo.spindel.p-rated-freq-hz
+net uss-p083 cyclo-uss.p-rated-current-a    => cyclo.spindel.p-rated-current-a
+net uss-p084 cyclo-uss.p-rated-voltage-v    => cyclo.spindel.p-rated-voltage-v
+net uss-p085 cyclo-uss.p-rated-power-kw     => cyclo.spindel.p-rated-power-kw
+net uss-p086 cyclo-uss.p-current-limit-pct  => cyclo.spindel.p-current-limit-pct
+net uss-p111 cyclo-uss.p-inverter-kw        => cyclo.spindel.p-inverter-kw
+net uss-p910 cyclo-uss.p-remote-mode        => cyclo.spindel.p-remote-mode

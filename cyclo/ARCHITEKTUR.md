@@ -1,5 +1,7 @@
 # LCNC-Cyclo – Architektur und Fahrplan
 
+**Deutsch** · [English](ARCHITEKTUR.en.md)
+
 Ziel: Wer eine Dialogsteuerung gewohnt ist, soll an seiner LinuxCNC-Fräse daheim genauso
 weiterarbeiten können – gleiche Bereiche, gleiche Abläufe, Dialog mit Zyklen.
 Unter der Oberfläche bleibt **LinuxCNC unverändert die Steuerung**: Bahnplanung,
@@ -98,6 +100,12 @@ Status-Arbeitsbereich. *Aus* startet die Oberfläche per `exec` neu (gleiche PID
 ihren Signalen verbunden) oder beendet LinuxCNC; ein Hilfsprozess wartet auf das Ende und startet
 LinuxCNC/den Rechner neu bzw. fährt ihn herunter. `lcnc-cyclo-start` zeigt vor `linuxcnc` optional den
 Schritt aus `[CYCLO_START]` (Hinweis, Prüfbefehl).
+
+**Datensicherung** (`backup.py`, `bin/cyclo_backup.py` → `cyclo-backup`): *Aus* fragt vor Herunterfahren,
+Neustart und Beenden; gesichert wird erst nach dem Ende von LinuxCNC (Hilfsprozess bzw. Zeile `backup` in
+der Auftragsdatei von `cyclo-session`), weil LinuxCNC die `.var` beim Beenden schreibt. Eine ZIP mit
+Manifest (Quelle, SHA-256), lokal und per `netshare` (SFTP) auf den Server; `restore` biegt Home und
+Maschinenordner um, Systemdateien nur mit `--system` über sudo.
 
 Warum eigenständiges PyQt5 statt qtvcp-Screen: Der Steuerungsaufbau (Betriebsart → Anwendungen →
 frei kombinierbare Arbeitsbereiche) passt schlecht in eine feste `.ui`-Datei. Die Oberfläche

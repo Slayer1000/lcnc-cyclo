@@ -48,7 +48,103 @@ def L(de: str, en: str) -> str:
 
 
 # --------------------------------------------------------------------- Bildschirmfotos
-def screenshots():
+def mde_screenshots(w, shot, spin):
+    """MDE / Projekte mit Beispieldaten (Laufzeiten, Projekte, Stromversorgung)."""
+    import calendar
+
+    from cyclo.mde import service
+    from cyclo.mde.store import Store
+
+    d = tempfile.mkdtemp(prefix="cyclomde")
+    db = os.path.join(d, "mde.sqlite")
+    st = Store(db)
+    st.set_tariff(0, 0.28, 0.0)
+    t0 = calendar.timegm((2026, 12, 18, 6, 30, 0)) - 3600
+    pa = st.save_project(number="P-2026-014", title=L("Halteplatte Greifer", "Gripper mounting plate"),
+                         customer=L("Muster Maschinenbau GmbH", "Example Engineering Ltd."), customer_no="K-1042",
+                         supplier=L("Stahlhandel Beispiel", "Example Steel Supply"), order_no="4500127731",
+                         quantity=12, note=L("Eilauftrag", "Rush order"))
+    pb = st.save_project(number="P-2026-015", title=L("Lagerdeckel", "Bearing cover"),
+                         customer=L("Beispiel Antriebe AG", "Sample Drives Inc."), customer_no="K-0877",
+                         order_no="PO-88213")
+    kwh = 1203.4
+    plan = [("idle", None, "", 22, 0.55), ("program", "HALTEPLATTE_OP1.h", "done", 48, 3.1),
+            ("idle", None, "", 9, 0.6), ("program", "HALTEPLATTE_OP2.h", "done", 37, 2.7),
+            ("manual", None, "", 6, 1.4), ("program", "LAGERDECKEL.h", "aborted", 11, 2.2),
+            ("idle", None, "", 14, 0.55), ("program", "LAGERDECKEL.h", "done", 42, 2.5),
+            ("program", "PLANFRAESEN.h", "done", 18, 4.0)]
+    t, uu = t0, []
+    for kind, prog, res, minutes, kw in plan:
+        e = kwh + kw * minutes / 60
+        uu.append(st.save_run({"kind": kind, "start": t, "end": t + minutes * 60, "kwh_start": kwh, "kwh_end": e,
+                               "program": prog, "program_path": f"/home/cnc/nc/{prog}" if prog else None,
+                               "result": res, "tools": [3, 7, 12] if prog else None,
+                               "p_max_w": kw * 1800 if prog else 0}))
+        t, kwh = t + minutes * 60, e
+    st.book([uu[1], uu[3]], pa, work_step=L("Schruppen + Schlichten", "Roughing + finishing"))
+    st.book([uu[7]], pb, work_step=L("Komplett", "Complete"))
+    st.book([uu[8]], pa, share=0.5, work_step=L("Rohteile planen", "Facing blanks"))
+    st.close()
+    # Messwerte wie an der Mikron (Spindel 5000 1/min, Leerlauf)
+    live = {1: 229.3, 3: 229.4, 5: 229.7, 7: 396.9, 9: 397.9, 11: 397.6, 13: 1.50, 15: 1.98, 17: 2.72,
+            19: 343.2, 21: 454.3, 23: 624.9, 25: 182.4, 27: 203.3, 29: 465.6, 31: -105.2, 33: -104.3, 35: -168.6,
+            37: 1.82, 39: 50.02, 47: 1416.5, 49: 851.2, 51: -378.1, 53: 0.601, 501: 812.0, 509: 4120.0, 511: 540.0,
+            801: kwh * 1000, 805: 10550.0}
+    for off in (1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 47, 49, 51, 53):
+        v = live[off]
+        live[off + 54] = v * (1.04 if off < 13 or off == 39 else 6.5 if off < 53 else 1.0)
+        live[off + 108] = v * (0.97 if off < 13 or off == 39 else 0.2 if off < 53 else 0.3)
+    live.update({39 + 54: 50.08, 39 + 108: 49.93, 53 + 54: 0.82, 53 + 108: 0.18})
+    ws = w.mde_ws
+    ws.db_path, ws._store, ws.live_file = db, None, service.live_path(db)
+    ws.days.setValue(3650)
+    w.ctrl.set_mode("tables")
+    spin(0.2)
+    w._select_app("tables", "mde")
+    ws.only_unbooked.setChecked(False)
+    ws.only_programs.setChecked(False)
+    ws.refresh()
+    ws.tabs.setCurrentIndex(0)
+    spin(0.3)
+    shot("mde_laufzeiten")
+    ws.tabs.setCurrentIndex(1)
+    shot("mde_projekte")
+    service.write_live(ws.live_file, live, t=time.time())
+    ws.tabs.setCurrentIndex(ws.power_tab)
+    ws.fill_power()
+    shot("mde_stromversorgung")
+    ws.tabs.setCurrentIndex(0)
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def sicherung_screenshots(w, shot, spin):
+    """Datensicherung: Frage beim Ausschalten, Fortschrittsfenster, Einstellungen."""
+    from cyclo.backup import ProgressWindow
+    from cyclo.gui.mainwindow import SettingsDialog
+    from cyclo.gui.system import question_box
+
+    box, _, _ = question_box(w, "/Datenpool/LinuxCNC/Sicherung", {"t": time.time() - 2 * 86400 - 600})
+    box.show()
+    shot("sicherung_frage", box)
+    box.close()
+    pw = ProgressWindow()
+    pw.finish({"server": "cnc@192.168.1.10:/Datenpool/LinuxCNC/Sicherung/Mikron_cyclo_2026-12-20_113609.zip",
+               "dateien": 183, "groesse": 610_000})
+    pw.ok.setText(L("Weiter (3 s)", "Continue (3 s)"))
+    pw.w.show()
+    shot("sicherung_fertig", pw.w)
+    pw.w.close()
+    d = SettingsDialog(w, False, 11)
+    d.resize(900, 560)
+    for i in range(d.tabs.count()):
+        if d.tabs.tabText(i).replace("&", "") in ("Sicherung", "Backup"):
+            d.tabs.setCurrentIndex(i)
+    d.show()
+    shot("einstellungen_sicherung", d)
+    d.close()
+
+
+def screenshots(only_mde=False, only_backup=False):
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     os.environ["CYCLO_MACHINE"] = "mikron"
     home = tempfile.mkdtemp(prefix="cyclohelp")
@@ -91,6 +187,16 @@ def screenshots():
         edit.setTextCursor(QTextCursor(edit.document().findBlockByNumber(n)))
         edit.centerCursor()
 
+    if only_backup:
+        sicherung_screenshots(w, shot, spin)
+        w.close()
+        shutil.rmtree(home, ignore_errors=True)
+        return
+    if only_mde:
+        mde_screenshots(w, shot, spin)
+        w.close()
+        shutil.rmtree(home, ignore_errors=True)
+        return
     shot("start")
     # Programmieren: Dialog, Formular mit Hilfsbild, Simulation
     c.open_in_editor(os.path.join(EX, "ZYKLEN_TASCHEN.h") if os.path.exists(os.path.join(EX, "ZYKLEN_TASCHEN.h"))
@@ -264,6 +370,7 @@ def screenshots():
     dlg.show()
     shot("ausschalten", dlg)
     dlg.close()
+    sicherung_screenshots(w, shot, spin)
     # HAL-Plan (Beispieldaten), Signal verfolgt
     from cyclo.gui.halplan import HalPlanWindow
 
@@ -299,6 +406,7 @@ def screenshots():
     hp.view.centerOn(QPointF(80, 330))
     shot("halplan_bearbeiten", hp)
     hp.close()
+    mde_screenshots(w, shot, spin)
     w.close()
     shutil.rmtree(home, ignore_errors=True)
 
@@ -375,10 +483,18 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--zyklen", action="store_true", help="nur Zyklenreferenz")
     ap.add_argument("--bilder", action="store_true", help="nur Bildschirmfotos")
+    ap.add_argument("--mde", action="store_true", help="nur Bildschirmfotos MDE / Projekte")
+    ap.add_argument("--sicherung", action="store_true", help="nur Bildschirmfotos Datensicherung")
     ap.add_argument("--lang", default="de", help="Sprache: de (doc/hilfe) oder en (doc/help/en)")
     a = ap.parse_args()
     sys.path.insert(0, HERE)
     set_lang(a.lang)
+    if a.mde:
+        screenshots(only_mde=True)
+        sys.exit(0)
+    if a.sicherung:
+        screenshots(only_backup=True)
+        sys.exit(0)
     if not a.bilder:
         cycles()
     if not a.zyklen:

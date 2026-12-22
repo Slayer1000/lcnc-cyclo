@@ -103,7 +103,7 @@ def server(tmp_path):
     (root / "mit leer.ngc").write_text("G0 X0\n")
     (root / ".versteckt").write_text("x")
     srv = FakeServer(str(root))
-    share = ns.Share(host="192.168.21.105", user="steffen", path=str(root), local=str(tmp_path / "lokal"),
+    share = ns.Share(host="192.168.1.10", user="cnc", path=str(root), local=str(tmp_path / "lokal"),
                      limit_kb=100)
     return srv, share, ns.Client(share, runner=srv.run, popen=srv.popen)
 
@@ -129,9 +129,9 @@ def test_commands():
 def test_from_settings_ini_fallback():
     vals = {"share_host": "", "share_user": "", "share_path": "", "share_port": 22, "share_key": "",
             "share_limit": 2000, "share_local": ""}
-    ini = {("CYCLO", "SHARE_HOST"): "192.168.21.105", ("CYCLO", "SHARE_PATH"): "/Datenpool/NC/"}
+    ini = {("CYCLO", "SHARE_HOST"): "192.168.1.10", ("CYCLO", "SHARE_PATH"): "/Datenpool/NC/"}
     s = ns.from_settings(vals.get, lambda sec, k, d="": ini.get((sec, k), d), "/home/u/nc")
-    assert (s.host, s.path, s.port, s.local) == ("192.168.21.105", "/Datenpool/NC", 22, "/home/u/nc/Tauschlaufwerk")
+    assert (s.host, s.path, s.port, s.local) == ("192.168.1.10", "/Datenpool/NC", 22, "/home/u/nc/Tauschlaufwerk")
     vals["share_host"] = "10.1.1.1"
     assert ns.from_settings(vals.get, lambda *a: "", "/p").host == "10.1.1.1"
     assert not ns.from_settings(lambda k: "", lambda *a: "", "/p").host

@@ -1,5 +1,7 @@
 # Simulationsmaschine F5-KK-CB-G – Gabelkopf C/B
 
+**Deutsch** · [English](README.en.md)
+
 Wie F3, aber ohne Drehachsen im Tisch: ein Gabelkopf dreht mit C um Z und schwenkt die Spindel mit B (±110°) in der Gabel. Drehpunkt 150 mm über der Spindelnase. W ist nur eine Kinematik-Achse (Werkzeugauszug) und bleibt auf 0.
 
 Kinematik: `5axiskins` (umschaltbar: `M128`/`FUNCTION TCPM` → `M428` TCP, `M129`/`FUNCTION RESET TCPM` → `M429` Achsen direkt).

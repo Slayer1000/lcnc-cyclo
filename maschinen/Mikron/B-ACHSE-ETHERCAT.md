@@ -89,6 +89,9 @@ rot auf Pin 4 (AOUT0), grün auf Pin 3 (GND), Pin 1/2 (ENA0) sind frei.
 ENA0 (`analogena`) war in der HAL gesetzt, an TB5 Pin 1/2 ist aber nichts
 angeschlossen. Die Reglerfreigabe läuft nur über KA3 (`EL2008_S1.dout-0`).
 
+Einzelne blaue Ader von 7i77 OUT 8–15 auf ZA2 Pin 12 (Achskennung): nie in der HAL
+verwendet, abklemmen und isolieren.
+
 ## HAL / ethercat-conf.xml
 
 - `ethercat-conf.xml`: neuer Block vorne (idx 0–7), alle anderen Teilnehmer +8,

@@ -416,7 +416,7 @@ def test_225_text_position_options_match_geometry():
     cp = next(c for c in REGISTRY[225].params if c.q == 367)
     assert [int(k) for k, _ in cp.options] == list(range(10))
     for key, label in cp.options:
-        r, t = run(_engrave_prog("8888", Q513=6, Q367=key, Q201=-0.2, Q202=0.2))
+        r, t = run(_engrave_prog("8888", Q513=6, Q367=int(key), Q201=-0.2, Q202=0.2))
         pts = feed_pts(t)
         fx, fy = want[label]
         assert min(p[0] for p in pts) == pytest.approx(20 - fx * 19, abs=1e-3), (key, label)

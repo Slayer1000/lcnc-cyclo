@@ -1450,7 +1450,7 @@ spacing, Q574 maximum text length (the font is scaled down), depth Q201 in infee
 | Q204 | 2nd set-up clearance | 0...100000 alternatively PREDEF |
 | Q206 | Plunging feed | 0...100000 alternatively FAUTO, FU |
 | Q207 | Milling feed | 0...100000 alternatively FAUTO, FU, FZ |
-| Q367 | Text position | 0...8 – 0: Bottom left, 1: Bottom centre, 2: Bottom right, 3: Top right, 4: Top centre, 5: Top left, 6: Centre left, 7: Text centre, 8: Centre right |
+| Q367 | Text position | 0...9 – 0: Bottom left (same as 1), 1: Bottom left, 2: Bottom centre, 3: Bottom right, 4: Top right, 5: Top centre, 6: Top left, 7: Centre left, 8: Text centre, 9: Centre right |
 | Q374 | Rotation | -360...360 |
 | Q513 | Character height | 0...100000 |
 | Q514 | Character spacing | 0...10 |

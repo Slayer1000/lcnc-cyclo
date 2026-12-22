@@ -213,8 +213,10 @@ Planfläche. Daten für 272–277."""),
     1278: dict(kapitel=O, text="Konturtaschen-Figur Vieleck mit Q572 Ecken."),
     1281: dict(kapitel=O, text="""
 Begrenzung Rechteck Q651 × Q652 um eine Figur, z. B. für Inseln oder Planflächen. Die
-Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656."""),
-    1282: dict(kapitel=O, text="Begrenzung Kreis Q653."),
+Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656. Wo das Rohteil (`BLK FORM`)
+über die Begrenzung hinausgeht, ist sie eine Wand – das Werkzeug bleibt innerhalb. Nur wo die
+Begrenzung auf oder außerhalb der Rohteilkante liegt, fährt es zum Planfräsen darüber hinaus."""),
+    1282: dict(kapitel=O, text="Begrenzung Kreis Q653. Wand und Überlauf wie bei 1281."),
     # ---------------------------------------------------------------- Umrechnung
     8: dict(kapitel=K, text="""
 Spiegeln an den angegebenen Achsen (Bezug: aktiver Nullpunkt). Kreise, Radiuskorrektur und

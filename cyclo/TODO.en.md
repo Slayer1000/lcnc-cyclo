@@ -99,6 +99,16 @@ sketch.
 from every view and every dialog step to the matching section (partly available:
 the help button opens the page for the current application).
 
+**Cycle 2225 BESCHRIFTEN / part marking (LCNC-Cyclo's own).** Cycle 225 stays as in the dialog format; an
+own cycle takes over its parameters and adds what saves mistakes when marking parts (suggestion from
+the LinuxCNC forum, 22.12.2026):
+- [ ] Show text width and height in the form before the cycle runs (already calculated internally)
+- [ ] Counter for serial numbers: placeholder in the text (e.g. `{N:4}`), start value and increment; only
+      advances after the cycle has finished, not on abort or program test; the value survives a restart
+- [ ] Date/time as a placeholder (e.g. `{JJMMTT}`, calendar week)
+- [ ] Warning instead of silently shrinking when the text does not fit the available length (Q574)
+- [ ] Test text (e.g. "8888") at the chosen character height with one button, for spacing and legibility
+
 **Replacement for `hal_manualtoolchange`.** Manual tool change in the Cyclo user interface instead of the
 separate LinuxCNC window: message with tool number, name, pocket, symbol and length/radius,
 acknowledge with a button or NC start (`iocontrol.0.tool-change` / `tool-changed`,

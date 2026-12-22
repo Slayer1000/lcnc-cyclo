@@ -418,6 +418,23 @@ def test_225_text_param_roundtrip():
         run(_engrave_prog("A{B"))
 
 
+def test_225_textlage_formular_passt_zum_zyklus():
+    """Auswahl Q367 im Formular = Bezugspunkt, den engrave rechnet (Nummern 1…9, 0 wie 1)."""
+    from cyclo.dialog.cycles import REGISTRY
+    from cyclo.dialog.engrave import _ANCHOR
+    from cyclo.i18n import set_language
+
+    set_language("de")
+    xs = {"Links": 0, "Mitte": 0.5, "Rechts": 1}
+    ys = {"unten": 0, "Mitte": 0.5, "oben": 1}
+    opts = REGISTRY[225].param(367).options
+    assert [int(v) for v, _ in opts] == list(range(10))
+    for v, label in opts:
+        words = label.split(" (")[0].split()
+        want = (0.5, 0.5) if words == ["Textmitte"] else (xs[words[0]], ys[words[1]])
+        assert _ANCHOR[int(v)] == want, (v, label)
+
+
 # --------------------------------------------------------------- Taschenstrategie (Abgleich mit CAM)
 SQUARE = {**POCKET, **{218: 80, 219: 80, 220: 18, 202: 4, 366: 1, 200: 5}}
 

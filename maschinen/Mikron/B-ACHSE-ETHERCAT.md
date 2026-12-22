@@ -67,21 +67,25 @@ mit dem Durchgangsprüfer bestätigen.
 Wer die Drähte vom vorhandenen Sub-D-Adapter einfach von der 7i77 auf die Klemmen
 umsetzt (Pinbelegung aus dem 7I77-Handbuch):
 
-| 7i77 | Signal | → | Klemme |
-|---|---|---|---|
-| TB3-1 | QA0 (A) | → | EL5101 1 |
-| TB3-2 | /QA0 | → | EL5101 5 |
-| TB3-4 | QB0 (B) | → | EL5101 2 |
-| TB3-5 | /QB0 | → | EL5101 6 |
-| TB3-7 | IDX0 (Z) | → | EL5101 3 |
-| TB3-8 | /IDX0 | → | EL5101 7 |
-| TB3-3 | GND | → | EL5101 5' |
-| TB3-6 | +5V | → | **nicht anklemmen**, isolieren |
-| Schirm grünes Kabel | | → | EL5101 8' |
-| TB5-4 | AOUT0 (±10 V) | → | EL4132 1 |
-| TB5-3 | GND | → | EL4132 3 |
-| Schirm violettes Kabel | | → | EL4132 4 |
-| TB5-2 / TB5-1 | ENA0+ / ENA0- | → | siehe unten |
+Farben: grünes Kabel laut MAKA-Plan (Paare ws/br, gr/rs, gn/ge, bl/rt) und am Foto
+der 7i77 gegengeprüft. Beim violetten Kabel ist die Zuordnung rot/grün am Foto nicht
+sicher, dort mit dem Durchgangsprüfer gegen ZA2 Pin 16 messen.
+
+| 7i77 | Signal | Farbe | → | Klemme |
+|---|---|---|---|---|
+| TB3-1 | QA0 (A) | weiß | → | EL5101 1 |
+| TB3-2 | /QA0 | braun | → | EL5101 5 |
+| TB3-4 | QB0 (B) | grau | → | EL5101 2 |
+| TB3-5 | /QB0 | rosa | → | EL5101 6 |
+| TB3-7 | IDX0 (Z) | grün | → | EL5101 3 |
+| TB3-8 | /IDX0 | gelb | → | EL5101 7 |
+| TB3-3 | GND | blau (+ rot, falls vorhanden) | → | EL5101 5' |
+| TB3-6 | +5V | – | → | **nicht anklemmen**, isolieren |
+| Schirm grünes Kabel | | | → | EL5101 8' |
+| TB5-4 | AOUT0 (±10 V) | rot oder grün, Ader zu ZA2-16 | → | EL4132 1 |
+| TB5-3 | GND | die andere Ader, zu ZA2-15 | → | EL4132 3 |
+| Schirm violettes Kabel | | | → | EL4132 4 |
+| TB5-2 / TB5-1 | ENA0+ / ENA0- | blau einzeln? | → | siehe unten |
 
 ENA0 war in der HAL `analogena` und schaltete zusammen mit KA3 (`delay1_sig`).
 Es ist ein potentialfreier Halbleiterkontakt. Das gleiche Signal liegt jetzt

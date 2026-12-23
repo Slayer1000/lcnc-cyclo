@@ -148,6 +148,13 @@ class Controller(QObject):
             self._home_live = {}
         self._home_mdi_pending = False
         self._home_run = None
+        # Zyklus 2225 BESCHRIFTEN: Zählerstand je Programm, weitergezählt erst nach fertiger Beschriftung
+        self.label_store = os.path.join(ini_dir, "beschriften_zaehler.json")
+        try:
+            with open(self.label_store, encoding="utf-8") as f:
+                self._labels = json.load(f)
+        except (OSError, ValueError):
+            self._labels = {}
         _orig_mdi = backend.mdi
 
         def _mdi_spy(lines, *a, **k):
@@ -234,6 +241,8 @@ class Controller(QObject):
     def _poll(self):
         st = self.backend.poll()
         for m in self.backend.messages():
+            if self._label_done(m.text):
+                continue
             self.notify(m.kind, m.text)
             if m.kind == "error" and getattr(self, "_probe", None):
                 self._probe.fail(m.text)
@@ -845,13 +854,13 @@ class Controller(QObject):
             tools_p = tuple((k, self._tool_sig(pockets.get(k))) for k in sorted(used[1]))
         pmap = self.cfg.tool_pockets
         cfg = tuple(sorted((k, v) for k, v in vars(self.cfg).items()
-                           if isinstance(v, (bool, int, float, str, type(None)))))
+                           if k != "counter" and isinstance(v, (bool, int, float, str, type(None)))))
         return (doc.kind, doc.path, doc.text, cfg, tools_db, tools_p,
                 tuple(sorted((self.tool_names or {}).items(), key=lambda kv: str(kv[0]))),
                 tuple(sorted(pmap.items())) if isinstance(pmap, dict) else repr(pmap),
                 self._machine_sig(), self.current_datum(None) if self.machine is not None else None,
                 self._called_files(doc), tuple(sorted(self._home_params().items())),
-                (prefs.enabled("check_limits"), prefs.enabled("check_collision")))
+                (prefs.enabled("check_limits"), prefs.enabled("check_collision")), self._label_sig(doc))
 
     _HOME_SET_RX = re.compile(r"\bG\s*0*(28|30)\.1\b", re.I)
 
@@ -870,6 +879,58 @@ class Controller(QObject):
                 self._home_run = None
                 if not run["aborted"] and run["values"]:
                     self._home_save(run["values"])
+
+    def _label_done(self, text: str) -> bool:
+        """Meldung „CYCLO-ZAEHLER Start Nummer Schritt“ nach einer fertigen Beschriftung (2225):
+        Zähler des laufenden Programms auf die nächste Nummer setzen. -> True, wenn es diese Meldung war."""
+        from ..dialog.engrave import COUNTER_TAG
+
+        parts = (text or "").split()
+        if len(parts) != 4 or parts[0] != COUNTER_TAG:
+            return False
+        doc = getattr(self, "run_doc", None)
+        if doc is None:
+            return True
+        try:
+            start, n, step = (int(v) for v in parts[1:])
+        except ValueError:
+            return True
+        import socket
+
+        self._labels[doc.path] = {"start": start, "next": n + step, "host": socket.gethostname()}
+        try:  # sofort und vollständig auf die Platte: nach Absturz/Stromausfall keine doppelte Nummer
+            tmp = self.label_store + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self._labels, f, indent=1)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.label_store)
+        except OSError as e:
+            self.notify("error", _t("Zählerstand nicht gespeichert ({0}) – nächste Nummer {1} von Hand prüfen")
+                        .format(e, n + step))
+            return True
+        self.notify("info", _t("Beschriftung {0} fertig – nächste Nummer {1}").format(n, n + step))
+        return True
+
+    def _label_counter(self, doc):
+        """Zählerstand des Programms für den Übersetzer. Stammt er von einem anderen Rechner (Datei
+        mitkopiert), wird er als fremd markiert – der Übersetzer sperrt dann, statt Nummern doppelt zu vergeben."""
+        import socket
+
+        st = (getattr(self, "_labels", {}) or {}).get(doc.path)
+        if not st:
+            return None
+        st = dict(st)
+        host = st.get("host")
+        if host and host != socket.gethostname():
+            st["foreign"] = host
+        return st
+
+    def _label_sig(self, doc):
+        """Wovon Zyklus 2225 abhängt: Zählerstand und Uhrzeit (Datums-Platzhalter)."""
+        if doc.kind != "h" or "2225" not in doc.text:
+            return None
+        return (json.dumps(self._labels.get(doc.path), sort_keys=True), time.strftime("%Y%m%d%H%M"))
 
     def _home_mdi_kind(self) -> int:
         return getattr(self, "_home_mdi_last", 28)
@@ -979,6 +1040,7 @@ class Controller(QObject):
             return
         self.cfg.tool_names = self.tool_names
         self.cfg.tools = self.tools_db
+        self.cfg.counter = self._label_counter(doc)
         if doc.kind == "h":
             doc.result = Translator(self.cfg).translate_text(doc.text, os.path.basename(doc.path))
             gcode = doc.result.gcode

@@ -14,7 +14,7 @@ Implementation: **G-code subroutine** = LinuxCNC calculates at run time; **calcu
 - **SL contours:** [14 KONTUR](#zyklus-14), [20 KONTURDATEN](#zyklus-20), [21 VORBOHREN](#zyklus-21), [22 RAEUMEN](#zyklus-22), [23 BODEN SCHLICHTEN](#zyklus-23), [24 SEITE SCHLICHTEN](#zyklus-24), [25 KONTURZUG](#zyklus-25), [270 KONTURZUG AN/AB](#zyklus-270), [275 KONTURNUT TROCHOIDAL](#zyklus-275)
 - **Contour pockets:** [271 KT DATEN](#zyklus-271), [272 KT RAEUMEN](#zyklus-272), [273 KT BODEN SCHLICHTEN](#zyklus-273), [274 KT SEITE SCHLICHTEN](#zyklus-274), [277 KT FASE](#zyklus-277), [1271 KT RECHTECK](#zyklus-1271), [1272 KT KREIS](#zyklus-1272), [1273 KT NUT/STEG](#zyklus-1273), [1278 KT VIELECK](#zyklus-1278), [1281 KT BEGRENZUNG RECHTECK](#zyklus-1281), [1282 KT BEGRENZUNG KREIS](#zyklus-1282)
 - **Coordinate transformation:** [8 SPIEGELN](#zyklus-8), [10 DREHUNG](#zyklus-10), [11 MASSFAKTOR](#zyklus-11), [26 MASSFAKTOR ACHSWEISE](#zyklus-26), [247 BEZUGSPUNKT](#zyklus-247)
-- **Special cycles:** [9 VERWEILZEIT](#zyklus-9), [12 PGM CALL](#zyklus-12), [13 ORIENTIERUNG](#zyklus-13), [32 TOLERANZ](#zyklus-32), [225 GRAVIEREN](#zyklus-225), [2028 GRUNDSTELLUNG](#zyklus-2028)
+- **Special cycles:** [9 VERWEILZEIT](#zyklus-9), [12 PGM CALL](#zyklus-12), [13 ORIENTIERUNG](#zyklus-13), [32 TOLERANZ](#zyklus-32), [225 GRAVIEREN](#zyklus-225), [2028 GRUNDSTELLUNG](#zyklus-2028), [2225 BESCHRIFTEN](#zyklus-2225)
 
 ## Drilling
 
@@ -1450,7 +1450,7 @@ spacing, Q574 maximum text length (the font is scaled down), depth Q201 in infee
 | Q204 | 2nd set-up clearance | 0...100000 alternatively PREDEF |
 | Q206 | Plunging feed | 0...100000 alternatively FAUTO, FU |
 | Q207 | Milling feed | 0...100000 alternatively FAUTO, FU, FZ |
-| Q367 | Text position | 0...8 – 0: Bottom left, 1: Bottom centre, 2: Bottom right, 3: Top right, 4: Top centre, 5: Top left, 6: Centre left, 7: Text centre, 8: Centre right |
+| Q367 | Text position | 0...9 – 0: Bottom left (same as 1), 1: Bottom left, 2: Bottom centre, 3: Bottom right, 4: Top right, 5: Top centre, 6: Top left, 7: Centre left, 8: Text centre, 9: Centre right |
 | Q374 | Rotation | -360...360 |
 | Q513 | Character height | 0...100000 |
 | Q514 | Character spacing | 0...10 |
@@ -1498,4 +1498,67 @@ Example:
 CYCL DEF 2028 GRUNDSTELLUNG ~
   Q596=+0 ;Position ~
   Q597=+1 ;Achsen
+```
+
+<a id="zyklus-2225"></a>
+
+### 2225 BESCHRIFTEN
+
+LCNC-Cyclo's own cycle (not a Heidenhain number, based on 225): engraves like 225 and helps with
+labelling parts. Placeholders in the text: `{N}` or `{N:4}` (four digits with leading zeros) is a
+counter for serial numbers, `{JJJJ}` `{JJ}` `{MM}` `{TT}` `{KW}` `{hh}` `{mm}` date, calendar week and
+time, also combined like `{JJMMTT}` or `{TT.MM.JJ}` (English spellings `YYYY`, `YY`, `DD`, `WW` work
+too). If the week is in the same field as the year (`{JJJJ-KW}`, `{JJKW}`), the year is the ISO 8601
+week year (1 Jan 2027 = `2026-53`). With a fixed width (`{N:4}`) the cycle stops with an error when the
+number gets one digit longer (10000). The counter starts at Q600 and advances by Q601 **only after the label has completely run on
+the machine** – not on abort, program test or simulation. The value is kept per program and survives
+a restart; it is saved right after every completed label. A new start value in Q600 restarts the
+counter. If the counter file comes from another computer (copied along), the cycle is blocked until Q600
+is set again – a gap is better than a duplicate number. Counting only happens when the program runs from
+the LCNC-Cyclo GUI. If the cycle is called several times
+(several parts), each label gets the next number. If the text does not fit into Q574, the cycle
+stops with an error (Q602 = 0) or scales the font down with a warning (Q602 = 1). Q603 = 1 engraves
+the test text "8888" once to check height, spacing and legibility. The form shows the finished text
+with width and height before the cycle runs.
+
+![Cycle 2225](bilder/zyklen/2225.svg)
+
+*Implementation:* calculated – counter via `(MSG,CYCLO-ZAEHLER …)` after the call
+
+| Parameter | Meaning | Input |
+|---|---|---|
+| QS500 | Text | up to 255 characters |
+| Q200 | Set-up clearance | 0...100000 alternatively PREDEF |
+| Q201 | Depth | -100000...100000 |
+| Q202 | Max. infeed | 0...100000 |
+| Q203 | Surface | -100000...100000 |
+| Q204 | 2nd set-up clearance | 0...100000 alternatively PREDEF |
+| Q206 | Plunging feed | 0...100000 alternatively FAUTO, FU |
+| Q207 | Milling feed | 0...100000 alternatively FAUTO, FU, FZ |
+| Q367 | Text position | 0...9 – 0: Bottom left (same as 1), 1: Bottom left, 2: Bottom centre, 3: Bottom right, 4: Top right, 5: Top centre, 6: Top left, 7: Centre left, 8: Text centre, 9: Centre right |
+| Q374 | Rotation | -360...360 |
+| Q513 | Character height | 0...100000 |
+| Q514 | Character spacing | 0...10 |
+| Q515 | Font | 0...0 |
+| Q516 | Text layout | 0...2 – 0: On a straight line, 1: On an arc (outside), 2: On an arc (inside) |
+| Q517 | Text radius | 0...100000 |
+| Q574 | Max. text length | 0...100000 |
+| Q602 | Text too long | 0...1 – 0: Error, do not engrave, 1: Shrink text, warning |
+| Q600 | Counter start value | 0...999999 |
+| Q601 | Counter step | 1...9999 |
+| Q603 | Test text | 0...1 – 0: No, engrave text, 1: Yes, test text 8888 |
+
+Example:
+
+```
+CYCL DEF 2225 BESCHRIFTEN ~
+  QS500="SN {N:4} {YYMMDD}" ;Text ~
+  Q513=+5 ;Character height ~
+  Q574=+60 ;Max. text length ~
+  Q602=+0 ;Text too long ~
+  Q600=+1 ;Counter start value ~
+  Q601=+1 ;Counter step ~
+  Q603=+0 ;Test text ~
+  ...
+L X+50 Y+20 R0 FMAX M99
 ```

@@ -60,6 +60,10 @@ class TranslatorConfig:
     tool_db: object = None  # ToolDB für Schwesterwerkzeuge (resolve)
     # "/"-Sätze (Satz ausblenden) weglassen – Schalter "Überspringen" im Programmlauf
     skip_blocks: bool = False
+    # Zyklus 2225 BESCHRIFTEN: Zählerstand dieses Programms {"start": Q600, "next": nächste Nummer}
+    # (None = noch nie gelaufen) und Zeitpunkt für Datums-Platzhalter (None = jetzt)
+    counter: dict | None = None
+    now: float | None = None
 
 
 @dataclass
@@ -122,6 +126,7 @@ class Translator:
         self._used_cycles: set[int] = set()
         self._gen_subs: list[str] = []
         self._gen_cache: dict = {}
+        self._label_idx = 0  # wie viele Beschriftungen mit {N} (2225) schon vergeben sind
         self.tool = Tool()
         self.pattern: list | None = None
         self.used_rotation = False
@@ -761,6 +766,11 @@ class Translator:
             values = P(d["values"])
             if override:
                 values.update(override)
+            marker = None
+            if num == 2225:
+                text, marker = self._label_text(values)
+                override = {**(override or {}), 500: text}
+                values[500] = text
             bad = [q for q, v in values.items() if isinstance(v, tuple)]
             if bad:
                 raise TranslateError(_t('Zyklus {0}: Q-Parameter als Zyklusparameter (Q{1}) werden noch nicht unterstützt').format(num, bad[0]))
@@ -784,9 +794,39 @@ class Translator:
                 self._gen_subs += [_t('(Zyklus {0} {1}, berechnet)').format(num, REGISTRY[num].name)] + lines
                 self._gen_cache[key] = name
             self._emit(b.line, f"o<{name}> call")
+            if marker:
+                # Meldung erst nach fertig gelaufener Beschriftung: Oberfläche zählt dann weiter
+                self._emit(b.line, f"(MSG,{marker})")
         else:
             raise TranslateError(_t('Zyklus {0} {1}: Bahnberechnung folgt (siehe Roadmap)').format(num, REGISTRY[num].name))
         self.pos = {a: None for a in self.pos}
+
+    def _label_text(self, values: P):
+        """2225: Platzhalter ersetzen -> (Text, Meldung für den Zähler oder None).
+        Jede Beschriftung mit {N} im Programm bekommt die nächste Nummer (Startwert Q600, Schritt Q601)."""
+        from .engrave import COUNTER_TAG, expand_text, uses_counter
+
+        tpl = str(values.get(500, ""))
+        if int(values.n(603, 0)) == 1:  # Probetext: Text bleibt ungenutzt, Zähler steht
+            return tpl, None
+        if not uses_counter(tpl):
+            try:
+                return expand_text(tpl, None, self.cfg.now), None
+            except CycleError as e:
+                raise TranslateError(_t('Zyklus {0}: {1}').format(2225, e))
+        start, step = int(values.n(600, 1)), int(values.n(601, 1)) or 1
+        st = self.cfg.counter or {}
+        if st.get("start") == start and st.get("foreign"):
+            raise TranslateError(_t("Zyklus 2225: Zählerstand stammt vom Rechner {0} – damit keine Nummer doppelt "
+                                    "vergeben wird, Startwert Q600 neu setzen").format(st["foreign"]))
+        base = int(st.get("next", start)) if st.get("start") == start else start
+        n = base + self._label_idx * step
+        self._label_idx += 1
+        try:
+            text = expand_text(tpl, n, self.cfg.now)
+        except CycleError as e:
+            raise TranslateError(_t('Zyklus {0}: {1}').format(2225, e))
+        return text, f"{COUNTER_TAG} {start} {n} {step}"
 
     def _call_sl(self, b, num, d):
         from .contour import ContourError, contour_from_blocks, find_label_blocks

@@ -213,8 +213,10 @@ Planfläche. Daten für 272–277."""),
     1278: dict(kapitel=O, text="Konturtaschen-Figur Vieleck mit Q572 Ecken."),
     1281: dict(kapitel=O, text="""
 Begrenzung Rechteck Q651 × Q652 um eine Figur, z. B. für Inseln oder Planflächen. Die
-Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656."""),
-    1282: dict(kapitel=O, text="Begrenzung Kreis Q653."),
+Begrenzung wirkt als Rand des Bearbeitungsbereichs; Lage über Q654–Q656. Wo das Rohteil (`BLK FORM`)
+über die Begrenzung hinausgeht, ist sie eine Wand – das Werkzeug bleibt innerhalb. Nur wo die
+Begrenzung auf oder außerhalb der Rohteilkante liegt, fährt es zum Planfräsen darüber hinaus."""),
+    1282: dict(kapitel=O, text="Begrenzung Kreis Q653. Wand und Überlauf wie bei 1281."),
     # ---------------------------------------------------------------- Umrechnung
     8: dict(kapitel=K, text="""
 Spiegeln an den angegebenen Achsen (Bezug: aktiver Nullpunkt). Kreise, Radiuskorrektur und
@@ -253,6 +255,34 @@ Zustellungen Q202.""", beispiel="""CYCL DEF 225 GRAVIEREN ~
   Q513=+8 ;ZEICHENHOEHE ~
   Q516=+0 ;TEXTANORDNUNG ~
   Q201=-0.3 ;TIEFE ~
+  ...
+L X+50 Y+20 R0 FMAX M99"""),
+    2225: dict(kapitel=X, text="""
+LCNC-Cyclo-eigener Zyklus (keine Heidenhain-Nummer, baut auf 225 auf): graviert wie 225 und hilft
+beim Beschriften von Teilen. Platzhalter im Text: `{N}` bzw. `{N:4}` (vierstellig mit Nullen) ist ein
+Zähler für Seriennummern, `{JJJJ}` `{JJ}` `{MM}` `{TT}` `{KW}` `{hh}` `{mm}` Datum, Kalenderwoche und
+Uhrzeit, auch zusammengesetzt wie `{JJMMTT}` oder `{TT.MM.JJ}`. Steht die Woche im selben Feld wie das
+Jahr (`{JJJJ-KW}`, `{JJKW}`), ist es das Jahr der Woche nach ISO 8601 (1.1.2027 = `2026-53`). Mit fester
+Breite (`{N:4}`) hält der Zyklus bei einer Stelle mehr (10000) mit Fehler an. Der Zähler beginnt bei Q600 und zählt
+um Q601 weiter, **erst wenn die Beschriftung auf der Maschine fertig gelaufen ist** – nicht bei
+Abbruch, Programmtest oder Simulation. Der Stand gilt je Programm und bleibt über einen Neustart
+erhalten; er wird nach jeder fertigen Beschriftung sofort gespeichert. Ein neuer Startwert in Q600 startet
+den Zähler neu. Stammt die Zählerdatei von einem anderen Rechner (mitkopiert), sperrt der Zyklus, bis Q600
+neu gesetzt ist – lieber eine Lücke als eine doppelte Nummer. Gezählt wird nur, wenn das Programm aus der
+LCNC-Cyclo-Oberfläche läuft. Wird der Zyklus mehrmals aufgerufen
+(mehrere Teile), bekommt jede Beschriftung die nächste Nummer. Passt der Text nicht in Q574, bricht
+der Zyklus mit Fehler ab (Q602 = 0) oder verkleinert die Schrift mit Warnung (Q602 = 1). Q603 = 1
+graviert einmal den Probetext „8888“ zum Prüfen von Höhe, Abstand und Lesbarkeit. Das Formular zeigt
+den fertigen Text mit Breite und Höhe, bevor der Zyklus läuft.""",
+               hinweis="Zähler über `(MSG,CYCLO-ZAEHLER …)` nach dem Aufruf",
+               beispiel="""CYCL DEF 2225 BESCHRIFTEN ~
+  QS500="SN {N:4} {JJMMTT}" ;Text ~
+  Q513=+5 ;Zeichenhöhe ~
+  Q574=+60 ;Max. Textlänge ~
+  Q602=+0 ;Zu langer Text ~
+  Q600=+1 ;Zähler Startwert ~
+  Q601=+1 ;Zähler Schritt ~
+  Q603=+0 ;Probetext ~
   ...
 L X+50 Y+20 R0 FMAX M99"""),
 }

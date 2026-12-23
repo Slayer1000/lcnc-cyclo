@@ -286,6 +286,15 @@ Q: dict[int, QDef] = {
     597: _sel(_t("Achsen"), _t("Welche Achsen fahren dorthin? Z fährt immer zuerst."), 1,
               (("0", _t("Nur Z (Werkzeugachse)")), ("1", _t("Erst Z, dann X und Y")),
                ("2", _t("Erst Z, dann X, Y und Drehachsen")))),
+    # LCNC-Cyclo-eigen (Zyklus 2225 BESCHRIFTEN)
+    600: _num(_t("Zähler Startwert"), _t("Mit welcher Nummer beginnt der Zähler {N} (neuer Wert = Zähler neu starten)?"),
+              1, 0, 999999, g=S),
+    601: _num(_t("Zähler Schritt"), _t("Um wie viel zählt {N} nach jeder fertigen Beschriftung weiter?"), 1, 1, 9999,
+              g=S),
+    602: _sel(_t("Zu langer Text"), _t("Was passiert, wenn der Text länger als Q574 wird?"), 0,
+              (("0", _t("Fehler, nicht gravieren")), ("1", _t("Schrift verkleinern, Warnung")))),
+    603: _sel(_t("Probetext"), _t("Statt des Textes einmal \"8888\" gravieren (Zähler bleibt stehen)?"), 0,
+              (("0", _t("Nein, Text gravieren")), ("1", _t("Ja, Probetext 8888")))),
     650: _sel(_t("Figurart"), _t("Ist die Figur eine Tasche, eine Insel oder eine Planfläche?"), 1,
               (("0", _t("Tasche")), ("1", _t("Insel")), ("2", _t("Begrenzung zum Planfräsen"))), g=G),
     651: QDef(_t("Länge"), _t("Länge der Begrenzung in der 1. Achse?"), 50, 0.001, 9999.999),
@@ -313,9 +322,14 @@ OVERRIDE: dict[tuple[int, int], dict] = {
     (225, 201): dict(prompt=_t("Wie tief wird graviert?"), default=-0.5),
     (225, 202): dict(label=_t("Max. Zustellung"), default=0.5),
     (225, 367): dict(label=_t("Textlage"), prompt=_t("Auf welchen Punkt des Textes bezieht sich die Position?"),
-                     options=(("0", _t("Links unten")), ("1", _t("Mitte unten")), ("2", _t("Rechts unten")), ("3", _t("Rechts oben")),
-                              ("4", _t("Mitte oben")), ("5", _t("Links oben")), ("6", _t("Links Mitte")), ("7", _t("Textmitte")),
-                              ("8", _t("Rechts Mitte"))), lo=0.0, hi=8.0),
+                     # Nummern wie im Dialogformat: 1…9, 0 = wie 1 (engrave._ANCHOR)
+                     options=(("0", _t("Links unten (wie 1)")), ("1", _t("Links unten")), ("2", _t("Mitte unten")),
+                              ("3", _t("Rechts unten")), ("4", _t("Rechts oben")), ("5", _t("Mitte oben")),
+                              ("6", _t("Links oben")), ("7", _t("Links Mitte")), ("8", _t("Textmitte")),
+                              ("9", _t("Rechts Mitte"))), lo=0.0, hi=9.0),
+    (2225, 500): dict(prompt=_t("Welcher Text wird graviert? {N} = Zähler, {N:4} vierstellig, {JJMMTT}, {KW} usw.")),
+    (2225, 201): dict(prompt=_t("Wie tief wird graviert?"), default=-0.5),
+    (2225, 202): dict(label=_t("Max. Zustellung"), default=0.5),
     (232, 218): dict(prompt=_t("Länge der Fläche in der 1. Achse?"), default=100, mode=INC),
     (232, 219): dict(prompt=_t("Breite der Fläche in der 2. Achse?"), default=60, mode=INC),
     (232, 389): dict(options=Q[389].options[:3], hi=2.0),
@@ -353,6 +367,7 @@ OVERRIDE: dict[tuple[int, int], dict] = {
     (204, 253): dict(default=750),
     (240, 201): dict(prompt=_t("Tiefe der Zentrierung (wenn auf Tiefe zentriert wird)?"), default=-2),
 }
+OVERRIDE[(2225, 367)] = OVERRIDE[(225, 367)]  # 2225 BESCHRIFTEN: Textlage wie 225
 
 # --------------------------------------------------------------------------- Zyklen
 # Nummer: (Name, Gruppe, Q-Nummern in Satzreihenfolge)
@@ -436,6 +451,8 @@ CYCLES: dict[int, tuple[str, str, tuple[int, ...]]] = {
     1282: ("KT BEGRENZUNG KREIS", "kt", (653, 654, 655, 656)),
     # 2000…: LCNC-Cyclo-eigene Zyklen für den LinuxCNC-Unterbau (keine Heidenhain-Nummern)
     2028: ("GRUNDSTELLUNG", "sonder", (596, 597)),
+    2225: ("BESCHRIFTEN", "sonder", (500, 200, 201, 202, 203, 204, 206, 207, 367, 374, 513, 514, 515, 516, 517, 574,
+                                    602, 600, 601, 603)),
 }
 
 

@@ -180,14 +180,25 @@ _DATE_FMT = {"JJJJ": "%Y", "YYYY": "%Y", "JJ": "%y", "YY": "%y", "MM": "%m", "TT
 
 
 def _date_field(body: str, now: time.struct_time) -> str | None:
+    """Ein Datumsfeld. Steht die Kalenderwoche im selben Feld ({JJJJ-KW}, {JJKW}), gilt das Jahr der
+    Woche nach ISO 8601: am 1.1.2027 (Freitag) also 2026-53, nicht 2027-53."""
     out, pos = [], 0
+    iso_year, week = _iso_week(now)
+    week_field = any(m.group(0) in ("KW", "WW") for m in _DATE_TOKEN.finditer(body))
     for m in _DATE_TOKEN.finditer(body):
         sep = body[pos:m.start()]
         if sep.strip(".-/: _"):
             return None
         out.append(sep)
         tok = m.group(0)
-        out.append(f"{_iso_week(now):02d}" if tok in ("KW", "WW") else time.strftime(_DATE_FMT[tok], now))
+        if tok in ("KW", "WW"):
+            out.append(f"{week:02d}")
+        elif week_field and tok in ("JJJJ", "YYYY"):
+            out.append(f"{iso_year:04d}")
+        elif week_field and tok in ("JJ", "YY"):
+            out.append(f"{iso_year % 100:02d}")
+        else:
+            out.append(time.strftime(_DATE_FMT[tok], now))
         pos = m.end()
     if pos == 0 or body[pos:].strip(".-/: _"):
         return None
@@ -195,10 +206,12 @@ def _date_field(body: str, now: time.struct_time) -> str | None:
     return "".join(out)
 
 
-def _iso_week(now: time.struct_time) -> int:
+def _iso_week(now: time.struct_time) -> tuple[int, int]:
+    """-> (Jahr der Woche, Kalenderwoche) nach ISO 8601."""
     import datetime
 
-    return datetime.date(now.tm_year, now.tm_mon, now.tm_mday).isocalendar()[1]
+    y, w, _ = datetime.date(now.tm_year, now.tm_mon, now.tm_mday).isocalendar()
+    return y, w
 
 
 def uses_counter(text: str) -> bool:
@@ -217,7 +230,13 @@ def expand_text(text: str, n: int | None = None, now: float | None = None) -> st
         if c:
             if n is None:
                 raise CycleError(_t("Zähler {N} ist hier nicht verfügbar"))
-            return f"{int(n):0{int(c.group(1) or 0)}d}"
+            width = int(c.group(1) or 0)
+            v = f"{int(n):0{width}d}"
+            if width and len(v) > width:
+                # feste Feldbreite: lieber anhalten als still eine Stelle mehr gravieren
+                raise CycleError(_t("Zähler {0} hat mehr als {1} Stellen – Feld {{{2}}} breiter machen oder "
+                                    "Startwert Q600 neu setzen").format(v, width, body))
+            return v
         v = _date_field(body, t)
         if v is None:
             raise CycleError(_t("Unbekannter Platzhalter {{{0}}} im Text").format(body))

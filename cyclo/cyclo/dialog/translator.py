@@ -816,6 +816,9 @@ class Translator:
                 raise TranslateError(_t('Zyklus {0}: {1}').format(2225, e))
         start, step = int(values.n(600, 1)), int(values.n(601, 1)) or 1
         st = self.cfg.counter or {}
+        if st.get("start") == start and st.get("foreign"):
+            raise TranslateError(_t("Zyklus 2225: Zählerstand stammt vom Rechner {0} – damit keine Nummer doppelt "
+                                    "vergeben wird, Startwert Q600 neu setzen").format(st["foreign"]))
         base = int(st.get("next", start)) if st.get("start") == start else start
         n = base + self._label_idx * step
         self._label_idx += 1

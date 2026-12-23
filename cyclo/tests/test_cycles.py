@@ -431,6 +431,24 @@ def test_2225_placeholders():
     assert uses_counter("A{N:3}") and not uses_counter("{JJ}")
     with pytest.raises(CycleError):
         expand_text("{XYZ}", 1, t)
+    # feste Breite: 10000 passt nicht in {N:4} -> Fehler statt einer Stelle mehr; ohne Breite erlaubt
+    with pytest.raises(CycleError, match="10000"):
+        expand_text("{N:4}", 10000, t)
+    assert expand_text("{N:4}", 9999, t) == "9999" and expand_text("{N}", 10000, t) == "10000"
+    # Jahreswechsel: Woche und Jahr im selben Feld nach ISO 8601 (1.1.2027 = Woche 53 von 2026)
+    ny = time.mktime((2027, 1, 1, 10, 0, 0, 0, 0, -1))
+    assert expand_text("{JJJJ-KW} {JJKW} {TT.MM.JJJJ}", None, ny) == "2026-53 2653 01.01.2027"
+    assert expand_text("{YYYY/WW}", None, time.mktime((2024, 12, 30, 10, 0, 0, 0, 0, -1))) == "2025/01"
+
+
+def test_2225_counter_from_other_machine_is_blocked():
+    src = _label_prog("{N:4}", Q513=6)
+    r = translate(src, "t.h", TranslatorConfig(tools=TOOLS, counter={"start": 1, "next": 9, "foreign": "mikron2"}))
+    assert r.errors and "mikron2" in str(r.errors[0])
+    # neuer Startwert = neuer Zähler, dann geht es wieder
+    r = translate(_label_prog("{N:4}", Q513=6, Q600=500), "t.h",
+                  TranslatorConfig(tools=TOOLS, counter={"start": 1, "next": 9, "foreign": "mikron2"}))
+    assert not r.errors and "(MSG,CYCLO-ZAEHLER 500 500 1)" in r.gcode_lines
 
 
 def test_2225_counter_per_call_and_marker():

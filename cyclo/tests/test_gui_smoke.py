@@ -1,5 +1,6 @@
 """Ablauftest der Oberfläche ohne LinuxCNC (offscreen)."""
 
+import json
 import os
 import sys
 import time
@@ -172,10 +173,21 @@ def test_label_cycle_preview_and_counter(tmp_path):
     ctrl.notify = lambda kind, text: shown.append(text)
     assert ctrl._label_done("CYCLO-ZAEHLER 1 3 1")
     assert not ctrl._label_done("irgendeine Meldung")
-    assert ctrl._labels[prog] == {"start": 1, "next": 4}
+    import socket
+
+    assert ctrl._labels[prog] == {"start": 1, "next": 4, "host": socket.gethostname()}
+    assert json.load(open(ctrl.label_store))[prog]["next"] == 4  # sofort gespeichert
     assert shown and "CYCLO-ZAEHLER" not in shown[0]
     ctrl.compile(doc)
     assert "(MSG,CYCLO-ZAEHLER 1 4 1)" in doc.result.gcode_lines
+    # Lauf mit drei Teilen, Abbruch nach dem ersten: nur dessen Nummer ist verbraucht
+    assert ctrl._label_done("CYCLO-ZAEHLER 1 4 1")
+    ctrl.compile(doc)
+    assert [l for l in doc.result.gcode_lines if l.startswith("(MSG,")][0] == "(MSG,CYCLO-ZAEHLER 1 5 1)"
+    # Zählerdatei von einem anderen Rechner: gesperrt statt doppelter Nummern
+    ctrl._labels[prog]["host"] = "andere-maschine"
+    ctrl.compile(doc)
+    assert doc.result.errors and "andere-maschine" in str(doc.result.errors[0])
 
 
 def test_help_opens_context_page(tmp_path):

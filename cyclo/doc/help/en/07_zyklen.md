@@ -1508,9 +1508,14 @@ LCNC-Cyclo's own cycle (not a Heidenhain number, based on 225): engraves like 22
 labelling parts. Placeholders in the text: `{N}` or `{N:4}` (four digits with leading zeros) is a
 counter for serial numbers, `{JJJJ}` `{JJ}` `{MM}` `{TT}` `{KW}` `{hh}` `{mm}` date, calendar week and
 time, also combined like `{JJMMTT}` or `{TT.MM.JJ}` (English spellings `YYYY`, `YY`, `DD`, `WW` work
-too). The counter starts at Q600 and advances by Q601 **only after the label has completely run on
+too). If the week is in the same field as the year (`{JJJJ-KW}`, `{JJKW}`), the year is the ISO 8601
+week year (1 Jan 2027 = `2026-53`). With a fixed width (`{N:4}`) the cycle stops with an error when the
+number gets one digit longer (10000). The counter starts at Q600 and advances by Q601 **only after the label has completely run on
 the machine** – not on abort, program test or simulation. The value is kept per program and survives
-a restart; a new start value in Q600 restarts the counter. If the cycle is called several times
+a restart; it is saved right after every completed label. A new start value in Q600 restarts the
+counter. If the counter file comes from another computer (copied along), the cycle is blocked until Q600
+is set again – a gap is better than a duplicate number. Counting only happens when the program runs from
+the LCNC-Cyclo GUI. If the cycle is called several times
 (several parts), each label gets the next number. If the text does not fit into Q574, the cycle
 stops with an error (Q602 = 0) or scales the font down with a warning (Q602 = 1). Q603 = 1 engraves
 the test text "8888" once to check height, spacing and legibility. The form shows the finished text

@@ -895,14 +895,36 @@ class Controller(QObject):
             start, n, step = (int(v) for v in parts[1:])
         except ValueError:
             return True
-        self._labels[doc.path] = {"start": start, "next": n + step}
-        try:
-            with open(self.label_store, "w", encoding="utf-8") as f:
+        import socket
+
+        self._labels[doc.path] = {"start": start, "next": n + step, "host": socket.gethostname()}
+        try:  # sofort und vollständig auf die Platte: nach Absturz/Stromausfall keine doppelte Nummer
+            tmp = self.label_store + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(self._labels, f, indent=1)
-        except OSError:
-            pass
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.label_store)
+        except OSError as e:
+            self.notify("error", _t("Zählerstand nicht gespeichert ({0}) – nächste Nummer {1} von Hand prüfen")
+                        .format(e, n + step))
+            return True
         self.notify("info", _t("Beschriftung {0} fertig – nächste Nummer {1}").format(n, n + step))
         return True
+
+    def _label_counter(self, doc):
+        """Zählerstand des Programms für den Übersetzer. Stammt er von einem anderen Rechner (Datei
+        mitkopiert), wird er als fremd markiert – der Übersetzer sperrt dann, statt Nummern doppelt zu vergeben."""
+        import socket
+
+        st = (getattr(self, "_labels", {}) or {}).get(doc.path)
+        if not st:
+            return None
+        st = dict(st)
+        host = st.get("host")
+        if host and host != socket.gethostname():
+            st["foreign"] = host
+        return st
 
     def _label_sig(self, doc):
         """Wovon Zyklus 2225 abhängt: Zählerstand und Uhrzeit (Datums-Platzhalter)."""
@@ -1018,7 +1040,7 @@ class Controller(QObject):
             return
         self.cfg.tool_names = self.tool_names
         self.cfg.tools = self.tools_db
-        self.cfg.counter = getattr(self, "_labels", {}).get(doc.path)
+        self.cfg.counter = self._label_counter(doc)
         if doc.kind == "h":
             doc.result = Translator(self.cfg).translate_text(doc.text, os.path.basename(doc.path))
             gcode = doc.result.gcode

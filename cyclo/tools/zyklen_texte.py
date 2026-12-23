@@ -261,10 +261,15 @@ L X+50 Y+20 R0 FMAX M99"""),
 LCNC-Cyclo-eigener Zyklus (keine Heidenhain-Nummer, baut auf 225 auf): graviert wie 225 und hilft
 beim Beschriften von Teilen. Platzhalter im Text: `{N}` bzw. `{N:4}` (vierstellig mit Nullen) ist ein
 Zähler für Seriennummern, `{JJJJ}` `{JJ}` `{MM}` `{TT}` `{KW}` `{hh}` `{mm}` Datum, Kalenderwoche und
-Uhrzeit, auch zusammengesetzt wie `{JJMMTT}` oder `{TT.MM.JJ}`. Der Zähler beginnt bei Q600 und zählt
+Uhrzeit, auch zusammengesetzt wie `{JJMMTT}` oder `{TT.MM.JJ}`. Steht die Woche im selben Feld wie das
+Jahr (`{JJJJ-KW}`, `{JJKW}`), ist es das Jahr der Woche nach ISO 8601 (1.1.2027 = `2026-53`). Mit fester
+Breite (`{N:4}`) hält der Zyklus bei einer Stelle mehr (10000) mit Fehler an. Der Zähler beginnt bei Q600 und zählt
 um Q601 weiter, **erst wenn die Beschriftung auf der Maschine fertig gelaufen ist** – nicht bei
 Abbruch, Programmtest oder Simulation. Der Stand gilt je Programm und bleibt über einen Neustart
-erhalten; ein neuer Startwert in Q600 startet den Zähler neu. Wird der Zyklus mehrmals aufgerufen
+erhalten; er wird nach jeder fertigen Beschriftung sofort gespeichert. Ein neuer Startwert in Q600 startet
+den Zähler neu. Stammt die Zählerdatei von einem anderen Rechner (mitkopiert), sperrt der Zyklus, bis Q600
+neu gesetzt ist – lieber eine Lücke als eine doppelte Nummer. Gezählt wird nur, wenn das Programm aus der
+LCNC-Cyclo-Oberfläche läuft. Wird der Zyklus mehrmals aufgerufen
 (mehrere Teile), bekommt jede Beschriftung die nächste Nummer. Passt der Text nicht in Q574, bricht
 der Zyklus mit Fehler ab (Q602 = 0) oder verkleinert die Schrift mit Warnung (Q602 = 1). Q603 = 1
 graviert einmal den Probetext „8888“ zum Prüfen von Höhe, Abstand und Lesbarkeit. Das Formular zeigt
